@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using BepInEx.Configuration;
 using QualityLib;
 
@@ -9,14 +10,20 @@ internal sealed class Cheats
 {
     private enum Budget { Transfers, Wages, Marketing, Operating }
     private enum Squad { MainTeam, Academy }
+    private enum Event { LegalCase, MediaRevenue, ScoutReport, ScoutTip, TournamentInvitation }
+
+    private const string DateFormat = "yyyy-MM-dd";
 
     private static readonly int[] Amounts = { 100_000, 1_000_000, 10_000_000, 100_000_000 };
 
-    private readonly ConfigEntry<bool> _on, _inviteMain, _inviteAcademy;
-    private readonly ConfigEntry<int> _pointsMain, _pointsAcademy;
+    private readonly ConfigEntry<bool> _on, _inviteMain, _inviteAcademy, _offers, _sponsors, _injuries, _morale, _loyal, _scouted, _free;
+    private readonly ConfigEntry<int> _pointsMain, _pointsAcademy, _skipDays;
+    private readonly ConfigEntry<MatchOutcome> _matchesMain, _matchesAcademy;
+    private readonly ConfigEntry<string> _skipTo;
     private int _amount = 1;
     private Budget _budget;
     private Squad _squad;
+    private Event _event;
     private string _result = "";
     private (bool, int, int) _applied;
 
@@ -28,11 +35,48 @@ internal sealed class Cheats
         _pointsAcademy = file.Bind(s, "AcademyRankingPoints", 0, "Fewest ERS ranking points the academy can have. 0 leaves the game's own figure.");
         _inviteMain = file.Bind(s, "MainTeamAlwaysInvited", false, "Invites the main team to every tournament.");
         _inviteAcademy = file.Bind(s, "AcademyAlwaysInvited", false, "Invites the academy to every tournament.");
+        _matchesMain = file.Bind(s, "MainTeamMatches", MatchOutcome.Normal, "Whether the main team always wins or loses.");
+        _matchesAcademy = file.Bind(s, "AcademyMatches", MatchOutcome.Normal, "Whether the academy always wins or loses.");
+        _offers = file.Bind(s, "OffersAccepted", false, "Clubs, players and staff accept your offers.");
+        _sponsors = file.Bind(s, "SponsorsAccept", false, "Sponsors sign whatever your rating.");
+        _injuries = file.Bind(s, "NoInjuries", false, "Nobody at your club gets injured or ill.");
+        _morale = file.Bind(s, "MoraleHeld", false, "Morale at your club never drops.");
+        _loyal = file.Bind(s, "LoyalPlayers", false, "Your players never ask to leave, for more playing time or for a higher wage.");
+        _scouted = file.Bind(s, "FullyScouted", false, "Shows every skill of every player.");
+        _free = file.Bind(s, "FreeShop", false, "Basecamps and everything else in the shop are free.");
+        _skipDays = file.Bind(s, "LongestSkip", 7, "The most days one skip can cover. The game's own limit is 7.");
+        _skipTo = file.Bind(s, "SkipToDate", "", "A date to skip to, written year-month-day. Empty turns it off.");
+
+        _skipTo.SettingChanged += (_, _) => _result = ""; // Makes room for a warning about the new date.
 
         _applied = (_on.Value, _pointsMain.Value, _pointsAcademy.Value);
         Career.MinimumRankingPoints += team => _on.Value ? (IsMain(team) ? _pointsMain : _pointsAcademy).Value : 0;
         Career.AlwaysInvited += team => _on.Value && (IsMain(team) ? _inviteMain : IsAcademy(team) ? _inviteAcademy : null)?.Value == true;
+        Matches.Outcome += team => !_on.Value ? MatchOutcome.Normal : (IsMain(team) ? _matchesMain : IsAcademy(team) ? _matchesAcademy : null)?.Value ?? MatchOutcome.Normal;
+        Negotiations.AlwaysAccepted += _ => _on.Value && _offers.Value;
+        Negotiations.SponsorAlwaysSigns += _ => _on.Value && _sponsors.Value;
+        People.NeverInjured += _ => _on.Value && _injuries.Value;
+        People.MoraleHeld += _ => _on.Value && _morale.Value;
+        People.NeverUnsettled += _ => _on.Value && _loyal.Value;
+        People.FullyScouted += () => _on.Value && _scouted.Value;
+        Shop.Free += () => _on.Value && _free.Value;
+        DayAdvance.KeepSkipping += KeepSkipping;
     }
+
+    /// <summary>A date still to come decides on its own. Otherwise the longest skip does.</summary>
+    private bool? KeepSkipping(int days)
+    {
+        if (!_on.Value) return null;
+        if (SkipTo() is { } date)
+        {
+            var left = (date - new DateTime(GlobalValues.CurrentDate.Ticks).Date).Days;
+            if (left >= 0) return left > 0;
+        }
+        return _skipDays.Value > 7 ? days < _skipDays.Value : null;
+    }
+
+    private DateTime? SkipTo() =>
+        DateTime.TryParseExact(_skipTo.Value.Trim(), DateFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out var date) ? date : null;
 
     private static bool IsMain(DataTeam team) => team.Id == GlobalValues.TeamId;
     private static bool IsAcademy(DataTeam team) => team.Id == GlobalValues.DataTeam?.GetAcademyTeam()?.Id;
@@ -40,11 +84,30 @@ internal sealed class Cheats
     internal void AddPage() => ModMenu.Page(Plugin.Id, "Quality").SubPage("Cheats")
         .Toggle("Cheats", _on, "Money, skill, morale and fitness changes are saved in your career and can't be undone.")
         .Group(() => _on.Value, page => page
+            .Header("Matches")
+            .EnumChoice("Main team matches", _matchesMain, Outcome, "Works for skipped and watched matches.")
+            .EnumChoice("Academy matches", _matchesAcademy, Outcome, "Works for skipped and watched matches.")
+            .Header("Deals")
+            .Toggle("Offers always accepted", _offers, "Transfers, loans, contracts and the price you ask when selling. Players who have just moved or agreed to join someone else still refuse.")
+            .Toggle("Sponsors always sign", _sponsors, "Your rating no longer matters. The game's limit on how many you can have stays.")
+            .Toggle("Free shop", _free, "Basecamps, gear and everything else in the shop cost nothing.")
+            .Button("Sponsor goals", "Complete all", CompleteGoals)
+            .Header("Players and staff")
+            .Toggle("See every player's skills", _scouted, "Ignores your scout's level.")
+            .Toggle("No injuries or illness", _injuries, "Covers the main team and the academy.")
+            .Toggle("Morale never drops", _morale, "Also prevents burnout. Use the Morale button below to raise it.")
+            .Toggle("Loyal players", _loyal, "Nobody asks to leave, for more playing time or for a higher wage.")
+            .Header("Longer skips")
+            .Slider("Longest skip", _skipDays, 7, 365, days => days == 7 ? "7 days (normal)" : $"{days} days", "Skips still stop for anything you have to answer.")
+            .Text("Skip to date", _skipTo, "Year-month-day, such as 2026-08-31. Leave empty to turn off.")
+            .Header("Set off an event")
+            .Choice("Event", new[] { "Legal case", "Media revenue", "Scout report", "Scout tip", "Tournament invitation" }, () => (int)_event, i => _event = (Event)i)
+            .Button("Selected event", "Send now", SendEvent, "Invitations go to the team chosen below.")
             .Header("Money")
             .Choice("Budget", Enum.GetNames<Budget>(), () => (int)_budget, i => _budget = (Budget)i)
             .Choice("Amount", Array.ConvertAll(Amounts, a => $"${a:N0}"), () => _amount, i => _amount = i)
             .Button("Add money", "Add", AddMoney)
-            .Header("People")
+            .Header("Change people now")
             .Choice("Team", new[] { "Main team", "Academy" }, () => (int)_squad, i => _squad = (Squad)i, "Who the buttons below apply to.")
             .Button("Player skills and potential", "Set to maximum", () => ForTeam("players at maximum skill", Career.MaxPlayers))
             .Button("Staff skills", "Set to maximum", () => ForTeam("staff at maximum skill", Career.MaxStaff))
@@ -56,9 +119,10 @@ internal sealed class Cheats
             .Slider("Academy ranking points", _pointsAcademy, 0, 2500, Points, "The fewest points the academy can have.")
             .Toggle("Invite main team to everything", _inviteMain, "Invitations ignore the ranking.")
             .Toggle("Invite academy to everything", _inviteAcademy, "Invitations ignore the ranking."))
-        .Status(() => _result)
+        .Status(() => _result != "" || _skipTo.Value.Trim() == "" || SkipTo() != null ? _result : "Skip to date isn't a date the mod can read. Write it like 2026-08-31.")
         .OnClosed(() =>
         {
+            _result = "";
             var points = (_on.Value, _pointsMain.Value, _pointsAcademy.Value);
             if (points == _applied) return;
             _applied = points;
@@ -66,6 +130,43 @@ internal sealed class Cheats
         });
 
     private static string Points(int points) => points == 0 ? "Off" : points.ToString("N0");
+
+    private static string Outcome(MatchOutcome outcome) => outcome switch
+    {
+        MatchOutcome.Win => "Always win",
+        MatchOutcome.Lose => "Always lose",
+        _ => "Normal",
+    };
+
+    private void CompleteGoals()
+    {
+        if (!InCareer()) return;
+        var goals = Trigger.SponsorGoalsMet();
+        _result = goals == 0 ? "Your sponsors have no open goals." : $"Completed {goals} sponsor goals.";
+    }
+
+    private void SendEvent()
+    {
+        if (!InCareer()) return;
+        _result = _event switch
+        {
+            Event.LegalCase => Trigger.LegalCase() ? "A legal case has arrived." : "No legal case could be sent.",
+            Event.MediaRevenue => Trigger.MediaRevenue() ? "Media revenue has arrived." : "No media revenue could be sent.",
+            Event.ScoutReport => Trigger.ScoutReport() ? "Your scout has sent a report." : "You need a scout first.",
+            Event.ScoutTip => Trigger.ScoutTip() ? "Your scout has a tip for you." : "You need a scout first.",
+            _ => Invite(),
+        };
+    }
+
+    private string Invite()
+    {
+        var team = Team();
+        if (team == null) return "Your club has no academy.";
+        var tournament = Trigger.Invitation(team);
+        return tournament == null ? "There is no tournament left to invite you to." : $"{team.Name} is invited to {tournament.Name}.";
+    }
+
+    private DataTeam? Team() => _squad == Squad.MainTeam ? GlobalValues.DataTeam : GlobalValues.DataTeam.GetAcademyTeam();
 
     private void AddMoney()
     {
@@ -83,7 +184,7 @@ internal sealed class Cheats
     private void ForTeam(string what, Func<DataTeam, int> cheat)
     {
         if (!InCareer()) return;
-        var team = _squad == Squad.MainTeam ? GlobalValues.DataTeam : GlobalValues.DataTeam.GetAcademyTeam();
+        var team = Team();
         _result = team == null ? "Your club has no academy." : $"{team.Name}: {cheat(team)} {what}.";
     }
 

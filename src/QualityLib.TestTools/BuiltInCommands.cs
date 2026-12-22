@@ -5,6 +5,7 @@ using BepInEx;
 using BepInEx.Unity.IL2CPP;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using static QualityLib.TestTools.TestCommands;
 
@@ -30,9 +31,10 @@ internal static class BuiltInCommands
         TestCommands.Register("load", "load <slot>: opens a career from the main menu.", a => Resources.FindObjectsOfTypeAll<MainMenuInitializer>()[0].LoadSave(a[0]));
         TestCommands.Register("buttons", "Lists the buttons on screen.", _ => { foreach (var b in Active<Button>()) Print($"[{b.name}] '{Caption(b)}' {(b.IsInteractable() ? "" : "greyed out")}"); });
         TestCommands.Register("click", "click <text>: presses the button with this name, or containing this text.", a => Click(string.Join(' ', a)));
+        TestCommands.Register("tap", "tap <x> <y>: clicks a spot in the game, for things that are not buttons. Both go from 0 to 1, starting at the top left. Works while minimised.", a => Tap(float.Parse(a[0]), float.Parse(a[1])));
         TestCommands.Register("press", "press continue|skip: presses the game's own button.", a => Press(a.FirstOrDefault() == "skip" ? "LoopContinue" : "ContinueBtn"));
         TestCommands.Register("slide", "slide <row> <value>: moves a mod options slider.", a => Row<Slider>(a).value = float.Parse(a[^1]));
-        TestCommands.Register("type", "type <row> <word>: types into a mod options text box.", a => { var box = Row<TMP_InputField>(a); box.text = a[^1]; box.onEndEdit.Invoke(a[^1]); });
+        TestCommands.Register("type", "type <row> <word>: types into a mod options text box. Use \"\" to empty it.", a => { var box = Row<TMP_InputField>(a); box.text = Value(a[^1]); box.onEndEdit.Invoke(box.text); });
         TestCommands.Register("scroll", "scroll <0-1>: scrolls every list on screen, 1 is the top.", a => { foreach (var s in Active<ScrollRect>()) s.verticalNormalizedPosition = float.Parse(a[0]); });
         TestCommands.Register("shot", "shot <name>: saves a screenshot in BepInEx, also while minimised.", a => ScreenCapture.CaptureScreenshot(Path.Combine(Paths.BepInExRootPath, $"shot-{a[0]}.png")));
 
@@ -103,13 +105,15 @@ internal static class BuiltInCommands
         {
             var config = ((BasePlugin)IL2CPPChainloader.Instance.Plugins[a[0]].Instance).Config;
             var name = a[1].Split(':'); // "Section:Key" when two sections share a key. The start of the section is enough.
-            foreach (var key in config.Keys.Where(k => k.Key == name[^1] && (name.Length == 1 || k.Section.StartsWith(name[0]))).ToArray()) config[key].SetSerializedValue(a[2]);
+            foreach (var key in config.Keys.Where(k => k.Key == name[^1] && (name.Length == 1 || k.Section.StartsWith(name[0]))).ToArray()) config[key].SetSerializedValue(Value(a[2]));
             DayAdvance.Refresh();
             if (CalendarController.Instance != null) CalendarController.Instance.SetButtonActive(false);
         });
     }
 
-    private static T[] Active<T>() where T : Component => Resources.FindObjectsOfTypeAll<T>().Where(c => c.gameObject.activeInHierarchy).ToArray();
+    internal static T[] Active<T>() where T : Component => Resources.FindObjectsOfTypeAll<T>().Where(c => c.gameObject.activeInHierarchy).ToArray();
+
+    private static string Value(string word) => word == "\"\"" ? "" : word;
 
     private static string Caption(Component c) => string.Join(" ", c.GetComponentsInChildren<TMP_Text>().Select(t => t.text)).Trim();
 
@@ -120,6 +124,21 @@ internal static class BuiltInCommands
         if (button == null) { Print("NOT FOUND"); return; }
         Print($"[{button.name}] '{Caption(button)}'");
         button.onClick.Invoke();
+    }
+
+    /// <summary>Sends the click through the game's own event system, so the mouse is never moved.</summary>
+    private static void Tap(float x, float y)
+    {
+        var pointer = new PointerEventData(EventSystem.current) { position = new Vector2(x * Screen.width, (1 - y) * Screen.height), button = PointerEventData.InputButton.Left, clickCount = 1 };
+        var hits = new Il2CppSystem.Collections.Generic.List<RaycastResult>();
+        EventSystem.current.RaycastAll(pointer, hits);
+        if (hits.Count == 0) { Print("nothing there"); return; }
+        var hit = hits[0].gameObject;
+        pointer.pointerCurrentRaycast = pointer.pointerPressRaycast = hits[0];
+        ExecuteEvents.ExecuteHierarchy(hit, pointer, ExecuteEvents.pointerDownHandler);
+        ExecuteEvents.ExecuteHierarchy(hit, pointer, ExecuteEvents.pointerUpHandler);
+        var clicked = ExecuteEvents.ExecuteHierarchy(hit, pointer, ExecuteEvents.pointerClickHandler);
+        Print($"{hit.name}{(clicked == null ? ", which takes no clicks" : $", clicked {clicked.name}")}");
     }
 
     private static void Press(string name)
@@ -157,7 +176,9 @@ internal static class BuiltInCommands
         Print($"transfers {c.TransferBudget:N0}, wages {c.WageBudget:N0}, operating {c.OperationalBudget:N0}, marketing {c.MarketingBudget:N0}, unallocated {c.UnlocatedBudget:N0}");
         foreach (var t in DataTalks.Talks.Snapshot().Where(t => !t.IsEnd)) Print($"chat from {t.User?.Name}: {t.Messages[t.Messages.Count - 1].Message?.Text}");
         Print($"queued chats {DataTalks.Pools.Count}");
-        foreach (var e in DataEmails.Emails.Snapshot().Where(e => e.IsActive)) Print($"email: {e.Subject} ({e.Content?.GetIl2CppType().Name})");
+        var emails = DataEmails.Emails.Snapshot().Where(e => e.IsActive).ToList();
+        foreach (var e in emails.TakeLast(8)) Print($"email: {e.Subject} ({e.Content?.GetIl2CppType().Name})");
+        if (emails.Count > 8) Print($"and {emails.Count - 8} older emails");
         if (SponsorsEventEngine.Instance?.HasCompletedQuests() == true) Print("sponsor goal reward waiting");
     }
 }

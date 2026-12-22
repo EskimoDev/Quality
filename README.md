@@ -1,4 +1,9 @@
-# Quality 0.4.0
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/wordmark-white.png">
+  <img src="docs/assets/wordmark-dark.png" alt="Quality" width="360">
+</picture>
+
+# Quality 0.5.0
 
 Stops routine prompts interrupting Continue and skip-day in Esports Manager 2026, and adds an options menu other mods can share. Built against v1.1.4.8.
 
@@ -8,7 +13,7 @@ Stops routine prompts interrupting Continue and skip-day in Esports Manager 2026
 
 - **Skip day:** automatic answers for money, travel, scouts, staff, benched players and legal cases.
 - **Tournaments:** accept or decline invitations by tier, separately for the main team and the academy.
-- **Cheats:** money, skills, morale, fitness, ranking and invitations. Off until you turn them on.
+- **Cheats:** match results, transfers, money, skills, scouting, longer skips and more. Off until you turn them on.
 
 **Docs:** [eskimodev.github.io/Quality](https://eskimodev.github.io/Quality/) covers every option, and how to use QualityLib in your own mod. Coding agents should read [AGENTS.md](AGENTS.md).
 

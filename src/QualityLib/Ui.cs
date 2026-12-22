@@ -20,6 +20,35 @@ internal static class Ui
 
     internal static TMP_FontAsset Font = null!;
 
+    private static Texture2D? _logo;
+
+    /// <summary>The Quality wordmark, 136 by 40. Falls back to plain text if the picture can't be read.</summary>
+    internal static RectTransform Logo(Transform parent)
+    {
+        try
+        {
+            if (_logo == null)
+            {
+                using var file = typeof(Ui).Assembly.GetManifestResourceStream("wordmark.png")!;
+                var bytes = new byte[file.Length];
+                for (var read = 0; read < bytes.Length;) read += file.Read(bytes, read, bytes.Length - read);
+                var picture = new Texture2D(2, 2, TextureFormat.RGBA32, true) { hideFlags = HideFlags.HideAndDontSave }; // Kept between scenes.
+                ImageConversion.LoadImage(picture, bytes);
+                _logo = picture;
+            }
+            var rect = Empty(parent, "Logo");
+            var image = rect.gameObject.AddComponent<RawImage>();
+            image.texture = _logo;
+            image.raycastTarget = false;
+            return rect;
+        }
+        catch (Exception e)
+        {
+            Plugin.Logger.LogWarning($"Could not show the logo: {e.Message}");
+            return Text(parent, "Quality", 30f, Color.white).rectTransform;
+        }
+    }
+
     internal static RectTransform Empty(Transform parent, string name)
     {
         var go = new GameObject(name);

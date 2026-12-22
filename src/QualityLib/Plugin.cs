@@ -11,7 +11,7 @@ namespace QualityLib;
 public sealed class Plugin : BasePlugin
 {
     public const string Id = "eskimodev.qualitylib";
-    public const string Version = "0.4.0";
+    public const string Version = "0.5.0";
 
     internal static ManualLogSource Logger = null!;
 
@@ -25,6 +25,27 @@ public sealed class Plugin : BasePlugin
         Patch(harmony, typeof(SettingsPatch));
         Patch(harmony, typeof(RankingPatch));
         Patch(harmony, typeof(InvitePatch));
+        Patch(harmony, typeof(SkipLimitPatch));
+        Patch(harmony, typeof(MatchPlanPatch));
+        Patch(harmony, typeof(LiveShotPatch));
+        Patch(harmony, typeof(LiveAimPatch));
+        Patch(harmony, typeof(OfferReplyPatch));
+        Patch(harmony, typeof(RefusalPatch));
+        Patch(harmony, typeof(SniperCoverPatch));
+        Patch(harmony, typeof(ValuePatch));
+        Patch(harmony, typeof(SaleDayPatch));
+        Patch(harmony, typeof(NewClubPatch));
+        Patch(harmony, typeof(SaleDemandPatch));
+        Patch(harmony, typeof(SponsorReplyPatch));
+        Patch(harmony, typeof(InjuryPatch));
+        Patch(harmony, typeof(MoralePatch));
+        Patch(harmony, typeof(DemandsPatch));
+        Patch(harmony, typeof(TransferRequestPatch));
+        Patch(harmony, typeof(ScoutGatePatch));
+        Patch(harmony, typeof(ScoutListPatch));
+        Patch(harmony, typeof(CartTotalPatch));
+        Patch(harmony, typeof(PurchasePatch));
+        Patch(harmony, typeof(PaymentPatch));
     }
 
     private static void Patch(Harmony harmony, Type type)

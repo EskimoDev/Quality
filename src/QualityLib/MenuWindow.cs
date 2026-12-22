@@ -72,8 +72,8 @@ internal sealed class MenuWindow
         _box = Ui.Framed(_shade, "Box", Ui.Panel, Ui.Line);
         _box.sizeDelta = new Vector2(Width, Height);
 
-        Ui.Place(Ui.Text(_box, "Quality", 30f, Color.white).rectTransform, Pad, 20f, 140f, 48f);
-        Ui.Place(Ui.Text(_box, "Options for Quality and the mods that use it", 18f, Ui.Grey).rectTransform, Pad + 140f, 22f, 700f, 48f);
+        Ui.Place(Ui.Logo(_box), Pad, 26f, 136f, 40f);
+        Ui.Place(Ui.Text(_box, "Options for Quality and the mods that use it", 18f, Ui.Grey).rectTransform, Pad + 160f, 20f, 700f, 48f);
         Ui.Place(Ui.Button(_box, "Reset", "Reset page", Ui.Field, Ui.Line, Reset).Rect, Width - Pad - 160f * 2 - Gap, Height - Bottom + 20f, 160f, 44f);
         Ui.Place(Ui.Button(_box, "Close", "Close", Ui.Green, Ui.GreenLine, Close).Rect, Width - Pad - 160f, Height - Bottom + 20f, 160f, 44f);
         _status = Ui.Text(_box, "", 18f, Ui.Amber);

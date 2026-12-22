@@ -43,6 +43,16 @@ state
 | `press continue`, `press skip` | Press the game's own buttons |
 | `hold on`, `hold off` | Stop the day through `DayAdvance` |
 | `set <plugin id> <key> <value>` | Change a mod's setting. Use `Section:Key` if sections share a key. |
+| `matches main <count>` | Play that many matches against random teams and count the wins, without saving |
+| `bids <fee> <count>`, `terms <wage> <months> <count>` | Make that many offers and count the answers. Add `loan` or `staff` for those. |
+| `sell <price> <count>` | Ask that price for that many of your players and see which clubs pay it. Add `loan` for loans. |
+| `unrest` | Give your players every reason to complain, and count who does |
+| `bid <fee>`, `wage <wage> <months>`, `sign`, `target` | Sign one player step by step, over several days |
+| `deals` | List open offers, agreed moves and the newest emails |
+| `sponsors <count>`, `injuries`, `sadden`, `scouted`, `shop` | Put the game in that situation and count what happens |
+| `nextmatch`, `watch`, `live <speed>` | Show today's match, watch it, and follow the score |
+| `promises`, `promises clear` | List or forget promises made to staff and players |
+| `tap <x> <y>` | Click a spot that isn't a button. Both go from 0 to 1, from the top left |
 | `buttons`, `click <text>`, `slide <row> <value>`, `type <row> <word>`, `scroll <0-1>` | Use menus |
 | `shot <name>` | Save a screenshot in `BepInEx` |
 | `ignore`, `clearemails`, `add <budget> <amount>` | Clear chats, clear emails, change a budget |

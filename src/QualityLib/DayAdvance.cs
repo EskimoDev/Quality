@@ -26,6 +26,14 @@ public static class DayAdvance
         if (calendar != null && !calendar.IsContinueInteractable) calendar.SetButtonActive(false);
     }
 
+    /// <summary>
+    /// Asked after each day of a skip, with the days skipped so far. Return true to carry on past the game's limit of 7 days, false to
+    /// stop here, or null for the game's own limit. A prompt that needs an answer still stops the skip.
+    /// </summary>
+    public static event Func<int, bool?>? KeepSkipping;
+
+    internal static bool? ShouldKeepSkipping(int days) => Ask.First<Func<int, bool?>, bool?>(KeepSkipping, ask => ask(days), null);
+
     internal static bool ShouldStop()
     {
         var day = new DayAdvancing();
@@ -81,5 +89,25 @@ internal static class ContinueLockPatch
         if (isActive) return;
         try { isActive = !GlobalValues.IsTutorial && Chats.AllHaveReplies() && Emails.AllHaveReplies() && Money.IsHandled() && SponsorGoals.IsHandled(); }
         catch (Exception e) { Plugin.Logger.LogError($"Could not check the waiting prompts: {e}"); }
+    }
+}
+
+/// <summary>A skip is one coroutine that counts its days and stops at 7. Its count is only used for that limit and for what it says at the end.</summary>
+[HarmonyPatch(typeof(CalendarController._NextDayLoop_d__54), nameof(CalendarController._NextDayLoop_d__54.MoveNext))]
+internal static class SkipLimitPatch
+{
+    private const int Starting = 0, DayDone = 3, Limit = 7;
+    private static int _days;
+
+    private static void Prefix(CalendarController._NextDayLoop_d__54 __instance)
+    {
+        try
+        {
+            if (__instance.__1__state == Starting) _days = 0;
+            if (__instance.__1__state != DayDone) return;
+            if (DayAdvance.ShouldKeepSkipping(++_days) is not { } more) return;
+            __instance._daysPassed_5__4 = more ? Math.Min(__instance._daysPassed_5__4, Limit - 1) : Limit;
+        }
+        catch (Exception e) { Plugin.Logger.LogError($"Could not change how long the skip is: {e}"); }
     }
 }

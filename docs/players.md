@@ -38,11 +38,30 @@ The main team and the academy each have Ask me, Decline or Accept for Majors and
 
 ## Cheats
 
-Off until you turn them on.
+Off until you turn them on. Each one works only while cheats are on, and turning it off brings back the game's own rules. Anything that already happened stays in your career.
 
+| Cheat | What it does |
+|---|---|
+| Main team matches, academy matches | Always win or always lose, whether you skip the match, watch it or leave early |
+| Offers always accepted | Clubs accept your bids and your asking prices, and players and staff accept your contracts |
+| Sponsors always sign | Your rating no longer matters |
+| Free shop | Basecamps, gear and everything else in the shop cost nothing |
+| Sponsor goals | Completes every open goal, ready to claim |
+| See every player's skills | Ignores your scout's level |
+| No injuries or illness | Covers players and staff in both teams |
+| Morale never drops | Also prevents burnout |
+| Loyal players | Nobody asks to leave, for more playing time or for a higher wage |
+| Longest skip, skip to date | Skips past the 7-day limit, up to a year or to a date you choose |
+| Set off an event | Sends a legal case, media revenue, scout report, scout tip or tournament invitation now |
+
+- **Watched matches:** the side that must lose still plays and shoots, but does no damage.
+- **Forfeits:** a team that can't field five players still forfeits, even on "Always win".
+- **Offers that are still refused:** players who have only just moved, have already agreed to join another club, or are held by a Major roster.
+- **Selling:** a club that can't afford your price is given the money for that deal.
+- **Sponsors:** you can still have at most six, and one of each kind.
 - **Money, skills, morale and fitness** are saved in your career and can't be undone. Back up your save first if you might want it back.
 - **Ranking points and invitations** only apply while they are on. Turn them off and the game's own ranking returns.
 
 ## What still stops a skip
 
-Requests for raises or transfers, holiday and injury chats, transfer and contract offers, match days, and the game's own 7-day limit.
+Requests for raises or transfers, holiday and injury chats, transfer and contract offers, match days, and the game's own 7-day limit. Some of these can be turned off under Cheats.

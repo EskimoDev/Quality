@@ -19,6 +19,20 @@ QualityLib settles prompts in a prefix, lets the game's own check run on what is
 
 While a prompt waits, the game calls `CalendarController.SetButtonActive(false)`, so a click never reaches the check. QualityLib changes that to `true` when every waiting prompt has an answer.
 
+## Matches
+
+Every match that isn't watched to the end is rolled from one plan, `MatchOddsCalculator.BuildPlan(match, maps)`, which holds a chance per map. QualityLib changes those chances. The match window and the casters read the same plan.
+
+A watched match is a real simulation in `SimMod.dll`. Every bullet, grenade and bomb blast goes through `SimManager.PerformShooting`, so the side that must lose is made to miss there. Leaving early goes back to the plan.
+
+## Offers
+
+`OfferResponseEngine` answers the player in three places: a club about a bid, a person about a contract, and a club about the player's asking price. Talks keep a running score in `ContractOffer.Points`, where 5 is a yes and -5 a no. An offer that meets the other side's own latest quote is always taken, so QualityLib makes the offer its own quote and switches off the outright refusals while that one answer is worked out. When selling, a price far above market value is refused before the talks, and a club that agrees still backs out if it can't pay, so both are adjusted for that answer too.
+
+## Skipping
+
+A skip is one coroutine, `CalendarController.NextDayLoop`, that counts its days and stops at 7. QualityLib adjusts that count after each day.
+
 ## Things that are easy to get wrong
 
 - **Chats** can have several rounds. Answers have a type (positive, negative or neutral), and the outcome is applied when `DataTalk.IsEnd` is set. Queued chats open one at a time, once no other chat is open.
@@ -27,6 +41,7 @@ While a prompt waits, the game calls `CalendarController.SetButtonActive(false)`
 - **Ranking points** are recalculated every day in `DataStandings.RecomputeAll`. QualityLib raises them just before `PublishStandingKeys`, which works out the places.
 - **Potential** falls with age, so it is set with `SetAuthoredPotentialForCurrentAge`.
 - **Settings** exists twice, in the main menu and in a career, with different layouts.
+- **Morale** records don't know whose they are. QualityLib looks up the club's own once a day.
 - **Lists** in the game change while you loop over them. Use `Snapshot()`.
 
 ## After a game update

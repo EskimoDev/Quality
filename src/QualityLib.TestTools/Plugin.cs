@@ -30,6 +30,7 @@ public sealed class Plugin : BasePlugin
             return;
         }
         BuiltInCommands.Register();
+        CheatCommands.Register();
         DemoPage.Add(Config);
         harmony.CreateClassProcessor(typeof(CommandFile)).Patch();
         Logger.LogInfo("Ready.");
