@@ -112,15 +112,15 @@ public static class Offers
                 case OfferReply.Kinds.Leave: continue;
                 case OfferReply.Kinds.Decline: email.Content.Actions.Cancel(); break;
                 case OfferReply.Kinds.Accept:
-                    DataEmails.Deactivate(email);
                     ContractEngine.Instance.AddToTransfer(offer.Offer);
+                    DataEmails.Deactivate(email);
                     break;
                 case OfferReply.Kinds.Ask:
                     DataEmails.Deactivate(email);
                     ContractEngine.Instance.SendUserCounterTransferOfferAsSeller(offer.Offer, reply.Price, offer.Offer.TransferDate, offer.Offer.TypeContract, offer.IsLoan ? offer.Offer.GetLoanDurationMonths() : 0);
                     break;
             }
-Skips.Note(mod, $"{(reply.Kind switch { OfferReply.Kinds.Ask => $"Asked ${reply.Price:N0}", OfferReply.Kinds.Accept => "Accepted", _ => "Declined" })}: {(offer.Kind == OfferKind.BidForYours ? $"${offer.Price:N0} for" : "deal with")} {Skips.NameOf(offer.Person)}");
+            Skips.Note(mod, $"{(reply.Kind switch { OfferReply.Kinds.Ask => $"Asked ${reply.Price:N0}", OfferReply.Kinds.Accept => "Accepted", _ => "Declined" })}: {(offer.Kind == OfferKind.BidForYours ? $"${offer.Price:N0} for" : "deal with")} {Skips.NameOf(offer.Person)}");
         }
     }
 }

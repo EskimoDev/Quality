@@ -48,13 +48,14 @@ Copy `ExampleMod.dll` from `src/ExampleMod/bin/Release/net6.0` into `BepInEx/plu
 
 ```csharp
 [BepInPlugin("you.yourmod", "Your mod", "1.0.0")]
-[BepInDependency(QualityLib.Plugin.Id)]
+[BepInDependency(QualityLib.Plugin.Id, QualityLib.Plugin.ThisOrNewer)]
 public class Plugin : BasePlugin
 {
     public override void Load() { /* register everything here */ }
 }
 ```
 
+- `ThisOrNewer` asks for the QualityLib you build with, or a newer one. If a player has an older one, the loader leaves your mod out and says why in the log. Write a range such as `">=0.12.0"` if your mod also works with an older version. A plain `"0.12.0"` accepts only that one.
 - Use your own plugin id wherever QualityLib asks for a mod id. It appears in the log next to everything your mod does.
 - Game types such as `DataTeam` and `DialogSubject` come from `EsportsManager.dll` in the interop folder, with no namespace.
 - Errors in your code are caught and logged to `BepInEx/LogOutput.log`, so they don't reach the game. Rules are logged under your mod's id, events under the name of your class, and menu rows under their label.

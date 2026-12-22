@@ -1,0 +1,67 @@
+using System;
+using System.Linq;
+using QualityLib;
+
+namespace Quality;
+
+/// <summary>Checks the commitments before a chat changes a wage or an email books a deal.</summary>
+internal static class SkipDeals
+{
+    internal static int? AffordableRaise(DataPlayer player, string quote)
+    {
+        if (player.Contract is not { IsContract: true } || player.TeamId != GlobalValues.TeamId) return null;
+
+        // CheckDialogResult takes the new monthly salary from the chat, even if market wages have changed.
+        var current = player.Contract.Salary;
+        if (!int.TryParse(quote, out var salary) || salary <= 0)
+            salary = TransferTriggerEngine.GetWageDemandTarget(current, player.ComputeWage());
+        if (current < 0 || salary <= current) return null;
+        return Fits(GlobalValues.DataTeam, player, salary) ? salary - current : null;
+    }
+
+    internal static bool CanConfirm(PendingOffer terms)
+    {
+        var offer = terms.Offer;
+        if (terms.Email.Content.Actions?.GetConfirmState() is not { Visible: true, Interactable: true }
+            || terms.Person == null || !DataTeam.IsOwnedByUser(offer.TeamInput) || MarketBook.IsInsideManagersProperty(offer)) return false;
+
+        var team = DataTeams.Get(MemberContract.ResolveDestinationTeamId(offer));
+        if (team == null || !DataTeam.IsOwnedByUser(team.Id) || (offer.ToAcademy && team.Id == GlobalValues.TeamId)) return false;
+        if ((terms.Person.TeamId ?? "") != (offer.TeamOutput ?? "")) return false;
+        if (offer.TeamInput != GlobalValues.TeamId && MarketBook.MayAddAfterTitle(team) != MarketVerdict.Allowed) return false;
+        if (!MemberContract.DealMovesNobody(offer) && (MarketBook.MayManagerSignForeigner(terms.Person) != MarketVerdict.Allowed
+            || MarketBook.MayAcquire(terms.Person) != MarketVerdict.Allowed)) return false;
+
+        // TickDueTransfers skips the arrival checks for renewals, even in a full squad.
+        if (!MemberContract.StaysWhereHeIs(offer, terms.Person) && ContractEngine.Instance.CheckFullSquad(offer)) return false;
+        return Fits(team, terms.Person, terms.Wage, terms.Price);
+    }
+
+    private static bool Fits(DataTeam team, DataUser person, int salary, int? fee = null)
+    {
+        var budget = DataFinances.LedgerOfUserSquad(team);
+        if (budget == null || salary <= 0 || fee < 0) return false;
+        var members = (team.Id == GlobalValues.TeamId ? UserEventEngine.GetFirstTeamPayroll(team) : team.GetAllMembers()).Snapshot();
+        var staying = members.Any(m => m.Id == person.Id);
+        if (!staying && fee == null) return false;
+        long wages = salary + members.Where(m => m.Id != person.Id).Sum(m => (long)m.Contract.Salary);
+        long fees = fee ?? 0;
+        var players = team.FullSquad.Count;
+
+        // The game only takes the fee and fills the place on arrival. Two emails can be waiting together.
+        foreach (var booked in DataOffers.ContractTransfers.Snapshot())
+        {
+            if (!booked._isActiveNegolations || !DataTeam.IsOwnedByUser(booked.TeamInput) || MemberContract.ResolveDestinationTeamId(booked) != team.Id) continue;
+            if (booked.UserId == person.Id) return false;
+            var existing = members.FirstOrDefault(m => m.Id == booked.UserId);
+            wages += Math.Max(0L, (long)booked.Salary - (existing?.Contract.Salary ?? 0));
+            fees += Math.Max(0, booked.TransferPrice);
+            if (existing != null || staying) continue;
+            if (booked.User.TryCast<DataPlayer>() != null) players++;
+            if (person.TryCast<DataStaff>() is { } staff && booked.User.TryCast<DataStaff>() is { } other
+                && (staff.Role & other.Role) != 0) return false;
+        }
+        if (!staying && person.TryCast<DataPlayer>() != null && players >= 10) return false;
+        return wages <= budget.WageBudget && (fee == null || fees == 0 || fees <= budget.TransferBudget);
+    }
+}

@@ -7,7 +7,7 @@ namespace Quality;
 
 /// <summary>Stops routine prompts interrupting Continue and skip. Every option starts on "Ask me", the game's normal prompt.</summary>
 [BepInPlugin(Id, "Quality", QualityLib.Plugin.Version)]
-[BepInDependency(QualityLib.Plugin.Id)]
+[BepInDependency(QualityLib.Plugin.Id, QualityLib.Plugin.ThisOrNewer)]
 [BepInDependency(Iamgri.Id, BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BasePlugin
 {
@@ -41,7 +41,7 @@ public sealed class Plugin : BasePlugin
         rating.SettingChanged += (_, _) => ShowRating();
         ModMenu.Page(Id, "Quality").SubPage("Ratings")
             .Header("Players")
-            .Toggle("Rating closer to HLTV's", rating, "On the player, match and statistics pages, and for MVPs and the yearly top 20. The game's own rating hardly counts deaths. Morale and prices keep using that one.")
+            .Toggle("Rating closer to HLTV's", rating, "On Squad instead of KDA, on player, match and statistics pages, and for MVPs and the yearly top 20. Morale and prices keep using the game's own rating.")
             .OffNote("a rating")
             .Header("World ranking")
             .Toggle("Points before a match", preview, "Shows what a win or a loss would do to your points and place, in the window before a match.");
@@ -54,6 +54,7 @@ public sealed class Plugin : BasePlugin
             .EnumChoice("Style", style, null, "EM26 looks like the game. System is plain and calm. Every mod that uses Quality's menu follows it.");
 
         Chats.Register(Id, options.Answer);
+        Offers.Register(Id, options.Answer);
         Emails.Register(Id, options.Answer);
         Money.RegisterAllocation(Id, () => options.FundsTarget);
         SponsorGoals.Register(Id, () => options.ClaimSponsorGoals);

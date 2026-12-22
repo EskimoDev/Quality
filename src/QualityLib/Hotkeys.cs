@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using BepInEx.Configuration;
 using HarmonyLib;
 using TMPro;
@@ -14,6 +15,7 @@ public static class Hotkeys
 
     private static readonly Rules<Hotkey> Registered = new("hotkey");
     private static Action<KeyCode>? _listener;
+    private static int _escapeFrame = -1;
 
     /// <summary>
     /// Runs <paramref name="run"/> each time the key is pressed. Keys are ignored while the player is typing, or holding Ctrl, Alt or Shift.
@@ -24,14 +26,36 @@ public static class Hotkeys
     /// <summary>Hands the next key to the menu instead of running a hotkey.</summary>
     internal static void Listen(Action<KeyCode>? listener) => _listener = listener;
 
+    // The input field can finish cancelling before our Update sees the key.
+    internal static void EndEdit()
+    {
+        if (Input.GetKeyDown(KeyCode.Escape)) _escapeFrame = Time.frameCount;
+    }
+
+    internal static bool BlocksEscape => _escapeFrame == Time.frameCount || ModMenu.IsOpen && Input.GetKeyDown(KeyCode.Escape);
+
     internal static void Tick()
     {
-        if (!Input.anyKeyDown) return;
+        if (Input.anyKeyDown) Run(Input.GetKeyDown);
+    }
+
+    internal static void Run(Func<KeyCode, bool> pressed)
+    {
+        if (pressed(KeyCode.Escape))
+        {
+            if (_escapeFrame == Time.frameCount) return;
+            if (MenuWindow.Current is { } menu)
+            {
+                _escapeFrame = Time.frameCount;
+                if (IsTyping() || menu.CloseList()) return;
+                if (_listener == null) { menu.Close(); return; }
+            }
+        }
         if (_listener is { } listener)
         {
             foreach (var key in Enum.GetValues<KeyCode>())
             {
-                if (key is KeyCode.None or >= KeyCode.Mouse0 || !Input.GetKeyDown(key)) continue; // Past Mouse0 are mouse and controller buttons.
+                if (key is KeyCode.None or >= KeyCode.Mouse0 || !pressed(key)) continue; // Past Mouse0 are mouse and controller buttons.
                 _listener = null;
                 listener(key);
                 return;
@@ -39,11 +63,6 @@ public static class Hotkeys
             return;
         }
         if (IsTyping() || Held(KeyCode.LeftControl, KeyCode.RightControl) || Held(KeyCode.LeftAlt, KeyCode.RightAlt) || Held(KeyCode.LeftShift, KeyCode.RightShift)) return;
-        Run(Input.GetKeyDown);
-    }
-
-    internal static void Run(Func<KeyCode, bool> pressed)
-    {
         Registered.Each(hotkey =>
         {
             var key = hotkey.Key.Value;
@@ -60,6 +79,29 @@ public static class Hotkeys
     }
 }
 
+/// <summary>These windows poll Escape themselves. They can run before our Update or after it closed the menu.</summary>
+internal static class EscapePatch
+{
+    private static IEnumerable<System.Reflection.MethodBase> TargetMethods()
+    {
+        // The game also receives Cancel from Unity's event system on the selected dropdown.
+        yield return AccessTools.DeclaredMethod(typeof(StyledDropdown), nameof(StyledDropdown.OnCancel));
+        foreach (var type in new[]
+        {
+            typeof(CloudModalKeys), typeof(CoreBreakWarningKeys), typeof(RosterBuyoutWindowCloser),
+            typeof(StickerZoomWindowKeys), typeof(StyledDropdownCloser), typeof(TrophyRoomWindow),
+            typeof(UserComparePickerCloser), typeof(UserComparisonWindowCloser), typeof(UserContextMenuCloser),
+        })
+            yield return AccessTools.DeclaredMethod(type, "Update") ?? throw new MissingMethodException(type.Name, "Update");
+    }
+
+    private static bool Prefix()
+    {
+        try { return !Hotkeys.BlocksEscape; }
+        catch (Exception e) { Plugin.Logger.LogError($"Could not check Escape: {e}"); return true; }
+    }
+}
+
 /// <summary>DOTween's own updater runs on every screen, so it does the ticking and no component has to be added to the game.</summary>
 [HarmonyPatch(typeof(DG.Tweening.Core.DOTweenComponent), "Update")]
 internal static class FramePatch
@@ -73,8 +115,10 @@ internal static class FramePatch
         Ui.Safely("messages", Messages.Tick);
         Ui.Safely("keys", Hotkeys.Tick);
         Ui.Safely("shop locks", ShopLockPatch.Refresh);
+        Ui.Safely("Home panels", HomePanels.Tick);
+        Ui.Safely("pages", ModPages.Tick);
+        Ui.Safely("past years", Seasons.Tick);
         if (++_frame % 15 != 0) return;
         Ui.Safely("screen buttons", ScreenButtons.Refresh);
-        Ui.Safely("the settings button", SettingsButton.Refresh);
     }
 }

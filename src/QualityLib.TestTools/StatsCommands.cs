@@ -23,6 +23,19 @@ internal static class StatsCommands
 
     internal static void Register()
     {
+        TestCommands.Register("years", "Times how long it takes to add up every tournament of each year.", _ =>
+        {
+            for (var year = 2025; year <= GlobalValues.CurrentDate.Year; year++)
+            {
+                var watch = System.Diagnostics.Stopwatch.StartNew();
+                var tournaments = Ratings.Tournaments(new(year, 1, 1), new(year, 12, 31)).ToList(); var read = watch.ElapsedMilliseconds; watch.Restart();
+                var players = Ratings.InTournaments(new(year, 1, 1), new(year, 12, 31)); 
+                TestCommands.Print($"{year}: {tournaments.Count} tournaments read in {read} ms, {players.Count} players added up in {watch.ElapsedMilliseconds} ms, {PlayerOfYearEngine.Instance._topHistory.Count} years of top 20");
+            }
+            var honours = 0; var watch2 = System.Diagnostics.Stopwatch.StartNew(); var with = 0;
+            foreach (var stats in PlayerStatsDatabase.List.Cast<Il2CppSystem.Collections.Generic.List<EntityStats>>().Snapshot()) { var n = stats._careerHonours?.Count ?? 0; honours += n; if (n > 0) with++; }
+            TestCommands.Print($"{honours} honours of {with} players in {watch2.ElapsedMilliseconds} ms");
+        });
         TestCommands.Register("chunks", "Times how long the game needs to read each month of tournaments, matches and maps.", _ =>
         {
             var today = new DateTime(GlobalValues.CurrentDate.Ticks);

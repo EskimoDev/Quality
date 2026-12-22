@@ -53,6 +53,7 @@ internal static class BuiltInCommands
         TestCommands.Register("baseline", "baseline <slot> [name]: keeps the career as it was last saved as the clean one that fresh and the tests start from. With a name, as an extra one for fresh <name>.", a => CopyCareer("Save", Kept(a.ElementAtOrDefault(1)), a[0]));
         TestCommands.Register("save", "Saves the career.", _ => SaveNow());
         TestCommands.Register("until", "until <yyyy-mm-dd>: keeps skipping to this date. The club's matches get an instant result, contracts are extended and prompts are ignored.", a => Until(DateTime.ParseExact(a[0], "yyyy-MM-dd", CultureInfo.InvariantCulture)));
+        TestCommands.Register("play", "play <yyyy-mm-dd>: skips to this date the way a player would. Matches get an instant result, and only the mods answer prompts, so it stops at anything they leave open.", a => Played(DateTime.Parse(a[0])));
         TestCommands.Register("wait", "wait <seconds>: only needed for things no command waits for.", a => Paused(float.Parse(a[0])));
         TestCommands.Register("test", "test [start of a name]: runs the automatic tests and reports pass or fail.", Tests.RunAll);
         TestCommands.Register("tests", "Lists the automatic tests.", _ => { foreach (var name in Tests.Names) Print(name); });
@@ -190,6 +191,8 @@ internal static class BuiltInCommands
             }, "the career to open", 60f);
             yield return Wait.Until(() => GameEvents.IsCareerOpen, "the career to be ready", 40f);
             yield return Wait.Pause(OtherMods.IsLoaded("com.gri.emskin") ? 1.5f : 0.1f);
+            // The loading screen still covers everything while it fades out.
+            yield return Ready(() => Active<Button>().FirstOrDefault(b => b.name == "glossary") is { } page && CanClick(page), 5f);
             Print($"{GlobalValues.DataTeam.Name}, {GlobalValues.CurrentDate.ToString("dd MMM yyyy")}");
         }
         finally { Runner.Timing($"load {(baseline == null ? "slot" : "fresh")} {Time.realtimeSinceStartup - began:F2}s retries={retries}"); }
@@ -204,7 +207,7 @@ internal static class BuiltInCommands
 
     private static void Tree(string name, int depth)
     {
-        var root = name == "homepage" ? Active<HomeWindow_rd2>().FirstOrDefault()?.transform : Active<RectTransform>().FirstOrDefault(r => r.name.Equals(name, StringComparison.OrdinalIgnoreCase));
+        var root = name == "homepage" ? Active<HomeWindow_rd2>().FirstOrDefault()?.transform : name == "settingspage" ? Active<SettingsWindow>().FirstOrDefault()?.transform : name == "graph" ? Active<DiagramController>().FirstOrDefault()?.transform : name == "profile" ? Active<Player>().FirstOrDefault()?.transform : Active<RectTransform>().FirstOrDefault(r => r.name.Equals(name, StringComparison.OrdinalIgnoreCase));
         if (root == null) Fail($"nothing on screen is called {name}");
         Show(root!, 0);
 
@@ -222,6 +225,28 @@ internal static class BuiltInCommands
     {
         SlotController.AutoSave();
         SaveWriter.WaitForPendingSave();
+    }
+
+    private static IEnumerable<Wait> Played(DateTime date)
+    {
+        for (var stuck = 0; GlobalValues.CurrentDate.Ticks < date.Ticks;)
+        {
+            var before = GlobalValues.CurrentDate.Ticks;
+            var match = Active<PopupStartDebugMatch>().FirstOrDefault();
+            if (match != null)
+            {
+                match.FastResult();
+                yield return Wait.Pause(0.5f);
+                if (match.gameObject.activeInHierarchy) match.Close();
+            }
+            Press("LoopContinue");
+            yield return Wait.Pause(0.4f);
+            yield return Wait.Until(() => !CalendarController.Instance.IsDayInProgress, "the days to finish", 600f);
+            stuck = match != null || GlobalValues.CurrentDate.Ticks != before ? 0 : stuck + 1;
+            if (stuck < 3) continue;
+            State();
+            Fail($"the day is held up on {GlobalValues.CurrentDate.ToString("dd MMM yyyy")}");
+        }
     }
 
     private static IEnumerable<Wait> Until(DateTime date)
@@ -334,16 +359,16 @@ internal static class BuiltInCommands
                 Press(button);
                 yield return skin ? Wait.Pause(0.5f) : Ready(Started, 0.5f);
                 if (Started() || retries >= (skin ? 4 : 1)) break;
-                // A busy mod may ignore a press. Never press again if the first one started late.
+                // With iamgri, decide on the retry before the wait, as in 0.11.0.
                 yield return Wait.Pause(3f);
-                if (Started()) break;
+                if (!skin && Started()) break;
                 retries++;
             }
             do
             {
                 yield return Wait.Until(() => !CalendarController.Instance.IsDayInProgress, "the day to finish", 600f);
                 yield return skin ? Wait.Pause(0.3f) : Ready(Settled, 0.3f);
-            } while (CalendarController.Instance.IsDayInProgress);
+            } while (!skin && CalendarController.Instance.IsDayInProgress);
             Print($"{new DateTime(from):dd MMM} to {GlobalValues.CurrentDate.ToString("dd MMM yyyy")}");
         }
         finally

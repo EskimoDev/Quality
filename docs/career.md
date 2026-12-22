@@ -43,6 +43,7 @@ These events are asked each time the game is about to decide something. Return t
 | `Matches.Outcome` | `Win` or `Lose` | Fixes a team's results: skipped, background and watched matches |
 | `Negotiations.AlwaysAccepted` | `true` | The other side accepts this offer as it stands |
 | `Negotiations.SponsorAlwaysSigns` | `true` | A sponsor signs whatever the club's rating |
+| `AcademyRules.AnyAge` | `true` | Players of any age can move or sign for your academy |
 | `People.NeverInjured` | `true` | Nobody in this team gets injured or ill |
 | `People.MoraleHeld` | `true` | Morale in this team never drops |
 | `People.NeverUnsettled` | `true` | Players in this team never ask for a transfer, playing time or a raise |
@@ -51,6 +52,8 @@ These events are asked each time the game is about to decide something. Return t
 | `Shop.Free` | `true` | Everything in the shop is free |
 | `Shop.Unlocked` | `true` | Every item in the shop can be bought |
 | `DayAdvance.KeepSkipping` | `true` or `false` | Carries on past 7 days, or stops here. `null` leaves the game's limit |
+
+Set `Negotiations.FillCounterOffers` to `true` to fill in the terms asked for when a contract reply opens. This never sends an offer.
 
 ```csharp
 // The academy always wins, and one skip can last a month.

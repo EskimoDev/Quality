@@ -19,7 +19,7 @@ internal sealed class Cheats
 
     private static readonly int[] Amounts = { 100_000, 1_000_000, 10_000_000, 100_000_000 };
 
-    private readonly ConfigEntry<bool> _on, _mode, _inviteMain, _inviteAcademy, _together, _offers, _sponsors, _injuries, _morale, _loyal, _scouted, _free, _unlocked, _form, _fit, _cohesion;
+    private readonly ConfigEntry<bool> _on, _mode, _inviteMain, _inviteAcademy, _together, _offers, _anyAge, _sponsors, _injuries, _morale, _loyal, _scouted, _free, _unlocked, _form, _fit, _cohesion;
     private readonly ConfigEntry<int> _pointsMain, _pointsAcademy, _skipDays;
     private readonly ConfigEntry<MatchOutcome> _matchesMain, _matchesAcademy;
     private readonly ConfigEntry<string> _skipTo;
@@ -45,6 +45,7 @@ internal sealed class Cheats
         _matchesMain = file.Bind(s, "MainTeamMatches", MatchOutcome.Normal, "Whether the main team always wins or loses.");
         _matchesAcademy = file.Bind(s, "AcademyMatches", MatchOutcome.Normal, "Whether the academy always wins or loses.");
         _offers = file.Bind(s, "OffersAccepted", false, "Clubs, players and staff accept your offers.");
+        _anyAge = file.Bind(s, "AcademyAnyAge", false, "Lets players of any age join your academy.");
         _sponsors = file.Bind(s, "SponsorsAccept", false, "Sponsors sign whatever your rating.");
         _injuries = file.Bind(s, "NoInjuries", false, "Nobody at your club gets injured or ill.");
         _morale = file.Bind(s, "MoraleHeld", false, "Keeps morale at your club at its best.");
@@ -68,6 +69,7 @@ internal sealed class Cheats
         WhenOn(() => _matchesMain.Value != MatchOutcome.Normal || _matchesAcademy.Value != MatchOutcome.Normal,
             () => Matches.Outcome += team => !_on.Value ? MatchOutcome.Normal : (IsMain(team) ? _matchesMain : IsAcademy(team) ? _matchesAcademy : null)?.Value ?? MatchOutcome.Normal);
         WhenOn(() => _offers.Value, () => Negotiations.AlwaysAccepted += _ => _on.Value && _offers.Value);
+        WhenOn(() => _anyAge.Value, () => AcademyRules.AnyAge += () => _on.Value && _anyAge.Value);
         WhenOn(() => _sponsors.Value, () => Negotiations.SponsorAlwaysSigns += _ => _on.Value && _sponsors.Value);
         WhenOn(() => _injuries.Value, () => People.NeverInjured += _ => _on.Value && _injuries.Value);
         WhenOn(() => _morale.Value, () =>
@@ -156,6 +158,7 @@ internal sealed class Cheats
             .EnumChoice("Main team matches", _matchesMain, Outcome, "Works for skipped and watched matches.")
             .EnumChoice("Academy matches", _matchesAcademy, Outcome, "Works for skipped and watched matches.")
             .Header("Deals")
+            .Toggle("Academy at any age", _anyAge, "Move or sign older players for your academy. You still need room and a deal they accept.")
             .Toggle("Offers always accepted", _offers, "Transfers, loans, contracts and the price you ask when selling. Players who have just moved or agreed to join someone else still refuse."))
         .Group(() => _on.Value && Iamgri.IsHere, page => page
             .Note("With the iamgri mod's Realism Pack, players still refuse a wage far below what they expect."))

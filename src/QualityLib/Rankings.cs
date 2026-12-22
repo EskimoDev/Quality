@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
 
 namespace QualityLib;
 
@@ -27,6 +29,29 @@ public static class Rankings
             foreach (var history in others) if (history.Count > ago && history[history.Count - 1 - ago] > points) place++;
             months.Add(new(month.AddMonths(-ago), (int)points, place));
         }
+        return months;
+    }
+
+    /// <summary>
+    /// The same for as far back as the career goes, in months without gaps. Months from more than a year ago come from the tournaments teams
+    /// entered, so a month in which this team entered none repeats the one before, and only teams that played have a place.
+    /// </summary>
+    public static IReadOnlyList<RankingMonth> LongHistory(DataTeam team)
+    {
+        var recent = History(team);
+        var months = new List<RankingMonth>();
+        var before = recent.Count > 0 ? recent[0].Month : new DateTime(GlobalValues.CurrentDate.Year, GlobalValues.CurrentDate.Month, 1);
+        var known = new Dictionary<string, int>(); // The latest points of every team while going through the years.
+        foreach (var year in Seasons.Years.Where(y => y != Seasons.ThisYear).OrderBy(y => y))
+        {
+            var points = SeasonArchive.Now.Years[year].Points.ToDictionary(p => p.Key, p => p.Value.Split(','));
+            for (var month = new DateTime(year, 1, 1); month.Year == year && month < before; month = month.AddMonths(1))
+            {
+                foreach (var (id, values) in points) if (values[month.Month - 1] != "") known[id] = int.Parse(values[month.Month - 1], CultureInfo.InvariantCulture);
+                if (known.TryGetValue(team.Id, out var own)) months.Add(new(month, own, 1 + known.Count(k => k.Value > own)));
+            }
+        }
+        months.AddRange(recent);
         return months;
     }
 

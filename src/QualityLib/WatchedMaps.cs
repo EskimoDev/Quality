@@ -48,7 +48,7 @@ internal static class WatchedMaps
     }
 
     /// <summary>
-    /// Goes through one more month of the matches from before the mod was installed. Opening old maps takes the game a quarter of a second for
+    /// Goes through one more month of the last year's matches from before the mod was installed. Opening old maps takes the game a quarter of a second for
     /// each month, so this is done while a day passes.
     /// </summary>
     internal static void LookBack()
@@ -58,13 +58,13 @@ internal static class WatchedMaps
         if (kept.Averages != Averages) { kept.Changes.Clear(); Version++; }
         if (kept.Averages != Averages || kept.LookedBackTo > today) (kept.Averages, kept.LookedBackTo) = (Averages, today.AddDays(1));
 
-        var first = Clubs().Select(id => TeamStatsDatabase.Get(id)?.OverAll?._matchHistory.Snapshot().FirstOrDefault()).Where(id => id != null)
-            .Select(id => MatchStorage.Get(id)).Where(match => match != null).Select(match => new DateTime(match.Date.Ticks)).DefaultIfEmpty(DateTime.MaxValue).Min();
-        if (kept.LookedBackTo <= first) return;
+        // Each month costs a noticeable moment, and older ones hardly change what is shown now.
+        if (kept.LookedBackTo <= today.AddYears(-1)) return;
 
         var from = kept.LookedBackTo.AddMonths(-1);
+        var clubs = Clubs().ToList();
         foreach (var match in MatchStorage.GetByDateRange(new(from.Ticks), new(kept.LookedBackTo.AddTicks(-1).Ticks), null).Snapshot())
-            if (match.IsMatchOver && !kept.Changes.Values.Any(matches => matches.ContainsKey(match.Id))) Add(match);
+            if (match.IsMatchOver && (clubs.Contains(match.Team1Id) || clubs.Contains(match.Team2Id)) && !kept.Changes.Values.Any(matches => matches.ContainsKey(match.Id))) Add(match);
         kept.LookedBackTo = from;
     }
 

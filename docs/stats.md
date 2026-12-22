@@ -24,6 +24,7 @@ PlayerStats map = PlayerStats.Of(mapRecord);
 - The rating weighs kills, deaths, damage, KAST, multi-kills, opening kills and clutches much like HLTV's 2.0 rating. HLTV doesn't publish its formula, so it is close but not the same.
 - Skipped and watched maps are compared with their own averages, because the game plays them out differently.
 - `Ratings.OnGamePages` puts these ratings on the game's own pages and in its MVP picks. The averages the game saves stay as they are.
+- Squad uses the same year as the Home panel. All cards share the tournament list and each player's total is worked out once. A new day, match, signing, change to watched maps or change of career clears the totals.
 
 `TeamStats.InTournaments(teamId, from, to)` has a team's tournaments, playoffs, titles, and wins on each map.
 

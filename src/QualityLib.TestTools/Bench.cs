@@ -25,6 +25,17 @@ internal static class Bench
             Speed.PauseBetweenDays = a[0] == "off" ? 1f : 0f;
             (Speed.Remembered, Speed.Different) = (0, 0);
         });
+        TestCommands.Register("timing", "timing <Class.Function> ...: from now on, shows how long each call of these game functions takes.", names =>
+        {
+            foreach (var name in names)
+            {
+                var parts = name.Split('.');
+                var type = typeof(GlobalValues).Assembly.GetTypes().FirstOrDefault(t => t.Name == parts[0]);
+                if (type == null) throw new TestFailed($"the game has no class {parts[0]}");
+                foreach (var method in AccessTools.GetDeclaredMethods(type).Where(m => m.Name == parts[1] && !m.IsGenericMethod))
+                    harmony.Patch(method, prefix: new HarmonyMethod(typeof(Bench), nameof(Before)) { priority = Priority.First }, finalizer: new HarmonyMethod(typeof(Bench), nameof(Show)));
+            }
+        });
         TestCommands.Register("checked", "Shows what speed check found.", _ => Print($"{Speed.Remembered} remembered, {Speed.Different} different"));
         TestCommands.Register("started", "Shows how long the game took to reach the main menu.", _ => Print($"main menu after {_menuAfter:0.0} s"));
         TestCommands.Register("world", "Prints a fingerprint of every player and team, to compare two runs of the same days.", _ => World());
@@ -40,6 +51,9 @@ internal static class Bench
 
     private static void Before(out long __state) => __state = Stopwatch.GetTimestamp();
     private static void After(long __state, System.Reflection.MethodBase __originalMethod) => Add(__originalMethod.Name, (Stopwatch.GetTimestamp() - __state) * 1000d / Stopwatch.Frequency);
+
+    private static void Show(long __state, System.Reflection.MethodBase __originalMethod) =>
+        Print($"{__originalMethod.DeclaringType?.Name}.{__originalMethod.Name} {(Stopwatch.GetTimestamp() - __state) * 1000d / Stopwatch.Frequency:0.0} ms");
 
     private static void Handler(Il2CppSystem.Action action, Il2CppSystem.Diagnostics.Stopwatch watch)
     {
@@ -133,7 +147,7 @@ internal static class Bench
     private static string FrameTimes()
     {
         var sorted = Frames.Skip(1).OrderBy(f => f).ToList();
-        return sorted.Count == 0 ? "no frames" : $"{sorted.Count} frames, average {sorted.Average():0.00} ms, slowest 1% {sorted[(int)(sorted.Count * 0.99)]:0.0} ms, worst {sorted[^1]:0} ms";
+        return sorted.Count == 0 ? "no frames" : $"{sorted.Count} frames, average {sorted.Average():0.00} ms, slowest 1% {sorted[(int)(sorted.Count * 0.99)]:0.0} ms, worst {sorted[^1]:0} ms, {sorted.Count(f => f > 33f)} over 33 ms, {sorted.Count(f => f > 100f)} over 100 ms";
     }
 
     private static IEnumerable<Wait> Days(int count)
@@ -145,8 +159,17 @@ internal static class Bench
         var frames = 0;
         var starts = 0;
         Start();
-        while (Day() - first < count && starts < count * 2)
+        while (Day() - first < count && starts < 6)
         {
+            if (BuiltInCommands.Active<PopupStartDebugMatch>().FirstOrDefault() is { } match)
+            {
+                var result = Stopwatch.StartNew();
+                match.FastResult();
+                Add("instant match result", result.Elapsed.TotalMilliseconds);
+                yield return Wait.Pause(0.5f);
+                if (match.gameObject.activeInHierarchy) match.Close();
+                starts = 0;
+            }
             Situation.Clear();
             var from = Day();
             var watch = Stopwatch.StartNew();
@@ -160,12 +183,12 @@ internal static class Bench
             }, "the day to finish", 600f);
             frames += UnityEngine.Time.frameCount - frame;
             starts++;
-            if (Day() > from) seconds += watch.Elapsed.TotalSeconds;
+            if (Day() > from) { seconds += watch.Elapsed.TotalSeconds; starts = 0; }
             yield return Wait.Pause(0.5f);
         }
         _on = false;
         var days = Day() - first;
-        Print($"{days} days in {seconds:0.0} s, {seconds / Math.Max(1, days):0.00} s a day, {starts} skips. {frames / Math.Max(1, days)} frames a day, main thread steps {tick / Math.Max(1, days)} ms, background work {offloaded / Math.Max(1, days)} ms");
+        Print($"{days} days in {seconds:0.0} s, {seconds / Math.Max(1, days):0.00} s a day. {frames / Math.Max(1, days)} frames a day, main thread steps {tick / Math.Max(1, days)} ms, background work {offloaded / Math.Max(1, days)} ms");
         foreach (var (part, (ms, n, worst)) in Parts.OrderByDescending(p => p.Value.Ms).Take(16)) Print($"  {ms / Math.Max(1, days),7:0.0} ms a day, worst {worst,5:0} ms, {n,4} times: {part}");
     }
 
@@ -201,18 +224,24 @@ internal static class Bench
 
     private static IEnumerable<Wait> Pages()
     {
-        foreach (var name in GamePages.Names.Keys)
-        {
-            GamePages.Open("home");
-            yield return Wait.Pause(0.5f);
-            var watch = Start();
-            GamePages.Open(name);
-            var opened = watch.Elapsed.TotalMilliseconds;
-            yield return Wait.Pause(0.7f);
-            var worst = Frames.DefaultIfEmpty().Max();
-            Frames.Clear();
-            yield return Wait.Pause(1.5f);
-            Print($"{name}: opening call {opened:0} ms, longest frame while opening {worst:0} ms, then {FrameTimes()}");
-        }
+        foreach (var again in new[] { false, true })
+            foreach (var name in GamePages.Names.Keys.Append("organization").Append("player"))
+            {
+                MainWindows._instance.SwitchWindows(name == "home" ? "glossary" : "home");
+                yield return Wait.Pause(0.6f);
+                var watch = Start();
+                if (name == "player") GamePages.OpenPlayer(GlobalValues.DataTeam.GetMainSquadPlayers()[0]);
+                else MainWindows._instance.SwitchWindows(name);
+                var opened = watch.Elapsed.TotalMilliseconds;
+                yield return Wait.Pause(0.7f);
+                Print($"{name,-13} {(again ? "again" : "first")}: call {opened,5:0} ms, then {FrameTimes()}");
+                if (again) continue;
+                foreach (var list in BuiltInCommands.Active<UnityEngine.UI.ScrollRect>().Where(l => l.content != null && l.content.rect.height > l.viewport?.rect.height * 1.5f).Take(2))
+                {
+                    Start();
+                    for (var step = 0; step < 40; step++) { list.verticalNormalizedPosition = 1f - step / 40f; yield return Wait.Pause(0f); }
+                    Print($"{name,-13} scrolling {list.name}: {FrameTimes()}");
+                }
+            }
     }
 }

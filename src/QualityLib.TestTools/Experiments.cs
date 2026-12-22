@@ -82,12 +82,15 @@ internal static class Experiments
                 return DataOffers.TransferOffers.Snapshot().LastOrDefault(o => o.UserId == player.Id);
             }).FirstOrDefault(offer => offer != null);
             if (bid == null) continue;
+            var before = Deals(player); // Such as a renewal.
             ContractEngine.Instance.SendUserCounterTransferOfferAsSeller(bid, price, GlobalValues.CurrentDate.AddDays(5), type, months);
             OfferResponseEngine.CreateAIResponseToUserCounterEmail(ContractEngine.Instance, DataOffers.TransferOffers.Snapshot().Last(o => o.UserId == player.Id));
             asked++;
-            if (DataOffers.ContractTransfers.Snapshot().Any(o => o.UserId == player.Id)) sold++;
+            if (Deals(player) > before) sold++;
         }
         return (asked, sold);
+
+        static int Deals(DataPlayer player) => DataOffers.ContractTransfers.Snapshot().Count(o => o.UserId == player.Id);
     }
 
     /// <summary>Has the most demanding sponsors turn the club down for its rating, and counts those that signed anyway.</summary>

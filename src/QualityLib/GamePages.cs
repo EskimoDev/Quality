@@ -55,7 +55,7 @@ public static class GamePages
     }
 
     /// <summary>True while one of the game's own windows is open over the pages.</summary>
-    private static bool IsCovered()
+    internal static bool IsCovered()
     {
         var popups = PopupCreator.Instance;
         return popups != null && new Component[]

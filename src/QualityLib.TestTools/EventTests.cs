@@ -60,7 +60,7 @@ internal static class EventTests
         foreach (var wait in BuiltInCommands.Fresh(null)) yield return wait;
         Same(1, _opened - before, "times a career was opened");
         Situation.Clear();
-        GamePages.Open("squad");
+        yield return Wait.Until(() => GamePages.Open("squad"), "the loading screen to go away", 10f);
         yield return BuiltInCommands.PageReady("squad", 0.5f, "home");
         Same("squad", MainWindows._instance._currentWindowName, "the open page");
         GamePages.Open("home");

@@ -11,7 +11,7 @@
 
 [Install](#installation) · [All options](https://eskimodev.github.io/Quality/players) · [For modders](#for-modders) · [Docs](https://eskimodev.github.io/Quality/)
 
-![Version](https://img.shields.io/badge/version-0.11.1-orange)
+![Version](https://img.shields.io/badge/version-0.11.2-orange)
 ![Game version](https://img.shields.io/badge/game-1.1.4.8-informational)
 ![Loader](https://img.shields.io/badge/loader-EM26%20ModKit-informational)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
@@ -81,6 +81,8 @@ There is no packaged download yet, so for now you [build it yourself](#build-it)
 2. **Start the game once.** The first start takes longer while the loader prepares its files.
 3. **Copy Quality in.** Put the `Quality` and `QualityLib` folders in `BepInEx/plugins`.
 4. **Choose your answers** in the game under **Settings → Quality**.
+
+To update, replace **both** folders together. Quality needs the QualityLib it came with, or a newer one, and won't start with an older one.
 
 To remove it, delete those two folders. Automatic answers store nothing in your saves, but changes made with cheats stay in your career.
 

@@ -97,7 +97,7 @@ The player picks a style for every mod at once, so use the menu's own rows and l
 Messages.Show("Three players are out of contract soon.", 8f, "Show me", ShowReport);
 ```
 
-Messages appear in the bottom right corner and go away by themselves, or when clicked. The button is optional. You can call this from any thread, and more than four messages at once wait their turn.
+Messages appear in the bottom right corner. They go away by themselves, when clicked, and when the player moves on: to the next day, another page or window, or a match. Add `stay: true` for one that must stay its full time. The button is optional. You can call this from any thread, and more than four messages at once wait their turn.
 
 ## Reacting
 

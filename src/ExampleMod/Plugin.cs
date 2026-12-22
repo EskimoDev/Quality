@@ -7,7 +7,7 @@ namespace ExampleMod;
 
 /// <summary>A small working mod: gives holidays automatically, can stop a skip on the first of the month, and counts wins in each career.</summary>
 [BepInPlugin(Id, "Example mod", "1.0.0")]
-[BepInDependency(QualityLib.Plugin.Id)]
+[BepInDependency(QualityLib.Plugin.Id, QualityLib.Plugin.ThisOrNewer)]
 public class Plugin : BasePlugin
 {
     private const string Id = "example.mod";

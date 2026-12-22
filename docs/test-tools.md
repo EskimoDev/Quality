@@ -144,6 +144,9 @@ state
 | `sponsors <count>`, `injuries`, `sadden`, `scouted`, `shop` | Put the game in that situation and count what happens |
 | `bench`, `bench days 28`, `bench load 2`, `bench save 3`, `bench pages`, `bench frames 30` | Measure the game's speed. `bench` alone measures frames for one second. Add a number after the days to limit frames a second |
 | `speed on`, `speed off`, `speed check`, `checked` | Turn the speed-ups on or off, or check every remembered answer |
+| `play 2026-06-01` | Skip to a date the way a player would. Matches get an instant result, and it stops at anything the mods leave open |
+| `timing SquadWindow.Renew` | From then on, show how long each call of a game function takes. Takes several names |
+| `clicks 20` | Time a click on an email and a conversation, with and without the shortcut on the Speed page |
 | `world` | Print a fingerprint of every player and club, to compare two runs |
 | `expect`, `expect more`, `reported` | Remember today's matches, add another day's, then check that each one was reported as finished |
 | `nextmatch`, `watch`, `live <speed>` | Show today's match, watch it, and follow the score. For `watch`, open the match first with `press continue` |

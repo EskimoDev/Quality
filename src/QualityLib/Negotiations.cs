@@ -9,6 +9,18 @@ namespace QualityLib;
 /// <summary>Changes how clubs, players, staff and sponsors answer the player's offers.</summary>
 public static class Negotiations
 {
+    /// <summary>Open a contract reply with the terms the player or staff member asked for. Nothing is sent.</summary>
+    public static bool FillCounterOffers
+    {
+        get => _fillCounterOffers;
+        set
+        {
+            if (value) Plugin.Need("contract counter-offers", typeof(ContractTermsPatch));
+            _fillCounterOffers = value;
+        }
+    }
+    private static bool _fillCounterOffers;
+
     /// <summary>
     /// Return true to have an offer accepted as it stands: transfer and loan bids, personal terms and renewals, and the price asked
     /// when selling. Someone who has only just moved, has already agreed to join another club, or is held by a Major roster still says no.
@@ -87,6 +99,33 @@ public static class Negotiations
     }
 
     internal static bool SignsAnyway(DataSponsor sponsor) => Ask.Any(_sponsorAlwaysSigns, sponsor);
+}
+
+/// <summary>InitByOffer passes the previous salary to SetupWindow. After a transfer the quote is a fee instead.</summary>
+[HarmonyPatch(typeof(ContractOfferPopup), nameof(ContractOfferPopup.SetupWindow))]
+internal static class ContractTermsPatch
+{
+    private static void Prefix(ContractOfferPopup __instance, DataUser user, ref int wage, TypeContract type, ref int duration, bool isEmail, bool isAfterTransfer)
+    {
+        if (!Negotiations.FillCounterOffers || !isEmail || isAfterTransfer) return;
+        try
+        {
+            if (__instance._offer is not { } offer) return;
+            var demand = offer.PlayerDemandResolved || offer.PlayerDemandValue <= 0 ? PlayerDemand.None : offer.PendingPlayerDemand;
+            var quote = demand == PlayerDemand.MinimumWage ? offer.PlayerDemandValue : offer.CounterOffer;
+            if (type != TypeContract.LOAN)
+            {
+                if (demand == PlayerDemand.ContractLength) duration = offer.PlayerDemandValue;
+                else if (quote > 0)
+                {
+                    var minimum = user?.TryCast<DataPlayer>() is { } player ? NegotiationEngine.GetMinAcceptableContractMonths(player) : 3;
+                    duration = Math.Max(duration, minimum);
+                }
+            }
+            if (quote > 0) wage = quote;
+        }
+        catch (Exception e) { Plugin.Logger.LogError($"Could not fill in a contract counter-offer: {e}"); }
+    }
 }
 
 /// <summary>The three places where the other side answers the player.</summary>

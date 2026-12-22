@@ -30,7 +30,7 @@ internal sealed class Summary
         var change = report.Budgets.Values.Sum(b => (long)b.After - b.Before);
         var ending = Contracts.Reaching(report.From, report.To).Count;
         var contracts = ending == 0 ? "" : ending == 1 ? " A contract is running out." : $" {ending} contracts are running out.";
-        Messages.Show($"{Days(report.Days)} skipped. {Signed(change)}, {report.Done.Count} handled for you.{contracts}", 8f, "Show summary", () => Open(report));
+        Messages.Show(string.Join("\n", new[] { $"{Days(report.Days)} skipped", Signed(change), $"{report.Done.Count} handled for you", contracts }.Where(line => line != "")), 8f, "Show summary", () => Open(report));
     }
 
     private void Open(SkipReport report)

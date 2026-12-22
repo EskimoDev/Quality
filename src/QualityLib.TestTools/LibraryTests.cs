@@ -22,6 +22,7 @@ internal static class LibraryTests
         Tests.Register("money: only move what fits", Quality, FullBudget);
         Tests.Register("hotkeys: first page wins", Quality, SharedKey);
         Tests.Register("rules: adding a rule during a check", Quality, AddedRule);
+        Tests.Register("library: mods that need a newer one", Quality, Outdated);
         Tests.Register("library: broken ranking and invitation rules", Quality, BrokenRules);
         Tests.Register("events: an event inside a handler", Quality, NextFrame);
         Tests.Register("windows: opening another on close", Quality, OnClose);
@@ -298,5 +299,16 @@ internal static class LibraryTests
             Check(DayAdvance.ShouldStop(), "the earlier career's stop was remembered");
         }
         finally { (stop.Value, file.SaveOnConfigSet) = (before.Value, before.SaveOnConfigSet); }
+    }
+
+    private static IEnumerable<Wait> Outdated()
+    {
+        // What the loader writes, with the names of the mods first.
+        var old = $"Could not load [Quality 9.0.0] because the following dependencies are installed with an incompatible version: {QualityLib.Plugin.Id} (>=9.0.0). Update the listed plugin(s) to a version that satisfies the requirement.";
+        var other = "Could not load [Another mod 1.0.0] because the following dependencies are installed with an incompatible version: someone.else (>=2.0.0).";
+        var missing = "Could not load [Third mod 1.0.0] because it has missing dependencies: someone.else (>=2.0.0). Install the listed plugin(s) and restart the game.";
+        Same("Quality 9.0.0", string.Join(", ", GameCheck.Outdated(new[] { other, old, missing, old })), "the mods that need a newer QualityLib");
+        Same(0, GameCheck.Outdated(BepInEx.Unity.IL2CPP.IL2CPPChainloader.Instance.DependencyErrors).Count, "mods left out now");
+        yield break;
     }
 }

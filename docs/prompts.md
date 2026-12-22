@@ -21,7 +21,7 @@ Rules are asked often, not once per prompt. They must only decide, and never cha
 Chats.Register(Id, chat => chat.Subject == DialogSubject.vacation ? ChatReply.Yes : ChatReply.Leave);
 ```
 
-`ChatReply` is `Yes`, `No`, `Maybe` or `Leave`. Follow-up questions in the same chat are answered with the same rule. `chat.Author` is who is asking, `chat.IsFrom(StaffRole.Scout)` checks their job, and `chat.About` is often the id of a player or team.
+`ChatReply` is `Yes`, `No`, `Maybe` or `Leave`. `Maybe` picks the yellow answer, including the acknowledgement for illness or injury. QualityLib checks it can answer the follow-ups before it starts a chat. `chat.Author` is who is asking, `chat.IsFrom(StaffRole.Scout)` checks their job, and `chat.About` is often the id of a player or team.
 
 If an answer opens an offer window, the skip stops there.
 

@@ -15,36 +15,67 @@ internal static class SettingsPatch
 {
     private static SettingsWindow? _page;
 
-    private static void Postfix(SettingsWindow __instance) => _page = __instance;
+    private static void Postfix(SettingsWindow __instance)
+    {
+        var changed = _page != __instance;
+        _page = __instance;
+        Ui.Safely("the settings button", changed ? SettingsButton.Redraw : SettingsButton.Refresh);
+    }
 
-    internal static bool IsOpen => _page != null && _page.gameObject.activeInHierarchy;
+    /// <summary>"Exit to menu", which only the page in a career has.</summary>
+    internal static RectTransform? ExitButton => _page == null || !_page.gameObject.activeInHierarchy ? null
+        : _page.GetComponentInChildren<BackToMainMenuBtn>()?.transform.TryCast<RectTransform>();
+
+    // A career page can stay active after the player has left it.
+    internal static bool IsOpen => _page != null && _page.gameObject.activeInHierarchy &&
+        (!GamePages.IsOpen || MainWindows._instance._currentWindow == _page);
 }
 
 /// <summary>
-/// The "Quality" button shown with the Settings page, in the main menu and in a career. It is on Quality's own layer, so it is still
-/// there when another mod has replaced that page.
+/// The "Quality" button on the Settings page, beside the game's own button at the bottom. If that button isn't there, for example because
+/// another mod has replaced the page, it goes on Quality's own layer.
 /// </summary>
+[HarmonyPatch(typeof(DG.Tweening.Core.DOTweenComponent), "LateUpdate")]
 internal static class SettingsButton
 {
     private static RectTransform? _button;
 
+    // The click that closed Settings may have come after our Update.
+    private static void Postfix() => Ui.Safely("the settings button", Refresh);
+
     internal static void Redraw()
     {
-        if (_button != null) UnityEngine.Object.Destroy(_button.gameObject);
+        Ui.Remove(_button);
         _button = null;
+        Refresh();
     }
 
     internal static void Refresh()
     {
         var show = SettingsPatch.IsOpen && ModMenu.Pages.Count > 0 && !ModMenu.IsOpen;
-        if (_button != null) { if (_button.gameObject.activeSelf != show) _button.gameObject.SetActive(show); }
+        if (_button != null)
+        {
+            if (_button.gameObject.activeSelf != show) _button.gameObject.SetActive(show);
+            return;
+        }
         if (!show) return;
 
-        if (_button == null) _button = Ui.Button(Overlay.Root, "ModOptionsButton", "Quality", Ui.Kind.Main, () => ModMenu.Open()).Rect;
-        _button.sizeDelta = new Vector2(200f, 48f);
-        // In a career, below Continue. In the main menu, above the middle, where there is only background.
-        _button.anchorMin = _button.anchorMax = _button.pivot = GamePages.IsOpen ? Vector2.one : new Vector2(0.5f, 1f);
-        _button.anchoredPosition = GamePages.IsOpen ? new Vector2(-24f, -106f) : new Vector2(216f, -40f);
+        if (GamePages.IsOpen && SettingsPatch.ExitButton is { } exit)
+        {
+            var row = exit.parent;
+            _button = Ui.Button(row, "ModOptionsButton", "Quality", Ui.Kind.Main, () => ModMenu.Open()).Rect;
+            _button.sizeDelta = new Vector2(194f, 52f);
+            _button.anchorMin = _button.anchorMax = _button.pivot = new Vector2(0.5f, 0.5f);
+            _button.anchoredPosition = new Vector2(104f, 0f);
+            exit.anchoredPosition = new Vector2(-104f, 0f);
+            return;
+        }
+
+        _button = Ui.Button(Overlay.Root, "ModOptionsButton", "Quality", Ui.Kind.Main, () => ModMenu.Open()).Rect;
+        // In a career, below Continue. In the main menu, beside Back.
+        _button.sizeDelta = GamePages.IsOpen ? new Vector2(144f, 44f) : new Vector2(166f, 44f);
+        _button.anchorMin = _button.anchorMax = _button.pivot = GamePages.IsOpen ? Vector2.one : Vector2.zero;
+        _button.anchoredPosition = GamePages.IsOpen ? new Vector2(-24f, -106f) : new Vector2(206f, 28f);
     }
 }
 
@@ -90,7 +121,7 @@ internal sealed class MenuWindow
         Current = null;
         Hotkeys.Listen(null);
         Leave();
-        UnityEngine.Object.Destroy(_shade.gameObject);
+        Ui.Remove(_shade);
     }
 
     internal void Redraw()
@@ -141,8 +172,11 @@ internal sealed class MenuWindow
         Hotkeys.Listen(null);
         _page = page;
         if (!page.IsWindow) _lastPage = page;
-        if (_body != null) UnityEngine.Object.Destroy(_body.gameObject);
+        Ui.Remove(_body);
         _body = Ui.Empty(_box, "Body");
+        // TextMeshPro needs to be awake to measure wrapped rows.
+        var group = _body.gameObject.AddComponent<CanvasGroup>();
+        group.alpha = 0f;
         Ui.Place(_body, 0f, 0f, Width, Height);
 
         const float height = Height - Top - Bottom;
@@ -191,6 +225,7 @@ internal sealed class MenuWindow
         Ui.SetHeight(content, y);
         ShowStatus();
         content.anchoredPosition = new Vector2(0f, Mathf.Clamp(scrolled, 0f, Mathf.Max(0f, y - height)));
+        group.alpha = 1f;
 
         void AddTab(RectTransform side, MenuPage other, float indent, float tall)
         {
@@ -281,8 +316,9 @@ internal sealed class MenuWindow
         const float item = 42f, most = 8f;
         CloseList();
         _list = Ui.Box(_shade, "ListCatcher", Color.clear); // A click anywhere else closes the list.
+        _list.gameObject.SetActive(false);
         Ui.Fill(_list, 0f);
-        _list.gameObject.AddComponent<Button>().onClick.AddListener((UnityAction)CloseList);
+        _list.gameObject.AddComponent<Button>().onClick.AddListener((UnityAction)(() => CloseList()));
 
         var height = Mathf.Min(row.Choices.Count, most) * item + 4f;
         var frame = Ui.Framed(_list, "List", Ui.Kind.Window);
@@ -313,12 +349,15 @@ internal sealed class MenuWindow
             Hover(rect);
             Ui.Place(rect, 0f, i * item, full, item);
         }
+        _list.gameObject.SetActive(true);
     }
 
-    private void CloseList()
+    internal bool CloseList()
     {
-        if (_list != null) UnityEngine.Object.Destroy(_list.gameObject);
+        if (_list == null) return false;
+        Ui.Remove(_list);
         _list = null;
+        return true;
     }
 
     private void AddToggle(RectTransform slot, ToggleRow row)
@@ -378,6 +417,8 @@ internal sealed class MenuWindow
         colors.normalColor = colors.selectedColor = new Color(1f, 1f, 1f, 0f);
         colors.highlightedColor = new Color(1f, 1f, 1f, 0.07f);
         colors.pressedColor = new Color(1f, 1f, 1f, 0.14f);
+        // Start transparent. Otherwise the first transition fades out a solid white rectangle.
+        button.targetGraphic.canvasRenderer.SetColor(colors.normalColor);
         button.colors = colors;
     }
 
@@ -471,6 +512,7 @@ internal sealed class MenuWindow
         input.text = row.Get();
         input.onEndEdit.AddListener((UnityAction<string>)(Action<string>)(v => Ui.Safely(row.Label, () =>
         {
+            Hotkeys.EndEdit();
             if (v == row.Get()) return;
             row.Set(v);
             Changed();

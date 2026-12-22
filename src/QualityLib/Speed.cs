@@ -22,6 +22,18 @@ public static class Speed
     /// <summary>Goes straight to the main menu when the game starts, without the opening video and notice.</summary>
     public static bool SkipIntro { get; set; }
 
+    /// <summary>Opens emails and conversations without drawing the whole list again for each click.</summary>
+    public static bool FasterMessages
+    {
+        get => _fasterMessages;
+        set
+        {
+            if (value) Plugin.Need("faster Mail and Talk", typeof(EmailClickPatch), typeof(EmailRowPatch), typeof(EmailViewPatch), typeof(TalkClickPatch), typeof(TalkRowPatch));
+            _fasterMessages = value;
+        }
+    }
+    private static bool _fasterMessages;
+
     /// <summary>For tests: works out every remembered answer again, and counts the ones that are different.</summary>
     internal static bool Checking;
     internal static int Remembered, Different;

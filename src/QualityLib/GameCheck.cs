@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.RegularExpressions;
+using BepInEx.Unity.IL2CPP;
 using UnityEngine;
 
 namespace QualityLib;
@@ -20,6 +22,19 @@ public static class GameCheck
 
     internal static void Broke(string part) => Broken.Add(part);
     internal static void TakenOver(string part) => Taken.Add(part);
+
+    /// <summary>Mods the loader left out because they need a newer QualityLib, such as when only Quality's own folder was updated.</summary>
+    internal static IReadOnlyList<string> Outdated(IEnumerable<string> errors) =>
+        errors.Where(e => e.Contains(Plugin.Id + " ") && e.Contains("incompatible version")).Select(e => Regex.Match(e, @"\[(.+?)\]").Groups[1].Value).Where(name => name != "").Distinct().ToList();
+
+    internal static void FindOutdated()
+    {
+        var mods = Outdated(IL2CPPChainloader.Instance.DependencyErrors);
+        if (mods.Count == 0) return;
+        var text = $"{string.Join(" and ", mods)} can't start: QualityLib {Plugin.Version} is too old. Update the QualityLib folder as well.";
+        Plugin.Logger.LogError(text);
+        Messages.Show(text, 60f, null, null, stay: true);
+    }
 
     /// <summary>A line for the options menu, or null if there is nothing to say.</summary>
     internal static (string Text, bool IsProblem)? Message => Describe(Version, Broken, Taken);

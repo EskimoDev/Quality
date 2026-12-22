@@ -6,7 +6,7 @@ namespace MyMod;
 
 // Change the id to something of your own, such as "yourname.modname". It names your settings file and shows up in the log.
 [BepInPlugin(Id, "My mod", "1.0.0")]
-[BepInDependency(QualityLib.Plugin.Id)]
+[BepInDependency(QualityLib.Plugin.Id, QualityLib.Plugin.ThisOrNewer)] // The QualityLib you build with, or a newer one.
 public partial class Plugin : BasePlugin
 {
     private const string Id = "you.mymod";

@@ -26,6 +26,7 @@ public static class Look
             _style = value;
             ScreenButtons.Redraw();
             SettingsButton.Redraw();
+            Ui.Safely("the Home panels", HomePanels.Refresh);
             ModMenu.Restyle();
         }
     }
@@ -41,8 +42,7 @@ public static class Look
     internal static Color WindowLine => Pick(C(0x8C94A0), C(0x2B2F38));
     internal static Color Field => Pick(C(0x11151D), C(0x22252D));
     internal static Color FieldLine => Pick(C(0x11151D), C(0x343944));
-    internal static Color Main => Pick(C(0x14542C), C(0x2E9E5B));
-    internal static Color MainLine => Pick(C(0x1FC25A), C(0x2E9E5B));
+    internal static Color Main => C(0x2E9E5B);
     internal static Color Accent => Pick(C(0x35E06F), C(0x4FD18B));
     internal static Color Text => C(0xFFFFFF);
     internal static Color Soft => Pick(C(0xA9B1BE), C(0x9BA2AF));
@@ -59,7 +59,7 @@ public static class Look
     internal static Color Bar => Pick(C(0x0E9A9A, 0.85f), C(0x2E9E5B, 0.55f));
     internal static Color Graph => Pick(C(0xE21BE6), C(0x4FD18B));
 
-    // Shapes are drawn here when they are first needed, so nothing has to be taken from the game.
+    // Draw each shape the first time it is needed.
     private static readonly Dictionary<string, Sprite> Shapes = new();
 
     /// <summary>A box with round corners, or square ones in the game's style.</summary>
@@ -72,16 +72,26 @@ public static class Look
         return Mathf.Clamp01(radius - Mathf.Sqrt(dx * dx + dy * dy) + 0.5f);
     });
 
-    /// <summary>A soft light around a box. Empty inside, so it can lie on top of one.</summary>
-    internal static Sprite Glow => Shape("glow", 48, 20, (x, y, size) =>
+    // Fallbacks for when the game's own images aren't available.
+    internal static Sprite PanelFrame => Picture("frame", 32, 14, (x, y, size) =>
     {
-        const float reach = 12f;
-        var dx = Math.Max(reach - x, x - (size - reach));
-        var dy = Math.Max(reach - y, y - (size - reach));
-        if (dx < 0f && dy < 0f) return 0f;
-        var away = Mathf.Sqrt(Math.Max(dx, 0f) * Math.Max(dx, 0f) + Math.Max(dy, 0f) * Math.Max(dy, 0f));
-        var left = Mathf.Clamp01(1f - away / reach);
-        return left * left * 0.55f;
+        var dx = Math.Min(x, size - x);
+        var dy = Math.Min(y, size - y);
+        if (Math.Min(dx, dy) < 2f && Math.Max(dx, dy) < 13f) return C(0x535353);
+        return Math.Min(dx, dy) < 1f ? C(0x323232) : C(0x000000, 0.16f);
+    });
+
+    // The fill, two-pixel rim and light outside it all brighten together.
+    internal const float Light = 10f;
+    internal static Sprite GreenButton => Picture("green", 64, 13, (x, y, size) =>
+    {
+        var dx = Light - Math.Min(x, size - x);
+        var dy = Light - Math.Min(y, size - y);
+        if (Math.Max(dx, dy) < -2f) return Color.Lerp(C(0x0B6227), C(0x0E8A37), (y - Light - 2f) / (size - 2f * Light - 4f));
+        if (Math.Max(dx, dy) < 0f) return C(0x00FF60);
+        var distance = new Vector2(Math.Max(dx, 0f), Math.Max(dy, 0f)).magnitude;
+        var left = Mathf.Clamp01(1f - distance / Light);
+        return C(0x00FF60, left * left * 0.35f);
     });
 
     /// <summary>Solid on the left, gone on the right.</summary>
@@ -96,13 +106,16 @@ public static class Look
     /// <summary>Solid at the top, gone at the bottom.</summary>
     internal static Sprite FadeDown => Shape("down", 64, 0, (_, y, size) => y / size);
 
-    private static Sprite Shape(string name, int size, int border, Func<float, float, float, float> alpha)
+    private static Sprite Shape(string name, int size, int border, Func<float, float, float, float> alpha) =>
+        Picture(name, size, border, (x, y, s) => new Color(1f, 1f, 1f, alpha(x, y, s)));
+
+    private static Sprite Picture(string name, int size, int border, Func<float, float, float, Color> pixel)
     {
         if (Shapes.TryGetValue(name, out var known) && known != null) return known;
         var picture = new Texture2D(size, size, TextureFormat.RGBA32, false) { hideFlags = HideFlags.HideAndDontSave, wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
         for (var y = 0; y < size; y++)
             for (var x = 0; x < size; x++)
-                picture.SetPixel(x, y, new Color(1f, 1f, 1f, alpha(x + 0.5f, y + 0.5f, size)));
+                picture.SetPixel(x, y, pixel(x + 0.5f, y + 0.5f, size));
         picture.Apply();
         var sprite = Sprite.Create(picture, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect, new Vector4(border, border, border, border));
         sprite.hideFlags = HideFlags.HideAndDontSave;

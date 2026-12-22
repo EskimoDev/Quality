@@ -20,7 +20,9 @@ public readonly record struct Cell(string Text, Tone Tone = Tone.Normal)
     public static Cell Player(string id) => new("") { Id = id, Picture = ImageLoaderType.PLAYER };
 
     /// <summary>A rating with two decimals, green from 1.05 and red below 0.95.</summary>
-    public static Cell Rating(double rating) => new(rating.ToString("0.00"), rating >= 1.05 ? Tone.Good : rating < 0.95 ? Tone.Bad : Tone.Normal);
+    public static Cell Rating(double rating) => new(rating.ToString("0.00"), RatingTone(rating));
+
+    internal static Tone RatingTone(double rating) => rating >= 1.05 ? Tone.Good : rating < 0.95 ? Tone.Bad : Tone.Normal;
 }
 
 /// <summary>A column of a table. Numbers read best to the right. Give one column no width and it gets the space that is left.</summary>
@@ -38,7 +40,16 @@ public sealed class Panel
 
     internal Panel(RectTransform box, float width) => (_box, _width) = (box, width);
 
-    internal float Height { get; private set; }
+    // Space between sections doesn't count towards the padding inside a Home frame.
+    private float _trailingGap;
+    internal float ContentHeight { get; private set; }
+    internal float Height => ContentHeight + _trailingGap;
+
+    private void Advance(float height, float gap = 0f)
+    {
+        ContentHeight = Height + height;
+        _trailingGap = gap;
+    }
 
     /// <summary>A line of text that wraps.</summary>
     public Panel Note(string text)
@@ -47,7 +58,7 @@ public sealed class Panel
         note.textWrappingMode = TextWrappingModes.Normal;
         var height = note.GetPreferredValues(text, _width - 20f, 0f).y;
         Ui.Place(note.rectTransform, 10f, Height + 6f, _width - 20f, height);
-        Height += height + 12f;
+        Advance(height + 12f);
         return this;
     }
 
@@ -65,7 +76,7 @@ public sealed class Panel
             Ui.Place(value.rectTransform, 0f, 8f, width, 30f);
             Ui.Place(Ui.Text(box, numbers[i].Label, 14f, Look.Soft, TextAlignmentOptions.Center).rectTransform, 0f, 38f, width, 20f);
         }
-        Height += height + Gap;
+        Advance(height, Gap);
         return this;
     }
 
@@ -132,7 +143,7 @@ public sealed class Panel
             }
             x += width;
         }
-        Height += height;
+        Advance(height);
     }
 
     /// <summary>A bar for each thing, filled from the left, such as the maps a team wins.</summary>
@@ -147,9 +158,9 @@ public sealed class Panel
             Ui.Place(Ui.Layer(bar, "Full", Look.Box(4), Look.Bar), 0f, 0f, _width * (float)Math.Clamp(share, 0, 1), height);
             Ui.Fill(Ui.Text(bar, label, 16f, Look.Text).rectTransform, 10f, 0f);
             Ui.Fill(Ui.Text(bar, text, 15f, Look.Text, TextAlignmentOptions.MidlineRight).rectTransform, 10f, 0f);
-            Height += step;
+            Advance(height, step - height);
         }
-        Height += 4f;
+        _trailingGap += 4f;
         return this;
     }
 
@@ -157,7 +168,7 @@ public sealed class Panel
     /// <param name="points">From oldest to newest. An empty label is left out below the graph.</param>
     /// <param name="format">How a number is written at the side.</param>
     /// <param name="lowIsBest">For places, where 1 belongs at the top.</param>
-    public Panel Graph(IReadOnlyList<(string Label, double Value)> points, Func<double, string>? format = null, bool lowIsBest = false, float height = 110f)
+    public Panel Graph(IReadOnlyList<(string Label, double Value)> points, Func<double, string>? format = null, bool lowIsBest = false, float height = 60f)
     {
         if (points.Count < 2) return Note("The graph starts once there are two results.");
         const float side = 44f, foot = 20f, pad = 10f;
@@ -177,26 +188,24 @@ public sealed class Panel
             Ui.Rule(area, side, y, width);
             Ui.Place(Ui.Text(area, (format ?? (v => v.ToString("0")))(value), 13f, Look.Soft).rectTransform, 0f, y - 10f, side, 20f);
         }
-        var gap = width / (points.Count - 1);
         for (var i = 0; i < points.Count; i++)
         {
             var at = At(i);
-            Ui.Place(Ui.Layer(area, "Column", Look.FadeDown, Look.Graph with { a = 0.28f }), at.x - gap * 0.3f, at.y, gap * 0.6f, Math.Max(0f, pad + tall - at.y));
             if (points[i].Label != "") Ui.Place(Ui.Text(area, points[i].Label, 13f, Look.Soft, TextAlignmentOptions.Center).rectTransform, at.x - 30f, pad + tall + 4f, 60f, foot);
             if (i == 0) continue;
             var (from, line) = (At(i - 1), Ui.Layer(area, "Line", Look.SoftLine, Look.Graph));
-            Ui.Place(line, from.x, from.y, Vector2.Distance(from, at) + 1f, 5f);
+            Ui.Place(line, from.x, from.y, Vector2.Distance(from, at) + 1f, 3f);
             line.pivot = new Vector2(0f, 0.5f);
             line.localEulerAngles = new Vector3(0f, 0f, Mathf.Atan2(from.y - at.y, at.x - from.x) * Mathf.Rad2Deg);
         }
         var last = At(points.Count - 1);
-        Ui.Place(Ui.Layer(area, "Now", Look.Rounded(4), Look.Text), last.x - 4f, last.y - 4f, 8f, 8f);
-        Height += height + foot + pad;
+        Ui.Place(Ui.Layer(area, "Now", Look.Rounded(4), Look.Text), last.x - 3f, last.y - 3f, 6f, 6f);
+        Advance(height + foot + pad);
         return this;
     }
 
     /// <summary>Leaves some space.</summary>
-    public Panel Space(float height = Gap) { Height += height; return this; }
+    public Panel Space(float height = Gap) { Advance(height); return this; }
 
-    private static Color Color(Tone tone) => tone switch { Tone.Good => Look.Accent, Tone.Bad => Look.Bad, Tone.Soft => Look.Soft, _ => Look.Text };
+    internal static Color Color(Tone tone) => tone switch { Tone.Good => Look.Accent, Tone.Bad => Look.Bad, Tone.Soft => Look.Soft, _ => Look.Text };
 }

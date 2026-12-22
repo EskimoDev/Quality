@@ -14,7 +14,7 @@ namespace QualityLib.TestTools;
 /// and keeps that copy's saves in its own TestSaves folder. Do not install it in the game you play.
 /// </summary>
 [BepInPlugin(Id, "QualityLib.TestTools", QualityLib.Plugin.Version)]
-[BepInDependency(QualityLib.Plugin.Id)]
+[BepInDependency(QualityLib.Plugin.Id, QualityLib.Plugin.Version)] // Exactly this one: the tools use parts of the library that aren't public.
 [BepInDependency(SeparateSaves.Id)]
 public sealed class Plugin : BasePlugin
 {
@@ -31,10 +31,15 @@ public sealed class Plugin : BasePlugin
         if (Config.Bind("Test tools", "ShowDemoPage", true, "Adds a page with one of every menu control. Turn it off for pictures of the menu.").Value) DemoPage.Add(Config);
         Errors.Watch();
         QualityTests.Register();
+        SkipPromptTests.Register();
         EventTests.Register();
         StatsTests.Register();
+        SquadTests.Register();
         MailTests.Register();
         LibraryTests.Register();
+        InterfaceTests.Register();
+        MessageTests.Register();
+        ListTests.Register();
         Bench.Register(new Harmony(Id + ".bench"));
         new Harmony(Id).CreateClassProcessor(typeof(Runner)).Patch();
         Logger.LogInfo("Ready.");

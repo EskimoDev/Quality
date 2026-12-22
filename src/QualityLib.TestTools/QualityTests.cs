@@ -55,7 +55,7 @@ internal static class QualityTests
         Now("cheats: offers accepted", OffersAccepted);
         Now("cheats: selling at any price", Selling);
         Now("cheats: sponsors sign", SponsorsSign);
-        Now("cheats: no injuries", () => Cheat("NoInjuries", Injuries));
+        Tests.BuiltIn("cheats: no injuries", Quality, () => { Cheat("NoInjuries", Injuries); return Enumerable.Empty<Wait>(); }, fresh: true);
         Now("cheats: scouting", () => Cheat("FullyScouted", () => Hidden().SkillsHidden + Hidden().Missing));
         Now("cheats: loyal players", () => Cheat("LoyalPlayers", () => Unrest() is var (raises, bench, leave) ? raises + bench + leave : 0));
         Now("cheats: free shop", FreeShop);
@@ -547,16 +547,18 @@ internal static class QualityTests
     // only while advancing, so the comparison weeks and other mods keep their defaults.
     internal static IEnumerable<Wait> AdvanceWithoutPause(bool skip)
     {
+        // Keep the normal pause while iamgri saves between days.
+        var skin = OtherMods.IsLoaded(Iamgri);
         var config = Tests.ConfigOf(Quality);
         var pause = config[config.Keys.Single(k => k.Section == "Speed" && k.Key == "PauseBetweenDays")];
         var before = pause.BoxedValue;
         try
         {
-            pause.BoxedValue = 0;
-            Same(0f, Speed.PauseBetweenDays, "the pause during simulation");
+            if (!skin) pause.BoxedValue = 0;
+            Same(skin ? 0.2f : 0f, Speed.PauseBetweenDays, "the pause during simulation");
             foreach (var wait in BuiltInCommands.Advance(skip)) yield return wait;
         }
-        finally { pause.BoxedValue = before; }
+        finally { if (!skin) pause.BoxedValue = before; }
     }
 
     private static void PauseBetweenDays()
@@ -632,7 +634,7 @@ internal static class QualityTests
 
     private static IEnumerable<Wait> SettingsPageButton()
     {
-        UnityEngine.UI.Button? Shown() => Overlay.Root.GetComponentsInChildren<UnityEngine.UI.Button>().FirstOrDefault(b => b.name == "ModOptionsButton");
+        UnityEngine.UI.Button? Shown() => BuiltInCommands.Active<UnityEngine.UI.Button>().FirstOrDefault(b => b.name == "ModOptionsButton");
         yield return Wait.Pause(0.5f);
         Check(Shown() == null, "the Quality button is on screen outside Settings");
         Check(GamePages.Open("settings"), "Settings didn't open");

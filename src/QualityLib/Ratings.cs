@@ -14,7 +14,8 @@ public static class Ratings
         set
         {
             if (value) Plugin.Need("the HLTV-style rating", typeof(MapRatingPatch), typeof(StoredRatingPatch), typeof(MapHistoryPatch), typeof(PlayerPagePatch), typeof(TournamentHistoryPatch), typeof(ComparisonPatch),
-                typeof(TournamentRatingPatch), typeof(YearRatingPatch), typeof(PlayerListPatch), typeof(PlayerRowPatch), typeof(PlayerSortPatch));
+                typeof(TournamentRatingPatch), typeof(YearRatingPatch), typeof(PlayerListPatch), typeof(PlayerRowPatch), typeof(PlayerSortPatch),
+                typeof(SquadSeasonPatch), typeof(SquadRatingPatch));
             _onGamePages = value;
         }
     }
@@ -41,11 +42,14 @@ public static class Ratings
     }
 
     /// <summary>What one player did in the tournaments of a period. Much quicker than asking for everyone.</summary>
-    public static PlayerStats InTournaments(DataPlayer player, DateTime from, DateTime to, Func<DataTournament, bool>? counts = null)
+    public static PlayerStats InTournaments(DataPlayer player, DateTime from, DateTime to, Func<DataTournament, bool>? counts = null) =>
+        SumOf(player.Id, Tournaments(from, to), counts);
+
+    internal static PlayerStats SumOf(string id, IEnumerable<DataTournament> tournaments, Func<DataTournament, bool>? counts = null)
     {
         var sum = default(PlayerStats);
-        foreach (var tournament in Tournaments(from, to))
-            if (counts?.Invoke(tournament) != false && tournament.PlayersStats.TryGetValue(player.Id, out var part) && part.Stats is { } total) sum += PlayerStats.Of(total, player.Id);
+        foreach (var tournament in tournaments)
+            if (counts?.Invoke(tournament) != false && tournament.PlayersStats.TryGetValue(id, out var part) && part.Stats is { } total) sum += PlayerStats.Of(total, id);
         return sum;
     }
 

@@ -9,12 +9,18 @@ using HarmonyLib;
 
 namespace QualityLib;
 
-/// <summary>Shared pieces for Esports Manager 2026 mods. Depend on it with [BepInDependency(QualityLib.Plugin.Id)].</summary>
+/// <summary>Shared pieces for Esports Manager 2026 mods. Depend on it with [BepInDependency(QualityLib.Plugin.Id, QualityLib.Plugin.ThisOrNewer)].</summary>
 [BepInPlugin(Id, "QualityLib", Version)]
 public sealed class Plugin : BasePlugin
 {
     public const string Id = "eskimodev.qualitylib";
-    public const string Version = "0.11.1";
+    public const string Version = "0.11.2";
+
+    /// <summary>
+    /// For your dependency on QualityLib. It is filled in when you build, so your mod asks for the version you built with or a newer one. The
+    /// loader then leaves your mod out and says so, instead of letting it fail halfway. A version without "&gt;=" would accept only that one.
+    /// </summary>
+    public const string ThisOrNewer = ">=" + Version;
 
     internal static ManualLogSource Logger = null!;
     private static readonly Harmony Harmony = new(Id);
@@ -28,11 +34,14 @@ public sealed class Plugin : BasePlugin
     public override void Load()
     {
         Logger = Log;
+        IL2CPPChainloader.Instance.Finished += () => Ui.Safely("the versions of other mods", GameCheck.FindOutdated);
         var watch = System.Diagnostics.Stopwatch.StartNew();
         // Patched one by one, so a game update that breaks one part leaves the others working. Changes that only cheats need are left for Need.
         Patch(typeof(DayCheckPatch), "automatic answers");
         Patch(typeof(ContinueLockPatch), "automatic answers");
         Patch(typeof(SettingsPatch), "the button on the Settings page");
+        Patch(typeof(SettingsButton), "the button on the Settings page");
+        Patch(typeof(EscapePatch), "Escape in the options menu");
         Patch(typeof(SkipLimitPatch), "longer skips");
         Patch(typeof(DayBegunPatch), "things done each new day");
         Patch(typeof(FramePatch), "hotkeys and screen buttons");

@@ -55,9 +55,20 @@ internal sealed class Home
     private static DateTime Today => new(GlobalValues.CurrentDate.Ticks);
     private static DateTime NewYear => new(Today.Year, 1, 1);
 
+    // Two panels show parts of the same thing.
+    private static (string Team, long Day, int Matches) _seasonFor;
+    private static TeamStats? _teamSeason;
+
+    private static TeamStats TeamSeason()
+    {
+        var now = (GlobalValues.TeamId, GlobalValues.CurrentDate.Ticks, TeamStatsDatabase.Get(GlobalValues.TeamId)?.OverAll?._matchHistory?.Count ?? 0);
+        if (_teamSeason == null || now != _seasonFor) (_seasonFor, _teamSeason) = (now, TeamStats.InTournaments(GlobalValues.TeamId, NewYear, Today));
+        return _teamSeason;
+    }
+
     private static void DrawSeason(Panel panel)
     {
-        var season = TeamStats.InTournaments(GlobalValues.TeamId, NewYear, Today);
+        var season = TeamSeason();
         panel.Numbers(
             (season.MapsPlayed == 0 ? "-" : $"{(double)season.MapsWon / season.MapsPlayed:P0}", "maps won"),
             ($"{season.Tournaments}", season.Tournaments == 1 ? "event" : "events"),
@@ -80,7 +91,7 @@ internal sealed class Home
 
     private static void DrawMaps(Panel panel)
     {
-        var maps = TeamStats.InTournaments(GlobalValues.TeamId, NewYear, Today).Maps;
+        var maps = TeamSeason().Maps;
         if (maps.Count == 0) panel.Note("No maps played this year yet.");
         else panel.Bars(maps.OrderByDescending(m => (double)m.Won / m.Played).Select(m => ($"{m.Map}", (double)m.Won / m.Played, $"{(double)m.Won / m.Played:P0} of {m.Played}")));
     }

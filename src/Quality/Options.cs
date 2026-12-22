@@ -8,6 +8,8 @@ public enum FundsChoice { AskMe, Transfers, Wages, Marketing, Operating }
 public enum OfferChoice { AskMe, Decline, Accept }
 public enum LegalChoice { AskMe, PayFine, GoToCourt }
 public enum ConfirmChoice { AskMe, Confirm }
+public enum HealthChoice { AskMe, Acknowledge }
+public enum PhysioChoice { AskMe, LetThemRecover, AssessFirst, KeepPlaying }
 public enum TrainingChoice { Off, FillEmpty, WeakestSkills }
 
 /// <summary>The player's choices and what they mean for each prompt. Stored in BepInEx/config, never in a save.</summary>
@@ -18,7 +20,11 @@ internal sealed class Options
     private readonly ConfigEntry<FundsChoice> _funds;
     private readonly ConfigEntry<OfferChoice> _scouts, _flights, _hotels, _promotions, _staff, _benched;
     private readonly ConfigEntry<LegalChoice> _legal;
-    private readonly ConfigEntry<ConfirmChoice> _income, _sponsorGoals;
+    private readonly ConfigEntry<ConfirmChoice> _income, _sponsorGoals, _terms;
+    private readonly ConfigEntry<HealthChoice> _health;
+    private readonly ConfigEntry<PhysioChoice> _physio;
+    private readonly ConfigEntry<OfferChoice> _vacations, _raises, _raisesElse;
+    private readonly OnlyIf<int> _raisesIf;
     private readonly ConfigEntry<TrainingChoice> _training;
     private readonly OnlyIf<ChatQuestion> _flightsIf, _hotelsIf;
     private readonly OnlyIf<LawsuitCase> _fineIf;
@@ -34,6 +40,13 @@ internal sealed class Options
         _promotions = Offer("PromotionalEvents", "Answer to promotional weeks, photoshoots, charity streams and social media days.");
         _staff = Offer("StaffRequests", "Answer to staff asking for training, sponsors, transfer budget or new equipment.");
         _benched = Offer("BenchedPlayers", "Answer to players asking for playing time. Decline tells them to be patient.");
+        _health = file.Bind(Section, "HealthNotices", HealthChoice.AskMe, "Acknowledge a player or staff member reporting illness or injury.");
+        _physio = file.Bind(Section, "InjuryTreatment", PhysioChoice.AskMe, "Answer to the physiotherapist about an injured player.");
+        _vacations = Offer("VacationRequests", "Answer to players and staff asking for time off.");
+        _raises = Offer("WageDemands", "Answer to players asking for a higher monthly wage.");
+        _raisesIf = new(file, Section, "WageDemands", Facts.Budgets<int>().Prepend(new("Monthly raise", amount => amount)), atLeast: false);
+        _raisesElse = Offer("WageDemandsOtherwise", "Answer when the condition for accepting isn't met.");
+        _terms = file.Bind(Section, "AgreedTerms", ConfirmChoice.AskMe, "Confirm signings and renewals on the terms you offered.");
         _legal = file.Bind(Section, "LegalCases", LegalChoice.AskMe, "What to do with a legal case.");
         _income = file.Bind(Section, "IncomeEmails", ConfirmChoice.AskMe, "Confirm monthly media revenue and sponsor emails.");
         _sponsorGoals = file.Bind(Section, "SponsorGoalRewards", ConfirmChoice.AskMe, "Claim rewards for completed sponsor goals.");
@@ -79,6 +92,18 @@ internal sealed class Options
             .EnumChoice("Staff requests", _staff, Offer, "Training, sponsors, transfer budget and equipment. Accept is a promise you still have to keep.")
             .EnumChoice("Benched players", _benched, v => v switch { OfferChoice.Decline => "Be patient", OfferChoice.Accept => "Promise to play", _ => "Ask me" },
                 "Players told to be patient too often ask to leave.")
+            .EnumChoice("Sick or injured", _health, v => v == HealthChoice.Acknowledge ? "Acknowledge" : "Ask me")
+            .EnumChoice("Physio about an injury", _physio, v => v switch
+            {
+                PhysioChoice.LetThemRecover => "Let them recover", PhysioChoice.AssessFirst => "Assess first",
+                PhysioChoice.KeepPlaying => "Keep playing", _ => "Ask me",
+            }, "Let them recover starts physiotherapy.")
+            .EnumChoice("Vacation requests", _vacations, Offer, "Accept confirms a week off for the player or staff member.")
+            .EnumChoice("Pay raises", _raises, Offer, "Accept changes the monthly wage straight away. You are asked if the wage budget can't cover payroll.")
+            .OnlyIf("   Accept only if", _raisesIf, () => _raises.Value == OfferChoice.Accept)
+            .Group(() => _raises.Value == OfferChoice.Accept && _raisesIf.IsSet, page => page.Choice("   otherwise", Otherwise, () => (int)_raisesElse.Value, i => _raisesElse.Value = (OfferChoice)i).Resets(_raisesElse))
+            .EnumChoice("Agreed contracts", _terms, v => v == ConfirmChoice.Confirm ? "Confirm" : "Ask me",
+                "Signings and renewals on your terms. You are asked if the squad or budget has no room.")
             .Header("Training")
             .EnumChoice("Training plans", _training, v => v switch { TrainingChoice.FillEmpty => "Fill empty plans", TrainingChoice.WeakestSkills => "Train weakest skills", _ => "Leave to me" },
                 "Covers both teams, for each trainer you employ. Train weakest skills keeps every plan up to date, including ones you set yourself.");
@@ -103,10 +128,32 @@ internal sealed class Options
 
     internal bool ClaimSponsorGoals => _sponsorGoals.Value == ConfirmChoice.Confirm;
 
+    internal OfferReply Answer(PendingOffer offer) =>
+        _terms.Value == ConfirmChoice.Confirm && offer.Kind == OfferKind.TermsAgreed && SkipDeals.CanConfirm(offer)
+            ? OfferReply.Accept : OfferReply.Leave;
+
     internal ChatReply Answer(ChatQuestion question)
     {
         switch (question.Subject)
         {
+            case DialogSubject.user_sick:
+            case DialogSubject.user_injured:
+                return _health.Value == HealthChoice.Acknowledge ? ChatReply.Maybe : ChatReply.Leave;
+            case DialogSubject.treatment_of_the_injured:
+                return _physio.Value switch
+                {
+                    PhysioChoice.LetThemRecover => ChatReply.Yes,
+                    PhysioChoice.AssessFirst => ChatReply.Maybe,
+                    PhysioChoice.KeepPlaying => ChatReply.No,
+                    _ => ChatReply.Leave,
+                };
+            case DialogSubject.vacation:
+                return Reply(_vacations);
+            case DialogSubject.wage_demand:
+                if (_raises.Value == OfferChoice.AskMe || question.Author?.TryCast<DataPlayer>() is not { } player) return ChatReply.Leave;
+                if (_raises.Value == OfferChoice.Decline) return ChatReply.No;
+                return SkipDeals.AffordableRaise(player, question.About) is int amount
+                    ? Reply(Limited(_raises, _raisesIf, _raisesElse, amount)) : ChatReply.Leave;
             case DialogSubject.business_class_tickets:
                 return IfAffordable(Limited(_flights, _flightsIf, _flightsElse, question), FinanceType.TICKETS, FinancesEventEngine.Instance._businessTicketsPrice);
             case DialogSubject.five_star_hotel:
@@ -156,7 +203,7 @@ internal sealed class Options
     }
 
     /// <summary>Accept only counts while its condition is met. A condition with a mistake in it leaves the prompt to the player.</summary>
-    private static OfferChoice Limited(ConfigEntry<OfferChoice> option, OnlyIf<ChatQuestion> condition, ConfigEntry<OfferChoice> otherwise, ChatQuestion question) =>
+    private static OfferChoice Limited<T>(ConfigEntry<OfferChoice> option, OnlyIf<T> condition, ConfigEntry<OfferChoice> otherwise, T question) =>
         option.Value == OfferChoice.Accept ? condition.Decide(question, OfferChoice.Accept, otherwise.Value == OfferChoice.Decline ? OfferChoice.Decline : OfferChoice.AskMe, OfferChoice.AskMe) : option.Value;
 
     private static ChatReply Reply(ConfigEntry<OfferChoice> option) => Reply(option.Value);

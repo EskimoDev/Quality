@@ -7,6 +7,8 @@ nav_order: 2
 
 Open **Settings**, then **Quality**. Mods are listed on the left, and Quality has nine pages: Skip day, Tournaments, Cheats, Hotkeys, Speed, Home, Mail, Ratings and Look.
 
+Press Escape to close the menu or a window, including the skip summary. If a list is open, Escape closes just the list. While typing or choosing a key, it cancels the edit.
+
 Every automatic answer starts on "Ask me", which keeps the game's normal prompt, and training plans start on "Leave to me". Answers are only given when you press Continue or skip, so you can still deal with a waiting prompt yourself first.
 
 ## Skip day
@@ -22,6 +24,11 @@ Every automatic answer starts on "Ask me", which keeps the game's normal prompt,
 | Scout player tips | Decline, Accept (opens the offer window, so the skip stops there) |
 | Staff requests | Decline, Accept (a promise you still have to keep) |
 | Benched players | Be patient, Promise to play |
+| Sick or injured | Acknowledge |
+| Physio about an injury | Let them recover, Assess first, Keep playing |
+| Vacation requests | Accept, Decline |
+| Pay raises | Accept, Decline |
+| Agreed contracts | Confirm |
 | Training plans | Leave to me, Fill empty plans, Train weakest skills |
 
 - Declining a scout or travel offer has the game's usual morale effect. Declined travel is still booked at the standard price.
@@ -29,10 +36,14 @@ Every automatic answer starts on "Ask me", which keeps the game's normal prompt,
 - If a budget can't cover a fine or upgrade, you get the normal prompt.
 - If a budget reaches $2,147,483,647, the rest stays unallocated.
 - Players who are told to be patient too often ask to leave.
+- **Let them recover** starts physiotherapy. Acknowledging the injury itself just answers the message.
+- Accepting a vacation confirms a week off. The game takes a player on vacation out of the starting line-up.
+- A raise changes the player's monthly wage straight away. **Monthly raise** is the extra amount. You are asked if the wage budget can't cover the new payroll.
+- **Agreed contracts** confirms signings and renewals on the terms you offered. Quality checks the fee, wages and room in the squad, including deals already agreed. The academy has its own budgets.
 
-**Conditions.** When you choose to pay fines, or to accept flights or hotels, you can say when: for example pay only if the fine is at most $50K and otherwise go to court, or accept hotels only if the Operating budget is at least $200K. Write amounts as 50000, 200K or 1.5M. If Quality can't read an amount, such as 50KK or 0,5M, you are asked every time and the menu tells you so.
+**Conditions.** You can set a limit on fines, flights, hotels and raises. For example, pay only if the fine is at most $50K and otherwise go to court, or accept hotels only if the Operating budget is at least $200K. Write amounts as 50000, 200K or 1.5M. If Quality can't read an amount, such as 50KK or 0,5M, you are asked every time and the menu tells you so.
 
-**After a skip** a short message says how much money came in and how much was handled for you. **Show summary** lists every budget, match result and answer, and contracts that came down to 6, 3 or 1 months. You can have the full summary open by itself, or show nothing.
+**After a skip** a short message says how much money came in and how much was handled for you. It goes away when you press Continue or open another page, and **Last skip** on the Skip day page brings the summary back. **Show summary** lists every budget, match result and answer, and contracts that came down to 6, 3 or 1 months. You can have the full summary open by itself, or show nothing.
 
 ## Tournaments
 
@@ -52,6 +63,7 @@ Off until you turn them on. Each one works only while cheats are on, and turning
 | Cheat | What it does |
 |---|---|
 | Main team matches, academy matches | Always win or always lose, whether you skip the match, watch it or leave early |
+| Academy at any age | Move older players to your academy or sign them for it. You still need room, money and an agreement |
 | Offers always accepted | Clubs accept your bids and your asking prices, and players and staff accept your contracts |
 | Sponsors always sign | Your rating no longer matters |
 | Free shop | Basecamps, gear and everything else in the shop cost nothing |
@@ -106,6 +118,7 @@ These make the game itself faster. They don't change what happens in your career
 |---|---|
 | Pause between days | The game waits a full second after every day, with nothing going on. Quality starts at 0.2 seconds |
 | Faster transfer market | Stops the game working out the same players' strength again and again while other clubs do their transfers. On from the start |
+| Faster Mail and Talk | Opening a message draws only what changed, not the whole list again. On from the start |
 | Skip the intro | Goes straight to the main menu when the game starts |
 
 ![The Speed page](assets/menu-speed.png)
@@ -129,10 +142,13 @@ Adds panels to the Home page, next to the game's own ones. Each has its own swit
 | Option | What it does |
 |---|---|
 | Staff contract reminders | An email 6, 3 and 1 months before a staff contract ends. The game already does this for players |
+| Fill in counter-offers | Open a contract reply with the wage and length the player or staff member asked for. On from the start. You can edit the terms and you still press Send |
 | Transfer news | The game sends an email about other clubs' transfers every day. You can have one a week, or none |
 | Delete read emails | After 7 to 90 days. Only emails you have read, and never one that still needs an answer. Off until you turn it on |
 
 ## Ratings
+
+With **Rating closer to HLTV's** on, Squad shows each player's rating this year in place of KDA. A dash means they have no maps yet. Click the figure to see the other numbers. Turn the option off and reopen Squad to see the game's usual choice.
 
 - **Rating closer to HLTV's:** the game's own rating hardly counts deaths. This one weighs kills, deaths, damage, KAST, multi-kills, opening kills and clutches much like HLTV does, and 1.00 is average. It shows on the player, match, tournament and statistics pages, and picks MVPs and the yearly top 20. Morale and prices keep using the game's own rating, so turning this off leaves no trace in your career, apart from prizes already given.
 - **Points before a match:** the window before a match shows what a win or a loss would do to your points and place. It is the same estimate the game shows afterwards.
@@ -140,6 +156,8 @@ Adds panels to the Home page, next to the game's own ones. Each has its own swit
 ## Look
 
 **EM26** looks like the game's own windows. **System** is plain and calm. Pages, windows, messages and buttons of every mod that uses Quality's menu follow it.
+
+In **EM26**, green buttons light up under the mouse like Continue. The extra panels on Home use the same frame as the squad.
 
 ## With the iamgri mod
 
@@ -160,4 +178,4 @@ Both mods use F1. Quality's page hotkeys are off until you turn them on, and you
 
 ## What still stops a skip
 
-Requests for raises or transfers, holiday and injury chats, transfer and contract offers, match days, and the game's own 7-day limit. Some of these can be turned off under Cheats.
+Requests to start contract talks, transfer requests, psychological help, office complaints, warnings about a short or inactive squad, transfer bids and counteroffers, match days, and the game's own 7-day limit. Some of these can be turned off under Cheats.

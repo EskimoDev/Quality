@@ -1,10 +1,62 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using HarmonyLib;
 using Il2CppInterop.Runtime;
 
 namespace QualityLib;
+
+/// <summary>Share the season across all three lists. Only add up players whose cards have actually been shown.</summary>
+[HarmonyPatch(typeof(PlayerSquadCard), nameof(PlayerSquadCard.RenewSeasonLine))]
+internal static class SquadSeasonPatch
+{
+    private static (int Career, int Changes, int Watched, DateTime Day) _season;
+    private static List<DataTournament> _tournaments = new();
+    internal static readonly Dictionary<string, PlayerStats> Players = new();
+
+    private static void Prefix(PlayerSquadCard __instance, DataPlayer player)
+    {
+        if (!Ratings.OnGamePages || player == null || !Plugin.IsAttached(typeof(SquadRatingPatch))) return;
+        try
+        {
+            var today = new DateTime(GlobalValues.CurrentDate.Ticks).Date;
+            var season = (GameEvents.Career, GameEvents.Changes, WatchedMaps.Version, today);
+            if (_season != season)
+            {
+                _tournaments = Ratings.Tournaments(new(today.Year, 1, 1), today).ToList();
+                Players.Clear();
+                _season = season;
+            }
+            var id = player.Id;
+            if (!Players.ContainsKey(id)) Players[id] = Ratings.SumOf(id, _tournaments);
+            // Init has read the saved choice. Change the card only, leaving the game's switch usable.
+            __instance._yearFigure = PlayerSquadCard.YearFigure.Rating;
+        }
+        catch (Exception e) { Plugin.Logger.LogError($"Could not rate a squad player: {e}"); }
+    }
+}
+
+[HarmonyPatch(typeof(PlayerSquadCard), nameof(PlayerSquadCard.RenderYearFigure))]
+internal static class SquadRatingPatch
+{
+    private static void Postfix(PlayerSquadCard __instance)
+    {
+        if (!Ratings.OnGamePages) return;
+        try
+        {
+            var card = __instance;
+            if (card._yearFigure != PlayerSquadCard.YearFigure.Rating || card._player == null || card._kdaValue == null || card._kdaLabel == null
+                || !SquadSeasonPatch.Players.TryGetValue(card._player.Id, out var stats)) return;
+            var rating = stats.Rating;
+            var color = stats.Maps == 0 ? PlayerSquadCard.KdaNoDataColor : Panel.Color(Cell.RatingTone(rating));
+            card._kdaLabel.text = $"RATING {card._year}";
+            card._kdaValue.text = stats.Maps == 0 ? "–" : rating.ToString("F2", CultureInfo.InvariantCulture);
+            card._kdaValue.color = color;
+        }
+        catch (Exception e) { Plugin.Logger.LogError($"Could not show a squad rating: {e}"); }
+    }
+}
 
 /// <summary>Every page that shows one map asks this function. So do the picks for the best player of a map or match.</summary>
 [HarmonyPatch(typeof(MapRecord), nameof(MapRecord.GetImpactRating))]

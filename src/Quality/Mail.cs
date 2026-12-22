@@ -12,7 +12,7 @@ internal sealed class Mail
 
     private static readonly int[] Ages = { 0, 7, 14, 30, 60, 90 };
 
-    private readonly ConfigEntry<bool> _staff;
+    private readonly ConfigEntry<bool> _staff, _counterOffers;
     private readonly ConfigEntry<News> _transfers;
     private readonly ConfigEntry<int> _delete;
 
@@ -20,6 +20,9 @@ internal sealed class Mail
     {
         const string s = "Mail";
         _staff = file.Bind(s, "StaffContractReminders", true, "Sends an email 6, 3 and 1 months before a staff contract ends.");
+        _counterOffers = file.Bind(s, "FillCounterOffers", true, "Fills in the terms a player or staff member asked for.");
+        _counterOffers.SettingChanged += (_, _) => Negotiations.FillCounterOffers = _counterOffers.Value;
+        Negotiations.FillCounterOffers = _counterOffers.Value;
         _transfers = file.Bind(s, "TransferNews", News.Daily, "How often the game sends its transfer news.");
         _delete = file.Bind(s, "DeleteReadAfter", 0, "Deletes emails you have read after this many days. 0 keeps them.");
         _transfers.SettingChanged += (_, _) => Apply();
@@ -32,6 +35,7 @@ internal sealed class Mail
     internal void AddPage() => ModMenu.Page(Plugin.Id, "Quality").SubPage("Mail")
         .Group(() => Iamgri.IsHere, page => page.Note("Contract reminders and transfer news are off while the iamgri mod is installed, because it has its own. Your choices here are kept for when it isn't."))
         .Toggle("Staff contract reminders", _staff, "An email 6, 3 and 1 months before a staff contract ends, in both teams. The game already does this for players.")
+        .Toggle("Fill in counter-offers", _counterOffers, "Start with the wage and contract length they asked for. You can still edit the offer before sending it.")
         .EnumChoice("Transfer news", _transfers, v => v switch { News.Weekly => "Once a week", News.Never => "Never", _ => "Every day" },
             "The game sends an email about other clubs' transfers every day. Once a week puts them all in one.")
         .Choice("Delete read emails", Ages.Select(a => a == 0 ? "Never" : $"After {a} days").ToArray(), () => Math.Max(0, Array.IndexOf(Ages, _delete.Value)), i => _delete.Value = Ages[i],

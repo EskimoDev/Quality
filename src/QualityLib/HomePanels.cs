@@ -40,6 +40,17 @@ public static class HomePanels
 
     private const string Mark = "QualityPanel";
     private static HomeWindow_rd2? _home;
+    private static Image? _frame;
+
+    private static bool _late;
+
+    internal static void Tick()
+    {
+        if (!_late || Skips.IsSkipping) return;
+        _late = false;
+        if (_home != null && _home.gameObject.activeInHierarchy) Draw(_home);
+        else _drawnFor = default;
+    }
 
     // The page is filled again every time it opens, but the panels only change when something has happened.
     private static (IntPtr Page, long Day, int Career, int Changes) _drawnFor;
@@ -48,6 +59,9 @@ public static class HomePanels
     {
         var now = (home.Pointer, GlobalValues.CurrentDate.Ticks, GameEvents.Career, GameEvents.Changes);
         if (now == _drawnFor) return;
+        _home = home;
+        // Nobody can read the page while days fly by, and drawing it takes as long as part of a day. Tick does it when the skip has ended.
+        if (Skips.IsSkipping) { _late = true; return; }
         (_home, _drawnFor) = (home, now);
         Ui.Font ??= home.taskTxt.font;
         if (home.ranks.Concat(home.additionalRanks).FirstOrDefault(r => r.highlightOurTeamImg.gameObject.activeSelf)?.highlightOurTeamImg is { } own) (Look.Own, Look.OwnShape) = (own.color, own.sprite);
@@ -62,6 +76,12 @@ public static class HomePanels
                 if (column.GetChild(i).name == Mark) UnityEngine.Object.DestroyImmediate(column.GetChild(i).gameObject);
 
         var shown = All.Where(IsShown).OrderBy(e => e.Order).ToList();
+        _frame = null;
+        if (Look.IsGame && shown.Count > 0)
+        {
+            try { _frame = FindFrame(home.orgRt) ?? FindFrame(home.teamRt); }
+            catch (Exception e) { Plugin.Logger.LogWarning($"Could not read the Home frame: {e.Message}"); }
+        }
         Stack(shown, HomeColumn.Left, left, home.orgRt.GetSiblingIndex() + 1);
         Stack(shown, HomeColumn.Middle, middle, home.todayMatchesHolder.GetSiblingIndex() + 1);
 
@@ -78,6 +98,16 @@ public static class HomePanels
 
     private static (float Title, float List)? _space;
 
+    // Look for the resizable image around the whole squad, excluding alerts and player pictures.
+    private static Image? FindFrame(RectTransform panel)
+    {
+        if (panel == null) return null;
+        return panel.GetComponentsInChildren<Image>(true).FirstOrDefault(image =>
+            image.enabled && image.sprite != null && (image.type is Image.Type.Sliced or Image.Type.Tiled) &&
+            image.sprite.border != Vector4.zero && image.rectTransform.rect.width >= 480f &&
+            image.rectTransform.rect.height >= panel.rect.height - 30f);
+    }
+
     private static bool IsShown(Entry entry)
     {
         try { return entry.IsShown(); }
@@ -92,7 +122,8 @@ public static class HomePanels
     /// <summary>Draws one panel. Columns that stack their children need no height; elsewhere it is how far down to start.</summary>
     private static float Place(Entry entry, Transform into, int index, float? down)
     {
-        const float width = 480f, title = 70f, frame = 10f;
+        const float width = 480f, title = 50f, side = 20f;
+        var pad = Look.IsGame ? 15f : 10f;
         var box = Ui.Empty(into, Mark);
         Ui.Place(box, 0f, 0f, width, title);
         box.SetSiblingIndex(index);
@@ -112,9 +143,11 @@ public static class HomePanels
             Plugin.Logger.LogError($"{entry.ModId}: the Home panel {entry.Title} failed: {e}");
             panel.Note("This panel could not be drawn. The log has the details.");
         }
-        Ui.Place(content, 0f, title - frame, width, panel.Height);
-        Frame(box, -frame * 2f, title - frame * 2f, width + frame * 4f, panel.Height + frame * 2f);
-        var height = title - frame + panel.Height + frame;
+        var inside = Look.IsGame ? panel.ContentHeight : panel.Height;
+        Ui.Place(content, 0f, title + pad, width, inside);
+        var height = title + inside + 2f * pad;
+        Frame(box, -side, title, width + 2f * side, height - title);
+        if (Look.IsGame) content.SetAsLastSibling();
         box.sizeDelta = new Vector2(width, height);
         if (down is { } y)
         {
@@ -127,6 +160,14 @@ public static class HomePanels
     /// <summary>The game draws a thin box with brighter corners around each part of the page.</summary>
     private static void Frame(RectTransform box, float x, float y, float width, float height)
     {
+        if (Look.IsGame)
+        {
+            var frame = Ui.Layer(box, "Frame", _frame != null ? _frame.sprite : Look.PanelFrame, Color.white);
+            if (_frame != null) Ui.CopyImage(_frame, frame.GetComponent<Image>());
+            Ui.Place(frame, x, y, width, height);
+            return;
+        }
+
         const float corner = 12f;
         var faint = Look.Text with { a = 0.03f };
         var bright = Look.Text with { a = 0.14f };

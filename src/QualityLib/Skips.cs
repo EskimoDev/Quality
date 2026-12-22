@@ -42,6 +42,8 @@ public static class Skips
         if (_skipping && (IsOurs(match.Team1Id) || IsOurs(match.Team2Id))) Played.Add(match);
     };
 
+    internal static bool IsSkipping => _skipping;
+
     /// <summary>The last skip in this career, or null.</summary>
     public static SkipReport? Last { get; private set; }
 

@@ -34,7 +34,7 @@ public static class ScreenButtons
         var now = string.Join("\n", show.Select(e => e.ModId + e.Caption));
         if (now == _shown && (_bar != null || show.Count == 0)) return;
         _shown = now;
-        if (_bar != null) UnityEngine.Object.Destroy(_bar.gameObject);
+        Ui.Remove(_bar);
         _bar = null;
         if (show.Count == 0) return;
 

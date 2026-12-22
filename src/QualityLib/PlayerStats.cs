@@ -1,4 +1,6 @@
 using System;
+using System.Globalization;
+using System.Linq;
 
 namespace QualityLib;
 
@@ -79,6 +81,20 @@ public readonly record struct PlayerStats
 
     /// <summary>How much a watched map's rating times rounds differs from what it would be if the map had been skipped.</summary>
     internal static double WatchedChange(MapRecord map) => Of(map) is var stats ? stats.Score - stats.Rated(watched: false).Score : 0;
+
+    internal string Pack() => Maps == 0 ? "" : string.Join(",", new[] { Maps, Rounds, Kills, Deaths, Assists, Damage, KastRounds, OpeningKills, OpeningDeaths, MultiKillRounds, ClutchesWon }.Select(n => n.ToString(CultureInfo.InvariantCulture)))
+        + "," + Score.ToString("0.#", CultureInfo.InvariantCulture);
+
+    internal static PlayerStats Unpack(string line)
+    {
+        if (line == "") return default;
+        var n = line.Split(',').Select(p => double.Parse(p, CultureInfo.InvariantCulture)).ToArray();
+        return new()
+        {
+            Maps = (int)n[0], Rounds = (int)n[1], Kills = (int)n[2], Deaths = (int)n[3], Assists = (int)n[4], Damage = (int)n[5], KastRounds = (int)n[6],
+            OpeningKills = (int)n[7], OpeningDeaths = (int)n[8], MultiKillRounds = (int)n[9], ClutchesWon = (int)n[10], Score = n[11],
+        };
+    }
 
     private static int MultiKills(Il2CppSystem.Collections.Generic.Dictionary<int, int>? rounds)
     {

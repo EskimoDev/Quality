@@ -59,6 +59,13 @@ internal static class Ui
         return rect;
     }
 
+    internal static void Remove(RectTransform? rect)
+    {
+        if (rect == null) return;
+        rect.gameObject.SetActive(false); // Destroy waits until the end of the frame.
+        UnityEngine.Object.Destroy(rect.gameObject);
+    }
+
     private static Image Shape(RectTransform rect, Sprite sprite, Color color)
     {
         var image = rect.GetComponent<Image>() ?? rect.gameObject.AddComponent<Image>();
@@ -67,6 +74,18 @@ internal static class Ui
         image.pixelsPerUnitMultiplier = 1f;
         image.color = color;
         return image;
+    }
+
+    // Share the artwork without bringing over any of the game's components or click handlers.
+    internal static void CopyImage(Image source, Image target)
+    {
+        target.sprite = source.sprite;
+        target.color = source.color;
+        target.material = source.material;
+        target.type = source.type;
+        target.fillCenter = source.fillCenter;
+        target.preserveAspect = source.preserveAspect;
+        target.pixelsPerUnitMultiplier = source.pixelsPerUnitMultiplier;
     }
 
     /// <summary>A picture laid over a box that clicks go through.</summary>
@@ -84,26 +103,19 @@ internal static class Ui
         var (fill, line, radius) = kind switch
         {
             Kind.Window => (Look.Window, Look.WindowLine, 14),
-            Kind.Main => (Look.Main, Look.MainLine, 8),
+            Kind.Main => (Look.Main, Look.Main, 8),
             Kind.Field => (Look.Field, Look.FieldLine, 8),
             _ => (Color.clear, Color.clear, 8),
         };
         var outer = Empty(parent, name);
         Shape(outer, Look.Box(radius), line);
         if (kind is Kind.Tab or Kind.Plain) return outer;
-        var width = kind == Kind.Main && Look.IsGame ? 2f : 1f;
-        Layer(outer, "Fill", Look.Box(radius - 1), fill, width);
-        if (!Look.IsGame) return outer;
-        if (kind == Kind.Window)
+        Layer(outer, "Fill", Look.Box(radius - 1), fill, 1f);
+        if (Look.IsGame && kind == Kind.Window)
         {
             // The game's windows get darker towards the bottom.
             outer.Find("Fill").GetComponent<Image>().color = Look.WindowLow;
-            Layer(outer, "Light", Look.FadeDown, Look.Window, width);
-        }
-        if (kind == Kind.Main)
-        {
-            Layer(outer, "Light", Look.FadeDown, new Color(0f, 0f, 0f, 0.25f), width);
-            Layer(outer, "Glow", Look.Glow, Look.MainLine, -12f);
+            Layer(outer, "Light", Look.FadeDown, Look.Window, 1f);
         }
         return outer;
     }
@@ -131,13 +143,71 @@ internal static class Ui
     internal static (RectTransform Rect, TextMeshProUGUI Caption) Button(Transform parent, string name, string caption, Kind kind, Action onClick,
         TextAlignmentOptions align = TextAlignmentOptions.Center)
     {
-        var rect = Framed(parent, name, kind);
-        rect.gameObject.AddComponent<Button>().onClick.AddListener((UnityAction)(() => Safely(name, onClick)));
-        var text = Text(rect, caption, 20f, Look.Text, align);
+        var green = kind == Kind.Main && Look.IsGame;
+        var rect = green ? Box(parent, name, Color.clear) : Framed(parent, name, kind);
+        var button = rect.gameObject.AddComponent<Button>();
+        button.onClick.AddListener((UnityAction)(() => Safely(name, onClick)));
+        var text = Text(rect, green ? caption.ToUpperInvariant() : caption, 20f, Look.Text, align);
         if (kind == Kind.Main) text.fontStyle = FontStyles.Bold;
+        if (green)
+        {
+            button.enabled = false; // Start in the normal state once the face and its colours are ready.
+            GreenButton(button, text);
+            text.textWrappingMode = TextWrappingModes.NoWrap;
+            button.enabled = true;
+        }
         text.overflowMode = TextOverflowModes.Ellipsis;
         Fill(text.rectTransform, 14f, 0f);
         return (rect, text);
+    }
+
+    private static void GreenButton(Button button, TextMeshProUGUI text)
+    {
+        var face = Empty(button.transform, "Face");
+        face.SetAsFirstSibling();
+        var image = face.gameObject.AddComponent<Image>();
+        image.raycastTarget = false;
+        button.targetGraphic = image;
+        var colors = button.colors;
+        try
+        {
+            var calendar = CalendarController.Instance;
+            var label = calendar != null ? calendar._continueText : null;
+            var source = label != null ? label.GetComponentInParent<Button>() : null;
+            if (source != null)
+            {
+                colors.fadeDuration = source.colors.fadeDuration;
+                text.font = label!.font;
+                text.fontSharedMaterial = label.fontSharedMaterial;
+                text.fontWeight = label.fontWeight;
+                text.fontStyle = label.fontStyle;
+                var art = source.image;
+                var hover = source.transition switch
+                {
+                    Selectable.Transition.ColorTint => source.colors.normalColor != source.colors.highlightedColor,
+                    Selectable.Transition.SpriteSwap => source.spriteState.highlightedSprite != null,
+                    _ => false,
+                };
+                if (hover && art != null && art.sprite != null)
+                {
+                    CopyImage(art, image);
+                    // Continue's visible rim is 44 high. Leave any glow outside the click area.
+                    Fill(face, -Mathf.Clamp((art.rectTransform.rect.height - 44f) / 2f, 0f, 16f));
+                    button.colors = source.colors;
+                    button.spriteState = source.spriteState;
+                    button.transition = source.transition;
+                    return;
+                }
+            }
+        }
+        catch (Exception e) { Plugin.Logger.LogWarning($"Could not use the Continue button's style: {e.Message}"); }
+
+        Shape(face, Look.GreenButton, Color.white);
+        Fill(face, -Look.Light);
+        colors.normalColor = colors.selectedColor = new Color(0.75f, 0.75f, 0.75f, 1f);
+        colors.highlightedColor = Color.white;
+        colors.pressedColor = new Color(0.65f, 0.65f, 0.65f, 1f);
+        button.colors = colors;
     }
 
     /// <summary>A vertical scroll area. Add children to the returned content, then set its height with SetHeight.</summary>
