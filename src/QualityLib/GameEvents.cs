@@ -72,9 +72,11 @@ public static class GameEvents
                 Waiting.Clear();
                 Skips.Forget();
                 Raise(CareerOpened, handler => handler());
+                return;
             }
         }
-        while (Waiting.TryDequeue(out var send)) send();
+        // Anything a handler adds waits for the next frame.
+        for (var left = Waiting.Count; left > 0 && Waiting.TryDequeue(out var send); left--) send();
     }
 
     internal static void Finished(DataMatch match)
@@ -86,6 +88,7 @@ public static class GameEvents
     internal static void Started(Signing signing)
     {
         Changes++;
+        People.ContractChanged(signing);
         if (IsCareerOpen && Signed != null) Waiting.Enqueue(() => Raise(Signed, handler => handler(signing)));
     }
 

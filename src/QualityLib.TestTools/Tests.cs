@@ -15,7 +15,12 @@ namespace QualityLib.TestTools;
 /// </summary>
 public static class Tests
 {
-    private sealed record Test(string Name, string ModId, bool Fresh, Func<IEnumerable<Wait>> Run);
+    private sealed record Test(string Name, string ModId, bool Fresh, Func<IEnumerable<Wait>> Run, Action? Applies = null, bool Opens = false,
+        Func<IEnumerable<Wait>>? After = null);
+
+    internal static void BuiltIn(string name, string modId, Func<IEnumerable<Wait>> run, bool fresh = false, Action? applies = null, bool opens = false,
+        Func<IEnumerable<Wait>>? after = null) =>
+        All.Add(new(name, modId, fresh, run, applies, opens, after));
 
     private static readonly List<Test> All = new();
 
@@ -49,49 +54,132 @@ public static class Tests
         var config = ConfigOf(modId);
         var keys = config.Keys.Where(k => k.Key == name[^1] && (name.Length == 1 || k.Section.StartsWith(name[0]))).ToList();
         if (keys.Count == 0) throw new TestFailed($"{modId} has no setting called {setting}");
+        _settings?.Remember(config);
         foreach (var key in keys) config[key].SetSerializedValue(value.ToString());
         DayAdvance.Refresh();
         if (CalendarController.Instance != null && !CalendarController.Instance.IsDayInProgress && ContinueLockPatch.SomethingIsWaiting()) CalendarController.Instance.SetButtonActive(false); // As the game does.
     }
 
+    // Keep the tested mods for the whole run. Put any other mod back as soon as the test ends.
+    private static Settings? _settings;
+
+    internal sealed class Settings : IDisposable
+    {
+        private readonly Settings? _previous = _settings;
+        private readonly Dictionary<ConfigFile, (bool Save, Dictionary<ConfigEntryBase, object> Values)> _before = new();
+
+        internal Settings() => _settings = this;
+        internal IEnumerable<ConfigFile> Configs => _before.Keys;
+
+        internal void Remember(ConfigFile config)
+        {
+            if (_before.ContainsKey(config) || _previous?._before.ContainsKey(config) == true) return;
+            _before.Add(config, (config.SaveOnConfigSet, config.Values().ToDictionary(e => e, e => e.BoxedValue)));
+            config.SaveOnConfigSet = false;
+        }
+
+        public void Dispose()
+        {
+            _settings = _previous;
+            foreach (var (config, (save, values)) in _before)
+            {
+                try { foreach (var (entry, value) in values) entry.BoxedValue = value; }
+                finally { config.SaveOnConfigSet = save; }
+            }
+        }
+    }
+
+    // Only the last load of the two paired tests may be passed on. The only work
+    // after this load is a read-only assertion, in the same frame.
+    private sealed record Baseline(int Frame, int Career, int Changes, string Slot, long Date);
+    private static Baseline? _clean;
+    private static Baseline Current() => new(Time.frameCount, GameEvents.Career, GameEvents.Changes, SlotController.CurrentSlot, GlobalValues.CurrentDate.Ticks);
+
+    internal static IEnumerable<Wait> FinishClean(Action verify, Action? inMenu = null)
+    {
+        foreach (var wait in BuiltInCommands.Fresh(null, inMenu)) yield return wait;
+        SaveWriter.WaitForPendingSave();
+        var loaded = Current();
+        verify();
+        _clean = loaded;
+    }
+
+    private static IEnumerable<Test> Claimed(List<Test> chosen, string? shared)
+    {
+        if (shared == null) return chosen;
+        var times = ReadTimes(shared);
+        // Reserve each pair together. Still claim each test separately because
+        // earlier commands in the same batch may have selected just one of them.
+        return chosen.GroupBy(t => t.After == null ? t : chosen.FirstOrDefault(p => p.Run == t.After) ?? t)
+            .OrderByDescending(group => group.Sum(t => times[t.Name]))
+            .Where(group => group.Count() == 1 || Claim(FileOf(shared, group.Key.Name) + ".pair"))
+            .SelectMany(group => group)
+            .Where(t => Claim(FileOf(shared, t.Name)));
+    }
+
     internal static IEnumerable<Wait> RunAll(string[] words)
     {
         // "test shared <folder>" lets several games work through one list: whoever creates a test's file in that folder first runs it.
-        var shared = words.Length > 1 && words[0] == "shared" ? words[1].Replace('?', ' ') : null;
+        var shared = words.Length > 1 && words[0] == "shared" ? Path.GetFullPath(words[1].Replace('?', ' '), BepInEx.Paths.GameRootPath) : null;
         var wanted = string.Join(' ', shared == null ? words : words[2..]);
         var chosen = All.Where(t => wanted is "" or "all" || t.Name.StartsWith(wanted, StringComparison.OrdinalIgnoreCase)).ToList();
         if (chosen.Count == 0) throw new TestFailed($"no test starts with \"{wanted}\". There are: {string.Join(", ", All.Select(t => t.Name))}");
 
-        // The slowest last time go first, so no game is left with a long one at the end.
-        var times = shared == null ? new() : ReadTimes(shared);
-        if (shared != null) chosen = chosen.OrderByDescending(t => times.GetValueOrDefault(t.Name)).ToList();
-
-        var before = chosen.Select(t => t.ModId).Distinct().Select(ConfigOf).Distinct().ToDictionary(c => c, c => c.Values().ToDictionary(e => e, e => e.BoxedValue));
-        foreach (var config in before.Keys) config.SaveOnConfigSet = false;
+        using var before = new Settings();
+        foreach (var id in chosen.Select(t => t.ModId).Distinct()) before.Remember(ConfigOf(id));
         // Everything still happens every frame, but only one in six is drawn. Nobody is looking, and other games may be testing too.
         UnityEngine.Rendering.OnDemandRendering.renderFrameInterval = 6;
         var failed = new List<string>();
         var skipped = 0;
         try
         {
-            var first = true;
+            var haveCareer = false;
             var run = 0;
-            foreach (var test in chosen)
+            Test? previous = null;
+            _clean = null;
+            foreach (var test in Claimed(chosen, shared))
             {
-                if (shared != null && !Claim(shared, test.Name)) continue;
+                var baseline = _clean;
+                _clean = null;
                 run++;
                 var began = Time.realtimeSinceStartup;
-                if (first || test.Fresh) foreach (var wait in BuiltInCommands.Fresh(null)) yield return wait;
-                first = false;
-                Reset(before.Keys);
-                Errors.Take();
-
-                var started = Time.realtimeSinceStartup;
-                var steps = new Steps(test.Run);
+                Runner.TestName = test.Name;
+                var started = began;
+                var prepared = false;
+                if (Errors.Take().Count > 0) baseline = null;
+                var errors = new List<string>();
+                var steps = new Steps(PrepareAndRun);
                 while (!steps.Advance()) yield return Wait.Pause(0f);
+                if (!prepared) started = Time.realtimeSinceStartup;
+
+                IEnumerable<Wait> PrepareAndRun()
+                {
+                    using var others = new Settings();
+                    // Only checks independent of a career. Check again after loading in case a mod reloaded.
+                    test.Applies?.Invoke();
+                    if (!test.Opens)
+                    {
+                        var ready = haveCareer && BuiltInCommands.InCareer && GameEvents.IsCareerOpen;
+                        var reuse = ready && baseline != null && test.After != null && test.After == previous?.Run && baseline == Current();
+                        if (!ready || (test.Fresh && !reuse))
+                            foreach (var wait in BuiltInCommands.Fresh(null)) yield return wait;
+                    }
+                    ResetSettings(before.Configs);
+                    if (!test.Opens) Situation.Clear();
+                    // Some tests count their own expected errors. Keep preparation errors separate.
+                    errors.AddRange(Errors.Take());
+                    started = Time.realtimeSinceStartup;
+                    prepared = true;
+                    test.Applies?.Invoke();
+                    foreach (var wait in test.Run()) yield return wait;
+                }
+                Runner.Timing($"test prep={started - began:F2} body={Time.realtimeSinceStartup - started:F2}");
                 var failure = steps.Failure;
-                var errors = Errors.Take();
+                errors.AddRange(Errors.Take());
                 if (failure == null && errors.Count > 0) failure = "errors were logged: " + string.Join(" | ", errors);
+                previous = failure == null && steps.Skipped == null ? test : null;
+                if (failure != null || (prepared && test.Opens && steps.Skipped != null)) haveCareer = false;
+                else if (prepared) haveCareer = BuiltInCommands.InCareer && GameEvents.IsCareerOpen;
                 if (failure != null) failed.Add(test.Name);
                 else if (steps.Skipped != null) skipped++;
                 Runner.Write($"{(failure != null ? "FAIL" : steps.Skipped != null ? "SKIP" : "PASS")} {test.Name}, {Time.realtimeSinceStartup - started:0.0}s{((failure ?? steps.Skipped) is { } reason ? ": " + reason : "")}");
@@ -101,41 +189,37 @@ public static class Tests
         }
         finally
         {
+            _clean = null;
+            Runner.TestName = null;
             UnityEngine.Rendering.OnDemandRendering.renderFrameInterval = 1;
-            foreach (var (config, values) in before)
-            {
-                foreach (var (entry, value) in values) entry.BoxedValue = value;
-                config.SaveOnConfigSet = true;
-            }
         }
         Runner.Write($"{chosen.Count - failed.Count - skipped} of {chosen.Count} tests passed{(skipped > 0 ? $", {skipped} skipped" : "")}");
         if (failed.Count > 0) throw new TestFailed(string.Join(", ", failed));
     }
 
-    private static string FileOf(string folder, string test) => Path.Combine(folder, string.Concat(test.Select(c => char.IsLetterOrDigit(c) ? c : '-')) + ".txt");
+    internal static string FileOf(string folder, string test) =>
+        Path.Combine(folder, Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(test))) + ".txt");
 
-    private static bool Claim(string folder, string test)
+    private static bool Claim(string path)
     {
-        try { using var file = new FileStream(FileOf(folder, test), FileMode.CreateNew); return true; }
-        catch (IOException) { return false; }
+        try { using var file = new FileStream(path, FileMode.CreateNew); return true; }
+        catch (IOException) when (File.Exists(path)) { return false; }
     }
 
     /// <summary>How long each test took last time, loading included. Kept beside the shared folder.</summary>
     private static Dictionary<string, double> ReadTimes(string folder)
     {
         var last = folder.TrimEnd('/', '\\') + "-last";
-        return All.ToDictionary(t => t.Name, t => File.Exists(FileOf(last, t.Name)) && double.TryParse(File.ReadAllText(FileOf(last, t.Name)), NumberStyles.Float, CultureInfo.InvariantCulture, out var s) ? s : t.Fresh ? 10 : 1);
+        return All.ToDictionary(t => t.Name, t => File.Exists(FileOf(last, t.Name)) && double.TryParse(File.ReadAllText(FileOf(last, t.Name)), NumberStyles.Float, CultureInfo.InvariantCulture, out var s) ? s : t.Opens ? 20 : t.Fresh ? 10 : 1);
     }
 
     internal static IEnumerable<string> Names => All.Select(t => t.Name);
 
-    /// <summary>Defaults everywhere, nothing waiting, and no window open.</summary>
-    private static void Reset(IEnumerable<ConfigFile> configs)
+    private static void ResetSettings(IEnumerable<ConfigFile> configs)
     {
         ModMenu.Close();
         foreach (var config in configs)
             foreach (var entry in config.Values()) entry.BoxedValue = entry.DefaultValue;
-        Situation.Clear();
     }
 
     internal static ConfigFile ConfigOf(string modId) =>

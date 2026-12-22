@@ -63,11 +63,11 @@ internal sealed class MenuWindow
     private List<MenuRow> _shown = new();
     private readonly TextMeshProUGUI _status;
     private MenuPage _page = null!;
+    private bool _leaving;
     internal MenuPage Page => _page;
 
     internal MenuWindow(MenuPage? page)
     {
-        Current?.Close();
         Current = this;
         var root = Overlay.Root;
 
@@ -86,6 +86,7 @@ internal sealed class MenuWindow
 
     internal void Close()
     {
+        if (Current != this) return;
         Current = null;
         Hotkeys.Listen(null);
         Leave();
@@ -114,15 +115,18 @@ internal sealed class MenuWindow
 
     private void Leave()
     {
+        if (_leaving) return;
         Save();
-        if (_page?.Closed != null) Ui.Safely(_page.Title, _page.Closed);
+        _leaving = true;
+        try { if (_page?.Closed != null) Ui.Safely(_page.Title, _page.Closed); }
+        finally { _leaving = false; }
     }
 
     private void ShowStatus() => Ui.Safely("status", () => _status.text = _page.StatusText?.Invoke() ?? "");
 
     private void Save()
     {
-        foreach (var file in _unsaved) file.Save();
+        foreach (var file in _unsaved) if (file.SaveOnConfigSet) file.Save();
         _unsaved.Clear();
     }
 
@@ -131,6 +135,7 @@ internal sealed class MenuWindow
         if (page.Rows.Count == 0 && page.SubPages.Count > 0) page = page.SubPages[0];
         var scrolled = keepScroll && _content != null ? _content.anchoredPosition.y : 0f;
         if (page != _page) Leave();
+        if (Current != this) return;
         Save();
         CloseList();
         Hotkeys.Listen(null);
@@ -424,10 +429,10 @@ internal sealed class MenuWindow
         slider.wholeNumbers = row.Whole;
         slider.value = row.Get();
 
-        var files = _page.Files;
         slider.onValueChanged.AddListener((UnityAction<float>)(Action<float>)(v => Ui.Safely(row.Label, () =>
         {
             // A drag changes the value many times, so the file is written once, when the page closes.
+            var files = _page.Files.Where(file => file.SaveOnConfigSet).ToArray();
             foreach (var file in files) { file.SaveOnConfigSet = false; _unsaved.Add(file); }
             try { row.Set(v); }
             finally { foreach (var file in files) file.SaveOnConfigSet = true; }

@@ -25,6 +25,14 @@ internal static class Runner
     private static int _frame, _ok, _failed;
     private static bool _busy;
 
+    // Timing goes to test-output.txt only, never the game log or a manual benchmark.
+    internal static string? TestName;
+    internal static void Timing(FormattableString detail)
+    {
+        if (_busy && TestName != null)
+            File.AppendAllText(Output, $"TIME {FormattableString.Invariant(detail)} {TestName}\n");
+    }
+
     internal static void Write(string line)
     {
         Plugin.Logger.LogInfo(line);

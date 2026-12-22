@@ -33,22 +33,25 @@ internal static class EventTests
         TestCommands.Register("expect", "expect [more]: remembers today's unplayed matches, for reported. Add more to keep the ones from earlier days.", a => { if (a.Length > 0) Expect(); else StartCounting(); });
         TestCommands.Register("reported", "Checks that every match remembered with expect was reported as finished.", _ => CheckReported());
 
-        Tests.Register("events: opening a career", Mod, CareerIsOpened);
-        Tests.Register("events: finished matches", Mod, MatchesFinish, fresh: true);
+        Tests.BuiltIn("events: opening a career", Mod, CareerIsOpened, opens: true);
+        Tests.BuiltIn("events: finished matches", Mod, MatchesFinish, fresh: true, after: CareerIsOpened,
+            applies: () => SkipIf(OtherMods.Setting("com.gri.emskin", "GameplayChanges") == "true", "the Realism Pack's invitations hold the day until they are answered on its own page. Use expect and reported"));
         Tests.Register("events: signings and renewals", Mod, PeopleSign);
         // The rule does nothing until a test sets an answer.
         Offers.Register(Plugin.Id, offer => _answer?.Invoke(offer) ?? OfferReply.Leave);
         Tests.Register("offers: a bid for your player", Mod, BidsAreAnswered);
         Tests.Register("offers: agreed terms", Mod, TermsAreAnswered);
-        Tests.Register("skip summary: money, matches and answers", Mod, SkipIsReported, fresh: true);
+        Tests.BuiltIn("skip summary: money, matches and answers", Mod, SkipIsReported, fresh: true,
+            applies: QualityTests.NeedsGameInvitations);
         Tests.Register("conditions: amounts are read", Mod, () => { AmountsAreRead(); return Enumerable.Empty<Wait>(); });
-        Tests.Register("conditions: answers follow them", Mod, () => { AnswersFollowConditions(); return Enumerable.Empty<Wait>(); });
+        Tests.BuiltIn("conditions: answers follow them", Mod, () => { AnswersFollowConditions(); return Enumerable.Empty<Wait>(); },
+            applies: () => SkipIf(OtherMods.Setting("com.gri.emskin", "GameplayChanges") == "true", "the Realism Pack books travel itself"));
         Tests.Register("conditions: mistakes ask the player", Mod, () => { MistakesAsk(); return Enumerable.Empty<Wait>(); });
         Tests.Register("messages: shown, clicked and gone", Mod, MessagesShow);
         Tests.Register("windows: a mod's own window", Mod, OwnWindow);
         TestCommands.Register("message", "message <text>: shows a message in the corner for ten seconds.", a => Messages.Show(string.Join(' ', a), 10f, "Show me", () => ModMenu.Open(Window)));
         Tests.Register("saved data: kept with the career", Mod, DataIsKept, fresh: true);
-        Tests.Register("saved data: a damaged file", Mod, DamagedData, fresh: true);
+        Tests.BuiltIn("saved data: a damaged file", Mod, DamagedData, fresh: true, after: DataIsKept);
     }
 
     private static IEnumerable<Wait> CareerIsOpened()
@@ -56,18 +59,23 @@ internal static class EventTests
         var before = _opened;
         foreach (var wait in BuiltInCommands.Fresh(null)) yield return wait;
         Same(1, _opened - before, "times a career was opened");
+        Situation.Clear();
         GamePages.Open("squad");
-        yield return Wait.Pause(0.5f);
+        yield return BuiltInCommands.PageReady("squad", 0.5f, "home");
+        Same("squad", MainWindows._instance._currentWindowName, "the open page");
         GamePages.Open("home");
-        yield return Wait.Pause(0.5f);
+        yield return BuiltInCommands.PageReady("home", 0.5f);
+        Same("home", MainWindows._instance._currentWindowName, "the open page");
         Same(1, _opened - before, "times a career was opened, after changing pages");
-        foreach (var wait in BuiltInCommands.MainMenu()) yield return wait;
-        var refused = false;
-        try { _ = Data.Value; }
-        catch (InvalidOperationException) { refused = true; }
-        Check(refused, "career data could be read in the main menu");
-        foreach (var wait in BuiltInCommands.Fresh(null)) yield return wait;
-        Same(2, _opened - before, "times a career was opened, after going to the main menu and back");
+        foreach (var wait in FinishClean(() => Same(2, _opened - before, "times a career was opened, after going to the main menu and back"), InMenu)) yield return wait;
+
+        static void InMenu()
+        {
+            var refused = false;
+            try { _ = Data.Value; }
+            catch (InvalidOperationException) { refused = true; }
+            Check(refused, "career data could be read in the main menu");
+        }
     }
 
     private static bool HasResult(DataMatch match) => match.Team1Score + match.Team2Score > 0;
@@ -99,13 +107,14 @@ internal static class EventTests
 
     private static IEnumerable<Wait> MatchesFinish()
     {
-        SkipIf(OtherMods.Setting("com.gri.emskin", "GameplayChanges") == "true", "the Realism Pack's invitations hold the day until they are answered on its own page. Use expect and reported");
         StartCounting();
         for (var day = 0; day < 3; day++)
         {
             Situation.Clear();
             Expect();
-            foreach (var wait in BuiltInCommands.Advance(skip: false)) yield return wait;
+            var today = GlobalValues.CurrentDate.Ticks / TimeSpan.TicksPerDay;
+            foreach (var wait in QualityTests.AdvanceWithoutPause(skip: false)) yield return wait;
+            Same(today + 1, GlobalValues.CurrentDate.Ticks / TimeSpan.TicksPerDay, "the day after Continue");
         }
         yield return Wait.Pause(0.2f);
         CheckReported();
@@ -135,14 +144,15 @@ internal static class EventTests
 
     private static IEnumerable<Wait> SkipIsReported()
     {
-        SkipIf(OtherMods.Setting("com.gri.emskin", "GameplayChanges") == "true", "the Realism Pack's invitations hold the day until they are answered on its own page");
         Situation.Clear();
         Tests.Set(Mod, "UnallocatedFunds", "Marketing");
         Tests.Set(Mod, "Summary", "Window");
         Career.AddMoney(BudgetType.UNALLOCATED, 7000);
         var (marketing, from) = (Situation.Budget(BudgetType.MARKETING), new DateTime(GlobalValues.CurrentDate.Ticks).Date);
-        foreach (var wait in BuiltInCommands.Advance(skip: true)) yield return wait;
-        yield return Wait.Pause(0.3f);
+        var previous = Skips.Last;
+        foreach (var wait in QualityTests.AdvanceWithoutPause(skip: true)) yield return wait;
+        yield return BuiltInCommands.Ready(() => Skips.Last != previous && ModMenu.IsOpen, 0.3f);
+        Check(Skips.Last != previous, "no new skip report");
         var report = Skips.Last ?? throw new TestFailed("there is no report");
         var to = new DateTime(GlobalValues.CurrentDate.Ticks).Date;
         Check(report.Days > 0, "no days were skipped");
@@ -163,7 +173,6 @@ internal static class EventTests
 
     private static void AnswersFollowConditions()
     {
-        SkipIf(OtherMods.Setting("com.gri.emskin", "GameplayChanges") == "true", "the Realism Pack books travel itself");
         Career.AddMoney(BudgetType.OPERATIONAL, 3_000_000);
         var operating = Situation.Budget(BudgetType.OPERATIONAL);
 
@@ -267,15 +276,15 @@ internal static class EventTests
 
         Fill();
         ModMenu.Open(window);
-        yield return Wait.Pause(0.1f);
+        yield return BuiltInCommands.Ready(() => MenuWindow.Current?.Page == window && Shows("2 listed"), 0.1f);
         Check(Shows("Players for sale") && Shows("2 listed") && Shows("Player 1"), "the window doesn't show its title and rows");
         Check(!Shows("Skip day"), "the window lists the options pages");
         BuiltInCommands.Click("Player 1");
-        yield return Wait.Pause(0.1f);
+        yield return BuiltInCommands.Ready(() => Shows("1 listed") && !Shows("Player 1"), 0.1f);
         Check(Shows("1 listed") && !Shows("Player 1"), "the window didn't change after a click");
         ModMenu.Close();
         ModMenu.Open();
-        yield return Wait.Pause(0.1f);
+        yield return BuiltInCommands.Ready(() => ModMenu.IsOpen && MenuWindow.Current?.Page != window, 0.1f);
         Check(!Shows("Players for sale"), "the menu opened the window instead of the options");
         ModMenu.Close();
     }
@@ -401,13 +410,10 @@ internal static class EventTests
 
         Data.Value.Count = 9;
         Save();
-        foreach (var wait in BuiltInCommands.MainMenu()) yield return wait;
-        Check(BackupStorage.Restore("quality-test", slot), "the backup could not be restored");
-        foreach (var wait in BuiltInCommands.Load(slot)) yield return wait;
+        foreach (var wait in BuiltInCommands.Load(slot, () => Check(BackupStorage.Restore("quality-test", slot), "the backup could not be restored"))) yield return wait;
         Same(7, Data.Value.Count, "the count after going back to a backup");
 
-        foreach (var wait in BuiltInCommands.Fresh(null)) yield return wait;
-        Same(0, Data.Value.Count, "the count in a career that never had any");
+        foreach (var wait in FinishClean(() => Same(0, Data.Value.Count, "the count in a career that never had any"))) yield return wait;
     }
 
     private static IEnumerable<Wait> DamagedData()
@@ -416,9 +422,8 @@ internal static class EventTests
         Data.Value.Count = 3;
         Save();
         var file = Data.FilePath;
-        foreach (var wait in BuiltInCommands.MainMenu()) yield return wait;
-        File.WriteAllText(file, "{ \"Count\": 3, ");
-        foreach (var wait in BuiltInCommands.Load(slot)) yield return wait;
+        Check(!File.Exists(file + ".unreadable"), "an old copy of the damaged file is already there");
+        foreach (var wait in BuiltInCommands.Load(slot, () => File.WriteAllText(file, "{ \"Count\": 3, "))) yield return wait;
         Same(0, Data.Value.Count, "the count when the file can't be read");
         Check(File.Exists(file + ".unreadable"), "the damaged file was not kept");
         Same(1, Errors.Take().Count, "errors logged");

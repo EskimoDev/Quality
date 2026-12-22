@@ -37,34 +37,51 @@ public static class Negotiations
     internal static bool IsAccepting => _accepting != null || _moving;
 
     /// <summary>On the day of a sale, the player being sold still has to agree to the new club.</summary>
-    internal static void BeginMove(ContractOffer offer) => _moving = Ask.Any(_alwaysAccepted, offer);
+    internal static Action? BeginMove(ContractOffer offer)
+    {
+        _moving = Ask.Any(_alwaysAccepted, offer);
+        return _moving ? CoverPrice(offer) : null;
+    }
 
-    internal static void EndMove() => _moving = false;
+    internal static void EndMove(Action? restore)
+    {
+        _moving = false;
+        restore?.Invoke();
+    }
 
     /// <summary>The price asked while a sale is being accepted, or 0.</summary>
     internal static int AskingPrice => _accepting is { } offer && DataTeam.IsOwnedByUser(offer.TeamOutput) ? offer.TransferPrice : 0;
 
     /// <summary>The game always takes an offer that meets the other side's latest quote, so make the offer its own quote.</summary>
-    internal static void Begin(ContractOffer offer)
+    internal static Action? Begin(ContractOffer offer)
     {
         _accepting = null;
-        if (!Ask.Any(_alwaysAccepted, offer)) return;
+        if (!Ask.Any(_alwaysAccepted, offer)) return null;
         _before = (offer.CounterOffer, offer.CounterOfferDate);
         offer.Points = 100; // Points add up over the talks: 5 is a yes, -5 is a no.
         offer.CounterOffer = offer.TransferPrice;
         offer.CounterOfferDate = offer.CreateDate;
         _accepting = offer;
-
-        // A club that agrees still backs out if it can't pay the asking price, so it finds the money for this one deal.
-        var buyer = string.IsNullOrEmpty(offer.TeamInput) ? null : DataTeams.Get(offer.TeamInput);
-        if (buyer != null && !DataTeam.IsOwnedByUser(buyer) && buyer.TransferBudget < offer.TransferPrice) buyer.TransferBudget = offer.TransferPrice;
+        return CoverPrice(offer);
     }
 
-    internal static void End()
+    // The buyer must be able to pay both when answering and on sale day. Take back any unspent advance each time.
+    private static Action? CoverPrice(ContractOffer offer)
     {
-        if (_accepting is not { } offer) return;
+        var buyer = string.IsNullOrEmpty(offer.TeamInput) ? null : DataTeams.Get(offer.TeamInput);
+        if (buyer == null || DataTeam.IsOwnedByUser(buyer) || buyer.TransferBudget >= offer.TransferPrice) return null;
+        var before = buyer.TransferBudget;
+        var price = offer.TransferPrice;
+        buyer.TransferBudget = price;
+        return () => { if (buyer.TransferBudget == price) buyer.TransferBudget = before; };
+    }
+
+    internal static void End(Action? restore)
+    {
+        var offer = _accepting;
         _accepting = null;
-        if (offer.CounterOffer != offer.TransferPrice) return; // The game has made a quote of its own since.
+        restore?.Invoke();
+        if (offer == null || offer.CounterOffer != offer.TransferPrice) return; // The game has made a quote of its own since.
         offer.CounterOffer = _before.Quote;
         offer.CounterOfferDate = _before.Date;
     }
@@ -84,15 +101,16 @@ internal static class OfferReplyPatch
     }.Select(name => AccessTools.Method(typeof(OfferResponseEngine), name));
 
     [HarmonyPriority(Priority.First)] // Before any mod that answers the offer itself.
-    private static void Prefix(ContractOffer contractOffer)
+    private static void Prefix(ContractOffer contractOffer, out Action? __state)
     {
-        try { Negotiations.Begin(contractOffer); }
+        __state = null;
+        try { __state = Negotiations.Begin(contractOffer); }
         catch (Exception e) { Plugin.Logger.LogError($"Could not have an offer accepted: {e}"); }
     }
 
-    private static void Finalizer()
+    private static void Finalizer(Action? __state)
     {
-        try { Negotiations.End(); }
+        try { Negotiations.End(__state); }
         catch (Exception e) { Plugin.Logger.LogError($"Could not finish an offer: {e}"); }
     }
 }
@@ -154,13 +172,18 @@ internal static class SniperCoverPatch
 [HarmonyPatch(typeof(ContractEngine), nameof(ContractEngine.ProcessDueSellerSideTransfer))]
 internal static class SaleDayPatch
 {
-    private static void Prefix(ContractOffer transferOffer)
+    private static void Prefix(ContractOffer transferOffer, out Action? __state)
     {
-        try { Negotiations.BeginMove(transferOffer); }
+        __state = null;
+        try { __state = Negotiations.BeginMove(transferOffer); }
         catch (Exception e) { Plugin.Logger.LogError($"Could not have a sale accepted: {e}"); }
     }
 
-    private static void Finalizer() => Negotiations.EndMove();
+    private static void Finalizer(Action? __state)
+    {
+        try { Negotiations.EndMove(__state); }
+        catch (Exception e) { Plugin.Logger.LogError($"Could not finish a sale: {e}"); }
+    }
 }
 
 [HarmonyPatch(typeof(PlayerPersonalWillingnessCalculator), nameof(PlayerPersonalWillingnessCalculator.EvaluateBuyerRefusal),

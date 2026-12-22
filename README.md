@@ -11,9 +11,9 @@
 
 [Install](#installation) · [All options](https://eskimodev.github.io/Quality/players) · [For modders](#for-modders) · [Docs](https://eskimodev.github.io/Quality/)
 
-![Version](https://img.shields.io/badge/version-0.11.0-orange)
+![Version](https://img.shields.io/badge/version-0.11.1-orange)
 ![Game version](https://img.shields.io/badge/game-1.1.4.8-informational)
-![Loader](https://img.shields.io/badge/loader-BepInEx%206-informational)
+![Loader](https://img.shields.io/badge/loader-EM26%20ModKit-informational)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 <img src="docs/assets/menu-skip-day.png" alt="Quality's Skip day page, with automatic answers for money, travel and events" width="720">
@@ -75,14 +75,9 @@ Cheats are off until you turn them on. **Cheat mode** then keeps them one click 
 
 ## Installation
 
-There is no packaged download yet, so for now you [build it yourself](#build-it). You also need a mod loader:
+There is no packaged download yet, so for now you [build it yourself](#build-it). You also need [EM26 ModKit](https://www.nexusmods.com/esportsmanager2026/mods/66) 2.3.0, the mod loader Quality is made for and tested with.
 
-| Loader | Testing |
-|---|---|
-| [EM26 ModKit](https://www.nexusmods.com/esportsmanager2026/mods/66) 2.3.0 | **Recommended.** Tested, and other mods for this game need it. |
-| [BepInEx 6](https://builds.bepinex.dev/projects/bepinex_be) build 794, Unity IL2CPP, Windows x64 | Also tested |
-
-1. **Install one loader** by extracting it beside `EsportsManager.exe`. To move from BepInEx to ModKit, extract ModKit over it.
+1. **Install ModKit** by extracting it beside `EsportsManager.exe`. If you have plain BepInEx, extract ModKit over it.
 2. **Start the game once.** The first start takes longer while the loader prepares its files.
 3. **Copy Quality in.** Put the `Quality` and `QualityLib` folders in `BepInEx/plugins`.
 4. **Choose your answers** in the game under **Settings → Quality**.
@@ -138,7 +133,7 @@ Match days, transfer and contract offers, holiday and injury chats, and requests
 <details>
 <summary>Does it work with other mods?</summary>
 
-It works together with the [iamgri mod](https://www.nexusmods.com/esportsmanager2026/mods/86), as a skin and with its Realism Pack. That mod does a few of the same things itself, such as tournament invitations. [See which ones](https://eskimodev.github.io/Quality/players#with-the-iamgri-mod).
+Quality was last tested with the [iamgri mod](https://www.nexusmods.com/esportsmanager2026/mods/86) in version 0.11.0, as a skin and with its Realism Pack. That mod does a few of the same things itself, such as tournament invitations. [See which ones](https://eskimodev.github.io/Quality/players#with-the-iamgri-mod).
 </details>
 
 <details>

@@ -38,6 +38,38 @@ if (Test-Path (Join-Path $Game '..\..\appmanifest_2749950.acf')) { throw 'That i
 function Get-Copy { Get-Process EsportsManager -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $exe } }
 function Close-Copy { Get-Copy | ForEach-Object { [void]$_.CloseMainWindow(); if (-not $_.WaitForExit(20000)) { $_.Kill(); $_.WaitForExit() } } }
 
+function Assert-TestResults($Lines, $Commands) {
+    # Only the "tests" command lists names. Other commands can print indented lines too.
+    $names = [Collections.Generic.HashSet[string]]::new()
+    $listing = $false
+    foreach ($line in $Lines) {
+        if ($listing -and $line.StartsWith('  ')) { [void]$names.Add($line.Substring(2)) }
+        else { $listing = $line -eq '> tests' }
+    }
+    if (-not $names.Count) { throw 'The games did not list any tests.' }
+
+    # Overlapping prefixes share a claim, so expect each full name once.
+    $counts = [Collections.Generic.Dictionary[string,int]]::new()
+    foreach ($command in $Commands) {
+        $prefix = $command.Substring(4).Trim() -replace ' +', ' '
+        $found = $false
+        foreach ($name in $names) {
+            if ($prefix -ceq 'all' -or $name.StartsWith($prefix, [StringComparison]::OrdinalIgnoreCase)) {
+                $counts[$name] = 0
+                $found = $true
+            }
+        }
+        if (-not $found) { throw "No test starts with '$prefix'." }
+    }
+    foreach ($line in $Lines) {
+        if ($line -match '^(PASS|FAIL|SKIP) (.+?), \d+[.,]\d+s($|: )' -and $counts.ContainsKey($Matches[2])) { $counts[$Matches[2]]++ }
+    }
+    $wrong = foreach ($name in $counts.Keys) {
+        if ($counts[$name] -ne 1) { "Expected one result for '$name', got $($counts[$name])." }
+    }
+    if ($wrong) { throw ($wrong -join [Environment]::NewLine) }
+}
+
 $projects = foreach ($folder in $Mods) {
     $files = @(Get-ChildItem -LiteralPath $folder -Filter '*.csproj' -File)
     if ($files.Count -ne 1) { throw "Expected one .csproj in $folder, found $($files.Count)." }
@@ -97,7 +129,7 @@ if ($Games -gt 1) {
         robocopy "$loader\plugins" "$folder\BepInEx\plugins" /MIR /IS /IT /NFL /NDL /NJH /NJS /NP | Out-Null
         if ($LASTEXITCODE -ge 8) { throw "Could not copy the mods to $folder" }
         Remove-Item "$folder\BepInEx\test-output.txt" -ErrorAction SilentlyContinue
-        [IO.File]::WriteAllLines("$folder\BepInEx\test-commands.txt", [string[]]@($Commands | ForEach-Object { "test shared $($shared.Replace(' ', '?')) $($_.Substring(4).Trim())".Trim() }))
+        [IO.File]::WriteAllLines("$folder\BepInEx\test-commands.txt", [string[]]@('tests'; $Commands | ForEach-Object { "test shared $($shared.Replace(' ', '?')) $($_.Substring(4).Trim())".Trim() }))
         $process = Start-Process "$folder\EsportsManager.exe" -WorkingDirectory $folder -WindowStyle Minimized -ArgumentList '-logFile', "`"$folder\test-player.log`"" -PassThru
         $process.PriorityClass = 'BelowNormal'; $process
     }
@@ -112,6 +144,7 @@ if ($Games -gt 1) {
     $lines -match '^(PASS|SKIP) '; $lines -match '^FAIL '; $failed = @($lines -match '^FAIL ').Count
     "$(@($lines -match '^PASS ').Count) passed, $(@($lines -match '^SKIP ').Count) skipped, $failed failed in $([int]$clock.Elapsed.TotalSeconds) seconds"
     if ($problem) { throw $problem }
+    Assert-TestResults $lines $Commands
     if ($failed -or @($lines -like 'DONE *' -notlike '*, 0 failed,*').Count) { exit 1 }
     exit 0
 }

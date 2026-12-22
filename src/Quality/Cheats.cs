@@ -70,7 +70,15 @@ internal sealed class Cheats
         WhenOn(() => _offers.Value, () => Negotiations.AlwaysAccepted += _ => _on.Value && _offers.Value);
         WhenOn(() => _sponsors.Value, () => Negotiations.SponsorAlwaysSigns += _ => _on.Value && _sponsors.Value);
         WhenOn(() => _injuries.Value, () => People.NeverInjured += _ => _on.Value && _injuries.Value);
-        WhenOn(() => _morale.Value, () => People.MoraleHeld += _ => _on.Value && _morale.Value);
+        WhenOn(() => _morale.Value, () =>
+        {
+            People.MoraleHeld += _ => _on.Value && _morale.Value;
+            GameEvents.Signed += signing =>
+            {
+                if (_on.Value && _morale.Value && !signing.IsRenewal && signing.To is { } team && (IsMain(team) || IsAcademy(team)))
+                    signing.Person.MentalStatus?.ShiftStatus((int)MentalStatusType.Charged, MentalChangeReason.MoraleRecovery);
+            };
+        });
         WhenOn(() => _loyal.Value, () => People.NeverUnsettled += _ => _on.Value && _loyal.Value);
         WhenOn(() => _scouted.Value, () => People.FullyScouted += () => _on.Value && _scouted.Value);
         WhenOn(() => _cohesion.Value, () => People.FullCohesion += _ => _on.Value && _cohesion.Value);

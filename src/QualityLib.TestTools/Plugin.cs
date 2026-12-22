@@ -34,6 +34,7 @@ public sealed class Plugin : BasePlugin
         EventTests.Register();
         StatsTests.Register();
         MailTests.Register();
+        LibraryTests.Register();
         Bench.Register(new Harmony(Id + ".bench"));
         new Harmony(Id).CreateClassProcessor(typeof(Runner)).Patch();
         Logger.LogInfo("Ready.");

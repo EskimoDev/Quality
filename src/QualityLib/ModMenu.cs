@@ -15,7 +15,7 @@ namespace QualityLib;
 ///     .Toggle("Show scores", scoresEntry, "Shown above the map.")
 ///     .Slider("Volume", volumeEntry, 0, 100);
 /// </code>
-/// Changes are saved straight away to the mod's own BepInEx config file, never to a save.
+/// Changes follow the mod's BepInEx saving setting. Sliders wait until the page closes to save.
 /// </summary>
 public static class ModMenu
 {
@@ -35,7 +35,12 @@ public static class ModMenu
     /// <summary>Opens the menu over whatever is on screen, on this page or the last one used.</summary>
     public static void Open(MenuPage? page = null)
     {
-        if (page != null || Pages.Count > 0) Ui.Safely("opening the menu", () => new MenuWindow(page));
+        if (page == null && Pages.Count == 0) return;
+        Ui.Safely("opening the menu", () =>
+        {
+            Close();
+            if (!IsOpen) new MenuWindow(page); // OnClosed may already have opened another window.
+        });
     }
 
     /// <summary>

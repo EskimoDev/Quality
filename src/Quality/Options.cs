@@ -27,7 +27,7 @@ internal sealed class Options
 
     internal Options(ConfigFile file)
     {
-        _funds = file.Bind(Section, "UnallocatedFunds", FundsChoice.AskMe, "Budget that receives all unallocated money.");
+        _funds = file.Bind(Section, "UnallocatedFunds", FundsChoice.AskMe, "Budget that receives as much unallocated money as fits.");
         _scouts = Offer("ScoutTips", "Answer to scouts suggesting a player. Accept opens the transfer offer, so the skip stops there.");
         _flights = Offer("BusinessClassFlights", "Answer to the business-class travel offer.");
         _hotels = Offer("FiveStarHotels", "Answer to the five-star hotel offer.");

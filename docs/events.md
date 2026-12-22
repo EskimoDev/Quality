@@ -31,7 +31,7 @@ GameEvents.Signed += signing =>
 
 To act before or after each day, use [`DayAdvance`](prompts).
 
-Events arrive on the next frame, on the main thread, when the game has finished with them. It is safe to change things then. A day can finish many matches, so keep `MatchFinished` quick.
+Events arrive on the next frame, on the main thread, when the game has finished with them. It is safe to change things then. Any events your handler causes wait for the following frame. A day can finish many matches, so keep `MatchFinished` quick.
 
 ## Keep data with each career
 
@@ -53,6 +53,6 @@ Saved.Value.Wins++;
 - **The game's backups include it.** Going back to one brings your data back with it.
 - **It can't break a save.** The game writes the career first, and your data goes in a file of its own: `Mods/my.mod.id.json` in the career's folder.
 - **Keep ids, not game objects.** The data is stored as JSON, so save `player.Id` rather than the player.
-- **Make one per mod**, when your mod loads. `Value` throws in the main menu, because no career is open there.
+- **Make one per mod**, when your mod loads. Ids that differ only in capital letters count as the same id. `Value` throws in the main menu, because no career is open there.
 
 If you rename or remove a property later, old careers still load. Missing values keep their defaults.

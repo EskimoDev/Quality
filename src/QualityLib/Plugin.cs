@@ -14,7 +14,7 @@ namespace QualityLib;
 public sealed class Plugin : BasePlugin
 {
     public const string Id = "eskimodev.qualitylib";
-    public const string Version = "0.11.0";
+    public const string Version = "0.11.1";
 
     internal static ManualLogSource Logger = null!;
     private static readonly Harmony Harmony = new(Id);

@@ -16,7 +16,7 @@ Install it only in a **second copy** of the game. It gives that copy its own sav
 2. Add a file called `steam_appid.txt` containing `2749950`, so the copy starts by itself.
 3. Build `src/QualityLib.TestTools` and copy the DLL into `BepInEx/plugins/QualityLib.TestTools`.
 4. Start `EsportsManager.exe` in the copy with Steam running, and create a career. Its slot number is the folder name in `TestSaves/Save`.
-5. Run the command `baseline <slot>`. That keeps the career as the clean one every test starts from.
+5. Run the command `baseline <slot>`. That keeps a clean copy of the career for the tests.
 
 {: .note }
 A mod can work out the save folder in its own way. When you test together with someone else's mod, look once at the dates in your real save folder (`LocalLow/NeuronaGames/EsportsManager/Save`, in your Windows user folder) to see that nothing changed there.
@@ -46,9 +46,17 @@ FAIL cheats: free shop, 0.1s: the bill should be 0 but is 120
 
 Every test starts with the mod on its default settings and nothing waiting, and your settings are put back afterwards. A test also fails if the game or a mod logs an error while it runs.
 
+Only the test output has `TIME` lines. They give seconds for each load, each Continue or Skip including retries, and each test. `prep` includes any load the runner does. `body` includes loads the test starts itself.
+
+Quality's tests wait for the day to finish or the page to open. If they can't tell, they wait as long as before. They turn off the pause between days while advancing, except when checking the pause or comparing two weeks.
+
 With `-Games`, each extra game gets a small folder in `_workers` that uses the same game data. To remove one, delete the `EsportsManager_Data` link inside it first, then the folder.
 
+When several games share the tests, the script checks that each requested test gave one result, even if two commands asked for it.
+
 Tests share one career unless they ask for a clean one with `fresh: true`. Loading takes most of the time, so ask only if an earlier test could get in the way.
+
+The runner checks which built-in tests apply before loading. Two tests can use the clean career the previous test just opened. The finished matches test can follow the career opening test, and the damaged file test can follow the saved data test. You can still run each on its own.
 
 ## Write a test
 
@@ -63,6 +71,8 @@ static IEnumerable<Wait> RestTest()
     Tests.Same(0, CountTired(), "tired players");
 }
 ```
+
+`Tests.Set` can also change another mod's settings. The runner puts them back when the test ends, even if it fails or skips.
 
 `Tests.Check` fails with your own message, and `Tests.SkipIf` ends a test that doesn't apply. Check something your mod doesn't set itself, and check that it does *not* happen with the option off.
 
@@ -116,7 +126,7 @@ state
 | `wait <seconds>` | Only needed for things no command waits for |
 | `hooks`, `hooks <text>` | List game functions that Quality and another mod both change, or everything changed with that text in its name |
 | `state`, `teams`, `invites`, `tournaments`, `lock` | Show the career, squads, invitations, schedule, and whether Continue can be pressed |
-| `chat <subject> <role>`, `bench`, `lawsuit`, `bonus`, `sponsorincome` | Raise a prompt through the game's own functions |
+| `chat <subject> <role>`, `benchchat`, `lawsuit`, `bonus`, `sponsorincome` | Raise a prompt through the game's own functions. With `benchchat`, a player asks for playing time |
 | `invite <tournament id> main` or `academy` | Send an invitation early |
 | `academy <points>` | Make sure there is an academy, and hold its ranking points at this number or more |
 | `settle` | Answer waiting prompts without moving to the next day |
@@ -132,7 +142,7 @@ state
 | `bid <fee>`, `wage <wage> <months>`, `sign`, `target` | Sign one player step by step, over several days |
 | `deals` | List open offers, agreed moves and the newest emails |
 | `sponsors <count>`, `injuries`, `sadden`, `scouted`, `shop` | Put the game in that situation and count what happens |
-| `bench days 28`, `bench load 2`, `bench save 3`, `bench pages`, `bench frames 30` | Measure the game's speed. Add a number after the days to limit frames a second |
+| `bench`, `bench days 28`, `bench load 2`, `bench save 3`, `bench pages`, `bench frames 30` | Measure the game's speed. `bench` alone measures frames for one second. Add a number after the days to limit frames a second |
 | `speed on`, `speed off`, `speed check`, `checked` | Turn the speed-ups on or off, or check every remembered answer |
 | `world` | Print a fingerprint of every player and club, to compare two runs |
 | `expect`, `expect more`, `reported` | Remember today's matches, add another day's, then check that each one was reported as finished |
@@ -152,6 +162,8 @@ state
 | `ignore`, `clearemails`, `add <budget> <amount>` | Clear chats, clear emails, change a budget |
 
 ## Your own commands
+
+Command names ignore case. If two commands have the same name, the first one stays and the test tools log an error.
 
 ```csharp
 TestCommands.Register("tired", "Lists tired players.", words => TestCommands.Print("nobody is tired"));

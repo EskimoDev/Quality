@@ -16,6 +16,10 @@ internal static class QualityTests
     private const string Quality = "eskimodev.quality";
     private const string Iamgri = "com.gri.emskin";
 
+    internal static void NeedsGameInvitations() => SkipIf(HasRealismPack, "the Realism Pack's invitations hold the day until they are answered on its own page");
+
+    private static void InvitationsApply() => SkipIf(HasRealismPack, "the Realism Pack has invitations of its own");
+
     private static bool HasRealismPack => OtherMods.Setting(Iamgri, "GameplayChanges") == "true";
 
     internal static void Register()
@@ -26,7 +30,7 @@ internal static class QualityTests
         Now("library: says what a game update broke", UpdateMessages);
 
         Now("skip day: unallocated funds", Funds);
-        Now("skip day: income emails", Income);
+        Now("skip day: income emails", Income, applies: () => SkipIf(OtherMods.Setting(Iamgri, "AutoAllocate") == "true", "the iamgri mod shares out this income itself"));
         Now("skip day: legal cases", LegalCases);
         Now("skip day: a fine you can't afford is left to you", UnaffordableFine);
         Now("skip day: sponsor goals", SponsorGoalRewards);
@@ -36,13 +40,13 @@ internal static class QualityTests
         Chat("staff requests", "StaffRequests", StaffRole.CEO, DialogSubject.technical_training_of_the_team, DialogSubject.psychology_training_of_the_team, DialogSubject.physio_training_of_the_team,
             DialogSubject.sponsors_needed, DialogSubject.sponsors_better, DialogSubject.increase_the_transfer_budget, DialogSubject.purchasing_new_peripherals);
         Now("skip day: benched players", () => ChatIsAnswered("BenchedPlayers", () => TalkEventEngine.Instance.CreateDialogBySubject(DialogSubject.bench_sitting, BuiltInCommands.Player(), "")));
-        Now("skip day: scout tips", ScoutTips);
+        Now("skip day: scout tips", ScoutTips, applies: () => SkipIf(HasRealismPack, "the Realism Pack doesn't raise this chat"));
         Now("skip day: training plans", TrainingPlans);
 
-        Now("tournaments: main team", () => InvitationsAreAnswered(GlobalValues.DataTeam, "Main team tournaments", t => t.IsParticipant), fresh: true);
-        Now("tournaments: academy", () => InvitationsAreAnswered(Academy(), "Academy tournaments", t => t.IsAcademyParticipant), fresh: true);
-        Now("cheats: both teams in one tournament", BothTeamsEnter, fresh: true);
-        Now("tournaments: one of two invitations is taken", OneIsTaken, fresh: true);
+        Now("tournaments: main team", () => InvitationsAreAnswered(GlobalValues.DataTeam, "Main team tournaments", t => t.IsParticipant), fresh: true, applies: InvitationsApply);
+        Now("tournaments: academy", () => InvitationsAreAnswered(Academy(), "Academy tournaments", t => t.IsAcademyParticipant), fresh: true, applies: InvitationsApply);
+        Now("cheats: both teams in one tournament", BothTeamsEnter, fresh: true, applies: InvitationsApply);
+        Now("tournaments: one of two invitations is taken", OneIsTaken, fresh: true, applies: InvitationsApply);
         Now("cheats: both teams win against each other", BothWin);
         Now("menu: reset covers every setting", ResetCoversAll);
         Now("settings: a choice that doesn't exist", UnknownChoice);
@@ -55,14 +59,17 @@ internal static class QualityTests
         Now("cheats: scouting", () => Cheat("FullyScouted", () => Hidden().SkillsHidden + Hidden().Missing));
         Now("cheats: loyal players", () => Cheat("LoyalPlayers", () => Unrest() is var (raises, bench, leave) ? raises + bench + leave : 0));
         Now("cheats: free shop", FreeShop);
-        Tests.Register("cheats: whole shop unlocked", Quality, ShopUnlocked, fresh: true); // The free shop test buys the best basecamp, which unlocks everything.
+        Tests.BuiltIn("cheats: whole shop unlocked", Quality, ShopUnlocked, fresh: true,
+            applies: () => SkipIf(OtherMods.IsLoaded(Iamgri), "the iamgri mod's shop page has a lock of its own")); // The free shop test buys the best basecamp, which unlocks everything.
         Now("cheats: morale, form, fitness and cohesion", Condition);
         Now("cheats: money and people", MoneyAndPeople);
         Now("cheats: ranking points", RankingPoints);
-        Now("cheats: set off events", SetOffEvents);
+        Now("cheats: set off events", SetOffEvents, applies: () => SkipIf(OtherMods.Setting(Iamgri, "AutoAllocate") == "true", "the iamgri mod shares out media revenue itself"));
 
-        Tests.Register("skipping: 7 days, longer, and to a date", Quality, Skipping, fresh: true);
-        Tests.Register("speed: a week ends the same", Quality, Bench.SameResults);
+        Tests.BuiltIn("skipping: 7 days, longer, and to a date", Quality, Skipping, fresh: true, applies: NeedsGameInvitations);
+        Tests.BuiltIn("speed: a week ends the same", Quality, Bench.SameResults, opens: true,
+            applies: () => SkipIf(GameCheck.PartsOff.Contains("faster transfer market"), "another mod has its own version of this"));
+        Now("speed: pause between days", PauseBetweenDays);
         Tests.Register("menu: every page opens", Quality, MenuPages);
         Tests.Register("menu: button on the Settings page", Quality, SettingsPageButton);
         Tests.Register("cheat mode: button on screen", Quality, CheatModeButton);
@@ -79,7 +86,8 @@ internal static class QualityTests
         Same(("Off, because another mod changes the same thing: match results", true), GameCheck.Describe(GameCheck.TestedOn, none, some[1..])!.Value, "the message with a clashing mod");
     }
 
-    private static void Now(string name, Action run, bool fresh = false) => Tests.Register(name, Quality, () => { run(); return Enumerable.Empty<Wait>(); }, fresh);
+    private static void Now(string name, Action run, bool fresh = false, Action? applies = null) =>
+        Tests.BuiltIn(name, Quality, () => { run(); return Enumerable.Empty<Wait>(); }, fresh, applies);
 
     private static void Set(string setting, object value) => Tests.Set(Quality, setting, value);
 
@@ -124,7 +132,6 @@ internal static class QualityTests
 
     private static void Income()
     {
-        SkipIf(OtherMods.Setting(Iamgri, "AutoAllocate") == "true", "the iamgri mod shares out this income itself");
         Set("UnallocatedFunds", "Transfers"); // The bonus itself arrives as unallocated money.
         Check(Trigger.MediaRevenue(), "no media revenue could be sent");
         AsksFirst("an income email");
@@ -184,10 +191,9 @@ internal static class QualityTests
 
     private static void Chat(string name, string setting, StaffRole from, params DialogSubject[] subjects) => Now($"skip day: {name}", () =>
     {
-        SkipIf(HasRealismPack && from == StaffRole.EventManager && subjects.Length == 1, "the Realism Pack books travel itself");
         Career.AddMoney(BudgetType.OPERATIONAL, 10_000_000);
         foreach (var subject in subjects) ChatIsAnswered(setting, () => BuiltInCommands.Chat(subject, from), subject.ToString());
-    });
+    }, applies: () => SkipIf(HasRealismPack && from == StaffRole.EventManager && subjects.Length == 1, "the Realism Pack books travel itself"));
 
     private static void ChatIsAnswered(string setting, Action raise, string what = "a chat")
     {
@@ -207,7 +213,6 @@ internal static class QualityTests
 
     private static void ScoutTips()
     {
-        SkipIf(HasRealismPack, "the Realism Pack doesn't raise this chat");
         Check(Trigger.ScoutTip(), "there is no scout to give a tip");
         AsksFirst("a scout tip");
         Set("ScoutTips", "Decline");
@@ -249,7 +254,6 @@ internal static class QualityTests
     /// <summary>A tier 4 that ends in time must not be turned down for a tier 3 that is itself turned down to wait for a tier 2.</summary>
     private static void OneIsTaken()
     {
-        SkipIf(HasRealismPack, "the Realism Pack has invitations of its own");
         var today = GlobalValues.CurrentDate.Date;
         var all = Invitations.Scheduled.ToList();
         DataTournament Next(TournamentType tier) => all.Where(t => t.Tier == tier && t.State == TournamentState.Upcoming).OrderBy(t => t.DateStart.Ticks).First();
@@ -312,7 +316,6 @@ internal static class QualityTests
 
     private static void BothTeamsEnter()
     {
-        SkipIf(HasRealismPack, "the Realism Pack has invitations of its own");
         foreach (var section in new[] { "Main team tournaments", "Academy tournaments" }) Set($"{section}:WaitDays", 0);
         foreach (var section in new[] { "Main team tournaments", "Academy tournaments" })
             foreach (var tier in new[] { "Major", "Tier1", "Tier2", "Tier3", "Tier4" }) Set($"{section}:{tier}", "Accept");
@@ -335,7 +338,6 @@ internal static class QualityTests
 
     private static void InvitationsAreAnswered(DataTeam team, string section, Func<DataTournament, bool> isIn)
     {
-        SkipIf(HasRealismPack, "the Realism Pack has invitations of its own");
         var next = Invitations.Scheduled.Where(t => t.State == TournamentState.Upcoming).OrderBy(t => t.DateStart.Ticks).ToList();
         // Worst first, because a team that is signed up only switches to a better tier.
         var before = new List<DataTournament>();
@@ -446,17 +448,19 @@ internal static class QualityTests
 
     private static IEnumerable<Wait> ShopUnlocked()
     {
-        SkipIf(OtherMods.IsLoaded(Iamgri), "the iamgri mod's shop page has a lock of its own");
         int Locked() => BuiltInCommands.Active<ShopItemView>().Count(v => v._lockedContainer.activeSelf);
         IEnumerable<Wait> ShowBest()
         {
             GamePages.Open("home");
-            yield return Wait.Pause(0.4f);
+            yield return BuiltInCommands.PageReady("home", 0.4f, "shop");
             Check(GamePages.Open("shop"), "the shop didn't open");
             yield return Wait.Until(() => BuiltInCommands.Active<ShopItemView>().Length > 0, "the shop's items");
-            yield return Wait.Pause(0.4f);
+            yield return BuiltInCommands.Ready(() => GamePages.IsOpen && MainWindows._instance._currentWindowName == "shop"
+                && BuiltInCommands.Active<ShopItemView>().Length > 0, 0.4f);
             // The most expensive items are on the last page.
-            foreach (var view in BuiltInCommands.Active<ShopItemView>()) view.Init(DataShopItems.GetBestOf(TypeShopItem.MOUSE));
+            var views = BuiltInCommands.Active<ShopItemView>();
+            Check(views.Length > 0, "the shop's items disappeared");
+            foreach (var view in views) view.Init(DataShopItems.GetBestOf(TypeShopItem.MOUSE));
         }
 
         foreach (var wait in ShowBest()) yield return wait;
@@ -464,9 +468,10 @@ internal static class QualityTests
         Set("Cheats:Enabled", true);
         Set("ShopUnlocked", true);
         foreach (var wait in ShowBest()) yield return wait;
+        Check(BuiltInCommands.Active<ShopItemView>().Length > 0, "no shop items to check");
         Same(0, Locked(), "locked items");
         GamePages.Open("home");
-        yield return Wait.Pause(0.4f);
+        yield return BuiltInCommands.PageReady("home", 0.4f);
     }
 
     private static void Condition()
@@ -526,7 +531,6 @@ internal static class QualityTests
 
     private static void SetOffEvents()
     {
-        SkipIf(OtherMods.Setting(Iamgri, "AutoAllocate") == "true", "the iamgri mod shares out media revenue itself");
         Check(Trigger.LegalCase(), "no legal case");
         Check(Trigger.MediaRevenue(), "no media revenue");
         Same(2, WaitingEmails, "emails waiting");
@@ -539,6 +543,35 @@ internal static class QualityTests
 
     // Over several days, and on screen
 
+    // Quality reapplies Speed on every setting change. Change the setting itself,
+    // only while advancing, so the comparison weeks and other mods keep their defaults.
+    internal static IEnumerable<Wait> AdvanceWithoutPause(bool skip)
+    {
+        var config = Tests.ConfigOf(Quality);
+        var pause = config[config.Keys.Single(k => k.Section == "Speed" && k.Key == "PauseBetweenDays")];
+        var before = pause.BoxedValue;
+        try
+        {
+            pause.BoxedValue = 0;
+            Same(0f, Speed.PauseBetweenDays, "the pause during simulation");
+            foreach (var wait in BuiltInCommands.Advance(skip)) yield return wait;
+        }
+        finally { pause.BoxedValue = before; }
+    }
+
+    private static void PauseBetweenDays()
+    {
+        Same(0.2f, Speed.PauseBetweenDays, "the default pause");
+        foreach (var ms in new[] { 200, 0, 1000, 200 })
+        {
+            Set("Speed:PauseBetweenDays", ms);
+            Same(ms / 1000f, Speed.PauseBetweenDays, "seconds between days");
+            var wait = new UnityEngine.WaitForSeconds(1f);
+            DayPause.Shorten(wait);
+            Same(ms / 1000f, wait.m_Seconds, "the game's one-second pause");
+        }
+    }
+
     /// <summary>Skips, and checks how many days it took. Things Quality leaves to the player, such as a bid for someone, may end it early, so those are cleared and it starts again.</summary>
     private static IEnumerable<Wait> SkipLasts(Func<int> days, string what)
     {
@@ -547,7 +580,7 @@ internal static class QualityTests
         {
             Situation.Clear();
             var (from, expected) = (Day(), days());
-            foreach (var wait in BuiltInCommands.Advance(skip: true)) yield return wait;
+            foreach (var wait in AdvanceWithoutPause(skip: true)) yield return wait;
             var stopped = Day() - from;
             if (stopped == expected) yield break;
             if (attempt == 4 || stopped > expected || WaitingEmails + OpenChats == 0) Same(expected, stopped, $"days in {what}");
@@ -556,7 +589,6 @@ internal static class QualityTests
 
     private static IEnumerable<Wait> Skipping()
     {
-        SkipIf(HasRealismPack, "the Realism Pack's invitations hold the day until they are answered on its own page");
         // Everything has an answer, so only the length of the skip can end it.
         Set("UnallocatedFunds", "Transfers");
         foreach (var setting in new[] { "ScoutTips", "BusinessClassFlights", "FiveStarHotels", "PromotionalEvents", "StaffRequests", "BenchedPlayers" }) Set(setting, "Decline");
@@ -588,7 +620,7 @@ internal static class QualityTests
         foreach (var page in pages)
         {
             ModMenu.Open(page);
-            yield return Wait.Pause(0.1f);
+            yield return BuiltInCommands.Ready(() => MenuWindow.Current?.Page == page, 0.1f);
             Check(ModMenu.IsOpen, $"the {page.Title} page didn't open");
             var content = Overlay.Root.GetComponentsInChildren<UnityEngine.RectTransform>().Select(r => r.name).ToHashSet();
             var missing = page.Rows.Where(r => r.IsVisible).OfType<ControlRow>().Where(r => !content.Contains(r.Label)).Select(r => r.Label).ToList();
@@ -622,22 +654,25 @@ internal static class QualityTests
         yield return Wait.Until(Shown, "the Cheats button", 3f);
         Overlay.Root.GetComponentsInChildren<UnityEngine.UI.Button>().First(b => b.name == "Cheats").onClick.Invoke();
         Check(ModMenu.IsOpen, "the Cheats button didn't open the menu");
-        yield return Wait.Pause(0.6f);
+        yield return BuiltInCommands.Ready(() => ModMenu.IsOpen && !Shown(), 0.6f);
         ModMenu.Close();
     }
 
     private static IEnumerable<Wait> GamePagesOpen()
     {
         GamePages.Open("home");
-        yield return Wait.Pause(0.4f);
-        foreach (var name in GamePages.Names.Keys.Where(n => n != "home").Append("home"))
+        var pages = GamePages.Names.Keys.Where(n => n != "home").Append("home").ToList();
+        yield return BuiltInCommands.PageReady("home", 0.4f, pages[0]);
+        for (var i = 0; i < pages.Count; i++)
         {
+            var name = pages[i];
             Check(GamePages.Open(name), $"{name} didn't open");
-            yield return Wait.Pause(0.4f);
+            yield return BuiltInCommands.PageReady(name, 0.4f, pages.ElementAtOrDefault(i + 1));
             Same(name, MainWindows._instance._currentWindowName, "the open page");
         }
         ModMenu.Open();
-        yield return Wait.Pause(0.2f);
+        yield return BuiltInCommands.Ready(() => ModMenu.IsOpen, 0.2f);
+        Check(ModMenu.IsOpen, "the options menu didn't open");
         Check(!GamePages.Open("squad"), "a page opened behind the options menu");
         ModMenu.Close();
     }

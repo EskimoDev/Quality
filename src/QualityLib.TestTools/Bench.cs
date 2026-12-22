@@ -17,7 +17,7 @@ internal static class Bench
 
     internal static void Register(Harmony harmony)
     {
-        TestCommands.Register("bench", "bench days <count> [frames a second]|load <times>|pages|save <times>|frames <seconds>: measures the game's speed, without a frame limit unless you give one.", Run);
+        TestCommands.Register("bench", "bench days <count> [frames a second]|load <times>|pages|save <times>|frames <seconds>: measures the game's speed, without a frame limit unless you give one. On its own, measures frames for one second.", Run);
         TestCommands.Register("speed", "speed on|off|check: turns the library's speed-ups on or off, or on while checking every remembered answer.", a =>
         {
             Speed.Checking = a[0] == "check";
@@ -59,13 +59,13 @@ internal static class Bench
     /// <summary>A week with and without the speed-ups has to end in exactly the same world.</summary>
     internal static IEnumerable<Wait> SameResults()
     {
-        Tests.SkipIf(GameCheck.PartsOff.Contains("faster transfer market"), "another mod has its own version of this");
         var worlds = new List<string>();
         try
         {
             foreach (var on in new[] { false, true })
             {
                 foreach (var wait in BuiltInCommands.Fresh(null)) yield return wait;
+                Tests.Same(0.2f, Speed.PauseBetweenDays, "the pause for the speed comparison");
                 (Speed.FasterTransferMarket, Speed.Checking, Speed.Remembered, Speed.Different) = (on, on, 0, 0);
                 // By date, because another mod can be busy saving and ignore a press.
                 long Day() => GlobalValues.CurrentDate.Ticks / TimeSpan.TicksPerDay; // The time of day can differ.
@@ -112,7 +112,7 @@ internal static class Bench
         try
         {
             var times = words.Length > 1 ? int.Parse(words[1]) : 1;
-            var steps = words[0] switch { "days" => Days(times), "load" => Loads(times), "save" => Saves(times), "pages" => Pages(), "frames" => JustFrames(times), _ => throw new TestFailed("bench days, load, save, pages or frames") };
+            var steps = words.FirstOrDefault() switch { "days" => Days(times), "load" => Loads(times), "save" => Saves(times), "pages" => Pages(), "frames" or null => JustFrames(times), _ => throw new TestFailed("bench days, load, save, pages or frames") };
             foreach (var wait in steps) yield return wait;
         }
         finally
@@ -173,10 +173,9 @@ internal static class Bench
     {
         for (var i = 0; i < times; i++)
         {
-            foreach (var wait in BuiltInCommands.MainMenu()) yield return wait;
-            var watch = Start();
-            foreach (var wait in BuiltInCommands.Load(SlotController.CurrentSlot)) yield return wait;
-            Print($"loaded in {watch.Elapsed.TotalSeconds:0.0} s");
+            Stopwatch? watch = null;
+            foreach (var wait in BuiltInCommands.Load(SlotController.CurrentSlot, () => watch = Start())) yield return wait;
+            Print($"loaded in {watch!.Elapsed.TotalSeconds:0.0} s");
         }
     }
 

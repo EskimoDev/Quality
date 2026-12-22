@@ -27,6 +27,7 @@ Every automatic answer starts on "Ask me", which keeps the game's normal prompt,
 - Declining a scout or travel offer has the game's usual morale effect. Declined travel is still booked at the standard price.
 - Training plans cover both teams, for every coach, psychologist and physiotherapist you employ. Each player trains their three weakest skills, like the Auto button on the game's Training page, but only AWPers train the AWP. **Train weakest skills** also changes plans you set yourself.
 - If a budget can't cover a fine or upgrade, you get the normal prompt.
+- If a budget reaches $2,147,483,647, the rest stays unallocated.
 - Players who are told to be patient too often ask to leave.
 
 **Conditions.** When you choose to pay fines, or to accept flights or hotels, you can say when: for example pay only if the fine is at most $50K and otherwise go to court, or accept hotels only if the Operating budget is at least $200K. Write amounts as 50000, 200K or 1.5M. If Quality can't read an amount, such as 50KK or 0,5M, you are asked every time and the menu tells you so.
@@ -54,11 +55,11 @@ Off until you turn them on. Each one works only while cheats are on, and turning
 | Offers always accepted | Clubs accept your bids and your asking prices, and players and staff accept your contracts |
 | Sponsors always sign | Your rating no longer matters |
 | Free shop | Basecamps, gear and everything else in the shop cost nothing |
-| Unlock the whole shop | Buy any item, whatever the level of your basecamp |
+| Unlock the whole shop | Buy any item, whatever the level of your basecamp. Turning this off restores the locks even while the shop is open |
 | Sponsor goals | Completes every open goal, ready to claim |
 | See every player's skills | Ignores your scout's level |
 | No injuries or illness | Covers players and staff in both teams |
-| Best morale | Raises everyone's morale and keeps it there, which also prevents burnout |
+| Best morale | Raises everyone's morale and keeps it there, including anyone who joins today. This also prevents burnout |
 | Top form | Keeps every player in their best form |
 | Full fitness | Brings back anyone injured, ill, on holiday or at an event, every day |
 | Full language cohesion | Players understand each other perfectly |
@@ -76,7 +77,7 @@ Off until you turn them on. Each one works only while cheats are on, and turning
 - **Morale, form and fitness** are topped up each new day and stay in your career. After you turn them off they change as usual.
 - **Forfeits:** a team that can't field five players still forfeits, even on "Always win".
 - **Offers that are still refused:** players who have only just moved, have already agreed to join another club, or are held by a Major roster.
-- **Selling:** a club that can't afford your price is given the money for that deal.
+- When **selling**, the cheat covers any shortfall for that deal. The buyer keeps no extra money if it falls through.
 - **Sponsors:** you can still have at most six, and one of each kind.
 - **Money, skills, morale and fitness** are saved in your career and can't be undone. Back up your save first if you might want it back.
 - **Ranking points and invitations** only apply while they are on. Turn them off and the game's own ranking returns.
@@ -95,7 +96,7 @@ Turn on **Page hotkeys** to jump to a page of the game with one key. Click a key
 
 ![The Hotkeys page](assets/menu-hotkeys.png)
 
-The other pages start without a key. Hotkeys do nothing while you type, or while a window covers the page list.
+The other pages start without a key. If two pages share a key, only the first in the list opens. Hotkeys do nothing while you type, or while a window covers the page list.
 
 ## Speed
 
@@ -142,7 +143,7 @@ Adds panels to the Home page, next to the game's own ones. Each has its own swit
 
 ## With the iamgri mod
 
-Quality works together with the [iamgri mod](https://www.nexusmods.com/esportsmanager2026/mods/86) (tested with 4.1.1), both as a skin and with its Realism Pack. That mod does some of the same things in its own way:
+Quality 0.11.0 was the last version tested with the [iamgri mod](https://www.nexusmods.com/esportsmanager2026/mods/86) (4.1.1), both as a skin and with its Realism Pack. Newer versions aren't tested with it for now. That mod does some of the same things in its own way:
 
 | Option in Quality | With the skin | With the Realism Pack |
 |---|---|---|

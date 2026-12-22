@@ -30,6 +30,8 @@ Career.RefreshRanking(); // After your answer changes
 
 `MinimumRankingPoints` is asked only for the player's own teams. `AlwaysInvited` can be asked for any team, so check which one it is. When you stop answering, the game's own figures return.
 
+The highest minimum wins. One `true` is enough for an invitation. If a mod throws, its answer is skipped and logged.
+
 `Invitations.BothTeamsAllowed` lets the main team and the academy into the same tournament.
 
 ## Overriding the game's decisions
@@ -61,9 +63,9 @@ Negotiations.AlwaysAccepted += offer => !DataTeam.IsOwnedByUser(offer.TeamOutput
 
 - The library only changes the game once something subscribes, so subscribe when your feature is first turned on.
 - Keep answers quick and don't change anything in them. Some are asked hundreds of times a day, and offers can be answered away from the main thread.
-- If one of them throws, it is logged and the game decides as usual.
+- If one throws, the library logs the error and asks the next mod.
 - `Matches.Outcome` is asked for every team in the world, not only the player's.
-- When a sale is accepted at a price the buyer can't afford, the buyer's transfer budget is raised to that price.
+- If a buyer can't afford your price, the library covers the shortfall while the club answers and again on sale day. The buyer keeps no unspent advance.
 
 ## Training plans
 

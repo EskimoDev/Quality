@@ -16,7 +16,7 @@ namespace QualityLib.TestTools;
 internal static class BuiltInCommands
 {
     private static bool _hold;
-    private static int _academyPoints;
+    private static int _academyPoints, _daysFinished;
 
     private static void Hooks(string text)
     {
@@ -34,6 +34,7 @@ internal static class BuiltInCommands
     internal static void Register()
     {
         Career.MinimumRankingPoints += team => team.Id == GlobalValues.DataTeam?.GetAcademyTeam()?.Id ? _academyPoints : 0;
+        DayAdvance.After(Plugin.Id, () => _daysFinished++);
         DayAdvance.Before(Plugin.Id, day =>
         {
             Print($"about to leave {GlobalValues.CurrentDate.ToString("dd MMM yyyy")}{(_hold ? ", held" : "")}");
@@ -55,6 +56,7 @@ internal static class BuiltInCommands
         TestCommands.Register("wait", "wait <seconds>: only needed for things no command waits for.", a => Paused(float.Parse(a[0])));
         TestCommands.Register("test", "test [start of a name]: runs the automatic tests and reports pass or fail.", Tests.RunAll);
         TestCommands.Register("tests", "Lists the automatic tests.", _ => { foreach (var name in Tests.Names) Print(name); });
+        ToolTests.Register();
         TestCommands.Register("buttons", "Lists the buttons on screen.", _ => { foreach (var b in Active<Button>()) Print($"[{b.name}] '{Caption(b)}' {(b.IsInteractable() ? "" : "greyed out")}"); });
         TestCommands.Register("scrollto", "scrollto <object> <0 to 1>: scrolls the list this object is in, where 0 is the top.", a =>
         {
@@ -79,7 +81,7 @@ internal static class BuiltInCommands
 
         // Raising prompts through the game's own functions
         TestCommands.Register("chat", "chat <subject> <role>: a staff member raises a chat, such as chat five_star_hotel EventManager.", a => Chat(Enum.Parse<DialogSubject>(a[0]), Enum.Parse<StaffRole>(a[1])));
-        TestCommands.Register("bench", "A player asks for playing time.", _ => TalkEventEngine.Instance.CreateDialogBySubject(DialogSubject.bench_sitting, Player(), ""));
+        TestCommands.Register("benchchat", "A player asks for playing time.", _ => TalkEventEngine.Instance.CreateDialogBySubject(DialogSubject.bench_sitting, Player(), ""));
         TestCommands.Register("ignore", "Closes every open chat unanswered.", _ => { foreach (var t in DataTalks.Talks.Snapshot().Where(t => !t.IsEnd)) DataTalks.IgnoreTalk(t); });
         TestCommands.Register("lawsuit", "Sends a legal case.", _ => LawsuitEventEngine.Instance.SendLawsuit());
         TestCommands.Register("bonus", "Sends the monthly media revenue.", _ => FinancesEventEngine.Instance.SendMonthlyBonus());
@@ -160,21 +162,42 @@ internal static class BuiltInCommands
         yield return Wait.Pause(OtherMods.IsLoaded("com.gri.emskin") ? 2f : 0.1f);
     }
 
-    internal static IEnumerable<Wait> Load(string slot)
+    // The slot is idle here. Copy, restore or edit it before the first click.
+    internal static IEnumerable<Wait> Load(string slot, Action? inMenu = null, string? baseline = null)
     {
-        foreach (var wait in MainMenu()) yield return wait;
-        if (!Directory.Exists(CareerFolder("Save", slot))) Fail($"there is no career in slot {slot}");
-        Active<MainMenuInitializer>()[0].LoadSave(slot);
-        // The iamgri mod can start itself again just now and drop this. Then the main menu is still there, and it takes another click.
-        var clicked = Time.realtimeSinceStartup;
-        yield return Wait.Until(() =>
+        var began = Time.realtimeSinceStartup;
+        var retries = 0;
+        try
         {
-            if (InMainMenu && Time.realtimeSinceStartup - clicked > 12f) { clicked = Time.realtimeSinceStartup; Active<MainMenuInitializer>()[0].LoadSave(slot); }
-            return InCareer;
-        }, "the career to open", 60f);
-        yield return Wait.Until(() => GameEvents.IsCareerOpen, "the career to be ready", 40f);
-        yield return Wait.Pause(OtherMods.IsLoaded("com.gri.emskin") ? 1.5f : 0.1f);
-        Print($"{GlobalValues.DataTeam.Name}, {GlobalValues.CurrentDate.ToString("dd MMM yyyy")}");
+            foreach (var wait in MainMenu()) yield return wait;
+            CheckMenu();
+            inMenu?.Invoke();
+            if (baseline != null) CopyCareer(baseline, "Save", slot);
+            if (!Directory.Exists(CareerFolder("Save", slot))) Fail($"there is no career in slot {slot}");
+            CheckMenu();
+            Active<MainMenuInitializer>()[0].LoadSave(slot);
+            // The iamgri mod can start itself again just now and drop this. Then the main menu is still there, and it takes another click.
+            var clicked = Time.realtimeSinceStartup;
+            yield return Wait.Until(() =>
+            {
+                if (InMainMenu && Time.realtimeSinceStartup - clicked > 12f)
+                {
+                    retries++;
+                    clicked = Time.realtimeSinceStartup;
+                    Active<MainMenuInitializer>()[0].LoadSave(slot);
+                }
+                return InCareer;
+            }, "the career to open", 60f);
+            yield return Wait.Until(() => GameEvents.IsCareerOpen, "the career to be ready", 40f);
+            yield return Wait.Pause(OtherMods.IsLoaded("com.gri.emskin") ? 1.5f : 0.1f);
+            Print($"{GlobalValues.DataTeam.Name}, {GlobalValues.CurrentDate.ToString("dd MMM yyyy")}");
+        }
+        finally { Runner.Timing($"load {(baseline == null ? "slot" : "fresh")} {Time.realtimeSinceStartup - began:F2}s retries={retries}"); }
+
+        static void CheckMenu()
+        {
+            if (!InMainMenu || GameEvents.IsCareerOpen) Fail("the game hasn't left the career");
+        }
     }
 
     private static string Kept(string? name) => name == null ? "Baseline" : $"Baseline-{name}";
@@ -221,14 +244,12 @@ internal static class BuiltInCommands
         }
     }
 
-    internal static IEnumerable<Wait> Fresh(string? name)
+    internal static IEnumerable<Wait> Fresh(string? name, Action? inMenu = null)
     {
         var clean = Path.Combine(SeparateSaves.Folder, Kept(name));
         var slot = Directory.Exists(clean) ? Directory.GetDirectories(clean).Select(Path.GetFileName).FirstOrDefault() : null;
         if (slot == null) Fail("there is no clean career yet. Load one, then use baseline <slot>");
-        foreach (var wait in MainMenu()) yield return wait; // The save must not be in use while it is replaced.
-        CopyCareer(Kept(name), "Save", slot!);
-        foreach (var wait in Load(slot!)) yield return wait;
+        foreach (var wait in Load(slot!, inMenu, Kept(name))) yield return wait;
     }
 
     private static string CareerFolder(string folder, string slot)
@@ -252,23 +273,84 @@ internal static class BuiltInCommands
         }
     }
 
+    // Keep the old pause when the signal is missing. Require two later frames
+    // for queued events, layout and objects destroyed at the end of the frame.
+    internal static Wait Ready(Func<bool> ready, float fallback)
+    {
+        var began = Time.realtimeSinceStartup;
+        var frame = Time.frameCount;
+        var seen = -1;
+        return Wait.Until(() =>
+        {
+            if (Time.realtimeSinceStartup - began >= fallback && Time.frameCount != frame) return true;
+            if (Time.frameCount == frame || !ready()) { seen = -1; return false; }
+            if (seen < 0) seen = Time.frameCount;
+            return Time.frameCount > seen;
+        }, "the game to settle", fallback + 1f);
+    }
+
+    internal static Wait PageReady(string name, float fallback, string? next = null)
+    {
+        // A page can have its new name while a transition still covers the next button.
+        var button = next == null ? null : Active<Button>().FirstOrDefault(b => b.name == next);
+        return Ready(() => InCareer && MainWindows._instance._currentWindowName == name
+            && (name != "home" || Active<HomeWindow_rd2>().Length > 0)
+            && (next == null || (button != null && CanClick(button))), fallback);
+    }
+
+    private static bool CanClick(Button button)
+    {
+        if (!button.gameObject.activeInHierarchy || !button.IsInteractable() || EventSystem.current == null) return false;
+        var rect = button.GetComponent<RectTransform>();
+        var canvas = button.GetComponentInParent<Canvas>()?.rootCanvas;
+        if (canvas == null || rect == null) return false;
+        var camera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+        var point = RectTransformUtility.WorldToScreenPoint(camera, rect.TransformPoint(rect.rect.center));
+        var pointer = new PointerEventData(EventSystem.current) { position = point };
+        var hits = new Il2CppSystem.Collections.Generic.List<RaycastResult>();
+        EventSystem.current.RaycastAll(pointer, hits);
+        return hits.Count > 0 && hits[0].gameObject.transform.IsChildOf(button.transform);
+    }
+
     /// <summary>Presses Continue or skip, and waits until the game is ready for the next press.</summary>
     internal static IEnumerable<Wait> Advance(bool skip)
     {
         var from = GlobalValues.CurrentDate.Ticks;
         var button = skip ? "LoopContinue" : "ContinueBtn";
-        Press(button);
-        yield return Wait.Pause(0.5f);
-        for (var again = 0; again < (OtherMods.IsLoaded("com.gri.emskin") ? 4 : 1) && !CalendarController.Instance.IsDayInProgress && GlobalValues.CurrentDate.Ticks == from; again++)
+        var began = Time.realtimeSinceStartup;
+        var retries = 0;
+        var finished = _daysFinished;
+        var report = Skips.Last;
+        var skin = OtherMods.IsLoaded("com.gri.emskin");
+        bool Started() => CalendarController.Instance.IsDayInProgress || GlobalValues.CurrentDate.Ticks != from;
+        bool Settled() => InCareer && GlobalValues.CurrentDate.Ticks > from && _daysFinished != finished
+            && (!skip || Skips.Last != report && Skips.Last?.To == new DateTime(GlobalValues.CurrentDate.Ticks).Date)
+            && (Situation.ContinueIsUsable || ModMenu.IsOpen);
+
+        try
         {
-            // Another mod may still have been busy, such as with a save, and ignored the press. If a prompt stops the day, this changes nothing.
-            yield return Wait.Pause(3f);
-            Press(button);
-            yield return Wait.Pause(0.5f);
+            while (true)
+            {
+                Press(button);
+                yield return skin ? Wait.Pause(0.5f) : Ready(Started, 0.5f);
+                if (Started() || retries >= (skin ? 4 : 1)) break;
+                // A busy mod may ignore a press. Never press again if the first one started late.
+                yield return Wait.Pause(3f);
+                if (Started()) break;
+                retries++;
+            }
+            do
+            {
+                yield return Wait.Until(() => !CalendarController.Instance.IsDayInProgress, "the day to finish", 600f);
+                yield return skin ? Wait.Pause(0.3f) : Ready(Settled, 0.3f);
+            } while (CalendarController.Instance.IsDayInProgress);
+            Print($"{new DateTime(from):dd MMM} to {GlobalValues.CurrentDate.ToString("dd MMM yyyy")}");
         }
-        yield return Wait.Until(() => !CalendarController.Instance.IsDayInProgress, "the day to finish", 600f);
-        yield return Wait.Pause(0.3f);
-        Print($"{new DateTime(from):dd MMM} to {GlobalValues.CurrentDate.ToString("dd MMM yyyy")}");
+        finally
+        {
+            var days = GlobalValues.CurrentDate.Ticks / TimeSpan.TicksPerDay - from / TimeSpan.TicksPerDay;
+            Runner.Timing($"advance {button} days={days} {Time.realtimeSinceStartup - began:F2}s retries={retries}");
+        }
     }
 
     private static IEnumerable<Wait> Shot(string name)

@@ -46,7 +46,7 @@ public abstract class CareerFile
     private protected CareerFile(string modId)
     {
         if (string.IsNullOrWhiteSpace(modId) || modId.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0) throw new ArgumentException("Pass your plugin's id.", nameof(modId));
-        if (All.Exists(file => file._modId == modId)) throw new ArgumentException($"{modId} already has data for each career. Put everything in one class.", nameof(modId));
+        if (All.Exists(file => string.Equals(file._modId, modId, StringComparison.OrdinalIgnoreCase))) throw new ArgumentException($"{modId} already has data for each career. Put everything in one class.", nameof(modId));
         _modId = modId;
         All.Add(this);
     }

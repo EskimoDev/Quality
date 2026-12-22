@@ -85,11 +85,19 @@ public static class Career
         if (GlobalValues.DataTeam != null) DataStandings.RecomputeAll(DataTeams.List, GlobalValues.CurrentDate);
     }
 
-    internal static int MinimumFor(DataTeam team) =>
-        _minimumRankingPoints?.GetInvocationList().Cast<Func<DataTeam, int>>().Max(ask => ask(team)) ?? 0;
+    internal static int MinimumFor(DataTeam team)
+    {
+        var minimum = 0;
+        if (_minimumRankingPoints is not { } handlers) return minimum;
+        foreach (var ask in handlers.GetInvocationList().Cast<Func<DataTeam, int>>())
+        {
+            try { minimum = Math.Max(minimum, ask(team)); }
+            catch (Exception e) { Plugin.Logger.LogError($"{ask.Method.DeclaringType?.FullName}: a ranking rule failed. {e}"); }
+        }
+        return minimum;
+    }
 
-    internal static bool IsAlwaysInvited(DataTeam team) =>
-        _alwaysInvited?.GetInvocationList().Cast<Func<DataTeam, bool>>().Any(ask => ask(team)) ?? false;
+    internal static bool IsAlwaysInvited(DataTeam team) => Ask.Any(_alwaysInvited, team);
 
     private static void MaxSkills(DataUser user)
     {

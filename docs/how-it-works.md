@@ -75,7 +75,7 @@ Changes that only cheats need are attached the first time a mod subscribes to th
 - **Ranking points** are recalculated every day in `DataStandings.RecomputeAll`. QualityLib raises them just before `PublishStandingKeys`, which works out the places. It checks again after `RecomputeAll`, for mods that replace the calculation.
 - **Potential** falls with age, so it is set with `SetAuthoredPotentialForCurrentAge`.
 - **Settings** exists twice, in the main menu and in a career, with different layouts.
-- **Morale** records don't know whose they are. QualityLib looks up the club's own once a day.
+- **Morale** records don't know whose they are. QualityLib looks up the club's own each day and after a contract changes at the club.
 - **Lists** in the game change while you loop over them. Use `Snapshot()`.
 
 ## After a game update

@@ -21,8 +21,10 @@ internal sealed class Rules<TRule>
     /// <summary>The first answer that is not <paramref name="none"/>, with the mod that gave it.</summary>
     internal (TAnswer Answer, string Mod) First<TAnswer>(Func<TRule, TAnswer> ask, TAnswer none)
     {
-        foreach (var (mod, rule) in _rules)
+        var count = _rules.Count; // A rule added during this call starts with the next one.
+        for (var i = 0; i < count; i++)
         {
+            var (mod, rule) = _rules[i];
             try
             {
                 var answer = ask(rule);

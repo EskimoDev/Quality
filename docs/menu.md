@@ -30,6 +30,8 @@ ModMenu.Page(Id, "Your mod")
 
 Settings are BepInEx `ConfigEntry` values, saved to your mod's own file in `BepInEx/config`. Every control takes an optional `help` text, shown under its label. Choices take an optional `name` function to turn a value into display text. Long pages and long lists scroll by themselves.
 
+Sliders save when the page closes. If you turn off `SaveOnConfigSet`, your mod handles saving.
+
 ## Sub-pages
 
 ```csharp
@@ -100,5 +102,5 @@ Messages appear in the bottom right corner and go away by themselves, or when cl
 ## Reacting
 
 - `OnChanged(action)` runs after the player changes anything on the page.
-- `OnClosed(action)` runs when they leave the page or close the menu.
+- `OnClosed(action)` runs when they leave the page or close the menu. If it opens a window, that window takes priority over the one being opened.
 - `Status(() => text)` shows a line at the bottom of the window, such as the result of a button.

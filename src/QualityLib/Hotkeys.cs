@@ -39,10 +39,15 @@ public static class Hotkeys
             return;
         }
         if (IsTyping() || Held(KeyCode.LeftControl, KeyCode.RightControl) || Held(KeyCode.LeftAlt, KeyCode.RightAlt) || Held(KeyCode.LeftShift, KeyCode.RightShift)) return;
+        Run(Input.GetKeyDown);
+    }
+
+    internal static void Run(Func<KeyCode, bool> pressed)
+    {
         Registered.Each(hotkey =>
         {
             var key = hotkey.Key.Value;
-            if (key != KeyCode.None && Input.GetKeyDown(key) && hotkey.When?.Invoke() != false) hotkey.Run();
+            if (key != KeyCode.None && pressed(key) && hotkey.When?.Invoke() != false) hotkey.Run();
         });
     }
 
@@ -67,6 +72,7 @@ internal static class FramePatch
         Ui.Safely("the skip report", Skips.Tick);
         Ui.Safely("messages", Messages.Tick);
         Ui.Safely("keys", Hotkeys.Tick);
+        Ui.Safely("shop locks", ShopLockPatch.Refresh);
         if (++_frame % 15 != 0) return;
         Ui.Safely("screen buttons", ScreenButtons.Refresh);
         Ui.Safely("the settings button", SettingsButton.Refresh);

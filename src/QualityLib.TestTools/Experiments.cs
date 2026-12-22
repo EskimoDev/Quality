@@ -26,7 +26,7 @@ internal static class Experiments
         var wins = 0;
         // Mostly the best, and a few of the weakest, so that any team would normally win some and lose some.
         var rivals = Rivals().Where(t => t.Id != team.Id).OrderByDescending(t => t.ERS).ToList();
-        foreach (var (rival, i) in rivals.Take(matches - 4).Concat(rivals.TakeLast(4)).Select((t, i) => (t, i)))
+        foreach (var (rival, i) in Opponents(rivals, matches).Select((t, i) => (t, i)))
         {
             var first = i % 2 == 0; // Half as the first team and half as the second.
             var match = new DataMatch { Team1Id = first ? team.Id : rival.Id, Team2Id = first ? rival.Id : team.Id, SeriesType = SeriesType.Bo3, Date = GlobalValues.CurrentDate };
@@ -36,6 +36,9 @@ internal static class Experiments
         }
         return wins;
     }
+
+    internal static IEnumerable<DataTeam> Opponents(List<DataTeam> rivals, int matches) =>
+        rivals.Take(matches - 4).Concat(rivals.TakeLast(Math.Min(4, matches)));
 
     /// <summary>Bids for people at other clubs and has the clubs answer at once.</summary>
     internal static List<Reply> Bids(int fee, int count, bool loan = false, bool staff = false) => Offers(count, staff, person =>

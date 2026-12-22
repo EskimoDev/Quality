@@ -40,6 +40,7 @@ public class Plugin : BasePlugin
         };
 
         var stoppedOn = 0;
+        GameEvents.CareerOpened += () => stoppedOn = 0;
         DayAdvance.Before(Id, day =>
         {
             var today = GlobalValues.CurrentDate;

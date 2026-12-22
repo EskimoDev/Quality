@@ -58,8 +58,13 @@ public static class People
 
     internal static bool IsFullyScouted => Ask.Any(_fullyScouted);
 
+    internal static void ContractChanged(Signing signing)
+    {
+        if (_moraleHeld != null && (Own(signing.From?.Id) != null || Own(signing.To?.Id) != null)) _morale.Club = IntPtr.Zero;
+    }
+
     /// <summary>
-    /// A morale record doesn't know whose it is, and the game changes thousands a day, so look the club's own up once a day.
+    /// A morale record doesn't know whose it is, so look the club's own up each day and after a contract changes.
     /// Loading a career makes new records, even on the same date, so the club itself is part of the check.
     /// </summary>
     internal static bool IsMoraleHeld(MentalStatus morale)

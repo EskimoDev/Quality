@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using HarmonyLib;
 
 namespace QualityLib;
@@ -31,16 +32,34 @@ public static class Shop
 [HarmonyPatch(typeof(ShopItemView), nameof(ShopItemView.Init))]
 internal static class ShopLockPatch
 {
+    private static readonly List<(ShopItemView View, bool Available, float Alpha)> Unlocked = new();
+
     private static void Postfix(ShopItemView __instance)
     {
         try
         {
+            // The shop reuses a card for different items.
+            Unlocked.RemoveAll(card => card.View == null || card.View == __instance);
             if (!__instance._lockedContainer.activeSelf || !Shop.IsUnlocked) return;
+            Unlocked.Add((__instance, __instance._availableContainer.activeSelf, __instance._cg.alpha));
             __instance._lockedContainer.SetActive(false);
             __instance._availableContainer.SetActive(true);
             __instance._cg.alpha = 1f;
         }
         catch (Exception e) { Plugin.Logger.LogError($"Could not unlock a shop item: {e}"); }
+    }
+
+    internal static void Refresh()
+    {
+        if (Unlocked.Count == 0 || Shop.IsUnlocked) return;
+        foreach (var (view, available, alpha) in Unlocked)
+        {
+            if (view == null) continue;
+            view._lockedContainer.SetActive(true);
+            view._availableContainer.SetActive(available);
+            view._cg.alpha = alpha;
+        }
+        Unlocked.Clear();
     }
 }
 

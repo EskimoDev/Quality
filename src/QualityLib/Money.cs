@@ -12,13 +12,15 @@ public static class Money
 
     public static int Unallocated => DataFinances.Club?.UnlocatedBudget ?? 0;
 
-    /// <summary>Moves all unallocated money to a budget, like the + buttons on the Finances page. Returns the amount moved.</summary>
+    /// <summary>Moves as much unallocated money as fits in a budget. Returns the amount moved.</summary>
     public static int Allocate(BudgetType target)
     {
         if (target is not (BudgetType.TRANSFER or BudgetType.WAGE or BudgetType.MARKETING or BudgetType.OPERATIONAL))
             throw new ArgumentException($"Money cannot be allocated to {target}.", nameof(target));
         var amount = Unallocated;
         if (amount <= 0) return 0;
+        amount = (int)Math.Min(amount, int.MaxValue - (long)DataFinances.Get(target));
+        if (amount == 0) return 0;
         DataFinances.Club.Add(target, amount);
         DataFinances.Club.UnlocatedBudget -= amount;
         DataFinances.OnChangeBudget?.Invoke();
@@ -44,7 +46,7 @@ public static class Money
         var (target, mod) = Registered.First(rule => rule(), null);
         if (target == null) return;
         var amount = Allocate(target.Value);
-        Skips.Note(mod, $"Moved ${amount:N0} to {NameOf(target.Value)}");
+        if (amount > 0) Skips.Note(mod, $"Moved ${amount:N0} to {NameOf(target.Value)}");
     }
 
     internal static bool IsHandled() => Unallocated <= 0 || Registered.First(rule => rule(), null).Answer != null;

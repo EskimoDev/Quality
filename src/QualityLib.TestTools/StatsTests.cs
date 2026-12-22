@@ -14,13 +14,17 @@ internal static class StatsTests
 
     internal static void Register()
     {
-        Tests.Register("ratings: they add up", Mod, AddUp);
-        Tests.Register("ratings: the game's pages show them", Mod, PagesShowThem);
-        Tests.Register("ratings: the game's own averages stay", Mod, OwnAveragesStay);
+        Tests.BuiltIn("ratings: they add up", Mod, AddUp, applies: () => SkipIf(OtherMods.Setting("com.gri.emskin", "GameplayChanges") == "true", "the Realism Pack's invitations hold up the day"));
+        Tests.BuiltIn("ratings: the game's pages show them", Mod, PagesShowThem, applies: RatingApplies);
+        Tests.BuiltIn("ratings: the game's own averages stay", Mod, OwnAveragesStay, applies: RatingApplies);
         Tests.Register("ranking: history and preview", Mod, () => { RankingIsRight(); return Enumerable.Empty<Wait>(); });
-        Tests.Register("home: panels come and go", Mod, PanelsComeAndGo);
-        Tests.Register("home: a mod's own panel", Mod, OwnPanel);
+        Tests.BuiltIn("home: panels come and go", Mod, PanelsComeAndGo, applies: HomeApplies);
+        Tests.BuiltIn("home: a mod's own panel", Mod, OwnPanel, applies: HomeApplies);
     }
+
+    private static void RatingApplies() => SkipIf(OtherMods.IsLoaded("com.gri.emskin"), "the iamgri mod has a rating of its own");
+
+    private static void HomeApplies() => SkipIf(OtherMods.IsLoaded("com.gri.emskin"), "the iamgri mod has a Home page of its own");
 
     private static DateTime Today => new(GlobalValues.CurrentDate.Ticks);
 
@@ -30,7 +34,7 @@ internal static class StatsTests
         for (var i = 0; i < 14 && Find() == null; i++)
         {
             Situation.Clear();
-            foreach (var wait in Advance(skip: false)) yield return wait;
+            foreach (var wait in QualityTests.AdvanceWithoutPause(skip: false)) yield return wait;
         }
         use(Find() ?? throw new TestFailed("no tournament has players with three maps"));
 
@@ -48,7 +52,6 @@ internal static class StatsTests
     /// <summary>Works a player's numbers out again from every map, and compares them with the total the game kept.</summary>
     private static IEnumerable<Wait> AddUp()
     {
-        SkipIf(OtherMods.Setting("com.gri.emskin", "GameplayChanges") == "true", "the Realism Pack's invitations hold up the day");
         DataTournament tournament = null!;
         foreach (var wait in Played(t => tournament = t)) yield return wait;
         var (id, total) = Most(tournament);
@@ -69,7 +72,6 @@ internal static class StatsTests
 
     private static IEnumerable<Wait> PagesShowThem()
     {
-        SkipIf(OtherMods.IsLoaded("com.gri.emskin"), "the iamgri mod has a rating of its own");
         DataTournament tournament = null!;
         foreach (var wait in Played(t => tournament = t, toTheEnd: true)) yield return wait;
         var player = DataPlayers.Get(Most(tournament).Id);
@@ -83,9 +85,9 @@ internal static class StatsTests
         {
             Tests.Set(Mod, "HltvStyle", on);
             GamePages.Open("home");
-            yield return Wait.Pause(0.3f);
+            yield return PageReady("home", 0.3f);
             GamePages.OpenPlayer(player);
-            yield return Wait.Pause(0.5f);
+            yield return Ready(() => Active<HomeWindow_rd2>().Length == 0 && Active<UnityEngine.UI.Button>().Any(b => b.name == "Statistic" && b.IsInteractable()), 0.5f);
             Click("Statistic");
             yield return Wait.Until(() => Active<TournamentHistoryRowView>().Any(r => r._tournament?.Id == tournament.Id), "the player's tournaments", 5f);
             Same(on ? Rating(career) : Own(career), Active<OverallStatsView>()[0].ratingValue.ToString("F2"), $"the rating on a player's page with the option {(on ? "on" : "off")}");
@@ -97,7 +99,6 @@ internal static class StatsTests
     /// <summary>The game keeps averages that change morale and prices. With our rating on, they must come out just as without it.</summary>
     private static IEnumerable<Wait> OwnAveragesStay()
     {
-        SkipIf(OtherMods.IsLoaded("com.gri.emskin"), "the iamgri mod has a rating of its own");
         var ours = Ratings.OnGamePages;
         DataTournament tournament = null!;
         foreach (var wait in Played(t => tournament = t)) yield return wait;
@@ -148,9 +149,8 @@ internal static class StatsTests
 
     private static IEnumerable<Wait> PanelsComeAndGo()
     {
-        SkipIf(OtherMods.IsLoaded("com.gri.emskin"), "the iamgri mod has a Home page of its own");
         GamePages.Open("home");
-        yield return Wait.Pause(0.3f);
+        yield return PageReady("home", 0.3f);
         var all = new[] { "Season", "Squad Ratings", "Maps", "Top Players", "Your Ranking" };
         Same(string.Join(", ", all.OrderBy(n => n)), string.Join(", ", Panels().OrderBy(n => n)), "the panels on Home");
         var list = Active<HomeWindow_rd2>()[0].ranksScrollRect.GetComponent<UnityEngine.RectTransform>();
@@ -168,7 +168,6 @@ internal static class StatsTests
 
     private static IEnumerable<Wait> OwnPanel()
     {
-        SkipIf(OtherMods.IsLoaded("com.gri.emskin"), "the iamgri mod has a Home page of its own");
         if (HomePanels.All.All(p => p.Title != "Test"))
             HomePanels.Add("test", "Test", HomeColumn.Middle, () => _own, panel =>
             {
@@ -177,7 +176,7 @@ internal static class StatsTests
                 if (_broken) throw new InvalidOperationException("on purpose");
             });
         GamePages.Open("home");
-        yield return Wait.Pause(0.3f);
+        yield return PageReady("home", 0.3f);
         try
         {
             _own = true;

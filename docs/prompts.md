@@ -10,6 +10,7 @@ The game won't move to the next day while something needs an answer. With Qualit
 - Rules are asked what to do with each waiting prompt, and the answers are applied when the player presses Continue or skip.
 - Continue stays usable while every waiting prompt has an answer. Otherwise the game greys it out as usual.
 - Return `Leave` (or `null`, or `false`) for anything you don't handle. The first mod to give an answer decides.
+- A rule added while rules are being asked starts with the next check.
 
 {: .warning }
 Rules are asked often, not once per prompt. They must only decide, and never change anything.
@@ -90,13 +91,15 @@ SponsorGoals.Register(Id, () => true);
 
 Also available: `Money.Unallocated`, `Money.Allocate(budget)`, `Money.CanAfford(cost, amount)` and `SponsorGoals.ClaimAll()`.
 
+`Money.Allocate` returns the amount moved. Anything above the budget limit of $2,147,483,647 stays unallocated.
+
 ## Before and after each day
 
 ```csharp
 DayAdvance.Before(Id, day => { if (SomethingIsWrong()) day.Stop(); });
 ```
 
-Runs once for each day, after every prompt is settled and only if nothing else holds the day up. Unlike rules, this may change things. `day.Stop()` keeps the game on the current day and ends a skip.
+Runs each time the day is ready to advance, after every prompt is settled. This code may change things. `day.Stop()` keeps the game on the current day and ends a skip. Pressing Continue again calls `Before` again on the same date. If you only want to stop once, remember the date and clear it when `GameEvents.CareerOpened` runs.
 
 ```csharp
 DayAdvance.After(Id, () => CheckMySquad());

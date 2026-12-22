@@ -38,10 +38,16 @@ public static class TestCommands
     internal static readonly SortedDictionary<string, (string Help, Func<string[], IEnumerable<Wait>> Run)> All = new(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>Adds a command that is finished as soon as it returns. The words after its name are passed in.</summary>
-    public static void Register(string name, string help, Action<string[]> run) => All[name] = (help, words => Once(run, words));
+    public static void Register(string name, string help, Action<string[]> run) => Register(name, help, words => Once(run, words));
 
     /// <summary>Adds a command that waits for the game. It is finished when your steps are.</summary>
-    public static void Register(string name, string help, Func<string[], IEnumerable<Wait>> run) => All[name] = (help, run);
+    public static void Register(string name, string help, Func<string[], IEnumerable<Wait>> run) =>
+        Add(name, help, run, message => Plugin.Logger.LogError(message));
+
+    internal static void Add(string name, string help, Func<string[], IEnumerable<Wait>> run, Action<string> error)
+    {
+        if (!All.TryAdd(name, (help, run))) error($"The command {name} is already registered. Keeping the first one.");
+    }
 
     /// <summary>Writes a result line.</summary>
     public static void Print(string line) => Runner.Write("  " + line);

@@ -17,7 +17,7 @@ public static class DayAdvance
     private static readonly Rules<Action<DayAdvancing>> Registered = new("day");
     private static readonly Rules<Action> Begun = new("new day");
 
-    /// <summary>Called once per day, after every prompt is settled and only if nothing else holds the day up.</summary>
+    /// <summary>Called each time the day is ready to advance, after prompts are settled. After a stop, pressing Continue calls it again on the same date.</summary>
     public static void Before(string modId, Action<DayAdvancing> run) => Registered.Add(modId, run);
 
     /// <summary>Called once per day, when the game has finished working out the new day and before the player or a skip carries on.</summary>

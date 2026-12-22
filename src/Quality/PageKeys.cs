@@ -27,7 +27,8 @@ internal sealed class PageKeys
         {
             var key = file.Bind(s, title, Defaults.GetValueOrDefault(name), $"Opens the {title} page.");
             _keys.Add((title, key));
-            Hotkeys.Register(Plugin.Id, key, () => GamePages.Open(name), () => _on.Value && !ModMenu.IsOpen);
+            Hotkeys.Register(Plugin.Id, key, () => GamePages.Open(name),
+                () => _on.Value && !ModMenu.IsOpen && _keys.First(k => k.Key.Value == key.Value).Key == key);
         }
     }
 

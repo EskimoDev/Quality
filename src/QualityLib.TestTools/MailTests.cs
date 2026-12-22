@@ -11,9 +11,11 @@ internal static class MailTests
 
     internal static void Register()
     {
-        Tests.Register("mail: contract reminders", Mod, RemindersCome);
+        Tests.BuiltIn("mail: contract reminders", Mod, RemindersCome,
+            applies: () => SkipIf(OtherMods.IsLoaded("com.gri.emskin"), "the iamgri mod has reminders of its own"));
         Tests.Register("mail: old emails are deleted", Mod, () => { OldOnesGo(); return Enumerable.Empty<Wait>(); });
-        Tests.Register("mail: transfer news once a week", Mod, () => { NewsComesWeekly(); return Enumerable.Empty<Wait>(); });
+        Tests.BuiltIn("mail: transfer news once a week", Mod, () => { NewsComesWeekly(); return Enumerable.Empty<Wait>(); },
+            applies: () => SkipIf(OtherMods.IsLoaded("com.gri.emskin"), "the iamgri mod writes transfer news of its own"));
     }
 
     private static DateTime Today => new DateTime(GlobalValues.CurrentDate.Ticks).Date;
@@ -21,7 +23,6 @@ internal static class MailTests
     /// <summary>The game writes about players itself, and Quality about staff. Both are in the summary of a skip.</summary>
     private static IEnumerable<Wait> RemindersCome()
     {
-        SkipIf(OtherMods.IsLoaded("com.gri.emskin"), "the iamgri mod has reminders of its own");
         Situation.Clear();
         var team = GlobalValues.DataTeam;
         string Name(DataUser person) => LinkFormatter.DisplayName(person);
@@ -34,8 +35,10 @@ internal static class MailTests
             later.Contract.EndDate = new(end.AddMonths(1).Ticks);
             Tests.Set(Mod, "Summary", "Window");
             var known = DataEmails.Emails.Count;
-            foreach (var wait in BuiltInCommands.Advance(skip: true)) yield return wait;
-            yield return Wait.Pause(0.3f);
+            var previous = Skips.Last;
+            foreach (var wait in QualityTests.AdvanceWithoutPause(skip: true)) yield return wait;
+            yield return BuiltInCommands.Ready(() => Skips.Last != previous && ModMenu.IsOpen, 0.3f);
+            Check(Skips.Last != previous && ModMenu.IsOpen, "no new contract summary");
             var emails = DataEmails.Emails.Snapshot().Where(e => e.Subject?.EndsWith("contract ends in 3 months") == true).ToList();
             Same(1, emails.Count, "Quality's reminders");
             Check(emails[0].Body.Contains(Name(staff)) && !emails[0].Body.Contains(Name(player)) && !emails[0].Body.Contains(Name(later)), $"the reminder names the wrong people: {emails[0].Body}");
@@ -78,7 +81,6 @@ internal static class MailTests
 
     private static void NewsComesWeekly()
     {
-        SkipIf(OtherMods.IsLoaded("com.gri.emskin"), "the iamgri mod writes transfer news of its own");
         var deals = Experiments.Players().Take(4).Select(p => new ContractOffer { Id = Guid.NewGuid().ToString(), UserId = p.Id, TeamInput = GlobalValues.TeamId, TeamOutput = p.TeamId, TransferDate = GlobalValues.CurrentDate }).ToList();
         foreach (var deal in deals) DataOffers.ContractTransfers.Add(deal);
         List<DataEmail> News() => DataEmails.Emails.Snapshot().Where(e => e.Content?.TryCast<TransferNewsContent>() != null).ToList();
