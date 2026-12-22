@@ -11,4 +11,4 @@ A mod for Esports Manager 2026 that stops routine prompts interrupting Continue 
 - **Making a mod?** Start with [Your first mod](getting-started).
 - **A coding agent?** Read [For coding agents](agents) first.
 
-Built against game version 1.1.4.8. This is an unofficial fan project, not affiliated with the game's developer.
+Built against game version 1.1.4.8. Licensed under [MIT](https://github.com/EskimoDev/Quality/blob/main/LICENSE), so you can use it in your own mods as long as you keep the copyright notice. This is an unofficial fan project, not affiliated with the game's developer.

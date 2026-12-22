@@ -24,4 +24,4 @@ dotnet build src/Quality -c Release -p:Loader="<game folder>"
 
 Copy `Quality.dll` and `QualityLib.dll` from their `bin/Release/net6.0` folders into `BepInEx/plugins/Quality` and `BepInEx/plugins/QualityLib`.
 
-This is an unofficial fan project, not affiliated with the game's developer. No game files are included.
+Licensed under [MIT](LICENSE), so you can use it in your own mods as long as you keep the copyright notice. This is an unofficial fan project, not affiliated with the game's developer. No game files are included.
