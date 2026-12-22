@@ -1,0 +1,337 @@
+using System;
+using System.Collections.Generic;
+using HarmonyLib;
+using TMPro;
+using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.UI;
+
+namespace QualityLib;
+
+/// <summary>Adds "Quality" to the game's Settings page, in the main menu and in a career.</summary>
+[HarmonyPatch(typeof(SettingsWindow), nameof(SettingsWindow.OnEnable))]
+internal static class SettingsPatch
+{
+    private const string ButtonName = "ModOptionsButton";
+
+    private static void Postfix(SettingsWindow __instance)
+    {
+        if (ModMenu.Pages.Count == 0) return;
+        Ui.Safely("adding the button", () =>
+        {
+            if (__instance.transform.Find(ButtonName) == null) AddButton(__instance);
+        });
+    }
+
+    private static void AddButton(SettingsWindow window)
+    {
+        Ui.Font = window._musicTxt.font;
+        var (rect, _) = Ui.Button(window.transform, ButtonName, "Quality", Ui.Green, Ui.GreenLine, () => new MenuWindow(window));
+        rect.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+        rect.sizeDelta = new Vector2(240f, 48f);
+        if (window.GetComponent<LayoutGroup>() != null)
+        {
+            // Main menu: Settings is a full, narrow column, so the button sits just outside it, level with Back.
+            rect.anchorMin = rect.anchorMax = new Vector2(1f, 0f);
+            rect.pivot = Vector2.zero;
+            rect.anchoredPosition = new Vector2(24f, 24f);
+        }
+        else
+        {
+            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(1f, 1f);
+            rect.anchoredPosition = new Vector2(-24f, -16f);
+        }
+    }
+}
+
+internal sealed class MenuWindow
+{
+    private const string WindowName = "ModOptionsWindow";
+    private const float Width = 1240f, Height = 820f, Pad = 32f, Top = 96f, Bottom = 84f, SideWidth = 260f;
+    private const float ControlWidth = 320f, ControlHeight = 44f, Gap = 12f;
+    private static MenuPage? _lastPage;
+
+    private readonly RectTransform _shade, _box;
+    private readonly HashSet<BepInEx.Configuration.ConfigFile> _unsaved = new();
+    private RectTransform? _body, _list;
+    private MenuPage _page = null!;
+
+    internal MenuWindow(SettingsWindow window)
+    {
+        var root = window.GetComponentInParent<Canvas>().rootCanvas.transform;
+        var old = root.Find(WindowName);
+        if (old != null) UnityEngine.Object.Destroy(old.gameObject);
+
+        // Covers the screen, so clicks cannot reach the game underneath.
+        _shade = Ui.Box(root, WindowName, Ui.Shade);
+        Ui.Fill(_shade, 0f);
+        _shade.SetAsLastSibling();
+        _box = Ui.Framed(_shade, "Box", Ui.Panel, Ui.Line);
+        _box.sizeDelta = new Vector2(Width, Height);
+
+        Ui.Place(Ui.Text(_box, "Quality", 30f, Color.white).rectTransform, Pad, 20f, 140f, 48f);
+        Ui.Place(Ui.Text(_box, "Options for Quality and the mods that use it", 18f, Ui.Grey).rectTransform, Pad + 140f, 22f, 700f, 48f);
+        Ui.Place(Ui.Button(_box, "Reset", "Reset page", Ui.Field, Ui.Line, Reset).Rect, Width - Pad - 160f * 2 - Gap, Height - Bottom + 20f, 160f, 44f);
+        Ui.Place(Ui.Button(_box, "Close", "Close", Ui.Green, Ui.GreenLine, Close).Rect, Width - Pad - 160f, Height - Bottom + 20f, 160f, 44f);
+        Show(_lastPage ?? ModMenu.Pages[0]);
+    }
+
+    private void Close()
+    {
+        Save();
+        UnityEngine.Object.Destroy(_shade.gameObject);
+    }
+
+    private void Reset()
+    {
+        foreach (var setting in _page.Settings) setting.BoxedValue = setting.DefaultValue;
+        Changed();
+        Show(_page);
+    }
+
+    private void Changed()
+    {
+        if (_page.Changed != null) Ui.Safely(_page.Title, _page.Changed);
+        DayAdvance.Refresh();
+    }
+
+    private void Save()
+    {
+        foreach (var file in _unsaved) file.Save();
+        _unsaved.Clear();
+    }
+
+    private void Show(MenuPage page)
+    {
+        Save();
+        CloseList();
+        _page = page;
+        _lastPage = page;
+        if (_body != null) UnityEngine.Object.Destroy(_body.gameObject);
+        _body = Ui.Empty(_box, "Body");
+        Ui.Place(_body, 0f, 0f, Width, Height);
+
+        const float height = Height - Top - Bottom;
+        var side = Ui.Scroll(_body, Pad, Top, SideWidth, height);
+        var y = 0f;
+        foreach (var other in ModMenu.Pages)
+        {
+            var here = other == page;
+            var (tab, _) = Ui.Button(side, $"Page {other.Title}", other.Title, here ? Ui.Green : Ui.Field, here ? Ui.GreenLine : Ui.Field, () => Show(other), TextAlignmentOptions.MidlineLeft);
+            Ui.Place(tab, 0f, y, side.sizeDelta.x, 48f);
+            y += 48f + 8f;
+        }
+        Ui.SetHeight(side, y);
+
+        var x = Pad + SideWidth + 24f;
+        var content = Ui.Scroll(_body, x, Top, Width - Pad - x, height);
+        y = 0f;
+        foreach (var row in page.Rows)
+        {
+            try { y += Add(content, row, y); }
+            catch (Exception e) { Plugin.Logger.LogError($"{page.ModId}: could not show {row}. {e}"); }
+        }
+        Ui.SetHeight(content, y);
+    }
+
+    /// <summary>Adds one row and returns the height it used.</summary>
+    private float Add(RectTransform content, MenuRow row, float y)
+    {
+        var width = content.sizeDelta.x;
+        switch (row)
+        {
+            case HeaderRow header:
+                var above = y > 0f ? 16f : 0f;
+                Ui.Place(Ui.Text(content, header.Text, 22f, Ui.Amber).rectTransform, 0f, y + above, width, 40f);
+                return above + 48f;
+            case NoteRow note:
+                return Wrapped(content, note.Text, 18f, 0f, y, width) + Gap;
+        }
+
+        var control = (ControlRow)row;
+        var labelWidth = width - ControlWidth - 24f;
+        var used = Wrapped(content, control.Label, 21f, 0f, y + 8f, labelWidth, Color.white) + 8f;
+        if (control.Help != "") used += Wrapped(content, control.Help, 16f, 0f, y + used, labelWidth);
+        var slot = Ui.Empty(content, control.Label);
+        Ui.Place(slot, width - ControlWidth, y, ControlWidth, ControlHeight);
+        switch (control)
+        {
+            case ChoiceRow choice: AddChoice(slot, choice); break;
+            case ToggleRow toggle: AddToggle(slot, toggle); break;
+            case SliderRow slider: AddSlider(slot, slider); break;
+            case TextRow text: AddText(slot, text); break;
+            case ButtonRow button: Ui.Fill(Ui.Button(slot, button.Label, button.Caption, Ui.Field, Ui.Line, button.OnClick).Rect, 0f); break;
+        }
+        return Mathf.Max(used, ControlHeight) + Gap;
+    }
+
+    private static float Wrapped(RectTransform content, string value, float size, float x, float y, float width, Color? color = null)
+    {
+        var text = Ui.Text(content, value, size, color ?? Ui.Grey, TextAlignmentOptions.TopLeft);
+        text.textWrappingMode = TextWrappingModes.Normal;
+        var height = text.GetPreferredValues(value, width, 0f).y;
+        Ui.Place(text.rectTransform, x, y, width, height);
+        return height;
+    }
+
+    private void AddChoice(RectTransform slot, ChoiceRow row)
+    {
+        RectTransform rect = null!;
+        TextMeshProUGUI caption = null!;
+        void Refresh()
+        {
+            var now = row.Get();
+            caption.text = now >= 0 && now < row.Choices.Count ? row.Choices[now] : "";
+            var quiet = now == row.Quiet;
+            Ui.Paint(rect, quiet ? Ui.Field : Ui.Green, quiet ? Ui.Line : Ui.GreenLine);
+        }
+        (rect, caption) = Ui.Button(slot, row.Label, "", Ui.Field, Ui.Line, () => OpenList(rect, row, Refresh), TextAlignmentOptions.MidlineLeft);
+        Ui.Fill(rect, 0f);
+        var arrow = Ui.Text(rect, ">", 20f, Color.white, TextAlignmentOptions.Center).rectTransform;
+        Ui.Place(arrow, ControlWidth - 38f, 10f, 24f, 24f);
+        arrow.pivot = new Vector2(0.5f, 0.5f);
+        arrow.anchoredPosition = new Vector2(ControlWidth - 26f, -ControlHeight / 2f);
+        arrow.localRotation = Quaternion.Euler(0f, 0f, -90f);
+        Refresh();
+    }
+
+    private void OpenList(RectTransform from, ChoiceRow row, Action refresh)
+    {
+        const float item = 42f, most = 8f;
+        CloseList();
+        _list = Ui.Box(_shade, "ListCatcher", Color.clear); // A click anywhere else closes the list.
+        Ui.Fill(_list, 0f);
+        _list.gameObject.AddComponent<Button>().onClick.AddListener((UnityAction)CloseList);
+
+        var height = Mathf.Min(row.Choices.Count, most) * item + 4f;
+        var frame = Ui.Framed(_list, "List", Ui.Panel, Ui.Line);
+        var corner = from.rect;
+        Vector2 below = _shade.InverseTransformPoint(from.TransformPoint(new Vector3(corner.xMin, corner.yMin, 0f)));
+        Vector2 above = _shade.InverseTransformPoint(from.TransformPoint(new Vector3(corner.xMin, corner.yMax, 0f)));
+        var fits = below.y - height - 4f > -Height / 2f; // Inside the window, so the list never covers Close.
+        frame.anchorMin = frame.anchorMax = new Vector2(0.5f, 0.5f);
+        frame.pivot = new Vector2(0f, fits ? 1f : 0f);
+        frame.anchoredPosition = fits ? below + new Vector2(0f, -4f) : above + new Vector2(0f, 4f);
+        frame.sizeDelta = new Vector2(ControlWidth, height);
+
+        var content = Ui.Scroll(frame, 2f, 2f, ControlWidth - 4f, height - 4f);
+        var full = row.Choices.Count <= most ? ControlWidth - 4f : content.sizeDelta.x;
+        content.sizeDelta = new Vector2(full, row.Choices.Count * item);
+        for (var i = 0; i < row.Choices.Count; i++)
+        {
+            var index = i;
+            var here = i == row.Get();
+            var (rect, _) = Ui.Button(content, row.Choices[i], row.Choices[i], here ? Ui.Green : Ui.Panel, here ? Ui.Green : Ui.Panel, () =>
+            {
+                CloseList();
+                row.Set(index);
+                refresh();
+                Changed();
+            }, TextAlignmentOptions.MidlineLeft);
+            Ui.Place(rect, 0f, i * item, full, item);
+        }
+    }
+
+    private void CloseList()
+    {
+        if (_list != null) UnityEngine.Object.Destroy(_list.gameObject);
+        _list = null;
+    }
+
+    private void AddToggle(RectTransform slot, ToggleRow row)
+    {
+        RectTransform rect = null!;
+        TextMeshProUGUI caption = null!;
+        void Refresh()
+        {
+            var on = row.Get();
+            caption.text = on ? "On" : "Off";
+            Ui.Paint(rect, on ? Ui.Green : Ui.Field, on ? Ui.GreenLine : Ui.Line);
+        }
+        (rect, caption) = Ui.Button(slot, row.Label, "", Ui.Field, Ui.Line, () =>
+        {
+            row.Set(!row.Get());
+            Refresh();
+            Changed();
+        });
+        Ui.Place(rect, ControlWidth - 120f, 0f, 120f, ControlHeight);
+        Refresh();
+    }
+
+    private void AddSlider(RectTransform slot, SliderRow row)
+    {
+        const float valueWidth = 84f, knob = 22f;
+        var value = Ui.Text(slot, row.Show(row.Get()), 20f, Color.white, TextAlignmentOptions.MidlineRight);
+        Ui.Place(value.rectTransform, ControlWidth - valueWidth, 0f, valueWidth, ControlHeight);
+
+        var root = Ui.Box(slot, "Slider", Color.clear);
+        Ui.Place(root, 0f, 0f, ControlWidth - valueWidth - 12f, ControlHeight);
+        var track = Ui.Box(root, "Track", Ui.Line);
+        Middle(track, 0f, 6f);
+        var fillArea = Ui.Empty(root, "FillArea");
+        Middle(fillArea, 0f, 6f);
+        var fill = Ui.Box(fillArea, "Fill", Ui.GreenLine);
+        Ui.Fill(fill, 0f);
+        var handleArea = Ui.Empty(root, "HandleArea");
+        Ui.Fill(handleArea, knob / 2f, (ControlHeight - knob) / 2f);
+        var handle = Ui.Box(handleArea, "Handle", Color.white);
+        handle.sizeDelta = new Vector2(knob, 0f);
+
+        var slider = root.gameObject.AddComponent<Slider>();
+        slider.fillRect = fill;
+        slider.handleRect = handle;
+        slider.targetGraphic = handle.GetComponent<Image>();
+        slider.minValue = row.Min;
+        slider.maxValue = row.Max;
+        slider.wholeNumbers = row.Whole;
+        slider.value = row.Get();
+
+        var files = _page.Files;
+        slider.onValueChanged.AddListener((UnityAction<float>)(Action<float>)(v => Ui.Safely(row.Label, () =>
+        {
+            // A drag changes the value many times, so the file is written once, when the page closes.
+            foreach (var file in files) { file.SaveOnConfigSet = false; _unsaved.Add(file); }
+            try { row.Set(v); }
+            finally { foreach (var file in files) file.SaveOnConfigSet = true; }
+            value.text = row.Show(row.Get());
+            Changed();
+        })));
+
+        static void Middle(RectTransform rect, float side, float height)
+        {
+            rect.anchorMin = new Vector2(0f, 0.5f);
+            rect.anchorMax = new Vector2(1f, 0.5f);
+            rect.anchoredPosition = Vector2.zero;
+            rect.sizeDelta = new Vector2(-2f * side, height);
+        }
+    }
+
+    private void AddText(RectTransform slot, TextRow row)
+    {
+        var frame = Ui.Framed(slot, row.Label, Ui.Field, Ui.Line);
+        Ui.Fill(frame, 0f);
+        frame.gameObject.SetActive(false); // The input box needs its parts before it wakes up.
+        var area = Ui.Empty(frame, "TextArea");
+        Ui.Fill(area, 14f, 4f);
+        area.gameObject.AddComponent<RectMask2D>();
+        var text = Ui.Text(area, "", 20f, Color.white);
+        text.textWrappingMode = TextWrappingModes.NoWrap;
+        Ui.Fill(text.rectTransform, 0f);
+
+        var input = frame.gameObject.AddComponent<TMP_InputField>();
+        input.textViewport = area;
+        input.textComponent = text;
+        input.fontAsset = Ui.Font;
+        input.pointSize = 20f;
+        input.lineType = TMP_InputField.LineType.SingleLine;
+        input.targetGraphic = frame.GetComponent<Image>();
+        input.text = row.Get();
+        input.onEndEdit.AddListener((UnityAction<string>)(Action<string>)(v => Ui.Safely(row.Label, () =>
+        {
+            if (v == row.Get()) return;
+            row.Set(v);
+            Changed();
+        })));
+        frame.gameObject.SetActive(true);
+    }
+}

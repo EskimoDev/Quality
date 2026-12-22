@@ -1,0 +1,135 @@
+using BepInEx.Configuration;
+using QualityLib;
+
+namespace Quality;
+
+public enum FundsChoice { AskMe, Transfers, Wages, Marketing, Operating }
+public enum OfferChoice { AskMe, Decline, Accept }
+public enum LegalChoice { AskMe, PayFine, GoToCourt }
+public enum ConfirmChoice { AskMe, Confirm }
+
+/// <summary>The player's choices and what they mean for each prompt. Stored in BepInEx/config, never in a save.</summary>
+internal sealed class Options
+{
+    private const string Section = "Skip day";
+    private readonly ConfigEntry<FundsChoice> _funds;
+    private readonly ConfigEntry<OfferChoice> _scouts, _flights, _hotels, _promotions, _staff, _benched;
+    private readonly ConfigEntry<LegalChoice> _legal;
+    private readonly ConfigEntry<ConfirmChoice> _income, _sponsorGoals;
+
+    internal Options(ConfigFile file)
+    {
+        _funds = file.Bind(Section, "UnallocatedFunds", FundsChoice.AskMe, "Budget that receives all unallocated money.");
+        _scouts = Offer("ScoutTips", "Answer to scouts suggesting a player. Accept opens the transfer offer, so the skip stops there.");
+        _flights = Offer("BusinessClassFlights", "Answer to the business-class travel offer.");
+        _hotels = Offer("FiveStarHotels", "Answer to the five-star hotel offer.");
+        _promotions = Offer("PromotionalEvents", "Answer to promotional weeks, photoshoots, charity streams and social media days.");
+        _staff = Offer("StaffRequests", "Answer to staff asking for training, sponsors, transfer budget or new equipment.");
+        _benched = Offer("BenchedPlayers", "Answer to players asking for playing time. Decline tells them to be patient.");
+        _legal = file.Bind(Section, "LegalCases", LegalChoice.AskMe, "What to do with a legal case.");
+        _income = file.Bind(Section, "IncomeEmails", ConfirmChoice.AskMe, "Confirm monthly media revenue and sponsor emails.");
+        _sponsorGoals = file.Bind(Section, "SponsorGoalRewards", ConfirmChoice.AskMe, "Claim rewards for completed sponsor goals.");
+
+        ConfigEntry<OfferChoice> Offer(string key, string description) => file.Bind(Section, key, OfferChoice.AskMe, description);
+    }
+
+    internal void AddPage()
+    {
+        static string Offer(OfferChoice v) => v == OfferChoice.AskMe ? "Ask me" : v.ToString();
+
+        ModMenu.Page(Plugin.Id, "Skip day")
+            .Note("Answers routine prompts when you press Continue or skip. \"Ask me\" keeps the game's normal prompt.")
+            .Header("Money")
+            .EnumChoice("Unallocated funds go to", _funds, v => v == FundsChoice.AskMe ? "Ask me" : v.ToString())
+            .EnumChoice("Income and sponsor emails", _income, v => v == ConfirmChoice.AskMe ? "Ask me" : "Confirm")
+            .EnumChoice("Sponsor goal rewards", _sponsorGoals, v => v == ConfirmChoice.AskMe ? "Ask me" : "Claim")
+            .EnumChoice("Legal cases", _legal, v => v switch { LegalChoice.PayFine => "Pay the fine", LegalChoice.GoToCourt => "Go to court", _ => "Ask me" },
+                "The fine is half the claim. You are asked if the budget can't cover it.")
+            .Header("Travel and events")
+            .EnumChoice("Business-class flights", _flights, Offer)
+            .EnumChoice("Five-star hotels", _hotels, Offer)
+            .EnumChoice("Promotional events", _promotions, Offer, "Promo weeks, photoshoots, streams and social media. Players miss training while away.")
+            .Header("People")
+            .EnumChoice("Scout player tips", _scouts, Offer, "Accept opens the offer window, so the skip stops there.")
+            .EnumChoice("Staff requests", _staff, Offer, "Training, sponsors, transfer budget and equipment. Accept is a promise you still have to keep.")
+            .EnumChoice("Benched players", _benched, v => v switch { OfferChoice.Decline => "Be patient", OfferChoice.Accept => "Promise to play", _ => "Ask me" },
+                "Players told to be patient too often ask to leave.");
+    }
+
+    internal BudgetType? FundsTarget => _funds.Value switch
+    {
+        FundsChoice.Transfers => BudgetType.TRANSFER,
+        FundsChoice.Wages => BudgetType.WAGE,
+        FundsChoice.Marketing => BudgetType.MARKETING,
+        FundsChoice.Operating => BudgetType.OPERATIONAL,
+        _ => null,
+    };
+
+    internal bool ClaimSponsorGoals => _sponsorGoals.Value == ConfirmChoice.Confirm;
+
+    internal ChatReply Answer(ChatQuestion question)
+    {
+        switch (question.Subject)
+        {
+            case DialogSubject.business_class_tickets:
+                return IfAffordable(_flights, FinanceType.TICKETS, FinancesEventEngine.Instance._businessTicketsPrice);
+            case DialogSubject.five_star_hotel:
+                return IfAffordable(_hotels, FinanceType.HOTEL, FinancesEventEngine.Instance._fiveHotelPrice);
+            case DialogSubject.training_stopped_due_to_event:
+            case DialogSubject.photoshoot:
+            case DialogSubject.charity_stream:
+            case DialogSubject.social_media_promotion:
+                return Reply(_promotions);
+            case DialogSubject.technical_training_of_the_team:
+            case DialogSubject.psychology_training_of_the_team:
+            case DialogSubject.physio_training_of_the_team:
+            case DialogSubject.sponsors_needed:
+            case DialogSubject.sponsors_better:
+            case DialogSubject.increase_the_transfer_budget:
+            case DialogSubject.purchasing_new_peripherals:
+                return Reply(_staff);
+            case DialogSubject.bench_sitting:
+                return Reply(_benched);
+            case DialogSubject.fire_sale_news:
+            case DialogSubject.form_surge_interest:
+            case DialogSubject.contract_expiry_interest:
+                // Players can raise some of these themselves; only scout tips are automated.
+                return question.IsFrom(StaffRole.Scout) ? Reply(_scouts) : ChatReply.Leave;
+            default:
+                return ChatReply.Leave;
+        }
+    }
+
+    internal EmailReply Answer(DataEmail email)
+    {
+        var lawsuit = email.Content.TryCast<LawsuitEmailContent>();
+        if (lawsuit != null)
+            return _legal.Value switch
+            {
+                // The game's two buttons: confirm goes to court, the other settles for half the claim.
+                LegalChoice.GoToCourt => EmailReply.Confirm,
+                LegalChoice.PayFine when Money.CanAfford(FinanceType.LAWSUIT, lawsuit.LawsuitData.FineAmount / 2) => EmailReply.Cancel,
+                _ => EmailReply.Leave,
+            };
+
+        // Monthly media revenue, sponsor income and sponsor contract news. These have only a Confirm button.
+        var isNotice = email.Content.TryCast<BudgetTypeContent>() != null
+            || email.Content.TryCast<SponsorTypeContent>() != null
+            || email.Content.TryCast<AcknowledgementContent>() != null;
+        return isNotice && _income.Value == ConfirmChoice.Confirm ? EmailReply.Confirm : EmailReply.Leave;
+    }
+
+    private static ChatReply Reply(ConfigEntry<OfferChoice> option) => option.Value switch
+    {
+        OfferChoice.Accept => ChatReply.Yes,
+        OfferChoice.Decline => ChatReply.No,
+        _ => ChatReply.Leave,
+    };
+
+    /// <summary>Never pushes a budget below zero; the player gets the normal prompt instead.</summary>
+    private static ChatReply IfAffordable(ConfigEntry<OfferChoice> option, FinanceType cost, int price)
+    {
+        var reply = Reply(option);
+        return reply == ChatReply.Yes && !Money.CanAfford(cost, price) ? ChatReply.Leave : reply;
+    }
+}
