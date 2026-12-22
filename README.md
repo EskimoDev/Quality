@@ -1,27 +1,102 @@
+<div align="center">
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/wordmark-white.png">
-  <img src="docs/assets/wordmark-dark.png" alt="Quality" width="360">
+  <img src="docs/assets/wordmark-dark.png" alt="Quality" width="320">
 </picture>
 
-# Quality 0.5.0
+# Quality for Esports Manager 2026
 
-Stops routine prompts interrupting Continue and skip-day in Esports Manager 2026, and adds an options menu other mods can share. Built against v1.1.4.8.
+**Skip days without the interruptions.** Quality answers routine prompts the way you choose, handles tournament invitations, and has optional cheats for when you want them.
 
-**Install:** there is no packaged download yet, so [build it](#build) first. Quality needs [BepInEx 6](https://builds.bepinex.dev/projects/bepinex_be) for Unity IL2CPP (Windows x64). Build 794 is tested. Older builds may not support this game's Unity version. The first start with BepInEx is slower and needs internet once.
+[Install](#installation) · [All options](https://eskimodev.github.io/Quality/players) · [For modders](#for-modders) · [Docs](https://eskimodev.github.io/Quality/)
 
-**Options:** Settings, "Quality". Everything starts on "Ask me", which keeps the game's normal prompt. The mod acts only when you press Continue or skip, so you can still answer a waiting prompt yourself first.
+![Version](https://img.shields.io/badge/version-0.5.0-orange)
+![Game version](https://img.shields.io/badge/game-1.1.4.8-informational)
+![Loader](https://img.shields.io/badge/loader-BepInEx%206-informational)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-- **Skip day:** automatic answers for money, travel, scouts, staff, benched players and legal cases.
-- **Tournaments:** accept or decline invitations by tier, separately for the main team and the academy.
-- **Cheats:** match results, transfers, money, skills, scouting, longer skips and more. Off until you turn them on.
+<img src="docs/assets/menu-skip-day.png" alt="Quality's Skip day page, with automatic answers for money, travel and events" width="720">
+<p><sub>Quality's menu inside the game, under Settings</sub></p>
 
-**Docs:** [eskimodev.github.io/Quality](https://eskimodev.github.io/Quality/) covers every option, and how to use QualityLib in your own mod. Coding agents should read [AGENTS.md](AGENTS.md).
+</div>
 
-**Uninstall:** delete the `Quality` and `QualityLib` folders from `BepInEx/plugins`. Automatic answers store nothing in saves, but changes made with cheats stay in your career.
+## What it does
 
-## Build
+Every option starts on **Ask me**, which keeps the game's normal prompt. You choose what to automate, and nothing is answered until you press Continue or skip.
 
-You need the .NET 8 SDK, and the game with BepInEx installed and started once, so that `BepInEx/interop` exists.
+| When the game stops you for | Quality can |
+|---|---|
+| Unallocated funds | Move them to the budget you pick |
+| Income and sponsor emails | Confirm them, and claim sponsor goals |
+| Legal cases | Pay the fine or go to court |
+| Flights, hotels and promo events | Accept or decline |
+| Scout tips and staff requests | Accept or decline |
+| Benched players asking to play | Promise a place, or ask for patience |
+| Tournament invitations | Accept or decline by tier, separately for the main team and academy |
+
+If a budget can't cover a payment, you still get the normal prompt. [Every option explained →](https://eskimodev.github.io/Quality/players)
+
+<details>
+<summary>See the Tournaments and Cheats pages</summary>
+
+<p>
+  <a href="docs/assets/menu-tournaments.png"><img src="docs/assets/menu-tournaments.png" alt="The Tournaments page, with a choice for each tier" width="49%"></a>
+  <a href="docs/assets/menu-cheats.png"><img src="docs/assets/menu-cheats.png" alt="The Cheats page, with match results and deals" width="49%"></a>
+</p>
+</details>
+
+## Cheats
+
+Cheats are off until you turn them on.
+
+- **Matches:** always win or always lose, for the main team or the academy.
+- **Deals:** clubs, players, staff and sponsors say yes, and the shop is free.
+- **People:** no injuries, steady morale, loyal players, and every skill visible.
+- **Career:** money, maximum skills, ranking points and tournament invitations.
+- **Time:** skip up to a year at once, or straight to a date.
+
+> [!WARNING]
+> Signings, sales, money and skill changes are saved in your career and can't be undone. Back up your save first if you might want it back.
+
+[What each cheat does, and its limits →](https://eskimodev.github.io/Quality/players#cheats)
+
+## Installation
+
+There is no packaged download yet, so for now you [build it yourself](#build-it). You also need a mod loader:
+
+| Loader | Testing |
+|---|---|
+| [EM26 ModKit](https://www.nexusmods.com/esportsmanager2026/mods/66) 2.3.0 | **Recommended.** Tested with Quality 0.5.0, and other mods for this game need it. |
+| [BepInEx 6](https://builds.bepinex.dev/projects/bepinex_be) build 794, Unity IL2CPP, Windows x64 | Also tested |
+
+1. **Install one loader** by extracting it beside `EsportsManager.exe`. To move from BepInEx to ModKit, extract ModKit over it.
+2. **Start the game once.** The first start takes longer while the loader prepares its files.
+3. **Copy Quality in.** Put the `Quality` and `QualityLib` folders in `BepInEx/plugins`.
+4. **Choose your answers** in the game under **Settings → Quality**.
+
+To remove it, delete those two folders. Automatic answers store nothing in your saves, but changes made with cheats stay in your career.
+
+## For modders
+
+Quality comes with **QualityLib**, a library any mod can use:
+
+- **A shared options menu** with sub-pages, lists, sliders, text boxes and buttons
+- **Rules for prompts:** answer chats, emails and invitations, or hold the day
+- **Career changes and overrides:** match results, offers, injuries, scouting and more
+- **Test tools** that drive a second copy of the game, with its own saves
+
+```csharp
+ModMenu.Page("me.mymod", "My mod")
+    .Toggle("Louder crowd", loud)
+    .Slider("Crowd size", size, 0, 100);
+```
+
+[Your first mod →](https://eskimodev.github.io/Quality/getting-started) · [Example mod](src/ExampleMod) · Coding agents should start with [AGENTS.md](AGENTS.md).
+
+### Build it
+
+You need the .NET 8 SDK, and a game folder with a loader installed and started once.
 
 ```
 dotnet build src/Quality -c Release -p:Loader="<game folder>"
@@ -29,4 +104,30 @@ dotnet build src/Quality -c Release -p:Loader="<game folder>"
 
 Copy `Quality.dll` and `QualityLib.dll` from their `bin/Release/net6.0` folders into `BepInEx/plugins/Quality` and `BepInEx/plugins/QualityLib`.
 
-Licensed under [MIT](LICENSE), so you can use it in your own mods as long as you keep the copyright notice. This is an unofficial fan project, not affiliated with the game's developer. No game files are included.
+## Common questions
+
+<details>
+<summary>Why does a skip still stop sometimes?</summary>
+
+Match days, transfer and contract offers, holiday and injury chats, and requests for raises or transfers still need you. So does anything left on **Ask me**. The game also stops every skip after 7 days, unless you change that under Cheats.
+</details>
+
+<details>
+<summary>Is it safe for my career?</summary>
+
+Automatic answers do what the game's own buttons do. Cheats change your career for good, so try them in one you don't mind changing.
+</details>
+
+<details>
+<summary>What happens after a game update?</summary>
+
+Each part of Quality is attached separately, so a change in the game should only switch off the part it affects. `BepInEx/LogOutput.log` lists which parts are ready.
+</details>
+
+## Help
+
+[Report a problem](https://github.com/EskimoDev/Quality/issues/new) with your game version, your loader and what you expected to happen. Logs can contain your Windows user name, so remove it before you post one.
+
+## Licence
+
+[MIT](LICENSE), so you can use it in your own mods as long as you keep the copyright notice. This is an unofficial fan project, not affiliated with the game's developer. No game code or data files are included.

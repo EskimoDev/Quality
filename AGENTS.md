@@ -19,7 +19,7 @@ dotnet build src/Quality -c Release -p:Loader="<game folder with BepInEx, starte
 ## Rules
 
 1. Never test on a real career. Use a second copy of the game with `QualityLib.TestTools`.
-2. Never commit user names, home folder paths, computer names, saves, logs, settings files or screenshots.
+2. Never commit user names, home folder paths, computer names, saves, logs, settings files or screenshots. The one exception is pictures of the Quality menu, cropped to its own window, in `docs/assets`.
 3. Never commit files from the game: DLLs, interop files, assets or class listings.
 4. Every automatic answer defaults to "Ask me". Cheats default to off.
 5. Rules only decide. They must not change anything.

@@ -7,7 +7,7 @@ nav_order: 3
 
 ## What you need
 
-- The game with [BepInEx 6](https://builds.bepinex.dev/projects/bepinex_be) for Unity IL2CPP, Windows x64. Build 794 is tested.
+- The game with a mod loader: [EM26 ModKit](https://www.nexusmods.com/esportsmanager2026/mods/66) 2.3.0, or [BepInEx 6](https://builds.bepinex.dev/projects/bepinex_be) for Unity IL2CPP, Windows x64. Build 794 is tested. One DLL works on both.
 - The game started once with BepInEx, which creates `BepInEx/interop`. Your code compiles against those files.
 - The .NET 8 SDK.
 - `QualityLib.dll` in `BepInEx/plugins/QualityLib`.

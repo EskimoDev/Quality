@@ -31,7 +31,7 @@ public sealed class Plugin : BasePlugin
         }
         BuiltInCommands.Register();
         CheatCommands.Register();
-        DemoPage.Add(Config);
+        if (Config.Bind("Test tools", "ShowDemoPage", true, "Adds a page with one of every menu control. Turn it off for pictures of the menu.").Value) DemoPage.Add(Config);
         harmony.CreateClassProcessor(typeof(CommandFile)).Patch();
         Logger.LogInfo("Ready.");
     }
