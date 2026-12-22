@@ -27,7 +27,7 @@ internal static class SettingsPatch
     private static void AddButton(SettingsWindow window)
     {
         Ui.Font = window._musicTxt.font;
-        var (rect, _) = Ui.Button(window.transform, ButtonName, "Quality", Ui.Green, Ui.GreenLine, () => new MenuWindow(window));
+        var (rect, _) = Ui.Button(window.transform, ButtonName, "Quality", Ui.Green, Ui.GreenLine, () => ModMenu.Open());
         rect.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
         rect.sizeDelta = new Vector2(240f, 48f);
         if (window.GetComponent<LayoutGroup>() != null)
@@ -52,6 +52,8 @@ internal sealed class MenuWindow
     private const float ControlWidth = 320f, ControlHeight = 44f, Gap = 12f;
     private static MenuPage? _lastPage;
 
+    internal static MenuWindow? Current { get; private set; }
+
     private readonly RectTransform _shade, _box;
     private readonly HashSet<BepInEx.Configuration.ConfigFile> _unsaved = new();
     private RectTransform? _body, _list, _content;
@@ -59,11 +61,11 @@ internal sealed class MenuWindow
     private readonly TextMeshProUGUI _status;
     private MenuPage _page = null!;
 
-    internal MenuWindow(SettingsWindow window)
+    internal MenuWindow(MenuPage? page)
     {
-        var root = window.GetComponentInParent<Canvas>().rootCanvas.transform;
-        var old = root.Find(WindowName);
-        if (old != null) UnityEngine.Object.Destroy(old.gameObject);
+        Current?.Close();
+        Current = this;
+        var root = Overlay.Root;
 
         // Covers the screen, so clicks cannot reach the game underneath.
         _shade = Ui.Box(root, WindowName, Ui.Shade);
@@ -78,11 +80,13 @@ internal sealed class MenuWindow
         Ui.Place(Ui.Button(_box, "Close", "Close", Ui.Green, Ui.GreenLine, Close).Rect, Width - Pad - 160f, Height - Bottom + 20f, 160f, 44f);
         _status = Ui.Text(_box, "", 18f, Ui.Amber);
         Ui.Place(_status.rectTransform, Pad, Height - Bottom + 20f, Width - Pad * 2 - 160f * 2 - Gap * 2, 44f);
-        Show(_lastPage ?? ModMenu.Pages[0]);
+        Show(page ?? _lastPage ?? ModMenu.Pages[0]);
     }
 
-    private void Close()
+    internal void Close()
     {
+        Current = null;
+        Hotkeys.Listen(null);
         Leave();
         UnityEngine.Object.Destroy(_shade.gameObject);
     }
@@ -123,6 +127,7 @@ internal sealed class MenuWindow
         if (page != _page) Leave();
         Save();
         CloseList();
+        Hotkeys.Listen(null);
         _page = page;
         _lastPage = page;
         if (_body != null) UnityEngine.Object.Destroy(_body.gameObject);
@@ -189,6 +194,7 @@ internal sealed class MenuWindow
             case ToggleRow toggle: AddToggle(slot, toggle); break;
             case SliderRow slider: AddSlider(slot, slider); break;
             case TextRow text: AddText(slot, text); break;
+            case KeyRow key: AddKey(slot, key); break;
             case ButtonRow button: Ui.Fill(Ui.Button(slot, button.Label, button.Caption, Ui.Field, Ui.Line, () => { button.OnClick(); Changed(); }).Rect, 0f); break;
         }
         return Mathf.Max(used, ControlHeight) + Gap;
@@ -285,6 +291,26 @@ internal sealed class MenuWindow
         });
         Ui.Place(rect, ControlWidth - 120f, 0f, 120f, ControlHeight);
         Refresh();
+    }
+
+    private void AddKey(RectTransform slot, KeyRow row)
+    {
+        var now = row.Get();
+        var (rect, _) = Ui.Button(slot, row.Label, now == KeyCode.None ? "None" : now.ToString(), Ui.Field, Ui.Line, () =>
+        {
+            Show(_page, keepScroll: true); // Puts any other key that was waiting back to normal.
+            var button = _content!.Find(row.Label)?.Find(row.Label);
+            Hotkeys.Listen(key =>
+            {
+                if (key != KeyCode.Escape) row.Set(key is KeyCode.Backspace or KeyCode.Delete ? KeyCode.None : key);
+                Show(_page, keepScroll: true);
+                Changed();
+            });
+            if (button == null) return;
+            button.GetComponentInChildren<TextMeshProUGUI>().text = "Press a key";
+            Ui.Paint(button.GetComponent<RectTransform>(), Ui.Green, Ui.GreenLine);
+        });
+        Ui.Place(rect, ControlWidth - 180f, 0f, 180f, ControlHeight);
     }
 
     private void AddSlider(RectTransform slot, SliderRow row)

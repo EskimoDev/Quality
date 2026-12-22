@@ -5,7 +5,7 @@ nav_order: 4
 
 # Options menu
 
-Players open one shared menu from Settings, then Quality. Each mod gets a page, in the order the mods load.
+Players open one shared menu from Settings, then Quality. Your mod can also open it with `ModMenu.Open(page)`. Each mod gets a page, in the order the mods load.
 
 ```csharp
 ModMenu.Page(Id, "Your mod")
@@ -24,6 +24,7 @@ ModMenu.Page(Id, "Your mod")
 | `Toggle(label, setting)` | `bool` |
 | `Slider(label, setting, min, max)` | `int` or `float` |
 | `Text(label, setting)` | `string` |
+| `Key(label, setting)` | `KeyCode`. The player clicks it and presses a key. |
 | `Button(label, caption, onClick)` | None |
 | `Header(text)`, `Note(text)` | None |
 
@@ -45,6 +46,20 @@ Sub-pages are listed under your mod while it is open. If the main page has no ro
 page.Toggle("Advanced", advanced)
     .Group(() => advanced.Value, p => p.Slider("Detail", detail, 1, 10));
 ```
+
+## Hotkeys and screen buttons
+
+```csharp
+var key = Config.Bind("General", "Key", KeyCode.F11, "Opens my page.");
+var page = ModMenu.Page(Id, "Your mod").Key("Open this page", key);
+
+Hotkeys.Register(Id, key, () => ModMenu.Open(page));
+ScreenButtons.Add(Id, "My mod", () => ModMenu.Open(page), () => showButton.Value);
+```
+
+- Hotkeys are ignored while the player is typing, or holding Ctrl, Alt or Shift. The optional last argument says when a key should work.
+- Screen buttons sit at the top of the screen while a career is open. They hide in the main menu, in watched matches and behind the options menu.
+- `GamePages.Open("squad")` opens one of the game's pages, as long as the player could click it at that moment.
 
 ## Reacting
 

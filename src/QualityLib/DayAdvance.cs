@@ -23,7 +23,7 @@ public static class DayAdvance
     public static void Refresh()
     {
         var calendar = CalendarController.Instance;
-        if (calendar != null && !calendar.IsContinueInteractable) calendar.SetButtonActive(false);
+        if (calendar != null && !calendar.IsDayInProgress && !calendar.IsContinueInteractable) calendar.SetButtonActive(false);
     }
 
     /// <summary>

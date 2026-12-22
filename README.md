@@ -11,7 +11,7 @@
 
 [Install](#installation) · [All options](https://eskimodev.github.io/Quality/players) · [For modders](#for-modders) · [Docs](https://eskimodev.github.io/Quality/)
 
-![Version](https://img.shields.io/badge/version-0.5.0-orange)
+![Version](https://img.shields.io/badge/version-0.6.0-orange)
 ![Game version](https://img.shields.io/badge/game-1.1.4.8-informational)
 ![Loader](https://img.shields.io/badge/loader-BepInEx%206-informational)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
@@ -35,20 +35,20 @@ Every option starts on **Ask me**, which keeps the game's normal prompt. You cho
 | Benched players asking to play | Promise a place, or ask for patience |
 | Tournament invitations | Accept or decline by tier, separately for the main team and academy |
 
-If a budget can't cover a payment, you still get the normal prompt. [Every option explained →](https://eskimodev.github.io/Quality/players)
+If a budget can't cover a payment, you still get the normal prompt. There are also optional hotkeys that jump to a page, such as F4 for Squad. [Every option explained →](https://eskimodev.github.io/Quality/players)
 
 <details>
 <summary>See the Tournaments and Cheats pages</summary>
 
 <p>
   <a href="docs/assets/menu-tournaments.png"><img src="docs/assets/menu-tournaments.png" alt="The Tournaments page, with a choice for each tier" width="49%"></a>
-  <a href="docs/assets/menu-cheats.png"><img src="docs/assets/menu-cheats.png" alt="The Cheats page, with match results and deals" width="49%"></a>
+  <a href="docs/assets/menu-cheats.png"><img src="docs/assets/menu-cheats.png" alt="The Cheats page, with cheat mode, match results and deals" width="49%"></a>
 </p>
 </details>
 
 ## Cheats
 
-Cheats are off until you turn them on.
+Cheats are off until you turn them on. **Cheat mode** then keeps them one click away while you play, with a button at the top of the screen and a key (F8).
 
 - **Matches:** always win or always lose, for the main team or the academy.
 - **Deals:** clubs, players, staff and sponsors say yes, and the shop is free.
@@ -67,7 +67,7 @@ There is no packaged download yet, so for now you [build it yourself](#build-it)
 
 | Loader | Testing |
 |---|---|
-| [EM26 ModKit](https://www.nexusmods.com/esportsmanager2026/mods/66) 2.3.0 | **Recommended.** Tested with Quality 0.5.0, and other mods for this game need it. |
+| [EM26 ModKit](https://www.nexusmods.com/esportsmanager2026/mods/66) 2.3.0 | **Recommended.** Tested, and other mods for this game need it. |
 | [BepInEx 6](https://builds.bepinex.dev/projects/bepinex_be) build 794, Unity IL2CPP, Windows x64 | Also tested |
 
 1. **Install one loader** by extracting it beside `EsportsManager.exe`. To move from BepInEx to ModKit, extract ModKit over it.
@@ -81,7 +81,8 @@ To remove it, delete those two folders. Automatic answers store nothing in your 
 
 Quality comes with **QualityLib**, a library any mod can use:
 
-- **A shared options menu** with sub-pages, lists, sliders, text boxes and buttons
+- **A shared options menu** with sub-pages, lists, sliders, text boxes and keys
+- **Hotkeys and screen buttons** for your own features
 - **Rules for prompts:** answer chats, emails and invitations, or hold the day
 - **Career changes and overrides:** match results, offers, injuries, scouting and more
 - **Test tools** that drive a second copy of the game, with its own saves

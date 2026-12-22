@@ -29,6 +29,12 @@ A watched match is a real simulation in `SimMod.dll`. Every bullet, grenade and 
 
 `OfferResponseEngine` answers the player in three places: a club about a bid, a person about a contract, and a club about the player's asking price. Talks keep a running score in `ContractOffer.Points`, where 5 is a yes and -5 a no. An offer that meets the other side's own latest quote is always taken, so QualityLib makes the offer its own quote and switches off the outright refusals while that one answer is worked out. When selling, a price far above market value is refused before the talks, and a club that agrees still backs out if it can't pay, so both are adjusted for that answer too.
 
+## Quality's own screen layer
+
+The options menu and screen buttons live on their own canvas, above the game's. They don't depend on how the game's screens are built, so another mod can restyle those freely. Only the button on the Settings page is added to a game screen.
+
+Hotkeys are read once per frame from DOTween's updater, which runs on every screen. No component has to be added to the game.
+
 ## Skipping
 
 A skip is one coroutine, `CalendarController.NextDayLoop`, that counts its days and stops at 7. QualityLib adjusts that count after each day.

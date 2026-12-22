@@ -4,7 +4,7 @@
     <TargetFramework>net6.0</TargetFramework>
     <LangVersion>latest</LangVersion>
     <Nullable>enable</Nullable>
-    <Version>0.5.0</Version>
+    <Version>0.6.0</Version>
     <DebugType>none</DebugType>
     <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
     <GenerateDependencyFile>false</GenerateDependencyFile>
@@ -15,6 +15,6 @@
   <ItemGroup>
     <Reference Include="$(Loader)/dotnet/System*.dll;$(Loader)/dotnet/netstandard.dll;$(Loader)/dotnet/mscorlib.dll" Private="false" />
     <Reference Include="$(Loader)/BepInEx/core/BepInEx.Core.dll;$(Loader)/BepInEx/core/BepInEx.Unity.IL2CPP.dll;$(Loader)/BepInEx/core/0Harmony.dll;$(Loader)/BepInEx/core/Il2CppInterop.Runtime.dll;$(Loader)/BepInEx/core/Il2CppInterop.Common.dll" Private="false" />
-    <Reference Include="$(Interop)/Il2Cppmscorlib.dll;$(Interop)/EsportsManager.dll;$(Interop)/SimMod.dll;$(Interop)/UnityEngine.CoreModule.dll;$(Interop)/UnityEngine.UI.dll;$(Interop)/UnityEngine.UIModule.dll;$(Interop)/Unity.TextMeshPro.dll;$(Interop)/UnityEngine.TextCoreFontEngineModule.dll;$(Interop)/UnityEngine.TextCoreTextEngineModule.dll;$(Interop)/UnityEngine.ScreenCaptureModule.dll;$(Interop)/UnityEngine.ImageConversionModule.dll;$(Interop)/DOTween.dll" Private="false" />
+    <Reference Include="$(Interop)/Il2Cppmscorlib.dll;$(Interop)/EsportsManager.dll;$(Interop)/SimMod.dll;$(Interop)/UnityEngine.CoreModule.dll;$(Interop)/UnityEngine.UI.dll;$(Interop)/UnityEngine.UIModule.dll;$(Interop)/Unity.TextMeshPro.dll;$(Interop)/UnityEngine.TextCoreFontEngineModule.dll;$(Interop)/UnityEngine.TextCoreTextEngineModule.dll;$(Interop)/UnityEngine.ScreenCaptureModule.dll;$(Interop)/UnityEngine.ImageConversionModule.dll;$(Interop)/UnityEngine.InputLegacyModule.dll;$(Interop)/DOTween.dll" Private="false" />
   </ItemGroup>
 </Project>

@@ -2,6 +2,7 @@ using System;
 using System.Globalization;
 using BepInEx.Configuration;
 using QualityLib;
+using UnityEngine;
 
 namespace Quality;
 
@@ -16,10 +17,11 @@ internal sealed class Cheats
 
     private static readonly int[] Amounts = { 100_000, 1_000_000, 10_000_000, 100_000_000 };
 
-    private readonly ConfigEntry<bool> _on, _inviteMain, _inviteAcademy, _offers, _sponsors, _injuries, _morale, _loyal, _scouted, _free;
+    private readonly ConfigEntry<bool> _on, _mode, _inviteMain, _inviteAcademy, _offers, _sponsors, _injuries, _morale, _loyal, _scouted, _free;
     private readonly ConfigEntry<int> _pointsMain, _pointsAcademy, _skipDays;
     private readonly ConfigEntry<MatchOutcome> _matchesMain, _matchesAcademy;
     private readonly ConfigEntry<string> _skipTo;
+    private readonly ConfigEntry<KeyCode> _key;
     private int _amount = 1;
     private Budget _budget;
     private Squad _squad;
@@ -31,6 +33,8 @@ internal sealed class Cheats
     {
         const string s = "Cheats";
         _on = file.Bind(s, "Enabled", false, "Turns the cheats on.");
+        _mode = file.Bind(s, "CheatMode", false, "Adds a Cheats button and a hotkey to the game screen.");
+        _key = file.Bind(s, "CheatModeKey", KeyCode.F8, "Opens and closes the cheats while cheat mode is on.");
         _pointsMain = file.Bind(s, "MainTeamRankingPoints", 0, "Fewest ERS ranking points the main team can have. 0 leaves the game's own figure.");
         _pointsAcademy = file.Bind(s, "AcademyRankingPoints", 0, "Fewest ERS ranking points the academy can have. 0 leaves the game's own figure.");
         _inviteMain = file.Bind(s, "MainTeamAlwaysInvited", false, "Invites the main team to every tournament.");
@@ -81,8 +85,22 @@ internal sealed class Cheats
     private static bool IsMain(DataTeam team) => team.Id == GlobalValues.TeamId;
     private static bool IsAcademy(DataTeam team) => team.Id == GlobalValues.DataTeam?.GetAcademyTeam()?.Id;
 
-    internal void AddPage() => ModMenu.Page(Plugin.Id, "Quality").SubPage("Cheats")
+    private bool InCheatMode => _on.Value && _mode.Value;
+
+    internal void AddPage()
+    {
+        var page = ModMenu.Page(Plugin.Id, "Quality").SubPage("Cheats");
+        AddRows(page);
+        ScreenButtons.Add(Plugin.Id, "Cheats", () => ModMenu.Open(page), () => InCheatMode);
+        Hotkeys.Register(Plugin.Id, _key, () => { if (ModMenu.IsOpen) ModMenu.Close(); else ModMenu.Open(page); }, () => InCheatMode);
+    }
+
+    private void AddRows(MenuPage cheats) => cheats
         .Toggle("Cheats", _on, "Money, skill, morale and fitness changes are saved in your career and can't be undone.")
+        .Group(() => _on.Value, page => page
+            .Toggle("Cheat mode", _mode, "Keeps this page one click or key away while you play."))
+        .Group(() => InCheatMode, page => page
+            .Key("Cheats key", _key, "Opens and closes this page. There is also a Cheats button at the top of the screen."))
         .Group(() => _on.Value, page => page
             .Header("Matches")
             .EnumChoice("Main team matches", _matchesMain, Outcome, "Works for skipped and watched matches.")

@@ -11,7 +11,7 @@ namespace QualityLib;
 public sealed class Plugin : BasePlugin
 {
     public const string Id = "eskimodev.qualitylib";
-    public const string Version = "0.5.0";
+    public const string Version = "0.6.0";
 
     internal static ManualLogSource Logger = null!;
 
@@ -26,6 +26,7 @@ public sealed class Plugin : BasePlugin
         Patch(harmony, typeof(RankingPatch));
         Patch(harmony, typeof(InvitePatch));
         Patch(harmony, typeof(SkipLimitPatch));
+        Patch(harmony, typeof(FramePatch));
         Patch(harmony, typeof(MatchPlanPatch));
         Patch(harmony, typeof(LiveShotPatch));
         Patch(harmony, typeof(LiveAimPatch));

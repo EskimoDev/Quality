@@ -28,6 +28,17 @@ public static class ModMenu
         if (page == null) Pages.Add(page = new MenuPage(modId, title, null));
         return page;
     }
+
+    /// <summary>True while the options menu is on screen.</summary>
+    public static bool IsOpen => MenuWindow.Current != null;
+
+    /// <summary>Opens the menu over whatever is on screen, on this page or the last one used.</summary>
+    public static void Open(MenuPage? page = null)
+    {
+        if (Pages.Count > 0) Ui.Safely("opening the menu", () => new MenuWindow(page));
+    }
+
+    public static void Close() => MenuWindow.Current?.Close();
 }
 
 /// <summary>A page of options. Rows appear in the order they are added.</summary>
@@ -120,6 +131,10 @@ public sealed class MenuPage
     /// <summary>A button that runs something.</summary>
     public MenuPage Button(string label, string caption, Action onClick, string help = "") => Add(new ButtonRow(label, help, caption, onClick));
 
+    /// <summary>A key the player can change by clicking it and pressing another. Backspace clears it. Use it with <see cref="Hotkeys.Register"/>.</summary>
+    public MenuPage Key(string label, ConfigEntry<UnityEngine.KeyCode> setting, string help = "") =>
+        Add(new KeyRow(label, help, () => setting.Value, key => setting.Value = key)).Uses(setting);
+
     /// <summary>Runs after the player changes anything on this page.</summary>
     public MenuPage OnChanged(Action run)
     {
@@ -171,4 +186,5 @@ internal sealed record ChoiceRow(string Label, string Help, IReadOnlyList<string
 internal sealed record ToggleRow(string Label, string Help, Func<bool> Get, Action<bool> Set) : ControlRow(Label, Help);
 internal sealed record SliderRow(string Label, string Help, float Min, float Max, bool Whole, Func<float> Get, Action<float> Set, Func<float, string> Show) : ControlRow(Label, Help);
 internal sealed record TextRow(string Label, string Help, Func<string> Get, Action<string> Set) : ControlRow(Label, Help);
+internal sealed record KeyRow(string Label, string Help, Func<UnityEngine.KeyCode> Get, Action<UnityEngine.KeyCode> Set) : ControlRow(Label, Help);
 internal sealed record ButtonRow(string Label, string Help, string Caption, Action OnClick) : ControlRow(Label, Help);

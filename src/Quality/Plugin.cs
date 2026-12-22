@@ -21,6 +21,7 @@ public sealed class Plugin : BasePlugin
         Invitations.Register(Id, tournaments.Answer);
 
         new Cheats(Config).AddPage();
+        new PageKeys(Config).AddPage();
 
         Chats.Register(Id, options.Answer);
         Emails.Register(Id, options.Answer);

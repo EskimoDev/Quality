@@ -1,0 +1,49 @@
+using System.Collections.Generic;
+using System.Linq;
+using BepInEx.Configuration;
+using QualityLib;
+using UnityEngine;
+
+namespace Quality;
+
+/// <summary>Keys that jump straight to one of the game's pages. Off until the player turns them on.</summary>
+internal sealed class PageKeys
+{
+    // F8 is left for cheats, and Steam takes screenshots with F12.
+    private static readonly Dictionary<string, KeyCode> Defaults = new()
+    {
+        ["home"] = KeyCode.F1, ["inbox"] = KeyCode.F2, ["talk"] = KeyCode.F3, ["squad"] = KeyCode.F4, ["training"] = KeyCode.F5,
+        ["tactic"] = KeyCode.F6, ["transfers"] = KeyCode.F7, ["tournaments"] = KeyCode.F9, ["finances"] = KeyCode.F10,
+    };
+
+    private readonly ConfigEntry<bool> _on;
+    private readonly List<(string Title, ConfigEntry<KeyCode> Key)> _keys = new();
+
+    internal PageKeys(ConfigFile file)
+    {
+        const string s = "Page hotkeys";
+        _on = file.Bind(s, "Enabled", false, "Turns the page hotkeys on.");
+        foreach (var (name, title) in GamePages.Names)
+        {
+            var key = file.Bind(s, title, Defaults.GetValueOrDefault(name), $"Opens the {title} page.");
+            _keys.Add((title, key));
+            Hotkeys.Register(Plugin.Id, key, () => GamePages.Open(name), () => _on.Value && !ModMenu.IsOpen);
+        }
+    }
+
+    internal void AddPage()
+    {
+        var page = ModMenu.Page(Plugin.Id, "Quality").SubPage("Hotkeys");
+        page.Toggle("Page hotkeys", _on, "Jump to a page with one key. They work whenever you could click that page yourself.")
+            .Group(() => _on.Value, rows =>
+            {
+                rows.Note("Click a key to change it, then press the new one. Backspace clears it and Escape cancels.");
+                foreach (var (title, key) in _keys) rows.Key(title, key);
+            })
+            .Status(() =>
+            {
+                var twice = _on.Value ? _keys.Where(k => k.Key.Value != KeyCode.None).GroupBy(k => k.Key.Value).FirstOrDefault(g => g.Count() > 1) : null;
+                return twice == null ? "" : $"{twice.Key} is used for {string.Join(" and ", twice.Select(k => k.Title))}. Only the first will open.";
+            });
+    }
+}

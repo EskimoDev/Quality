@@ -5,7 +5,7 @@ nav_order: 2
 
 # Options for players
 
-Open **Settings**, then **Quality**. Mods are listed on the left, and Quality has three pages: Skip day, Tournaments and Cheats.
+Open **Settings**, then **Quality**. Mods are listed on the left, and Quality has four pages: Skip day, Tournaments, Cheats and Hotkeys.
 
 Every automatic answer starts on "Ask me", which keeps the game's normal prompt. Answers are only given when you press Continue or skip, so you can still deal with a waiting prompt yourself first.
 
@@ -40,6 +40,8 @@ The main team and the academy each have Ask me, Decline or Accept for Majors and
 
 Off until you turn them on. Each one works only while cheats are on, and turning it off brings back the game's own rules. Anything that already happened stays in your career.
 
+**Cheat mode** keeps the cheats close while you play. It adds a Cheats button to the top of the screen, and F8 opens and closes the page. You can change the key.
+
 | Cheat | What it does |
 |---|---|
 | Main team matches, academy matches | Always win or always lose, whether you skip the match, watch it or leave early |
@@ -61,6 +63,22 @@ Off until you turn them on. Each one works only while cheats are on, and turning
 - **Sponsors:** you can still have at most six, and one of each kind.
 - **Money, skills, morale and fitness** are saved in your career and can't be undone. Back up your save first if you might want it back.
 - **Ranking points and invitations** only apply while they are on. Turn them off and the game's own ranking returns.
+
+## Hotkeys
+
+Turn on **Page hotkeys** to jump to a page of the game with one key. Click a key to change it, press Backspace to clear it, or Escape to cancel.
+
+| Key | Page | Key | Page |
+|---|---|---|---|
+| F1 | Home | F6 | Strategies |
+| F2 | Mail | F7 | Transfers |
+| F3 | Talk | F9 | Tournaments |
+| F4 | Squad | F10 | Finances |
+| F5 | Training | | |
+
+![The Hotkeys page](assets/menu-hotkeys.png)
+
+The other pages start without a key. Hotkeys do nothing while you type, or while a window covers the page list.
 
 ## What still stops a skip
 

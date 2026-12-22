@@ -52,6 +52,7 @@ state
 | `sponsors <count>`, `injuries`, `sadden`, `scouted`, `shop` | Put the game in that situation and count what happens |
 | `nextmatch`, `watch`, `live <speed>` | Show today's match, watch it, and follow the score |
 | `promises`, `promises clear` | List or forget promises made to staff and players |
+| `page <name>` | Open one of the game's pages, such as `page squad` |
 | `tap <x> <y>` | Click a spot that isn't a button. Both go from 0 to 1, from the top left |
 | `buttons`, `click <text>`, `slide <row> <value>`, `type <row> <word>`, `scroll <0-1>` | Use menus |
 | `shot <name>` | Save a screenshot in `BepInEx` |

@@ -76,6 +76,7 @@ internal static class CheatCommands
         });
         TestCommands.Register("target", "Shows where the player from the last bid plays, and every offer for them.", _ => Target());
         TestCommands.Register("watch", "Starts watching the match whose window is open.", _ => Active<PopupStartDebugMatch>()[0].StartSimulation());
+        TestCommands.Register("page", "page <name>: opens one of the game's pages through the library, such as page squad.", a => Print(GamePages.Open(a[0]) ? "opened" : "can't be opened now"));
         TestCommands.Register("live", "live [speed]: shows the score of the match being watched, and sets how fast it plays.", a =>
         {
             var match = Active<SimulationMod>().FirstOrDefault();
