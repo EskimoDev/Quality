@@ -13,9 +13,11 @@ namespace QualityLib.TestTools;
 internal static class BuiltInCommands
 {
     private static bool _hold;
+    private static int _academyPoints;
 
     internal static void Register()
     {
+        Career.MinimumRankingPoints += team => team.Id == GlobalValues.DataTeam?.GetAcademyTeam()?.Id ? _academyPoints : 0;
         DayAdvance.Before(Plugin.Id, day =>
         {
             Print($"about to leave {GlobalValues.CurrentDate.ToString("dd MMM yyyy")}{(_hold ? ", held" : "")}");
@@ -62,12 +64,23 @@ internal static class BuiltInCommands
                 Print($"{t.Id} {t.Name} ({t.TierRow}) {t.State}, opens {t.DateRegistration.ToString("dd MMM")}, starts {t.DateStart.ToString("dd MMM")}, ends {t.DateEnd.ToString("dd MMM")}"
                     + $"{(Invitations.WouldInvite(t, GlobalValues.DataTeam) ? ", main" : "")}{(academy != null && Invitations.WouldInvite(t, academy) ? ", academy" : "")}{(t.IsParticipant ? ", MAIN IS IN" : "")}{(t.IsAcademyParticipant ? ", ACADEMY IS IN" : "")}");
         });
-        TestCommands.Register("academy", "academy <ers>: gives the club an academy if it has none, and sets its ranking points.", a =>
+        TestCommands.Register("teams", "Shows ranking, skill, morale and fitness for the main team and academy.", _ =>
+        {
+            foreach (var team in new[] { GlobalValues.DataTeam, GlobalValues.DataTeam.GetAcademyTeam() }.Where(t => t != null))
+            {
+                Print($"{team.Name}: {team.ERS} points, ranked {DataTeams.GetFullSquadERSPlace(team)}");
+                foreach (var m in team.GetAllMembers().Snapshot())
+                    Print($"  {m.RawRole} rating {m.Rating:0.0}{(m.TryCast<DataPlayer>() is { } p ? $", potential {p.Potential:0.00}" : "")}, {m.MentalStatus?.CurrentStatus}, {m.PhysicalStatus?.CurrentStatus}");
+            }
+        });
+        TestCommands.Register("academy", "academy <ers>: gives the club an academy with five free agents if it has none, and holds its ranking points at this number or more.", a =>
         {
             var team = GlobalValues.DataTeam.GetAcademyTeam();
             if (team == null) FinancesEventEngine.Instance.CreateOwnAcademy(team = new DataTeam { Name = "Test Academy", Description = "" });
-            team.ERS = int.Parse(a[0]);
-            DataStandings.RecomputeAll(DataTeams.List, GlobalValues.CurrentDate);
+            foreach (var player in DataPlayers.List.Cast<Il2CppSystem.Collections.Generic.List<DataPlayer>>().Snapshot()
+                         .Where(p => string.IsNullOrEmpty(p.TeamId)).Take(Math.Max(0, 5 - team.MainSquad.Count))) team.AddUser(player);
+            _academyPoints = int.Parse(a[0]);
+            Career.RefreshRanking();
             Print($"{team.Name} is ranked {DataTeams.GetFullSquadERSPlace(team)}");
         });
         TestCommands.Register("invites", "Lists the invitations waiting for an answer.", _ =>

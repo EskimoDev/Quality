@@ -33,7 +33,7 @@ internal sealed class Tournaments
 
     internal void AddPage()
     {
-        var page = ModMenu.Page(Plugin.Id, "Tournaments")
+        var page = ModMenu.Page(Plugin.Id, "Quality").SubPage("Tournaments")
             .Note("Answers invitations when you press Continue or skip. A team can only be in one tournament at a time, so better tiers come first. If both teams are invited to the same one, the main team gets it.");
         AddTeam("Main team", _main);
         AddTeam("Academy", _academy);

@@ -20,6 +20,8 @@ public sealed class Plugin : BasePlugin
         tournaments.AddPage();
         Invitations.Register(Id, tournaments.Answer);
 
+        new Cheats(Config).AddPage();
+
         Chats.Register(Id, options.Answer);
         Emails.Register(Id, options.Answer);
         Money.RegisterAllocation(Id, () => options.FundsTarget);

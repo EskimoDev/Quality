@@ -1,0 +1,26 @@
+# Instructions for coding agents
+
+Quality is a BepInEx mod for Esports Manager 2026. Full docs: https://eskimodev.github.io/Quality/agents (source in `docs/`).
+
+## Layout
+
+- `src/QualityLib`: shared library (menu, prompt rules, day hook, career changes). Public API, so keep it compatible.
+- `src/Quality`: the mod itself. Uses only the library's public API.
+- `src/QualityLib.TestTools`: runs commands in a second copy of the game.
+- `src/ExampleMod`: a working example. Keep it compiling.
+- `docs`: the website. Update it in the same change as the code.
+
+## Build
+
+```
+dotnet build src/Quality -c Release -p:Loader="<game folder with BepInEx, started once>"
+```
+
+## Rules
+
+1. Never test on a real career. Use a second copy of the game with `QualityLib.TestTools`.
+2. Never commit user names, home folder paths, computer names, saves, logs, settings files or screenshots.
+3. Never commit files from the game: DLLs, interop files, assets or class listings.
+4. Every automatic answer defaults to "Ask me". Cheats default to off.
+5. Rules only decide. They must not change anything.
+6. Say plainly what you could not test.

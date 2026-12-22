@@ -7,7 +7,7 @@ using BepInEx.Configuration;
 namespace QualityLib;
 
 /// <summary>
-/// A shared options menu, opened from "Quality" on the game's Settings page. Mods are listed on the left, and a mod can add several pages.
+/// A shared options menu, opened from "Quality" on the game's Settings page. Mods are listed on the left, each with its own page and, if it wants, sub-pages.
 /// <code>
 /// ModMenu.Page(MyPlugin.Id, "My mod")
 ///     .Header("Matches")
@@ -21,26 +21,53 @@ public static class ModMenu
 {
     internal static readonly List<MenuPage> Pages = new();
 
-    /// <summary>Gets the page with this title, creating it the first time. Call it from your plugin's Load.</summary>
+    /// <summary>Gets this mod's page, creating it the first time. Call it from your plugin's Load.</summary>
     public static MenuPage Page(string modId, string title)
     {
-        var page = Pages.Find(p => p.ModId == modId && p.Title == title);
-        if (page == null) Pages.Add(page = new MenuPage(modId, title));
+        var page = Pages.Find(p => p.ModId == modId);
+        if (page == null) Pages.Add(page = new MenuPage(modId, title, null));
         return page;
     }
 }
 
-/// <summary>One entry in the list of mods. Rows appear in the order they are added.</summary>
+/// <summary>A page of options. Rows appear in the order they are added.</summary>
 public sealed class MenuPage
 {
     internal readonly List<MenuRow> Rows = new();
     internal readonly HashSet<ConfigFile> Files = new();
-    internal Action? Changed;
+    internal Action? Changed, Closed;
+    internal Func<string>? StatusText;
 
-    internal MenuPage(string modId, string title) => (ModId, Title) = (modId, title);
+    internal readonly List<MenuPage> SubPages = new();
+    internal readonly MenuPage? Parent;
+    private Func<bool>? _onlyIf;
+
+    internal MenuPage(string modId, string title, MenuPage? parent) => (ModId, Title, Parent) = (modId, title, parent);
 
     public string ModId { get; }
     public string Title { get; }
+
+    /// <summary>
+    /// Gets a sub-page, creating it the first time. Sub-pages are listed under this page while it is open.
+    /// If this page has no rows of its own, opening it goes straight to its first sub-page.
+    /// </summary>
+    public MenuPage SubPage(string title)
+    {
+        if (Parent != null) throw new InvalidOperationException("Sub-pages cannot have sub-pages of their own.");
+        var page = SubPages.Find(p => p.Title == title);
+        if (page == null) SubPages.Add(page = new MenuPage(ModId, title, this));
+        return page;
+    }
+
+    /// <summary>Rows that are only shown while a condition holds. It is checked again after every change on the page.</summary>
+    public MenuPage Group(Func<bool> visible, Action<MenuPage> addRows)
+    {
+        if (_onlyIf != null) throw new InvalidOperationException("Groups cannot be placed inside each other.");
+        _onlyIf = visible;
+        try { addRows(this); }
+        finally { _onlyIf = null; }
+        return this;
+    }
 
     /// <summary>A section heading.</summary>
     public MenuPage Header(string text) => Add(new HeaderRow(text));
@@ -67,7 +94,7 @@ public sealed class MenuPage
     }
 
     /// <summary>A list to pick from that you store yourself.</summary>
-    /// <param name="quiet">Index of the choice shown in grey, usually the default. Others are highlighted.</param>
+    /// <param name="quiet">Index of the choice shown in grey, usually the default, so that any other choice is highlighted. Leave it out to highlight nothing.</param>
     public MenuPage Choice(string label, IReadOnlyList<string> choices, Func<int> get, Action<int> set, string help = "", int quiet = -1) =>
         Add(new ChoiceRow(label, help, choices, get, set, quiet));
 
@@ -100,6 +127,20 @@ public sealed class MenuPage
         return this;
     }
 
+    /// <summary>Runs when the player leaves this page or closes the menu.</summary>
+    public MenuPage OnClosed(Action run)
+    {
+        Closed += run;
+        return this;
+    }
+
+    /// <summary>A line at the bottom of the window, such as the result of a button. Read again after every change and click.</summary>
+    public MenuPage Status(Func<string> text)
+    {
+        StatusText = text;
+        return this;
+    }
+
     internal List<ConfigEntryBase> Settings { get; } = new();
 
     private MenuPage Uses(ConfigEntryBase setting)
@@ -111,12 +152,18 @@ public sealed class MenuPage
 
     private MenuPage Add(MenuRow row)
     {
+        row.VisibleIf = _onlyIf;
         Rows.Add(row);
         return this;
     }
 }
 
-internal abstract record MenuRow;
+internal abstract record MenuRow
+{
+    internal Func<bool>? VisibleIf { get; set; }
+    internal bool IsVisible => VisibleIf?.Invoke() ?? true;
+}
+
 internal sealed record HeaderRow(string Text) : MenuRow;
 internal sealed record NoteRow(string Text) : MenuRow;
 internal abstract record ControlRow(string Label, string Help) : MenuRow;

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using HarmonyLib;
 using TMPro;
 using UnityEngine;
@@ -53,7 +54,9 @@ internal sealed class MenuWindow
 
     private readonly RectTransform _shade, _box;
     private readonly HashSet<BepInEx.Configuration.ConfigFile> _unsaved = new();
-    private RectTransform? _body, _list;
+    private RectTransform? _body, _list, _content;
+    private List<MenuRow> _shown = new();
+    private readonly TextMeshProUGUI _status;
     private MenuPage _page = null!;
 
     internal MenuWindow(SettingsWindow window)
@@ -73,12 +76,14 @@ internal sealed class MenuWindow
         Ui.Place(Ui.Text(_box, "Options for Quality and the mods that use it", 18f, Ui.Grey).rectTransform, Pad + 140f, 22f, 700f, 48f);
         Ui.Place(Ui.Button(_box, "Reset", "Reset page", Ui.Field, Ui.Line, Reset).Rect, Width - Pad - 160f * 2 - Gap, Height - Bottom + 20f, 160f, 44f);
         Ui.Place(Ui.Button(_box, "Close", "Close", Ui.Green, Ui.GreenLine, Close).Rect, Width - Pad - 160f, Height - Bottom + 20f, 160f, 44f);
+        _status = Ui.Text(_box, "", 18f, Ui.Amber);
+        Ui.Place(_status.rectTransform, Pad, Height - Bottom + 20f, Width - Pad * 2 - 160f * 2 - Gap * 2, 44f);
         Show(_lastPage ?? ModMenu.Pages[0]);
     }
 
     private void Close()
     {
-        Save();
+        Leave();
         UnityEngine.Object.Destroy(_shade.gameObject);
     }
 
@@ -93,7 +98,17 @@ internal sealed class MenuWindow
     {
         if (_page.Changed != null) Ui.Safely(_page.Title, _page.Changed);
         DayAdvance.Refresh();
+        if (!_shown.SequenceEqual(_page.Rows.Where(r => r.IsVisible))) Show(_page, keepScroll: true);
+        ShowStatus();
     }
+
+    private void Leave()
+    {
+        Save();
+        if (_page?.Closed != null) Ui.Safely(_page.Title, _page.Closed);
+    }
+
+    private void ShowStatus() => Ui.Safely("status", () => _status.text = _page.StatusText?.Invoke() ?? "");
 
     private void Save()
     {
@@ -101,8 +116,11 @@ internal sealed class MenuWindow
         _unsaved.Clear();
     }
 
-    private void Show(MenuPage page)
+    private void Show(MenuPage page, bool keepScroll = false)
     {
+        if (page.Rows.Count == 0 && page.SubPages.Count > 0) page = page.SubPages[0];
+        var scrolled = keepScroll && _content != null ? _content.anchoredPosition.y : 0f;
+        if (page != _page) Leave();
         Save();
         CloseList();
         _page = page;
@@ -114,24 +132,35 @@ internal sealed class MenuWindow
         const float height = Height - Top - Bottom;
         var side = Ui.Scroll(_body, Pad, Top, SideWidth, height);
         var y = 0f;
-        foreach (var other in ModMenu.Pages)
+        foreach (var mod in ModMenu.Pages)
         {
-            var here = other == page;
-            var (tab, _) = Ui.Button(side, $"Page {other.Title}", other.Title, here ? Ui.Green : Ui.Field, here ? Ui.GreenLine : Ui.Field, () => Show(other), TextAlignmentOptions.MidlineLeft);
-            Ui.Place(tab, 0f, y, side.sizeDelta.x, 48f);
-            y += 48f + 8f;
+            AddTab(mod, 0f, 48f);
+            if (mod == page || mod == page.Parent)
+                foreach (var sub in mod.SubPages) AddTab(sub, 24f, 40f);
         }
         Ui.SetHeight(side, y);
 
         var x = Pad + SideWidth + 24f;
         var content = Ui.Scroll(_body, x, Top, Width - Pad - x, height);
         y = 0f;
-        foreach (var row in page.Rows)
+        _content = content;
+        _shown = page.Rows.Where(r => r.IsVisible).ToList();
+        foreach (var row in _shown)
         {
             try { y += Add(content, row, y); }
             catch (Exception e) { Plugin.Logger.LogError($"{page.ModId}: could not show {row}. {e}"); }
         }
         Ui.SetHeight(content, y);
+        ShowStatus();
+        content.anchoredPosition = new Vector2(0f, Mathf.Clamp(scrolled, 0f, Mathf.Max(0f, y - height)));
+
+        void AddTab(MenuPage other, float indent, float tall)
+        {
+            var here = other == page;
+            var (tab, _) = Ui.Button(side, $"Page {other.Title}", other.Title, here ? Ui.Green : Ui.Field, here ? Ui.GreenLine : Ui.Field, () => Show(other), TextAlignmentOptions.MidlineLeft);
+            Ui.Place(tab, indent, y, side.sizeDelta.x - indent, tall);
+            y += tall + 8f;
+        }
     }
 
     /// <summary>Adds one row and returns the height it used.</summary>
@@ -160,7 +189,7 @@ internal sealed class MenuWindow
             case ToggleRow toggle: AddToggle(slot, toggle); break;
             case SliderRow slider: AddSlider(slot, slider); break;
             case TextRow text: AddText(slot, text); break;
-            case ButtonRow button: Ui.Fill(Ui.Button(slot, button.Label, button.Caption, Ui.Field, Ui.Line, button.OnClick).Rect, 0f); break;
+            case ButtonRow button: Ui.Fill(Ui.Button(slot, button.Label, button.Caption, Ui.Field, Ui.Line, () => { button.OnClick(); Changed(); }).Rect, 0f); break;
         }
         return Mathf.Max(used, ControlHeight) + Gap;
     }
@@ -182,7 +211,7 @@ internal sealed class MenuWindow
         {
             var now = row.Get();
             caption.text = now >= 0 && now < row.Choices.Count ? row.Choices[now] : "";
-            var quiet = now == row.Quiet;
+            var quiet = row.Quiet < 0 || now == row.Quiet;
             Ui.Paint(rect, quiet ? Ui.Field : Ui.Green, quiet ? Ui.Line : Ui.GreenLine);
         }
         (rect, caption) = Ui.Button(slot, row.Label, "", Ui.Field, Ui.Line, () => OpenList(rect, row, Refresh), TextAlignmentOptions.MidlineLeft);

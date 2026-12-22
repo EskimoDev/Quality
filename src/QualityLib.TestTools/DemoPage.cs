@@ -31,6 +31,7 @@ internal static class DemoPage
             .Header("Extra rows")
             .OnChanged(() => TestCommands.Print($"demo changed: {speed.Value}, {map.Value}, {on.Value}, {volume.Value}, {scale.Value:0.00}, {name.Value}"));
         for (var i = 1; i <= 8; i++) page.Toggle($"Row {i}", file.Bind("Demo", $"Row{i}", false, ""));
+        page.SubPage("Sub-page").Note("A mod can split its options into sub-pages.").Toggle("Show more", on).Group(() => on.Value, p => p.Note("This row is only shown while the switch above is on."));
         page.EnumChoice("Last list", file.Bind("Demo", "Last", Speed.Normal, ""), help: "Its list opens upwards, to stay inside the window.");
     }
 }

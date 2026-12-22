@@ -37,7 +37,7 @@ internal sealed class Options
     {
         static string Offer(OfferChoice v) => v == OfferChoice.AskMe ? "Ask me" : v.ToString();
 
-        ModMenu.Page(Plugin.Id, "Skip day")
+        ModMenu.Page(Plugin.Id, "Quality").SubPage("Skip day")
             .Note("Answers routine prompts when you press Continue or skip. \"Ask me\" keeps the game's normal prompt.")
             .Header("Money")
             .EnumChoice("Unallocated funds go to", _funds, v => v == FundsChoice.AskMe ? "Ask me" : v.ToString())

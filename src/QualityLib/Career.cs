@@ -1,0 +1,123 @@
+using System;
+using System.Linq;
+using HarmonyLib;
+
+namespace QualityLib;
+
+/// <summary>Changes the career directly, for cheats and for setting up tests. Skills, morale and fitness are saved with the career.</summary>
+public static class Career
+{
+    /// <summary>Adds money to one of the club's budgets. A negative amount takes it away.</summary>
+    public static void AddMoney(BudgetType budget, int amount)
+    {
+        // The game keeps budgets as 32-bit numbers, so stop short of overflowing.
+        var room = int.MaxValue / 2 - (long)DataFinances.Get(budget);
+        DataFinances.Club.Add(budget, (int)Math.Min(amount, Math.Max(room, 0)));
+        DataFinances.OnChangeBudget?.Invoke();
+    }
+
+    /// <summary>Raises every skill of a team's players to the maximum, and their potential with it. Returns how many players.</summary>
+    public static int MaxPlayers(DataTeam team)
+    {
+        var players = team.GetAllPlayers().Snapshot();
+        foreach (var player in players)
+        {
+            MaxSkills(player);
+            player.SetAuthoredPotentialForCurrentAge(1f); // Potential drops with age, so set it as of today.
+        }
+        return players.Count;
+    }
+
+    /// <summary>Raises every skill of a team's staff to the maximum. Returns how many staff.</summary>
+    public static int MaxStaff(DataTeam team)
+    {
+        var staff = team.GetAllStaffs().Snapshot();
+        foreach (var member in staff) MaxSkills(member);
+        return staff.Count;
+    }
+
+    /// <summary>Gives everyone in a team the best morale. Returns how many people.</summary>
+    public static int MaxMorale(DataTeam team)
+    {
+        var members = team.GetAllMembers().Snapshot().Where(m => m.MentalStatus != null).ToList();
+        foreach (var member in members) member.MentalStatus.ShiftStatus((int)MentalStatusType.Charged, MentalChangeReason.MoraleRecovery);
+        return members.Count;
+    }
+
+    /// <summary>Makes everyone in a team available: heals them and calls them back from holidays and events. Returns how many people changed.</summary>
+    public static int MakeAvailable(DataTeam team)
+    {
+        var away = team.GetAllMembers().Snapshot().Where(m => m.PhysicalStatus != null && m.PhysicalStatus.CurrentStatus != PhysicalStatusType.Active).ToList();
+        foreach (var member in away) member.PhysicalStatus.SetStatus(PhysicalStatusType.Active, PhysicalStatusChangeReason.Recovery, 0);
+        return away.Count;
+    }
+
+    /// <summary>
+    /// The fewest ERS ranking points a team can have, or 0 for the game's own figure. The game works points out again from results
+    /// every day, so this is asked each time rather than saved. Call RefreshRanking after your answer changes.
+    /// </summary>
+    public static event Func<DataTeam, int>? MinimumRankingPoints;
+
+    /// <summary>Return true to have a team invited to every tournament, whatever its ranking.</summary>
+    public static event Func<DataTeam, bool>? AlwaysInvited;
+
+    /// <summary>Works out the whole ranking again now.</summary>
+    public static void RefreshRanking()
+    {
+        if (GlobalValues.DataTeam != null) DataStandings.RecomputeAll(DataTeams.List, GlobalValues.CurrentDate);
+    }
+
+    internal static int MinimumFor(DataTeam team) =>
+        MinimumRankingPoints?.GetInvocationList().Cast<Func<DataTeam, int>>().Max(ask => ask(team)) ?? 0;
+
+    internal static bool IsAlwaysInvited(DataTeam team) =>
+        AlwaysInvited?.GetInvocationList().Cast<Func<DataTeam, bool>>().Any(ask => ask(team)) ?? false;
+
+    private static void MaxSkills(DataUser user)
+    {
+        var attributes = user.Attributes;
+        if (attributes == null) return;
+        foreach (var type in Enum.GetValues<AttributeType>())
+            if (attributes._attributes.ContainsKey(type)) attributes.SetValue(type, Attributes.MaxValue, false, false);
+    }
+}
+
+/// <summary>Runs after the game sets each team's points, and before it works out the places from them.</summary>
+[HarmonyPatch(typeof(DataStandings), nameof(DataStandings.PublishStandingKeys))]
+internal static class RankingPatch
+{
+    private static void Prefix()
+    {
+        var club = GlobalValues.DataTeam;
+        if (club == null) return;
+        Raise(club);
+        var academy = club.GetAcademyTeam();
+        if (academy != null) Raise(academy);
+    }
+
+    private static void Raise(DataTeam team)
+    {
+        try
+        {
+            var minimum = Career.MinimumFor(team);
+            if (team.ERS < minimum) team.ERS = minimum;
+        }
+        catch (Exception e) { Plugin.Logger.LogError($"Could not set ranking points: {e}"); }
+    }
+}
+
+[HarmonyPatch(typeof(TournamentEngine), nameof(TournamentEngine.IsTeamInviteEligible))]
+internal static class InvitePatch
+{
+    // The game passes no team when it means the main team.
+    private static void Postfix(DataTeam? team, ref bool __result)
+    {
+        if (__result) return;
+        try
+        {
+            team ??= GlobalValues.DataTeam;
+            __result = team != null && Career.IsAlwaysInvited(team);
+        }
+        catch (Exception e) { Plugin.Logger.LogError($"Could not check invitations: {e}"); }
+    }
+}
