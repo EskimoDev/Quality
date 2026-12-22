@@ -26,10 +26,10 @@ Read this before changing the repository or writing a mod with QualityLib. The s
 
 ## Testing a change
 
-1. Build with `-p:Loader="<copy folder>"` and copy the DLLs into the copy's `BepInEx/plugins`.
-2. Start the copy, wait for "Chainloader startup complete" in the log, then `load` a test career.
-3. Set up the situation with commands, use `settle` or `press continue`, and check with `state`.
-4. Check three cases: "Ask me" still stops the day, each answer does the right thing, and money or dates changed by the right amount.
+1. Run `tools\run-tests.ps1 -Game "<copy folder>"`. It builds, starts the copy and [runs every test](test-tools#run-the-tests).
+2. Add a test for what you changed. Check three cases: "Ask me" still stops the day, each answer does the right thing, and money or dates changed by the right amount.
+3. Make sure your test can fail. Break the code on purpose once and run it again.
+4. Never let a test read back a value the mod itself sets. Look at what it leads to, such as rounds won, money spent or emails sent.
 5. For menu changes, use `click` and `shot`, and look at the screenshot.
 6. Finish with a natural run using `press skip`, and check the logs for errors.
 

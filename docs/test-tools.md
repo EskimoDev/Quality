@@ -5,7 +5,7 @@ nav_order: 7
 
 # Test tools
 
-`QualityLib.TestTools` runs commands inside the game, without a mouse or keyboard, even while the game is minimised.
+`QualityLib.TestTools` runs commands and automatic tests inside the game, without a mouse or keyboard, even while the game is minimised.
 
 {: .warning }
 Install it only in a **second copy** of the game. It gives that copy its own saves in `TestSaves`, and turns off the game's cloud sync there. If it can't separate the saves, it closes the game. Removing it from the copy makes that copy use your real saves again.
@@ -16,13 +16,53 @@ Install it only in a **second copy** of the game. It gives that copy its own sav
 2. Add a file called `steam_appid.txt` containing `2749950`, so the copy starts by itself.
 3. Build `src/QualityLib.TestTools` and copy the DLL into `BepInEx/plugins/QualityLib.TestTools`.
 4. Start `EsportsManager.exe` in the copy with Steam running, and create a career. Its slot number is the folder name in `TestSaves/Save`.
+5. Run the command `baseline <slot>`. That keeps the career as the clean one every test starts from.
 
-## Use
-
-Write commands to `BepInEx/test-commands.txt`, one per line. The game runs them, deletes the file, and writes the results to `BepInEx/LogOutput.log`.
+## Run the tests
 
 ```
-load 12345
+tools\run-tests.ps1 -Game "D:\EM26 test"
+```
+
+This builds Quality, copies it into that copy of the game, starts it minimised, runs every test and prints the results. It ends with exit code 1 if anything failed.
+
+```
+PASS skip day: legal cases, 0.0s
+SKIP skip day: flights, 0.0s: the Realism Pack books travel itself
+FAIL cheats: free shop, 0.1s: the bill should be 0 but is 120
+```
+
+| Option | What it does |
+|---|---|
+| `-Commands "test cheats; test menu"` | Run only tests whose names start like that, or any commands from the list below |
+| `-KeepOpen` | Leave the game open, so the next run starts at once |
+| `-NoBuild` | Use the DLLs already in the copy |
+| `-Timeout 300` | Give up after this many seconds |
+
+Every test starts with the mod on its default settings and nothing waiting, and your settings are put back afterwards. A test also fails if the game or a mod logs an error while it runs.
+
+## Write a test
+
+```csharp
+Tests.Register("my mod: tired players rest", "my.mod.id", RestTest);
+
+static IEnumerable<Wait> RestTest()
+{
+    Tests.Set("my.mod.id", "Rest", true);
+    // Set up the situation, then wait for something instead of guessing how long it takes.
+    yield return Wait.Until(() => IsDone(), "the players to rest");
+    Tests.Same(0, CountTired(), "tired players");
+}
+```
+
+`Tests.Check` fails with your own message, and `Tests.SkipIf` ends a test that doesn't apply. Check something your mod doesn't set itself, and check that it does *not* happen with the option off.
+
+## Run commands yourself
+
+Write commands to `BepInEx/test-commands.txt`, one per line. The game deletes the file, runs them one after another, and writes to `BepInEx/test-output.txt`. Each command waits until what it started has finished, and ends with `= ok` or `= FAILED` and the reason. The last line starts with `DONE`.
+
+```
+fresh
 chat five_star_hotel EventManager
 lawsuit
 set eskimodev.quality FiveStarHotels Decline
@@ -34,7 +74,12 @@ state
 | Command | What it does |
 |---|---|
 | `help` | Lists every command |
-| `load <slot>` | Opens a career from the main menu |
+| `test <start of a name>`, `tests` | Run tests, or list them |
+| `fresh` | Put the clean career back and open it |
+| `load <slot>`, `menu` | Open a career, or go back to the main menu without saving |
+| `baseline <slot>` | Keep this career as the clean one |
+| `wait <seconds>` | Only needed for things no command waits for |
+| `hooks`, `hooks <text>` | List game functions that Quality and another mod both change, or everything changed with that text in its name |
 | `state`, `teams`, `invites`, `tournaments`, `lock` | Show the career, squads, invitations, schedule, and whether Continue can be pressed |
 | `chat <subject> <role>`, `bench`, `lawsuit`, `bonus`, `sponsorincome` | Raise a prompt through the game's own functions |
 | `invite <tournament id> main` or `academy` | Send an invitation early |
@@ -59,8 +104,6 @@ state
 | `buttons`, `click <text>`, `slide <row> <value>`, `type <row> <word>`, `scroll <0-1>` | Use menus |
 | `shot <name>` | Save a screenshot in `BepInEx` |
 | `ignore`, `clearemails`, `add <budget> <amount>` | Clear chats, clear emails, change a budget |
-
-Give the game a moment after `load`, `press` and `shot` before the next command.
 
 ## Your own commands
 

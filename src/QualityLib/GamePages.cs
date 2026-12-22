@@ -26,11 +26,43 @@ public static class GamePages
     /// </summary>
     public static bool Open(string name)
     {
-        if (!IsOpen) return false;
+        if (!IsOpen || ModMenu.IsOpen) return false;
         var button = Resources.FindObjectsOfTypeAll<Button>().FirstOrDefault(b => b.name == name && b.gameObject.activeInHierarchy);
-        if (button == null || !button.IsInteractable() || !IsOnTop(button)) return false;
-        button.onClick.Invoke();
+        if (button != null && IsVisible(button))
+        {
+            if (!button.IsInteractable() || !IsOnTop(button)) return false;
+            button.onClick.Invoke();
+            return true;
+        }
+
+        // Another mod has put its own page list in place of the game's, so there is no button to go by.
+        if (MainWindows._instance._currentWindowName == name || CalendarController.Instance?.IsDayInProgress != false || IsCovered()) return false;
+        MainWindows._instance.SwitchWindows(name);
         return true;
+    }
+
+    private static bool IsVisible(Button button)
+    {
+        for (var group = button.GetComponentInParent<CanvasGroup>(); group != null; group = group.transform.parent == null ? null : group.transform.parent.GetComponentInParent<CanvasGroup>())
+            if (group.alpha < 0.01f || !group.blocksRaycasts) return false;
+        var corners = new Il2CppInterop.Runtime.InteropTypes.Arrays.Il2CppStructArray<Vector3>(4);
+        button.GetComponent<RectTransform>().GetWorldCorners(corners);
+        var canvas = button.GetComponentInParent<Canvas>();
+        if (canvas == null || !canvas.enabled) return false;
+        var camera = canvas.rootCanvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.rootCanvas.worldCamera;
+        var middle = RectTransformUtility.WorldToScreenPoint(camera, (corners[0] + corners[2]) / 2f);
+        return middle.x > 0f && middle.x < Screen.width && middle.y > 0f && middle.y < Screen.height;
+    }
+
+    /// <summary>True while one of the game's own windows is open over the pages.</summary>
+    private static bool IsCovered()
+    {
+        var popups = PopupCreator.Instance;
+        return popups != null && new Component[]
+        {
+            popups._debugMatch, popups._popupWinLose, popups._popupYesNo, popups._matchDetailsPopup, popups._staffRoleDetailsPopup, popups._orderPopup, popups._contractFirePopup,
+            popups._offerSendedPopup, popups._physicalHistoryView, popups._mentalHistoryView, popups._trainingPopup, popups._popupContractOffer, popups._popupTransferOffer,
+        }.Any(p => p != null && p.gameObject.activeInHierarchy);
     }
 
     private static bool IsOnTop(Button button)

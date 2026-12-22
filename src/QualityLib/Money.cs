@@ -68,12 +68,12 @@ public static class SponsorGoals
 
     internal static void Settle()
     {
-        if (!IsWaiting()) return;
+        if (!AreWaiting) return;
         var (claim, mod) = Registered.First(rule => rule(), false);
         if (claim) Plugin.Logger.LogInfo($"{mod}: claimed {ClaimAll()} sponsor goal rewards.");
     }
 
-    internal static bool IsHandled() => !IsWaiting() || Registered.First(rule => rule(), false).Answer;
+    internal static bool IsHandled() => !AreWaiting || Registered.First(rule => rule(), false).Answer;
 
-    private static bool IsWaiting() => SponsorsEventEngine.Instance?.HasCompletedQuests() == true;
+    internal static bool AreWaiting => GlobalValues.DataTeam != null && SponsorsEventEngine.Instance?.HasCompletedQuests() == true; // No club while a career is closing.
 }

@@ -21,9 +21,11 @@ While a prompt waits, the game calls `CalendarController.SetButtonActive(false)`
 
 ## Matches
 
-Every match that isn't watched to the end is rolled from one plan, `MatchOddsCalculator.BuildPlan(match, maps)`, which holds a chance per map. QualityLib changes those chances. The match window and the casters read the same plan.
+Every match that isn't watched to the end passes through `MatchesEngine.GenerateSeriesMaps` once, when its result is turned into maps and rounds. QualityLib corrects the result there if the wrong team won, and leaves it alone otherwise. Maps that were already watched stay as they were.
 
-A watched match is a real simulation in `SimMod.dll`. Every bullet, grenade and bomb blast goes through `SimManager.PerformShooting`, so the side that must lose is made to miss there. Leaving early goes back to the plan.
+`MatchOddsCalculator` works out the odds before that. It looks like the better place, but mods that change the odds replace it.
+
+A watched match is a real simulation in `SimMod.dll`. Every bullet, grenade and bomb blast goes through `SimManager.PerformShooting`, so the side that must lose is made to miss there. If you leave early, the remaining maps go through `GenerateSeriesMaps`.
 
 ## Offers
 
@@ -31,9 +33,17 @@ A watched match is a real simulation in `SimMod.dll`. Every bullet, grenade and 
 
 ## Quality's own screen layer
 
-The options menu and screen buttons live on their own canvas, above the game's. They don't depend on how the game's screens are built, so another mod can restyle those freely. Only the button on the Settings page is added to a game screen.
+The options menu and screen buttons live on their own canvas, above the game's. They don't depend on how the game's screens are built, so another mod can restyle those freely.
 
 Hotkeys are read once per frame from DOTween's updater, which runs on every screen. No component has to be added to the game.
+
+## Sharing the game with other mods
+
+Harmony lets several mods change one function. Quality marks offers as accepted before other mods look at them, and gives its own answer after they have given theirs.
+
+Some mods write a jump into the game's code themselves, which Harmony doesn't know about. Hooking that function again damages the other mod's code, and the game crashes the next time it is called. QualityLib checks for this before it attaches anything, leaves the function alone and says so in the log. Use the `hooks` command from the [test tools](test-tools) to see what is shared.
+
+To step aside for another mod, use `OtherMods.IsLoaded(id)` and `OtherMods.Setting(id, key)`.
 
 ## Skipping
 
@@ -44,7 +54,7 @@ A skip is one coroutine, `CalendarController.NextDayLoop`, that counts its days 
 - **Chats** can have several rounds. Answers have a type (positive, negative or neutral), and the outcome is applied when `DataTalk.IsEnd` is set. Queued chats open one at a time, once no other chat is open.
 - **Invitations** arrive 4 days before a tournament starts. The invitation's own button also opens a page, so QualityLib calls `TournamentEngine.TryRegisterPlayer` instead.
 - **A signed-up team** counts as busy in the invitation email, although the game does let it switch.
-- **Ranking points** are recalculated every day in `DataStandings.RecomputeAll`. QualityLib raises them just before `PublishStandingKeys`, which works out the places.
+- **Ranking points** are recalculated every day in `DataStandings.RecomputeAll`. QualityLib raises them just before `PublishStandingKeys`, which works out the places. It checks again after `RecomputeAll`, for mods that replace the calculation.
 - **Potential** falls with age, so it is set with `SetAuthoredPotentialForCurrentAge`.
 - **Settings** exists twice, in the main menu and in a career, with different layouts.
 - **Morale** records don't know whose they are. QualityLib looks up the club's own once a day.

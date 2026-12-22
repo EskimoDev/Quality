@@ -86,6 +86,7 @@ internal static class DayCheckPatch
 /// <summary>
 /// The game greys out Continue and skip while a prompt is waiting. They stay usable when every waiting prompt has a rule;
 /// DayCheckPatch then settles them on the click. Until that click the player can still answer by hand.
+/// If nothing is waiting, they were greyed out for another reason, such as another mod saving, and stay that way.
 /// </summary>
 [HarmonyPatch(typeof(CalendarController), nameof(CalendarController.SetButtonActive))]
 internal static class ContinueLockPatch
@@ -93,9 +94,11 @@ internal static class ContinueLockPatch
     private static void Prefix(ref bool isActive)
     {
         if (isActive) return;
-        try { isActive = !GlobalValues.IsTutorial && Chats.AllHaveReplies() && Emails.AllHaveReplies() && Money.IsHandled() && SponsorGoals.IsHandled(); }
+        try { isActive = !GlobalValues.IsTutorial && SomethingIsWaiting() && Chats.AllHaveReplies() && Emails.AllHaveReplies() && Money.IsHandled() && SponsorGoals.IsHandled(); }
         catch (Exception e) { Plugin.Logger.LogError($"Could not check the waiting prompts: {e}"); }
     }
+
+    internal static bool SomethingIsWaiting() => Chats.AreWaiting || Emails.AreWaiting || Money.Unallocated > 0 || SponsorGoals.AreWaiting;
 }
 
 /// <summary>A skip is one coroutine that counts its days and stops at 7. Its count is only used for that limit and for what it says at the end.</summary>

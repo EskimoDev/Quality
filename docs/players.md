@@ -87,6 +87,21 @@ Turn on **Page hotkeys** to jump to a page of the game with one key. Click a key
 
 The other pages start without a key. Hotkeys do nothing while you type, or while a window covers the page list.
 
+## With the iamgri mod
+
+Quality works together with the [iamgri mod](https://www.nexusmods.com/esportsmanager2026/mods/86) (tested with 4.1.1), both as a skin and with its Realism Pack. That mod does some of the same things in its own way:
+
+| Option in Quality | With the skin | With the Realism Pack |
+|---|---|---|
+| Income and sponsor emails | The skin can share out the monthly income itself | The same |
+| Flights, hotels and scout tips | Work | Nothing to answer. The pack books travel itself and sends no scout tips |
+| Tournament invitations | Work | The pack has its own. Reply on the tournament's page |
+| Unlock the whole shop | Doesn't work on the skin's shop page | The same |
+| Offers always accepted | Works | Players still refuse a wage far below what they expect |
+| Everything else | Works | Works |
+
+Both mods use F1. Quality's page hotkeys are off until you turn them on, and you can give Home another key.
+
 ## What still stops a skip
 
 Requests for raises or transfers, holiday and injury chats, transfer and contract offers, match days, and the game's own 7-day limit. Some of these can be turned off under Cheats.

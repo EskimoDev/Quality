@@ -7,6 +7,7 @@ namespace Quality;
 /// <summary>Stops routine prompts interrupting Continue and skip. Every option starts on "Ask me", the game's normal prompt.</summary>
 [BepInPlugin(Id, "Quality", QualityLib.Plugin.Version)]
 [BepInDependency(QualityLib.Plugin.Id)]
+[BepInDependency(Iamgri.Id, BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BasePlugin
 {
     public const string Id = "eskimodev.quality";

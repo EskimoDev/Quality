@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 
 namespace QualityLib;
 
@@ -37,6 +38,8 @@ public static class Emails
             Plugin.Logger.LogInfo($"{mod}: {reply} on email \"{email.Subject}\".");
         }
     }
+
+    internal static bool AreWaiting => DataEmails.Emails.Snapshot().Any(e => e is { IsActive: true });
 
     internal static bool AllHaveReplies()
     {

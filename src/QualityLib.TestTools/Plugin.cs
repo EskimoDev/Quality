@@ -9,7 +9,7 @@ using Task = Il2CppSystem.Threading.Tasks.Task;
 namespace QualityLib.TestTools;
 
 /// <summary>
-/// For mod authors, in a separate copy of the game. Runs commands from BepInEx/test-commands.txt without mouse or keyboard,
+/// For mod authors, in a separate copy of the game. Runs commands and tests from BepInEx/test-commands.txt without mouse or keyboard,
 /// and keeps that copy's saves in its own TestSaves folder. Do not install it in the game you play.
 /// </summary>
 [BepInPlugin(Id, "QualityLib.TestTools", QualityLib.Plugin.Version)]
@@ -32,7 +32,9 @@ public sealed class Plugin : BasePlugin
         BuiltInCommands.Register();
         CheatCommands.Register();
         if (Config.Bind("Test tools", "ShowDemoPage", true, "Adds a page with one of every menu control. Turn it off for pictures of the menu.").Value) DemoPage.Add(Config);
-        harmony.CreateClassProcessor(typeof(CommandFile)).Patch();
+        Errors.Watch();
+        QualityTests.Register();
+        harmony.CreateClassProcessor(typeof(Runner)).Patch();
         Logger.LogInfo("Ready.");
     }
 }

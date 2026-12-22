@@ -23,7 +23,7 @@ public static class People
     /// <summary>Return true to show every skill of every player, whatever your scout's level.</summary>
     public static event Func<bool>? FullyScouted;
 
-    private static (long Day, Dictionary<IntPtr, DataTeam> Owners) _morale = (0, new());
+    private static (long Day, IntPtr Club, Dictionary<IntPtr, DataTeam> Owners) _morale = (0, IntPtr.Zero, new());
 
     internal static bool IsNeverInjured(DataUser user) => NeverInjured != null && Own(user.TeamId) is { } team && Ask.Any(NeverInjured, team);
 
@@ -33,13 +33,17 @@ public static class People
 
     internal static bool IsFullyScouted => Ask.Any(FullyScouted);
 
-    /// <summary>A morale record doesn't know whose it is, and the game changes thousands a day, so look the club's own up once a day.</summary>
+    /// <summary>
+    /// A morale record doesn't know whose it is, and the game changes thousands a day, so look the club's own up once a day.
+    /// Loading a career makes new records, even on the same date, so the club itself is part of the check.
+    /// </summary>
     internal static bool IsMoraleHeld(MentalStatus morale)
     {
         if (MoraleHeld == null || GlobalValues.DataTeam == null) return false;
         var day = GlobalValues.CurrentDate.Ticks;
         var known = _morale;
-        if (known.Day != day) _morale = known = (day, OwnMorale());
+        var club = GlobalValues.DataTeam.Pointer;
+        if (known.Day != day || known.Club != club) _morale = known = (day, club, OwnMorale());
         return known.Owners.TryGetValue(morale.Pointer, out var team) && Ask.Any(MoraleHeld, team);
     }
 
@@ -117,6 +121,7 @@ internal static class TransferRequestPatch
 [HarmonyPatch(typeof(LanguageCohesion), nameof(LanguageCohesion.Calculate), typeof(Il2CppSystem.Collections.Generic.IEnumerable<DataPlayer>))]
 internal static class CohesionPatch
 {
+    [HarmonyPriority(Priority.Last)]
     private static void Postfix(Il2CppSystem.Collections.Generic.IEnumerable<DataPlayer> players, ref float __result)
     {
         if (__result >= 1f) return;
@@ -128,6 +133,7 @@ internal static class CohesionPatch
 [HarmonyPatch(typeof(ScoutAttributeGate), nameof(ScoutAttributeGate.For))]
 internal static class ScoutGatePatch
 {
+    [HarmonyPriority(Priority.Last)]
     private static void Postfix(ref ScoutAttributeGate __result)
     {
         if (People.IsFullyScouted) __result = ScoutAttributeGate.Open;
@@ -138,6 +144,7 @@ internal static class ScoutGatePatch
 [HarmonyPatch(typeof(ScoutingVisibility), nameof(ScoutingVisibility.IsHiddenFromScout))]
 internal static class ScoutListPatch
 {
+    [HarmonyPriority(Priority.Last)]
     private static void Postfix(ref bool __result)
     {
         if (__result && People.IsFullyScouted) __result = false;

@@ -94,23 +94,39 @@ public static class Career
 [HarmonyPatch(typeof(DataStandings), nameof(DataStandings.PublishStandingKeys))]
 internal static class RankingPatch
 {
-    private static void Prefix()
+    private static void Prefix() => RaiseClub();
+
+    /// <summary>Lifts the player's teams to their minimum. True if either was below it.</summary>
+    internal static bool RaiseClub()
     {
         var club = GlobalValues.DataTeam;
-        if (club == null) return;
-        Raise(club);
-        var academy = club.GetAcademyTeam();
-        if (academy != null) Raise(academy);
+        return club != null && Raise(club) | Raise(club.GetAcademyTeam());
     }
 
-    private static void Raise(DataTeam team)
+    private static bool Raise(DataTeam? team)
     {
         try
         {
+            if (team == null) return false;
             var minimum = Career.MinimumFor(team);
-            if (team.ERS < minimum) team.ERS = minimum;
+            if (team.ERS >= minimum) return false;
+            team.ERS = minimum;
+            return true;
         }
-        catch (Exception e) { Plugin.Logger.LogError($"Could not set ranking points: {e}"); }
+        catch (Exception e) { Plugin.Logger.LogError($"Could not set ranking points: {e}"); return false; }
+    }
+}
+
+/// <summary>For mods that work out the ranking themselves, and set the points after the places or without them.</summary>
+[HarmonyPatch(typeof(DataStandings), nameof(DataStandings.RecomputeAll))]
+internal static class RankingDonePatch
+{
+    [HarmonyPriority(Priority.Last)]
+    private static void Postfix(Il2CppSystem.Collections.Generic.IReadOnlyList<DataTeam> teams)
+    {
+        if (!RankingPatch.RaiseClub()) return;
+        DataStandings.PublishStandingKeys(teams);
+        DataTeams.InvalidateMaxErsCache();
     }
 }
 
@@ -118,6 +134,7 @@ internal static class RankingPatch
 internal static class InvitePatch
 {
     // The game passes no team when it means the main team.
+    [HarmonyPriority(Priority.Last)]
     private static void Postfix(DataTeam? team, ref bool __result)
     {
         if (__result) return;

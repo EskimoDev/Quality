@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace QualityLib;
 
@@ -73,6 +74,8 @@ public static class Chats
         }
         return false;
     }
+
+    internal static bool AreWaiting => DataTalks.Pools?.Count > 0 || DataTalks.Talks.Snapshot().Any(t => t is { IsEnd: false });
 
     internal static bool AllHaveReplies()
     {

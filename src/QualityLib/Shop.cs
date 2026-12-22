@@ -37,6 +37,7 @@ internal static class ShopLockPatch
 [HarmonyPatch(typeof(DataShopItems), nameof(DataShopItems.GetCartTotal))]
 internal static class CartTotalPatch
 {
+    [HarmonyPriority(Priority.Last)]
     private static void Postfix(ref int __result)
     {
         if (__result > 0 && Shop.IsFree) __result = 0;

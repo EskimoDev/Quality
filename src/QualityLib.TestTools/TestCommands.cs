@@ -1,47 +1,64 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
-using BepInEx;
-using DG.Tweening.Core;
-using HarmonyLib;
+using System.Linq;
 
 namespace QualityLib.TestTools;
 
-/// <summary>Commands for BepInEx/test-commands.txt, one per line. Results go to BepInEx/LogOutput.log.</summary>
-public static class TestCommands
+/// <summary>Something a command or test waits for before it goes on. Yield one of these from your steps.</summary>
+public readonly struct Wait
 {
-    internal static readonly SortedDictionary<string, (string Help, Action<string[]> Run)> All = new(StringComparer.OrdinalIgnoreCase);
+    internal readonly Func<bool>? Done;
+    internal readonly float Seconds;
+    internal readonly string For;
 
-    /// <summary>Adds a command your own tests can use. The words after its name are passed in.</summary>
-    public static void Register(string name, string help, Action<string[]> run) => All[name] = (help, run);
+    private Wait(Func<bool>? done, float seconds, string what) => (Done, Seconds, For) = (done, seconds, what);
 
-    /// <summary>Writes a result line.</summary>
-    public static void Print(string line) => Plugin.Logger.LogInfo("  " + line);
+    /// <summary>Goes on as soon as this is true. Fails after the given number of seconds.</summary>
+    public static Wait Until(Func<bool> done, string what, float seconds = 30f) => new(done, seconds, what);
 
-    internal static void Run(string line)
-    {
-        var words = line.Split(' ', StringSplitOptions.RemoveEmptyEntries);
-        if (words.Length == 0) return;
-        Plugin.Logger.LogInfo("> " + line);
-        if (!All.TryGetValue(words[0], out var command)) { Plugin.Logger.LogWarning("  Unknown command. Try help."); return; }
-        try { command.Run(words[1..]); }
-        catch (Exception e) { Plugin.Logger.LogError($"  {words[0]} failed: {e}"); }
-    }
+    /// <summary>Goes on after a fixed time. Prefer Until, which is faster and notices when something never happens.</summary>
+    public static Wait Pause(float seconds) => new(null, seconds, "");
 }
 
-/// <summary>Reads the command file on the game's main thread. DOTween's own updater is always running, so it does the ticking.</summary>
-[HarmonyPatch(typeof(DOTweenComponent), "Update")]
-internal static class CommandFile
+/// <summary>Thrown when a command or test finds something wrong.</summary>
+public sealed class TestFailed : Exception
 {
-    private static readonly string Name = Path.Combine(Paths.BepInExRootPath, "test-commands.txt");
-    private static int _frame;
+    public TestFailed(string message) : base(message) { }
+}
 
-    private static void Postfix()
+/// <summary>Ends a test that doesn't apply here, such as when another mod has taken over what it checks.</summary>
+public sealed class TestSkipped : Exception
+{
+    public TestSkipped(string reason) : base(reason) { }
+}
+
+/// <summary>Commands for BepInEx/test-commands.txt, one per line. Results go to BepInEx/test-output.txt.</summary>
+public static class TestCommands
+{
+    internal static readonly SortedDictionary<string, (string Help, Func<string[], IEnumerable<Wait>> Run)> All = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>Adds a command that is finished as soon as it returns. The words after its name are passed in.</summary>
+    public static void Register(string name, string help, Action<string[]> run) => All[name] = (help, words => Once(run, words));
+
+    /// <summary>Adds a command that waits for the game. It is finished when your steps are.</summary>
+    public static void Register(string name, string help, Func<string[], IEnumerable<Wait>> run) => All[name] = (help, run);
+
+    /// <summary>Writes a result line.</summary>
+    public static void Print(string line) => Runner.Write("  " + line);
+
+    /// <summary>Stops the command and reports it as failed.</summary>
+    public static void Fail(string reason) => throw new TestFailed(reason);
+
+    internal static IEnumerable<Wait> Run(string line)
     {
-        if (++_frame % 20 != 0 || !File.Exists(Name)) return;
-        string[] lines;
-        try { lines = File.ReadAllLines(Name); File.Delete(Name); }
-        catch (IOException) { return; } // Still being written. Picked up on a later frame.
-        foreach (var line in lines) TestCommands.Run(line.Trim());
+        var words = line.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        if (!All.TryGetValue(words[0], out var command)) throw new TestFailed($"there is no command called {words[0]}. Try help");
+        return command.Run(words[1..]);
+    }
+
+    private static IEnumerable<Wait> Once(Action<string[]> run, string[] words)
+    {
+        run(words);
+        yield break;
     }
 }

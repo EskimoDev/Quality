@@ -16,6 +16,14 @@ Quality is a BepInEx mod for Esports Manager 2026. Full docs: https://eskimodev.
 dotnet build src/Quality -c Release -p:Loader="<game folder with BepInEx, started once>"
 ```
 
+## Test
+
+```
+tools\run-tests.ps1 -Game "<second copy of the game>"
+```
+
+Builds, starts that copy minimised, runs every test and exits with 1 if any failed. Add a test for what you change in `src/QualityLib.TestTools/QualityTests.cs`, and break the code once to see it fail.
+
 ## Rules
 
 1. Never test on a real career. Use a second copy of the game with `QualityLib.TestTools`.

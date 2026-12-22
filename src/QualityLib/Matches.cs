@@ -1,6 +1,5 @@
 using System;
 using HarmonyLib;
-using Il2CppInterop.Runtime.InteropTypes.Arrays;
 
 namespace QualityLib;
 
@@ -32,21 +31,29 @@ public static class Matches
     }
 }
 
-/// <summary>Every match that isn't watched to the end is rolled from this plan: one chance per map.</summary>
-[HarmonyPatch(typeof(MatchOddsCalculator), nameof(MatchOddsCalculator.BuildPlan), typeof(DataMatch), typeof(Il2CppSystem.Collections.Generic.IReadOnlyList<MapType>))]
-internal static class MatchPlanPatch
+/// <summary>
+/// Every match that isn't watched to the end passes through here once, when its result is turned into maps and rounds. The functions that
+/// work out the odds would be the obvious place, but other mods replace those.
+/// </summary>
+[HarmonyPatch(typeof(MatchesEngine), nameof(MatchesEngine.GenerateSeriesMaps))]
+internal static class MatchResultPatch
 {
-    private static void Postfix(SeriesPlan? __result)
+    private static void Prefix(DataMatch? match, SeriesResult? series, int startMapIndex)
     {
-        if (__result == null) return;
         try
         {
-            if (Matches.FirstTeamWins(__result.Team1Id, __result.Team2Id) is not { } wins) return;
-            var chance = wins ? 1f : 0f;
-            var maps = __result.Team1MapChances?.TryCast<Il2CppStructArray<float>>();
-            if (maps == null) { Plugin.Logger.LogError("Could not fix a match result: the map chances have changed type."); return; }
-            for (var i = 0; i < maps.Length; i++) maps[i] = chance;
-            __result._Team1SeriesChance_k__BackingField = chance;
+            if (match == null || series?.MapWinnersTeamOne is not { } maps || Matches.FirstTeamWins(match.Team1Id, match.Team2Id) is not { } wins) return;
+            if (series.Team1Score > series.Team2Score == wins) return;
+
+            // Maps that were watched stay as they were. The team that must win takes all the others.
+            var needed = Math.Max(series.Team1Score, series.Team2Score);
+            var (first, second) = (0, 0);
+            var played = Math.Min(startMapIndex, maps.Count);
+            for (var i = 0; i < played; i++) { if (maps[i]) first++; else second++; }
+            if ((wins ? second : first) >= needed) return;
+            while (maps.Count > played) maps.RemoveAt(maps.Count - 1);
+            for (; (wins ? first : second) < needed; maps.Add(wins)) { if (wins) first++; else second++; }
+            (series.Team1Score, series.Team2Score) = (first, second);
         }
         catch (Exception e) { Plugin.Logger.LogError($"Could not fix a match result: {e}"); }
     }

@@ -73,6 +73,7 @@ internal static class OfferReplyPatch
         nameof(OfferResponseEngine.CreateAIResponseToUserCounterEmail),
     }.Select(name => AccessTools.Method(typeof(OfferResponseEngine), name));
 
+    [HarmonyPriority(Priority.First)] // Before any mod that answers the offer itself.
     private static void Prefix(ContractOffer contractOffer)
     {
         try { Negotiations.Begin(contractOffer); }
@@ -104,6 +105,7 @@ internal static class RefusalPatch
         (typeof(DataStaff), nameof(DataStaff.ResistsLowPrestigeSigning)),
     }.Select(m => (MethodBase)AccessTools.Method(m.Item1, m.Item2));
 
+    [HarmonyPriority(Priority.Last)]
     private static void Postfix(ref bool __result)
     {
         if (Negotiations.IsAccepting) __result = false;
@@ -121,6 +123,7 @@ internal static class ValuePatch
         AccessTools.Method(typeof(DataPlayer), nameof(DataPlayer.GetLoanFee)),
     };
 
+    [HarmonyPriority(Priority.Last)]
     private static void Postfix(ref int __result)
     {
         var price = Negotiations.AskingPrice;
@@ -131,6 +134,7 @@ internal static class ValuePatch
 [HarmonyPatch(typeof(MarketBook), nameof(MarketBook.MayLoseRiflerCover), typeof(DataTeam), typeof(DataPlayer))]
 internal static class SniperCoverPatch
 {
+    [HarmonyPriority(Priority.Last)]
     private static void Postfix(ref MarketVerdict __result)
     {
         if (Negotiations.IsAccepting) __result = MarketVerdict.Allowed;
@@ -163,6 +167,7 @@ internal static class NewClubPatch
 [HarmonyPatch(typeof(PlayerPersonalWillingnessCalculator), nameof(PlayerPersonalWillingnessCalculator.ShouldTriggerDemands))]
 internal static class SaleDemandPatch
 {
+    [HarmonyPriority(Priority.Last)]
     private static void Postfix(ref bool __result)
     {
         if (Negotiations.IsAccepting) __result = false;

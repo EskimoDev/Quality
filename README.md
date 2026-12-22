@@ -11,7 +11,7 @@
 
 [Install](#installation) · [All options](https://eskimodev.github.io/Quality/players) · [For modders](#for-modders) · [Docs](https://eskimodev.github.io/Quality/)
 
-![Version](https://img.shields.io/badge/version-0.7.0-orange)
+![Version](https://img.shields.io/badge/version-0.8.0-orange)
 ![Game version](https://img.shields.io/badge/game-1.1.4.8-informational)
 ![Loader](https://img.shields.io/badge/loader-BepInEx%206-informational)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
@@ -86,7 +86,7 @@ Quality comes with **QualityLib**, a library any mod can use:
 - **Hotkeys and screen buttons** for your own features
 - **Rules for prompts:** answer chats, emails and invitations, or hold the day
 - **Career changes and overrides:** match results, offers, injuries, scouting and more
-- **Test tools** that drive a second copy of the game, with its own saves
+- **Test tools** that run automatic tests in a second copy of the game, with its own saves
 
 ```csharp
 ModMenu.Page("me.mymod", "My mod")
@@ -106,12 +106,24 @@ dotnet build src/Quality -c Release -p:Loader="<game folder>"
 
 Copy `Quality.dll` and `QualityLib.dll` from their `bin/Release/net6.0` folders into `BepInEx/plugins/Quality` and `BepInEx/plugins/QualityLib`.
 
+To build it and run every test in a [separate copy of the game](https://eskimodev.github.io/Quality/test-tools):
+
+```
+tools\run-tests.ps1 -Game "<copy of the game>"
+```
+
 ## Common questions
 
 <details>
 <summary>Why does a skip still stop sometimes?</summary>
 
 Match days, transfer and contract offers, holiday and injury chats, and requests for raises or transfers still need you. So does anything left on **Ask me**. The game also stops every skip after 7 days, unless you change that under Cheats.
+</details>
+
+<details>
+<summary>Does it work with other mods?</summary>
+
+It works together with the [iamgri mod](https://www.nexusmods.com/esportsmanager2026/mods/86), as a skin and with its Realism Pack. That mod does a few of the same things itself, such as tournament invitations. [See which ones](https://eskimodev.github.io/Quality/players#with-the-iamgri-mod).
 </details>
 
 <details>

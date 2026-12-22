@@ -1,8 +1,9 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using BepInEx;
-using BepInEx.Unity.IL2CPP;
+using HarmonyLib;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -16,6 +17,19 @@ internal static class BuiltInCommands
     private static bool _hold;
     private static int _academyPoints;
 
+    private static void Hooks(string text)
+    {
+        foreach (var method in Harmony.GetAllPatchedMethods().OrderBy(m => m.FullDescription()).ToList())
+        {
+            var hooks = Harmony.GetPatchInfo(method);
+            var name = $"{method.DeclaringType?.Name}.{method.Name}";
+            var shared = hooks.Owners.Any(o => o.StartsWith("eskimodev.")) && hooks.Owners.Any(o => !o.StartsWith("eskimodev."));
+            if (text == "" ? !shared : !name.Contains(text, StringComparison.OrdinalIgnoreCase)) continue;
+            string List(string kind, IEnumerable<Patch> list) => string.Concat(list.Select(h => $"; {kind} {h.owner} ({h.priority})"));
+            Print($"{name}{List("before", hooks.Prefixes)}{List("after", hooks.Postfixes)}{List("rewritten by", hooks.Transpilers)}{List("finally", hooks.Finalizers)}");
+        }
+    }
+
     internal static void Register()
     {
         Career.MinimumRankingPoints += team => team.Id == GlobalValues.DataTeam?.GetAcademyTeam()?.Id ? _academyPoints : 0;
@@ -27,16 +41,24 @@ internal static class BuiltInCommands
         TestCommands.Register("hold", "hold on|off: stops the day from advancing, through the library's day hook.", a => _hold = a[0] == "on");
         TestCommands.Register("help", "Lists every command.", _ => { foreach (var (name, command) in All) Print($"{name}: {command.Help}"); });
 
+        TestCommands.Register("hooks", "hooks [text]: lists the game functions that Quality and another mod both change, or every changed function whose name contains the text.", a => Hooks(string.Join(" ", a)));
+
         // Getting around
-        TestCommands.Register("load", "load <slot>: opens a career from the main menu.", a => Resources.FindObjectsOfTypeAll<MainMenuInitializer>()[0].LoadSave(a[0]));
+        TestCommands.Register("load", "load <slot>: opens a career, from anywhere in the game.", a => Load(a[0]));
+        TestCommands.Register("menu", "Goes back to the main menu without saving.", _ => MainMenu());
+        TestCommands.Register("fresh", "fresh [slot]: puts the clean career back and opens it.", a => Fresh(a.FirstOrDefault()));
+        TestCommands.Register("baseline", "baseline <slot>: keeps the career as it was last saved as the clean one that fresh and the tests start from.", a => CopyCareer("Save", "Baseline", a[0]));
+        TestCommands.Register("wait", "wait <seconds>: only needed for things no command waits for.", a => Paused(float.Parse(a[0])));
+        TestCommands.Register("test", "test [start of a name]: runs the automatic tests and reports pass or fail.", Tests.RunAll);
+        TestCommands.Register("tests", "Lists the automatic tests.", _ => { foreach (var name in Tests.Names) Print(name); });
         TestCommands.Register("buttons", "Lists the buttons on screen.", _ => { foreach (var b in Active<Button>()) Print($"[{b.name}] '{Caption(b)}' {(b.IsInteractable() ? "" : "greyed out")}"); });
-        TestCommands.Register("click", "click <text>: presses the button with this name, or containing this text.", a => Click(string.Join(' ', a)));
+        TestCommands.Register("click", "click <text>: presses the button with this name, or containing this text.", a => { Click(string.Join(' ', a)); return Paused(0.3f); });
         TestCommands.Register("tap", "tap <x> <y>: clicks a spot in the game, for things that are not buttons. Both go from 0 to 1, starting at the top left. Works while minimised.", a => Tap(float.Parse(a[0]), float.Parse(a[1])));
-        TestCommands.Register("press", "press continue|skip: presses the game's own button.", a => Press(a.FirstOrDefault() == "skip" ? "LoopContinue" : "ContinueBtn"));
+        TestCommands.Register("press", "press continue|skip: presses the game's own button.", a => Advance(a.FirstOrDefault() == "skip"));
         TestCommands.Register("slide", "slide <row> <value>: moves a mod options slider.", a => Row<Slider>(a).value = float.Parse(a[^1]));
         TestCommands.Register("type", "type <row> <word>: types into a mod options text box. Use \"\" to empty it.", a => { var box = Row<TMP_InputField>(a); box.text = Value(a[^1]); box.onEndEdit.Invoke(box.text); });
         TestCommands.Register("scroll", "scroll <0-1>: scrolls every list on screen, 1 is the top.", a => { foreach (var s in Active<ScrollRect>()) s.verticalNormalizedPosition = float.Parse(a[0]); });
-        TestCommands.Register("shot", "shot <name>: saves a screenshot in BepInEx, also while minimised.", a => ScreenCapture.CaptureScreenshot(Path.Combine(Paths.BepInExRootPath, $"shot-{a[0]}.png")));
+        TestCommands.Register("shot", "shot <name>: saves a screenshot in BepInEx, also while minimised.", a => Shot(a[0]));
 
         // Looking at the career
         TestCommands.Register("state", "Shows the date, budgets and everything waiting for an answer.", _ => State());
@@ -77,10 +99,7 @@ internal static class BuiltInCommands
         });
         TestCommands.Register("academy", "academy <ers>: gives the club an academy with five free agents if it has none, and holds its ranking points at this number or more.", a =>
         {
-            var team = GlobalValues.DataTeam.GetAcademyTeam();
-            if (team == null) FinancesEventEngine.Instance.CreateOwnAcademy(team = new DataTeam { Name = "Test Academy", Description = "" });
-            foreach (var player in DataPlayers.List.Cast<Il2CppSystem.Collections.Generic.List<DataPlayer>>().Snapshot()
-                         .Where(p => string.IsNullOrEmpty(p.TeamId)).Take(Math.Max(0, 5 - team.MainSquad.Count))) team.AddUser(player);
+            var team = Experiments.Academy();
             _academyPoints = int.Parse(a[0]);
             Career.RefreshRanking();
             Print($"{team.Name} is ranked {DataTeams.GetFullSquadERSPlace(team)}");
@@ -103,11 +122,7 @@ internal static class BuiltInCommands
         });
         TestCommands.Register("set", "set <plugin id> <key> <value>: changes a mod's setting. Use Section:Key if sections share a key.", a =>
         {
-            var config = ((BasePlugin)IL2CPPChainloader.Instance.Plugins[a[0]].Instance).Config;
-            var name = a[1].Split(':'); // "Section:Key" when two sections share a key. The start of the section is enough.
-            foreach (var key in config.Keys.Where(k => k.Key == name[^1] && (name.Length == 1 || k.Section.StartsWith(name[0]))).ToArray()) config[key].SetSerializedValue(Value(a[2]));
-            DayAdvance.Refresh();
-            if (CalendarController.Instance != null) CalendarController.Instance.SetButtonActive(false);
+            Tests.Set(a[0], a[1], Value(a[2]));
         });
     }
 
@@ -117,12 +132,89 @@ internal static class BuiltInCommands
 
     private static string Caption(Component c) => string.Join(" ", c.GetComponentsInChildren<TMP_Text>().Select(t => t.text)).Trim();
 
+    internal static IEnumerable<Wait> Paused(float seconds) { yield return Wait.Pause(seconds); }
+
+    private static bool InMainMenu => SceneController.Instance?.CurrentState == GameState.MainMenu && Active<MainMenuInitializer>().Length > 0;
+
+    internal static bool InCareer => SceneController.Instance?.CurrentState == GameState.Managing && GamePages.IsOpen && CalendarController.Instance != null && !CalendarController.Instance.IsDayInProgress;
+
+    private static IEnumerable<Wait> MainMenu()
+    {
+        ModMenu.Close();
+        // While the game is starting it gets there by itself.
+        if (SceneController.Instance?.CurrentState is GameState.Managing or GameState.Simulating) SceneController.Instance.LoadScene(GameState.MainMenu, null);
+        yield return Wait.Until(() => InMainMenu, "the main menu", 60f);
+        yield return Wait.Pause(0.5f);
+    }
+
+    private static IEnumerable<Wait> Load(string slot)
+    {
+        foreach (var wait in MainMenu()) yield return wait;
+        if (!Directory.Exists(CareerFolder("Save", slot))) Fail($"there is no career in slot {slot}");
+        Active<MainMenuInitializer>()[0].LoadSave(slot);
+        yield return Wait.Until(() => InCareer, "the career to open", 60f);
+        yield return Wait.Pause(1f);
+        Print($"{GlobalValues.DataTeam.Name}, {GlobalValues.CurrentDate.ToString("dd MMM yyyy")}");
+    }
+
+    internal static IEnumerable<Wait> Fresh(string? slot)
+    {
+        var clean = Path.Combine(SeparateSaves.Folder, "Baseline");
+        slot ??= Directory.Exists(clean) ? Directory.GetDirectories(clean).Select(Path.GetFileName).FirstOrDefault() : null;
+        if (slot == null) Fail("there is no clean career yet. Load one, then use baseline <slot>");
+        foreach (var wait in MainMenu()) yield return wait; // The save must not be in use while it is replaced.
+        CopyCareer("Baseline", "Save", slot!);
+        foreach (var wait in Load(slot!)) yield return wait;
+    }
+
+    private static string CareerFolder(string folder, string slot) => Path.Combine(SeparateSaves.Folder, folder, slot);
+
+    private static void CopyCareer(string from, string to, string slot)
+    {
+        var (source, target) = (CareerFolder(from, slot), CareerFolder(to, slot));
+        if (!Directory.Exists(source)) Fail($"there is no career in {source}");
+        if (Directory.Exists(target)) Directory.Delete(target, true);
+        foreach (var file in Directory.GetFiles(source, "*", SearchOption.AllDirectories))
+        {
+            var copy = Path.Combine(target, Path.GetRelativePath(source, file));
+            Directory.CreateDirectory(Path.GetDirectoryName(copy)!);
+            File.Copy(file, copy);
+        }
+    }
+
+    /// <summary>Presses Continue or skip, and waits until the game is ready for the next press.</summary>
+    internal static IEnumerable<Wait> Advance(bool skip)
+    {
+        var from = GlobalValues.CurrentDate.Ticks;
+        var button = skip ? "LoopContinue" : "ContinueBtn";
+        Press(button);
+        yield return Wait.Pause(0.5f);
+        if (!CalendarController.Instance.IsDayInProgress && GlobalValues.CurrentDate.Ticks == from)
+        {
+            // Another mod may still have been busy, such as with a save, and ignored the press. If a prompt stops the day, this changes nothing.
+            yield return Wait.Pause(3f);
+            Press(button);
+            yield return Wait.Pause(0.5f);
+        }
+        yield return Wait.Until(() => !CalendarController.Instance.IsDayInProgress, "the day to finish", 600f);
+        yield return Wait.Pause(0.3f);
+        Print($"{new DateTime(from):dd MMM} to {GlobalValues.CurrentDate.ToString("dd MMM yyyy")}");
+    }
+
+    private static IEnumerable<Wait> Shot(string name)
+    {
+        var file = Path.Combine(Paths.BepInExRootPath, $"shot-{name}.png");
+        File.Delete(file);
+        ScreenCapture.CaptureScreenshot(file);
+        yield return Wait.Until(() => File.Exists(file) && new FileInfo(file).Length > 0, "the screenshot");
+    }
+
     private static void Click(string wanted)
     {
         var usable = Active<Button>().Where(b => b.IsInteractable()).ToArray();
         var button = usable.FirstOrDefault(b => b.name == wanted) ?? usable.FirstOrDefault(b => Caption(b).Contains(wanted, StringComparison.OrdinalIgnoreCase));
-        if (button == null) { Print("NOT FOUND"); return; }
-        Print($"[{button.name}] '{Caption(button)}'");
+        if (button == null) Fail($"nothing to click is called \"{wanted}\"");
+        Print($"[{button!.name}] '{Caption(button)}'");
         button.onClick.Invoke();
     }
 
@@ -132,7 +224,7 @@ internal static class BuiltInCommands
         var pointer = new PointerEventData(EventSystem.current) { position = new Vector2(x * Screen.width, (1 - y) * Screen.height), button = PointerEventData.InputButton.Left, clickCount = 1 };
         var hits = new Il2CppSystem.Collections.Generic.List<RaycastResult>();
         EventSystem.current.RaycastAll(pointer, hits);
-        if (hits.Count == 0) { Print("nothing there"); return; }
+        if (hits.Count == 0) Fail("nothing there");
         var hit = hits[0].gameObject;
         pointer.pointerCurrentRaycast = pointer.pointerPressRaycast = hits[0];
         ExecuteEvents.ExecuteHierarchy(hit, pointer, ExecuteEvents.pointerDownHandler);
@@ -143,9 +235,10 @@ internal static class BuiltInCommands
 
     private static void Press(string name)
     {
-        var button = Active<Button>().First(b => b.name == name);
-        if (button.IsInteractable()) button.onClick.Invoke();
-        else Print("GREYED OUT");
+        var button = Active<Button>().FirstOrDefault(b => b.name == name);
+        if (button == null) Fail("the button isn't on screen");
+        if (!button!.IsInteractable()) Fail("the button is greyed out");
+        button.onClick.Invoke();
     }
 
     private static T Row<T>(string[] words) where T : Component
@@ -154,9 +247,9 @@ internal static class BuiltInCommands
         return Active<T>().First(c => c.name == label || c.transform.parent.name == label);
     }
 
-    private static DataPlayer Player() => GlobalValues.DataTeam.GetAllMembers().Snapshot().Select(m => m.TryCast<DataPlayer>()).First(p => p != null)!;
+    internal static DataPlayer Player() => GlobalValues.DataTeam.GetAllMembers().Snapshot().Select(m => m.TryCast<DataPlayer>()).First(p => p != null)!;
 
-    private static void Chat(DialogSubject subject, StaffRole role)
+    internal static void Chat(DialogSubject subject, StaffRole role)
     {
         var about = subject switch
         {

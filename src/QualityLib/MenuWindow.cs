@@ -9,39 +9,36 @@ using UnityEngine.UI;
 
 namespace QualityLib;
 
-/// <summary>Adds "Quality" to the game's Settings page, in the main menu and in a career.</summary>
+/// <summary>Remembers the game's Settings page. Mods that restyle the game keep it underneath their own.</summary>
 [HarmonyPatch(typeof(SettingsWindow), nameof(SettingsWindow.OnEnable))]
 internal static class SettingsPatch
 {
-    private const string ButtonName = "ModOptionsButton";
+    private static SettingsWindow? _page;
 
-    private static void Postfix(SettingsWindow __instance)
-    {
-        if (ModMenu.Pages.Count == 0) return;
-        Ui.Safely("adding the button", () =>
-        {
-            if (__instance.transform.Find(ButtonName) == null) AddButton(__instance);
-        });
-    }
+    private static void Postfix(SettingsWindow __instance) => _page = __instance;
 
-    private static void AddButton(SettingsWindow window)
+    internal static bool IsOpen => _page != null && _page.gameObject.activeInHierarchy;
+}
+
+/// <summary>
+/// The "Quality" button shown with the Settings page, in the main menu and in a career. It is on Quality's own layer, so it is still
+/// there when another mod has replaced that page.
+/// </summary>
+internal static class SettingsButton
+{
+    private static RectTransform? _button;
+
+    internal static void Refresh()
     {
-        Ui.Font = window._musicTxt.font;
-        var (rect, _) = Ui.Button(window.transform, ButtonName, "Quality", Ui.Green, Ui.GreenLine, () => ModMenu.Open());
-        rect.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
-        rect.sizeDelta = new Vector2(240f, 48f);
-        if (window.GetComponent<LayoutGroup>() != null)
-        {
-            // Main menu: Settings is a full, narrow column, so the button sits just outside it, level with Back.
-            rect.anchorMin = rect.anchorMax = new Vector2(1f, 0f);
-            rect.pivot = Vector2.zero;
-            rect.anchoredPosition = new Vector2(24f, 24f);
-        }
-        else
-        {
-            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(1f, 1f);
-            rect.anchoredPosition = new Vector2(-24f, -16f);
-        }
+        var show = SettingsPatch.IsOpen && ModMenu.Pages.Count > 0 && !ModMenu.IsOpen;
+        if (_button != null) { if (_button.gameObject.activeSelf != show) _button.gameObject.SetActive(show); }
+        if (!show) return;
+
+        if (_button == null) _button = Ui.Button(Overlay.Root, "ModOptionsButton", "Quality", Ui.Green, Ui.GreenLine, () => ModMenu.Open()).Rect;
+        _button.sizeDelta = new Vector2(200f, 48f);
+        // In a career, below Continue. In the main menu, above the middle, where there is only background.
+        _button.anchorMin = _button.anchorMax = _button.pivot = GamePages.IsOpen ? Vector2.one : new Vector2(0.5f, 1f);
+        _button.anchoredPosition = GamePages.IsOpen ? new Vector2(-24f, -106f) : new Vector2(216f, -40f);
     }
 }
 

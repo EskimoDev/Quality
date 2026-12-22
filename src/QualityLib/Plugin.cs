@@ -1,8 +1,11 @@
 using System;
+using System.Linq;
 using BepInEx;
 using BepInEx.Logging;
 using BepInEx.Unity.IL2CPP;
 using HarmonyLib;
+
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("QualityLib.TestTools")]
 
 namespace QualityLib;
 
@@ -11,9 +14,12 @@ namespace QualityLib;
 public sealed class Plugin : BasePlugin
 {
     public const string Id = "eskimodev.qualitylib";
-    public const string Version = "0.7.0";
+    public const string Version = "0.8.0";
 
     internal static ManualLogSource Logger = null!;
+
+    /// <summary>Parts that could not be attached, after a game update or because another mod has taken over that part of the game.</summary>
+    internal static readonly System.Collections.Generic.List<string> Broken = new();
 
     public override void Load()
     {
@@ -24,11 +30,12 @@ public sealed class Plugin : BasePlugin
         Patch(harmony, typeof(ContinueLockPatch));
         Patch(harmony, typeof(SettingsPatch));
         Patch(harmony, typeof(RankingPatch));
+        Patch(harmony, typeof(RankingDonePatch));
         Patch(harmony, typeof(InvitePatch));
         Patch(harmony, typeof(SkipLimitPatch));
         Patch(harmony, typeof(DayBegunPatch));
         Patch(harmony, typeof(FramePatch));
-        Patch(harmony, typeof(MatchPlanPatch));
+        Patch(harmony, typeof(MatchResultPatch));
         Patch(harmony, typeof(LiveShotPatch));
         Patch(harmony, typeof(LiveAimPatch));
         Patch(harmony, typeof(OfferReplyPatch));
@@ -54,7 +61,17 @@ public sealed class Plugin : BasePlugin
 
     private static void Patch(Harmony harmony, Type type)
     {
-        try { harmony.CreateClassProcessor(type).Patch(); Logger.LogInfo($"{type.Name} ready."); }
-        catch (Exception e) { Logger.LogError($"{type.Name} could not be applied, probably after a game update: {e}"); }
+        try
+        {
+            var free = Hooks.Targets(type).Where(method => !Hooks.IsTaken(method, type.Name)).ToList();
+            foreach (var method in free) harmony.Patch(method, Hooks.Part(type, "Prefix"), Hooks.Part(type, "Postfix"), finalizer: Hooks.Part(type, "Finalizer"));
+            if (free.Count > 0) Logger.LogInfo($"{type.Name} ready.");
+            else Broken.Add(type.Name);
+        }
+        catch (Exception e)
+        {
+            Broken.Add(type.Name);
+            Logger.LogError($"{type.Name} could not be applied, probably after a game update: {e}");
+        }
     }
 }
