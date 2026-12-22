@@ -11,7 +11,7 @@
 
 [Install](#installation) · [All options](https://eskimodev.github.io/Quality/players) · [For modders](#for-modders) · [Docs](https://eskimodev.github.io/Quality/)
 
-![Version](https://img.shields.io/badge/version-0.10.1-orange)
+![Version](https://img.shields.io/badge/version-0.11.0-orange)
 ![Game version](https://img.shields.io/badge/game-1.1.4.8-informational)
 ![Loader](https://img.shields.io/badge/loader-BepInEx%206-informational)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
@@ -35,6 +35,8 @@ Every answer starts on **Ask me**, which keeps the game's normal prompt, and tra
 | Benched players asking to play | Promise a place, or ask for patience |
 | Tournament invitations | Accept or decline by tier, separately for the main team and academy |
 | Training plans | Fill them in for every player and trainer |
+
+**See more on Home:** the season's top players, your squad's ratings, your ranking over time and your win rate on each map, in the game's own look. Ratings are close to HLTV's, where 1.00 is average, and the window before a match shows what a win or a loss would do to your ranking.
 
 **Set conditions**, such as paying fines only up to $50K or accepting hotels only with enough in the budget. After each skip, a summary shows your money, results and everything Quality handled.
 
@@ -122,6 +124,8 @@ To build it and run every test in a [separate copy of the game](https://eskimode
 ```
 tools\run-tests.ps1 -Game "<copy of the game>"
 ```
+
+Add `-Mods "<mod folder>"` to build and test your own mod too. The [template](template/MyMod) includes a [sample test](https://eskimodev.github.io/Quality/test-tools#tests-for-your-own-mod).
 
 ## Common questions
 

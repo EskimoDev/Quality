@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Text.RegularExpressions;
 using BepInEx.Configuration;
 
 namespace QualityLib;
@@ -75,12 +76,16 @@ public sealed class OnlyIf<T>
 
 public static class Conditions
 {
-    /// <summary>Reads "50000", "$50,000", "200K" or "1.5M". Null if it isn't an amount.</summary>
+    // Commas only between groups of three. Many languages write 0,5 for a half, and dropping that comma would make it ten times as much.
+    private static readonly Regex Amount = new(@"^\$?(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?([KM]?)$", RegexOptions.CultureInvariant);
+
+    /// <summary>Reads "50000", "$50,000", "200K" or "1.5M". Null if it isn't an amount, or could be read in two ways, such as "0,5M".</summary>
     public static long? Read(string? text)
     {
-        var t = (text ?? "").Replace("$", "").Replace(",", "").Replace(" ", "").ToUpperInvariant();
-        var times = t.EndsWith('K') ? 1_000 : t.EndsWith('M') ? 1_000_000 : 1;
-        if (times > 1) t = t[..^1];
-        return decimal.TryParse(t, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out var number) && number * times <= long.MaxValue / 2 ? (long)(number * times) : null;
+        var parts = Amount.Match((text ?? "").Replace(" ", "").ToUpperInvariant());
+        if (!parts.Success) return null;
+        var times = parts.Groups[3].Value switch { "K" => 1_000, "M" => 1_000_000, _ => 1 };
+        return decimal.TryParse(parts.Groups[1].Value.Replace(",", "") + parts.Groups[2].Value, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out var number)
+            && number <= (decimal)long.MaxValue / 2 / times ? (long)(number * times) : null;
     }
 }

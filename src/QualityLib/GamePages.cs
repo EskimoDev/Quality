@@ -75,4 +75,24 @@ public static class GamePages
         EventSystem.current.RaycastAll(pointer, hits);
         return hits.Count > 0 && hits[0].gameObject.transform.IsChildOf(button.transform);
     }
+
+    /// <summary>Opens a player's page, as a click on their picture does.</summary>
+    public static void OpenPlayer(DataPlayer player) => Click(ImageLoaderType.PLAYER, player.Id);
+
+    /// <summary>Opens a team's page, as a click on its logo does.</summary>
+    public static void OpenTeam(DataTeam team) => Click(ImageLoaderType.TEAM, team.Id);
+
+    /// <summary>Opens a tournament's page, as a click on its logo does.</summary>
+    public static void OpenTournament(DataTournament tournament) => Click(ImageLoaderType.TOURNAMENT, tournament.Id);
+
+    private static void Click(ImageLoaderType kind, string id)
+    {
+        if (!IsOpen || ModMenu.IsOpen) return;
+        var picture = new GameObject("Link");
+        picture.SetActive(false); // It never has to load anything.
+        var link = picture.AddComponent<ImageLoader>();
+        (link._type, link._link) = (kind, id);
+        link.OnClick();
+        UnityEngine.Object.Destroy(picture);
+    }
 }

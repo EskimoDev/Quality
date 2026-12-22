@@ -140,6 +140,16 @@ public sealed class MenuPage
     public MenuPage Choice(string label, IReadOnlyList<string> choices, Func<int> get, Action<int> set, string help = "", int quiet = -1) =>
         Add(new ChoiceRow(label, help, choices, get, set, quiet));
 
+    /// <summary>
+    /// Lets "Reset page" put these settings back too. Rows that are given a setting do that by themselves; use this for settings you change in
+    /// code of your own, such as in the row above.
+    /// </summary>
+    public MenuPage Resets(params ConfigEntryBase[] settings)
+    {
+        foreach (var setting in settings) Uses(setting);
+        return this;
+    }
+
     /// <summary>An on/off switch.</summary>
     public MenuPage Toggle(string label, ConfigEntry<bool> setting, string help = "") =>
         Add(new ToggleRow(label, help, () => setting.Value, v => setting.Value = v)).Uses(setting);
@@ -165,6 +175,7 @@ public sealed class MenuPage
         .Group(shown, page => page.AddChoice(label, condition.Fact, condition.Choices, null, help))
         .Group(() => shown() && condition.IsSet, page => page
             .Choice("   is", new[] { "At least", "At most" }, () => condition.Above.Value ? 0 : 1, i => condition.Above.Value = i == 0)
+            .Resets(condition.Above)
             .Text("   this amount", condition.Amount, "Such as 50000, 200K or 1.5M."))
         .Group(() => shown() && !condition.IsReadable, page => page
             .Note(() => Conditions.Read(condition.Amount.Value) == null
@@ -219,7 +230,19 @@ public sealed class MenuPage
 internal abstract record MenuRow
 {
     internal Func<bool>? VisibleIf { get; set; }
-    internal bool IsVisible => VisibleIf?.Invoke() ?? true;
+    internal bool IsVisible
+    {
+        get
+        {
+            try { return VisibleIf?.Invoke() ?? true; }
+            catch (Exception e)
+            {
+                // One mod's mistake must not take the whole page away.
+                Plugin.Logger.LogError($"Could not check whether to show {this}: {e.Message}");
+                return false;
+            }
+        }
+    }
 }
 
 internal sealed record HeaderRow(string Text) : MenuRow;

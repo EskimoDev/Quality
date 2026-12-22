@@ -13,12 +13,20 @@
     <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
     <GenerateDependencyFile>false</GenerateDependencyFile>
     <CheckEolTargetFramework>false</CheckEolTargetFramework>
+    <!-- A build with tests goes in a folder of its own, so it never ends up in your download. -->
+    <OutputPath Condition="'$(BuildTests)'=='true'">bin/WithTests/</OutputPath>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Remove="WinTest.cs" />
     <Reference Include="$(Game)/dotnet/System*.dll;$(Game)/dotnet/netstandard.dll;$(Game)/dotnet/mscorlib.dll" Exclude="$(Game)/dotnet/*.Native.dll" Private="false" />
     <Reference Include="$(Game)/BepInEx/core/BepInEx.Core.dll;$(Game)/BepInEx/core/BepInEx.Unity.IL2CPP.dll;$(Game)/BepInEx/core/0Harmony.dll;$(Game)/BepInEx/core/Il2CppInterop.Runtime.dll;$(Game)/BepInEx/core/Il2CppInterop.Common.dll" Private="false" />
     <Reference Include="$(Game)/BepInEx/interop/Il2Cppmscorlib.dll;$(Game)/BepInEx/interop/EsportsManager.dll;$(Game)/BepInEx/interop/UnityEngine.CoreModule.dll" Private="false" />
     <Reference Include="$(Game)/BepInEx/plugins/QualityLib/QualityLib.dll" Private="false" />
+  </ItemGroup>
+  <!-- run-tests.ps1 sets BuildTests. Leave it out when building for players. -->
+  <ItemGroup Condition="'$(BuildTests)'=='true'">
+    <Compile Include="WinTest.cs" />
+    <Reference Include="$(Game)/BepInEx/plugins/QualityLib.TestTools/QualityLib.TestTools.dll" Private="false" />
   </ItemGroup>
   <Target Name="CheckGame" BeforeTargets="ResolveAssemblyReferences">
     <Error Condition="!Exists('$(Game)/BepInEx/interop/EsportsManager.dll')" Text="Set Game in MyMod.csproj to a game folder with a mod loader that has been started once. Now it is: $(Game)" />

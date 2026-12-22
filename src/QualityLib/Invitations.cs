@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using HarmonyLib;
 
 namespace QualityLib;
 
@@ -38,7 +39,7 @@ public sealed class Invitation
     {
         get
         {
-            if (ForAcademy ? Tournament.IsParticipant : Tournament.IsAcademyParticipant) return false;
+            if ((ForAcademy ? Tournament.IsParticipant : Tournament.IsAcademyParticipant) && !Invitations.BothTeamsMayEnter(Tournament)) return false;
             return Invitations.SignedUpFor(Team) != null || (ForAcademy ? _content.CanRegisterAcademyTeam() : _content.CanRegisterMainTeam());
         }
     }
@@ -63,6 +64,17 @@ public static class Invitations
 
     /// <summary>Adds a rule. The first rule that does not return Leave decides.</summary>
     public static void Register(string modId, Func<Invitation, InviteReply> rule) => Registered.Add(modId, rule);
+
+    /// <summary>Return true to let the main team and the academy enter this tournament together. The game allows only one of them.</summary>
+    public static event Func<DataTournament, bool>? BothTeamsAllowed
+    {
+        add { Plugin.Need("both teams in one tournament", typeof(BothTeamsPatch), typeof(MainTeamInPatch), typeof(AcademyInPatch), typeof(OtherInvitationPatch)); _bothAllowed += value; }
+        remove => _bothAllowed -= value;
+    }
+    private static Func<DataTournament, bool>? _bothAllowed;
+
+    /// <summary>Whether a mod lets the club's two teams enter this tournament together.</summary>
+    public static bool BothTeamsMayEnter(DataTournament tournament) => Ask.Any(_bothAllowed, tournament);
 
     /// <summary>Every invitation still waiting for an answer.</summary>
     public static IEnumerable<Invitation> Pending => DataEmails.Emails.Snapshot().Select(Invitation.From).Where(i => i != null)!;
@@ -118,4 +130,47 @@ public static class Invitations
         DataEmails.Deactivate(invite.Email);
         return true;
     }
+}
+
+/// <summary>The invitation looks up whether the club's other team is in the tournament. While it does, that team can be left out of the answer.</summary>
+internal static class BothTeamsPatch
+{
+    internal enum Hidden { Nobody, MainTeam, Academy }
+    internal static Hidden Now;
+
+    private static IEnumerable<System.Reflection.MethodBase> TargetMethods() => new[]
+    {
+        AccessTools.DeclaredMethod(typeof(TournamentRegistrationContent), nameof(TournamentRegistrationContent.CanRegisterMainTeam)),
+        AccessTools.DeclaredMethod(typeof(TournamentRegistrationContent), nameof(TournamentRegistrationContent.CanRegisterAcademyTeam)),
+        AccessTools.DeclaredMethod(typeof(TournamentRegistrationContent), nameof(TournamentRegistrationContent.CheckForMessage)),
+    };
+
+    private static void Prefix(TournamentRegistrationContent __instance)
+    {
+        if (__instance.TournamentData is { } tournament && Invitations.BothTeamsMayEnter(tournament)) Now = __instance.ForAcademy ? Hidden.MainTeam : Hidden.Academy;
+    }
+    private static void Finalizer() => Now = Hidden.Nobody;
+}
+
+[HarmonyPatch(typeof(DataTournament), "get_IsParticipant")]
+internal static class MainTeamInPatch
+{
+    internal static void Postfix(ref bool __result) => __result &= BothTeamsPatch.Now != BothTeamsPatch.Hidden.MainTeam;
+}
+
+[HarmonyPatch(typeof(DataTournament), "get_IsAcademyParticipant")]
+internal static class AcademyInPatch
+{
+    internal static void Postfix(ref bool __result) => __result &= BothTeamsPatch.Now != BothTeamsPatch.Hidden.Academy;
+}
+
+/// <summary>Signing one team up closes every invitation to that tournament. The other team's is opened again.</summary>
+[HarmonyPatch(typeof(TournamentEngine), nameof(TournamentEngine.RegisterPlayer))]
+internal static class OtherInvitationPatch
+{
+    private static void Prefix(DataTournament? tournament, DataTeam? team, out List<DataEmail>? __state) =>
+        __state = tournament == null || team == null || !Invitations.BothTeamsMayEnter(tournament) ? null
+            : Invitations.Pending.Where(i => i.Tournament.Id == tournament.Id && i.Team.Id != team.Id).Select(i => i.Email).ToList();
+
+    private static void Postfix(List<DataEmail>? __state) => __state?.ForEach(email => email.IsActive = true);
 }

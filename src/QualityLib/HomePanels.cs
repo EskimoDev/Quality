@@ -1,0 +1,150 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using HarmonyLib;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace QualityLib;
+
+/// <summary>Where a panel goes on the Home page. The left and middle columns scroll. The right one has the ranking, which makes room.</summary>
+public enum HomeColumn { Left, Middle, Right }
+
+/// <summary>Adds panels to the game's Home page, between its own ones and in the same look.</summary>
+public static class HomePanels
+{
+    internal sealed record Entry(string ModId, string Title, HomeColumn Column, Func<bool> IsShown, Action<Panel> Draw, int Order);
+
+    internal static readonly List<Entry> All = new();
+
+    /// <summary>Adds a panel. Call it when your mod loads.</summary>
+    /// <param name="isShown">Asked each time Home is drawn, so an option can turn the panel off.</param>
+    /// <param name="draw">Fills the panel. Runs when Home opens after a new day, a match or a signing, so it should be quick.</param>
+    /// <param name="order">Panels with a lower number come first.</param>
+    public static void Add(string modId, string title, HomeColumn column, Func<bool> isShown, Action<Panel> draw, int order = 0)
+    {
+        Plugin.Need("panels on the Home page", typeof(HomePatch));
+        All.Add(new(modId, title, column, isShown, draw, order));
+    }
+
+    /// <summary>
+    /// Draws the panels again now. They are drawn for each new day, match and signing, so call this after anything else that changes yours,
+    /// such as an option.
+    /// </summary>
+    public static void Refresh()
+    {
+        _drawnFor = default;
+        if (All.Count > 0 && _home != null) Draw(_home);
+    }
+
+    private const string Mark = "QualityPanel";
+    private static HomeWindow_rd2? _home;
+
+    // The page is filled again every time it opens, but the panels only change when something has happened.
+    private static (IntPtr Page, long Day, int Career, int Changes) _drawnFor;
+
+    internal static void Draw(HomeWindow_rd2 home)
+    {
+        var now = (home.Pointer, GlobalValues.CurrentDate.Ticks, GameEvents.Career, GameEvents.Changes);
+        if (now == _drawnFor) return;
+        (_home, _drawnFor) = (home, now);
+        Ui.Font ??= home.taskTxt.font;
+        if (home.ranks.Concat(home.additionalRanks).FirstOrDefault(r => r.highlightOurTeamImg.gameObject.activeSelf)?.highlightOurTeamImg is { } own) (Look.Own, Look.OwnShape) = (own.color, own.sprite);
+
+        // Every column is a list of titles and boxes. The page's own parts lead to them.
+        var left = home.orgRt.parent;
+        var middle = home.todayMatchesHolder.parent;
+        var ranking = home.ranksScrollRect.GetComponent<RectTransform>();
+        var right = ranking.parent;
+        foreach (var column in new[] { left, middle, right })
+            for (var i = column.childCount - 1; i >= 0; i--)
+                if (column.GetChild(i).name == Mark) UnityEngine.Object.DestroyImmediate(column.GetChild(i).gameObject);
+
+        var shown = All.Where(IsShown).OrderBy(e => e.Order).ToList();
+        Stack(shown, HomeColumn.Left, left, home.orgRt.GetSiblingIndex() + 1);
+        Stack(shown, HomeColumn.Middle, middle, home.todayMatchesHolder.GetSiblingIndex() + 1);
+
+        var title = right.Find("titleHolder").GetComponent<RectTransform>();
+        _space ??= (title.anchoredPosition.y, ranking.offsetMax.y);
+        var used = 0f;
+        foreach (var entry in shown.Where(e => e.Column == HomeColumn.Right)) used += Place(entry, right, 0, used);
+        // The ranking starts below them, and keeps its bottom edge.
+        title.anchoredPosition = new Vector2(title.anchoredPosition.x, _space.Value.Title - used);
+        ranking.offsetMax = new Vector2(ranking.offsetMax.x, _space.Value.List - used);
+        LayoutRebuilder.MarkLayoutForRebuild(left.GetComponent<RectTransform>());
+        LayoutRebuilder.MarkLayoutForRebuild(middle.GetComponent<RectTransform>());
+    }
+
+    private static (float Title, float List)? _space;
+
+    private static bool IsShown(Entry entry)
+    {
+        try { return entry.IsShown(); }
+        catch (Exception e) { Plugin.Logger.LogError($"{entry.ModId}: could not check whether to show {entry.Title}: {e}"); return false; }
+    }
+
+    private static void Stack(List<Entry> shown, HomeColumn column, Transform into, int index)
+    {
+        foreach (var entry in shown.Where(e => e.Column == column)) Place(entry, into, index++, null);
+    }
+
+    /// <summary>Draws one panel. Columns that stack their children need no height; elsewhere it is how far down to start.</summary>
+    private static float Place(Entry entry, Transform into, int index, float? down)
+    {
+        const float width = 480f, title = 70f, frame = 10f;
+        var box = Ui.Empty(into, Mark);
+        Ui.Place(box, 0f, 0f, width, title);
+        box.SetSiblingIndex(index);
+
+        var chevron = Ui.Text(box, "»", 24f, Look.Amber);
+        chevron.fontStyle = FontStyles.Bold;
+        Ui.Place(chevron.rectTransform, -20f, 21f, 20f, 26f);
+        var heading = Ui.Text(box, entry.Title, 18f, Look.Text);
+        heading.fontStyle = FontStyles.Bold;
+        Ui.Place(heading.rectTransform, 0f, 21f, width, 30f);
+
+        var content = Ui.Empty(box, "Content");
+        var panel = new Panel(content, width);
+        try { entry.Draw(panel); }
+        catch (Exception e)
+        {
+            Plugin.Logger.LogError($"{entry.ModId}: the Home panel {entry.Title} failed: {e}");
+            panel.Note("This panel could not be drawn. The log has the details.");
+        }
+        Ui.Place(content, 0f, title - frame, width, panel.Height);
+        Frame(box, -frame * 2f, title - frame * 2f, width + frame * 4f, panel.Height + frame * 2f);
+        var height = title - frame + panel.Height + frame;
+        box.sizeDelta = new Vector2(width, height);
+        if (down is { } y)
+        {
+            box.anchorMin = box.anchorMax = box.pivot = new Vector2(0.5f, 1f);
+            box.anchoredPosition = new Vector2(0f, -y);
+        }
+        return height;
+    }
+
+    /// <summary>The game draws a thin box with brighter corners around each part of the page.</summary>
+    private static void Frame(RectTransform box, float x, float y, float width, float height)
+    {
+        const float corner = 12f;
+        var faint = Look.Text with { a = 0.03f };
+        var bright = Look.Text with { a = 0.14f };
+        foreach (var (left, top, wide, tall, color) in new[]
+        {
+            (0f, 0f, width, 1f, faint), (0f, height, width, 1f, faint), (0f, 0f, 1f, height, faint), (width, 0f, 1f, height, faint),
+            (0f, 0f, corner, 2f, bright), (0f, 0f, 2f, corner, bright), (width - corner, 0f, corner, 2f, bright), (width - 1f, 0f, 2f, corner, bright),
+            (0f, height - 1f, corner, 2f, bright), (0f, height - corner, 2f, corner, bright), (width - corner, height - 1f, corner, 2f, bright), (width - 1f, height - corner, 2f, corner, bright),
+        }) Ui.Place(Ui.Layer(box, "Frame", null!, color), x + left, y + top, wide, tall);
+    }
+}
+
+[HarmonyPatch(typeof(HomeWindow_rd2), nameof(HomeWindow_rd2.Renew))]
+internal static class HomePatch
+{
+    private static void Postfix(HomeWindow_rd2 __instance)
+    {
+        try { HomePanels.Draw(__instance); }
+        catch (Exception e) { Plugin.Logger.LogError($"Could not add the panels to Home: {e}"); }
+    }
+}

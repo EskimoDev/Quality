@@ -74,7 +74,8 @@ internal static class PlayerPower
         return real;
     }
 
-    internal static void Begin() => _known = Speed.FasterTransferMarket ? new(8192) : null;
+    // Without the hooks that say when somebody gets stronger or weaker, it would remember the wrong strength.
+    internal static void Begin() => _known = Speed.FasterTransferMarket && Plugin.IsAttached(typeof(PowerChangedPatch)) ? new(8192) : null;
     internal static void End() => _known = null;
     internal static void Forget() => _known?.Clear();
 }

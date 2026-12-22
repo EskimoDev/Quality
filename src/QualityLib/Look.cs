@@ -50,6 +50,14 @@ public static class Look
     internal static Color Amber => C(0xFFB01F);
     internal static Color Bad => C(0xFF7A6B);
     internal static Color Rule => Pick(C(0xFFFFFF, 0.10f), C(0xFFFFFF, 0.06f));
+    internal static Color Row => C(0x0C1018, 0.45f);
+    internal static Color Tile => Pick(C(0x0C1018, 0.55f), C(0x0C1018, 0.55f));
+
+    // How the game marks the player's own team. Home fills in the real ones, with the club's colour.
+    internal static Color Own { get; set; } = C(0xC9A21A, 0.6f);
+    internal static Sprite? OwnShape { get; set; }
+    internal static Color Bar => Pick(C(0x0E9A9A, 0.85f), C(0x2E9E5B, 0.55f));
+    internal static Color Graph => Pick(C(0xE21BE6), C(0x4FD18B));
 
     // Shapes are drawn here when they are first needed, so nothing has to be taken from the game.
     private static readonly Dictionary<string, Sprite> Shapes = new();
@@ -81,6 +89,9 @@ public static class Look
 
     /// <summary>Gone at both sides, solid in the middle.</summary>
     internal static Sprite FadeOut => Shape("fades", 64, 0, (x, _, size) => 1f - Math.Abs(x / size * 2f - 1f));
+
+    /// <summary>A line with soft edges, so that it stays smooth at an angle.</summary>
+    internal static Sprite SoftLine => Shape("line", 16, 0, (_, y, size) => Mathf.Clamp01(1.6f - Math.Abs(y / size * 2f - 1f) * 1.6f));
 
     /// <summary>Solid at the top, gone at the bottom.</summary>
     internal static Sprite FadeDown => Shape("down", 64, 0, (_, y, size) => y / size);

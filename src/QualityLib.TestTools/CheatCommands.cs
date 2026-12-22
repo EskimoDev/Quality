@@ -44,6 +44,7 @@ internal static class CheatCommands
         });
         TestCommands.Register("target", "Shows where the player from the last bid plays, and every offer for them.", _ => Target());
         TestCommands.Register("watch", "Starts watching the match whose window is open.", _ => Watch());
+        TestCommands.Register("watchall", "watchall [speed]: starts watching the match whose window is open, makes every choice and plays all maps.", a => Watch().Concat(PlayThrough(a.Length > 0 ? float.Parse(a[0]) : 10f)));
         TestCommands.Register("page", "page <name>: opens one of the game's pages through the library, such as page squad.", a => { if (!GamePages.Open(a[0])) Fail("it can't be opened now"); return Paused(0.3f); });
         TestCommands.Register("live", "live [speed]: shows the score of the match being watched, and sets how fast it plays.", a =>
         {
@@ -63,6 +64,22 @@ internal static class CheatCommands
             foreach (var m in GlobalValues.TodayMatches.Snapshot().Where(m => m.Team1Id == GlobalValues.TeamId || m.Team2Id == GlobalValues.TeamId)) Print($"today: {Score(m)}");
             foreach (var t in Invitations.Scheduled.Where(t => t.IsParticipant)) Print($"signed up for {t.Name}, starts {t.DateStart.ToString("dd MMM")}");
             if (GlobalValues.CurrentMatch is { } last) Print($"current: {Score(last)}");
+        });
+        TestCommands.Register("together", "Enters both teams in the next tournament, or shows how they are doing in the one they share.", _ =>
+        {
+            var team = Academy();
+            var shared = Invitations.Scheduled.FirstOrDefault(t => t.IsParticipant && t.IsAcademyParticipant);
+            if (shared == null)
+            {
+                shared = Invitations.Scheduled.Where(t => t.State == TournamentState.Upcoming).OrderBy(t => t.DateStart.Ticks).First();
+                Trigger.Invitation(GlobalValues.DataTeam, shared);
+                Trigger.Invitation(team, shared);
+                CalendarController.Instance.CheckForEvents();
+            }
+            Print($"{shared.Name}, {shared.Tier}, {shared.DateStart:dd MMM} to {shared.DateEnd:dd MMM}, {shared.State}, {shared.Participants.Count} teams, main {shared.IsParticipant}, academy {shared.IsAcademyParticipant}");
+            var (main, academy) = (GlobalValues.TeamId, team.Id);
+            foreach (var id in shared.MatchIdList)
+                if (MatchStorage.Get(id) is { } m && (m.Team1Id == main || m.Team2Id == main || m.Team1Id == academy || m.Team2Id == academy)) Print($"  {m.Type}: {Score(m)}{((m.Team1Id == main || m.Team2Id == main) && (m.Team1Id == academy || m.Team2Id == academy) ? " <- each other" : "")}");
         });
         TestCommands.Register("promises", "promises [clear]: lists the promises you have made to staff and players, or forgets them.", a =>
         {
@@ -131,6 +148,39 @@ internal static class CheatCommands
         window!.StartSimulation();
         yield return Wait.Until(() => Active<SimulationMod>().Length > 0, "the match to open", 60f);
         yield return Wait.Pause(1f);
+    }
+
+    private static IEnumerable<Wait> PlayThrough(float speed)
+    {
+        SimulationMod? match;
+        var told = 0;
+        while ((match = Active<SimulationMod>().FirstOrDefault()) != null && !match.MatchEndScreenUp)
+        {
+            if (Active<MapBanScreenUi>().FirstOrDefault() is { } bans)
+            {
+                static bool Ready(UnityEngine.UI.Button button) => button != null && button.gameObject.activeInHierarchy && button.IsInteractable();
+                if (Ready(bans.continueBtn)) bans.OnPlayBtn();
+                else if (Ready(bans.selecTBtn)) bans.OnTBtn();
+                else if (bans.mapBanBtns.FirstOrDefault(b => b.interactable && !b.picked) is { } map)
+                {
+                    bans.OnSelectMap(map.id);
+                    bans.OnSelectBtn();
+                }
+            }
+            match.isWatching = true; // As when watching other teams, nobody has to choose tactics.
+            if (match.manager != null) match.manager.simulationSpeed = speed;
+            var rounds = match.maps?.Sum(m => m?.playedRounds?.Count ?? 0) ?? 0;
+            if (rounds >= told + 5)
+            {
+                told = rounds;
+                var players = new System.Collections.Generic.List<PlayerStats>();
+                if (MatchStatsRecorder._instance?._playerMapStats is { } records) foreach (var record in records) if (record.Value.RoundCount > 0) players.Add(PlayerStats.Of(record.Value));
+                var sum = players.Aggregate(default(PlayerStats), (a, b) => a + b);
+                if (sum.Rounds > 0)
+                    Print(FormattableString.Invariant($"{told} rounds, {players.Count} players: kills {(double)sum.Kills / sum.Rounds:0.000}, deaths {(double)sum.Deaths / sum.Rounds:0.000}, assists {(double)sum.Assists / sum.Rounds:0.000}, damage {(double)sum.Damage / sum.Rounds:0.0}, kast {(double)sum.KastRounds / sum.Rounds:0.000}, opening {(double)sum.OpeningKills / sum.Rounds:0.000}, multi {(double)sum.MultiKillRounds / sum.Rounds:0.000}, clutches {(double)sum.ClutchesWon / sum.Rounds:0.000}"));
+            }
+            yield return Wait.Pause(0.4f);
+        }
     }
 
     private static string Score(DataMatch m) => $"{m.Date.ToString("dd MMM")} {DataTeams.Get(m.Team1Id)?.Name} {m.Team1Score}-{m.Team2Score} {DataTeams.Get(m.Team2Id)?.Name}, {m.SeriesType}, over {m.IsMatchOver}";

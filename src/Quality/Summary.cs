@@ -27,15 +27,17 @@ internal sealed class Summary
     {
         if (_show.Value == SummaryChoice.Window) Open(report);
         if (_show.Value != SummaryChoice.Message) return;
-        var change = report.Budgets.Values.Sum(b => b.After - b.Before);
-        Messages.Show($"{Days(report.Days)} skipped. {Signed(change)}, {report.Done.Count} handled for you.", 8f, "Show summary", () => Open(report));
+        var change = report.Budgets.Values.Sum(b => (long)b.After - b.Before);
+        var ending = Contracts.Reaching(report.From, report.To).Count;
+        var contracts = ending == 0 ? "" : ending == 1 ? " A contract is running out." : $" {ending} contracts are running out.";
+        Messages.Show($"{Days(report.Days)} skipped. {Signed(change)}, {report.Done.Count} handled for you.{contracts}", 8f, "Show summary", () => Open(report));
     }
 
     private void Open(SkipReport report)
     {
         _window.Clear().Note($"{report.From:d MMMM} to {report.To:d MMMM yyyy}, {Days(report.Days)}.").Header("Money");
         foreach (var (budget, (before, after)) in report.Budgets.Where(b => b.Value.Before != b.Value.After))
-            _window.Line(Money.NameOf(budget), $"{Signed(after - before)}", $"${before:N0} to ${after:N0}", after >= before);
+            _window.Line(Money.NameOf(budget), $"{Signed((long)after - before)}", $"${before:N0} to ${after:N0}", after >= before);
         if (report.Budgets.Values.All(b => b.Before == b.After)) _window.Note("No change.");
 
         _window.Header("Matches");
@@ -47,6 +49,10 @@ internal sealed class Summary
         }
         if (report.Matches.Count == 0) _window.Note("None played.");
 
+        var ending = Contracts.Reaching(report.From, report.To);
+        if (ending.Count > 0) _window.Header("Contracts running out");
+        foreach (var e in ending) _window.Line($"{e.Name}, {e.Role}", $"in {e.In}", "", good: false);
+
         _window.Header("Handled for you");
         foreach (var same in report.Done.GroupBy(d => d.Text)) _window.Note(same.Count() > 1 ? $"{same.Key} ({same.Count()} times)" : $"{same.First().Date:d MMM}: {same.Key}");
         if (report.Done.Count == 0) _window.Note("Nothing needed an answer.");
@@ -54,5 +60,5 @@ internal sealed class Summary
     }
 
     private static string Days(int days) => days == 1 ? "1 day" : $"{days} days";
-    private static string Signed(int amount) => $"{(amount < 0 ? "-" : "+")}${System.Math.Abs((long)amount):N0}";
+    private static string Signed(long amount) => $"{(amount < 0 ? "-" : "+")}${System.Math.Abs(amount):N0}";
 }

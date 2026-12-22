@@ -157,7 +157,7 @@ internal static class EventTests
 
     private static void AmountsAreRead()
     {
-        foreach (var (text, amount) in new (string, long?)[] { ("50000", 50_000), ("$50,000", 50_000), ("200K", 200_000), ("1.5m", 1_500_000), ("0", 0), ("", null), ("lots", null), ("-5", null), ("K", null) })
+        foreach (var (text, amount) in new (string, long?)[] { ("50000", 50_000), ("$50,000", 50_000), ("200K", 200_000), ("1.5m", 1_500_000), ("1,500K", 1_500_000), ("0,5M", null), ("1,5M", null), ("50,00", null), ("1,0000", null), ("1.5.5", null), ("50KK", null), ("1" + new string('0', 24) + "M", null), (new string('9', 60), null), ("0", 0), ("", null), ("lots", null), ("-5", null), ("K", null) })
             Same(amount, Conditions.Read(text), $"\"{text}\" as an amount");
     }
 
@@ -248,7 +248,7 @@ internal static class EventTests
         Overlay.Root.Find("Message").Find("Action").GetComponent<UnityEngine.UI.Button>().onClick.Invoke();
         yield return Wait.Until(() => Messages.Count == 0, "the clicked message to go away", 3f);
         Same(1, clicked, "times the button's code ran");
-        for (var i = 0; i < 6; i++) Messages.Show($"Message {i}", 0.5f);
+        for (var i = 0; i < 6; i++) Messages.Show($"Message {i}", 2f);
         yield return Wait.Pause(0.2f);
         Same(4, Messages.Count, "messages at once");
         yield return Wait.Until(() => Messages.Count == 0, "every message to go away", 5f);
@@ -359,6 +359,7 @@ internal static class EventTests
                     if (Offers.Pending.Any()) break;
                 }
                 var terms = Offers.Pending.FirstOrDefault() ?? throw new TestFailed("nobody answered an offer of terms");
+                SkipIf(terms.Kind == OfferKind.Haggling && OtherMods.Setting("com.gri.emskin", "GameplayChanges") == "true", "with the Realism Pack this player wants to haggle");
                 Same(OfferKind.TermsAgreed, terms.Kind, "the kind of offer");
                 Same(20_000, terms.Wage, "the wage");
                 Check(Situation.DayIsHeld() && Offers.Pending.Any(), "agreed terms didn't hold the day up without an answer");

@@ -45,6 +45,9 @@ public static class GameEvents
     /// <summary>Goes up whenever a career is opened or closed.</summary>
     internal static int Career { get; private set; }
 
+    /// <summary>Goes up with every finished match and signing.</summary>
+    internal static int Changes { get; private set; }
+
     internal static void Tick()
     {
         var state = SceneController.Instance?.CurrentState;
@@ -54,6 +57,7 @@ public static class GameEvents
             _open = default;
             Career++;
             Waiting.Clear();
+            Skips.Forget();
             return;
         }
 
@@ -75,11 +79,13 @@ public static class GameEvents
 
     internal static void Finished(DataMatch match)
     {
+        Changes++;
         if (IsCareerOpen && MatchFinished != null) Waiting.Enqueue(() => Raise(MatchFinished, handler => handler(match)));
     }
 
     internal static void Started(Signing signing)
     {
+        Changes++;
         if (IsCareerOpen && Signed != null) Waiting.Enqueue(() => Raise(Signed, handler => handler(signing)));
     }
 

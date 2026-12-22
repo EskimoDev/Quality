@@ -47,6 +47,8 @@ page.Toggle("Advanced", advanced)
     .Group(() => advanced.Value, p => p.Slider("Detail", detail, 1, 10));
 ```
 
+**Reset page** puts back every setting you gave to a row. If a row changes a setting in code of its own, name it with `.Resets(setting)`.
+
 A group can't be placed inside another group. Put both conditions in one instead.
 
 ## Hotkeys and screen buttons

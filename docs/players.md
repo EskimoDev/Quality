@@ -5,7 +5,7 @@ nav_order: 2
 
 # Options for players
 
-Open **Settings**, then **Quality**. Mods are listed on the left, and Quality has six pages: Skip day, Tournaments, Cheats, Hotkeys, Speed and Look.
+Open **Settings**, then **Quality**. Mods are listed on the left, and Quality has nine pages: Skip day, Tournaments, Cheats, Hotkeys, Speed, Home, Mail, Ratings and Look.
 
 Every automatic answer starts on "Ask me", which keeps the game's normal prompt, and training plans start on "Leave to me". Answers are only given when you press Continue or skip, so you can still deal with a waiting prompt yourself first.
 
@@ -29,9 +29,9 @@ Every automatic answer starts on "Ask me", which keeps the game's normal prompt,
 - If a budget can't cover a fine or upgrade, you get the normal prompt.
 - Players who are told to be patient too often ask to leave.
 
-**Conditions.** When you choose to pay fines, or to accept flights or hotels, you can say when: for example pay only if the fine is at most $50K and otherwise go to court, or accept hotels only if the Operating budget is at least $200K. Write amounts as 50000, 200K or 1.5M. If you mistype an amount, such as 50KK, you are asked every time and the menu tells you so.
+**Conditions.** When you choose to pay fines, or to accept flights or hotels, you can say when: for example pay only if the fine is at most $50K and otherwise go to court, or accept hotels only if the Operating budget is at least $200K. Write amounts as 50000, 200K or 1.5M. If Quality can't read an amount, such as 50KK or 0,5M, you are asked every time and the menu tells you so.
 
-**After a skip** a short message says how much money came in and how much was handled for you. **Show summary** lists every budget, match result and answer. You can have the full summary open by itself, or show nothing.
+**After a skip** a short message says how much money came in and how much was handled for you. **Show summary** lists every budget, match result and answer, and contracts that came down to 6, 3 or 1 months. You can have the full summary open by itself, or show nothing.
 
 ## Tournaments
 
@@ -39,7 +39,7 @@ The main team and the academy each have Ask me, Decline or Accept for Majors and
 
 - A team can only be in one tournament at a time, so better tiers come first. A team that is only signed up switches if a better tier it accepts opens.
 - **Wait for a better tier** declines a tournament if a better accepted tier opens within that many days and the two would clash. It starts at 14 days. Choose up to 30, or 0 to never wait.
-- If both teams are invited to the same tournament, the main team gets it.
+- If both teams are invited to the same tournament, the main team gets it. A cheat lets both in.
 - An invitation to an accepted tier is declined if the team is already playing or something better is taken.
 
 ## Cheats
@@ -70,6 +70,7 @@ Off until you turn them on. Each one works only while cheats are on, and turning
 | Morale, injuries, holidays and events | Best morale for everyone, or brings everyone back, once |
 | Ranking points, main team and academy | The fewest points the team can have, up to 2,500 |
 | Invite to everything, main team and academy | Invitations ignore the ranking |
+| Both teams in one tournament | The main team and the academy can enter together. They can also meet each other |
 
 - **Watched matches:** the side that must lose still plays and shoots, but does no damage.
 - **Morale, form and fitness** are topped up each new day and stay in your career. After you turn them off they change as usual.
@@ -110,6 +111,31 @@ These make the game itself faster. They don't change what happens in your career
 
 In a test career, skipping 28 days went from 61 to 20 seconds with no pause at all, and ended with exactly the same players and clubs. Older careers and other computers will differ.
 
+## Home
+
+Adds panels to the Home page, next to the game's own ones. Each has its own switch.
+
+| Panel | What it shows |
+|---|---|
+| Season | Maps won, tournaments, playoffs and titles this year |
+| Squad ratings | Your five players this year, in every tournament |
+| Maps | How often you win on each map |
+| Top players | The ten best players this year. Only tier 1 tournaments and Majors count, and only players with at least ten maps |
+| Your ranking | Your place or points over the last year, who is just above and below you, and how far you are from the stages of a Major |
+
+## Mail
+
+| Option | What it does |
+|---|---|
+| Staff contract reminders | An email 6, 3 and 1 months before a staff contract ends. The game already does this for players |
+| Transfer news | The game sends an email about other clubs' transfers every day. You can have one a week, or none |
+| Delete read emails | After 7 to 90 days. Only emails you have read, and never one that still needs an answer. Off until you turn it on |
+
+## Ratings
+
+- **Rating closer to HLTV's:** the game's own rating hardly counts deaths. This one weighs kills, deaths, damage, KAST, multi-kills, opening kills and clutches much like HLTV does, and 1.00 is average. It shows on the player, match, tournament and statistics pages, and picks MVPs and the yearly top 20. Morale and prices keep using the game's own rating, so turning this off leaves no trace in your career, apart from prizes already given.
+- **Points before a match:** the window before a match shows what a win or a loss would do to your points and place. It is the same estimate the game shows afterwards.
+
 ## Look
 
 **EM26** looks like the game's own windows. **System** is plain and calm. Pages, windows, messages and buttons of every mod that uses Quality's menu follow it.
@@ -126,6 +152,7 @@ Quality works together with the [iamgri mod](https://www.nexusmods.com/esportsma
 | Unlock the whole shop | Doesn't work on the skin's shop page | The same |
 | Offers always accepted | Works | Players still refuse a wage far below what they expect |
 | Faster transfer market | Works | Off. The pack has its own version |
+| Home panels, ratings, transfer news, contract reminders | Off. The skin has its own. Your choices are kept for when it isn't installed | The same |
 | Everything else | Works | Works |
 
 Both mods use F1. Quality's page hotkeys are off until you turn them on, and you can give Home another key.

@@ -1,0 +1,74 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace QualityLib;
+
+/// <summary>Player ratings that can be compared with HLTV's, for a map, a tournament or a season.</summary>
+public static class Ratings
+{
+    /// <summary>Show these ratings on the game's own pages, and pick MVPs and the yearly top 20 with them. Morale and prices keep using the game's own.</summary>
+    public static bool OnGamePages
+    {
+        get => _onGamePages;
+        set
+        {
+            if (value) Plugin.Need("the HLTV-style rating", typeof(MapRatingPatch), typeof(StoredRatingPatch), typeof(MapHistoryPatch), typeof(PlayerPagePatch), typeof(TournamentHistoryPatch), typeof(ComparisonPatch),
+                typeof(TournamentRatingPatch), typeof(YearRatingPatch), typeof(PlayerListPatch), typeof(PlayerRowPatch), typeof(PlayerSortPatch));
+            _onGamePages = value;
+        }
+    }
+    private static bool _onGamePages;
+
+    static Ratings()
+    {
+        // Only careers in which someone asks for ratings need this.
+        GameEvents.MatchFinished += WatchedMaps.Add;
+        DayAdvance.After(Plugin.Id, WatchedMaps.LookBack);
+    }
+
+    /// <summary>What every player did in the tournaments of a period, added up. Counts tournaments that ended in it or were still going at its end.</summary>
+    /// <param name="counts">Which tournaments to count, such as <c>t => t.Tier is TournamentType.Major or TournamentType.T1</c>. Null counts all.</param>
+    public static Dictionary<string, PlayerStats> InTournaments(DateTime from, DateTime to, Func<DataTournament, bool>? counts = null)
+    {
+        var players = new Dictionary<string, PlayerStats>();
+        foreach (var tournament in Tournaments(from, to))
+        {
+            if (counts?.Invoke(tournament) == false) continue;
+            foreach (var (id, stats) in Of(tournament)) players[id] = players.GetValueOrDefault(id) + stats;
+        }
+        return players;
+    }
+
+    /// <summary>What one player did in the tournaments of a period. Much quicker than asking for everyone.</summary>
+    public static PlayerStats InTournaments(DataPlayer player, DateTime from, DateTime to, Func<DataTournament, bool>? counts = null)
+    {
+        var sum = default(PlayerStats);
+        foreach (var tournament in Tournaments(from, to))
+            if (counts?.Invoke(tournament) != false && tournament.PlayersStats.TryGetValue(player.Id, out var part) && part.Stats is { } total) sum += PlayerStats.Of(total, player.Id);
+        return sum;
+    }
+
+    // Finished tournaments don't change any more, and adding one up takes a few milliseconds.
+    private static readonly Dictionary<string, Dictionary<string, PlayerStats>> Finished = new();
+    private static (int Career, int Watched) _finishedFor;
+
+    private static Dictionary<string, PlayerStats> Of(DataTournament tournament)
+    {
+        if (_finishedFor != (GameEvents.Career, WatchedMaps.Version)) { Finished.Clear(); _finishedFor = (GameEvents.Career, WatchedMaps.Version); }
+        if (Finished.TryGetValue(tournament.Id, out var players)) return players;
+        players = new();
+        foreach (var player in tournament.PlayersStats)
+            if (player.Value?.Stats is { } total) players[player.Key] = PlayerStats.Of(total, player.Key);
+        if (tournament.State == TournamentState.Finished) Finished[tournament.Id] = players;
+        return players;
+    }
+
+    /// <summary>Tournaments that ended in this period, or were being played at the end of it.</summary>
+    internal static IEnumerable<DataTournament> Tournaments(DateTime from, DateTime to)
+    {
+        // The game files them under the day they end, and none takes longer than this.
+        const int longest = 45;
+        return DataTournaments.GetByDateRange(new(from.Ticks), new(to.AddDays(longest).Ticks), null).Snapshot().Where(t => t.DateQualification.Ticks <= to.Ticks);
+    }
+}

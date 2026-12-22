@@ -27,10 +27,13 @@ public sealed class Plugin : BasePlugin
         if (!SeparateSaves.AreSeparate) return; // The game is already closing.
         BuiltInCommands.Register();
         CheatCommands.Register();
+        StatsCommands.Register();
         if (Config.Bind("Test tools", "ShowDemoPage", true, "Adds a page with one of every menu control. Turn it off for pictures of the menu.").Value) DemoPage.Add(Config);
         Errors.Watch();
         QualityTests.Register();
         EventTests.Register();
+        StatsTests.Register();
+        MailTests.Register();
         Bench.Register(new Harmony(Id + ".bench"));
         new Harmony(Id).CreateClassProcessor(typeof(Runner)).Patch();
         Logger.LogInfo("Ready.");

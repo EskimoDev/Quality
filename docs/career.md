@@ -30,6 +30,8 @@ Career.RefreshRanking(); // After your answer changes
 
 `MinimumRankingPoints` is asked only for the player's own teams. `AlwaysInvited` can be asked for any team, so check which one it is. When you stop answering, the game's own figures return.
 
+`Invitations.BothTeamsAllowed` lets the main team and the academy into the same tournament.
+
 ## Overriding the game's decisions
 
 These events are asked each time the game is about to decide something. Return the marked answer to override it, or the other to leave the game alone. Nothing is changed when you stop answering.

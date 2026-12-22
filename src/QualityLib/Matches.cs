@@ -29,6 +29,14 @@ public static class Matches
         return outcome == MatchOutcome.Normal ? null : outcome == MatchOutcome.Lose;
     }
 
+    /// <summary>The same for a watched match, asked from one team's side. Both sides get the same answer, also if both should win.</summary>
+    internal static bool? Wins(string team, string rival)
+    {
+        var first = GlobalValues.CurrentMatch?.Team1Id;
+        if (first != team && first != rival) first = string.CompareOrdinal(team, rival) < 0 ? team : rival;
+        return FirstTeamWins(first, first == team ? rival : team) is { } wins ? wins == (first == team) : null;
+    }
+
     private static MatchOutcome For(string? id)
     {
         var team = string.IsNullOrEmpty(id) ? null : DataTeams.Get(id);
@@ -77,7 +85,7 @@ internal static class LiveShotPatch
         {
             if (who == null || target == null) return true;
             string shooter = who.team.teamData.id, victim = target.team.teamData.id;
-            if (shooter == victim || Matches.FirstTeamWins(shooter, victim) != false) return true;
+            if (shooter == victim || Matches.Wins(shooter, victim) != false) return true;
             if (!string.IsNullOrEmpty(specialWeaponId)) return false; // Grenades and the bomb always hit, so skip their damage.
             Missing = true; // Bullets are still fired and seen. They only miss.
         }

@@ -26,6 +26,14 @@ dotnet build
 
 That also copies the mod into the game. Start it, then open Settings and Quality.
 
+The template includes a test of which matches count as wins. After [setting up a second copy](test-tools#set-up), run this from the Quality repository with the path to your mod:
+
+```
+tools\run-tests.ps1 -Game "D:\EM26 test" -Mods "D:\My mod" -Commands "test my mod"
+```
+
+The script turns on [the tests](test-tools#tests-for-your-own-mod) for that build. An ordinary `dotnet build` leaves them out and needs only QualityLib and the game with its loader.
+
 ## Or look at the example
 
 [`src/ExampleMod`](https://github.com/EskimoDev/Quality/tree/main/src/ExampleMod) is a small working mod. Clone the repository and build it:

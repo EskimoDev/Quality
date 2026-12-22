@@ -41,6 +41,11 @@ internal static class QualityTests
 
         Now("tournaments: main team", () => InvitationsAreAnswered(GlobalValues.DataTeam, "Main team tournaments", t => t.IsParticipant), fresh: true);
         Now("tournaments: academy", () => InvitationsAreAnswered(Academy(), "Academy tournaments", t => t.IsAcademyParticipant), fresh: true);
+        Now("cheats: both teams in one tournament", BothTeamsEnter, fresh: true);
+        Now("tournaments: one of two invitations is taken", OneIsTaken, fresh: true);
+        Now("cheats: both teams win against each other", BothWin);
+        Now("menu: reset covers every setting", ResetCoversAll);
+        Now("settings: a choice that doesn't exist", UnknownChoice);
 
         Now("cheats: match results", MatchResults);
         Now("cheats: offers accepted", OffersAccepted);
@@ -240,6 +245,93 @@ internal static class QualityTests
     }
 
     // Tournaments
+
+    /// <summary>A tier 4 that ends in time must not be turned down for a tier 3 that is itself turned down to wait for a tier 2.</summary>
+    private static void OneIsTaken()
+    {
+        SkipIf(HasRealismPack, "the Realism Pack has invitations of its own");
+        var today = GlobalValues.CurrentDate.Date;
+        var all = Invitations.Scheduled.ToList();
+        DataTournament Next(TournamentType tier) => all.Where(t => t.Tier == tier && t.State == TournamentState.Upcoming).OrderBy(t => t.DateStart.Ticks).First();
+        var (fourth, third, second) = (Next(TournamentType.T4), Next(TournamentType.T3), Next(TournamentType.T2));
+        var before = all.Select(t => (Tournament: t, t.State, t.DateEnd)).ToList();
+        try { Take(); }
+        finally
+        {
+            // Later tests share this career.
+            foreach (var entered in new[] { fourth, third }) entered.RemoveParticipant(GlobalValues.TeamId);
+            foreach (var (tournament, state, end) in before) (tournament.State, tournament.DateEnd) = (state, end);
+        }
+
+        void Take()
+        {
+            foreach (var other in all.Where(t => t.Id != fourth.Id && t.Id != third.Id && t.Id != second.Id)) other.State = TournamentState.Finished;
+            fourth.DateEnd = today.AddDays(6);
+            third.DateEnd = today.AddDays(12);
+            second.DateEnd = second.DateEnd.AddDays((today.AddDays(9).Ticks - second.DateRegistration.Date.Ticks) / (double)TimeSpan.TicksPerDay);
+            foreach (var tier in new[] { "Tier2", "Tier3", "Tier4" }) Set($"Main team tournaments:{tier}", "Accept");
+            Set("Cheats:Enabled", true);
+            Set("Cheats:MainTeamAlwaysInvited", true);
+            Trigger.Invitation(GlobalValues.DataTeam, fourth);
+            Trigger.Invitation(GlobalValues.DataTeam, third);
+            DayIsHeld();
+            Check(fourth.IsParticipant, "the tier 4 that ends in time was turned down");
+            Check(!third.IsParticipant, "the tier 3 was taken although a tier 2 opens before it ends");
+        }
+    }
+
+    private static void BothWin()
+    {
+        var (main, academy) = (GlobalValues.TeamId, Academy().Id);
+        Set("Cheats:Enabled", true);
+        foreach (var outcome in new[] { "Win", "Lose" })
+        {
+            Set("MainTeamMatches", outcome);
+            Set("AcademyMatches", outcome);
+            Check(Matches.Wins(main, academy) is { } wins && Matches.Wins(academy, main) == !wins, $"in a watched match both teams are told the same when both are set to {outcome}");
+        }
+    }
+
+    private static void ResetCoversAll()
+    {
+        var known = ModMenu.Pages.Where(p => p.ModId == Quality).SelectMany(p => p.SubPages.Append(p)).SelectMany(p => p.Settings).Select(s => s.Definition).ToHashSet();
+        var missing = Tests.ConfigOf(Quality).Select(s => s.Key).Where(k => !known.Contains(k)).ToList();
+        Check(missing.Count == 0, "Reset page forgets " + string.Join(", ", missing.Select(m => $"{m.Section}: {m.Key}")));
+    }
+
+    private static void UnknownChoice()
+    {
+        var file = Tests.ConfigOf(Quality);
+        var tier = file.First(s => s.Key.Section == "Main team tournaments" && s.Key.Key == "Tier1").Value;
+        tier.SetSerializedValue("99");
+        Same("99", tier.GetSerializedValue(), "what the loader makes of 99");
+        file.Save();
+        file.Reload();
+        Same("AskMe", tier.GetSerializedValue(), "the choice after reading the settings again");
+    }
+
+    private static void BothTeamsEnter()
+    {
+        SkipIf(HasRealismPack, "the Realism Pack has invitations of its own");
+        foreach (var section in new[] { "Main team tournaments", "Academy tournaments" }) Set($"{section}:WaitDays", 0);
+        foreach (var section in new[] { "Main team tournaments", "Academy tournaments" })
+            foreach (var tier in new[] { "Major", "Tier1", "Tier2", "Tier3", "Tier4" }) Set($"{section}:{tier}", "Accept");
+        foreach (var together in new[] { false, true })
+        {
+            Situation.Clear();
+            Set("Cheats:Enabled", together);
+            Set("Cheats:BothTeamsTogether", together);
+            var tournament = Invitations.Scheduled.First(t => t.State == TournamentState.Upcoming && !t.IsParticipant && !t.IsAcademyParticipant);
+            var academy = Academy();
+            Trigger.Invitation(academy, tournament);
+            Trigger.Invitation(GlobalValues.DataTeam, tournament);
+            Situation.DayIsHeld();
+            Check(tournament.IsParticipant, "the main team was not signed up");
+            Same(together, tournament.IsAcademyParticipant, $"the academy in the same tournament with the cheat {(together ? "on" : "off")}");
+            // Leaves both free for the next one.
+            foreach (var team in new[] { GlobalValues.DataTeam, academy }) tournament.RemoveParticipant(team.Id);
+        }
+    }
 
     private static void InvitationsAreAnswered(DataTeam team, string section, Func<DataTournament, bool> isIn)
     {

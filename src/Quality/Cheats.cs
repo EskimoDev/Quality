@@ -19,7 +19,7 @@ internal sealed class Cheats
 
     private static readonly int[] Amounts = { 100_000, 1_000_000, 10_000_000, 100_000_000 };
 
-    private readonly ConfigEntry<bool> _on, _mode, _inviteMain, _inviteAcademy, _offers, _sponsors, _injuries, _morale, _loyal, _scouted, _free, _unlocked, _form, _fit, _cohesion;
+    private readonly ConfigEntry<bool> _on, _mode, _inviteMain, _inviteAcademy, _together, _offers, _sponsors, _injuries, _morale, _loyal, _scouted, _free, _unlocked, _form, _fit, _cohesion;
     private readonly ConfigEntry<int> _pointsMain, _pointsAcademy, _skipDays;
     private readonly ConfigEntry<MatchOutcome> _matchesMain, _matchesAcademy;
     private readonly ConfigEntry<string> _skipTo;
@@ -41,6 +41,7 @@ internal sealed class Cheats
         _pointsAcademy = file.Bind(s, "AcademyRankingPoints", 0, "Fewest ERS ranking points the academy can have. 0 leaves the game's own figure.");
         _inviteMain = file.Bind(s, "MainTeamAlwaysInvited", false, "Invites the main team to every tournament.");
         _inviteAcademy = file.Bind(s, "AcademyAlwaysInvited", false, "Invites the academy to every tournament.");
+        _together = file.Bind(s, "BothTeamsTogether", false, "Lets the main team and the academy enter the same tournament.");
         _matchesMain = file.Bind(s, "MainTeamMatches", MatchOutcome.Normal, "Whether the main team always wins or loses.");
         _matchesAcademy = file.Bind(s, "AcademyMatches", MatchOutcome.Normal, "Whether the academy always wins or loses.");
         _offers = file.Bind(s, "OffersAccepted", false, "Clubs, players and staff accept your offers.");
@@ -63,6 +64,7 @@ internal sealed class Cheats
         // Subscribing makes the library change the game, so each cheat only does that once it is first turned on.
         WhenOn(() => _pointsMain.Value > 0 || _pointsAcademy.Value > 0, () => Career.MinimumRankingPoints += team => _on.Value ? (IsMain(team) ? _pointsMain : _pointsAcademy).Value : 0);
         WhenOn(() => _inviteMain.Value || _inviteAcademy.Value, () => Career.AlwaysInvited += team => _on.Value && (IsMain(team) ? _inviteMain : IsAcademy(team) ? _inviteAcademy : null)?.Value == true);
+        WhenOn(() => _together.Value, () => Invitations.BothTeamsAllowed += _ => _on.Value && _together.Value);
         WhenOn(() => _matchesMain.Value != MatchOutcome.Normal || _matchesAcademy.Value != MatchOutcome.Normal,
             () => Matches.Outcome += team => !_on.Value ? MatchOutcome.Normal : (IsMain(team) ? _matchesMain : IsAcademy(team) ? _matchesAcademy : null)?.Value ?? MatchOutcome.Normal);
         WhenOn(() => _offers.Value, () => Negotiations.AlwaysAccepted += _ => _on.Value && _offers.Value);
@@ -186,7 +188,8 @@ internal sealed class Cheats
             .Slider("Main team ranking points", _pointsMain, 0, 2500, Points, "The fewest points the main team can have.")
             .Slider("Academy ranking points", _pointsAcademy, 0, 2500, Points, "The fewest points the academy can have.")
             .Toggle("Invite main team to everything", _inviteMain, "Invitations ignore the ranking.")
-            .Toggle("Invite academy to everything", _inviteAcademy, "Invitations ignore the ranking."))
+            .Toggle("Invite academy to everything", _inviteAcademy, "Invitations ignore the ranking.")
+            .Toggle("Both teams in one tournament", _together, "Normally only one of them can enter. Sign the second team up with its own invitation in Mail."))
         .Status(() => _result != "" || _skipTo.Value.Trim() == "" || SkipTo() != null ? _result : "Skip to date isn't a date the mod can read. Write it like 2026-08-31.")
         .OnClosed(() =>
         {
@@ -239,14 +242,17 @@ internal sealed class Cheats
     private void AddMoney()
     {
         if (!InCareer()) return;
-        Career.AddMoney(_budget switch
+        var budget = _budget switch
         {
             Budget.Wages => BudgetType.WAGE,
             Budget.Marketing => BudgetType.MARKETING,
             Budget.Operating => BudgetType.OPERATIONAL,
             _ => BudgetType.TRANSFER,
-        }, Amounts[_amount]);
-        _result = $"Added ${Amounts[_amount]:N0} to {_budget}.";
+        };
+        var before = DataFinances.Get(budget);
+        Career.AddMoney(budget, Amounts[_amount]);
+        var added = (long)DataFinances.Get(budget) - before;
+        _result = added == 0 ? $"{_budget} is full." : $"Added ${added:N0} to {_budget}.";
     }
 
     private void ForTeam(string what, Func<DataTeam, int> cheat)

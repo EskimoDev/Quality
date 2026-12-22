@@ -105,8 +105,10 @@ internal static class SaveStartedPatch
     private static void Prefix(SaveWriter.Job? job)
     {
         if (job == null || !GameEvents.IsCareerOpen) return;
-        Waiting.Clear(); // Left over if an earlier save failed.
+        // An earlier save can still be on its way, so its data stays. A failed one leaves its data behind, and that goes when there are many.
+        if (Waiting.Count > 8) Waiting.Clear();
         if (CareerFile.Copy() is { Count: > 0 } copies) Waiting[job.Pointer] = copies;
+        else Waiting.TryRemove(job.Pointer, out _);
     }
 }
 

@@ -65,14 +65,14 @@ internal sealed class Options
                 "The fine is half the claim. You are asked if the budget can't cover it.")
             .OnlyIf("   Pay only if", _fineIf, () => _legal.Value == LegalChoice.PayFine)
             .Group(() => _legal.Value == LegalChoice.PayFine && _fineIf.IsSet, page => page
-                .Choice("   otherwise", new[] { "Ask me", "Go to court" }, () => _fineElse.Value == LegalChoice.GoToCourt ? 1 : 0, i => _fineElse.Value = i == 1 ? LegalChoice.GoToCourt : LegalChoice.AskMe))
+                .Choice("   otherwise", new[] { "Ask me", "Go to court" }, () => _fineElse.Value == LegalChoice.GoToCourt ? 1 : 0, i => _fineElse.Value = i == 1 ? LegalChoice.GoToCourt : LegalChoice.AskMe).Resets(_fineElse))
             .Header("Travel and events")
             .EnumChoice("Business-class flights", _flights, Offer)
             .OnlyIf("   Accept only if", _flightsIf, () => _flights.Value == OfferChoice.Accept)
-            .Group(() => _flights.Value == OfferChoice.Accept && _flightsIf.IsSet, page => page.Choice("   otherwise", Otherwise, () => (int)_flightsElse.Value, i => _flightsElse.Value = (OfferChoice)i))
+            .Group(() => _flights.Value == OfferChoice.Accept && _flightsIf.IsSet, page => page.Choice("   otherwise", Otherwise, () => (int)_flightsElse.Value, i => _flightsElse.Value = (OfferChoice)i).Resets(_flightsElse))
             .EnumChoice("Five-star hotels", _hotels, Offer)
             .OnlyIf("   Accept only if", _hotelsIf, () => _hotels.Value == OfferChoice.Accept)
-            .Group(() => _hotels.Value == OfferChoice.Accept && _hotelsIf.IsSet, page => page.Choice("   otherwise", Otherwise, () => (int)_hotelsElse.Value, i => _hotelsElse.Value = (OfferChoice)i))
+            .Group(() => _hotels.Value == OfferChoice.Accept && _hotelsIf.IsSet, page => page.Choice("   otherwise", Otherwise, () => (int)_hotelsElse.Value, i => _hotelsElse.Value = (OfferChoice)i).Resets(_hotelsElse))
             .EnumChoice("Promotional events", _promotions, Offer, "Promo weeks, photoshoots, streams and social media. Players miss training while away.")
             .Header("People")
             .EnumChoice("Scout player tips", _scouts, Offer, "Accept opens the offer window, so the skip stops there.")
@@ -140,7 +140,7 @@ internal sealed class Options
     {
         var lawsuit = email.Content.TryCast<LawsuitEmailContent>();
         if (lawsuit != null)
-            return (_legal.Value == LegalChoice.PayFine ? _fineIf.Decide(lawsuit.LawsuitData, LegalChoice.PayFine, _fineElse.Value, LegalChoice.AskMe) : _legal.Value) switch
+            return (_legal.Value == LegalChoice.PayFine ? _fineIf.Decide(lawsuit.LawsuitData, LegalChoice.PayFine, _fineElse.Value == LegalChoice.GoToCourt ? LegalChoice.GoToCourt : LegalChoice.AskMe, LegalChoice.AskMe) : _legal.Value) switch
             {
                 // The game's two buttons: confirm goes to court, the other settles for half the claim.
                 LegalChoice.GoToCourt => EmailReply.Confirm,
@@ -157,7 +157,7 @@ internal sealed class Options
 
     /// <summary>Accept only counts while its condition is met. A condition with a mistake in it leaves the prompt to the player.</summary>
     private static OfferChoice Limited(ConfigEntry<OfferChoice> option, OnlyIf<ChatQuestion> condition, ConfigEntry<OfferChoice> otherwise, ChatQuestion question) =>
-        option.Value == OfferChoice.Accept ? condition.Decide(question, OfferChoice.Accept, otherwise.Value, OfferChoice.AskMe) : option.Value;
+        option.Value == OfferChoice.Accept ? condition.Decide(question, OfferChoice.Accept, otherwise.Value == OfferChoice.Decline ? OfferChoice.Decline : OfferChoice.AskMe, OfferChoice.AskMe) : option.Value;
 
     private static ChatReply Reply(ConfigEntry<OfferChoice> option) => Reply(option.Value);
 

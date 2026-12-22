@@ -1,0 +1,115 @@
+using System;
+
+namespace QualityLib;
+
+/// <summary>
+/// What a player did on one map or over many. Add them up with <c>+</c>. <see cref="Ratings"/> collects them for a player, a season or a kind
+/// of tournament.
+/// </summary>
+public readonly record struct PlayerStats
+{
+    public int Maps { get; private init; }
+    public int Rounds { get; private init; }
+    public int Kills { get; private init; }
+    public int Deaths { get; private init; }
+    public int Assists { get; private init; }
+    public int Damage { get; private init; }
+
+    /// <summary>Rounds with a kill, an assist, a survival or a traded death.</summary>
+    public int KastRounds { get; private init; }
+
+    /// <summary>Rounds won or lost as the first kill or the first death.</summary>
+    public int OpeningKills { get; private init; }
+    public int OpeningDeaths { get; private init; }
+
+    /// <summary>Rounds with at least two kills.</summary>
+    public int MultiKillRounds { get; private init; }
+
+    public int ClutchesWon { get; private init; }
+
+    // Rating times rounds, so that it adds up. Watched and skipped maps are rated against their own averages, which a sum no longer shows.
+    private double Score { get; init; }
+
+    public double KillsPerRound => Per(Kills);
+    public double DeathsPerRound => Per(Deaths);
+    public double DamagePerRound => Per(Damage);
+
+    /// <summary>The share of rounds with a kill, an assist, a survival or a traded death, from 0 to 1.</summary>
+    public double Kast => Per(KastRounds);
+
+    /// <summary>
+    /// How well they played, where 1.00 is average. Weighs kills, deaths, damage, KAST, multi-kills, opening kills and clutches much like HLTV's
+    /// 2.0 rating, whose exact formula isn't public. The game's own rating hardly counts deaths and KAST.
+    /// </summary>
+    public double Rating => Rounds == 0 ? 0 : Math.Max(0, Score / Rounds);
+
+    private double Per(int count) => Rounds == 0 ? 0 : (double)count / Rounds;
+
+    public static PlayerStats operator +(PlayerStats a, PlayerStats b) => new()
+    {
+        Maps = a.Maps + b.Maps, Rounds = a.Rounds + b.Rounds, Kills = a.Kills + b.Kills, Deaths = a.Deaths + b.Deaths, Assists = a.Assists + b.Assists,
+        Damage = a.Damage + b.Damage, KastRounds = a.KastRounds + b.KastRounds, OpeningKills = a.OpeningKills + b.OpeningKills,
+        OpeningDeaths = a.OpeningDeaths + b.OpeningDeaths, MultiKillRounds = a.MultiKillRounds + b.MultiKillRounds, ClutchesWon = a.ClutchesWon + b.ClutchesWon, Score = a.Score + b.Score,
+    };
+
+    /// <summary>One player on one map.</summary>
+    public static PlayerStats Of(MapRecord map)
+    {
+        var stats = new PlayerStats
+        {
+            Maps = 1, Rounds = map.RoundCount, Kills = map.Kills, Deaths = map.Deaths, Assists = map.Assists, Damage = map.Damage, KastRounds = map.KASTCount,
+            OpeningKills = map.EntryStats?.Kills ?? 0, OpeningDeaths = map.EntryStats?.Deaths ?? 0,
+            MultiKillRounds = MultiKills(map._multiKillCounts), ClutchesWon = Clutches(map._clutchStatsByType),
+        };
+        return stats.Rated(map.CountsAsLiveSim);
+    }
+
+    /// <summary>One of the game's own totals for a player, such as their career or their part in a tournament.</summary>
+    public static PlayerStats Of(GameStats total, string playerId)
+    {
+        var stats = new PlayerStats
+        {
+            Maps = total.MapPlayed, Rounds = total.RoundsPlayed, Kills = total.Kills, Deaths = total.Deaths, Assists = total.Assists, Damage = total.Damage,
+            KastRounds = total.KASTCount, OpeningKills = total.EntryStats?.Kills ?? 0, OpeningDeaths = total.EntryStats?.Deaths ?? 0,
+            MultiKillRounds = MultiKills(total._multiKillCounts), ClutchesWon = Clutches(total._clutchStatsByType),
+        };
+        stats = stats.Rated(watched: false);
+        return stats with { Score = stats.Score + WatchedMaps.Change(total, playerId) };
+    }
+
+    /// <summary>How much a watched map's rating times rounds differs from what it would be if the map had been skipped.</summary>
+    internal static double WatchedChange(MapRecord map) => Of(map) is var stats ? stats.Score - stats.Rated(watched: false).Score : 0;
+
+    private static int MultiKills(Il2CppSystem.Collections.Generic.Dictionary<int, int>? rounds)
+    {
+        var count = 0;
+        if (rounds != null) foreach (var kills in rounds) if (kills.Key >= 2) count += kills.Value;
+        return count;
+    }
+
+    private static int Clutches(Il2CppSystem.Collections.Generic.Dictionary<int, ClutchStats>? kinds)
+    {
+        var count = 0;
+        if (kinds != null) foreach (var kind in kinds) count += kind.Value.Successes;
+        return count;
+    }
+
+    // What an average player does each round, measured in the game. Matches the player watches are played out in full, and come out differently.
+    private readonly record struct Average(double Kills, double Deaths, double Assists, double Damage, double Kast, double Opening, double Multi, double Clutch);
+    private static readonly Average Skipped = new(0.59, 0.59, 0.125, 76, 0.667, 0.10, 0.123, 0.005);
+    private static readonly Average Watched = new(0.69, 0.69, 0.29, 75.5, 0.715, 0.10, 0.165, 0.01);
+
+    private PlayerStats Rated(bool watched)
+    {
+        var usual = watched ? Watched : Skipped;
+        // Per round, times rounds. Each part is how far the player is above or below the average.
+        var rounds = Rounds;
+        double Part(double weight, int count, double average) => weight * (count / average - rounds);
+        return this with
+        {
+            // The last factor sets how far apart players are, so that a season looks like HLTV's: around 1.30 for the best.
+            Score = Rounds + 0.85 * (Part(0.40, Kills, usual.Kills) + Part(-0.357, Deaths, usual.Deaths) + Part(0.518, KastRounds, usual.Kast) + Part(0.24, Damage, usual.Damage)
+                + Part(0.10, MultiKillRounds, usual.Multi) + Part(0.07, OpeningKills, usual.Opening) + Part(0.015, Assists, usual.Assists) + Part(0.007, ClutchesWon, usual.Clutch)),
+        };
+    }
+}

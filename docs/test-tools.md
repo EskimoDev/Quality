@@ -27,7 +27,7 @@ A mod can work out the save folder in its own way. When you test together with s
 tools\run-tests.ps1 -Game "D:\EM26 test"
 ```
 
-This builds Quality, copies it into that copy of the game, starts it minimised, runs every test and prints the results. It ends with exit code 1 if anything failed.
+This builds and installs Quality, QualityLib and the test tools in the copy, starts it minimised, runs every test and prints the results. It ends with exit code 1 if anything failed.
 
 ```
 PASS skip day: legal cases, 0.0s
@@ -37,6 +37,7 @@ FAIL cheats: free shop, 0.1s: the bill should be 0 but is 120
 
 | Option | What it does |
 |---|---|
+| `-Mods "D:\My mod","D:\Another mod"` | Also build and install these mods. Each folder needs one `.csproj` |
 | `-Commands "test cheats; test menu"` | Run only tests whose names start like that, or any commands from the list below |
 | `-Games 4` | Share the tests between four games at once. The whole set then takes under two minutes. Each game needs about 3 GB of memory |
 | `-KeepOpen` | Leave the game open. The next run with `-NoBuild` then starts at once. A run that builds has to restart it |
@@ -77,19 +78,17 @@ static IEnumerable<Wait> RestTest()
 
 ### Tests for your own mod
 
-Put them in a plugin of their own, so they never end up in what players download. Reference your mod and `QualityLib.TestTools.dll`, and load after both:
+Try the [template](https://github.com/EskimoDev/Quality/tree/main/template/MyMod) from the root of the Quality repository:
 
-```csharp
-[BepInPlugin("you.yourmod.tests", "Your mod's tests", "1.0.0")]
-[BepInDependency("you.yourmod")]
-[BepInDependency(QualityLib.TestTools.Plugin.Id)]
-public class TestPlugin : BasePlugin
-{
-    public override void Load() => Tests.Register("my mod: tired players rest", "you.yourmod", RestTest);
-}
+```
+tools\run-tests.ps1 -Game "D:\EM26 test" -Mods "template\MyMod" -Commands "test my mod"
 ```
 
-Copy that DLL into the test copy only, and run it with the command `test my mod`.
+`WinTest.cs` checks which matches count as wins. Leave out `-Commands` to run all registered tests, including Quality's.
+
+The script sets both `Game` and `Loader` to the test copy and passes `-p:BuildTests=true`. It installs each DLL in `BepInEx/plugins/<assembly name>`. With `-NoBuild` it asks MSBuild for the assembly names and checks the DLLs already there. The mod stays in the test copy until you delete its folder, so later runs include its tests.
+
+To build the template by hand, set `Game` to the test copy with the test tools installed and run `dotnet build -p:BuildTests=true`. For players, run `dotnet build`. That leaves out both `WinTest.cs` and the reference to `QualityLib.TestTools.dll`.
 
 ## Run commands yourself
 
@@ -109,9 +108,11 @@ state
 |---|---|
 | `help` | Lists every command |
 | `test <start of a name>`, `tests` | Run tests, or list them |
-| `fresh` | Put the clean career back and open it |
+| `fresh [name]` | Put the clean career back and open it, or an extra one you kept under a name |
 | `load <slot>`, `menu` | Open a career, or go back to the main menu without saving |
-| `baseline <slot>` | Keep this career as the clean one |
+| `baseline <slot> [name]` | Keep this career as the clean one, or as an extra one under a name |
+| `save` | Save the career |
+| `until <yyyy-mm-dd>` | Skip a long time to get an older career. The club's matches get an instant result, contracts are extended and prompts are ignored |
 | `wait <seconds>` | Only needed for things no command waits for |
 | `hooks`, `hooks <text>` | List game functions that Quality and another mod both change, or everything changed with that text in its name |
 | `state`, `teams`, `invites`, `tournaments`, `lock` | Show the career, squads, invitations, schedule, and whether Continue can be pressed |
@@ -136,12 +137,18 @@ state
 | `world` | Print a fingerprint of every player and club, to compare two runs |
 | `expect`, `expect more`, `reported` | Remember today's matches, add another day's, then check that each one was reported as finished |
 | `nextmatch`, `watch`, `live <speed>` | Show today's match, watch it, and follow the score. For `watch`, open the match first with `press continue` |
+| `watchall [speed]` | Watch the whole match by itself. More than 4 times the normal speed makes the results unreliable |
+| `stats [days]`, `top`, `mvps` | Averages of every map, the best players of the year, and the MVPs with the game's rating and with ours |
+| `together` | Enter both teams in one tournament, or show how they are doing |
 | `message <text>`, `menuclose` | Show a message in the corner, or close the options menu |
 | `promises`, `promises clear` | List or forget promises made to staff and players |
 | `page <name>` | Open one of the game's pages, such as `page squad` |
 | `tap <x> <y>` | Click a spot that isn't a button. Both go from 0 to 1, from the top left |
 | `buttons`, `click <text>`, `slide <row> <value>`, `type <row> <word>`, `scroll <0-1>` | Use menus |
 | `shot <name>` | Save a screenshot in `BepInEx` |
+| `tree <object> [depth]` | List what is inside something on screen, with sizes |
+| `scrollto <object> <0 to 1>` | Scroll the list this object is in. 0 is the top |
+| `tournament <name> [players or teams]` | Open a tournament of this year, or its statistics |
 | `ignore`, `clearemails`, `add <budget> <amount>` | Clear chats, clear emails, change a budget |
 
 ## Your own commands

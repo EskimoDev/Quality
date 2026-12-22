@@ -1,5 +1,8 @@
 using System;
+using System.Collections.Concurrent;
+using System.Collections.Generic;
 using System.Linq;
+using HarmonyLib;
 
 namespace QualityLib;
 
@@ -59,5 +62,109 @@ public static class Emails
         var actions = email.Content.Actions;
         var button = answer.Answer == EmailReply.Confirm ? actions?.GetConfirmState() : actions?.GetCancelState();
         return button is { Visible: true, Interactable: true } ? answer : (EmailReply.Leave, "");
+    }
+
+    /// <summary>
+    /// Puts an email in the inbox. It doesn't hold up the day, and it stays readable without your mod. Name people and teams with
+    /// <see cref="Link(DataUser)"/>, so the player can click them.
+    /// </summary>
+    /// <param name="from">Who sends it. Get one from the game's EmailAuthorFactory, or leave it out for the club's board.</param>
+    public static DataEmail Send(string subject, string body, EmailAuthor? from = null)
+    {
+        var email = new DataEmail(from ?? EmailAuthorFactory.CreateBoardOfDirectorsAuthor(GlobalValues.DataTeam), true, null)
+        {
+            Subject = subject, Greetings = "", BodyBeforeContent = body, BodyAfterContent = "", Closing = "", IsActive = false, IsRead = false,
+        };
+        DataEmails.Add(email);
+        return email;
+    }
+
+    /// <summary>A name the player can click in an email.</summary>
+    public static string Link(DataUser person) => LinkFormatter.Format(person, default);
+
+    /// <inheritdoc cref="Link(DataUser)"/>
+    public static string Link(DataTeam team) => LinkFormatter.Format(team, default);
+
+    /// <summary>Deletes emails, but never one that is still waiting for an answer. Returns how many.</summary>
+    public static int Delete(Func<DataEmail, bool> which)
+    {
+        var gone = DataEmails.Emails.Snapshot().Where(e => e is { IsActive: false } && which(e)).ToList();
+        // The game redraws the inbox for every email it deletes, so only the last one goes that way.
+        foreach (var email in gone.SkipLast(1)) DataEmails.Emails.Remove(email);
+        if (gone.Count > 0) DataEmails.Delete(gone[^1]);
+        return gone.Count;
+    }
+}
+
+/// <summary>The game sends an email about every day's transfers.</summary>
+public static class TransferNews
+{
+    /// <summary>How many days of transfers go in one email. 1 is the game's own way, and 0 stops them.</summary>
+    public static int Days
+    {
+        get => _days;
+        set
+        {
+            if (value != 1) Plugin.Need("transfer news once a week", typeof(TransferNewsPatch));
+            _days = value;
+        }
+    }
+    private static int _days = 1;
+
+    public sealed class Kept
+    {
+        public DateTime Since;
+        public List<string> Offers = new();
+    }
+
+    // The game writes the news on the thread that works out the transfers.
+    private static readonly ConcurrentQueue<string> Heard = new();
+    private static bool _sending;
+
+    static TransferNews() => DayAdvance.After(Plugin.Id, SendWhenDue);
+
+    /// <summary>Takes the day's news. True if the game shouldn't send it.</summary>
+    internal static bool Take(Il2CppSystem.Collections.Generic.List<ContractOffer> offers)
+    {
+        if (_sending || _days == 1) return false;
+        foreach (var offer in offers.Snapshot())
+        {
+            // The game only reports deals of the best 100 teams and the player's own. Asked here for each deal, as there will be many more in one email.
+            var teams = new[] { offer.TeamInput, offer.TeamOutput }.Where(id => !string.IsNullOrEmpty(id)).Select(id => DataTeams.Get(id)).Where(t => t != null).ToList();
+            if (teams.Any(t => DataTeam.IsOwnedByUser(t.Id) || DataTeams.GetERSPlace(t) <= TransferEmailComposer.NewsWorldRankCutoff)) Heard.Enqueue(offer.Id);
+        }
+        return true;
+    }
+
+    private static void SendWhenDue()
+    {
+        var kept = LibraryData.Now.TransferNews;
+        while (Heard.TryDequeue(out var id)) kept.Offers.Add(id);
+        var today = new DateTime(GlobalValues.CurrentDate.Ticks).Date;
+        if (kept.Since == default || kept.Since > today) kept.Since = today;
+        if (_days == 0) kept.Offers.Clear();
+        if (_days < 1 || kept.Offers.Count == 0 || (today - kept.Since).Days < _days) return;
+
+        var offers = new Il2CppSystem.Collections.Generic.List<ContractOffer>();
+        foreach (var offer in DataOffers.ContractTransfers.Snapshot()) if (kept.Offers.Contains(offer.Id)) offers.Add(offer);
+        (kept.Since, kept.Offers) = (today, new());
+        if (offers.Count == 0) return;
+        _sending = true;
+        try { TransferEmailComposer.CreateDailyTransferNewsEmail(offers); }
+        finally { _sending = false; }
+    }
+}
+
+[HarmonyPatch(typeof(TransferEmailComposer), nameof(TransferEmailComposer.CreateDailyTransferNewsEmail))]
+internal static class TransferNewsPatch
+{
+    private static bool Prefix(Il2CppSystem.Collections.Generic.List<ContractOffer>? offers)
+    {
+        try { return offers == null || !TransferNews.Take(offers); }
+        catch (Exception e)
+        {
+            Plugin.Logger.LogError($"Could not keep the transfer news for later: {e}");
+            return true;
+        }
     }
 }

@@ -34,7 +34,7 @@ internal sealed class Tournaments
     internal void AddPage()
     {
         var page = ModMenu.Page(Plugin.Id, "Quality").SubPage("Tournaments")
-            .Note("Answers invitations when you press Continue or skip. A team can only be in one tournament at a time, so better tiers come first. If both teams are invited to the same one, the main team gets it.")
+            .Note("Answers invitations when you press Continue or skip. A team can only be in one tournament at a time, so better tiers come first. If both teams are invited to the same one, the main team gets it, unless a cheat lets both in.")
             .Group(() => Iamgri.IsHere, notes => notes
                 .Note("The iamgri mod's Realism Pack has invitations of its own, which these options can't answer. Reply to those on the tournament's page."));
         AddTeam("Main team", _main);
@@ -62,7 +62,7 @@ internal sealed class Tournaments
         var better = !invite.CanRegister
             || Invitations.SignedUpFor(invite.Team) is { } current && !IsBetter(invite.Tournament, current)
             || invite.ForAcademy && MainTeamTakes(invite.Tournament)
-            || Invitations.Pending.Any(other => other.ForAcademy == invite.ForAcademy && other.CanRegister && Preferred(other.Tournament))
+            || Invitations.Pending.Any(other => other.ForAcademy == invite.ForAcademy && other.CanRegister && Preferred(other.Tournament) && Answer(other) == InviteReply.Accept)
             || Invitations.Scheduled.Any(OpensInTheWay);
         return better ? InviteReply.Decline : InviteReply.Accept;
 
@@ -80,11 +80,17 @@ internal sealed class Tournaments
         }
     }
 
-    /// <summary>Whether the main team is set to enter this tournament and would be invited.</summary>
+    /// <summary>Whether the main team is set to enter this tournament and would be invited, which keeps the academy out.</summary>
     private bool MainTeamTakes(DataTournament tournament)
     {
-        if (Choice(_main, tournament) != OfferChoice.Accept) return false;
-        if (tournament.State == TournamentState.Upcoming) return Invitations.WouldInvite(tournament, GlobalValues.DataTeam);
+        if (Choice(_main, tournament) != OfferChoice.Accept || Invitations.BothTeamsMayEnter(tournament)) return false;
+        if (tournament.State == TournamentState.Upcoming)
+        {
+            // Not if it is in something at least as good by then.
+            var opens = tournament.DateRegistration.Ticks;
+            return Invitations.WouldInvite(tournament, GlobalValues.DataTeam)
+                && !Invitations.Scheduled.Any(t => t.IsParticipant && t.State != TournamentState.Finished && t.DateEnd.Ticks >= opens && (t.State != TournamentState.Registration || !IsBetter(tournament, t)));
+        }
         var invite = Invitations.Pending.FirstOrDefault(i => !i.ForAcademy && i.Tournament.Id == tournament.Id);
         return invite != null && Answer(invite) == InviteReply.Accept;
     }
@@ -92,7 +98,7 @@ internal sealed class Tournaments
     private static OfferChoice Choice(Team team, DataTournament tournament)
     {
         var rank = Rank(tournament);
-        return rank < 0 ? OfferChoice.AskMe : team.Choices[rank].Value;
+        return rank < 0 ? OfferChoice.AskMe : team.Choices[rank].Value; // Values nobody can choose are put right when the settings are read.
     }
 
     private static bool IsBetter(DataTournament a, DataTournament b) => Rank(a) < Rank(b);

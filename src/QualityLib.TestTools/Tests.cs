@@ -138,7 +138,7 @@ public static class Tests
         Situation.Clear();
     }
 
-    private static ConfigFile ConfigOf(string modId) =>
+    internal static ConfigFile ConfigOf(string modId) =>
         IL2CPPChainloader.Instance.Plugins.TryGetValue(modId, out var plugin) ? ((BasePlugin)plugin.Instance).Config : throw new TestFailed($"{modId} is not installed");
 
     private static IEnumerable<ConfigEntryBase> Values(this ConfigFile config) => config.Keys.Select(k => config[k]).ToList();

@@ -14,11 +14,16 @@ namespace QualityLib;
 public sealed class Plugin : BasePlugin
 {
     public const string Id = "eskimodev.qualitylib";
-    public const string Version = "0.10.1";
+    public const string Version = "0.11.0";
 
     internal static ManualLogSource Logger = null!;
     private static readonly Harmony Harmony = new(Id);
     private static readonly System.Collections.Generic.HashSet<Type> Attached = new();
+
+    private static readonly System.Collections.Generic.HashSet<Type> Complete = new();
+
+    /// <summary>True if everything this patch needs could be changed.</summary>
+    internal static bool IsAttached(Type patch) => Complete.Contains(patch);
 
     public override void Load()
     {
@@ -57,8 +62,10 @@ public sealed class Plugin : BasePlugin
     {
         try
         {
-            var free = Hooks.Targets(type).Where(method => !Hooks.IsTaken(method, type.Name)).ToList();
+            var targets = Hooks.Targets(type);
+            var free = targets.Where(method => !Hooks.IsTaken(method, type.Name)).ToList();
             foreach (var method in free) Harmony.Patch(method, Hooks.Part(type, "Prefix"), Hooks.Part(type, "Postfix"), finalizer: Hooks.Part(type, "Finalizer"));
+            if (free.Count == targets.Count) Complete.Add(type);
             if (free.Count > 0) Logger.LogInfo($"{type.Name} ready.");
             else GameCheck.TakenOver(part);
         }

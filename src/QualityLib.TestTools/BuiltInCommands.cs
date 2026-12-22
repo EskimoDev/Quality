@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using BepInEx;
@@ -47,12 +48,22 @@ internal static class BuiltInCommands
         TestCommands.Register("load", "load <slot>: opens a career, from anywhere in the game.", a => Load(a[0]));
         TestCommands.Register("menuclose", "Closes the options menu.", _ => ModMenu.Close());
         TestCommands.Register("menu", "Goes back to the main menu without saving.", _ => MainMenu());
-        TestCommands.Register("fresh", "fresh [slot]: puts the clean career back and opens it.", a => Fresh(a.FirstOrDefault()));
-        TestCommands.Register("baseline", "baseline <slot>: keeps the career as it was last saved as the clean one that fresh and the tests start from.", a => CopyCareer("Save", "Baseline", a[0]));
+        TestCommands.Register("fresh", "fresh [name]: puts the clean career back, or the one kept under this name, and opens it.", a => Fresh(a.FirstOrDefault()));
+        TestCommands.Register("baseline", "baseline <slot> [name]: keeps the career as it was last saved as the clean one that fresh and the tests start from. With a name, as an extra one for fresh <name>.", a => CopyCareer("Save", Kept(a.ElementAtOrDefault(1)), a[0]));
+        TestCommands.Register("save", "Saves the career.", _ => SaveNow());
+        TestCommands.Register("until", "until <yyyy-mm-dd>: keeps skipping to this date. The club's matches get an instant result, contracts are extended and prompts are ignored.", a => Until(DateTime.ParseExact(a[0], "yyyy-MM-dd", CultureInfo.InvariantCulture)));
         TestCommands.Register("wait", "wait <seconds>: only needed for things no command waits for.", a => Paused(float.Parse(a[0])));
         TestCommands.Register("test", "test [start of a name]: runs the automatic tests and reports pass or fail.", Tests.RunAll);
         TestCommands.Register("tests", "Lists the automatic tests.", _ => { foreach (var name in Tests.Names) Print(name); });
         TestCommands.Register("buttons", "Lists the buttons on screen.", _ => { foreach (var b in Active<Button>()) Print($"[{b.name}] '{Caption(b)}' {(b.IsInteractable() ? "" : "greyed out")}"); });
+        TestCommands.Register("scrollto", "scrollto <object> <0 to 1>: scrolls the list this object is in, where 0 is the top.", a =>
+        {
+            var item = Active<RectTransform>().FirstOrDefault(r => r.name.Equals(a[0], StringComparison.OrdinalIgnoreCase));
+            var list = item == null ? null : item.GetComponentInParent<ScrollRect>();
+            if (list == null) Fail($"no list with {a[0]} is on screen");
+            list!.verticalNormalizedPosition = 1f - float.Parse(a[1], CultureInfo.InvariantCulture);
+        });
+        TestCommands.Register("tree", "tree <object> [depth]: lists what is inside an object on screen, with sizes and layout parts.", a => Tree(a[0], a.Length > 1 ? int.Parse(a[1]) : 4));
         TestCommands.Register("click", "click <text>: presses the button with this name, or containing this text.", a => { Click(string.Join(' ', a)); return Paused(0.3f); });
         TestCommands.Register("tap", "tap <x> <y>: clicks a spot in the game, for things that are not buttons. Both go from 0 to 1, starting at the top left. Works while minimised.", a => Tap(float.Parse(a[0]), float.Parse(a[1])));
         TestCommands.Register("press", "press continue|skip: presses the game's own button.", a => Advance(a.FirstOrDefault() == "skip"));
@@ -166,17 +177,67 @@ internal static class BuiltInCommands
         Print($"{GlobalValues.DataTeam.Name}, {GlobalValues.CurrentDate.ToString("dd MMM yyyy")}");
     }
 
-    internal static IEnumerable<Wait> Fresh(string? slot)
+    private static string Kept(string? name) => name == null ? "Baseline" : $"Baseline-{name}";
+
+    private static void Tree(string name, int depth)
     {
-        var clean = Path.Combine(SeparateSaves.Folder, "Baseline");
-        slot ??= Directory.Exists(clean) ? Directory.GetDirectories(clean).Select(Path.GetFileName).FirstOrDefault() : null;
+        var root = name == "homepage" ? Active<HomeWindow_rd2>().FirstOrDefault()?.transform : Active<RectTransform>().FirstOrDefault(r => r.name.Equals(name, StringComparison.OrdinalIgnoreCase));
+        if (root == null) Fail($"nothing on screen is called {name}");
+        Show(root!, 0);
+
+        void Show(Transform item, int level)
+        {
+            var rect = item.TryCast<RectTransform>();
+            var parts = item.GetComponents<Component>().Select(c => c.GetIl2CppType().Name).Where(n => n is not ("RectTransform" or "CanvasRenderer"));
+            var text = item.GetComponent<TMP_Text>();
+            Print($"{new string(' ', level * 2)}{item.name}{(item.gameObject.activeSelf ? "" : " (off)")} {(rect == null ? "" : FormattableString.Invariant($"{rect.rect.width:0}x{rect.rect.height:0} at {rect.anchoredPosition.x:0},{rect.anchoredPosition.y:0} anchors {rect.anchorMin.x:0.#},{rect.anchorMin.y:0.#}-{rect.anchorMax.x:0.#},{rect.anchorMax.y:0.#}"))} [{string.Join(" ", parts)}]{(text == null ? "" : FormattableString.Invariant($" '{text.text}' {text.fontSize} {text.font?.name}"))}");
+            if (level < depth) for (var i = 0; i < item.childCount; i++) Show(item.GetChild(i), level + 1);
+        }
+    }
+
+    internal static void SaveNow()
+    {
+        SlotController.AutoSave();
+        SaveWriter.WaitForPendingSave();
+    }
+
+    private static IEnumerable<Wait> Until(DateTime date)
+    {
+        while (GlobalValues.CurrentDate.Ticks < date.Ticks)
+        {
+            if (Active<PopupStartDebugMatch>().FirstOrDefault() is { } match)
+            {
+                match.FastResult();
+                yield return Wait.Pause(0.3f);
+                if (match.gameObject.activeInHierarchy) match.Close();
+            }
+            foreach (var member in GlobalValues.DataTeam.GetAllMembers().Snapshot().Concat(GlobalValues.DataTeam.GetAcademyTeam()?.GetAllMembers().Snapshot() ?? new()))
+                if (member.Contract is { } contract) contract.EndDate = GlobalValues.CurrentDate.AddYears(2);
+            Situation.Clear();
+            Press("LoopContinue"); // On a match day this only opens the match.
+            yield return Wait.Pause(0.3f);
+            yield return Wait.Until(() => !CalendarController.Instance.IsDayInProgress, "the day to finish", 600f);
+            if (GlobalValues.CurrentDate.Day == 1) Print(GlobalValues.CurrentDate.ToString("dd MMM yyyy"));
+        }
+    }
+
+    internal static IEnumerable<Wait> Fresh(string? name)
+    {
+        var clean = Path.Combine(SeparateSaves.Folder, Kept(name));
+        var slot = Directory.Exists(clean) ? Directory.GetDirectories(clean).Select(Path.GetFileName).FirstOrDefault() : null;
         if (slot == null) Fail("there is no clean career yet. Load one, then use baseline <slot>");
         foreach (var wait in MainMenu()) yield return wait; // The save must not be in use while it is replaced.
-        CopyCareer("Baseline", "Save", slot!);
+        CopyCareer(Kept(name), "Save", slot!);
         foreach (var wait in Load(slot!)) yield return wait;
     }
 
-    private static string CareerFolder(string folder, string slot) => Path.Combine(SeparateSaves.Folder, folder, slot);
+    private static string CareerFolder(string folder, string slot)
+    {
+        // These folders are emptied before copying, so a path instead of a name could delete something else.
+        foreach (var name in new[] { folder, slot })
+            if (string.IsNullOrWhiteSpace(name) || name.Trim('.') == "" || name.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0) Fail($"\"{name}\" is not a name");
+        return Path.Combine(SeparateSaves.Folder, folder, slot);
+    }
 
     private static void CopyCareer(string from, string to, string slot)
     {
