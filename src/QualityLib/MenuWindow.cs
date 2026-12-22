@@ -71,9 +71,6 @@ internal sealed class MenuWindow
         _box = Ui.Framed(_shade, "Box", Ui.Panel, Ui.Line);
         _box.sizeDelta = new Vector2(Width, Height);
 
-        Ui.Place(Ui.Logo(_box), Pad, 26f, 136f, 40f);
-        Ui.Place(Ui.Text(_box, "Options for Quality and the mods that use it", 18f, Ui.Grey).rectTransform, Pad + 160f, 20f, 700f, 48f);
-        Ui.Place(Ui.Button(_box, "Reset", "Reset page", Ui.Field, Ui.Line, Reset).Rect, Width - Pad - 160f * 2 - Gap, Height - Bottom + 20f, 160f, 44f);
         Ui.Place(Ui.Button(_box, "Close", "Close", Ui.Green, Ui.GreenLine, Close).Rect, Width - Pad - 160f, Height - Bottom + 20f, 160f, 44f);
         _status = Ui.Text(_box, "", 18f, Ui.Amber);
         Ui.Place(_status.rectTransform, Pad, Height - Bottom + 20f, Width - Pad * 2 - 160f * 2 - Gap * 2, 44f);
@@ -86,6 +83,11 @@ internal sealed class MenuWindow
         Hotkeys.Listen(null);
         Leave();
         UnityEngine.Object.Destroy(_shade.gameObject);
+    }
+
+    internal void Redraw()
+    {
+        Show(_page, keepScroll: true);
     }
 
     private void Reset()
@@ -126,23 +128,32 @@ internal sealed class MenuWindow
         CloseList();
         Hotkeys.Listen(null);
         _page = page;
-        _lastPage = page;
+        if (!page.IsWindow) _lastPage = page;
         if (_body != null) UnityEngine.Object.Destroy(_body.gameObject);
         _body = Ui.Empty(_box, "Body");
         Ui.Place(_body, 0f, 0f, Width, Height);
 
         const float height = Height - Top - Bottom;
-        var side = Ui.Scroll(_body, Pad, Top, SideWidth, height);
-        var y = 0f;
-        foreach (var mod in ModMenu.Pages)
+        if (page.Settings.Count > 0)
+            Ui.Place(Ui.Button(_body, "Reset", "Reset page", Ui.Field, Ui.Line, Reset).Rect, Width - Pad - 160f * 2 - Gap, Height - Bottom + 20f, 160f, 44f);
+        float y = 0f, x = Pad;
+        if (page.IsWindow) Ui.Place(Ui.Text(_body, page.Title, 30f, Color.white).rectTransform, Pad, 20f, Width - Pad * 2, 48f);
+        else
         {
-            AddTab(mod, 0f, 48f);
-            if (mod == page || mod == page.Parent)
-                foreach (var sub in mod.SubPages) AddTab(sub, 24f, 40f);
+            Ui.Place(Ui.Logo(_body), Pad, 26f, 136f, 40f);
+            var message = GameCheck.Message;
+            Ui.Place(Ui.Text(_body, message?.Text ?? "Options for Quality and the mods that use it", 18f, message?.IsProblem == true ? Ui.Amber : Ui.Grey).rectTransform, Pad + 160f, 20f, Width - Pad * 2 - 160f, 48f);
+            var side = Ui.Scroll(_body, Pad, Top, SideWidth, height);
+            foreach (var mod in ModMenu.Pages)
+            {
+                AddTab(side, mod, 0f, 48f);
+                if (mod == page || mod == page.Parent)
+                    foreach (var sub in mod.SubPages) AddTab(side, sub, 24f, 40f);
+            }
+            Ui.SetHeight(side, y);
+            x += SideWidth + 24f;
         }
-        Ui.SetHeight(side, y);
 
-        var x = Pad + SideWidth + 24f;
         var content = Ui.Scroll(_body, x, Top, Width - Pad - x, height);
         y = 0f;
         _content = content;
@@ -156,7 +167,7 @@ internal sealed class MenuWindow
         ShowStatus();
         content.anchoredPosition = new Vector2(0f, Mathf.Clamp(scrolled, 0f, Mathf.Max(0f, y - height)));
 
-        void AddTab(MenuPage other, float indent, float tall)
+        void AddTab(RectTransform side, MenuPage other, float indent, float tall)
         {
             var here = other == page;
             var (tab, _) = Ui.Button(side, $"Page {other.Title}", other.Title, here ? Ui.Green : Ui.Field, here ? Ui.GreenLine : Ui.Field, () => Show(other), TextAlignmentOptions.MidlineLeft);
@@ -176,7 +187,7 @@ internal sealed class MenuWindow
                 Ui.Place(Ui.Text(content, header.Text, 22f, Ui.Amber).rectTransform, 0f, y + above, width, 40f);
                 return above + 48f;
             case NoteRow note:
-                return Wrapped(content, note.Text, 18f, 0f, y, width) + Gap;
+                return Wrapped(content, note.Text(), 18f, 0f, y, width) + Gap;
         }
 
         var control = (ControlRow)row;

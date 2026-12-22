@@ -8,6 +8,7 @@ Quality is a BepInEx mod for Esports Manager 2026. Full docs: https://eskimodev.
 - `src/Quality`: the mod itself. Uses only the library's public API.
 - `src/QualityLib.TestTools`: runs commands in a second copy of the game.
 - `src/ExampleMod`: a working example. Keep it compiling.
+- `template/MyMod`: the starter project for other modders. It only needs QualityLib.dll, not this repository.
 - `docs`: the website. Update it in the same change as the code.
 
 ## Build

@@ -63,6 +63,8 @@ internal static class FramePatch
 
     private static void Postfix()
     {
+        Ui.Safely("game events", GameEvents.Tick);
+        Ui.Safely("messages", Messages.Tick);
         Ui.Safely("keys", Hotkeys.Tick);
         if (++_frame % 15 != 0) return;
         Ui.Safely("screen buttons", ScreenButtons.Refresh);

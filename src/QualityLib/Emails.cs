@@ -16,7 +16,7 @@ public enum EmailReply
 /// <summary>
 /// Presses the buttons on emails that hold up the day, when the player presses Continue or skip.
 /// Check the type of email.Content to know what you are answering. If a button opens a window, the day still stops there.
-/// Rules are asked often, so they must only decide, never change anything. For tournament invitations, use Invitations instead.
+/// Rules are asked often, so they must only decide, never change anything. For tournament invitations use Invitations, and for transfers and contracts use Offers.
 /// </summary>
 public static class Emails
 {
@@ -44,7 +44,7 @@ public static class Emails
     internal static bool AllHaveReplies()
     {
         foreach (var email in DataEmails.Emails.Snapshot())
-            if (IsWaiting(email) && !Invitations.HasReply(email) && Decide(email).Reply == EmailReply.Leave) return false;
+            if (IsWaiting(email) && !Invitations.HasReply(email) && !Offers.HasReply(email) && Decide(email).Reply == EmailReply.Leave) return false;
         return true;
     }
 

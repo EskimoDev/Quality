@@ -62,6 +62,7 @@ internal static class DayCheckPatch
         var openedOffer = false;
         Run("chats", () => openedOffer = Chats.Settle());
         Run("invitations", Invitations.Settle);
+        Run("offers", Offers.Settle);
         Run("emails", Emails.Settle);
         Run("sponsor goals", SponsorGoals.Settle);
         Run("money", Money.Settle); // Last, so it also picks up anything paid out above.

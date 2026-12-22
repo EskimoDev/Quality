@@ -129,7 +129,7 @@ internal static class Errors
         BepInEx.Logging.Logger.Listeners.Add(new Listener());
         Application.add_logMessageReceived((Application.LogCallback)(Action<string, string, LogType>)((message, _, type) =>
         {
-            if (type is LogType.Exception or LogType.Assert || (type == LogType.Error && message.Contains("[Event Error]"))) Add("game: " + message.Split('\n')[0]);
+            if (type is LogType.Exception or LogType.Assert || (type == LogType.Error && (message.Contains("[Event Error]") || message.Contains("[AutoSave]")))) Add("game: " + message.Split('\n')[0]);
         }));
     }
 

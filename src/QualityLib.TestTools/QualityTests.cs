@@ -20,9 +20,10 @@ internal static class QualityTests
 
     internal static void Register()
     {
-        Now("library: every part is attached", () => Check(QualityLib.Plugin.Broken.Count == 0, "not attached: " + string.Join(", ", QualityLib.Plugin.Broken)));
+        Now("library: every part is attached", () => Check(GameCheck.PartsOff.Count == 0, "not attached: " + string.Join(", ", GameCheck.PartsOff)));
 
         Now("library: Continue stays locked for other mods", ContinueStaysLocked);
+        Now("library: says what a game update broke", UpdateMessages);
 
         Now("skip day: unallocated funds", Funds);
         Now("skip day: income emails", Income);
@@ -60,6 +61,16 @@ internal static class QualityTests
         Tests.Register("menu: button on the Settings page", Quality, SettingsPageButton);
         Tests.Register("cheat mode: button on screen", Quality, CheatModeButton);
         Tests.Register("hotkeys: every game page opens", Quality, GamePagesOpen);
+    }
+
+    private static void UpdateMessages()
+    {
+        string[] none = Array.Empty<string>(), some = { "free shop", "match results" };
+        Same(GameCheck.TestedOn, GameCheck.Version, "the game version");
+        Check(GameCheck.Describe(GameCheck.TestedOn, none, none) == null, "there is a message although nothing is wrong");
+        Same(("Game version 1.2 is newer than Quality. Not working: free shop, match results", true), GameCheck.Describe("1.2", some, none)!.Value, "the message after an update");
+        Same(("Tested on game version 1.1.4.8. You have 1.2, and every part is still in place.", false), GameCheck.Describe("1.2", none, none)!.Value, "the message after a harmless update");
+        Same(("Off, because another mod changes the same thing: match results", true), GameCheck.Describe(GameCheck.TestedOn, none, some[1..])!.Value, "the message with a clashing mod");
     }
 
     private static void Now(string name, Action run, bool fresh = false) => Tests.Register(name, Quality, () => { run(); return Enumerable.Empty<Wait>(); }, fresh);

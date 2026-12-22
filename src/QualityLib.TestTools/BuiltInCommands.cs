@@ -138,7 +138,7 @@ internal static class BuiltInCommands
 
     internal static bool InCareer => SceneController.Instance?.CurrentState == GameState.Managing && GamePages.IsOpen && CalendarController.Instance != null && !CalendarController.Instance.IsDayInProgress;
 
-    private static IEnumerable<Wait> MainMenu()
+    internal static IEnumerable<Wait> MainMenu()
     {
         ModMenu.Close();
         // While the game is starting it gets there by itself.
@@ -147,7 +147,7 @@ internal static class BuiltInCommands
         yield return Wait.Pause(0.5f);
     }
 
-    private static IEnumerable<Wait> Load(string slot)
+    internal static IEnumerable<Wait> Load(string slot)
     {
         foreach (var wait in MainMenu()) yield return wait;
         if (!Directory.Exists(CareerFolder("Save", slot))) Fail($"there is no career in slot {slot}");
@@ -209,7 +209,7 @@ internal static class BuiltInCommands
         yield return Wait.Until(() => File.Exists(file) && new FileInfo(file).Length > 0, "the screenshot");
     }
 
-    private static void Click(string wanted)
+    internal static void Click(string wanted)
     {
         var usable = Active<Button>().Where(b => b.IsInteractable()).ToArray();
         var button = usable.FirstOrDefault(b => b.name == wanted) ?? usable.FirstOrDefault(b => Caption(b).Contains(wanted, StringComparison.OrdinalIgnoreCase));

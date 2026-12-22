@@ -11,7 +11,7 @@
 
 [Install](#installation) · [All options](https://eskimodev.github.io/Quality/players) · [For modders](#for-modders) · [Docs](https://eskimodev.github.io/Quality/)
 
-![Version](https://img.shields.io/badge/version-0.8.0-orange)
+![Version](https://img.shields.io/badge/version-0.9.0-orange)
 ![Game version](https://img.shields.io/badge/game-1.1.4.8-informational)
 ![Loader](https://img.shields.io/badge/loader-BepInEx%206-informational)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
@@ -83,9 +83,11 @@ To remove it, delete those two folders. Automatic answers store nothing in your 
 Quality comes with **QualityLib**, a library any mod can use:
 
 - **A shared options menu** with sub-pages, lists, sliders, text boxes and keys
+- **Windows and messages** of your own, in the same style
 - **Hotkeys and screen buttons** for your own features
-- **Rules for prompts:** answer chats, emails and invitations, or hold the day
+- **Rules for prompts:** answer chats, emails, invitations, bids and contracts, or hold the day
 - **Career changes and overrides:** match results, offers, injuries, scouting and more
+- **Game events and saved data:** finished matches, signings, and your own data kept with each career
 - **Test tools** that run automatic tests in a second copy of the game, with its own saves
 
 ```csharp
@@ -94,7 +96,7 @@ ModMenu.Page("me.mymod", "My mod")
     .Slider("Crowd size", size, 0, 100);
 ```
 
-[Your first mod →](https://eskimodev.github.io/Quality/getting-started) · [Example mod](src/ExampleMod) · Coding agents should start with [AGENTS.md](AGENTS.md).
+[Your first mod →](https://eskimodev.github.io/Quality/getting-started) · [Starter template](template/MyMod) · [Example mod](src/ExampleMod) · Coding agents should start with [AGENTS.md](AGENTS.md).
 
 ### Build it
 

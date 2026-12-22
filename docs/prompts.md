@@ -38,6 +38,26 @@ Invitations.Register(Id, invite =>
 - `Invitations.WouldInvite(tournament, team)` says whether the ranking is good enough.
 - `Invitations.SignedUpFor(team)` is the tournament a team is waiting to start.
 
+## Transfers and contracts
+
+```csharp
+Offers.Register(Id, offer => offer.Kind == OfferKind.BidForYours && offer.Price < 500_000 ? OfferReply.Decline : OfferReply.Leave);
+```
+
+| `offer.Kind` | What happened | What a rule can do |
+|---|---|---|
+| `BidForYours` | A club wants one of your people | `Accept`, `Decline` or `Ask(price)` |
+| `TermsAgreed` | Someone agreed to the contract you offered | `Accept` or `Decline` |
+| `BidAgreed` | A club agreed to your bid, so terms come next | `Decline` |
+| `Haggling` | The other side wants something else | `Decline` |
+
+- `offer.Price` is the fee and `offer.Wage` the monthly wage. `offer.Person`, `offer.From` and `offer.To` say who and where.
+- An answer the offer doesn't allow counts as `Leave`, so the player decides.
+- Accepting a bid skips the game's warning that a sale breaks up your ranked line-up. Check for that yourself if it matters.
+- `Offers.Pending` lists every waiting offer.
+
+To change what the *other* side says, use `Negotiations` instead. See [Changing the career](career).
+
 ## Emails
 
 ```csharp

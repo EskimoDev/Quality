@@ -1,6 +1,6 @@
 ---
 title: Test tools
-nav_order: 7
+nav_order: 8
 ---
 
 # Test tools
@@ -8,7 +8,7 @@ nav_order: 7
 `QualityLib.TestTools` runs commands and automatic tests inside the game, without a mouse or keyboard, even while the game is minimised.
 
 {: .warning }
-Install it only in a **second copy** of the game. It gives that copy its own saves in `TestSaves`, and turns off the game's cloud sync there. If it can't separate the saves, it closes the game. Removing it from the copy makes that copy use your real saves again.
+Install it only in a **second copy** of the game. It gives that copy its own saves in `TestSaves`, and turns off the game's cloud sync there. It does that before any other mod loads, and closes the game if it can't. Removing it from the copy makes that copy use your real saves again.
 
 ## Set up
 
@@ -17,6 +17,9 @@ Install it only in a **second copy** of the game. It gives that copy its own sav
 3. Build `src/QualityLib.TestTools` and copy the DLL into `BepInEx/plugins/QualityLib.TestTools`.
 4. Start `EsportsManager.exe` in the copy with Steam running, and create a career. Its slot number is the folder name in `TestSaves/Save`.
 5. Run the command `baseline <slot>`. That keeps the career as the clean one every test starts from.
+
+{: .note }
+A mod can work out the save folder in its own way. When you test together with someone else's mod, look once at the dates in your real save folder (`LocalLow/NeuronaGames/EsportsManager/Save`, in your Windows user folder) to see that nothing changed there.
 
 ## Run the tests
 
@@ -97,6 +100,7 @@ state
 | `bid <fee>`, `wage <wage> <months>`, `sign`, `target` | Sign one player step by step, over several days |
 | `deals` | List open offers, agreed moves and the newest emails |
 | `sponsors <count>`, `injuries`, `sadden`, `scouted`, `shop` | Put the game in that situation and count what happens |
+| `expect`, `reported` | Remember today's matches, then check that each one was reported as finished |
 | `nextmatch`, `watch`, `live <speed>` | Show today's match, watch it, and follow the score |
 | `promises`, `promises clear` | List or forget promises made to staff and players |
 | `page <name>` | Open one of the game's pages, such as `page squad` |

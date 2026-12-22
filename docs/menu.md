@@ -61,6 +61,32 @@ ScreenButtons.Add(Id, "My mod", () => ModMenu.Open(page), () => showButton.Value
 - Screen buttons sit at the top of the screen while a career is open. They hide in the main menu, in watched matches and behind the options menu.
 - `GamePages.Open("squad")` opens one of the game's pages, as long as the player could click it at that moment.
 
+## A window of your own
+
+```csharp
+static readonly MenuPage Report = ModMenu.Window(Id, "Scouting report");
+
+void ShowReport()
+{
+    Report.Clear().Note(() => $"{found.Count} players found");
+    foreach (var player in found.ToList())
+        Report.Button(player.Id, "Remove", () => { found.Remove(player); ShowReport(); });
+    ModMenu.Open(Report);
+}
+```
+
+- A window takes the same rows as an options page, but isn't listed in the menu.
+- `Clear()` empties it, so you can fill it again with what is true now.
+- `Note(() => text)` is read again each time the window is drawn. `ModMenu.Refresh()` draws it again.
+
+## Messages on screen
+
+```csharp
+Messages.Show("Three players are out of contract soon.", 8f, "Show me", ShowReport);
+```
+
+Messages appear in the bottom right corner and go away by themselves, or when clicked. The button is optional. You can call this from any thread, and more than four messages at once wait their turn.
+
 ## Reacting
 
 - `OnChanged(action)` runs after the player changes anything on the page.

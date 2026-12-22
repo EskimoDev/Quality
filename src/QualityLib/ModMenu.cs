@@ -35,8 +35,17 @@ public static class ModMenu
     /// <summary>Opens the menu over whatever is on screen, on this page or the last one used.</summary>
     public static void Open(MenuPage? page = null)
     {
-        if (Pages.Count > 0) Ui.Safely("opening the menu", () => new MenuWindow(page));
+        if (page != null || Pages.Count > 0) Ui.Safely("opening the menu", () => new MenuWindow(page));
     }
+
+    /// <summary>
+    /// Makes a window of your own. It takes the same rows as an options page, but isn't listed in the menu. Keep it, and show it with
+    /// <see cref="Open"/>. Use <see cref="MenuPage.Clear"/> to fill it again each time.
+    /// </summary>
+    public static MenuPage Window(string modId, string title) => new(modId, title, null) { IsWindow = true };
+
+    /// <summary>Draws the open page or window again, after you have changed its rows or what they show.</summary>
+    public static void Refresh() => MenuWindow.Current?.Redraw();
 
     public static void Close() => MenuWindow.Current?.Close();
 }
@@ -57,6 +66,7 @@ public sealed class MenuPage
 
     public string ModId { get; }
     public string Title { get; }
+    internal bool IsWindow { get; init; }
 
     /// <summary>
     /// Gets a sub-page, creating it the first time. Sub-pages are listed under this page while it is open.
@@ -64,7 +74,7 @@ public sealed class MenuPage
     /// </summary>
     public MenuPage SubPage(string title)
     {
-        if (Parent != null) throw new InvalidOperationException("Sub-pages cannot have sub-pages of their own.");
+        if (Parent != null || IsWindow) throw new InvalidOperationException("Only a mod's main page can have sub-pages.");
         var page = SubPages.Find(p => p.Title == title);
         if (page == null) SubPages.Add(page = new MenuPage(ModId, title, this));
         return page;
@@ -84,7 +94,19 @@ public sealed class MenuPage
     public MenuPage Header(string text) => Add(new HeaderRow(text));
 
     /// <summary>A line of explanation. Long text wraps.</summary>
-    public MenuPage Note(string text) => Add(new NoteRow(text));
+    public MenuPage Note(string text) => Add(new NoteRow(() => text));
+
+    /// <summary>A line of text that is read again each time the page is drawn.</summary>
+    public MenuPage Note(Func<string> text) => Add(new NoteRow(text));
+
+    /// <summary>Removes every row, so you can add new ones. If the page is open, call <see cref="ModMenu.Refresh"/> afterwards.</summary>
+    public MenuPage Clear()
+    {
+        Rows.Clear();
+        Settings.Clear();
+        Files.Clear();
+        return this;
+    }
 
     /// <summary>A list to pick one value from. Uses the setting's own acceptable values, or every value of an enum.</summary>
     /// <param name="name">Turns a value into the text shown. Defaults to its name.</param>
@@ -180,7 +202,7 @@ internal abstract record MenuRow
 }
 
 internal sealed record HeaderRow(string Text) : MenuRow;
-internal sealed record NoteRow(string Text) : MenuRow;
+internal sealed record NoteRow(Func<string> Text) : MenuRow;
 internal abstract record ControlRow(string Label, string Help) : MenuRow;
 internal sealed record ChoiceRow(string Label, string Help, IReadOnlyList<string> Choices, Func<int> Get, Action<int> Set, int Quiet) : ControlRow(Label, Help);
 internal sealed record ToggleRow(string Label, string Help, Func<bool> Get, Action<bool> Set) : ControlRow(Label, Help);

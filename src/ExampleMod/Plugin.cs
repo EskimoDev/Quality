@@ -5,12 +5,20 @@ using QualityLib;
 
 namespace ExampleMod;
 
-/// <summary>A small working mod: gives holidays automatically, and can stop a skip on the first of the month.</summary>
+/// <summary>A small working mod: gives holidays automatically, can stop a skip on the first of the month, and counts wins in each career.</summary>
 [BepInPlugin(Id, "Example mod", "1.0.0")]
 [BepInDependency(QualityLib.Plugin.Id)]
 public class Plugin : BasePlugin
 {
     private const string Id = "example.mod";
+
+    /// <summary>Saved with each career.</summary>
+    private sealed class Notes
+    {
+        public int Wins { get; set; }
+    }
+
+    private static readonly CareerData<Notes> Saved = new(Id);
 
     public override void Load()
     {
@@ -23,6 +31,13 @@ public class Plugin : BasePlugin
             .Toggle("Stop each month", stop, "Ends a skip on the first of the month.");
 
         Chats.Register(Id, chat => holidays.Value && chat.Subject == DialogSubject.vacation ? ChatReply.Yes : ChatReply.Leave);
+
+        GameEvents.MatchFinished += match =>
+        {
+            var weAreFirst = match.Team1Id == GlobalValues.TeamId;
+            if (!weAreFirst && match.Team2Id != GlobalValues.TeamId) return;
+            if (match.Team1Score > match.Team2Score == weAreFirst) Log.LogInfo($"Wins with this mod: {++Saved.Value.Wins}");
+        };
 
         var stoppedOn = 0;
         DayAdvance.Before(Id, day =>

@@ -158,6 +158,6 @@ internal static class Ui
     internal static void Safely(string what, Action run)
     {
         try { run(); }
-        catch (Exception e) { Plugin.Logger.LogError($"Mod options, {what}: {e}"); }
+        catch (Exception e) { Plugin.Logger.LogError($"Something went wrong with {what}: {e}"); }
     }
 }

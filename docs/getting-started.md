@@ -12,7 +12,17 @@ nav_order: 3
 - The .NET 8 SDK.
 - `QualityLib.dll` in `BepInEx/plugins/QualityLib`.
 
-## Start from the example
+## Start from the template
+
+[`template/MyMod`](https://github.com/EskimoDev/Quality/tree/main/template/MyMod) is an empty mod with a page of options, a saved counter and a message on screen. Copy the folder, set `Game` in `MyMod.csproj` to your game folder, and run:
+
+```
+dotnet build
+```
+
+That also copies the mod into the game. Start it, then open Settings and Quality.
+
+## Or look at the example
 
 [`src/ExampleMod`](https://github.com/EskimoDev/Quality/tree/main/src/ExampleMod) is a small working mod. Clone the repository and build it:
 

@@ -1,6 +1,6 @@
 ---
 title: For coding agents
-nav_order: 9
+nav_order: 10
 ---
 
 # For coding agents
@@ -21,6 +21,7 @@ Read this before changing the repository or writing a mod with QualityLib. The s
 | Add options | [Options menu](menu) |
 | Answer or stop on prompts | [Prompts and days](prompts) |
 | Set up money, squads or ranking | [Changing the career](career) |
+| React to matches and signings, or save your own data | [Events and saved data](events) |
 | Understand why something happens | [How it works](how-it-works) |
 | Copy a working mod | [`src/ExampleMod`](https://github.com/EskimoDev/Quality/tree/main/src/ExampleMod) |
 

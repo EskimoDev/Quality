@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    1. Set Game to a folder that has the game, a mod loader and QualityLib, started at least once. Best is a second copy of the game.
+    2. Run: dotnet build
+    The mod is copied into that folder's BepInEx/plugins. Start the game and open Settings, then Quality.
+  -->
+  <PropertyGroup>
+    <Game Condition="'$(Game)'==''">PUT YOUR GAME FOLDER HERE</Game>
+    <TargetFramework>net6.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <DebugType>none</DebugType>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(Game)/dotnet/System*.dll;$(Game)/dotnet/netstandard.dll;$(Game)/dotnet/mscorlib.dll" Exclude="$(Game)/dotnet/*.Native.dll" Private="false" />
+    <Reference Include="$(Game)/BepInEx/core/BepInEx.Core.dll;$(Game)/BepInEx/core/BepInEx.Unity.IL2CPP.dll;$(Game)/BepInEx/core/0Harmony.dll;$(Game)/BepInEx/core/Il2CppInterop.Runtime.dll;$(Game)/BepInEx/core/Il2CppInterop.Common.dll" Private="false" />
+    <Reference Include="$(Game)/BepInEx/interop/Il2Cppmscorlib.dll;$(Game)/BepInEx/interop/EsportsManager.dll;$(Game)/BepInEx/interop/UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="$(Game)/BepInEx/plugins/QualityLib/QualityLib.dll" Private="false" />
+  </ItemGroup>
+  <Target Name="CheckGame" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(Game)/BepInEx/interop/EsportsManager.dll')" Text="Set Game in MyMod.csproj to a game folder with a mod loader that has been started once. Now it is: $(Game)" />
+    <Error Condition="!Exists('$(Game)/BepInEx/plugins/QualityLib/QualityLib.dll')" Text="Put QualityLib.dll in $(Game)/BepInEx/plugins/QualityLib first." />
+  </Target>
+  <Target Name="CopyToGame" AfterTargets="Build">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(Game)/BepInEx/plugins/$(TargetName)" />
+  </Target>
+</Project>

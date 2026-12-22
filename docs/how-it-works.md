@@ -1,6 +1,6 @@
 ---
 title: How it works
-nav_order: 8
+nav_order: 9
 ---
 
 # How it works
@@ -49,6 +49,12 @@ To step aside for another mod, use `OtherMods.IsLoaded(id)` and `OtherMods.Setti
 
 A skip is one coroutine, `CalendarController.NextDayLoop`, that counts its days and stops at 7. QualityLib adjusts that count after each day.
 
+## Saving
+
+`SlotController.AutoSave` builds a list of files and `SaveWriter` writes them on a thread of its own. If one file fails, the whole save fails, so QualityLib never adds to that list. It copies each mod's data in `SaveWriter.Enqueue` and writes it after `SaveWriter.Write` has succeeded.
+
+`BackupStorage` copies every file in the career's folder and puts them all back, so files next to the save are included. `SlotController.GetCurrentSlotPath` is a storage key, not a folder. Use `BackupStorage.GetSlotPath`.
+
 ## Things that are easy to get wrong
 
 - **Chats** can have several rounds. Answers have a type (positive, negative or neutral), and the outcome is applied when `DataTalk.IsEnd` is set. Queued chats open one at a time, once no other chat is open.
@@ -62,4 +68,6 @@ A skip is one coroutine, `CalendarController.NextDayLoop`, that counts its days 
 
 ## After a game update
 
-Each patch is applied by itself, and `BepInEx/LogOutput.log` says which ones are ready. If one is not, look for its method in the new interop files.
+Each patch is applied by itself, so one that no longer fits leaves the others working. The top of the options menu then says which parts are off, and `BepInEx/LogOutput.log` says why. Look for the method in the new interop files.
+
+Your mod can check too: `GameCheck.Version` is the game's version, `GameCheck.TestedOn` the one QualityLib was tested on, and `GameCheck.PartsOff` lists what isn't working.
