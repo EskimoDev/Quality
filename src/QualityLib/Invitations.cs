@@ -90,12 +90,13 @@ public static class Invitations
             if (reply == InviteReply.Decline)
             {
                 DataEmails.Deactivate(email);
-                Plugin.Logger.LogInfo($"{mod}: declined {invite.Tournament.Name} ({invite.Tournament.TierRow}) for {who}.");
+                Skips.Note(mod, $"Declined {invite.Tournament.Name} ({invite.Tournament.TierRow}) for {who}");
             }
             else if (reply == InviteReply.Accept)
             {
                 var done = invite.CanRegister && Accept(invite);
-                Plugin.Logger.LogInfo($"{mod}: {(done ? "registered" : "could not register")} {who} for {invite.Tournament.Name} ({invite.Tournament.TierRow}).");
+                if (done) Skips.Note(mod, $"Signed {who} up for {invite.Tournament.Name} ({invite.Tournament.TierRow})");
+                else Plugin.Logger.LogInfo($"{mod}: could not register {who} for {invite.Tournament.Name}.");
             }
         }
     }

@@ -47,6 +47,11 @@ public static class ModMenu
     /// <summary>Draws the open page or window again, after you have changed its rows or what they show.</summary>
     public static void Refresh() => MenuWindow.Current?.Redraw();
 
+    internal static void Restyle()
+    {
+        if (MenuWindow.Current is { } open) Open(open.Page);
+    }
+
     public static void Close() => MenuWindow.Current?.Close();
 }
 
@@ -99,6 +104,10 @@ public sealed class MenuPage
     /// <summary>A line of text that is read again each time the page is drawn.</summary>
     public MenuPage Note(Func<string> text) => Add(new NoteRow(text));
 
+    /// <summary>A fact with its value on the right, such as a result or an amount.</summary>
+    /// <param name="good">False shows the value as bad news, such as a loss.</param>
+    public MenuPage Line(string label, string value, string help = "", bool good = true) => Add(new LineRow(label, help, value, good));
+
     /// <summary>Removes every row, so you can add new ones. If the page is open, call <see cref="ModMenu.Refresh"/> afterwards.</summary>
     public MenuPage Clear()
     {
@@ -149,6 +158,14 @@ public sealed class MenuPage
     /// <summary>A text box. Saved when the player presses Enter or clicks elsewhere.</summary>
     public MenuPage Text(string label, ConfigEntry<string> setting, string help = "") =>
         Add(new TextRow(label, help, () => setting.Value, v => setting.Value = v)).Uses(setting);
+
+    /// <summary>Rows for a <see cref="QualityLib.OnlyIf{T}"/>: what to look at, above or below, and the amount. The last two only show when they are needed.</summary>
+    /// <param name="shown">When to show it at all, usually while the answer it belongs to is chosen.</param>
+    public MenuPage OnlyIf<T>(string label, OnlyIf<T> condition, Func<bool> shown, string help = "") => this
+        .Group(shown, page => page.Choice(label, condition.Fact, null, help))
+        .Group(() => shown() && condition.IsSet, page => page
+            .Choice("   is", new[] { "At least", "At most" }, () => condition.Above.Value ? 0 : 1, i => condition.Above.Value = i == 0)
+            .Text("   this amount", condition.Amount, "Such as 50000, 200K or 1.5M."));
 
     /// <summary>A button that runs something.</summary>
     public MenuPage Button(string label, string caption, Action onClick, string help = "") => Add(new ButtonRow(label, help, caption, onClick));
@@ -209,4 +226,5 @@ internal sealed record ToggleRow(string Label, string Help, Func<bool> Get, Acti
 internal sealed record SliderRow(string Label, string Help, float Min, float Max, bool Whole, Func<float> Get, Action<float> Set, Func<float, string> Show) : ControlRow(Label, Help);
 internal sealed record TextRow(string Label, string Help, Func<string> Get, Action<string> Set) : ControlRow(Label, Help);
 internal sealed record KeyRow(string Label, string Help, Func<UnityEngine.KeyCode> Get, Action<UnityEngine.KeyCode> Set) : ControlRow(Label, Help);
+internal sealed record LineRow(string Label, string Help, string Value, bool Good) : ControlRow(Label, Help);
 internal sealed record ButtonRow(string Label, string Help, string Caption, Action OnClick) : ControlRow(Label, Help);

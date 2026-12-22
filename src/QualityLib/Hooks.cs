@@ -39,12 +39,15 @@ internal static class Hooks
         return true;
     }
 
+    /// <summary>Where the function is in memory, or zero. The generated class keeps a pointer to the game's own record of it, which starts with that.</summary>
+    internal static IntPtr Address(MethodBase method) =>
+        Il2CppInteropUtils.GetIl2CppMethodInfoPointerFieldForGeneratedMethod(method)?.GetValue(null) is IntPtr info && info != IntPtr.Zero ? Marshal.ReadIntPtr(info) : IntPtr.Zero;
+
     /// <summary>True if the function starts with a jump to code outside the game.</summary>
     private static bool LeavesTheGame(MethodBase method)
     {
-        // The generated class keeps a pointer to the game's own record of the function, which starts with the function's address.
-        if (Il2CppInteropUtils.GetIl2CppMethodInfoPointerFieldForGeneratedMethod(method)?.GetValue(null) is not IntPtr info || info == IntPtr.Zero) return false;
-        var address = Marshal.ReadIntPtr(info).ToInt64();
+        var address = Address(method).ToInt64();
+        if (address == 0) return false;
         for (var jumps = 0; jumps < 4; jumps++)
         {
             if (address < Game.Value.Start || address >= Game.Value.End) return true;

@@ -1,3 +1,4 @@
+using System.Linq;
 using BepInEx.Configuration;
 using QualityLib;
 
@@ -13,11 +14,16 @@ public enum TrainingChoice { Off, FillEmpty, WeakestSkills }
 internal sealed class Options
 {
     private const string Section = "Skip day";
+    private static readonly string[] Otherwise = { "Ask me", "Decline" };
     private readonly ConfigEntry<FundsChoice> _funds;
     private readonly ConfigEntry<OfferChoice> _scouts, _flights, _hotels, _promotions, _staff, _benched;
     private readonly ConfigEntry<LegalChoice> _legal;
     private readonly ConfigEntry<ConfirmChoice> _income, _sponsorGoals;
     private readonly ConfigEntry<TrainingChoice> _training;
+    private readonly OnlyIf<ChatQuestion> _flightsIf, _hotelsIf;
+    private readonly OnlyIf<LawsuitCase> _fineIf;
+    private readonly ConfigEntry<OfferChoice> _flightsElse, _hotelsElse;
+    private readonly ConfigEntry<LegalChoice> _fineElse;
 
     internal Options(ConfigFile file)
     {
@@ -32,6 +38,13 @@ internal sealed class Options
         _income = file.Bind(Section, "IncomeEmails", ConfirmChoice.AskMe, "Confirm monthly media revenue and sponsor emails.");
         _sponsorGoals = file.Bind(Section, "SponsorGoalRewards", ConfirmChoice.AskMe, "Claim rewards for completed sponsor goals.");
         _training = file.Bind(Section, "TrainingPlans", TrainingChoice.Off, "Fills in training plans for players in both teams. WeakestSkills also changes plans you made yourself.");
+
+        _flightsIf = new(file, Section, "BusinessClassFlights", Facts.Budgets<ChatQuestion>());
+        _hotelsIf = new(file, Section, "FiveStarHotels", Facts.Budgets<ChatQuestion>());
+        _fineIf = new(file, Section, "LegalCases", Facts.Budgets<LawsuitCase>().Prepend(new("The fine", c => c.FineAmount / 2)), atLeast: false);
+        _flightsElse = Offer("BusinessClassFlightsOtherwise", "Answer when the condition for accepting isn't met.");
+        _hotelsElse = Offer("FiveStarHotelsOtherwise", "Answer when the condition for accepting isn't met.");
+        _fineElse = file.Bind(Section, "LegalCasesOtherwise", LegalChoice.GoToCourt, "What to do when the condition for paying isn't met.");
 
         ConfigEntry<OfferChoice> Offer(string key, string description) => file.Bind(Section, key, OfferChoice.AskMe, description);
     }
@@ -50,9 +63,16 @@ internal sealed class Options
             .EnumChoice("Sponsor goal rewards", _sponsorGoals, v => v == ConfirmChoice.AskMe ? "Ask me" : "Claim")
             .EnumChoice("Legal cases", _legal, v => v switch { LegalChoice.PayFine => "Pay the fine", LegalChoice.GoToCourt => "Go to court", _ => "Ask me" },
                 "The fine is half the claim. You are asked if the budget can't cover it.")
+            .OnlyIf("   Pay only if", _fineIf, () => _legal.Value == LegalChoice.PayFine)
+            .Group(() => _legal.Value == LegalChoice.PayFine && _fineIf.IsSet, page => page
+                .Choice("   otherwise", new[] { "Ask me", "Go to court" }, () => _fineElse.Value == LegalChoice.GoToCourt ? 1 : 0, i => _fineElse.Value = i == 1 ? LegalChoice.GoToCourt : LegalChoice.AskMe))
             .Header("Travel and events")
             .EnumChoice("Business-class flights", _flights, Offer)
+            .OnlyIf("   Accept only if", _flightsIf, () => _flights.Value == OfferChoice.Accept)
+            .Group(() => _flights.Value == OfferChoice.Accept && _flightsIf.IsSet, page => page.Choice("   otherwise", Otherwise, () => (int)_flightsElse.Value, i => _flightsElse.Value = (OfferChoice)i))
             .EnumChoice("Five-star hotels", _hotels, Offer)
+            .OnlyIf("   Accept only if", _hotelsIf, () => _hotels.Value == OfferChoice.Accept)
+            .Group(() => _hotels.Value == OfferChoice.Accept && _hotelsIf.IsSet, page => page.Choice("   otherwise", Otherwise, () => (int)_hotelsElse.Value, i => _hotelsElse.Value = (OfferChoice)i))
             .EnumChoice("Promotional events", _promotions, Offer, "Promo weeks, photoshoots, streams and social media. Players miss training while away.")
             .Header("People")
             .EnumChoice("Scout player tips", _scouts, Offer, "Accept opens the offer window, so the skip stops there.")
@@ -69,7 +89,7 @@ internal sealed class Options
     {
         if (_training.Value == TrainingChoice.Off) return;
         var plans = Training.Fill(_training.Value == TrainingChoice.WeakestSkills);
-        if (plans > 0) Plugin.Logger.LogInfo($"Set {plans} training plans.");
+        if (plans > 0) Skips.Note(Plugin.Id, $"Set {plans} training plans");
     }
 
     internal BudgetType? FundsTarget => _funds.Value switch
@@ -88,9 +108,9 @@ internal sealed class Options
         switch (question.Subject)
         {
             case DialogSubject.business_class_tickets:
-                return IfAffordable(_flights, FinanceType.TICKETS, FinancesEventEngine.Instance._businessTicketsPrice);
+                return IfAffordable(Limited(_flights, _flightsIf, _flightsElse, question), FinanceType.TICKETS, FinancesEventEngine.Instance._businessTicketsPrice);
             case DialogSubject.five_star_hotel:
-                return IfAffordable(_hotels, FinanceType.HOTEL, FinancesEventEngine.Instance._fiveHotelPrice);
+                return IfAffordable(Limited(_hotels, _hotelsIf, _hotelsElse, question), FinanceType.HOTEL, FinancesEventEngine.Instance._fiveHotelPrice);
             case DialogSubject.training_stopped_due_to_event:
             case DialogSubject.photoshoot:
             case DialogSubject.charity_stream:
@@ -120,7 +140,7 @@ internal sealed class Options
     {
         var lawsuit = email.Content.TryCast<LawsuitEmailContent>();
         if (lawsuit != null)
-            return _legal.Value switch
+            return (_legal.Value == LegalChoice.PayFine && !_fineIf.Holds(lawsuit.LawsuitData) ? _fineElse.Value : _legal.Value) switch
             {
                 // The game's two buttons: confirm goes to court, the other settles for half the claim.
                 LegalChoice.GoToCourt => EmailReply.Confirm,
@@ -135,7 +155,13 @@ internal sealed class Options
         return isNotice && _income.Value == ConfirmChoice.Confirm ? EmailReply.Confirm : EmailReply.Leave;
     }
 
-    private static ChatReply Reply(ConfigEntry<OfferChoice> option) => option.Value switch
+    /// <summary>Accept only counts while its condition holds.</summary>
+    private static OfferChoice Limited(ConfigEntry<OfferChoice> option, OnlyIf<ChatQuestion> condition, ConfigEntry<OfferChoice> otherwise, ChatQuestion question) =>
+        option.Value == OfferChoice.Accept && !condition.Holds(question) ? otherwise.Value : option.Value;
+
+    private static ChatReply Reply(ConfigEntry<OfferChoice> option) => Reply(option.Value);
+
+    private static ChatReply Reply(OfferChoice choice) => choice switch
     {
         OfferChoice.Accept => ChatReply.Yes,
         OfferChoice.Decline => ChatReply.No,
@@ -143,7 +169,7 @@ internal sealed class Options
     };
 
     /// <summary>Never pushes a budget below zero; the player gets the normal prompt instead.</summary>
-    private static ChatReply IfAffordable(ConfigEntry<OfferChoice> option, FinanceType cost, int price)
+    private static ChatReply IfAffordable(OfferChoice option, FinanceType cost, int price)
     {
         var reply = Reply(option);
         return reply == ChatReply.Yes && !Money.CanAfford(cost, price) ? ChatReply.Leave : reply;

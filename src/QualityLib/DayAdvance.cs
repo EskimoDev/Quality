@@ -29,7 +29,9 @@ public static class DayAdvance
     public static void Refresh()
     {
         var calendar = CalendarController.Instance;
-        if (calendar != null && !calendar.IsDayInProgress && !calendar.IsContinueInteractable) calendar.SetButtonActive(false);
+        if (calendar == null || calendar.IsDayInProgress || calendar.IsContinueInteractable) return;
+        // Only a waiting prompt is ours to check. Another mod may have greyed it out while it saves, and locking it twice can leave it locked.
+        if (ContinueLockPatch.SomethingIsWaiting()) calendar.SetButtonActive(false);
     }
 
     /// <summary>
@@ -59,6 +61,7 @@ internal static class DayCheckPatch
     {
         if (GlobalValues.IsTutorial) return true;
 
+        Skips.AboutToAnswer();
         var openedOffer = false;
         Run("chats", () => openedOffer = Chats.Settle());
         Run("invitations", Invitations.Settle);
@@ -113,7 +116,7 @@ internal static class SkipLimitPatch
     {
         try
         {
-            if (__instance.__1__state == Starting) _days = 0;
+            if (__instance.__1__state == Starting) { _days = 0; Skips.Begin(); }
             if (__instance.__1__state != DayDone) return;
             if (DayAdvance.ShouldKeepSkipping(++_days) is not { } more) return;
             __instance._daysPassed_5__4 = more ? Math.Min(__instance._daysPassed_5__4, Limit - 1) : Limit;

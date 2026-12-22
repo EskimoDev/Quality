@@ -12,12 +12,17 @@ public static class Matches
     /// Return Win or Lose to fix a team's results, or Normal to leave them alone. Covers matches that are skipped, played in the
     /// background or watched. When both teams have a fixed result, the first team's counts. A team that can't field five players still forfeits.
     /// </summary>
-    public static event Func<DataTeam, MatchOutcome>? Outcome;
+    public static event Func<DataTeam, MatchOutcome>? Outcome
+    {
+        add { Plugin.Need("match results", typeof(MatchResultPatch), typeof(LiveShotPatch), typeof(LiveAimPatch)); _outcome += value; }
+        remove => _outcome -= value;
+    }
+    private static Func<DataTeam, MatchOutcome>? _outcome;
 
     /// <summary>True if the first team must win, false if the second must, null if the match is open.</summary>
     internal static bool? FirstTeamWins(string? first, string? second)
     {
-        if (Outcome == null) return null;
+        if (_outcome == null) return null;
         var outcome = For(first);
         if (outcome != MatchOutcome.Normal) return outcome == MatchOutcome.Win;
         outcome = For(second);
@@ -27,7 +32,7 @@ public static class Matches
     private static MatchOutcome For(string? id)
     {
         var team = string.IsNullOrEmpty(id) ? null : DataTeams.Get(id);
-        return team == null ? MatchOutcome.Normal : Ask.First(Outcome, ask => ask(team), MatchOutcome.Normal);
+        return team == null ? MatchOutcome.Normal : Ask.First(_outcome, ask => ask(team), MatchOutcome.Normal);
     }
 }
 

@@ -9,14 +9,8 @@ namespace QualityLib;
 /// <summary>Builds plain interface pieces in the game's colours. Positions are from the parent's top-left corner.</summary>
 internal static class Ui
 {
-    internal static readonly Color Shade = new(0f, 0f, 0f, 0.75f);
-    internal static readonly Color Panel = new(0.07f, 0.08f, 0.11f, 1f);
-    internal static readonly Color Field = new(0.13f, 0.14f, 0.19f, 1f);
-    internal static readonly Color Line = new(0.35f, 0.38f, 0.47f, 1f);
-    internal static readonly Color Green = new(0.04f, 0.33f, 0.16f, 1f);
-    internal static readonly Color GreenLine = new(0.07f, 0.75f, 0.36f, 1f);
-    internal static readonly Color Grey = new(0.62f, 0.66f, 0.74f, 1f);
-    internal static readonly Color Amber = new(1f, 0.73f, 0.12f, 1f);
+    /// <summary>What a box is for. Its looks come from the player's style.</summary>
+    internal enum Kind { Window, Field, Main, Tab, Plain }
 
     internal static TMP_FontAsset Font = null!;
 
@@ -65,20 +59,61 @@ internal static class Ui
         return rect;
     }
 
-    /// <summary>A box with a thin border: the outer image is the line, the inner one the fill.</summary>
-    internal static RectTransform Framed(Transform parent, string name, Color fill, Color line)
+    private static Image Shape(RectTransform rect, Sprite sprite, Color color)
     {
-        var outer = Box(parent, name, line);
-        var inner = Box(outer, "Fill", fill);
-        inner.GetComponent<Image>().raycastTarget = false;
-        Fill(inner, 2f);
+        var image = rect.GetComponent<Image>() ?? rect.gameObject.AddComponent<Image>();
+        image.sprite = sprite;
+        image.type = sprite != null && sprite.border != Vector4.zero ? Image.Type.Sliced : Image.Type.Simple;
+        image.pixelsPerUnitMultiplier = 1f;
+        image.color = color;
+        return image;
+    }
+
+    /// <summary>A picture laid over a box that clicks go through.</summary>
+    internal static RectTransform Layer(Transform parent, string name, Sprite sprite, Color color, float margin = 0f)
+    {
+        var rect = Empty(parent, name);
+        Shape(rect, sprite, color).raycastTarget = false;
+        Fill(rect, margin);
+        return rect;
+    }
+
+    /// <summary>A box with a thin border: the outer image is the line, the inner one the fill.</summary>
+    internal static RectTransform Framed(Transform parent, string name, Kind kind)
+    {
+        var (fill, line, radius) = kind switch
+        {
+            Kind.Window => (Look.Window, Look.WindowLine, 14),
+            Kind.Main => (Look.Main, Look.MainLine, 8),
+            Kind.Field => (Look.Field, Look.FieldLine, 8),
+            _ => (Color.clear, Color.clear, 8),
+        };
+        var outer = Empty(parent, name);
+        Shape(outer, Look.Box(radius), line);
+        if (kind is Kind.Tab or Kind.Plain) return outer;
+        var width = kind == Kind.Main && Look.IsGame ? 2f : 1f;
+        Layer(outer, "Fill", Look.Box(radius - 1), fill, width);
+        if (!Look.IsGame) return outer;
+        if (kind == Kind.Window)
+        {
+            // The game's windows get darker towards the bottom.
+            outer.Find("Fill").GetComponent<Image>().color = Look.WindowLow;
+            Layer(outer, "Light", Look.FadeDown, Look.Window, width);
+        }
+        if (kind == Kind.Main)
+        {
+            Layer(outer, "Light", Look.FadeDown, new Color(0f, 0f, 0f, 0.25f), width);
+            Layer(outer, "Glow", Look.Glow, Look.MainLine, -12f);
+        }
         return outer;
     }
 
-    internal static void Paint(RectTransform framed, Color fill, Color line)
+    /// <summary>A thin line across, that fades out in the game's style.</summary>
+    internal static void Rule(Transform parent, float x, float y, float width)
     {
-        framed.GetComponent<Image>().color = line;
-        framed.Find("Fill").GetComponent<Image>().color = fill;
+        var line = Empty(parent, "Rule");
+        Shape(line, Look.IsGame ? Look.FadeRight : null!, Look.Rule).raycastTarget = false;
+        Place(line, x, y, width, 1f);
     }
 
     internal static TextMeshProUGUI Text(Transform parent, string value, float size, Color color, TextAlignmentOptions align = TextAlignmentOptions.MidlineLeft)
@@ -93,12 +128,13 @@ internal static class Ui
         return text;
     }
 
-    internal static (RectTransform Rect, TextMeshProUGUI Caption) Button(Transform parent, string name, string caption, Color fill, Color line, Action onClick,
+    internal static (RectTransform Rect, TextMeshProUGUI Caption) Button(Transform parent, string name, string caption, Kind kind, Action onClick,
         TextAlignmentOptions align = TextAlignmentOptions.Center)
     {
-        var rect = Framed(parent, name, fill, line);
+        var rect = Framed(parent, name, kind);
         rect.gameObject.AddComponent<Button>().onClick.AddListener((UnityAction)(() => Safely(name, onClick)));
-        var text = Text(rect, caption, 20f, Color.white, align);
+        var text = Text(rect, caption, 20f, Look.Text, align);
+        if (kind == Kind.Main) text.fontStyle = FontStyles.Bold;
         text.overflowMode = TextOverflowModes.Ellipsis;
         Fill(text.rectTransform, 14f, 0f);
         return (rect, text);
@@ -107,7 +143,7 @@ internal static class Ui
     /// <summary>A vertical scroll area. Add children to the returned content, then set its height with SetHeight.</summary>
     internal static RectTransform Scroll(Transform parent, float x, float y, float width, float height)
     {
-        const float barWidth = 10f;
+        const float barWidth = 6f;
         var view = Box(parent, "Scroll", Color.clear); // Clear but still catches the wheel and drags.
         Place(view, x, y, width, height);
         view.gameObject.AddComponent<RectMask2D>();
@@ -115,9 +151,10 @@ internal static class Ui
         var content = Empty(view, "Content");
         Place(content, 0f, 0f, width - barWidth - 8f, height);
 
-        var track = Box(parent, "Scrollbar", Field);
+        var track = Box(parent, "Scrollbar", Color.clear);
         Place(track, x + width - barWidth, y, barWidth, height);
-        var handle = Box(track, "Handle", Line);
+        var handle = Empty(track, "Handle");
+        Shape(handle, Look.Rounded(3), Look.Soft with { a = 0.55f });
         Fill(handle, 0f);
         var bar = track.gameObject.AddComponent<Scrollbar>();
         bar.handleRect = handle;

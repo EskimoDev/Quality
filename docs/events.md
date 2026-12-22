@@ -27,6 +27,8 @@ GameEvents.Signed += signing =>
 | `MatchFinished` | A match has its final result, for any team |
 | `Signed` | A contract starts at any club: a signing, renewal, loan, or return from one. `From` is null for someone without a team |
 
+`signing.IsLoan` is true for a loan, and `signing.Contract` is the game's own record of the deal.
+
 To act before or after each day, use [`DayAdvance`](prompts).
 
 Events arrive on the next frame, on the main thread, when the game has finished with them. It is safe to change things then. A day can finish many matches, so keep `MatchFinished` quick.

@@ -10,7 +10,11 @@ nav_order: 3
 - The game with a mod loader: [EM26 ModKit](https://www.nexusmods.com/esportsmanager2026/mods/66) 2.3.0, or [BepInEx 6](https://builds.bepinex.dev/projects/bepinex_be) for Unity IL2CPP, Windows x64. Build 794 is tested. One DLL works on both.
 - The game started once with BepInEx, which creates `BepInEx/interop`. Your code compiles against those files.
 - The .NET 8 SDK.
-- `QualityLib.dll` in `BepInEx/plugins/QualityLib`.
+- `QualityLib.dll` in `BepInEx/plugins/QualityLib`. There is no download yet, so build it once: clone [the repository](https://github.com/EskimoDev/Quality), run the command below in it, and copy the DLL and the XML file from `src/QualityLib/bin/Release/net6.0`. The XML file gives your editor the descriptions.
+
+```
+dotnet build src/Quality -c Release -p:Loader="<game folder>"
+```
 
 ## Start from the template
 
@@ -45,6 +49,6 @@ public class Plugin : BasePlugin
 
 - Use your own plugin id wherever QualityLib asks for a mod id. It appears in the log next to everything your mod does.
 - Game types such as `DataTeam` and `DialogSubject` come from `EsportsManager.dll` in the interop folder, with no namespace.
-- Errors in your rules and menu actions are caught and logged to `BepInEx/LogOutput.log` with your mod's name or id.
+- Errors in your code are caught and logged to `BepInEx/LogOutput.log`, so they don't reach the game. Rules are logged under your mod's id, events under the name of your class, and menu rows under their label.
 
 Test in a [second copy of the game](test-tools), not the one you play.

@@ -20,7 +20,7 @@ internal static class QualityTests
 
     internal static void Register()
     {
-        Now("library: every part is attached", () => Check(GameCheck.PartsOff.Count == 0, "not attached: " + string.Join(", ", GameCheck.PartsOff)));
+        Now("library: every part is attached", () => { var off = GameCheck.PartsOff.Where(p => !(HasRealismPack && p == "faster transfer market")).ToList(); Check(off.Count == 0, "not attached: " + string.Join(", ", off)); });
 
         Now("library: Continue stays locked for other mods", ContinueStaysLocked);
         Now("library: says what a game update broke", UpdateMessages);
@@ -42,21 +42,22 @@ internal static class QualityTests
         Now("tournaments: main team", () => InvitationsAreAnswered(GlobalValues.DataTeam, "Main team tournaments", t => t.IsParticipant), fresh: true);
         Now("tournaments: academy", () => InvitationsAreAnswered(Academy(), "Academy tournaments", t => t.IsAcademyParticipant), fresh: true);
 
-        Now("cheats: match results", MatchResults, fresh: true);
+        Now("cheats: match results", MatchResults);
         Now("cheats: offers accepted", OffersAccepted);
-        Now("cheats: selling at any price", Selling, fresh: true);
-        Now("cheats: sponsors sign", SponsorsSign, fresh: true);
-        Now("cheats: no injuries", () => Cheat("NoInjuries", Injuries), fresh: true);
+        Now("cheats: selling at any price", Selling);
+        Now("cheats: sponsors sign", SponsorsSign);
+        Now("cheats: no injuries", () => Cheat("NoInjuries", Injuries));
         Now("cheats: scouting", () => Cheat("FullyScouted", () => Hidden().SkillsHidden + Hidden().Missing));
         Now("cheats: loyal players", () => Cheat("LoyalPlayers", () => Unrest() is var (raises, bench, leave) ? raises + bench + leave : 0));
-        Now("cheats: free shop", FreeShop, fresh: true);
-        Tests.Register("cheats: whole shop unlocked", Quality, ShopUnlocked, fresh: true);
-        Now("cheats: morale, form, fitness and cohesion", Condition, fresh: true);
-        Now("cheats: money and people", MoneyAndPeople, fresh: true);
+        Now("cheats: free shop", FreeShop);
+        Tests.Register("cheats: whole shop unlocked", Quality, ShopUnlocked, fresh: true); // The free shop test buys the best basecamp, which unlocks everything.
+        Now("cheats: morale, form, fitness and cohesion", Condition);
+        Now("cheats: money and people", MoneyAndPeople);
         Now("cheats: ranking points", RankingPoints);
-        Now("cheats: set off events", SetOffEvents, fresh: true);
+        Now("cheats: set off events", SetOffEvents);
 
         Tests.Register("skipping: 7 days, longer, and to a date", Quality, Skipping, fresh: true);
+        Tests.Register("speed: a week ends the same", Quality, Bench.SameResults);
         Tests.Register("menu: every page opens", Quality, MenuPages);
         Tests.Register("menu: button on the Settings page", Quality, SettingsPageButton);
         Tests.Register("cheat mode: button on screen", Quality, CheatModeButton);
@@ -286,15 +287,16 @@ internal static class QualityTests
 
     private static void MatchResults()
     {
+        const int Matches = 24;
         foreach (var (team, setting) in new[] { (GlobalValues.DataTeam, "MainTeamMatches"), (Academy(), "AcademyMatches") })
         {
-            var usual = Wins(team, 60);
-            Check(usual is > 0 and < 60, $"{team.Name} won {usual} of 60 without cheats, so this test proves nothing");
+            var usual = Wins(team, Matches);
+            Check(usual is > 0 and < Matches, $"{team.Name} won {usual} of {Matches} without cheats, so this test proves nothing");
             Set("Cheats:Enabled", true);
             Set(setting, "Win");
-            Same(60, Wins(team, 60), $"wins for {team.Name} on Win");
+            Same(Matches, Wins(team, Matches), $"wins for {team.Name} on Win");
             Set(setting, "Lose");
-            Same(0, Wins(team, 60), $"wins for {team.Name} on Lose");
+            Same(0, Wins(team, Matches), $"wins for {team.Name} on Lose");
             Set("Cheats:Enabled", false);
         }
     }

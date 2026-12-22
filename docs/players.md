@@ -5,9 +5,9 @@ nav_order: 2
 
 # Options for players
 
-Open **Settings**, then **Quality**. Mods are listed on the left, and Quality has four pages: Skip day, Tournaments, Cheats and Hotkeys.
+Open **Settings**, then **Quality**. Mods are listed on the left, and Quality has six pages: Skip day, Tournaments, Cheats, Hotkeys, Speed and Look.
 
-Every automatic answer starts on "Ask me", which keeps the game's normal prompt. Answers are only given when you press Continue or skip, so you can still deal with a waiting prompt yourself first.
+Every automatic answer starts on "Ask me", which keeps the game's normal prompt, and training plans start on "Leave to me". Answers are only given when you press Continue or skip, so you can still deal with a waiting prompt yourself first.
 
 ## Skip day
 
@@ -29,12 +29,16 @@ Every automatic answer starts on "Ask me", which keeps the game's normal prompt.
 - If a budget can't cover a fine or upgrade, you get the normal prompt.
 - Players who are told to be patient too often ask to leave.
 
+**Conditions.** When you choose to pay fines, or to accept flights or hotels, you can say when: for example pay only if the fine is at most $50K and otherwise go to court, or accept hotels only if the Operating budget is at least $200K. Write amounts as 50000, 200K or 1.5M. If an amount can't be read, the condition is never met.
+
+**After a skip** a short message says how much money came in and how much was handled for you. **Show summary** lists every budget, match result and answer. You can have the full summary open by itself, or show nothing.
+
 ## Tournaments
 
 The main team and the academy each have Ask me, Decline or Accept for Majors and tiers 1 to 4.
 
 - A team can only be in one tournament at a time, so better tiers come first. A team that is only signed up switches if a better tier it accepts opens.
-- **Wait for a better tier** declines a tournament if a better accepted tier opens within that many days and the two would clash.
+- **Wait for a better tier** declines a tournament if a better accepted tier opens within that many days and the two would clash. It starts at 14 days. Choose up to 30, or 0 to never wait.
 - If both teams are invited to the same tournament, the main team gets it.
 - An invitation to an accepted tier is declined if the team is already playing or something better is taken.
 
@@ -61,6 +65,11 @@ Off until you turn them on. Each one works only while cheats are on, and turning
 | Loyal players | Nobody asks to leave, for more playing time or for a higher wage |
 | Longest skip, skip to date | Skips past the 7-day limit, up to a year or to a date you choose |
 | Set off an event | Sends a legal case, media revenue, scout report, scout tip or tournament invitation now |
+| Add money | Adds $100K to $100M to a budget you pick |
+| Player skills and potential, staff skills | Sets everyone in the main team or the academy to the maximum, once |
+| Morale, injuries, holidays and events | Best morale for everyone, or brings everyone back, once |
+| Ranking points, main team and academy | The fewest points the team can have, up to 2,500 |
+| Invite to everything, main team and academy | Invitations ignore the ranking |
 
 - **Watched matches:** the side that must lose still plays and shoots, but does no damage.
 - **Morale, form and fitness** are topped up each new day and stay in your career. After you turn them off they change as usual.
@@ -87,6 +96,24 @@ Turn on **Page hotkeys** to jump to a page of the game with one key. Click a key
 
 The other pages start without a key. Hotkeys do nothing while you type, or while a window covers the page list.
 
+## Speed
+
+These make the game itself faster. They don't change what happens in your career.
+
+| Option | What it does |
+|---|---|
+| Pause between days | The game waits a full second after every day, with nothing going on. Quality starts at 0.2 seconds |
+| Faster transfer market | Stops the game working out the same players' strength again and again while other clubs do their transfers. On from the start |
+| Skip the intro | Goes straight to the main menu when the game starts |
+
+![The Speed page](assets/menu-speed.png)
+
+In a test career, skipping 28 days went from 61 to 20 seconds with no pause at all, and ended with exactly the same players and clubs. Older careers and other computers will differ.
+
+## Look
+
+**EM26** looks like the game's own windows. **System** is plain and calm. Pages, windows, messages and buttons of every mod that uses Quality's menu follow it.
+
 ## With the iamgri mod
 
 Quality works together with the [iamgri mod](https://www.nexusmods.com/esportsmanager2026/mods/86) (tested with 4.1.1), both as a skin and with its Realism Pack. That mod does some of the same things in its own way:
@@ -98,6 +125,7 @@ Quality works together with the [iamgri mod](https://www.nexusmods.com/esportsma
 | Tournament invitations | Work | The pack has its own. Reply on the tournament's page |
 | Unlock the whole shop | Doesn't work on the skin's shop page | The same |
 | Offers always accepted | Works | Players still refuse a wage far below what they expect |
+| Faster transfer market | Works | Off. The pack has its own version |
 | Everything else | Works | Works |
 
 Both mods use F1. Quality's page hotkeys are off until you turn them on, and you can give Home another key.

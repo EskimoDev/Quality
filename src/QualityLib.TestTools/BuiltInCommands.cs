@@ -45,6 +45,7 @@ internal static class BuiltInCommands
 
         // Getting around
         TestCommands.Register("load", "load <slot>: opens a career, from anywhere in the game.", a => Load(a[0]));
+        TestCommands.Register("menuclose", "Closes the options menu.", _ => ModMenu.Close());
         TestCommands.Register("menu", "Goes back to the main menu without saving.", _ => MainMenu());
         TestCommands.Register("fresh", "fresh [slot]: puts the clean career back and opens it.", a => Fresh(a.FirstOrDefault()));
         TestCommands.Register("baseline", "baseline <slot>: keeps the career as it was last saved as the clean one that fresh and the tests start from.", a => CopyCareer("Save", "Baseline", a[0]));
@@ -144,7 +145,8 @@ internal static class BuiltInCommands
         // While the game is starting it gets there by itself.
         if (SceneController.Instance?.CurrentState is GameState.Managing or GameState.Simulating) SceneController.Instance.LoadScene(GameState.MainMenu, null);
         yield return Wait.Until(() => InMainMenu, "the main menu", 60f);
-        yield return Wait.Pause(0.5f);
+        // The iamgri mod loads itself again here, and a career opened before it is done never finishes loading.
+        yield return Wait.Pause(OtherMods.IsLoaded("com.gri.emskin") ? 2f : 0.1f);
     }
 
     internal static IEnumerable<Wait> Load(string slot)
@@ -152,8 +154,15 @@ internal static class BuiltInCommands
         foreach (var wait in MainMenu()) yield return wait;
         if (!Directory.Exists(CareerFolder("Save", slot))) Fail($"there is no career in slot {slot}");
         Active<MainMenuInitializer>()[0].LoadSave(slot);
-        yield return Wait.Until(() => InCareer, "the career to open", 60f);
-        yield return Wait.Pause(1f);
+        // The iamgri mod can start itself again just now and drop this. Then the main menu is still there, and it takes another click.
+        var clicked = Time.realtimeSinceStartup;
+        yield return Wait.Until(() =>
+        {
+            if (InMainMenu && Time.realtimeSinceStartup - clicked > 12f) { clicked = Time.realtimeSinceStartup; Active<MainMenuInitializer>()[0].LoadSave(slot); }
+            return InCareer;
+        }, "the career to open", 60f);
+        yield return Wait.Until(() => GameEvents.IsCareerOpen, "the career to be ready", 40f);
+        yield return Wait.Pause(OtherMods.IsLoaded("com.gri.emskin") ? 1.5f : 0.1f);
         Print($"{GlobalValues.DataTeam.Name}, {GlobalValues.CurrentDate.ToString("dd MMM yyyy")}");
     }
 
@@ -189,7 +198,7 @@ internal static class BuiltInCommands
         var button = skip ? "LoopContinue" : "ContinueBtn";
         Press(button);
         yield return Wait.Pause(0.5f);
-        if (!CalendarController.Instance.IsDayInProgress && GlobalValues.CurrentDate.Ticks == from)
+        for (var again = 0; again < (OtherMods.IsLoaded("com.gri.emskin") ? 4 : 1) && !CalendarController.Instance.IsDayInProgress && GlobalValues.CurrentDate.Ticks == from; again++)
         {
             // Another mod may still have been busy, such as with a save, and ignored the press. If a prompt stops the day, this changes nothing.
             yield return Wait.Pause(3f);
@@ -233,7 +242,7 @@ internal static class BuiltInCommands
         Print($"{hit.name}{(clicked == null ? ", which takes no clicks" : $", clicked {clicked.name}")}");
     }
 
-    private static void Press(string name)
+    internal static void Press(string name)
     {
         var button = Active<Button>().FirstOrDefault(b => b.name == name);
         if (button == null) Fail("the button isn't on screen");

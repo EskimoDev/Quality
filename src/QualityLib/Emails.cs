@@ -33,9 +33,11 @@ public static class Emails
             if (!IsWaiting(email)) continue;
             var (reply, mod) = Decide(email);
             if (reply == EmailReply.Leave) continue;
+            var fine = email.Content.TryCast<LawsuitEmailContent>()?.LawsuitData?.FineAmount;
             if (reply == EmailReply.Confirm) email.Content.Actions.Confirm();
             else email.Content.Actions.Cancel();
-            Plugin.Logger.LogInfo($"{mod}: {reply} on email \"{email.Subject}\".");
+            Skips.Note(mod, fine is { } claim ? reply == EmailReply.Confirm ? $"Went to court over a claim of ${claim:N0}" : $"Settled a claim of ${claim:N0} for half"
+                : $"{(reply == EmailReply.Confirm ? "Confirmed" : "Declined")}: {Skips.Plain(email.Subject)}");
         }
     }
 

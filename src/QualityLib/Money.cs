@@ -32,13 +32,19 @@ public static class Money
         return engine != null && DataFinances.Get(engine.GetBudgetTypeByFinance(cost)) >= amount;
     }
 
+    /// <summary>The budget's name as the game shows it.</summary>
+    public static string NameOf(BudgetType budget) => budget switch
+    {
+        BudgetType.TRANSFER => "Transfers", BudgetType.WAGE => "Wages", BudgetType.OPERATIONAL => "Operating", BudgetType.MARKETING => "Marketing", BudgetType.UNALLOCATED => "Unallocated", _ => budget.ToString(),
+    };
+
     internal static void Settle()
     {
         if (Unallocated <= 0) return;
         var (target, mod) = Registered.First(rule => rule(), null);
         if (target == null) return;
         var amount = Allocate(target.Value);
-        Plugin.Logger.LogInfo($"{mod}: moved ${amount:N0} to {target}.");
+        Skips.Note(mod, $"Moved ${amount:N0} to {NameOf(target.Value)}");
     }
 
     internal static bool IsHandled() => Unallocated <= 0 || Registered.First(rule => rule(), null).Answer != null;
@@ -70,7 +76,7 @@ public static class SponsorGoals
     {
         if (!AreWaiting) return;
         var (claim, mod) = Registered.First(rule => rule(), false);
-        if (claim) Plugin.Logger.LogInfo($"{mod}: claimed {ClaimAll()} sponsor goal rewards.");
+        if (claim && ClaimAll() is > 0 and var claimed) Skips.Note(mod, claimed == 1 ? "Claimed a sponsor goal reward" : $"Claimed {claimed} sponsor goal rewards");
     }
 
     internal static bool IsHandled() => !AreWaiting || Registered.First(rule => rule(), false).Answer;

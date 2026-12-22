@@ -18,6 +18,7 @@ public sealed class Plugin : BasePlugin
         Logger = Log;
         var options = new Options(Config);
         options.AddPage();
+        new Summary(Config).AddRows();
 
         var tournaments = new Tournaments(Config);
         tournaments.AddPage();
@@ -27,6 +28,13 @@ public sealed class Plugin : BasePlugin
         cheats.AddPage();
         DayAdvance.After(Id, cheats.KeepCondition);
         new PageKeys(Config).AddPage();
+        new Faster(Config).AddPage();
+
+        var style = Config.Bind("Look", "Style", MenuStyle.EM26, "How Quality's menu, messages and buttons look.");
+        Look.Style = style.Value;
+        style.SettingChanged += (_, _) => Look.Style = style.Value;
+        ModMenu.Page(Id, "Quality").SubPage("Look")
+            .EnumChoice("Style", style, null, "EM26 looks like the game. System is plain and calm. Every mod that uses Quality's menu follows it.");
 
         Chats.Register(Id, options.Answer);
         Emails.Register(Id, options.Answer);

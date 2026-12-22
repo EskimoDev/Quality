@@ -35,11 +35,14 @@ internal static class EventTests
 
         Tests.Register("events: opening a career", Mod, CareerIsOpened);
         Tests.Register("events: finished matches", Mod, MatchesFinish, fresh: true);
-        Tests.Register("events: signings and renewals", Mod, PeopleSign, fresh: true);
+        Tests.Register("events: signings and renewals", Mod, PeopleSign);
         // The rule does nothing until a test sets an answer.
         Offers.Register(Plugin.Id, offer => _answer?.Invoke(offer) ?? OfferReply.Leave);
-        Tests.Register("offers: a bid for your player", Mod, BidsAreAnswered, fresh: true);
-        Tests.Register("offers: agreed terms", Mod, TermsAreAnswered, fresh: true);
+        Tests.Register("offers: a bid for your player", Mod, BidsAreAnswered);
+        Tests.Register("offers: agreed terms", Mod, TermsAreAnswered);
+        Tests.Register("skip summary: money, matches and answers", Mod, SkipIsReported, fresh: true);
+        Tests.Register("conditions: amounts are read", Mod, () => { AmountsAreRead(); return Enumerable.Empty<Wait>(); });
+        Tests.Register("conditions: answers follow them", Mod, () => { AnswersFollowConditions(); return Enumerable.Empty<Wait>(); });
         Tests.Register("messages: shown, clicked and gone", Mod, MessagesShow);
         Tests.Register("windows: a mod's own window", Mod, OwnWindow);
         TestCommands.Register("message", "message <text>: shows a message in the corner for ten seconds.", a => Messages.Show(string.Join(' ', a), 10f, "Show me", () => ModMenu.Open(Window)));
@@ -129,6 +132,74 @@ internal static class EventTests
         Check(Signings[0].IsRenewal, "a renewal was not reported as one");
     }
 
+    private static IEnumerable<Wait> SkipIsReported()
+    {
+        SkipIf(OtherMods.Setting("com.gri.emskin", "GameplayChanges") == "true", "the Realism Pack's invitations hold the day until they are answered on its own page");
+        Situation.Clear();
+        Tests.Set(Mod, "UnallocatedFunds", "Marketing");
+        Tests.Set(Mod, "Summary", "Window");
+        Career.AddMoney(BudgetType.UNALLOCATED, 7000);
+        var (marketing, from) = (Situation.Budget(BudgetType.MARKETING), new DateTime(GlobalValues.CurrentDate.Ticks).Date);
+        foreach (var wait in BuiltInCommands.Advance(skip: true)) yield return wait;
+        yield return Wait.Pause(0.3f);
+        var report = Skips.Last ?? throw new TestFailed("there is no report");
+        var to = new DateTime(GlobalValues.CurrentDate.Ticks).Date;
+        Check(report.Days > 0, "no days were skipped");
+        Same((from, to), (report.From, report.To), "the days covered");
+        Same((marketing, Situation.Budget(BudgetType.MARKETING)), report.Budgets[BudgetType.MARKETING], "the marketing budget before and after");
+        Same((7000, 0), report.Budgets[BudgetType.UNALLOCATED], "unallocated money before and after");
+        Same(1, report.Done.Count(d => d.Text == "Moved $7,000 to Marketing"), "lines about the money that was moved");
+        Check(ModMenu.IsOpen, "the summary didn't open");
+        Check(BuiltInCommands.Active<TMPro.TextMeshProUGUI>().Any(t => t.text.Contains("Moved $7,000 to Marketing")), "the summary doesn't list what was done");
+        ModMenu.Close();
+    }
+
+    private static void AmountsAreRead()
+    {
+        foreach (var (text, amount) in new (string, long?)[] { ("50000", 50_000), ("$50,000", 50_000), ("200K", 200_000), ("1.5m", 1_500_000), ("0", 0), ("", null), ("lots", null), ("-5", null), ("K", null) })
+            Same(amount, Conditions.Read(text), $"\"{text}\" as an amount");
+    }
+
+    private static void AnswersFollowConditions()
+    {
+        SkipIf(OtherMods.Setting("com.gri.emskin", "GameplayChanges") == "true", "the Realism Pack books travel itself");
+        Career.AddMoney(BudgetType.OPERATIONAL, 3_000_000);
+        var operating = Situation.Budget(BudgetType.OPERATIONAL);
+
+        // A hotel is only accepted with enough money. Otherwise it is left to the player, or declined.
+        Tests.Set(Mod, "FiveStarHotels", "Accept");
+        Tests.Set(Mod, "FiveStarHotelsIf", "Operating budget");
+        Tests.Set(Mod, "FiveStarHotelsAmount", "900M");
+        void Hotel() { Situation.Clear(); BuiltInCommands.Chat(DialogSubject.five_star_hotel, StaffRole.EventManager); }
+        Hotel();
+        Check(Situation.DayIsHeld() && Situation.OpenChats == 1, "a hotel was accepted although there wasn't enough money");
+        Tests.Set(Mod, "FiveStarHotelsOtherwise", "Decline");
+        Check(!Situation.DayIsHeld(), "a hotel still held the day up with Decline as the other answer");
+        var normal = operating - Situation.Budget(BudgetType.OPERATIONAL); // The game books an ordinary hotel instead.
+        operating = Situation.Budget(BudgetType.OPERATIONAL);
+        Tests.Set(Mod, "FiveStarHotelsAmount", "lots");
+        Tests.Set(Mod, "FiveStarHotelsOtherwise", "AskMe");
+        Hotel();
+        Check(Situation.DayIsHeld(), "a hotel was accepted with an amount that can't be read");
+        Tests.Set(Mod, "FiveStarHotelsAmount", "1M");
+        Check(!Situation.DayIsHeld(), "a hotel was not accepted although there was enough money");
+        Check(operating - Situation.Budget(BudgetType.OPERATIONAL) > normal, "the five-star hotel was not paid for");
+
+        // A small fine is paid, a large one goes to court.
+        Tests.Set(Mod, "LegalCases", "PayFine");
+        Tests.Set(Mod, "LegalCasesIf", "The fine");
+        Tests.Set(Mod, "LegalCasesIs", false);
+        foreach (var (limit, paid) in new[] { ("900M", true), ("1", false) })
+        {
+            Situation.Clear();
+            Tests.Set(Mod, "LegalCasesAmount", limit);
+            Check(Trigger.LegalCase(), "no legal case could be sent");
+            var before = Situation.Budget(BudgetType.OPERATIONAL);
+            Check(!Situation.DayIsHeld(), "a legal case still held the day up");
+            Same(paid, Situation.Budget(BudgetType.OPERATIONAL) < before, $"whether a fine was paid with a limit of {limit}");
+        }
+    }
+
     private static readonly MenuPage Window = ModMenu.Window(Plugin.Id, "Transfer list").Header("Players").Note("Two players are listed.").Button("First player", "Remove", () => { });
 
     private static IEnumerable<Wait> MessagesShow()
@@ -156,7 +227,7 @@ internal static class EventTests
             window.Clear().Note(() => $"{listed} listed");
             for (var i = 0; i < listed; i++) window.Button($"Player {i}", "Remove", () => { listed--; Fill(); ModMenu.Refresh(); });
         }
-        bool Shows(string text) => BuiltInCommands.Active<TMPro.TextMeshProUGUI>().Any(t => t.text == text);
+        bool Shows(string text) => BuiltInCommands.Active<TMPro.TextMeshProUGUI>().Any(t => string.Equals(t.text, text, StringComparison.OrdinalIgnoreCase));
 
         Fill();
         ModMenu.Open(window);

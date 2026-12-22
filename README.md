@@ -11,7 +11,7 @@
 
 [Install](#installation) · [All options](https://eskimodev.github.io/Quality/players) · [For modders](#for-modders) · [Docs](https://eskimodev.github.io/Quality/)
 
-![Version](https://img.shields.io/badge/version-0.9.0-orange)
+![Version](https://img.shields.io/badge/version-0.10.0-orange)
 ![Game version](https://img.shields.io/badge/game-1.1.4.8-informational)
 ![Loader](https://img.shields.io/badge/loader-BepInEx%206-informational)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
@@ -23,7 +23,7 @@
 
 ## What it does
 
-Every option starts on **Ask me**, which keeps the game's normal prompt. You choose what to automate, and nothing is answered until you press Continue or skip.
+Every answer starts on **Ask me**, which keeps the game's normal prompt, and training plans are left to you. You choose what to automate, and nothing is answered until you press Continue or skip.
 
 | When the game stops you for | Quality can |
 |---|---|
@@ -36,6 +36,8 @@ Every option starts on **Ask me**, which keeps the game's normal prompt. You cho
 | Tournament invitations | Accept or decline by tier, separately for the main team and academy |
 | Training plans | Fill them in for every player and trainer |
 
+**Set conditions**, such as paying fines only up to $50K or accepting hotels only with enough in the budget. After each skip, a summary shows your money, results and everything Quality handled.
+
 If a budget can't cover a payment, you still get the normal prompt. There are also optional hotkeys that jump to a page, such as F4 for Squad. [Every option explained →](https://eskimodev.github.io/Quality/players)
 
 <details>
@@ -46,6 +48,13 @@ If a budget can't cover a payment, you still get the normal prompt. There are al
   <a href="docs/assets/menu-cheats.png"><img src="docs/assets/menu-cheats.png" alt="The Cheats page, with cheat mode, match results and deals" width="49%"></a>
 </p>
 </details>
+
+## Faster game
+
+- **Skipping days is about three times as fast.** 28 days took 20 seconds instead of 61 in a test career, with exactly the same results.
+- **Skip the intro** and go straight to the main menu.
+
+Each has a switch on the Speed page. [How it was measured →](https://eskimodev.github.io/Quality/how-it-works#speed)
 
 ## Cheats
 

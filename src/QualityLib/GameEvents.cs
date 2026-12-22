@@ -66,6 +66,7 @@ public static class GameEvents
                 _open = now;
                 Career++;
                 Waiting.Clear();
+                Skips.Forget();
                 Raise(CareerOpened, handler => handler());
             }
         }

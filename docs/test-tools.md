@@ -38,11 +38,16 @@ FAIL cheats: free shop, 0.1s: the bill should be 0 but is 120
 | Option | What it does |
 |---|---|
 | `-Commands "test cheats; test menu"` | Run only tests whose names start like that, or any commands from the list below |
-| `-KeepOpen` | Leave the game open, so the next run starts at once |
+| `-Games 4` | Share the tests between four games at once. The whole set then takes under two minutes. Each game needs about 3 GB of memory |
+| `-KeepOpen` | Leave the game open. The next run with `-NoBuild` then starts at once. A run that builds has to restart it |
 | `-NoBuild` | Use the DLLs already in the copy |
 | `-Timeout 300` | Give up after this many seconds |
 
 Every test starts with the mod on its default settings and nothing waiting, and your settings are put back afterwards. A test also fails if the game or a mod logs an error while it runs.
+
+With `-Games`, each extra game gets a small folder in `_workers` that uses the same game data. To remove one, delete the `EsportsManager_Data` link inside it first, then the folder.
+
+Tests share one career unless they ask for a clean one with `fresh: true`. Loading takes most of the time, so ask only if an earlier test could get in the way.
 
 ## Write a test
 
@@ -59,6 +64,32 @@ static IEnumerable<Wait> RestTest()
 ```
 
 `Tests.Check` fails with your own message, and `Tests.SkipIf` ends a test that doesn't apply. Check something your mod doesn't set itself, and check that it does *not* happen with the option off.
+
+`Situation` helps to set things up and look at the result:
+
+| | |
+|---|---|
+| `Situation.Clear()` | Nothing waits for an answer, and no window is open |
+| `Situation.DayIsHeld()` | Settles prompts as a click on Continue would, and says whether something still holds the day up |
+| `ContinueIsUsable`, `WaitingEmails`, `OpenChats`, `Budget(budget)` | What the player would see |
+
+[`Trigger`](career#setting-off-events) raises prompts.
+
+### Tests for your own mod
+
+Put them in a plugin of their own, so they never end up in what players download. Reference your mod and `QualityLib.TestTools.dll`, and load after both:
+
+```csharp
+[BepInPlugin("you.yourmod.tests", "Your mod's tests", "1.0.0")]
+[BepInDependency("you.yourmod")]
+[BepInDependency(QualityLib.TestTools.Plugin.Id)]
+public class TestPlugin : BasePlugin
+{
+    public override void Load() => Tests.Register("my mod: tired players rest", "you.yourmod", RestTest);
+}
+```
+
+Copy that DLL into the test copy only, and run it with the command `test my mod`.
 
 ## Run commands yourself
 
@@ -91,8 +122,8 @@ state
 | `press continue`, `press skip` | Press the game's own buttons |
 | `hold on`, `hold off` | Stop the day through `DayAdvance` |
 | `set <plugin id> <key> <value>` | Change a mod's setting. Use `Section:Key` if sections share a key. |
-| `matches main <count>` | Play that many matches against random teams and count the wins, without saving |
-| `bids <fee> <count>`, `terms <wage> <months> <count>` | Make that many offers and count the answers. Add `loan` or `staff` for those. |
+| `matches main <count>` | Play that many matches against the best teams and a few of the weakest, and count the wins, without saving |
+| `bids <fee> <count>`, `terms <wage> <months> <count>` | Make that many offers and count the answers. Both take `staff` at the end, and `bids` also takes `loan` |
 | `sell <price> <count>` | Ask that price for that many of your players and see which clubs pay it. Add `loan` for loans. |
 | `condition`, `condition spoil` | Show the team's form, morale, fitness and cohesion, after ruining them if you ask |
 | `training`, `training clear`, `training fill`, `training weakest` | List training plans, after clearing or filling them |
@@ -100,8 +131,12 @@ state
 | `bid <fee>`, `wage <wage> <months>`, `sign`, `target` | Sign one player step by step, over several days |
 | `deals` | List open offers, agreed moves and the newest emails |
 | `sponsors <count>`, `injuries`, `sadden`, `scouted`, `shop` | Put the game in that situation and count what happens |
-| `expect`, `reported` | Remember today's matches, then check that each one was reported as finished |
-| `nextmatch`, `watch`, `live <speed>` | Show today's match, watch it, and follow the score |
+| `bench days 28`, `bench load 2`, `bench save 3`, `bench pages`, `bench frames 30` | Measure the game's speed. Add a number after the days to limit frames a second |
+| `speed on`, `speed off`, `speed check`, `checked` | Turn the speed-ups on or off, or check every remembered answer |
+| `world` | Print a fingerprint of every player and club, to compare two runs |
+| `expect`, `expect more`, `reported` | Remember today's matches, add another day's, then check that each one was reported as finished |
+| `nextmatch`, `watch`, `live <speed>` | Show today's match, watch it, and follow the score. For `watch`, open the match first with `press continue` |
+| `message <text>`, `menuclose` | Show a message in the corner, or close the options menu |
 | `promises`, `promises clear` | List or forget promises made to staff and players |
 | `page <name>` | Open one of the game's pages, such as `page squad` |
 | `tap <x> <y>` | Click a spot that isn't a button. Both go from 0 to 1, from the top left |

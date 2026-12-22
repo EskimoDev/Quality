@@ -139,7 +139,7 @@ public static class Chats
 
             talk.IsEnd = true; // Also applies the outcome: booking, morale, or opening the offer.
             openedOffer = OfferIsOpen();
-            Plugin.Logger.LogInfo($"{mod}: answered {message.Subject} with {reply}.");
+            Skips.Note(mod, $"Said {reply.ToString().ToLowerInvariant()} to {Skips.NameOf(talk.User)}: {Skips.Plain(message.Subject.ToString())}");
         }
         return talk.IsEnd;
     }

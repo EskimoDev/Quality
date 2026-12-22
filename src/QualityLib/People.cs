@@ -9,29 +9,54 @@ namespace QualityLib;
 public static class People
 {
     /// <summary>Return true to stop a team's players and staff from getting injured or ill.</summary>
-    public static event Func<DataTeam, bool>? NeverInjured;
+    public static event Func<DataTeam, bool>? NeverInjured
+    {
+        add { Plugin.Need("no injuries", typeof(InjuryPatch)); _neverInjured += value; }
+        remove => _neverInjured -= value;
+    }
+    private static Func<DataTeam, bool>? _neverInjured;
 
     /// <summary>Return true to stop a team's morale from dropping, which is also what leads to burnout.</summary>
-    public static event Func<DataTeam, bool>? MoraleHeld;
+    public static event Func<DataTeam, bool>? MoraleHeld
+    {
+        add { Plugin.Need("best morale", typeof(MoralePatch)); _moraleHeld += value; }
+        remove => _moraleHeld -= value;
+    }
+    private static Func<DataTeam, bool>? _moraleHeld;
 
     /// <summary>Return true to stop a team's players asking for a transfer, more playing time or a higher wage.</summary>
-    public static event Func<DataTeam, bool>? NeverUnsettled;
+    public static event Func<DataTeam, bool>? NeverUnsettled
+    {
+        add { Plugin.Need("loyal players", typeof(DemandsPatch), typeof(TransferRequestPatch)); _neverUnsettled += value; }
+        remove => _neverUnsettled -= value;
+    }
+    private static Func<DataTeam, bool>? _neverUnsettled;
 
     /// <summary>Return true to have a team's players understand each other perfectly, whatever languages they speak.</summary>
-    public static event Func<DataTeam, bool>? FullCohesion;
+    public static event Func<DataTeam, bool>? FullCohesion
+    {
+        add { Plugin.Need("full language cohesion", typeof(CohesionPatch)); _fullCohesion += value; }
+        remove => _fullCohesion -= value;
+    }
+    private static Func<DataTeam, bool>? _fullCohesion;
 
     /// <summary>Return true to show every skill of every player, whatever your scout's level.</summary>
-    public static event Func<bool>? FullyScouted;
+    public static event Func<bool>? FullyScouted
+    {
+        add { Plugin.Need("every player's skills", typeof(ScoutGatePatch), typeof(ScoutListPatch)); _fullyScouted += value; }
+        remove => _fullyScouted -= value;
+    }
+    private static Func<bool>? _fullyScouted;
 
     private static (long Day, IntPtr Club, Dictionary<IntPtr, DataTeam> Owners) _morale = (0, IntPtr.Zero, new());
 
-    internal static bool IsNeverInjured(DataUser user) => NeverInjured != null && Own(user.TeamId) is { } team && Ask.Any(NeverInjured, team);
+    internal static bool IsNeverInjured(DataUser user) => _neverInjured != null && Own(user.TeamId) is { } team && Ask.Any(_neverInjured, team);
 
-    internal static bool IsNeverUnsettled(string? teamId) => NeverUnsettled != null && Own(teamId) is { } team && Ask.Any(NeverUnsettled, team);
+    internal static bool IsNeverUnsettled(string? teamId) => _neverUnsettled != null && Own(teamId) is { } team && Ask.Any(_neverUnsettled, team);
 
-    internal static bool IsFullCohesion(string? teamId) => FullCohesion != null && Own(teamId) is { } team && Ask.Any(FullCohesion, team);
+    internal static bool IsFullCohesion(string? teamId) => _fullCohesion != null && Own(teamId) is { } team && Ask.Any(_fullCohesion, team);
 
-    internal static bool IsFullyScouted => Ask.Any(FullyScouted);
+    internal static bool IsFullyScouted => Ask.Any(_fullyScouted);
 
     /// <summary>
     /// A morale record doesn't know whose it is, and the game changes thousands a day, so look the club's own up once a day.
@@ -39,12 +64,12 @@ public static class People
     /// </summary>
     internal static bool IsMoraleHeld(MentalStatus morale)
     {
-        if (MoraleHeld == null || GlobalValues.DataTeam == null) return false;
+        if (_moraleHeld == null || GlobalValues.DataTeam == null) return false;
         var day = GlobalValues.CurrentDate.Ticks;
         var known = _morale;
         var club = GlobalValues.DataTeam.Pointer;
         if (known.Day != day || known.Club != club) _morale = known = (day, club, OwnMorale());
-        return known.Owners.TryGetValue(morale.Pointer, out var team) && Ask.Any(MoraleHeld, team);
+        return known.Owners.TryGetValue(morale.Pointer, out var team) && Ask.Any(_moraleHeld, team);
     }
 
     private static Dictionary<IntPtr, DataTeam> OwnMorale()

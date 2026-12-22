@@ -1,0 +1,219 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Linq;
+using HarmonyLib;
+using UnityEngine;
+using static QualityLib.TestTools.TestCommands;
+
+namespace QualityLib.TestTools;
+
+/// <summary>Measures how fast the game is. The frame limit is off while it runs. Compare runs on the same computer, from the same clean career.</summary>
+internal static class Bench
+{
+    private static readonly Dictionary<string, (double Ms, int Count, double Worst)> Parts = new();
+    private static readonly List<float> Frames = new();
+    private static bool _on;
+
+    internal static void Register(Harmony harmony)
+    {
+        TestCommands.Register("bench", "bench days <count> [frames a second]|load <times>|pages|save <times>|frames <seconds>: measures the game's speed, without a frame limit unless you give one.", Run);
+        TestCommands.Register("speed", "speed on|off|check: turns the library's speed-ups on or off, or on while checking every remembered answer.", a =>
+        {
+            Speed.Checking = a[0] == "check";
+            Speed.FasterTransferMarket = a[0] != "off";
+            Speed.PauseBetweenDays = a[0] == "off" ? 1f : 0f;
+            (Speed.Remembered, Speed.Different) = (0, 0);
+        });
+        TestCommands.Register("checked", "Shows what speed check found.", _ => Print($"{Speed.Remembered} remembered, {Speed.Different} different"));
+        TestCommands.Register("started", "Shows how long the game took to reach the main menu.", _ => Print($"main menu after {_menuAfter:0.0} s"));
+        TestCommands.Register("world", "Prints a fingerprint of every player and team, to compare two runs of the same days.", _ => World());
+        TestCommands.Register("unhook", "Takes out every change QualityLib makes to the game, until the next start. Only for comparing speed.", _ => Harmony.UnpatchID(QualityLib.Plugin.Id));
+        Time(harmony, typeof(SlotController), nameof(SlotController.AutoSave));
+        Time(harmony, typeof(SlotController), nameof(SlotController.SafeBackup));
+        Time(harmony, typeof(CalendarController), nameof(CalendarController.CheckForEvents));
+        harmony.Patch(AccessTools.Method(typeof(CalendarController), nameof(CalendarController.RecordHandler)), prefix: new HarmonyMethod(typeof(Bench), nameof(Handler)));
+    }
+
+    private static void Time(Harmony harmony, Type type, string method) =>
+        harmony.Patch(AccessTools.Method(type, method), prefix: new HarmonyMethod(typeof(Bench), nameof(Before)) { priority = Priority.First }, finalizer: new HarmonyMethod(typeof(Bench), nameof(After)));
+
+    private static void Before(out long __state) => __state = Stopwatch.GetTimestamp();
+    private static void After(long __state, System.Reflection.MethodBase __originalMethod) => Add(__originalMethod.Name, (Stopwatch.GetTimestamp() - __state) * 1000d / Stopwatch.Frequency);
+
+    private static void Handler(Il2CppSystem.Action action, Il2CppSystem.Diagnostics.Stopwatch watch)
+    {
+        if (_on) Add($"day: {action.Method?.DeclaringType?.Name}.{action.Method?.Name}", watch.Elapsed.TotalMilliseconds);
+    }
+
+    private static void Add(string part, double ms)
+    {
+        if (!_on) return;
+        lock (Parts)
+        {
+            var now = Parts.GetValueOrDefault(part);
+            Parts[part] = (now.Ms + ms, now.Count + 1, Math.Max(now.Worst, ms));
+        }
+    }
+
+    /// <summary>A week with and without the speed-ups has to end in exactly the same world.</summary>
+    internal static IEnumerable<Wait> SameResults()
+    {
+        Tests.SkipIf(GameCheck.PartsOff.Contains("faster transfer market"), "another mod has its own version of this");
+        var worlds = new List<string>();
+        try
+        {
+            foreach (var on in new[] { false, true })
+            {
+                foreach (var wait in BuiltInCommands.Fresh(null)) yield return wait;
+                (Speed.FasterTransferMarket, Speed.Checking, Speed.Remembered, Speed.Different) = (on, on, 0, 0);
+                // By date, because another mod can be busy saving and ignore a press.
+                long Day() => GlobalValues.CurrentDate.Ticks / TimeSpan.TicksPerDay; // The time of day can differ.
+                var end = Day() + 7;
+                for (var press = 0; press < 14 && Day() < end; press++)
+                {
+                    Situation.Clear();
+                    foreach (var wait in BuiltInCommands.Advance(skip: false)) yield return wait;
+                }
+                Tests.Same(end, Day(), "the date after a week");
+                worlds.Add(Fingerprint());
+            }
+            Tests.Check(Speed.Remembered > 100_000, $"only {Speed.Remembered} answers were remembered");
+            Tests.Same(0, Speed.Different, "wrong answers");
+            Tests.Same(worlds[0], worlds[1], "the world after a week");
+        }
+        finally { Speed.Checking = false; }
+    }
+
+    private static double _menuAfter;
+
+    private static void World() => Print($"{GlobalValues.CurrentDate.ToString("dd MMM yyyy")} world {Fingerprint()}");
+
+    /// <summary>Says whether two careers are the same, player by player and club by club.</summary>
+    private static string Fingerprint()
+    {
+        var text = new System.Text.StringBuilder();
+        foreach (var p in DataPlayers.List.Cast<Il2CppSystem.Collections.Generic.List<DataPlayer>>().Snapshot())
+            text.Append(p.Id).Append(p.TeamId).Append(p.Rating.ToString("R")).Append(p.MentalStatus?.CurrentStatus).Append(p.PhysicalStatus?.CurrentStatus).Append(p.Contract?.EndDate.Ticks);
+        foreach (var t in DataTeams.List.Cast<Il2CppSystem.Collections.Generic.List<DataTeam>>().Snapshot()) text.Append(t.Id).Append(t.ERS).Append(t.TransferBudget);
+        return Convert.ToHexString(System.Security.Cryptography.SHA1.HashData(System.Text.Encoding.UTF8.GetBytes(text.ToString())))[..12];
+    }
+
+    internal static void Frame()
+    {
+        if (_menuAfter == 0 && SceneController.Instance?.CurrentState == GameState.MainMenu) _menuAfter = (DateTime.Now - Process.GetCurrentProcess().StartTime).TotalSeconds;
+        if (_on) Frames.Add(UnityEngine.Time.unscaledDeltaTime * 1000f);
+    }
+
+    private static IEnumerable<Wait> Run(string[] words)
+    {
+        var (sync, rate) = (QualitySettings.vSyncCount, Application.targetFrameRate);
+        (QualitySettings.vSyncCount, Application.targetFrameRate) = (0, words.Length > 2 ? int.Parse(words[2]) : -1);
+        try
+        {
+            var times = words.Length > 1 ? int.Parse(words[1]) : 1;
+            var steps = words[0] switch { "days" => Days(times), "load" => Loads(times), "save" => Saves(times), "pages" => Pages(), "frames" => JustFrames(times), _ => throw new TestFailed("bench days, load, save, pages or frames") };
+            foreach (var wait in steps) yield return wait;
+        }
+        finally
+        {
+            _on = false;
+            (QualitySettings.vSyncCount, Application.targetFrameRate) = (sync, rate);
+        }
+    }
+
+    private static Stopwatch Start()
+    {
+        lock (Parts) Parts.Clear();
+        Frames.Clear();
+        _on = true;
+        return Stopwatch.StartNew();
+    }
+
+    private static string FrameTimes()
+    {
+        var sorted = Frames.Skip(1).OrderBy(f => f).ToList();
+        return sorted.Count == 0 ? "no frames" : $"{sorted.Count} frames, average {sorted.Average():0.00} ms, slowest 1% {sorted[(int)(sorted.Count * 0.99)]:0.0} ms, worst {sorted[^1]:0} ms";
+    }
+
+    private static IEnumerable<Wait> Days(int count)
+    {
+        int Day() => (int)(GlobalValues.CurrentDate.Ticks / TimeSpan.TicksPerDay);
+        var first = Day();
+        double seconds = 0;
+        long offloaded = 0, tick = 0;
+        var frames = 0;
+        var starts = 0;
+        Start();
+        while (Day() - first < count && starts < count * 2)
+        {
+            Situation.Clear();
+            var from = Day();
+            var watch = Stopwatch.StartNew();
+            BuiltInCommands.Press("LoopContinue");
+            var (today, frame) = (from, UnityEngine.Time.frameCount);
+            yield return Wait.Pause(0.05f);
+            yield return Wait.Until(() =>
+            {
+                if (Day() != today) { today = Day(); offloaded += CalendarController._offloadedWorkMs; tick += CalendarController._dayTickMs; }
+                return !CalendarController.Instance.IsDayInProgress;
+            }, "the day to finish", 600f);
+            frames += UnityEngine.Time.frameCount - frame;
+            starts++;
+            if (Day() > from) seconds += watch.Elapsed.TotalSeconds;
+            yield return Wait.Pause(0.5f);
+        }
+        _on = false;
+        var days = Day() - first;
+        Print($"{days} days in {seconds:0.0} s, {seconds / Math.Max(1, days):0.00} s a day, {starts} skips. {frames / Math.Max(1, days)} frames a day, main thread steps {tick / Math.Max(1, days)} ms, background work {offloaded / Math.Max(1, days)} ms");
+        foreach (var (part, (ms, n, worst)) in Parts.OrderByDescending(p => p.Value.Ms).Take(16)) Print($"  {ms / Math.Max(1, days),7:0.0} ms a day, worst {worst,5:0} ms, {n,4} times: {part}");
+    }
+
+    private static IEnumerable<Wait> Loads(int times)
+    {
+        for (var i = 0; i < times; i++)
+        {
+            foreach (var wait in BuiltInCommands.MainMenu()) yield return wait;
+            var watch = Start();
+            foreach (var wait in BuiltInCommands.Load(SlotController.CurrentSlot)) yield return wait;
+            Print($"loaded in {watch.Elapsed.TotalSeconds:0.0} s");
+        }
+    }
+
+    private static IEnumerable<Wait> Saves(int times)
+    {
+        for (var i = 0; i < times; i++)
+        {
+            var watch = Start();
+            SlotController.AutoSave();
+            var stopped = watch.Elapsed.TotalMilliseconds;
+            SaveWriter.WaitForPendingSave();
+            Print($"the game stood still for {stopped:0} ms, all written after {watch.Elapsed.TotalMilliseconds:0} ms");
+            yield return Wait.Pause(0.5f);
+        }
+    }
+
+    private static IEnumerable<Wait> JustFrames(int seconds)
+    {
+        Start();
+        yield return Wait.Pause(seconds);
+        Print(FrameTimes());
+    }
+
+    private static IEnumerable<Wait> Pages()
+    {
+        foreach (var name in GamePages.Names.Keys)
+        {
+            GamePages.Open("home");
+            yield return Wait.Pause(0.5f);
+            var watch = Start();
+            GamePages.Open(name);
+            var opened = watch.Elapsed.TotalMilliseconds;
+            yield return Wait.Pause(0.7f);
+            var worst = Frames.DefaultIfEmpty().Max();
+            Frames.Clear();
+            yield return Wait.Pause(1.5f);
+            Print($"{name}: opening call {opened:0} ms, longest frame while opening {worst:0} ms, then {FrameTimes()}");
+        }
+    }
+}

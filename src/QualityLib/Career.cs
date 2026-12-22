@@ -64,10 +64,20 @@ public static class Career
     /// The fewest ERS ranking points a team can have, or 0 for the game's own figure. The game works points out again from results
     /// every day, so this is asked each time rather than saved. Call RefreshRanking after your answer changes.
     /// </summary>
-    public static event Func<DataTeam, int>? MinimumRankingPoints;
+    public static event Func<DataTeam, int>? MinimumRankingPoints
+    {
+        add { Plugin.Need("ranking points", typeof(RankingPatch), typeof(RankingDonePatch)); _minimumRankingPoints += value; }
+        remove => _minimumRankingPoints -= value;
+    }
+    private static Func<DataTeam, int>? _minimumRankingPoints;
 
     /// <summary>Return true to have a team invited to every tournament, whatever its ranking.</summary>
-    public static event Func<DataTeam, bool>? AlwaysInvited;
+    public static event Func<DataTeam, bool>? AlwaysInvited
+    {
+        add { Plugin.Need("invitations to every tournament", typeof(InvitePatch)); _alwaysInvited += value; }
+        remove => _alwaysInvited -= value;
+    }
+    private static Func<DataTeam, bool>? _alwaysInvited;
 
     /// <summary>Works out the whole ranking again now.</summary>
     public static void RefreshRanking()
@@ -76,10 +86,10 @@ public static class Career
     }
 
     internal static int MinimumFor(DataTeam team) =>
-        MinimumRankingPoints?.GetInvocationList().Cast<Func<DataTeam, int>>().Max(ask => ask(team)) ?? 0;
+        _minimumRankingPoints?.GetInvocationList().Cast<Func<DataTeam, int>>().Max(ask => ask(team)) ?? 0;
 
     internal static bool IsAlwaysInvited(DataTeam team) =>
-        AlwaysInvited?.GetInvocationList().Cast<Func<DataTeam, bool>>().Any(ask => ask(team)) ?? false;
+        _alwaysInvited?.GetInvocationList().Cast<Func<DataTeam, bool>>().Any(ask => ask(team)) ?? false;
 
     private static void MaxSkills(DataUser user)
     {

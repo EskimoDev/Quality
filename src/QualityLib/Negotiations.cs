@@ -13,10 +13,20 @@ public static class Negotiations
     /// Return true to have an offer accepted as it stands: transfer and loan bids, personal terms and renewals, and the price asked
     /// when selling. Someone who has only just moved, has already agreed to join another club, or is held by a Major roster still says no.
     /// </summary>
-    public static event Func<ContractOffer, bool>? AlwaysAccepted;
+    public static event Func<ContractOffer, bool>? AlwaysAccepted
+    {
+        add { Plugin.Need("offers always accepted", typeof(OfferReplyPatch), typeof(RefusalPatch), typeof(SniperCoverPatch), typeof(ValuePatch), typeof(SaleDayPatch), typeof(NewClubPatch), typeof(SaleDemandPatch)); _alwaysAccepted += value; }
+        remove => _alwaysAccepted -= value;
+    }
+    private static Func<ContractOffer, bool>? _alwaysAccepted;
 
     /// <summary>Return true to have a sponsor sign whatever the club's rating. The game's limits on how many sponsors, and one of each kind, still apply.</summary>
-    public static event Func<DataSponsor, bool>? SponsorAlwaysSigns;
+    public static event Func<DataSponsor, bool>? SponsorAlwaysSigns
+    {
+        add { Plugin.Need("sponsors always sign", typeof(SponsorReplyPatch)); _sponsorAlwaysSigns += value; }
+        remove => _sponsorAlwaysSigns -= value;
+    }
+    private static Func<DataSponsor, bool>? _sponsorAlwaysSigns;
 
     // Offers can be answered away from the main thread, so each thread keeps its own.
     [ThreadStatic] private static ContractOffer? _accepting;
@@ -27,7 +37,7 @@ public static class Negotiations
     internal static bool IsAccepting => _accepting != null || _moving;
 
     /// <summary>On the day of a sale, the player being sold still has to agree to the new club.</summary>
-    internal static void BeginMove(ContractOffer offer) => _moving = Ask.Any(AlwaysAccepted, offer);
+    internal static void BeginMove(ContractOffer offer) => _moving = Ask.Any(_alwaysAccepted, offer);
 
     internal static void EndMove() => _moving = false;
 
@@ -38,7 +48,7 @@ public static class Negotiations
     internal static void Begin(ContractOffer offer)
     {
         _accepting = null;
-        if (!Ask.Any(AlwaysAccepted, offer)) return;
+        if (!Ask.Any(_alwaysAccepted, offer)) return;
         _before = (offer.CounterOffer, offer.CounterOfferDate);
         offer.Points = 100; // Points add up over the talks: 5 is a yes, -5 is a no.
         offer.CounterOffer = offer.TransferPrice;
@@ -59,7 +69,7 @@ public static class Negotiations
         offer.CounterOfferDate = _before.Date;
     }
 
-    internal static bool SignsAnyway(DataSponsor sponsor) => Ask.Any(SponsorAlwaysSigns, sponsor);
+    internal static bool SignsAnyway(DataSponsor sponsor) => Ask.Any(_sponsorAlwaysSigns, sponsor);
 }
 
 /// <summary>The three places where the other side answers the player.</summary>

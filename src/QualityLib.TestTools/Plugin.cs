@@ -31,6 +31,7 @@ public sealed class Plugin : BasePlugin
         Errors.Watch();
         QualityTests.Register();
         EventTests.Register();
+        Bench.Register(new Harmony(Id + ".bench"));
         new Harmony(Id).CreateClassProcessor(typeof(Runner)).Patch();
         Logger.LogInfo("Ready.");
     }

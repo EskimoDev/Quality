@@ -4,6 +4,9 @@ Builds Quality, starts a test copy of the game and runs commands or automatic te
 .EXAMPLE
 tools\run-tests.ps1 -Game "D:\EM26 test"
 .EXAMPLE
+tools\run-tests.ps1 -Game "D:\EM26 test" -Games 4
+Shares the tests between four games at once, which is about four times as fast. Each one needs about 3 GB of memory.
+.EXAMPLE
 tools\run-tests.ps1 -Game "D:\EM26 test" -Commands "test cheats; test menu" -NoBuild -KeepOpen
 #>
 param(
@@ -16,7 +19,9 @@ param(
     # Use the DLLs that are already in the copy.
     [switch]$NoBuild,
     # Leave the game running, so the next run starts straight away.
-    [switch]$KeepOpen
+    [switch]$KeepOpen,
+    # How many games share the tests. The extra ones live in a _workers folder in the copy, and use its game data.
+    [ValidateRange(1, 8)][int]$Games = 1
 )
 $ErrorActionPreference = 'Stop'
 $Commands = @($Commands -split ';' | ForEach-Object { $_.Trim() } | Where-Object { $_ })
@@ -41,6 +46,39 @@ if (-not $NoBuild) {
     }
 }
 foreach ($mod in $mods) { if (-not (Test-Path (Join-Path $loader "plugins\$mod\$mod.dll"))) { throw "$mod is not installed in the copy. Run without -NoBuild." } }
+
+if ($Games -gt 1) {
+    if (@($Commands -notlike 'test*').Count) { throw 'With more than one game, only tests can run.' }
+    $workers = Join-Path $Game '_workers'; $shared = Join-Path $workers 'shared'
+    New-Item -ItemType Directory $workers -Force | Out-Null
+    # The times of the last run stay in shared-last, so the slowest tests can start first.
+    if (Test-Path $shared) { Remove-Item "$shared-last" -Recurse -Force -ErrorAction SilentlyContinue; Rename-Item $shared 'shared-last' }
+    New-Item -ItemType Directory $shared | Out-Null
+    $folders = 1..$Games | ForEach-Object { Join-Path $workers $_ }
+    $running = foreach ($folder in $folders) {
+        New-Item -ItemType Directory $folder -Force | Out-Null
+        if (-not (Test-Path "$folder\EsportsManager_Data")) { New-Item -ItemType Junction "$folder\EsportsManager_Data" -Target "$Game\EsportsManager_Data" | Out-Null }
+        Get-ChildItem $Game -File | Where-Object { $_.Extension -ne '.log' } | ForEach-Object { if (-not (Test-Path "$folder\$($_.Name)")) { Copy-Item $_.FullName $folder } }
+        robocopy $Game $folder /E /XD EsportsManager_Data _workers _dev /XF *.log shot-*.png test-*.txt /NFL /NDL /NJH /NJS /NP | Out-Null
+        Remove-Item "$folder\BepInEx\test-output.txt" -ErrorAction SilentlyContinue
+        [IO.File]::WriteAllLines("$folder\BepInEx\test-commands.txt", [string[]]@($Commands | ForEach-Object { "test shared $($shared.Replace(' ', '?')) $($_.Substring(4).Trim())".Trim() }))
+        $process = Start-Process "$folder\EsportsManager.exe" -WorkingDirectory $folder -WindowStyle Minimized -ArgumentList '-logFile', "`"$folder\test-player.log`"" -PassThru
+        $process.PriorityClass = 'BelowNormal'; $process
+    }
+    $clock = [Diagnostics.Stopwatch]::StartNew(); $problem = $null
+    $results = { $folders | ForEach-Object { Get-Content "$_\BepInEx\test-output.txt" -Encoding UTF8 -ErrorAction SilentlyContinue } }
+    while (@((& $results) -like 'DONE *').Count -lt $Games -and -not $problem) {
+        Start-Sleep -Milliseconds 700
+        if ($clock.Elapsed.TotalSeconds -gt $Timeout) { $problem = "Nothing finished within $Timeout seconds" }
+        elseif (@($running | Where-Object HasExited).Count) { $problem = "A game closed by itself. See the logs in $workers" }
+    }
+    $lines = @(& $results); $running | Where-Object { -not $_.HasExited } | ForEach-Object { [void]$_.CloseMainWindow(); if (-not $_.WaitForExit(20000)) { $_.Kill() } }
+    $lines -match '^(PASS|SKIP) '; $lines -match '^FAIL '; $failed = @($lines -match '^FAIL ').Count
+    "$(@($lines -match '^PASS ').Count) passed, $(@($lines -match '^SKIP ').Count) skipped, $failed failed in $([int]$clock.Elapsed.TotalSeconds) seconds"
+    if ($problem) { throw $problem }
+    if ($failed -or @($lines -like 'DONE *' -notlike '*, 0 failed,*').Count) { exit 1 }
+    exit 0
+}
 
 $commandFile = Join-Path $loader 'test-commands.txt'; $output = Join-Path $loader 'test-output.txt'
 Remove-Item $commandFile, $output -ErrorAction SilentlyContinue

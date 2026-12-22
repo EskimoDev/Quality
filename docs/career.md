@@ -28,7 +28,7 @@ Career.AlwaysInvited += team => team.Id == GlobalValues.TeamId;
 Career.RefreshRanking(); // After your answer changes
 ```
 
-These are asked only for the player's own teams. When you stop answering, the game's own figures return.
+`MinimumRankingPoints` is asked only for the player's own teams. `AlwaysInvited` can be asked for any team, so check which one it is. When you stop answering, the game's own figures return.
 
 ## Overriding the game's decisions
 
@@ -53,10 +53,11 @@ These events are asked each time the game is about to decide something. Return t
 Matches.Outcome += team => team.Id == GlobalValues.DataTeam?.GetAcademyTeam()?.Id ? MatchOutcome.Win : MatchOutcome.Normal;
 DayAdvance.KeepSkipping += days => days < 30 ? true : null;
 
-// Clubs accept any bid of at least $50,000.
-Negotiations.AlwaysAccepted += offer => offer.TransferPrice >= 50_000;
+// Clubs accept any bid of yours of at least $50,000. Without the first check, buyers would also pay whatever you ask for your own players.
+Negotiations.AlwaysAccepted += offer => !DataTeam.IsOwnedByUser(offer.TeamOutput) && offer.TransferPrice >= 50_000;
 ```
 
+- The library only changes the game once something subscribes, so subscribe when your feature is first turned on.
 - Keep answers quick and don't change anything in them. Some are asked hundreds of times a day, and offers can be answered away from the main thread.
 - If one of them throws, it is logged and the game decides as usual.
 - `Matches.Outcome` is asked for every team in the world, not only the player's.
@@ -76,4 +77,4 @@ Training.Fill(replace: false); // Everyone without a plan trains their weakest s
 
 ## Setting off events
 
-`Trigger` sends the game's own events straight away: `LegalCase()`, `MediaRevenue()`, `ScoutReport()`, `ScoutTip()`, `Invitation(team)` and `SponsorGoalsMet()`. The first four return `false` if the club can't have that event, for example a scout report without a scout. `Invitation` returns the tournament, or `null` if there is none left.
+`Trigger` sends the game's own events straight away: `LegalCase()`, `MediaRevenue()`, `ScoutReport()`, `ScoutTip()`, `Invitation(team)` and `SponsorGoalsMet()`. The first four return `false` if the club can't have that event, for example a scout report without a scout. `Invitation` returns the tournament, or `null` if there is none left. `SponsorGoalsMet` returns how many goals it completed.

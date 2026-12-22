@@ -1,0 +1,135 @@
+using System;
+using System.Collections.Generic;
+using System.Threading;
+using BepInEx.Unity.IL2CPP.Hook;
+using HarmonyLib;
+using UnityEngine;
+
+namespace QualityLib;
+
+/// <summary>Makes the game itself faster. Nothing here changes what happens in a career, only how long it takes.</summary>
+public static class Speed
+{
+    /// <summary>
+    /// Remembers how strong a player is while the other clubs do their transfer business. The game works that out many thousands of times
+    /// a day for the same players. The answers are forgotten when the step ends, and whenever someone's club, skills or condition change.
+    /// </summary>
+    public static bool FasterTransferMarket { get; set; }
+
+    /// <summary>Seconds the game waits after each day. It normally waits 1 second, with nothing going on. A longer pause than the game's is ignored.</summary>
+    public static float PauseBetweenDays { get; set; } = 1f;
+
+    /// <summary>Goes straight to the main menu when the game starts, without the opening video and notice.</summary>
+    public static bool SkipIntro { get; set; }
+
+    /// <summary>For tests: works out every remembered answer again, and counts the ones that are different.</summary>
+    internal static bool Checking;
+    internal static int Remembered, Different;
+}
+
+/// <summary>
+/// Remembers a player's strength and role ratings. Hooked natively instead of through Harmony, which makes an object for every call:
+/// these run millions of times.
+/// </summary>
+internal static class PlayerPower
+{
+    private delegate float Calculate(IntPtr player, float multiplier, IntPtr method);
+    private delegate float Compute(IntPtr player, int role, IntPtr method);
+
+    // The market runs on a thread of its own. Any other thread always gets the game's own answer.
+    [ThreadStatic] private static Dictionary<(IntPtr Player, int Role), float>? _known;
+    private const int Overall = -1;
+
+    private static Calculate _calculate = null!;
+    private static Compute _compute = null!;
+    private static readonly List<INativeDetour> Detours = new(); // Kept, or the hooks would be cleaned up.
+
+    internal static void Attach()
+    {
+        var power = AccessTools.Method(typeof(DataPlayer), nameof(DataPlayer.CalculatePower), new[] { typeof(float) });
+        var rating = AccessTools.Method(typeof(RatingEngine), nameof(RatingEngine.ComputeRating));
+        if (Hooks.IsTaken(power, nameof(PlayerPower)) || Hooks.IsTaken(rating, nameof(PlayerPower))) { GameCheck.TakenOver("faster transfer market"); return; }
+        Detours.Add(INativeDetour.CreateAndApply<Calculate>(Hooks.Address(power), Power, out _calculate));
+        Detours.Add(INativeDetour.CreateAndApply<Compute>(Hooks.Address(rating), Rating, out _compute));
+    }
+
+    private static float Power(IntPtr player, float multiplier, IntPtr method)
+    {
+        if (_known is not { } known || multiplier != 1f) return _calculate(player, multiplier, method);
+        if (!known.TryGetValue((player, Overall), out var power)) return known[(player, Overall)] = _calculate(player, multiplier, method);
+        return Speed.Checking ? Check(power, _calculate(player, multiplier, method)) : power;
+    }
+
+    private static float Rating(IntPtr player, int role, IntPtr method)
+    {
+        if (_known is not { } known) return _compute(player, role, method);
+        if (!known.TryGetValue((player, role), out var rating)) return known[(player, role)] = _compute(player, role, method);
+        return Speed.Checking ? Check(rating, _compute(player, role, method)) : rating;
+    }
+
+    private static float Check(float remembered, float real)
+    {
+        Speed.Remembered++;
+        if (!real.Equals(remembered)) Speed.Different++;
+        return real;
+    }
+
+    internal static void Begin() => _known = Speed.FasterTransferMarket ? new(8192) : null;
+    internal static void End() => _known = null;
+    internal static void Forget() => _known?.Clear();
+}
+
+[HarmonyPatch(typeof(ContractEngine), nameof(ContractEngine.NextDay))]
+internal static class TransferDayPatch
+{
+    [HarmonyPriority(Priority.First)]
+    private static void Prefix() => PlayerPower.Begin();
+    private static void Finalizer() => PlayerPower.End();
+}
+
+/// <summary>Everything that can change how strong someone is while the transfer market runs.</summary>
+[HarmonyPatch]
+internal static class PowerChangedPatch
+{
+    private static IEnumerable<System.Reflection.MethodBase> TargetMethods() => new[]
+    {
+        AccessTools.Method(typeof(DataTeam), nameof(DataTeam.AddUser)),
+        AccessTools.Method(typeof(DataTeam), nameof(DataTeam.RemoveUser)),
+        AccessTools.Method(typeof(MemberContract), nameof(MemberContract.NewContract)),
+        AccessTools.Method(typeof(Attributes), nameof(Attributes.SetValue)),
+    };
+
+    private static void Finalizer() => PlayerPower.Forget();
+}
+
+/// <summary>Both loops end each day with the same wait.</summary>
+internal static class DayPause
+{
+    internal static void Shorten(Il2CppSystem.Object? current)
+    {
+        if (Speed.PauseBetweenDays < 1f && current?.TryCast<WaitForSeconds>() is { m_Seconds: 1f } wait) wait.m_Seconds = Math.Max(0f, Speed.PauseBetweenDays);
+    }
+}
+
+[HarmonyPatch(typeof(CalendarController._NextDayLoop_d__54), nameof(CalendarController._NextDayLoop_d__54.MoveNext))]
+internal static class SkipPausePatch
+{
+    private static void Postfix(CalendarController._NextDayLoop_d__54 __instance) => DayPause.Shorten(__instance.__2__current);
+}
+
+[HarmonyPatch(typeof(CalendarController._NextDay_d__53), nameof(CalendarController._NextDay_d__53.MoveNext))]
+internal static class DayPausePatch
+{
+    private static void Postfix(CalendarController._NextDay_d__53 __instance) => DayPause.Shorten(__instance.__2__current);
+}
+
+[HarmonyPatch(typeof(IntroView), nameof(IntroView.Start))]
+internal static class IntroPatch
+{
+    private static bool Prefix(IntroView __instance)
+    {
+        if (!Speed.SkipIntro) return true;
+        __instance.GoToMainMenu();
+        return false;
+    }
+}

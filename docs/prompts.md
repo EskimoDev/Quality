@@ -33,6 +33,7 @@ Invitations.Register(Id, invite =>
 
 `Accept` registers the team directly. If it was only signed up for another tournament, it is withdrawn from that one.
 
+- `invite.Team`, `invite.Tournament` and `invite.Email` are what it is about.
 - `Invitations.Pending` lists every waiting invitation.
 - `Invitations.Scheduled` lists tournaments, including ones that have not opened.
 - `Invitations.WouldInvite(tournament, team)` says whether the ranking is good enough.
@@ -51,7 +52,7 @@ Offers.Register(Id, offer => offer.Kind == OfferKind.BidForYours && offer.Price 
 | `BidAgreed` | A club agreed to your bid, so terms come next | `Decline` |
 | `Haggling` | The other side wants something else | `Decline` |
 
-- `offer.Price` is the fee and `offer.Wage` the monthly wage. `offer.Person`, `offer.From` and `offer.To` say who and where.
+- `offer.Price` is the fee and `offer.Wage` the monthly wage. `offer.Person`, `offer.From` and `offer.To` say who and where, and `offer.IsLoan` and `offer.CanAccept` what is possible. `offer.Offer` is the game's own record.
 - An answer the offer doesn't allow counts as `Leave`, so the player decides.
 - Accepting a bid skips the game's warning that a sale breaks up your ranked line-up. Check for that yourself if it matters.
 - `Offers.Pending` lists every waiting offer.
@@ -65,6 +66,20 @@ Emails.Register(Id, email => email.Content.TryCast<LawsuitEmailContent>() != nul
 ```
 
 `Confirm` and `Cancel` press the email's own buttons. Press them by hand first to learn what they do: on a legal case, `Confirm` goes to court and `Cancel` pays half the claim.
+
+## Let the player set a condition
+
+```csharp
+static readonly OnlyIf<PendingOffer> SellIf = new(Config, "Offers", "Sell",
+    Facts.Budgets<PendingOffer>().Append(new("The bid", offer => offer.Price)));
+
+page.EnumChoice("Bids for my players", bids)
+    .OnlyIf("   Accept only if", SellIf, () => bids.Value == Bids.Accept);
+
+Offers.Register(Id, offer => bids.Value == Bids.Accept && SellIf.Holds(offer) ? OfferReply.Accept : OfferReply.Leave);
+```
+
+The player picks what to look at, at least or at most, and an amount. `Holds` is true while nothing is picked, and false if the amount can't be read.
 
 ## Money and sponsor goals
 
@@ -88,5 +103,14 @@ DayAdvance.After(Id, () => CheckMySquad());
 ```
 
 Runs when the game has finished working out the new day, before the player or a skip carries on. Use it for things that should be ready on the day itself, such as before a match.
+
+## After a skip
+
+```csharp
+Skips.Ended += report => Log.LogInfo($"{report.Days} days, {report.Done.Count} things handled");
+Skips.Note(Id, "Rested two tired players");
+```
+
+`report` has the dates, the club's budgets before and after, its matches, and everything mods answered. Add your own lines with `Skips.Note`. Answers given through the rules on this page are noted for you. `Skips.Last` is the latest report.
 
 If something your rules depend on changes outside the options menu, call `DayAdvance.Refresh()` so a greyed-out Continue is checked again.

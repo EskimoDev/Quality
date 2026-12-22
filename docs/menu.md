@@ -47,6 +47,8 @@ page.Toggle("Advanced", advanced)
     .Group(() => advanced.Value, p => p.Slider("Detail", detail, 1, 10));
 ```
 
+A group can't be placed inside another group. Put both conditions in one instead.
+
 ## Hotkeys and screen buttons
 
 ```csharp
@@ -59,7 +61,8 @@ ScreenButtons.Add(Id, "My mod", () => ModMenu.Open(page), () => showButton.Value
 
 - Hotkeys are ignored while the player is typing, or holding Ctrl, Alt or Shift. The optional last argument says when a key should work.
 - Screen buttons sit at the top of the screen while a career is open. They hide in the main menu, in watched matches and behind the options menu.
-- `GamePages.Open("squad")` opens one of the game's pages, as long as the player could click it at that moment.
+- `GamePages.Open("squad")` opens one of the game's pages, as long as the player could click it at that moment. `GamePages.Names` lists the names, and `GamePages.IsOpen` is true while those pages are on screen.
+- `ModMenu.IsOpen` tells you whether the menu or a window is open, and `ModMenu.Close()` closes it.
 
 ## A window of your own
 
@@ -76,8 +79,13 @@ void ShowReport()
 ```
 
 - A window takes the same rows as an options page, but isn't listed in the menu.
+- `Line("Transfers", "+$20,000")` shows a fact with its value on the right. Pass `good: false` for bad news.
 - `Clear()` empties it, so you can fill it again with what is true now.
 - `Note(() => text)` is read again each time the window is drawn. `ModMenu.Refresh()` draws it again.
+
+## Styles
+
+The player picks a style for every mod at once, so use the menu's own rows and leave colours out of your text. `Look.Style` says which one is on.
 
 ## Messages on screen
 

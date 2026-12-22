@@ -20,11 +20,13 @@ internal static class Experiments
 
     internal static ContractOffer? Newest(Il2CppSystem.Collections.Generic.List<ContractOffer> offers) => offers.Snapshot().LastOrDefault();
 
-    /// <summary>Plays best-of-threes against random teams without saving them, and counts wins from the rounds on each map.</summary>
+    /// <summary>Plays best-of-threes against the best and the weakest other teams without saving them, and counts wins from the rounds on each map.</summary>
     internal static int Wins(DataTeam team, int matches)
     {
         var wins = 0;
-        foreach (var (rival, i) in Rivals().Where(t => t.Id != team.Id).Take(matches).Select((t, i) => (t, i)))
+        // Mostly the best, and a few of the weakest, so that any team would normally win some and lose some.
+        var rivals = Rivals().Where(t => t.Id != team.Id).OrderByDescending(t => t.ERS).ToList();
+        foreach (var (rival, i) in rivals.Take(matches - 4).Concat(rivals.TakeLast(4)).Select((t, i) => (t, i)))
         {
             var first = i % 2 == 0; // Half as the first team and half as the second.
             var match = new DataMatch { Team1Id = first ? team.Id : rival.Id, Team2Id = first ? rival.Id : team.Id, SeriesType = SeriesType.Bo3, Date = GlobalValues.CurrentDate };

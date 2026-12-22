@@ -1,4 +1,6 @@
 using System;
+using System.Linq;
+using System.Collections.Generic;
 using System.Globalization;
 using BepInEx.Configuration;
 using QualityLib;
@@ -58,20 +60,38 @@ internal sealed class Cheats
         _skipTo.SettingChanged += (_, _) => _result = ""; // Makes room for a warning about the new date.
 
         _applied = (_on.Value, _pointsMain.Value, _pointsAcademy.Value);
-        Career.MinimumRankingPoints += team => _on.Value ? (IsMain(team) ? _pointsMain : _pointsAcademy).Value : 0;
-        Career.AlwaysInvited += team => _on.Value && (IsMain(team) ? _inviteMain : IsAcademy(team) ? _inviteAcademy : null)?.Value == true;
-        Matches.Outcome += team => !_on.Value ? MatchOutcome.Normal : (IsMain(team) ? _matchesMain : IsAcademy(team) ? _matchesAcademy : null)?.Value ?? MatchOutcome.Normal;
-        Negotiations.AlwaysAccepted += _ => _on.Value && _offers.Value;
-        Negotiations.SponsorAlwaysSigns += _ => _on.Value && _sponsors.Value;
-        People.NeverInjured += _ => _on.Value && _injuries.Value;
-        People.MoraleHeld += _ => _on.Value && _morale.Value;
-        People.NeverUnsettled += _ => _on.Value && _loyal.Value;
-        People.FullyScouted += () => _on.Value && _scouted.Value;
-        People.FullCohesion += _ => _on.Value && _cohesion.Value;
-        Shop.Free += () => _on.Value && _free.Value;
-        Shop.Unlocked += () => _on.Value && _unlocked.Value;
+        // Subscribing makes the library change the game, so each cheat only does that once it is first turned on.
+        WhenOn(() => _pointsMain.Value > 0 || _pointsAcademy.Value > 0, () => Career.MinimumRankingPoints += team => _on.Value ? (IsMain(team) ? _pointsMain : _pointsAcademy).Value : 0);
+        WhenOn(() => _inviteMain.Value || _inviteAcademy.Value, () => Career.AlwaysInvited += team => _on.Value && (IsMain(team) ? _inviteMain : IsAcademy(team) ? _inviteAcademy : null)?.Value == true);
+        WhenOn(() => _matchesMain.Value != MatchOutcome.Normal || _matchesAcademy.Value != MatchOutcome.Normal,
+            () => Matches.Outcome += team => !_on.Value ? MatchOutcome.Normal : (IsMain(team) ? _matchesMain : IsAcademy(team) ? _matchesAcademy : null)?.Value ?? MatchOutcome.Normal);
+        WhenOn(() => _offers.Value, () => Negotiations.AlwaysAccepted += _ => _on.Value && _offers.Value);
+        WhenOn(() => _sponsors.Value, () => Negotiations.SponsorAlwaysSigns += _ => _on.Value && _sponsors.Value);
+        WhenOn(() => _injuries.Value, () => People.NeverInjured += _ => _on.Value && _injuries.Value);
+        WhenOn(() => _morale.Value, () => People.MoraleHeld += _ => _on.Value && _morale.Value);
+        WhenOn(() => _loyal.Value, () => People.NeverUnsettled += _ => _on.Value && _loyal.Value);
+        WhenOn(() => _scouted.Value, () => People.FullyScouted += () => _on.Value && _scouted.Value);
+        WhenOn(() => _cohesion.Value, () => People.FullCohesion += _ => _on.Value && _cohesion.Value);
+        WhenOn(() => _free.Value, () => Shop.Free += () => _on.Value && _free.Value);
+        WhenOn(() => _unlocked.Value, () => Shop.Unlocked += () => _on.Value && _unlocked.Value);
+        file.SettingChanged += (_, _) => StartWanted();
+        StartWanted();
         foreach (var held in new[] { _on, _morale, _form, _fit }) held.SettingChanged += (_, _) => KeepCondition();
         DayAdvance.KeepSkipping += KeepSkipping;
+    }
+
+    private readonly List<(Func<bool> IsWanted, Action Start)> _waiting = new();
+
+    private void WhenOn(Func<bool> isWanted, Action start) => _waiting.Add((isWanted, start));
+
+    private void StartWanted()
+    {
+        if (!_on.Value) return;
+        foreach (var cheat in _waiting.Where(c => c.IsWanted()).ToList())
+        {
+            _waiting.Remove(cheat);
+            cheat.Start();
+        }
     }
 
     /// <summary>These wear off as days pass and matches are played, so they are topped up each new day and as soon as they are turned on.</summary>

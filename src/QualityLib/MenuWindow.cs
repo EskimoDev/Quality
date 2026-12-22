@@ -28,13 +28,19 @@ internal static class SettingsButton
 {
     private static RectTransform? _button;
 
+    internal static void Redraw()
+    {
+        if (_button != null) UnityEngine.Object.Destroy(_button.gameObject);
+        _button = null;
+    }
+
     internal static void Refresh()
     {
         var show = SettingsPatch.IsOpen && ModMenu.Pages.Count > 0 && !ModMenu.IsOpen;
         if (_button != null) { if (_button.gameObject.activeSelf != show) _button.gameObject.SetActive(show); }
         if (!show) return;
 
-        if (_button == null) _button = Ui.Button(Overlay.Root, "ModOptionsButton", "Quality", Ui.Green, Ui.GreenLine, () => ModMenu.Open()).Rect;
+        if (_button == null) _button = Ui.Button(Overlay.Root, "ModOptionsButton", "Quality", Ui.Kind.Main, () => ModMenu.Open()).Rect;
         _button.sizeDelta = new Vector2(200f, 48f);
         // In a career, below Continue. In the main menu, above the middle, where there is only background.
         _button.anchorMin = _button.anchorMax = _button.pivot = GamePages.IsOpen ? Vector2.one : new Vector2(0.5f, 1f);
@@ -45,8 +51,8 @@ internal static class SettingsButton
 internal sealed class MenuWindow
 {
     private const string WindowName = "ModOptionsWindow";
-    private const float Width = 1240f, Height = 820f, Pad = 32f, Top = 96f, Bottom = 84f, SideWidth = 260f;
-    private const float ControlWidth = 320f, ControlHeight = 44f, Gap = 12f;
+    private const float Width = 1240f, Height = 820f, Pad = 32f, Top = 84f, Bottom = 84f, SideWidth = 250f;
+    private const float ControlWidth = 300f, ControlHeight = 40f, Gap = 14f;
     private static MenuPage? _lastPage;
 
     internal static MenuWindow? Current { get; private set; }
@@ -57,6 +63,7 @@ internal sealed class MenuWindow
     private List<MenuRow> _shown = new();
     private readonly TextMeshProUGUI _status;
     private MenuPage _page = null!;
+    internal MenuPage Page => _page;
 
     internal MenuWindow(MenuPage? page)
     {
@@ -65,14 +72,14 @@ internal sealed class MenuWindow
         var root = Overlay.Root;
 
         // Covers the screen, so clicks cannot reach the game underneath.
-        _shade = Ui.Box(root, WindowName, Ui.Shade);
+        _shade = Ui.Box(root, WindowName, Look.Shade);
         Ui.Fill(_shade, 0f);
         _shade.SetAsLastSibling();
-        _box = Ui.Framed(_shade, "Box", Ui.Panel, Ui.Line);
+        _box = Ui.Framed(_shade, "Box", Ui.Kind.Window);
         _box.sizeDelta = new Vector2(Width, Height);
 
-        Ui.Place(Ui.Button(_box, "Close", "Close", Ui.Green, Ui.GreenLine, Close).Rect, Width - Pad - 160f, Height - Bottom + 20f, 160f, 44f);
-        _status = Ui.Text(_box, "", 18f, Ui.Amber);
+        Ui.Place(Ui.Button(_box, "Close", "Close", Ui.Kind.Main, Close).Rect, Width - Pad - 160f, Height - Bottom + 20f, 160f, 44f);
+        _status = Ui.Text(_box, "", 18f, Look.Amber);
         Ui.Place(_status.rectTransform, Pad, Height - Bottom + 20f, Width - Pad * 2 - 160f * 2 - Gap * 2, 44f);
         Show(page ?? _lastPage ?? ModMenu.Pages[0]);
     }
@@ -135,14 +142,27 @@ internal sealed class MenuWindow
 
         const float height = Height - Top - Bottom;
         if (page.Settings.Count > 0)
-            Ui.Place(Ui.Button(_body, "Reset", "Reset page", Ui.Field, Ui.Line, Reset).Rect, Width - Pad - 160f * 2 - Gap, Height - Bottom + 20f, 160f, 44f);
+            Ui.Place(Ui.Button(_body, "Reset", "Reset page", Ui.Kind.Field, Reset).Rect, Width - Pad - 160f * 2 - Gap, Height - Bottom + 20f, 160f, 44f);
         float y = 0f, x = Pad;
-        if (page.IsWindow) Ui.Place(Ui.Text(_body, page.Title, 30f, Color.white).rectTransform, Pad, 20f, Width - Pad * 2, 48f);
+        var message = page.IsWindow ? null : GameCheck.Message;
+        if (Look.IsGame)
+        {
+            // A lit strip with the title in the middle, as on the game's own windows.
+            var strip = Ui.Layer(_body, "Strip", Look.FadeOut, new Color(1f, 1f, 1f, 0.035f));
+            Ui.Place(strip, 1f, 1f, Width - 2f, 48f);
+            Ui.Place(Ui.Text(_body, (page.IsWindow ? page.Title : (page.Parent ?? page).Title).ToUpperInvariant(), 22f, Look.Text, TextAlignmentOptions.Center).rectTransform, Pad, 1f, Width - Pad * 2, 48f);
+            if (message != null) Ui.Place(Ui.Text(_body, message.Value.Text, 16f, message.Value.IsProblem ? Look.Amber : Look.Soft, TextAlignmentOptions.Center).rectTransform, Pad, 48f, Width - Pad * 2, 30f);
+            var (x26, _) = Ui.Button(_body, "X", "X", Ui.Kind.Plain, Close);
+            Ui.Place(x26, Width - 56f, 1f, 48f, 48f);
+        }
         else
         {
-            Ui.Place(Ui.Logo(_body), Pad, 26f, 136f, 40f);
-            var message = GameCheck.Message;
-            Ui.Place(Ui.Text(_body, message?.Text ?? "Options for Quality and the mods that use it", 18f, message?.IsProblem == true ? Ui.Amber : Ui.Grey).rectTransform, Pad + 160f, 20f, Width - Pad * 2 - 160f, 48f);
+            if (page.IsWindow) Ui.Place(Ui.Text(_body, page.Title, 26f, Look.Text).rectTransform, Pad, 18f, Width - Pad * 2, 48f);
+            else Ui.Place(Ui.Logo(_body), Pad, 26f, 109f, 32f);
+            if (message != null) Ui.Place(Ui.Text(_body, message.Value.Text, 17f, message.Value.IsProblem ? Look.Amber : Look.Soft).rectTransform, Pad + 134f, 18f, Width - Pad * 2 - 134f, 48f);
+        }
+        if (!page.IsWindow)
+        {
             var side = Ui.Scroll(_body, Pad, Top, SideWidth, height);
             foreach (var mod in ModMenu.Pages)
             {
@@ -151,7 +171,7 @@ internal sealed class MenuWindow
                     foreach (var sub in mod.SubPages) AddTab(side, sub, 24f, 40f);
             }
             Ui.SetHeight(side, y);
-            x += SideWidth + 24f;
+            x += SideWidth + 36f;
         }
 
         var content = Ui.Scroll(_body, x, Top, Width - Pad - x, height);
@@ -170,9 +190,12 @@ internal sealed class MenuWindow
         void AddTab(RectTransform side, MenuPage other, float indent, float tall)
         {
             var here = other == page;
-            var (tab, _) = Ui.Button(side, $"Page {other.Title}", other.Title, here ? Ui.Green : Ui.Field, here ? Ui.GreenLine : Ui.Field, () => Show(other), TextAlignmentOptions.MidlineLeft);
+            var (tab, name) = Ui.Button(side, $"Page {other.Title}", other.Title, Ui.Kind.Tab, () => Show(other), TextAlignmentOptions.MidlineLeft);
+            name.color = here || other == page.Parent ? Look.Text : Look.Soft;
+            if (here) Highlight(tab, tall);
+            else Hover(tab);
             Ui.Place(tab, indent, y, side.sizeDelta.x - indent, tall);
-            y += tall + 8f;
+            y += tall + 4f;
         }
     }
 
@@ -183,8 +206,17 @@ internal sealed class MenuWindow
         switch (row)
         {
             case HeaderRow header:
-                var above = y > 0f ? 16f : 0f;
-                Ui.Place(Ui.Text(content, header.Text, 22f, Ui.Amber).rectTransform, 0f, y + above, width, 40f);
+                var above = y > 0f ? 18f : 0f;
+                if (Look.IsGame)
+                {
+                    Ui.Rule(content, 0f, y + above, width);
+                    Ui.Place(Ui.Text(content, "<b>»</b>", 26f, Look.Amber).rectTransform, 0f, y + above - 2f, 24f, 40f);
+                    Ui.Place(Ui.Text(content, $"<b>{header.Text}</b>", 20f, Look.Heading).rectTransform, 26f, y + above, width - 26f, 40f);
+                    Ui.Rule(content, 0f, y + above + 40f, width);
+                    return above + 54f;
+                }
+                Ui.Place(Ui.Text(content, header.Text, 18f, Look.Heading).rectTransform, 0f, y + above, width, 32f);
+                Ui.Rule(content, 0f, y + above + 34f, width);
                 return above + 48f;
             case NoteRow note:
                 return Wrapped(content, note.Text(), 18f, 0f, y, width) + Gap;
@@ -192,25 +224,26 @@ internal sealed class MenuWindow
 
         var control = (ControlRow)row;
         var labelWidth = width - ControlWidth - 24f;
-        var used = Wrapped(content, control.Label, 21f, 0f, y + 8f, labelWidth, Color.white) + 8f;
+        var used = Wrapped(content, control.Label, 20f, 0f, y + 7f, labelWidth, Look.Text) + 8f;
         if (control.Help != "") used += Wrapped(content, control.Help, 16f, 0f, y + used, labelWidth);
         var slot = Ui.Empty(content, control.Label);
         Ui.Place(slot, width - ControlWidth, y, ControlWidth, ControlHeight);
         switch (control)
         {
             case ChoiceRow choice: AddChoice(slot, choice); break;
+            case LineRow line: Ui.Fill(Ui.Text(slot, line.Value, 20f, line.Good ? Look.Accent : Look.Bad, TextAlignmentOptions.MidlineRight).rectTransform, 0f); break;
             case ToggleRow toggle: AddToggle(slot, toggle); break;
             case SliderRow slider: AddSlider(slot, slider); break;
             case TextRow text: AddText(slot, text); break;
             case KeyRow key: AddKey(slot, key); break;
-            case ButtonRow button: Ui.Fill(Ui.Button(slot, button.Label, button.Caption, Ui.Field, Ui.Line, () => { button.OnClick(); Changed(); }).Rect, 0f); break;
+            case ButtonRow button: Ui.Fill(Ui.Button(slot, button.Label, button.Caption, Ui.Kind.Field, () => { button.OnClick(); Changed(); }).Rect, 0f); break;
         }
         return Mathf.Max(used, ControlHeight) + Gap;
     }
 
     private static float Wrapped(RectTransform content, string value, float size, float x, float y, float width, Color? color = null)
     {
-        var text = Ui.Text(content, value, size, color ?? Ui.Grey, TextAlignmentOptions.TopLeft);
+        var text = Ui.Text(content, value, size, color ?? Look.Soft, TextAlignmentOptions.TopLeft);
         text.textWrappingMode = TextWrappingModes.Normal;
         var height = text.GetPreferredValues(value, width, 0f).y;
         Ui.Place(text.rectTransform, x, y, width, height);
@@ -226,9 +259,9 @@ internal sealed class MenuWindow
             var now = row.Get();
             caption.text = now >= 0 && now < row.Choices.Count ? row.Choices[now] : "";
             var quiet = row.Quiet < 0 || now == row.Quiet;
-            Ui.Paint(rect, quiet ? Ui.Field : Ui.Green, quiet ? Ui.Line : Ui.GreenLine);
+            caption.color = quiet ? Look.Text : Look.Accent; // Anything changed from its default stands out.
         }
-        (rect, caption) = Ui.Button(slot, row.Label, "", Ui.Field, Ui.Line, () => OpenList(rect, row, Refresh), TextAlignmentOptions.MidlineLeft);
+        (rect, caption) = Ui.Button(slot, row.Label, "", Ui.Kind.Field, () => OpenList(rect, row, Refresh), Look.IsGame ? TextAlignmentOptions.Center : TextAlignmentOptions.MidlineLeft);
         Ui.Fill(rect, 0f);
         var arrow = Ui.Text(rect, ">", 20f, Color.white, TextAlignmentOptions.Center).rectTransform;
         Ui.Place(arrow, ControlWidth - 38f, 10f, 24f, 24f);
@@ -247,7 +280,7 @@ internal sealed class MenuWindow
         _list.gameObject.AddComponent<Button>().onClick.AddListener((UnityAction)CloseList);
 
         var height = Mathf.Min(row.Choices.Count, most) * item + 4f;
-        var frame = Ui.Framed(_list, "List", Ui.Panel, Ui.Line);
+        var frame = Ui.Framed(_list, "List", Ui.Kind.Window);
         var corner = from.rect;
         Vector2 below = _shade.InverseTransformPoint(from.TransformPoint(new Vector3(corner.xMin, corner.yMin, 0f)));
         Vector2 above = _shade.InverseTransformPoint(from.TransformPoint(new Vector3(corner.xMin, corner.yMax, 0f)));
@@ -264,13 +297,15 @@ internal sealed class MenuWindow
         {
             var index = i;
             var here = i == row.Get();
-            var (rect, _) = Ui.Button(content, row.Choices[i], row.Choices[i], here ? Ui.Green : Ui.Panel, here ? Ui.Green : Ui.Panel, () =>
+            var (rect, name) = Ui.Button(content, row.Choices[i], row.Choices[i], Ui.Kind.Plain, () =>
             {
                 CloseList();
                 row.Set(index);
                 refresh();
                 Changed();
             }, TextAlignmentOptions.MidlineLeft);
+            if (here) name.color = Look.Accent;
+            Hover(rect);
             Ui.Place(rect, 0f, i * item, full, item);
         }
     }
@@ -283,28 +318,68 @@ internal sealed class MenuWindow
 
     private void AddToggle(RectTransform slot, ToggleRow row)
     {
-        RectTransform rect = null!;
-        TextMeshProUGUI caption = null!;
-        void Refresh()
-        {
-            var on = row.Get();
-            caption.text = on ? "On" : "Off";
-            Ui.Paint(rect, on ? Ui.Green : Ui.Field, on ? Ui.GreenLine : Ui.Line);
-        }
-        (rect, caption) = Ui.Button(slot, row.Label, "", Ui.Field, Ui.Line, () =>
+        Action draw = null!;
+        var rect = Ui.Framed(slot, row.Label, Ui.Kind.Plain);
+        rect.gameObject.AddComponent<Button>().onClick.AddListener((UnityAction)(() => Ui.Safely(row.Label, () =>
         {
             row.Set(!row.Get());
             Refresh();
             Changed();
-        });
-        Ui.Place(rect, ControlWidth - 120f, 0f, 120f, ControlHeight);
+        })));
+        if (Look.IsGame)
+        {
+            // The game's own tick box: a dark square with a green cross.
+            Ui.Place(rect, ControlWidth - 100f, 0f, 100f, ControlHeight);
+            var box = Ui.Layer(rect, "Box", null!, Look.Field);
+            Ui.Place(box, 72f, 6f, 28f, 28f);
+            var cross = Ui.Text(box, "<b>X</b>", 21f, Look.Accent, TextAlignmentOptions.Center);
+            Ui.Fill(cross.rectTransform, 0f);
+            var word = Ui.Text(rect, "", 18f, Look.Soft, TextAlignmentOptions.MidlineRight);
+            Ui.Place(word.rectTransform, 0f, 0f, 60f, ControlHeight);
+            draw = () => { cross.gameObject.SetActive(row.Get()); word.text = row.Get() ? "On" : "Off"; word.color = row.Get() ? Look.Text : Look.Soft; };
+        }
+        else
+        {
+            Ui.Place(rect, ControlWidth - 52f, 6f, 52f, 28f);
+            var track = Ui.Layer(rect, "Track", Look.Rounded(14), Look.Field);
+            var knob = Ui.Layer(rect, "Knob", Look.Rounded(11), Color.white);
+            draw = () => { track.GetComponent<Image>().color = row.Get() ? Look.Main : Look.FieldLine; Ui.Place(knob, row.Get() ? 27f : 3f, 3f, 22f, 22f); };
+        }
+        void Refresh() => draw();
         Refresh();
+    }
+
+    /// <summary>Marks the page that is open.</summary>
+    private static void Highlight(RectTransform tab, float tall)
+    {
+        if (Look.IsGame)
+        {
+            Ui.Layer(tab, "Here", Look.FadeRight, new Color(0.72f, 0.60f, 0.05f, 0.85f)).SetAsFirstSibling();
+            return;
+        }
+        Ui.Layer(tab, "Here", Look.Rounded(8), Look.Field).SetAsFirstSibling();
+        var bar = Ui.Layer(tab, "Bar", Look.Rounded(2), Look.Accent);
+        Ui.Place(bar, 0f, 10f, 4f, tall - 20f);
+    }
+
+    /// <summary>A soft light under the mouse.</summary>
+    private static void Hover(RectTransform rect)
+    {
+        var light = Ui.Layer(rect, "Hover", Look.IsGame ? Look.FadeRight : Look.Rounded(8), Color.white);
+        light.SetAsFirstSibling();
+        var button = rect.GetComponent<Button>();
+        button.targetGraphic = light.GetComponent<Image>();
+        var colors = button.colors;
+        colors.normalColor = colors.selectedColor = new Color(1f, 1f, 1f, 0f);
+        colors.highlightedColor = new Color(1f, 1f, 1f, 0.07f);
+        colors.pressedColor = new Color(1f, 1f, 1f, 0.14f);
+        button.colors = colors;
     }
 
     private void AddKey(RectTransform slot, KeyRow row)
     {
         var now = row.Get();
-        var (rect, _) = Ui.Button(slot, row.Label, now == KeyCode.None ? "None" : now.ToString(), Ui.Field, Ui.Line, () =>
+        var (rect, _) = Ui.Button(slot, row.Label, now == KeyCode.None ? "None" : now.ToString(), Ui.Kind.Field, () =>
         {
             Show(_page, keepScroll: true); // Puts any other key that was waiting back to normal.
             var button = _content!.Find(row.Label)?.Find(row.Label);
@@ -316,28 +391,28 @@ internal sealed class MenuWindow
             });
             if (button == null) return;
             button.GetComponentInChildren<TextMeshProUGUI>().text = "Press a key";
-            Ui.Paint(button.GetComponent<RectTransform>(), Ui.Green, Ui.GreenLine);
+            button.GetComponentInChildren<TextMeshProUGUI>().color = Look.Accent;
         });
         Ui.Place(rect, ControlWidth - 180f, 0f, 180f, ControlHeight);
     }
 
     private void AddSlider(RectTransform slot, SliderRow row)
     {
-        const float valueWidth = 84f, knob = 22f;
-        var value = Ui.Text(slot, row.Show(row.Get()), 20f, Color.white, TextAlignmentOptions.MidlineRight);
+        const float valueWidth = 96f, knob = 20f;
+        var value = Ui.Text(slot, row.Show(row.Get()), 18f, Look.Text, TextAlignmentOptions.MidlineRight);
         Ui.Place(value.rectTransform, ControlWidth - valueWidth, 0f, valueWidth, ControlHeight);
 
         var root = Ui.Box(slot, "Slider", Color.clear);
         Ui.Place(root, 0f, 0f, ControlWidth - valueWidth - 12f, ControlHeight);
-        var track = Ui.Box(root, "Track", Ui.Line);
+        var track = Ui.Layer(root, "Track", Look.Rounded(3), Look.IsGame ? Look.Field : Look.FieldLine);
         Middle(track, 0f, 6f);
         var fillArea = Ui.Empty(root, "FillArea");
         Middle(fillArea, 0f, 6f);
-        var fill = Ui.Box(fillArea, "Fill", Ui.GreenLine);
-        Ui.Fill(fill, 0f);
+        var fill = Ui.Layer(fillArea, "Fill", Look.Rounded(3), Look.Accent);
         var handleArea = Ui.Empty(root, "HandleArea");
         Ui.Fill(handleArea, knob / 2f, (ControlHeight - knob) / 2f);
-        var handle = Ui.Box(handleArea, "Handle", Color.white);
+        var handle = Ui.Layer(handleArea, "Handle", Look.Rounded(10), Color.white);
+        handle.GetComponent<Image>().raycastTarget = true;
         handle.sizeDelta = new Vector2(knob, 0f);
 
         var slider = root.gameObject.AddComponent<Slider>();
@@ -371,7 +446,7 @@ internal sealed class MenuWindow
 
     private void AddText(RectTransform slot, TextRow row)
     {
-        var frame = Ui.Framed(slot, row.Label, Ui.Field, Ui.Line);
+        var frame = Ui.Framed(slot, row.Label, Ui.Kind.Field);
         Ui.Fill(frame, 0f);
         frame.gameObject.SetActive(false); // The input box needs its parts before it wakes up.
         var area = Ui.Empty(frame, "TextArea");

@@ -5,14 +5,16 @@ nav_order: 10
 
 # For coding agents
 
-Read this before changing the repository or writing a mod with QualityLib. The same rules are in [`AGENTS.md`](https://github.com/EskimoDev/Quality/blob/main/AGENTS.md).
+Read this before changing the repository or writing a mod with QualityLib. [`AGENTS.md`](https://github.com/EskimoDev/Quality/blob/main/AGENTS.md) in the repository has the build commands and the full rules for changing Quality itself.
 
 ## Rules
 
 1. **Never touch a real career.** Test in a second copy of the game with [the test tools](test-tools), which keep their own saves.
-2. **Keep private things out of commits.** No user names, home folder paths, computer names, saves, logs, settings files or screenshots.
+2. **Keep private things out of commits.** No user names, home folder paths, computer names, saves, logs, settings files or screenshots. The one exception is pictures of the Quality menu, cropped to its own window, in `docs/assets`.
 3. **Keep the game's files out too.** No DLLs, interop files, extracted assets or class listings.
-4. **Don't take over the screen.** The test tools work while the game is minimised.
+4. **Leave the player in charge.** Automatic answers start on "Ask me", and cheats start off.
+5. **Rules only decide.** They must not change anything.
+6. **Don't take over the screen.** The test tools work while the game is minimised.
 
 ## Finding things
 

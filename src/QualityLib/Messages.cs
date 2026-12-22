@@ -57,22 +57,24 @@ public static class Messages
 
     private static RectTransform Draw(Message message)
     {
-        var box = Ui.Framed(Overlay.Root, "Message", Ui.Panel, Ui.GreenLine);
+        var box = Ui.Framed(Overlay.Root, "Message", Ui.Kind.Window);
         box.anchorMin = box.anchorMax = box.pivot = new Vector2(1f, 0f);
         box.gameObject.AddComponent<Button>().onClick.AddListener((UnityEngine.Events.UnityAction)Close);
 
-        var text = Ui.Text(box, message.Text, 18f, Color.white, TextAlignmentOptions.TopLeft);
+        var text = Ui.Text(box, message.Text, 18f, Look.Text, TextAlignmentOptions.TopLeft);
+        var bar = Ui.Layer(box, "Bar", Look.Box(2), Look.Accent);
         text.textWrappingMode = TextWrappingModes.Normal;
         var height = text.GetPreferredValues(message.Text, Width - Pad * 2, 0f).y;
         Ui.Place(text.rectTransform, Pad, Pad, Width - Pad * 2, height);
         var full = height + Pad * 2;
         if (message.Button != null)
         {
-            var (button, _) = Ui.Button(box, "Action", message.Button, Ui.Green, Ui.GreenLine, () => { Close(); message.OnClick!(); });
-            Ui.Place(button, Pad, height + Pad * 1.75f, 160f, ButtonHeight);
+            var (button, caption) = Ui.Button(box, "Action", message.Button, Ui.Kind.Main, () => { Close(); message.OnClick!(); });
+            Ui.Place(button, Pad, height + Pad * 1.75f, Mathf.Clamp(caption.GetPreferredValues(message.Button).x + 40f, 140f, Width - Pad * 2), ButtonHeight);
             full += ButtonHeight + Pad * 0.75f;
         }
         box.sizeDelta = new Vector2(Width, full);
+        Ui.Place(bar, Look.IsGame ? 0f : 6f, Look.IsGame ? 0f : 10f, 4f, Look.IsGame ? full : full - 20f);
         return box;
 
         void Close()

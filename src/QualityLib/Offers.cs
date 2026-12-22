@@ -120,7 +120,7 @@ public static class Offers
                     ContractEngine.Instance.SendUserCounterTransferOfferAsSeller(offer.Offer, reply.Price, offer.Offer.TransferDate, offer.Offer.TypeContract, offer.IsLoan ? offer.Offer.GetLoanDurationMonths() : 0);
                     break;
             }
-            Plugin.Logger.LogInfo($"{mod}: {(reply.Kind == OfferReply.Kinds.Ask ? $"asked {reply.Price:N0}" : reply.Kind.ToString().ToLowerInvariant())} for {offer.Kind} about {offer.Person.Id}.");
+Skips.Note(mod, $"{(reply.Kind switch { OfferReply.Kinds.Ask => $"Asked ${reply.Price:N0}", OfferReply.Kinds.Accept => "Accepted", _ => "Declined" })}: {(offer.Kind == OfferKind.BidForYours ? $"${offer.Price:N0} for" : "deal with")} {Skips.NameOf(offer.Person)}");
         }
     }
 }

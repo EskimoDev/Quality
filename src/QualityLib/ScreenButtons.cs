@@ -25,6 +25,8 @@ public static class ScreenButtons
         Entries.Add(new(modId, caption, onClick, visible));
     }
 
+    internal static void Redraw() => _shown = "\n"; // Never matches, so everything is drawn again.
+
     internal static void Refresh()
     {
         if (Entries.Count == 0) return;
@@ -43,7 +45,7 @@ public static class ScreenButtons
         for (var i = 0; i < show.Count; i++)
         {
             var entry = show[i];
-            var (rect, caption) = Ui.Button(_bar, entry.Caption, entry.Caption, Ui.Green, Ui.GreenLine, entry.OnClick);
+            var (rect, caption) = Ui.Button(_bar, entry.Caption, entry.Caption, Ui.Kind.Main, entry.OnClick);
             caption.fontSize = 18f;
             Ui.Place(rect, i * (Width + Gap), 0f, Width, Height);
         }

@@ -43,11 +43,23 @@ Harmony lets several mods change one function. Quality marks offers as accepted 
 
 Some mods write a jump into the game's code themselves, which Harmony doesn't know about. Hooking that function again damages the other mod's code, and the game crashes the next time it is called. QualityLib checks for this before it attaches anything, leaves the function alone and says so in the log. Use the `hooks` command from the [test tools](test-tools) to see what is shared.
 
-To step aside for another mod, use `OtherMods.IsLoaded(id)` and `OtherMods.Setting(id, key)`.
+To step aside for another mod, use `OtherMods.IsLoaded(id)` and `OtherMods.Setting(id, key)`. Add `[BepInDependency("their.mod.id", BepInDependency.DependencyFlags.SoftDependency)]` to your plugin, or yours may load first and not see it.
 
 ## Skipping
 
 A skip is one coroutine, `CalendarController.NextDayLoop`, that counts its days and stops at 7. QualityLib adjusts that count after each day.
+
+## Speed
+
+`CalendarController` waits one second after each day (`WaitForSeconds(1)` in `NextDay` and `NextDayLoop`), whatever happened. `Speed.PauseBetweenDays` shortens that.
+
+Nearly all the other time is `ContractEngine.NextDay`, the other clubs' transfers. It asks for `DataPlayer.CalculatePower` and `RatingEngine.ComputeRating` millions of times for the same players. While that step runs, on its thread only, the answers are kept. They are forgotten when anyone's club, contract or skills change, and when the step ends. Both functions are hooked natively, because Harmony creates an object for every call.
+
+The game seeds its dice for each day, so the same career always plays out the same way. The test `speed: a week ends the same` relies on that: it compares every player and club after a week with and without the change, and works out every remembered answer again.
+
+Use `bench days 28`, `bench load 2`, `bench save 3`, `bench pages` and `bench frames 30` from the [test tools](test-tools) to measure.
+
+Changes that only cheats need are attached the first time a mod subscribes to their event, not at startup.
 
 ## Saving
 

@@ -33,6 +33,7 @@ internal static class Runner
 
     private static void Postfix()
     {
+        Bench.Frame();
         if (!_busy)
         {
             if (++_frame % 10 != 0 || !File.Exists(Input)) return;
@@ -42,6 +43,7 @@ internal static class Runner
             foreach (var line in lines.Select(l => l.Trim()).Where(l => l != "" && l[0] != '#')) Lines.Enqueue(line);
             File.WriteAllText(Output, "");
             (_busy, _ok, _failed, _started) = (true, 0, 0, Time.realtimeSinceStartup);
+            (QualitySettings.vSyncCount, Application.targetFrameRate) = (0, 240); // Much of the game moves on one step per frame.
         }
 
         // Quick commands run in the same frame, but never so many that the game stands still.
