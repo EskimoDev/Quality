@@ -156,6 +156,34 @@ internal static class CheatCommands
             var leave = players.Count(p => TransferTriggerEngine.CheckTransferRequest(p, today, always) != TransferRequestReason.None);
             Print($"of {players.Count} players: {raises} want a raise, {bench} want to play, {leave} want to leave");
         });
+        TestCommands.Register("condition", "condition [spoil]: shows the main team's form, morale, fitness and cohesion as the game works them out. With spoil, ruins them first.", a =>
+        {
+            var team = GlobalValues.DataTeam;
+            var players = team.GetAllPlayers().Snapshot();
+            if (a.FirstOrDefault() == "spoil")
+                foreach (var player in players)
+                {
+                    player.Form = 20;
+                    player.MentalStatus._currentStatus = MentalStatusType.Burnout;
+                    player.PhysicalStatus.CurrentStatus = PhysicalStatusType.Vacation;
+                    player.Country = new[] { "Japan", "Brazil", "Finland", "Turkey", "Mongolia" }[players.IndexOf(player) % 5];
+                    player.JoinDate = GlobalValues.CurrentDate; // People understand each other better the longer they are together.
+                }
+            Print($"form {string.Join(" ", players.Select(p => p.Form))}, morale {string.Join(" ", players.Select(p => p.MentalStatus.CurrentStatus).Distinct())}, fitness {team.GetTeamPhysicalState():P0}, "
+                + $"cohesion {LanguageCohesion.Calculate(team.GetMainSquadPlayers().Cast<Il2CppSystem.Collections.Generic.IEnumerable<DataPlayer>>()):P0}, points for form {MatchOddsCalculator.FormPoints(team):0.00}, for cohesion {MatchOddsCalculator.CohesionPoints(team):0.00}");
+        });
+        TestCommands.Register("training", "training [clear|fill|weakest]: lists training plans, after clearing or filling them.", a =>
+        {
+            if (a.FirstOrDefault() == "clear") DataTrainings.Trainings.Clear();
+            if (a.FirstOrDefault() is "fill" or "weakest") Print($"changed {Training.Fill(a[0] == "weakest")} plans");
+            foreach (var role in Training.Roles)
+            {
+                var trainer = DataStaffs.GetMyStaffByRole(role);
+                if (trainer == null) { Print($"{role}: nobody employed"); continue; }
+                foreach (var player in GlobalValues.DataTeam.GetAllPlayersAndAcademy().Snapshot())
+                    Print($"{role}, {player.Nick}: {string.Join(", ", Training.PlanFor(player, trainer).Select(s => $"{s} {player.Attributes.GetValue(s):0.0}"))}");
+            }
+        });
         TestCommands.Register("scouted", "Counts other clubs' players the scout can't show in full.", _ =>
         {
             var players = Players().Take(200).ToList();

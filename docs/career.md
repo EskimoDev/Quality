@@ -13,6 +13,7 @@ nav_order: 6
 | `MaxPlayers(team)` | Every player skill to 20, and potential to its maximum | Yes |
 | `MaxStaff(team)` | Every staff skill to 20 | Yes |
 | `MaxMorale(team)` | Best morale for everyone | Yes |
+| `MaxForm(team)` | Best form for every player | Yes |
 | `MakeAvailable(team)` | Heals people, and calls them back from holidays and events | Yes |
 
 `GlobalValues.DataTeam` is the main team, and `GlobalValues.DataTeam.GetAcademyTeam()` is the academy, or `null`.
@@ -41,8 +42,10 @@ These events are asked each time the game is about to decide something. Return t
 | `People.NeverInjured` | `true` | Nobody in this team gets injured or ill |
 | `People.MoraleHeld` | `true` | Morale in this team never drops |
 | `People.NeverUnsettled` | `true` | Players in this team never ask for a transfer, playing time or a raise |
+| `People.FullCohesion` | `true` | Players in this team understand each other perfectly |
 | `People.FullyScouted` | `true` | Every skill of every player is shown |
 | `Shop.Free` | `true` | Everything in the shop is free |
+| `Shop.Unlocked` | `true` | Every item in the shop can be bought |
 | `DayAdvance.KeepSkipping` | `true` or `false` | Carries on past 7 days, or stops here. `null` leaves the game's limit |
 
 ```csharp
@@ -58,6 +61,18 @@ Negotiations.AlwaysAccepted += offer => offer.TransferPrice >= 50_000;
 - If one of them throws, it is logged and the game decides as usual.
 - `Matches.Outcome` is asked for every team in the world, not only the player's.
 - When a sale is accepted at a price the buyer can't afford, the buyer's transfer budget is raised to that price.
+
+## Training plans
+
+A plan is up to three skills that a coach, psychologist or physiotherapist works on with one player.
+
+```csharp
+var coach = DataStaffs.GetMyStaffByRole(StaffRole.Coach);
+Training.SetPlan(player, coach, new[] { AttributeType.Rifle, AttributeType.Clutch });
+Training.Fill(replace: false); // Everyone without a plan trains their weakest skills
+```
+
+`Training.PlanFor(player, trainer)` reads a plan, and `Training.SkillsFor(role)` lists what each kind of trainer can work on.
 
 ## Setting off events
 

@@ -11,7 +11,7 @@
 
 [Install](#installation) · [All options](https://eskimodev.github.io/Quality/players) · [For modders](#for-modders) · [Docs](https://eskimodev.github.io/Quality/)
 
-![Version](https://img.shields.io/badge/version-0.6.0-orange)
+![Version](https://img.shields.io/badge/version-0.7.0-orange)
 ![Game version](https://img.shields.io/badge/game-1.1.4.8-informational)
 ![Loader](https://img.shields.io/badge/loader-BepInEx%206-informational)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
@@ -34,6 +34,7 @@ Every option starts on **Ask me**, which keeps the game's normal prompt. You cho
 | Scout tips and staff requests | Accept or decline |
 | Benched players asking to play | Promise a place, or ask for patience |
 | Tournament invitations | Accept or decline by tier, separately for the main team and academy |
+| Training plans | Fill them in for every player and trainer |
 
 If a budget can't cover a payment, you still get the normal prompt. There are also optional hotkeys that jump to a page, such as F4 for Squad. [Every option explained →](https://eskimodev.github.io/Quality/players)
 
@@ -51,8 +52,8 @@ If a budget can't cover a payment, you still get the normal prompt. There are al
 Cheats are off until you turn them on. **Cheat mode** then keeps them one click away while you play, with a button at the top of the screen and a key (F8).
 
 - **Matches:** always win or always lose, for the main team or the academy.
-- **Deals:** clubs, players, staff and sponsors say yes, and the shop is free.
-- **People:** no injuries, steady morale, loyal players, and every skill visible.
+- **Deals:** clubs, players, staff and sponsors say yes, and the shop is free and fully unlocked.
+- **People:** no injuries, loyal players, every skill visible, and the best form, morale, fitness and cohesion.
 - **Career:** money, maximum skills, ranking points and tournament invitations.
 - **Time:** skip up to a year at once, or straight to a date.
 

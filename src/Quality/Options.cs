@@ -7,6 +7,7 @@ public enum FundsChoice { AskMe, Transfers, Wages, Marketing, Operating }
 public enum OfferChoice { AskMe, Decline, Accept }
 public enum LegalChoice { AskMe, PayFine, GoToCourt }
 public enum ConfirmChoice { AskMe, Confirm }
+public enum TrainingChoice { Off, FillEmpty, WeakestSkills }
 
 /// <summary>The player's choices and what they mean for each prompt. Stored in BepInEx/config, never in a save.</summary>
 internal sealed class Options
@@ -16,6 +17,7 @@ internal sealed class Options
     private readonly ConfigEntry<OfferChoice> _scouts, _flights, _hotels, _promotions, _staff, _benched;
     private readonly ConfigEntry<LegalChoice> _legal;
     private readonly ConfigEntry<ConfirmChoice> _income, _sponsorGoals;
+    private readonly ConfigEntry<TrainingChoice> _training;
 
     internal Options(ConfigFile file)
     {
@@ -29,6 +31,7 @@ internal sealed class Options
         _legal = file.Bind(Section, "LegalCases", LegalChoice.AskMe, "What to do with a legal case.");
         _income = file.Bind(Section, "IncomeEmails", ConfirmChoice.AskMe, "Confirm monthly media revenue and sponsor emails.");
         _sponsorGoals = file.Bind(Section, "SponsorGoalRewards", ConfirmChoice.AskMe, "Claim rewards for completed sponsor goals.");
+        _training = file.Bind(Section, "TrainingPlans", TrainingChoice.Off, "Fills in training plans for players in both teams. WeakestSkills also changes plans you made yourself.");
 
         ConfigEntry<OfferChoice> Offer(string key, string description) => file.Bind(Section, key, OfferChoice.AskMe, description);
     }
@@ -53,7 +56,18 @@ internal sealed class Options
             .EnumChoice("Scout player tips", _scouts, Offer, "Accept opens the offer window, so the skip stops there.")
             .EnumChoice("Staff requests", _staff, Offer, "Training, sponsors, transfer budget and equipment. Accept is a promise you still have to keep.")
             .EnumChoice("Benched players", _benched, v => v switch { OfferChoice.Decline => "Be patient", OfferChoice.Accept => "Promise to play", _ => "Ask me" },
-                "Players told to be patient too often ask to leave.");
+                "Players told to be patient too often ask to leave.")
+            .Header("Training")
+            .EnumChoice("Training plans", _training, v => v switch { TrainingChoice.FillEmpty => "Fill empty plans", TrainingChoice.WeakestSkills => "Train weakest skills", _ => "Leave to me" },
+                "Covers both teams, for each trainer you employ. Train weakest skills keeps every plan up to date, including ones you set yourself.");
+    }
+
+    /// <summary>Runs before each day is worked out, so the plans count for that day.</summary>
+    internal void FillTraining()
+    {
+        if (_training.Value == TrainingChoice.Off) return;
+        var plans = Training.Fill(_training.Value == TrainingChoice.WeakestSkills);
+        if (plans > 0) Plugin.Logger.LogInfo($"Set {plans} training plans.");
     }
 
     internal BudgetType? FundsTarget => _funds.Value switch

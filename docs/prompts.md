@@ -55,12 +55,18 @@ SponsorGoals.Register(Id, () => true);
 
 Also available: `Money.Unallocated`, `Money.Allocate(budget)`, `Money.CanAfford(cost, amount)` and `SponsorGoals.ClaimAll()`.
 
-## Before each day
+## Before and after each day
 
 ```csharp
 DayAdvance.Before(Id, day => { if (SomethingIsWrong()) day.Stop(); });
 ```
 
 Runs once for each day, after every prompt is settled and only if nothing else holds the day up. Unlike rules, this may change things. `day.Stop()` keeps the game on the current day and ends a skip.
+
+```csharp
+DayAdvance.After(Id, () => CheckMySquad());
+```
+
+Runs when the game has finished working out the new day, before the player or a skip carries on. Use it for things that should be ready on the day itself, such as before a match.
 
 If something your rules depend on changes outside the options menu, call `DayAdvance.Refresh()` so a greyed-out Continue is checked again.

@@ -17,7 +17,7 @@ internal sealed class Cheats
 
     private static readonly int[] Amounts = { 100_000, 1_000_000, 10_000_000, 100_000_000 };
 
-    private readonly ConfigEntry<bool> _on, _mode, _inviteMain, _inviteAcademy, _offers, _sponsors, _injuries, _morale, _loyal, _scouted, _free;
+    private readonly ConfigEntry<bool> _on, _mode, _inviteMain, _inviteAcademy, _offers, _sponsors, _injuries, _morale, _loyal, _scouted, _free, _unlocked, _form, _fit, _cohesion;
     private readonly ConfigEntry<int> _pointsMain, _pointsAcademy, _skipDays;
     private readonly ConfigEntry<MatchOutcome> _matchesMain, _matchesAcademy;
     private readonly ConfigEntry<string> _skipTo;
@@ -44,10 +44,14 @@ internal sealed class Cheats
         _offers = file.Bind(s, "OffersAccepted", false, "Clubs, players and staff accept your offers.");
         _sponsors = file.Bind(s, "SponsorsAccept", false, "Sponsors sign whatever your rating.");
         _injuries = file.Bind(s, "NoInjuries", false, "Nobody at your club gets injured or ill.");
-        _morale = file.Bind(s, "MoraleHeld", false, "Morale at your club never drops.");
+        _morale = file.Bind(s, "MoraleHeld", false, "Keeps morale at your club at its best.");
+        _form = file.Bind(s, "FormHeld", false, "Keeps your players in top form.");
+        _fit = file.Bind(s, "FitnessHeld", false, "Keeps everyone at your club fit and available.");
+        _cohesion = file.Bind(s, "FullCohesion", false, "Your players understand each other perfectly.");
         _loyal = file.Bind(s, "LoyalPlayers", false, "Your players never ask to leave, for more playing time or for a higher wage.");
         _scouted = file.Bind(s, "FullyScouted", false, "Shows every skill of every player.");
         _free = file.Bind(s, "FreeShop", false, "Basecamps and everything else in the shop are free.");
+        _unlocked = file.Bind(s, "ShopUnlocked", false, "Every item in the shop can be bought.");
         _skipDays = file.Bind(s, "LongestSkip", 7, "The most days one skip can cover. The game's own limit is 7.");
         _skipTo = file.Bind(s, "SkipToDate", "", "A date to skip to, written year-month-day. Empty turns it off.");
 
@@ -63,8 +67,24 @@ internal sealed class Cheats
         People.MoraleHeld += _ => _on.Value && _morale.Value;
         People.NeverUnsettled += _ => _on.Value && _loyal.Value;
         People.FullyScouted += () => _on.Value && _scouted.Value;
+        People.FullCohesion += _ => _on.Value && _cohesion.Value;
         Shop.Free += () => _on.Value && _free.Value;
+        Shop.Unlocked += () => _on.Value && _unlocked.Value;
+        foreach (var held in new[] { _on, _morale, _form, _fit }) held.SettingChanged += (_, _) => KeepCondition();
         DayAdvance.KeepSkipping += KeepSkipping;
+    }
+
+    /// <summary>These wear off as days pass and matches are played, so they are topped up each new day and as soon as they are turned on.</summary>
+    internal void KeepCondition()
+    {
+        if (!_on.Value || CalendarController.Instance == null || GlobalValues.DataTeam == null) return;
+        foreach (var team in new[] { GlobalValues.DataTeam, GlobalValues.DataTeam.GetAcademyTeam() })
+        {
+            if (team == null) continue;
+            if (_morale.Value) Career.MaxMorale(team);
+            if (_form.Value) Career.MaxForm(team);
+            if (_fit.Value) Career.MakeAvailable(team);
+        }
     }
 
     /// <summary>A date still to come decides on its own. Otherwise the longest skip does.</summary>
@@ -109,11 +129,15 @@ internal sealed class Cheats
             .Toggle("Offers always accepted", _offers, "Transfers, loans, contracts and the price you ask when selling. Players who have just moved or agreed to join someone else still refuse.")
             .Toggle("Sponsors always sign", _sponsors, "Your rating no longer matters. The game's limit on how many you can have stays.")
             .Toggle("Free shop", _free, "Basecamps, gear and everything else in the shop cost nothing.")
+            .Toggle("Unlock the whole shop", _unlocked, "Buy any item, whatever the level of your basecamp.")
             .Button("Sponsor goals", "Complete all", CompleteGoals)
             .Header("Players and staff")
             .Toggle("See every player's skills", _scouted, "Ignores your scout's level.")
             .Toggle("No injuries or illness", _injuries, "Covers the main team and the academy.")
-            .Toggle("Morale never drops", _morale, "Also prevents burnout. Use the Morale button below to raise it.")
+            .Toggle("Best morale", _morale, "Raises everyone's morale and keeps it there, which also prevents burnout.")
+            .Toggle("Top form", _form, "Keeps every player in their best form.")
+            .Toggle("Full fitness", _fit, "Everyone is fit every day. Anyone injured, on holiday or at an event comes straight back.")
+            .Toggle("Full language cohesion", _cohesion, "Players understand each other perfectly, wherever they are from.")
             .Toggle("Loyal players", _loyal, "Nobody asks to leave, for more playing time or for a higher wage.")
             .Header("Longer skips")
             .Slider("Longest skip", _skipDays, 7, 365, days => days == 7 ? "7 days (normal)" : $"{days} days", "Skips still stop for anything you have to answer.")

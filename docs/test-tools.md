@@ -46,6 +46,8 @@ state
 | `matches main <count>` | Play that many matches against random teams and count the wins, without saving |
 | `bids <fee> <count>`, `terms <wage> <months> <count>` | Make that many offers and count the answers. Add `loan` or `staff` for those. |
 | `sell <price> <count>` | Ask that price for that many of your players and see which clubs pay it. Add `loan` for loans. |
+| `condition`, `condition spoil` | Show the team's form, morale, fitness and cohesion, after ruining them if you ask |
+| `training`, `training clear`, `training fill`, `training weakest` | List training plans, after clearing or filling them |
 | `unrest` | Give your players every reason to complain, and count who does |
 | `bid <fee>`, `wage <wage> <months>`, `sign`, `target` | Sign one player step by step, over several days |
 | `deals` | List open offers, agreed moves and the newest emails |

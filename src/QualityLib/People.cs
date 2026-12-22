@@ -17,6 +17,9 @@ public static class People
     /// <summary>Return true to stop a team's players asking for a transfer, more playing time or a higher wage.</summary>
     public static event Func<DataTeam, bool>? NeverUnsettled;
 
+    /// <summary>Return true to have a team's players understand each other perfectly, whatever languages they speak.</summary>
+    public static event Func<DataTeam, bool>? FullCohesion;
+
     /// <summary>Return true to show every skill of every player, whatever your scout's level.</summary>
     public static event Func<bool>? FullyScouted;
 
@@ -25,6 +28,8 @@ public static class People
     internal static bool IsNeverInjured(DataUser user) => NeverInjured != null && Own(user.TeamId) is { } team && Ask.Any(NeverInjured, team);
 
     internal static bool IsNeverUnsettled(string? teamId) => NeverUnsettled != null && Own(teamId) is { } team && Ask.Any(NeverUnsettled, team);
+
+    internal static bool IsFullCohesion(string? teamId) => FullCohesion != null && Own(teamId) is { } team && Ask.Any(FullCohesion, team);
 
     internal static bool IsFullyScouted => Ask.Any(FullyScouted);
 
@@ -106,6 +111,17 @@ internal static class TransferRequestPatch
         if (!People.Safely(() => People.IsNeverUnsettled(player?.TeamId))) return true;
         __result = TransferRequestReason.None;
         return false;
+    }
+}
+
+[HarmonyPatch(typeof(LanguageCohesion), nameof(LanguageCohesion.Calculate), typeof(Il2CppSystem.Collections.Generic.IEnumerable<DataPlayer>))]
+internal static class CohesionPatch
+{
+    private static void Postfix(Il2CppSystem.Collections.Generic.IEnumerable<DataPlayer> players, ref float __result)
+    {
+        if (__result >= 1f) return;
+        var full = People.Safely(() => players?.TryCast<Il2CppSystem.Collections.Generic.List<DataPlayer>>() is { Count: > 0 } list && People.IsFullCohesion(list[0]?.TeamId));
+        if (full) __result = 1f;
     }
 }
 

@@ -15,9 +15,15 @@ public sealed class DayAdvancing
 public static class DayAdvance
 {
     private static readonly Rules<Action<DayAdvancing>> Registered = new("day");
+    private static readonly Rules<Action> Begun = new("new day");
 
     /// <summary>Called once per day, after every prompt is settled and only if nothing else holds the day up.</summary>
     public static void Before(string modId, Action<DayAdvancing> run) => Registered.Add(modId, run);
+
+    /// <summary>Called once per day, when the game has finished working out the new day and before the player or a skip carries on.</summary>
+    public static void After(string modId, Action run) => Begun.Add(modId, run);
+
+    internal static void HasBegun() => Begun.Each(run => run());
 
     /// <summary>Call after changing something your rules depend on, so a greyed-out Continue is checked again.</summary>
     public static void Refresh()
@@ -109,5 +115,15 @@ internal static class SkipLimitPatch
             __instance._daysPassed_5__4 = more ? Math.Min(__instance._daysPassed_5__4, Limit - 1) : Limit;
         }
         catch (Exception e) { Plugin.Logger.LogError($"Could not change how long the skip is: {e}"); }
+    }
+}
+
+/// <summary>Continue and skip both work out each day in this coroutine. It returns false when it has finished.</summary>
+[HarmonyPatch(typeof(CalendarController._DoNextDayEngine_d__71), nameof(CalendarController._DoNextDayEngine_d__71.MoveNext))]
+internal static class DayBegunPatch
+{
+    private static void Postfix(bool __result)
+    {
+        if (!__result) DayAdvance.HasBegun();
     }
 }

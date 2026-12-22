@@ -44,6 +44,14 @@ public static class Career
         return members.Count;
     }
 
+    /// <summary>Puts every player in a team in the best form. It drifts again after their next maps. Returns how many players.</summary>
+    public static int MaxForm(DataTeam team)
+    {
+        var players = team.GetAllPlayers().Snapshot();
+        foreach (var player in players) player.Form = 100;
+        return players.Count;
+    }
+
     /// <summary>Makes everyone in a team available: heals them and calls them back from holidays and events. Returns how many people changed.</summary>
     public static int MakeAvailable(DataTeam team)
     {

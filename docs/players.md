@@ -22,8 +22,10 @@ Every automatic answer starts on "Ask me", which keeps the game's normal prompt.
 | Scout player tips | Decline, Accept (opens the offer window, so the skip stops there) |
 | Staff requests | Decline, Accept (a promise you still have to keep) |
 | Benched players | Be patient, Promise to play |
+| Training plans | Leave to me, Fill empty plans, Train weakest skills |
 
 - Declining a scout or travel offer has the game's usual morale effect. Declined travel is still booked at the standard price.
+- Training plans cover both teams, for every coach, psychologist and physiotherapist you employ. Each player trains their three weakest skills, like the Auto button on the game's Training page, but only AWPers train the AWP. **Train weakest skills** also changes plans you set yourself.
 - If a budget can't cover a fine or upgrade, you get the normal prompt.
 - Players who are told to be patient too often ask to leave.
 
@@ -48,15 +50,20 @@ Off until you turn them on. Each one works only while cheats are on, and turning
 | Offers always accepted | Clubs accept your bids and your asking prices, and players and staff accept your contracts |
 | Sponsors always sign | Your rating no longer matters |
 | Free shop | Basecamps, gear and everything else in the shop cost nothing |
+| Unlock the whole shop | Buy any item, whatever the level of your basecamp |
 | Sponsor goals | Completes every open goal, ready to claim |
 | See every player's skills | Ignores your scout's level |
 | No injuries or illness | Covers players and staff in both teams |
-| Morale never drops | Also prevents burnout |
+| Best morale | Raises everyone's morale and keeps it there, which also prevents burnout |
+| Top form | Keeps every player in their best form |
+| Full fitness | Brings back anyone injured, ill, on holiday or at an event, every day |
+| Full language cohesion | Players understand each other perfectly |
 | Loyal players | Nobody asks to leave, for more playing time or for a higher wage |
 | Longest skip, skip to date | Skips past the 7-day limit, up to a year or to a date you choose |
 | Set off an event | Sends a legal case, media revenue, scout report, scout tip or tournament invitation now |
 
 - **Watched matches:** the side that must lose still plays and shoots, but does no damage.
+- **Morale, form and fitness** are topped up each new day and stay in your career. After you turn them off they change as usual.
 - **Forfeits:** a team that can't field five players still forfeits, even on "Always win".
 - **Offers that are still refused:** players who have only just moved, have already agreed to join another club, or are held by a Major roster.
 - **Selling:** a club that can't afford your price is given the money for that deal.

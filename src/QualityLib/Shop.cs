@@ -9,8 +9,29 @@ public static class Shop
     /// <summary>Return true to make everything in the shop free.</summary>
     public static event Func<bool>? Free;
 
+    /// <summary>Return true to sell every item, whatever the level of the club's basecamp.</summary>
+    public static event Func<bool>? Unlocked;
+
     internal static bool IsFree => Ask.Any(Free);
+    internal static bool IsUnlocked => Ask.Any(Unlocked);
     internal static bool Buying;
+}
+
+/// <summary>The lock is only on the item's card, so the card is changed to one that is for sale.</summary>
+[HarmonyPatch(typeof(ShopItemView), nameof(ShopItemView.Init))]
+internal static class ShopLockPatch
+{
+    private static void Postfix(ShopItemView __instance)
+    {
+        try
+        {
+            if (!__instance._lockedContainer.activeSelf || !Shop.IsUnlocked) return;
+            __instance._lockedContainer.SetActive(false);
+            __instance._availableContainer.SetActive(true);
+            __instance._cg.alpha = 1f;
+        }
+        catch (Exception e) { Plugin.Logger.LogError($"Could not unlock a shop item: {e}"); }
+    }
 }
 
 [HarmonyPatch(typeof(DataShopItems), nameof(DataShopItems.GetCartTotal))]
