@@ -55,9 +55,11 @@ public class Plugin : BasePlugin
 }
 ```
 
-- `ThisOrNewer` asks for the QualityLib you build with, or a newer one. If a player has an older one, the loader leaves your mod out and says why in the log. Write a range such as `">=0.12.0"` if your mod also works with an older version. A plain `"0.12.0"` accepts only that one.
+- `ThisOrNewer` asks for the QualityLib you build with, or a newer one. If a player has an older one, the loader leaves your mod out and says why in the log. Write a range such as `">=0.11.0"` if your mod also works with an older version. A plain `"0.11.0"` accepts only that one.
 - Use your own plugin id wherever QualityLib asks for a mod id. It appears in the log next to everything your mod does.
 - Game types such as `DataTeam` and `DialogSubject` come from `EsportsManager.dll` in the interop folder, with no namespace.
+- The game's lists can change while you loop over them. Loop over a copy: `foreach (var email in DataEmails.Emails.Snapshot())`.
+- The game has a date type of its own. `new DateTime(GlobalValues.CurrentDate.Ticks)` turns it into an ordinary one, which QualityLib's functions take.
 - Errors in your code are caught and logged to `BepInEx/LogOutput.log`, so they don't reach the game. Rules are logged under your mod's id, events under the name of your class, and menu rows under their label.
 
 Test in a [second copy of the game](test-tools), not the one you play.

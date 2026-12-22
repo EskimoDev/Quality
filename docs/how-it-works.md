@@ -87,7 +87,7 @@ The button itself doesn't check the squad or the money. `TickDueTransfers` check
 
 ## Speed
 
-`CalendarController` waits one second after each day (`WaitForSeconds(1)` in `NextDay` and `NextDayLoop`), whatever happened. `Speed.PauseBetweenDays` shortens that.
+`CalendarController` waits one second after each day (`WaitForSeconds(1)` in `NextDay` and `NextDayLoop`), whatever happened. `Speed.PauseBetweenDays` shortens that. Quality sets this and the other `Speed` switches from its own page, so another mod should leave them alone.
 
 Nearly all the other time is `ContractEngine.NextDay`, the other clubs' transfers. It asks for `DataPlayer.CalculatePower` and `RatingEngine.ComputeRating` millions of times for the same players. While that step runs, on its thread only, the answers are kept. They are forgotten when anyone's club, contract or skills change, and when the step ends. Both functions are hooked natively, because Harmony creates an object for every call.
 

@@ -10,7 +10,7 @@ Read this before changing the repository or writing a mod with QualityLib. [`AGE
 ## Rules
 
 1. **Never touch a real career.** Test in a second copy of the game with [the test tools](test-tools), which keep their own saves.
-2. **Keep private things out of commits.** No user names, home folder paths, computer names, saves, logs, settings files or screenshots. The one exception is pictures of the Quality menu, cropped to its own window, in `docs/assets`.
+2. **Keep private things out of commits.** No user names, home folder paths, computer names, saves, logs, settings files or screenshots. The one exception is pictures in `docs/assets`: the Quality menu, cropped to its own window, and game pages with Quality's panels. Take them in a test career, with no manager or save name in view.
 3. **Keep the game's files out too.** No DLLs, interop files, extracted assets or class listings.
 4. **Leave the player in charge.** Automatic answers start on "Ask me", and cheats start off.
 5. **Rules only decide.** They must not change anything.
@@ -24,7 +24,8 @@ Read this before changing the repository or writing a mod with QualityLib. [`AGE
 | Answer or stop on prompts | [Prompts and days](prompts) |
 | Set up money, squads or ranking | [Changing the career](career) |
 | React to matches and signings, or save your own data | [Events and saved data](events) |
-| Work with ratings, rankings, Home panels or emails | [Ratings, rankings and panels](stats) |
+| Work with ratings, rankings or emails | [Ratings, rankings and panels](stats) |
+| Add a panel to Home | [Panels](stats#panels-on-home-and-before-a-match) |
 | Understand why something happens | [How it works](how-it-works) |
 | Copy a working mod | [`src/ExampleMod`](https://github.com/EskimoDev/Quality/tree/main/src/ExampleMod) |
 

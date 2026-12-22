@@ -12,9 +12,9 @@ Install it only in a **second copy** of the game. It gives that copy its own sav
 
 ## Set up
 
-1. Copy the whole game folder somewhere else, with BepInEx and QualityLib in it.
+1. Copy the whole game folder somewhere else, with BepInEx and QualityLib in it. Keep it out of Steam's `steamapps\common` folder, because the test script refuses to run there.
 2. Add a file called `steam_appid.txt` containing `2749950`, so the copy starts by itself.
-3. Build `src/QualityLib.TestTools` and copy the DLL into `BepInEx/plugins/QualityLib.TestTools`.
+3. Build `src/QualityLib.TestTools` and copy the DLL into `BepInEx/plugins/QualityLib.TestTools`. It only loads with the QualityLib of the same version, so update both together.
 4. Start `EsportsManager.exe` in the copy with Steam running, and create a career. Its slot number is the folder name in `TestSaves/Save`.
 5. Run the command `baseline <slot>`. That keeps a clean copy of the career for the tests.
 
@@ -39,10 +39,10 @@ FAIL cheats: free shop, 0.1s: the bill should be 0 but is 120
 |---|---|
 | `-Mods "D:\My mod","D:\Another mod"` | Also build and install these mods. Each folder needs one `.csproj` |
 | `-Commands "test cheats; test menu"` | Run only tests whose names start like that, or any commands from the list below |
-| `-Games 4` | Share the tests between four games at once. The whole set then takes under two minutes. Each game needs about 3 GB of memory |
+| `-Games 4` | Share the tests between four games at once. The whole set then takes under two minutes. Each game needs about 3 GB of memory. From 1 to 8, only for `test` commands, and the games always close at the end |
 | `-KeepOpen` | Leave the game open. The next run with `-NoBuild` then starts at once. A run that builds has to restart it |
 | `-NoBuild` | Use the DLLs already in the copy |
-| `-Timeout 300` | Give up after this many seconds |
+| `-Timeout 300` | Give up after this many seconds. Normally 600 |
 
 Every test starts with the mod on its default settings and nothing waiting, and your settings are put back afterwards. A test also fails if the game or a mod logs an error while it runs.
 
@@ -67,7 +67,7 @@ static IEnumerable<Wait> RestTest()
 {
     Tests.Set("my.mod.id", "Rest", true);
     // Set up the situation, then wait for something instead of guessing how long it takes.
-    yield return Wait.Until(() => IsDone(), "the players to rest");
+    yield return Wait.Until(() => IsDone(), "the players to rest"); // Fails after 30 seconds, or the number you add.
     Tests.Same(0, CountTired(), "tired players");
 }
 ```
@@ -102,7 +102,7 @@ To build the template by hand, set `Game` to the test copy with the test tools i
 
 ## Run commands yourself
 
-Write commands to `BepInEx/test-commands.txt`, one per line. The game deletes the file, runs them one after another, and writes to `BepInEx/test-output.txt`. Each command waits until what it started has finished, and ends with `= ok` or `= FAILED` and the reason. The last line starts with `DONE`.
+Write commands to `BepInEx/test-commands.txt`, one per line. Lines that start with `#` are left out. The game deletes the file, runs them one after another, and writes to `BepInEx/test-output.txt`. Each command waits until what it started has finished, and ends with `= ok` or `= FAILED` and the reason. The last line starts with `DONE`.
 
 ```
 fresh
@@ -133,9 +133,10 @@ state
 | `press continue`, `press skip` | Press the game's own buttons |
 | `hold on`, `hold off` | Stop the day through `DayAdvance` |
 | `set <plugin id> <key> <value>` | Change a mod's setting. Use `Section:Key` if sections share a key. |
-| `matches main <count>` | Play that many matches against the best teams and a few of the weakest, and count the wins, without saving |
+| `matches main <count>` or `academy` | Play that many matches against the best teams and a few of the weakest, and count the wins, without saving |
 | `bids <fee> <count>`, `terms <wage> <months> <count>` | Make that many offers and count the answers. Both take `staff` at the end, and `bids` also takes `loan` |
 | `sell <price> <count>` | Ask that price for that many of your players and see which clubs pay it. Add `loan` for loans. |
+| `sale` | Sell a player for far more than the buyer has, and follow the deal until the player moves |
 | `condition`, `condition spoil` | Show the team's form, morale, fitness and cohesion, after ruining them if you ask |
 | `training`, `training clear`, `training fill`, `training weakest` | List training plans, after clearing or filling them |
 | `unrest` | Give your players every reason to complain, and count who does |
@@ -148,6 +149,8 @@ state
 | `timing SquadWindow.Renew` | From then on, show how long each call of a game function takes. Takes several names |
 | `clicks 20` | Time a click on an email and a conversation, with and without the shortcut on the Speed page |
 | `world` | Print a fingerprint of every player and club, to compare two runs |
+| `started`, `years`, `chunks` | Show how long the game took to reach the main menu, and time adding up each year or reading each month of this year |
+| `unhook` | Take out every change QualityLib makes until the next start, to compare speed |
 | `expect`, `expect more`, `reported` | Remember today's matches, add another day's, then check that each one was reported as finished |
 | `nextmatch`, `watch`, `live <speed>` | Show today's match, watch it, and follow the score. For `watch`, open the match first with `press continue` |
 | `watchall [speed]` | Watch the whole match by itself. More than 4 times the normal speed makes the results unreliable |
@@ -158,7 +161,7 @@ state
 | `page <name>` | Open one of the game's pages, such as `page squad` |
 | `tap <x> <y>` | Click a spot that isn't a button. Both go from 0 to 1, from the top left |
 | `buttons`, `click <text>`, `slide <row> <value>`, `type <row> <word>`, `scroll <0-1>` | Use menus |
-| `shot <name>` | Save a screenshot in `BepInEx` |
+| `shot <name>` | Save a screenshot in `BepInEx`. For pictures of the menu, first run `set eskimodev.qualitylib.testtools ShowDemoPage false` and restart, so the test tools' own page isn't listed |
 | `tree <object> [depth]` | List what is inside something on screen, with sizes |
 | `scrollto <object> <0 to 1>` | Scroll the list this object is in. 0 is the top |
 | `tournament <name> [players or teams]` | Open a tournament of this year, or its statistics |
@@ -171,3 +174,5 @@ Command names ignore case. If two commands have the same name, the first one sta
 ```csharp
 TestCommands.Register("tired", "Lists tired players.", words => TestCommands.Print("nobody is tired"));
 ```
+
+`TestCommands.Fail(reason)` ends a command as failed. For one that has to wait for the game, return `IEnumerable<Wait>` as a test does.

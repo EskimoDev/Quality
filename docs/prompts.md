@@ -71,16 +71,24 @@ Emails.Register(Id, email => email.Content.TryCast<LawsuitEmailContent>() != nul
 ## Let the player set a condition
 
 ```csharp
-static readonly OnlyIf<PendingOffer> SellIf = new(Config, "Offers", "Sell",
+public enum Bids { AskMe, Accept }
+
+// In Load, because Config isn't there before that:
+var bids = Config.Bind("Offers", "Bids", Bids.AskMe, "Answer to bids for your players.");
+var sellIf = new OnlyIf<PendingOffer>(Config, "Offers", "Sell",
     Facts.Budgets<PendingOffer>().Append(new("The bid", offer => offer.Price)));
 
 page.EnumChoice("Bids for my players", bids)
-    .OnlyIf("   Accept only if", SellIf, () => bids.Value == Bids.Accept);
+    .OnlyIf("   Accept only if", sellIf, () => bids.Value == Bids.Accept);
 
-Offers.Register(Id, offer => offer.Kind == OfferKind.BidForYours && bids.Value == Bids.Accept ? SellIf.Decide(offer, met: OfferReply.Accept, otherwise: OfferReply.Decline, ask: OfferReply.Leave) : OfferReply.Leave);
+Offers.Register(Id, offer => offer.Kind == OfferKind.BidForYours && bids.Value == Bids.Accept
+    ? sellIf.Decide(offer, met: OfferReply.Accept, otherwise: OfferReply.Decline, ask: OfferReply.Leave)
+    : OfferReply.Leave);
 ```
 
 The player picks what to look at, at least or at most, and an amount. While nothing is picked, the condition is always met. If the player mistypes something, such as "50KK", `Decide` gives the third answer. Always make that one leave the prompt alone: a mistake must never spend money or turn something down.
+
+The condition starts as "at least". Pass `atLeast: false` for a cost, where "at most" makes more sense. `Conditions.Read("1.5M")` reads an amount the same way for a text box of your own, and gives `null` if it can't.
 
 ## Money and sponsor goals
 

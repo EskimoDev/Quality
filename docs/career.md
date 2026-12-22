@@ -80,8 +80,8 @@ Training.SetPlan(player, coach, new[] { AttributeType.Rifle, AttributeType.Clutc
 Training.Fill(replace: false); // Everyone without a plan trains their weakest skills
 ```
 
-`Training.PlanFor(player, trainer)` reads a plan, and `Training.SkillsFor(role)` lists what each kind of trainer can work on.
+`GetMyStaffByRole` gives `null` if you don't employ one. `Training.PlanFor(player, trainer)` reads a plan, and `Training.SkillsFor(role)` lists what each kind of trainer can work on.
 
 ## Setting off events
 
-`Trigger` sends the game's own events straight away: `LegalCase()`, `MediaRevenue()`, `ScoutReport()`, `ScoutTip()`, `Invitation(team)` and `SponsorGoalsMet()`. The first four return `false` if the club can't have that event, for example a scout report without a scout. `Invitation` returns the tournament, or `null` if there is none left. `SponsorGoalsMet` returns how many goals it completed.
+`Trigger` sends the game's own events straight away: `LegalCase()`, `MediaRevenue()`, `ScoutReport()`, `ScoutTip()`, `Invitation(team)` and `SponsorGoalsMet()`. The first four return `false` if the club can't have that event, for example a scout report without a scout. `Invitation` picks the next tournament, or takes one as a second argument. It returns the tournament, or `null` if there is none left. `SponsorGoalsMet` returns how many goals it completed.

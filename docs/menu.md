@@ -66,7 +66,8 @@ ScreenButtons.Add(Id, "My mod", () => ModMenu.Open(page), () => showButton.Value
 - Hotkeys are ignored while the player is typing, or holding Ctrl, Alt or Shift. The optional last argument says when a key should work.
 - Screen buttons sit at the top of the screen while a career is open. They hide in the main menu, in watched matches and behind the options menu.
 - `GamePages.Open("squad")` opens one of the game's pages, as long as the player could click it at that moment. `GamePages.Names` lists the names, and `GamePages.IsOpen` is true while those pages are on screen.
-- `ModMenu.IsOpen` tells you whether the menu or a window is open, and `ModMenu.Close()` closes it.
+- `GamePages.OpenPlayer(player)`, `OpenTeam(team)` and `OpenTournament(tournament)` open the page of one of those, as a click on their picture or logo does.
+- `ModMenu.IsOpen` tells you whether the menu or a window is open, and `ModMenu.Close()` closes it. Escape closes it too.
 
 ## A window of your own
 
@@ -97,7 +98,11 @@ The player picks a style for every mod at once, so use the menu's own rows and l
 Messages.Show("Three players are out of contract soon.", 8f, "Show me", ShowReport);
 ```
 
-Messages appear in the bottom right corner. They go away by themselves, when clicked, and when the player moves on: to the next day, another page or window, or a match. Add `stay: true` for one that must stay its full time. The button is optional. You can call this from any thread, and more than four messages at once wait their turn.
+Messages appear in the bottom right corner. They go away by themselves, when clicked, and when the player moves on: to the next day, another page or window, or a match. The button is optional.
+
+For a message that must stay its full time, give all five arguments: `Messages.Show("Saved.", 8f, null, null, stay: true)`.
+
+You can call this from any thread, and more than four messages at once wait their turn.
 
 ## Reacting
 

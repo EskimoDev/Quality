@@ -127,7 +127,7 @@ In a test career, skipping 28 days went from 61 to 20 seconds with no pause at a
 
 ## Home
 
-Adds panels to the Home page, next to the game's own ones. Each has its own switch.
+Adds panels to the Home page, next to the game's own ones. They are on from the start. Each has its own switch, and **Extra panels** turns them all off.
 
 | Panel | What it shows |
 |---|---|
@@ -141,14 +141,14 @@ Adds panels to the Home page, next to the game's own ones. Each has its own swit
 
 | Option | What it does |
 |---|---|
-| Staff contract reminders | An email 6, 3 and 1 months before a staff contract ends. The game already does this for players |
+| Staff contract reminders | An email 6, 3 and 1 months before a staff contract ends. The game already does this for players. On from the start |
 | Fill in counter-offers | Open a contract reply with the wage and length the player or staff member asked for. On from the start. You can edit the terms and you still press Send |
-| Transfer news | The game sends an email about other clubs' transfers every day. You can have one a week, or none |
+| Transfer news | The game sends an email about other clubs' transfers every day. You can have one a week, or none. Starts as every day |
 | Delete read emails | After 7 to 90 days. Only emails you have read, and never one that still needs an answer. Off until you turn it on |
 
 ## Ratings
 
-With **Rating closer to HLTV's** on, Squad shows each player's rating this year in place of KDA. A dash means they have no maps yet. Click the figure to see the other numbers. Turn the option off and reopen Squad to see the game's usual choice.
+Both options are on from the start. With **Rating closer to HLTV's** on, Squad shows each player's rating this year in place of KDA. A dash means they have no maps yet. Click the figure to see the other numbers. Turn the option off and reopen Squad to see the game's usual choice.
 
 - **Rating closer to HLTV's:** the game's own rating hardly counts deaths. This one weighs kills, deaths, damage, KAST, multi-kills, opening kills and clutches much like HLTV does, and 1.00 is average. It shows on the player, match, tournament and statistics pages, and picks MVPs and the yearly top 20. Morale and prices keep using the game's own rating, so turning this off leaves no trace in your career, apart from prizes already given.
 - **Points before a match:** the window before a match shows what a win or a loss would do to your points and place. It is the same estimate the game shows afterwards.
