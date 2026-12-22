@@ -11,7 +11,7 @@
 
 [Install](#installation) · [All options](https://eskimodev.github.io/Quality/players) · [For modders](#for-modders) · [Docs](https://eskimodev.github.io/Quality/)
 
-![Version](https://img.shields.io/badge/version-0.10.0-orange)
+![Version](https://img.shields.io/badge/version-0.10.1-orange)
 ![Game version](https://img.shields.io/badge/game-1.1.4.8-informational)
 ![Loader](https://img.shields.io/badge/loader-BepInEx%206-informational)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)

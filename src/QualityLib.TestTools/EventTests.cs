@@ -43,6 +43,7 @@ internal static class EventTests
         Tests.Register("skip summary: money, matches and answers", Mod, SkipIsReported, fresh: true);
         Tests.Register("conditions: amounts are read", Mod, () => { AmountsAreRead(); return Enumerable.Empty<Wait>(); });
         Tests.Register("conditions: answers follow them", Mod, () => { AnswersFollowConditions(); return Enumerable.Empty<Wait>(); });
+        Tests.Register("conditions: mistakes ask the player", Mod, () => { MistakesAsk(); return Enumerable.Empty<Wait>(); });
         Tests.Register("messages: shown, clicked and gone", Mod, MessagesShow);
         Tests.Register("windows: a mod's own window", Mod, OwnWindow);
         TestCommands.Register("message", "message <text>: shows a message in the corner for ten seconds.", a => Messages.Show(string.Join(' ', a), 10f, "Show me", () => ModMenu.Open(Window)));
@@ -197,6 +198,41 @@ internal static class EventTests
             var before = Situation.Budget(BudgetType.OPERATIONAL);
             Check(!Situation.DayIsHeld(), "a legal case still held the day up");
             Same(paid, Situation.Budget(BudgetType.OPERATIONAL) < before, $"whether a fine was paid with a limit of {limit}");
+        }
+    }
+
+    /// <summary>Whatever is chosen for "otherwise", a condition that can't be read must never answer for the player.</summary>
+    private static void MistakesAsk()
+    {
+        Career.AddMoney(BudgetType.OPERATIONAL, 3_000_000);
+        foreach (var (setting, value) in new[] { ("Amount", "50KK"), ("Amount", ""), ("Amount", "lots"), ("If", "The fien") })
+        {
+            void Condition(string key, string fact, string otherwise)
+            {
+                Tests.Set(Mod, key + "If", fact);
+                Tests.Set(Mod, key + "Amount", "50K");
+                Tests.Set(Mod, key + "Otherwise", otherwise);
+                Tests.Set(Mod, key + setting, value);
+            }
+            var what = $"{setting} set to \"{value}\"";
+
+            Situation.Clear();
+            Tests.Set(Mod, "LegalCases", "PayFine");
+            Condition("LegalCases", "The fine", "GoToCourt");
+            Check(Trigger.LegalCase(), "no legal case could be sent");
+            var before = Situation.Budget(BudgetType.OPERATIONAL);
+            Check(Situation.DayIsHeld() && Situation.WaitingEmails == 1, $"a legal case was answered with {what}");
+            Same(before, Situation.Budget(BudgetType.OPERATIONAL), $"the operating budget with {what}");
+
+            if (OtherMods.Setting("com.gri.emskin", "GameplayChanges") == "true") continue; // The Realism Pack books travel itself.
+            foreach (var (key, chat) in new[] { ("FiveStarHotels", DialogSubject.five_star_hotel), ("BusinessClassFlights", DialogSubject.business_class_tickets) })
+            {
+                Situation.Clear();
+                Tests.Set(Mod, key, "Accept");
+                Condition(key, "Operating budget", "Decline");
+                BuiltInCommands.Chat(chat, StaffRole.EventManager);
+                Check(Situation.DayIsHeld() && Situation.OpenChats == 1, $"{key} was answered with {what}");
+            }
         }
     }
 

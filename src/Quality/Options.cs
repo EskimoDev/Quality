@@ -140,7 +140,7 @@ internal sealed class Options
     {
         var lawsuit = email.Content.TryCast<LawsuitEmailContent>();
         if (lawsuit != null)
-            return (_legal.Value == LegalChoice.PayFine && !_fineIf.Holds(lawsuit.LawsuitData) ? _fineElse.Value : _legal.Value) switch
+            return (_legal.Value == LegalChoice.PayFine ? _fineIf.Decide(lawsuit.LawsuitData, LegalChoice.PayFine, _fineElse.Value, LegalChoice.AskMe) : _legal.Value) switch
             {
                 // The game's two buttons: confirm goes to court, the other settles for half the claim.
                 LegalChoice.GoToCourt => EmailReply.Confirm,
@@ -155,9 +155,9 @@ internal sealed class Options
         return isNotice && _income.Value == ConfirmChoice.Confirm ? EmailReply.Confirm : EmailReply.Leave;
     }
 
-    /// <summary>Accept only counts while its condition holds.</summary>
+    /// <summary>Accept only counts while its condition is met. A condition with a mistake in it leaves the prompt to the player.</summary>
     private static OfferChoice Limited(ConfigEntry<OfferChoice> option, OnlyIf<ChatQuestion> condition, ConfigEntry<OfferChoice> otherwise, ChatQuestion question) =>
-        option.Value == OfferChoice.Accept && !condition.Holds(question) ? otherwise.Value : option.Value;
+        option.Value == OfferChoice.Accept ? condition.Decide(question, OfferChoice.Accept, otherwise.Value, OfferChoice.AskMe) : option.Value;
 
     private static ChatReply Reply(ConfigEntry<OfferChoice> option) => Reply(option.Value);
 

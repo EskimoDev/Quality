@@ -24,7 +24,7 @@ public static class Facts
 
 /// <summary>
 /// Lets the player limit an answer, such as "only if the operating budget is above $200K". Saved in your mod's settings.
-/// Put it on a page with <see cref="MenuPage.OnlyIf{T}"/> and ask <see cref="Holds"/> in your rule.
+/// Put it on a page with <see cref="MenuPage.OnlyIf{T}"/> and use <see cref="Decide{TAnswer}"/> in your rule.
 /// </summary>
 /// <typeparam name="T">What is being decided about, such as an email or an offer.</typeparam>
 public sealed class OnlyIf<T>
@@ -37,7 +37,8 @@ public sealed class OnlyIf<T>
     public OnlyIf(ConfigFile file, string section, string key, IEnumerable<Fact<T>> facts, bool atLeast = true)
     {
         _facts = facts.ToList();
-        Fact = file.Bind(section, key + "If", Always, new ConfigDescription("What to look at first. Always gives the answer every time.", new AcceptableValueList<string>(_facts.Select(f => f.Name).Prepend(Always).ToArray())));
+        // Not an AcceptableValueList: that quietly turns a misspelled name into Always, which gives the answer every time.
+        Fact = file.Bind(section, key + "If", Always, $"What to look at first: {string.Join(", ", Choices)}. Always gives the answer every time.");
         Above = file.Bind(section, key + "Is", atLeast, "True: only when it is at least the amount. False: only when it is at most the amount.");
         Amount = file.Bind(section, key + "Amount", "100K", "The amount, such as 50000, 200K or 1.5M.");
     }
@@ -46,14 +47,27 @@ public sealed class OnlyIf<T>
     internal ConfigEntry<bool> Above { get; }
     internal ConfigEntry<string> Amount { get; }
 
+    internal string[] Choices => _facts.Select(f => f.Name).Prepend(Always).ToArray();
+
     public bool IsSet => Fact.Value != Always;
 
-    /// <summary>Whether the answer may be given. An amount that can't be read never holds, so the player is asked instead of money being spent.</summary>
+    /// <summary>False if the player made a mistake in the condition, such as an amount of "50KK". Nobody knows then what they want, so ask them.</summary>
+    public bool IsReadable => !IsSet || Chosen != null && Conditions.Read(Amount.Value) != null;
+
+    private Fact<T>? Chosen => _facts.FirstOrDefault(f => f.Name == Fact.Value);
+
+    /// <summary>Picks an answer: one if the condition is met, another if it isn't, and a third if it has a mistake in it.</summary>
+    /// <param name="ask">Must leave the prompt to the player, such as <c>EmailReply.Leave</c>.</param>
+    public TAnswer Decide<TAnswer>(T about, TAnswer met, TAnswer otherwise, TAnswer ask) => !IsReadable ? ask : Holds(about) ? met : otherwise;
+
+    /// <summary>
+    /// Whether the condition is met. Also false if it has a mistake in it, so if you do something else when it isn't met, use
+    /// <see cref="Decide{TAnswer}"/> or check <see cref="IsReadable"/>.
+    /// </summary>
     public bool Holds(T about)
     {
-        var fact = _facts.FirstOrDefault(f => f.Name == Fact.Value);
-        if (fact == null) return true;
-        if (Conditions.Read(Amount.Value) is not { } amount) return false;
+        if (!IsSet) return true;
+        if (Chosen is not { } fact || Conditions.Read(Amount.Value) is not { } amount) return false;
         var now = fact.Value(about);
         return Above.Value ? now >= amount : now <= amount;
     }

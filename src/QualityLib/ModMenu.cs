@@ -162,10 +162,14 @@ public sealed class MenuPage
     /// <summary>Rows for a <see cref="QualityLib.OnlyIf{T}"/>: what to look at, above or below, and the amount. The last two only show when they are needed.</summary>
     /// <param name="shown">When to show it at all, usually while the answer it belongs to is chosen.</param>
     public MenuPage OnlyIf<T>(string label, OnlyIf<T> condition, Func<bool> shown, string help = "") => this
-        .Group(shown, page => page.Choice(label, condition.Fact, null, help))
+        .Group(shown, page => page.AddChoice(label, condition.Fact, condition.Choices, null, help))
         .Group(() => shown() && condition.IsSet, page => page
             .Choice("   is", new[] { "At least", "At most" }, () => condition.Above.Value ? 0 : 1, i => condition.Above.Value = i == 0)
-            .Text("   this amount", condition.Amount, "Such as 50000, 200K or 1.5M."));
+            .Text("   this amount", condition.Amount, "Such as 50000, 200K or 1.5M."))
+        .Group(() => shown() && !condition.IsReadable, page => page
+            .Note(() => Conditions.Read(condition.Amount.Value) == null
+                ? $"\"{condition.Amount.Value}\" isn't an amount Quality can read, so you will be asked every time."
+                : $"\"{condition.Fact.Value}\" isn't one of the choices, so you will be asked every time."));
 
     /// <summary>A button that runs something.</summary>
     public MenuPage Button(string label, string caption, Action onClick, string help = "") => Add(new ButtonRow(label, help, caption, onClick));

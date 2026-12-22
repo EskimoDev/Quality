@@ -29,7 +29,7 @@ Every automatic answer starts on "Ask me", which keeps the game's normal prompt,
 - If a budget can't cover a fine or upgrade, you get the normal prompt.
 - Players who are told to be patient too often ask to leave.
 
-**Conditions.** When you choose to pay fines, or to accept flights or hotels, you can say when: for example pay only if the fine is at most $50K and otherwise go to court, or accept hotels only if the Operating budget is at least $200K. Write amounts as 50000, 200K or 1.5M. If an amount can't be read, the condition is never met.
+**Conditions.** When you choose to pay fines, or to accept flights or hotels, you can say when: for example pay only if the fine is at most $50K and otherwise go to court, or accept hotels only if the Operating budget is at least $200K. Write amounts as 50000, 200K or 1.5M. If you mistype an amount, such as 50KK, you are asked every time and the menu tells you so.
 
 **After a skip** a short message says how much money came in and how much was handled for you. **Show summary** lists every budget, match result and answer. You can have the full summary open by itself, or show nothing.
 
