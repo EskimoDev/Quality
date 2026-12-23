@@ -24,8 +24,8 @@ Read this before changing the repository or writing a mod with QualityLib. [`AGE
 | Answer or stop on prompts | [Prompts and days](prompts) |
 | Set up money, squads or ranking | [Changing the career](career) |
 | React to matches and signings, or save your own data | [Events and saved data](events) |
-| Work with ratings, rankings or emails | [Ratings, rankings and panels](stats) |
-| Add a panel to Home | [Panels](stats#panels-on-home-and-before-a-match) |
+| Work with ratings, rankings, past seasons or emails | [Ratings, rankings and panels](stats) |
+| Add a panel to Home or a page of your own | [Panels](stats#panels-on-home-and-before-a-match) and [pages](stats#a-page-of-your-own) |
 | Understand why something happens | [How it works](how-it-works) |
 | Copy a working mod | [`src/ExampleMod`](https://github.com/EskimoDev/Quality/tree/main/src/ExampleMod) |
 

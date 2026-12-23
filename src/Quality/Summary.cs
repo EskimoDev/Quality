@@ -29,7 +29,7 @@ internal sealed class Summary
         if (_show.Value != SummaryChoice.Message) return;
         var change = report.Budgets.Values.Sum(b => (long)b.After - b.Before);
         var ending = Contracts.Reaching(report.From, report.To).Count;
-        var contracts = ending == 0 ? "" : ending == 1 ? " A contract is running out." : $" {ending} contracts are running out.";
+        var contracts = ending == 0 ? "" : ending == 1 ? "A contract is running out" : $"{ending} contracts are running out";
         Messages.Show(string.Join("\n", new[] { $"{Days(report.Days)} skipped", Signed(change), $"{report.Done.Count} handled for you", contracts }.Where(line => line != "")), 8f, "Show summary", () => Open(report));
     }
 

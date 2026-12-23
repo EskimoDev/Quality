@@ -17,7 +17,9 @@ internal sealed class Home
     public enum Graph { Place, Points }
 
     private readonly ConfigEntry<bool> _on, _top, _ranking, _squad, _maps, _season;
+    private const int Around = 10;
     private readonly ConfigEntry<Graph> _graph;
+    private readonly ConfigEntry<bool> _around;
 
     internal Home(ConfigFile file)
     {
@@ -29,6 +31,7 @@ internal sealed class Home
         _top = file.Bind(s, "TopPlayers", true, "The best players of the season.");
         _ranking = file.Bind(s, "Ranking", true, "Your place in the ranking, over time and compared with the Major stages.");
         _graph = file.Bind(s, "RankingGraph", Graph.Place, "What the graph of your ranking shows.");
+        _around = file.Bind(s, "RankingRivals", false, "Adds the ten teams around you to the graph of your ranking.");
         file.SettingChanged += (_, change) => { if (change.ChangedSetting.Definition.Section == s) HomePanels.Refresh(); };
 
         void Add(string title, HomeColumn column, ConfigEntry<bool> option, Action<Panel> draw, int order) =>
@@ -50,7 +53,7 @@ internal sealed class Home
             .Toggle("Maps", _maps, "How often you win on each map this year.")
             .Toggle("Top players", _top, $"The best {TopPlayers} players this year. Counts only tier 1 tournaments and Majors, and players with at least {FullMaps} maps.")
             .Toggle("Your ranking", _ranking, "Your place and points over time, who is just above and below you, and how far you are from the Major stages."))
-        .Group(() => _on.Value && _ranking.Value, page => page.EnumChoice("   Graph", _graph));
+        .Group(() => _on.Value && _ranking.Value, page => page.EnumChoice("   Graph", _graph).Toggle("   Teams around you", _around, $"Shows the {Around} teams closest to you in the ranking in the graph, with their logos."));
 
     private static DateTime Today => new(GlobalValues.CurrentDate.Ticks);
     private static DateTime NewYear => new(Today.Year, 1, 1);
@@ -126,12 +129,13 @@ internal sealed class Home
         panel.Numbers((place == 0 ? "-" : $"#{place}", "place"), ($"{club.ERS:N0}", "points"),
             (new($"{change:+#,0;-#,0;0}", change > 0 ? Tone.Good : change < 0 ? Tone.Bad : Tone.Normal), "this month"));
         var places = _graph.Value == Graph.Place;
-        panel.Graph(history.Select((h, i) => (i % 2 == (history.Count - 1) % 2 ? $"{h.Month:MMM}" : "", (double)(places ? h.Place : h.Points))).ToList(), v => places ? $"#{v:0}" : $"{v:N0}", lowIsBest: places, height: 90f);
+        panel.Graph(history.Select((h, i) => (i % 2 == (history.Count - 1) % 2 ? $"{h.Month:MMM}" : "", (double)(places ? h.Place : h.Points))).ToList(), v => places ? $"#{v:0}" : $"{v:N0}", lowIsBest: places, height: _around.Value ? 230f : 90f,
+            others: _around.Value && place > 0 ? Neighbours().Select(t => (t.Id, (IReadOnlyList<double>)Rankings.History(t).Select(h => (double)(places ? h.Place : h.Points)).ToList())) : null, team: club.Id);
         if (place == 0) return;
 
         panel.Table(new("", 60f), new("", 44f), new(""), new("", 120f, Right: true));
-        if (place > 1) Rival(place - 1);
-        if (place < table.Count) Rival(place + 1);
+        if (!_around.Value && place > 1) Rival(place - 1); // Otherwise they are in the graph already.
+        if (!_around.Value && place < table.Count) Rival(place + 1);
 
         var stage = Array.FindIndex(Stages, s => place <= s.Last);
         if (stage >= 0 && Stages[stage].Last < table.Count)
@@ -140,10 +144,13 @@ internal sealed class Home
         if (next >= 0 && Stages[next].Last <= table.Count)
             panel.Note($"{Stages[next].Name}: {table[Stages[next].Last - 1].ERS - club.ERS + 1:N0} more points to pass {table[Stages[next].Last - 1].Name}.");
 
+        // As many above as below, or more on one side near the top or bottom.
+        IEnumerable<DataTeam> Neighbours() => table.Skip(Math.Clamp(place - 1 - Around / 2, 0, Math.Max(0, table.Count - Around - 1))).Take(Around + 1).Where(t => t.Id != club.Id);
+
         void Rival(int at)
         {
             var (team, gap) = (table[at - 1], table[at - 1].ERS - club.ERS);
-            panel.Row(new Cell[] { new($"#{at}", Tone.Soft), Cell.Team(team.Id), team.Name, new(gap >= 0 ? $"{gap:N0} ahead" : $"{-gap:N0} behind", Tone.Soft) }, onClick: () => GamePages.OpenTeam(team));
+            panel.Row(new Cell[] { new($"#{at}", Tone.Soft), Cell.Team(team.Id), team.Name, new(gap == 0 ? "level" : gap > 0 ? $"{gap:N0} ahead" : $"{-gap:N0} behind", Tone.Soft) }, onClick: () => GamePages.OpenTeam(team));
         }
     }
 }

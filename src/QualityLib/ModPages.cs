@@ -66,6 +66,7 @@ public static class ModPages
         var page = new ModPage { ModId = modId, Name = $"{modId}.{name}".ToLowerInvariant(), Title = title, Draw = draw, Button = button, After = after, IsShown = isShown };
         if (icon != null) page.Icon = Pictures.Load(Assembly.GetCallingAssembly(), icon);
         All.Add(page);
+        if (GamePages.IsOpen) { SetUp(page, MainWindows._instance); Refresh(); } // Otherwise when a career opens.
         return page;
     }
 
@@ -78,35 +79,37 @@ public static class ModPages
     internal static void SetUp(MainWindows windows)
     {
         _shown = null;
-        foreach (var page in All)
-        {
-            // Made like the game makes its own trophy room: an empty page next to the others.
-            var model = windows._home.GetComponent<RectTransform>();
-            var rect = Ui.Empty(model.parent, page.Name);
-            (rect.anchorMin, rect.anchorMax, rect.pivot, rect.anchoredPosition, rect.sizeDelta) = (model.anchorMin, model.anchorMax, model.pivot, model.anchoredPosition, model.sizeDelta);
-            rect.SetSiblingIndex(model.GetSiblingIndex());
-            rect.gameObject.SetActive(false);
-            windows._windows[page.Name] = rect.gameObject.AddComponent<Windows>();
-            (page.Window, page.Content) = (rect.gameObject, null);
-
-            page.Side = null;
-            if (page.Button == null || windows._topLogo._allLeftButtons.FirstOrDefault(b => b.name == page.After) is not { } button) continue;
-            var side = UnityEngine.Object.Instantiate(button.gameObject, button.transform.parent);
-            side.name = page.Name;
-            var text = side.GetComponentInChildren<TMP_Text>(true);
-            // Otherwise the game would translate it back to the button it was copied from.
-            foreach (var part in text.GetComponents<MonoBehaviour>()) if (part.GetIl2CppType().Name == "LocalizeStringEvent") UnityEngine.Object.DestroyImmediate(part);
-            text.text = page.Button;
-            if (page.Icon != null && side.transform.Find("IconBack") is { } back)
-                foreach (var image in back.GetComponentsInChildren<Image>(true)) (image.sprite, image.preserveAspect) = (page.Icon, true);
-            var click = side.GetComponent<Button>();
-            click.onClick = new Button.ButtonClickedEvent();
-            click.onClick.AddListener((UnityEngine.Events.UnityAction)page.Open);
-            click.interactable = true;
-            windows._topLogo.RegisterMenuButton(click);
-            page.Side = side;
-        }
+        foreach (var page in All) SetUp(page, windows);
         Arrange(windows);
+    }
+
+    private static void SetUp(ModPage page, MainWindows windows)
+    {
+        // Made like the game makes its own trophy room: an empty page next to the others.
+        var model = windows._home.GetComponent<RectTransform>();
+        var rect = Ui.Empty(model.parent, page.Name);
+        (rect.anchorMin, rect.anchorMax, rect.pivot, rect.anchoredPosition, rect.sizeDelta) = (model.anchorMin, model.anchorMax, model.pivot, model.anchoredPosition, model.sizeDelta);
+        rect.SetSiblingIndex(model.GetSiblingIndex());
+        rect.gameObject.SetActive(false);
+        windows._windows[page.Name] = rect.gameObject.AddComponent<TacticWindow>(); // Does nothing by itself. Unity can't add the plain kind of page.
+        (page.Window, page.Content) = (rect.gameObject, null);
+
+        page.Side = null;
+        if (page.Button == null || windows._topLogo._allLeftButtons.FirstOrDefault(b => b.name == page.After) is not { } button) return;
+        var side = UnityEngine.Object.Instantiate(button.gameObject, button.transform.parent);
+        side.name = page.Name;
+        var text = side.GetComponentInChildren<TMP_Text>(true);
+        // Otherwise the game would translate it back to the button it was copied from.
+        foreach (var part in text.GetComponents<MonoBehaviour>()) if (part.GetIl2CppType().Name == "LocalizeStringEvent") UnityEngine.Object.DestroyImmediate(part);
+        text.text = page.Button;
+        if (page.Icon != null && side.transform.Find("IconBack") is { } back)
+            foreach (var image in back.GetComponentsInChildren<Image>(true)) (image.sprite, image.preserveAspect) = (page.Icon, true);
+        var click = side.GetComponent<Button>();
+        click.onClick = new Button.ButtonClickedEvent();
+        click.onClick.AddListener((UnityEngine.Events.UnityAction)page.Open);
+        click.interactable = true;
+        windows._topLogo.RegisterMenuButton(click);
+        page.Side = side;
     }
 
     /// <summary>Makes room for the extra buttons. The groups of buttons move a little closer together.</summary>

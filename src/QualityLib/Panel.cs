@@ -168,17 +168,23 @@ public sealed class Panel
     /// <param name="points">From oldest to newest. An empty label is left out below the graph.</param>
     /// <param name="format">How a number is written at the side.</param>
     /// <param name="lowIsBest">For places, where 1 belongs at the top.</param>
-    public Panel Graph(IReadOnlyList<(string Label, double Value)> points, Func<double, string>? format = null, bool lowIsBest = false, float height = 60f)
+    /// <param name="others">Other teams to compare with, in their own colours and with their logos on the right. Their lines end at the same point, and may start later.</param>
+    /// <param name="team">The id of the team the graph itself is about, for its logo beside the others.</param>
+    public Panel Graph(IReadOnlyList<(string Label, double Value)> points, Func<double, string>? format = null, bool lowIsBest = false, float height = 60f, IEnumerable<(string Team, IReadOnlyList<double> Values)>? others = null, string? team = null)
     {
         if (points.Count < 2) return Note("The graph starts once there are two results.");
         const float side = 44f, foot = 20f, pad = 10f;
-        var (low, high) = (points.Min(p => p.Value), points.Max(p => p.Value));
+        var lines = (others ?? Array.Empty<(string, IReadOnlyList<double>)>()).Where(o => o.Values.Count > 0).Select(o => (o.Team, Values: o.Values.Skip(Math.Max(0, o.Values.Count - points.Count)).ToList())).ToList();
+        // Where the others ended up decides the scale. One that started far away would squeeze everything else together.
+        var all = lines.Select(line => line.Values[^1]).Concat(points.Select(p => p.Value)).ToList();
+        var (low, high) = (all.Min(), all.Max());
         if (high - low < 1e-9) (low, high) = (low - 1, high + 1);
-        var (width, tall) = (_width - side - pad, height - pad);
-        Vector2 At(int i)
+        const float logo = 20f;
+        var (width, tall) = (_width - side - pad - (lines.Count > 0 ? logo + 4f : 0f), height - pad);
+        Vector2 At(int i, double value)
         {
-            var share = (float)((points[i].Value - low) / (high - low));
-            return new Vector2(side + pad + width * i / (points.Count - 1) - pad, pad + tall * (lowIsBest ? share : 1f - share));
+            var share = (float)((Math.Clamp(value, low, high) - low) / (high - low));
+            return new Vector2(side + width * i / (points.Count - 1), pad + tall * (lowIsBest ? share : 1f - share));
         }
 
         var area = Ui.Empty(_box, "Graph");
@@ -188,21 +194,59 @@ public sealed class Panel
             Ui.Rule(area, side, y, width);
             Ui.Place(Ui.Text(area, (format ?? (v => v.ToString("0")))(value), 13f, Look.Soft).rectTransform, 0f, y - 10f, side, 20f);
         }
+        foreach (var line in lines) Line(line.Values, TeamColor(line.Team), 2f);
+        Line(points.Select(p => p.Value).ToList(), Look.Graph, 3f);
         for (var i = 0; i < points.Count; i++)
-        {
-            var at = At(i);
-            if (points[i].Label != "") Ui.Place(Ui.Text(area, points[i].Label, 13f, Look.Soft, TextAlignmentOptions.Center).rectTransform, at.x - 30f, pad + tall + 4f, 60f, foot);
-            if (i == 0) continue;
-            var (from, line) = (At(i - 1), Ui.Layer(area, "Line", Look.SoftLine, Look.Graph));
-            Ui.Place(line, from.x, from.y, Vector2.Distance(from, at) + 1f, 3f);
-            line.pivot = new Vector2(0f, 0.5f);
-            line.localEulerAngles = new Vector3(0f, 0f, Mathf.Atan2(from.y - at.y, at.x - from.x) * Mathf.Rad2Deg);
-        }
-        var last = At(points.Count - 1);
+            if (points[i].Label != "") Ui.Place(Ui.Text(area, points[i].Label, 13f, Look.Soft, TextAlignmentOptions.Center).rectTransform, At(i, low).x - 30f, pad + tall + 4f, 60f, foot);
+        var last = At(points.Count - 1, points[^1].Value);
         Ui.Place(Ui.Layer(area, "Now", Look.Rounded(4), Look.Text), last.x - 3f, last.y - 3f, 6f, 6f);
+        if (lines.Count > 0)
+        {
+            var ends = lines.Select(l => (l.Team, At(points.Count - 1, l.Values[^1]).y)).ToList();
+            if (team != null) ends.Add((team, last.y));
+            ends = ends.OrderBy(e => e.y).ToList();
+            // Teams can be level. Their logos then go below each other, and all move up if that runs off the bottom.
+            var at = new float[ends.Count];
+            for (var i = 0; i < at.Length; i++) at[i] = Math.Max(ends[i].y, i == 0 ? 0f : at[i - 1] + logo);
+            for (var (i, most) = (at.Length - 1, pad + tall); i >= 0; i--, most -= logo) at[i] = Math.Min(at[i], most);
+            for (var i = 0; i < at.Length; i++)
+            {
+                var picture = Ui.Empty(area, "Logo");
+                Ui.Place(picture, side + width + 8f, at[i] - logo / 2f + 1f, logo - 2f, logo - 2f);
+                var image = picture.gameObject.AddComponent<Image>();
+                (image.preserveAspect, image.raycastTarget) = (true, false);
+                picture.gameObject.AddComponent<ImageLoader>().Init(ends[i].Team, ImageLoaderType.TEAM, false);
+            }
+        }
         Advance(height + foot + pad);
         return this;
+
+        // Many clubs are black or dark blue, which nobody could see here.
+        static Color TeamColor(string id)
+        {
+            var hex = DataTeams.Get(id)?.HexColor;
+            if (string.IsNullOrEmpty(hex) || !ColorUtility.TryParseHtmlString(hex.StartsWith("#") ? hex : "#" + hex, out var color)) return Look.Soft with { a = 0.6f };
+            UnityEngine.Color.RGBToHSV(color, out var hue, out var strength, out var light);
+            return UnityEngine.Color.HSVToRGB(hue, Math.Min(strength, 0.75f), Math.Max(light, 0.75f)) with { a = 0.75f };
+        }
+
+        void Line(IReadOnlyList<double> values, Color color, float thick)
+        {
+            for (var i = 1; i < values.Count; i++)
+            {
+                var skip = points.Count - values.Count;
+                var (from, to) = (At(skip + i - 1, values[i - 1]), At(skip + i, values[i]));
+                var line = Ui.Layer(area, "Line", Look.SoftLine, color);
+                Ui.Place(line, from.x, from.y, Vector2.Distance(from, to) + 1f, thick);
+                line.pivot = new Vector2(0f, 0.5f);
+                line.localEulerAngles = new Vector3(0f, 0f, Mathf.Atan2(from.y - to.y, to.x - from.x) * Mathf.Rad2Deg);
+            }
+        }
     }
+
+    /// <summary>For mods built with 0.11.2 or older.</summary>
+    [System.ComponentModel.EditorBrowsable(System.ComponentModel.EditorBrowsableState.Never)]
+    public Panel Graph(IReadOnlyList<(string Label, double Value)> points, Func<double, string>? format, bool lowIsBest, float height) => Graph(points, format, lowIsBest, height, null, null);
 
     /// <summary>Leaves some space.</summary>
     public Panel Space(float height = Gap) { Advance(height); return this; }

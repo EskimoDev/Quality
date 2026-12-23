@@ -14,7 +14,7 @@ namespace QualityLib;
 public sealed class Plugin : BasePlugin
 {
     public const string Id = "eskimodev.qualitylib";
-    public const string Version = "0.11.2";
+    public const string Version = "0.11.3";
 
     /// <summary>
     /// For your dependency on QualityLib. It is filled in when you build, so your mod asks for the version you built with or a newer one. The

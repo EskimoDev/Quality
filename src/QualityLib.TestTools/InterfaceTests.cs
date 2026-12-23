@@ -35,7 +35,7 @@ internal static class InterfaceTests
         Check(GamePages.Open("settings"), "couldn't open Settings");
         yield return Wait.Pause(0f); // One LateUpdate, even when the test game isn't drawing every frame.
         var button = Shown(name) ?? throw new TestFailed("Quality missed the first frame of Settings");
-        Same("QUALITY", button.GetComponentInChildren<TMP_Text>().text, "the green button's caption");
+        Same("QUALITY", button.GetComponentInChildren<TMP_Text>().text.ToUpperInvariant(), "the green button's caption");
         var pointer = new PointerEventData(EventSystem.current);
         var face = button.image;
         Check(face != null && face.sprite != null, "no green button face");

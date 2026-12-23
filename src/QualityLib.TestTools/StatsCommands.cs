@@ -23,6 +23,7 @@ internal static class StatsCommands
 
     internal static void Register()
     {
+        TestCommands.Register("seasons", "Reads every past year, then shows a player's seasons and how far back the club's ranking goes.", _ => PastSeasons());
         TestCommands.Register("years", "Times how long it takes to add up every tournament of each year.", _ =>
         {
             for (var year = 2025; year <= GlobalValues.CurrentDate.Year; year++)
@@ -123,5 +124,18 @@ internal static class StatsCommands
                 TestCommands.Print($"game's rating: mean {g.Average():0.000} p5 {g[g.Count / 20]:0.00} p50 {g[g.Count / 2]:0.00} p95 {g[g.Count * 19 / 20]:0.00} max {g[^1]:0.00}; {rows.Count} players");
             }
         });
+    }
+
+    private static IEnumerable<Wait> PastSeasons()
+    {
+        var watch = System.Diagnostics.Stopwatch.StartNew();
+        _ = Seasons.Years; // Asking is what starts it.
+        yield return Wait.Until(() => Seasons.AllRead, "past years to be read", 60f);
+        TestCommands.Print($"{string.Join(" ", Seasons.Years)} read in {watch.Elapsed.TotalSeconds:0.0} s");
+        foreach (var player in GlobalValues.DataTeam.GetMainSquadPlayers().Snapshot().Take(2))
+            foreach (var season in Seasons.Of(player.Id))
+                TestCommands.Print($"{player.Nick} {season.Year}: {season.All.Rating:0.00} in {season.All.Maps} maps, {season.Big.Maps} big, for {string.Join(", ", season.Teams.Select(t => DataTeams.Get(t)?.Name ?? t))}");
+        var history = Rankings.LongHistory(GlobalValues.DataTeam);
+        TestCommands.Print($"ranking: {history.Count} months from {history[0].Month:MMM yyyy}, places {string.Join(" ", history.Select(h => h.Place))}");
     }
 }

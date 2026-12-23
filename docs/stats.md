@@ -29,11 +29,23 @@ PlayerStats map = PlayerStats.Of(mapRecord);
 
 `TeamStats.InTournaments(teamId, from, to)` has a team's tournaments, playoffs, titles, and wins on each map.
 
+## Past seasons
+
+```csharp
+foreach (var season in Seasons.Of(player.Id)) // Newest first
+    Log.LogInfo($"{season.Year}: {season.All.Rating:0.00} in {season.All.Maps} maps, {season.Big.Maps} of them in big tournaments");
+```
+
+- `season.All` and `season.Big` are `PlayerStats`. Big tournaments are tier 1 and Majors, as in `Seasons.IsBig(tournament)`. `season.Teams` has the ids of the teams they played for.
+- `Seasons.Of(player.Id, year)` gives one season, or `null` if they played no tournament that year or it hasn't been read yet.
+- Past years are read from disk one at a time, after something first asks for them. Until `Seasons.AllRead` is true, `Seasons.Years` and the lists can be missing some, so ask again later. The summaries are kept with the career, so this happens once.
+
 ## World ranking
 
 | | |
 |---|---|
 | `Rankings.History(team)` | Points and place at the end of each of the last twelve months, oldest first. The last one is now |
+| `Rankings.LongHistory(team)` | The same, as far back as the career goes. Months from more than a year ago are put together from tournament entries, so they are less exact. Past years are read as for `Seasons` |
 | `Rankings.Preview(match, team)` | Points and place after a win and after a loss, or `null` for a match that doesn't count, such as a scrim. The game shows the same estimate after a match |
 
 ## Panels on Home and before a match
@@ -68,3 +80,25 @@ Emails.Delete(email => email.IsRead && email.Subject == "Training camp");
 An email you send never holds up the day, and stays readable without your mod. `Emails.Delete` leaves out emails that still wait for an answer.
 
 `TransferNews.Days` is how many days of other clubs' transfers go in one email: 1 as in the game, 7 for once a week, 0 for none. Quality sets it from its Mail page.
+
+## A page of your own
+
+```csharp
+static ModPage Board = null!;
+
+// In Load:
+Board = ModPages.Add(Id, "scouting-board", page => page.Player == null ? "Scouting board" : page.Player.Nick, (page, panel) =>
+{
+    if (page.Player is { } player) panel.Numbers((Cell.Rating(Seasons.Of(player.Id, Seasons.ThisYear)?.All.Rating ?? 0), "rating this year"));
+    else panel.Note("Pick a player on Home.");
+}, button: "Scouting board", after: "scouting", isShown: () => enabled.Value);
+
+Board.Open();        // As a click on its button does
+Board.Open(player);  // For one player, who is then page.Player
+```
+
+- The page has the game's title and back button, and scrolls by itself. Fill it like a panel.
+- `button` adds a button to the page list on the left, below the page named in `after`. The names are in `GamePages.Names`. Leave `button` out for a page you only open from somewhere else, such as a row on Home.
+- `icon` is the name of a white PNG inside your DLL. In your `.csproj`: `<EmbeddedResource Include="icon.png" LogicalName="icon.png" />`.
+- It is drawn when it opens, and again after each day, match and signing. Call `Board.Refresh()` when something else changes it.
+- Call `ModPages.Refresh()` after an option behind `isShown` changes, so the button comes or goes.

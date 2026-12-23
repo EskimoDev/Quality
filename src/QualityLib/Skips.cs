@@ -35,6 +35,7 @@ public static class Skips
     private static Dictionary<BudgetType, int> _budgets = new();
     private static DateTime _from;
     private static bool _skipping, _moving;
+    private static int _begun;
     private static int _noted = -1;
 
     static Skips() => GameEvents.MatchFinished += match =>
@@ -75,7 +76,7 @@ public static class Skips
     internal static void Begin()
     {
         if (_noted != UnityEngine.Time.frameCount) AboutToAnswer();
-        (_skipping, _moving) = (_noted == UnityEngine.Time.frameCount, false);
+        (_skipping, _moving, _begun) = (_noted == UnityEngine.Time.frameCount, false, UnityEngine.Time.frameCount);
     }
 
     internal static void Tick()
@@ -83,7 +84,8 @@ public static class Skips
         if (!_skipping) return;
         if (!GameEvents.IsCareerOpen || CalendarController.Instance == null) { _skipping = false; return; }
         if (CalendarController.Instance.IsDayInProgress) { _moving = true; return; }
-        if (!_moving) return;
+        // Something can stop a skip before its first day, and then no day ever passes.
+        if (!_moving && UnityEngine.Time.frameCount - _begun < 30) return;
         _skipping = false;
         if (Today <= _from) return;
         var after = Budgets();

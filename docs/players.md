@@ -119,6 +119,7 @@ These make the game itself faster. They don't change what happens in your career
 | Pause between days | The game waits a full second after every day, with nothing going on. Quality starts at 0.2 seconds |
 | Faster transfer market | Stops the game working out the same players' strength again and again while other clubs do their transfers. On from the start |
 | Faster Mail and Talk | Opening a message draws only what changed, not the whole list again. On from the start |
+| Faster trophy boards | A club's details open quickly in a long career. The first time still takes a few seconds. On from the start |
 | Skip the intro | Goes straight to the main menu when the game starts |
 
 ![The Speed page](assets/menu-speed.png)
@@ -136,6 +137,7 @@ Adds panels to the Home page, next to the game's own ones. They are on from the 
 | Maps | How often you win on each map |
 | Top players | The ten best players this year. Only tier 1 tournaments and Majors count, and only players with at least ten maps |
 | Your ranking | Your place or points over the last year, who is just above and below you, and how far you are from the stages of a Major |
+| Teams around you | Adds the 10 teams closest to you to that graph, with their logos. Off from the start |
 
 ## Mail
 

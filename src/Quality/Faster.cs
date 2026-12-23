@@ -6,7 +6,7 @@ namespace Quality;
 /// <summary>Settings that make the game itself faster.</summary>
 internal sealed class Faster
 {
-    private readonly ConfigEntry<bool> _market, _messages, _intro;
+    private readonly ConfigEntry<bool> _market, _messages, _trophies, _intro;
     private readonly ConfigEntry<int> _pause;
 
     internal Faster(ConfigFile file)
@@ -15,13 +15,14 @@ internal sealed class Faster
         _pause = file.Bind(s, "PauseBetweenDays", 200, "Milliseconds the game waits after each day. Its own pause is 1000.");
         _market = file.Bind(s, "FasterTransferMarket", true, "Remembers how strong players are while other clubs do their transfers. Results stay the same.");
         _messages = file.Bind(s, "FasterMessages", true, "Draws only what changed when you open an email or a conversation.");
+        _trophies = file.Bind(s, "FasterTrophies", true, "Remembers what trophy boards show of past years.");
         _intro = file.Bind(s, "SkipIntro", false, "Goes straight to the main menu when the game starts.");
         file.SettingChanged += (_, _) => Apply();
         Apply();
     }
 
-    private void Apply() => (Speed.PauseBetweenDays, Speed.FasterTransferMarket, Speed.FasterMessages, Speed.SkipIntro) =
-        (_pause.Value / 1000f, _market.Value, _messages.Value, _intro.Value);
+    private void Apply() => (Speed.PauseBetweenDays, Speed.FasterTransferMarket, Speed.FasterMessages, Speed.FasterTrophies, Speed.SkipIntro) =
+        (_pause.Value / 1000f, _market.Value, _messages.Value, _trophies.Value, _intro.Value);
 
     internal void AddPage() => ModMenu.Page(Plugin.Id, "Quality").SubPage("Speed")
         .Note("Makes the game itself faster. Nothing here changes what happens in your career.")
@@ -30,6 +31,7 @@ internal sealed class Faster
         .Toggle("Faster transfer market", _market, "The other clubs' transfers take the longest. This stops the game working out the same players' strength again and again.")
         .Header("Pages")
         .Toggle("Faster Mail and Talk", _messages, "The game draws the whole list again each time you open a message. This draws only the ones that changed.")
+        .Toggle("Faster trophy boards", _trophies, "A club's details and Statistics open every past season to show trophies. This remembers them after the first time.")
         .Header("Starting the game")
         .Toggle("Skip the intro", _intro, "Goes straight to the main menu, without the opening video. Counts from the next start.");
 }

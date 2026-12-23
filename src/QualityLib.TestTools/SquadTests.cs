@@ -17,6 +17,7 @@ internal static class SquadTests
         Tests.BuiltIn("cheats: academy move", Mod, Move, fresh: true);
         Tests.BuiltIn("cheats: academy offers", Mod, AcademyOffers, fresh: true);
         Tests.BuiltIn("mail: contract counter-offers", Mod, Terms);
+        Tests.BuiltIn("mail: a fee never becomes a wage", Mod, FeeStaysAFee, fresh: true);
     }
 
     private static IEnumerable<Wait> Cards()
@@ -120,6 +121,35 @@ internal static class SquadTests
             Same(on, Offers.Pending.Any(o => o.Person.Id == player.Id && o.Kind == OfferKind.TermsAgreed), "the reply to a matching academy offer");
             Situation.Clear();
         }
+        yield break;
+    }
+
+    /// <summary>Haggles over a fee, agrees, and offers terms. The player then asks for something else than money.</summary>
+    private static IEnumerable<Wait> FeeStaysAFee()
+    {
+        Set(Mod, "FillCounterOffers", true);
+        var person = Experiments.Players().First(p => MarketBook.MayAcquire(p) == MarketVerdict.Allowed && MarketBook.MayManagerSignForeigner(p) == MarketVerdict.Allowed);
+        var popup = PopupCreator.Instance._popupContractOffer;
+        var transfer = new ContractOffer(GlobalValues.CurrentDate.AddDays(5), 24, person, GlobalValues.TeamId, 0, 900_000, TypeContract.FULLTIME, 0) { CounterOffer = 950_000, RoundNumber = 2 };
+        DataOffers.TransferOffers.Add(transfer);
+        try
+        {
+            var agreed = new TransferOfferContent(transfer);
+            DataEmails.Add(new DataEmail(EmailAuthorFactory.CreateBoardOfDirectorsAuthor(GlobalValues.DataTeam), true, agreed) { IsActive = true, Subject = "Fee agreed" });
+            popup.InitAfterTransfer(agreed);
+            popup.gameObject.SetActive(true);
+            (popup._wageTxt.text, popup._durationTxt.text) = ("12000", "6");
+            var before = DataOffers.ContractOffers.Count;
+            popup.CreateOffer();
+            Same(before + 1, DataOffers.ContractOffers.Count, "contract offers after sending terms");
+            var terms = DataOffers.ContractOffers[before];
+            Check(terms.CounterOffer < 900_000, $"the fee was carried into the contract as {terms.CounterOffer}");
+            (terms.PendingPlayerDemand, terms.PlayerDemandValue, terms.PlayerDemandResolved) = (PlayerDemand.ContractLength, 36, false);
+            PopupCreator.Instance.EditContractOffer(new ContractOfferContent(terms));
+            Same("12000", popup._wageTxt.text, "the wage in the reply");
+            Same("36", popup._durationTxt.text, "the length in the reply");
+        }
+        finally { popup.gameObject.SetActive(false); }
         yield break;
     }
 

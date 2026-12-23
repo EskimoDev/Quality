@@ -63,9 +63,20 @@ internal static class SettingsButton
         if (GamePages.IsOpen && SettingsPatch.ExitButton is { } exit)
         {
             var row = exit.parent;
-            _button = Ui.Button(row, "ModOptionsButton", "Quality", Ui.Kind.Main, () => ModMenu.Open()).Rect;
-            _button.sizeDelta = new Vector2(194f, 52f);
-            _button.anchorMin = _button.anchorMax = _button.pivot = new Vector2(0.5f, 0.5f);
+            try
+            {
+                if (!Look.IsGame) throw new NotSupportedException("the player chose another style");
+                _button = Native.Button(exit.GetComponent<Button>(), row, "ModOptionsButton", "Quality", () => ModMenu.Open());
+                // The game's blue and green buttons have the same shape.
+                if (CalendarController.Instance?._continueText?.GetComponentInParent<Button>()?.image is { } green) _button.GetComponent<Image>().sprite = green.sprite;
+            }
+            catch (Exception e)
+            {
+                if (Look.IsGame) Plugin.Logger.LogWarning($"Could not copy the button on the Settings page: {e.Message}");
+                _button = Ui.Button(row, "ModOptionsButton", "Quality", Ui.Kind.Main, () => ModMenu.Open()).Rect;
+                _button.sizeDelta = new Vector2(194f, 52f);
+                _button.anchorMin = _button.anchorMax = _button.pivot = new Vector2(0.5f, 0.5f);
+            }
             _button.anchoredPosition = new Vector2(104f, 0f);
             exit.anchoredPosition = new Vector2(-104f, 0f);
             return;

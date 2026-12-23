@@ -121,6 +121,7 @@ internal static class SkipPromptTests
         var signing = candidates[0];
         var renewal = BuiltInCommands.Player();
         var squad = team.FullSquad.Snapshot();
+        var deals = DataOffers.ContractTransfers.Count;
         try
         {
             var incoming = Terms(signing, 5000);
@@ -158,6 +159,7 @@ internal static class SkipPromptTests
         {
             team.FullSquad.Clear();
             foreach (var id in squad) team.FullSquad.Add(id);
+            while (DataOffers.ContractTransfers.Count > deals) DataOffers.ContractTransfers.RemoveAt(DataOffers.ContractTransfers.Count - 1);
         }
 
         static bool Booked(DataUser person) => DataOffers.ContractTransfers.Snapshot().Any(o => o.UserId == person.Id);

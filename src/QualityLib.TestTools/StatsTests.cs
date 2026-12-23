@@ -20,6 +20,7 @@ internal static class StatsTests
         Tests.Register("ranking: history and preview", Mod, () => { RankingIsRight(); return Enumerable.Empty<Wait>(); });
         Tests.BuiltIn("home: panels come and go", Mod, PanelsComeAndGo, applies: HomeApplies);
         Tests.BuiltIn("home: a mod's own panel", Mod, OwnPanel, applies: HomeApplies);
+        Tests.BuiltIn("pages: a mod's own page", "eskimodev.quality", OwnPage);
     }
 
     private static void RatingApplies() => SkipIf(OtherMods.IsLoaded("com.gri.emskin"), "the iamgri mod has a rating of its own");
@@ -165,6 +166,54 @@ internal static class StatsTests
     }
 
     private static bool _own, _broken;
+
+    private static ModPage? _board;
+    private static bool _showBoard;
+
+    // The example from the docs.
+    private static IEnumerable<Wait> OwnPage()
+    {
+        _board ??= ModPages.Add(Plugin.Id, "scouting-board", page => page.Player == null ? "Scouting board" : page.Player.Nick, (page, panel) =>
+        {
+            if (page.Player is { } player) panel.Numbers((Cell.Rating(Seasons.Of(player.Id, Seasons.ThisYear)?.All.Rating ?? 0), "rating this year"));
+            else panel.Note("Pick a player on Home.");
+        }, button: "Scouting board", after: "scouting", isShown: () => _showBoard);
+        try
+        {
+            _showBoard = true;
+            ModPages.Refresh();
+            yield return Wait.Pause(0.2f);
+            var button = Button() ?? throw new TestFailed("the page has no button");
+            var scouting = BuiltInCommands.Active<UnityEngine.UI.Button>().First(b => b.name == "scouting");
+            Check(button.transform.position.y < scouting.transform.position.y, "the button isn't below Scouting");
+            button.onClick.Invoke();
+            yield return Wait.Pause(0.3f);
+            Check(Texts().Contains("Pick a player on Home."), "the page didn't open from its button");
+            Check(Texts().Any(t => t.Contains("Scouting board")), "the title is missing");
+            var player = GlobalValues.DataTeam.GetMainSquadPlayers()[0];
+            _board.Open(player);
+            yield return Wait.Pause(0.3f);
+            Check(Texts().Contains("rating this year"), "the page didn't change to the player");
+            Check(GamePages.Open("home"), "Home can't be opened from the page");
+            yield return BuiltInCommands.PageReady("home", 0.5f);
+            Check(!Texts().Contains("rating this year"), "the page stayed on screen");
+            _board.Open();
+            yield return Wait.Pause(0.3f);
+            Check(Texts().Contains("Pick a player on Home."), "the page still shows the player");
+            GamePages.Open("home");
+            yield return BuiltInCommands.PageReady("home", 0.5f);
+        }
+        finally
+        {
+            _showBoard = false;
+            ModPages.Refresh();
+        }
+        yield return Wait.Pause(0.2f);
+        Check(Button() == null, "the button stayed after its option was turned off");
+
+        static List<string> Texts() => BuiltInCommands.Active<TMPro.TMP_Text>().Select(t => t.text).ToList();
+        static UnityEngine.UI.Button? Button() => BuiltInCommands.Active<UnityEngine.UI.Button>().FirstOrDefault(b => b.GetComponentInChildren<TMPro.TMP_Text>()?.text == "Scouting board");
+    }
 
     private static IEnumerable<Wait> OwnPanel()
     {

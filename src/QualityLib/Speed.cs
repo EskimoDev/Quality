@@ -34,6 +34,18 @@ public static class Speed
     }
     private static bool _fasterMessages;
 
+    /// <summary>Keeps what trophy boards show of past years, so the game doesn't have to open every old season to draw one.</summary>
+    public static bool FasterTrophies
+    {
+        get => _fasterTrophies;
+        set
+        {
+            if (value) Plugin.Need("faster trophy boards", typeof(TrophyBoardPatch), typeof(TrophyPatch), typeof(TrophyLogoPatch));
+            _fasterTrophies = value;
+        }
+    }
+    private static bool _fasterTrophies;
+
     /// <summary>For tests: works out every remembered answer again, and counts the ones that are different.</summary>
     internal static bool Checking;
     internal static int Remembered, Different;

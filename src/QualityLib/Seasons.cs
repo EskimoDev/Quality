@@ -33,7 +33,7 @@ public static class Seasons
     }
 
     /// <summary>True once every past year of this career has been read.</summary>
-    public static bool AllRead => SeasonArchive.Now.First != 0;
+    public static bool AllRead => SeasonArchive.Now is { First: not 0 } kept && Enumerable.Range(kept.First, Math.Max(0, ThisYear - kept.First)).All(kept.Years.ContainsKey);
 
     public static int ThisYear => GlobalValues.CurrentDate.Year;
 
@@ -89,7 +89,8 @@ public static class Seasons
         var kept = SeasonArchive.Now;
         var year = ThisYear - 1;
         while (kept.Years.ContainsKey(year) && year != kept.First) year--;
-        if (kept.First != 0 && year <= kept.First) { _wanted = false; return; }
+        // Also when last year was the first: it can have been asked for while it was still going on.
+        if (kept.First != 0 && (year < kept.First || kept.Years.ContainsKey(year))) { _wanted = false; return; }
 
         var tournaments = Ratings.Tournaments(new(year, 1, 1), new(year, 12, 31)).Where(t => t.PlayersStats.Count > 0).ToList();
         // Careers have no tournaments from before their first year.
@@ -118,11 +119,29 @@ internal sealed class SeasonArchive : CareerFile
         }
     }
 
+    public sealed class Finish
+    {
+        public string Name = "", Logo = "";
+        public int Tier;
+        public DateTime End;
+        public Dictionary<string, int> Places = new();
+    }
+
     public sealed class Kept
     {
         /// <summary>The career's first year, once it is known.</summary>
         public int First;
+        /// <summary>What a team's trophy board shows of each tournament from a finished year, by its id.</summary>
+        public Dictionary<string, Finish> Finishes = new();
         public Dictionary<int, Year> Years = new();
+
+        /// <summary>After an older save is put back, years can still have to happen, and they won't go the same way.</summary>
+        internal void Forget(int from)
+        {
+            foreach (var year in Years.Keys.Where(y => y >= from).ToList()) Years.Remove(year);
+            foreach (var id in Finishes.Where(f => f.Value.End.Year >= from).Select(f => f.Key).ToList()) Finishes.Remove(id);
+            if (First >= from) First = 0;
+        }
 
         internal void Add(int year, Dictionary<string, PlayerSeason> players, Dictionary<string, string> points)
         {
@@ -150,7 +169,11 @@ internal sealed class SeasonArchive : CareerFile
     {
         get
         {
-            if (Career._career != GameEvents.Career) (Career._value, Career._career, Career._changed) = (Career.Read<Kept>() ?? new(), GameEvents.Career, false);
+            if (Career._career != GameEvents.Career)
+            {
+                (Career._value, Career._career, Career._changed) = (Career.Read<Kept>() ?? new(), GameEvents.Career, false);
+                Career._value.Forget(Seasons.ThisYear);
+            }
             return Career._value!;
         }
     }
