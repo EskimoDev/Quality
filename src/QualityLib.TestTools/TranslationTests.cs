@@ -75,6 +75,7 @@ internal static class TranslationTests
     private static IEnumerable<Wait> Follows()
     {
         var words = Translations.Of(Quality);
+        foreach (var wait in Choose("en")) yield return wait;
         Same("Ask me", words.Text("Ask me"), "the text in English");
         foreach (var wait in Choose("ru")) yield return wait;
         Same("Спросить меня", words.Text("Ask me"), "the text in Russian");

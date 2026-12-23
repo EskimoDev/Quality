@@ -60,13 +60,24 @@ Bulk renewals use the same first offer as `ContractOfferPopup.CreateOffer`. Its 
 
 ## Fixed monthly costs
 
-Wages are the only cost the game books every month. On the 1st, `UserEventEngine.CheckEvents` takes the `Salary` of everyone in the main team and staff from the club's `WageBudget`. That is the list `GetFirstTeamPayroll` gives, but its code is compiled into `CheckEvents`, so a hook on it doesn't see payday. The academy follows, as described under [Offers](#offers).
+Wages are the only cost the game books every month. On the 1st, `UserEventEngine.CheckEvents` takes the `Salary` of everyone in the main team and staff, the CEO included, from the club's `WageBudget`. That is the list `GetFirstTeamPayroll` gives, but its code is compiled into `CheckEvents`, so a hook on it doesn't see payday. The academy follows, as described under [Offers](#offers).
 
 `FinancesEventEngine.FinanceToBudgetMap` says which budget pays for what: `TRANSFER` for transfer and loan fees, and `OPERATIONAL` for travel, hotels, the shop, ended contracts, events and fines. Those are all booked once, when they happen. Nothing in the map uses `MARKETING`. **How long the money lasts** therefore only counts wages.
 
 Quality's Home panels with a state, such as this one, are checked again on the frame after a budget or squad change while Home is open.
 
 They are also checked at the end of each day, after the `DayAdvance.After` handlers. `MainWindows.NextDayEvent` fills an open Home while the day is still being worked out, which is before **Loan watch** looks at the day's matches.
+
+## Organization on Home
+
+`HomeWindow_rd2.Renew` fills this part in two steps. `SetupAlerts` makes two lists of lines, and `SetupOrg` destroys the old `HomeTeamAlert` objects and makes new ones in `orgRt`:
+
+- **Above the portraits** (`currentOrgAlerts`): fewer than five starters, a budget below zero, open promises, training (`GetTrainingMessage`), and staff who aren't well. Each new line goes to the top, so the last one in the list comes first.
+- **Below them** (`_currentTeamAlerts`): a starter who is away, sick or injured, has a low mood or poor health, or is out of form. Only the first of these is shown for each player. If there are none, it says that all players are in good condition.
+
+A portrait (`HomeTeamMember`) gets a red or yellow ring from its player's line, and a white one without.
+
+**Squad ratings instead of the squad pictures** hides `orgRt` and its title, and puts copies of the line objects around the table. It doesn't move them, because `SetupOrg` fails on a line that is already gone. The words and colours of the lines are part of what decides whether the panels are drawn again, so they follow when the game fills Home on the same day. If a part isn't where it should be, the game's own view stays and the log says so once.
 
 ## Academy age
 
@@ -169,6 +180,7 @@ The button itself doesn't check the squad or the money. `TickDueTransfers` check
 - `MemberContract.History` gets an entry when someone changes clubs, not for a renewal. `Departures` gets one when they leave without a new club. `TransferDate` is the day it happened in both, and `TeamOutput` the club they left. The end of a loan is an entry in `History` too.
 - The contracts a career starts with aren't in `History`, and their start dates are made up.
 - A move between a club and its academy isn't noted anywhere. The Roster tab then only has the monthly line-ups to go by.
+- The game doesn't note who was benched either. The Roster tab takes that from the same line-ups, and from `MainSquad` for the current month. In the month someone came or left, a line-up without them says nothing, because the tournament can have been before or after.
 
 ### Requests in Talk
 

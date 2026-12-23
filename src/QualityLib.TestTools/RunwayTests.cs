@@ -12,7 +12,7 @@ namespace QualityLib.TestTools;
 internal static class RunwayTests
 {
     private const string Mod = "eskimodev.quality", Option = "Runway", Title = "How Long the Money Lasts";
-    private const string Wages = "Wages", AcademyWages = "Academy wages", TooLittle = "less than a month at today's wages";
+    private const string Wages = "Wages", TooLittle = "less than a month at today's wages";
 
     internal static void Register()
     {
@@ -99,12 +99,11 @@ internal static class RunwayTests
         Check(main > 0 && reserves > 0, "both teams need wages for this");
         Set(Mod, Option, true);
         // Enough of its own, runs out on the way, empty, and a debt the club still has to cover.
-        foreach (var (inPurse, own) in new[] { (reserves * 50, 50), (reserves * 2, 2), (0, 0), (-reserves, 0) })
+        foreach (var inPurse in new[] { reserves * 50, reserves * 2, 0, -reserves })
         {
             (DataFinances.WageBudget, Purse!.WageBudget) = ((int)((main + reserves) * 6), (int)inPurse);
             foreach (var wait in ComingUpTests.ReopenHome()) yield return wait;
             Same(Expected(), Shown(Wages), $"the club's months with {inPurse} in the academy's purse");
-            Same(Text(own), Shown(AcademyWages), $"the academy's months with {inPurse} in its purse");
         }
     }
 

@@ -24,7 +24,9 @@ internal sealed class ContractWindow
         foreach (var page in new[] { "squad", "staffsquad" }) PageButtons.Add(Plugin.Id, page, T("Contracts"), Open, () => Available && IsOwnTeam());
         ModMenu.Page(Plugin.Id, "Quality").SubPage(T("Contracts"))
             .Button(T("Offer renewals to players and staff"), T("Open Contracts"), Open);
-        PersonMenu.Add(Plugin.Id, T("Contracts"), person => Open(person.Id), person => GamePages.IsOpen && DataTeam.IsOwnedByUser(person.TeamId), WhyNot);
+        // The game renews the CEO's contract by itself, so the window leaves them out too.
+        PersonMenu.Add(Plugin.Id, T("Contracts"), person => Open(person.Id),
+            person => GamePages.IsOpen && DataTeam.IsOwnedByUser(person.TeamId) && person.TryCast<DataStaff>()?.Role != StaffRole.CEO, WhyNot);
     }
 
     /// <summary>Why this person can't be ticked, as in the window itself.</summary>

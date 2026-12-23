@@ -30,7 +30,9 @@ public sealed class ContractRenewals
     private readonly DataTeam _club;
     private readonly DateTime _today;
     private readonly int _career, _wageLimit, _mainBudget, _academyBudget;
+    private readonly long _ceoWage;
 
+    /// <summary>Everyone on the payroll of both teams except the CEO, whose contract the game renews by itself.</summary>
     public IReadOnlyList<Member> Members { get; }
 
     /// <summary>The academy has a purse of its own, but the game takes whatever that can't pay from the club's wage budget.</summary>
@@ -55,7 +57,9 @@ public sealed class ContractRenewals
         _academyBudget = academy == null ? 0 : DataFinances.LedgerOfUserSquad(academy)?.WageBudget ?? 0;
 
         var entries = new List<Entry>();
-        Add(club, UserEventEngine.GetFirstTeamPayroll(club).Snapshot(), inAcademy: false);
+        var payroll = UserEventEngine.GetFirstTeamPayroll(club).Snapshot();
+        _ceoWage = payroll.Where(IsCeo).Sum(p => (long)(p.Contract?.Salary ?? 0));
+        Add(club, payroll, inAcademy: false);
         if (academy != null) Add(academy, academy.GetAllMembers().Snapshot(), inAcademy: true);
         _entries = entries.GroupBy(e => e.Member.Id).ToDictionary(g => g.Key, g => g.OrderByDescending(e => e.Person.TeamId == e.TeamId).First());
         Members = _entries.Values.OrderBy(e => e.Ends ?? DateTime.MaxValue).ThenBy(e => e.Member.Name)
@@ -63,7 +67,7 @@ public sealed class ContractRenewals
 
         void Add(DataTeam team, List<DataUser> people, bool inAcademy)
         {
-            foreach (var person in people.Where(p => p != null))
+            foreach (var person in people.Where(p => p != null && !IsCeo(p)))
             {
                 var contract = person.Contract;
                 var end = contract is { IsContract: true } ? new DateTime(contract.EndDate.Ticks).Date : (DateTime?)null;
@@ -79,6 +83,8 @@ public sealed class ContractRenewals
             }
         }
     }
+
+    private static bool IsCeo(DataUser? person) => person?.TryCast<DataStaff>()?.Role == StaffRole.CEO;
 
     // The game's clock also moves on by minutes while nothing happens.
     private static DateTime Today => new DateTime(GlobalValues.CurrentDate.Ticks).Date;
@@ -118,7 +124,8 @@ public sealed class ContractRenewals
     /// </summary>
     public (Payroll Main, Payroll Academy) Project(IReadOnlySet<string> selected, Terms terms)
     {
-        long mainNow = 0, mainAfter = 0, academyNow = 0, academyAfter = 0;
+        // The CEO gets no offers, but the game pays them from the same budget.
+        long mainNow = _ceoWage, mainAfter = _ceoWage, academyNow = 0, academyAfter = 0;
         foreach (var member in Members)
         {
             var after = selected.Contains(member.Id) && WhyNot(member, terms) == null ? Wage(member, terms) : member.Wage;
@@ -211,7 +218,6 @@ public sealed class ContractRenewals
             && p.Subject is DialogSubject.wage_demand or DialogSubject.contract_renewal or DialogSubject.contract_renewal_newcomer)) return T("Contract promise");
 
         if (!ContractEngine.IsContractOfferBlocked(person)) return CanBeEmailed(person) ? null : T("Can't be emailed");
-        if (person.TryCast<DataStaff>()?.Role == StaffRole.CEO) return T("CEO auto-renews");
         if (MarketBook.MayApproachAfterMove(person, GlobalValues.DataTeam) != MarketVerdict.Allowed) return T("Just signed");
         if (MarketBook.MayManagerSignForeigner(person) != MarketVerdict.Allowed) return T("Compatriots only");
         if (MarketBook.MayManagerReSign(person) != MarketVerdict.Allowed) return T("Recently released");

@@ -26,9 +26,9 @@ internal static class HallOfFameTests
     // The button on the left has the same name as the page.
     private static Transform? Page => Active<RectTransform>().FirstOrDefault(r => r.name == PageName && r.GetComponent<Button>() == null);
     private static Button? SideButton => Active<Button>().FirstOrDefault(b => b.name == PageName);
-    private static RectTransform[] Parts(string name, Component? of = null) =>
+    internal static RectTransform[] Parts(string name, Component? of = null) =>
         (of ?? Page)?.GetComponentsInChildren<RectTransform>().Where(r => r.name == name).OrderByDescending(r => r.position.y).ToArray() ?? Array.Empty<RectTransform>();
-    private static string[] Texts(Component? of) => of == null ? Array.Empty<string>() : of.GetComponentsInChildren<TMP_Text>().Select(t => t.text).ToArray();
+    internal static string[] Texts(Component? of) => of == null ? Array.Empty<string>() : of.GetComponentsInChildren<TMP_Text>().Select(t => t.text).ToArray();
 
     /// <summary>
     /// Last year gets a made-up top 20 of the club's own players. The first won a Major as its MVP and lost a semi-final, the second won a tier 1
@@ -85,7 +85,7 @@ internal static class HallOfFameTests
         }
     }
 
-    private static IEnumerable<Wait> OpenHall()
+    internal static IEnumerable<Wait> OpenHall()
     {
         GamePages.Open("home");
         yield return PageReady("home", 0.5f);

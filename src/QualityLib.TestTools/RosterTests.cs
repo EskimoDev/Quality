@@ -23,12 +23,12 @@ internal static class RosterTests
         Tests.BuiltIn("roster: says when nobody is known", Mod, Empty, fresh: true);
     }
 
-    private static RectTransform[] Parts(string name, Transform? of = null) =>
+    internal static RectTransform[] Parts(string name, Transform? of = null) =>
         (of ?? Active<RectTransform>().FirstOrDefault(r => r.name == PageName)) is { } parent ? parent.GetComponentsInChildren<RectTransform>().Where(r => r.name == name).ToArray() : Array.Empty<RectTransform>();
-    private static string[] Texts() => Active<RectTransform>().FirstOrDefault(r => r.name == PageName) is { } page ? page.GetComponentsInChildren<TMP_Text>().Select(t => t.text).ToArray() : Array.Empty<string>();
-    private static RectTransform? RowOf(DataPlayer player) => Parts("TimelineRow").FirstOrDefault(r => r.GetComponentsInChildren<TMP_Text>().Any(t => t.text == player.Nick));
+    internal static string[] Texts() => Active<RectTransform>().FirstOrDefault(r => r.name == PageName) is { } page ? page.GetComponentsInChildren<TMP_Text>().Select(t => t.text).ToArray() : Array.Empty<string>();
+    internal static RectTransform? RowOf(DataPlayer player) => Parts("TimelineRow").FirstOrDefault(r => r.GetComponentsInChildren<TMP_Text>().Any(t => t.text == player.Nick));
 
-    private static (DataTeam Team, DataTeam Rival, DataPlayer Player) Pick()
+    internal static (DataTeam Team, DataTeam Rival, DataPlayer Player) Pick()
     {
         var teams = Experiments.Rivals().Take(2).ToList();
         var ids = new[] { teams[0].Id, teams[0].GetAcademyTeam()?.Id, DataTeam.ResolveOwningClub(teams[0])?.Id };
@@ -36,7 +36,7 @@ internal static class RosterTests
         return (teams[0], teams[1], Experiments.Players().First(p => p.Age < 24 && !ids.Contains(p.TeamId) && !ContractEngine.IsOnLoan(p)));
     }
 
-    private static void On(DateTime day, Action run)
+    internal static void On(DateTime day, Action run)
     {
         var now = GlobalValues.CurrentDate;
         try
@@ -47,13 +47,13 @@ internal static class RosterTests
         finally { GlobalValues.CurrentDate = now; }
     }
 
-    private static void Sign(DataPlayer player, DataTeam team, TypeContract type = TypeContract.FULLTIME)
+    internal static void Sign(DataPlayer player, DataTeam team, TypeContract type = TypeContract.FULLTIME)
     {
         ContractEngine.CreateNewContractPlayer(new ContractOffer(GlobalValues.CurrentDate, type == TypeContract.LOAN ? 6 : 24, player, team.Id, 5000, 0, type, type == TypeContract.LOAN ? 6 : 0) { TeamOutput = player.TeamId ?? "" });
         Same(team.Id, player.TeamId, "the player's team after signing");
     }
 
-    private static IEnumerable<Wait> Open(DataTeam team)
+    internal static IEnumerable<Wait> Open(DataTeam team)
     {
         foreach (var wait in TeamPageTests.OpenPage(team, "Roster")) yield return wait;
         yield return Wait.Until(() => !Texts().Any(t => t.StartsWith("Still reading")), "the reading to end", 20f);
@@ -62,7 +62,10 @@ internal static class RosterTests
     }
 
     /// <summary>Compares bars with the lines at two new years, which only depend on the dates.</summary>
-    private static void SameDays(DataPlayer player, params (DateTime From, DateTime To)[] expected)
+    private static void SameDays(DataPlayer player, params (DateTime From, DateTime To)[] expected) => SameDays(player, "Bar", expected);
+
+    /// <param name="part">The name of the parts to compare, such as "Thin" for the time on the bench.</param>
+    internal static void SameDays(DataPlayer player, string part, params (DateTime From, DateTime To)[] expected)
     {
         var row = RowOf(player);
         Check(row != null, $"{player.Nick} isn't on the roster");
@@ -73,18 +76,18 @@ internal static class RosterTests
         var (one, two) = (new DateTime(Seasons.ThisYear - 1, 1, 1), new DateTime(Seasons.ThisYear, 1, 1));
         float At(DateTime day) => marks[1] + (marks[2] - marks[1]) * (float)((day - one).TotalDays / (two - one).TotalDays);
 
-        var bars = Parts("Bar", row).OrderBy(Left).ToArray();
-        Same(expected.Length, bars.Length, $"bars for {player.Nick}");
+        var bars = Parts(part, row).OrderBy(Left).ToArray();
+        Same(expected.Length, bars.Length, $"parts called {part} for {player.Nick}");
         for (var i = 0; i < bars.Length; i++)
         {
             var (from, to) = (Left(bars[i]), Left(bars[i]) + bars[i].rect.width);
-            Check(Math.Abs(from - At(expected[i].From)) < 1.5f, $"bar {i + 1} starts at {from:0.0} and not at {At(expected[i].From):0.0}, {expected[i].From:d MMM yyyy}");
-            Check(Math.Abs(to - At(expected[i].To)) < 1.5f, $"bar {i + 1} ends at {to:0.0} and not at {At(expected[i].To):0.0}, {expected[i].To:d MMM yyyy}");
+            Check(Math.Abs(from - At(expected[i].From)) < 1.5f, $"{part} {i + 1} starts at {from:0.0} and not at {At(expected[i].From):0.0}, {expected[i].From:d MMM yyyy}");
+            Check(Math.Abs(to - At(expected[i].To)) < 1.5f, $"{part} {i + 1} ends at {to:0.0} and not at {At(expected[i].To):0.0}, {expected[i].To:d MMM yyyy}");
         }
     }
 
     /// <summary>The text under the mouse over one of a player's bars.</summary>
-    private static IEnumerable<Wait> Point(DataPlayer player, int bar, Action<string> use)
+    internal static IEnumerable<Wait> Point(DataPlayer player, int bar, Action<string> use)
     {
         // Someone can be using the computer, with the real mouse over one of the bars.
         var pointedAt = Parts("Value").Count(Seen);

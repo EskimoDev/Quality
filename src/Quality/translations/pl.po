@@ -356,7 +356,7 @@ msgstr "Drużyna"
 #. Button, at most 28 letters
 #: Cheats.cs ContractWindow.cs Tournaments.cs
 msgid "Main team"
-msgstr "Główna drużyna"
+msgstr "Główna"
 
 #. Choice in the options menu, at most 28 letters
 #. Button, at most 28 letters
@@ -1556,6 +1556,16 @@ msgstr "Oceny składu"
 msgid "Your five players this year, in every tournament."
 msgstr "Twoja piątka we wszystkich tegorocznych turniejach."
 
+#. Option in the menu
+#: Home.cs
+msgid "Squad ratings instead of the squad pictures"
+msgstr "Oceny składu zamiast zdjęć składu"
+
+#. Explanation under an option
+#: Home.cs
+msgid "Puts them at the top, in place of the game's Organization. Its lines about training, your players and the club stay, and a coloured mark beside a player means the same as the ring around the picture."
+msgstr "Umieszcza je na górze, w miejscu „Organizacji” z gry. Jej wiersze o treningu, graczach i klubie zostają, a kolorowy znacznik obok gracza oznacza to samo co obwódka wokół zdjęcia."
+
 #. Explanation under an option
 #: Home.cs
 msgid "How often you win on each map this year."
@@ -1567,7 +1577,7 @@ msgid "Top players"
 msgstr "Najlepsi gracze"
 
 #. Explanation under an option
-#. {0} = TopPlayers, which is 10, {1} = FullMaps, which is 10
+#. {0} = TopPlayers, which is 10, {1} = FullMaps, which is 20
 #: Home.cs
 msgid "The best {0} players this year. Counts only tier 1 tournaments and Majors, and players with at least {1} maps."
 msgstr "{0} najlepszych graczy tego roku. Liczą się tylko turnieje Tier 1 i Majory oraz gracze z co najmniej {1} rozegranymi mapami."
@@ -1708,7 +1718,7 @@ msgid "{0} of {1}"
 msgstr "{0} z {1}"
 
 #. Explanation
-#. {0} = FullMaps, which is 10
+#. {0} = FullMaps, which is 20
 #: Home.cs
 msgid "Nobody has played {0} maps in tier 1 tournaments and Majors this year yet."
 msgstr "Nikt jeszcze nie rozegrał w tym roku {0} map w turniejach Tier 1 i na Majorach."
@@ -2574,7 +2584,7 @@ msgstr "Wolny agent"
 msgid ", in-game leader"
 msgstr ", prowadzący (IGL)"
 
-#. {0} = best.Place
+#. {0} = first.Place
 #: PlayerCareer.cs
 msgid "Top 20, best #{0}"
 msgstr "Top 20, najwyżej #{0}"
@@ -2933,6 +2943,22 @@ msgstr "Brak danych o tym, kto grał w drużynie {0} od początku kariery."
 msgid "Nobody is known to have played for {0} in this time."
 msgstr "Brak danych o tym, kto grał w drużynie {0} w tym okresie."
 
+#: Roster.cs
+msgid "In the five, or not known"
+msgstr "W piątce lub brak danych"
+
+#: Roster.cs
+msgid "In the five"
+msgstr "W piątce"
+
+#: Roster.cs
+msgid "On the bench"
+msgstr "Na ławce"
+
+#: Roster.cs
+msgid "Only known to the month"
+msgstr "Znany tylko miesiąc"
+
 #. Button, at most 28 letters
 #. {0} = players.Count
 #: Roster.cs
@@ -2971,6 +2997,21 @@ msgstr "Koniec:"
 msgid "at least {0}"
 msgstr "co najmniej {0}"
 
+#. {0} = five
+#: Roster.cs
+msgid "In the five: {0}"
+msgstr "W piątce: {0}"
+
+#. {0} = bench
+#: Roster.cs
+msgid "On the bench: {0}"
+msgstr "Na ławce: {0}"
+
+#. {0} = unknown
+#: Roster.cs
+msgid "Not known: {0}"
+msgstr "Brak danych: {0}"
+
 #. {0} = club
 #: Roster.cs
 msgid "Came on loan from {0}"
@@ -2983,10 +3024,6 @@ msgid_plural "{0} maps in tournaments"
 msgstr[0] "{0} mapa w turniejach"
 msgstr[1] "{0} mapy w turniejach"
 msgstr[2] "{0} map w turniejach"
-
-#: Runway.cs
-msgid "Academy wages"
-msgstr "Płace akademii"
 
 #: Runway.cs
 msgid "no fixed costs"

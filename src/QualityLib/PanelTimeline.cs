@@ -1,12 +1,13 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace QualityLib;
 
-/// <summary>One bar in a row of <see cref="Panel.Timeline"/>.</summary>
+/// <summary>One bar in a row of <see cref="Panel.Timeline(IReadOnlyList{TimelineRow}, DateTime, DateTime)"/>.</summary>
 public readonly record struct TimelineBar(DateTime Start, DateTime End)
 {
     /// <summary>Lets the bar fade in, for a start that isn't known.</summary>
@@ -18,13 +19,22 @@ public readonly record struct TimelineBar(DateTime Start, DateTime End)
     /// <summary>Makes the bar paler, for dates that are less exact.</summary>
     public bool Faint { get; init; }
 
+    /// <summary>The times in which the bar is only a thin line in the middle of its row, such as on the bench. Each stays wide enough to be seen.</summary>
+    public IReadOnlyList<(DateTime Start, DateTime End)>? Thin { get; init; }
+
     public Tone Tone { get; init; }
 
     /// <summary>Shown while the mouse is over the bar, on as many lines as you like.</summary>
     public string? Tip { get; init; }
 }
 
-/// <summary>One row of <see cref="Panel.Timeline"/>: a picture, a name and any number of bars.</summary>
+/// <summary>What the looks of the bars in a timeline of a <see cref="Panel"/> mean. Only looks that are drawn are listed, and an empty text leaves one out.</summary>
+/// <param name="Full">A bar without anything special.</param>
+/// <param name="Thin">See <see cref="TimelineBar.Thin"/>.</param>
+/// <param name="Faint">See <see cref="TimelineBar.Faint"/>.</param>
+public sealed record TimelineLegend(string Full = "", string Thin = "", string Faint = "");
+
+/// <summary>One row of <see cref="Panel.Timeline(IReadOnlyList{TimelineRow}, DateTime, DateTime)"/>: a picture, a name and any number of bars.</summary>
 /// <param name="Picture">Such as <see cref="Cell.Player"/>. An empty text leaves it out.</param>
 public sealed record TimelineRow(Cell Picture, string Name, IReadOnlyList<TimelineBar> Bars)
 {
@@ -38,10 +48,13 @@ public sealed partial class Panel
     /// <param name="rows">From top to bottom. About twenty fit on a page.</param>
     /// <param name="from">The day at the left end. Bars from before it are cut off there.</param>
     /// <param name="to">The day at the right end.</param>
-    public Panel Timeline(IReadOnlyList<TimelineRow> rows, DateTime from, DateTime to)
+    public Panel Timeline(IReadOnlyList<TimelineRow> rows, DateTime from, DateTime to) => Timeline(rows, from, to, null);
+
+    /// <summary>The same with a line below the bars that says what their looks mean.</summary>
+    public Panel Timeline(IReadOnlyList<TimelineRow> rows, DateTime from, DateTime to, TimelineLegend? legend)
     {
         if (rows.Count == 0) return this;
-        const float head = 26f, line = 36f, side = 28f, left = 210f, thick = 16f;
+        const float head = 26f, line = 36f, side = 28f, left = 210f, thick = 16f, slim = 4f, least = 4f, paler = 0.45f;
         if (from >= to) from = to.AddDays(-1);
         var width = _width - left - Gap;
         var tall = head + line * rows.Count;
@@ -53,9 +66,12 @@ public sealed partial class Panel
 
         // The texts under the mouse come last, so that they are above every row.
         var tips = new List<(RectTransform Reach, string Tip, float Middle, float Top)>();
+        var (hasFull, hasThin, hasFaint) = (false, false, false);
         for (var i = 0; i < rows.Count; i++) DrawRow(rows[i], i);
+        var bottom = tall;
+        DrawLegend();
         foreach (var tip in tips) DrawTip(tip.Reach, tip.Tip, tip.Middle, tip.Top);
-        Advance(tall, Gap);
+        Advance(bottom, Gap);
         return this;
 
         void DrawYears()
@@ -97,7 +113,7 @@ public sealed partial class Panel
                 // Where the time scale cuts a bar off, its real start or end is somewhere else.
                 var (openStart, openEnd) = (bar.OpenStart && bar.Start >= from, bar.OpenEnd && bar.End <= to);
                 var (start, end) = (At(bar.Start), At(bar.End));
-                var wide = Math.Max(end - start, openStart || openEnd ? 20f : 4f);
+                var wide = Math.Max(end - start, openStart || openEnd ? 20f : least);
                 // A short bar grows to the side that isn't known.
                 if (openStart && !openEnd) start = end - wide;
                 start = Mathf.Clamp(start, left, left + width - wide);
@@ -105,22 +121,77 @@ public sealed partial class Panel
                 var stay = Ui.Empty(row, "Bar");
                 Ui.Place(stay, start, (line - thick) / 2f, wide, thick);
                 var color = bar.Tone == Tone.Normal ? Look.Bar : Color(bar.Tone);
-                if (bar.Faint) color.a *= 0.45f;
-                var fade = Math.Min(24f, openStart && openEnd ? wide / 2f : wide);
-                var (before, after) = (openStart ? fade : 0f, openEnd ? fade : 0f);
-                if (openStart)
+                if (bar.Faint) color.a *= paler;
+                var pieces = Pieces(bar, start, wide);
+                for (var i = 0; i < pieces.Count; i++)
                 {
-                    var part = Ui.Layer(stay, "Open start", Look.FadeRight, color);
-                    Ui.Place(part, fade, 0f, fade, thick);
-                    part.localScale = new Vector3(-1f, 1f, 1f); // Turned around, so that it is gone on the left.
+                    var (at, size, thin) = pieces[i];
+                    var (opens, closes) = (openStart && i == 0, openEnd && i == pieces.Count - 1);
+                    var (y, high) = thin ? ((thick - slim) / 2f, slim) : (0f, thick);
+                    var fade = Math.Min(24f, opens && closes ? size / 2f : size);
+                    var (before, after) = (opens ? fade : 0f, closes ? fade : 0f);
+                    if (opens)
+                    {
+                        var part = Ui.Layer(stay, "Open start", Look.FadeRight, color);
+                        Ui.Place(part, at + fade, y, fade, high);
+                        part.localScale = new Vector3(-1f, 1f, 1f); // Turned around, so that it is gone on the left.
+                    }
+                    var shape = openStart || openEnd || pieces.Count > 1 || thin ? null! : Look.Box(4);
+                    if (size - before - after > 0f) Ui.Place(Ui.Layer(stay, thin ? "Thin" : "Full", shape, color), at + before, y, size - before - after, high);
+                    if (closes) Ui.Place(Ui.Layer(stay, "Open end", Look.FadeRight, color), at + size - fade, y, fade, high);
+                    hasThin |= thin;
+                    hasFull |= !thin && !bar.Faint;
                 }
-                if (wide - before - after > 0f) Ui.Place(Ui.Layer(stay, "Full", openStart || openEnd ? null! : Look.Box(4), color), before, 0f, wide - before - after, thick);
-                if (openEnd) Ui.Place(Ui.Layer(stay, "Open end", Look.FadeRight, color), wide - fade, 0f, fade, thick);
+                hasFaint |= bar.Faint;
 
                 if (string.IsNullOrEmpty(bar.Tip)) continue;
                 var reach = Ui.Empty(row, "Reach"); // Inside the row, so that a click on it still reaches the row.
                 Ui.Place(reach, start, 0f, wide, line);
                 tips.Add((reach, bar.Tip, start + wide / 2f, top));
+            }
+        }
+
+        // Where the bar is thick and where it is thin, from left to right and counted from its own left end.
+        List<(float At, float Wide, bool Thin)> Pieces(TimelineBar bar, float start, float wide)
+        {
+            var (day, last) = (bar.Start > from ? bar.Start : from, bar.End < to ? bar.End : to);
+            var parts = new List<(DateTime End, bool Thin)>();
+            foreach (var (begin, end) in (bar.Thin ?? Array.Empty<(DateTime Start, DateTime End)>()).OrderBy(t => t.Start))
+            {
+                if (begin > last || end < day || end == day && day < last) continue;
+                if (begin > day) parts.Add((begin, false));
+                day = end < last ? end : last;
+                parts.Add((day, true));
+            }
+            if (day < last || parts.Count == 0) parts.Add((last, false));
+
+            // A short piece takes a little from the ones next to it.
+            var room = Math.Min(least, wide / parts.Count);
+            var ends = new float[parts.Count];
+            for (var i = 0; i < ends.Length; i++) ends[i] = Math.Max(At(parts[i].End) - start, (i == 0 ? 0f : ends[i - 1]) + room);
+            ends[^1] = wide;
+            for (var i = ends.Length - 2; i >= 0; i--) ends[i] = Math.Min(ends[i], ends[i + 1] - room);
+            return parts.Select((part, i) => (i == 0 ? 0f : ends[i - 1], ends[i] - (i == 0 ? 0f : ends[i - 1]), part.Thin)).ToList();
+        }
+
+        void DrawLegend()
+        {
+            const float foot = 28f, sample = 28f;
+            if (legend == null) return;
+            var x = left;
+            foreach (var (shown, label, thin, faint) in new[] { (hasFull, legend.Full, false, false), (hasThin, legend.Thin, true, false), (hasFaint, legend.Faint, false, true) })
+            {
+                if (!shown || label == "") continue;
+                var high = thin ? slim : thick;
+                var color = Look.Bar;
+                if (faint) color.a *= paler;
+                Ui.Place(Ui.Layer(area, "Sample", thin ? null! : Look.Box(4), color), x, tall + (foot - high) / 2f, sample, high);
+                var text = Ui.Text(area, label, 14f, Look.Soft);
+                text.textWrappingMode = TextWrappingModes.NoWrap;
+                var wide = text.GetPreferredValues(label, _width, 0f).x + 2f;
+                Ui.Place(text.rectTransform, x + sample + 8f, tall, wide, foot);
+                x += sample + 8f + wide + 24f;
+                bottom = tall + foot;
             }
         }
 
@@ -131,7 +202,7 @@ public sealed partial class Panel
             text.textWrappingMode = TextWrappingModes.NoWrap;
             var size = text.GetPreferredValues(words, _width, 0f);
             var (wide, deep) = (Math.Min(_width, size.x + 16f), size.y + 12f);
-            var y = top >= deep ? top - deep : Math.Min(top + line, Math.Max(0f, tall - deep));
+            var y = top >= deep ? top - deep : Math.Min(top + line, Math.Max(0f, bottom - deep));
             Ui.Place(tip, Mathf.Clamp(middle - wide / 2f, 0f, _width - wide), y, wide, deep);
             Ui.Fill(text.rectTransform, 0f);
             text.ForceMeshUpdate(false, false); // As in the graph: all letters have to exist before the text is hidden.

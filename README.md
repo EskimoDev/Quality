@@ -11,13 +11,13 @@
 
 [Install](#installation) · [All options](https://eskimodev.github.io/Quality/players) · [For modders](#for-modders) · [Docs](https://eskimodev.github.io/Quality/)
 
-![Version](https://img.shields.io/badge/version-0.14.1-orange)
+![Version](https://img.shields.io/badge/version-0.14.2-orange)
 ![Game version](https://img.shields.io/badge/game-1.1.4.8-informational)
 ![Loader](https://img.shields.io/badge/loader-EM26%20ModKit-informational)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-<img src="docs/assets/home.png" alt="The game's Home page with Quality's panels: season, squad ratings, maps, top players and your ranking" width="100%">
-<p><sub>The Home page with Quality's panels, in a test career</sub></p>
+<img src="docs/assets/home.png" alt="The game's Home page with Quality's panels: your season, squad ratings, and your ranking with the ten teams around you" width="100%">
+<p><sub>The Home page with Quality's panels, in a test career. The teams around you in the ranking graph are an option.</sub></p>
 
 </div>
 
@@ -92,7 +92,7 @@ Automatic answers start on **Ask me**, which keeps the game's normal prompt, and
 
 ### Wait less
 
-- **Faster skipping:** 28 days took 20 seconds instead of 61 in a test career, with exactly the same results. That was with no pause between days. Quality starts with a short one, which you can turn off. [How it works →](https://eskimodev.github.io/Quality/how-it-works#speed)
+- **Faster skipping:** 28 days took 38 seconds instead of 61 in a long career, with Quality's default settings. You can also turn off the short pause it leaves between days. [How it works →](https://eskimodev.github.io/Quality/how-it-works#speed)
 - **Less waiting between pages:** Mail and trophy boards open faster in long careers, Scouting has less to work out, and a click in Talk took 50 ms instead of 132 in a test career.
 - **Tab** moves between text boxes, such as length and wage in a contract offer.
 - **Fewer autosaves**, if you turn it on: Continue saves every three days instead of every day. A crash can then lose more progress.
@@ -178,7 +178,7 @@ Start with [your first mod](https://eskimodev.github.io/Quality/getting-started)
 
 ## Coming next
 
-Planned for later versions, so not in 0.14.1:
+Planned for later versions, so not in 0.14.2:
 
 - An offer to pause a mod that keeps failing
 - Short notes in the game on what changed after an update
@@ -215,7 +215,7 @@ Each part of Quality is attached separately, so a change in the game should only
 
 If the game doesn't start, use `BepInEx/LogOutput.log` instead. That file can contain your Windows user name, so remove it before you post it.
 
-**Quality speaks the language you play in.** So far that's English, Russian, German, Simplified Chinese, Brazilian Portuguese, French, Spanish and Polish. In any other language you see English. The translations were made by a machine. If you see something wrong in yours, [here is how to correct it](https://eskimodev.github.io/Quality/correct-a-translation). It takes a minute and no programming.
+**Quality speaks the language you play in.** So far that's English, Russian, German, Simplified Chinese, Brazilian Portuguese, French, Spanish, Polish and Turkish. In any other language you see English. The translations were made by a machine. If you see something wrong in yours, [here is how to correct it](https://eskimodev.github.io/Quality/correct-a-translation). It takes a minute and no programming.
 
 To change Quality itself, start with [How it works](https://eskimodev.github.io/Quality/how-it-works) and run the [automatic tests](https://eskimodev.github.io/Quality/test-tools) in a second copy of the game.
 

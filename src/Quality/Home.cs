@@ -9,7 +9,7 @@ namespace Quality;
 /// <summary>Extra panels on the game's Home page.</summary>
 internal sealed class Home
 {
-    private const int FullMaps = 10, TopPlayers = 10, NextEvents = 6;
+    private const int FullMaps = 20, TopPlayers = 10, NextEvents = 6;
 
     // About two best of threes. One good match shouldn't be enough.
     private const int WeekDays = 7, WeekMaps = 5;
@@ -19,7 +19,7 @@ internal sealed class Home
 
     public enum Graph { Place, Points }
 
-    private readonly ConfigEntry<bool> _on, _top, _ranking, _squad, _maps, _season, _week, _events;
+    private readonly ConfigEntry<bool> _on, _top, _ranking, _squad, _squadFirst, _maps, _season, _week, _events;
     private const int Around = 10;
     private readonly ConfigEntry<Graph> _graph;
     private readonly ConfigEntry<bool> _around;
@@ -35,6 +35,7 @@ internal sealed class Home
         _on = file.Bind(s, "Enabled", true, "Adds panels to the Home page.");
         _season = file.Bind(s, "Season", true, "Your season in numbers.");
         _squad = file.Bind(s, "SquadRatings", true, "Your players' ratings this season.");
+        _squadFirst = file.Bind(s, "SquadRatingsInPlace", false, "Shows the squad ratings instead of the game's Organization part, with the same lines.");
         _maps = file.Bind(s, "Maps", true, "How often you win on each map.");
         _top = file.Bind(s, "TopPlayers", true, "The best players of the season.");
         _week = file.Bind(s, "PlayerOfTheWeek", false, "The player with the best rating of the last seven days.");
@@ -52,7 +53,7 @@ internal sealed class Home
             HomePanels.Add(Plugin.Id, title, column, () => IsShown(option), draw, order);
         HomePanels.Add(Plugin.Id, T("Coming Up"), HomeColumn.Middle, () => IsShown(_coming.On), _coming.Draw, _coming.State, -1);
         Add(T("Season"), HomeColumn.Left, _season, DrawSeason, 0);
-        Add(T("Squad Ratings"), HomeColumn.Left, _squad, DrawSquad, 1);
+        HomePanels.AddInsteadOfOrganization(Plugin.Id, T("Squad Ratings"), () => IsShown(_squad), () => _squadFirst.Value, DrawSquad, 1);
         HomePanels.Add(Plugin.Id, T("Loan Watch"), HomeColumn.Left, () => IsShown(_loans.On) && _loans.HasLoans, _loans.Draw, _loans.State, 1);
         DayAdvance.After(Plugin.Id, () => { if (IsShown(_loans.On)) _loans.Look(); });
         Add(T("Maps"), HomeColumn.Left, _maps, DrawMaps, 2);
@@ -69,7 +70,9 @@ internal sealed class Home
         .Toggle(T("Extra panels"), _on)
         .Group(() => _on.Value, page => page
             .Toggle(T("Season"), _season, T("Maps won, tournaments, playoffs and titles this year."))
-            .Toggle(T("Squad ratings"), _squad, T("Your five players this year, in every tournament."))
+            .Toggle(T("Squad ratings"), _squad, T("Your five players this year, in every tournament.")))
+        .Group(() => _on.Value && _squad.Value, page => page.Toggle(T("   Squad ratings instead of the squad pictures"), _squadFirst, T("Puts them at the top, in place of the game's Organization. Its lines about training, your players and the club stay, and a coloured mark beside a player means the same as the ring around the picture.")))
+        .Group(() => _on.Value, page => page
             .Toggle(T("Maps"), _maps, T("How often you win on each map this year."))
             .Toggle(T("Top players"), _top, T($"The best {TopPlayers} players this year. Counts only tier 1 tournaments and Majors, and players with at least {FullMaps} maps."))
             .Toggle(T("Player of the week"), _week, T($"The best EMTV rating of the last {WeekDays} days, from at least {WeekMaps} maps. Every tournament counts, but no qualifiers or scrims."))
@@ -114,8 +117,8 @@ internal sealed class Home
         foreach (var (player, s) in squad.OrderByDescending(p => p.Stats.Rating))
         {
             panel.Row(s.Maps == 0
-                ? new Cell[] { Cell.Player(player.Id), player.Nick, new("0", Tone.Soft), new("-", Tone.Soft), new("-", Tone.Soft), new("-", Tone.Soft) }
-                : new Cell[] { Cell.Player(player.Id), player.Nick, $"{s.Maps}", T($"{(double)s.Kills / Math.Max(1, s.Deaths):0.00}"), T($"{s.DamagePerRound:0}"), Cell.Rating(s.Rating) }, onClick: () => GamePages.OpenPlayer(player));
+                ? new Cell[] { Cell.Portrait(player.Id), player.Nick, new("0", Tone.Soft), new("-", Tone.Soft), new("-", Tone.Soft), new("-", Tone.Soft) }
+                : new Cell[] { Cell.Portrait(player.Id), player.Nick, $"{s.Maps}", T($"{(double)s.Kills / Math.Max(1, s.Deaths):0.00}"), T($"{s.DamagePerRound:0}"), Cell.Rating(s.Rating) }, onClick: () => GamePages.OpenPlayer(player));
         }
     }
 

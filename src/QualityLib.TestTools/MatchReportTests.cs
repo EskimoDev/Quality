@@ -14,8 +14,17 @@ internal static class MatchReportTests
 {
     private const string Mod = "eskimodev.quality";
 
+    // Opened at the end of a day, as the match report can be. A window from before the day closes when the day begins.
+    private static MenuPage? _opensMeanwhile;
+
     internal static void Register()
     {
+        DayAdvance.After("eskimodev.qualitylib.testtools", () =>
+        {
+            if (_opensMeanwhile is not { } page) return;
+            _opensMeanwhile = null;
+            ModMenu.Open(page);
+        });
         Tests.Register("menu: a panel on a page", Mod, PanelOnPage);
         Tests.BuiltIn("match report: opens with the right numbers", Mod, Report,
             applies: () => SkipIf(OtherMods.Setting("com.gri.emskin", "GameplayChanges") == "true", "the Realism Pack's invitations hold up the day"));
@@ -161,8 +170,7 @@ internal static class MatchReportTests
     private static IEnumerable<Wait> SummaryLeavesWindow()
     {
         Set(Mod, "Summary", "Window");
-        var window = ModMenu.Window("test", "Already open").Note("Still here");
-        ModMenu.Open(window);
+        var window = _opensMeanwhile = ModMenu.Window("test", "Already open").Note("Still here");
         foreach (var wait in QualityTests.AdvanceWithoutPause(skip: true)) yield return wait;
         yield return Wait.Until(() => Messages.Count == 1, "the short message", 3f);
         Check(MenuWindow.Current?.Page == window && Shows("Still here"), "the summary took the place of an open window");

@@ -101,7 +101,7 @@ panel.BarChart(new[] { ("Jan", 40.0), ("Feb", -15.0), ("Mar", 85.0) }, v => $"{v
 - `Graph` shows the label and number of a point while the mouse is over it. It leaves that out when the points are less than 8 pixels apart.
 - For a long history, give it a list of `GraphPoint` instead. `Tip` is your own text under the mouse, on as many lines as you like, and works down to 4 pixels between points. `Mark` draws an upright line, such as at each new year. `Faint` makes the line paler up to the next point, for numbers that are less exact: `new GraphPoint("2027", 4) { Tip = "January 2027\n#4, up 2", Mark = true }`.
 - `Card` fills a small panel that is shown in place of `Tip`, for example with a line-up: `Card = card => card.Note("January 2027").Faces(people)`. It runs once the mouse is over the point, so a long graph costs nothing extra. The panel is 500 wide, and clicks go through it. Give the points as a `List`, and set `Tip` too if they can be less than 8 pixels apart.
-- Comparison lines share the same scale for all the values shown, including earlier results.
+- Comparison lines share the same scale for all the values shown, including earlier results. A thin line in the team's colour leads from the end of each to its logo, because logos need more room than lines that end close together.
 - `BarChart` draws upright bars with the number above and the label below. Negative numbers hang down in red. About twelve bars fit on a menu page and six on Home.
 
 ### Bars with an average
@@ -123,14 +123,16 @@ panel.Timeline(new[]
 {
     new TimelineRow(Cell.Player(player.Id), player.Nick, new[]
     {
-        new TimelineBar(joined, left) { Tip = "Here for a year" },
+        new TimelineBar(joined, left) { Tip = "Here for a year", Thin = new[] { (benched, playedAgain) } },
         new TimelineBar(back, today) { OpenStart = true, Faint = true },
     }) { OnClick = () => GamePages.OpenPlayer(player) },
-}, careerStart, today);
+}, careerStart, today, new TimelineLegend("Played", "On the bench", "Not exact"));
 ```
 
 - `Timeline` draws a row for each person or thing, with a picture and a name on the left and a line at each new year. The two dates at the end are the left and right side. Bars are cut off there.
 - `OpenStart` and `OpenEnd` let a bar fade out where a date isn't known. `Faint` makes it paler, for dates that are less exact. `Tone` changes its colour.
+- `Thin` lists the times in which the bar is only a thin line in the middle of the row. Each one, and what is between them, stays at least 4 pixels wide unless the bar is too short for that. It works together with the others.
+- `TimelineLegend` adds a line below the bars with your words for full, thin and paler bars, in the normal colour. It lists only what is drawn. Leave it out for no legend.
 - `Tip` is your text under the mouse, on as many lines as you like. `OnClick` works on the whole row.
 - About twenty rows fit. It needs the width of a [page](stats#a-page-of-your-own), and is too wide for Home.
 

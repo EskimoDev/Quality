@@ -68,9 +68,9 @@ Not covered: the game's own types, such as `DataTeam`, what a game update breaks
 - `Ratings.InTournaments`
 - `TeamStats`: everything
 - `Rankings`: `History` and `Preview`, with `RankingMonth` and `Outlook`
-- `HomePanels`, `HomeColumn` and `MatchPanels`: everything
+- `HomePanels`, `HomeColumn` and `MatchPanels`: everything except `HomePanels.AddInsteadOfOrganization`
 - `Panel`: `Table`, `Row`, `Numbers`, `Bars`, `Graph`, `Note`, `Button` and `Space`
-- `Column`, `Tone` and `Cell`: everything except `Cell.Number`, `Cell.Flag`, `Cell.TournamentLogo` and `Cell.Honour`
+- `Column`, `Tone` and `Cell`: everything except `Cell.Number`, `Cell.Flag`, `Cell.TournamentLogo`, `Cell.Honour` and `Cell.Portrait`
 
 ## May still change
 
@@ -88,7 +88,7 @@ These are new, or Quality doesn't use them itself, so they are less proven. You 
 - **[Calls on a later day](events#do-something-on-a-later-day)** `Later` and `LaterCall`
 - **[Key events on Home](events#add-a-line-to-key-events-on-home)** `KeyEvents.Add`
 - **Panels in the menu:** `MenuPage.Panel` and `MenuPage.WindowAction`
-- **Newer parts of a panel:** `SortedTable`, `Sorting`, `Cell.Number`, `BarChart`, `CheckRow`, `Buttons`, `Graph` with `GraphPoint`, `StatBars` with `StatBar`, `Timeline` with `TimelineRow` and `TimelineBar`, `Profile`, `Trophies`, `Photos`, `Faces`, `Tabs`, `Results` with `MatchResult`, `Dropdown`, `Card`, `Box`, `Cell.Flag`, `Cell.TournamentLogo` and `Cell.Honour`
+- **Newer parts of a panel:** `SortedTable`, `Sorting`, `Cell.Number`, `BarChart`, `CheckRow`, `Buttons`, `Graph` with `GraphPoint`, `StatBars` with `StatBar`, `Timeline` with `TimelineRow`, `TimelineBar` and `TimelineLegend`, `Profile`, `Trophies`, `Photos`, `Faces`, `Tabs`, `Results` with `MatchResult`, `Dropdown`, `Card`, `Box`, `Cell.Flag`, `Cell.TournamentLogo` and `Cell.Honour`
 - **Training for the role:** `Training.Fill` with `forRole`
 - **[Finding players](career#find-players-the-fair-way)** `PlayerSearch`, `PlayerQuestion`, `PlayersFound`, `FoundPlayer`, `PlayerRoles` and `PlayerOrder`
 - **[Other languages](translations):** `Translations` and `Phrase`
@@ -101,6 +101,7 @@ Quality uses only what is public, so a few things are public just for that. They
 
 - **Switches Quality sets from its own pages:** everything in `Speed`, `Ratings.OnGamePages`, `Negotiations.FillCounterOffers`, `TransferNews`, `TopPlayerEmails.ShowRating`, and changing `Look.Style`. There is one of each for the whole game, so two mods would undo each other's choice
 - **The Contracts window:** `ContractRenewals` and everything in it
+- **Organization on Home:** `HomePanels.AddInsteadOfOrganization` and `Cell.Portrait`. Only one panel can be in that place
 - **Small helpers:** `GamePages.Current`, `GamePages.IsCovered`, `GamePages.Refresh`, `Invitations.BothTeamsMayEnter`, `Money.NameOf`, `OnlyIf.IsSet` and `OnlyIf.Holds`
 
 `CareerFile` and `Plugin.Load` are public only because C# and the loader need them to be.

@@ -18,6 +18,9 @@ internal static class Roster
 
     private sealed record Stay(DataPlayer Player, DateTime Start, Edge From, DateTime End, Edge To, string? LoanFrom, bool IsNow);
 
+    /// <summary>A part of a stay in the five or on the bench, or null for months nothing is known about.</summary>
+    private sealed record Stretch(DateTime Start, DateTime End, bool? InFive);
+
     /// <param name="To">The new team, or empty for someone who left without one.</param>
     /// <param name="LoanClub">For a loan to an academy, its club. The game names that one when the loan ends.</param>
     private sealed record Move(DateTime Day, string From, string To, bool IsLoan, string? LoanClub);
@@ -34,7 +37,8 @@ internal static class Roster
     internal static void Draw(Panel panel, DataTeam team, bool all, Action refresh, Action showAll)
     {
         var (start, today) = (Day(GlobalValues.StartGameDate), Day(GlobalValues.CurrentDate));
-        var stays = Stays(team, start, today);
+        var lineUps = Rankings.LineUps(team);
+        var stays = Stays(team, lineUps, start, today);
         if (Seasons.IsReading) panel.Note(T("Still reading past years, so players and dates can still be missing."));
         if (stays.Count == 0)
         {
@@ -53,15 +57,27 @@ internal static class Roster
             return;
         }
         var shown = all ? players : players.Take(Most).ToList();
-        panel.Timeline(shown.Select(own =>
+        var five = team.GetMainSquadPlayers().Snapshot().Select(p => p.Id).ToHashSet();
+        var unsure = false;
+        var rows = shown.Select(own =>
         {
             var player = own.First().Player;
-            return new TimelineRow(Cell.Player(player.Id), player.Nick, own.Select(stay => new TimelineBar(stay.Start, stay.End)
+            return new TimelineRow(Cell.Player(player.Id), player.Nick, own.Select(stay =>
             {
-                OpenStart = stay.From != Edge.Day, OpenEnd = stay.To != Edge.Day, Faint = stay.From == Edge.Month || stay.To == Edge.Month,
-                Tip = Tip(stay, Maps(stay, own, team.Id, years)),
+                var stretches = Stretches(stay, lineUps, five.Contains(player.Id));
+                unsure |= stretches.Any(s => s.InFive == null && s.End >= from);
+                return new TimelineBar(stay.Start, stay.End)
+                {
+                    OpenStart = stay.From != Edge.Day, OpenEnd = stay.To != Edge.Day, Faint = stay.From == Edge.Month || stay.To == Edge.Month,
+                    // On the first of a month, today has no length yet. A bench that ended then leaves it a day, so that it is drawn.
+                    Thin = stretches.Where(s => s.InFive == false).Select(s => (s.Start, s.End < stay.End || s == stretches[^1] ? s.End : s.End.AddDays(-1))).ToList(),
+                    Tip = Tip(stay, stretches, Maps(stay, own, team.Id, years)),
+                };
             }).ToList()) { OnClick = () => GamePages.OpenPlayer(player) };
-        }).ToList(), from, today);
+        }).ToList();
+        // Without any line-ups nobody is known to have been in the five, so there is nothing to explain.
+        panel.Timeline(rows, from, today, lineUps.Count == 0 ? null
+            : new TimelineLegend(unsure ? T("In the five, or not known") : T("In the five"), T("On the bench"), T("Only known to the month")));
         if (shown.Count < players.Count) panel.Button(T($"Show all {players.Count}"), showAll);
         if (shown.Any(own => own.Any(s => s.End >= from && (s.From != Edge.Day || s.To != Edge.Day))))
             panel.Note(T("A bar that fades out has a start or end that isn't known or was before the career, and a paler bar comes from the monthly line-ups, so it is only right to the month."));
@@ -69,11 +85,10 @@ internal static class Roster
 
     private static DateTime Day(Il2CppSystem.DateTime date) => new DateTime(date.Ticks).Date;
 
-    private static List<Stay> Stays(DataTeam team, DateTime start, DateTime today)
+    private static List<Stay> Stays(DataTeam team, IReadOnlyDictionary<DateTime, IReadOnlyList<string>> lineUps, DateTime start, DateTime today)
     {
         var other = team.IsAcademy ? DataTeam.ResolveOwningClub(team) : team.GetAcademyTeam();
         if (other?.Id == team.Id) other = null;
-        var lineUps = Rankings.LineUps(team);
         var seen = new Dictionary<string, List<(DateTime Month, bool Here)>>();
         Note(lineUps, true);
         if (other != null) Note(Rankings.LineUps(other), false);
@@ -177,6 +192,39 @@ internal static class Roster
         foreach (var offer in contract.Departures.Snapshot()) yield return new(Day(offer.TransferDate), offer.TeamOutput ?? "", "", false, null);
     }
 
+    /// <summary>When someone was in the five during a stay, by the line-up of each month and today's. Empty if there is nothing to go by.</summary>
+    private static List<Stretch> Stretches(Stay stay, IReadOnlyDictionary<DateTime, IReadOnlyList<string>> lineUps, bool inFiveNow)
+    {
+        var stretches = new List<Stretch>();
+        // Someone who is only known from line-ups was in the five by definition.
+        if (lineUps.Count == 0 || stay.From == Edge.Month && stay.To == Edge.Month) return stretches;
+
+        var months = new List<Stretch>();
+        for (var month = new DateTime(stay.Start.Year, stay.Start.Month, 1); month < stay.End || month == stay.End && stay.IsNow; month = month.AddMonths(1))
+        {
+            var next = month.AddMonths(1);
+            bool? inFive = lineUps.TryGetValue(month, out var players) ? players.Contains(stay.Player.Id) : null;
+            // In the month they came or left, the tournament can have been without them for that reason.
+            if (inFive == false && (stay.From != Edge.CareerStart && stay.Start > month || stay.End < next.AddDays(-1))) inFive = null;
+            if (stay.IsNow && next > stay.End) inFive = inFiveNow;
+            months.Add(new(stay.Start > month ? stay.Start : month, stay.End < next ? stay.End : next, inFive));
+        }
+
+        // One or two months without a line-up go with the months around them, if those agree.
+        for (var i = 1; i < months.Count; i++)
+        {
+            if (months[i].InFive != null || months[i - 1].InFive is not { } before) continue;
+            var after = months.FindIndex(i, m => m.InFive != null);
+            if (after < 0 || after - i > 2 || months[after].InFive != before) continue;
+            for (; i < after; i++) months[i] = months[i] with { InFive = before };
+        }
+
+        foreach (var month in months)
+            if (stretches.Count > 0 && stretches[^1].InFive == month.InFive) stretches[^1] = stretches[^1] with { End = month.End };
+            else stretches.Add(month);
+        return stretches;
+    }
+
     /// <summary>Maps in tournaments during a stay, or null if the seasons that have been read don't say.</summary>
     private static int? Maps(Stay stay, IEnumerable<Stay> all, string team, HashSet<int> years)
     {
@@ -193,7 +241,7 @@ internal static class Roster
         return maps;
     }
 
-    private static string Tip(Stay stay, int? maps)
+    private static string Tip(Stay stay, List<Stretch> stretches, int? maps)
     {
         var lines = new List<string>
         {
@@ -214,15 +262,40 @@ internal static class Roster
             },
         };
         if (stay.From != Edge.Unknown && stay.To != Edge.Unknown) lines.Add(stay.From == Edge.Day && stay.To == Edge.Day ? Length(stay.Start, stay.End) : T($"at least {Length(stay.Start, stay.End)}"));
+        if (Time(false) is { } bench)
+        {
+            if (Time(true) is { } five) lines.Add(T($"In the five: {five}"));
+            lines.Add(T($"On the bench: {bench}"));
+            if (Time(null) is { } unknown) lines.Add(T($"Not known: {unknown}"));
+        }
         if (stay.LoanFrom != null && DataTeams.Get(stay.LoanFrom)?.Name is { Length: > 0 } club) lines.Add(T($"Came on loan from {club}"));
         if (maps is { } played) lines.Add(T(played, "1 map in tournaments", $"{played} maps in tournaments"));
         return string.Join("\n", lines);
+
+        // All stretches of one kind together, or null if there are none.
+        string? Time(bool? inFive)
+        {
+            var spans = stretches.Where(s => s.InFive == inFive).Select(s => Span(s.Start, s.End)).ToList();
+            var (months, days) = (spans.Sum(s => s.Months), spans.Sum(s => s.Days));
+            return months + days == 0 ? null : Length(months + days / 30, days % 30);
+        }
+    }
+
+    private static (int Months, int Days) Span(DateTime from, DateTime to)
+    {
+        var months = (to.Year - from.Year) * 12 + to.Month - from.Month - (to.Day < from.Day ? 1 : 0);
+        return (months, (to - from.AddMonths(months)).Days);
     }
 
     private static string Length(DateTime from, DateTime to)
     {
-        var months = (to.Year - from.Year) * 12 + to.Month - from.Month - (to.Day < from.Day ? 1 : 0);
-        if (months < 1) return Days(Math.Max(1, (to - from).Days));
+        var (months, days) = Span(from, to);
+        return Length(months, days);
+    }
+
+    private static string Length(int months, int days)
+    {
+        if (months < 1) return Days(Math.Max(1, days));
         var (years, rest) = (months / 12, months % 12);
         return years == 0 ? Months(rest) : rest == 0 ? ErsHistory.Years(years) : $"{ErsHistory.Years(years)}, {Months(rest)}";
 

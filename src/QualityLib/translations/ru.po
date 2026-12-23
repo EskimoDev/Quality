@@ -16,7 +16,7 @@ msgstr "академия в любом возрасте"
 
 #: Autosaves.cs
 msgid "fewer autosaves"
-msgstr "реже автосохранения"
+msgstr "меньше автосохранений"
 
 #: Career.cs
 msgid "ranking points"
@@ -168,17 +168,17 @@ msgstr "продвижение в соцсетях"
 #. what a chat was about, as in "Said yes to Nick: five star hotel"
 #: Chats.cs
 msgid "technical training of the team"
-msgstr "технический тренинг команды"
+msgstr "техническая тренировка команды"
 
 #. what a chat was about, as in "Said yes to Nick: five star hotel"
 #: Chats.cs
 msgid "psychology training of the team"
-msgstr "психологический тренинг команды"
+msgstr "психологическая тренировка команды"
 
 #. what a chat was about, as in "Said yes to Nick: five star hotel"
 #: Chats.cs
 msgid "physio training of the team"
-msgstr "физический тренинг команды"
+msgstr "физическая тренировка команды"
 
 #. what a chat was about, as in "Said yes to Nick: five star hotel"
 #: Chats.cs
@@ -285,10 +285,6 @@ msgid "Can't be emailed"
 msgstr "Нельзя написать письмо"
 
 #: ContractRenewals.cs
-msgid "CEO auto-renews"
-msgstr "CEO продлевается сам"
-
-#: ContractRenewals.cs
 msgid "Just signed"
 msgstr "Только что подписан"
 
@@ -302,7 +298,7 @@ msgstr "Недавно отпущен"
 
 #: ContractRenewals.cs
 msgid "Game blocks offers"
-msgstr "Игра не даёт предложить"
+msgstr "Игра блокирует предложения"
 
 #: DayAdvance.cs
 msgid "the end of a day"
@@ -465,7 +461,7 @@ msgstr "панели на странице «Главная»"
 #. Explanation
 #: HomePanels.cs
 msgid "This panel could not be drawn. The log has the details."
-msgstr "Не удалось нарисовать эту панель. Подробности в логе."
+msgstr "Не удалось отобразить эту панель. Подробности в логе."
 
 #: Invitations.cs
 msgid "tournament invitations"
@@ -519,11 +515,11 @@ msgstr "Сбросить"
 
 #: MenuWindow.cs
 msgid "On"
-msgstr "Вкл."
+msgstr "Вкл"
 
 #: MenuWindow.cs
 msgid "Off"
-msgstr "Выкл."
+msgstr "Выкл"
 
 #. Explanation under an option
 #: MenuWindow.cs
@@ -538,7 +534,7 @@ msgstr "Нажмите клавишу"
 #. two rows below each other, such as "is: At least" and "this amount: 200K", after a row such as "Accept only if: Wage budget"
 #: ModMenu.cs
 msgid "is"
-msgstr "это"
+msgstr "составляет"
 
 #. Choice in the options menu, at most 28 letters
 #. two rows below each other, such as "is: At least" and "this amount: 200K", after a row such as "Accept only if: Wage budget"
@@ -556,7 +552,7 @@ msgstr "Не больше"
 #. two rows below each other, such as "is: At least" and "this amount: 200K", after a row such as "Accept only if: Wage budget"
 #: ModMenu.cs
 msgid "this amount"
-msgstr "такой суммы"
+msgstr "этой суммы"
 
 #. Explanation under an option
 #. two rows below each other, such as "is: At least" and "this amount: 200K", after a row such as "Accept only if: Wage budget"
@@ -577,7 +573,7 @@ msgstr "Варианта «{0}» нет в списке, поэтому Quality 
 #. Explanation
 #: ModMenu.cs
 msgid "This part could not be drawn. The log has the details."
-msgstr "Не удалось нарисовать эту часть. Подробности в логе."
+msgstr "Не удалось отобразить эту часть. Подробности в логе."
 
 #: ModOrder.cs
 msgid "Mod order"
@@ -586,13 +582,13 @@ msgstr "Порядок модов"
 #. Explanation
 #: ModOrder.cs
 msgid "These mods can answer prompts for you or add to the menu on a person. If two of them answer the same prompt, the higher mod decides. The next mod only gets a turn if it leaves the prompt alone. A change works at once."
-msgstr "Эти моды могут отвечать за вас на запросы или добавлять пункты в меню игроков и сотрудников. Если на один запрос отвечают двое, решает мод, который стоит выше. Следующий получает слово, только если первый не ответил. Изменения действуют сразу."
+msgstr "Эти моды могут отвечать за вас на запросы или добавлять пункты в меню игроков и сотрудников. Если на один запрос отвечают два мода, решает тот, который стоит выше. Следующий получает слово, только если первый не ответил. Изменения действуют сразу."
 
 #. Explanation
 #. {0} = string.Join(", ", Kinds.Where(k => k.Has(mod)).Select(k => T(k.About!)...
 #: ModOrder.cs
 msgid "Has rules for: {0}."
-msgstr "Есть правила для: {0}."
+msgstr "Есть правила: {0}."
 
 #. Option in the menu
 #. {0} = name
@@ -707,7 +703,7 @@ msgstr "предложения всегда принимаются"
 
 #: Negotiations.cs
 msgid "sponsors always sign"
-msgstr "спонсоры всегда подписывают"
+msgstr "спонсоры всегда соглашаются"
 
 #: Offers.cs
 msgid "transfers and contracts"
@@ -758,7 +754,7 @@ msgstr "Всегда"
 #. {0} = OtherMods.NameOf(OtherModId), {1} = Translations.Of(modId).Text(_reason)
 #: OtherMods.cs
 msgid "Off while {0} is installed, because {1}. Your choices here are kept for when it isn't."
-msgstr "Выключено, пока установлен {0}: {1}. Ваш выбор сохранится до тех пор, пока его не удалят."
+msgstr "Выключено, пока установлен мод {0}: {1}. Ваши настройки сохранятся и снова заработают, если удалить тот мод."
 
 #: Panel.cs
 msgid "Date"
@@ -795,7 +791,7 @@ msgstr "без травм"
 
 #: People.cs
 msgid "best morale"
-msgstr "лучшая мораль"
+msgstr "максимальная мораль"
 
 #: People.cs
 msgid "loyal players"
@@ -960,7 +956,7 @@ msgstr "быстрые портреты и логотипы"
 
 #: Speed.cs
 msgid "faster trophy boards"
-msgstr "быстрые доски трофеев"
+msgstr "быстрая загрузка трофеев"
 
 #: TeamButtons.cs
 msgid "buttons beside the ERS graph"
@@ -1038,7 +1034,7 @@ msgstr "PR-менеджер"
 
 #: Translations.cs
 msgid "CFO"
-msgstr "CFO"
+msgstr "Фин. директор"
 
 #: Translations.cs
 msgid "Lawyer"
@@ -1050,4 +1046,4 @@ msgstr "Ивент-менеджер"
 
 #: Translations.cs
 msgid "CEO"
-msgstr "CEO"
+msgstr "Ген. директор"

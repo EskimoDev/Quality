@@ -126,7 +126,7 @@ internal sealed class HallOfFame
     private static void DrawWon(Panel panel, Legend legend)
     {
         var groups = new[] { (HonourKind.Top20, T("Top 20")), (HonourKind.Mvp, T("MVP")), (HonourKind.Major, T("Majors")), (HonourKind.Tier1, T("Tier 1")), (HonourKind.Tier2, T("Tier 2")) }
-            .Select(g => (Kind: g.Item1, Name: g.Item2, Won: legend.Honours.Where(h => h.Kind == g.Item1).ToList())).ToList();
+            .Select(g => (Kind: g.Item1, Name: g.Item2, Won: PlayerCareer.InOrder(legend.Honours.Where(h => h.Kind == g.Item1)).ToList())).ToList();
         panel.Numbers(groups.Select(g => ((Cell)$"{g.Won.Count}", g.Name)).ToArray());
         foreach (var (kind, name, won) in groups.Take(4))
         {

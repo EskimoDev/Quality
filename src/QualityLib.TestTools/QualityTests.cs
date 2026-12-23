@@ -520,13 +520,17 @@ internal static class QualityTests
 
     private static void MoneyAndPeople()
     {
-        var before = Budget(BudgetType.TRANSFER);
+        var budgets = new[] { BudgetType.TRANSFER, BudgetType.WAGE, BudgetType.OPERATIONAL, BudgetType.MARKETING }.ToDictionary(b => b, Budget);
+        var before = budgets[BudgetType.TRANSFER];
         Career.AddMoney(BudgetType.TRANSFER, 1_000_000);
         Same(before + 1_000_000, Budget(BudgetType.TRANSFER), "the transfer budget");
         Career.AddMoney(BudgetType.TRANSFER, int.MaxValue);
         Check(Budget(BudgetType.TRANSFER) > 0, "too much money made the budget negative");
         foreach (var budget in new[] { BudgetType.WAGE, BudgetType.OPERATIONAL, BudgetType.MARKETING }) Career.AddMoney(budget, int.MaxValue);
         Check(DataFinances.TotalBudget > 0, "too much money made the total negative, which the game takes for bankruptcy");
+        // Full budgets take no more money, which later tests in the same career need to add.
+        foreach (var (budget, amount) in budgets) Career.AddMoney(budget, amount - Budget(budget));
+        Same(string.Join(", ", budgets.Values), string.Join(", ", budgets.Keys.Select(Budget)), "the budgets after taking the money away again");
 
         var players = GlobalValues.DataTeam.GetAllPlayers().Snapshot();
         Same(players.Count, Career.MaxPlayers(GlobalValues.DataTeam), "players changed");

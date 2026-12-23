@@ -17,6 +17,7 @@ public readonly record struct Cell(string Text, Tone Tone = Tone.Normal)
     internal ImageLoaderType Picture { get; init; }
     internal bool IsLogoKey { get; init; }
     internal Sprite? Sprite { get; init; }
+    internal bool IsPortrait { get; init; }
     internal bool HasPicture => Id != null || Sprite != null;
 
     /// <summary>What a <see cref="Panel.SortedTable"/> sorts this cell by, for a text such as "$1,200". Plain numbers in a column to the right don't need it.</summary>
@@ -25,6 +26,12 @@ public readonly record struct Cell(string Text, Tone Tone = Tone.Normal)
     public static implicit operator Cell(string text) => new(text);
     public static Cell Team(string id) => new("") { Id = id, Picture = ImageLoaderType.TEAM };
     public static Cell Player(string id) => new("") { Id = id, Picture = ImageLoaderType.PLAYER };
+
+    /// <summary>
+    /// The same, for one of your five in a panel from <see cref="HomePanels.AddInsteadOfOrganization"/>. While that takes the place of the
+    /// game's portraits, it also has the colour of a portrait's ring beside it, and the game's menu on a right-click.
+    /// </summary>
+    public static Cell Portrait(string id) => Player(id) with { IsPortrait = true };
 
     /// <summary>A country's flag, by the name in <c>DataUser.Country</c>.</summary>
     public static Cell Flag(string country) => new("") { Id = country, Picture = ImageLoaderType.FLAG };
@@ -417,6 +424,7 @@ public sealed partial class Panel
             {
                 var side = Math.Min(height - 8f, width - 4f);
                 Picture(row ?? _box, cell, x, y + (height - side) / 2f, side);
+                if (cell.IsPortrait && HomePanels.RingOf(cell.Id!) is { } ring) Ui.Place(Ui.Layer(row ?? _box, "State", null!, ring), x - 6f, y + (height - side) / 2f, 3f, side);
             }
             else
             {
@@ -455,7 +463,8 @@ public sealed partial class Panel
             picture = photo;
         }
         var image = picture.gameObject.AddComponent<Image>();
-        (image.preserveAspect, image.raycastTarget) = (true, false);
+        // The game's menu on a right-click needs a picture that catches the mouse. A left click still goes to the row.
+        (image.preserveAspect, image.raycastTarget) = (true, cell.IsPortrait && HomePanels.IsInPlace);
         if (cell.Sprite != null) { image.sprite = cell.Sprite; return; }
         var loader = picture.gameObject.AddComponent<ImageLoader>();
         if (cell.IsLogoKey) loader.InitTournamentByLogoKey(cell.Id);
@@ -703,8 +712,8 @@ public sealed partial class Panel
         var all = lines.SelectMany(line => line.Values).Concat(points.Select(p => p.Value)).ToList();
         var (low, high) = (all.Min(), all.Max());
         if (high - low < 1e-9) (low, high) = (low - 1, high + 1);
-        const float logo = 20f;
-        var (width, tall) = (_width - side - pad - (lines.Count > 0 ? logo + 4f : 0f), height - pad);
+        const float logo = 18f, lead = 16f; // Each logo with its margin, and the room for the thin lines to them.
+        var (width, tall) = (_width - side - (lines.Count > 0 ? lead + logo : pad), height - pad);
         Vector2 At(int i, double value)
         {
             var share = (float)((value - low) / (high - low));
@@ -732,17 +741,17 @@ public sealed partial class Panel
         Ui.Place(Ui.Layer(area, "Now", Look.Rounded(4), Look.Text), last.x - 3f, last.y - 3f, 6f, 6f);
         if (lines.Count > 0)
         {
-            var ends = lines.Select(l => (l.Team, At(points.Count - 1, l.Values[^1]).y)).ToList();
-            if (team != null) ends.Add((team, last.y));
+            var ends = lines.Select(l => (l.Team, At(points.Count - 1, l.Values[^1]).y, Color: TeamColor(l.Team))).ToList();
+            if (team != null) ends.Add((team, last.y, Look.Graph));
             ends = ends.OrderBy(e => e.y).ToList();
-            // Teams can be level. Their logos then go below each other, and all move up if that runs off the bottom.
-            var at = new float[ends.Count];
-            for (var i = 0; i < at.Length; i++) at[i] = Math.Max(ends[i].y, i == 0 ? 0f : at[i - 1] + logo);
-            for (var (i, most) = (at.Length - 1, pad + tall); i >= 0; i--, most -= logo) at[i] = Math.Min(at[i], most);
-            for (var i = 0; i < at.Length; i++)
+            var size = Math.Min(logo, height / ends.Count); // Smaller if there are too many for a low graph.
+            var at = Spread(ends.Select(e => e.y), size, height);
+            // All lines first, so that none crosses a logo. Faint, or they would look like a part of the graph where every team drops.
+            for (var i = 0; i < at.Count; i++) Stroke("Lead", new Vector2(last.x, ends[i].y), new Vector2(last.x + lead + logo / 2f, at[i]), ends[i].Color with { a = 0.55f }, 1.2f);
+            for (var i = 0; i < at.Count; i++)
             {
                 var picture = Ui.Empty(area, "Logo");
-                Ui.Place(picture, side + width + 8f, at[i] - logo / 2f + 1f, logo - 2f, logo - 2f);
+                Ui.Place(picture, last.x + lead + (logo - size) / 2f + 1f, at[i] - size / 2f + 1f, size - 2f, size - 2f);
                 var image = picture.gameObject.AddComponent<Image>();
                 (image.preserveAspect, image.raycastTarget) = (true, false);
                 picture.gameObject.AddComponent<ImageLoader>().Init(ends[i].Team, ImageLoaderType.TEAM, false);
@@ -787,13 +796,37 @@ public sealed partial class Panel
             for (var i = 1; i < values.Count; i++)
             {
                 var skip = points.Count - values.Count;
-                var (from, to) = (At(skip + i - 1, values[i - 1]), At(skip + i, values[i]));
-                var line = Ui.Layer(area, "Line", Look.SoftLine, color(i - 1));
-                Ui.Place(line, from.x, from.y, Vector2.Distance(from, to) + 1f, thick);
-                line.pivot = new Vector2(0f, 0.5f);
-                line.localEulerAngles = new Vector3(0f, 0f, Mathf.Atan2(from.y - to.y, to.x - from.x) * Mathf.Rad2Deg);
+                Stroke("Line", At(skip + i - 1, values[i - 1]), At(skip + i, values[i]), color(i - 1), thick);
             }
         }
+
+        void Stroke(string name, Vector2 from, Vector2 to, Color color, float thick)
+        {
+            var line = Ui.Layer(area, name, Look.SoftLine, color);
+            Ui.Place(line, from.x, from.y, Vector2.Distance(from, to) + 1f, thick);
+            line.pivot = new Vector2(0f, 0.5f);
+            line.localEulerAngles = new Vector3(0f, 0f, Mathf.Atan2(from.y - to.y, to.x - from.x) * Mathf.Rad2Deg);
+        }
+    }
+
+    /// <summary>The middles of boxes below each other, each group of close ones centred on where they belong. They keep their order and stay between 0 and the height.</summary>
+    /// <param name="wanted">Where each belongs, from top to bottom.</param>
+    private static List<float> Spread(IEnumerable<float> wanted, float size, float height)
+    {
+        var groups = new List<(int Count, float Sum)>();
+        foreach (var y in wanted)
+        {
+            groups.Add((1, y));
+            while (groups.Count > 1 && Top(groups[^1]) < Top(groups[^2]) + groups[^2].Count * size)
+            {
+                var (above, below) = (groups[^2], groups[^1]);
+                groups.RemoveAt(groups.Count - 1);
+                groups[^1] = (above.Count + below.Count, above.Sum + below.Sum);
+            }
+        }
+        return groups.SelectMany(g => Enumerable.Range(0, g.Count).Select(i => Top(g) + (i + 0.5f) * size)).ToList();
+
+        float Top((int Count, float Sum) group) => Math.Max(0f, Math.Min(group.Sum / group.Count - group.Count * size / 2f, height - group.Count * size));
     }
 
     /// <summary>For mods built with 0.11.2 or older.</summary>

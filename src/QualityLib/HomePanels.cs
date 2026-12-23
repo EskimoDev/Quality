@@ -14,7 +14,7 @@ public enum HomeColumn { Left, Middle, Right }
 /// <summary>Adds panels to the game's Home page, between its own ones and in the same look.</summary>
 public static class HomePanels
 {
-    internal sealed record Entry(string ModId, string Title, HomeColumn Column, Func<bool> IsShown, Action<Panel> Draw, int Order, Func<int>? State = null);
+    internal sealed record Entry(string ModId, string Title, HomeColumn Column, Func<bool> IsShown, Action<Panel> Draw, int Order, Func<int>? State = null, Func<bool>? InPlace = null);
 
     internal static readonly List<Entry> All = new();
 
@@ -34,6 +34,17 @@ public static class HomePanels
     {
         Plugin.Need(Mark("panels on the Home page"), typeof(HomePatch));
         All.Add(new(modId, title, column, isShown, draw, order, state));
+    }
+
+    /// <summary>
+    /// Adds a panel to the left column that can take the place of the game's own Organization part, at the top. The lines the game shows
+    /// there stay, above and below what you draw. If that doesn't work, the game's part stays and the panel is where its order puts it.
+    /// </summary>
+    /// <param name="inPlace">Asked each time Home is drawn. False puts the panel between the others, and the game's part back.</param>
+    public static void AddInsteadOfOrganization(string modId, string title, Func<bool> isShown, Func<bool> inPlace, Action<Panel> draw, int order = 0)
+    {
+        Plugin.Need(Mark("panels on the Home page"), typeof(HomePatch));
+        All.Add(new(modId, title, HomeColumn.Left, isShown, draw, order, InPlace: inPlace));
     }
 
     /// <summary>
@@ -80,6 +91,7 @@ public static class HomePanels
     internal static void Draw(HomeWindow_rd2 home)
     {
         var state = Skips.IsSkipping ? 0 : All.Where(e => e.State != null && IsShown(e)).Aggregate(0, (sum, e) => HashCode.Combine(sum, StateOf(e)));
+        if (!Skips.IsSkipping && All.Any(IsInstead)) state = HashCode.Combine(state, OrganizationState(home));
         var now = (home.Pointer, GlobalValues.CurrentDate.Date.Ticks, GameEvents.Career, GameEvents.Changes, state);
         if (now == _drawnFor) return;
         _home = home;
@@ -98,6 +110,10 @@ public static class HomePanels
             for (var i = column.childCount - 1; i >= 0; i--)
                 if (column.GetChild(i).name == Mark) UnityEngine.Object.DestroyImmediate(column.GetChild(i).gameObject);
 
+        // The game's own part comes back first, and only goes again once a panel is in its place.
+        foreach (var part in Hidden) if (part != null) part.SetActive(true);
+        Hidden.Clear();
+
         var shown = All.Where(IsShown).OrderBy(e => e.Order).ToList();
         _frame = null;
         if (Look.IsGame && shown.Count > 0)
@@ -105,7 +121,13 @@ public static class HomePanels
             try { _frame = FindFrame(home.orgRt) ?? FindFrame(home.teamRt); }
             catch (Exception e) { Plugin.Logger.LogWarning($"Could not read the Home frame: {e.Message}"); }
         }
-        Stack(shown, HomeColumn.Left, left, home.orgRt.GetSiblingIndex() + 1);
+        var first = home.orgRt.GetSiblingIndex() + 1;
+        if (shown.FirstOrDefault(IsInstead) is { } instead && PutInPlace(instead, home, left, first))
+        {
+            shown.Remove(instead);
+            first++;
+        }
+        Stack(shown, HomeColumn.Left, left, first);
         Stack(shown, HomeColumn.Middle, middle, home.todayMatchesHolder.GetSiblingIndex() + 1);
 
         var title = right.Find("titleHolder").GetComponent<RectTransform>();
@@ -142,6 +164,116 @@ public static class HomePanels
         try { return entry.State!(); }
         catch (Exception e) { Plugin.Logger.LogError($"{entry.ModId}: could not check whether {entry.Title} has changed: {e}"); return 0; }
     }
+
+    // What is switched off of the game's Organization part: its title and its box.
+    private static readonly List<GameObject> Hidden = new();
+    private static HomeTeamMember[] _portraits = Array.Empty<HomeTeamMember>();
+    private static bool _toldInPlace;
+
+    /// <summary>True while a panel is drawn that takes the place of Organization.</summary>
+    internal static bool IsInPlace { get; private set; }
+
+    private static bool IsInstead(Entry entry)
+    {
+        if (entry.InPlace == null || !IsShown(entry)) return false;
+        try { return entry.InPlace(); }
+        catch (Exception e) { Plugin.Logger.LogError($"{entry.ModId}: could not check where to show {entry.Title}: {e}"); return false; }
+    }
+
+    /// <summary>Another number when the game has filled Organization with something else, also on the same day.</summary>
+    private static int OrganizationState(HomeWindow_rd2 home)
+    {
+        try
+        {
+            var lines = home.teamAlerts.Snapshot().Aggregate(0, (sum, line) => HashCode.Combine(sum, line.txt.text, line.bg.color));
+            return home.orgMembers.Aggregate(lines, (sum, member) => HashCode.Combine(sum, member.playerImg._link, member.frameImg.color, member.frameImg.gameObject.activeSelf));
+        }
+        catch { return 0; } // PutInPlace runs into the same and logs it.
+    }
+
+    /// <summary>The colour around a player's portrait in Organization, or null if it is the white one of a player who is well.</summary>
+    internal static Color? RingOf(string id)
+    {
+        if (!IsInPlace || _portraits.FirstOrDefault(p => p.playerImg._link == id && p.frameImg.gameObject.activeSelf) is not { } portrait) return null;
+        var color = portrait.frameImg.color;
+        Color.RGBToHSV(color, out _, out var strength, out _);
+        return strength > 0.2f ? color : null;
+    }
+
+    /// <summary>
+    /// Draws a panel where the game has Organization, with copies of the game's lines around it, and hides the game's part. Copies, because
+    /// the game destroys its own lines each time it fills the part, and fails if they are already gone.
+    /// </summary>
+    /// <returns>False if something is missing. Then nothing has changed.</returns>
+    private static bool PutInPlace(Entry entry, HomeWindow_rd2 home, Transform left, int index)
+    {
+        Exception? problem = null;
+        try
+        {
+            var title = TitleOf(home);
+            Transform squad = home.teamRt;
+            while (squad.parent != home.orgRt) squad = squad.parent ?? throw new InvalidOperationException("the portraits aren't in Organization");
+            LayoutRebuilder.ForceRebuildLayoutImmediate(home.orgRt); // New lines get their width here.
+            var lines = home.teamAlerts.Snapshot();
+            if (lines.Any(line => line.transform.parent != home.orgRt)) throw new InvalidOperationException("the lines aren't in Organization");
+            lines = lines.OrderBy(line => line.transform.GetSiblingIndex()).ToList();
+            var (at, height) = (squad.GetSiblingIndex(), home.teamAlert_prefab.GetComponent<RectTransform>().rect.height);
+            _portraits = home.orgMembers.ToArray();
+            IsInPlace = true;
+            Place(entry with { Draw = Draw }, left, index, null);
+            if (problem == null)
+            {
+                if (title != null) Hidden.Add(title);
+                Hidden.Add(home.orgRt.gameObject);
+                foreach (var part in Hidden) part.SetActive(false);
+                _toldInPlace = false;
+                return true;
+            }
+
+            void Draw(Panel panel)
+            {
+                try
+                {
+                    foreach (var line in lines.Where(l => l.transform.GetSiblingIndex() < at)) Copy(line, panel, height);
+                    entry.Draw(panel);
+                    panel.Space();
+                    foreach (var line in lines.Where(l => l.transform.GetSiblingIndex() > at)) Copy(line, panel, height);
+                }
+                catch (Exception e) { problem = e; }
+            }
+        }
+        catch (Exception e) { problem = e; }
+        finally { IsInPlace = false; }
+
+        if (left.childCount > index && left.GetChild(index).name == Mark) UnityEngine.Object.DestroyImmediate(left.GetChild(index).gameObject);
+        if (!_toldInPlace) Plugin.Logger.LogError($"{entry.ModId}: {entry.Title} can't take the place of Organization on Home, so the game's own part stays: {problem}");
+        _toldInPlace = true;
+        return false;
+    }
+
+    /// <summary>The word above the box, or null if nothing above it has words. Then it is in the box itself.</summary>
+    private static GameObject? TitleOf(HomeWindow_rd2 home)
+    {
+        for (var i = home.orgRt.GetSiblingIndex() - 1; i >= 0; i--)
+        {
+            var above = home.orgRt.parent.GetChild(i);
+            if (above.GetComponentInChildren<TMP_Text>(true) == null) continue;
+            if (home.taskTxt.transform.IsChildOf(above)) throw new InvalidOperationException("the title isn't above Organization");
+            return above.gameObject;
+        }
+        return null;
+    }
+
+    /// <summary>The whole line as it is, so its words, colours, sign and any click come along.</summary>
+    private static void Copy(HomeTeamAlert line, Panel panel, float height) => panel.Box(height, box =>
+    {
+        var width = line.GetComponent<RectTransform>().rect.width;
+        var copy = UnityEngine.Object.Instantiate(line.gameObject, box, false);
+        copy.name = "Line";
+        // Letters from a second font are objects of their own. The copy makes them again.
+        foreach (var letters in copy.GetComponentsInChildren<TMP_SubMeshUI>(true)) UnityEngine.Object.DestroyImmediate(letters.gameObject);
+        Ui.Place(copy.GetComponent<RectTransform>(), 0f, 0f, width > 1f ? Mathf.Min(width, box.sizeDelta.x) : box.sizeDelta.x, height);
+    });
 
     private static void Stack(List<Entry> shown, HomeColumn column, Transform into, int index)
     {

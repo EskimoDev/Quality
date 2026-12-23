@@ -67,6 +67,7 @@ public sealed class Plugin : BasePlugin
         HallOfFameTests.Register();
         TeamPageTests.Register();
         RosterTests.Register();
+        RosterBenchTests.Register();
         TeamNavigationTests.Register();
         PageLayoutTests.Register();
         PageRegressionTests.Register();
@@ -83,10 +84,12 @@ public sealed class Plugin : BasePlugin
         PlayerSearchTests.Register();
         LoanWatchTests.Register();
         OpenHomeTests.Register();
+        SquadInPlaceTests.Register();
         RunwayTests.Register();
         PersonMenuTests.Register();
         ScoutingSpeedTests.Register();
         TranslationTests.Register();
+        SmallFixTests.Register();
         Bench.Register(new Harmony(Id + ".bench"));
         new Harmony(Id).CreateClassProcessor(typeof(Runner)).Patch();
         Logger.LogInfo("Ready.");

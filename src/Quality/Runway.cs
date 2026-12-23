@@ -21,11 +21,9 @@ internal sealed class Runway
     internal void Draw(Panel panel)
     {
         var (club, academy) = Read();
-        var (purse, reserves) = academy ?? default;
         panel.Table(new("", 150f), new("", Right: true) { FitText = true });
-        // The club also pays what the academy's own purse can't, so its budget has to last for both.
-        Row(Money.NameOf(BudgetType.WAGE), new[] { Months(club.Budget, club.Wages), Months((long)club.Budget + purse, club.Wages + reserves) }.Min());
-        if (academy != null) Row(T("Academy wages"), Months(purse, reserves));
+        // One row for both teams. The academy's own purse pays its wages first and can't pay the main team's. The club pays the rest.
+        Row(Money.NameOf(BudgetType.WAGE), new[] { Months(club.Budget, club.Wages), Months((long)club.Budget + academy.Budget, club.Wages + academy.Wages) }.Min());
         // Wages are all the game books every month. The rest is paid once, such as fees, travel, fines and the shop.
         foreach (var budget in new[] { BudgetType.TRANSFER, BudgetType.OPERATIONAL, BudgetType.MARKETING }) Row(Money.NameOf(budget), null);
 
@@ -40,10 +38,10 @@ internal sealed class Runway
     /// <summary>The number of paydays the money is enough for, or null if there is nothing to pay.</summary>
     private static long? Months(long money, long wages) => wages <= 0 ? null : Math.Max(0, money) / wages;
 
-    private static ((int Budget, long Wages) Club, (int Budget, long Wages)? Academy) Read()
+    private static ((int Budget, long Wages) Club, (int Budget, long Wages) Academy) Read()
     {
         var club = GlobalValues.DataTeam;
         return ((DataFinances.WageBudget, SkipDeals.Wages(club)),
-            club.GetAcademyTeam() is { } academy ? (DataFinances.LedgerOfUserSquad(academy)?.WageBudget ?? 0, SkipDeals.Wages(academy)) : null);
+            club.GetAcademyTeam() is { } academy ? (DataFinances.LedgerOfUserSquad(academy)?.WageBudget ?? 0, SkipDeals.Wages(academy)) : default);
     }
 }

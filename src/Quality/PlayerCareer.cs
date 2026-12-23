@@ -73,12 +73,14 @@ internal sealed class PlayerCareer
     internal static string RoleOf(DataPlayer player) =>
         player.MainRole == PlayerMainRole.None ? "" : T(EnumExtensions.ToDisplay(player.MainRole)) + (player.IsIGL ? T(", in-game leader") : "");
 
-    /// <summary>One group of accolades, with the picture of the newest one. For the top 20 the best place says more.</summary>
+    /// <summary>One kind of accolades in the order to show them. They come with the newest first. For the top 20 the best place says more, and the newest of the same place.</summary>
+    internal static IEnumerable<Honour> InOrder(IEnumerable<Honour> group) => group.OrderBy(h => h.Kind == HonourKind.Top20 ? h.Place : 0);
+
+    /// <summary>One group of accolades, with the picture of the first one.</summary>
     internal static (Cell Picture, int Count, string Label) Trophy(IGrouping<HonourKind, Honour> group)
     {
-        if (group.Key != HonourKind.Top20) return (Cell.Honour(group.First()), group.Count(), NameOf(group.Key));
-        var best = group.OrderBy(h => h.Place).First();
-        return (Cell.Honour(best), group.Count(), T($"Top 20, best #{best.Place}"));
+        var first = InOrder(group).First();
+        return (Cell.Honour(first), group.Count(), group.Key == HonourKind.Top20 ? T($"Top 20, best #{first.Place}") : NameOf(group.Key));
     }
 
     private static string NameOf(HonourKind kind) => kind switch
@@ -179,7 +181,7 @@ internal sealed class PlayerCareer
         foreach (var group in honours.GroupBy(h => h.Kind))
         {
             panel.Table(new("", 50f), new($"{NameOf(group.Key)} ({group.Count()})"), new(T("Year"), 90f, Right: true));
-            foreach (var honour in group)
+            foreach (var honour in InOrder(group))
                 panel.Row(new Cell[] { Cell.Honour(honour), honour.Kind == HonourKind.Top20 ? T($"#{honour.Place} in the world") : honour.Tournament, $"{honour.Year}" });
             panel.Space();
         }
