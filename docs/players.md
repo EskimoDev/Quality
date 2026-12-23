@@ -48,7 +48,7 @@ Every automatic answer starts on "Ask me", which keeps the game's normal prompt,
 - **Arrange a session** raises the named player's morale with no extra charge.
 - **Promise to renew** covers players and staff, including newcomers. It creates a promise in Talk. You still have to negotiate and sign in time. Quality checks payroll against the higher of current and estimated market wages. The final wage is agreed later.
 - A raise changes the player's monthly wage straight away. **Monthly raise** is the extra amount. You are asked if the wage budget can't cover the new payroll. Only players ask for raises.
-- **Agreed contracts** confirms signings and renewals on the terms you offered. Quality checks the fee, wages and room in the squad, including deals already agreed. The academy has its own budgets.
+- **Agreed contracts** confirms signings and renewals on the terms you offered. Quality checks the fee, wages and room in the squad, including deals already agreed. The academy has its own budgets, but wages it can't pay count against the club's wage budget, also for raises and renewal promises.
 - **List for sale** puts the player on the transfer list if the game allows it. This covers bad streaks, falling prestige, low morale, mismatched ambition and low loyalty.
 - Filling the line-up means fielding five players. Quality asks if you need to sign someone to do it. To promise active starters is to agree that inactive starters will recover or be replaced.
 - An office promise means equipping a higher-level office. Quality checks for a higher-level office you already own or can afford, including any trade-in credit.
@@ -56,15 +56,29 @@ Every automatic answer starts on "Ask me", which keeps the game's normal prompt,
 
 **Conditions.** You can set a limit on fines, flights, hotels, raises, renewal promises and office promises. For example, pay only if the fine is at most $50K and otherwise go to court, or promise an office upgrade only if it costs at most $200K. Write amounts as 50000, 200K or 1.5M. If Quality can't read an amount, such as 50KK or 0,5M, you are asked every time and the menu tells you so.
 
+**Stop the skip when...** ends a skip when something needs you. Everything here is off until you turn it on, and Continue is never held up.
+
+| Reason | What you set |
+|---|---|
+| Transfer, wage, operating or marketing budget | An amount for each, written as above. Empty means no stop. The academy's own budgets don't count |
+| A contract is about to end | 1 to 24 months before. Covers players and staff in both teams, but not the CEO, whose contract the game renews itself |
+| A promise is about to run out | 1 to 60 days before |
+| A player's mood falls too low | One of the game's ten steps, from Crushed to Charged. Stops for players in both teams who are below it |
+
+- A message says why. Its button opens the player, the staff member or Finances. If there are several reasons, it opens a list you can click.
+- Each reason stops once for each person or budget, and each promise once. It stops again only if it was settled and came back, such as a budget that went up and fell again.
+- If something is already so when you press skip, the skip stops before the first day. Press skip again to go on.
+- If the game stops on the same day for something else, such as a match, you get the message at the next skip.
+
 **After a skip** a short message says how much money came in and how much was handled for you. It goes away when you press Continue or open another page, and **Last skip** on the Skip day page brings the summary back. **Show summary** lists every budget, match result and answer, and contracts that came down to 6, 3 or 1 months. You can have the full summary open by itself, or show nothing. If a Quality window such as the match report is already open, you get the short message instead.
 
 ## Contracts
 
-Open **Contracts** from Squad, Staff or Quality's menu. The window lists your players and staff in order of when their contracts end. Tick people individually or use one of the shortcuts. Grey rows give the reason someone is unavailable.
+Open **Contracts** at the top of Squad or Staff, or from Quality's menu. The window lists your players and staff in order of when their contracts end. Tick people individually or use one of the shortcuts. Grey rows give the reason someone is unavailable.
 
 Choose one term from 3 to 60 months. Keep current wages, use market wages, or add a percentage to market wages. Market wages use the game's base estimate for your club. The scout's advice in the game can vary with the term and the scout. Each offer is capped at the game's own wage limit. If that leaves $0, as with no wage budget, nothing is sent to that person.
 
-The totals show what you pay now and what you'd pay if every selected offer went through. The main club and academy have separate wage budgets. The footer says if either is already over budget and warns if the selected offers add to a shortfall. You can still send.
+The totals show what you pay now and what you'd pay if every selected offer went through. The game pays the academy from the club's wage budget too, once the academy's own purse is empty, so they count together. The footer says if you are already over the budget and warns if the selected offers go over it. You can still send.
 
 **Send offers** starts the game's normal talks and lists anyone it left out. You start with nobody ticked, and closing the window sends nothing. Replies can arrive together or on different days. Sending an offer has no immediate effect on morale. A refusal can put new talks on hold for a while.
 
@@ -119,6 +133,8 @@ Off until you turn them on. Each one works only while cheats are on, and turning
 
 ## Hotkeys
 
+**Tab between text boxes** is on from the start. While typing, Tab moves to the next available box in the window and selects its text. Shift+Tab goes back.
+
 Turn on **Page hotkeys** to jump to a page of the game with one key. Click a key to change it, press Backspace to clear it, or Escape to cancel.
 
 | Key | Page | Key | Page |
@@ -143,6 +159,7 @@ These make the game itself faster.
 | Faster transfer market | Stops the game working out the same players' strength again and again while other clubs do their transfers. On from the start |
 | Fewer autosaves | Off from the start. Saves every three days on ordinary Continue. Match saves, month changes and the end of a skip still save. Back to Main Menu saves as usual. Closing the game gives an omitted save up to 10 seconds before normal quit resumes. A crash or power cut can lose more progress |
 | Faster Mail and Talk | Opening a message draws only what changed, not the whole list again. On from the start |
+| Faster portraits and logos | Remembers where there is no custom picture for a person, club or tournament. On from the start |
 | Faster trophy boards | A club's details open quickly in a long career. The first time still takes a few seconds. On from the start |
 | Skip the intro | Goes straight to the main menu when the game starts |
 
@@ -152,7 +169,7 @@ In a test career, skipping 28 days went from 61 to 20 seconds with no pause at a
 
 ## Home
 
-Adds panels to the Home page, next to the game's own ones. They are on from the start. Each has its own switch, and **Extra panels** turns them all off.
+Adds panels to the Home page, next to the game's own ones. They are on from the start unless the table says otherwise. Each has its own switch, and **Extra panels** turns them all off.
 
 | Panel | What it shows |
 |---|---|
@@ -160,8 +177,11 @@ Adds panels to the Home page, next to the game's own ones. They are on from the 
 | Squad ratings | Your five players this year, in every tournament |
 | Maps | How often you win on each map |
 | Top players | The ten best players this year. Only tier 1 tournaments and Majors count, and only players with at least ten maps |
-| Your ranking | Your place or points over the last year, who is just above and below you, and how far you are from the stages of a Major |
+| Player of the week | The player with the best EMTV rating of the last seven days, with their maps, K/D and ADR. Adds up every map from the seven days before today, and today's once they are played. Only players with at least five maps count. Every tournament counts, whatever its tier, but no qualifiers or scrims. Off from the start |
+| Next events | The next six tournaments and the days until they start. Shows Majors, tier 1, and any that your main team or academy is in. Yours are marked. The game plans one year at a time, so the list gets short in December. Off from the start |
+| Your ranking | Your place or points over the last year, who is just above and below you, and how far you are from the stages of a Major. In first place it says how far ahead of second you are |
 | Teams around you | Adds the 10 teams closest to you to that graph, with their logos. Off from the start |
+| Coming up | What runs out or starts soon, with the days to go: contracts of players and staff in both teams, loans to and from your club, promises, and tournaments your teams are in. Shows six and opens the rest in a window. Click a row to open its page. You choose what to show and how many days ahead, from the start 180 for contracts and 60 for the rest. "Overdue" means the game is holding a contract or loan past its date, usually until a tournament is over. The CEO is left out, because the game renews that contract itself, and so are sponsors, because their contracts have no end date. Off from the start |
 
 ## Mail
 
@@ -169,15 +189,31 @@ Adds panels to the Home page, next to the game's own ones. They are on from the 
 |---|---|
 | Staff contract reminders | An email 6, 3 and 1 months before a staff contract ends. The game already does this for players. On from the start |
 | Fill in counter-offers | Open a contract reply with the wage and length the player or staff member asked for. On from the start. You can edit the terms and you still press Send |
+| Rating in top 20 emails | The emails in January about the best players of the year show the EMTV rating and ADR of that year instead of points and match MVPs. **Top 20** below the medal opens the whole list, if **Hall of fame** under Ratings is on. On from the start. In a long career the game's own numbers can stay for a few seconds, until that year has been read |
+| Watch my saved players | One email when something changes for players you starred in Scouting: put up for sale or loan, wants to leave, no club any more, or six months or less left on the contract. At most one a day for all of them, and each change is told once. What is already so at the first look after you star a player or turn this on isn't news. That look is on the next new day. Sale, loan and wanting to leave are left out while your scout can't see them. The end of a loan doesn't count. Off until you turn it on |
 | Transfer news | The game sends an email about other clubs' transfers every day. You can have one a week, or none. Starts as every day |
 | Delete read emails | After 7 to 90 days. Only emails you have read, and never one that still needs an answer. Off until you turn it on |
 
 ## Ratings
 
-The first two options are on from the start. With **Rating closer to HLTV's** on, Squad shows each player's rating this year in place of KDA. A dash means they have no maps yet. Click the figure to see the other numbers. Turn the option off and reopen Squad to see the game's usual choice.
+**Player career**, **Hall of fame**, **ERS history** and **Team overview** are on from the start. With **Rating closer to HLTV's** on, Squad shows each player's rating this year in place of KDA. A dash means they have no maps yet. Click the figure to see the other numbers. Turn the option off and reopen Squad to see the game's usual choice.
 
 - **Rating closer to HLTV's:** the game's own rating hardly counts deaths. This one weighs kills, deaths, damage, KAST, multi-kills, opening kills and clutches much like HLTV does, and 1.00 is average. It shows on the player, match, tournament and statistics pages, and picks MVPs and the yearly top 20. Morale and prices keep using the game's own rating, so turning this off leaves no trace in your career, apart from prizes already given.
+- **Player career:** a page with everything a player has done. Click **Career** beside Statistic on any player's page. At the top are their photo, team, country, age and role, and what they won. Below that are four tabs:
+  - **Rating:** their EMTV rating, where 1.00 is average, and a box each for kills, deaths, damage, KAST, multi-kills, opening duels, clutches and AWP kills. It uses the last year they played in. The mark on each line is the average of everyone with at least ten maps that year. Green is clearly better than that, and red is worse. There is nothing about trading and utility, because the game doesn't record them for skipped matches. Clutches and AWP kills are missing for past years that an older version of Quality has read.
+  - **Years:** a graph and a table with every year. All maps from a tournament count in the year it ends. In a long career the table fills in year by year the first time, and says so while it is still reading.
+  - **Matches:** the last ten, with the score and their rating. Qualifiers and scrims are left out. A match from a past year has no tournament name, because looking that up takes too long.
+  - **Accolades:** places in the yearly top 20, then MVP awards, Majors, tier 1 wins, tier 2 wins and second places in tier 2. A click on the trophies at the top of the page opens it too. A top 20 place shows once its email is there.
+- **Hall of fame:** a page below Tournaments with the 30 best players of your career. The first three have a card with their photo, what they won and their best season. Click a player to open their accolades. The list at the top of the page switches to the top 20 of any year.
+  - **Best players:** the order comes from points of Quality's own, as the game has no such list. A yearly top 20 gives 100 points for first place down to 20 for places 11 to 20. An MVP award gives 40 in a Major, 25 in tier 1 and 8 in tier 2. A title gives 30, 12 and 3. A season with at least 40 maps adds 2 points for every 0.01 its EMTV rating is above 1.00.
+  - **Top 20 of a year:** a card for each player, five at a time, with their photo, age and team that year, MVP awards, and where their team finished first to fourth in Majors, tier 1 and tier 2. The lines show the EMTV rating, kills per round, survived rounds, damage per round, KAST and K/D, with a mark at the average of that year. A place shows once its email is there.
+  - In a long career, teams, bars and fourth places fill in year by year the first time, and the page says so while it is still reading.
 - **Points before a match:** the window before a match shows what a win or a loss would do to your points and place. It is the same estimate the game shows afterwards.
+- **ERS history:** a page with any team's world ranking over your whole career, where the game's own graph stops after a year. Click **Whole career** by the ERS graph on Organization or Statistics, or under Your ranking on Home. At the top are the rank and points now, the best rank and the months spent there. Once there is more to show, tabs above the graph switch between the last 1, 2, 3 or 5 years and the whole career. Point at the graph for the date, rank, change, points and line-up. The game notes the ranking once a month. The last point shows today's rank and line-up if the team is ranked. The paler part of the line is less exact, because the game forgets points after about a year and older ones come from tournament entries. Past line-ups are the five who played most in the last tournament the team had finished. In a long career the page fills in year by year the first time, and says so while it is still reading.
+- **Team overview:** a page about any team. Click **Overview** on the **Details** row on Squad or beside the ERS graph on Organization and Statistics. **Team Squad** on either Quality team page opens that team's Squad. At the top of the overview are the country, rank, months in the top 30, average age of the line-up and coach, then what the team has won, and the line-up with photos. Click a photo to open that player. The game only notes the ranking once a month, so there are no weeks. Below that are three tabs:
+  - **World ranking:** the same graph as in ERS history. Both pages show a short message until there are two months to draw.
+  - **Matches:** coming matches, and the last ten with the score. Click one to open the other team. An opponent appears once the bracket reaches that round and the pairing is settled. A tournament that hasn't started shows the day it starts. Past results show tournament names already in the archive or trophy records. Qualifiers and scrims are left out of the results.
+  - **Trophies:** Majors, tier 1 wins, tier 2 wins and second places in tier 2. In a career begun on an old version of the game, older wins can be missing, and the page says how many.
 - **Report before a match:** adds a Report button to the window before a match. The game opens that window for the main team only, and plays academy matches by itself. The report compares both teams: how often they win on each map and who is better on it, the line-ups with player ratings, the last five results and up to three earlier meetings. Maps and ratings count whole tournaments that ended in the last six months or are still under way. A player's rating follows them even if they changed clubs. Qualifiers and scrims are left out. Numbers from fewer than five maps are grey, because they don't mean much yet. Off until you turn it on. **Open it by itself** then shows it once for each match in the open career.
 - **Why this win chance:** starts that report with the points behind the game's percentage, the biggest difference first: team power, home advantage, form, language cohesion, recent results and prestige. Below that is what map training and favourite maps add on each map of the pool. The numbers come from the game itself. The report doesn't say which maps will be played or who will win. If a cheat or another mod changes the match, it says so and shows no numbers. Off until you turn it on, and it needs **Report before a match**.
 
@@ -198,6 +234,15 @@ This page is last in the list, and only there if two or more mods can answer pro
 - **Reset page** goes back to the order in which the mods were loaded.
 - Hotkeys, and some changes to the game such as match results and longer skips, don't follow this order.
 
+## Reporting a problem
+
+Open **QualityLib** near the bottom of the list on the left and click **Show** beside **Copy a problem report**. You see the whole text first. **Copy** puts exactly that text on the clipboard, so you can paste it into your report. Nothing is sent anywhere.
+
+- It has the versions of the game, the loader and every mod, the parts that are off and why, game functions that more than one mod changes, Quality's settings that you changed, and the last 30 different errors in the log with how often each came up.
+- Your Windows user name, computer name and Steam id, the names of your clubs and managers, and folders outside the game's own are replaced by "...". If your name is an ordinary word, that word is gone everywhere in the text.
+- Read it once before you post it. A name written as part of a longer word can't be recognised, and neither can names Quality doesn't know, such as your name on Steam.
+- An error from the last few seconds may not be in the log yet. Open the report again to see it.
+
 ## With the iamgri mod
 
 Quality 0.11.0 was the last version tested with the [iamgri mod](https://www.nexusmods.com/esportsmanager2026/mods/86) (4.1.1), both as a skin and with its Realism Pack. Newer versions aren't tested with it for now. That mod does some of the same things in its own way:
@@ -217,4 +262,4 @@ Both mods use F1. Quality's page hotkeys are off until you turn them on, and you
 
 ## What still stops a skip
 
-Anything left on "Ask me" or that a budget can't cover, transfer bids and counteroffers, players who suggest a transfer themselves, match days, and the game's own 7-day limit. Some of these can be turned off under Cheats.
+Anything left on "Ask me" or that a budget can't cover, transfer bids and counteroffers, players who suggest a transfer themselves, match days, the game's own 7-day limit, and any reason you turned on under **Stop the skip when...**. Some of these can be turned off under Cheats.

@@ -56,7 +56,11 @@ When several games share the tests, the script checks that each requested test g
 
 For `test autosaves`, use a clean career with a quiet first week. The match test needs a career with a match for the main team within two weeks. Keep one with `baseline <slot> match` if the clean career has none. The Continue test clicks Back to Main Menu once and waits up to 20 seconds for that transition. It compares the career's MessagePack files and the test mod's data after leaving and again after reloading. It leaves out the slot metadata, which records the time of the save. Use `autosave-quit arm` and `autosave-quit verify` in two separate runs to check an actual window close.
 
+For `test skip day: stops for`, use a clean career without a player match in the first two weeks.
+
 Tests share one career unless they ask for a clean one with `fresh: true`. Loading takes most of the time, so ask only if an earlier test could get in the way.
+
+The match-results cheat test starts from a clean career and checks the maps the game produces for a planned win and loss, for both squads.
 
 The runner checks which built-in tests apply before loading. Two tests can use the clean career the previous test just opened. The finished matches test can follow the career opening test, and the damaged file test can follow the saved data test. You can still run each on its own.
 
@@ -127,7 +131,7 @@ state
 | `autosave-quit arm`, `autosave-quit verify` | Prepare an omitted Continue save, close the test game's window, then verify the career and mod data after restarting. Use `autosave-quit quit` in place of `arm` to ask Unity to quit from the command |
 | `until <yyyy-mm-dd>` | Skip a long time to get an older career. The club's matches get an instant result, contracts are extended and prompts are ignored |
 | `wait <seconds>` | Only needed for things no command waits for |
-| `hooks`, `hooks <text>` | List game functions that Quality and another mod both change, or everything changed with that text in its name |
+| `hooks`, `hooks <text>` | List game functions that more than one mod changes, or everything changed with that text in its name |
 | `state`, `teams`, `invites`, `tournaments`, `lock` | Show the career, squads, invitations, schedule, and whether Continue can be pressed |
 | `chat <subject> <role>`, `benchchat`, `lawsuit`, `bonus`, `sponsorincome` | Raise a prompt through the game's own functions. With `benchchat`, a player asks for playing time |
 | `invite <tournament id> main` or `academy` | Send an invitation early |
@@ -150,7 +154,7 @@ state
 | `speed on`, `speed off`, `speed check`, `checked` | Turn the speed-ups on or off, or check every remembered answer |
 | `play 2026-06-01` | Skip to a date the way a player would. Matches get an instant result, and it stops at anything the mods leave open |
 | `timing SquadWindow.Renew` | From then on, show how long each call of a game function takes. Takes several names |
-| `clicks 20` | Time a click on an email and a conversation, with and without the shortcut on the Speed page |
+| `clicks 20` | Time repeat clicks in Mail and Talk. The last two Talk lines show the change from turning on Faster portraits and logos |
 | `world` | Print a fingerprint of every player and club, to compare two runs |
 | `started`, `years`, `chunks` | Show how long the game took to reach the main menu, and time adding up each year or reading each month of this year |
 | `unhook` | Take out every change QualityLib makes until the next start, to compare speed |

@@ -43,7 +43,8 @@ public static class Skips
         if (_skipping && (IsOurs(match.Team1Id) || IsOurs(match.Team2Id))) Played.Add(match);
     };
 
-    internal static bool IsSkipping => _skipping;
+    /// <summary>True from pressing skip until it has ended. Use it in <see cref="DayAdvance.Before"/> to leave Continue alone.</summary>
+    public static bool IsSkipping => _skipping;
 
     /// <summary>The last skip in this career, or null.</summary>
     public static SkipReport? Last { get; internal set; }
@@ -75,7 +76,11 @@ public static class Skips
 
     internal static void Begin()
     {
-        if (_noted != UnityEngine.Time.frameCount) AboutToAnswer();
+        if (_noted != UnityEngine.Time.frameCount)
+        {
+            _skipping = false; // The last one can have stopped before its first day, only a moment ago.
+            AboutToAnswer();
+        }
         (_skipping, _moving, _begun) = (_noted == UnityEngine.Time.frameCount, false, UnityEngine.Time.frameCount);
     }
 

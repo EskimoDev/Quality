@@ -15,6 +15,9 @@ public readonly record struct Cell(string Text, Tone Tone = Tone.Normal)
 {
     internal string? Id { get; init; }
     internal ImageLoaderType Picture { get; init; }
+    internal bool IsLogoKey { get; init; }
+    internal Sprite? Sprite { get; init; }
+    internal bool HasPicture => Id != null || Sprite != null;
 
     /// <summary>What a <see cref="Panel.SortedTable"/> sorts this cell by, for a text such as "$1,200". Plain numbers in a column to the right don't need it.</summary>
     public double? Number { get; init; }
@@ -22,6 +25,18 @@ public readonly record struct Cell(string Text, Tone Tone = Tone.Normal)
     public static implicit operator Cell(string text) => new(text);
     public static Cell Team(string id) => new("") { Id = id, Picture = ImageLoaderType.TEAM };
     public static Cell Player(string id) => new("") { Id = id, Picture = ImageLoaderType.PLAYER };
+
+    /// <summary>A country's flag, by the name in <c>DataUser.Country</c>.</summary>
+    public static Cell Flag(string country) => new("") { Id = country, Picture = ImageLoaderType.FLAG };
+
+    /// <summary>A tournament's logo by its key, as in <see cref="Honour.LogoKey"/>. Unlike its id, that works for past years without opening them.</summary>
+    public static Cell TournamentLogo(string logoKey) => new("") { Id = logoKey, Picture = ImageLoaderType.TOURNAMENT, IsLogoKey = true };
+
+    /// <summary>The game's badge for a top 20 place or an MVP award, or the tournament's logo for a title.</summary>
+    public static Cell Honour(Honour honour) =>
+        Honours.Badge(honour.Kind, honour.Place) is { } badge ? new("") { Sprite = badge }
+        : honour.LogoKey != "" ? TournamentLogo(honour.LogoKey)
+        : new(honour.Kind == HonourKind.Top20 ? $"#{honour.Place}" : "");
 
     /// <summary>A rating with two decimals, green from 1.05 and red below 0.95.</summary>
     public static Cell Rating(double rating) => new(rating.ToString("0.00"), RatingTone(rating)) { Number = rating };
@@ -34,6 +49,47 @@ public readonly record struct Column(string Title, float Width = 0f, bool Right 
 {
     /// <summary>Lets long text use a smaller font before it is shortened.</summary>
     public bool FitText { get; init; }
+}
+
+/// <summary>One point of a graph in a <see cref="Panel"/>, for a long history. An empty label is left out below the graph.</summary>
+public readonly record struct GraphPoint(string Label, double Value)
+{
+    /// <summary>Shown while the mouse is over the point, on as many lines as you like. Without it, that is the label and the number.</summary>
+    public string? Tip { get; init; }
+
+    /// <summary>Draws a line from top to bottom here, for example at each new year.</summary>
+    public bool Mark { get; init; }
+
+    /// <summary>Makes the line paler up to the next point, for numbers that are less exact.</summary>
+    public bool Faint { get; init; }
+}
+
+/// <summary>A bar that shows how someone compares with the rest, for <see cref="Panel.StatBars"/>.</summary>
+/// <param name="Average">Where the mark is.</param>
+/// <param name="Low">The number at the left end. For numbers where low is best, such as deaths, give the highest one here.</param>
+/// <param name="High">The number at the right end.</param>
+/// <param name="Text">How the number is written.</param>
+public readonly record struct StatBar(string Label, double Value, double Average, double Low, double High, string Text)
+{
+    /// <summary>A short text below the bar, such as "average 0.68". Only shown when there is more than one column.</summary>
+    public string Compared { get; init; } = "";
+
+    /// <summary>Clearly better or worse than the average, seen over the whole bar, or neither.</summary>
+    internal Tone Tone => (Share(Value) - Share(Average)) switch { > 0.05 => Tone.Good, < -0.05 => Tone.Bad, _ => Tone.Normal };
+
+    internal double Share(double value) => Math.Abs(High - Low) < 1e-9 ? 0.5 : Math.Clamp((value - Low) / (High - Low), 0, 1);
+}
+
+/// <summary>One row of <see cref="Panel.Results"/>, seen from one team.</summary>
+/// <param name="RivalId">The id of the other team.</param>
+/// <param name="Event">The tournament, or nothing if you don't know it.</param>
+public sealed record MatchResult(DateTime Date, string RivalId, int Score, int RivalScore, string Event = "")
+{
+    /// <summary>A player's rating in the match.</summary>
+    public double? Rating { get; init; }
+
+    /// <summary>Runs when the player clicks the row.</summary>
+    public Action? OnClick { get; init; }
 }
 
 /// <summary>How the player sorted a <see cref="Panel.SortedTable"/>. Keep it in a field, so that it stays when the panel is drawn again.</summary>
@@ -332,22 +388,10 @@ public sealed class Panel
         {
             var column = _columns[i + start];
             var (cell, width) = (cells[i], column.Width);
-            if (cell.Id != null && labels == null)
+            if (cell.HasPicture && labels == null)
             {
-                var picture = Ui.Empty(row ?? _box, "Picture");
                 var side = Math.Min(height - 8f, width - 4f);
-                Ui.Place(picture, x, y + (height - side) / 2f, side, side);
-                if (cell.Picture == ImageLoaderType.PLAYER)
-                {
-                    // Photos show people down to the waist. Only the face is readable at this size.
-                    picture.gameObject.AddComponent<RectMask2D>();
-                    var photo = Ui.Empty(picture, "Photo");
-                    Ui.Place(photo, -side * 0.6f, 0f, side * 2.2f, side * 2.2f);
-                    picture = photo;
-                }
-                var image = picture.gameObject.AddComponent<Image>();
-                (image.preserveAspect, image.raycastTarget) = (true, false);
-                picture.gameObject.AddComponent<ImageLoader>().Init(cell.Id, cell.Picture, false);
+                Picture(row ?? _box, cell, x, y + (height - side) / 2f, side);
             }
             else
             {
@@ -370,22 +414,272 @@ public sealed class Panel
         text.enableAutoSizing = true;
     }
 
+    /// <summary>A logo, flag, badge or photo in a square.</summary>
+    /// <param name="whole">Shows all of a player's photo. Otherwise only the face, as nothing else is readable in a row.</param>
+    private static void Picture(Transform parent, Cell cell, float x, float y, float side, bool whole = false)
+    {
+        var picture = Ui.Empty(parent, "Picture");
+        Ui.Place(picture, x, y, side, side);
+        if (cell.Picture == ImageLoaderType.PLAYER && cell.Id != null && !whole)
+        {
+            // Photos show people down to the waist.
+            picture.gameObject.AddComponent<RectMask2D>();
+            var photo = Ui.Empty(picture, "Photo");
+            Ui.Place(photo, -side * 0.6f, 0f, side * 2.2f, side * 2.2f);
+            picture = photo;
+        }
+        var image = picture.gameObject.AddComponent<Image>();
+        (image.preserveAspect, image.raycastTarget) = (true, false);
+        if (cell.Sprite != null) { image.sprite = cell.Sprite; return; }
+        var loader = picture.gameObject.AddComponent<ImageLoader>();
+        if (cell.IsLogoKey) loader.InitTournamentByLogoKey(cell.Id);
+        else loader.Init(cell.Id, cell.Picture, false);
+    }
+
+    /// <summary>The top of a page about one player or team: a large picture, a name, and a few facts beside each other.</summary>
+    /// <param name="picture">Such as <see cref="Cell.Player"/>.</param>
+    /// <param name="facts">What it is, and the fact. A picture can have a text next to it: <c>Cell.Team(team.Id) with { Text = team.Name }</c>.</param>
+    public Panel Profile(Cell picture, string name, params (string Label, Cell Value)[] facts)
+    {
+        const float side = 130f, pad = 20f, icon = 26f;
+        var box = Ui.Layer(_box, "Profile", Look.Box(6), Look.Tile);
+        Ui.Place(box, 0f, Height, _width, side + Gap);
+        Picture(box, picture, Gap, Gap / 2f, side, whole: true);
+        var left = side + Gap + pad;
+        var title = Ui.Text(box, name, 28f, Look.Text);
+        title.fontStyle = FontStyles.Bold;
+        Ui.Place(title.rectTransform, left, 16f, _width - left - pad, 36f);
+        var step = (_width - left - pad) / Math.Max(1, facts.Length);
+        for (var i = 0; i < facts.Length; i++)
+        {
+            var (label, value) = facts[i];
+            var x = left + i * step;
+            Ui.Place(Ui.Text(box, label, 14f, Look.Soft).rectTransform, x, 66f, step - pad, 20f);
+            var from = value.HasPicture ? icon + 8f : 0f;
+            if (value.HasPicture) Picture(box, value, x, 90f, icon);
+            var text = Ui.Text(box, value.Text, 18f, Color(value.Tone));
+            text.overflowMode = TextOverflowModes.Ellipsis;
+            text.textWrappingMode = TextWrappingModes.NoWrap;
+            Ui.Place(text.rectTransform, x + from, 88f, step - pad - from, 30f);
+        }
+        Advance(side + Gap, Gap);
+        return this;
+    }
+
+    /// <summary>What someone has won, on one line: a picture, how often, and what it is. Draws nothing if there is nothing to show.</summary>
+    /// <param name="trophies">About six fit on a page.</param>
+    /// <param name="onClick">What a click on one does, with its number from 0, or null.</param>
+    public Panel Trophies(IReadOnlyList<(Cell Picture, int Count, string Label)> trophies, Action<int>? onClick = null)
+    {
+        if (trophies.Count == 0) return this;
+        const float height = 66f, side = 46f;
+        var width = Math.Min(260f, (_width - Gap * (trophies.Count - 1)) / trophies.Count);
+        for (var i = 0; i < trophies.Count; i++)
+        {
+            var (picture, count, label) = trophies[i];
+            var box = Ui.Layer(_box, "Trophy", Look.Box(6), Look.Tile);
+            Ui.Place(box, i * (width + Gap), Height, width, height);
+            if (onClick != null)
+            {
+                var at = i;
+                box.GetComponent<Image>().raycastTarget = true;
+                box.gameObject.AddComponent<Button>().onClick.AddListener((UnityEngine.Events.UnityAction)(() => Ui.Safely("a trophy", () => onClick(at))));
+            }
+            if (picture.HasPicture) Picture(box, picture, Gap, (height - side) / 2f, side);
+            else Ui.Place(Ui.Text(box, picture.Text, 20f, Look.Text, TextAlignmentOptions.Center).rectTransform, Gap, 0f, side, height);
+            var left = side + Gap * 2f;
+            var number = Ui.Text(box, $"{count}", 24f, Look.Text);
+            number.fontStyle = FontStyles.Bold;
+            Ui.Place(number.rectTransform, left, 6f, width - left, 30f);
+            var text = Ui.Text(box, label, 14f, Look.Soft);
+            text.overflowMode = TextOverflowModes.Ellipsis;
+            text.textWrappingMode = TextWrappingModes.NoWrap;
+            Ui.Place(text.rectTransform, left, 36f, width - left - 6f, 20f);
+        }
+        Advance(height, Gap);
+        return this;
+    }
+
+    /// <summary>People beside each other, each with a large photo, such as a team's line-up.</summary>
+    /// <param name="people">Picture, name, a text of one or two lines below it, and what a click does, or null. About five fit on a page.</param>
+    public Panel Photos(IReadOnlyList<(Cell Picture, string Name, string Text, Action? OnClick)> people)
+    {
+        if (people.Count == 0) return this;
+        const float side = 130f, height = 212f;
+        var width = Math.Min(260f, (_width - Gap * (people.Count - 1)) / people.Count);
+        for (var i = 0; i < people.Count; i++)
+        {
+            var (picture, name, about, onClick) = people[i];
+            var box = Ui.Layer(_box, "Person", Look.Box(6), Look.Tile);
+            Ui.Place(box, i * (width + Gap), Height, width, height);
+            if (onClick != null)
+            {
+                box.GetComponent<Image>().raycastTarget = true;
+                box.gameObject.AddComponent<Button>().onClick.AddListener((UnityEngine.Events.UnityAction)(() => Ui.Safely("a photo", onClick)));
+            }
+            var photo = Math.Min(side, width);
+            Picture(box, picture, (width - photo) / 2f, Gap / 2f + side - photo, photo, whole: true);
+            Write(name, 20f, Look.Text, side + 10f, 26f).fontStyle = FontStyles.Bold;
+            Write(about, 14f, Look.Soft, side + 36f, 40f);
+
+            TextMeshProUGUI Write(string what, float size, Color color, float y, float tall)
+            {
+                var text = Ui.Text(box, what, size, color, TextAlignmentOptions.Top);
+                text.overflowMode = TextOverflowModes.Ellipsis;
+                text.textWrappingMode = TextWrappingModes.NoWrap;
+                Ui.Place(text.rectTransform, 6f, y, width - 12f, tall);
+                return text;
+            }
+        }
+        Advance(height, Gap);
+        return this;
+    }
+
+    /// <summary>The game's own dropdown, for a list too long for <see cref="Tabs"/>. Draw the page again when it changes.</summary>
+    /// <param name="current">The chosen one, counted from 0.</param>
+    /// <param name="pick">Gets the number of the one the player picked.</param>
+    public Panel Dropdown(IReadOnlyList<string> choices, int current, Action<int> pick)
+    {
+        const float width = 280f;
+        var rect = Ui.Box(_box, "Dropdown", UnityEngine.Color.white); // The game's part gives it a colour.
+        Ui.Place(rect, 0f, Height, width, RowHeight);
+        var field = rect.gameObject.AddComponent<StyledDropdown>();
+        foreach (var choice in choices) field.options.Add(new TMP_Dropdown.OptionData(choice));
+        var caption = Ui.Text(rect, choices[current], 18f, Look.Text);
+        caption.overflowMode = TextOverflowModes.Ellipsis;
+        caption.textWrappingMode = TextWrappingModes.NoWrap;
+        Ui.Place(caption.rectTransform, 14f, 0f, width - 52f, RowHeight);
+        var arrow = Ui.Text(rect, ">", 18f, Look.Text, TextAlignmentOptions.Center).rectTransform;
+        Ui.Place(arrow, 0f, 0f, 24f, 24f);
+        arrow.pivot = new Vector2(0.5f, 0.5f);
+        arrow.anchoredPosition = new Vector2(width - 22f, -RowHeight / 2f);
+        arrow.localEulerAngles = new Vector3(0f, 0f, -90f);
+
+        field.m_CaptionText = caption;
+        field.value = current;
+        field.ApplyFieldStyle(); // Again, now that there is a caption.
+        field.m_OnValueChanged.AddListener((UnityEngine.Events.UnityAction<int>)(Action<int>)(at => Ui.Safely("a dropdown", () => { pick(at); Update(); })));
+        Advance(RowHeight, Gap);
+        return this;
+    }
+
+    /// <summary>Parts beside each other in one frame, such as a card about a player. It gets as high as the highest of them.</summary>
+    /// <param name="columns">How wide each is compared with the others, and what fills it.</param>
+    public Panel Card(params (float Width, Action<Panel> Draw)[] columns)
+    {
+        const float pad = 14f;
+        var card = Ui.Layer(_box, "Card", Look.Box(6), Look.Tile);
+        var (free, all) = (_width - pad * (columns.Length + 1), columns.Sum(c => c.Width));
+        var (x, height) = (pad, 0f);
+        foreach (var (share, draw) in columns)
+        {
+            var width = free * share / all;
+            var box = Ui.Empty(card, "Column");
+            var panel = new Panel(box, width, Update);
+            draw(panel);
+            Ui.Place(box, x, pad, width, panel.ContentHeight);
+            _updates.Add(panel.Refresh);
+            height = Math.Max(height, panel.ContentHeight);
+            x += width + pad;
+        }
+        Ui.Place(card, 0f, Height, _width, height + pad * 2f);
+        Advance(height + pad * 2f, Gap);
+        return this;
+    }
+
+    /// <summary>Tabs on one line. Keep the number of the open one in a field, and draw the page again when it changes.</summary>
+    /// <param name="current">The open one, counted from 0.</param>
+    /// <param name="pick">Gets the number of the one the player clicked.</param>
+    public Panel Tabs(IReadOnlyList<string> names, int current, Action<int> pick)
+    {
+        var x = 0f;
+        for (var i = 0; i < names.Count; i++)
+        {
+            var at = i;
+            var (tab, caption) = Ui.Button(_box, $"Tab {names[i]}", names[i], Ui.Kind.Tab, () => { pick(at); Update(); });
+            caption.color = i == current ? Look.Text : Look.Soft;
+            var width = caption.GetPreferredValues(names[i], _width, 0f).x + 36f;
+            Ui.Place(tab, x, Height, width, RowHeight);
+            if (i == current) Ui.Place(Ui.Layer(tab, "Here", null!, Look.Accent), 0f, RowHeight - 3f, width, 3f);
+            x += width + Gap;
+        }
+        Ui.Rule(_box, 0f, Height + RowHeight, _width);
+        Advance(RowHeight + 1f, Gap);
+        return this;
+    }
+
+    /// <summary>Finished matches of one team or player, with the score green for a win. The tournament and the rating only have a column if a match has one.</summary>
+    /// <param name="results">In the order to show them.</param>
+    public Panel Results(IReadOnlyList<MatchResult> results)
+    {
+        var (events, ratings) = (results.Any(r => r.Event != ""), results.Any(r => r.Rating != null));
+        var columns = new List<Column> { new("Date", 130f), new("", 44f), new("Opponent") };
+        if (events) columns.Add(new("Tournament"));
+        if (ratings) columns.Add(new("Rating", 90f, Right: true));
+        columns.Add(new("Score", 90f, Right: true));
+        Table(columns.ToArray());
+        foreach (var result in results)
+        {
+            var cells = new List<Cell> { new($"{result.Date:d MMM yyyy}", Tone.Soft), Cell.Team(result.RivalId), DataTeams.Get(result.RivalId)?.Name ?? "" };
+            if (events) cells.Add(new(result.Event, Tone.Soft));
+            if (ratings) cells.Add(result.Rating is { } rating ? Cell.Rating(rating) : new("-", Tone.Soft));
+            cells.Add(new($"{result.Score}-{result.RivalScore}", result.Score > result.RivalScore ? Tone.Good : result.Score < result.RivalScore ? Tone.Bad : Tone.Normal));
+            Row(cells.ToArray(), onClick: result.OnClick);
+        }
+        return this;
+    }
+
     /// <summary>A bar for each thing, filled from the left, such as the maps a team wins.</summary>
     /// <param name="bars">What it is, how full it is from 0 to 1, and the text at the end.</param>
     public Panel Bars(IEnumerable<(string Label, double Share, string Text)> bars)
     {
-        const float height = 26f, step = 32f;
-        foreach (var (label, share, text) in bars)
+        foreach (var (label, share, text) in bars) Bar(label, share, text);
+        _trailingGap += 4f;
+        return this;
+    }
+
+    /// <summary>Numbers with a thin line that has a mark at the average, to compare someone with the rest. Green is better than most, red is worse.</summary>
+    /// <param name="columns">With more than one, each number gets a box of its own. About three fit on a page.</param>
+    public Panel StatBars(IEnumerable<StatBar> bars, int columns = 1)
+    {
+        const float thin = 5f, pad = 14f;
+        var all = bars.ToList();
+        var boxed = columns > 1;
+        var (width, height, gap) = boxed ? ((_width - Gap * (columns - 1)) / columns, 88f, Gap) : (_width, 34f, 8f);
+        for (var i = 0; i < all.Count; i++)
         {
-            var bar = Ui.Layer(_box, "Bar", Look.Box(4), Look.Row);
-            Ui.Place(bar, 0f, Height, _width, height);
-            Ui.Place(Ui.Layer(bar, "Full", Look.Box(4), Look.Bar), 0f, 0f, _width * (float)Math.Clamp(share, 0, 1), height);
-            Ui.Fill(Ui.Text(bar, label, 16f, Look.Text).rectTransform, 10f, 0f);
-            Ui.Fill(Ui.Text(bar, text, 15f, Look.Text, TextAlignmentOptions.MidlineRight).rectTransform, 10f, 0f);
-            Advance(height, step - height);
+            var (bar, at) = (all[i], i % columns);
+            var box = boxed ? Ui.Layer(_box, "Bar", Look.Box(6), Look.Tile) : Ui.Empty(_box, "Bar");
+            Ui.Place(box, at * (width + gap), Height, width, height);
+            var (left, inner) = boxed ? (pad, width - pad * 2f) : (0f, width);
+            var label = Ui.Text(box, bar.Label, boxed ? 15f : 14f, Look.Soft);
+            label.textWrappingMode = TextWrappingModes.NoWrap;
+            label.overflowMode = TextOverflowModes.Ellipsis;
+            Ui.Place(label.rectTransform, left, boxed ? 14f : 0f, inner * 0.72f, 24f);
+            var value = Ui.Text(box, bar.Text, boxed ? 26f : 16f, Color(bar.Tone), TextAlignmentOptions.MidlineRight);
+            value.fontStyle = FontStyles.Bold;
+            Ui.Place(value.rectTransform, left + inner * 0.6f, boxed ? 10f : 0f, inner * 0.4f, boxed ? 32f : 24f);
+
+            var track = Ui.Layer(box, "Track", null!, Look.Rule);
+            Ui.Place(track, left, boxed ? 50f : 26f, inner, thin);
+            Ui.Place(Ui.Layer(track, "Full", null!, bar.Tone == Tone.Normal ? Look.Amber : Color(bar.Tone)), 0f, 0f, inner * (float)bar.Share(bar.Value), thin);
+            Ui.Place(Ui.Layer(track, "Average", null!, Look.Text), (inner - 2f) * (float)bar.Share(bar.Average), -3f, 2f, thin + 6f);
+            if (boxed && bar.Compared != "") Ui.Place(Ui.Text(box, bar.Compared, 13f, Look.Soft).rectTransform, left, 61f, inner, 18f);
+            if (at == columns - 1 || i == all.Count - 1) Advance(height, gap);
         }
         _trailingGap += 4f;
         return this;
+    }
+
+    private void Bar(string label, double share, string text)
+    {
+        const float height = 26f, step = 32f;
+        var bar = Ui.Layer(_box, "Bar", Look.Box(4), Look.Row);
+        Ui.Place(bar, 0f, Height, _width, height);
+        Ui.Place(Ui.Layer(bar, "Full", Look.Box(4), Look.Bar), 0f, 0f, _width * (float)Math.Clamp(share, 0, 1), height);
+        Ui.Fill(Ui.Text(bar, label, 16f, Look.Text).rectTransform, 10f, 0f);
+        Ui.Fill(Ui.Text(bar, text, 15f, Look.Text, TextAlignmentOptions.MidlineRight).rectTransform, 10f, 0f);
+        Advance(height, step - height);
     }
 
     /// <summary>A line through numbers over time. The number of a point is shown while the mouse is over it.</summary>
@@ -394,7 +688,11 @@ public sealed class Panel
     /// <param name="lowIsBest">For places, where 1 belongs at the top.</param>
     /// <param name="others">Other teams to compare with, in their own colours and with their logos on the right. Their lines end at the same point, and may start later.</param>
     /// <param name="team">The id of the team the graph itself is about, for its logo beside the others.</param>
-    public Panel Graph(IReadOnlyList<(string Label, double Value)> points, Func<double, string>? format = null, bool lowIsBest = false, float height = 60f, IEnumerable<(string Team, IReadOnlyList<double> Values)>? others = null, string? team = null)
+    public Panel Graph(IReadOnlyList<(string Label, double Value)> points, Func<double, string>? format = null, bool lowIsBest = false, float height = 60f, IEnumerable<(string Team, IReadOnlyList<double> Values)>? others = null, string? team = null) =>
+        Graph(points.Select(p => new GraphPoint(p.Label, p.Value)).ToList(), format, lowIsBest, height, others, team);
+
+    /// <summary>The same with more to each point: a text of your own under the mouse, a mark such as a new year, and a paler line.</summary>
+    public Panel Graph(IReadOnlyList<GraphPoint> points, Func<double, string>? format = null, bool lowIsBest = false, float height = 60f, IEnumerable<(string Team, IReadOnlyList<double> Values)>? others = null, string? team = null)
     {
         if (points.Count < 2) return Note("The graph starts once there are two results.");
         const float side = 44f, foot = 20f, pad = 10f;
@@ -418,8 +716,14 @@ public sealed class Panel
             Ui.Rule(area, side, y, width);
             Ui.Place(Ui.Text(area, write(value), 13f, Look.Soft).rectTransform, 0f, y - 10f, side, 20f);
         }
-        foreach (var line in lines) Line(line.Values, TeamColor(line.Team), 2f);
-        Line(points.Select(p => p.Value).ToList(), Look.Graph, 3f);
+        for (var i = 0; i < points.Count; i++)
+            if (points[i].Mark) Ui.Place(Ui.Layer(area, "Mark", null!, Look.Soft with { a = 0.3f }), At(i, low).x, pad, 1f, tall);
+        foreach (var line in lines)
+        {
+            var color = TeamColor(line.Team);
+            Line(line.Values, _ => color, 2f);
+        }
+        Line(points.Select(p => p.Value).ToList(), i => points[i].Faint ? Look.Graph with { a = 0.4f } : Look.Graph, 3f);
         for (var i = 0; i < points.Count; i++)
             if (points[i].Label != "") Ui.Place(Ui.Text(area, points[i].Label, 13f, Look.Soft, TextAlignmentOptions.Center).rectTransform, At(i, low).x - 30f, pad + tall + 4f, 60f, foot);
         var last = At(points.Count - 1, points[^1].Value);
@@ -444,16 +748,18 @@ public sealed class Panel
         }
 
         var step = width / (points.Count - 1);
-        for (var i = 0; i < points.Count && step >= 8f; i++) // Closer together, nobody could point at one.
+        for (var i = 0; i < points.Count; i++)
         {
+            if (step < (points[i].Tip == null ? 8f : 4f)) continue; // Closer together, nobody could point at one. A long history gets a little more room.
             var (at, value) = (At(i, points[i].Value), write(points[i].Value));
             var dot = Ui.Layer(area, "Point", Look.Rounded(4), Look.Text);
             Ui.Place(dot, at.x - 4f, at.y - 4f, 8f, 8f);
             var tip = Ui.Layer(area, "Value", Look.Box(4), Look.Field);
-            var text = Ui.Text(tip, points[i].Label == "" ? value : $"{points[i].Label}: {value}", 14f, Look.Text, TextAlignmentOptions.Center);
+            var text = Ui.Text(tip, points[i].Tip ?? (points[i].Label == "" ? value : $"{points[i].Label}: {value}"), 14f, Look.Text, TextAlignmentOptions.Center);
             text.textWrappingMode = TextWrappingModes.NoWrap;
-            var wide = Math.Min(_width, text.GetPreferredValues(text.text, _width, 0f).x + 16f);
-            Ui.Place(tip, Mathf.Clamp(at.x - wide / 2f, 0f, _width - wide), at.y < 30f ? at.y + 8f : at.y - 30f, wide, 22f);
+            var size = text.GetPreferredValues(text.text, _width, 0f);
+            var (wide, deep) = (Math.Min(_width, size.x + 16f), text.text.Contains('\n') ? size.y + 12f : 22f);
+            Ui.Place(tip, Mathf.Clamp(at.x - wide / 2f, 0f, _width - wide), at.y < deep + 8f ? at.y + 8f : at.y - deep - 8f, wide, deep);
             Ui.Fill(text.rectTransform, 0f);
             text.ForceMeshUpdate(false, false); // Letters from another font are parts of their own, and have to exist before the text is hidden.
 
@@ -474,13 +780,13 @@ public sealed class Panel
             return UnityEngine.Color.HSVToRGB(hue, Math.Min(strength, 0.75f), Math.Max(light, 0.75f)) with { a = 0.75f };
         }
 
-        void Line(IReadOnlyList<double> values, Color color, float thick)
+        void Line(IReadOnlyList<double> values, Func<int, Color> color, float thick)
         {
             for (var i = 1; i < values.Count; i++)
             {
                 var skip = points.Count - values.Count;
                 var (from, to) = (At(skip + i - 1, values[i - 1]), At(skip + i, values[i]));
-                var line = Ui.Layer(area, "Line", Look.SoftLine, color);
+                var line = Ui.Layer(area, "Line", Look.SoftLine, color(i - 1));
                 Ui.Place(line, from.x, from.y, Vector2.Distance(from, to) + 1f, thick);
                 line.pivot = new Vector2(0f, 0.5f);
                 line.localEulerAngles = new Vector3(0f, 0f, Mathf.Atan2(from.y - to.y, to.x - from.x) * Mathf.Rad2Deg);

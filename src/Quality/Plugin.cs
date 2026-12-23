@@ -19,6 +19,7 @@ public sealed class Plugin : BasePlugin
         Logger = Log;
         var options = new Options(Config);
         options.AddPage();
+        new StopSkip(Config).AddRows();
         new Summary(Config).AddRows();
 
         var tournaments = new Tournaments(Config);
@@ -31,8 +32,12 @@ public sealed class Plugin : BasePlugin
         new PageKeys(Config).AddPage();
         new Faster(Config).AddPage();
 
-        new Home(Config).AddPage();
-        new Mail(Config).AddPage();
+        var history = new ErsHistory(Config);
+        var team = new TeamPage(Config); // After the history, so that its button comes second.
+        new Home(Config, history).AddPage();
+        var career = new PlayerCareer(Config);
+        var hall = new HallOfFame(Config, career);
+        new Mail(Config, hall).AddPage();
         ContractWindow.Add();
 
         var preview = Config.Bind("Ratings", "PointsPreview", true, "Shows what a match would do to your place in the ranking.");
@@ -43,10 +48,15 @@ public sealed class Plugin : BasePlugin
         ModMenu.Page(Id, "Quality").SubPage("Ratings")
             .Header("Players")
             .Toggle("Rating closer to HLTV's", rating, "On Squad instead of KDA, on player, match and statistics pages, and for MVPs and the yearly top 20. Morale and prices keep using the game's own rating.")
-            .OffNote("a rating")
+            .OffNote("a rating");
+        career.AddRow();
+        hall.AddRow();
+        ModMenu.Page(Id, "Quality").SubPage("Ratings")
             .Header("World ranking")
             .Toggle("Points before a match", preview, "Shows what a win or a loss would do to your points and place, in the window before a match.");
         MatchPanels.Add(Id, () => preview.Value, DrawPreview);
+        history.AddRow();
+        team.AddRow();
         new MatchReport(Config).AddRows();
 
         var style = Config.Bind("Look", "Style", MenuStyle.EM26, "How Quality's menu, messages and buttons look.");

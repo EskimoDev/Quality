@@ -1,0 +1,144 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using BepInEx.Configuration;
+using QualityLib;
+
+namespace Quality;
+
+/// <summary>One list of dates for Home: contracts, loans and promises that run out, and the club's next tournaments. It only reads.</summary>
+internal sealed class ComingUp
+{
+    private const int MostRows = 6;
+
+    private sealed record Item(string Name, string What, DateTime Date, Action Open)
+    {
+        /// <summary>A longer text for the window, where there is room for it.</summary>
+        internal Func<string>? InFull { get; init; }
+    }
+
+    internal readonly ConfigEntry<bool> On;
+    private readonly ConfigEntry<bool> _contracts, _loans, _promises, _tournaments;
+    private readonly ConfigEntry<int> _days, _contractDays;
+
+    internal ComingUp(ConfigFile file, string section)
+    {
+        On = file.Bind(section, "ComingUp", false, "Contracts, loans and promises that run out, and your next tournaments, with the days to go.");
+        _contracts = file.Bind(section, "ComingUpContracts", true, "Shows contracts that end, of players and staff in both teams.");
+        _contractDays = file.Bind(section, "ComingUpContractDays", 180, "How many days ahead to look for contracts.");
+        _loans = file.Bind(section, "ComingUpLoans", true, "Shows loans that end, to and from your club.");
+        _promises = file.Bind(section, "ComingUpPromises", true, "Shows promises that run out.");
+        _tournaments = file.Bind(section, "ComingUpTournaments", true, "Shows tournaments your main team or academy is in.");
+        _days = file.Bind(section, "ComingUpDays", 60, "How many days ahead to look for everything else.");
+    }
+
+    internal void AddRows(MenuPage page) => page
+        .Toggle("   Contracts", _contracts, "Players and staff, in the main team and the academy.")
+        .Slider("   Days ahead for contracts", _contractDays, 7, 365, v => $"{v} days")
+        .Toggle("   Loans", _loans, "Players and staff you have on loan, and yours at other clubs.")
+        .Toggle("   Promises", _promises)
+        .Toggle("   Tournaments", _tournaments, "Only those your main team or academy is in.")
+        .Slider("   Days ahead for the rest", _days, 7, 365, v => $"{v} days");
+
+    internal static string DaysLeft(int days) => days < 0 ? "overdue" : days == 0 ? "today" : days == 1 ? "1 day" : $"{days} days";
+
+    /// <summary>Another number as soon as the list is another one, such as after an answer in Talk or a release.</summary>
+    internal int State()
+    {
+        var hash = new HashCode();
+        foreach (var item in Read())
+        {
+            hash.Add(item.Name);
+            hash.Add(item.What);
+            hash.Add(item.Date);
+        }
+        return hash.ToHashCode();
+    }
+
+    internal void Draw(Panel panel)
+    {
+        var items = Read();
+        if (items.Count == 0)
+        {
+            panel.Note("Nothing runs out or starts soon.");
+            return;
+        }
+        panel.Table(new("") { FitText = true }, new("", 210f) { FitText = true }, new("", 80f, Right: true));
+        foreach (var item in items.Take(MostRows)) panel.Row(new Cell[] { item.Name, new(item.What, Tone.Soft), DaysLeft(item) }, onClick: item.Open);
+        if (items.Count > MostRows) panel.Buttons(($"and {items.Count - MostRows} more", OpenAll));
+    }
+
+    private void OpenAll() => ModMenu.Open(ModMenu.Window(Plugin.Id, "Coming up").Panel(panel =>
+    {
+        panel.Table(new("Name", 220f) { FitText = true }, new("What") { FitText = true }, new("Date", 130f), new("Days to go", 100f, Right: true));
+        foreach (var item in Read())
+            panel.Row(new Cell[] { item.Name, item.InFull?.Invoke() ?? item.What, new($"{item.Date:d MMM yyyy}", Tone.Soft), DaysLeft(item) }, onClick: () =>
+            {
+                ModMenu.Close(); // The game's pages don't open behind a window.
+                item.Open();
+            });
+    }));
+
+    private static string DaysLeft(Item item) => DaysLeft((item.Date - Home.Today.Date).Days);
+
+    /// <summary>Everything that is close enough, soonest first. The game keeps no end date for sponsor contracts, so those can't be here.</summary>
+    private List<Item> Read()
+    {
+        var items = new List<Item>();
+        if (_contracts.Value)
+            foreach (var (person, inAcademy, end) in Contracts.Running(TypeContract.FULLTIME))
+            {
+                var staff = person.TryCast<DataStaff>();
+                if (staff?.Role == StaffRole.CEO) continue; // The game renews that one by itself.
+                Add(person, $"{(inAcademy ? "academy " : "")}{(staff != null ? "staff " : "")}contract ends", end, _contractDays.Value);
+            }
+        if (_loans.Value)
+        {
+            foreach (var (person, _, end) in Contracts.Running(TypeContract.LOAN)) Add(person, $"returns to {Club(LoanEngine.ResolveLoanParentId(person.Contract))}", end, _days.Value);
+            foreach (var person in Away()) Add(person, $"back from {Club(person.TeamId)}", DateOf(person.Contract.EndDate), _days.Value);
+        }
+        if (_promises.Value)
+            foreach (var promise in DataTalks.Promises.Snapshot())
+                if (promise.FinishDate.Ticks > 0 && promise.Author is { } author) // The game shows some without a date.
+                    Add(author, "promise runs out", DateOf(promise.FinishDate), _days.Value, () => PromiseExtention.GetDescription(promise));
+        if (_tournaments.Value)
+            foreach (var (tournament, start, _) in Home.NotStarted().Where(t => t.Own && IsNear(t.Start, _days.Value)))
+                items.Add(new(tournament.Name, tournament.IsParticipant ? "starts" : "starts for the academy", start, () => GamePages.OpenTournament(tournament)));
+        return items.OrderBy(i => i.Date).ThenBy(i => i.Name).ToList();
+
+        void Add(DataUser person, string what, DateTime date, int ahead, Func<string>? inFull = null)
+        {
+            if (IsNear(date, ahead)) items.Add(new(LinkFormatter.DisplayName(person), what, date, () => OpenPerson(person)) { InFull = inFull });
+        }
+    }
+
+    private static bool IsNear(DateTime date, int ahead) => date <= Home.Today.Date.AddDays(ahead);
+
+    private static DateTime DateOf(Il2CppSystem.DateTime date) => new DateTime(date.Ticks).Date;
+
+    private static string Club(string? id) => (string.IsNullOrEmpty(id) ? null : DataTeams.Get(id)?.Name) ?? "their club";
+
+    internal static void OpenPerson(DataUser person)
+    {
+        if (person.TryCast<DataPlayer>() is { } player) GamePages.OpenPlayer(player);
+        else if (person.TryCast<DataStaff>() is { } staff) GamePages.OpenStaff(staff);
+    }
+
+    // Finding them means looking at everyone in the game, so that is done once a day and after a new contract. Every loan and return is one.
+    private static (IntPtr Club, long Day, long Contracts) _awayFor;
+    private static List<DataUser> _away = new();
+
+    /// <summary>The club's own people who are on loan at another one.</summary>
+    private static IEnumerable<DataUser> Away()
+    {
+        var now = (GlobalValues.DataTeam.Pointer, GlobalValues.CurrentDate.Date.Ticks, MemberContract.StartedContractsVersion);
+        if (now != _awayFor)
+        {
+            var everyone = DataPlayers.List.Cast<Il2CppSystem.Collections.Generic.List<DataPlayer>>().Snapshot()
+                .Concat<DataUser>(DataStaffs.List.Cast<Il2CppSystem.Collections.Generic.List<DataStaff>>().Snapshot());
+            _away = everyone.Where(p => ContractEngine.IsOnLoan(p) && DataTeam.IsOwnedByUser(LoanEngine.ResolveLoanParentId(p.Contract))).ToList();
+            _awayFor = now;
+        }
+        return _away.Where(p => ContractEngine.IsOnLoan(p) && !DataTeam.IsOwnedByUser(p.TeamId) && !Contracts.HasSigned(p));
+    }
+}

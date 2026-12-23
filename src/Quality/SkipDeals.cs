@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using QualityLib;
 
@@ -65,11 +66,37 @@ internal static class SkipDeals
         return Fits(team, terms.Person, terms.Wage, terms.Price);
     }
 
+    /// <summary>The academy has a purse of its own. What that can't pay, the game takes from the club's wage budget each month.</summary>
+    private static bool WagesFit(DataTeam team, long wages, int budget)
+    {
+        var club = GlobalValues.DataTeam;
+        if (team.Id != club.Id) return wages <= budget || Payroll(club) + wages - Math.Max(0, budget) <= DataFinances.WageBudget;
+        if (club.GetAcademyTeam() is not { } academy) return wages <= budget;
+        var purse = Math.Max(0, DataFinances.LedgerOfUserSquad(academy)?.WageBudget ?? 0);
+        return wages + Math.Max(0, Payroll(academy) - purse) <= budget;
+    }
+
+    /// <summary>What a team pays each month once every deal that is already booked has gone through.</summary>
+    private static long Payroll(DataTeam team)
+    {
+        var members = Members(team);
+        return members.Sum(m => (long)(m.Contract?.Salary ?? 0)) + Booked(team).Sum(b => AddedWage(b, members));
+    }
+
+    private static List<DataUser> Members(DataTeam team) =>
+        (team.Id == GlobalValues.TeamId ? UserEventEngine.GetFirstTeamPayroll(team) : team.GetAllMembers()).Snapshot();
+
+    private static IEnumerable<ContractOffer> Booked(DataTeam team) => DataOffers.ContractTransfers.Snapshot()
+        .Where(b => b._isActiveNegolations && DataTeam.IsOwnedByUser(b.TeamInput) && MemberContract.ResolveDestinationTeamId(b) == team.Id);
+
+    private static long AddedWage(ContractOffer booked, List<DataUser> members) =>
+        Math.Max(0L, (long)booked.Salary - (members.FirstOrDefault(m => m.Id == booked.UserId)?.Contract?.Salary ?? 0));
+
     private static bool Fits(DataTeam team, DataUser person, int salary, int? fee = null)
     {
         var budget = DataFinances.LedgerOfUserSquad(team);
         if (budget == null || salary <= 0 || fee < 0) return false;
-        var members = (team.Id == GlobalValues.TeamId ? UserEventEngine.GetFirstTeamPayroll(team) : team.GetAllMembers()).Snapshot();
+        var members = Members(team);
         var staying = members.Any(m => m.Id == person.Id);
         if (!staying && fee == null) return false;
         long wages = salary + members.Where(m => m.Id != person.Id).Sum(m => (long)(m.Contract?.Salary ?? 0));
@@ -77,19 +104,17 @@ internal static class SkipDeals
         var players = team.FullSquad.Count;
 
         // The game only takes the fee and fills the place on arrival. Two emails can be waiting together.
-        foreach (var booked in DataOffers.ContractTransfers.Snapshot())
+        foreach (var booked in Booked(team))
         {
-            if (!booked._isActiveNegolations || !DataTeam.IsOwnedByUser(booked.TeamInput) || MemberContract.ResolveDestinationTeamId(booked) != team.Id) continue;
             if (booked.UserId == person.Id) return false;
-            var existing = members.FirstOrDefault(m => m.Id == booked.UserId);
-            wages += Math.Max(0L, (long)booked.Salary - (existing?.Contract?.Salary ?? 0));
+            wages += AddedWage(booked, members);
             fees += Math.Max(0, booked.TransferPrice);
-            if (existing != null || staying) continue;
+            if (staying || members.Any(m => m.Id == booked.UserId)) continue;
             if (booked.User.TryCast<DataPlayer>() != null) players++;
             if (person.TryCast<DataStaff>() is { } staff && booked.User.TryCast<DataStaff>() is { } other
                 && (staff.Role & other.Role) != 0) return false;
         }
         if (!staying && person.TryCast<DataPlayer>() != null && players >= 10) return false;
-        return wages <= budget.WageBudget && (fee == null || fees == 0 || fees <= budget.TransferBudget);
+        return WagesFit(team, wages, budget.WageBudget) && (fee == null || fees == 0 || fees <= budget.TransferBudget);
     }
 }

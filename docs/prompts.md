@@ -107,7 +107,7 @@ Also available: `Money.Unallocated`, `Money.Allocate(budget)`, `Money.CanAfford(
 DayAdvance.Before(Id, day => { if (SomethingIsWrong()) day.Stop(); });
 ```
 
-Runs each time the day is ready to advance, after every prompt is settled. This code may change things. `day.Stop()` keeps the game on the current day and ends a skip. Pressing Continue again calls `Before` again on the same date. If you only want to stop once, remember the date and clear it when `GameEvents.CareerOpened` runs.
+Runs each time the day is ready to advance, after every prompt is settled. This code may change things. `day.Stop()` keeps the game on the current day and ends a skip. Pressing Continue again calls `Before` again on the same date. If you only want to stop once, remember the date and clear it when `GameEvents.CareerOpened` runs. `Skips.IsSkipping` is true during a skip, so check it if Continue should go on.
 
 ```csharp
 DayAdvance.After(Id, () => CheckMySquad());

@@ -4,7 +4,6 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using BepInEx;
-using HarmonyLib;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -18,19 +17,6 @@ internal static class BuiltInCommands
     private static bool _hold;
     private static int _academyPoints, _daysFinished;
 
-    private static void Hooks(string text)
-    {
-        foreach (var method in Harmony.GetAllPatchedMethods().OrderBy(m => m.FullDescription()).ToList())
-        {
-            var hooks = Harmony.GetPatchInfo(method);
-            var name = $"{method.DeclaringType?.Name}.{method.Name}";
-            var shared = hooks.Owners.Any(o => o.StartsWith("eskimodev.")) && hooks.Owners.Any(o => !o.StartsWith("eskimodev."));
-            if (text == "" ? !shared : !name.Contains(text, StringComparison.OrdinalIgnoreCase)) continue;
-            string List(string kind, IEnumerable<Patch> list) => string.Concat(list.Select(h => $"; {kind} {h.owner} ({h.priority})"));
-            Print($"{name}{List("before", hooks.Prefixes)}{List("after", hooks.Postfixes)}{List("rewritten by", hooks.Transpilers)}{List("finally", hooks.Finalizers)}");
-        }
-    }
-
     internal static void Register()
     {
         Career.MinimumRankingPoints += team => team.Id == GlobalValues.DataTeam?.GetAcademyTeam()?.Id ? _academyPoints : 0;
@@ -43,7 +29,7 @@ internal static class BuiltInCommands
         TestCommands.Register("hold", "hold on|off: stops the day from advancing, through the library's day hook.", a => _hold = a[0] == "on");
         TestCommands.Register("help", "Lists every command.", _ => { foreach (var (name, command) in All) Print($"{name}: {command.Help}"); });
 
-        TestCommands.Register("hooks", "hooks [text]: lists the game functions that Quality and another mod both change, or every changed function whose name contains the text.", a => Hooks(string.Join(" ", a)));
+        TestCommands.Register("hooks", "hooks [text]: lists the game functions that more than one mod changes, or every changed function whose name contains the text.", a => { foreach (var line in Hooks.Changed(string.Join(" ", a))) Print(line); });
 
         // Getting around
         TestCommands.Register("load", "load <slot>: opens a career, from anywhere in the game.", a => Load(a[0]));

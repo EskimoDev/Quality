@@ -9,37 +9,50 @@ namespace Quality;
 /// <summary>Extra panels on the game's Home page.</summary>
 internal sealed class Home
 {
-    private const int FullMaps = 10, TopPlayers = 10;
+    private const int FullMaps = 10, TopPlayers = 10, NextEvents = 6;
+
+    // About two best of threes. One good match shouldn't be enough.
+    private const int WeekDays = 7, WeekMaps = 5;
 
     // The last place in each stage of a Major, as the game's own ranking on Home shows them.
     private static readonly (string Name, int Last)[] Stages = { ("Stage 3", 8), ("Stage 2", 16), ("Stage 1", 32) };
 
     public enum Graph { Place, Points }
 
-    private readonly ConfigEntry<bool> _on, _top, _ranking, _squad, _maps, _season;
+    private readonly ConfigEntry<bool> _on, _top, _ranking, _squad, _maps, _season, _week, _events;
     private const int Around = 10;
     private readonly ConfigEntry<Graph> _graph;
     private readonly ConfigEntry<bool> _around;
+    private readonly ErsHistory _history;
+    private readonly ComingUp _coming;
 
-    internal Home(ConfigFile file)
+    internal Home(ConfigFile file, ErsHistory history)
     {
+        _history = history;
         const string s = "Home";
         _on = file.Bind(s, "Enabled", true, "Adds panels to the Home page.");
         _season = file.Bind(s, "Season", true, "Your season in numbers.");
         _squad = file.Bind(s, "SquadRatings", true, "Your players' ratings this season.");
         _maps = file.Bind(s, "Maps", true, "How often you win on each map.");
         _top = file.Bind(s, "TopPlayers", true, "The best players of the season.");
+        _week = file.Bind(s, "PlayerOfTheWeek", false, "The player with the best rating of the last seven days.");
+        _events = file.Bind(s, "NextEvents", false, "The next big tournaments and your own, with the days to go.");
         _ranking = file.Bind(s, "Ranking", true, "Your place in the ranking, over time and compared with the Major stages.");
         _graph = file.Bind(s, "RankingGraph", Graph.Place, "What the graph of your ranking shows.");
         _around = file.Bind(s, "RankingRivals", false, "Adds the ten teams around you to the graph of your ranking.");
+        _coming = new(file, s);
         file.SettingChanged += (_, change) => { if (change.ChangedSetting.Definition.Section == s) HomePanels.Refresh(); };
 
+        bool IsShown(ConfigEntry<bool> option) => _on.Value && option.Value && !Iamgri.IsHere && GlobalValues.DataTeam != null;
         void Add(string title, HomeColumn column, ConfigEntry<bool> option, Action<Panel> draw, int order) =>
-            HomePanels.Add(Plugin.Id, title, column, () => _on.Value && option.Value && !Iamgri.IsHere && GlobalValues.DataTeam != null, draw, order);
+            HomePanels.Add(Plugin.Id, title, column, () => IsShown(option), draw, order);
+        HomePanels.Add(Plugin.Id, "Coming Up", HomeColumn.Middle, () => IsShown(_coming.On), _coming.Draw, _coming.State, -1);
         Add("Season", HomeColumn.Left, _season, DrawSeason, 0);
         Add("Squad Ratings", HomeColumn.Left, _squad, DrawSquad, 1);
         Add("Maps", HomeColumn.Left, _maps, DrawMaps, 2);
         Add("Top Players", HomeColumn.Middle, _top, DrawTop, 0);
+        Add("Player of the Week", HomeColumn.Middle, _week, DrawWeek, 1);
+        Add("Next Events", HomeColumn.Middle, _events, DrawEvents, 2);
         Add("Your Ranking", HomeColumn.Right, _ranking, DrawRanking, 0);
     }
 
@@ -52,10 +65,14 @@ internal sealed class Home
             .Toggle("Squad ratings", _squad, "Your five players this year, in every tournament.")
             .Toggle("Maps", _maps, "How often you win on each map this year.")
             .Toggle("Top players", _top, $"The best {TopPlayers} players this year. Counts only tier 1 tournaments and Majors, and players with at least {FullMaps} maps.")
+            .Toggle("Player of the week", _week, $"The best EMTV rating of the last {WeekDays} days, from at least {WeekMaps} maps. Every tournament counts, but no qualifiers or scrims.")
+            .Toggle("Next events", _events, $"The next {NextEvents} tournaments and the days until they start. Shows Majors, tier 1, and any that your main team or academy is in.")
             .Toggle("Your ranking", _ranking, "Your place and points over time, who is just above and below you, and how far you are from the Major stages."))
-        .Group(() => _on.Value && _ranking.Value, page => page.EnumChoice("   Graph", _graph).Toggle("   Teams around you", _around, $"Shows the {Around} teams closest to you in the ranking in the graph, with their logos."));
+        .Group(() => _on.Value && _ranking.Value, page => page.EnumChoice("   Graph", _graph).Toggle("   Teams around you", _around, $"Shows the {Around} teams closest to you in the ranking in the graph, with their logos."))
+        .Group(() => _on.Value, page => page.Toggle("Coming up", _coming.On, "Contracts, loans and promises that run out, and your next tournaments, soonest first. Click a row to open its page."))
+        .Group(() => _on.Value && _coming.On.Value, _coming.AddRows);
 
-    private static DateTime Today => new(GlobalValues.CurrentDate.Ticks);
+    internal static DateTime Today => new(GlobalValues.CurrentDate.Ticks);
     private static DateTime NewYear => new(Today.Year, 1, 1);
 
     // Two panels show parts of the same thing.
@@ -64,7 +81,7 @@ internal sealed class Home
 
     private static TeamStats TeamSeason()
     {
-        var now = (GlobalValues.TeamId, GlobalValues.CurrentDate.Ticks, TeamStatsDatabase.Get(GlobalValues.TeamId)?.OverAll?._matchHistory?.Count ?? 0);
+        var now = (GlobalValues.TeamId, GlobalValues.CurrentDate.Date.Ticks, TeamStatsDatabase.Get(GlobalValues.TeamId)?.OverAll?._matchHistory?.Count ?? 0);
         if (_teamSeason == null || now != _seasonFor) (_seasonFor, _teamSeason) = (now, TeamStats.InTournaments(GlobalValues.TeamId, NewYear, Today));
         return _teamSeason;
     }
@@ -118,6 +135,54 @@ internal sealed class Home
         }
     }
 
+    private static void DrawWeek(Panel panel)
+    {
+        if (Ratings.InLastDays(WeekDays) is not { } players)
+        {
+            panel.Note("Still reading the last matches.");
+            return;
+        }
+        // Someone who has retired since may be gone from the game's list.
+        var best = players.Where(p => p.Value.Maps >= WeekMaps).OrderByDescending(p => p.Value.Rating).ThenByDescending(p => p.Value.Maps)
+            .Select(p => (Player: DataPlayers.Get(p.Key), Stats: p.Value)).FirstOrDefault(p => p.Player != null);
+        if (best.Player is not { } player)
+        {
+            panel.Note($"Nobody has played {WeekMaps} maps in the last {WeekDays} days.");
+            return;
+        }
+        var s = best.Stats;
+        panel.Table(new("", 44f), new(""), new("", 44f));
+        panel.Row(new[] { Cell.Player(player.Id), player.Nick, string.IsNullOrEmpty(player.TeamId) ? "" : Cell.Team(player.TeamId) },
+            own: player.TeamId == GlobalValues.TeamId, onClick: () => GamePages.OpenPlayer(player));
+        panel.Space().Numbers((Cell.Rating(s.Rating), "EMTV rating"), ($"{s.Maps}", "maps"), ($"{(double)s.Kills / Math.Max(1, s.Deaths):0.00}", "K/D"), ($"{s.DamagePerRound:0}", "ADR"));
+        panel.Note($"The best EMTV rating of the last {WeekDays} days, from at least {WeekMaps} maps. Every tournament counts, but no qualifiers or scrims.");
+    }
+
+    /// <summary>Tournaments that are still to start. Own means the main team or the academy is in it.</summary>
+    internal static IEnumerable<(DataTournament Event, DateTime Start, bool Own)> NotStarted() =>
+        Invitations.Scheduled.Where(t => t.State is not (TournamentState.InProgress or TournamentState.Finished))
+            .Select(t => (Event: t, Start: new DateTime(t.DateStart.Ticks).Date, Own: t.IsParticipant || t.IsAcademyParticipant))
+            .Where(t => t.Start >= Today.Date);
+
+    private static void DrawEvents(Panel panel)
+    {
+        var next = NotStarted().Where(t => t.Own || Seasons.IsBig(t.Event)).OrderBy(t => t.Start).Take(NextEvents).ToList();
+        if (next.Count == 0)
+        {
+            panel.Note("No big tournament is scheduled for the rest of the year.");
+            return;
+        }
+        panel.Table(new("", 44f), new(""), new("Starts", 80f), new("", 90f, Right: true));
+        foreach (var (tournament, start, own) in next)
+        {
+            panel.Row(new Cell[]
+            {
+                string.IsNullOrEmpty(tournament.LogoKey) ? "" : Cell.TournamentLogo(tournament.LogoKey), tournament.Name, new($"{start:d MMM}", Tone.Soft),
+                ComingUp.DaysLeft((start - Today.Date).Days),
+            }, own, () => GamePages.OpenTournament(tournament));
+        }
+    }
+
     private void DrawRanking(Panel panel)
     {
         var club = GlobalValues.DataTeam;
@@ -130,12 +195,20 @@ internal sealed class Home
             (new($"{change:+#,0;-#,0;0}", change > 0 ? Tone.Good : change < 0 ? Tone.Bad : Tone.Normal), "this month"));
         var places = _graph.Value == Graph.Place;
         panel.Graph(history.Select((h, i) => (i % 2 == (history.Count - 1) % 2 ? $"{h.Month:MMM}" : "", (double)(places ? h.Place : h.Points))).ToList(), v => places ? $"#{v:0}" : $"{v:N0}", lowIsBest: places, height: _around.Value ? 230f : 90f,
-            others: _around.Value && place > 0 ? Neighbours().Select(t => (t.Id, (IReadOnlyList<double>)Rankings.History(t).Select(h => (double)(places ? h.Place : h.Points)).ToList())) : null, team: club.Id);
+            others: _around.Value && place > 0 ? Neighbours().Select(t => (t.Id, Line(t))) : null, team: club.Id);
+        if (_history.IsOn) panel.Buttons((ErsHistory.Button, () => _history.Open(club)));
         if (place == 0) return;
 
         panel.Table(new("", 60f), new("", 44f), new(""), new("", 120f, Right: true));
         if (!_around.Value && place > 1) Rival(place - 1); // Otherwise they are in the graph already.
         if (!_around.Value && place < table.Count) Rival(place + 1);
+
+        if (place == 1)
+        {
+            // There is nobody above, and the line for a Major is far away.
+            if (table.Count > 1) panel.Note($"First in the world, {club.ERS - table[1].ERS:N0} points ahead of {table[1].Name} in second place.");
+            return;
+        }
 
         var stage = Array.FindIndex(Stages, s => place <= s.Last);
         if (stage >= 0 && Stages[stage].Last < table.Count)
@@ -143,6 +216,16 @@ internal sealed class Home
         var next = stage < 0 ? Stages.Length - 1 : stage - 1;
         if (next >= 0 && Stages[next].Last <= table.Count)
             panel.Note($"{Stages[next].Name}: {table[Stages[next].Last - 1].ERS - club.ERS + 1:N0} more points to pass {table[Stages[next].Last - 1].Name}.");
+
+        // A team that came from far down would flatten all the other lines, so its own starts where it came near.
+        IReadOnlyList<double> Line(DataTeam team)
+        {
+            const int near = 20;
+            var line = Rankings.History(team).Select(h => (double)(places ? h.Place : h.Points)).ToList();
+            if (!places) return line;
+            var lowest = Math.Max(history.Max(h => h.Place), place + Around) + near;
+            return line.Skip(Math.Min(line.FindLastIndex(at => at > lowest) + 1, Math.Max(0, line.Count - 2))).ToList();
+        }
 
         // As many above as below, or more on one side near the top or bottom.
         IEnumerable<DataTeam> Neighbours() => table.Skip(Math.Clamp(place - 1 - Around / 2, 0, Math.Max(0, table.Count - Around - 1))).Take(Around + 1).Where(t => t.Id != club.Id);

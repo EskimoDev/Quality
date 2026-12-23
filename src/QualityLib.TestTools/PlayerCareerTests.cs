@@ -1,0 +1,249 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+using static QualityLib.TestTools.BuiltInCommands;
+using static QualityLib.TestTools.Tests;
+
+namespace QualityLib.TestTools;
+
+/// <summary>The page with a player's career, the button that opens it, and what each of its tabs shows.</summary>
+internal static class PlayerCareerTests
+{
+    private const string Mod = "eskimodev.quality", PageName = "eskimodev.quality.player-career", ButtonName = "eskimodev.quality.Career";
+
+    internal static void Register()
+    {
+        Tests.BuiltIn("player career: opens from a player's page", Mod, Opens);
+        Tests.BuiltIn("player career: every year", Mod, EveryYear);
+        Tests.BuiltIn("player career: last matches", Mod, LastMatches);
+        Tests.BuiltIn("player career: accolades in order", Mod, Accolades);
+        Tests.Register("charts: a mark at the average", Mod, Marks);
+    }
+
+    private static Transform? Page => Active<RectTransform>().FirstOrDefault(r => r.name == PageName);
+    private static RectTransform[] Parts(string name) => Page is { } page ? page.GetComponentsInChildren<RectTransform>().Where(r => r.name == name).ToArray() : Array.Empty<RectTransform>();
+    private static string[] Texts(Component? of) => of == null ? Array.Empty<string>() : of.GetComponentsInChildren<TMP_Text>().Select(t => t.text).ToArray();
+    private static string[][] Rows() => Parts("Row").OrderByDescending(r => r.position.y).Select(r => Texts(r)).ToArray();
+
+    // The game keeps its page after leaving it, so look for the player as well.
+    private static bool IsOn(DataPlayer player) => GamePages.Current is not ("home" or PageName) && Active<Player>().Any(p => p._player?.Id == player.Id);
+    private static Button? CareerButton() => Active<Player>().SelectMany(p => p.GetComponentsInChildren<Button>()).FirstOrDefault(b => b.name == ButtonName);
+
+    private static IEnumerable<Wait> OpenProfile(DataPlayer player)
+    {
+        GamePages.Open("home");
+        yield return PageReady("home", 0.5f);
+        GamePages.OpenPlayer(player);
+        yield return Wait.Until(() => IsOn(player), "the player's page", 10f);
+        yield return Wait.Pause(0.3f);
+    }
+
+    private static IEnumerable<Wait> OpenCareer(DataPlayer player, string tab)
+    {
+        foreach (var wait in OpenProfile(player)) yield return wait;
+        var button = CareerButton() ?? throw new TestFailed("the player's page has no Career button");
+        button.onClick.Invoke();
+        yield return Wait.Until(() => GamePages.Current == PageName && Parts($"Tab {tab}").Length == 1, "the career page", 5f);
+        foreach (var wait in Pick(tab)) yield return wait;
+    }
+
+    private static IEnumerable<Wait> Pick(string tab)
+    {
+        Click($"Tab {tab}");
+        yield return Wait.Pause(0.1f);
+        Check(Parts($"Tab {tab}").Single().Find("Here") != null, $"{tab} isn't marked as the open tab");
+    }
+
+    /// <summary>Someone who played in a finished tournament.</summary>
+    private static IEnumerable<Wait> SomeonePlayed(Action<DataPlayer> use)
+    {
+        DataTournament tournament = null!;
+        foreach (var wait in StatsTests.Played(t => tournament = t, toTheEnd: true)) yield return wait;
+        var id = "";
+        foreach (var player in tournament.PlayersStats) if (id == "" && player.Value?.Stats is { MapPlayed: >= 3 }) id = player.Key;
+        use(DataPlayers.Get(id) ?? throw new TestFailed("nobody with three maps is in the game's list"));
+    }
+
+    private static IEnumerable<Wait> Opens()
+    {
+        DataPlayer player = null!;
+        foreach (var wait in SomeonePlayed(p => player = p)) yield return wait;
+        foreach (var wait in OpenCareer(player, "Rating")) yield return wait;
+        Check(MainWindows._instance._nameWindow.text.Contains(player.Nick), $"the title is {MainWindows._instance._nameWindow.text}");
+        Check(Texts(Page).Any(t => t.Contains(player.Surname)), "the player's name isn't on the page");
+
+        // Counted from the game's own totals.
+        var (kills, rounds) = (0, 0);
+        var today = new DateTime(GlobalValues.CurrentDate.Ticks);
+        foreach (var tournament in Ratings.Tournaments(new(today.Year, 1, 1), today))
+            if (tournament.PlayersStats.TryGetValue(player.Id, out var part) && part?.Stats is { } total) (kills, rounds) = (kills + total.Kills, rounds + total.RoundsPlayed);
+        if (rounds > 0)
+        {
+            var bar = Parts("Bar").Select(r => Texts(r)).FirstOrDefault(t => t.Contains("Kills per round"));
+            Check(bar != null && bar.Contains($"{(double)kills / rounds:0.00}") && bar.Any(t => t.StartsWith("average ")), $"the bar for kills says {string.Join(" | ", bar ?? Array.Empty<string>())}");
+        }
+        Check(Parts("Average").Length >= 6, "the bars have no mark at the average");
+        Check(Texts(Page).Contains("AWP kills per round"), "there is no bar for AWP kills");
+
+        MainWindows._instance.GoBack();
+        yield return Wait.Until(() => IsOn(player), "the player's page after going back", 5f);
+
+        // Another player gets the same button, not a second one.
+        var other = GlobalValues.DataTeam.GetMainSquadPlayers().Snapshot().First(p => p.Id != player.Id);
+        foreach (var wait in OpenProfile(other)) yield return wait;
+        Same(1, Active<Player>().SelectMany(p => p.GetComponentsInChildren<Button>()).Count(b => b.name == ButtonName), "Career buttons");
+        CareerButton()!.onClick.Invoke();
+        yield return Wait.Until(() => GamePages.Current == PageName && MainWindows._instance._nameWindow.text.Contains(other.Nick), "the career of the other player", 5f);
+
+        Set(Mod, "PlayerCareer", false);
+        foreach (var wait in OpenProfile(player)) yield return wait;
+        Check(CareerButton() == null, "the button stayed with the option off");
+        Check(Active<Button>().Any(b => b.name == "Statistic"), "the game's own tabs are gone");
+        Set(Mod, "PlayerCareer", true);
+        Check(CareerButton() != null, "the button didn't come back with the option on");
+        GamePages.Open("home");
+    }
+
+    /// <summary>The career gets two made-up years. One is written as an older version did, without clutches played and AWP kills.</summary>
+    private static IEnumerable<Wait> EveryYear()
+    {
+        var player = GlobalValues.DataTeam.GetMainSquadPlayers().Snapshot().First();
+        var team = GlobalValues.DataTeam;
+        var first = Seasons.ThisYear - 2;
+        SeasonArchive.Year Year(string stats) => new() { Teams = { team.Id }, Players = { [player.Id] = $"{stats}||0" }, LineUps = new() };
+        var kept = SeasonArchive.Now;
+        var (oldFirst, oldYears) = (kept.First, kept.Years);
+        try
+        {
+            kept.First = first;
+            kept.Years = new()
+            {
+                [first] = Year("40,1000,900,600,100,80000,700,100,90,120,5,1200,20,300"),
+                [first + 1] = Year("50,1000,500,1000,100,60000,600,80,120,90,4,800"),
+            };
+            Same((20, 300), (Seasons.In(first)[player.Id].All.ClutchesPlayed, Seasons.In(first)[player.Id].All.SniperKills), "clutches and AWP kills of a past year");
+            Same((4, 0, 0), (Seasons.In(first + 1)[player.Id].All.ClutchesWon, Seasons.In(first + 1)[player.Id].All.ClutchesPlayed, Seasons.In(first + 1)[player.Id].All.SniperKills), "the same of a year from an older version");
+
+            foreach (var wait in OpenCareer(player, "Years")) yield return wait;
+            Check(!Texts(Page).Any(t => t.StartsWith("Still reading")), "the page is still reading with every year there");
+            foreach (var (year, words) in new[]
+            {
+                (first, new[] { team.Name, "40", "1.50", "80", $"{0.7:P0}", "1.20" }),
+                (first + 1, new[] { team.Name, "50", "0.50", "60", $"{0.6:P0}", "0.80" }),
+            })
+            {
+                var row = Rows().FirstOrDefault(r => r[0] == $"{year}") ?? throw new TestFailed($"{year} isn't in the table");
+                foreach (var word in words) Check(row.Contains(word), $"{year} shows {string.Join(" | ", row)} without {word}");
+            }
+            var years = Rows().Select(r => r[0]).ToList();
+            Check(years.IndexOf($"{first + 1}") < years.IndexOf($"{first}"), "the newest year isn't first");
+            Same("Total", years[^1], "the last row");
+            var now = Seasons.Of(player.Id, Seasons.ThisYear)?.All ?? default;
+            Same($"{90 + now.Maps}", Rows()[^1].First(t => int.TryParse(t, out _)), "maps in all years");
+            Same(years.Count - 1, Parts("Reach").Length, "years in the graph");
+        }
+        finally
+        {
+            (kept.First, kept.Years) = (oldFirst, oldYears);
+            GamePages.Open("home");
+        }
+    }
+
+    private static IEnumerable<Wait> LastMatches()
+    {
+        DataPlayer player = null!;
+        foreach (var wait in SomeonePlayed(p => player = p)) yield return wait;
+        // From the game's matches themselves, newest first.
+        var expected = new List<(string Rival, string Score, bool Won)>();
+        foreach (var id in Enumerable.Reverse(PlayerStatsDatabase.Get(player.Id).OverAll._matchHistory.Snapshot()))
+        {
+            if (expected.Count == 10) break;
+            if (MatchStorage.Get(id) is not { } match || match.Type is TypeMatch.TRAINING or TypeMatch.QUALIFICATION || match.MapStats.Count == 0) continue;
+            var team = match.MapStats.Snapshot().FirstOrDefault(m => m._playerStats.ContainsKey(player.Id))?.GetPlayerTeam(player.Id);
+            if (string.IsNullOrEmpty(team)) continue;
+            var (own, theirs, rival) = team == match.Team1Id ? (match.Team1Score, match.Team2Score, match.Team2) : (match.Team2Score, match.Team1Score, match.Team1);
+            expected.Add((rival.Name, $"{own}-{theirs}", match.WinnerId == team));
+        }
+        Check(expected.Count > 0, "the player has no matches");
+
+        foreach (var wait in OpenCareer(player, "Matches")) yield return wait;
+        yield return Wait.Until(() => !Texts(Page).Any(t => t.StartsWith("Still reading")), "the matches", 20f);
+        var rows = Parts("Row").OrderByDescending(r => r.position.y).ToArray();
+        Same(expected.Count, rows.Length, "matches on the page");
+        for (var i = 0; i < rows.Length; i++)
+        {
+            var texts = rows[i].GetComponentsInChildren<TMP_Text>();
+            Same(expected[i].Score, texts.Last().text, $"the score of match {i + 1}");
+            Check(texts.Any(t => t.text == expected[i].Rival), $"match {i + 1} isn't against {expected[i].Rival}");
+            Same(expected[i].Won, texts.Last().color == Look.Accent, $"whether match {i + 1} is green");
+        }
+        GamePages.Open("home");
+    }
+
+    /// <summary>The player gets made-up honours, some of which don't belong on the page, and a top 20 place whose email isn't there yet.</summary>
+    private static IEnumerable<Wait> Accolades()
+    {
+        var player = GlobalValues.DataTeam.GetMainSquadPlayers().Snapshot().First();
+        var (stats, engine, year) = (PlayerStatsDatabase.Get(player.Id), PlayerOfYearEngine.Instance, Seasons.ThisYear - 1);
+        Check(stats != null, "the player has no statistics");
+        var before = (stats!._careerHonours, engine._topHistory, engine._frozenYear, engine._emailsSent);
+        try
+        {
+            var honours = new Il2CppSystem.Collections.Generic.List<CareerHonour>();
+            void Won(string name, int when, TournamentType tier, int place, bool mvp = false) =>
+                honours.Add(new CareerHonour { TournamentId = name, TournamentName = name, LogoKey = "", Year = when, Tier = tier, Place = place, IsMvp = mvp });
+            Won("Old second", year - 1, TournamentType.T2, 2);
+            Won("Small cup", year - 1, TournamentType.T2, 1);
+            Won("Older big cup", year - 1, TournamentType.T1, 1);
+            Won("Big cup", year, TournamentType.T1, 1, mvp: true);
+            Won("A Major", year, TournamentType.Major, 1);
+            Won("Lost final", year, TournamentType.T1, 2);
+            Won("Tiny cup", year, TournamentType.T3, 1);
+            var top = new Il2CppSystem.Collections.Generic.List<string>();
+            foreach (var id in new[] { "one", "two", player.Id }) top.Add(id);
+            var history = new Il2CppSystem.Collections.Generic.Dictionary<int, Il2CppSystem.Collections.Generic.List<string>>();
+            history[year] = top;
+            (stats._careerHonours, engine._topHistory, engine._frozenYear, engine._emailsSent) = (honours, history, year, 17); // 20 to 4 are known.
+
+            foreach (var wait in OpenCareer(player, "Accolades")) yield return wait;
+            var titles = new[] { "Big cup", "A Major", "Big cup", "Older big cup", "Small cup", "Old second" };
+            Same(string.Join(", ", titles), Shown(), "accolades before the email about third place");
+            Same(5, Parts("Trophy").Length, "groups in the trophy row");
+
+            engine._emailsSent = 18;
+            foreach (var wait in Pick("Accolades")) yield return wait;
+            Same(string.Join(", ", titles.Prepend("#3 in the world")), Shown(), "accolades after it");
+            Same(6, Parts("Trophy").Length, "groups in the trophy row after it");
+        }
+        finally
+        {
+            (stats._careerHonours, engine._topHistory, engine._frozenYear, engine._emailsSent) = before;
+            GamePages.Open("home");
+        }
+
+        // The last two texts of a row are what it is and the year.
+        static string Shown() => string.Join(", ", Rows().Select(r => r[^2]));
+    }
+
+    private static IEnumerable<Wait> Marks()
+    {
+        ModMenu.Open(ModMenu.Window("test", "Stat bars").Panel(panel => panel.StatBars(new StatBar[]
+        {
+            new("Kills", 1, 2, 0, 4, "1"), new("Deaths", 1, 2, 4, 0, "1"), new("Same for all", 3, 3, 3, 3, "3"),
+        })));
+        RectTransform[] Boxes(string name) => Active<RectTransform>().Where(r => r.name == name && r.IsChildOf(Overlay.Root)).OrderByDescending(r => r.position.y).ToArray();
+        yield return Ready(() => Boxes("Average").Length == 3, 0.1f);
+        var (bars, marks) = (Boxes("Full"), Boxes("Average"));
+        Same(3, marks.Length, "marks");
+        var whole = bars[0].parent.GetComponent<RectTransform>().rect.width;
+        for (var i = 0; i < 3; i++)
+        {
+            Check(Mathf.Abs(bars[i].rect.width / whole - new[] { 0.25f, 0.75f, 0.5f }[i]) < 0.01f, $"bar {i + 1} is {bars[i].rect.width / whole:P0} full");
+            Check(Mathf.Abs(marks[i].anchoredPosition.x / whole - 0.5f) < 0.01f, $"mark {i + 1} isn't in the middle");
+        }
+        ModMenu.Close();
+    }
+}

@@ -25,7 +25,7 @@ internal static class StatsTests
 
     private static void RatingApplies() => SkipIf(OtherMods.IsLoaded("com.gri.emskin"), "the iamgri mod has a rating of its own");
 
-    private static void HomeApplies() => SkipIf(OtherMods.IsLoaded("com.gri.emskin"), "the iamgri mod has a Home page of its own");
+    internal static void HomeApplies() => SkipIf(OtherMods.IsLoaded("com.gri.emskin"), "the iamgri mod has a Home page of its own");
 
     private static DateTime Today => new(GlobalValues.CurrentDate.Ticks);
 
@@ -72,7 +72,7 @@ internal static class StatsTests
         var average = everyone.Sum(p => p.Rating * p.Rounds) / everyone.Sum(p => p.Rounds);
         Check(average is > 0.97 and < 1.03, $"the average rating is {average:0.000}, not 1.00");
 
-        static string Counted(PlayerStats s) => $"{s.Maps} maps, {s.Rounds} rounds, {s.Kills}/{s.Deaths}/{s.Assists}, {s.Damage} damage, {s.KastRounds} KAST, {s.OpeningKills}/{s.OpeningDeaths} opening, {s.MultiKillRounds} multi, {s.ClutchesWon} clutches";
+        static string Counted(PlayerStats s) => $"{s.Maps} maps, {s.Rounds} rounds, {s.Kills}/{s.Deaths}/{s.Assists}, {s.Damage} damage, {s.KastRounds} KAST, {s.OpeningKills}/{s.OpeningDeaths} opening, {s.MultiKillRounds} multi, {s.ClutchesWon} of {s.ClutchesPlayed} clutches, {s.SniperKills} with the AWP";
     }
 
     private static IEnumerable<Wait> PagesShowThem()

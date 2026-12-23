@@ -65,8 +65,8 @@ internal static class ContractWindowTests
                 var footer = labels.Single(t => t.text.StartsWith("Monthly wages"));
                 var send = box.GetComponentsInChildren<Button>().Single(b => b.name == "Send offers");
                 var close = box.GetComponentsInChildren<Button>().Single(b => b.name == "Close");
-                Check(footer.text.Contains("0 selected") && footer.text.Contains("Already over budget for the main club")
-                    && !footer.text.Contains("Selected offers increase") && footer.color == Look.Soft,
+                Check(footer.text.Contains("0 selected") && footer.text.Contains("Already over the wage budget.")
+                    && !footer.text.Contains("The selected offers") && footer.color == Look.Soft,
                     "the empty selection should only show the existing shortfall");
                 Check(!send.interactable, "Send offers was enabled with no selection");
                 send.onClick.Invoke();
@@ -78,7 +78,7 @@ internal static class ContractWindowTests
 
                 Click("Everyone");
                 Check(send.interactable, "no one was eligible for a renewal");
-                Check(!footer.text.Contains("Selected offers increase"), "unchanged wages warned about a new shortfall");
+                Check(!footer.text.Contains("The selected offers"), "unchanged wages warned about a new shortfall");
                 Click("Monthly wage");
                 Click("Above market value");
                 var percent = box.GetComponentInChildren<TMP_InputField>();
@@ -90,13 +90,13 @@ internal static class ContractWindowTests
                 footer = box.GetComponentsInChildren<TMP_Text>().Single(t => t.text.StartsWith("Monthly wages"));
                 send = box.GetComponentsInChildren<Button>().Single(b => b.name == "Send offers");
                 close = box.GetComponentsInChildren<Button>().Single(b => b.name == "Close");
-                Check(footer.text.Contains("Selected offers increase the wage shortfall for the main club") && footer.color == Look.Bad,
+                Check(footer.text.Contains("The selected offers go over the wage budget.") && footer.color == Look.Bad,
                     "the footer missed an increase to the shortfall");
                 Check(footer.rectTransform.rect.height > emptyHeight, "the footer did not grow for the warning");
                 CheckFooter(box, footer, send);
                 foreach (var label in box.GetComponentsInChildren<TMP_Text>()) Fits(label);
                 Click("Nobody");
-                Check(!send.interactable && !footer.text.Contains("Selected offers increase"), "clearing the selection left the warning or Send enabled");
+                Check(!send.interactable && !footer.text.Contains("The selected offers"), "clearing the selection left the warning or Send enabled");
                 close.onClick.Invoke();
 
                 Check(GamePages.Open("staffsquad"), "could not open Staff");

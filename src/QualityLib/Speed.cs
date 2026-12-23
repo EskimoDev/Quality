@@ -46,6 +46,20 @@ public static class Speed
     }
     private static bool _fasterMessages;
 
+    /// <summary>Remembers when the game finds no custom portrait or logo. Picture changes and new careers clear remembered misses.</summary>
+    public static bool FasterPictures
+    {
+        get => _fasterPictures;
+        set
+        {
+            if (_fasterPictures == value) return;
+            if (value) Plugin.Need("faster portraits and logos", typeof(PictureRootsPatch), typeof(PictureFilePatch), typeof(PictureMissPatch));
+            _fasterPictures = value;
+            if (!value) PictureMissPatch.Reset();
+        }
+    }
+    private static bool _fasterPictures;
+
     /// <summary>Keeps what trophy boards show of past years, so the game doesn't have to open every old season to draw one.</summary>
     public static bool FasterTrophies
     {
@@ -84,7 +98,7 @@ internal static class PlayerPower
     {
         var power = AccessTools.Method(typeof(DataPlayer), nameof(DataPlayer.CalculatePower), new[] { typeof(float) });
         var rating = AccessTools.Method(typeof(RatingEngine), nameof(RatingEngine.ComputeRating));
-        if (Hooks.IsTaken(power, nameof(PlayerPower)) || Hooks.IsTaken(rating, nameof(PlayerPower))) { GameCheck.TakenOver("faster transfer market"); return; }
+        if (Hooks.IsTaken(power, nameof(PlayerPower)) || Hooks.IsTaken(rating, nameof(PlayerPower))) { GameCheck.TakenOver("faster transfer market", $"another mod has replaced {Hooks.NameOf(power)} or {Hooks.NameOf(rating)}"); return; }
         Detours.Add(INativeDetour.CreateAndApply<Calculate>(Hooks.Address(power), Power, out _calculate));
         Detours.Add(INativeDetour.CreateAndApply<Compute>(Hooks.Address(rating), Rating, out _compute));
     }

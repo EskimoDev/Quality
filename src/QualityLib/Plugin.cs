@@ -14,7 +14,7 @@ namespace QualityLib;
 public sealed class Plugin : BasePlugin
 {
     public const string Id = "eskimodev.qualitylib";
-    public const string Version = "0.12.0";
+    public const string Version = "0.13.0";
 
     /// <summary>
     /// For your dependency on QualityLib. It is filled in when you build, so your mod asks for the version you built with or a newer one. The
@@ -47,6 +47,8 @@ public sealed class Plugin : BasePlugin
         Patch(typeof(EscapePatch), "Escape in the options menu");
         Patch(typeof(SkipLimitPatch), "longer skips");
         Patch(typeof(DayBegunPatch), "things done each new day");
+        GameEvents.CareerOpened += Later.FindQueue;
+        DayAdvance.After(Id, Later.RunDue);
         Patch(typeof(FramePatch), "hotkeys and screen buttons");
         Patch(typeof(MatchFinishedPatch), "match events for mods");
         Patch(typeof(SignedPatch), "signing events for mods");
@@ -58,7 +60,7 @@ public sealed class Plugin : BasePlugin
         Patch(typeof(DayPausePatch), "shorter pause between days");
         Patch(typeof(IntroPatch), "skipping the intro");
         try { PlayerPower.Attach(); }
-        catch (Exception e) { GameCheck.Broke("faster transfer market"); Logger.LogError($"PlayerPower could not be attached: {e}"); }
+        catch (Exception e) { GameCheck.Broke("faster transfer market", $"PlayerPower: {e.Message}"); Logger.LogError($"PlayerPower could not be attached: {e}"); }
         Logger.LogInfo($"Everything attached in {watch.ElapsedMilliseconds} ms.");
     }
 
@@ -79,11 +81,11 @@ public sealed class Plugin : BasePlugin
             foreach (var method in free) Harmony.Patch(method, Hooks.Part(type, "Prefix"), Hooks.Part(type, "Postfix"), finalizer: Hooks.Part(type, "Finalizer"));
             if (free.Count == targets.Count) Complete.Add(type);
             if (free.Count > 0) Logger.LogInfo($"{type.Name} ready.");
-            else GameCheck.TakenOver(part);
+            else GameCheck.TakenOver(part, $"another mod has replaced {string.Join(", ", targets.Select(Hooks.NameOf))}");
         }
         catch (Exception e)
         {
-            GameCheck.Broke(part);
+            GameCheck.Broke(part, $"{type.Name}: {e.GetBaseException().Message}");
             Logger.LogError($"{type.Name} could not be applied, probably after a game update: {e}");
         }
     }

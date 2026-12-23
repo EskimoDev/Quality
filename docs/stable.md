@@ -36,7 +36,7 @@ Not covered: the game's own types, such as `DataTeam`, what a game update breaks
 - `MenuPage` rows: `Header`, `Note`, `Line`, `Choice`, `EnumChoice`, `Toggle`, `Slider`, `Text`, `Key`, `Button` and `OnlyIf`
 - `MenuPage`, the rest: `SubPage`, `Group`, `Clear`, `Resets`, `Status`, `OnChanged` and `OnClosed`
 - `Messages.Show`, `Hotkeys.Register` and `ScreenButtons.Add`
-- `GamePages`: `Names`, `IsOpen`, `Open`, `OpenPlayer`, `OpenTeam` and `OpenTournament`
+- `GamePages`: `Names`, `IsOpen`, `Open`, `OpenPlayer`, `OpenStaff`, `OpenTeam` and `OpenTournament`
 - `Look.Style` and `MenuStyle`, for reading which style is on
 
 **[Prompts and days](prompts)**
@@ -70,17 +70,22 @@ Not covered: the game's own types, such as `DataTeam`, what a game update breaks
 - `Rankings`: `History` and `Preview`, with `RankingMonth` and `Outlook`
 - `HomePanels`, `HomeColumn` and `MatchPanels`: everything
 - `Panel`: `Table`, `Row`, `Numbers`, `Bars`, `Graph`, `Note`, `Button` and `Space`
-- `Column`, `Tone` and `Cell`: everything except `Cell.Number`
+- `Column`, `Tone` and `Cell`: everything except `Cell.Number`, `Cell.Flag`, `Cell.TournamentLogo` and `Cell.Honour`
 
 ## May still change
 
 These are new, or Quality doesn't use them itself, so they are less proven. You can use them, but expect to adjust your mod.
 
 - **Pages of your own:** `ModPages` and `ModPage`
-- **Past seasons:** `Seasons`, `PlayerSeason` and `Rankings.LongHistory`
+- **Past seasons:** `Seasons`, `PlayerSeason`, `Rankings.LongHistory`, `Rankings.LineUps` and `RankingMonth.IsExact`
+- **The last days:** `Ratings.InLastDays`
+- **Accolades:** `Honours`, `Honour`, `HonourKind` and `Placing`
+- **Buttons on the game's pages:** `TeamButtons`, `PlayerTabs`, and `TopPlayerEmails` except `ShowRating`
 - **Newer events:** `GameEvents.Left`, `Retired`, `Injured` and `TournamentFinished`, with `Departure`
+- **[Calls on a later day](events#do-something-on-a-later-day)** `Later` and `LaterCall`
+- **[Key events on Home](events#add-a-line-to-key-events-on-home)** `KeyEvents.Add`
 - **Panels in the menu:** `MenuPage.Panel` and `MenuPage.WindowAction`
-- **Newer parts of a panel:** `SortedTable`, `Sorting`, `Cell.Number`, `BarChart`, `CheckRow` and `Buttons`
+- **Newer parts of a panel:** `SortedTable`, `Sorting`, `Cell.Number`, `BarChart`, `CheckRow`, `Buttons`, `Graph` with `GraphPoint`, `StatBars` with `StatBar`, `Profile`, `Trophies`, `Photos`, `Tabs`, `Results` with `MatchResult`, `Dropdown`, `Card`, `Cell.Flag`, `Cell.TournamentLogo` and `Cell.Honour`
 - **Training for the role:** `Training.Fill` with `forRole`
 - **Stepping aside for another mod:** `Conflict` and `MenuPage.OffWhile`
 - **Small parts the guides don't cover:** `Training.PlanSize`, `Training.Roles`, `OnlyIf.IsReadable`, `MenuPage.ModId`, `MenuPage.Title`, and `PlayerStats.Of` for one of the game's totals
@@ -89,7 +94,7 @@ These are new, or Quality doesn't use them itself, so they are less proven. You 
 
 Quality uses only what is public, so a few things are public just for that. They can change in any version. Leave them alone in your own mod.
 
-- **Switches Quality sets from its own pages:** everything in `Speed`, `Ratings.OnGamePages`, `Negotiations.FillCounterOffers`, `TransferNews`, and changing `Look.Style`. There is one of each for the whole game, so two mods would undo each other's choice
+- **Switches Quality sets from its own pages:** everything in `Speed`, `Ratings.OnGamePages`, `Negotiations.FillCounterOffers`, `TransferNews`, `TopPlayerEmails.ShowRating`, and changing `Look.Style`. There is one of each for the whole game, so two mods would undo each other's choice
 - **The Contracts window:** `ContractRenewals` and everything in it
 - **Small helpers:** `GamePages.Current`, `GamePages.IsCovered`, `GamePages.Refresh`, `Invitations.BothTeamsMayEnter`, `Money.NameOf`, `OnlyIf.IsSet` and `OnlyIf.Holds`
 

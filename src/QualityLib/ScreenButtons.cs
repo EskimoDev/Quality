@@ -27,6 +27,21 @@ public static class ScreenButtons
 
     internal static void Redraw() => _shown = "\n"; // Never matches, so everything is drawn again.
 
+    private static (IntPtr Page, IntPtr About) _page;
+    private static int _frame;
+
+    /// <summary>These buttons are not part of a page, so they have to go in the same frame as the page they belong to.</summary>
+    internal static void Tick()
+    {
+        if (Entries.Count == 0) return;
+        var windows = MainWindows._instance;
+        var page = windows == null ? default : (windows._currentWindow?.Pointer ?? IntPtr.Zero, windows._currentWindowParams?.Pointer ?? IntPtr.Zero);
+        // A window that opens on top hides them too, so look more often while there are any.
+        if (page == _page && ++_frame % (_bar != null ? 3 : 15) != 0) return;
+        _page = page;
+        Refresh();
+    }
+
     internal static void Refresh()
     {
         if (Entries.Count == 0) return;
@@ -47,7 +62,7 @@ public static class ScreenButtons
             var (rect, caption) = Ui.Button(_bar, entry.Caption, entry.Caption, Ui.Kind.Main, entry.OnClick);
             caption.fontSize = 18f;
             caption.textWrappingMode = TextWrappingModes.NoWrap;
-            var width = Mathf.Max(MinWidth, Mathf.Ceil(caption.preferredWidth) + 32f);
+            var width = Mathf.Max(MinWidth, Mathf.Ceil(caption.GetPreferredValues(caption.text, 1000f, 0f).x) + 36f);
             Ui.Place(rect, x, 0f, width, Height);
             x += width + Gap;
         }

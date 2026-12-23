@@ -111,6 +111,9 @@ public sealed class MenuPage
     /// <summary>A line of text that is read again each time the page is drawn.</summary>
     public MenuPage Note(Func<string> text) => Add(new NoteRow(text));
 
+    /// <summary>Text shown letter for letter. In a note, parts of a log such as "&lt;b&gt;" or "\n" would change how it looks.</summary>
+    internal MenuPage PlainText(string text) => Add(new NoteRow(() => text, IsPlain: true));
+
     /// <summary>Says why a feature is off, only while the other mod is running. It is a group of its own, so it can't be placed inside another.</summary>
     public MenuPage OffWhile(Conflict conflict) => Group(() => conflict.IsActive, page => page.Note(() => conflict.Text));
 
@@ -279,7 +282,7 @@ internal abstract record MenuRow
 }
 
 internal sealed record HeaderRow(string Text) : MenuRow;
-internal sealed record NoteRow(Func<string> Text) : MenuRow;
+internal sealed record NoteRow(Func<string> Text, bool IsPlain = false) : MenuRow;
 internal sealed record PanelRow(Action<Panel> Draw) : MenuRow
 {
     /// <param name="changed">Runs after a click on a button or check box in the panel.</param>

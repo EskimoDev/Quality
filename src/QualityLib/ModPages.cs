@@ -29,6 +29,9 @@ public sealed class ModPage
     /// <summary>The player this page was opened for, or null.</summary>
     public DataPlayer? Player { get; internal set; }
 
+    /// <summary>The team this page was opened for, or null.</summary>
+    public DataTeam? Team { get; internal set; }
+
     /// <summary>Opens the page, as a click on the left would.</summary>
     public void Open()
     {
@@ -41,6 +44,12 @@ public sealed class ModPage
         if (GamePages.IsOpen) MainWindows._instance.SwitchWindows(Name, player, false);
     }
 
+    /// <summary>Opens the page for one team. The back button returns to where you were.</summary>
+    public void Open(DataTeam team)
+    {
+        if (GamePages.IsOpen) MainWindows._instance.SwitchWindows(Name, team, false);
+    }
+
     /// <summary>Draws the page again on the next frame, for example after the player picked something on it.</summary>
     public void Refresh() => Stale = true;
 }
@@ -50,37 +59,65 @@ public static class ModPages
 {
     internal static readonly List<ModPage> All = new();
     private static ModPage? _shown;
+    private static IntPtr _drawnParams;
     private static (long Day, int Career, int Changes) _drawnFor;
+    private static readonly Dictionary<RectTransform, float> MenuHeights = new();
+    private static RectTransform? _highlighted;
+
+    static ModPages()
+    {
+        Seasons.Read += () => _shown?.Refresh();
+        RecentMatches.Read += () => _shown?.Refresh();
+    }
 
     /// <summary>Adds a page. Call it when your mod loads.</summary>
     /// <param name="name">A short name for the page, such as "scouting-board". Your plugin id is put in front.</param>
     /// <param name="title">The title at the top. Asked each time the page is drawn.</param>
-    /// <param name="draw">Fills the page. Runs when it opens and after each day, match and signing.</param>
+    /// <param name="draw">Fills the page. Runs when it opens, after each day, match and signing, and when another past year has been read.</param>
     /// <param name="button">The text of the button on the left, or null for a page that is opened from somewhere else.</param>
     /// <param name="icon">Name of a white PNG embedded in your DLL, for the button.</param>
     /// <param name="after">The game's page the button goes below, as in <see cref="GamePages.Names"/>.</param>
     /// <param name="isShown">Whether the button is there. Asked every time the left side is set up and after your page's settings change.</param>
     public static ModPage Add(string modId, string name, Func<ModPage, string> title, Action<ModPage, Panel> draw, string? button = null, string? icon = null, string after = "statistic", Func<bool>? isShown = null)
     {
-        Plugin.Need("pages of mods", typeof(PagesReadyPatch));
+        Plugin.Need("pages of mods", typeof(PagesReadyPatch), typeof(PageDropdownClosedPatch), typeof(PageLeftPatch));
+        if (button != null) Plugin.Need("the left menu highlight", typeof(MenuHighlightPatch));
         var page = new ModPage { ModId = modId, Name = $"{modId}.{name}".ToLowerInvariant(), Title = title, Draw = draw, Button = button, After = after, IsShown = isShown };
         if (icon != null) page.Icon = Pictures.Load(Assembly.GetCallingAssembly(), icon);
         All.Add(page);
-        if (GamePages.IsOpen) { SetUp(page, MainWindows._instance); Refresh(); } // Otherwise when a career opens.
+        if (GamePages.IsOpen) Ui.Safely("adding a mod page", () =>
+        {
+            RestoreMenuHeights();
+            try { SetUp(page, MainWindows._instance); }
+            finally { Arrange(MainWindows._instance); }
+        });
         return page;
     }
 
     /// <summary>Shows or hides the buttons on the left again, after an option changed.</summary>
     public static void Refresh()
     {
-        if (MainWindows._instance != null) Arrange(MainWindows._instance);
+        if (MainWindows._instance != null) Ui.Safely("the buttons on the left", () => Arrange(MainWindows._instance));
     }
 
     internal static void SetUp(MainWindows windows)
     {
         _shown = null;
+        RestoreMenuHeights();
         foreach (var page in All) SetUp(page, windows);
         Arrange(windows);
+    }
+
+    internal static void Forget()
+    {
+        _shown = null;
+        MenuHeights.Clear();
+        _highlighted = null;
+        foreach (var page in All)
+        {
+            (page.Window, page.Side, page.Content) = (null, null, null);
+            (page.Player, page.Team) = (null, null);
+        }
     }
 
     private static void SetUp(ModPage page, MainWindows windows)
@@ -93,11 +130,18 @@ public static class ModPages
         rect.gameObject.SetActive(false);
         windows._windows[page.Name] = rect.gameObject.AddComponent<TacticWindow>(); // Does nothing by itself. Unity can't add the plain kind of page.
         (page.Window, page.Content) = (rect.gameObject, null);
+        (page.Player, page.Team) = (null, null);
 
         page.Side = null;
-        if (page.Button == null || windows._topLogo._allLeftButtons.FirstOrDefault(b => b.name == page.After) is not { } button) return;
-        var side = UnityEngine.Object.Instantiate(button.gameObject, button.transform.parent);
+        if (page.Button == null || windows._topLogo._allLeftButtons.FirstOrDefault(b => b != null && b.name == page.After) is not { } button) return;
+        var menu = button.transform.parent;
+        if (menu.GetComponent<VerticalLayoutGroup>() == null) return;
+        var side = UnityEngine.Object.Instantiate(button.gameObject, menu);
+        side.SetActive(false);
         side.name = page.Name;
+        var after = All.LastOrDefault(p => p.After == page.After && p.Side != null && p.Side.transform.parent == menu)?.Side?.transform ?? button.transform;
+        side.transform.SetSiblingIndex(after.GetSiblingIndex() + 1);
+        if (side.GetComponent<LayoutElement>() is { } element) element.ignoreLayout = false;
         var text = side.GetComponentInChildren<TMP_Text>(true);
         // Otherwise the game would translate it back to the button it was copied from.
         foreach (var part in text.GetComponents<MonoBehaviour>()) if (part.GetIl2CppType().Name == "LocalizeStringEvent") UnityEngine.Object.DestroyImmediate(part);
@@ -112,52 +156,141 @@ public static class ModPages
         page.Side = side;
     }
 
-    /// <summary>Makes room for the extra buttons. The groups of buttons move a little closer together.</summary>
     private static void Arrange(MainWindows windows)
     {
-        var shown = new List<RectTransform>();
-        foreach (var button in windows._topLogo._allLeftButtons)
+        RestoreMenuHeights();
+        var extras = All.Where(p => p.Side != null).ToList();
+        if (extras.Count == 0) return;
+        var layout = extras[0].Side!.transform.parent.GetComponent<VerticalLayoutGroup>();
+        if (layout == null) return;
+        var menu = layout.GetComponent<RectTransform>();
+        try
         {
-            if (button == null || All.Any(p => p.Side == button.gameObject)) continue;
-            shown.Add(button.GetComponent<RectTransform>());
-        }
-        if (_places.Count == 0 || _places.Keys.All(k => k == null)) { _places.Clear(); foreach (var rect in shown) _places[rect] = rect.anchoredPosition.y; }
-        foreach (var page in All) page.Side?.SetActive(Ask.Any(page.IsShown ?? (() => true)));
-
-        // The last one, Settings, sits at the bottom by itself.
-        var list = shown.Where(r => _places.ContainsKey(r) && r.anchorMin.y > 0.5f).OrderByDescending(r => _places[r]).ToList();
-        var extra = All.Where(p => p.Side != null && p.Side.activeSelf).ToList();
-        if (list.Count < 2) return;
-        const float height = 50f;
-        var gaps = Enumerable.Range(1, list.Count - 1).Select(i => Math.Max(0f, _places[list[i - 1]] - _places[list[i]] - height)).ToList();
-        var smaller = gaps.Sum() <= 0f ? 1f : Mathf.Clamp01(1f - Math.Max(0f, extra.Count * height - 12f) / gaps.Sum());
-        var y = _places[list[0]];
-        for (var i = 0; i < list.Count; i++)
-        {
-            if (i > 0) y -= height + gaps[i - 1] * smaller;
-            list[i].anchoredPosition = new Vector2(list[i].anchoredPosition.x, y);
-            foreach (var page in extra.Where(p => p.After == list[i].name))
+            var needed = 0f;
+            foreach (var page in extras)
             {
-                y -= height;
-                page.Side!.GetComponent<RectTransform>().anchoredPosition = new Vector2(list[i].anchoredPosition.x, y);
+                var visible = page.IsShown == null || Ask.Any(page.IsShown);
+                page.Side!.SetActive(visible);
+                if (visible) needed += page.Side.GetComponent<RectTransform>().rect.height + layout.spacing;
             }
+
+            if (needed > 0f)
+            {
+                // The layout group uses the rect heights of its children. Settings is anchored separately.
+                var spacers = new List<RectTransform>();
+                for (var i = 0; i < menu.childCount; i++)
+                {
+                    var child = menu.GetChild(i);
+                    if (child.gameObject.activeSelf && child.name.StartsWith("------spacer", StringComparison.Ordinal))
+                        spacers.Add(child.GetComponent<RectTransform>());
+                }
+
+                var perSpacer = needed / Math.Max(1, spacers.Count);
+                foreach (var spacer in spacers) needed -= Shorten(spacer, perSpacer, 0f);
+                if (needed > 0.01f)
+                {
+                    var buttons = windows._topLogo._allLeftButtons.Where(b => b != null && b.transform.parent == menu && b.gameObject.activeSelf)
+                        .Select(b => b.GetComponent<RectTransform>()).ToList();
+                    var perButton = needed / Math.Max(1, buttons.Count(b => b.name != "settings"));
+                    foreach (var button in buttons) Shorten(button, perButton, 1f);
+                }
+            }
+
+            LayoutRebuilder.ForceRebuildLayoutImmediate(menu);
+            FollowHighlight(windows._topLogo);
+        }
+        catch
+        {
+            RestoreMenuHeights();
+            foreach (var page in extras) page.Side!.SetActive(false);
+            LayoutRebuilder.MarkLayoutForRebuild(menu);
+            throw;
         }
     }
 
-    private static readonly Dictionary<RectTransform, float> _places = new();
+    private static float Shorten(RectTransform rect, float by, float minimum)
+    {
+        var amount = Mathf.Clamp(by, 0f, Mathf.Max(0f, rect.rect.height - minimum));
+        MenuHeights[rect] = rect.sizeDelta.y;
+        rect.sizeDelta -= Vector2.up * amount;
+        return amount;
+    }
+
+    private static void RestoreMenuHeights()
+    {
+        foreach (var (rect, height) in MenuHeights)
+            if (rect != null) rect.sizeDelta = new Vector2(rect.sizeDelta.x, height);
+        MenuHeights.Clear();
+    }
+
+    internal static void MenuSelected(TopMenuLogoAndName menu, string name)
+    {
+        var bar = menu._bgForBtns;
+        _highlighted = null;
+        if (bar == null || !bar.gameObject.activeSelf) return;
+        var selected = menu._allLeftButtons.FirstOrDefault(b => b != null && b.name == name && !b.interactable)
+            ?? menu._allLeftButtons.FirstOrDefault(b => b != null && !b.interactable && (b.transform.position - bar.transform.position).sqrMagnitude < 0.01f);
+        if (selected != null) _highlighted = selected.GetComponent<RectTransform>();
+        FollowHighlight(menu);
+    }
+
+    private static void FollowHighlight(TopMenuLogoAndName menu)
+    {
+        // SelectMenuButton moves the gold bar once. The layout can move the selected button again.
+        if (_highlighted == null || menu._bgForBtns == null) return;
+        var bar = menu._bgForBtns.rectTransform;
+        var visible = _highlighted.gameObject.activeSelf;
+        if (bar.gameObject.activeSelf != visible) bar.gameObject.SetActive(visible);
+        if (!visible) return;
+        if ((bar.position - _highlighted.position).sqrMagnitude > 0.0001f) bar.position = _highlighted.position;
+        var height = _highlighted.rect.height - bar.rect.height;
+        if (Mathf.Abs(height) > 0.01f) bar.sizeDelta += Vector2.up * height;
+    }
+
+    internal static bool IsShown => _shown != null && GamePages.Current == _shown.Name;
+
+    internal static bool HasVisibleList()
+    {
+        var owner = StyledDropdown._owner;
+        return StyledDropdown.IsListOpen && StyledDropdown._root != null && StyledDropdown._root.activeInHierarchy
+            && owner != null && owner.isActiveAndEnabled && owner.GetComponentInParent<Windows>() is not { IsShown: false };
+    }
+
+    internal static bool GoBack()
+    {
+        if (!IsShown || GamePages.IsCovered()) return false;
+        if (StyledDropdown.IsListOpen)
+        {
+            var visible = HasVisibleList();
+            StyledDropdown.CloseList();
+            if (visible) return true;
+        }
+        var windows = MainWindows._instance;
+        if (windows._historyBack.Count == 0) return GamePages.Open("home");
+        windows.GoBack();
+        return true;
+    }
+
+    /// <summary>Coming back needs the title again, even in the same frame.</summary>
+    internal static void Left(Windows page)
+    {
+        if (_shown?.Window == page.gameObject) _shown = null;
+    }
 
     internal static void Tick()
     {
         if (All.Count == 0 || !GamePages.IsOpen) return;
         var windows = MainWindows._instance;
+        FollowHighlight(windows._topLogo);
         var page = All.Find(p => p.Name == windows._currentWindowName);
         if (page == null) { _shown = null; return; }
 
-        var player = windows._currentWindowParams?.TryCast<DataPlayer>();
-        var now = (GlobalValues.CurrentDate.Ticks, GameEvents.Career, GameEvents.Changes);
-        var opened = page != _shown || player?.Id != page.Player?.Id;
+        var parameters = windows._currentWindowParams;
+        var pointer = parameters?.Pointer ?? IntPtr.Zero;
+        var now = (GlobalValues.CurrentDate.Date.Ticks, GameEvents.Career, GameEvents.Changes);
+        var opened = page != _shown || pointer != _drawnParams;
         if (!opened && (Skips.IsSkipping || !page.Stale && now == _drawnFor)) return;
-        (page.Player, page.Stale, _shown, _drawnFor) = (player, false, page, now);
+        (page.Player, page.Team, page.Stale, _shown, _drawnFor, _drawnParams) = (parameters?.TryCast<DataPlayer>(), parameters?.TryCast<DataTeam>(), false, page, now, pointer);
         Ui.Font ??= windows._nameWindow.font;
         try { Fill(page, windows, keepScroll: !opened); }
         catch (Exception e) { Plugin.Logger.LogError($"{page.ModId}: the page {page.Name} failed: {e}"); }
@@ -207,4 +340,32 @@ internal static class PagesReadyPatch
         try { ModPages.SetUp(__instance); }
         catch (Exception e) { Plugin.Logger.LogError($"Could not add pages: {e}"); }
     }
+}
+
+[HarmonyPatch(typeof(TopMenuLogoAndName), nameof(TopMenuLogoAndName.SelectMenuButton))]
+internal static class MenuHighlightPatch
+{
+    private static void Postfix(TopMenuLogoAndName __instance, string __0) =>
+        Ui.Safely("the selected button on the left", () => ModPages.MenuSelected(__instance, __0));
+}
+
+[HarmonyPatch(typeof(StyledDropdown), nameof(StyledDropdown.CloseList))]
+internal static class PageDropdownClosedPatch
+{
+    private static void Prefix() => Ui.Safely("Escape on a mod page", () =>
+    {
+        if (ModPages.IsShown && ModPages.HasVisibleList()) Hotkeys.EndEdit();
+    });
+}
+
+// The game parks some pages outside the view with their fields still enabled. The shared list lives outside the page.
+[HarmonyPatch(typeof(MainWindows), nameof(MainWindows.Leave))]
+internal static class PageLeftPatch
+{
+    private static void Postfix(Windows __0) => Ui.Safely("leaving a page", () =>
+    {
+        ModPages.Left(__0);
+        var owner = StyledDropdown._owner;
+        if (owner != null && owner.transform.IsChildOf(__0.transform) && StyledDropdown.IsListOpen) StyledDropdown.CloseList();
+    });
 }

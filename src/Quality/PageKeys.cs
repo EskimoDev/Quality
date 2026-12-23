@@ -17,12 +17,16 @@ internal sealed class PageKeys
     };
 
     private readonly ConfigEntry<bool> _on;
+    private readonly ConfigEntry<bool> _tab;
     private readonly List<(string Title, ConfigEntry<KeyCode> Key)> _keys = new();
 
     internal PageKeys(ConfigFile file)
     {
         const string s = "Page hotkeys";
         _on = file.Bind(s, "Enabled", false, "Turns the page hotkeys on.");
+        _tab = file.Bind(s, "TabBetweenFields", true, "Moves between text boxes with Tab and Shift+Tab.");
+        Hotkeys.TabBetweenFields = _tab.Value;
+        _tab.SettingChanged += (_, _) => Hotkeys.TabBetweenFields = _tab.Value;
         foreach (var (name, title) in GamePages.Names)
         {
             var key = file.Bind(s, title, Defaults.GetValueOrDefault(name), $"Opens the {title} page.");
@@ -35,7 +39,8 @@ internal sealed class PageKeys
     internal void AddPage()
     {
         var page = ModMenu.Page(Plugin.Id, "Quality").SubPage("Hotkeys");
-        page.Toggle("Page hotkeys", _on, "Jump to a page with one key. They work whenever you could click that page yourself.")
+        page.Toggle("Tab between text boxes", _tab, "While editing, Tab moves to the next box in this window and Shift+Tab to the previous one.")
+            .Toggle("Page hotkeys", _on, "Jump to a page with one key. They work whenever you could click that page yourself.")
             .Group(() => _on.Value, rows =>
             {
                 rows.Note("Click a key to change it, then press the new one. Backspace clears it and Escape cancels.");

@@ -27,7 +27,7 @@ public static class Rankings
             if (points <= 0) continue; // The game fills months it knows nothing about with zero.
             var place = 1;
             foreach (var history in others) if (history.Count > ago && history[history.Count - 1 - ago] > points) place++;
-            months.Add(new(month.AddMonths(-ago), (int)points, place));
+            months.Add(new(month.AddMonths(-ago), (int)points, place) { IsExact = true });
         }
         return months;
     }
@@ -52,6 +52,23 @@ public static class Rankings
             }
         }
         months.AddRange(recent);
+        return months;
+    }
+
+    /// <summary>
+    /// The ids of the five who played most for a team in the last tournament it finished in each month, by the first day of that month. Months
+    /// without one are left out. Past years are read as for <see cref="Seasons"/>.
+    /// </summary>
+    public static IReadOnlyDictionary<DateTime, IReadOnlyList<string>> LineUps(DataTeam team)
+    {
+        Seasons.Want(lineUps: true);
+        var months = new Dictionary<DateTime, IReadOnlyList<string>>();
+        foreach (var (year, kept) in SeasonArchive.Now.Years)
+            foreach (var (month, players) in LineUpArchive.Unpack(year, kept, team.Id)) months[month] = players;
+
+        var played = Seasons.CurrentTournaments().Where(t => t.State == TournamentState.Finished && t.TeamsStats.ContainsKey(team.Id));
+        foreach (var tournament in played.OrderBy(t => t.DateEnd.Ticks))
+            if (LineUpArchive.Of(tournament, team.Id).TryGetValue(team.Id, out var players)) months[new(tournament.DateEnd.Year, tournament.DateEnd.Month, 1)] = players;
         return months;
     }
 
@@ -83,4 +100,8 @@ public static class Rankings
 public readonly record struct Outlook(int Change, int Points, int Place);
 
 /// <summary>A team's points and place at the end of a month.</summary>
-public readonly record struct RankingMonth(DateTime Month, int Points, int Place);
+public readonly record struct RankingMonth(DateTime Month, int Points, int Place)
+{
+    /// <summary>Whether the game still has this month itself. Otherwise it was put together from tournament entries.</summary>
+    public bool IsExact { get; init; }
+}

@@ -41,7 +41,9 @@ A watched match is a real simulation in `SimMod.dll`. Every bullet, grenade and 
 
 `TransferOfferPopup.InitByOffer` uses a positive `CounterOffer` for the fee. In a contract reply that figure is a wage, but `ContractOfferPopup.InitByOffer` passes the old salary to `SetupWindow`. QualityLib changes the arguments there. It also uses an outstanding wage or length demand, or raises a short term to the minimum the player checks when answering. The loan term is fixed. The first contract after a transfer still starts with a blank wage.
 
-Bulk renewals use the same first offer as `ContractOfferPopup.CreateOffer`. Its full-time length is 3–60 months and the wage limit is twice the main wage budget. The game's window would send an offer of $0, but the bulk window leaves that person out. Academy players stay in the academy. The market column uses the base `ComputeWage` used by `ScoutAdvisor`, before its term adjustment and scout estimate. Payroll uses the members and separate budgets the game uses on payday.
+Bulk renewals use the same first offer as `ContractOfferPopup.CreateOffer`. Its full-time length is 3–60 months and the wage limit is twice the main wage budget. The game's window would send an offer of $0, but the bulk window leaves that person out. Academy players stay in the academy. The market column uses the base `ComputeWage` used by `ScoutAdvisor`, before its term adjustment and scout estimate. On payday `UserEventEngine.PayAcademyWages` takes the academy's wages from `DataFinances.Academy`, and `FinancesEventEngine.CoverAcademyWageDebt` then takes whatever is missing there from the club's `WageBudget`. So the two only have separate budgets while the academy's purse has money.
+
+`GlobalValues.CurrentDate` is also a clock: it moves on by minutes while a career is open. Compare days with `CurrentDate.Date`.
 
 `UserContextMenuBuilder` checks active talks, agreed deals, loans and refusal bans as well as `ContractEngine.IsContractOfferBlocked`. The bulk window also leaves out people who have announced retirement or have a live contract or wage promise. The game allows a renewal for some recent signings at your own club.
 
@@ -78,13 +80,25 @@ To step aside for another mod, use a [`Conflict`](prompts#step-aside-for-another
 
 ## Opening a message
 
-`EmailRow.OnClick` calls `DataEmails.MarkAsRead`, which raises `OnChanged` even for an email that was already read. The inbox then draws its whole page of up to 100 rows and the email that was open, before the click opens the new one. In Talk, `TalkContent.Renew` draws every conversation again, and each row sends its portrait through face detection. `Speed.FasterMessages` skips the rows whose email or conversation, read state and day are the same as when they were drawn. It only does that inside a click.
+`EmailRow.OnClick` calls `DataEmails.MarkAsRead`, which raises `OnChanged` even for an email that was already read. The inbox then draws its whole page of up to 100 rows and the email that was open, before the click opens the new one. `Speed.FasterMessages` leaves unchanged inbox rows and the unchanged rows in Talk's conversation list alone during a click.
+
+In the open conversation, `TalkContent.Renew` still calls `TalkChatRow.Init` for every message. That sets the date, text, link and portrait from current game data. `ImageLoader` already skips face detection if the same portrait is still in that row.
+
+## Saved players
+
+`DataSavedUsers.Saved` has the players and staff starred in Scouting, as link ids. `LinkHelper.ResolveUserLink` finds the person. `ScoutingVisibility.IsHiddenFromScout` compares a player's rating with the scout's level. `ScoutingQuickFilter` asks it before it looks at sales, loans and players who want to leave, but `ScoutingRow` shows the club and the end of the contract to everyone. **Watch my saved players** does the same. What it already told is kept with the career, in `Mods/eskimodev.quality.json`.
 
 ## Skipping
 
 A skip is one coroutine, `CalendarController.NextDayLoop`, that counts its days and stops at 7. QualityLib adjusts that count after each day.
 
 If the first day check stops the skip, Home panels can update again after 30 frames. No skip report is shown when no day passed.
+
+### Stopping for a reason
+
+The loop calls `CheckForEvents` before the first day and after each day, also after the last one. **Stop the skip when...** looks once in each of those checks, through `DayAdvance.Before`. If the game already holds the day for something else, such as a match, it looks at the next check. What has already stopped a skip is kept with the career, in `Mods/eskimodev.quality.json`, and removed as soon as it is no longer true.
+
+Mood is `MentalStatus.CurrentStatus`. Its ten steps are in order from `Crushed` (0) to `Charged` (9), and `ShiftStatus` adds to that number.
 
 ### Pay raises
 
@@ -96,7 +110,14 @@ Without a positive quote the game uses `GetWageDemandTarget`. It takes the highe
 
 `ContractEmailActions.Confirm` checks that talks are active and the score is at least 5. It calls `AddToTransfer`, switches pages and deactivates the email. QualityLib leaves out the page change.
 
-The button itself doesn't check the squad or the money. `TickDueTransfers` checks the academy fee and a full squad on arrival. A renewal needs no new place. Quality checks before booking, including the destination squad's payroll and active bookings. Members without a contract add no wages. The game marks completed bookings inactive, and a booking can stay active past its due date if the teams are still playing. A later change at the club can still stop a transfer.
+The button itself doesn't check the squad or the money. `TickDueTransfers` checks the academy fee and a full squad on arrival. A renewal needs no new place. Quality checks before booking, including the destination squad's payroll and active bookings. For the main team it adds the academy wages that the academy's own purse can't pay. Members without a contract add no wages. The game marks completed bookings inactive, and a booking can stay active past its due date if the teams are still playing. A later change at the club can still stop a transfer.
+
+### What runs out
+
+- `TickPlayerContractExpiries` and `TickStaffContractExpiries` end a contract on its `EndDate`. A player's contract waits while the club plays a tournament, and one with an agreed deal waits for that. A CEO gets five more years instead.
+- A loan is a `MemberContract` of type `LOAN`. `LoanParentTeamId` is the club that lent the person, but it stays filled in after the loan, so check the type first. `LoanEngine.ResolveLoanParentId` also covers loans without it. The return is a new contract and can wait for a tournament too.
+- `CheckPromises` breaks a promise on its `FinishDate`, so the day before is the last one to keep it.
+- `DataSponsor` has no end date. `NextDateAvailable` is when a sponsor that refused can be asked again.
 
 ### Requests in Talk
 
@@ -115,9 +136,38 @@ The Skip day page checks the loaded dialog definitions for a neutral reply. It r
 
 ## Speed
 
+`CustomAssetOverride.TryLoadOverride` checks the local custom picture folder and the active Workshop folders. It tries different names, folders and file types. `Speed.FasterPictures` remembers a miss by image type, lookup key, surname and staff role. The game still loads pictures it finds and retries files it could not read.
+
+Changes on disk, a change to the Workshop folders, a database import or opening a career clear the remembered misses. The cache only runs while the picture folders can be watched. It forgets old misses every ten seconds in case a file change goes unreported, and at once when there are too many changes to report. A picture another mod has already found is left alone.
+
 The game keeps old tournaments on disk and takes about half a second to open a year. `Seasons` therefore reads each finished year once and keeps a summary in `Mods/eskimodev.qualitylib.seasons.json`. The game also forgets a team's ranking points after a year, so older ones come from what each tournament noted when the team entered. Trophy boards open every past year in full as well, for names, places and logos. With `Speed.FasterTrophies` those are kept in the same file and put in `DataTournaments._pastHistoryRows`.
 
 Asking for history during the first season still leaves that season to be read after New Year.
+The game keeps only one past year open at a time (`GetMaxColdChunks`), so a question that crosses New Year opens two and closes them again. `Seasons` takes everything from a year in one go, then works through its tournaments for at most 4 milliseconds a frame. Opening a year is a single call and still holds up one frame. The game keeps no old line-ups. They come from `PlayersStats` of each tournament, which has every player's team and maps.
+
+The game adds up players by tournament only, so `Ratings.InLastDays` goes through the maps of each match (`MapOverallRecord._playerStats`). It reads each match once, for at most 10 milliseconds when asked and 4 in each frame after that. Matches and maps are in a file for each month, and opening one holds up a frame.
+
+`DataTournaments.ActiveTournaments` only has tournaments that end this year. A tournament starts on its `DateStart`, which the game works out from `DateEnd` and its stages. Season totals count a whole tournament in its end year. Older Quality totals that could count a New Year tournament twice are read again, one year at a time.
+
+`StatisticEngine.OnNextDayHandler` notes the ranking on the first day of a month only. Team links open Squad. `SquadWindow.Init` sets the team ID and calls `Renew` through the game's virtual table. Quality adds Overview after Details, beyond the status bars if it needs more room. Details opens Organization. `OrganizationWindow.Renew` fills the graph and calls `SetupMatches`, where Quality adds the graph buttons. On Statistics they are added after `StatisticTeams.OnRowClickHandler`.
+
+Mod pages use the game's back history. Escape closes an open dropdown first, then goes back. Leaving a page closes its shared dropdown list even if the game keeps the page built off screen. The left menu's layout group places extra buttons under their game buttons. Its spacers shrink evenly first, then the buttons get shorter if more room is needed. Hiding the extra buttons restores that space. The gold bar follows the selected button.
+
+A player's page keeps its objects after it closes. `Player.Init` fills it and then calls `SwapWindow`, as each click on a tab does. The Career button is a copy of the Statistic tab, made after the first of those calls. Titles, places and MVP awards are in `EntityStats._careerHonours`, and the yearly top 20 is in `PlayerOfYearEngine._topHistory`. That list is complete before the emails about it are sent, so `IsPlaceAnnounced` decides what may be shown.
+
+`_careerHonours` has first to third places and MVP awards, but no fourth places. Those are in `TournamentStats.Place` of each player in the tournament, so they are noted while a past year is read. A year read by an older version is read once more for them.
+
+Teams have `_careerHonours` too, in `TeamStatsDatabase`. The game fills in older ones for players only (`ApplyHonourTiers`), so in an old career `GetTotalPlaces(1)` can count more wins than the list has.
+
+A `DataMatch` is made on the day it is played. Later matches are pairs in `Stage.Rounds` of the tournament's `CurrentStage`. `CreateCurrentRoundMatches` moves `Stage.Round` on before it makes the matches, so an unplayed match can be in the round just before it. `PrepareCurrentRound` can change the pairs on the day in a `SwissStage` and in the first round of other stages. The team page names an opponent from a made match or a settled pairing in the next round.
+
+For past results the team page looks up the tournament ID in `SeasonArchive.Now.Finishes`, the game's trophy board cache and the team's career honours. These lookups leave the old tournament files closed.
+
+The card in an email about the top 20 is `EmailPlayerOfYearAwardView`. `Init` runs at every click on such an email, but fills the card only if it is another one than `_shownKey`. Quality writes its numbers after `Init`, and clears `_shownKey` before it when the game's own numbers have to come back.
+
+`StyledDropdown` styles itself and shares one list between all fields, so a page can add one with `AddComponent`. Setting `value` calls whoever listens, so listen only after that.
+
+`MatchAIGenerator` plays skipped matches. It records opening kills, clutches and the weapon of each kill, but never marks a kill as a trade, and only rolls dice for flash assists. A comparison of trading or utility would say nothing, so the career page has none.
 
 `CalendarController` waits one second after each day (`WaitForSeconds(1)` in `NextDay` and `NextDayLoop`), whatever happened. `Speed.PauseBetweenDays` shortens that. Quality sets this and the other `Speed` switches from its own page, so another mod should leave them alone.
 
@@ -137,11 +187,14 @@ Changes that only cheats need, and those for `Left`, `Retired`, `Injured` and `T
 
 ## Where events come from
 
+- **`Later`** uses `DayAdvance.After`, after the day engine and before the usual autosave. Its queue goes in `Mods/eskimodev.qualitylib.later.json` through `CareerData`.
+- **`KeyEvents.Add`** uses `KeyEventsEngine.AddEvent`. The engine keeps its own dictionary in the scene, and `ClearEvents` takes a day off each entry before the next day. The slot save never reads that dictionary. `HomeWindow_rd2.SetupOrg` reads the text and icon key, so the library puts the good and bad colours in the text.
 - **`Left`**: `MemberContract.AddDeparture`, which every way out of a club without a new one goes through. Loading an older save also calls it, in `SlotController.ReleaseStrandedAcademyStaff`, and that is left out. Going back to a backup loads while the old career is still open.
 - **`Retired`**: `RetirementRoll.ForceRetire`, only if the player had not retired yet.
 - **`Injured`**: `UserEventEngine.TryStartUserClubSpell`, when it returns true.
 - **`TournamentFinished`**: `DataTournament.Finish`, which runs after the prizes are paid. The final email is sent later that day.
-### Fewer autosaves
+
+## Fewer autosaves
 
 `Speed.FewerAutosaves` is off by default. `TimeController` moves the time of day on while a day is on screen, so two saves of the same day can differ by a minute with the option on or off. The table lists the game's calls to `SlotController.AutoSave` in 1.1.4.8.
 
@@ -178,6 +231,6 @@ On quit, QualityLib gives an omitted save up to 10 seconds. It checks the day an
 
 ## After a game update
 
-Each patch is applied by itself, so one that no longer fits leaves the others working. The top of the options menu then says which parts are off, and `BepInEx/LogOutput.log` says why. Look for the method in the new interop files.
+Each patch is applied by itself, so one that no longer fits leaves the others working. The top of the options menu then says which parts are off, and the [problem report](players#reporting-a-problem) and `BepInEx/LogOutput.log` say why. Look for the method in the new interop files.
 
 Your mod can check too: `GameCheck.Version` is the game's version, `GameCheck.TestedOn` the one QualityLib was tested on, and `GameCheck.PartsOff` lists what isn't working.

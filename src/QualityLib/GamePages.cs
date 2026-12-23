@@ -88,7 +88,10 @@ public static class GamePages
     /// <summary>Opens a player's page, as a click on their picture does.</summary>
     public static void OpenPlayer(DataPlayer player) => Click(ImageLoaderType.PLAYER, player.Id);
 
-    /// <summary>Opens a team's page, as a click on its logo does.</summary>
+    /// <summary>Opens a staff member's page, as a click on their picture does.</summary>
+    public static void OpenStaff(DataStaff staff) => Click(ImageLoaderType.STAFF, staff.Id);
+
+    /// <summary>Opens a team's Squad page, as a click on its logo does.</summary>
     public static void OpenTeam(DataTeam team) => Click(ImageLoaderType.TEAM, team.Id);
 
     /// <summary>Opens a tournament's page, as a click on its logo does.</summary>

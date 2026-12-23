@@ -14,7 +14,7 @@ public enum HomeColumn { Left, Middle, Right }
 /// <summary>Adds panels to the game's Home page, between its own ones and in the same look.</summary>
 public static class HomePanels
 {
-    internal sealed record Entry(string ModId, string Title, HomeColumn Column, Func<bool> IsShown, Action<Panel> Draw, int Order);
+    internal sealed record Entry(string ModId, string Title, HomeColumn Column, Func<bool> IsShown, Action<Panel> Draw, int Order, Func<int>? State = null);
 
     internal static readonly List<Entry> All = new();
 
@@ -26,6 +26,14 @@ public static class HomePanels
     {
         Plugin.Need("panels on the Home page", typeof(HomePatch));
         All.Add(new(modId, title, column, isShown, draw, order));
+    }
+
+    /// <summary>The same for a panel that can also change between days, for example after an answer in Talk.</summary>
+    /// <param name="state">Asked each time Home opens while the panel is shown. The panels are drawn again if the number is another one than before.</param>
+    public static void Add(string modId, string title, HomeColumn column, Func<bool> isShown, Action<Panel> draw, Func<int> state, int order = 0)
+    {
+        Plugin.Need("panels on the Home page", typeof(HomePatch));
+        All.Add(new(modId, title, column, isShown, draw, order, state));
     }
 
     /// <summary>
@@ -44,6 +52,8 @@ public static class HomePanels
 
     private static bool _late;
 
+    static HomePanels() => RecentMatches.Read += () => (_drawnFor, _late) = (default, true);
+
     internal static void Tick()
     {
         if (!_late || Skips.IsSkipping) return;
@@ -53,11 +63,12 @@ public static class HomePanels
     }
 
     // The page is filled again every time it opens, but the panels only change when something has happened.
-    private static (IntPtr Page, long Day, int Career, int Changes) _drawnFor;
+    private static (IntPtr Page, long Day, int Career, int Changes, int State) _drawnFor;
 
     internal static void Draw(HomeWindow_rd2 home)
     {
-        var now = (home.Pointer, GlobalValues.CurrentDate.Ticks, GameEvents.Career, GameEvents.Changes);
+        var state = Skips.IsSkipping ? 0 : All.Where(e => e.State != null && IsShown(e)).Aggregate(0, (sum, e) => HashCode.Combine(sum, StateOf(e)));
+        var now = (home.Pointer, GlobalValues.CurrentDate.Date.Ticks, GameEvents.Career, GameEvents.Changes, state);
         if (now == _drawnFor) return;
         _home = home;
         // Nobody can read the page while days fly by, and drawing it takes as long as part of a day. Tick does it when the skip has ended.
@@ -112,6 +123,12 @@ public static class HomePanels
     {
         try { return entry.IsShown(); }
         catch (Exception e) { Plugin.Logger.LogError($"{entry.ModId}: could not check whether to show {entry.Title}: {e}"); return false; }
+    }
+
+    private static int StateOf(Entry entry)
+    {
+        try { return entry.State!(); }
+        catch (Exception e) { Plugin.Logger.LogError($"{entry.ModId}: could not check whether {entry.Title} has changed: {e}"); return 0; }
     }
 
     private static void Stack(List<Entry> shown, HomeColumn column, Transform into, int index)

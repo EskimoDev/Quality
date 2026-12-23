@@ -16,7 +16,68 @@ internal static class ContractRenewalTests
     {
         Tests.BuiltIn("contracts: bulk renewals match the game window", Mod, Renewals, fresh: true);
         Tests.BuiltIn("contracts: offer caps and payroll", Mod, Caps, fresh: true);
+        Tests.BuiltIn("contracts: the same day, not the same minute", Mod, SameDay, fresh: true);
         Tests.BuiltIn("contracts: replies arrive by email", Mod, Replies, fresh: true);
+        Tests.BuiltIn("contracts: the academy's wages come out of the club's", Mod, AcademyWages, fresh: true);
+    }
+
+    /// <summary>The list was read on one day. The clock may move on after that, but a new day makes it out of date.</summary>
+    private static IEnumerable<Wait> SameDay()
+    {
+        var now = GlobalValues.CurrentDate;
+        var terms = new ContractRenewals.Terms(24, ContractRenewals.WageRule.Market, 0);
+        try
+        {
+            var renewals = ContractRenewals.Read() ?? throw new TestFailed("could not read the test club");
+            var two = renewals.Members.Where(m => m.Blocked == null && m.MarketWage > 0).Take(2).Select(m => m.Id).ToArray();
+            Same(2, two.Length, "people who can get an offer");
+            var offers = DataOffers.ContractOffers.Count;
+
+            GlobalValues.CurrentDate = now.AddDays(1);
+            var late = renewals.Send(two.ToHashSet(), terms);
+            Same((0, offers), (late.Sent, DataOffers.ContractOffers.Count), "offers sent on the next day");
+            Same(2, late.LeftOut.Count(o => o.Reason == "Career or day changed"), "people left out because of the new day");
+
+            GlobalValues.CurrentDate = now.AddMinutes(1);
+            Same(1, renewals.Send(new HashSet<string> { two[0] }, terms).Sent, "offers sent a minute later");
+            GlobalValues.CurrentDate = now.Date.AddMinutes(23 * 60 + 59);
+            Same(1, renewals.Send(new HashSet<string> { two[1] }, terms).Sent, "offers sent in the last minute of the day");
+        }
+        finally { GlobalValues.CurrentDate = now; }
+        yield break;
+    }
+
+    /// <summary>On payday the game takes what the academy's own purse can't pay from the club's wage budget.</summary>
+    private static IEnumerable<Wait> AcademyWages()
+    {
+        var club = GlobalValues.DataTeam;
+        var academy = Experiments.Academy();
+        var purse = DataFinances.LedgerOfUserSquad(academy);
+        var (budget, own) = (DataFinances.WageBudget, purse.WageBudget);
+        try
+        {
+            foreach (var member in academy.GetAllMembers().Snapshot()) if (member.Contract != null) member.Contract.Salary = 1000;
+            var main = UserEventEngine.GetFirstTeamPayroll(club).Snapshot().Sum(p => (long)(p.Contract?.Salary ?? 0));
+            var reserves = academy.GetAllMembers().Snapshot().Sum(p => (long)(p.Contract?.Salary ?? 0));
+            Check(reserves > 0, "the test academy has no wages");
+            DataFinances.WageBudget = (int)(main + reserves);
+            foreach (var (inPurse, fromClub) in new[] { (0, main + reserves), (500, main + reserves - 500), ((int)reserves + 5000, main) })
+            {
+                purse.WageBudget = inPurse;
+                var (paid, rest) = (ContractRenewals.Read() ?? throw new TestFailed("could not read the test club")).Project(new HashSet<string>(), new(24, ContractRenewals.WageRule.Current, 0));
+                Same(fromClub, paid.Now, $"wages from the club's budget with {inPurse} in the academy's purse");
+                Same(main + reserves, paid.Now + rest.Now, "all wages");
+                Check(paid.Covered && rest.Covered, "wages the club can pay counted as too much");
+            }
+
+            // What the game itself does with an empty purse.
+            purse.WageBudget = -(int)reserves;
+            FinancesEventEngine.CoverAcademyWageDebt(CreatorDataEmails.Emails);
+            Same(main, (long)DataFinances.WageBudget, "the club's wage budget after paying for the academy");
+            Same(0, purse.WageBudget, "the academy's purse after the club paid");
+        }
+        finally { (DataFinances.WageBudget, purse.WageBudget) = (budget, own); }
+        yield break;
     }
 
     private static IEnumerable<Wait> Replies()
@@ -154,6 +215,8 @@ internal static class ContractRenewalTests
             Check(Active<TMP_Text>().Any(text => text.text.StartsWith($"Monthly wages  ${now:N0} now  →  ${after:N0} after")),
                 "the preview did not show the club's monthly payroll and the cost of the selected changes");
 
+            // The game's clock moves on by minutes while the window is open. That is still the same day.
+            GlobalValues.CurrentDate = GlobalValues.CurrentDate.AddMinutes(1);
             Click("Send offers");
             var sent = DataOffers.ContractOffers.Snapshot().Skip(offerCount).ToArray();
             Same(3, sent.Length, "the number of offers queued with the game");

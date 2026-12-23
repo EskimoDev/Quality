@@ -24,25 +24,31 @@ internal static class Contracts
     internal static List<Ending> Reaching(DateTime after, DateTime to)
     {
         var ending = new List<Ending>();
-        foreach (var team in new[] { GlobalValues.DataTeam, GlobalValues.DataTeam?.GetAcademyTeam() })
+        foreach (var (person, inAcademy, end) in Running(TypeContract.FULLTIME))
         {
-            if (team == null) continue;
-            foreach (var person in team.GetAllMembers())
-            {
-                if (person.Contract is not { IsContract: true, TypeContract: TypeContract.FULLTIME } contract || HasSigned(person)) continue;
-                var end = new DateTime(contract.EndDate.Ticks).Date;
-                // If a long skip passed two of them, only the last one is news.
-                var months = Notice.Where(m => end.AddMonths(-m) > after && end.AddMonths(-m) <= to).DefaultIfEmpty(0).Min();
-                if (months > 0) ending.Add(new(person, team.Id != GlobalValues.TeamId, months));
-            }
+            // If a long skip passed two of them, only the last one is news.
+            var months = Notice.Where(m => end.AddMonths(-m) > after && end.AddMonths(-m) <= to).DefaultIfEmpty(0).Min();
+            if (months > 0) ending.Add(new(person, inAcademy, months));
         }
         return ending.OrderBy(e => e.MonthsLeft).ThenBy(e => e.InAcademy).ThenBy(e => e.IsStaff).ToList();
     }
 
-    // Someone who has already agreed to a new contract, here or elsewhere, has nothing left to decide.
-    private static bool HasSigned(DataUser person)
+    /// <summary>Everyone in the main team and the academy on this kind of contract, with the day it ends, unless what comes next is already agreed.</summary>
+    internal static IEnumerable<(DataUser Person, bool InAcademy, DateTime End)> Running(TypeContract type)
     {
-        foreach (var offer in DataOffers.ContractTransfers) if (offer.UserId == person.Id && offer.TransferDate.Ticks >= GlobalValues.CurrentDate.Ticks) return true;
+        foreach (var team in new[] { GlobalValues.DataTeam, GlobalValues.DataTeam?.GetAcademyTeam() })
+        {
+            if (team == null) continue;
+            foreach (var person in team.GetAllMembers().Snapshot())
+                if (person.Contract is { IsContract: true } contract && contract.TypeContract == type && !HasSigned(person))
+                    yield return (person, team.Id != GlobalValues.TeamId, new DateTime(contract.EndDate.Ticks).Date);
+        }
+    }
+
+    // Someone who has already agreed to a new contract, here or elsewhere, has nothing left to decide. The deal can wait past its date for a tournament.
+    internal static bool HasSigned(DataUser person)
+    {
+        foreach (var offer in DataOffers.ContractTransfers) if (offer._isActiveNegolations && offer.UserId == person.Id) return true;
         return false;
     }
 }

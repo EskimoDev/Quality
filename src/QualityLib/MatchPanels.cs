@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
+using TMPro;
 using UnityEngine;
 
 namespace QualityLib;
@@ -20,6 +21,22 @@ public static class MatchPanels
     {
         Plugin.Need("panels before a match", typeof(MatchWindowPatch));
         All.Add(new(modId, isShown, draw, order));
+    }
+
+    private static RectTransform? _box;
+    private static TMP_Text? _versus;
+
+    internal static void Follow(RectTransform box, RectTransform versus) => (_box, _versus) = (box, versus.GetComponentInChildren<TMP_Text>(true));
+
+    /// <summary>The game moves its VS up when the odds are shown. The panels get smaller for as long as there is less room above it.</summary>
+    internal static void Tick()
+    {
+        const float gap = 14f, smallest = 0.6f;
+        if (_box == null || _versus == null || !_box.gameObject.activeInHierarchy || _box.rect.height <= 0f) return;
+        var window = _box.parent.GetComponent<RectTransform>();
+        var top = window.InverseTransformPoint(_versus.transform.TransformPoint(_versus.textBounds.max)).y;
+        var scale = Mathf.Clamp((_box.localPosition.y - top - gap) / _box.rect.height, smallest, 1f);
+        if (Mathf.Abs(scale - _box.localScale.x) > 0.001f) _box.localScale = new Vector3(scale, scale, 1f);
     }
 }
 
@@ -47,6 +64,7 @@ internal static class MatchWindowPatch
                 Ui.Safely($"{entry.ModId}'s part of the match window", () => { if (entry.IsShown()) entry.Draw(match, panel); });
             box.sizeDelta = new Vector2(Width, panel.Height);
             box.anchoredPosition = new Vector2(0f, Middle - Top);
+            MatchPanels.Follow(box, __instance._vsRt);
         }
         catch (Exception e) { Plugin.Logger.LogError($"Could not add to the match window: {e}"); }
     }

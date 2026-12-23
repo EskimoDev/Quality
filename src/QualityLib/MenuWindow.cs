@@ -40,8 +40,12 @@ internal static class SettingsButton
 {
     private static RectTransform? _button;
 
-    // The click that closed Settings may have come after our Update.
-    private static void Postfix() => Ui.Safely("the settings button", Refresh);
+    private static void Postfix()
+    {
+        TextFieldTab.Finish();
+        // The click that closed Settings may have come after our Update.
+        Ui.Safely("the settings button", Refresh);
+    }
 
     internal static void Redraw()
     {
@@ -325,7 +329,7 @@ internal sealed class MenuWindow
                 Ui.Rule(content, 0f, y + above + 34f, width);
                 return above + 48f;
             case NoteRow note:
-                return Wrapped(content, note.Text(), 18f, 0f, y, width) + Gap;
+                return Wrapped(content, note.Text(), 18f, 0f, y, width, plain: note.IsPlain) + Gap;
             case PanelRow section:
                 var panel = section.Show(content, y, Changed);
                 _panels.Add(panel);
@@ -351,9 +355,10 @@ internal sealed class MenuWindow
         return Mathf.Max(used, ControlHeight) + Gap;
     }
 
-    private static float Wrapped(RectTransform content, string value, float size, float x, float y, float width, Color? color = null)
+    private static float Wrapped(RectTransform content, string value, float size, float x, float y, float width, Color? color = null, bool plain = false)
     {
         var text = Ui.Text(content, value, size, color ?? Look.Soft, TextAlignmentOptions.TopLeft);
+        if (plain) text.richText = text.parseCtrlCharacters = false;
         text.textWrappingMode = TextWrappingModes.Normal;
         var height = text.GetPreferredValues(value, width, 0f).y;
         Ui.Place(text.rectTransform, x, y, width, height);

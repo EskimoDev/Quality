@@ -35,8 +35,24 @@ internal static class Hooks
     internal static bool IsTaken(MethodBase method, string patch)
     {
         if (Harmony.GetPatchInfo(method) != null || !LeavesTheGame(method)) return false;
-        Plugin.Logger.LogWarning($"{patch} is off: another mod has replaced {method.DeclaringType?.Name}.{method.Name}, and changing it too would crash the game.");
+        Plugin.Logger.LogWarning($"{patch} is off: another mod has replaced {NameOf(method)}, and changing it too would crash the game.");
         return true;
+    }
+
+    internal static string NameOf(MethodBase method) => $"{method.DeclaringType?.Name}.{method.Name}";
+
+    /// <summary>The game functions that more than one mod changes, or every changed function whose name contains the text. Quality and its parts count as one mod.</summary>
+    internal static IEnumerable<string> Changed(string text = "")
+    {
+        foreach (var method in Harmony.GetAllPatchedMethods().OrderBy(m => m.FullDescription()).ToList())
+        {
+            var hooks = Harmony.GetPatchInfo(method);
+            var name = NameOf(method);
+            var shared = hooks.Owners.Select(o => o.StartsWith("eskimodev.") ? "eskimodev" : o).Distinct().Count() > 1;
+            if (text == "" ? !shared : !name.Contains(text, StringComparison.OrdinalIgnoreCase)) continue;
+            string List(string kind, IEnumerable<Patch> list) => string.Concat(list.Select(h => $"; {kind} {h.owner} ({h.priority})"));
+            yield return $"{name}{List("before", hooks.Prefixes)}{List("after", hooks.Postfixes)}{List("rewritten by", hooks.Transpilers)}{List("finally", hooks.Finalizers)}";
+        }
     }
 
     /// <summary>True if another mod has changed the function, through Harmony or with a jump of its own.</summary>

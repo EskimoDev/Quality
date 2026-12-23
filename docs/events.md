@@ -81,3 +81,30 @@ Saved.Value.Wins++;
 - **Make one per mod**, when your mod loads. Ids that differ only in capital letters count as the same id. `Value` throws in the main menu, because no career is open there.
 
 If you rename or remove a property later, old careers still load. Missing values keep their defaults.
+
+## Do something on a later day
+
+```csharp
+// When your mod loads:
+Later.Register("my.mod.id", "review", playerId => Log.LogInfo($"Review player {playerId}"));
+
+// On the main thread while a career is open, once the player asks:
+var id = Later.In("my.mod.id", 7, "review", player.Id);
+// Or choose a future System.DateTime with Later.On("my.mod.id", date, "review", player.Id).
+var waiting = Later.Pending("my.mod.id");
+Later.Cancel("my.mod.id", id);
+```
+
+The name belongs to your mod. Data is optional text. Asking again with the same name and data gives back the waiting call's id and keeps its date. Pass `allowDuplicate: true` to make another call.
+
+Calls run after the game works out the new day, also during a skip. If the date was passed over, the call runs on the first day played after it. Each call is taken out before the handler runs. A handler that fails is logged.
+
+Each career saves its own waiting calls. Calls without a handler are kept for 60 in-game days from the first day the library finds the handler missing, then dropped if the handler is still gone.
+
+## Add a line to Key events on Home
+
+```csharp
+KeyEvents.Add("The scouting review is ready.", Tone.Good, days: 3);
+```
+
+Call this on the main thread in an open career. Use `Tone.Normal`, `Tone.Good` or `Tone.Bad`. Today counts as the first day. The game takes the line down when its days run out. Lines are kept only in the open scene and are gone when the career reloads.

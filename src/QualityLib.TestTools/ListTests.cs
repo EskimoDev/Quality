@@ -18,7 +18,7 @@ internal static class ListTests
     {
         Tests.Register("speed: Mail looks the same", Mod, Mail, fresh: true);
         Tests.Register("speed: Talk looks the same", Mod, Talk, fresh: true);
-        TestCommands.Register("clicks", "clicks <count>: opens that many emails and conversations one after another, and says how long a click takes with and without the shortcut.", a => Clicks(int.Parse(a[0])));
+        TestCommands.Register("clicks", "clicks <count>: times email and conversation clicks with the Speed shortcuts off and on, including the custom picture search.", a => Clicks(int.Parse(a[0])));
     }
 
     /// <summary>Everything a player can see on a page: words, pictures, colours, and which buttons work. Pictures fade in, so not how far they are.</summary>
@@ -128,37 +128,53 @@ internal static class ListTests
 
     private static IEnumerable<Wait> Clicks(int count)
     {
-        foreach (var on in new[] { false, true })
+        Check(count > 0, "give a positive number of clicks");
+        using var settings = new Settings();
+        try
         {
-            Set(Mod, "FasterMessages", on);
-            GamePages.Open("inbox");
-            yield return PageReady("inbox", 0.5f);
-            var watch = new System.Diagnostics.Stopwatch();
-            for (var i = 0; i < count; i++)
+            Set(Mod, "FasterPictures", false);
+            foreach (var messages in new[] { false, true })
             {
-                var rows = Active<EmailRow>();
-                if (rows.Length == 0) break;
-                watch.Start();
-                rows[i % Math.Min(rows.Length, 10)].OnClick();
-                watch.Stop();
-                yield return Wait.Pause(0f);
+                Set(Mod, "FasterMessages", messages);
+                foreach (var wait in Measure("inbox", "Mail", messages, false, () => Active<EmailRow>().Take(10).ToArray(), row => row.OnClick())) yield return wait;
             }
-            TestCommands.Print($"Mail with the shortcut {(on ? "on" : "off")}: {watch.Elapsed.TotalMilliseconds / count:0.0} ms a click, {DataEmails.Emails.Count} emails");
-
-            GamePages.Open("talk");
-            yield return PageReady("talk", 0.5f);
-            watch.Reset();
-            for (var i = 0; i < count; i++)
+            foreach (var (messages, pictures) in new[] { (false, false), (true, false), (true, true) })
             {
-                var rows = Active<TalkRow>();
-                if (rows.Length == 0) break;
-                watch.Start();
-                rows[i % rows.Length].OnClick();
-                watch.Stop();
-                yield return Wait.Pause(0f);
+                Set(Mod, "FasterMessages", messages);
+                Set(Mod, "FasterPictures", pictures);
+                foreach (var wait in Measure("talk", "Talk", messages, pictures, Active<TalkRow>, row => row.OnClick())) yield return wait;
             }
-            TestCommands.Print($"Talk with the shortcut {(on ? "on" : "off")}: {watch.Elapsed.TotalMilliseconds / count:0.0} ms a click, {DataTalks.Talks.Count} conversations");
         }
-        GamePages.Open("home");
+        finally { GamePages.Open("home"); }
+
+        IEnumerable<Wait> Measure<T>(string page, string label, bool messages, bool pictures, Func<T[]> rows, Action<T> click)
+        {
+            GamePages.Open(page);
+            yield return PageReady(page, 0.5f);
+            var shown = rows();
+            if (shown.Length == 0) { TestCommands.Print($"{label}: no rows to click"); yield break; }
+
+            // Read the same messages and let each setting draw them once before timing repeat clicks.
+            var repeat = Math.Min(shown.Length, count);
+            for (var i = 0; i < repeat; i++)
+            {
+                click(rows()[i]);
+                yield return Wait.Pause(0f);
+            }
+
+            var watch = new System.Diagnostics.Stopwatch();
+            var kept = PictureMissPatch.Kept;
+            for (var i = 0; i < count; i++)
+            {
+                var row = rows()[i % repeat];
+                watch.Start();
+                click(row);
+                watch.Stop();
+                yield return Wait.Pause(0f);
+            }
+            TestCommands.Print($"{label} (faster messages {On(messages)}, faster pictures {On(pictures)}): {watch.Elapsed.TotalMilliseconds / count:0.0} ms a click across {repeat} rows, {PictureMissPatch.Kept - kept} disk searches skipped");
+        }
+
+        static string On(bool enabled) => enabled ? "on" : "off";
     }
 }

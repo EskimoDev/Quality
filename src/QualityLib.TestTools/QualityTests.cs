@@ -51,7 +51,7 @@ internal static class QualityTests
         Now("menu: reset covers every setting", ResetCoversAll);
         Now("settings: a choice that doesn't exist", UnknownChoice);
 
-        Now("cheats: match results", MatchResults);
+        Now("cheats: match results", MatchResults, fresh: true);
         Now("cheats: offers accepted", OffersAccepted);
         Now("cheats: selling at any price", Selling);
         Now("cheats: sponsors sign", SponsorsSign);
@@ -381,20 +381,38 @@ internal static class QualityTests
 
     private static void MatchResults()
     {
-        const int Matches = 24;
+        // Earlier tournament tests can leave an academy with their own squad. Start from the clean save.
+        var rival = DataTeams.ERSTable().Snapshot().First(t => !DataTeam.IsOwnedByUser(t) && !MatchesEngine.CannotFieldFive(t));
         foreach (var (team, setting) in new[] { (GlobalValues.DataTeam, "MainTeamMatches"), (Academy(), "AcademyMatches") })
         {
-            var (usual, played) = (0, 0);
-            // A weak team can lose 24 in a row by chance, so keep playing until there is a win and a loss.
-            while (played < Matches * 10 && (usual == 0 || usual == played)) (usual, played) = (usual + Wins(team, Matches), played + Matches);
-            Check(usual > 0 && usual < played, $"{team.Name} won {usual} of {played} without cheats, so this test proves nothing");
-            Set("Cheats:Enabled", true);
-            Set(setting, "Win");
-            Same(Matches, Wins(team, Matches), $"wins for {team.Name} on Win");
-            Set(setting, "Lose");
-            Same(0, Wins(team, Matches), $"wins for {team.Name} on Lose");
-            Set("Cheats:Enabled", false);
+            Check(!MatchesEngine.CannotFieldFive(team), $"{team.Name} has fewer than five players in the clean squad");
+            foreach (var first in new[] { true, false })
+                foreach (var wins in new[] { true, false })
+                {
+                    Set(setting, wins ? "Win" : "Lose");
+                    // Feed the same result into both runs. The game can roll all losses for a weak squad even with cheats off.
+                    Set("Cheats:Enabled", false);
+                    Same(!wins, Won(), $"whether {team.Name} won with cheats off");
+                    Set("Cheats:Enabled", true);
+                    Same(wins, Won(), $"whether {team.Name} won on {(wins ? "Win" : "Lose")}");
+
+                    bool Won()
+                    {
+                        var match = new DataMatch
+                        {
+                            Team1Id = first ? team.Id : rival.Id, Team2Id = first ? rival.Id : team.Id,
+                            SeriesType = SeriesType.Bo3, Date = GlobalValues.CurrentDate,
+                        };
+                        var result = MatchesEngine.ForceSeries(match, first != wins);
+                        var maps = MatchesEngine.Instance.GenerateSeriesMaps(match, result, 0).Snapshot();
+                        var won = maps.Count(map => map.GetTeamScore(team.Id) > map.GetTeamScore(rival.Id));
+                        Check(maps.Count is 2 or 3 && (won == 2 || maps.Count - won == 2), "the game didn't finish the best-of-three");
+                        return won == 2;
+                    }
+                }
+            Set(setting, "Normal");
         }
+        Set("Cheats:Enabled", false);
     }
 
     private static void OffersAccepted()

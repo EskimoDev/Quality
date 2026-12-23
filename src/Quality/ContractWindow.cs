@@ -21,9 +21,17 @@ internal sealed class ContractWindow
     internal static void Add()
     {
         ScreenButtons.Add(Plugin.Id, "Contracts", Open,
-            () => (GamePages.Current is "squad" or "staffsquad") && Available && !GamePages.IsCovered());
+            () => (GamePages.Current is "squad" or "staffsquad") && Available && IsOwnTeam() && !GamePages.IsCovered());
         ModMenu.Page(Plugin.Id, "Quality").SubPage("Contracts")
             .Button("Offer renewals to players and staff", "Open Contracts", Open);
+    }
+
+    /// <summary>Squad and Staff show other clubs as well, and the window is only about yours.</summary>
+    private static bool IsOwnTeam()
+    {
+        var page = MainWindows._instance._currentWindow;
+        var team = page?.TryCast<SquadWindow>()?._team ?? page?.TryCast<SquadStaffWindow>()?._team;
+        return team == null || team.Id == GlobalValues.TeamId || team.Id == GlobalValues.DataTeam?.GetAcademyTeam()?.Id;
     }
 
     private static void Open()
@@ -98,18 +106,13 @@ internal sealed class ContractWindow
     {
         if (!GetTerms(out var terms)) return ("Enter a whole percentage of 0 or more.", Tone.Bad);
         var (main, academy) = _renewals.Project(_selected, terms);
-        var alreadyOver = BudgetScope(main.Now > main.Budget, _renewals.HasAcademy && academy.Now > academy.Budget);
-        var selectionOver = BudgetScope(!main.Covered && main.After > main.Now,
-            _renewals.HasAcademy && !academy.Covered && academy.After > academy.Now);
+        var selectionOver = !main.Covered && main.After > main.Now;
         var text = $"Monthly wages  {Money(main.Now + academy.Now)} now  →  {Money(main.After + academy.After)} after\n"
-            + $"{_selected.Count} selected · {_length} mo · Wage budgets  {Money(main.Budget)} main"
-            + (_renewals.HasAcademy ? $", {Money(academy.Budget)} academy" : "");
-        if (alreadyOver != null) text += $"\nAlready over budget for {alreadyOver}.";
-        if (selectionOver != null) text += $"\nSelected offers increase the wage shortfall for {selectionOver}.";
-        return (text, selectionOver != null ? Tone.Bad : Tone.Soft);
-
-        static string? BudgetScope(bool main, bool academy) => main && academy ? "the main club and academy"
-            : main ? "the main club" : academy ? "the academy" : null;
+            + $"{_selected.Count} selected · {_length} mo · Wage budget  {Money(main.Budget)}"
+            + (academy.Budget > 0 ? $", and {Money(academy.Budget)} in the academy's own purse" : "");
+        if (main.Now > main.Budget) text += "\nAlready over the wage budget.";
+        if (selectionOver) text += "\nThe selected offers go over the wage budget.";
+        return (text, selectionOver ? Tone.Bad : Tone.Soft);
     }
 
     private void Send()

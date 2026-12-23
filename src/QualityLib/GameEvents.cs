@@ -106,6 +106,11 @@ public static class GameEvents
             Career++;
             Waiting.Clear();
             Skips.Forget();
+            ModPages.Forget();
+            TeamButtons.Clear();
+            PlayerTabs.Forget();
+            TopPlayerEmails.Forget();
+            RecentMatches.Forget();
             return;
         }
 

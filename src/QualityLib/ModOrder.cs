@@ -58,12 +58,14 @@ internal static class ModOrder
     }
 
     /// <summary>
-    /// Fills the page again and keeps it last in the menu. Only the rows are replaced: "Reset page" is going through the page's settings when
-    /// it gets here.
+    /// Fills the page again and keeps it last in the menu, after QualityLib's own page. Only the rows are replaced: "Reset page" is going through
+    /// the page's settings when it gets here.
     /// </summary>
     internal static void Refresh()
     {
+        ModMenu.Pages.Remove(ProblemReport.Page);
         ModMenu.Pages.Remove(Page);
+        ModMenu.Pages.Add(ProblemReport.Page);
         Page.Rows.Clear();
         var mods = Mods;
         if (mods.Count < 2) return;

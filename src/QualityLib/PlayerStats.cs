@@ -29,6 +29,12 @@ public readonly record struct PlayerStats
 
     public int ClutchesWon { get; private init; }
 
+    /// <summary>Clutches won and lost. Zero in a past year that an older version of the library has read.</summary>
+    public int ClutchesPlayed { get; private init; }
+
+    /// <summary>Kills with the AWP. Zero in a past year that an older version of the library has read.</summary>
+    public int SniperKills { get; private init; }
+
     // Rating times rounds, so that it adds up. Watched and skipped maps are rated against their own averages, which a sum no longer shows.
     private double Score { get; init; }
 
@@ -51,7 +57,8 @@ public readonly record struct PlayerStats
     {
         Maps = a.Maps + b.Maps, Rounds = a.Rounds + b.Rounds, Kills = a.Kills + b.Kills, Deaths = a.Deaths + b.Deaths, Assists = a.Assists + b.Assists,
         Damage = a.Damage + b.Damage, KastRounds = a.KastRounds + b.KastRounds, OpeningKills = a.OpeningKills + b.OpeningKills,
-        OpeningDeaths = a.OpeningDeaths + b.OpeningDeaths, MultiKillRounds = a.MultiKillRounds + b.MultiKillRounds, ClutchesWon = a.ClutchesWon + b.ClutchesWon, Score = a.Score + b.Score,
+        OpeningDeaths = a.OpeningDeaths + b.OpeningDeaths, MultiKillRounds = a.MultiKillRounds + b.MultiKillRounds, ClutchesWon = a.ClutchesWon + b.ClutchesWon,
+        ClutchesPlayed = a.ClutchesPlayed + b.ClutchesPlayed, SniperKills = a.SniperKills + b.SniperKills, Score = a.Score + b.Score,
     };
 
     /// <summary>One player on one map.</summary>
@@ -62,6 +69,7 @@ public readonly record struct PlayerStats
             Maps = 1, Rounds = map.RoundCount, Kills = map.Kills, Deaths = map.Deaths, Assists = map.Assists, Damage = map.Damage, KastRounds = map.KASTCount,
             OpeningKills = map.EntryStats?.Kills ?? 0, OpeningDeaths = map.EntryStats?.Deaths ?? 0,
             MultiKillRounds = MultiKills(map._multiKillCounts), ClutchesWon = Clutches(map._clutchStatsByType),
+            ClutchesPlayed = Clutches(map._clutchStatsByType, all: true), SniperKills = AwpKills(map.WeaponStats),
         };
         return stats.Rated(map.CountsAsLiveSim);
     }
@@ -74,6 +82,7 @@ public readonly record struct PlayerStats
             Maps = total.MapPlayed, Rounds = total.RoundsPlayed, Kills = total.Kills, Deaths = total.Deaths, Assists = total.Assists, Damage = total.Damage,
             KastRounds = total.KASTCount, OpeningKills = total.EntryStats?.Kills ?? 0, OpeningDeaths = total.EntryStats?.Deaths ?? 0,
             MultiKillRounds = MultiKills(total._multiKillCounts), ClutchesWon = Clutches(total._clutchStatsByType),
+            ClutchesPlayed = Clutches(total._clutchStatsByType, all: true), SniperKills = AwpKills(total.WeaponStats),
         };
         stats = stats.Rated(watched: false);
         return stats with { Score = stats.Score + WatchedMaps.Change(total, playerId) };
@@ -83,7 +92,7 @@ public readonly record struct PlayerStats
     internal static double WatchedChange(MapRecord map) => Of(map) is var stats ? stats.Score - stats.Rated(watched: false).Score : 0;
 
     internal string Pack() => Maps == 0 ? "" : string.Join(",", new[] { Maps, Rounds, Kills, Deaths, Assists, Damage, KastRounds, OpeningKills, OpeningDeaths, MultiKillRounds, ClutchesWon }.Select(n => n.ToString(CultureInfo.InvariantCulture)))
-        + "," + Score.ToString("0.#", CultureInfo.InvariantCulture);
+        + FormattableString.Invariant($",{Score:0.#},{ClutchesPlayed},{SniperKills}"); // The last two came later, so they go after the rest.
 
     internal static PlayerStats Unpack(string line)
     {
@@ -93,6 +102,7 @@ public readonly record struct PlayerStats
         {
             Maps = (int)n[0], Rounds = (int)n[1], Kills = (int)n[2], Deaths = (int)n[3], Assists = (int)n[4], Damage = (int)n[5], KastRounds = (int)n[6],
             OpeningKills = (int)n[7], OpeningDeaths = (int)n[8], MultiKillRounds = (int)n[9], ClutchesWon = (int)n[10], Score = n[11],
+            ClutchesPlayed = n.Length > 12 ? (int)n[12] : 0, SniperKills = n.Length > 13 ? (int)n[13] : 0,
         };
     }
 
@@ -103,12 +113,15 @@ public readonly record struct PlayerStats
         return count;
     }
 
-    private static int Clutches(Il2CppSystem.Collections.Generic.Dictionary<int, ClutchStats>? kinds)
+    private static int Clutches(Il2CppSystem.Collections.Generic.Dictionary<int, ClutchStats>? kinds, bool all = false)
     {
         var count = 0;
-        if (kinds != null) foreach (var kind in kinds) count += kind.Value.Successes;
+        if (kinds != null) foreach (var kind in kinds) count += all ? kind.Value.Attempts : kind.Value.Successes;
         return count;
     }
+
+    private static int AwpKills(WeaponStatsContainer? weapons) =>
+        weapons?._data is { } kinds && kinds.TryGetValue(WeaponType.AWP, out var awp) && awp != null ? awp.Kills : 0;
 
     // What an average player does each round, measured in the game. Matches the player watches are played out in full, and come out differently.
     private readonly record struct Average(double Kills, double Deaths, double Assists, double Damage, double Kast, double Opening, double Multi, double Clutch);

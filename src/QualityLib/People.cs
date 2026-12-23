@@ -70,7 +70,7 @@ public static class People
     internal static bool IsMoraleHeld(MentalStatus morale)
     {
         if (_moraleHeld == null || GlobalValues.DataTeam == null) return false;
-        var day = GlobalValues.CurrentDate.Ticks;
+        var day = GlobalValues.CurrentDate.Date.Ticks;
         var known = _morale;
         var club = GlobalValues.DataTeam.Pointer;
         if (known.Day != day || known.Club != club) _morale = known = (day, club, OwnMorale());

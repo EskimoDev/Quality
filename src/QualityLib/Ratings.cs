@@ -45,6 +45,12 @@ public static class Ratings
     public static PlayerStats InTournaments(DataPlayer player, DateTime from, DateTime to, Func<DataTournament, bool>? counts = null) =>
         SumOf(player.Id, Tournaments(from, to), counts);
 
+    /// <summary>
+    /// What every player did in the matches of the last days, added up: those of today and of this many days before it. Leaves out qualifiers and
+    /// scrims. Null while the matches are still being read. Panels on Home and a <see cref="ModPage"/> are drawn again once they are there.
+    /// </summary>
+    public static IReadOnlyDictionary<string, PlayerStats>? InLastDays(int days) => RecentMatches.Of(days);
+
     internal static PlayerStats SumOf(string id, IEnumerable<DataTournament> tournaments, Func<DataTournament, bool>? counts = null)
     {
         var sum = default(PlayerStats);
@@ -68,11 +74,14 @@ public static class Ratings
         return players;
     }
 
+    // The game files tournaments under the day they end, and none takes longer than this.
+    private const int Longest = 45;
+
     /// <summary>Tournaments that ended in this period, or were being played at the end of it.</summary>
-    internal static IEnumerable<DataTournament> Tournaments(DateTime from, DateTime to)
-    {
-        // The game files them under the day they end, and none takes longer than this.
-        const int longest = 45;
-        return DataTournaments.GetByDateRange(new(from.Ticks), new(to.AddDays(longest).Ticks), null).Snapshot().Where(t => t.DateQualification.Ticks <= to.Ticks);
-    }
+    internal static IEnumerable<DataTournament> Tournaments(DateTime from, DateTime to) =>
+        DataTournaments.GetByDateRange(new(from.Ticks), new(to.AddDays(Longest).Ticks), null).Snapshot().Where(t => t.DateQualification.Ticks <= to.Ticks);
+
+    /// <summary>Whether <see cref="Tournaments"/> has this one in a period with this end, if it didn't end before the period.</summary>
+    internal static bool HadBegun(DataTournament tournament, DateTime to) =>
+        tournament.DateQualification.Ticks <= to.Ticks && tournament.DateEnd.Ticks <= to.AddDays(Longest).Ticks;
 }

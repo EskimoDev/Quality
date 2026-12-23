@@ -17,6 +17,9 @@ public static class Hotkeys
     private static Action<KeyCode>? _listener;
     private static int _escapeFrame = -1;
 
+    /// <summary>Whether Tab moves between text boxes while editing. On by default.</summary>
+    public static bool TabBetweenFields { get; set; } = true;
+
     /// <summary>
     /// Runs <paramref name="run"/> each time the key is pressed. Keys are ignored while the player is typing, or holding Ctrl, Alt or Shift.
     /// </summary>
@@ -39,8 +42,9 @@ public static class Hotkeys
         if (Input.anyKeyDown) Run(Input.GetKeyDown);
     }
 
-    internal static void Run(Func<KeyCode, bool> pressed)
+    internal static void Run(Func<KeyCode, bool> pressed, Func<KeyCode, bool>? held = null)
     {
+        var isHeld = held ?? Input.GetKey;
         if (pressed(KeyCode.Escape))
         {
             if (_escapeFrame == Time.frameCount) return;
@@ -50,6 +54,7 @@ public static class Hotkeys
                 if (IsTyping() || menu.CloseList()) return;
                 if (_listener == null) { menu.Close(); return; }
             }
+            else if (!IsTyping() && ModPages.GoBack()) { _escapeFrame = Time.frameCount; return; }
         }
         if (_listener is { } listener)
         {
@@ -62,20 +67,30 @@ public static class Hotkeys
             }
             return;
         }
-        if (IsTyping() || Held(KeyCode.LeftControl, KeyCode.RightControl) || Held(KeyCode.LeftAlt, KeyCode.RightAlt) || Held(KeyCode.LeftShift, KeyCode.RightShift)) return;
+        if (FocusedField() is { } field)
+        {
+            if (TabBetweenFields && pressed(KeyCode.Tab) && !pressed(KeyCode.Escape) && !pressed(KeyCode.Return)
+                && !pressed(KeyCode.KeypadEnter) && !Held(KeyCode.LeftControl, KeyCode.RightControl) && !Held(KeyCode.LeftAlt, KeyCode.RightAlt))
+                TextFieldTab.Queue(field, Held(KeyCode.LeftShift, KeyCode.RightShift));
+            return;
+        }
+        if (Held(KeyCode.LeftControl, KeyCode.RightControl) || Held(KeyCode.LeftAlt, KeyCode.RightAlt) || Held(KeyCode.LeftShift, KeyCode.RightShift)) return;
         Registered.Each(hotkey =>
         {
             var key = hotkey.Key.Value;
             if (key != KeyCode.None && pressed(key) && hotkey.When?.Invoke() != false) hotkey.Run();
         });
+
+        bool Held(KeyCode left, KeyCode right) => isHeld(left) || isHeld(right);
     }
 
-    private static bool Held(KeyCode left, KeyCode right) => Input.GetKey(left) || Input.GetKey(right);
+    private static bool IsTyping() => FocusedField() != null;
 
-    private static bool IsTyping()
+    private static TMP_InputField? FocusedField()
     {
         var selected = EventSystem.current?.currentSelectedGameObject;
-        return selected != null && selected.GetComponent<TMP_InputField>()?.isFocused == true;
+        var field = selected != null ? selected.GetComponent<TMP_InputField>() : null;
+        return field != null && field.isFocused ? field : null;
     }
 }
 
@@ -106,8 +121,6 @@ internal static class EscapePatch
 [HarmonyPatch(typeof(DG.Tweening.Core.DOTweenComponent), "Update")]
 internal static class FramePatch
 {
-    private static int _frame;
-
     private static void Postfix()
     {
         Ui.Safely("game events", GameEvents.Tick);
@@ -117,10 +130,11 @@ internal static class FramePatch
         Ui.Safely("messages", Messages.Tick);
         Ui.Safely("keys", Hotkeys.Tick);
         Ui.Safely("shop locks", ShopLockPatch.Refresh);
+        Ui.Safely("the last matches", RecentMatches.Tick);
         Ui.Safely("Home panels", HomePanels.Tick);
         Ui.Safely("pages", ModPages.Tick);
         Ui.Safely("past years", Seasons.Tick);
-        if (++_frame % 15 != 0) return;
-        Ui.Safely("screen buttons", ScreenButtons.Refresh);
+        Ui.Safely("screen buttons", ScreenButtons.Tick);
+        Ui.Safely("panels before a match", MatchPanels.Tick);
     }
 }

@@ -6,7 +6,7 @@ namespace Quality;
 /// <summary>Settings that make the game itself faster.</summary>
 internal sealed class Faster
 {
-    private readonly ConfigEntry<bool> _market, _messages, _trophies, _intro, _autosaves;
+    private readonly ConfigEntry<bool> _market, _messages, _pictures, _trophies, _intro, _autosaves;
     private readonly ConfigEntry<int> _pause;
 
     internal Faster(ConfigFile file)
@@ -15,6 +15,7 @@ internal sealed class Faster
         _pause = file.Bind(s, "PauseBetweenDays", 200, "Milliseconds the game waits after each day. Its own pause is 1000.");
         _market = file.Bind(s, "FasterTransferMarket", true, "Remembers how strong players are while other clubs do their transfers. Results stay the same.");
         _messages = file.Bind(s, "FasterMessages", true, "Draws only what changed when you open an email or a conversation.");
+        _pictures = file.Bind(s, "FasterPictures", true, "Remembers which portraits and logos have no custom picture.");
         _trophies = file.Bind(s, "FasterTrophies", true, "Remembers what trophy boards show of past years.");
         _intro = file.Bind(s, "SkipIntro", false, "Goes straight to the main menu when the game starts.");
         _autosaves = file.Bind(s, "FewerAutosaves", false, "Saves every three days on ordinary Continue. A crash or power cut can lose more progress.");
@@ -22,8 +23,8 @@ internal sealed class Faster
         Apply();
     }
 
-    private void Apply() => (Speed.PauseBetweenDays, Speed.FasterTransferMarket, Speed.FasterMessages, Speed.FasterTrophies, Speed.SkipIntro, Speed.FewerAutosaves) =
-        (_pause.Value / 1000f, _market.Value, _messages.Value, _trophies.Value, _intro.Value, _autosaves.Value);
+    private void Apply() => (Speed.PauseBetweenDays, Speed.FasterTransferMarket, Speed.FasterMessages, Speed.FasterPictures, Speed.FasterTrophies, Speed.SkipIntro, Speed.FewerAutosaves) =
+        (_pause.Value / 1000f, _market.Value, _messages.Value, _pictures.Value, _trophies.Value, _intro.Value, _autosaves.Value);
 
     internal void AddPage() => ModMenu.Page(Plugin.Id, "Quality").SubPage("Speed")
         .Note("Makes the game itself faster.")
@@ -33,6 +34,7 @@ internal sealed class Faster
         .Toggle("Fewer autosaves", _autosaves, "Saves every three days on ordinary Continue. Match saves, month changes and the end of a skip still save. A crash or power cut can lose more progress.")
         .Header("Pages")
         .Toggle("Faster Mail and Talk", _messages, "The game draws the whole list again each time you open a message. This draws only the ones that changed.")
+        .Toggle("Faster portraits and logos", _pictures, "Stops the game looking on disk again and again for custom pictures that aren't there.")
         .Toggle("Faster trophy boards", _trophies, "A club's details and Statistics open every past season to show trophies. This remembers them after the first time.")
         .Header("Starting the game")
         .Toggle("Skip the intro", _intro, "Goes straight to the main menu, without the opening video. Counts from the next start.");

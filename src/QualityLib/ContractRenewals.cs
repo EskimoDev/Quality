@@ -33,7 +33,7 @@ public sealed class ContractRenewals
 
     public IReadOnlyList<Member> Members { get; }
 
-    /// <summary>Wages are charged to separate first-team and academy budgets.</summary>
+    /// <summary>The academy has a purse of its own, but the game takes whatever that can't pay from the club's wage budget.</summary>
     public bool HasAcademy { get; }
 
     /// <summary>True when the game is in a career and can take new offers.</summary>
@@ -47,7 +47,7 @@ public sealed class ContractRenewals
     {
         _club = club;
         _career = GameEvents.Career;
-        _today = new DateTime(GlobalValues.CurrentDate.Ticks);
+        _today = Today;
         _wageLimit = WageLimit();
         _mainBudget = DataFinances.LedgerOfUserSquad(club)?.WageBudget ?? 0;
         var academy = club.GetAcademyTeam();
@@ -80,9 +80,12 @@ public sealed class ContractRenewals
         }
     }
 
+    // The game's clock also moves on by minutes while nothing happens.
+    private static DateTime Today => new DateTime(GlobalValues.CurrentDate.Ticks).Date;
+
     private int MonthsLeft(DateTime end)
     {
-        var today = _today.Date;
+        var today = _today;
         if (end <= today) return 0;
         var months = (end.Year - today.Year) * 12 + end.Month - today.Month;
         if (today.AddMonths(months) < end) return months + 1;
@@ -101,7 +104,10 @@ public sealed class ContractRenewals
         return (int)Math.Clamp(wage, 0, _wageLimit);
     }
 
-    /// <summary>Projects the monthly payroll if all selected, eligible offers take effect.</summary>
+    /// <summary>
+    /// Projects the monthly payroll if all selected, eligible offers take effect. The first is what the club's wage budget pays, and includes the
+    /// part of the academy's wages that its own purse can't. The second is what that purse pays.
+    /// </summary>
     public (Payroll Main, Payroll Academy) Project(IReadOnlySet<string> selected, Terms terms)
     {
         long mainNow = 0, mainAfter = 0, academyNow = 0, academyAfter = 0;
@@ -111,7 +117,9 @@ public sealed class ContractRenewals
             if (member.InAcademy) { academyNow += member.Wage; academyAfter += after; }
             else { mainNow += member.Wage; mainAfter += after; }
         }
-        return (new(mainNow, mainAfter, _mainBudget), new(academyNow, academyAfter, _academyBudget));
+        var purse = Math.Max(0, _academyBudget);
+        long ownNow = Math.Min(academyNow, purse), ownAfter = Math.Min(academyAfter, purse);
+        return (new(mainNow + academyNow - ownNow, mainAfter + academyAfter - ownAfter, _mainBudget), new(ownNow, ownAfter, purse));
     }
 
     /// <summary>Sends each selected offer through the game's own engine. Call only in response to the player's Send click.</summary>
@@ -121,7 +129,7 @@ public sealed class ContractRenewals
         var sent = 0;
         var omitted = new List<Omission>();
         var sameDay = Available && GameEvents.Career == _career && GlobalValues.DataTeam?.Pointer == _club.Pointer
-            && GlobalValues.CurrentDate.Ticks == _today.Ticks;
+            && Today == _today;
         var months = Math.Clamp(terms.Months, MinMonths, MaxMonths);
         var date = sameDay ? ContractOfferPopup.ResolveReofferDate(default, GlobalValues.CurrentDate) : default;
         foreach (var member in Members)
@@ -192,7 +200,7 @@ public sealed class ContractRenewals
         if (DataOffers.HasActiveNegotiations(person)) return "Already in talks";
         if (IsBanned(DataOffers.BanTeams, teamId) || IsBanned(DataOffers.BanPlayers, person.Id)) return "Refusal cooldown";
         if (person.Contract is not { IsContract: true }) return "No current contract";
-        if (DataTalks.GetAllPromisesFromUser(person.Id).Snapshot().Any(p => p.FinishDate.Ticks >= GlobalValues.CurrentDate.Ticks
+        if (DataTalks.GetAllPromisesFromUser(person.Id).Snapshot().Any(p => p.FinishDate.Ticks >= Today.Ticks
             && p.Subject is DialogSubject.wage_demand or DialogSubject.contract_renewal or DialogSubject.contract_renewal_newcomer)) return "Contract promise";
 
         if (!ContractEngine.IsContractOfferBlocked(person)) return CanBeEmailed(person) ? null : "Can't be emailed";

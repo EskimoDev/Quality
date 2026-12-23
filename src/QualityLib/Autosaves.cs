@@ -29,13 +29,13 @@ internal static class Autosaves
         if (_attached) return;
         _attached = true;
         // The coroutine state below belongs to this version of the game.
-        if (GameCheck.Version != GameCheck.TestedOn) { GameCheck.Broke(Part); return; }
+        if (GameCheck.Version != GameCheck.TestedOn) { GameCheck.Broke(Part, $"only works on game version {GameCheck.TestedOn}"); return; }
         var patches = new[] { typeof(ContinueSaveScope), typeof(MeasuredSavePatch), typeof(CloudQuitSavePatch) };
         Plugin.Need(Part, patches);
         if (!Array.TrueForAll(patches, Plugin.IsAttached) || !Plugin.IsAttached(typeof(FramePatch)) ||
             !Plugin.IsAttached(typeof(SaveStartedPatch)) || !Plugin.IsAttached(typeof(SaveWrittenPatch)))
         {
-            GameCheck.Broke(Part);
+            GameCheck.Broke(Part, "something it needs is off");
             return;
         }
         try
@@ -43,7 +43,7 @@ internal static class Autosaves
             Application.wantsToQuit += (Func<bool>)BeforeQuit;
             _ready = true;
         }
-        catch (Exception e) { GameCheck.Broke(Part); Plugin.Logger.LogError($"Could not add the save before closing the game. {e}"); }
+        catch (Exception e) { GameCheck.Broke(Part, e.Message); Plugin.Logger.LogError($"Could not add the save before closing the game. {e}"); }
     }
 
     internal static bool KeepSave(int startingMonth)
