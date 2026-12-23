@@ -264,20 +264,7 @@ Open **QualityLib** near the bottom of the list on the left and click **Show** b
 
 ## With the iamgri mod
 
-Quality 0.11.0 was the last version tested with the [iamgri mod](https://www.nexusmods.com/esportsmanager2026/mods/86) (4.1.1), both as a skin and with its Realism Pack. Newer versions aren't tested with it for now. That mod does some of the same things in its own way:
-
-| Option in Quality | With the skin | With the Realism Pack |
-|---|---|---|
-| Income and sponsor emails | The skin can share out the monthly income itself | The same |
-| Flights, hotels and scout tips | Work | Nothing to answer. The pack books travel itself and sends no scout tips |
-| Tournament invitations | Work | The pack has its own. Reply on the tournament's page |
-| Unlock the whole shop | Doesn't work on the skin's shop page | The same |
-| Offers always accepted | Works | Players still refuse a wage far below what they expect |
-| Faster transfer market | Works | Off. The pack has its own version |
-| Home panels, ratings, transfer news, contract reminders | Off. The skin has its own. Your choices are kept for when it isn't installed | The same |
-| Everything else | Works | Works |
-
-Both mods use F1. Quality's page hotkeys are off until you turn them on, and you can give Home another key.
+Using Quality together with the [iamgri mod](https://www.nexusmods.com/esportsmanager2026/mods/86) isn't supported. The two do many of the same things in their own way, so pick the one you like best.
 
 ## What still stops a skip
 

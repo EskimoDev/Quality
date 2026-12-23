@@ -201,7 +201,7 @@ Automatic answers do what the game's own buttons do. Your options are kept outsi
 <details>
 <summary>Does it work with other mods?</summary>
 
-Quality was last tested with the [iamgri mod](https://www.nexusmods.com/esportsmanager2026/mods/86) in version 0.11.0. That mod has its own Home page, ratings, transfer news and contract reminders, so Quality turns those off while it's installed. [See what else changes](https://eskimodev.github.io/Quality/players#with-the-iamgri-mod).
+Using Quality together with the [iamgri mod](https://www.nexusmods.com/esportsmanager2026/mods/86) isn't supported. The two do many of the same things in their own way, so pick the one you like best.
 </details>
 
 <details>
