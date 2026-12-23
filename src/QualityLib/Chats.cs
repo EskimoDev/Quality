@@ -39,7 +39,7 @@ public readonly struct ChatQuestion
 public static class Chats
 {
     private const int MaxChats = 50, MaxSteps = 40;
-    private static readonly Rules<Func<ChatQuestion, ChatReply>> Registered = new("chat");
+    private static readonly Rules<Func<ChatQuestion, ChatReply>> Registered = new("chat", "chats");
 
     /// <summary>Adds a rule. The first rule that does not return Leave decides, including for follow-up questions.</summary>
     public static void Register(string modId, Func<ChatQuestion, ChatReply> rule) => Registered.Add(modId, rule);

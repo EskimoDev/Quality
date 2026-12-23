@@ -104,7 +104,7 @@ internal static class Bench
     private static void World() => Print($"{GlobalValues.CurrentDate.ToString("dd MMM yyyy")} world {Fingerprint()}");
 
     /// <summary>Says whether two careers are the same, player by player and club by club.</summary>
-    private static string Fingerprint()
+    internal static string Fingerprint()
     {
         var text = new System.Text.StringBuilder();
         foreach (var p in DataPlayers.List.Cast<Il2CppSystem.Collections.Generic.List<DataPlayer>>().Snapshot())

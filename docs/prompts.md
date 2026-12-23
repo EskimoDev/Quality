@@ -9,7 +9,7 @@ The game won't move to the next day while something needs an answer. With Qualit
 
 - Rules are asked what to do with each waiting prompt, and the answers are applied when the player presses Continue or skip.
 - Continue stays usable while every waiting prompt has an answer. Otherwise the game greys it out as usual.
-- Return `Leave` (or `null`, or `false`) for anything you don't handle. The first mod to give an answer decides.
+- Return `Leave` (or `null`, or `false`) for anything you don't handle. The first mod to give an answer decides, and the player picks [which mod is asked first](#when-several-mods-answer).
 - A rule added while rules are being asked starts with the next check.
 
 {: .warning }
@@ -114,6 +114,36 @@ DayAdvance.After(Id, () => CheckMySquad());
 ```
 
 Runs when the game has finished working out the new day, before the player or a skip carries on. Use it for things that should be ready on the day itself, such as before a match.
+
+## When several mods answer
+
+If two or more mods have rules, the menu gets a **Mod order** page, where the player moves mods up and down. You don't have to do anything for it. It uses the title of your menu page, or your plugin's name if you have none.
+
+- The highest mod that gives an answer decides. Your own rules stay in the order you registered them.
+- Mods the player hasn't placed yet come last, in the order they registered. A mod that was removed gets its place back when it returns.
+- Every `DayAdvance.Before` and `DayAdvance.After` runs, whatever the order. A higher mod only runs earlier.
+- Hotkeys ignore the order: every mod that uses the key reacts.
+- Events such as `DayAdvance.KeepSkipping` or those for match results aren't on the page, because they don't say which mod they come from. They are asked in the order mods subscribed.
+
+### Step aside for another mod
+
+If a feature of yours does the same as another mod, say so with a `Conflict`:
+
+```csharp
+// On your plugin class, so the other mod loads first:
+[BepInDependency("their.mod.id", BepInDependency.DependencyFlags.SoftDependency)]
+
+static readonly Conflict Theirs = new("their.mod.id", "it answers holiday requests of its own");
+
+page.Toggle("Give holidays", holidays).OffWhile(Theirs);
+
+Chats.Register(Id, chat => holidays.Value && !Theirs.IsActive && chat.Subject == DialogSubject.vacation ? ChatReply.Yes : ChatReply.Leave);
+```
+
+- `IsActive` is true while the other mod is running. Check it wherever the feature does its work, because QualityLib can't switch your code off for you.
+- `OffWhile` shows "Off while Their mod is installed, because it answers holiday requests of its own." The player's setting isn't changed.
+- `OffWhile` is a [group](menu#rows-that-come-and-go), so it can't go inside another one.
+- Only one of the two mods should step aside. If both do, nobody does the work.
 
 ## After a skip
 

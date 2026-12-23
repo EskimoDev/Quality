@@ -25,8 +25,9 @@ internal sealed class Summary
 
     private void Ended(SkipReport report)
     {
-        if (_show.Value == SummaryChoice.Window) Open(report);
-        if (_show.Value != SummaryChoice.Message) return;
+        if (_show.Value == SummaryChoice.Off) return;
+        // On the day of a match, the match report may have opened just before this. The message leaves it alone.
+        if (_show.Value == SummaryChoice.Window && !ModMenu.IsOpen) { Open(report); return; }
         var change = report.Budgets.Values.Sum(b => (long)b.After - b.Before);
         var ending = Contracts.Reaching(report.From, report.To).Count;
         var contracts = ending == 0 ? "" : ending == 1 ? "A contract is running out" : $"{ending} contracts are running out";
@@ -37,7 +38,7 @@ internal sealed class Summary
     {
         _window.Clear().Note($"{report.From:d MMMM} to {report.To:d MMMM yyyy}, {Days(report.Days)}.").Header("Money");
         foreach (var (budget, (before, after)) in report.Budgets.Where(b => b.Value.Before != b.Value.After))
-            _window.Line(Money.NameOf(budget), $"{Signed((long)after - before)}", $"${before:N0} to ${after:N0}", after >= before);
+            _window.Line(Money.NameOf(budget), $"{Signed((long)after - before)}", $"{Amount(before)} to {Amount(after)}", after >= before);
         if (report.Budgets.Values.All(b => b.Before == b.After)) _window.Note("No change.");
 
         _window.Header("Matches");
@@ -60,5 +61,6 @@ internal sealed class Summary
     }
 
     private static string Days(int days) => days == 1 ? "1 day" : $"{days} days";
+    private static string Amount(long amount) => amount < 0 ? $"-${-amount:N0}" : $"${amount:N0}";
     private static string Signed(long amount) => $"{(amount < 0 ? "-" : "+")}${System.Math.Abs(amount):N0}";
 }

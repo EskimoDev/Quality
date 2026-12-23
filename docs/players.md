@@ -5,7 +5,7 @@ nav_order: 2
 
 # Options for players
 
-Open **Settings**, then **Quality**. Mods are listed on the left, and Quality has nine pages: Skip day, Tournaments, Cheats, Hotkeys, Speed, Home, Mail, Ratings and Look.
+Open **Settings**, then **Quality**. Mods are listed on the left, and Quality has ten pages: Skip day, Tournaments, Cheats, Hotkeys, Speed, Home, Mail, Contracts, Ratings and Look.
 
 Press Escape to close the menu or a window, including the skip summary. If a list is open, Escape closes just the list. While typing or choosing a key, it cancels the edit.
 
@@ -21,29 +21,52 @@ Every automatic answer starts on "Ask me", which keeps the game's normal prompt,
 | Legal cases | Pay the fine (half the claim), Go to court |
 | Business-class flights, five-star hotels | Decline, Accept |
 | Promotional events | Decline, Accept (players miss training while away) |
-| Scout player tips | Decline, Accept (opens the offer window, so the skip stops there) |
-| Staff requests | Decline, Accept (a promise you still have to keep) |
-| Benched players | Be patient, Promise to play |
 | Sick or injured | Acknowledge |
 | Physio about an injury | Let them recover, Assess first, Keep playing |
 | Vacation requests | Accept, Decline |
+| Psychological help | Arrange a session, Decline the session |
+| Renewal requests | Promise to renew, Refuse to renew |
 | Pay raises | Accept, Decline |
 | Agreed contracts | Confirm |
-| Training plans | Leave to me, Fill empty plans, Train weakest skills |
+| Transfer requests | List for sale, Refuse to list |
+| Scout player tips | Decline, Accept (opens the offer window, so the skip stops there) |
+| Staff requests | Decline, Accept (a promise you still have to keep) |
+| Benched players | Be patient, Promise to play |
+| Short starting five | Promise to fill the line-up, Keep the line-up |
+| Inactive starters | Promise active starters, Keep the starters |
+| Office complaints | Promise an upgrade, Keep the office |
+| Training plans | Leave to me, Fill empty plans, Train weakest skills, Train skills for the role |
 
 - Declining a scout or travel offer has the game's usual morale effect. Declined travel is still booked at the standard price.
 - Training plans cover both teams, for every coach, psychologist and physiotherapist you employ. Each player trains their three weakest skills, like the Auto button on the game's Training page, but only AWPers train the AWP. **Train weakest skills** also changes plans you set yourself.
+- **Train skills for the role** picks the skills that add most to a player's rating in their role and still have room to grow, and also changes plans you set yourself. It isn't proven to be better than training the weakest skills.
 - If a budget can't cover a fine or upgrade, you get the normal prompt.
 - If a budget reaches $2,147,483,647, the rest stays unallocated.
 - Players who are told to be patient too often ask to leave.
 - **Let them recover** starts physiotherapy. Acknowledging the injury itself just answers the message.
 - Accepting a vacation confirms a week off. The game takes a player on vacation out of the starting line-up.
-- A raise changes the player's monthly wage straight away. **Monthly raise** is the extra amount. You are asked if the wage budget can't cover the new payroll.
+- **Arrange a session** raises the named player's morale with no extra charge.
+- **Promise to renew** covers players and staff, including newcomers. It creates a promise in Talk. You still have to negotiate and sign in time. Quality checks payroll against the higher of current and estimated market wages. The final wage is agreed later.
+- A raise changes the player's monthly wage straight away. **Monthly raise** is the extra amount. You are asked if the wage budget can't cover the new payroll. Only players ask for raises.
 - **Agreed contracts** confirms signings and renewals on the terms you offered. Quality checks the fee, wages and room in the squad, including deals already agreed. The academy has its own budgets.
+- **List for sale** puts the player on the transfer list if the game allows it. This covers bad streaks, falling prestige, low morale, mismatched ambition and low loyalty.
+- Filling the line-up means fielding five players. Quality asks if you need to sign someone to do it. To promise active starters is to agree that inactive starters will recover or be replaced.
+- An office promise means equipping a higher-level office. Quality checks for a higher-level office you already own or can afford, including any trade-in credit.
+- Broken promises hurt morale. Where the game offers a middle answer for these requests, Quality also shows **Defer the decision**.
 
-**Conditions.** You can set a limit on fines, flights, hotels and raises. For example, pay only if the fine is at most $50K and otherwise go to court, or accept hotels only if the Operating budget is at least $200K. Write amounts as 50000, 200K or 1.5M. If Quality can't read an amount, such as 50KK or 0,5M, you are asked every time and the menu tells you so.
+**Conditions.** You can set a limit on fines, flights, hotels, raises, renewal promises and office promises. For example, pay only if the fine is at most $50K and otherwise go to court, or promise an office upgrade only if it costs at most $200K. Write amounts as 50000, 200K or 1.5M. If Quality can't read an amount, such as 50KK or 0,5M, you are asked every time and the menu tells you so.
 
-**After a skip** a short message says how much money came in and how much was handled for you. It goes away when you press Continue or open another page, and **Last skip** on the Skip day page brings the summary back. **Show summary** lists every budget, match result and answer, and contracts that came down to 6, 3 or 1 months. You can have the full summary open by itself, or show nothing.
+**After a skip** a short message says how much money came in and how much was handled for you. It goes away when you press Continue or open another page, and **Last skip** on the Skip day page brings the summary back. **Show summary** lists every budget, match result and answer, and contracts that came down to 6, 3 or 1 months. You can have the full summary open by itself, or show nothing. If a Quality window such as the match report is already open, you get the short message instead.
+
+## Contracts
+
+Open **Contracts** from Squad, Staff or Quality's menu. The window lists your players and staff in order of when their contracts end. Tick people individually or use one of the shortcuts. Grey rows give the reason someone is unavailable.
+
+Choose one term from 3 to 60 months. Keep current wages, use market wages, or add a percentage to market wages. Market wages use the game's base estimate for your club. The scout's advice in the game can vary with the term and the scout. Each offer is capped at the game's own wage limit. If that leaves $0, as with no wage budget, nothing is sent to that person.
+
+The totals show what you pay now and what you'd pay if every selected offer went through. The main club and academy have separate wage budgets. The footer says if either is already over budget and warns if the selected offers add to a shortfall. You can still send.
+
+**Send offers** starts the game's normal talks and lists anyone it left out. You start with nobody ticked, and closing the window sends nothing. Replies can arrive together or on different days. Sending an offer has no immediate effect on morale. A refusal can put new talks on hold for a while.
 
 ## Tournaments
 
@@ -112,12 +135,13 @@ The other pages start without a key. If two pages share a key, only the first in
 
 ## Speed
 
-These make the game itself faster. They don't change what happens in your career.
+These make the game itself faster.
 
 | Option | What it does |
 |---|---|
 | Pause between days | The game waits a full second after every day, with nothing going on. Quality starts at 0.2 seconds |
 | Faster transfer market | Stops the game working out the same players' strength again and again while other clubs do their transfers. On from the start |
+| Fewer autosaves | Off from the start. Saves every three days on ordinary Continue. Match saves, month changes and the end of a skip still save. Back to Main Menu saves as usual. Closing the game gives an omitted save up to 10 seconds before normal quit resumes. A crash or power cut can lose more progress |
 | Faster Mail and Talk | Opening a message draws only what changed, not the whole list again. On from the start |
 | Faster trophy boards | A club's details open quickly in a long career. The first time still takes a few seconds. On from the start |
 | Skip the intro | Goes straight to the main menu when the game starts |
@@ -150,16 +174,29 @@ Adds panels to the Home page, next to the game's own ones. They are on from the 
 
 ## Ratings
 
-Both options are on from the start. With **Rating closer to HLTV's** on, Squad shows each player's rating this year in place of KDA. A dash means they have no maps yet. Click the figure to see the other numbers. Turn the option off and reopen Squad to see the game's usual choice.
+The first two options are on from the start. With **Rating closer to HLTV's** on, Squad shows each player's rating this year in place of KDA. A dash means they have no maps yet. Click the figure to see the other numbers. Turn the option off and reopen Squad to see the game's usual choice.
 
 - **Rating closer to HLTV's:** the game's own rating hardly counts deaths. This one weighs kills, deaths, damage, KAST, multi-kills, opening kills and clutches much like HLTV does, and 1.00 is average. It shows on the player, match, tournament and statistics pages, and picks MVPs and the yearly top 20. Morale and prices keep using the game's own rating, so turning this off leaves no trace in your career, apart from prizes already given.
 - **Points before a match:** the window before a match shows what a win or a loss would do to your points and place. It is the same estimate the game shows afterwards.
+- **Report before a match:** adds a Report button to the window before a match. The game opens that window for the main team only, and plays academy matches by itself. The report compares both teams: how often they win on each map and who is better on it, the line-ups with player ratings, the last five results and up to three earlier meetings. Maps and ratings count whole tournaments that ended in the last six months or are still under way. A player's rating follows them even if they changed clubs. Qualifiers and scrims are left out. Numbers from fewer than five maps are grey, because they don't mean much yet. Off until you turn it on. **Open it by itself** then shows it once for each match in the open career.
+- **Why this win chance:** starts that report with the points behind the game's percentage, the biggest difference first: team power, home advantage, form, language cohesion, recent results and prestige. Below that is what map training and favourite maps add on each map of the pool. The numbers come from the game itself. The report doesn't say which maps will be played or who will win. If a cheat or another mod changes the match, it says so and shows no numbers. Off until you turn it on, and it needs **Report before a match**.
 
 ## Look
 
 **EM26** looks like the game's own windows. **System** is plain and calm. Pages, windows, messages and buttons of every mod that uses Quality's menu follow it.
 
 In **EM26**, green buttons light up under the mouse like Continue. The extra panels on Home use the same frame as the squad.
+
+## Mod order
+
+This page is last in the list, and only there if two or more mods can answer prompts for you. If they answer the same prompt, the higher one decides. The next one only gets a turn if the first leaves the prompt alone, for example because it is on "Ask me".
+
+- **Move up** and **Move down** change the order. It works at once, without a restart.
+- Under each mod you see what it has rules for. **Handled by more than one mod** lists where the order matters.
+- Things mods do at the start or end of a day all happen. The higher mod just goes first.
+- A new mod starts at the bottom. If you remove a mod and install it again later, it gets its old place back.
+- **Reset page** goes back to the order in which the mods were loaded.
+- Hotkeys, and some changes to the game such as match results and longer skips, don't follow this order.
 
 ## With the iamgri mod
 
@@ -180,4 +217,4 @@ Both mods use F1. Quality's page hotkeys are off until you turn them on, and you
 
 ## What still stops a skip
 
-Requests to start contract talks, transfer requests, psychological help, office complaints, warnings about a short or inactive squad, transfer bids and counteroffers, match days, and the game's own 7-day limit. Some of these can be turned off under Cheats.
+Anything left on "Ask me" or that a budget can't cover, transfer bids and counteroffers, players who suggest a transfer themselves, match days, and the game's own 7-day limit. Some of these can be turned off under Cheats.

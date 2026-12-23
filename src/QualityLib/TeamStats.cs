@@ -4,7 +4,7 @@ using System.Linq;
 
 namespace QualityLib;
 
-/// <summary>How a team did over a period, counting only tournaments.</summary>
+/// <summary>How a team did over a period, counting only tournaments, without their qualifiers.</summary>
 public sealed class TeamStats
 {
     private const TypeMatch Playoff = TypeMatch.QUARTER | TypeMatch.SEMI_FINAL | TypeMatch.FINAL | TypeMatch.UB_QUARTER | TypeMatch.UB_SEMI_FINAL | TypeMatch.UB_FINAL

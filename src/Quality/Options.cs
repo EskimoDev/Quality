@@ -10,7 +10,8 @@ public enum LegalChoice { AskMe, PayFine, GoToCourt }
 public enum ConfirmChoice { AskMe, Confirm }
 public enum HealthChoice { AskMe, Acknowledge }
 public enum PhysioChoice { AskMe, LetThemRecover, AssessFirst, KeepPlaying }
-public enum TrainingChoice { Off, FillEmpty, WeakestSkills }
+public enum TrainingChoice { Off, FillEmpty, WeakestSkills, RoleSkills }
+public enum RequestChoice { AskMe, Decline, Defer, Agree, ListForSale }
 
 /// <summary>The player's choices and what they mean for each prompt. Stored in BepInEx/config, never in a save.</summary>
 internal sealed class Options
@@ -25,6 +26,8 @@ internal sealed class Options
     private readonly ConfigEntry<PhysioChoice> _physio;
     private readonly ConfigEntry<OfferChoice> _vacations, _raises, _raisesElse;
     private readonly OnlyIf<int> _raisesIf;
+    private readonly ConfigEntry<RequestChoice> _renewals, _psychology, _shortSquad, _inactive, _office, _transferRequests;
+    private readonly OnlyIf<int> _renewalsIf, _officeIf;
     private readonly ConfigEntry<TrainingChoice> _training;
     private readonly OnlyIf<ChatQuestion> _flightsIf, _hotelsIf;
     private readonly OnlyIf<LawsuitCase> _fineIf;
@@ -46,11 +49,19 @@ internal sealed class Options
         _raises = Offer("WageDemands", "Answer to players asking for a higher monthly wage.");
         _raisesIf = new(file, Section, "WageDemands", Facts.Budgets<int>().Prepend(new("Monthly raise", amount => amount)), atLeast: false);
         _raisesElse = Offer("WageDemandsOtherwise", "Answer when the condition for accepting isn't met.");
+        _renewals = Request("RenewalRequests", "Answer to players and staff asking to renew, including newcomers.");
+        _psychology = Request("PsychologicalHelp", "Answer to the psychologist asking to help a player.");
+        _shortSquad = Request("ShortMainSquad", "Answer to a request to fill the starting five.");
+        _inactive = Request("InactivePlayers", "Answer to a request to field active players.");
+        _office = Request("OfficeComplaints", "Answer to a request to upgrade the office.");
+        _transferRequests = Request("TransferRequests", "Answer to players asking to leave. Only ListForSale can put them on the transfer list.");
+        _renewalsIf = new(file, Section, "RenewalRequests", Facts.Budgets<int>().Prepend(new("Estimated monthly wage", wage => wage)), atLeast: false);
+        _officeIf = new(file, Section, "OfficeComplaints", Facts.Budgets<int>().Prepend(new("Office upgrade cost", cost => cost)), atLeast: false);
         _terms = file.Bind(Section, "AgreedTerms", ConfirmChoice.AskMe, "Confirm signings and renewals on the terms you offered.");
         _legal = file.Bind(Section, "LegalCases", LegalChoice.AskMe, "What to do with a legal case.");
         _income = file.Bind(Section, "IncomeEmails", ConfirmChoice.AskMe, "Confirm monthly media revenue and sponsor emails.");
         _sponsorGoals = file.Bind(Section, "SponsorGoalRewards", ConfirmChoice.AskMe, "Claim rewards for completed sponsor goals.");
-        _training = file.Bind(Section, "TrainingPlans", TrainingChoice.Off, "Fills in training plans for players in both teams. WeakestSkills also changes plans you made yourself.");
+        _training = file.Bind(Section, "TrainingPlans", TrainingChoice.Off, "Fills in training plans for players in both teams. WeakestSkills and RoleSkills also change plans you made yourself.");
 
         _flightsIf = new(file, Section, "BusinessClassFlights", Facts.Budgets<ChatQuestion>());
         _hotelsIf = new(file, Section, "FiveStarHotels", Facts.Budgets<ChatQuestion>());
@@ -60,13 +71,15 @@ internal sealed class Options
         _fineElse = file.Bind(Section, "LegalCasesOtherwise", LegalChoice.GoToCourt, "What to do when the condition for paying isn't met.");
 
         ConfigEntry<OfferChoice> Offer(string key, string description) => file.Bind(Section, key, OfferChoice.AskMe, description);
+        ConfigEntry<RequestChoice> Request(string key, string description) => file.Bind(Section, key, RequestChoice.AskMe, description);
     }
 
     internal void AddPage()
     {
         static string Offer(OfferChoice v) => v == OfferChoice.AskMe ? "Ask me" : v.ToString();
 
-        ModMenu.Page(Plugin.Id, "Quality").SubPage("Skip day")
+        var menu = ModMenu.Page(Plugin.Id, "Quality").SubPage("Skip day");
+        menu
             .Note("Answers routine prompts when you press Continue or skip. \"Ask me\" keeps the game's normal prompt.")
             .Group(() => Iamgri.IsHere, page => page
                 .Note("The iamgri mod can share out sponsor income itself. With its Realism Pack it also books flights and hotels, and scouts send no tips. Those options then have nothing to answer."))
@@ -87,33 +100,84 @@ internal sealed class Options
             .OnlyIf("   Accept only if", _hotelsIf, () => _hotels.Value == OfferChoice.Accept)
             .Group(() => _hotels.Value == OfferChoice.Accept && _hotelsIf.IsSet, page => page.Choice("   otherwise", Otherwise, () => (int)_hotelsElse.Value, i => _hotelsElse.Value = (OfferChoice)i).Resets(_hotelsElse))
             .EnumChoice("Promotional events", _promotions, Offer, "Promo weeks, photoshoots, streams and social media. Players miss training while away.")
-            .Header("People")
-            .EnumChoice("Scout player tips", _scouts, Offer, "Accept opens the offer window, so the skip stops there.")
-            .EnumChoice("Staff requests", _staff, Offer, "Training, sponsors, transfer budget and equipment. Accept is a promise you still have to keep.")
-            .EnumChoice("Benched players", _benched, v => v switch { OfferChoice.Decline => "Be patient", OfferChoice.Accept => "Promise to play", _ => "Ask me" },
-                "Players told to be patient too often ask to leave.")
+            .Header("Health and time off")
             .EnumChoice("Sick or injured", _health, v => v == HealthChoice.Acknowledge ? "Acknowledge" : "Ask me")
             .EnumChoice("Physio about an injury", _physio, v => v switch
             {
                 PhysioChoice.LetThemRecover => "Let them recover", PhysioChoice.AssessFirst => "Assess first",
                 PhysioChoice.KeepPlaying => "Keep playing", _ => "Ask me",
             }, "Let them recover starts physiotherapy.")
-            .EnumChoice("Vacation requests", _vacations, Offer, "Accept confirms a week off for the player or staff member.")
+            .EnumChoice("Vacation requests", _vacations, Offer, "Accept confirms a week off for the player or staff member.");
+        RequestRow(menu, "Psychological help", _psychology, "Arrange a session", "Decline the session",
+            "The psychologist helps the named player immediately, with no extra charge.", DialogSubject.psychological_help);
+        menu.Header("Contracts and wages");
+        RequestRow(menu, "Renewal requests", _renewals, "Promise to renew", "Refuse to renew",
+            "Players and staff, including newcomers. You still have to negotiate and sign in time. A broken promise hurts morale.",
+            DialogSubject.contract_renewal, DialogSubject.contract_renewal_newcomer);
+        menu.OnlyIf("   Promise only if", _renewalsIf, () => _renewals.Value == RequestChoice.Agree,
+                "Checks payroll using the higher of current and estimated market wages. The actual wage is agreed later.")
             .EnumChoice("Pay raises", _raises, Offer, "Accept changes the monthly wage straight away. You are asked if the wage budget can't cover payroll.")
             .OnlyIf("   Accept only if", _raisesIf, () => _raises.Value == OfferChoice.Accept)
             .Group(() => _raises.Value == OfferChoice.Accept && _raisesIf.IsSet, page => page.Choice("   otherwise", Otherwise, () => (int)_raisesElse.Value, i => _raisesElse.Value = (OfferChoice)i).Resets(_raisesElse))
             .EnumChoice("Agreed contracts", _terms, v => v == ConfirmChoice.Confirm ? "Confirm" : "Ask me",
-                "Signings and renewals on your terms. You are asked if the squad or budget has no room.")
+                "Signings and renewals on your terms. You are asked if the squad or budget has no room.");
+        RequestRow(menu, "Transfer requests", _transferRequests, "List for sale", "Refuse to list",
+            "List for sale puts the player on the transfer list immediately if the game allows it.",
+            DialogSubject.transfer_request_bad_streak, DialogSubject.transfer_request_prestige_decline,
+            DialogSubject.transfer_request_morale_collapse, DialogSubject.transfer_request_ambition_mismatch,
+            DialogSubject.transfer_request_low_loyalty);
+        menu.Header("Squad and staff")
+            .EnumChoice("Scout player tips", _scouts, Offer, "Accept opens the offer window, so the skip stops there.")
+            .EnumChoice("Staff requests", _staff, Offer, "Training, sponsors, transfer budget and equipment. Accept is a promise you still have to keep.")
+            .EnumChoice("Benched players", _benched, v => v switch { OfferChoice.Decline => "Be patient", OfferChoice.Accept => "Promise to play", _ => "Ask me" },
+                "Players told to be patient too often ask to leave.");
+        RequestRow(menu, "Short starting five", _shortSquad, "Promise to fill the line-up", "Keep the line-up",
+            "You still have to fill all five places. Quality asks if you would need to sign someone. A broken promise hurts morale.", DialogSubject.mainsquad_not_full);
+        RequestRow(menu, "Inactive starters", _inactive, "Promise active starters", "Keep the starters",
+            "You still need every starter to become active or be replaced. A broken promise hurts morale.", DialogSubject.players_not_active);
+        RequestRow(menu, "Office complaints", _office, "Promise an upgrade", "Keep the office",
+            "You still have to equip a higher-level office. Quality checks the cost against the shop budget. A broken promise hurts morale.", DialogSubject.player_complaints_about_office);
+        menu.OnlyIf("   Promise only if", _officeIf, () => _office.Value == RequestChoice.Agree)
             .Header("Training")
-            .EnumChoice("Training plans", _training, v => v switch { TrainingChoice.FillEmpty => "Fill empty plans", TrainingChoice.WeakestSkills => "Train weakest skills", _ => "Leave to me" },
-                "Covers both teams, for each trainer you employ. Train weakest skills keeps every plan up to date, including ones you set yourself.");
+            .EnumChoice("Training plans", _training, v => v switch { TrainingChoice.FillEmpty => "Fill empty plans", TrainingChoice.WeakestSkills => "Train weakest skills", TrainingChoice.RoleSkills => "Train skills for the role", _ => "Leave to me" },
+                "Covers both teams, for each trainer you employ. The last two keep every plan up to date, including ones you set yourself. Training for the role isn't proven to be better.");
+    }
+
+    private void RequestRow(MenuPage page, string label, ConfigEntry<RequestChoice> setting, string positive, string negative,
+        string help, params DialogSubject[] subjects)
+    {
+        // The game replaces its dialog list on reset. Both groups can use the same result until then.
+        (System.IntPtr Pointer, int Count) checkedDialogs = default;
+        var hasNeutral = false;
+        bool HasNeutral()
+        {
+            var dialogs = DataChatDialogs.ChatDialogs;
+            if (dialogs == null) return false;
+            var loaded = (dialogs.Pointer, dialogs.Count);
+            if (loaded == checkedDialogs) return hasNeutral;
+            hasNeutral = dialogs.Snapshot().Any(dialog => dialog != null && subjects.Contains(dialog.Subject)
+                && DataChatDialogs.ReturnFirstMessageById(dialog.IdDialog) is { Type: TypeMessage.QUESTION } first
+                && TalkContent.AnswersOffered(new TalkMessage { IdDialog = dialog.IdDialog, Message = first }, null)
+                    .Snapshot().Any(answer => answer.Type == TypeMessage.ANSWER_NEUTRAL));
+            checkedDialogs = loaded;
+            return hasNeutral;
+        }
+
+        var agree = setting == _transferRequests ? RequestChoice.ListForSale : RequestChoice.Agree;
+        page.Resets(setting)
+            .Group(() => !HasNeutral(), rows => Add(rows, new[] { "Ask me", negative, positive }, new[] { RequestChoice.AskMe, RequestChoice.Decline, agree }));
+        page.Group(HasNeutral, rows => Add(rows, new[] { "Ask me", negative, "Defer the decision", positive },
+            new[] { RequestChoice.AskMe, RequestChoice.Decline, RequestChoice.Defer, agree }));
+
+        void Add(MenuPage rows, string[] labels, RequestChoice[] choices) => rows
+            .Choice(label, labels, () => System.Math.Max(0, System.Array.IndexOf(choices, setting.Value)), i => setting.Value = choices[i], help, quiet: 0);
     }
 
     /// <summary>Runs before each day is worked out, so the plans count for that day.</summary>
     internal void FillTraining()
     {
         if (_training.Value == TrainingChoice.Off) return;
-        var plans = Training.Fill(_training.Value == TrainingChoice.WeakestSkills);
+        var plans = Training.Fill(replace: _training.Value != TrainingChoice.FillEmpty, forRole: _training.Value == TrainingChoice.RoleSkills);
         if (plans > 0) Skips.Note(Plugin.Id, $"Set {plans} training plans");
     }
 
@@ -136,6 +200,35 @@ internal sealed class Options
     {
         switch (question.Subject)
         {
+            case DialogSubject.contract_renewal:
+            case DialogSubject.contract_renewal_newcomer:
+                if (_renewals.Value != RequestChoice.Agree) return Reply(_renewals);
+                return SkipDeals.AffordableRenewal(question.Author) is int wage && _renewalsIf.Holds(wage) ? ChatReply.Yes : ChatReply.Leave;
+            case DialogSubject.psychological_help:
+                return _psychology.Value == RequestChoice.Agree
+                    && (DataPlayers.Get(question.About)?.TeamId != GlobalValues.TeamId || DataStaffs.GetMyStaffByRole(StaffRole.Psychologist, true) == null)
+                    ? ChatReply.Leave : Reply(_psychology);
+            case DialogSubject.mainsquad_not_full:
+                return _shortSquad.Value == RequestChoice.Agree && GlobalValues.DataTeam.GetAllPlayers().Count < 5
+                    ? ChatReply.Leave : Reply(_shortSquad);
+            case DialogSubject.players_not_active:
+                return Reply(_inactive);
+            case DialogSubject.player_complaints_about_office:
+                if (_office.Value != RequestChoice.Agree) return Reply(_office);
+                return SkipDeals.AffordableOfficeUpgrade() is int cost && _officeIf.Holds(cost) ? ChatReply.Yes : ChatReply.Leave;
+            case DialogSubject.transfer_request_bad_streak:
+            case DialogSubject.transfer_request_prestige_decline:
+            case DialogSubject.transfer_request_morale_collapse:
+            case DialogSubject.transfer_request_ambition_mismatch:
+            case DialogSubject.transfer_request_low_loyalty:
+                return _transferRequests.Value switch
+                {
+                    RequestChoice.ListForSale when question.Author?.TryCast<DataPlayer>() is { } seller
+                        && seller.TeamId == GlobalValues.TeamId => ChatReply.Yes,
+                    RequestChoice.Decline => ChatReply.No,
+                    RequestChoice.Defer => ChatReply.Maybe,
+                    _ => ChatReply.Leave,
+                };
             case DialogSubject.user_sick:
             case DialogSubject.user_injured:
                 return _health.Value == HealthChoice.Acknowledge ? ChatReply.Maybe : ChatReply.Leave;
@@ -207,6 +300,14 @@ internal sealed class Options
         option.Value == OfferChoice.Accept ? condition.Decide(question, OfferChoice.Accept, otherwise.Value == OfferChoice.Decline ? OfferChoice.Decline : OfferChoice.AskMe, OfferChoice.AskMe) : option.Value;
 
     private static ChatReply Reply(ConfigEntry<OfferChoice> option) => Reply(option.Value);
+
+    private static ChatReply Reply(ConfigEntry<RequestChoice> option) => option.Value switch
+    {
+        RequestChoice.Agree => ChatReply.Yes,
+        RequestChoice.Decline => ChatReply.No,
+        RequestChoice.Defer => ChatReply.Maybe,
+        _ => ChatReply.Leave,
+    };
 
     private static ChatReply Reply(OfferChoice choice) => choice switch
     {

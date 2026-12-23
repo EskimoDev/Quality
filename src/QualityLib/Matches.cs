@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using HarmonyLib;
 
 namespace QualityLib;
@@ -18,6 +19,13 @@ public static class Matches
         remove => _outcome -= value;
     }
     private static Func<DataTeam, MatchOutcome>? _outcome;
+
+    /// <summary>
+    /// True if <see cref="Outcome"/> decides this match, or another mod has changed how the game works out the odds. The game's own numbers
+    /// then don't explain the result. It doesn't say who wins.
+    /// </summary>
+    public static bool OddsAreChanged(DataMatch match) =>
+        FirstTeamWins(match.Team1Id, match.Team2Id) != null || AccessTools.GetDeclaredMethods(typeof(MatchOddsCalculator)).Any(Hooks.IsChangedByOthers);
 
     /// <summary>True if the first team must win, false if the second must, null if the match is open.</summary>
     internal static bool? FirstTeamWins(string? first, string? second)

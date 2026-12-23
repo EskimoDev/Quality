@@ -21,6 +21,19 @@ public sealed class Signing
     public bool IsLoan => Contract.TypeContract == TypeContract.LOAN;
 }
 
+/// <summary>Someone who has left a club without a new one.</summary>
+public sealed class Departure
+{
+    internal Departure(DataUser person, DataTeam? from, DepartureReason reason) => (Person, From, Reason) = (person, from, reason);
+
+    /// <summary>The player or staff member. Use TryCast&lt;DataPlayer&gt;() to tell which.</summary>
+    public DataUser Person { get; }
+    /// <summary>The team they were in.</summary>
+    public DataTeam? From { get; }
+    /// <summary>Why, in the game's own words: ContractExpired, ReleasedByClub, Retired or LoanReturnFailed.</summary>
+    public DepartureReason Reason { get; }
+}
+
 /// <summary>
 /// Tells mods what has happened in the game. Events arrive on the next frame, when the game has finished with them, so it is safe to change
 /// things. If your code throws, that is logged under its name and the other mods still get the event.
@@ -35,6 +48,40 @@ public static class GameEvents
 
     /// <summary>Someone's new contract has started, at any club.</summary>
     public static event Action<Signing>? Signed;
+
+    // The game is only changed for these once a mod asks for them.
+
+    /// <summary>Someone has left any club without a new one: their contract ran out, they were released, or they retired.</summary>
+    public static event Action<Departure>? Left
+    {
+        add { Plugin.Need("departure events for mods", typeof(StrandedStaffPatch), typeof(LeftPatch)); _left += value; }
+        remove => _left -= value;
+    }
+    private static Action<Departure>? _left;
+
+    /// <summary>A player has retired, at any club or without one. If they were at a club, Left is raised too.</summary>
+    public static event Action<DataPlayer>? Retired
+    {
+        add { Plugin.Need("retirement events for mods", typeof(RetiredPatch)); _retired += value; }
+        remove => _retired -= value;
+    }
+    private static Action<DataPlayer>? _retired;
+
+    /// <summary>Someone in the player's main team is injured or ill. PhysicalStatus.CurrentStatus says which.</summary>
+    public static event Action<DataUser>? Injured
+    {
+        add { Plugin.Need("injury events for mods", typeof(InjuredPatch)); _injured += value; }
+        remove => _injured -= value;
+    }
+    private static Action<DataUser>? _injured;
+
+    /// <summary>A tournament is over, whoever played in it. FinalList has the teams that won a prize, and Place 1 is the winner.</summary>
+    public static event Action<DataTournament>? TournamentFinished
+    {
+        add { Plugin.Need("tournament events for mods", typeof(TournamentFinishedPatch)); _tournamentFinished += value; }
+        remove => _tournamentFinished -= value;
+    }
+    private static Action<DataTournament>? _tournamentFinished;
 
     // The game, or another mod, can work out a day away from the main thread.
     private static readonly ConcurrentQueue<Action> Waiting = new();
@@ -51,6 +98,7 @@ public static class GameEvents
     internal static void Tick()
     {
         var state = SceneController.Instance?.CurrentState;
+        if (state == GameState.Loading) return;
         if (state is GameState.MainMenu or GameState.Intro)
         {
             if (!IsCareerOpen) return;
@@ -92,6 +140,35 @@ public static class GameEvents
         if (IsCareerOpen && Signed != null) Waiting.Enqueue(() => Raise(Signed, handler => handler(signing)));
     }
 
+    internal static void HasLeft(MemberContract contract, string? from, DepartureReason reason)
+    {
+        // Like the game, which records nothing for someone who had no team.
+        if (!IsCareerOpen || _left == null || string.IsNullOrEmpty(from)) return;
+        // Without that patch there is no telling a repair during loading from a real departure.
+        if (StrandedStaffPatch.Repairing || !Plugin.IsAttached(typeof(StrandedStaffPatch))) return;
+        Ui.Safely("a departure event", () =>
+        {
+            if (contract.ResolveOwner() is not { } person) return;
+            var departure = new Departure(person, SignedPatch.Team(from), reason);
+            Waiting.Enqueue(() => Raise(_left, handler => handler(departure)));
+        });
+    }
+
+    internal static void HasRetired(DataPlayer player)
+    {
+        if (IsCareerOpen && _retired != null) Waiting.Enqueue(() => Raise(_retired, handler => handler(player)));
+    }
+
+    internal static void IsInjured(DataUser person)
+    {
+        if (IsCareerOpen && _injured != null) Waiting.Enqueue(() => Raise(_injured, handler => handler(person)));
+    }
+
+    internal static void HasFinished(DataTournament tournament)
+    {
+        if (IsCareerOpen && _tournamentFinished != null) Waiting.Enqueue(() => Raise(_tournamentFinished, handler => handler(tournament)));
+    }
+
     private static void Raise<T>(T? handlers, Action<T> call) where T : Delegate
     {
         if (handlers == null) return;
@@ -115,13 +192,94 @@ internal static class MatchFinishedPatch
 [HarmonyPatch(typeof(MemberContract), nameof(MemberContract.NewContract))]
 internal static class SignedPatch
 {
-    private static void Prefix(ContractOffer? offer, out string? __state) => __state = GameEvents.IsCareerOpen ? offer?.User?.TeamId : null;
+    private static void Prefix(ContractOffer? offer, out string? __state)
+    {
+        __state = null;
+        try { if (GameEvents.IsCareerOpen) __state = offer?.User?.TeamId ?? ""; }
+        catch (Exception e) { Plugin.Logger.LogError($"Could not read the former team for a signing: {e}"); }
+    }
 
     private static void Postfix(ContractOffer? offer, string? __state)
     {
-        if (!GameEvents.IsCareerOpen || offer?.User is not { } person) return;
-        GameEvents.Started(new Signing(person, Team(__state), Team(person.TeamId), offer));
+        if (__state == null || !GameEvents.IsCareerOpen) return;
+        Ui.Safely("a signing event", () =>
+        {
+            if (offer?.User is { } person) GameEvents.Started(new Signing(person, Team(__state), Team(person.TeamId), offer));
+        });
     }
 
-    private static DataTeam? Team(string? id) => string.IsNullOrEmpty(id) ? null : DataTeams.Get(id);
+    internal static DataTeam? Team(string? id) => string.IsNullOrEmpty(id) ? null : DataTeams.Get(id);
+}
+
+/// <summary>The game notes every departure without a new contract here, in the same step as it takes the person out of the team.</summary>
+[HarmonyPatch(typeof(MemberContract), nameof(MemberContract.AddDeparture))]
+internal static class LeftPatch
+{
+    private static void Postfix(MemberContract __instance, string? teamOutputId, DepartureReason reason) => GameEvents.HasLeft(__instance, teamOutputId, reason);
+}
+
+/// <summary>
+/// Loading an older save can release academy staff the club has no room for. That is a repair, not news. Going back to a backup loads it while
+/// the career is still open, so checking for an open career isn't enough.
+/// </summary>
+[HarmonyPatch(typeof(SlotController), nameof(SlotController.ReleaseStrandedAcademyStaff))]
+internal static class StrandedStaffPatch
+{
+    [ThreadStatic] private static int _depth;
+    internal static bool Repairing => _depth > 0;
+
+    private static void Prefix(out bool __state) { _depth++; __state = true; }
+    private static void Finalizer(bool __state) { if (__state) _depth--; }
+}
+
+/// <summary>Every retirement ends up here, and the game may ask again for someone who has already retired.</summary>
+[HarmonyPatch(typeof(RetirementRoll), nameof(RetirementRoll.ForceRetire))]
+internal static class RetiredPatch
+{
+    private static void Prefix(DataPlayer? player, out bool __state)
+    {
+        __state = false;
+        try { __state = player is { Retired: false }; }
+        catch (Exception e) { Plugin.Logger.LogError($"Could not read retirement status: {e}"); }
+    }
+
+    private static void Postfix(DataPlayer? player, bool __state)
+    {
+        if (!__state) return;
+        Ui.Safely("a retirement event", () =>
+        {
+            if (player is { Retired: true }) GameEvents.HasRetired(player);
+        });
+    }
+}
+
+/// <summary>The daily chance of an injury or illness. The game only takes it for the main team, and InjuryPatch can turn it into a no.</summary>
+[HarmonyPatch(typeof(UserEventEngine), nameof(UserEventEngine.TryStartUserClubSpell))]
+internal static class InjuredPatch
+{
+    private static void Postfix(DataUser? user, bool __result)
+    {
+        if (__result && user != null) GameEvents.IsInjured(user);
+    }
+}
+
+/// <summary>By now the prizes are paid, and the places, the MVP and the new ranking are known.</summary>
+[HarmonyPatch(typeof(DataTournament), nameof(DataTournament.Finish))]
+internal static class TournamentFinishedPatch
+{
+    private static void Prefix(DataTournament __instance, out bool __state)
+    {
+        __state = false;
+        try { __state = __instance.State != TournamentState.Finished; }
+        catch (Exception e) { Plugin.Logger.LogError($"Could not read tournament status: {e}"); }
+    }
+
+    private static void Postfix(DataTournament __instance, bool __state)
+    {
+        if (!__state) return;
+        Ui.Safely("a tournament finish event", () =>
+        {
+            if (__instance.State == TournamentState.Finished) GameEvents.HasFinished(__instance);
+        });
+    }
 }

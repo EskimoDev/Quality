@@ -93,17 +93,21 @@ internal static class SettingsButton
 internal sealed class MenuWindow
 {
     private const string WindowName = "ModOptionsWindow";
-    private const float Width = 1240f, Height = 820f, Pad = 32f, Top = 84f, Bottom = 84f, SideWidth = 250f;
+    private const float Width = 1240f, Height = 820f, Pad = 32f, Top = 84f, SideWidth = 250f;
     private const float ControlWidth = 300f, ControlHeight = 40f, Gap = 14f;
+    private const float FooterInset = 20f, FooterButtonWidth = 160f, FooterButtonHeight = 44f;
+    private const float FooterY = Height - FooterInset - FooterButtonHeight;
     private static MenuPage? _lastPage;
 
     internal static MenuWindow? Current { get; private set; }
 
     private readonly RectTransform _shade, _box;
     private readonly HashSet<BepInEx.Configuration.ConfigFile> _unsaved = new();
-    private RectTransform? _body, _list, _content;
+    private RectTransform? _body, _list, _content, _side;
     private List<MenuRow> _shown = new();
     private readonly TextMeshProUGUI _status;
+    private readonly List<Panel> _panels = new();
+    private Button? _footer;
     private MenuPage _page = null!;
     private bool _leaving;
     internal MenuPage Page => _page;
@@ -120,9 +124,11 @@ internal sealed class MenuWindow
         _box = Ui.Framed(_shade, "Box", Ui.Kind.Window);
         _box.sizeDelta = new Vector2(Width, Height);
 
-        Ui.Place(Ui.Button(_box, "Close", "Close", Ui.Kind.Main, Close).Rect, Width - Pad - 160f, Height - Bottom + 20f, 160f, 44f);
+        var close = Ui.Button(_box, "Close", "Close", Ui.Kind.Main, Close).Rect;
+        Ui.Place(close, Width - Pad - FooterButtonWidth, FooterY, FooterButtonWidth, FooterButtonHeight);
         _status = Ui.Text(_box, "", 18f, Look.Amber);
-        Ui.Place(_status.rectTransform, Pad, Height - Bottom + 20f, Width - Pad * 2 - 160f * 2 - Gap * 2, 44f);
+        _status.textWrappingMode = TextWrappingModes.Normal;
+        _status.overflowMode = TextOverflowModes.Truncate;
         Show(page ?? _lastPage ?? ModMenu.Pages[0]);
     }
 
@@ -149,9 +155,15 @@ internal sealed class MenuWindow
 
     private void Changed()
     {
+        if (Current != this) return;
         if (_page.Changed != null) Ui.Safely(_page.Title, _page.Changed);
         DayAdvance.Refresh();
-        if (!_shown.SequenceEqual(_page.Rows.Where(r => r.IsVisible))) Show(_page, keepScroll: true);
+        if (!_shown.SequenceEqual(_page.Rows.Where(r => r.IsVisible)))
+        {
+            Show(_page, keepScroll: true);
+            return;
+        }
+        foreach (var panel in _panels) panel.Refresh();
         ShowStatus();
     }
 
@@ -164,7 +176,33 @@ internal sealed class MenuWindow
         finally { _leaving = false; }
     }
 
-    private void ShowStatus() => Ui.Safely("status", () => _status.text = _page.StatusText?.Invoke() ?? "");
+    private void ShowStatus()
+    {
+        Ui.Safely("status", () =>
+        {
+            var (text, tone) = _page.StatusText?.Invoke() ?? ("", null);
+            _status.text = text;
+            _status.color = tone is { } chosen ? Panel.Color(chosen) : Look.Amber;
+            if (_footer != null && _page.FooterAction is { } action) _footer.interactable = action.Enabled();
+        });
+
+        var width = _status.rectTransform.sizeDelta.x;
+        var textHeight = Mathf.Ceil(_status.GetPreferredValues(_status.text, width, 0f).y) + 4f;
+        var height = Mathf.Clamp(textHeight, FooterButtonHeight, Height - Top - FooterInset * 2f - ControlHeight);
+        var top = Height - FooterInset - height;
+        Ui.Place(_status.rectTransform, Pad, top, width, height);
+        if (_content != null) ResizeScroll(_content);
+        if (_side != null) ResizeScroll(_side);
+
+        void ResizeScroll(RectTransform content)
+        {
+            var tall = top - FooterInset - Top;
+            var scroll = content.parent.GetComponent<ScrollRect>();
+            Ui.SetHeight(scroll.viewport, tall);
+            Ui.SetHeight(scroll.verticalScrollbar.GetComponent<RectTransform>(), tall);
+            content.anchoredPosition = new Vector2(0f, Mathf.Clamp(content.anchoredPosition.y, 0f, Mathf.Max(0f, content.sizeDelta.y - tall)));
+        }
+    }
 
     private void Save()
     {
@@ -189,10 +227,26 @@ internal sealed class MenuWindow
         var group = _body.gameObject.AddComponent<CanvasGroup>();
         group.alpha = 0f;
         Ui.Place(_body, 0f, 0f, Width, Height);
+        _panels.Clear();
+        _footer = null;
+        var used = FooterButtonWidth + Gap; // The space on the right that the buttons take, with Close as the last one.
+        if (page.FooterAction is { } action)
+        {
+            var (button, caption) = Ui.Button(_body, action.Caption, action.Caption, Ui.Kind.Main, () => { if (action.Enabled()) action.Run(); Changed(); });
+            var wide = Mathf.Clamp(Mathf.Ceil(caption.GetPreferredValues(caption.text).x) + 36f, FooterButtonWidth, FooterButtonWidth * 2f);
+            Ui.Place(button, Width - Pad - used - wide, FooterY, wide, FooterButtonHeight);
+            used += wide + Gap;
+            _footer = button.GetComponent<Button>();
+        }
 
-        const float height = Height - Top - Bottom;
-        if (page.Settings.Count > 0)
-            Ui.Place(Ui.Button(_body, "Reset", "Reset page", Ui.Kind.Field, Reset).Rect, Width - Pad - 160f * 2 - Gap, Height - Bottom + 20f, 160f, 44f);
+        const float height = FooterY - FooterInset - Top;
+        var hasReset = page.Settings.Count > 0;
+        if (hasReset)
+        {
+            Ui.Place(Ui.Button(_body, "Reset", "Reset page", Ui.Kind.Field, Reset).Rect, Width - Pad - used - FooterButtonWidth, FooterY, FooterButtonWidth, FooterButtonHeight);
+            used += FooterButtonWidth + Gap;
+        }
+        Ui.Place(_status.rectTransform, Pad, FooterY, Width - Pad * 2f - used, FooterButtonHeight);
         float y = 0f, x = Pad;
         var message = page.IsWindow ? null : GameCheck.Message;
         if (Look.IsGame)
@@ -211,9 +265,10 @@ internal sealed class MenuWindow
             else Ui.Place(Ui.Logo(_body), Pad, 26f, 109f, 32f);
             if (message != null) Ui.Place(Ui.Text(_body, message.Value.Text, 17f, message.Value.IsProblem ? Look.Amber : Look.Soft).rectTransform, Pad + 134f, 18f, Width - Pad * 2 - 134f, 48f);
         }
+        _side = null;
         if (!page.IsWindow)
         {
-            var side = Ui.Scroll(_body, Pad, Top, SideWidth, height);
+            var side = _side = Ui.Scroll(_body, Pad, Top, SideWidth, height);
             foreach (var mod in ModMenu.Pages)
             {
                 AddTab(side, mod, 0f, 48f);
@@ -234,8 +289,8 @@ internal sealed class MenuWindow
             catch (Exception e) { Plugin.Logger.LogError($"{page.ModId}: could not show {row}. {e}"); }
         }
         Ui.SetHeight(content, y);
+        content.anchoredPosition = new Vector2(0f, scrolled);
         ShowStatus();
-        content.anchoredPosition = new Vector2(0f, Mathf.Clamp(scrolled, 0f, Mathf.Max(0f, y - height)));
         group.alpha = 1f;
 
         void AddTab(RectTransform side, MenuPage other, float indent, float tall)
@@ -271,6 +326,10 @@ internal sealed class MenuWindow
                 return above + 48f;
             case NoteRow note:
                 return Wrapped(content, note.Text(), 18f, 0f, y, width) + Gap;
+            case PanelRow section:
+                var panel = section.Show(content, y, Changed);
+                _panels.Add(panel);
+                return panel.Height + Gap;
         }
 
         var control = (ControlRow)row;

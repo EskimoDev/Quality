@@ -5,7 +5,7 @@ namespace QualityLib;
 /// <summary>The club's budgets. The academy's own purse is not touched.</summary>
 public static class Money
 {
-    private static readonly Rules<Func<BudgetType?>> Registered = new("money");
+    private static readonly Rules<Func<BudgetType?>> Registered = new("money", "unallocated money");
 
     /// <summary>Adds a rule naming the budget that takes unallocated money on Continue or skip, or null to leave it for the player.</summary>
     public static void RegisterAllocation(string modId, Func<BudgetType?> rule) => Registered.Add(modId, rule);
@@ -55,7 +55,7 @@ public static class Money
 /// <summary>Rewards for completed sponsor goals, which hold up the day until claimed.</summary>
 public static class SponsorGoals
 {
-    private static readonly Rules<Func<bool>> Registered = new("sponsor goal");
+    private static readonly Rules<Func<bool>> Registered = new("sponsor goal", "sponsor goals");
 
     /// <summary>Adds a rule. If any returns true, rewards are claimed on Continue or skip.</summary>
     public static void Register(string modId, Func<bool> rule) => Registered.Add(modId, rule);

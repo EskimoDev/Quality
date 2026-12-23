@@ -70,6 +70,7 @@ internal static class InterfaceTests
 
     private static IEnumerable<Wait> Lists()
     {
+        yield return Wait.Pause(0f); // The test before may have pressed Escape in this frame, and only one counts.
         var quality = ModMenu.Pages.Single(p => p.ModId == Mod);
         foreach (var style in new[] { MenuStyle.EM26, MenuStyle.System })
         {
@@ -95,6 +96,7 @@ internal static class InterfaceTests
 
     private static IEnumerable<Wait> Editing()
     {
+        yield return Wait.Pause(0f); // The test before may have pressed Escape in this frame, and only one counts.
         var file = ConfigOf(Mod);
         var key = (ConfigEntry<KeyCode>)file[file.Keys.Single(k => k.Key == "CheatModeKey")];
         var date = (ConfigEntry<string>)file[file.Keys.Single(k => k.Key == "SkipToDate")];
@@ -117,6 +119,7 @@ internal static class InterfaceTests
 
     private static IEnumerable<Wait> GameDropdown()
     {
+        yield return Wait.Pause(0f); // The test before may have pressed Escape in this frame, and only one counts.
         yield return Wait.Pause(0f);
         var rect = Ui.Box(Overlay.Root, "Test dropdown", Color.white);
         try

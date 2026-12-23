@@ -54,6 +54,8 @@ With `-Games`, each extra game gets a small folder in `_workers` that uses the s
 
 When several games share the tests, the script checks that each requested test gave one result, even if two commands asked for it.
 
+For `test autosaves`, use a clean career with a quiet first week. The match test needs a career with a match for the main team within two weeks. Keep one with `baseline <slot> match` if the clean career has none. The Continue test clicks Back to Main Menu once and waits up to 20 seconds for that transition. It compares the career's MessagePack files and the test mod's data after leaving and again after reloading. It leaves out the slot metadata, which records the time of the save. Use `autosave-quit arm` and `autosave-quit verify` in two separate runs to check an actual window close.
+
 Tests share one career unless they ask for a clean one with `fresh: true`. Loading takes most of the time, so ask only if an earlier test could get in the way.
 
 The runner checks which built-in tests apply before loading. Two tests can use the clean career the previous test just opened. The finished matches test can follow the career opening test, and the damaged file test can follow the saved data test. You can still run each on its own.
@@ -122,6 +124,7 @@ state
 | `load <slot>`, `menu` | Open a career, or go back to the main menu without saving |
 | `baseline <slot> [name]` | Keep this career as the clean one, or as an extra one under a name |
 | `save` | Save the career |
+| `autosave-quit arm`, `autosave-quit verify` | Prepare an omitted Continue save, close the test game's window, then verify the career and mod data after restarting. Use `autosave-quit quit` in place of `arm` to ask Unity to quit from the command |
 | `until <yyyy-mm-dd>` | Skip a long time to get an older career. The club's matches get an instant result, contracts are extended and prompts are ignored |
 | `wait <seconds>` | Only needed for things no command waits for |
 | `hooks`, `hooks <text>` | List game functions that Quality and another mod both change, or everything changed with that text in its name |
@@ -162,10 +165,41 @@ state
 | `tap <x> <y>` | Click a spot that isn't a button. Both go from 0 to 1, from the top left |
 | `buttons`, `click <text>`, `slide <row> <value>`, `type <row> <word>`, `scroll <0-1>` | Use menus |
 | `shot <name>` | Save a screenshot in `BepInEx`. For pictures of the menu, first run `set eskimodev.qualitylib.testtools ShowDemoPage false` and restart, so the test tools' own page isn't listed |
+| `shots [em26, system or both] [filter]` | Save a [picture of every page](#pictures-of-every-page) |
 | `tree <object> [depth]` | List what is inside something on screen, with sizes |
 | `scrollto <object> <0 to 1>` | Scroll the list this object is in. 0 is the top |
 | `tournament <name> [players or teams]` | Open a tournament of this year, or its statistics |
 | `ignore`, `clearemails`, `add <budget> <amount>` | Clear chats, clear emails, change a budget |
+
+## Pictures of every page
+
+`shots` opens one page after another, waits until nothing moves, and saves numbered pictures in `BepInEx/shots`. It works while the game is minimised. Open a career first.
+
+```
+shots
+shots both
+shots system menu:
+shots em26 home
+```
+
+It covers every page of the mod menu, each page made with `ModPages`, Quality's windows, and the game's pages that Quality adds to. Without a style it uses the one you have now. The filter is part of a page's name: `menu:`, `page:`, `window:` and `game:` pick a whole group.
+
+A long page is scrolled and gets up to 8 pictures. Each picture gets one line in the output:
+
+```
+shot-004-em26-menu-quality-home.png: Menu: Quality, Home
+shot-009-em26-page-my-mod-id-board.png: Page: my.mod.id.board. WARNING: text is cut off: "A very long name"
+```
+
+It warns about text that is cut off or runs over its box, rows that overlap, and errors in the log while the page was open. Warnings are about the whole page and are on its first line. Text and rows are only checked in what mods draw, not in the game's own parts. The command fails if a page doesn't open, but not because of a warning.
+
+- Rows of the menu that are hidden by another option are not in the picture.
+- The window before a match and the match report show a match that doesn't exist. They need a tournament with results, so a new career has to move on a few days first.
+- **Your skip** shows your last skip, or an example if there is none.
+- The window after sending contract offers is left out, because it would mean sending them.
+- A page without a button on the left opens for one of your players.
+
+Nothing in the career changes, and your settings and style are put back. At the end the game is on the page you had open, or on Home after a page about one player or tournament. Each run replaces the pictures of the last one. They show names from the career, so don't add them to a repository.
 
 ## Your own commands
 

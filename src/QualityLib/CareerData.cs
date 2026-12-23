@@ -70,26 +70,28 @@ public abstract class CareerFile
     }
 
     /// <summary>What every mod's data looks like now.</summary>
-    internal static List<(string Path, byte[] Bytes)> Copy()
+    internal static List<(string Path, byte[] Bytes)> Copy(out bool complete)
     {
+        complete = true;
         var copies = new List<(string, byte[])>();
         foreach (var file in All)
         {
             try { if (file.Bytes is { } bytes) copies.Add((file.FilePath, bytes)); }
-            catch (Exception e) { Plugin.Logger.LogError($"{file._modId}: its data was left out of this save. {e}"); }
+            catch (Exception e) { complete = false; Plugin.Logger.LogError($"{file._modId}: its data was left out of this save. {e}"); }
         }
         return copies;
     }
 
-    internal static void Write(string path, byte[] bytes)
+    internal static bool Write(string path, byte[] bytes)
     {
         try
         {
             Directory.CreateDirectory(Path.GetDirectoryName(path)!);
             File.WriteAllBytes(path + ".temp", bytes); // The game leaves this ending out of its backups.
             File.Move(path + ".temp", path, true);
+            return true;
         }
-        catch (Exception e) { Plugin.Logger.LogError($"{Path.GetFileName(path)} could not be saved. The career itself was. {e}"); }
+        catch (Exception e) { Plugin.Logger.LogError($"{Path.GetFileName(path)} could not be saved. The career itself was. {e}"); return false; }
     }
 }
 
@@ -100,14 +102,17 @@ public abstract class CareerFile
 [HarmonyPatch(typeof(SaveWriter), nameof(SaveWriter.Enqueue))]
 internal static class SaveStartedPatch
 {
-    internal static readonly ConcurrentDictionary<IntPtr, List<(string Path, byte[] Bytes)>> Waiting = new();
+    internal static readonly ConcurrentDictionary<IntPtr, (List<(string Path, byte[] Bytes)> Copies, Autosaves.Deferred? Deferred)> Waiting = new();
 
     private static void Prefix(SaveWriter.Job? job)
     {
         if (job == null || !GameEvents.IsCareerOpen) return;
         // An earlier save can still be on its way, so its data stays. A failed one leaves its data behind, and that goes when there are many.
         if (Waiting.Count > 8) Waiting.Clear();
-        if (CareerFile.Copy() is { Count: > 0 } copies) Waiting[job.Pointer] = copies;
+        var deferred = Autosaves.ForSave();
+        var copies = CareerFile.Copy(out var complete);
+        if (!complete) deferred = null;
+        if (copies.Count > 0 || deferred != null) Waiting[job.Pointer] = (copies, deferred);
         else Waiting.TryRemove(job.Pointer, out _);
     }
 }
@@ -116,9 +121,11 @@ internal static class SaveStartedPatch
 [HarmonyPatch(typeof(SaveWriter), nameof(SaveWriter.Write))]
 internal static class SaveWrittenPatch
 {
-    private static void Postfix(SaveWriter.Job? job)
+    private static void Postfix(SaveWriter.Job? job, bool __runOriginal)
     {
-        if (job == null || !SaveStartedPatch.Waiting.TryRemove(job.Pointer, out var copies)) return;
-        foreach (var (path, bytes) in copies) CareerFile.Write(path, bytes);
+        if (job == null || !SaveStartedPatch.Waiting.TryRemove(job.Pointer, out var save) || !__runOriginal) return;
+        var complete = true;
+        foreach (var (path, bytes) in save.Copies) complete &= CareerFile.Write(path, bytes);
+        if (complete && save.Deferred != null) Autosaves.Written(save.Deferred);
     }
 }

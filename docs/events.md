@@ -19,6 +19,11 @@ GameEvents.Signed += signing =>
 {
     if (!signing.IsRenewal) Log.LogInfo($"{signing.Person.Id} joined {signing.To?.Name}");
 };
+
+GameEvents.TournamentFinished += tournament =>
+{
+    if (tournament.FinalList.Snapshot().Any(p => p.Place == 1 && p.TeamId == GlobalValues.TeamId)) Log.LogInfo("We won!");
+};
 ```
 
 | Event | When |
@@ -26,10 +31,30 @@ GameEvents.Signed += signing =>
 | `CareerOpened` | A career is open and ready, loaded or new. Not raised again after watching a match |
 | `MatchFinished` | A match has its final result, for any team |
 | `Signed` | A contract starts at any club: a signing, renewal, loan, or return from one. `From` is null for someone without a team |
+| `Left` | Someone leaves any club without a new one: the contract ran out, they were released, or they retired. `Reason` says which |
+| `Retired` | A player retires, at any club or without one |
+| `Injured` | Someone in your main team gets injured or ill. `PhysicalStatus.CurrentStatus` says which |
+| `TournamentFinished` | A tournament is over, whoever played in it. The prizes are paid and the ranking is updated |
 
 `signing.IsLoan` is true for a loan, and `signing.Contract` is the game's own record of the deal.
 
-To act before or after each day, use [`DayAdvance`](prompts).
+What they don't cover:
+
+- **`Left`**: a move to another club or the return from a loan, which are `Signed`, and moves between the main team and the academy. `LoanReturnFailed` means a loan ended and the player's own club had no place for them.
+- **`Retired`**: staff. A player who retires at a club also raises `Left`, and its `Reason` can be `ContractExpired` or `ReleasedByClub`.
+- **`Injured`**: the academy, other clubs, recovery and vacations. The game injures nobody while the main team is playing a tournament.
+- **`TournamentFinished`**: qualifiers. `FinalList` only has the places that win a prize.
+
+These four hooks are attached when a mod listens. Events wait while a scene is loading. When a different career opens, queued events from the old career are dropped. `TournamentFinished` is only raised when the tournament first enters the finished state.
+
+To act before or after each day, use [`DayAdvance`](prompts). That also covers a new month, a new season and the ranking, which the game works out several times a day:
+
+```csharp
+DayAdvance.After("my.mod.id", () =>
+{
+    if (GlobalValues.CurrentDate.Day == 1) Log.LogInfo("A new month.");
+});
+```
 
 Events arrive on the next frame, on the main thread, when the game has finished with them. It is safe to change things then. Any events your handler causes wait for the following frame. A day can finish many matches, so keep `MatchFinished` quick.
 

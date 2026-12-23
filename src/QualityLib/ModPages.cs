@@ -48,7 +48,7 @@ public sealed class ModPage
 /// <summary>Adds full pages to the game.</summary>
 public static class ModPages
 {
-    private static readonly List<ModPage> All = new();
+    internal static readonly List<ModPage> All = new();
     private static ModPage? _shown;
     private static (long Day, int Career, int Changes) _drawnFor;
 

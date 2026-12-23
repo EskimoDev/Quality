@@ -27,7 +27,7 @@ PlayerStats map = PlayerStats.Of(mapRecord);
 - `Ratings.OnGamePages` puts these ratings on the game's own pages and in its MVP picks. The averages the game saves stay as they are.
 - Squad uses the same year as the Home panel. All cards share the tournament list and each player's total is worked out once. A new day, match, signing, change to watched maps or change of career clears the totals.
 
-`TeamStats.InTournaments(teamId, from, to)` has a team's tournaments, playoffs, titles, and wins on each map.
+`TeamStats.InTournaments(teamId, from, to)` has a team's tournaments, playoffs, titles, and wins on each map. Like the game's own tournament statistics, this and the ratings above leave out qualifiers.
 
 ## Past seasons
 
@@ -59,10 +59,10 @@ HomePanels.Add(Id, "Free agents", HomeColumn.Middle, () => enabled.Value, panel 
 });
 ```
 
-- A panel can also have `Numbers`, `Bars`, a `Graph`, a `Note` and a `Space`.
+- A panel can also have `Numbers`, `Bars`, a `Graph`, a `Note`, a `Button` and a `Space`, and a [`SortedTable`](menu#a-table-the-player-can-sort) or a [`BarChart`](menu#graphs-and-bar-charts). [Pages of the options menu](menu#tables-and-bars) can hold panels too.
 - A cell is a text, `Cell.Player(id)`, `Cell.Team(id)` or `Cell.Rating(value)`. `new Cell("+12", Tone.Good)` gives a text a colour. Leave one column without a width, and it gets the space that is left.
 - Panels are drawn for each new day, match and signing. Call `HomePanels.Refresh()` when something else changes yours, such as an option.
-- `MatchPanels.Add` puts a panel between the two logos in the window before a match. There is room for about five rows.
+- `MatchPanels.Add` puts a panel between the two logos in the window before a match. There is room for about five rows. For more, add a `Button` that opens a [window](menu#a-window-of-your-own).
 - Panels with a lower `order` come first.
 - If a panel throws, the error is logged and the others are still drawn.
 

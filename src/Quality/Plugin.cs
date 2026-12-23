@@ -33,6 +33,7 @@ public sealed class Plugin : BasePlugin
 
         new Home(Config).AddPage();
         new Mail(Config).AddPage();
+        ContractWindow.Add();
 
         var preview = Config.Bind("Ratings", "PointsPreview", true, "Shows what a match would do to your place in the ranking.");
         var rating = Config.Bind("Ratings", "HltvStyle", true, "Shows a rating closer to HLTV's on the game's pages.");
@@ -46,6 +47,7 @@ public sealed class Plugin : BasePlugin
             .Header("World ranking")
             .Toggle("Points before a match", preview, "Shows what a win or a loss would do to your points and place, in the window before a match.");
         MatchPanels.Add(Id, () => preview.Value, DrawPreview);
+        new MatchReport(Config).AddRows();
 
         var style = Config.Bind("Look", "Style", MenuStyle.EM26, "How Quality's menu, messages and buttons look.");
         Look.Style = style.Value;

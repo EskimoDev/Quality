@@ -76,6 +76,7 @@ internal static class BuiltInCommands
         TestCommands.Register("type", "type <row> <word>: types into a mod options text box. Use \"\" to empty it.", a => { var box = Row<TMP_InputField>(a); box.text = Value(a[^1]); box.onEndEdit.Invoke(box.text); });
         TestCommands.Register("scroll", "scroll <0-1>: scrolls every list on screen, 1 is the top.", a => { foreach (var s in Active<ScrollRect>()) s.verticalNormalizedPosition = float.Parse(a[0]); });
         TestCommands.Register("shot", "shot <name>: saves a screenshot in BepInEx, also while minimised.", a => Shot(a[0]));
+        Shots.Register();
 
         // Looking at the career
         TestCommands.Register("state", "Shows the date, budgets and everything waiting for an answer.", _ => State());
@@ -151,15 +152,16 @@ internal static class BuiltInCommands
 
     internal static IEnumerable<Wait> Paused(float seconds) { yield return Wait.Pause(seconds); }
 
-    private static bool InMainMenu => SceneController.Instance?.CurrentState == GameState.MainMenu && Active<MainMenuInitializer>().Length > 0;
+    internal static bool InMainMenu => !WorldHandover.InProgress && SceneController.Instance?.CurrentState == GameState.MainMenu && Active<MainMenuInitializer>().Length > 0;
 
     internal static bool InCareer => SceneController.Instance?.CurrentState == GameState.Managing && GamePages.IsOpen && CalendarController.Instance != null && !CalendarController.Instance.IsDayInProgress;
 
     internal static IEnumerable<Wait> MainMenu()
     {
         ModMenu.Close();
-        // While the game is starting it gets there by itself.
-        if (SceneController.Instance?.CurrentState is GameState.Managing or GameState.Simulating) SceneController.Instance.LoadScene(GameState.MainMenu, null);
+        // The old scene still reports its state while a transition is waiting to unload it.
+        if (!WorldHandover.InProgress && (SceneController.Instance?.CurrentState is GameState.Managing or GameState.Simulating))
+            SceneController.Instance.LoadScene(GameState.MainMenu, null);
         yield return Wait.Until(() => InMainMenu, "the main menu", 60f);
         // The iamgri mod loads itself again here, and a career opened before it is done never finishes loading.
         yield return Wait.Pause(OtherMods.IsLoaded("com.gri.emskin") ? 2f : 0.1f);
@@ -408,9 +410,10 @@ internal static class BuiltInCommands
         }
     }
 
-    private static IEnumerable<Wait> Shot(string name)
+    private static IEnumerable<Wait> Shot(string name) => Capture(Path.Combine(Paths.BepInExRootPath, $"shot-{name}.png"));
+
+    internal static IEnumerable<Wait> Capture(string file)
     {
-        var file = Path.Combine(Paths.BepInExRootPath, $"shot-{name}.png");
         File.Delete(file);
         ScreenCapture.CaptureScreenshot(file);
         yield return Wait.Until(() => File.Exists(file) && new FileInfo(file).Length > 0, "the screenshot");

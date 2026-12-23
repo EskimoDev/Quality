@@ -60,7 +60,7 @@ public sealed class Invitation
 /// </summary>
 public static class Invitations
 {
-    private static readonly Rules<Func<Invitation, InviteReply>> Registered = new("invitation");
+    private static readonly Rules<Func<Invitation, InviteReply>> Registered = new("invitation", "tournament invitations");
 
     /// <summary>Adds a rule. The first rule that does not return Leave decides.</summary>
     public static void Register(string modId, Func<Invitation, InviteReply> rule) => Registered.Add(modId, rule);

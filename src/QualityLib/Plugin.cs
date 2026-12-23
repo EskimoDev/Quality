@@ -14,7 +14,7 @@ namespace QualityLib;
 public sealed class Plugin : BasePlugin
 {
     public const string Id = "eskimodev.qualitylib";
-    public const string Version = "0.11.3";
+    public const string Version = "0.12.0";
 
     /// <summary>
     /// For your dependency on QualityLib. It is filled in when you build, so your mod asks for the version you built with or a newer one. The
@@ -34,11 +34,14 @@ public sealed class Plugin : BasePlugin
     public override void Load()
     {
         Logger = Log;
+        Ui.Safely("the order of the mods", () => ModOrder.Load(Config));
         IL2CPPChainloader.Instance.Finished += () => Ui.Safely("the versions of other mods", GameCheck.FindOutdated);
         var watch = System.Diagnostics.Stopwatch.StartNew();
         // Patched one by one, so a game update that breaks one part leaves the others working. Changes that only cheats need are left for Need.
         Patch(typeof(DayCheckPatch), "automatic answers");
         Patch(typeof(ContinueLockPatch), "automatic answers");
+        Patch(typeof(ContinueSquadPatch), "automatic answers after squad changes");
+        GameEvents.CareerOpened += DayAdvance.WatchBudgets;
         Patch(typeof(SettingsPatch), "the button on the Settings page");
         Patch(typeof(SettingsButton), "the button on the Settings page");
         Patch(typeof(EscapePatch), "Escape in the options menu");

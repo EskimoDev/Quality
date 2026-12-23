@@ -30,7 +30,7 @@ internal static class StatsTests
     private static DateTime Today => new(GlobalValues.CurrentDate.Ticks);
 
     /// <summary>A tournament that has been played for a few days, and its results.</summary>
-    private static IEnumerable<Wait> Played(Action<DataTournament> use, bool toTheEnd = false)
+    internal static IEnumerable<Wait> Played(Action<DataTournament> use, bool toTheEnd = false)
     {
         for (var i = 0; i < 14 && Find() == null; i++)
         {
@@ -58,8 +58,12 @@ internal static class StatsTests
         var (id, total) = Most(tournament);
         var sum = default(PlayerStats);
         foreach (var match in tournament.MatchIdList)
-            foreach (var map in (MatchStorage.Get(match)?.MapStats).Snapshot())
+        {
+            // The game leaves qualifiers out of the total.
+            if (MatchStorage.Get(match) is not { } played || played.Type == TypeMatch.QUALIFICATION) continue;
+            foreach (var map in played.MapStats.Snapshot())
                 if (map._playerStats.TryGetValue(id, out var record)) sum += PlayerStats.Of(record);
+        }
         var kept = PlayerStats.Of(total!, id);
         Same(Counted(sum), Counted(kept), "the numbers of a player");
         Check(Math.Abs(sum.Rating - kept.Rating) < 0.0001, $"the rating is {kept.Rating} from the total, but {sum.Rating} from the maps");

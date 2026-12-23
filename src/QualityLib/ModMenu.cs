@@ -39,6 +39,7 @@ public static class ModMenu
         Ui.Safely("opening the menu", () =>
         {
             Close();
+            Ui.Safely("the mod order page", ModOrder.Refresh); // Mods may have named their page since.
             if (!IsOpen) new MenuWindow(page); // OnClosed may already have opened another window.
         });
     }
@@ -66,7 +67,8 @@ public sealed class MenuPage
     internal readonly List<MenuRow> Rows = new();
     internal readonly HashSet<ConfigFile> Files = new();
     internal Action? Changed, Closed;
-    internal Func<string>? StatusText;
+    internal Func<(string Text, Tone? Tone)>? StatusText;
+    internal (string Caption, Action Run, Func<bool> Enabled)? FooterAction;
 
     internal readonly List<MenuPage> SubPages = new();
     internal readonly MenuPage? Parent;
@@ -108,6 +110,9 @@ public sealed class MenuPage
 
     /// <summary>A line of text that is read again each time the page is drawn.</summary>
     public MenuPage Note(Func<string> text) => Add(new NoteRow(text));
+
+    /// <summary>Says why a feature is off, only while the other mod is running. It is a group of its own, so it can't be placed inside another.</summary>
+    public MenuPage OffWhile(Conflict conflict) => Group(() => conflict.IsActive, page => page.Note(() => conflict.Text));
 
     /// <summary>A fact with its value on the right, such as a result or an amount.</summary>
     /// <param name="good">False shows the value as bad news, such as a loss.</param>
@@ -172,7 +177,11 @@ public sealed class MenuPage
 
     /// <summary>A text box. Saved when the player presses Enter or clicks elsewhere.</summary>
     public MenuPage Text(string label, ConfigEntry<string> setting, string help = "") =>
-        Add(new TextRow(label, help, () => setting.Value, v => setting.Value = v)).Uses(setting);
+        Text(label, () => setting.Value, v => setting.Value = v, help).Uses(setting);
+
+    /// <summary>A text box whose value you store yourself.</summary>
+    public MenuPage Text(string label, Func<string> get, Action<string> set, string help = "") =>
+        Add(new TextRow(label, help, get, set));
 
     /// <summary>Rows for a <see cref="QualityLib.OnlyIf{T}"/>: what to look at, above or below, and the amount. The last two only show when they are needed.</summary>
     /// <param name="shown">When to show it at all, usually while the answer it belongs to is chosen.</param>
@@ -189,6 +198,10 @@ public sealed class MenuPage
 
     /// <summary>A button that runs something.</summary>
     public MenuPage Button(string label, string caption, Action onClick, string help = "") => Add(new ButtonRow(label, help, caption, onClick));
+
+    /// <summary>Tables, numbers, bars and graphs, over the full width of the page.</summary>
+    /// <param name="draw">Fills the panel. Runs each time the page is drawn, so work out anything slow beforehand. After a change on the page only the check rows are read again.</param>
+    public MenuPage Panel(Action<Panel> draw) => Add(new PanelRow(draw));
 
     /// <summary>A key the player can change by clicking it and pressing another. Backspace clears it. Use it with <see cref="Hotkeys.Register"/>.</summary>
     public MenuPage Key(string label, ConfigEntry<UnityEngine.KeyCode> setting, string help = "") =>
@@ -208,10 +221,25 @@ public sealed class MenuPage
         return this;
     }
 
-    /// <summary>A line at the bottom of the window, such as the result of a button. Read again after every change and click.</summary>
+    /// <summary>Text at the bottom of the window, such as the result of a button. It wraps and is read again after every change and click.</summary>
     public MenuPage Status(Func<string> text)
     {
-        StatusText = text;
+        StatusText = () => (text(), null);
+        return this;
+    }
+
+    /// <summary>Shows status text with a colour chosen each time it is read.</summary>
+    public MenuPage StatusWithTone(Func<(string Text, Tone Tone)> status)
+    {
+        StatusText = () => status();
+        return this;
+    }
+
+    /// <summary>Puts an action beside Close, where it stays visible while the window scrolls.</summary>
+    public MenuPage WindowAction(string caption, Action run, Func<bool> enabled)
+    {
+        if (!IsWindow) throw new InvalidOperationException("Use a button row on an options page.");
+        FooterAction = (caption, run, enabled);
         return this;
     }
 
@@ -252,6 +280,25 @@ internal abstract record MenuRow
 
 internal sealed record HeaderRow(string Text) : MenuRow;
 internal sealed record NoteRow(Func<string> Text) : MenuRow;
+internal sealed record PanelRow(Action<Panel> Draw) : MenuRow
+{
+    /// <param name="changed">Runs after a click on a button or check box in the panel.</param>
+    internal Panel Show(UnityEngine.RectTransform content, float y, Action changed)
+    {
+        var box = Ui.Empty(content, "Panel");
+        var width = content.sizeDelta.x;
+        Ui.Place(box, 0f, y, width, 0f);
+        var panel = new Panel(box, width, changed);
+        try { Draw(panel); }
+        catch (Exception e)
+        {
+            Plugin.Logger.LogError($"Could not draw a panel in the menu: {e}");
+            panel.Note("This part could not be drawn. The log has the details.");
+        }
+        Ui.SetHeight(box, panel.Height);
+        return panel;
+    }
+}
 internal abstract record ControlRow(string Label, string Help) : MenuRow;
 internal sealed record ChoiceRow(string Label, string Help, IReadOnlyList<string> Choices, Func<int> Get, Action<int> Set, int Quiet) : ControlRow(Label, Help);
 internal sealed record ToggleRow(string Label, string Help, Func<bool> Get, Action<bool> Set) : ControlRow(Label, Help);

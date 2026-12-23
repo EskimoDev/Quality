@@ -6,7 +6,7 @@ namespace Quality;
 /// <summary>Settings that make the game itself faster.</summary>
 internal sealed class Faster
 {
-    private readonly ConfigEntry<bool> _market, _messages, _trophies, _intro;
+    private readonly ConfigEntry<bool> _market, _messages, _trophies, _intro, _autosaves;
     private readonly ConfigEntry<int> _pause;
 
     internal Faster(ConfigFile file)
@@ -17,18 +17,20 @@ internal sealed class Faster
         _messages = file.Bind(s, "FasterMessages", true, "Draws only what changed when you open an email or a conversation.");
         _trophies = file.Bind(s, "FasterTrophies", true, "Remembers what trophy boards show of past years.");
         _intro = file.Bind(s, "SkipIntro", false, "Goes straight to the main menu when the game starts.");
+        _autosaves = file.Bind(s, "FewerAutosaves", false, "Saves every three days on ordinary Continue. A crash or power cut can lose more progress.");
         file.SettingChanged += (_, _) => Apply();
         Apply();
     }
 
-    private void Apply() => (Speed.PauseBetweenDays, Speed.FasterTransferMarket, Speed.FasterMessages, Speed.FasterTrophies, Speed.SkipIntro) =
-        (_pause.Value / 1000f, _market.Value, _messages.Value, _trophies.Value, _intro.Value);
+    private void Apply() => (Speed.PauseBetweenDays, Speed.FasterTransferMarket, Speed.FasterMessages, Speed.FasterTrophies, Speed.SkipIntro, Speed.FewerAutosaves) =
+        (_pause.Value / 1000f, _market.Value, _messages.Value, _trophies.Value, _intro.Value, _autosaves.Value);
 
     internal void AddPage() => ModMenu.Page(Plugin.Id, "Quality").SubPage("Speed")
-        .Note("Makes the game itself faster. Nothing here changes what happens in your career.")
+        .Note("Makes the game itself faster.")
         .Header("Skipping days")
         .Slider("Pause between days", _pause, 0, 1000, ms => ms == 1000 ? "1 s (normal)" : ms == 0 ? "None" : $"{ms / 1000f:0.0#} s", "The game waits this long after every day, with nothing going on.")
         .Toggle("Faster transfer market", _market, "The other clubs' transfers take the longest. This stops the game working out the same players' strength again and again.")
+        .Toggle("Fewer autosaves", _autosaves, "Saves every three days on ordinary Continue. Match saves, month changes and the end of a skip still save. A crash or power cut can lose more progress.")
         .Header("Pages")
         .Toggle("Faster Mail and Talk", _messages, "The game draws the whole list again each time you open a message. This draws only the ones that changed.")
         .Toggle("Faster trophy boards", _trophies, "A club's details and Statistics open every past season to show trophies. This remembers them after the first time.")

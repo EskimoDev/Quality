@@ -384,8 +384,10 @@ internal static class QualityTests
         const int Matches = 24;
         foreach (var (team, setting) in new[] { (GlobalValues.DataTeam, "MainTeamMatches"), (Academy(), "AcademyMatches") })
         {
-            var usual = Wins(team, Matches);
-            Check(usual is > 0 and < Matches, $"{team.Name} won {usual} of {Matches} without cheats, so this test proves nothing");
+            var (usual, played) = (0, 0);
+            // A weak team can lose 24 in a row by chance, so keep playing until there is a win and a loss.
+            while (played < Matches * 10 && (usual == 0 || usual == played)) (usual, played) = (usual + Wins(team, Matches), played + Matches);
+            Check(usual > 0 && usual < played, $"{team.Name} won {usual} of {played} without cheats, so this test proves nothing");
             Set("Cheats:Enabled", true);
             Set(setting, "Win");
             Same(Matches, Wins(team, Matches), $"wins for {team.Name} on Win");

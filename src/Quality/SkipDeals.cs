@@ -4,9 +4,37 @@ using QualityLib;
 
 namespace Quality;
 
-/// <summary>Checks the commitments before a chat changes a wage or an email books a deal.</summary>
+/// <summary>Checks what the club can afford before a chat makes a commitment or an email books a deal.</summary>
 internal static class SkipDeals
 {
+    internal static int? AffordableRenewal(DataUser? person)
+    {
+        if (person?.Contract is not { IsContract: true } contract || ContractEngine.IsOnLoan(person)) return null;
+        var team = DataTeams.Get(person.TeamId);
+        if (team == null || !DataTeam.IsOwnedByUser(team.Id)) return null;
+        var wage = Math.Max(contract.Salary, person.ComputeWage(team.Id, true));
+        return Fits(team, person, wage) ? wage : null;
+    }
+
+    internal static int? AffordableOfficeUpgrade()
+    {
+        if (BasecampEngine.Instance == null) return null;
+        var level = BasecampEngine.Instance.ReturnLevelBasecampItem(TypeShopItem.BOOTCAMP);
+        var current = DataShopItems.Equipped.Snapshot().FirstOrDefault(item => item.Type == TypeShopItem.BOOTCAMP);
+        // Require a whole higher level. A slight increase in the shop's fractional rating can leave the same office level.
+        bool Upgrades(DataShopItem item) => item.Type == TypeShopItem.BOOTCAMP && item.RatingItem >= level + 1
+            && (current == null || item.RatingItem > current.RatingItem);
+
+        if (DataShopItems.Owned.Snapshot().Any(Upgrades)) return 0;
+        var price = DataShopItems.All.Snapshot().Where(item => Upgrades(item) && item.Price >= 0)
+            .Select(item => (int?)item.Price).Min();
+        if (price is not int amount) return null;
+        // GetTradeInCredit only applies after an office is added to the cart. Read the same credit without changing the cart.
+        var tradeIn = DataShopItems.GetInstalledSellableBootcamp();
+        var cost = Math.Max(0, amount - (int)(tradeIn?.BookValue ?? 0f));
+        return Money.CanAfford(FinanceType.SHOP, cost) ? cost : null;
+    }
+
     internal static int? AffordableRaise(DataPlayer player, string quote)
     {
         if (player.Contract is not { IsContract: true } || player.TeamId != GlobalValues.TeamId) return null;
@@ -44,7 +72,7 @@ internal static class SkipDeals
         var members = (team.Id == GlobalValues.TeamId ? UserEventEngine.GetFirstTeamPayroll(team) : team.GetAllMembers()).Snapshot();
         var staying = members.Any(m => m.Id == person.Id);
         if (!staying && fee == null) return false;
-        long wages = salary + members.Where(m => m.Id != person.Id).Sum(m => (long)m.Contract.Salary);
+        long wages = salary + members.Where(m => m.Id != person.Id).Sum(m => (long)(m.Contract?.Salary ?? 0));
         long fees = fee ?? 0;
         var players = team.FullSquad.Count;
 
@@ -54,7 +82,7 @@ internal static class SkipDeals
             if (!booked._isActiveNegolations || !DataTeam.IsOwnedByUser(booked.TeamInput) || MemberContract.ResolveDestinationTeamId(booked) != team.Id) continue;
             if (booked.UserId == person.Id) return false;
             var existing = members.FirstOrDefault(m => m.Id == booked.UserId);
-            wages += Math.Max(0L, (long)booked.Salary - (existing?.Contract.Salary ?? 0));
+            wages += Math.Max(0L, (long)booked.Salary - (existing?.Contract?.Salary ?? 0));
             fees += Math.Max(0, booked.TransferPrice);
             if (existing != null || staying) continue;
             if (booked.User.TryCast<DataPlayer>() != null) players++;

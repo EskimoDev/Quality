@@ -181,7 +181,8 @@ internal static class Experiments
     internal static DataTeam Academy()
     {
         var team = GlobalValues.DataTeam.GetAcademyTeam();
-        if (team == null) FinancesEventEngine.Instance.CreateOwnAcademy(team = new DataTeam { Name = "Test Academy", Description = "" });
+        // The game's own window doesn't allow an academy without a Nick, and emails to its players need one.
+        if (team == null) FinancesEventEngine.Instance.CreateOwnAcademy(team = new DataTeam { Name = "Test Academy", Nick = "Test Academy", Description = "" });
         foreach (var player in DataPlayers.List.Cast<Il2CppSystem.Collections.Generic.List<DataPlayer>>().Snapshot()
                      .Where(p => string.IsNullOrEmpty(p.TeamId)).Take(Math.Max(0, 5 - team.MainSquad.Count))) team.AddUser(player);
         return team;

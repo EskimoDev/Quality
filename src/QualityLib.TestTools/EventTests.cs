@@ -299,7 +299,7 @@ internal static class EventTests
             ContractEngine.Instance.CreateAIOfferToUserPlayer(buyer, player, 400_000, 24, TypeContract.FULLTIME, 0, GlobalValues.CurrentDate.AddDays(5), BuyerUrgency.Low, 5000);
             if (Offers.Pending.FirstOrDefault(o => o.Person.Id == player.Id) is { } offer) return offer;
         }
-        throw new TestFailed("no club would bid");
+        throw new TestFailed($"no club would bid for {player.Nick} on {new DateTime(GlobalValues.CurrentDate.Ticks):d MMM yyyy}, in talks: {DataOffers.HasActiveNegotiations(player)}, on loan: {ContractEngine.IsOnLoan(player)}, waiting offers: {Offers.Pending.Count()}");
     }
 
     /// <summary>Answers what is waiting, as Continue would, and says whether an offer is left. Something else may still hold the day up.</summary>

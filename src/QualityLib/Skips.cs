@@ -46,7 +46,7 @@ public static class Skips
     internal static bool IsSkipping => _skipping;
 
     /// <summary>The last skip in this career, or null.</summary>
-    public static SkipReport? Last { get; private set; }
+    public static SkipReport? Last { get; internal set; }
 
     /// <summary>Raised when a skip of at least one day has ended.</summary>
     public static event Action<SkipReport>? Ended;
@@ -98,7 +98,14 @@ public static class Skips
         }
     }
 
-    internal static void Forget() => Last = null;
+    internal static void Forget()
+    {
+        Last = null;
+        _skipping = false;
+        _noted = -1;
+        Played.Clear();
+        lock (Entries) Entries.Clear();
+    }
 
     /// <summary>"five_star_hotel" becomes "five star hotel", and links in the game's texts lose their markup.</summary>
     internal static string Plain(string text) => Regex.Replace(text, "<[^>]+>", "").Replace('_', ' ').Trim();

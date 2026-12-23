@@ -77,7 +77,7 @@ public sealed class PendingOffer
 /// </summary>
 public static class Offers
 {
-    private static readonly Rules<Func<PendingOffer, OfferReply>> Registered = new("offer");
+    private static readonly Rules<Func<PendingOffer, OfferReply>> Registered = new("offer", "transfers and contracts");
 
     /// <summary>Adds a rule. The first rule that does not return Leave decides.</summary>
     public static void Register(string modId, Func<PendingOffer, OfferReply> rule) => Registered.Add(modId, rule);

@@ -12,7 +12,7 @@ public static class ScreenButtons
 {
     private sealed record Entry(string ModId, string Caption, Action OnClick, Func<bool>? Visible);
 
-    private const float Width = 120f, Height = 36f, Gap = 8f;
+    private const float MinWidth = 120f, Height = 36f, Gap = 8f;
     private static readonly List<Entry> Entries = new();
     private static RectTransform? _bar;
     private static string _shown = "";
@@ -41,14 +41,17 @@ public static class ScreenButtons
         _bar = Ui.Empty(Overlay.Root, "ScreenButtons");
         _bar.anchorMin = _bar.anchorMax = _bar.pivot = new Vector2(0.5f, 1f);
         _bar.anchoredPosition = new Vector2(190f, -22f); // Between the page title and the notifications.
-        _bar.sizeDelta = new Vector2(show.Count * (Width + Gap) - Gap, Height);
-        for (var i = 0; i < show.Count; i++)
+        var x = 0f;
+        foreach (var entry in show)
         {
-            var entry = show[i];
             var (rect, caption) = Ui.Button(_bar, entry.Caption, entry.Caption, Ui.Kind.Main, entry.OnClick);
             caption.fontSize = 18f;
-            Ui.Place(rect, i * (Width + Gap), 0f, Width, Height);
+            caption.textWrappingMode = TextWrappingModes.NoWrap;
+            var width = Mathf.Max(MinWidth, Mathf.Ceil(caption.preferredWidth) + 32f);
+            Ui.Place(rect, x, 0f, width, Height);
+            x += width + Gap;
         }
+        _bar.sizeDelta = new Vector2(x - Gap, Height);
     }
 
     private static bool IsVisible(Entry entry)
@@ -67,7 +70,7 @@ internal static class Overlay
     {
         get
         {
-            if (Ui.Font == null) Ui.Font = FindFont();
+            if (!HasFont()) throw new InvalidOperationException("The game's fonts are still loading.");
             if (_root != null) return _root;
             var go = new GameObject("QualityOverlay") { hideFlags = HideFlags.HideAndDontSave, layer = LayerMask.NameToLayer("UI") };
             UnityEngine.Object.DontDestroyOnLoad(go);
@@ -84,9 +87,11 @@ internal static class Overlay
         }
     }
 
-    private static TMP_FontAsset FindFont()
+    internal static bool HasFont()
     {
-        var settings = Resources.FindObjectsOfTypeAll<SettingsWindow>().FirstOrDefault(w => w._musicTxt != null);
-        return settings != null ? settings._musicTxt.font : Resources.FindObjectsOfTypeAll<TextMeshProUGUI>().First(t => t.font != null).font;
+        if (Ui.Font != null) return true;
+        var settings = Resources.FindObjectsOfTypeAll<SettingsWindow>().FirstOrDefault(w => w._musicTxt != null && w._musicTxt.font != null);
+        Ui.Font = (settings != null ? settings._musicTxt.font : Resources.FindObjectsOfTypeAll<TextMeshProUGUI>().FirstOrDefault(t => t.font != null)?.font)!;
+        return Ui.Font != null;
     }
 }

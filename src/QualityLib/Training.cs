@@ -34,7 +34,12 @@ public static class Training
     /// game's Training page picks the same way, except that this leaves the AWP to AWPers. Returns how many plans changed.
     /// </summary>
     /// <param name="replace">Also change existing plans that are no longer on the weakest skills. Otherwise only empty plans are filled.</param>
-    public static int Fill(bool replace)
+    public static int Fill(bool replace) => Fill(replace, forRole: false);
+
+    /// <summary>The same, but can pick the skills that count most for each player's role instead of the weakest ones.</summary>
+    /// <param name="replace">Also change existing plans that no longer have the skills this picks. Otherwise only empty plans are filled.</param>
+    /// <param name="forRole">Pick by the game's own weight for the role times the room left to improve. Players without a role still train their weakest skills.</param>
+    public static int Fill(bool replace, bool forRole)
     {
         if (TrainingEventEngine.Instance == null || GlobalValues.DataTeam == null) return 0;
         var changed = 0;
@@ -48,12 +53,29 @@ public static class Training
                 if (player?.Attributes == null) continue;
                 var now = PlanFor(player, trainer);
                 if (now.Count > 0 && !replace) continue;
-                var weakest = skills.Where(s => s != AttributeType.Awp || player.MainRole == PlayerMainRole.AWPer).OrderBy(s => player.Attributes.GetValue(s)).Take(PlanSize).ToList();
-                if (now.Count == weakest.Count && !now.Except(weakest).Any()) continue;
-                SetPlan(player, trainer, weakest);
+                var best = (forRole && RatingEngine.ResolveRole(player) != RatingEngine.EffectiveRole.None ? ForRole(player, skills) : Weakest(player, skills)).Take(PlanSize).ToList();
+                if (now.Count == best.Count && !now.Except(best).Any()) continue;
+                SetPlan(player, trainer, best);
                 changed++;
             }
         }
         return changed;
+    }
+
+    private static IEnumerable<AttributeType> Weakest(DataPlayer player, IEnumerable<AttributeType> skills) =>
+        skills.Where(s => s != AttributeType.Awp || player.MainRole == PlayerMainRole.AWPer).OrderBy(s => player.Attributes.GetValue(s));
+
+    /// <summary>
+    /// The game's weight is what one more point of a skill adds to the player's rating in their role. It is 0 for skills the rating leaves
+    /// out, so those come after the others, weakest first. Skills less than a point from the maximum come last.
+    /// </summary>
+    private static IEnumerable<AttributeType> ForRole(DataPlayer player, IEnumerable<AttributeType> skills)
+    {
+        float Room(AttributeType skill) => Attributes.MaxValue - player.Attributes.GetValue(skill);
+        var usesAwp = player.MainRole == PlayerMainRole.AWPer || (player.SecondaryRole & PlayerSecondaryRole.Sniper) != 0;
+        return skills.Where(s => s != AttributeType.Awp || usesAwp)
+            .OrderBy(s => Room(s) < 1)
+            .ThenByDescending(s => RatingEngine.GetAttributeWeight(player, s) * Room(s))
+            .ThenByDescending(s => Room(s));
     }
 }

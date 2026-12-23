@@ -23,7 +23,7 @@ public enum EmailReply
 /// </summary>
 public static class Emails
 {
-    private static readonly Rules<Func<DataEmail, EmailReply>> Registered = new("email");
+    private static readonly Rules<Func<DataEmail, EmailReply>> Registered = new("email", "emails");
 
     /// <summary>Adds a rule. The first rule that does not return Leave decides.</summary>
     public static void Register(string modId, Func<DataEmail, EmailReply> rule) => Registered.Add(modId, rule);

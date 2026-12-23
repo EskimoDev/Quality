@@ -1,0 +1,140 @@
+using System.Collections.Generic;
+using System.Linq;
+using QualityLib;
+using static QualityLib.ContractRenewals;
+
+namespace Quality;
+
+internal sealed class ContractWindow
+{
+    private static readonly string[] Lengths = Enumerable.Range(MinMonths, MaxMonths - MinMonths + 1).Select(m => $"{m} months").ToArray();
+    private static readonly string[] Rules = { "Same as now", "Market value", "Above market value" };
+
+    private readonly ContractRenewals _renewals;
+    private readonly HashSet<string> _selected = new();
+    private int _length = 24, _rule;
+    private string _percent = "10";
+    private bool _sending;
+
+    private ContractWindow(ContractRenewals renewals) => _renewals = renewals;
+
+    internal static void Add()
+    {
+        ScreenButtons.Add(Plugin.Id, "Contracts", Open,
+            () => (GamePages.Current is "squad" or "staffsquad") && Available && !GamePages.IsCovered());
+        ModMenu.Page(Plugin.Id, "Quality").SubPage("Contracts")
+            .Button("Offer renewals to players and staff", "Open Contracts", Open);
+    }
+
+    private static void Open()
+    {
+        if (!GamePages.IsOpen || GamePages.IsCovered() || Read() is not { } renewal)
+        {
+            ModMenu.Open(ModMenu.Window(Plugin.Id, "Contracts").Note("Contracts is available on the club's pages between days, after the tutorial."));
+            return;
+        }
+        new ContractWindow(renewal).Show();
+    }
+
+    private bool GetTerms(out Terms terms)
+    {
+        var valid = int.TryParse(_percent, out var percent) && percent >= 0;
+        terms = new(_length, (WageRule)_rule, percent);
+        return terms.Rule != WageRule.AboveMarket || valid;
+    }
+
+    private void Show()
+    {
+        var page = ModMenu.Window(Plugin.Id, "Contracts")
+            .Note("Replies arrive by email as days pass. Sending an offer has no immediate effect on morale. A refusal can pause new talks.")
+            .Choice("Contract length", Lengths, () => _length - MinMonths, i => _length = i + MinMonths)
+            .Choice("Monthly wage", Rules, () => _rule, i => _rule = i)
+            .Group(() => _rule == (int)WageRule.AboveMarket,
+                p => p.Text("Percent above market", () => _percent, value => _percent = value, "Enter a whole number, such as 10."))
+            .Panel(Draw)
+            .StatusWithTone(Totals)
+            .WindowAction("Send offers", Send, () => !_sending && _selected.Count > 0 && GetTerms(out _));
+        ModMenu.Open(page);
+    }
+
+    private void Draw(Panel panel)
+    {
+        panel.Buttons(
+            ("Everyone", () => Select(_ => true)),
+            ("Nobody", _selected.Clear),
+            ("Within 6 months", () => Select(m => m.MonthsLeft is <= 6)),
+            ("Main team", () => Select(m => m.Group == Group.MainTeam)),
+            ("Academy", () => Select(m => m.Group == Group.Academy)),
+            ("Staff", () => Select(m => m.Group == Group.Staff)));
+        panel.Table(new("", 42), new("Name") { FitText = true }, new("Group", 94), new("Role", 156) { FitText = true }, new("Months left", 84, Right: true),
+            new("Wage / mo", 106, Right: true) { FitText = true }, new("Market / mo", 106, Right: true) { FitText = true },
+            new("Offer / mo", 106, Right: true) { FitText = true }, new("", 14), new("Availability", 176) { FitText = true });
+        foreach (var member in _renewals.Members)
+        {
+            var name = member.Name;
+            var role = member.Role;
+            var group = member.Group switch { Group.MainTeam => "Main team", Group.Academy => "Academy", _ => "Staff" };
+            var months = member.MonthsLeft?.ToString() ?? "—";
+            var wage = Money(member.Wage);
+            var market = Money(member.MarketWage);
+            var available = member.Blocked == null;
+            panel.CheckRow(() => new Cell[] { name, group, role, months, wage, market, Offer(member), "", member.Blocked ?? "" },
+                () => _selected.Contains(member.Id),
+                on => { if (on) _selected.Add(member.Id); else _selected.Remove(member.Id); }, available);
+        }
+    }
+
+    private Cell Offer(Member member) => _selected.Contains(member.Id) && GetTerms(out var terms)
+        ? new Cell(Money(_renewals.Wage(member, terms)), Tone.Good) : "";
+
+    private void Select(System.Func<Member, bool> matches)
+    {
+        _selected.Clear();
+        foreach (var member in _renewals.Members)
+            if (member.Blocked == null && matches(member)) _selected.Add(member.Id);
+    }
+
+    private (string Text, Tone Tone) Totals()
+    {
+        if (!GetTerms(out var terms)) return ("Enter a whole percentage of 0 or more.", Tone.Bad);
+        var (main, academy) = _renewals.Project(_selected, terms);
+        var alreadyOver = BudgetScope(main.Now > main.Budget, _renewals.HasAcademy && academy.Now > academy.Budget);
+        var selectionOver = BudgetScope(!main.Covered && main.After > main.Now,
+            _renewals.HasAcademy && !academy.Covered && academy.After > academy.Now);
+        var text = $"Monthly wages  {Money(main.Now + academy.Now)} now  →  {Money(main.After + academy.After)} after\n"
+            + $"{_selected.Count} selected · {_length} mo · Wage budgets  {Money(main.Budget)} main"
+            + (_renewals.HasAcademy ? $", {Money(academy.Budget)} academy" : "");
+        if (alreadyOver != null) text += $"\nAlready over budget for {alreadyOver}.";
+        if (selectionOver != null) text += $"\nSelected offers increase the wage shortfall for {selectionOver}.";
+        return (text, selectionOver != null ? Tone.Bad : Tone.Soft);
+
+        static string? BudgetScope(bool main, bool academy) => main && academy ? "the main club and academy"
+            : main ? "the main club" : academy ? "the academy" : null;
+    }
+
+    private void Send()
+    {
+        if (_sending || _selected.Count == 0 || !GetTerms(out var terms)) return;
+        _sending = true;
+        Result result;
+        try { result = _renewals.Send(_selected, terms); }
+        finally { _sending = false; }
+        if (result.Sent > 0) GamePages.Refresh();
+
+        var report = ModMenu.Window(Plugin.Id, "Contracts")
+            .Header(result.Sent == 1 ? "1 offer sent" : $"{result.Sent} offers sent")
+            .Note("Replies arrive in your inbox as days pass.")
+            .WindowAction("Back", Open, () => Available);
+        if (result.LeftOut.Count > 0)
+        {
+            report.Header("Left out").Panel(panel =>
+            {
+                panel.Table(new("Name"), new("Reason", 340f));
+                foreach (var person in result.LeftOut) panel.Row(new Cell[] { person.Name, person.Reason });
+            });
+        }
+        ModMenu.Open(report);
+    }
+
+    private static string Money(long amount) => amount < 0 ? $"-${-amount:N0}" : $"${amount:N0}";
+}

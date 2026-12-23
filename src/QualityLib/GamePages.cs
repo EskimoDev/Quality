@@ -20,6 +20,15 @@ public static class GamePages
     /// <summary>True while a career's pages are on screen, so not in the main menu or a watched match.</summary>
     public static bool IsOpen => MainWindows._instance != null && MainWindows._instance.gameObject.activeInHierarchy;
 
+    /// <summary>The current page's name, or null when the game's pages are hidden.</summary>
+    public static string? Current => IsOpen ? MainWindows._instance._currentWindowName : null;
+
+    /// <summary>Asks the game to refresh the page on screen.</summary>
+    public static void Refresh()
+    {
+        if (IsOpen) Ui.Safely("refreshing the game page", () => MainWindows._instance.RenewCurrentWindow());
+    }
+
     /// <summary>
     /// Opens a page exactly as a click on its button would. Returns false if the player couldn't have clicked it now, for example
     /// because a window covers it, a day is passing or the page is already open.
@@ -55,7 +64,7 @@ public static class GamePages
     }
 
     /// <summary>True while one of the game's own windows is open over the pages.</summary>
-    internal static bool IsCovered()
+    public static bool IsCovered()
     {
         var popups = PopupCreator.Instance;
         return popups != null && new Component[]

@@ -1,4 +1,6 @@
 using System;
+using System.Reflection;
+using System.Threading;
 using HarmonyLib;
 
 namespace QualityLib;
@@ -14,8 +16,10 @@ public sealed class DayAdvancing
 /// <summary>Runs code each time Continue or skip is about to move to the next day.</summary>
 public static class DayAdvance
 {
-    private static readonly Rules<Action<DayAdvancing>> Registered = new("day");
-    private static readonly Rules<Action> Begun = new("new day");
+    private static readonly Rules<Action<DayAdvancing>> Registered = new("day", "the end of a day", allRun: true);
+    private static readonly Rules<Action> Begun = new("new day", "the start of a day", allRun: true);
+    private static int _refreshPending;
+    private static Il2CppSystem.Action? _budgetChanged;
 
     /// <summary>Called each time the day is ready to advance, after prompts are settled. After a stop, pressing Continue calls it again on the same date.</summary>
     public static void Before(string modId, Action<DayAdvancing> run) => Registered.Add(modId, run);
@@ -34,6 +38,22 @@ public static class DayAdvance
         if (ContinueLockPatch.SomethingIsWaiting()) calendar.SetButtonActive(false);
     }
 
+    internal static void WatchBudgets()
+    {
+        // The game clears this delegate when it resets the career's finances.
+        _budgetChanged ??= (Il2CppSystem.Action)(Action)QueueRefresh;
+        var others = Il2CppSystem.Delegate.Remove(DataFinances.OnChangeBudget, _budgetChanged);
+        DataFinances.OnChangeBudget = Il2CppSystem.Delegate.Combine(others, _budgetChanged).Cast<Il2CppSystem.Action>();
+    }
+
+    internal static void QueueRefresh() => Interlocked.Exchange(ref _refreshPending, 1);
+
+    internal static void RefreshIfChanged()
+    {
+        // Budget sliders and squad moves can notify us before the full change is done.
+        if (Interlocked.Exchange(ref _refreshPending, 0) != 0 && GameEvents.IsCareerOpen) Refresh();
+    }
+
     /// <summary>
     /// Asked after each day of a skip, with the days skipped so far. Return true to carry on past the game's limit of 7 days, false to
     /// stop here, or null for the game's own limit. A prompt that needs an answer still stops the skip.
@@ -47,6 +67,22 @@ public static class DayAdvance
         var day = new DayAdvancing();
         Registered.Each(run => run(day));
         return day.Stopped;
+    }
+}
+
+[HarmonyPatch]
+internal static class ContinueSquadPatch
+{
+    private static MethodBase[] TargetMethods() => new MethodBase[]
+    {
+        AccessTools.Method(typeof(DataTeam), nameof(DataTeam.AddUser)),
+        AccessTools.Method(typeof(DataTeam), nameof(DataTeam.RemoveUser)),
+    };
+
+    private static void Postfix(DataTeam __instance)
+    {
+        try { if (GameEvents.IsCareerOpen && DataTeam.IsOwnedByUser(__instance)) DayAdvance.QueueRefresh(); }
+        catch (Exception e) { Plugin.Logger.LogError($"Could not check a squad change for Continue: {e}"); }
     }
 }
 

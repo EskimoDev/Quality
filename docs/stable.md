@@ -1,0 +1,96 @@
+---
+title: What stays stable
+nav_order: 8.5
+---
+
+# What stays stable
+
+Which parts of QualityLib your mod can rely on, and which can still change.
+
+## The promise
+
+| Version change | What it means for your mod |
+|---|---|
+| Last number, 0.11.3 to 0.11.4 | Fixes and additions. A mod you already built keeps working, unless it uses something that is [only there for Quality](#only-there-for-quality) |
+| Middle number, 0.11 to 0.12 | The same for everything [stable](#stable). Anything that [may still change](#may-still-change) can be different or gone |
+| First number, 0 to 1 | Old names can be removed, but only ones that were already marked as old in an earlier middle number |
+
+- **When something stable is renamed**, the old name stays and does the same as the new one. Your mod keeps working, and the next time you build it a warning tells you the new name.
+- **When something stable gets an extra argument**, the old form stays too, so you don't have to rebuild. `Panel.Graph` still has its form from 0.11.2 this way.
+- **Lists of choices can grow**, such as `OfferKind` or `MenuStyle`. Leave a value you don't know alone. The existing ones keep their meaning.
+- **Things only move up on this page**, from "may still change" to "stable".
+
+`Plugin.ThisOrNewer` accepts every newer version, also one with a new first or middle number. If you use something that may still change, test your mod again when the middle number goes up.
+
+Not covered: the game's own types, such as `DataTeam`, what a game update breaks, and how things look. [The test tools](test-tools) need the QualityLib of the same version.
+
+## Stable
+
+**Start**
+- `Plugin`: `Id`, `Version` and `ThisOrNewer`
+- `GameCheck`: everything
+- `GameLists.Snapshot`
+
+**[Menu, windows and messages](menu)**
+- `ModMenu`: everything
+- `MenuPage` rows: `Header`, `Note`, `Line`, `Choice`, `EnumChoice`, `Toggle`, `Slider`, `Text`, `Key`, `Button` and `OnlyIf`
+- `MenuPage`, the rest: `SubPage`, `Group`, `Clear`, `Resets`, `Status`, `OnChanged` and `OnClosed`
+- `Messages.Show`, `Hotkeys.Register` and `ScreenButtons.Add`
+- `GamePages`: `Names`, `IsOpen`, `Open`, `OpenPlayer`, `OpenTeam` and `OpenTournament`
+- `Look.Style` and `MenuStyle`, for reading which style is on
+
+**[Prompts and days](prompts)**
+- `Chats`, `ChatQuestion` and `ChatReply`: everything
+- `Emails` and `EmailReply`: everything
+- `Offers`, `PendingOffer`, `OfferKind` and `OfferReply`: everything
+- `Invitations`, `Invitation` and `InviteReply`: everything except `BothTeamsMayEnter`
+- `Money`: everything except `NameOf`
+- `SponsorGoals`: everything
+- `OnlyIf`: making one, and `Decide`
+- `Fact`, `Facts.Budgets` and `Conditions.Read`
+- `DayAdvance` and `DayAdvancing`: everything
+- `Skips`, `SkipReport` and `JournalEntry`: everything
+- `OtherMods`: everything
+
+**[Changing the career](career)**
+- `Career`, `Matches`, `MatchOutcome`, `People`, `Shop` and `AcademyRules`: everything
+- `Negotiations`: `AlwaysAccepted` and `SponsorAlwaysSigns`
+- `Training`: `SetPlan`, `PlanFor`, `SkillsFor` and `Fill`
+- `Trigger`: everything
+
+**[Events and saved data](events)**
+- `GameEvents`: `CareerOpened`, `MatchFinished` and `Signed`
+- `Signing`: everything
+- `CareerData`: everything
+
+**[Ratings, rankings and panels](stats)**
+- `PlayerStats`: the numbers, `+`, and `Of` for one map. The formula behind `Rating` can be tuned, so don't rely on exact values
+- `Ratings.InTournaments`
+- `TeamStats`: everything
+- `Rankings`: `History` and `Preview`, with `RankingMonth` and `Outlook`
+- `HomePanels`, `HomeColumn` and `MatchPanels`: everything
+- `Panel`: `Table`, `Row`, `Numbers`, `Bars`, `Graph`, `Note`, `Button` and `Space`
+- `Column`, `Tone` and `Cell`: everything except `Cell.Number`
+
+## May still change
+
+These are new, or Quality doesn't use them itself, so they are less proven. You can use them, but expect to adjust your mod.
+
+- **Pages of your own:** `ModPages` and `ModPage`
+- **Past seasons:** `Seasons`, `PlayerSeason` and `Rankings.LongHistory`
+- **Newer events:** `GameEvents.Left`, `Retired`, `Injured` and `TournamentFinished`, with `Departure`
+- **Panels in the menu:** `MenuPage.Panel` and `MenuPage.WindowAction`
+- **Newer parts of a panel:** `SortedTable`, `Sorting`, `Cell.Number`, `BarChart`, `CheckRow` and `Buttons`
+- **Training for the role:** `Training.Fill` with `forRole`
+- **Stepping aside for another mod:** `Conflict` and `MenuPage.OffWhile`
+- **Small parts the guides don't cover:** `Training.PlanSize`, `Training.Roles`, `OnlyIf.IsReadable`, `MenuPage.ModId`, `MenuPage.Title`, and `PlayerStats.Of` for one of the game's totals
+
+## Only there for Quality
+
+Quality uses only what is public, so a few things are public just for that. They can change in any version. Leave them alone in your own mod.
+
+- **Switches Quality sets from its own pages:** everything in `Speed`, `Ratings.OnGamePages`, `Negotiations.FillCounterOffers`, `TransferNews`, and changing `Look.Style`. There is one of each for the whole game, so two mods would undo each other's choice
+- **The Contracts window:** `ContractRenewals` and everything in it
+- **Small helpers:** `GamePages.Current`, `GamePages.IsCovered`, `GamePages.Refresh`, `Invitations.BothTeamsMayEnter`, `Money.NameOf`, `OnlyIf.IsSet` and `OnlyIf.Holds`
+
+`CareerFile` and `Plugin.Load` are public only because C# and the loader need them to be.

@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace QualityLib;
 
-/// <summary>Makes the game itself faster. Nothing here changes what happens in a career, only how long it takes.</summary>
+/// <summary>Options that reduce waiting while you play.</summary>
 public static class Speed
 {
     /// <summary>
@@ -21,6 +21,18 @@ public static class Speed
 
     /// <summary>Goes straight to the main menu when the game starts, without the opening video and notice.</summary>
     public static bool SkipIntro { get; set; }
+
+    /// <summary>Saves on every third ordinary Continue day. A crash or power cut can lose more progress.</summary>
+    public static bool FewerAutosaves
+    {
+        get => _fewerAutosaves;
+        set
+        {
+            if (value) Autosaves.Attach();
+            _fewerAutosaves = value;
+        }
+    }
+    private static bool _fewerAutosaves;
 
     /// <summary>Opens emails and conversations without drawing the whole list again for each click.</summary>
     public static bool FasterMessages

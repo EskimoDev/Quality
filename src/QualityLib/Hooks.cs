@@ -39,6 +39,10 @@ internal static class Hooks
         return true;
     }
 
+    /// <summary>True if another mod has changed the function, through Harmony or with a jump of its own.</summary>
+    internal static bool IsChangedByOthers(MethodBase method) =>
+        Harmony.GetPatchInfo(method) is { } hooks ? hooks.Owners.Any(owner => owner != Plugin.Id) : LeavesTheGame(method);
+
     /// <summary>Where the function is in memory, or zero. The generated class keeps a pointer to the game's own record of it, which starts with that.</summary>
     internal static IntPtr Address(MethodBase method) =>
         Il2CppInteropUtils.GetIl2CppMethodInfoPointerFieldForGeneratedMethod(method)?.GetValue(null) is IntPtr info && info != IntPtr.Zero ? Marshal.ReadIntPtr(info) : IntPtr.Zero;

@@ -111,6 +111,8 @@ internal static class FramePatch
     private static void Postfix()
     {
         Ui.Safely("game events", GameEvents.Tick);
+        Ui.Safely("Continue after budget and squad changes", DayAdvance.RefreshIfChanged);
+        Autosaves.Tick();
         Ui.Safely("the skip report", Skips.Tick);
         Ui.Safely("messages", Messages.Tick);
         Ui.Safely("keys", Hotkeys.Tick);

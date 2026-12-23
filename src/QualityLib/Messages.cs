@@ -64,7 +64,7 @@ public static class Messages
             changed = true;
         }
         if (movedOn) DropOld();
-        while (Shown.Count < Most && Waiting.TryDequeue(out var next))
+        while (Shown.Count < Most && !Waiting.IsEmpty && Overlay.HasFont() && Waiting.TryDequeue(out var next))
         {
             Shown.Add(new() { Box = Draw(next), Shown = Time.unscaledTime, Until = Time.unscaledTime + next.Seconds, Stay = next.Stay });
             changed = true;

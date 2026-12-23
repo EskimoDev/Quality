@@ -68,6 +68,7 @@ Negotiations.AlwaysAccepted += offer => !DataTeam.IsOwnedByUser(offer.TeamOutput
 - Keep answers quick and don't change anything in them. Some are asked hundreds of times a day, and offers can be answered away from the main thread.
 - If one throws, the library logs the error and asks the next mod.
 - `Matches.Outcome` is asked for every team in the world, not only the player's.
+- `Matches.OddsAreChanged(match)` is `true` if an answer to `Matches.Outcome` decides this match, or another mod has changed how the game works out the odds. Check it before you show the game's own odds.
 - If a buyer can't afford your price, the library covers the shortfall while the club answers and again on sale day. The buyer keeps no unspent advance.
 
 ## Training plans
@@ -78,6 +79,7 @@ A plan is up to three skills that a coach, psychologist or physiotherapist works
 var coach = DataStaffs.GetMyStaffByRole(StaffRole.Coach);
 Training.SetPlan(player, coach, new[] { AttributeType.Rifle, AttributeType.Clutch });
 Training.Fill(replace: false); // Everyone without a plan trains their weakest skills
+Training.Fill(replace: false, forRole: true); // The same, with the skills that count most for their role
 ```
 
 `GetMyStaffByRole` gives `null` if you don't employ one. `Training.PlanFor(player, trainer)` reads a plan, and `Training.SkillsFor(role)` lists what each kind of trainer can work on.

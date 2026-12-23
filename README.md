@@ -7,60 +7,86 @@
 
 # Quality for Esports Manager 2026
 
-**Skip days without the interruptions.** Quality answers routine prompts the way you choose, handles tournament invitations, and has optional cheats for when you want them.
+**An all-in-one quality-of-life mod that keeps the game's own look.** It answers routine prompts while you skip days, adds player ratings and season stats, and lets you choose how each part works.
 
 [Install](#installation) · [All options](https://eskimodev.github.io/Quality/players) · [For modders](#for-modders) · [Docs](https://eskimodev.github.io/Quality/)
 
-![Version](https://img.shields.io/badge/version-0.11.3-orange)
+![Version](https://img.shields.io/badge/version-0.12.0-orange)
 ![Game version](https://img.shields.io/badge/game-1.1.4.8-informational)
 ![Loader](https://img.shields.io/badge/loader-EM26%20ModKit-informational)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-<img src="docs/assets/menu-skip-day.png" alt="Quality's Skip day page, with automatic answers for money, travel and events" width="720">
-<p><sub>Quality's menu inside the game, under Settings</sub></p>
+<img src="docs/assets/home.png" alt="The game's Home page with Quality's panels: season, squad ratings, maps, top players and your ranking" width="100%">
+<p><sub>The Home page with Quality's panels, in a test career</sub></p>
 
 </div>
 
 ## What it does
 
-Every answer starts on **Ask me**, which keeps the game's normal prompt, and training plans are left to you. You choose what to automate, and nothing is answered until you press Continue or skip.
+Quality began as a way to skip days without interruptions and has grown well past that. Each part has its own option in the game, under **Settings → Quality**. It's open source, and other mods can build on it.
+
+Automatic answers start on **Ask me**, which keeps the game's normal prompt, and cheats start off. The ratings, Home panels, points preview, staff contract reminders, skip summary and faster skipping are on from the start. Match reports and fewer autosaves are yours to turn on.
+
+### Skip days without the interruptions
 
 | When the game stops you for | Quality can |
 |---|---|
 | Unallocated funds | Move them to the budget you pick |
-| Income and sponsor emails | Confirm them, and claim sponsor goals |
+| Income, sponsor emails and sponsor goals | Confirm the emails and claim the rewards |
 | Legal cases | Pay the fine or go to court |
 | Flights, hotels and promo events | Accept or decline |
+| Raises, renewals and transfer requests | Agree or refuse |
+| Contracts you already agreed terms for | Confirm them, if the squad and budget have room |
+| Sickness, injuries, vacations and psychological help | Acknowledge, pick a treatment, or approve time off |
 | Scout tips and staff requests | Accept or decline |
-| Benched players asking to play | Promise a place, or ask for patience |
+| Benched players, a short line-up and office complaints | Make the promise, or turn it down |
 | Tournament invitations | Accept or decline by tier, separately for the main team and academy |
-| Training plans | Fill them in for every player and trainer |
 
-**See more on Home:** the season's top players, your squad's ratings, your ranking over time and your win rate on each map, in the game's own look. Ratings are close to HLTV's, where 1.00 is average, and the window before a match shows what a win or a loss would do to your ranking.
+- **Conditions** for fines, flights, hotels, raises, renewals and office upgrades: pay only up to $50K, for example, or accept only with $200K or more in a budget. If the money isn't there, you still get the normal prompt.
+- **Training plans:** fill in the empty ones, or keep every player on their weakest skills or the skills that count for their role.
+- **Skip summary:** see your money, results, contracts running out and everything Quality handled.
 
-**Set conditions**, such as paying fines only up to $50K or accepting hotels only with enough in the budget. After each skip, a summary shows your money, results and everything Quality handled.
+<img src="docs/assets/menu-skip-day.png" alt="Quality's Skip day page, with a choice for each prompt" width="720">
 
-If a budget can't cover a payment, you still get the normal prompt. There are also optional hotkeys that jump to a page, such as F4 for Squad. [Every option explained →](https://eskimodev.github.io/Quality/players)
+### Follow your season
+
+- **Home panels:** your season, squad ratings, win rate on each map, the year's top players, and your ranking over the last year.
+- **Ratings close to HLTV's:** 1.00 is average, and deaths count. They show on the player, match, tournament and statistics pages, and pick MVPs and the yearly top 20.
+- **Points before a match:** see what a win or a loss would do to your world ranking.
+- **Match report**, if you turn it on: both teams' maps, line-ups, last results and earlier meetings, and what raises or lowers the game's win chance.
+- **Contracts:** offer renewals to players and staff from one window, with the effect on your wage budget before you send anything.
+- **Mail:** get reminders before staff contracts end, have transfer news weekly or not at all, and clear out old emails you've read.
 
 <details>
-<summary>See the Tournaments and Cheats pages</summary>
+<summary>See the match window, match report, Contracts, skip summary, Tournaments page and Cheats page</summary>
 
+<p>
+  <a href="docs/assets/match-preview.png"><img src="docs/assets/match-preview.png" alt="The window before a match, with the points and place after a win and after a loss" width="49%"></a>
+  <a href="docs/assets/match-report.png"><img src="docs/assets/match-report.png" alt="The match report, with what is behind the win chance and how both teams do on each map" width="49%"></a>
+</p>
+<p>
+  <a href="docs/assets/contracts.png"><img src="docs/assets/contracts.png" alt="The Contracts window, with players and staff ticked and the wages before and after" width="49%"></a>
+  <a href="docs/assets/skip-summary.png"><img src="docs/assets/skip-summary.png" alt="The summary after a skip, with the change in each budget and what was handled" width="49%"></a>
+</p>
 <p>
   <a href="docs/assets/menu-tournaments.png"><img src="docs/assets/menu-tournaments.png" alt="The Tournaments page, with a choice for each tier" width="49%"></a>
   <a href="docs/assets/menu-cheats.png"><img src="docs/assets/menu-cheats.png" alt="The Cheats page, with cheat mode, match results and deals" width="49%"></a>
 </p>
 </details>
 
-## Faster game
+### Wait less
 
-- **Skipping days is about three times as fast.** 28 days took 20 seconds instead of 61 in a test career, with exactly the same results.
+- **Faster skipping:** 28 days took 20 seconds instead of 61 in a test career, with exactly the same results. That was with no pause between days. Quality starts with a short one, which you can turn off. [How it works →](https://eskimodev.github.io/Quality/how-it-works#speed)
+- **Less waiting between pages:** Mail, Talk and trophy boards open faster in long careers.
+- **Fewer autosaves**, if you turn it on: Continue saves every three days instead of every day. A crash can then lose more progress.
 - **Skip the intro** and go straight to the main menu.
+- **Page hotkeys**, if you turn them on, jump to a page with one key, such as F4 for Squad.
 
-Each has a switch on the Speed page. [How it was measured →](https://eskimodev.github.io/Quality/how-it-works#speed)
+Quality doesn't reskin the game. Its own menu, windows and panels follow the game's design, or a plainer style if you prefer. [Every option explained →](https://eskimodev.github.io/Quality/players)
 
 ## Cheats
 
-Cheats are off until you turn them on. **Cheat mode** then keeps them one click away while you play, with a button at the top of the screen and a key (F8).
+Cheats are off until you turn them on, and you pick each one separately. **Cheat mode** keeps them close while you play, with a button at the top of the screen and a key (F8).
 
 - **Matches:** always win or always lose, for the main team or the academy.
 - **Deals:** clubs, players, staff and sponsors say yes, and the shop is free and fully unlocked.
@@ -75,28 +101,43 @@ Cheats are off until you turn them on. **Cheat mode** then keeps them one click 
 
 ## Installation
 
-There is no packaged download yet, so for now you [build it yourself](#build-it). You also need [EM26 ModKit](https://www.nexusmods.com/esportsmanager2026/mods/66) 2.3.0, the mod loader Quality is made for and tested with.
+There is no packaged download until version 1.0, so for now you build Quality yourself. You need [EM26 ModKit](https://www.nexusmods.com/esportsmanager2026/mods/66) 2.3.0, the only mod loader Quality supports, and the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0).
 
-1. **Install ModKit** by extracting it beside `EsportsManager.exe`. If you have plain BepInEx, extract ModKit over it.
-2. **Start the game once.** The first start takes longer while the loader prepares its files.
-3. **Copy Quality in.** Put the `Quality` and `QualityLib` folders in `BepInEx/plugins`.
-4. **Choose your answers** in the game under **Settings → Quality**.
+1. **Install ModKit.** Extract it beside `EsportsManager.exe`, and let it replace any older loader files.
+2. **Start the game once, then close it.** This creates files the build needs, so the first start can take a minute or more.
+3. **Build Quality:**
 
-To update, replace **both** folders together. Quality needs the QualityLib it came with, or a newer one, and won't start with an older one.
+   ```
+   git clone https://github.com/EskimoDev/Quality
+   cd Quality
+   dotnet build src/Quality -c Release -p:Loader="<game folder>"
+   ```
 
-To remove it, delete those two folders. Automatic answers store nothing in your saves, but changes made with cheats stay in your career.
+4. **Copy the two files into the game folder:**
+
+   | File | Copy it into |
+   |---|---|
+   | `src/Quality/bin/Release/net6.0/Quality.dll` | `BepInEx/plugins/Quality` |
+   | `src/QualityLib/bin/Release/net6.0/QualityLib.dll` | `BepInEx/plugins/QualityLib` |
+
+5. **Choose your options** in the game under **Settings → Quality**.
+
+**To update,** run `git pull`, build again and replace both files together. Quality needs the QualityLib it was built with, or a newer one.
+
+**To remove it,** delete those two plugin folders. Anything cheats changed stays in your career.
 
 ## For modders
 
-Quality comes with **QualityLib**, a library any mod can use:
+Quality is built on **QualityLib**, a library any mod can use. Your options appear in the same menu, in the style the player picked.
 
-- **A shared options menu** with sub-pages, lists, sliders, text boxes and keys
-- **Windows and messages** of your own, in the same style
-- **Hotkeys and screen buttons** for your own features
-- **Rules for prompts:** answer chats, emails, invitations, bids and contracts, or hold the day
-- **Career changes and overrides:** match results, offers, injuries, scouting and more
-- **Game events and saved data:** finished matches, signings, and your own data kept with each career
-- **Test tools** that run automatic tests in a second copy of the game, with its own saves
+| Build with | For example |
+|---|---|
+| [Menus and messages](https://eskimodev.github.io/Quality/menu) | Option pages, windows, hotkeys and screen buttons |
+| [Prompts and days](https://eskimodev.github.io/Quality/prompts) | Answer chats, emails, invitations, bids and contracts, or stop a skip |
+| [Career changes](https://eskimodev.github.io/Quality/career) | Match results, offers, injuries, scouting and training plans |
+| [Events and saved data](https://eskimodev.github.io/Quality/events) | React to matches, tournaments, signings and injuries, and keep your own data with each career |
+| [Ratings and panels](https://eskimodev.github.io/Quality/stats) | Player and team stats, rankings, and panels with tables and charts on Home or before a match |
+| [Test tools](https://eskimodev.github.io/Quality/test-tools) | Automatic tests in a second copy of the game, with its own saves |
 
 ```csharp
 ModMenu.Page("me.mymod", "My mod")
@@ -104,55 +145,49 @@ ModMenu.Page("me.mymod", "My mod")
     .Slider("Crowd size", size, 0, 100);
 ```
 
-[Your first mod →](https://eskimodev.github.io/Quality/getting-started) · [Starter template](template/MyMod) · [Example mod](src/ExampleMod) · Coding agents should start with [AGENTS.md](AGENTS.md).
+If two mods answer the same prompt, the player picks which one goes first on the **Mod order** page. [What stays stable](https://eskimodev.github.io/Quality/stable) lists what a library update won't break.
 
-### Build it
+Start with [your first mod](https://eskimodev.github.io/Quality/getting-started), the [starter template](template/MyMod) or the [example mod](src/ExampleMod). Coding agents should read [AGENTS.md](AGENTS.md) first.
 
-You need the .NET 8 SDK, and a game folder with a loader installed and started once.
+## Coming next
 
-```
-dotnet build src/Quality -c Release -p:Loader="<game folder>"
-```
+Planned for later versions, so not in 0.12.0:
 
-Copy `Quality.dll` and `QualityLib.dll` from their `bin/Release/net6.0` folders into `BepInEx/plugins/Quality` and `BepInEx/plugins/QualityLib`.
-
-To build it and run every test in a [separate copy of the game](https://eskimodev.github.io/Quality/test-tools):
-
-```
-tools\run-tests.ps1 -Game "<copy of the game>"
-```
-
-Add `-Mods "<mod folder>"` to build and test your own mod too. The [template](template/MyMod) includes a [sample test](https://eskimodev.github.io/Quality/test-tools#tests-for-your-own-mod).
+- A career page for each player, and a hall of fame with every year's top 20
+- A page for any team, with its line-up, results and trophies
+- Ranking history that covers your whole career
 
 ## Common questions
 
 <details>
 <summary>Why does a skip still stop sometimes?</summary>
 
-Match days, transfer and contract offers, holiday and injury chats, and requests for raises or transfers still need you. So does anything left on **Ask me**. The game also stops every skip after 7 days, unless you change that under Cheats.
-</details>
-
-<details>
-<summary>Does it work with other mods?</summary>
-
-Quality was last tested with the [iamgri mod](https://www.nexusmods.com/esportsmanager2026/mods/86) in version 0.11.0, as a skin and with its Realism Pack. That mod does a few of the same things itself, such as tournament invitations. [See which ones](https://eskimodev.github.io/Quality/players#with-the-iamgri-mod).
+Match days, transfer bids and counteroffers still need you. So does anything left on **Ask me**, or that a budget can't cover. The game also stops every skip after 7 days, unless you change that under Cheats.
 </details>
 
 <details>
 <summary>Is it safe for my career?</summary>
 
-Automatic answers do what the game's own buttons do. Cheats change your career for good, so try them in one you don't mind changing.
+Automatic answers do what the game's own buttons do. Your options are kept outside your saves, and the ratings keep a small file of their own next to each career. Cheats change your career for good, so try them in one you don't mind changing.
+</details>
+
+<details>
+<summary>Does it work with other mods?</summary>
+
+Quality was last tested with the [iamgri mod](https://www.nexusmods.com/esportsmanager2026/mods/86) in version 0.11.0. That mod has its own Home page, ratings, transfer news and contract reminders, so Quality turns those off while it's installed. [See what else changes](https://eskimodev.github.io/Quality/players#with-the-iamgri-mod).
 </details>
 
 <details>
 <summary>What happens after a game update?</summary>
 
-Each part of Quality is attached separately, so a change in the game should only switch off the part it affects. `BepInEx/LogOutput.log` lists which parts are ready.
+Each part of Quality is attached separately, so a change in the game should only switch off the part it affects. The options menu tells you which parts are off.
 </details>
 
-## Help
+## Help and contributions
 
-[Report a problem](https://github.com/EskimoDev/Quality/issues/new) with your game version, your loader and what you expected to happen. Logs can contain your Windows user name, so remove it before you post one.
+[Report a problem](https://github.com/EskimoDev/Quality/issues/new) with your game version, your ModKit version and what you expected to happen. Logs can contain your Windows user name, so remove it before you post one.
+
+To change Quality itself, start with [How it works](https://eskimodev.github.io/Quality/how-it-works) and run the [automatic tests](https://eskimodev.github.io/Quality/test-tools) in a second copy of the game.
 
 ## Licence
 

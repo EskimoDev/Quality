@@ -26,6 +26,7 @@ ModMenu.Page(Id, "Your mod")
 | `Text(label, setting)` | `string` |
 | `Key(label, setting)` | `KeyCode`. The player clicks it and presses a key. |
 | `Button(label, caption, onClick)` | None |
+| `Panel(draw)` | None. Holds [tables, bars and graphs](#tables-and-bars). |
 | `Header(text)`, `Note(text)` | None |
 
 Settings are BepInEx `ConfigEntry` values, saved to your mod's own file in `BepInEx/config`. Every control takes an optional `help` text, shown under its label. Choices take an optional `name` function to turn a value into display text. Long pages and long lists scroll by themselves.
@@ -53,6 +54,53 @@ page.Toggle("Advanced", advanced)
 
 A group can't be placed inside another group. Put both conditions in one instead.
 
+`OffWhile(conflict)` is a ready-made group that says why a feature is off while another mod is installed. See [Step aside for another mod](prompts#step-aside-for-another-mod).
+
+## Tables and bars
+
+```csharp
+page.Panel(panel =>
+{
+    panel.Table(new("Player"), new("Rating", 80f, Right: true));
+    foreach (var (player, rating) in found) panel.Row(new Cell[] { player.Nick, Cell.Rating(rating) });
+    panel.Button("Clear the list", () => { found.Clear(); ModMenu.Refresh(); });
+});
+```
+
+- A page or window can hold any number of panels, between its other rows. They take the full width.
+- A panel here has the same parts as [one on Home](stats#panels-on-home-and-before-a-match): `Table` and `Row`, `SortedTable`, `Numbers`, `Bars`, `BarChart`, `Graph`, `Note`, `Space` and `Button`. It can also have [tick boxes and a line of buttons](#a-window-of-your-own).
+- It is drawn again each time the page is, so work out anything slow beforehand. A change on the page only updates its check rows. If a choice above changes the rest, call `ModMenu.Refresh()` from [`OnChanged`](#reacting).
+- `Button(caption, onClick)` doesn't draw the page again by itself. Call `ModMenu.Refresh()` if the click changes what it shows.
+- `GamePages.OpenPlayer` and the like do nothing while the menu is open. Call `ModMenu.Close()` first.
+- If a panel throws, the error is logged and the other rows are still drawn.
+
+### A table the player can sort
+
+```csharp
+static readonly Sorting ByFee = new(1, down: true); // The second column, highest first
+
+panel.SortedTable(ByFee, new("Player"), new("Fee", 120f, Right: true));
+foreach (var (player, fee) in found) panel.Row(new Cell[] { player.Nick, new($"${fee:N0}") { Number = fee } });
+```
+
+- A click on a title sorts by that column, and another click turns it around. Columns to the right start with the highest. Columns without a title can't be clicked.
+- Keep the `Sorting` in a field, so the order stays when the page is drawn again.
+- Plain numbers in a column to the right and `Cell.Rating` sort by themselves. Give any other number, such as an amount or a date, a `Number`.
+- Cells without a number, such as "-", stay at the bottom of a column with numbers.
+- Columns without a width share the space left by columns with a fixed width.
+- `CheckRow` works here too. Ticking a box doesn't move rows, only a click on a title does.
+
+### Graphs and bar charts
+
+```csharp
+panel.Graph(new[] { ("Jan", 12.0), ("Feb", 18.0), ("Mar", 9.0) }, v => $"{v:0} pts");
+panel.BarChart(new[] { ("Jan", 40.0), ("Feb", -15.0), ("Mar", 85.0) }, v => $"{v:0}K");
+```
+
+- `Graph` shows the label and number of a point while the mouse is over it. It leaves that out when the points are less than 8 pixels apart.
+- Comparison lines share the same scale for all the values shown, including earlier results.
+- `BarChart` draws upright bars with the number above and the label below. Negative numbers hang down in red. About twelve bars fit on a menu page and six on Home.
+
 ## Hotkeys and screen buttons
 
 ```csharp
@@ -64,7 +112,7 @@ ScreenButtons.Add(Id, "My mod", () => ModMenu.Open(page), () => showButton.Value
 ```
 
 - Hotkeys are ignored while the player is typing, or holding Ctrl, Alt or Shift. The optional last argument says when a key should work.
-- Screen buttons sit at the top of the screen while a career is open. They hide in the main menu, in watched matches and behind the options menu.
+- Screen buttons sit at the top of the screen while a career is open and make room for their captions. They hide in the main menu, in watched matches and behind the options menu.
 - `GamePages.Open("squad")` opens one of the game's pages, as long as the player could click it at that moment. `GamePages.Names` lists the names, and `GamePages.IsOpen` is true while those pages are on screen.
 - `GamePages.OpenPlayer(player)`, `OpenTeam(team)` and `OpenTournament(tournament)` open the page of one of those, as a click on their picture or logo does.
 - `ModMenu.IsOpen` tells you whether the menu or a window is open, and `ModMenu.Close()` closes it. Escape closes it too.
@@ -87,6 +135,8 @@ void ShowReport()
 - `Line("Transfers", "+$20,000")` shows a fact with its value on the right. Pass `good: false` for bad news.
 - `Clear()` empties it, so you can fill it again with what is true now.
 - `Note(() => text)` is read again each time the window is drawn. `ModMenu.Refresh()` draws it again.
+- `Panel(panel => ...)` adds a panel with the same tables, rows and charts as game pages. Give a table a blank first column at least 40 wide and use `CheckRow` for tick boxes. The cells and ticks are read again after a change. Set `Column.FitText` to let long text use a smaller font. `Buttons` puts several actions on one line.
+- `WindowAction(caption, run, enabled)` keeps an action beside Close. `Status(() => text)` wraps the summary beside the buttons and makes room for it below the scrolling area. Use `StatusWithTone(() => (text, tone))` to choose its colour.
 
 ## Styles
 
