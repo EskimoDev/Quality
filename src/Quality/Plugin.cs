@@ -17,8 +17,9 @@ public sealed class Plugin : BasePlugin
     public override void Load()
     {
         Logger = Log;
+        var answered = Welcome.BindAnswered(Config); // Before any other setting.
         var options = new Options(Config);
-        options.AddPage();
+        options.AddPage(new Welcome(answered, options).AddRow);
         new ScoutWishes(Config).AddRows();
         new StopSkip(Config).AddRows();
         new Summary(Config).AddRows();

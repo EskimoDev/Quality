@@ -110,7 +110,7 @@ To build the template by hand, set `Game` to the test copy with the test tools i
 
 ## Run commands yourself
 
-Write commands to `BepInEx/test-commands.txt`, one per line. Lines that start with `#` are left out. The game deletes the file, runs them one after another, and writes to `BepInEx/test-output.txt`. Each command waits until what it started has finished, and ends with `= ok` or `= FAILED` and the reason. The last line starts with `DONE`.
+Write commands to `BepInEx/test-commands.txt`, one per line. Lines that start with `#` are left out. The game deletes the file, runs them one after another, and writes to `BepInEx/test-output.txt`. Each command waits until what it started has finished, and ends with `= ok` or `= FAILED` and the reason. The last line starts with `DONE`. Quality's message for new players counts as seen from the first command on.
 
 ```
 fresh

@@ -173,6 +173,7 @@ ScreenButtons.Add(Id, "My mod", () => ModMenu.Open(page), () => showButton.Value
 - For a button on just one of the game's pages, use [`PageButtons`](native#a-button-on-one-of-the-games-pages).
 - `GamePages.Open("squad")` opens one of the game's pages, as long as the player could click it at that moment. `GamePages.Names` lists the names, and `GamePages.IsOpen` is true while those pages are on screen.
 - `GamePages.OpenPlayer(player)`, `OpenStaff(staff)`, `OpenTeam(team)` and `OpenTournament(tournament)` open the page of one of those, as a click on their picture or logo does.
+- `GamePages.WhenFree("home", run)` runs something once, as soon as that page is on screen with no window or question over it and no day passing. Use it for a window that opens by itself. It is dropped when the career is closed.
 - `ModMenu.IsOpen` tells you whether the menu or a window is open, and `ModMenu.Close()` closes it. Escape closes it too.
 
 ## The menu on a player or staff member
@@ -207,6 +208,7 @@ void ShowReport()
 
 - A window takes the same rows as an options page, but isn't listed in the menu.
 - `Line("Transfers", "+$20,000")` shows a fact with its value on the right. Pass `good: false` for bad news.
+- `Choices(510f)` makes the window a question with a few buttons: lower than the usual 820, with each button beside the middle of its text. `close: false` leaves out the Close button. The cross and Escape still close it.
 - `Clear()` empties it, so you can fill it again with what is true now.
 - `Note(() => text)` is read again each time the window is drawn. `ModMenu.Refresh()` draws it again.
 - `Panel(panel => ...)` adds a panel with the same tables, rows and charts as game pages. Give a table a blank first column at least 40 wide and use `CheckRow` for tick boxes. The cells and ticks are read again after a change. Set `Column.FitText` to let long text use a smaller font. `Buttons` puts several actions on one line.

@@ -106,6 +106,7 @@ public static class GameEvents
             Career++;
             Waiting.Clear();
             Skips.Forget();
+            GamePages.Forget();
             ModPages.Forget();
             TeamButtons.Clear();
             PlayerTabs.Forget();
@@ -126,6 +127,7 @@ public static class GameEvents
                 Career++;
                 Waiting.Clear();
                 Skips.Forget();
+                GamePages.Forget();
                 Raise(CareerOpened, handler => handler());
                 return;
             }

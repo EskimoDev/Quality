@@ -101,7 +101,8 @@ internal sealed class MenuWindow
     private const float Width = 1240f, Height = 820f, Pad = 32f, Top = 84f, SideWidth = 250f;
     private const float ControlWidth = 300f, ControlHeight = 40f, Gap = 14f;
     private const float FooterInset = 20f, FooterButtonWidth = 160f, FooterButtonHeight = 44f;
-    private const float FooterY = Height - FooterInset - FooterButtonHeight;
+    private readonly float _tall; // A window with little in it can be lower.
+    private float FooterY => _tall - FooterInset - FooterButtonHeight;
     private static MenuPage? _lastPage;
 
     internal static MenuWindow? Current { get; private set; }
@@ -121,6 +122,7 @@ internal sealed class MenuWindow
     internal MenuWindow(MenuPage? page)
     {
         Current = this;
+        _tall = page is { IsWindow: true, WindowHeight: > 0f } ? Mathf.Clamp(page.WindowHeight, 300f, Height) : Height;
         var root = Overlay.Root;
 
         // Covers the screen, so clicks cannot reach the game underneath.
@@ -141,11 +143,13 @@ internal sealed class MenuWindow
         }
         _shade.name = WindowName;
         _shade.SetAsLastSibling();
-        _box.sizeDelta = new Vector2(Width, Height);
+        _box.sizeDelta = new Vector2(Width, _tall);
 
         var (close, closeText) = Ui.Button(_box, "Close", T("Close"), Ui.Kind.Main, Close);
         Ui.Shrink(closeText);
         Ui.Place(close, Width - Pad - FooterButtonWidth, FooterY, FooterButtonWidth, FooterButtonHeight);
+        // The plain look has no cross, so it always needs the button.
+        if (page is { HasClose: false } && Look.IsGame) close.gameObject.SetActive(false);
         _status = Ui.Text(_box, "", 18f, Look.Amber);
         _status.textWrappingMode = TextWrappingModes.Normal;
         _status.overflowMode = TextOverflowModes.Truncate;
@@ -208,8 +212,8 @@ internal sealed class MenuWindow
 
         var width = _status.rectTransform.sizeDelta.x;
         var textHeight = Mathf.Ceil(_status.GetPreferredValues(_status.text, width, 0f).y) + 4f;
-        var height = Mathf.Clamp(textHeight, FooterButtonHeight, Height - Top - FooterInset * 2f - ControlHeight);
-        var top = Height - FooterInset - height;
+        var height = Mathf.Clamp(textHeight, FooterButtonHeight, _tall - Top - FooterInset * 2f - ControlHeight);
+        var top = _tall - FooterInset - height;
         Ui.Place(_status.rectTransform, Pad, top, width, height);
         if (_content != null) ResizeScroll(_content);
         if (_side != null) ResizeScroll(_side);
@@ -247,7 +251,7 @@ internal sealed class MenuWindow
         // TextMeshPro needs to be awake to measure wrapped rows.
         var group = _body.gameObject.AddComponent<CanvasGroup>();
         group.alpha = 0f;
-        Ui.Place(_body, 0f, 0f, Width, Height);
+        Ui.Place(_body, 0f, 0f, Width, _tall);
         _panels.Clear();
         _footer = null;
         var used = FooterButtonWidth + Gap; // The space on the right that the buttons take, with Close as the last one.
@@ -260,7 +264,7 @@ internal sealed class MenuWindow
             _footer = button.GetComponent<Button>();
         }
 
-        const float height = FooterY - FooterInset - Top;
+        var height = (page.HasClose || !Look.IsGame ? FooterY : _tall) - FooterInset - Top;
         var hasReset = page.Settings.Count > 0;
         if (hasReset)
         {
@@ -357,7 +361,8 @@ internal sealed class MenuWindow
         var used = Wrapped(content, Say(control.Label), 20f, 0f, y + 7f, labelWidth, Look.Text) + 8f;
         if (control.Help != "") used += Wrapped(content, Say(control.Help), 16f, 0f, y + used, labelWidth);
         var slot = Ui.Empty(content, control.Label);
-        Ui.Place(slot, width - ControlWidth, y, ControlWidth, ControlHeight);
+        // The text starts 7 below the top of the row.
+        Ui.Place(slot, width - ControlWidth, _page.IsChoice ? y + 7f + (used - 7f - ControlHeight) / 2f : y, ControlWidth, ControlHeight);
         switch (control)
         {
             case ChoiceRow choice: AddChoice(slot, choice); break;
@@ -400,7 +405,7 @@ internal sealed class MenuWindow
         {
             CloseList();
             // Inside the window, so the list never covers Close.
-            _list = Ui.List(_shade, from, -Height / 2f, choices, now, pick, () => CloseList());
+            _list = Ui.List(_shade, from, -_tall / 2f, choices, now, pick, () => CloseList());
         }).Place(0f, 0f, ControlWidth, ControlHeight);
         list.Rect.name = row.Label;
         Refresh();

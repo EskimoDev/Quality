@@ -71,6 +71,7 @@ public sealed class Plugin : BasePlugin
         TeamNavigationTests.Register();
         PageLayoutTests.Register();
         PageRegressionTests.Register();
+        PageHistoryTests.Register();
         HomeWeekTests.Register();
         ComingUpTests.Register();
         StopSkipTests.Register();
@@ -90,6 +91,7 @@ public sealed class Plugin : BasePlugin
         ScoutingSpeedTests.Register();
         TranslationTests.Register();
         SmallFixTests.Register();
+        WelcomeTests.Register();
         Bench.Register(new Harmony(Id + ".bench"));
         new Harmony(Id).CreateClassProcessor(typeof(Runner)).Patch();
         Logger.LogInfo("Ready.");

@@ -11,6 +11,12 @@ Press Escape to close the menu or a window, including the skip summary. If a lis
 
 Every automatic answer starts on "Ask me", which keeps the game's normal prompt, and training plans start on "Leave to me". Answers are only given when you press Continue or skip, so you can still deal with a waiting prompt yourself first.
 
+**The first start:** the first time you open a career with Quality, a message on Home says what it does and gives you three choices. It comes back each time you load a career until you press one of the three. It doesn't come in the tutorial, or if you update from an older version. The **Quick setup** button at the top of **Skip day** opens it again.
+
+- **Quick setup** sets **Income and sponsor emails** to Confirm, **Sponsor goal rewards** to Claim and **Sick or injured** to Acknowledge. Those answers cost nothing and decide nothing. Everything else stays on "Ask me".
+- **Choose myself** opens Quality's options.
+- **Keep asking me** changes nothing, and neither does closing the message.
+
 **Languages:** the menu, pages and emails follow the language you picked in the game. The translations were made by a machine, so [corrections are welcome](correct-a-translation).
 
 ## Skip day
@@ -186,7 +192,7 @@ Adds panels to the Home page, next to the game's own ones. They are on from the 
 | Player of the week | The player with the best EMTV rating of the last seven days, with their maps, K/D and ADR. Adds up every map from the seven days before today, and today's once they are played. Only players with at least five maps count. Every tournament counts, whatever its tier, but no qualifiers or scrims. Off from the start |
 | Next events | The next six tournaments and the days until they start. Shows Majors, tier 1, and any that your main team or academy is in. Yours are marked. The game plans one year at a time, so the list gets short in December. Off from the start |
 | Your ranking | A **Graph** tab beside the game's ERS Global Ranking, which it takes the place of while it is open. Home remembers which of the two you used last. It has your place or points over the last year, who is just above and below you, and how far you are from the stages of a Major. In first place it says how far ahead of second you are |
-| Teams around you | Adds the 10 teams closest to you to that graph. A thin line leads from the end of each line to the team's logo. Off from the start |
+| Teams around you | Adds the 10 teams closest to you to that graph. A thin line leads from the end of each line to the team's logo |
 | Coming up | What runs out or starts soon, with the days to go: contracts of players and staff in both teams, loans to and from your club, promises, and tournaments your teams are in. Shows six and opens the rest in a window. Click a row to open its page. You choose what to show and how many days ahead, from the start 180 for contracts and 60 for the rest. "Overdue" means the game is holding a contract or loan past its date, usually until a tournament is over. The CEO is left out, because the game renews that contract itself, and so are sponsors, because their contracts have no end date. Off from the start |
 | Loan watch | Your players on loan at other clubs and the ones you have on loan, with the club, matches played and EMTV rating there, the change in all trainable skills added up, and the day the loan ends. Worked out once a day, without qualifiers and scrims. Numbers from fewer than five maps are grey. The game doesn't keep what the skills were, so a loan that is already running counts from the first day the panel is on. Click a row to open the player. Hidden while there are no loans. Off from the start |
 | How long the money lasts | For how many months each budget covers its fixed monthly costs, in red under three months. Those costs are the wages at today's level, for everyone under contract. Wages is one line for both teams. If the academy has money of its own, that pays the academy's wages first, as in the game. The transfer, operating and marketing budgets have no fixed costs in the game. Income isn't counted, and neither are transfer and loan fees, travel, fines, the shop, or signings and raises still to come. Click a row to open Finances. Off from the start |

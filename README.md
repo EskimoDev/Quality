@@ -11,13 +11,13 @@
 
 [Install](#installation) · [All options](https://eskimodev.github.io/Quality/players) · [For modders](#for-modders) · [Docs](https://eskimodev.github.io/Quality/)
 
-![Version](https://img.shields.io/badge/version-0.14.4-orange)
+![Version](https://img.shields.io/badge/version-0.14.5-orange)
 ![Game version](https://img.shields.io/badge/game-1.1.4.8-informational)
 ![Loader](https://img.shields.io/badge/loader-EM26%20ModKit-informational)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 <img src="docs/assets/home.png" alt="The game's Home page with Quality's panels: your season, squad ratings, and your ranking with the ten teams around you" width="100%">
-<p><sub>The Home page with Quality's panels, in a test career. The teams around you in the ranking graph are an option.</sub></p>
+<p><sub>The Home page with Quality's panels, in a test career.</sub></p>
 
 </div>
 
@@ -95,6 +95,7 @@ Automatic answers start on **Ask me**, which keeps the game's normal prompt, and
 - **Faster skipping:** 28 days took 38 seconds instead of 61 in a long career, with Quality's default settings. You can also turn off the short pause it leaves between days. [How it works →](https://eskimodev.github.io/Quality/how-it-works#speed)
 - **Less waiting between pages:** Mail and trophy boards open faster in long careers, Scouting has less to work out, and a click in Talk took 50 ms instead of 132 in a test career.
 - **Tab** moves between text boxes, such as length and wage in a contract offer.
+- **Back** opens the previous page on the first click after a skip from Home.
 - **Fewer autosaves**, if you turn it on: Continue saves every three days instead of every day. A crash can then lose more progress.
 - **Skip the intro** and go straight to the main menu.
 - **Page hotkeys**, if you turn them on, jump to a page with one key, such as F4 for Squad.
@@ -126,7 +127,7 @@ Cheats are off until you turn them on, and you pick each one separately. **Cheat
 2. Download **Quality-Installer** from the [latest release](https://github.com/EskimoDev/Quality/releases) and open it.
 3. Click **Install**.
 4. Start the game through Steam. The first start can take a minute or more, and ModKit opens a console window next to the game.
-5. Choose your options under **Settings → Quality**.
+5. Open a career. A short message offers a quick setup, and all options are under **Settings → Quality**.
 
 The installer finds the game through Steam. It downloads [EM26 ModKit](https://www.nexusmods.com/esportsmanager2026/mods/66), the mod loader Quality runs on, from its author's own release if you don't have it. Use the same installer to update or uninstall. It never touches your careers, other mods or their settings.
 
@@ -178,7 +179,7 @@ Start with [your first mod](https://eskimodev.github.io/Quality/getting-started)
 
 ## Coming next
 
-Planned for later versions, so not in 0.14.4:
+Planned for later versions, so not in 0.14.5:
 
 - An offer to pause a mod that keeps failing
 - Short notes in the game on what changed after an update

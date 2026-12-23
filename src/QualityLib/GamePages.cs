@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -36,7 +37,7 @@ public static class GamePages
     public static bool Open(string name)
     {
         if (!IsOpen || ModMenu.IsOpen) return false;
-        var button = Resources.FindObjectsOfTypeAll<Button>().FirstOrDefault(b => b.name == name && b.gameObject.activeInHierarchy);
+        var button = InList(name);
         if (button != null && IsVisible(button))
         {
             if (!button.IsInteractable() || !IsOnTop(button)) return false;
@@ -73,6 +74,53 @@ public static class GamePages
             popups._offerSendedPopup, popups._physicalHistoryView, popups._mentalHistoryView, popups._trainingPopup, popups._popupContractOffer, popups._popupTransferOffer,
         }.Any(p => p != null && p.gameObject.activeInHierarchy);
     }
+
+    private static readonly List<(string Page, Action Run)> Waiting = new();
+    private static float _nextLook;
+
+    /// <summary>
+    /// Runs something once, as soon as this page is on screen and the player could use it: no window, question or list is open over it, and
+    /// no day is passing. If the career is closed before that, it never runs.
+    /// </summary>
+    public static void WhenFree(string name, Action run)
+    {
+        Waiting.Add((name, run));
+        _nextLook = Time.unscaledTime + 0.5f; // The game may still be about to open a window of its own.
+    }
+
+    internal static void Forget() => Waiting.Clear();
+
+    internal static void Tick()
+    {
+        if (Waiting.Count == 0 || Time.unscaledTime < _nextLook) return;
+        _nextLook = Time.unscaledTime + 0.5f;
+        Action run;
+        try
+        {
+            var at = Waiting.FindIndex(w => w.Page == Current);
+            if (at < 0 || !IsFree()) return;
+            run = Waiting[at].Run;
+            Waiting.RemoveAt(at);
+        }
+        catch (Exception e)
+        {
+            Waiting.Clear(); // It would only fail again, twice a second.
+            Plugin.Logger.LogError($"Could not check whether the page is free: {e}");
+            return;
+        }
+        Ui.Safely("something that waited for a page", run);
+    }
+
+    private static bool IsFree()
+    {
+        if (SceneController.Instance?.CurrentState != GameState.Managing || CalendarController.Instance?.IsDayInProgress != false || Skips.IsSkipping) return false;
+        if (ModMenu.IsOpen || IsCovered() || StyledDropdown.IsListOpen || UserContextMenu.IsOpen || EventSystem.current == null) return false;
+        // The loading screen and the game's other windows lie over the page list too.
+        var button = InList(Current == "home" ? "squad" : "home");
+        return button == null || !IsVisible(button) || IsOnTop(button);
+    }
+
+    private static Button? InList(string name) => Resources.FindObjectsOfTypeAll<Button>().FirstOrDefault(b => b.name == name && b.gameObject.activeInHierarchy);
 
     private static bool IsOnTop(Button button)
     {

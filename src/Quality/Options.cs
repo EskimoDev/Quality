@@ -76,12 +76,13 @@ internal sealed class Options
 
     internal static string NameOf(OfferChoice choice) => choice switch { OfferChoice.Accept => T("Accept"), OfferChoice.Decline => T("Decline"), _ => T("Ask me") };
 
-    internal void AddPage()
+    /// <param name="first">Adds what comes first on the page, below its note.</param>
+    internal void AddPage(System.Action<MenuPage> first)
     {
         var menu = ModMenu.Page(Plugin.Id, "Quality").SubPage(T("Skip day"));
-        menu
-            .Note(T("Answers routine prompts when you press Continue or skip. \"Ask me\" keeps the game's normal prompt."))
-            .Group(() => Iamgri.IsHere, page => page
+        menu.Note(T("Answers routine prompts when you press Continue or skip. \"Ask me\" keeps the game's normal prompt."));
+        first(menu);
+        menu.Group(() => Iamgri.IsHere, page => page
                 .Note(T("The iamgri mod can share out sponsor income itself. With its Realism Pack it also books flights and hotels, and scouts send no tips. Those options then have nothing to answer.")))
             .Header(T("Money"))
             .EnumChoice(T("Unallocated funds go to"), _funds, v => v switch
@@ -145,6 +146,15 @@ internal sealed class Options
             .Header(T("Training"))
             .EnumChoice(T("Training plans"), _training, v => v switch { TrainingChoice.FillEmpty => T("Fill empty plans"), TrainingChoice.WeakestSkills => T("Train weakest skills"), TrainingChoice.RoleSkills => T("Train skills for the role"), _ => T("Leave to me") },
                 T("Covers both teams, for each trainer you employ. The last two keep every plan up to date, including ones you set yourself. Training for the role isn't proven to be better."));
+    }
+
+    /// <summary>
+    /// The answers without a cost or a decision. Each of these has only one answer besides "Ask me", so there is no other choice of the player to replace.
+    /// </summary>
+    internal void QuickSetup()
+    {
+        (_income.Value, _sponsorGoals.Value, _health.Value) = (ConfirmChoice.Confirm, ConfirmChoice.Confirm, HealthChoice.Acknowledge);
+        DayAdvance.Refresh();
     }
 
     private void RequestRow(MenuPage page, string label, ConfigEntry<RequestChoice> setting, string positive, string negative,

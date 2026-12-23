@@ -79,6 +79,19 @@ public sealed class MenuPage
     public string ModId { get; }
     public string Title { get; }
     internal bool IsWindow { get; init; }
+    internal float WindowHeight { get; private set; }
+    internal bool IsChoice { get; private set; }
+    internal bool HasClose { get; private set; } = true;
+
+    /// <summary>Makes a window of your own a question with a few buttons: lower, and with each button beside the middle of its text.</summary>
+    /// <param name="height">From 300 to 820, which is the height of any other window.</param>
+    /// <param name="close">False leaves out the Close button, so that nobody presses it by habit. The cross and Escape still close it.</param>
+    public MenuPage Choices(float height, bool close = true)
+    {
+        if (!IsWindow) throw new InvalidOperationException("Only a window can be a question.");
+        (WindowHeight, IsChoice, HasClose) = (height, true, close);
+        return this;
+    }
 
     /// <summary>
     /// Gets a sub-page, creating it the first time. Sub-pages are listed under this page while it is open.

@@ -51,6 +51,7 @@ public sealed partial class Plugin : BasePlugin
         Patch(typeof(SettingsButton), Mark("the button on the Settings page"));
         Patch(typeof(EscapePatch), Mark("Escape in the options menu"));
         Patch(typeof(SkipLimitPatch), Mark("longer skips"));
+        Patch(typeof(PageHistoryPatch), Mark("longer skips"));
         Patch(typeof(DayBegunPatch), Mark("things done each new day"));
         GameEvents.CareerOpened += Later.FindQueue;
         DayAdvance.After(Id, Later.RunDue);

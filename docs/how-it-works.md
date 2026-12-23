@@ -97,6 +97,8 @@ Startup messages wait for a game font before they appear.
 
 `SettingsWindow.OnEnable` gives Quality the Settings page. DOTween's `LateUpdate` checks it after clicks, since a page can still be active when another has taken its place.
 
+The message for new players waits with `GamePages.WhenFree`. Twice a second that checks for windows, lists and a passing day, and whether a click on the page list would land on it, since the loading screen and some of the game's windows can't be told apart otherwise. Quality looks for its settings file before the first `Bind`, which creates it. Without one, `WelcomeAnswered` is turned off until one of the buttons in the message is pressed, and the message comes back with each career until then. On is the default, so an older file counts as answered.
+
 Hotkeys are read from DOTween's `Update`. Several game windows check Escape in their own `Update`, and `StyledDropdown` also gets `OnCancel`. Quality keeps the press for the whole frame, whichever runs first.
 
 ## Copying the game's interface
@@ -217,6 +219,8 @@ The game adds up players by tournament only, so `Ratings.InLastDays` goes throug
 `StatisticEngine.OnNextDayHandler` notes the ranking on the first day of a month only. Team links open Squad. `SquadWindow.Init` sets the team ID and calls `Renew` through the game's virtual table. Quality adds Overview after Details, beyond the status bars if it needs more room. Details opens Organization. `OrganizationWindow.Renew` fills the graph and calls `SetupMatches`, where Quality adds the graph buttons. On Statistics they are added after `StatisticTeams.OnRowClickHandler`.
 
 Mod pages use the game's back history. Escape closes an open dropdown first, then goes back. Leaving a page closes its shared dropdown list even if the game keeps the page built off screen. The left menu's layout group places extra buttons under their game buttons. Its spacers shrink evenly first, then the buttons get shorter if more room is needed. Hiding the extra buttons restores that space. The gold bar follows the selected button.
+
+`DayScreenPresenter.ShowOutcome` opens Home after a skip of more than one day, even if Home is already open. The game still fills Home again and scrolls to the top. If the page name and its argument are the same afterwards and `_historyBack` gained one entry, QualityLib takes that entry off.
 
 A player's page keeps its objects after it closes. `Player.Init` fills it and then calls `SwapWindow`, as each click on a tab does. The Career button is a copy of the Statistic tab, made after the first of those calls. Titles, places and MVP awards are in `EntityStats._careerHonours`, and the yearly top 20 is in `PlayerOfYearEngine._topHistory`. That list is complete before the emails about it are sent, so `IsPlaceAnnounced` decides what may be shown.
 

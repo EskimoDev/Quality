@@ -141,5 +141,6 @@ internal static class FramePatch
         Ui.Safely("screen buttons", ScreenButtons.Tick);
         Ui.Safely("panels before a match", MatchPanels.Tick);
         Ui.Safely("windows", NativeWindow.Tick);
+        GamePages.Tick();
     }
 }

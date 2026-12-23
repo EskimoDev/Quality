@@ -191,12 +191,12 @@ internal static class SmallFixTests
         yield return Wait.Until(() => RankingParts().Length == 2, "the Graph tab on Home", 3f);
         var graph = Parts(RankingParts()[1], "Graph").SingleOrDefault();
         SkipIf(graph == null, "the club has no ranking history yet");
-        Same(0, Parts(graph, "Lead").Length + Parts(graph, "Logo").Length, "thin lines and logos with the option off");
+        SkipIf(DataTeams.ERSTable().Snapshot().All(t => t.Id != GlobalValues.TeamId), "the club isn't in the ranking");
+        CheckLogos(graph!, 11); // On from the start.
 
-        Set(Mod, "RankingRivals", true);
+        Set(Mod, "RankingRivals", false);
         graph = Parts(RankingParts()[1], "Graph").Single();
-        SkipIf(Parts(graph, "Logo").Length == 0, "the club isn't in the ranking");
-        CheckLogos(graph, 11);
+        Same(0, Parts(graph, "Lead").Length + Parts(graph, "Logo").Length, "thin lines and logos with the option off");
     }
 
     /// <summary>The academy's own money lasts for one and a half paydays. The game pays the wages, and the row must then be one month shorter.</summary>

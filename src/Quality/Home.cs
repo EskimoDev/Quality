@@ -43,7 +43,7 @@ internal sealed class Home
         _ranking = file.Bind(s, "Ranking", true, "Your place in the ranking, over time and compared with the Major stages.");
         _graphOpen = file.Bind(s, "RankingGraphOpen", false, "Whether the tab with the graph of your ranking was open last.");
         _graph = file.Bind(s, "RankingGraph", Graph.Place, "What the graph of your ranking shows.");
-        _around = file.Bind(s, "RankingRivals", false, "Adds the ten teams around you to the graph of your ranking.");
+        _around = file.Bind(s, "RankingRivals", true, "Adds the ten teams around you to the graph of your ranking.");
         _coming = new(file, s);
         _loans = new(file, s);
         _runway = new(file, s);
