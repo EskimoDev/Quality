@@ -172,6 +172,7 @@ state
 | `buttons`, `click <text>`, `slide <row> <value>`, `type <row> <word>`, `scroll <0-1>` | Use menus |
 | `shot <name>` | Save a screenshot in `BepInEx`. For pictures of the menu, first run `set eskimodev.qualitylib.testtools ShowDemoPage false` and restart, so the test tools' own page isn't listed |
 | `shots [em26, system or both] [filter]` | Save a [picture of every page](#pictures-of-every-page) |
+| `language <code>` | Show the game in [another language](translations#try-it), such as `language ru`, until it closes |
 | `tree <object> [depth]` | List what is inside something on screen, with sizes |
 | `point <object>` | Put the mouse over something, such as to show its tooltip |
 | `gallery`, `gallerywindow`, `gallerycost` | Open a page or a window with every one of [the game's own parts](native), or say how long each takes to make |

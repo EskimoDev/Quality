@@ -5,7 +5,7 @@ namespace QualityLib;
 /// <summary>The club's budgets. The academy's own purse is not touched.</summary>
 public static class Money
 {
-    private static readonly Rules<Func<BudgetType?>> Registered = new("money", "unallocated money");
+    private static readonly Rules<Func<BudgetType?>> Registered = new("money", Mark("unallocated money"));
 
     /// <summary>Adds a rule naming the budget that takes unallocated money on Continue or skip, or null to leave it for the player.</summary>
     public static void RegisterAllocation(string modId, Func<BudgetType?> rule) => Registered.Add(modId, rule);
@@ -37,7 +37,7 @@ public static class Money
     /// <summary>The budget's name as the game shows it.</summary>
     public static string NameOf(BudgetType budget) => budget switch
     {
-        BudgetType.TRANSFER => "Transfers", BudgetType.WAGE => "Wages", BudgetType.OPERATIONAL => "Operating", BudgetType.MARKETING => "Marketing", BudgetType.UNALLOCATED => "Unallocated", _ => budget.ToString(),
+        BudgetType.TRANSFER => T("Transfers"), BudgetType.WAGE => T("Wages"), BudgetType.OPERATIONAL => T("Operating"), BudgetType.MARKETING => T("Marketing"), BudgetType.UNALLOCATED => T("Unallocated"), _ => budget.ToString(),
     };
 
     internal static void Settle()
@@ -46,7 +46,7 @@ public static class Money
         var (target, mod) = Registered.First(rule => rule(), null);
         if (target == null) return;
         var amount = Allocate(target.Value);
-        if (amount > 0) Skips.Note(mod, $"Moved ${amount:N0} to {NameOf(target.Value)}");
+        if (amount > 0) Skips.Note(mod, T($"Moved ${amount:N0} to {NameOf(target.Value)}"));
     }
 
     internal static bool IsHandled() => Unallocated <= 0 || Registered.First(rule => rule(), null).Answer != null;
@@ -55,7 +55,7 @@ public static class Money
 /// <summary>Rewards for completed sponsor goals, which hold up the day until claimed.</summary>
 public static class SponsorGoals
 {
-    private static readonly Rules<Func<bool>> Registered = new("sponsor goal", "sponsor goals");
+    private static readonly Rules<Func<bool>> Registered = new("sponsor goal", Mark("sponsor goals"));
 
     /// <summary>Adds a rule. If any returns true, rewards are claimed on Continue or skip.</summary>
     public static void Register(string modId, Func<bool> rule) => Registered.Add(modId, rule);
@@ -78,7 +78,7 @@ public static class SponsorGoals
     {
         if (!AreWaiting) return;
         var (claim, mod) = Registered.First(rule => rule(), false);
-        if (claim && ClaimAll() is > 0 and var claimed) Skips.Note(mod, claimed == 1 ? "Claimed a sponsor goal reward" : $"Claimed {claimed} sponsor goal rewards");
+        if (claim && ClaimAll() is > 0 and var claimed) Skips.Note(mod, T(claimed, "Claimed a sponsor goal reward", $"Claimed {claimed} sponsor goal rewards"));
     }
 
     internal static bool IsHandled() => !AreWaiting || Registered.First(rule => rule(), false).Answer;

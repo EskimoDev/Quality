@@ -24,17 +24,18 @@ internal static class AutosaveTests
     internal static void Register()
     {
         var harmony = new Harmony(Plugin.Id + ".autosaves");
-        harmony.Patch(AccessTools.Method(typeof(SaveWriter), nameof(SaveWriter.Write)),
+        harmony.Patch(AccessTools.Method(typeof(SaveWriter), nameof(SaveWriter.Run)),
             postfix: new HarmonyMethod(typeof(AutosaveTests), nameof(Written)));
         Tests.BuiltIn("autosaves: Continue and reload", Mod, ContinueAndReload, opens: true);
         Tests.BuiltIn("autosaves: manual save and skip", Mod, ManualAndSkip, opens: true);
         Tests.BuiltIn("autosaves: match result", Mod, MatchResult, opens: true);
+        Tests.BuiltIn("autosaves: a save that fails", Mod, FailedSave, fresh: true);
         TestCommands.Register("autosave-quit", "autosave-quit arm|quit|verify: prepare a skipped save, close with Unity if requested, or check it after restart.", Quit);
     }
 
     private static void Written(bool __runOriginal)
     {
-        if (__runOriginal) Interlocked.Increment(ref _writes);
+        if (__runOriginal && SaveWriter._failure == null) Interlocked.Increment(ref _writes);
     }
     private static int Writes() => Volatile.Read(ref _writes);
     private static Wait WriterIdle() => Wait.Until(() => SaveWriter._writer?.IsAlive != true, "the save writer to finish", StepTimeout);
@@ -191,6 +192,38 @@ internal static class AutosaveTests
         foreach (var wait in WithinStep(BuiltInCommands.Load(slot), "the saved career to reopen", LoadTimeout)) yield return wait;
         Same(end, Today(), "reloaded date after the skip");
         Same(end.Ticks, Data.Value.Day, "reloaded mod data after the skip");
+    }
+
+    /// <summary>
+    /// One save that can't be written, as with a full disk. The game marks matches as saved before it writes them, so it has to hear of the error:
+    /// it then tells the player, and saves the list of matches again next time.
+    /// </summary>
+    private static IEnumerable<Wait> FailedSave()
+    {
+        var slot = BackupStorage.GetSlotPath(SlotController.CurrentSlot);
+        var list = Path.Combine(slot, "DataMatch", "IndexMap.mpack");
+        Data.Value.Day = 1;
+        BuiltInCommands.SaveNow();
+        Errors.Take();
+        MatchStorage.Instance._indexDirty = true; // As after a day with new matches.
+        using (new FileStream(Path.Combine(slot, "SlotData.mpack"), FileMode.Open, FileAccess.Read, FileShare.None))
+        {
+            Data.Value.Day = 2;
+            BuiltInCommands.SaveNow();
+            yield return Wait.Pause(0.5f);
+        }
+        Check(Errors.Take().Any(e => e.Contains("[AutoSave]")), "the game did not hear that the save failed");
+        Check(!File.ReadAllText(Data.FilePath).Contains("\"Day\": 2"), "a mod's data was saved although the career was not");
+        var before = File.GetLastWriteTimeUtc(list);
+        BuiltInCommands.SaveNow();
+        Check(File.GetLastWriteTimeUtc(list) > before, "the next save left out the list of matches");
+        Check(File.ReadAllText(Data.FilePath).Contains("\"Day\": 2"), "a mod's data is missing from the next save");
+
+        var career = Path.Combine(slot, "SlotData.mpack");
+        before = File.GetLastWriteTimeUtc(career);
+        using (new FileStream(Data.FilePath, FileMode.Open, FileAccess.Read, FileShare.None)) BuiltInCommands.SaveNow();
+        Check(File.GetLastWriteTimeUtc(career) > before, "a mod's file that was in use stopped the save");
+        Check(Errors.Take().All(e => e.Contains("could not be saved. The career itself was.")), "the save reported another error");
     }
 
     private static IEnumerable<Wait> MatchResult()

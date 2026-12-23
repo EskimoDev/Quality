@@ -60,7 +60,7 @@ public sealed class Invitation
 /// </summary>
 public static class Invitations
 {
-    private static readonly Rules<Func<Invitation, InviteReply>> Registered = new("invitation", "tournament invitations");
+    private static readonly Rules<Func<Invitation, InviteReply>> Registered = new("invitation", Mark("tournament invitations"));
 
     /// <summary>Adds a rule. The first rule that does not return Leave decides.</summary>
     public static void Register(string modId, Func<Invitation, InviteReply> rule) => Registered.Add(modId, rule);
@@ -68,7 +68,7 @@ public static class Invitations
     /// <summary>Return true to let the main team and the academy enter this tournament together. The game allows only one of them.</summary>
     public static event Func<DataTournament, bool>? BothTeamsAllowed
     {
-        add { Plugin.Need("both teams in one tournament", typeof(BothTeamsPatch), typeof(MainTeamInPatch), typeof(AcademyInPatch), typeof(OtherInvitationPatch)); _bothAllowed += value; }
+        add { Plugin.Need(Mark("both teams in one tournament"), typeof(BothTeamsPatch), typeof(MainTeamInPatch), typeof(AcademyInPatch), typeof(OtherInvitationPatch)); _bothAllowed += value; }
         remove => _bothAllowed -= value;
     }
     private static Func<DataTournament, bool>? _bothAllowed;
@@ -98,17 +98,17 @@ public static class Invitations
             var invite = Invitation.From(email);
             if (invite == null) continue;
             var (reply, mod) = Registered.First(rule => rule(invite), InviteReply.Leave);
-            var who = invite.ForAcademy ? "the academy" : "the main team";
+            var tournament = $"{invite.Tournament.Name} ({invite.Tournament.TierRow})";
             if (reply == InviteReply.Decline)
             {
                 DataEmails.Deactivate(email);
-                Skips.Note(mod, $"Declined {invite.Tournament.Name} ({invite.Tournament.TierRow}) for {who}");
+                Skips.Note(mod, invite.ForAcademy ? T($"Declined {tournament} for the academy") : T($"Declined {tournament} for the main team"));
             }
             else if (reply == InviteReply.Accept)
             {
                 var done = invite.CanRegister && Accept(invite);
-                if (done) Skips.Note(mod, $"Signed {who} up for {invite.Tournament.Name} ({invite.Tournament.TierRow})");
-                else Plugin.Logger.LogInfo($"{mod}: could not register {who} for {invite.Tournament.Name}.");
+                if (done) Skips.Note(mod, invite.ForAcademy ? T($"Signed the academy up for {tournament}") : T($"Signed the main team up for {tournament}"));
+                else Plugin.Logger.LogInfo($"{mod}: could not register {(invite.ForAcademy ? "the academy" : "the main team")} for {invite.Tournament.Name}.");
             }
         }
     }

@@ -426,7 +426,7 @@ public static class NativeUi
         var text = Ui.Text(rect, "", 18f, Look.Text, TextAlignmentOptions.Center);
         Ui.Place(text.rectTransform, 175f, 5f, 110f, 40f);
         Ui.Place(Ui.Button(rect, "Next", ">", Ui.Kind.Field, () => Go(made.Page + 1)).Rect, 290f, 5f, 40f, 40f);
-        return made = new(rect, false, page, pages, (to, of) => text.text = $"{to} of {of}");
+        return made = new(rect, false, page, pages, (to, of) => text.text = T($"{to} of {of}"));
 
         void Go(int to)
         {
@@ -592,7 +592,7 @@ public static class NativeUi
         Native.Size(rect = Ui.Empty(into, "Stars"), 62f, 16f);
         var text = Ui.Text(rect, "", 14f, Look.Amber);
         Ui.Fill(text.rectTransform, 0f);
-        return With(rect, false, v => text.text = $"{v:0.#} / 5");
+        return With(rect, false, v => text.text = T($"{v:0.#} / 5"));
 
         NativeControl<float> With(RectTransform part, bool native, Action<float> show)
         {
@@ -765,7 +765,7 @@ public static class NativeUi
         }
         Words("Card nick").text = player.Nick;
         Words("Card role").text = player.MainRole.ToString();
-        Words("Card rating").text = player.Rating.ToString("0.0");
+        Words("Card rating").text = player.Rating.ToString("0.0", Translations.Culture);
         if (native) Native.Inside(rect, "Card stars").GetComponent<Image>().fillAmount = player.Rating / 20f;
         Show(Native.Inside(rect, "Card photo").GetComponent<Image>(), ImageLoaderType.PLAYER, player.Id, onClick);
         Show(Native.Inside(rect, "Card flag").GetComponent<Image>(), ImageLoaderType.FLAG, player.Country, null);
@@ -804,7 +804,7 @@ public static class NativeUi
             PopupCreator._instance.ShowConfirmation(title, question, (Action)(() => Ui.Safely(title, onYes)));
             window.transform.SetAsLastSibling(); // In front of a window of your own.
         }
-        else ModMenu.Open(ModMenu.Window("", title).Note(question).WindowAction("Yes", () => { ModMenu.Close(); onYes(); }, () => true));
+        else ModMenu.Open(ModMenu.Window("", title).Note(question).WindowAction(T("Yes"), () => { ModMenu.Close(); onYes(); }, () => true));
     }
 
     /// <summary>Tells the player something in the game's own window, with an OK button.</summary>

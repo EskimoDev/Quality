@@ -33,14 +33,14 @@ internal sealed class ComingUp
     }
 
     internal void AddRows(MenuPage page) => page
-        .Toggle("   Contracts", _contracts, "Players and staff, in the main team and the academy.")
-        .Slider("   Days ahead for contracts", _contractDays, 7, 365, v => $"{v} days")
-        .Toggle("   Loans", _loans, "Players and staff you have on loan, and yours at other clubs.")
-        .Toggle("   Promises", _promises)
-        .Toggle("   Tournaments", _tournaments, "Only those your main team or academy is in.")
-        .Slider("   Days ahead for the rest", _days, 7, 365, v => $"{v} days");
+        .Toggle(T("   Contracts"), _contracts, T("Players and staff, in the main team and the academy."))
+        .Slider(T("   Days ahead for contracts"), _contractDays, 7, 365, v => T(v, "1 day", $"{v} days"))
+        .Toggle(T("   Loans"), _loans, T("Players and staff you have on loan, and yours at other clubs."))
+        .Toggle(T("   Promises"), _promises)
+        .Toggle(T("   Tournaments"), _tournaments, T("Only those your main team or academy is in."))
+        .Slider(T("   Days ahead for the rest"), _days, 7, 365, v => T(v, "1 day", $"{v} days"));
 
-    internal static string DaysLeft(int days) => days < 0 ? "overdue" : days == 0 ? "today" : days == 1 ? "1 day" : $"{days} days";
+    internal static string DaysLeft(int days) => days < 0 ? T("overdue") : days == 0 ? T("today") : T(days, "1 day", $"{days} days");
 
     /// <summary>Another number as soon as the list is another one, such as after an answer in Talk or a release.</summary>
     internal int State()
@@ -60,19 +60,19 @@ internal sealed class ComingUp
         var items = Read();
         if (items.Count == 0)
         {
-            panel.Note("Nothing runs out or starts soon.");
+            panel.Note(T("Nothing runs out or starts soon."));
             return;
         }
         panel.Table(new("") { FitText = true }, new("", 210f) { FitText = true }, new("", 80f, Right: true));
         foreach (var item in items.Take(MostRows)) panel.Row(new Cell[] { item.Name, new(item.What, Tone.Soft), DaysLeft(item) }, onClick: item.Open);
-        if (items.Count > MostRows) panel.Buttons(($"and {items.Count - MostRows} more", OpenAll));
+        if (items.Count > MostRows) panel.Buttons((T($"and {items.Count - MostRows} more"), OpenAll));
     }
 
-    private void OpenAll() => ModMenu.Open(ModMenu.Window(Plugin.Id, "Coming up").Panel(panel =>
+    private void OpenAll() => ModMenu.Open(ModMenu.Window(Plugin.Id, Mark("Coming up")).Panel(panel =>
     {
-        panel.Table(new("Name", 220f) { FitText = true }, new("What") { FitText = true }, new("Date", 130f), new("Days to go", 100f, Right: true));
+        panel.Table(new(T("Name"), 220f) { FitText = true }, new(T("What")) { FitText = true }, new(T("Date"), 130f), new(T("Days to go"), 100f, Right: true));
         foreach (var item in Read())
-            panel.Row(new Cell[] { item.Name, item.InFull?.Invoke() ?? item.What, new($"{item.Date:d MMM yyyy}", Tone.Soft), DaysLeft(item) }, onClick: () =>
+            panel.Row(new Cell[] { item.Name, item.InFull?.Invoke() ?? item.What, new(T($"{item.Date:d MMM yyyy}"), Tone.Soft), DaysLeft(item) }, onClick: () =>
             {
                 ModMenu.Close(); // The game's pages don't open behind a window.
                 item.Open();
@@ -90,20 +90,24 @@ internal sealed class ComingUp
             {
                 var staff = person.TryCast<DataStaff>();
                 if (staff?.Role == StaffRole.CEO) continue; // The game renews that one by itself.
-                Add(person, $"{(inAcademy ? "academy " : "")}{(staff != null ? "staff " : "")}contract ends", end, _contractDays.Value);
+                Add(person, (inAcademy, staff != null) switch
+                {
+                    (true, true) => T("academy staff contract ends"), (true, false) => T("academy contract ends"),
+                    (false, true) => T("staff contract ends"), _ => T("contract ends"),
+                }, end, _contractDays.Value);
             }
         if (_loans.Value)
         {
-            foreach (var (person, _, end) in Contracts.Running(TypeContract.LOAN)) Add(person, $"returns to {Club(LoanEngine.ResolveLoanParentId(person.Contract))}", end, _days.Value);
-            foreach (var person in Away()) Add(person, $"back from {Club(person.TeamId)}", DateOf(person.Contract.EndDate), _days.Value);
+            foreach (var (person, _, end) in Contracts.Running(TypeContract.LOAN)) Add(person, T($"returns to {Club(LoanEngine.ResolveLoanParentId(person.Contract))}"), end, _days.Value);
+            foreach (var person in Away()) Add(person, T($"back from {Club(person.TeamId)}"), DateOf(person.Contract.EndDate), _days.Value);
         }
         if (_promises.Value)
             foreach (var promise in DataTalks.Promises.Snapshot())
                 if (promise.FinishDate.Ticks > 0 && promise.Author is { } author) // The game shows some without a date.
-                    Add(author, "promise runs out", DateOf(promise.FinishDate), _days.Value, () => PromiseExtention.GetDescription(promise));
+                    Add(author, T("promise runs out"), DateOf(promise.FinishDate), _days.Value, () => PromiseExtention.GetDescription(promise));
         if (_tournaments.Value)
             foreach (var (tournament, start, _) in Home.NotStarted().Where(t => t.Own && IsNear(t.Start, _days.Value)))
-                items.Add(new(tournament.Name, tournament.IsParticipant ? "starts" : "starts for the academy", start, () => GamePages.OpenTournament(tournament)));
+                items.Add(new(tournament.Name, tournament.IsParticipant ? T("starts") : T("starts for the academy"), start, () => GamePages.OpenTournament(tournament)));
         return items.OrderBy(i => i.Date).ThenBy(i => i.Name).ToList();
 
         void Add(DataUser person, string what, DateTime date, int ahead, Func<string>? inFull = null)
@@ -116,7 +120,7 @@ internal sealed class ComingUp
 
     private static DateTime DateOf(Il2CppSystem.DateTime date) => new DateTime(date.Ticks).Date;
 
-    private static string Club(string? id) => (string.IsNullOrEmpty(id) ? null : DataTeams.Get(id)?.Name) ?? "their club";
+    private static string Club(string? id) => (string.IsNullOrEmpty(id) ? null : DataTeams.Get(id)?.Name) ?? T("their club");
 
     internal static void OpenPerson(DataUser person)
     {

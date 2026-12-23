@@ -123,6 +123,7 @@ internal static class FramePatch
 {
     private static void Postfix()
     {
+        Ui.Safely("the game's language", Translations.Tick);
         Ui.Safely("game events", GameEvents.Tick);
         Ui.Safely("Continue after budget and squad changes", DayAdvance.RefreshIfChanged);
         Ui.Safely("windows when a day begins", DayAdvance.CloseWindows);

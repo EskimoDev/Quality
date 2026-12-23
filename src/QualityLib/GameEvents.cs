@@ -54,7 +54,7 @@ public static class GameEvents
     /// <summary>Someone has left any club without a new one: their contract ran out, they were released, or they retired.</summary>
     public static event Action<Departure>? Left
     {
-        add { Plugin.Need("departure events for mods", typeof(StrandedStaffPatch), typeof(LeftPatch)); _left += value; }
+        add { Plugin.Need(Mark("departure events for mods"), typeof(StrandedStaffPatch), typeof(LeftPatch)); _left += value; }
         remove => _left -= value;
     }
     private static Action<Departure>? _left;
@@ -62,7 +62,7 @@ public static class GameEvents
     /// <summary>A player has retired, at any club or without one. If they were at a club, Left is raised too.</summary>
     public static event Action<DataPlayer>? Retired
     {
-        add { Plugin.Need("retirement events for mods", typeof(RetiredPatch)); _retired += value; }
+        add { Plugin.Need(Mark("retirement events for mods"), typeof(RetiredPatch)); _retired += value; }
         remove => _retired -= value;
     }
     private static Action<DataPlayer>? _retired;
@@ -70,7 +70,7 @@ public static class GameEvents
     /// <summary>Someone in the player's main team is injured or ill. PhysicalStatus.CurrentStatus says which.</summary>
     public static event Action<DataUser>? Injured
     {
-        add { Plugin.Need("injury events for mods", typeof(InjuredPatch)); _injured += value; }
+        add { Plugin.Need(Mark("injury events for mods"), typeof(InjuredPatch)); _injured += value; }
         remove => _injured -= value;
     }
     private static Action<DataUser>? _injured;
@@ -78,7 +78,7 @@ public static class GameEvents
     /// <summary>A tournament is over, whoever played in it. FinalList has the teams that won a prize, and Place 1 is the winner.</summary>
     public static event Action<DataTournament>? TournamentFinished
     {
-        add { Plugin.Need("tournament events for mods", typeof(TournamentFinishedPatch)); _tournamentFinished += value; }
+        add { Plugin.Need(Mark("tournament events for mods"), typeof(TournamentFinishedPatch)); _tournamentFinished += value; }
         remove => _tournamentFinished -= value;
     }
     private static Action<DataTournament>? _tournamentFinished;

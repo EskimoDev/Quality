@@ -10,7 +10,7 @@ namespace Quality;
 internal sealed class TeamPage
 {
     private const int Top = 30;
-    private static readonly string[] Parts = { "World ranking", "Matches", "Roster", "Trophies" };
+    private static string[] Parts => new[] { T("World ranking"), T("Matches"), T("Roster"), T("Trophies") };
 
     /// <summary>A match still to be played, or a tournament that hasn't started. Then there is no opponent or format yet.</summary>
     private sealed record Coming(DateTime Date, string? RivalId, string Tournament, SeriesType? Series);
@@ -27,13 +27,13 @@ internal sealed class TeamPage
     {
         GameEvents.CareerOpened += () => { _monthsFor = default; _part = 0; _wholeRosterOf = null; };
         _on = file.Bind("Ratings", "TeamPage", true, "Adds an Overview button on Squad and beside the ERS graphs.");
-        _page = ModPages.Add(Plugin.Id, "team", page => $"{ErsHistory.TeamOf(page).Name}: overview", Draw);
-        TeamButtons.Add(Plugin.Id, "Overview", team => _page.Open(team), () => _on.Value, onSquad: true);
+        _page = ModPages.Add(Plugin.Id, "team", page => T($"{ErsHistory.TeamOf(page).Name}: overview"), Draw);
+        TeamButtons.Add(Plugin.Id, T("Overview"), team => _page.Open(team), () => _on.Value, onSquad: true);
         _on.SettingChanged += (_, _) => TeamButtons.Refresh();
     }
 
-    internal void AddRow() => ModMenu.Page(Plugin.Id, "Quality").SubPage("Ratings")
-        .Toggle("Team overview", _on, "A page about any team, with its line-up, ranking, matches, roster over the years and trophies. Open it with Overview on Squad or beside the ERS graph on Organization and Statistics.");
+    internal void AddRow() => ModMenu.Page(Plugin.Id, "Quality").SubPage(T("Ratings"))
+        .Toggle(T("Team overview"), _on, T("A page about any team, with its line-up, ranking, matches, roster over the years and trophies. Open it with Overview on Squad or beside the ERS graph on Organization and Statistics."));
 
     private void Draw(ModPage page, Panel panel)
     {
@@ -45,9 +45,9 @@ internal sealed class TeamPage
         var honours = Honours.OfTeam(team.Id);
 
         panel.Profile(Cell.Team(team.Id), team.Name, Facts(team, place, months, squad));
-        if (honours.Count == 0) panel.Note("No trophies yet.");
+        if (honours.Count == 0) panel.Note(T("No trophies yet."));
         else panel.Trophies(honours.GroupBy(h => h.Kind).Select(PlayerCareer.Trophy).ToList(), _ => { _part = Parts.Length - 1; page.Refresh(); });
-        if (squad.Count == 0) panel.Note("Nobody is in the line-up.");
+        if (squad.Count == 0) panel.Note(T("Nobody is in the line-up."));
         else panel.Photos(squad.Select(Person).ToList());
         panel.Space().Tabs(Parts, _part, part => { _part = part; page.Refresh(); });
 
@@ -55,13 +55,13 @@ internal sealed class TeamPage
         {
             case 0:
                 ErsHistory.DrawHistory(panel, team, place, months, page.Refresh);
-                if (months.Count > 1) panel.Note("The game notes the ranking once a month, so the time in the top 30 is in months and not in weeks.");
+                if (months.Count > 1) panel.Note(T("The game notes the ranking once a month, so the time in the top 30 is in months and not in weeks."));
                 break;
             case 1: DrawMatches(page, panel, team); break;
             case 2: Roster.Draw(panel, team, _wholeRosterOf == team.Id, page.Refresh, () => { _wholeRosterOf = team.Id; page.Refresh(); }); break;
             default: DrawTrophies(panel, team, honours); break;
         }
-        panel.Buttons(("Team Squad", () => GamePages.OpenTeam(team)));
+        panel.Buttons((T("Team Squad"), () => GamePages.OpenTeam(team)));
     }
 
     /// <summary>Kept until something changes, because the page is drawn every frame while it reads older matches.</summary>
@@ -74,40 +74,43 @@ internal sealed class TeamPage
 
     private static (string, Cell)[] Facts(DataTeam team, int place, List<RankingMonth> months, List<DataPlayer> squad)
     {
-        var top = $"{(months.Any(m => !m.IsExact) ? "about " : "")}{months.Count(m => m.Place <= Top)} of {months.Count} months{(Seasons.IsReading ? " so far" : "")}";
+        var there = months.Count(m => m.Place <= Top);
+        var top = T(months.Count, $"{there} of 1 month", $"{there} of {months.Count} months");
+        if (months.Any(m => !m.IsExact)) top = T($"about {top}");
+        if (Seasons.IsReading) top = T($"{top} so far");
         // An academy has the staff of its club.
         var coach = OrganizationWindow.ResolveStaffTeamId(team) is { Length: > 0 } club ? DataStaffs.GetByRoleAndTeam(StaffRole.Coach, club) : null;
         var facts = new List<(string, Cell)>
         {
-            ("World rank", place > 0 ? $"#{place}" : new Cell("-", Tone.Soft)),
-            ($"In the top {Top}", months.Count == 0 ? new Cell("-", Tone.Soft) : top),
-            ("Average age", squad.Count == 0 ? new Cell("-", Tone.Soft) : $"{squad.Average(p => p.Age):0.0}"),
-            ("Coach", coach == null ? new Cell("None", Tone.Soft) : string.IsNullOrEmpty(coach.Nick) ? $"{coach.Name} {coach.Surname}".Trim() : coach.Nick),
+            (T("World rank"), place > 0 ? $"#{place}" : new Cell("-", Tone.Soft)),
+            (T($"In the top {Top}"), months.Count == 0 ? new Cell("-", Tone.Soft) : top),
+            (T("Average age"), squad.Count == 0 ? new Cell("-", Tone.Soft) : T($"{squad.Average(p => p.Age):0.0}")),
+            (T("Coach"), coach == null ? new Cell(T("None"), Tone.Soft) : string.IsNullOrEmpty(coach.Nick) ? $"{coach.Name} {coach.Surname}".Trim() : coach.Nick),
         };
-        if (!string.IsNullOrEmpty(team.Country)) facts.Insert(0, ("Country", Cell.Flag(team.Country) with { Text = team.Country }));
+        if (!string.IsNullOrEmpty(team.Country)) facts.Insert(0, (T("Country"), Cell.Flag(team.Country) with { Text = Translations.Country(team.Country) }));
         return facts.ToArray();
     }
 
     private static (Cell, string, string, Action?) Person(DataPlayer player)
     {
         var year = Seasons.Of(player.Id, Seasons.ThisYear)?.All ?? default;
-        return (Cell.Player(player.Id), player.Nick, $"{PlayerCareer.RoleOf(player)}\n{(year.Maps == 0 ? "No maps this year" : $"Rating {year.Rating:0.00} this year")}", () => GamePages.OpenPlayer(player));
+        return (Cell.Player(player.Id), player.Nick, $"{PlayerCareer.RoleOf(player)}\n{(year.Maps == 0 ? T("No maps this year") : T($"Rating {year.Rating:0.00} this year"))}", () => GamePages.OpenPlayer(player));
     }
 
     private void DrawMatches(ModPage page, Panel panel, DataTeam team)
     {
         var coming = ComingFor(team);
-        if (coming.Count == 0) panel.Note("No coming matches yet. A team that goes through to the next stage of a tournament is listed again once that stage has started.");
+        if (coming.Count == 0) panel.Note(T("No coming matches yet. A team that goes through to the next stage of a tournament is listed again once that stage has started."));
         else
         {
-            panel.Table(new("Date", 130f), new("", 44f), new("Coming match"), new("Tournament"), new("Format", 110f, Right: true));
+            panel.Table(new(T("Date"), 130f), new("", 44f), new(T("Coming match")), new(T("Tournament")), new(T("Format"), 110f, Right: true));
             foreach (var (date, rival, tournament, series) in coming)
                 panel.Row(new Cell[]
                 {
-                    new($"{date:d MMM yyyy}", Tone.Soft), rival == null ? "" : Cell.Team(rival), rival == null ? new Cell("Not drawn yet", Tone.Soft) : DataTeams.Get(rival)?.Name ?? "",
-                    new(tournament, Tone.Soft), series is { } maps ? $"Best of {(int)maps}" : "",
+                    new(T($"{date:d MMM yyyy}"), Tone.Soft), rival == null ? "" : Cell.Team(rival), rival == null ? new Cell(T("Not drawn yet"), Tone.Soft) : DataTeams.Get(rival)?.Name ?? "",
+                    new(tournament, Tone.Soft), series is { } maps ? T($"Best of {(int)maps}") : "",
                 }, onClick: OpenRival(rival));
-            panel.Note("Without a format, the date is the day the tournament starts.");
+            panel.Note(T("Without a format, the date is the day the tournament starts."));
         }
 
         panel.Space();
@@ -116,7 +119,7 @@ internal sealed class TeamPage
             if (match.Team1Id != team.Id && match.Team2Id != team.Id) return null;
             var result = LastMatches.Seen(match, match.Team1Id == team.Id);
             return result with { OnClick = OpenRival(result.RivalId) };
-        }, $"The last {LastMatches.Most} matches. Qualifiers and scrims are left out.", id => Seasons.KnownTournamentName(id, team.Id));
+        }, T($"The last {LastMatches.Most} matches. Qualifiers and scrims are left out."), id => Seasons.KnownTournamentName(id, team.Id));
     }
 
     private Action? OpenRival(string? id) => !string.IsNullOrEmpty(id) && DataTeams.Get(id) != null
@@ -131,7 +134,7 @@ internal sealed class TeamPage
             if (tournament.State == TournamentState.Finished || !tournament.Participants.TryGetValue(team.Id, out var entry)) continue;
             if (tournament.State != TournamentState.InProgress)
             {
-                found.Add(new(new(tournament.DateStart.Ticks), null, tournament.Name + (entry.EntryState == TournamentEntryState.InQualifier ? ", if they qualify" : ""), null));
+                found.Add(new(new(tournament.DateStart.Ticks), null, entry.EntryState == TournamentEntryState.InQualifier ? T($"{tournament.Name}, if they qualify") : tournament.Name, null));
                 continue;
             }
             if (tournament.CurrentStage is not { Rounds: { } rounds } stage) continue;
@@ -163,9 +166,10 @@ internal sealed class TeamPage
 
     private static void DrawTrophies(Panel panel, DataTeam team, IReadOnlyList<Honour> honours)
     {
-        PlayerCareer.DrawAccolades(panel, honours, "Nothing won yet. This page lists Majors, tier 1 and tier 2 wins, and second places in tier 2.");
+        PlayerCareer.DrawAccolades(panel, honours, T("Nothing won yet. This page lists Majors, tier 1 and tier 2 wins, and second places in tier 2."));
         // Careers from before the game kept these only have a count.
         if (TeamStatsDatabase.Get(team.Id) is { } stats && stats.GetTotalPlaces(1) - stats._careerHonours.Snapshot().Count(h => h.Place == 1) is > 0 and var older)
-            panel.Note($"The game doesn't say which tournaments {older} older {(older == 1 ? "win was" : "wins were")} in, so {(older == 1 ? "it isn't" : "they aren't")} listed.");
+            panel.Note(T(older, "The game doesn't say which tournaments 1 older win was in, so it isn't listed.",
+                $"The game doesn't say which tournaments {older} older wins were in, so they aren't listed."));
     }
 }

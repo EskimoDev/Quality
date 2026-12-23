@@ -55,16 +55,16 @@ internal sealed class SavedPlayers
     {
         if (string.IsNullOrEmpty(player.TeamId))
         {
-            yield return new("no club", player.Retired ? "has retired" : "no longer has a club");
+            yield return new("no club", player.Retired ? T("has retired") : T("no longer has a club"));
             yield break;
         }
         if (DataOffers.IsInPriceList(player))
-            yield return DataOffers.IsPricelistLoanListing(player.Id) ? new("loan", "up for loan", true) : new("sale", "up for sale", true);
-        if (player.WantsTransfer && player.WantsTransferExpiry.Ticks > GlobalValues.CurrentDate.Ticks) yield return new("leave", "wants to leave", true);
+            yield return DataOffers.IsPricelistLoanListing(player.Id) ? new("loan", T("up for loan"), true) : new("sale", T("up for sale"), true);
+        if (player.WantsTransfer && player.WantsTransferExpiry.Ticks > GlobalValues.CurrentDate.Ticks) yield return new("leave", T("wants to leave"), true);
         // The game shows the end of a contract to everyone. A loan has an end of its own, which isn't that of the contract.
         if (player.Contract is not { IsContract: true, TypeContract: TypeContract.FULLTIME } contract) yield break;
         var end = new DateTime(contract.EndDate.Ticks).Date;
-        if (end.AddMonths(-MonthsLeft) <= today) yield return new($"contract {end:yyyy-MM-dd}", $"contract ends on {end:d MMMM yyyy}");
+        if (end.AddMonths(-MonthsLeft) <= today) yield return new($"contract {end:yyyy-MM-dd}", T($"contract ends on {end:d MMMM yyyy}"));
     }
 
     private static void Send(List<(DataPlayer Player, List<State> News)> changed)
@@ -74,7 +74,8 @@ internal sealed class SavedPlayers
             var club = string.IsNullOrEmpty(c.Player.TeamId) ? null : DataTeams.Get(c.Player.TeamId);
             return $"{Emails.Link(c.Player)}{(club == null ? "" : $" ({Emails.Link(club)})")}: {string.Join(", ", c.News.Select(n => n.Text))}";
         });
-        Emails.Send(changed.Count == 1 ? $"News about {LinkFormatter.DisplayName(changed[0].Player)}" : $"News about {changed.Count} saved players",
-            $"This changed for {(changed.Count == 1 ? "a player" : "players")} you saved in Scouting:\n\n{string.Join("\n", lines)}");
+        Emails.Send(changed.Count == 1 ? T($"News about {LinkFormatter.DisplayName(changed[0].Player)}") : T(changed.Count, "News about 1 saved player", $"News about {changed.Count} saved players"),
+            changed.Count == 1 ? T($"This changed for a player you saved in Scouting:\n\n{string.Join("\n", lines)}")
+                : T($"This changed for players you saved in Scouting:\n\n{string.Join("\n", lines)}"));
     }
 }

@@ -15,7 +15,7 @@ public static class Negotiations
         get => _fillCounterOffers;
         set
         {
-            if (value) Plugin.Need("contract counter-offers", typeof(ContractTermsPatch));
+            if (value) Plugin.Need(Mark("contract counter-offers"), typeof(ContractTermsPatch));
             _fillCounterOffers = value;
         }
     }
@@ -27,7 +27,7 @@ public static class Negotiations
     /// </summary>
     public static event Func<ContractOffer, bool>? AlwaysAccepted
     {
-        add { Plugin.Need("offers always accepted", typeof(OfferReplyPatch), typeof(RefusalPatch), typeof(SniperCoverPatch), typeof(ValuePatch), typeof(SaleDayPatch), typeof(NewClubPatch), typeof(SaleDemandPatch)); _alwaysAccepted += value; }
+        add { Plugin.Need(Mark("offers always accepted"), typeof(OfferReplyPatch), typeof(RefusalPatch), typeof(SniperCoverPatch), typeof(ValuePatch), typeof(SaleDayPatch), typeof(NewClubPatch), typeof(SaleDemandPatch)); _alwaysAccepted += value; }
         remove => _alwaysAccepted -= value;
     }
     private static Func<ContractOffer, bool>? _alwaysAccepted;
@@ -35,7 +35,7 @@ public static class Negotiations
     /// <summary>Return true to have a sponsor sign whatever the club's rating. The game's limits on how many sponsors, and one of each kind, still apply.</summary>
     public static event Func<DataSponsor, bool>? SponsorAlwaysSigns
     {
-        add { Plugin.Need("sponsors always sign", typeof(SponsorReplyPatch)); _sponsorAlwaysSigns += value; }
+        add { Plugin.Need(Mark("sponsors always sign"), typeof(SponsorReplyPatch)); _sponsorAlwaysSigns += value; }
         remove => _sponsorAlwaysSigns -= value;
     }
     private static Func<DataSponsor, bool>? _sponsorAlwaysSigns;

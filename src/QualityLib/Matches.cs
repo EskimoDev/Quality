@@ -15,7 +15,7 @@ public static class Matches
     /// </summary>
     public static event Func<DataTeam, MatchOutcome>? Outcome
     {
-        add { Plugin.Need("match results", typeof(MatchResultPatch), typeof(LiveShotPatch), typeof(LiveAimPatch)); _outcome += value; }
+        add { Plugin.Need(Mark("match results"), typeof(MatchResultPatch), typeof(LiveShotPatch), typeof(LiveAimPatch)); _outcome += value; }
         remove => _outcome -= value;
     }
     private static Func<DataTeam, MatchOutcome>? _outcome;

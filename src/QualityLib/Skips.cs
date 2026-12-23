@@ -55,7 +55,7 @@ public static class Skips
     /// <summary>Adds a line to the report. Call it when your mod has done something for the player, such as "Rested two tired players".</summary>
     public static void Note(string modId, string text)
     {
-        Plugin.Logger.LogInfo($"{modId}: {text}");
+        Plugin.Logger.LogInfo($"{modId}: {Translations.EnglishOf(text)}");
         lock (Entries) Entries.Add(new(Today, modId, text));
     }
 
@@ -115,5 +115,5 @@ public static class Skips
     /// <summary>"five_star_hotel" becomes "five star hotel", and links in the game's texts lose their markup.</summary>
     internal static string Plain(string text) => Regex.Replace(text, "<[^>]+>", "").Replace('_', ' ').Trim();
 
-    internal static string NameOf(DataUser? person) => person == null ? "someone" : string.IsNullOrEmpty(person.Nick) ? $"{person.Name} {person.Surname}".Trim() : person.Nick;
+    internal static string NameOf(DataUser? person) => person == null ? T("someone") : string.IsNullOrEmpty(person.Nick) ? $"{person.Name} {person.Surname}".Trim() : person.Nick;
 }

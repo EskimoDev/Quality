@@ -47,11 +47,11 @@ internal static class HomeWeekTests
     private static (string Id, PlayerStats Stats)? Best()
     {
         var players = new Dictionary<string, PlayerStats>();
-        foreach (var tournament in Ratings.Tournaments(Today.AddDays(-7), Today))
+        foreach (var tournament in Ratings.Tournaments(Today.AddDays(-6), Today))
             foreach (var id in tournament.MatchIdList)
             {
                 if (MatchStorage.Get(id) is not { IsMatchOver: true } match || match.Type is TypeMatch.QUALIFICATION or TypeMatch.TRAINING) continue;
-                if (new DateTime(match.Date.Ticks) < Today.AddDays(-7)) continue;
+                if (new DateTime(match.Date.Ticks) < Today.AddDays(-6)) continue;
                 foreach (var map in match.MapStats.Snapshot())
                     foreach (var player in map._playerStats) players[player.Key] = players.GetValueOrDefault(player.Key) + PlayerStats.Of(player.Value);
             }

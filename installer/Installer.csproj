@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Build it with tools/package.ps1, which passes the zip with Quality in it. .NET Framework 4.7.2 is part of Windows 10 and 11, so players need nothing else. -->
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>latest</LangVersion>
+    <Nullable>annotations</Nullable>
+    <AssemblyName>Quality-Installer</AssemblyName>
+    <RootNamespace>QualityInstaller</RootNamespace>
+    <Version Condition="'$(Version)'==''">$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)../src/Directory.Build.props')), '&lt;Version&gt;(.+?)&lt;').Groups[1].Value)</Version>
+    <Product>Quality for Esports Manager 2026</Product>
+    <AssemblyTitle>Quality installer</AssemblyTitle>
+    <Company>EskimoDev</Company>
+    <Copyright>EskimoDev, MIT licence</Copyright>
+    <ApplicationIcon>../docs/assets/favicon.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Prefer32Bit>false</Prefer32Bit>
+    <DebugType>none</DebugType>
+    <Deterministic>true</Deterministic>
+    <PathMap>$(MSBuildThisFileDirectory)=/installer/</PathMap>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <GenerateResourceUsePreserializedResources>false</GenerateResourceUsePreserializedResources>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <Reference Include="System.IO.Compression" />
+    <EmbeddedResource Include="$(Package)" LogicalName="Quality.zip" Condition="'$(Package)'!=''" />
+    <EmbeddedResource Include="../docs/assets/wordmark-white.png" LogicalName="wordmark.png" />
+  </ItemGroup>
+  <Target Name="NeedsPackage" BeforeTargets="BeforeBuild" Condition="'$(Package)'=='' Or !Exists('$(Package)')">
+    <Error Text="Pass the zip with Quality in it: -p:Package=&lt;Quality-x.y.z.zip&gt;. tools/package.ps1 does this for you." />
+  </Target>
+</Project>

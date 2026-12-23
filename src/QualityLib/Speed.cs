@@ -40,7 +40,7 @@ public static class Speed
         get => _fasterMessages;
         set
         {
-            if (value) Plugin.Need("faster Mail and Talk", typeof(EmailClickPatch), typeof(EmailRowPatch), typeof(EmailViewPatch), typeof(TalkClickPatch), typeof(TalkRowPatch));
+            if (value) Plugin.Need(Mark("faster Mail and Talk"), typeof(EmailClickPatch), typeof(EmailRowPatch), typeof(EmailViewPatch), typeof(TalkClickPatch), typeof(TalkRowPatch));
             _fasterMessages = value;
         }
     }
@@ -53,7 +53,7 @@ public static class Speed
         set
         {
             if (_fasterPictures == value) return;
-            if (value) Plugin.Need("faster portraits and logos", typeof(PictureRootsPatch), typeof(PictureFilePatch), typeof(PictureMissPatch));
+            if (value) Plugin.Need(Mark("faster portraits and logos"), typeof(PictureRootsPatch), typeof(PictureFilePatch), typeof(PictureMissPatch));
             _fasterPictures = value;
             if (!value) PictureMissPatch.Reset();
         }
@@ -66,7 +66,7 @@ public static class Speed
         get => _fasterTrophies;
         set
         {
-            if (value) Plugin.Need("faster trophy boards", typeof(TrophyBoardPatch), typeof(TrophyPatch), typeof(TrophyLogoPatch));
+            if (value) Plugin.Need(Mark("faster trophy boards"), typeof(TrophyBoardPatch), typeof(TrophyPatch), typeof(TrophyLogoPatch));
             _fasterTrophies = value;
         }
     }
@@ -110,7 +110,7 @@ internal static class PlayerPower
     {
         var power = AccessTools.Method(typeof(DataPlayer), nameof(DataPlayer.CalculatePower), new[] { typeof(float) });
         var rating = AccessTools.Method(typeof(RatingEngine), nameof(RatingEngine.ComputeRating));
-        if (Hooks.IsTaken(power, nameof(PlayerPower)) || Hooks.IsTaken(rating, nameof(PlayerPower))) { GameCheck.TakenOver("faster transfer market", $"another mod has replaced {Hooks.NameOf(power)} or {Hooks.NameOf(rating)}"); return; }
+        if (Hooks.IsTaken(power, nameof(PlayerPower)) || Hooks.IsTaken(rating, nameof(PlayerPower))) { GameCheck.TakenOver(Mark("faster transfer market"), $"another mod has replaced {Hooks.NameOf(power)} or {Hooks.NameOf(rating)}"); return; }
         Detours.Add(INativeDetour.CreateAndApply<Calculate>(Hooks.Address(power), Power, out _calculate));
         Detours.Add(INativeDetour.CreateAndApply<Compute>(Hooks.Address(rating), Rating, out _compute));
     }

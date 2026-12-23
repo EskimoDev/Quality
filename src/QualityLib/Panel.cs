@@ -39,7 +39,7 @@ public readonly record struct Cell(string Text, Tone Tone = Tone.Normal)
         : new(honour.Kind == HonourKind.Top20 ? $"#{honour.Place}" : "");
 
     /// <summary>A rating with two decimals, green from 1.05 and red below 0.95.</summary>
-    public static Cell Rating(double rating) => new(rating.ToString("0.00"), RatingTone(rating)) { Number = rating };
+    public static Cell Rating(double rating) => new(rating.ToString("0.00", Translations.Culture), RatingTone(rating)) { Number = rating };
 
     internal static Tone RatingTone(double rating) => rating >= 1.05 ? Tone.Good : rating < 0.95 ? Tone.Bad : Tone.Normal;
 }
@@ -134,7 +134,8 @@ public sealed partial class Panel
         for (var i = 0; i < buttons.Length; i++)
         {
             var (caption, run) = buttons[i];
-            var (rect, _) = Ui.Button(_box, caption, caption, Ui.Kind.Side, () => { run(); Update(); });
+            var (rect, text) = Ui.Button(_box, caption, caption, Ui.Kind.Side, () => { run(); Update(); });
+            Ui.Shrink(text);
             Ui.Place(rect, i * (width + Gap), Height, width, RowHeight);
         }
         Advance(RowHeight, Gap);
@@ -239,6 +240,7 @@ public sealed partial class Panel
             var title = Ui.Text(box, column.Title, 14f, Look.Text, column.Right ? TextAlignmentOptions.MidlineRight : TextAlignmentOptions.MidlineLeft);
             title.overflowMode = TextOverflowModes.Ellipsis;
             title.textWrappingMode = TextWrappingModes.NoWrap;
+            Ui.Shrink(title);
             if (column.FitText) FitText(title, 14f);
             Ui.Fill(title.rectTransform, 0f);
 
@@ -298,7 +300,7 @@ public sealed partial class Panel
         }
 
         private Cell[] Numbered(Cell[] cells) => cells.Select((cell, i) =>
-            cell.Number == null && _columns[i].Right && double.TryParse(cell.Text, NumberStyles.Number, CultureInfo.CurrentCulture, out var number) ? cell with { Number = number } : cell).ToArray();
+            cell.Number == null && _columns[i].Right && double.TryParse(cell.Text, NumberStyles.Number, Translations.Culture, out var number) ? cell with { Number = number } : cell).ToArray();
 
         internal void Clear()
         {
@@ -327,7 +329,7 @@ public sealed partial class Panel
         {
             var (a, b) = (one.Cells[_by.Column], other.Cells[_by.Column]);
             if (a.Number.HasValue != b.Number.HasValue) return a.Number.HasValue ? -1 : 1;
-            var order = a.Number is { } x && b.Number is { } y ? x.CompareTo(y) : string.Compare(a.Text, b.Text, StringComparison.CurrentCultureIgnoreCase);
+            var order = a.Number is { } x && b.Number is { } y ? x.CompareTo(y) : string.Compare(a.Text, b.Text, ignoreCase: true, Translations.Culture);
             return _by.Down ? -order : order;
         }
     }
@@ -421,6 +423,7 @@ public sealed partial class Panel
                 var text = Ui.Text(row ?? _box, cell.Text, size, Color(cell.Tone), column.Right ? TextAlignmentOptions.MidlineRight : TextAlignmentOptions.MidlineLeft);
                 text.overflowMode = TextOverflowModes.Ellipsis;
                 text.textWrappingMode = TextWrappingModes.NoWrap;
+                Ui.Shrink(text);
                 if (column.FitText) FitText(text, size);
                 Ui.Place(text.rectTransform, x, y, width - (column.Right ? 0f : 6f), height);
                 labels?.Add(text);
@@ -483,6 +486,7 @@ public sealed partial class Panel
             var text = Ui.Text(box, value.Text, 18f, Color(value.Tone));
             text.overflowMode = TextOverflowModes.Ellipsis;
             text.textWrappingMode = TextWrappingModes.NoWrap;
+            Ui.Shrink(text);
             Ui.Place(text.rectTransform, x + from, 88f, step - pad - from, 30f);
         }
         Advance(side + Gap, Gap);
@@ -517,6 +521,7 @@ public sealed partial class Panel
             var text = Ui.Text(box, label, 14f, Look.Soft);
             text.overflowMode = TextOverflowModes.Ellipsis;
             text.textWrappingMode = TextWrappingModes.NoWrap;
+            Ui.Shrink(text);
             Ui.Place(text.rectTransform, left, 36f, width - left - 6f, 20f);
         }
         Advance(height, Gap);
@@ -550,6 +555,7 @@ public sealed partial class Panel
                 var text = Ui.Text(box, what, size, color, TextAlignmentOptions.Top);
                 text.overflowMode = TextOverflowModes.Ellipsis;
                 text.textWrappingMode = TextWrappingModes.NoWrap;
+                Ui.Shrink(text);
                 Ui.Place(text.rectTransform, 6f, y, width - 12f, tall);
                 return text;
             }
@@ -608,14 +614,14 @@ public sealed partial class Panel
     public Panel Results(IReadOnlyList<MatchResult> results)
     {
         var (events, ratings) = (results.Any(r => r.Event != ""), results.Any(r => r.Rating != null));
-        var columns = new List<Column> { new("Date", 130f), new("", 44f), new("Opponent") };
-        if (events) columns.Add(new("Tournament"));
-        if (ratings) columns.Add(new("Rating", 90f, Right: true));
-        columns.Add(new("Score", 90f, Right: true));
+        var columns = new List<Column> { new(T("Date"), 130f), new("", 44f), new(T("Opponent")) };
+        if (events) columns.Add(new(T("Tournament")));
+        if (ratings) columns.Add(new(T("Rating"), 90f, Right: true));
+        columns.Add(new(T("Score"), 90f, Right: true));
         Table(columns.ToArray());
         foreach (var result in results)
         {
-            var cells = new List<Cell> { new($"{result.Date:d MMM yyyy}", Tone.Soft), Cell.Team(result.RivalId), DataTeams.Get(result.RivalId)?.Name ?? "" };
+            var cells = new List<Cell> { new(T($"{result.Date:d MMM yyyy}"), Tone.Soft), Cell.Team(result.RivalId), DataTeams.Get(result.RivalId)?.Name ?? "" };
             if (events) cells.Add(new(result.Event, Tone.Soft));
             if (ratings) cells.Add(result.Rating is { } rating ? Cell.Rating(rating) : new("-", Tone.Soft));
             cells.Add(new($"{result.Score}-{result.RivalScore}", result.Score > result.RivalScore ? Tone.Good : result.Score < result.RivalScore ? Tone.Bad : Tone.Normal));
@@ -650,6 +656,7 @@ public sealed partial class Panel
             var label = Ui.Text(box, bar.Label, boxed ? 15f : 14f, Look.Soft);
             label.textWrappingMode = TextWrappingModes.NoWrap;
             label.overflowMode = TextOverflowModes.Ellipsis;
+            Ui.Shrink(label);
             Ui.Place(label.rectTransform, left, boxed ? 14f : 0f, inner * 0.72f, 24f);
             var value = Ui.Text(box, bar.Text, boxed ? 26f : 16f, Color(bar.Tone), TextAlignmentOptions.MidlineRight);
             value.fontStyle = FontStyles.Bold;
@@ -689,7 +696,7 @@ public sealed partial class Panel
     /// <summary>The same with more to each point: a text of your own under the mouse, a mark such as a new year, and a paler line.</summary>
     public Panel Graph(IReadOnlyList<GraphPoint> points, Func<double, string>? format = null, bool lowIsBest = false, float height = 60f, IEnumerable<(string Team, IReadOnlyList<double> Values)>? others = null, string? team = null)
     {
-        if (points.Count < 2) return Note("The graph starts once there are two results.");
+        if (points.Count < 2) return Note(T("The graph starts once there are two results."));
         const float side = 44f, foot = 20f, pad = 10f;
         var write = format ?? (v => v.ToString("0"));
         var lines = (others ?? Array.Empty<(string, IReadOnlyList<double>)>()).Where(o => o.Values.Count > 0).Select(o => (o.Team, Values: o.Values.Skip(Math.Max(0, o.Values.Count - points.Count)).ToList())).ToList();
@@ -840,6 +847,7 @@ public sealed partial class Panel
                 var text = Ui.Text(area, what, 14f, color, TextAlignmentOptions.Center);
                 text.overflowMode = TextOverflowModes.Ellipsis;
                 text.textWrappingMode = TextWrappingModes.NoWrap;
+                Ui.Shrink(text);
                 Ui.Place(text.rectTransform, i * step, y, step, line);
             }
         }
@@ -853,6 +861,7 @@ public sealed partial class Panel
     {
         const float height = 40f;
         var (button, text) = Ui.Button(_box, caption, caption, Ui.Kind.Main, () => { onClick(); Update(); });
+        Ui.Shrink(text);
         var width = Math.Min(_width, Math.Max(160f, text.GetPreferredValues(text.text, _width, 0f).x + 40f));
         Ui.Place(button, (_width - width) / 2f, Height + Gap, width, height);
         Advance(Gap + height, Gap);

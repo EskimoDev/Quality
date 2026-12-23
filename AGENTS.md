@@ -10,7 +10,8 @@ Quality is a BepInEx mod for Esports Manager 2026. Full docs: https://eskimodev.
 - `src/ExampleMod`: a working example. Keep it compiling.
 - `template/MyMod`: the starter project for other modders. It only needs QualityLib.dll, not this repository.
 - `docs`: the website. Update it in the same change as the code.
-- `tools`: the script that builds, starts the copy and runs the tests.
+- `installer`: the Windows installer, a small .NET Framework program with no other dependencies.
+- `tools`: scripts that run the tests, package a release and test the installer.
 
 ## Build
 
@@ -28,9 +29,28 @@ Builds, starts that copy minimised, runs every test and exits with 1 if any fail
 
 After changing `tools/run-tests.ps1`, also run `tools\check-run-tests.ps1`. It checks how results are read and needs no game.
 
+## Package
+
+```
+tools\package.ps1 -Label beta
+tools\test-installer.ps1 -Installer dist\Quality-Installer-<version>-beta.exe
+```
+
+The first makes the zip and the installer from what was built. The second tries the installer on made-up game folders and needs no game. Run it after every change to `installer`.
+
+## Texts
+
+Every text a player sees goes through `T("...")`, see `docs/translations.md`. After changing one, run:
+
+```
+dotnet run --project tools/texts -- src/QualityLib src/Quality
+```
+
+It updates the files in `translations` and must end with "No mistakes." New texts stay English until someone translates them. Log lines, setting names and saved values stay English.
+
 ## Version
 
-The version is in `src/Directory.Build.props`, in `Version` in `src/QualityLib/Plugin.cs` and on the badge in `README.md`. Change all three together.
+The version is in `src/Directory.Build.props` and on the badge in `README.md`. Change both together. `QualityLib.Plugin.Version` is filled in from the first one when you build.
 
 ## Rules
 

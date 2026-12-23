@@ -91,6 +91,7 @@ These are new, or Quality doesn't use them itself, so they are less proven. You 
 - **Newer parts of a panel:** `SortedTable`, `Sorting`, `Cell.Number`, `BarChart`, `CheckRow`, `Buttons`, `Graph` with `GraphPoint`, `StatBars` with `StatBar`, `Timeline` with `TimelineRow` and `TimelineBar`, `Profile`, `Trophies`, `Photos`, `Faces`, `Tabs`, `Results` with `MatchResult`, `Dropdown`, `Card`, `Box`, `Cell.Flag`, `Cell.TournamentLogo` and `Cell.Honour`
 - **Training for the role:** `Training.Fill` with `forRole`
 - **[Finding players](career#find-players-the-fair-way)** `PlayerSearch`, `PlayerQuestion`, `PlayersFound`, `FoundPlayer`, `PlayerRoles` and `PlayerOrder`
+- **[Other languages](translations):** `Translations` and `Phrase`
 - **Stepping aside for another mod:** `Conflict` and `MenuPage.OffWhile`
 - **Small parts the guides don't cover:** `Training.PlanSize`, `Training.Roles`, `OnlyIf.IsReadable`, `MenuPage.ModId`, `MenuPage.Title`, and `PlayerStats.Of` for one of the game's totals
 

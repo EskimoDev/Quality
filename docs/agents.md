@@ -28,6 +28,7 @@ Read this before changing the repository or writing a mod with QualityLib. [`AGE
 | Add a panel to Home or a page of your own | [Panels](stats#panels-on-home-and-before-a-match) and [pages](stats#a-page-of-your-own) |
 | Understand why something happens | [How it works](how-it-works) |
 | Use the game's own buttons, tables and windows | [The game's own parts](native) |
+| Show texts in the player's language | [Other languages](translations) |
 | Copy a working mod | [`src/ExampleMod`](https://github.com/EskimoDev/Quality/tree/main/src/ExampleMod) |
 
 ## Testing a change

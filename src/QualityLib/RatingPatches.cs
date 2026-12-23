@@ -50,7 +50,7 @@ internal static class SquadRatingPatch
                 || !SquadSeasonPatch.Players.TryGetValue(card._player.Id, out var stats)) return;
             var rating = stats.Rating;
             var color = stats.Maps == 0 ? PlayerSquadCard.KdaNoDataColor : Panel.Color(Cell.RatingTone(rating));
-            card._kdaLabel.text = $"RATING {card._year}";
+            card._kdaLabel.text = T($"RATING {card._year}");
             card._kdaValue.text = stats.Maps == 0 ? "–" : rating.ToString("F2", CultureInfo.InvariantCulture);
             card._kdaValue.color = color;
         }
@@ -218,7 +218,7 @@ internal static class PlayerRowPatch
 {
     private static void Postfix(PlayerStatsRow __instance, PlayerStatContext? context)
     {
-        if (PlayerListPatch.Rating(context) is { } rating && __instance._iR != null) __instance._iR.text = rating.ToString("F2");
+        if (PlayerListPatch.Rating(context) is { } rating && __instance._iR != null) __instance._iR.text = rating.ToString("F2", CultureInfo.InvariantCulture);
     }
 }
 

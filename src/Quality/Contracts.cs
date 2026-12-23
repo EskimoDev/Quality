@@ -15,9 +15,20 @@ internal static class Contracts
     {
         internal string Name => LinkFormatter.DisplayName(Person); // Staff have no nickname.
         internal bool IsStaff => Person.TryCast<DataStaff>() != null;
-        internal string Role => (Person.TryCast<DataStaff>() is { } staff ? StaffRoleExtension.ToDisplayString(staff.Role).ToLowerInvariant() : "player") + (InAcademy ? " in the academy" : "");
-        internal string Until => $"{new DateTime(Person.Contract.EndDate.Ticks):d MMMM yyyy}";
-        internal string In => MonthsLeft == 1 ? "1 month" : $"{MonthsLeft} months";
+        internal string Role => InAcademy ? T($"{Job} in the academy") : Job;
+
+        // In the middle of a sentence.
+        private string Job => Person.TryCast<DataStaff>()?.Role switch
+        {
+            null => T("player"),
+            StaffRole.Coach => T("coach"), StaffRole.Physiotherapist => T("physiotherapist"), StaffRole.Scout => T("scout"),
+            StaffRole.Psychologist => T("psychologist"), StaffRole.Analyst => T("analyst"), StaffRole.PrManager => T("PR manager"),
+            StaffRole.CFO => T("CFO"), StaffRole.Lawyer => T("lawyer"), StaffRole.EventManager => T("event manager"), StaffRole.CEO => T("CEO"),
+            { } other => StaffRoleExtension.ToDisplayString(other),
+        };
+
+        internal string Until => T($"{new DateTime(Person.Contract.EndDate.Ticks):d MMMM yyyy}");
+        internal string In => T(MonthsLeft, "1 month", $"{MonthsLeft} months");
     }
 
     /// <summary>Contracts that came down to 6, 3 or 1 months in this period, not counting its first day.</summary>

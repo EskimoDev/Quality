@@ -147,6 +147,14 @@ internal static class Ui
         return text;
     }
 
+    /// <summary>Other languages often need more room than the English that the space was measured for. Letters up to a third smaller are still easy to read.</summary>
+    internal static void Shrink(TMP_Text text)
+    {
+        if (Translations.IsEnglish) return;
+        (text.fontSizeMax, text.fontSizeMin) = (text.fontSize, text.fontSize * 0.68f);
+        text.enableAutoSizing = true;
+    }
+
     internal static (RectTransform Rect, TextMeshProUGUI Caption) Button(Transform parent, string name, string caption, Kind kind, Action onClick,
         TextAlignmentOptions align = TextAlignmentOptions.Center)
     {

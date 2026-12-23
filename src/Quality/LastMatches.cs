@@ -37,10 +37,10 @@ internal sealed class LastMatches
 
         if (_next > 0 && _found.Count < Most)
         {
-            panel.Note("Still reading older matches.");
+            panel.Note(T("Still reading older matches."));
             page.Refresh();
         }
-        else if (_found.Count == 0) { panel.Note("No matches yet."); return; }
+        else if (_found.Count == 0) { panel.Note(T("No matches yet.")); return; }
         if (_found.Count > 0)
             panel.Results(_found.ConvertAll(row => row.Result.Event == "" && knownTournament != null
                 ? row.Result with { Event = knownTournament(row.TournamentId) } : row.Result));

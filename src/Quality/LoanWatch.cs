@@ -66,15 +66,15 @@ internal sealed class LoanWatch
     internal void Draw(Panel panel)
     {
         var loans = Read();
-        Table("Out on loan", loans.Where(l => l.IsAway).ToList());
-        Table("On loan here", loans.Where(l => !l.IsAway).ToList());
+        Table(T("Out on loan"), loans.Where(l => l.IsAway).ToList());
+        Table(T("On loan here"), loans.Where(l => !l.IsAway).ToList());
         var late = loans.Where(l => l.Note.Late).ToList();
-        if (late.Count > 0) panel.Note($"The loan had already begun, so this counts from a later day: {string.Join(", ", late.Select(l => $"{l.Player.Nick} from {l.Note.From:d MMM yyyy}"))}.");
+        if (late.Count > 0) panel.Note(T($"The loan had already begun, so this counts from a later day: {string.Join(", ", late.Select(l => T($"{l.Player.Nick} from {l.Note.From:d MMM yyyy}")))}."));
 
         void Table(string title, List<Loan> rows)
         {
             if (rows.Count == 0) return;
-            panel.Table(new(title) { FitText = true }, new("", 44f), new("Matches", 62f, Right: true), new("Rating", 58f, Right: true), new("Skills", 50f, Right: true), new("Ends", 116f, Right: true) { FitText = true });
+            panel.Table(new(title) { FitText = true }, new("", 44f), new(T("Matches"), 62f, Right: true), new(T("Rating"), 58f, Right: true), new(T("Skills"), 50f, Right: true), new(T("Ends"), 116f, Right: true) { FitText = true });
             foreach (var (player, _, club, end, note, change) in rows)
             {
                 var few = note.Maps < MatchReport.FewMaps;
@@ -83,8 +83,8 @@ internal sealed class LoanWatch
                 panel.Row(new Cell[]
                 {
                     player.Nick, string.IsNullOrEmpty(club) ? "" : Cell.Team(club), new($"{note.Matches}", few ? Tone.Soft : Tone.Normal),
-                    note.Maps == 0 ? new("-", Tone.Soft) : few ? new($"{rating:0.00}", Tone.Soft) : Cell.Rating(rating),
-                    new($"{rounded:+0.0;-0.0;0}", rounded > 0 ? Tone.Good : rounded < 0 ? Tone.Bad : Tone.Soft), new($"{end:d MMM yyyy}", Tone.Soft),
+                    note.Maps == 0 ? new("-", Tone.Soft) : few ? new(T($"{rating:0.00}"), Tone.Soft) : Cell.Rating(rating),
+                    new(T($"{rounded:+0.0;-0.0;0}"), rounded > 0 ? Tone.Good : rounded < 0 ? Tone.Bad : Tone.Soft), new(T($"{end:d MMM yyyy}"), Tone.Soft),
                 }, onClick: () => GamePages.OpenPlayer(player));
             }
             panel.Space();

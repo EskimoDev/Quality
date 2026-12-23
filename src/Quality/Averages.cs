@@ -28,7 +28,8 @@ internal sealed class Averages
     internal bool AreRegulars { get; }
 
     /// <summary>What the ends of a bar are.</summary>
-    internal string Ends => $"The ends are the lowest and highest of {(AreRegulars ? $"everyone with at least {EnoughMaps} maps" : "everyone who played")}.";
+    internal string Ends => AreRegulars ? T($"The ends are the lowest and highest of everyone with at least {EnoughMaps} maps.")
+        : T("The ends are the lowest and highest of everyone who played.");
 
     /// <summary>A bar for one number, or null if the game doesn't have it for this player or this year.</summary>
     internal StatBar? Bar(PlayerStats own, string label, Func<PlayerStats, double?> number, Func<double, string> write, bool lowIsBest = false) =>
@@ -41,13 +42,13 @@ internal sealed class Averages
         var all = everyone.Select(number).OfType<double>().ToList();
         if (all.Count == 0) return null;
         var (low, high) = lowIsBest ? (all.Max(), all.Min()) : (all.Min(), all.Max());
-        return new StatBar(label, mine, average, low, high, write(mine)) { Compared = $"average {write(average)}" };
+        return new StatBar(label, mine, average, low, high, write(mine)) { Compared = Words.T($"average {write(average)}") };
     }
 
     internal static List<StatBar> Shown(params StatBar?[] bars) => bars.OfType<StatBar>().ToList();
     internal static double? Share(int part, int whole) => whole == 0 ? null : (double)part / whole;
 
-    internal static string Two(double v) => $"{v:0.00}";
-    internal static string Whole(double v) => $"{v:0}";
-    internal static string Percent(double v) => $"{v:P0}";
+    internal static string Two(double v) => T($"{v:0.00}");
+    internal static string Whole(double v) => T($"{v:0}");
+    internal static string Percent(double v) => T($"{v:P0}");
 }

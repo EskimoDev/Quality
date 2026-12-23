@@ -46,15 +46,15 @@ public sealed class Plugin : BasePlugin
         void ShowRating() => Ratings.OnGamePages = rating.Value && !Iamgri.IsHere;
         ShowRating();
         rating.SettingChanged += (_, _) => ShowRating();
-        ModMenu.Page(Id, "Quality").SubPage("Ratings")
-            .Header("Players")
-            .Toggle("Rating closer to HLTV's", rating, "On Squad instead of KDA, on player, match and statistics pages, and for MVPs and the yearly top 20. Morale and prices keep using the game's own rating.")
-            .OffNote("a rating");
+        ModMenu.Page(Id, "Quality").SubPage(T("Ratings"))
+            .Header(T("Players"))
+            .Toggle(T("Rating closer to HLTV's"), rating, T("On Squad instead of KDA, on player, match and statistics pages, and for MVPs and the yearly top 20. Morale and prices keep using the game's own rating."))
+            .OffNote(T("a rating"));
         career.AddRow();
         hall.AddRow();
-        ModMenu.Page(Id, "Quality").SubPage("Ratings")
-            .Header("World ranking")
-            .Toggle("Points before a match", preview, "Shows what a win or a loss would do to your points and place, in the window before a match.");
+        ModMenu.Page(Id, "Quality").SubPage(T("Ratings"))
+            .Header(T("World ranking"))
+            .Toggle(T("Points before a match"), preview, T("Shows what a win or a loss would do to your points and place, in the window before a match."));
         MatchPanels.Add(Id, () => preview.Value, DrawPreview);
         history.AddRow();
         team.AddRow();
@@ -64,8 +64,8 @@ public sealed class Plugin : BasePlugin
         var style = Config.Bind("Look", "Style", MenuStyle.EM26, "How Quality's menu, messages and buttons look.");
         Look.Style = style.Value;
         style.SettingChanged += (_, _) => Look.Style = style.Value;
-        ModMenu.Page(Id, "Quality").SubPage("Look")
-            .EnumChoice("Style", style, null, "EM26 looks like the game. System is plain and calm. Every mod that uses Quality's menu follows it.");
+        ModMenu.Page(Id, "Quality").SubPage(T("Look"))
+            .EnumChoice(T("Style"), style, s => s == MenuStyle.System ? T("System") : $"{s}", T("EM26 looks like the game. System is plain and calm. Every mod that uses Quality's menu follows it."));
 
         Chats.Register(Id, options.Answer);
         Offers.Register(Id, options.Answer);
@@ -94,13 +94,13 @@ public sealed class Plugin : BasePlugin
         var team = DataTeam.IsOwnedByUser(match.Team1Id) ? match.Team1 : match.Team2;
         if (Rankings.Preview(match, team) is not { } preview) return;
         var place = DataTeams.GetERSPlace(team);
-        panel.Table(new("World ranking"), new("Points", 90f, Right: true), new("Place", 90f, Right: true));
-        Row("If you win", preview.Win);
-        Row("If you lose", preview.Loss);
+        panel.Table(new(T("World ranking")), new(T("Points"), 90f, Right: true), new(T("Place"), 90f, Right: true));
+        Row(T("If you win"), preview.Win);
+        Row(T("If you lose"), preview.Loss);
 
         void Row(string label, Outlook after) => panel.Row(new Cell[]
         {
-            label, new($"{after.Change:+#,0;-#,0;0}", after.Change > 0 ? Tone.Good : Tone.Bad),
+            label, new(T($"{after.Change:+#,0;-#,0;0}"), after.Change > 0 ? Tone.Good : Tone.Bad),
             new($"#{after.Place}", after.Place < place ? Tone.Good : after.Place > place ? Tone.Bad : Tone.Normal),
         });
     }

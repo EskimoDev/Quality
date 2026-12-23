@@ -11,10 +11,9 @@ namespace QualityLib;
 
 /// <summary>Shared pieces for Esports Manager 2026 mods. Depend on it with [BepInDependency(QualityLib.Plugin.Id, QualityLib.Plugin.ThisOrNewer)].</summary>
 [BepInPlugin(Id, "QualityLib", Version)]
-public sealed class Plugin : BasePlugin
+public sealed partial class Plugin : BasePlugin
 {
     public const string Id = "eskimodev.qualitylib";
-    public const string Version = "0.13.0";
 
     /// <summary>
     /// For your dependency on QualityLib. It is filled in when you build, so your mod asks for the version you built with or a newer one. The
@@ -38,30 +37,36 @@ public sealed class Plugin : BasePlugin
         IL2CPPChainloader.Instance.Finished += () => Ui.Safely("the versions of other mods", GameCheck.FindOutdated);
         var watch = System.Diagnostics.Stopwatch.StartNew();
         // Patched one by one, so a game update that breaks one part leaves the others working. Changes that only cheats need are left for Need.
-        Patch(typeof(DayCheckPatch), "automatic answers");
-        Patch(typeof(ContinueLockPatch), "automatic answers");
-        Patch(typeof(ContinueSquadPatch), "automatic answers after squad changes");
+        Patch(typeof(DayCheckPatch), Mark("automatic answers"));
+        Patch(typeof(ContinueLockPatch), Mark("automatic answers"));
+        Patch(typeof(ContinueSquadPatch), Mark("automatic answers after squad changes"));
         GameEvents.CareerOpened += DayAdvance.WatchBudgets;
         GameEvents.CareerOpened += Native.Retry;
-        Patch(typeof(SettingsPatch), "the button on the Settings page");
-        Patch(typeof(SettingsButton), "the button on the Settings page");
-        Patch(typeof(EscapePatch), "Escape in the options menu");
-        Patch(typeof(SkipLimitPatch), "longer skips");
-        Patch(typeof(DayBegunPatch), "things done each new day");
+        Translations.Changed += ScreenButtons.Refresh;
+        Translations.Changed += HomePanels.Refresh;
+        Translations.Changed += TeamButtons.Refresh;
+        Translations.Changed += PlayerTabs.Rename;
+        Translations.Changed += ModPages.Rename;
+        Patch(typeof(SettingsPatch), Mark("the button on the Settings page"));
+        Patch(typeof(SettingsButton), Mark("the button on the Settings page"));
+        Patch(typeof(EscapePatch), Mark("Escape in the options menu"));
+        Patch(typeof(SkipLimitPatch), Mark("longer skips"));
+        Patch(typeof(DayBegunPatch), Mark("things done each new day"));
         GameEvents.CareerOpened += Later.FindQueue;
         DayAdvance.After(Id, Later.RunDue);
-        Patch(typeof(FramePatch), "hotkeys and screen buttons");
-        Patch(typeof(MatchFinishedPatch), "match events for mods");
-        Patch(typeof(SignedPatch), "signing events for mods");
-        Patch(typeof(SaveStartedPatch), "saved data for mods");
-        Patch(typeof(SaveWrittenPatch), "saved data for mods");
-        Patch(typeof(TransferDayPatch), "faster transfer market");
-        Patch(typeof(PowerChangedPatch), "faster transfer market");
-        Patch(typeof(SkipPausePatch), "shorter pause between days");
-        Patch(typeof(DayPausePatch), "shorter pause between days");
-        Patch(typeof(IntroPatch), "skipping the intro");
+        Patch(typeof(FramePatch), Mark("hotkeys and screen buttons"));
+        Patch(typeof(MatchFinishedPatch), Mark("match events for mods"));
+        Patch(typeof(SignedPatch), Mark("signing events for mods"));
+        Patch(typeof(SaveStartedPatch), Mark("saved data for mods"));
+        Patch(typeof(SaveWrittenPatch), Mark("saved data for mods"));
+        Patch(typeof(BackupPatch), Mark("saved data for mods"));
+        Patch(typeof(TransferDayPatch), Mark("faster transfer market"));
+        Patch(typeof(PowerChangedPatch), Mark("faster transfer market"));
+        Patch(typeof(SkipPausePatch), Mark("shorter pause between days"));
+        Patch(typeof(DayPausePatch), Mark("shorter pause between days"));
+        Patch(typeof(IntroPatch), Mark("skipping the intro"));
         try { PlayerPower.Attach(); }
-        catch (Exception e) { GameCheck.Broke("faster transfer market", $"PlayerPower: {e.Message}"); Logger.LogError($"PlayerPower could not be attached: {e}"); }
+        catch (Exception e) { GameCheck.Broke(Mark("faster transfer market"), $"PlayerPower: {e.Message}"); Logger.LogError($"PlayerPower could not be attached: {e}"); }
         Logger.LogInfo($"Everything attached in {watch.ElapsedMilliseconds} ms.");
     }
 

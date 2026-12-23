@@ -11,7 +11,7 @@
 
 [Install](#installation) · [All options](https://eskimodev.github.io/Quality/players) · [For modders](#for-modders) · [Docs](https://eskimodev.github.io/Quality/)
 
-![Version](https://img.shields.io/badge/version-0.14.0-orange)
+![Version](https://img.shields.io/badge/version-0.14.1-orange)
 ![Game version](https://img.shields.io/badge/game-1.1.4.8-informational)
 ![Loader](https://img.shields.io/badge/loader-EM26%20ModKit-informational)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
@@ -74,7 +74,7 @@ Automatic answers start on **Ask me**, which keeps the game's normal prompt, and
 </p>
 <p>
   <a href="docs/assets/team-roster.png"><img src="docs/assets/team-roster.png" alt="A team's page, with a bar for each time a player was there" width="49%"></a>
-  <a href="docs/assets/tactic-results.png"><img src="docs/assets/tactic-results.png" alt="The page with how often each tactic wins rounds, with made-up numbers" width="49%"></a>
+  <a href="docs/assets/player-in-depth.png"><img src="docs/assets/player-in-depth.png" alt="A player's numbers for each map, on attack and on defence, compared with the average" width="49%"></a>
 </p>
 <p>
   <a href="docs/assets/match-preview.png"><img src="docs/assets/match-preview.png" alt="The window before a match, with the points and place after a win and after a loss" width="49%"></a>
@@ -118,30 +118,40 @@ Cheats are off until you turn them on, and you pick each one separately. **Cheat
 
 ## Installation
 
-There is no packaged download until version 1.0, so for now you build Quality yourself. You need [EM26 ModKit](https://www.nexusmods.com/esportsmanager2026/mods/66) 2.3.0, the only mod loader Quality supports, and the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0).
+**The first public beta isn't out yet,** so there is nothing to download under Releases. Until then, you can [build Quality yourself](#build-it-yourself). Back up any career you care about, and [report what goes wrong](#help-and-contributions).
 
-1. **Install ModKit.** Extract it beside `EsportsManager.exe`, and let it replace any older loader files.
-2. **Start the game once, then close it.** This creates files the build needs, so the first start can take a minute or more.
-3. **Build Quality:**
+### With the installer
 
-   ```
-   git clone https://github.com/EskimoDev/Quality
-   cd Quality
-   dotnet build src/Quality -c Release -p:Loader="<game folder>"
-   ```
+1. Close the game.
+2. Download **Quality-Installer** from the [latest release](https://github.com/EskimoDev/Quality/releases) and open it.
+3. Click **Install**.
+4. Start the game through Steam. The first start can take a minute or more, and ModKit opens a console window next to the game.
+5. Choose your options under **Settings → Quality**.
 
-4. **Copy the two files into the game folder:**
+The installer finds the game through Steam. It downloads [EM26 ModKit](https://www.nexusmods.com/esportsmanager2026/mods/66), the mod loader Quality runs on, from its author's own release if you don't have it. Use the same installer to update or uninstall. It never touches your careers, other mods or their settings.
 
-   | File | Copy it into |
-   |---|---|
-   | `src/Quality/bin/Release/net6.0/Quality.dll` | `BepInEx/plugins/Quality` |
-   | `src/QualityLib/bin/Release/net6.0/QualityLib.dll` | `BepInEx/plugins/QualityLib` |
+Windows may warn you about an unknown publisher, because the installer isn't signed. Its whole source is in [`installer`](installer), and you can [build it yourself](#build-it-yourself) or install by hand.
 
-5. **Choose your options** in the game under **Settings → Quality**.
+### By hand
 
-**To update,** run `git pull`, build again and replace both files together. Quality needs the QualityLib it was built with, or a newer one.
+1. Close the game and install [EM26 ModKit](https://www.nexusmods.com/esportsmanager2026/mods/66) 2.3.0 as its page says.
+2. Download the zip from the [latest release](https://github.com/EskimoDev/Quality/releases).
+3. Extract it into the game folder, the one with `EsportsManager.exe`.
 
-**To remove it,** delete those two plugin folders. Anything cheats changed stays in your career.
+**To update,** extract the new zip over the old one. **To remove it,** delete the `Quality` and `QualityLib` folders in `BepInEx/plugins`. Keep `QualityLib` if another mod uses it. Anything cheats changed stays in your career.
+
+### Build it yourself
+
+You need the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) and a game folder with ModKit that has been started once.
+
+```
+git clone https://github.com/EskimoDev/Quality
+cd Quality
+dotnet build src/Quality -c Release -p:Loader="<game folder>"
+tools\package.ps1
+```
+
+The last line puts the zip and the installer in `dist`.
 
 ## For modders
 
@@ -168,9 +178,8 @@ Start with [your first mod](https://eskimodev.github.io/Quality/getting-started)
 
 ## Coming next
 
-Planned for later versions, so not in 0.14.0:
+Planned for later versions, so not in 0.14.1:
 
-- Quality in more languages
 - An offer to pause a mod that keeps failing
 - Short notes in the game on what changed after an update
 
@@ -205,6 +214,8 @@ Each part of Quality is attached separately, so a change in the game should only
 [Report a problem](https://github.com/EskimoDev/Quality/issues/new) and say what you did and what you expected to happen. In the game, open **Settings → Quality → QualityLib** and click **Show** beside **Copy a problem report**. It has the versions, your changed settings and the last errors, without your user name, computer name or folders. You see it before you copy it, and nothing is sent. [What is in it →](https://eskimodev.github.io/Quality/players#reporting-a-problem)
 
 If the game doesn't start, use `BepInEx/LogOutput.log` instead. That file can contain your Windows user name, so remove it before you post it.
+
+**Quality speaks the language you play in.** So far that's English, Russian, German, Simplified Chinese, Brazilian Portuguese, French, Spanish and Polish. In any other language you see English. The translations were made by a machine. If you see something wrong in yours, [here is how to correct it](https://eskimodev.github.io/Quality/correct-a-translation). It takes a minute and no programming.
 
 To change Quality itself, start with [How it works](https://eskimodev.github.io/Quality/how-it-works) and run the [automatic tests](https://eskimodev.github.io/Quality/test-tools) in a second copy of the game.
 

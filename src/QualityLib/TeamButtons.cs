@@ -28,8 +28,8 @@ public static class TeamButtons
     /// <summary>Adds a button to the ERS graphs and, if requested, also to Squad.</summary>
     public static void Add(string modId, string caption, Action<DataTeam> onClick, Func<bool>? isShown, bool onSquad)
     {
-        Plugin.Need("buttons beside the ERS graph", typeof(TeamPagePatch), typeof(TeamStatisticsPatch));
-        if (onSquad) Plugin.Need("buttons on Squad", typeof(SquadButtonsPatch));
+        Plugin.Need(Mark("buttons beside the ERS graph"), typeof(TeamPagePatch), typeof(TeamStatisticsPatch));
+        if (onSquad) Plugin.Need(Mark("buttons on Squad"), typeof(SquadButtonsPatch));
         All.Add(new(modId, caption, onClick, isShown, onSquad));
     }
 
@@ -76,9 +76,10 @@ public static class TeamButtons
         {
             foreach (var entry in shown)
             {
-                var width = Mathf.Max(rect.rect.width, Mathf.Ceil(label.GetPreferredValues(entry.Caption, 1000f, 0f).x) + padding);
+                var caption = Translations.Of(entry.ModId).Text(entry.Caption);
+                var width = Mathf.Max(rect.rect.width, Mathf.Ceil(label.GetPreferredValues(caption, 1000f, 0f).x) + padding);
                 if (left < afterBars && left + width + gap > beforeBars) left = afterBars + gap;
-                var copy = Native.Button(source, rect.parent, entry.Caption, entry.Caption, () => entry.OnClick(team));
+                var copy = Native.Button(source, rect.parent, entry.Caption, caption, () => entry.OnClick(team));
                 SquadCopies.Add(copy);
                 copy.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, width);
                 copy.GetComponentInChildren<TMP_Text>().rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, width - padding);
@@ -143,9 +144,10 @@ public static class TeamButtons
         var x = 0f;
         foreach (var entry in shown)
         {
-            var (rect, text) = Ui.Button(bar, entry.Caption, entry.Caption, Ui.Kind.Field, () => entry.OnClick(team));
+            var caption = Translations.Of(entry.ModId).Text(entry.Caption);
+            var (rect, text) = Ui.Button(bar, entry.Caption, caption, Ui.Kind.Field, () => entry.OnClick(team));
             text.fontSize = 16f;
-            var width = text.GetPreferredValues(entry.Caption, 1000f, 0f).x + 34f;
+            var width = text.GetPreferredValues(caption, 1000f, 0f).x + 34f;
             Ui.Place(rect, x, 0f, width, height);
             x += width + gap;
         }

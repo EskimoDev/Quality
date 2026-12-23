@@ -85,6 +85,7 @@ if (-not $NoBuild) {
     foreach ($mod in $builtIn) {
         New-Item -ItemType Directory (Join-Path $loader "plugins\$mod") -Force | Out-Null
         Copy-Item (Join-Path $source "$mod\bin\Release\net6.0\$mod.dll") (Join-Path $loader "plugins\$mod") -Force
+        if (Test-Path (Join-Path $source "$mod\translations")) { robocopy (Join-Path $source "$mod\translations") (Join-Path $loader "plugins\$mod\translations") *.po /MIR /NFL /NDL /NJH /NJS /NP | Out-Null }
     }
 }
 foreach ($mod in $builtIn) { if (-not (Test-Path (Join-Path $loader "plugins\$mod\$mod.dll"))) { throw "$mod is not installed in the copy. Run without -NoBuild." } }
@@ -108,6 +109,8 @@ foreach ($project in $projects) {
             New-Item -ItemType Directory $destination -Force | Out-Null
             Copy-Item -LiteralPath $build.TargetPath "$destination\$mod.dll" -Force
         }
+        $texts = Join-Path (Split-Path $build.TargetPath) 'translations'
+        if ((Test-Path -LiteralPath $texts) -and $texts -ne "$destination\translations") { robocopy $texts "$destination\translations" *.po /MIR /NFL /NDL /NJH /NJS /NP | Out-Null }
     }
     if (-not (Test-Path -LiteralPath "$destination\$mod.dll" -PathType Leaf)) { throw "$mod is not installed in the copy. Run without -NoBuild." }
 }

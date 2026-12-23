@@ -86,6 +86,7 @@ public sealed class Plugin : BasePlugin
         RunwayTests.Register();
         PersonMenuTests.Register();
         ScoutingSpeedTests.Register();
+        TranslationTests.Register();
         Bench.Register(new Harmony(Id + ".bench"));
         new Harmony(Id).CreateClassProcessor(typeof(Runner)).Patch();
         Logger.LogInfo("Ready.");

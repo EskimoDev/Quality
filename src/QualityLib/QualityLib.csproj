@@ -7,4 +7,11 @@
   <ItemGroup>
     <EmbeddedResource Include="wordmark.png" LogicalName="wordmark.png" />
   </ItemGroup>
+  <!-- The version is only written in Directory.Build.props. The loader reads it from an attribute, which needs a constant. -->
+  <Target Name="WriteVersion" BeforeTargets="BeforeCompile;CoreCompile">
+    <PropertyGroup><VersionFile>$(IntermediateOutputPath)Version.g.cs</VersionFile></PropertyGroup>
+    <WriteLinesToFile File="$(VersionFile)" Overwrite="true" WriteOnlyWhenDifferent="true" Lines="namespace QualityLib%3B;public sealed partial class Plugin;{;    public const string Version = &quot;$(Version)&quot;%3B;}" />
+    <ItemGroup><Compile Remove="$(VersionFile)" /><Compile Include="$(VersionFile)" /></ItemGroup>
+  </Target>
+  <ItemGroup><None Include="translations/*.po" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
 </Project>

@@ -12,7 +12,7 @@ public static class AcademyRules
     {
         add
         {
-            Plugin.Need("academy at any age", typeof(AcademyAgePatch), typeof(AcademyButtonPatch), typeof(AcademyMovePatch),
+            Plugin.Need(Mark("academy at any age"), typeof(AcademyAgePatch), typeof(AcademyButtonPatch), typeof(AcademyMovePatch),
                 typeof(AcademyMarketPatch), typeof(AcademyOfferPatch), typeof(AcademyRefusalPatch));
             _anyAge += value;
         }

@@ -28,17 +28,17 @@ internal sealed class MatchReport
         WinRecord.Start();
     }
 
-    internal void AddRows() => ModMenu.Page(Plugin.Id, "Quality").SubPage("Ratings")
-        .Header("Match report")
-        .Toggle("Report before a match", _button, "A button in the window before a match. It shows how both teams do on each map, their line-ups, last results and earlier meetings.")
+    internal void AddRows() => ModMenu.Page(Plugin.Id, "Quality").SubPage(T("Ratings"))
+        .Header(T("Match report"))
+        .Toggle(T("Report before a match"), _button, T("A button in the window before a match. It shows how both teams do on each map, their line-ups, last results and earlier meetings."))
         .Group(() => _button.Value, page => page
-            .Toggle("   Open it by itself", _byItself, "Once for each match.")
-            .Toggle("   Why this win chance", _chance, "Starts the report with the points behind the game's percentage, such as form and map training, and how often you really win at each percentage."));
+            .Toggle(T("   Open it by itself"), _byItself, T("Once for each match."))
+            .Toggle(T("   Why this win chance"), _chance, T("Starts the report with the points behind the game's percentage, such as form and map training, and how often you really win at each percentage.")));
 
     private void AddButton(DataMatch match, Panel panel)
     {
         void Open() => Show(Make(match));
-        panel.Button("Report", Open);
+        panel.Button(T("Report"), Open);
         if (!_byItself.Value || ModMenu.IsOpen || _opened == match.Id) return;
         Open();
         _opened = match.Id;
@@ -70,17 +70,17 @@ internal sealed class MatchReport
     private static void Show(Report report)
     {
         // A new window each time, so nothing holds on to the report once it is closed.
-        var window = ModMenu.Window(Plugin.Id, "Match report");
+        var window = ModMenu.Window(Plugin.Id, Mark("Match report"));
         if (report.Chance is { } chance)
             window
-                .Header("Why this win chance").Panel(panel => chance.Draw(panel, report.Ours.Team.Name, report.Theirs.Team.Name))
-                .Header("How often you really win").Panel(WinRecord.Draw);
+                .Header(T("Why this win chance")).Panel(panel => chance.Draw(panel, report.Ours.Team.Name, report.Theirs.Team.Name))
+                .Header(T("How often you really win")).Panel(WinRecord.Draw);
         window
-            .Note($"Maps and ratings use whole tournaments that ended or were under way from {report.From:d MMMM yyyy} to {report.To:d MMMM yyyy}, excluding qualifiers. Player ratings follow the player across teams. Grey numbers come from fewer than {FewMaps} maps.")
-            .Header("Maps").Panel(panel => DrawMaps(panel, report))
-            .Header("Line-ups").Panel(panel => DrawSquads(panel, report))
-            .Header("Last results").Panel(panel => DrawResults(panel, report))
-            .Header("Earlier meetings").Panel(panel => DrawMeetings(panel, report));
+            .Note(T($"Maps and ratings use whole tournaments that ended or were under way from {report.From:d MMMM yyyy} to {report.To:d MMMM yyyy}, excluding qualifiers. Player ratings follow the player across teams. Grey numbers come from fewer than {FewMaps} maps."))
+            .Header(T("Maps")).Panel(panel => DrawMaps(panel, report))
+            .Header(T("Line-ups")).Panel(panel => DrawSquads(panel, report))
+            .Header(T("Last results")).Panel(panel => DrawResults(panel, report))
+            .Header(T("Earlier meetings")).Panel(panel => DrawMeetings(panel, report));
         ModMenu.Open(window);
     }
 
@@ -89,12 +89,12 @@ internal sealed class MatchReport
         var (ours, theirs) = (report.Ours, report.Theirs);
         var (ourMaps, theirMaps) = (ours.Stats.Maps, theirs.Stats.Maps);
         panel.Numbers(Total(ours), Total(theirs));
-        panel.Table(new("", 200f), new(ours.Team.Name, 260f, Right: true), new(theirs.Team.Name, 260f, Right: true), new("", 60f), new("Better on it"));
+        panel.Table(new("", 200f), new(ours.Team.Name, 260f, Right: true), new(theirs.Team.Name, 260f, Right: true), new("", 60f), new(T("Better on it")));
         foreach (var (map, us, them, gap) in GlobalValues.MapPool.Select(Compare).OrderByDescending(m => m.Gap ?? -2))
             panel.Row(new Cell[]
             {
                 $"{map}", Share(us), Share(them), "",
-                gap == null ? new("Too few maps", Tone.Soft) : gap >= 0.1m ? new(ours.Team.Name, Tone.Good) : gap <= -0.1m ? new(theirs.Team.Name, Tone.Bad) : new("About even", Tone.Soft),
+                gap == null ? new(T("Too few maps"), Tone.Soft) : gap >= 0.1m ? new(ours.Team.Name, Tone.Good) : gap <= -0.1m ? new(theirs.Team.Name, Tone.Bad) : new(T("About even"), Tone.Soft),
             });
 
         (MapType Map, (int Played, int Won) Us, (int Played, int Won) Them, decimal? Gap) Compare(MapType map)
@@ -111,21 +111,21 @@ internal sealed class MatchReport
         }
 
         static Cell Share((int Played, int Won) map) =>
-            map.Played == 0 ? new("-", Tone.Soft) : new($"{(double)map.Won / map.Played:P0} of {map.Played}", map.Played < FewMaps ? Tone.Soft : Tone.Normal);
+            map.Played == 0 ? new("-", Tone.Soft) : new(T($"{(double)map.Won / map.Played:P0} of {map.Played}"), map.Played < FewMaps ? Tone.Soft : Tone.Normal);
 
         static (Cell, string) Total(TeamForm team)
         {
             var (played, won) = (team.Stats.MapsPlayed, team.Stats.MapsWon);
-            return (played == 0 ? new("-", Tone.Soft) : new($"{(double)won / played:P0}", played < FewMaps ? Tone.Soft : Tone.Normal), $"of {played} maps won by {team.Team.Name}");
+            return (played == 0 ? new("-", Tone.Soft) : new(T($"{(double)won / played:P0}"), played < FewMaps ? Tone.Soft : Tone.Normal), T($"of {played} maps won by {team.Team.Name}"));
         }
     }
 
     private static void DrawSquads(Panel panel, Report report)
     {
-        SideBySide(panel, report, "Maps", "Rating", team => team.Squad.Select(p => new Cell[]
+        SideBySide(panel, report, T("Maps"), T("Rating"), team => team.Squad.Select(p => new Cell[]
         {
             Cell.Player(p.Player.Id), p.Player.Nick, new($"{p.Stats.Maps}", p.Stats.Maps < FewMaps ? Tone.Soft : Tone.Normal),
-            p.Stats.Maps == 0 ? new("-", Tone.Soft) : p.Stats.Maps < FewMaps ? new($"{p.Stats.Rating:0.00}", Tone.Soft) : Cell.Rating(p.Stats.Rating),
+            p.Stats.Maps == 0 ? new("-", Tone.Soft) : p.Stats.Maps < FewMaps ? new(T($"{p.Stats.Rating:0.00}"), Tone.Soft) : Cell.Rating(p.Stats.Rating),
         }).ToList());
     }
 
@@ -133,13 +133,13 @@ internal sealed class MatchReport
     {
         if (report.Ours.Results.Count + report.Theirs.Results.Count == 0)
         {
-            panel.Note("Neither team has played a match yet.");
+            panel.Note(T("Neither team has played a match yet."));
             return;
         }
-        SideBySide(panel, report, "Date", "Score", team => team.Results.Select(match =>
+        SideBySide(panel, report, T("Date"), T("Score"), team => team.Results.Select(match =>
         {
             var rival = match.Team1Id == team.Team.Id ? match.Team2Id : match.Team1Id;
-            return new Cell[] { Cell.Team(rival), DataTeams.Get(rival)?.Name ?? "", new($"{DateOf(match):d MMM}", Tone.Soft), Score(match, team.Team.Id) };
+            return new Cell[] { Cell.Team(rival), DataTeams.Get(rival)?.Name ?? "", new(T($"{DateOf(match):d MMM}"), Tone.Soft), Score(match, team.Team.Id) };
         }).ToList());
     }
 
@@ -147,15 +147,15 @@ internal sealed class MatchReport
     {
         if (report.Meetings.Count == 0)
         {
-            panel.Note("They haven't met before.");
+            panel.Note(T("They haven't met before."));
             return;
         }
         var ours = report.Ours.Team;
-        panel.Table(new("Date", 160f), new("Tournament"), new("Winner", 290f), new("Score", 90f, Right: true));
+        panel.Table(new(T("Date"), 160f), new(T("Tournament")), new(T("Winner"), 290f), new(T("Score"), 90f, Right: true));
         foreach (var match in report.Meetings)
             panel.Row(new Cell[]
             {
-                new($"{DateOf(match):d MMM yyyy}", Tone.Soft), DataTournaments.Get(match.TournamentId)?.Name ?? "",
+                new(T($"{DateOf(match):d MMM yyyy}"), Tone.Soft), DataTournaments.Get(match.TournamentId)?.Name ?? "",
                 match.WinnerId == ours.Id ? ours.Name : report.Theirs.Team.Name, Score(match, ours.Id),
             });
     }

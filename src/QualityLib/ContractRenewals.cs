@@ -69,8 +69,8 @@ public sealed class ContractRenewals
                 var end = contract is { IsContract: true } ? new DateTime(contract.EndDate.Ticks).Date : (DateTime?)null;
                 var staff = person.TryCast<DataStaff>();
                 var group = staff != null ? Group.Staff : inAcademy ? Group.Academy : Group.MainTeam;
-                var role = staff != null ? StaffRoleExtension.ToDisplayString(staff.Role, staff.IsMale)
-                    : person.TryCast<DataPlayer>() is { } player ? EnumExtensions.ToDisplay(player.MainRole) : "Player";
+                var role = staff != null ? Translations.NameOf(staff.Role)
+                    : person.TryCast<DataPlayer>() is { } player ? T(EnumExtensions.ToDisplay(player.MainRole)) : T("Player");
                 // This is the base wage the offer window's scout uses before term and scout adjustments.
                 var market = person.ComputeWage(club.Id, false);
                 var member = new Member(person.Id, LinkFormatter.DisplayName(person), role, group, inAcademy,
@@ -98,7 +98,7 @@ public sealed class ContractRenewals
     /// <summary>Why this person can't get an offer on these terms, or null. The game's window turns down a wage over the limit, so it isn't lowered here either.</summary>
     public string? WhyNot(Member member, Terms terms) => member.Blocked ?? WhyNot(Wage(member, terms), _wageLimit);
 
-    private static string? WhyNot(int wage, int limit) => wage == 0 ? "The offer would be $0" : wage > limit ? "Over the wage limit" : null;
+    private static string? WhyNot(int wage, int limit) => wage == 0 ? T("The offer would be $0") : wage > limit ? T("Over the wage limit") : null;
 
     /// <summary>What the wage rule comes to.</summary>
     public int Wage(Member member, Terms terms)
@@ -147,7 +147,7 @@ public sealed class ContractRenewals
                 if (member.Blocked != null) omitted.Add(new(member.Name, member.Blocked));
                 continue;
             }
-            if (!sameDay) { omitted.Add(new(member.Name, "Career or day changed")); continue; }
+            if (!sameDay) { omitted.Add(new(member.Name, T("Career or day changed"))); continue; }
 
             var entry = _entries[member.Id];
             var wage = Wage(member, terms);
@@ -157,18 +157,18 @@ public sealed class ContractRenewals
             try
             {
                 why = member.Blocked ?? Blocked(entry.Person, entry.TeamId) ?? WhyNot(wage, WageLimit());
-                if (why == null && terms.Rule == WageRule.Current && entry.Person.Contract.Salary != member.Wage) why = "Current wage changed";
+                if (why == null && terms.Rule == WageRule.Current && entry.Person.Contract.Salary != member.Wage) why = T("Current wage changed");
                 if (why != null) { omitted.Add(new(member.Name, why)); continue; }
                 before = DataOffers.ContractOffers.Count;
                 tried = true;
                 ContractEngine.Instance.CreateContractOffer(entry.Person, TypeContract.FULLTIME, months, 0, wage,
                     date, 0, 0, 0, 0, member.InAcademy && member.Group != Group.Staff);
-                why = "Game declined to send";
+                why = T("Game declined to send");
             }
             catch (Exception e)
             {
                 Plugin.Logger.LogError($"Could not send a contract to {member.Name}: {e}");
-                why = "Game error while sending";
+                why = T("Game error while sending");
             }
 
             if (tried && WasSent(member.Id, before)) sent++;
@@ -195,26 +195,27 @@ public sealed class ContractRenewals
         return false;
     }
 
-    private static int WageLimit() => (int)Math.Clamp(2L * DataFinances.WageBudget, 0, int.MaxValue);
+    // The game keeps wages as 32-bit fractions. One close to the highest whole number comes back negative.
+    private static int WageLimit() => (int)Math.Clamp(2L * DataFinances.WageBudget, 0, 1_000_000_000);
 
     private static string? Blocked(DataUser person, string teamId)
     {
-        if (person.TeamId != teamId || !DataTeam.IsOwnedByUser(teamId)) return "Outside your club";
-        if (ContractEngine.IsOnLoan(person)) return "On loan";
-        if (person.TryCast<DataPlayer>() is { } player && (player.WillRetire || player.Retired)) return "Retiring";
-        if (DataOffers.ReturnIsUserInTransfers(person)) return "Already signed";
-        if (DataOffers.HasActiveNegotiations(person)) return "Already in talks";
-        if (IsBanned(DataOffers.BanTeams, teamId) || IsBanned(DataOffers.BanPlayers, person.Id)) return "Refusal cooldown";
-        if (person.Contract is not { IsContract: true }) return "No current contract";
+        if (person.TeamId != teamId || !DataTeam.IsOwnedByUser(teamId)) return T("Outside your club");
+        if (ContractEngine.IsOnLoan(person)) return T("On loan");
+        if (person.TryCast<DataPlayer>() is { } player && (player.WillRetire || player.Retired)) return T("Retiring");
+        if (DataOffers.ReturnIsUserInTransfers(person)) return T("Already signed");
+        if (DataOffers.HasActiveNegotiations(person)) return T("Already in talks");
+        if (IsBanned(DataOffers.BanTeams, teamId) || IsBanned(DataOffers.BanPlayers, person.Id)) return T("Refusal cooldown");
+        if (person.Contract is not { IsContract: true }) return T("No current contract");
         if (DataTalks.GetAllPromisesFromUser(person.Id).Snapshot().Any(p => p.FinishDate.Ticks >= Today.Ticks
-            && p.Subject is DialogSubject.wage_demand or DialogSubject.contract_renewal or DialogSubject.contract_renewal_newcomer)) return "Contract promise";
+            && p.Subject is DialogSubject.wage_demand or DialogSubject.contract_renewal or DialogSubject.contract_renewal_newcomer)) return T("Contract promise");
 
-        if (!ContractEngine.IsContractOfferBlocked(person)) return CanBeEmailed(person) ? null : "Can't be emailed";
-        if (person.TryCast<DataStaff>()?.Role == StaffRole.CEO) return "CEO auto-renews";
-        if (MarketBook.MayApproachAfterMove(person, GlobalValues.DataTeam) != MarketVerdict.Allowed) return "Just signed";
-        if (MarketBook.MayManagerSignForeigner(person) != MarketVerdict.Allowed) return "Compatriots only";
-        if (MarketBook.MayManagerReSign(person) != MarketVerdict.Allowed) return "Recently released";
-        return "Game blocks offers";
+        if (!ContractEngine.IsContractOfferBlocked(person)) return CanBeEmailed(person) ? null : T("Can't be emailed");
+        if (person.TryCast<DataStaff>()?.Role == StaffRole.CEO) return T("CEO auto-renews");
+        if (MarketBook.MayApproachAfterMove(person, GlobalValues.DataTeam) != MarketVerdict.Allowed) return T("Just signed");
+        if (MarketBook.MayManagerSignForeigner(person) != MarketVerdict.Allowed) return T("Compatriots only");
+        if (MarketBook.MayManagerReSign(person) != MarketVerdict.Allowed) return T("Recently released");
+        return T("Game blocks offers");
     }
 
     // EmailAuthorFactory.Create makes an email address out of these, and throws without them.

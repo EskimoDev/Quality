@@ -35,10 +35,10 @@ internal static class Roster
     {
         var (start, today) = (Day(GlobalValues.StartGameDate), Day(GlobalValues.CurrentDate));
         var stays = Stays(team, start, today);
-        if (Seasons.IsReading) panel.Note("Still reading past years, so players and dates can still be missing.");
+        if (Seasons.IsReading) panel.Note(T("Still reading past years, so players and dates can still be missing."));
         if (stays.Count == 0)
         {
-            if (!Seasons.IsReading) panel.Note($"Nobody is known to have played for {team.Name} since the career began.");
+            if (!Seasons.IsReading) panel.Note(T($"Nobody is known to have played for {team.Name} since the career began."));
             return;
         }
 
@@ -49,7 +49,7 @@ internal static class Roster
             .OrderByDescending(p => p.Any(s => s.IsNow)).ThenByDescending(p => p.Max(s => s.End)).ThenBy(p => p.Min(s => s.Start)).ToList();
         if (players.Count == 0)
         {
-            panel.Note($"Nobody is known to have played for {team.Name} in this time.");
+            panel.Note(T($"Nobody is known to have played for {team.Name} in this time."));
             return;
         }
         var shown = all ? players : players.Take(Most).ToList();
@@ -62,9 +62,9 @@ internal static class Roster
                 Tip = Tip(stay, Maps(stay, own, team.Id, years)),
             }).ToList()) { OnClick = () => GamePages.OpenPlayer(player) };
         }).ToList(), from, today);
-        if (shown.Count < players.Count) panel.Button($"Show all {players.Count}", showAll);
+        if (shown.Count < players.Count) panel.Button(T($"Show all {players.Count}"), showAll);
         if (shown.Any(own => own.Any(s => s.End >= from && (s.From != Edge.Day || s.To != Edge.Day))))
-            panel.Note("A bar that fades out has a start or end that isn't known or was before the career, and a paler bar comes from the monthly line-ups, so it is only right to the month.");
+            panel.Note(T("A bar that fades out has a start or end that isn't known or was before the career, and a paler bar comes from the monthly line-ups, so it is only right to the month."));
     }
 
     private static DateTime Day(Il2CppSystem.DateTime date) => new DateTime(date.Ticks).Date;
@@ -198,34 +198,35 @@ internal static class Roster
         var lines = new List<string>
         {
             stay.Player.Nick,
-            "From: " + stay.From switch
+            T("From:") + " " + stay.From switch
             {
-                Edge.Day => $"{stay.Start:d MMMM yyyy}",
-                Edge.Month => $"not known, in the line-up in {stay.Start:MMMM yyyy}",
-                Edge.CareerStart => "before the career",
-                _ => "not known",
+                Edge.Day => T($"{stay.Start:d MMMM yyyy}"),
+                Edge.Month => T($"not known, in the line-up in {stay.Start:MMMM yyyy}"),
+                Edge.CareerStart => T("before the career"),
+                _ => T("not known"),
             },
-            "To: " + stay.To switch
+            T("To:") + " " + stay.To switch
             {
-                _ when stay.IsNow => "today",
-                Edge.Day => $"{stay.End:d MMMM yyyy}",
-                Edge.Month => $"not known, in the line-up in {stay.End:MMMM yyyy}",
-                _ => "not known",
+                _ when stay.IsNow => T("today"),
+                Edge.Day => T($"{stay.End:d MMMM yyyy}"),
+                Edge.Month => T($"not known, in the line-up in {stay.End:MMMM yyyy}"),
+                _ => T("not known"),
             },
         };
-        if (stay.From != Edge.Unknown && stay.To != Edge.Unknown) lines.Add((stay.From == Edge.Day && stay.To == Edge.Day ? "" : "at least ") + Length(stay.Start, stay.End));
-        if (stay.LoanFrom != null && DataTeams.Get(stay.LoanFrom)?.Name is { Length: > 0 } club) lines.Add($"Came on loan from {club}");
-        if (maps is { } played) lines.Add(played == 1 ? "1 map in tournaments" : $"{played} maps in tournaments");
+        if (stay.From != Edge.Unknown && stay.To != Edge.Unknown) lines.Add(stay.From == Edge.Day && stay.To == Edge.Day ? Length(stay.Start, stay.End) : T($"at least {Length(stay.Start, stay.End)}"));
+        if (stay.LoanFrom != null && DataTeams.Get(stay.LoanFrom)?.Name is { Length: > 0 } club) lines.Add(T($"Came on loan from {club}"));
+        if (maps is { } played) lines.Add(T(played, "1 map in tournaments", $"{played} maps in tournaments"));
         return string.Join("\n", lines);
     }
 
     private static string Length(DateTime from, DateTime to)
     {
         var months = (to.Year - from.Year) * 12 + to.Month - from.Month - (to.Day < from.Day ? 1 : 0);
-        if (months < 1) return Count(Math.Max(1, (to - from).Days), "day");
+        if (months < 1) return Days(Math.Max(1, (to - from).Days));
         var (years, rest) = (months / 12, months % 12);
-        return years == 0 ? Count(rest, "month") : rest == 0 ? Count(years, "year") : $"{Count(years, "year")}, {Count(rest, "month")}";
+        return years == 0 ? Months(rest) : rest == 0 ? ErsHistory.Years(years) : $"{ErsHistory.Years(years)}, {Months(rest)}";
 
-        static string Count(int number, string what) => $"{number} {what}{(number == 1 ? "" : "s")}";
+        static string Days(int days) => T(days, "1 day", $"{days} days");
+        static string Months(int months) => T(months, "1 month", $"{months} months");
     }
 }

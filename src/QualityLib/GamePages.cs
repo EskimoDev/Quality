@@ -12,9 +12,9 @@ public static class GamePages
     /// <summary>The names <see cref="Open"/> knows, with what the player sees.</summary>
     public static readonly IReadOnlyDictionary<string, string> Names = new Dictionary<string, string>
     {
-        ["home"] = "Home", ["inbox"] = "Mail", ["talk"] = "Talk", ["squad"] = "Squad", ["staffsquad"] = "Staff", ["training"] = "Training",
-        ["tactic"] = "Strategies", ["scouting"] = "Scouting", ["transfers"] = "Transfers", ["tournaments"] = "Tournaments", ["statistic"] = "Statistics",
-        ["basecamp"] = "Basecamp", ["shop"] = "Shop", ["sponsors"] = "Sponsors", ["finances"] = "Finances", ["glossary"] = "Glossary", ["settings"] = "Settings",
+        ["home"] = Mark("Home"), ["inbox"] = Mark("Mail"), ["talk"] = Mark("Talk"), ["squad"] = Mark("Squad"), ["staffsquad"] = Mark("Staff"), ["training"] = Mark("Training"),
+        ["tactic"] = Mark("Strategies"), ["scouting"] = Mark("Scouting"), ["transfers"] = Mark("Transfers"), ["tournaments"] = Mark("Tournaments"), ["statistic"] = Mark("Statistics"),
+        ["basecamp"] = Mark("Basecamp"), ["shop"] = Mark("Shop"), ["sponsors"] = Mark("Sponsors"), ["finances"] = Mark("Finances"), ["glossary"] = Mark("Glossary"), ["settings"] = Mark("Settings"),
     };
 
     /// <summary>True while a career's pages are on screen, so not in the main menu or a watched match.</summary>

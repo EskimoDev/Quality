@@ -66,13 +66,13 @@ public sealed partial class Panel
                 if (year < from) continue;
                 var x = At(year);
                 Ui.Place(Ui.Layer(area, "Mark", null!, Look.Soft with { a = 0.3f }), x, head, 1f, tall - head);
-                if (last == float.MinValue && x > left + 100f) Write($"{from:MMM yyyy}", left, TextAlignmentOptions.MidlineLeft);
+                if (last == float.MinValue && x > left + 100f) Write(T($"{from:MMM yyyy}"), left, TextAlignmentOptions.MidlineLeft);
                 if (x - last < 44f) continue; // Every year still has its line.
                 Write($"{year:yyyy}", x - 40f, TextAlignmentOptions.Center);
                 last = x;
             }
-            if (last == float.MinValue) Write($"{from:MMM yyyy}", left, TextAlignmentOptions.MidlineLeft);
-            if (last < left + width - 80f) Write(to.Date == new DateTime(GlobalValues.CurrentDate.Ticks).Date ? "Today" : $"{to:MMM yyyy}", left + width - 80f, TextAlignmentOptions.MidlineRight);
+            if (last == float.MinValue) Write(T($"{from:MMM yyyy}"), left, TextAlignmentOptions.MidlineLeft);
+            if (last < left + width - 80f) Write(to.Date == new DateTime(GlobalValues.CurrentDate.Ticks).Date ? T("Today") : T($"{to:MMM yyyy}"), left + width - 80f, TextAlignmentOptions.MidlineRight);
         }
 
         void Write(string what, float x, TextAlignmentOptions align) => Ui.Place(Ui.Text(area, what, 13f, Look.Soft, align).rectTransform, x, 0f, 80f, head);
@@ -87,6 +87,7 @@ public sealed partial class Panel
             var name = Ui.Text(row, data.Name, 16f, Look.Text);
             name.overflowMode = TextOverflowModes.Ellipsis;
             name.textWrappingMode = TextWrappingModes.NoWrap;
+            Ui.Shrink(name);
             var x = data.Picture.HasPicture ? 18f + side : 10f;
             Ui.Place(name.rectTransform, x, 0f, left - x - 8f, line);
 

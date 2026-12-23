@@ -135,6 +135,7 @@ public sealed class NativeTable : NativePart
         model.GetComponent<Button>().onClick = new Button.ButtonClickedEvent();
         var text = words.GetComponent<TMP_Text>();
         (text.overflowMode, text.textWrappingMode) = (TextOverflowModes.Ellipsis, TextWrappingModes.NoWrap);
+        Ui.Shrink(text);
     }
 
     private RectTransform Drawn()
@@ -145,6 +146,7 @@ public sealed class NativeTable : NativePart
         var words = Ui.Text(row, "", 16f, Look.Text);
         words.name = "Words";
         (words.overflowMode, words.textWrappingMode) = (TextOverflowModes.Ellipsis, TextWrappingModes.NoWrap);
+        Ui.Shrink(words);
         row.gameObject.AddComponent<Button>();
         return row;
     }

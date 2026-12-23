@@ -10,7 +10,7 @@ public static class Shop
     /// <summary>Return true to make everything in the shop free.</summary>
     public static event Func<bool>? Free
     {
-        add { Plugin.Need("free shop", typeof(CartTotalPatch), typeof(PurchasePatch), typeof(PaymentPatch)); _free += value; }
+        add { Plugin.Need(Mark("free shop"), typeof(CartTotalPatch), typeof(PurchasePatch), typeof(PaymentPatch)); _free += value; }
         remove => _free -= value;
     }
     private static Func<bool>? _free;
@@ -18,7 +18,7 @@ public static class Shop
     /// <summary>Return true to sell every item, whatever the level of the club's basecamp.</summary>
     public static event Func<bool>? Unlocked
     {
-        add { Plugin.Need("unlocking the shop", typeof(ShopLockPatch)); _unlocked += value; }
+        add { Plugin.Need(Mark("unlocking the shop"), typeof(ShopLockPatch)); _unlocked += value; }
         remove => _unlocked -= value;
     }
     private static Func<bool>? _unlocked;

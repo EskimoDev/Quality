@@ -35,6 +35,7 @@ public sealed partial class Panel
             var text = Ui.Text(box, name, 14f, Look.Text, TextAlignmentOptions.Center);
             text.overflowMode = TextOverflowModes.Ellipsis;
             text.textWrappingMode = TextWrappingModes.NoWrap;
+            Ui.Shrink(text);
             FitText(text, 14f);
             Ui.Place(text.rectTransform, 2f, side, side - 4f, line);
         }

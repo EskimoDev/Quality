@@ -525,6 +525,8 @@ internal static class QualityTests
         Same(before + 1_000_000, Budget(BudgetType.TRANSFER), "the transfer budget");
         Career.AddMoney(BudgetType.TRANSFER, int.MaxValue);
         Check(Budget(BudgetType.TRANSFER) > 0, "too much money made the budget negative");
+        foreach (var budget in new[] { BudgetType.WAGE, BudgetType.OPERATIONAL, BudgetType.MARKETING }) Career.AddMoney(budget, int.MaxValue);
+        Check(DataFinances.TotalBudget > 0, "too much money made the total negative, which the game takes for bankruptcy");
 
         var players = GlobalValues.DataTeam.GetAllPlayers().Snapshot();
         Same(players.Count, Career.MaxPlayers(GlobalValues.DataTeam), "players changed");

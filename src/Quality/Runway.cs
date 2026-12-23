@@ -25,16 +25,15 @@ internal sealed class Runway
         panel.Table(new("", 150f), new("", Right: true) { FitText = true });
         // The club also pays what the academy's own purse can't, so its budget has to last for both.
         Row(Money.NameOf(BudgetType.WAGE), new[] { Months(club.Budget, club.Wages), Months((long)club.Budget + purse, club.Wages + reserves) }.Min());
-        if (academy != null) Row("Academy wages", Months(purse, reserves));
+        if (academy != null) Row(T("Academy wages"), Months(purse, reserves));
         // Wages are all the game books every month. The rest is paid once, such as fees, travel, fines and the shop.
         foreach (var budget in new[] { BudgetType.TRANSFER, BudgetType.OPERATIONAL, BudgetType.MARKETING }) Row(Money.NameOf(budget), null);
 
         void Row(string name, long? months) => panel.Row(new Cell[] { name, months switch
         {
-            null => new("no fixed costs", Tone.Soft),
-            0 => new("less than a month at today's wages", Tone.Bad),
-            1 => new("1 month at today's wages", Tone.Bad),
-            _ => new($"{months:N0} months at today's wages", months < FewMonths ? Tone.Bad : Tone.Normal),
+            null => new(T("no fixed costs"), Tone.Soft),
+            0 => new(T("less than a month at today's wages"), Tone.Bad),
+            { } left => new(T(left, "1 month at today's wages", $"{left:N0} months at today's wages"), left < FewMonths ? Tone.Bad : Tone.Normal),
         } }, onClick: () => GamePages.Open("finances"));
     }
 

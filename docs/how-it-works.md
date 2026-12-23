@@ -238,7 +238,7 @@ Changes that only cheats need, and those for `Left`, `Retired`, `Injured` and `T
 
 ## Saving
 
-`SlotController.AutoSave` builds a list of files and `SaveWriter` writes them on a thread of its own. If one file fails, the whole save fails, so QualityLib never adds to that list. It copies each mod's data in `SaveWriter.Enqueue` and writes it after `SaveWriter.Write` has succeeded.
+`SlotController.AutoSave` builds a list of files and `SaveWriter` writes them on a thread of its own. If one file fails, the whole save fails, so QualityLib never adds to that list. It copies each mod's data in `SaveWriter.Enqueue` and writes it at the end of `SaveWriter.Run`, if the game's own files were written. Never patch `SaveWriter.Write`: the loader swallows an error in a patched function, and the game needs that error to tell the player and to save the same matches again next time.
 
 `BackupStorage` copies every file in the career's folder and puts them all back, so files next to the save are included. `SlotController.GetCurrentSlotPath` is a storage key, not a folder. Use `BackupStorage.GetSlotPath`.
 

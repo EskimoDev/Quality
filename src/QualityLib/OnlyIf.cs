@@ -16,10 +16,10 @@ public static class Facts
     /// <summary>Each of the club's budgets.</summary>
     public static IEnumerable<Fact<T>> Budgets<T>() => new[]
     {
-        new Fact<T>("Transfer budget", _ => DataFinances.Get(BudgetType.TRANSFER)),
-        new Fact<T>("Wage budget", _ => DataFinances.Get(BudgetType.WAGE)),
-        new Fact<T>("Operating budget", _ => DataFinances.Get(BudgetType.OPERATIONAL)),
-        new Fact<T>("Marketing budget", _ => DataFinances.Get(BudgetType.MARKETING)),
+        new Fact<T>(Mark("Transfer budget"), _ => DataFinances.Get(BudgetType.TRANSFER)),
+        new Fact<T>(Mark("Wage budget"), _ => DataFinances.Get(BudgetType.WAGE)),
+        new Fact<T>(Mark("Operating budget"), _ => DataFinances.Get(BudgetType.OPERATIONAL)),
+        new Fact<T>(Mark("Marketing budget"), _ => DataFinances.Get(BudgetType.MARKETING)),
     };
 }
 
@@ -30,7 +30,7 @@ public static class Facts
 /// <typeparam name="T">What is being decided about, such as an email or an offer.</typeparam>
 public sealed class OnlyIf<T>
 {
-    internal const string Always = "Always";
+    internal static readonly string Always = Mark("Always");
     private readonly IReadOnlyList<Fact<T>> _facts;
 
     /// <param name="key">Name of the setting. It is followed by "If", "Is" and "Amount" in the file.</param>

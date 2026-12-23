@@ -86,6 +86,11 @@ internal static class RosterTests
     /// <summary>The text under the mouse over one of a player's bars.</summary>
     private static IEnumerable<Wait> Point(DataPlayer player, int bar, Action<string> use)
     {
+        // Someone can be using the computer, with the real mouse over one of the bars.
+        var pointedAt = Parts("Value").Count(Seen);
+        Check(pointedAt <= 1, $"{pointedAt} texts are shown without the mouse");
+        if (pointedAt == 1)
+            foreach (var part in Parts("Reach").SelectMany(r => r.GetComponentsInChildren<Selectable>())) part.OnPointerExit(new PointerEventData(EventSystem.current));
         Same("", Shown(), "what is shown without the mouse");
         var pointer = new PointerEventData(EventSystem.current);
         var parts = Parts("Reach", RowOf(player)).OrderBy(r => r.position.x).ElementAt(bar).GetComponentsInChildren<Selectable>();

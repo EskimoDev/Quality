@@ -326,18 +326,23 @@ internal static class Shots
         foreach (var root in roots)
         {
             foreach (var text in root.GetComponentsInChildren<TMP_Text>())
+            {
                 if (!Fits(text)) found.Add($"text {(text.overflowMode == TextOverflowModes.Overflow ? "runs over its box" : "is cut off")}: \"{Short(text.text)}\"");
+                if (TranslationTests.MissingLetters(text) is { Length: > 0 } letters) found.Add($"the font has no {letters}: \"{Short(text.text)}\"");
+            }
             foreach (var box in root.GetComponentsInChildren<RectTransform>().Where(r => r.name is "Content" or "Panel" or "QualityMatchPanel")) found.AddRange(Overlaps(box));
         }
         found = found.Distinct().ToList();
+        if (Translations.Language == Translations.Pretend) return found.Concat(TranslationTests.Untranslated(roots).Select(t => $"not translated: \"{Short(t)}\"")).ToList();
         const int most = 10;
         return found.Count <= most ? found : found.Take(most).Append($"and {found.Count - most} more like these").ToList();
     }
 
     private static bool Fits(TMP_Text text)
     {
-        // A text box scrolls, and text that sizes itself always fits.
-        if (string.IsNullOrWhiteSpace(text.text) || text.enableAutoSizing || text.GetComponentInParent<TMP_InputField>() != null) return true;
+        // A text box scrolls. Text that sizes itself only gets so small.
+        if (text.enableAutoSizing && !string.IsNullOrWhiteSpace(text.text)) return text.overflowMode != TextOverflowModes.Ellipsis || !text.isTextTruncated;
+        if (string.IsNullOrWhiteSpace(text.text) || text.GetComponentInParent<TMP_InputField>() != null) return true;
         var box = text.rectTransform.rect;
         if (box.width < 1f) return false;
         if (text.textWrappingMode is TextWrappingModes.NoWrap or TextWrappingModes.PreserveWhitespaceNoWrap) return text.GetPreferredValues(text.text, 10000f, 0f).x <= box.width + 1f;

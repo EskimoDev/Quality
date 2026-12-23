@@ -34,7 +34,7 @@ public static class GameCheck
     {
         var mods = Outdated(IL2CPPChainloader.Instance.DependencyErrors);
         if (mods.Count == 0) return;
-        var text = $"{string.Join(" and ", mods)} can't start: QualityLib {Plugin.Version} is too old. Update the QualityLib folder as well.";
+        var text = T($"{string.Join(T(" and "), mods)} can't start: QualityLib {Plugin.Version} is too old. Update the QualityLib folder as well.");
         Plugin.Logger.LogError(text);
         Messages.Show(text, 60f, null, null, stay: true);
     }
@@ -45,8 +45,8 @@ public static class GameCheck
     internal static (string Text, bool IsProblem)? Describe(string version, IReadOnlyCollection<string> broken, IReadOnlyCollection<string> taken)
     {
         var updated = version != TestedOn;
-        if (broken.Count > 0) return ($"{(updated ? $"Game version {version} is newer than Quality. " : "")}Not working: {string.Join(", ", broken)}", true);
-        if (taken.Count > 0) return ($"Off, because another mod changes the same thing: {string.Join(", ", taken)}", true);
-        return updated ? ($"Tested on game version {TestedOn}. You have {version}, and every part is still in place.", false) : null;
+        if (broken.Count > 0) return ((updated ? T($"Game version {version} is newer than Quality.") + " " : "") + T($"Not working: {string.Join(", ", broken.Select(T))}"), true);
+        if (taken.Count > 0) return (T($"Off, because another mod changes the same thing: {string.Join(", ", taken.Select(T))}"), true);
+        return updated ? (T($"Tested on game version {TestedOn}. You have {version}, and every part is still in place."), false) : null;
     }
 }

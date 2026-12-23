@@ -14,5 +14,5 @@ internal static class Iamgri
 
     /// <summary>Said about an option that steps aside. The player's choice stays saved, so it is back when they remove that mod.</summary>
     internal static MenuPage OffNote(this MenuPage page, string what) =>
-        page.Group(() => IsHere, note => note.Note($"Off while the iamgri mod is installed, because it has {what} of its own. Your choices here are kept for when it isn't."));
+        page.Group(() => IsHere, note => note.Note(T($"Off while the iamgri mod is installed, because it has {what} of its own. Your choices here are kept for when it isn't.")));
 }

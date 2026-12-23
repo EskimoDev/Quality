@@ -70,14 +70,14 @@ internal static class WinRecord
         var played = all.Sum(n => n.Played);
         if (played < Enough)
         {
-            panel.Note($"{played} of the {Enough} matches needed to compare the game's win chance with your results have been counted since {notes.ChancesFrom:d MMMM yyyy}.");
+            panel.Note(T($"{played} of the {Enough} matches needed to compare the game's win chance with your results have been counted since {notes.ChancesFrom:d MMMM yyyy}."));
             return;
         }
-        panel.Note($"Your main team's matches since {notes.ChancesFrom:d MMMM yyyy}. Expected is how many wins the game's chances add up to. A few matches can be far off by luck alone.");
-        panel.Table(new("Win chance", 220f), new("Matches", 230f, Right: true), new("Won", 230f, Right: true), new("Expected", Right: true));
-        foreach (var (step, note) in notes.Chances.OrderBy(n => n.Key)) Row($"{step * 10}% to {step * 10 + 10}%", note.Played, note.Won, note.Expected);
-        Row("All", played, all.Sum(n => n.Won), all.Sum(n => n.Expected));
+        panel.Note(T($"Your main team's matches since {notes.ChancesFrom:d MMMM yyyy}. Expected is how many wins the game's chances add up to. A few matches can be far off by luck alone."));
+        panel.Table(new(T("Win chance"), 220f), new(T("Matches"), 230f, Right: true), new(T("Won"), 230f, Right: true), new(T("Expected"), Right: true));
+        foreach (var (step, note) in notes.Chances.OrderBy(n => n.Key)) Row(T($"{step * 10}% to {step * 10 + 10}%"), note.Played, note.Won, note.Expected);
+        Row(T("All"), played, all.Sum(n => n.Won), all.Sum(n => n.Expected));
 
-        void Row(string chance, int matches, int won, double expected) => panel.Row(new Cell[] { chance, $"{matches}", $"{won}", $"{expected:0.0}" });
+        void Row(string chance, int matches, int won, double expected) => panel.Row(new Cell[] { chance, $"{matches}", $"{won}", T($"{expected:0.0}") });
     }
 }

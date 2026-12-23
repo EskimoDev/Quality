@@ -8,7 +8,7 @@ public static class PersonMenu
 {
     private sealed record Entry(string ModId, string Caption, Action<DataUser> OnClick, Func<DataUser, bool>? IsShown, Func<DataUser, string?>? WhyNot);
 
-    private static readonly Rules<Entry> Registered = new("person menu", "entries in the menu on a person", allRun: true);
+    private static readonly Rules<Entry> Registered = new("person menu", Mark("entries in the menu on a person"), allRun: true);
     private static (Il2CppSystem.Collections.Generic.List<UserContextMenuItem> Items, DataUser Person)? _built;
 
     /// <summary>Adds an entry below the game's own. Call it when your mod loads.</summary>
@@ -17,7 +17,7 @@ public static class PersonMenu
     /// <param name="whyNot">Why the entry can't be used for this person now, or null if it can. The entry is then grey, with the reason beside it under the mouse.</param>
     public static void Add(string modId, string caption, Action<DataUser> onClick, Func<DataUser, bool>? isShown = null, Func<DataUser, string?>? whyNot = null)
     {
-        Plugin.Need("entries in the menu on a person", typeof(PersonMenuBuiltPatch), typeof(PersonMenuShownPatch));
+        Plugin.Need(Mark("entries in the menu on a person"), typeof(PersonMenuBuiltPatch), typeof(PersonMenuShownPatch));
         Registered.Add(modId, new(modId, caption, onClick, isShown, whyNot));
     }
 
@@ -36,7 +36,7 @@ public static class PersonMenu
             var reason = entry.WhyNot?.Invoke(person);
             items.Add(new UserContextMenuItem
             {
-                Label = entry.Caption,
+                Label = Translations.Of(entry.ModId).Text(entry.Caption),
                 Enabled = reason == null,
                 DisabledHint = reason,
                 OnClick = (Il2CppSystem.Action)(Action)(() => Ui.Safely($"{entry.ModId}: {entry.Caption}", () => entry.OnClick(person))),

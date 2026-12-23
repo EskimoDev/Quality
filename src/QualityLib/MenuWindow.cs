@@ -143,7 +143,8 @@ internal sealed class MenuWindow
         _shade.SetAsLastSibling();
         _box.sizeDelta = new Vector2(Width, Height);
 
-        var close = Ui.Button(_box, "Close", "Close", Ui.Kind.Main, Close).Rect;
+        var (close, closeText) = Ui.Button(_box, "Close", T("Close"), Ui.Kind.Main, Close);
+        Ui.Shrink(closeText);
         Ui.Place(close, Width - Pad - FooterButtonWidth, FooterY, FooterButtonWidth, FooterButtonHeight);
         _status = Ui.Text(_box, "", 18f, Look.Amber);
         _status.textWrappingMode = TextWrappingModes.Normal;
@@ -200,7 +201,7 @@ internal sealed class MenuWindow
         Ui.Safely("status", () =>
         {
             var (text, tone) = _page.StatusText?.Invoke() ?? ("", null);
-            _status.text = text;
+            _status.text = Say(text);
             _status.color = tone is { } chosen ? Panel.Color(chosen) : Look.Amber;
             if (_footer != null && _page.FooterAction is { } action) _footer.interactable = action.Enabled();
         });
@@ -225,7 +226,8 @@ internal sealed class MenuWindow
 
     private void Save()
     {
-        foreach (var file in _unsaved) if (file.SaveOnConfigSet) file.Save();
+        // A file that can't be written must not keep the window open.
+        foreach (var file in _unsaved) if (file.SaveOnConfigSet) Ui.Safely("saving the settings", file.Save);
         _unsaved.Clear();
     }
 
@@ -251,7 +253,7 @@ internal sealed class MenuWindow
         var used = FooterButtonWidth + Gap; // The space on the right that the buttons take, with Close as the last one.
         if (page.FooterAction is { } action)
         {
-            var (button, caption) = Ui.Button(_body, action.Caption, action.Caption, Ui.Kind.Main, () => { if (action.Enabled()) action.Run(); Changed(); });
+            var (button, caption) = Ui.Button(_body, action.Caption, Say(action.Caption), Ui.Kind.Main, () => { if (action.Enabled()) action.Run(); Changed(); });
             var wide = Mathf.Clamp(Mathf.Ceil(caption.GetPreferredValues(caption.text).x) + 36f, FooterButtonWidth, FooterButtonWidth * 2f);
             Ui.Place(button, Width - Pad - used - wide, FooterY, wide, FooterButtonHeight);
             used += wide + Gap;
@@ -262,7 +264,9 @@ internal sealed class MenuWindow
         var hasReset = page.Settings.Count > 0;
         if (hasReset)
         {
-            Ui.Place(Ui.Button(_body, "Reset", "Reset page", Ui.Kind.Side, Reset).Rect, Width - Pad - used - FooterButtonWidth, FooterY, FooterButtonWidth, FooterButtonHeight);
+            var (reset, resetText) = Ui.Button(_body, "Reset", T("Reset page"), Ui.Kind.Side, Reset);
+            Ui.Shrink(resetText);
+            Ui.Place(reset, Width - Pad - used - FooterButtonWidth, FooterY, FooterButtonWidth, FooterButtonHeight);
             used += FooterButtonWidth + Gap;
         }
         Ui.Place(_status.rectTransform, Pad, FooterY, Width - Pad * 2f - used, FooterButtonHeight);
@@ -270,12 +274,12 @@ internal sealed class MenuWindow
         var message = page.IsWindow ? null : GameCheck.Message;
         if (Look.IsGame)
         {
-            _title!.text = (page.IsWindow ? page.Title : (page.Parent ?? page).Title).ToUpperInvariant();
+            _title!.text = Say(page.IsWindow ? page.Title : (page.Parent ?? page).Title).ToUpper(Translations.Culture);
             if (message != null) Ui.Place(Ui.Text(_body, message.Value.Text, 16f, message.Value.IsProblem ? Look.Amber : Look.Soft, TextAlignmentOptions.Center).rectTransform, Pad, 48f, Width - Pad * 2, 30f);
         }
         else
         {
-            if (page.IsWindow) Ui.Place(Ui.Text(_body, page.Title, 26f, Look.Text).rectTransform, Pad, 18f, Width - Pad * 2, 48f);
+            if (page.IsWindow) Ui.Place(Ui.Text(_body, Say(page.Title), 26f, Look.Text).rectTransform, Pad, 18f, Width - Pad * 2, 48f);
             else Ui.Place(Ui.Logo(_body), Pad, 26f, 109f, 32f);
             if (message != null) Ui.Place(Ui.Text(_body, message.Value.Text, 17f, message.Value.IsProblem ? Look.Amber : Look.Soft).rectTransform, Pad + 134f, 18f, Width - Pad * 2 - 134f, 48f);
         }
@@ -310,7 +314,8 @@ internal sealed class MenuWindow
         void AddTab(RectTransform side, MenuPage other, float indent, float tall)
         {
             var here = other == page;
-            var (tab, name) = Ui.Button(side, $"Page {other.Title}", other.Title, Ui.Kind.Tab, () => Show(other), TextAlignmentOptions.MidlineLeft);
+            var (tab, name) = Ui.Button(side, $"Page {other.Title}", Translations.Of(other.ModId).Text(other.Title), Ui.Kind.Tab, () => Show(other), TextAlignmentOptions.MidlineLeft);
+            Ui.Shrink(name);
             name.color = here || other == page.Parent ? Look.Text : Look.Soft;
             if (here) Highlight(tab, tall);
             else Ui.Hover(tab);
@@ -318,6 +323,9 @@ internal sealed class MenuWindow
             y += tall + 4f;
         }
     }
+
+    /// <summary>A text of the page's own mod in the player's language. It was made when the mod loaded, before the game had one.</summary>
+    private string Say(string text) => Translations.Of(_page.ModId).Text(text);
 
     /// <summary>Adds one row and returns the height it used.</summary>
     private float Add(RectTransform content, MenuRow row, float y)
@@ -329,15 +337,15 @@ internal sealed class MenuWindow
                 var above = y > 0f ? 18f : 0f;
                 if (Look.IsGame)
                 {
-                    NativeUi.Heading(content, header.Text).Place(0f, y + above, width, 40f);
+                    NativeUi.Heading(content, Say(header.Text)).Place(0f, y + above, width, 40f);
                     Ui.Rule(content, 0f, y + above + 40f, width);
                     return above + 54f;
                 }
-                Ui.Place(Ui.Text(content, header.Text, 18f, Look.Heading).rectTransform, 0f, y + above, width, 32f);
+                Ui.Place(Ui.Text(content, Say(header.Text), 18f, Look.Heading).rectTransform, 0f, y + above, width, 32f);
                 Ui.Rule(content, 0f, y + above + 34f, width);
                 return above + 48f;
             case NoteRow note:
-                return Wrapped(content, note.Text(), 18f, 0f, y, width, plain: note.IsPlain) + Gap;
+                return Wrapped(content, note.IsPlain ? note.Text() : Say(note.Text()), 18f, 0f, y, width, plain: note.IsPlain) + Gap;
             case PanelRow section:
                 var panel = section.Show(content, y, Changed);
                 _panels.Add(panel);
@@ -346,19 +354,23 @@ internal sealed class MenuWindow
 
         var control = (ControlRow)row;
         var labelWidth = width - ControlWidth - 24f;
-        var used = Wrapped(content, control.Label, 20f, 0f, y + 7f, labelWidth, Look.Text) + 8f;
-        if (control.Help != "") used += Wrapped(content, control.Help, 16f, 0f, y + used, labelWidth);
+        var used = Wrapped(content, Say(control.Label), 20f, 0f, y + 7f, labelWidth, Look.Text) + 8f;
+        if (control.Help != "") used += Wrapped(content, Say(control.Help), 16f, 0f, y + used, labelWidth);
         var slot = Ui.Empty(content, control.Label);
         Ui.Place(slot, width - ControlWidth, y, ControlWidth, ControlHeight);
         switch (control)
         {
             case ChoiceRow choice: AddChoice(slot, choice); break;
-            case LineRow line: Ui.Fill(Ui.Text(slot, line.Value, 20f, line.Good ? Look.Accent : Look.Bad, TextAlignmentOptions.MidlineRight).rectTransform, 0f); break;
+            case LineRow line: Ui.Fill(Ui.Text(slot, Say(line.Value), 20f, line.Good ? Look.Accent : Look.Bad, TextAlignmentOptions.MidlineRight).rectTransform, 0f); break;
             case ToggleRow toggle: AddToggle(slot, toggle); break;
             case SliderRow slider: AddSlider(slot, slider); break;
             case TextRow text: AddText(slot, text); break;
             case KeyRow key: AddKey(slot, key); break;
-            case ButtonRow button: Ui.Fill(Ui.Button(slot, button.Label, button.Caption, Ui.Kind.Side, () => { button.OnClick(); Changed(); }).Rect, 0f); break;
+            case ButtonRow button:
+                var (rect, caption) = Ui.Button(slot, button.Label, Say(button.Caption), Ui.Kind.Side, () => { button.OnClick(); Changed(); });
+                Ui.Shrink(caption);
+                Ui.Fill(rect, 0f);
+                break;
         }
         return Mathf.Max(used, ControlHeight) + Gap;
     }
@@ -376,6 +388,7 @@ internal sealed class MenuWindow
     private void AddChoice(RectTransform slot, ChoiceRow row)
     {
         NativeControl<int> list = null!;
+        var choices = row.Choices.Select(Say).ToList();
         void Refresh()
         {
             var now = row.Get();
@@ -383,11 +396,11 @@ internal sealed class MenuWindow
             var quiet = row.Quiet < 0 || now == row.Quiet;
             list.Rect.GetComponentInChildren<TMP_Text>().color = quiet ? Look.Text : Look.Accent; // Anything changed from its default stands out.
         }
-        list = NativeUi.Dropdown(slot, row.Choices, row.Get(), index => { row.Set(index); Refresh(); Changed(); }, (from, now, pick) =>
+        list = NativeUi.Dropdown(slot, choices, row.Get(), index => { row.Set(index); Refresh(); Changed(); }, (from, now, pick) =>
         {
             CloseList();
             // Inside the window, so the list never covers Close.
-            _list = Ui.List(_shade, from, -Height / 2f, row.Choices, now, pick, () => CloseList());
+            _list = Ui.List(_shade, from, -Height / 2f, choices, now, pick, () => CloseList());
         }).Place(0f, 0f, ControlWidth, ControlHeight);
         list.Rect.name = row.Label;
         Refresh();
@@ -411,7 +424,7 @@ internal sealed class MenuWindow
         if (Look.IsGame)
         {
             NativeControl<bool> box = null!;
-            void Name() => Native.Inside(box.Rect, "Caption").GetComponent<TMP_Text>().text = row.Get() ? "On" : "Off";
+            void Name() => Native.Inside(box.Rect, "Caption").GetComponent<TMP_Text>().text = row.Get() ? T("On") : T("Off");
             box = NativeUi.Toggle(slot, "", row.Get(), on =>
             {
                 row.Set(on);
@@ -459,7 +472,7 @@ internal sealed class MenuWindow
     private void AddKey(RectTransform slot, KeyRow row)
     {
         var now = row.Get();
-        var (rect, _) = Ui.Button(slot, row.Label, now == KeyCode.None ? "None" : now.ToString(), Ui.Kind.Field, () =>
+        var (rect, _) = Ui.Button(slot, row.Label, now == KeyCode.None ? T("None") : now.ToString(), Ui.Kind.Field, () =>
         {
             Show(_page, keepScroll: true); // Puts any other key that was waiting back to normal.
             var button = _content!.Find(row.Label)?.Find(row.Label);
@@ -470,7 +483,7 @@ internal sealed class MenuWindow
                 Changed();
             });
             if (button == null) return;
-            button.GetComponentInChildren<TextMeshProUGUI>().text = "Press a key";
+            button.GetComponentInChildren<TextMeshProUGUI>().text = T("Press a key");
             button.GetComponentInChildren<TextMeshProUGUI>().color = Look.Accent;
         });
         Ui.Place(rect, ControlWidth - 180f, 0f, 180f, ControlHeight);
@@ -479,7 +492,7 @@ internal sealed class MenuWindow
     private void AddSlider(RectTransform slot, SliderRow row)
     {
         const float valueWidth = 96f;
-        var value = Ui.Text(slot, row.Show(row.Get()), 18f, Look.Text, TextAlignmentOptions.MidlineRight);
+        var value = Ui.Text(slot, Say(row.Show(row.Get())), 18f, Look.Text, TextAlignmentOptions.MidlineRight);
         Ui.Place(value.rectTransform, ControlWidth - valueWidth, 0f, valueWidth, ControlHeight);
 
         NativeUi.Slider(slot, row.Get(), row.Min, row.Max, v =>
@@ -489,7 +502,7 @@ internal sealed class MenuWindow
             foreach (var file in files) { file.SaveOnConfigSet = false; _unsaved.Add(file); }
             try { row.Set(v); }
             finally { foreach (var file in files) file.SaveOnConfigSet = true; }
-            value.text = row.Show(row.Get());
+            value.text = Say(row.Show(row.Get()));
             Changed();
         }, row.Whole).Place(0f, 10f, ControlWidth - valueWidth - 12f, 20f);
     }

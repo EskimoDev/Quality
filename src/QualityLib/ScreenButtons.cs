@@ -15,6 +15,7 @@ public static class ScreenButtons
     internal sealed record Entry(string ModId, string Caption, Action OnClick, Func<bool>? Visible, string? Page = null, ButtonColor Color = ButtonColor.Green, Vector2? At = null)
     {
         internal NativeButton? OnPage;
+        internal string Text => Translations.Of(ModId).Text(Caption);
     }
 
     private const float Height = 36f, Gap = 8f;
@@ -67,7 +68,7 @@ public static class ScreenButtons
         ShowOnPages(here);
 
         var show = ModMenu.IsOpen ? new() : here.Where(e => e.At == null).ToList();
-        var now = string.Join("\n", show.Select(e => e.ModId + e.Caption));
+        var now = string.Join("\n", show.Select(e => e.ModId + e.Text));
         if (now == _shown && (_bar != null || show.Count == 0)) return;
         _shown = now;
         Ui.Remove(_bar);
@@ -82,7 +83,7 @@ public static class ScreenButtons
         var x = 0f;
         foreach (var entry in show)
         {
-            var button = NativeUi.Button(_bar, entry.Caption, entry.OnClick, entry.Color);
+            var button = NativeUi.Button(_bar, entry.Text, entry.OnClick, entry.Color);
             var width = button.Seen.x;
             button.Place(x, 0f, width, Height);
             x += width + Gap;
@@ -97,7 +98,7 @@ public static class ScreenButtons
         {
             if (entry.At is not { } at) continue;
             var show = here.Contains(entry);
-            if (show && entry.OnPage is not { Exists: true }) entry.OnPage = NativeUi.Button(MainWindows._instance._currentWindow.transform, entry.Caption, entry.OnClick, entry.Color).Place(at.x, at.y);
+            if (show && entry.OnPage is not { Exists: true }) entry.OnPage = NativeUi.Button(MainWindows._instance._currentWindow.transform, entry.Text, entry.OnClick, entry.Color).Place(at.x, at.y);
             if (entry.OnPage is { Exists: true } button && entry.Page == GamePages.Current && button.Visible != show) button.Visible = show;
         }
     }

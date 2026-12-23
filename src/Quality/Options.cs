@@ -17,7 +17,7 @@ public enum RequestChoice { AskMe, Decline, Defer, Agree, ListForSale }
 internal sealed class Options
 {
     private const string Section = "Skip day";
-    private static readonly string[] Otherwise = { "Ask me", "Decline" };
+    private static readonly string[] Otherwise = { Mark("Ask me"), Mark("Decline") };
     private readonly ConfigEntry<FundsChoice> _funds;
     private readonly ConfigEntry<OfferChoice> _scouts, _flights, _hotels, _promotions, _staff, _benched;
     private readonly ConfigEntry<LegalChoice> _legal;
@@ -47,7 +47,7 @@ internal sealed class Options
         _physio = file.Bind(Section, "InjuryTreatment", PhysioChoice.AskMe, "Answer to the physiotherapist about an injured player.");
         _vacations = Offer("VacationRequests", "Answer to players and staff asking for time off.");
         _raises = Offer("WageDemands", "Answer to players asking for a higher monthly wage.");
-        _raisesIf = new(file, Section, "WageDemands", Facts.Budgets<int>().Prepend(new("Monthly raise", amount => amount)), atLeast: false);
+        _raisesIf = new(file, Section, "WageDemands", Facts.Budgets<int>().Prepend(new(T("Monthly raise"), amount => amount)), atLeast: false);
         _raisesElse = Offer("WageDemandsOtherwise", "Answer when the condition for accepting isn't met.");
         _renewals = Request("RenewalRequests", "Answer to players and staff asking to renew, including newcomers.");
         _psychology = Request("PsychologicalHelp", "Answer to the psychologist asking to help a player.");
@@ -55,8 +55,8 @@ internal sealed class Options
         _inactive = Request("InactivePlayers", "Answer to a request to field active players.");
         _office = Request("OfficeComplaints", "Answer to a request to upgrade the office.");
         _transferRequests = Request("TransferRequests", "Answer to players asking to leave. Only ListForSale can put them on the transfer list.");
-        _renewalsIf = new(file, Section, "RenewalRequests", Facts.Budgets<int>().Prepend(new("Estimated monthly wage", wage => wage)), atLeast: false);
-        _officeIf = new(file, Section, "OfficeComplaints", Facts.Budgets<int>().Prepend(new("Office upgrade cost", cost => cost)), atLeast: false);
+        _renewalsIf = new(file, Section, "RenewalRequests", Facts.Budgets<int>().Prepend(new(T("Estimated monthly wage"), wage => wage)), atLeast: false);
+        _officeIf = new(file, Section, "OfficeComplaints", Facts.Budgets<int>().Prepend(new(T("Office upgrade cost"), cost => cost)), atLeast: false);
         _terms = file.Bind(Section, "AgreedTerms", ConfirmChoice.AskMe, "Confirm signings and renewals on the terms you offered.");
         _legal = file.Bind(Section, "LegalCases", LegalChoice.AskMe, "What to do with a legal case.");
         _income = file.Bind(Section, "IncomeEmails", ConfirmChoice.AskMe, "Confirm monthly media revenue and sponsor emails.");
@@ -65,82 +65,86 @@ internal sealed class Options
 
         _flightsIf = new(file, Section, "BusinessClassFlights", Facts.Budgets<ChatQuestion>());
         _hotelsIf = new(file, Section, "FiveStarHotels", Facts.Budgets<ChatQuestion>());
-        _fineIf = new(file, Section, "LegalCases", Facts.Budgets<LawsuitCase>().Prepend(new("The fine", c => c.FineAmount / 2)), atLeast: false);
+        _fineIf = new(file, Section, "LegalCases", Facts.Budgets<LawsuitCase>().Prepend(new(T("The fine"), c => c.FineAmount / 2)), atLeast: false);
         _flightsElse = Offer("BusinessClassFlightsOtherwise", "Answer when the condition for accepting isn't met.");
         _hotelsElse = Offer("FiveStarHotelsOtherwise", "Answer when the condition for accepting isn't met.");
-        _fineElse = file.Bind(Section, "LegalCasesOtherwise", LegalChoice.GoToCourt, "What to do when the condition for paying isn't met.");
+        _fineElse = file.Bind(Section, "LegalCasesOtherwise", LegalChoice.AskMe, "What to do when the condition for paying isn't met.");
 
         ConfigEntry<OfferChoice> Offer(string key, string description) => file.Bind(Section, key, OfferChoice.AskMe, description);
         ConfigEntry<RequestChoice> Request(string key, string description) => file.Bind(Section, key, RequestChoice.AskMe, description);
     }
 
+    internal static string NameOf(OfferChoice choice) => choice switch { OfferChoice.Accept => T("Accept"), OfferChoice.Decline => T("Decline"), _ => T("Ask me") };
+
     internal void AddPage()
     {
-        static string Offer(OfferChoice v) => v == OfferChoice.AskMe ? "Ask me" : v.ToString();
-
-        var menu = ModMenu.Page(Plugin.Id, "Quality").SubPage("Skip day");
+        var menu = ModMenu.Page(Plugin.Id, "Quality").SubPage(T("Skip day"));
         menu
-            .Note("Answers routine prompts when you press Continue or skip. \"Ask me\" keeps the game's normal prompt.")
+            .Note(T("Answers routine prompts when you press Continue or skip. \"Ask me\" keeps the game's normal prompt."))
             .Group(() => Iamgri.IsHere, page => page
-                .Note("The iamgri mod can share out sponsor income itself. With its Realism Pack it also books flights and hotels, and scouts send no tips. Those options then have nothing to answer."))
-            .Header("Money")
-            .EnumChoice("Unallocated funds go to", _funds, v => v == FundsChoice.AskMe ? "Ask me" : v.ToString())
-            .EnumChoice("Income and sponsor emails", _income, v => v == ConfirmChoice.AskMe ? "Ask me" : "Confirm")
-            .EnumChoice("Sponsor goal rewards", _sponsorGoals, v => v == ConfirmChoice.AskMe ? "Ask me" : "Claim")
-            .EnumChoice("Legal cases", _legal, v => v switch { LegalChoice.PayFine => "Pay the fine", LegalChoice.GoToCourt => "Go to court", _ => "Ask me" },
-                "The fine is half the claim. You are asked if the budget can't cover it.")
-            .OnlyIf("   Pay only if", _fineIf, () => _legal.Value == LegalChoice.PayFine)
-            .Group(() => _legal.Value == LegalChoice.PayFine && _fineIf.IsSet, page => page
-                .Choice("   otherwise", new[] { "Ask me", "Go to court" }, () => _fineElse.Value == LegalChoice.GoToCourt ? 1 : 0, i => _fineElse.Value = i == 1 ? LegalChoice.GoToCourt : LegalChoice.AskMe).Resets(_fineElse))
-            .Header("Travel and events")
-            .EnumChoice("Business-class flights", _flights, Offer)
-            .OnlyIf("   Accept only if", _flightsIf, () => _flights.Value == OfferChoice.Accept)
-            .Group(() => _flights.Value == OfferChoice.Accept && _flightsIf.IsSet, page => page.Choice("   otherwise", Otherwise, () => (int)_flightsElse.Value, i => _flightsElse.Value = (OfferChoice)i).Resets(_flightsElse))
-            .EnumChoice("Five-star hotels", _hotels, Offer)
-            .OnlyIf("   Accept only if", _hotelsIf, () => _hotels.Value == OfferChoice.Accept)
-            .Group(() => _hotels.Value == OfferChoice.Accept && _hotelsIf.IsSet, page => page.Choice("   otherwise", Otherwise, () => (int)_hotelsElse.Value, i => _hotelsElse.Value = (OfferChoice)i).Resets(_hotelsElse))
-            .EnumChoice("Promotional events", _promotions, Offer, "Promo weeks, photoshoots, streams and social media. Players miss training while away.")
-            .Header("Health and time off")
-            .EnumChoice("Sick or injured", _health, v => v == HealthChoice.Acknowledge ? "Acknowledge" : "Ask me")
-            .EnumChoice("Physio about an injury", _physio, v => v switch
+                .Note(T("The iamgri mod can share out sponsor income itself. With its Realism Pack it also books flights and hotels, and scouts send no tips. Those options then have nothing to answer.")))
+            .Header(T("Money"))
+            .EnumChoice(T("Unallocated funds go to"), _funds, v => v switch
             {
-                PhysioChoice.LetThemRecover => "Let them recover", PhysioChoice.AssessFirst => "Assess first",
-                PhysioChoice.KeepPlaying => "Keep playing", _ => "Ask me",
-            }, "Let them recover starts physiotherapy.")
-            .EnumChoice("Vacation requests", _vacations, Offer, "Accept confirms a week off for the player or staff member.");
-        RequestRow(menu, "Psychological help", _psychology, "Arrange a session", "Decline the session",
-            "The psychologist helps the named player immediately, with no extra charge.", DialogSubject.psychological_help);
-        menu.Header("Contracts and wages");
-        RequestRow(menu, "Renewal requests", _renewals, "Promise to renew", "Refuse to renew",
-            "Players and staff, including newcomers. You still have to negotiate and sign in time. A broken promise hurts morale.",
+                FundsChoice.Transfers => T("Transfers"), FundsChoice.Wages => T("Wages"), FundsChoice.Marketing => T("Marketing"),
+                FundsChoice.Operating => T("Operating"), _ => T("Ask me"),
+            })
+            .EnumChoice(T("Income and sponsor emails"), _income, v => v == ConfirmChoice.AskMe ? T("Ask me") : T("Confirm"))
+            .EnumChoice(T("Sponsor goal rewards"), _sponsorGoals, v => v == ConfirmChoice.AskMe ? T("Ask me") : T("Claim"))
+            .EnumChoice(T("Legal cases"), _legal, v => v switch { LegalChoice.PayFine => T("Pay the fine"), LegalChoice.GoToCourt => T("Go to court"), _ => T("Ask me") },
+                T("The fine is half the claim. You are asked if the budget can't cover it."))
+            .OnlyIf(T("   Pay only if"), _fineIf, () => _legal.Value == LegalChoice.PayFine)
+            .Group(() => _legal.Value == LegalChoice.PayFine && _fineIf.IsSet, page => page
+                .Choice(T("   otherwise"), new[] { T("Ask me"), T("Go to court") }, () => _fineElse.Value == LegalChoice.GoToCourt ? 1 : 0, i => _fineElse.Value = i == 1 ? LegalChoice.GoToCourt : LegalChoice.AskMe).Resets(_fineElse))
+            .Header(T("Travel and events"))
+            .EnumChoice(T("Business-class flights"), _flights, NameOf)
+            .OnlyIf(T("   Accept only if"), _flightsIf, () => _flights.Value == OfferChoice.Accept)
+            .Group(() => _flights.Value == OfferChoice.Accept && _flightsIf.IsSet, page => page.Choice(T("   otherwise"), Otherwise, () => (int)_flightsElse.Value, i => _flightsElse.Value = (OfferChoice)i).Resets(_flightsElse))
+            .EnumChoice(T("Five-star hotels"), _hotels, NameOf)
+            .OnlyIf(T("   Accept only if"), _hotelsIf, () => _hotels.Value == OfferChoice.Accept)
+            .Group(() => _hotels.Value == OfferChoice.Accept && _hotelsIf.IsSet, page => page.Choice(T("   otherwise"), Otherwise, () => (int)_hotelsElse.Value, i => _hotelsElse.Value = (OfferChoice)i).Resets(_hotelsElse))
+            .EnumChoice(T("Promotional events"), _promotions, NameOf, T("Promo weeks, photoshoots, streams and social media. Players miss training while away."))
+            .Header(T("Health and time off"))
+            .EnumChoice(T("Sick or injured"), _health, v => v == HealthChoice.Acknowledge ? T("Acknowledge") : T("Ask me"))
+            .EnumChoice(T("Physio about an injury"), _physio, v => v switch
+            {
+                PhysioChoice.LetThemRecover => T("Let them recover"), PhysioChoice.AssessFirst => T("Assess first"),
+                PhysioChoice.KeepPlaying => T("Keep playing"), _ => T("Ask me"),
+            }, T("Let them recover starts physiotherapy."))
+            .EnumChoice(T("Vacation requests"), _vacations, NameOf, T("Accept confirms a week off for the player or staff member."));
+        RequestRow(menu, T("Psychological help"), _psychology, T("Arrange a session"), T("Decline the session"),
+            T("The psychologist helps the named player immediately, with no extra charge."), DialogSubject.psychological_help);
+        menu.Header(T("Contracts and wages"));
+        RequestRow(menu, T("Renewal requests"), _renewals, T("Promise to renew"), T("Refuse to renew"),
+            T("Players and staff, including newcomers. You still have to negotiate and sign in time. A broken promise hurts morale."),
             DialogSubject.contract_renewal, DialogSubject.contract_renewal_newcomer);
-        menu.OnlyIf("   Promise only if", _renewalsIf, () => _renewals.Value == RequestChoice.Agree,
-                "Checks payroll using the higher of current and estimated market wages. The actual wage is agreed later.")
-            .EnumChoice("Pay raises", _raises, Offer, "Accept changes the monthly wage straight away. You are asked if the wage budget can't cover payroll.")
-            .OnlyIf("   Accept only if", _raisesIf, () => _raises.Value == OfferChoice.Accept)
-            .Group(() => _raises.Value == OfferChoice.Accept && _raisesIf.IsSet, page => page.Choice("   otherwise", Otherwise, () => (int)_raisesElse.Value, i => _raisesElse.Value = (OfferChoice)i).Resets(_raisesElse))
-            .EnumChoice("Agreed contracts", _terms, v => v == ConfirmChoice.Confirm ? "Confirm" : "Ask me",
-                "Signings and renewals on your terms. You are asked if the squad or budget has no room.");
-        RequestRow(menu, "Transfer requests", _transferRequests, "List for sale", "Refuse to list",
-            "List for sale puts the player on the transfer list immediately if the game allows it.",
+        menu.OnlyIf(T("   Promise only if"), _renewalsIf, () => _renewals.Value == RequestChoice.Agree,
+                T("Checks payroll using the higher of current and estimated market wages. The actual wage is agreed later."))
+            .EnumChoice(T("Pay raises"), _raises, NameOf, T("Accept changes the monthly wage straight away. You are asked if the wage budget can't cover payroll."))
+            .OnlyIf(T("   Accept only if"), _raisesIf, () => _raises.Value == OfferChoice.Accept)
+            .Group(() => _raises.Value == OfferChoice.Accept && _raisesIf.IsSet, page => page.Choice(T("   otherwise"), Otherwise, () => (int)_raisesElse.Value, i => _raisesElse.Value = (OfferChoice)i).Resets(_raisesElse))
+            .EnumChoice(T("Agreed contracts"), _terms, v => v == ConfirmChoice.Confirm ? T("Confirm") : T("Ask me"),
+                T("Signings and renewals on your terms. You are asked if the squad or budget has no room."));
+        RequestRow(menu, T("Transfer requests"), _transferRequests, T("List for sale"), T("Refuse to list"),
+            T("List for sale puts the player on the transfer list immediately if the game allows it."),
             DialogSubject.transfer_request_bad_streak, DialogSubject.transfer_request_prestige_decline,
             DialogSubject.transfer_request_morale_collapse, DialogSubject.transfer_request_ambition_mismatch,
             DialogSubject.transfer_request_low_loyalty);
-        menu.Header("Squad and staff")
-            .EnumChoice("Scout player tips", _scouts, Offer, "Accept opens the offer window, so the skip stops there.")
-            .EnumChoice("Staff requests", _staff, Offer, "Training, sponsors, transfer budget and equipment. Accept is a promise you still have to keep.")
-            .EnumChoice("Benched players", _benched, v => v switch { OfferChoice.Decline => "Be patient", OfferChoice.Accept => "Promise to play", _ => "Ask me" },
-                "Players told to be patient too often ask to leave.");
-        RequestRow(menu, "Short starting five", _shortSquad, "Promise to fill the line-up", "Keep the line-up",
-            "You still have to fill all five places. Quality asks if you would need to sign someone. A broken promise hurts morale.", DialogSubject.mainsquad_not_full);
-        RequestRow(menu, "Inactive starters", _inactive, "Promise active starters", "Keep the starters",
-            "You still need every starter to become active or be replaced. A broken promise hurts morale.", DialogSubject.players_not_active);
-        RequestRow(menu, "Office complaints", _office, "Promise an upgrade", "Keep the office",
-            "You still have to equip a higher-level office. Quality checks the cost against the shop budget. A broken promise hurts morale.", DialogSubject.player_complaints_about_office);
-        menu.OnlyIf("   Promise only if", _officeIf, () => _office.Value == RequestChoice.Agree)
-            .Header("Training")
-            .EnumChoice("Training plans", _training, v => v switch { TrainingChoice.FillEmpty => "Fill empty plans", TrainingChoice.WeakestSkills => "Train weakest skills", TrainingChoice.RoleSkills => "Train skills for the role", _ => "Leave to me" },
-                "Covers both teams, for each trainer you employ. The last two keep every plan up to date, including ones you set yourself. Training for the role isn't proven to be better.");
+        menu.Header(T("Squad and staff"))
+            .EnumChoice(T("Scout player tips"), _scouts, NameOf, T("Accept opens the offer window, so the skip stops there."))
+            .EnumChoice(T("Staff requests"), _staff, NameOf, T("Training, sponsors, transfer budget and equipment. Accept is a promise you still have to keep."))
+            .EnumChoice(T("Benched players"), _benched, v => v switch { OfferChoice.Decline => T("Be patient"), OfferChoice.Accept => T("Promise to play"), _ => T("Ask me") },
+                T("Players told to be patient too often ask to leave."));
+        RequestRow(menu, T("Short starting five"), _shortSquad, T("Promise to fill the line-up"), T("Keep the line-up"),
+            T("You still have to fill all five places. Quality asks if you would need to sign someone. A broken promise hurts morale."), DialogSubject.mainsquad_not_full);
+        RequestRow(menu, T("Inactive starters"), _inactive, T("Promise active starters"), T("Keep the starters"),
+            T("You still need every starter to become active or be replaced. A broken promise hurts morale."), DialogSubject.players_not_active);
+        RequestRow(menu, T("Office complaints"), _office, T("Promise an upgrade"), T("Keep the office"),
+            T("You still have to equip a higher-level office. Quality checks the cost against the shop budget. A broken promise hurts morale."), DialogSubject.player_complaints_about_office);
+        menu.OnlyIf(T("   Promise only if"), _officeIf, () => _office.Value == RequestChoice.Agree)
+            .Header(T("Training"))
+            .EnumChoice(T("Training plans"), _training, v => v switch { TrainingChoice.FillEmpty => T("Fill empty plans"), TrainingChoice.WeakestSkills => T("Train weakest skills"), TrainingChoice.RoleSkills => T("Train skills for the role"), _ => T("Leave to me") },
+                T("Covers both teams, for each trainer you employ. The last two keep every plan up to date, including ones you set yourself. Training for the role isn't proven to be better."));
     }
 
     private void RequestRow(MenuPage page, string label, ConfigEntry<RequestChoice> setting, string positive, string negative,
@@ -165,8 +169,8 @@ internal sealed class Options
 
         var agree = setting == _transferRequests ? RequestChoice.ListForSale : RequestChoice.Agree;
         page.Resets(setting)
-            .Group(() => !HasNeutral(), rows => Add(rows, new[] { "Ask me", negative, positive }, new[] { RequestChoice.AskMe, RequestChoice.Decline, agree }));
-        page.Group(HasNeutral, rows => Add(rows, new[] { "Ask me", negative, "Defer the decision", positive },
+            .Group(() => !HasNeutral(), rows => Add(rows, new[] { T("Ask me"), negative, positive }, new[] { RequestChoice.AskMe, RequestChoice.Decline, agree }));
+        page.Group(HasNeutral, rows => Add(rows, new[] { T("Ask me"), negative, T("Defer the decision"), positive },
             new[] { RequestChoice.AskMe, RequestChoice.Decline, RequestChoice.Defer, agree }));
 
         void Add(MenuPage rows, string[] labels, RequestChoice[] choices) => rows
@@ -178,7 +182,7 @@ internal sealed class Options
     {
         if (_training.Value == TrainingChoice.Off) return;
         var plans = Training.Fill(replace: _training.Value != TrainingChoice.FillEmpty, forRole: _training.Value == TrainingChoice.RoleSkills);
-        if (plans > 0) Skips.Note(Plugin.Id, $"Set {plans} training plans");
+        if (plans > 0) Skips.Note(Plugin.Id, T(plans, "Set 1 training plan", $"Set {plans} training plans"));
     }
 
     internal BudgetType? FundsTarget => _funds.Value switch

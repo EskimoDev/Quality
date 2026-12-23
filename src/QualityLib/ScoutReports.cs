@@ -14,7 +14,7 @@ public static class ScoutReports
     /// </summary>
     public static event Func<DataPlayer, bool>? LeftOut
     {
-        add { Plugin.Need("what the scout reports on", typeof(ScoutCandidatesPatch), typeof(ScoutEmailPatch)); _leftOut += value; }
+        add { Plugin.Need(Mark("what the scout reports on"), typeof(ScoutCandidatesPatch), typeof(ScoutEmailPatch)); _leftOut += value; }
         remove => _leftOut -= value;
     }
     private static Func<DataPlayer, bool>? _leftOut;
@@ -39,7 +39,7 @@ public static class ScoutReports
         if (!_nobodyFits) return;
         _nobodyFits = false;
         var email = DataEmails.Emails.Snapshot().FindLast(e => e?.Content?.TryCast<ScoutRecomendationContent>() != null);
-        if (email != null) email.BodyBeforeContent = $"{email.BodyBeforeContent?.TrimEnd()}\n\nNobody I can recommend fits what you asked for, so this is my usual list.\n";
+        if (email != null) email.BodyBeforeContent = $"{email.BodyBeforeContent?.TrimEnd()}\n\n{T("Nobody I can recommend fits what you asked for, so this is my usual list.")}\n";
     }
 }
 

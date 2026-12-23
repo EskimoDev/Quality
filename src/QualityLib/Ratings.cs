@@ -13,7 +13,7 @@ public static class Ratings
         get => _onGamePages;
         set
         {
-            if (value) Plugin.Need("the HLTV-style rating", typeof(MapRatingPatch), typeof(StoredRatingPatch), typeof(MapHistoryPatch), typeof(PlayerPagePatch), typeof(TournamentHistoryPatch), typeof(ComparisonPatch),
+            if (value) Plugin.Need(Mark("the HLTV-style rating"), typeof(MapRatingPatch), typeof(StoredRatingPatch), typeof(MapHistoryPatch), typeof(PlayerPagePatch), typeof(TournamentHistoryPatch), typeof(ComparisonPatch),
                 typeof(TournamentRatingPatch), typeof(YearRatingPatch), typeof(PlayerListPatch), typeof(PlayerRowPatch), typeof(PlayerSortPatch),
                 typeof(SquadSeasonPatch), typeof(SquadRatingPatch));
             _onGamePages = value;

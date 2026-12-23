@@ -10,11 +10,11 @@ internal sealed class Tournaments
     // Best first. The game numbers them differently.
     private static readonly (TournamentType Tier, string Key, string Label)[] Tiers =
     {
-        (TournamentType.Major, "Major", "Majors"),
-        (TournamentType.T1, "Tier1", "Tier 1"),
-        (TournamentType.T2, "Tier2", "Tier 2"),
-        (TournamentType.T3, "Tier3", "Tier 3"),
-        (TournamentType.T4, "Tier4", "Tier 4"),
+        (TournamentType.Major, "Major", Mark("Majors")),
+        (TournamentType.T1, "Tier1", Mark("Tier 1")),
+        (TournamentType.T2, "Tier2", Mark("Tier 2")),
+        (TournamentType.T3, "Tier3", Mark("Tier 3")),
+        (TournamentType.T4, "Tier4", Mark("Tier 4")),
     };
 
     private sealed record Team(ConfigEntry<OfferChoice>[] Choices, ConfigEntry<int> WaitDays);
@@ -33,20 +33,20 @@ internal sealed class Tournaments
 
     internal void AddPage()
     {
-        var page = ModMenu.Page(Plugin.Id, "Quality").SubPage("Tournaments")
-            .Note("Answers invitations when you press Continue or skip. A team can only be in one tournament at a time, so better tiers come first. If both teams are invited to the same one, the main team gets it, unless a cheat lets both in.")
+        var page = ModMenu.Page(Plugin.Id, "Quality").SubPage(T("Tournaments"))
+            .Note(T("Answers invitations when you press Continue or skip. A team can only be in one tournament at a time, so better tiers come first. If both teams are invited to the same one, the main team gets it, unless a cheat lets both in."))
             .Group(() => Iamgri.IsHere, notes => notes
-                .Note("The iamgri mod's Realism Pack has invitations of its own, which these options can't answer. Reply to those on the tournament's page."));
-        AddTeam("Main team", _main);
-        AddTeam("Academy", _academy);
+                .Note(T("The iamgri mod's Realism Pack has invitations of its own, which these options can't answer. Reply to those on the tournament's page.")));
+        AddTeam(T("Main team"), _main);
+        AddTeam(T("Academy"), _academy);
 
         void AddTeam(string name, Team team)
         {
             page.Header(name);
             for (var i = 0; i < Tiers.Length; i++)
-                page.EnumChoice(Tiers[i].Label, team.Choices[i], v => v == OfferChoice.AskMe ? "Ask me" : v.ToString());
-            page.Slider("Wait for a better tier", team.WaitDays, 0, 30, v => v == 0 ? "Never" : $"{v} days",
-                "Skips a tournament if a better tier you accept opens within this time and the two would clash.");
+                page.EnumChoice(Tiers[i].Label, team.Choices[i], Options.NameOf);
+            page.Slider(T("Wait for a better tier"), team.WaitDays, 0, 30, v => v == 0 ? T("Never") : T(v, "1 day", $"{v} days"),
+                T("Skips a tournament if a better tier you accept opens within this time and the two would clash."));
         }
     }
 

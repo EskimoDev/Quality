@@ -27,17 +27,17 @@ internal sealed class Faster
     private void Apply() => (Speed.PauseBetweenDays, Speed.FasterTransferMarket, Speed.FasterMessages, Speed.FasterPictures, Speed.FasterTrophies, Speed.FasterScouting, Speed.SkipIntro, Speed.FewerAutosaves) =
         (_pause.Value / 1000f, _market.Value, _messages.Value, _pictures.Value, _trophies.Value, _scouting.Value, _intro.Value, _autosaves.Value);
 
-    internal void AddPage() => ModMenu.Page(Plugin.Id, "Quality").SubPage("Speed")
-        .Note("Makes the game itself faster.")
-        .Header("Skipping days")
-        .Slider("Pause between days", _pause, 0, 1000, ms => ms == 1000 ? "1 s (normal)" : ms == 0 ? "None" : $"{ms / 1000f:0.0#} s", "The game waits this long after every day, with nothing going on.")
-        .Toggle("Faster transfer market", _market, "The other clubs' transfers take the longest. This stops the game working out the same players' strength again and again.")
-        .Toggle("Fewer autosaves", _autosaves, "Saves every three days on ordinary Continue. Match saves, month changes and the end of a skip still save. A crash or power cut can lose more progress.")
-        .Header("Pages")
-        .Toggle("Faster Mail and Talk", _messages, "The game draws the whole list again each time you open a message. This draws only the ones that changed.")
-        .Toggle("Faster portraits and logos", _pictures, "Stops the game looking on disk again and again for custom pictures that aren't there.")
-        .Toggle("Faster trophy boards", _trophies, "A club's details and Statistics open every past season to show trophies. This remembers them after the first time.")
-        .Toggle("Faster Scouting", _scouting, "For every price on the list the game ranks that player's whole team again. This ranks each team once. Prices stay the same.")
-        .Header("Starting the game")
-        .Toggle("Skip the intro", _intro, "Goes straight to the main menu, without the opening video. Counts from the next start.");
+    internal void AddPage() => ModMenu.Page(Plugin.Id, "Quality").SubPage(T("Speed"))
+        .Note(T("Makes the game itself faster."))
+        .Header(T("Skipping days"))
+        .Slider(T("Pause between days"), _pause, 0, 1000, ms => ms == 1000 ? T("1 s (normal)") : ms == 0 ? T("None") : T($"{ms / 1000f:0.0#} s"), T("The game waits this long after every day, with nothing going on."))
+        .Toggle(T("Faster transfer market"), _market, T("The other clubs' transfers take the longest. This stops the game working out the same players' strength again and again."))
+        .Toggle(T("Fewer autosaves"), _autosaves, T("Saves every three days on ordinary Continue. Match saves, month changes and the end of a skip still save. A crash or power cut can lose more progress."))
+        .Header(T("Pages"))
+        .Toggle(T("Faster Mail and Talk"), _messages, T("The game draws the whole list again each time you open a message. This draws only the ones that changed."))
+        .Toggle(T("Faster portraits and logos"), _pictures, T("Stops the game looking on disk again and again for custom pictures that aren't there."))
+        .Toggle(T("Faster trophy boards"), _trophies, T("A club's details and Statistics open every past season to show trophies. This remembers them after the first time."))
+        .Toggle(T("Faster Scouting"), _scouting, T("For every price on the list the game ranks that player's whole team again. This ranks each team once. Prices stay the same."))
+        .Header(T("Starting the game"))
+        .Toggle(T("Skip the intro"), _intro, T("Goes straight to the main menu, without the opening video. Counts from the next start."));
 }

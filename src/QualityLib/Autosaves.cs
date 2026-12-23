@@ -7,7 +7,7 @@ namespace QualityLib;
 
 internal static class Autosaves
 {
-    private const string Part = "fewer autosaves";
+    private static readonly string Part = Mark("fewer autosaves");
     private const float QuitTimeout = 10f;
     internal sealed record Deferred(int Career, string Slot, IntPtr Club);
 

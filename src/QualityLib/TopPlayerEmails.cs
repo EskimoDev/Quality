@@ -52,7 +52,7 @@ public static class TopPlayerEmails
         if (_view != null && _view.gameObject.activeInHierarchy && _content != null) _view.Init(_content); // Gone after leaving the career.
     });
 
-    private static void Attach() => Plugin.Need("ratings in the email about the top 20", typeof(TopPlayerEmailPatch));
+    private static void Attach() => Plugin.Need(Mark("ratings in the email about the top 20"), typeof(TopPlayerEmailPatch));
 
     private static PlayerStats? StatsFor(PlayerOfYearAwardContent? content) =>
         _showRating && content?.PlayerId is { Length: > 0 } id && Seasons.Of(id, content.Year)?.All is { Maps: > 0 } stats ? stats : null;
@@ -74,8 +74,8 @@ public static class TopPlayerEmails
             && view._matchMvpLabel != null && view._matchMvpValue != null)
         {
             _changed = true;
-            (view._pointsLabel.text, view._pointsValue.text) = ("EMTV rating", $"{stats.Rating:0.00}");
-            (view._matchMvpLabel.text, view._matchMvpValue.text) = ("ADR", $"{stats.DamagePerRound:0}");
+            (view._pointsLabel.text, view._pointsValue.text) = (T("EMTV rating"), T($"{stats.Rating:0.00}"));
+            (view._matchMvpLabel.text, view._matchMvpValue.text) = (T("ADR"), T($"{stats.DamagePerRound:0}"));
         }
         DrawButtons(view, content.Year);
     });
@@ -102,7 +102,7 @@ public static class TopPlayerEmails
         for (var i = 0; i < shown.Count; i++)
         {
             var entry = shown[i];
-            var (rect, text) = Ui.Button(bar, $"{entry.ModId}.{entry.Caption}", entry.Caption, Ui.Kind.Field, () => entry.OnClick(year));
+            var (rect, text) = Ui.Button(bar, $"{entry.ModId}.{entry.Caption}", Translations.Of(entry.ModId).Text(entry.Caption), Ui.Kind.Field, () => entry.OnClick(year));
             text.fontSize = 16f;
             Ui.Place(rect, 0f, i * (height + gap), width, height);
         }

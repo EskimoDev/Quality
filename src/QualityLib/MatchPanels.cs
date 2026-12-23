@@ -19,7 +19,7 @@ public static class MatchPanels
     /// <param name="order">Panels with a lower number come first.</param>
     public static void Add(string modId, Func<bool> isShown, Action<DataMatch, Panel> draw, int order = 0)
     {
-        Plugin.Need("panels before a match", typeof(MatchWindowPatch));
+        Plugin.Need(Mark("panels before a match"), typeof(MatchWindowPatch));
         All.Add(new(modId, isShown, draw, order));
     }
 

@@ -115,7 +115,7 @@ public sealed class MenuPage
     internal MenuPage PlainText(string text) => Add(new NoteRow(() => text, IsPlain: true));
 
     /// <summary>Says why a feature is off, only while the other mod is running. It is a group of its own, so it can't be placed inside another.</summary>
-    public MenuPage OffWhile(Conflict conflict) => Group(() => conflict.IsActive, page => page.Note(() => conflict.Text));
+    public MenuPage OffWhile(Conflict conflict) => Group(() => conflict.IsActive, page => page.Note(() => conflict.Say(ModId)));
 
     /// <summary>A fact with its value on the right, such as a result or an amount.</summary>
     /// <param name="good">False shows the value as bad news, such as a loss.</param>
@@ -171,12 +171,12 @@ public sealed class MenuPage
     /// <param name="show">Turns the value into the text shown beside the slider, such as v => $"{v}%".</param>
     public MenuPage Slider(string label, ConfigEntry<int> setting, int min, int max, Func<int, string>? show = null, string help = "") =>
         Add(new SliderRow(label, help, min, max, true, () => setting.Value, v => setting.Value = (int)Math.Round(v),
-            v => show?.Invoke((int)Math.Round(v)) ?? Math.Round(v).ToString(CultureInfo.CurrentCulture))).Uses(setting);
+            v => show?.Invoke((int)Math.Round(v)) ?? Math.Round(v).ToString(Translations.Culture))).Uses(setting);
 
     /// <summary>A slider for decimal numbers.</summary>
     public MenuPage Slider(string label, ConfigEntry<float> setting, float min, float max, Func<float, string>? show = null, string help = "") =>
         Add(new SliderRow(label, help, min, max, false, () => setting.Value, v => setting.Value = v,
-            v => show?.Invoke(v) ?? v.ToString("0.##", CultureInfo.CurrentCulture))).Uses(setting);
+            v => show?.Invoke(v) ?? v.ToString("0.##", Translations.Culture))).Uses(setting);
 
     /// <summary>A text box. Saved when the player presses Enter or clicks elsewhere.</summary>
     public MenuPage Text(string label, ConfigEntry<string> setting, string help = "") =>
@@ -191,13 +191,15 @@ public sealed class MenuPage
     public MenuPage OnlyIf<T>(string label, OnlyIf<T> condition, Func<bool> shown, string help = "") => this
         .Group(shown, page => page.AddChoice(label, condition.Fact, condition.Choices, null, help))
         .Group(() => shown() && condition.IsSet, page => page
-            .Choice("   is", new[] { "At least", "At most" }, () => condition.Above.Value ? 0 : 1, i => condition.Above.Value = i == 0)
+            // Translators: two rows below each other, such as "is: At least" and "this amount: 200K", after a row such as "Accept only if: Wage budget"
+            .Choice(Words.T("   is"), new[] { Words.T("At least"), Words.T("At most") }, () => condition.Above.Value ? 0 : 1, i => condition.Above.Value = i == 0)
             .Resets(condition.Above)
-            .Text("   this amount", condition.Amount, "Such as 50000, 200K or 1.5M."))
+            // Translators: two rows below each other, such as "is: At least" and "this amount: 200K", after a row such as "Accept only if: Wage budget"
+            .Text(Words.T("   this amount"), condition.Amount, Words.T("Such as 50000, 200K or 1.5M.")))
         .Group(() => shown() && !condition.IsReadable, page => page
             .Note(() => Conditions.Read(condition.Amount.Value) == null
-                ? $"\"{condition.Amount.Value}\" isn't an amount Quality can read, so you will be asked every time."
-                : $"\"{condition.Fact.Value}\" isn't one of the choices, so you will be asked every time."));
+                ? Words.T($"\"{condition.Amount.Value}\" isn't an amount Quality can read, so you will be asked every time.")
+                : Words.T($"\"{condition.Fact.Value}\" isn't one of the choices, so you will be asked every time.")));
 
     /// <summary>A button that runs something.</summary>
     public MenuPage Button(string label, string caption, Action onClick, string help = "") => Add(new ButtonRow(label, help, caption, onClick));
@@ -296,7 +298,7 @@ internal sealed record PanelRow(Action<Panel> Draw) : MenuRow
         catch (Exception e)
         {
             Plugin.Logger.LogError($"Could not draw a panel in the menu: {e}");
-            panel.Note("This part could not be drawn. The log has the details.");
+            panel.Note(T("This part could not be drawn. The log has the details."));
         }
         Ui.SetHeight(box, panel.Height);
         return panel;

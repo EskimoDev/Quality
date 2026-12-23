@@ -39,7 +39,7 @@ public readonly struct ChatQuestion
 public static class Chats
 {
     private const int MaxChats = 50, MaxSteps = 40;
-    private static readonly Rules<Func<ChatQuestion, ChatReply>> Registered = new("chat", "chats");
+    private static readonly Rules<Func<ChatQuestion, ChatReply>> Registered = new("chat", Mark("chats"));
 
     /// <summary>Adds a rule. The first rule that does not return Leave decides, including for follow-up questions.</summary>
     public static void Register(string modId, Func<ChatQuestion, ChatReply> rule) => Registered.Add(modId, rule);
@@ -159,17 +159,36 @@ public static class Chats
         var name = Skips.NameOf(talk.User);
         var note = subject switch
         {
-            DialogSubject.user_sick => $"Acknowledged illness reported by {name}",
-            DialogSubject.user_injured => $"Acknowledged injury reported by {name}",
-            DialogSubject.treatment_of_the_injured => $"Physio {name}: " + (plan.Reply switch
+            DialogSubject.user_sick => T($"Acknowledged illness reported by {name}"),
+            DialogSubject.user_injured => T($"Acknowledged injury reported by {name}"),
+            DialogSubject.treatment_of_the_injured => plan.Reply switch
             {
-                ChatReply.Yes => "Let them recover", ChatReply.No => "Keep playing", _ => "Assess first",
-            }),
-            _ => $"Said {plan.Reply.ToString().ToLowerInvariant()} to {name}: {Skips.Plain(subject.ToString())}",
+                ChatReply.Yes => T($"Physio {name}: Let them recover"), ChatReply.No => T($"Physio {name}: Keep playing"), _ => T($"Physio {name}: Assess first"),
+            },
+            _ => plan.Reply switch
+            {
+                ChatReply.Yes => T($"Said yes to {name}: {NameOf(subject)}"), ChatReply.No => T($"Said no to {name}: {NameOf(subject)}"), _ => T($"Said maybe to {name}: {NameOf(subject)}"),
+            },
         };
         Skips.Note(plan.Mod, note);
         return true;
     }
+
+    /// <summary>What a chat is about. The game has no words for these, so they are its own names for them.</summary>
+    private static string NameOf(DialogSubject subject) => T(Skips.Plain(subject.ToString()));
+
+    // The ones a rule is likely to answer, so that they are in the language files.
+    // Translators: what a chat was about, as in "Said yes to Nick: five star hotel"
+    private static readonly string[] Subjects =
+    {
+        Mark("contract renewal"), Mark("contract renewal newcomer"), Mark("psychological help"), Mark("mainsquad not full"), Mark("players not active"),
+        Mark("player complaints about office"), Mark("transfer request bad streak"), Mark("transfer request prestige decline"),
+        Mark("transfer request morale collapse"), Mark("transfer request ambition mismatch"), Mark("transfer request low loyalty"), Mark("vacation"),
+        Mark("wage demand"), Mark("business class tickets"), Mark("five star hotel"), Mark("training stopped due to event"), Mark("photoshoot"),
+        Mark("charity stream"), Mark("social media promotion"), Mark("technical training of the team"), Mark("psychology training of the team"),
+        Mark("physio training of the team"), Mark("sponsors needed"), Mark("sponsors better"), Mark("increase the transfer budget"),
+        Mark("purchasing new peripherals"), Mark("bench sitting"), Mark("fire sale news"), Mark("form surge interest"), Mark("contract expiry interest"),
+    };
 
     private static bool OfferIsOpen()
     {

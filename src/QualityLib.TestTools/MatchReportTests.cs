@@ -51,7 +51,7 @@ internal static class MatchReportTests
         ModMenu.Close();
     }
 
-    internal static Button? ReportButton() => Active<Button>().FirstOrDefault(b => b.name == "Report" && b.transform.parent.name == "QualityMatchPanel");
+    internal static Button? ReportButton() => Active<Button>().FirstOrDefault(b => b.name == Translations.Of("eskimodev.quality").Text("Report") && b.transform.parent.name == "QualityMatchPanel");
     internal static bool IsReportOpen => MenuWindow.Current?.Page.Title == "Match report";
 
     /// <summary>Whether the parts that glow behind the logos are drawn. Null if some are and some aren't.</summary>

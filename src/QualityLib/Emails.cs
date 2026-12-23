@@ -23,7 +23,7 @@ public enum EmailReply
 /// </summary>
 public static class Emails
 {
-    private static readonly Rules<Func<DataEmail, EmailReply>> Registered = new("email", "emails");
+    private static readonly Rules<Func<DataEmail, EmailReply>> Registered = new("email", Mark("emails"));
 
     /// <summary>Adds a rule. The first rule that does not return Leave decides.</summary>
     public static void Register(string modId, Func<DataEmail, EmailReply> rule) => Registered.Add(modId, rule);
@@ -39,8 +39,8 @@ public static class Emails
             var fine = email.Content.TryCast<LawsuitEmailContent>()?.LawsuitData?.FineAmount;
             if (reply == EmailReply.Confirm) email.Content.Actions.Confirm();
             else email.Content.Actions.Cancel();
-            Skips.Note(mod, fine is { } claim ? reply == EmailReply.Confirm ? $"Went to court over a claim of ${claim:N0}" : $"Settled a claim of ${claim:N0} for half"
-                : $"{(reply == EmailReply.Confirm ? "Confirmed" : "Declined")}: {Skips.Plain(email.Subject)}");
+            Skips.Note(mod, fine is { } claim ? reply == EmailReply.Confirm ? T($"Went to court over a claim of ${claim:N0}") : T($"Settled a claim of ${claim:N0} for half")
+                : reply == EmailReply.Confirm ? T($"Confirmed: {Skips.Plain(email.Subject)}") : T($"Declined: {Skips.Plain(email.Subject)}"));
         }
     }
 
@@ -105,7 +105,7 @@ public static class TransferNews
         get => _days;
         set
         {
-            if (value != 1) Plugin.Need("transfer news once a week", typeof(TransferNewsPatch));
+            if (value != 1) Plugin.Need(Mark("transfer news once a week"), typeof(TransferNewsPatch));
             _days = value;
         }
     }

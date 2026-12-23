@@ -38,6 +38,7 @@ public sealed class CareerData<T> : CareerFile where T : class, new()
 /// <summary>What every <see cref="CareerData{T}"/> has in common.</summary>
 public abstract class CareerFile
 {
+    internal const string Folder = "Mods";
     private protected static readonly JsonSerializerOptions Format = new() { WriteIndented = true, IncludeFields = true };
     private static readonly List<CareerFile> All = new();
 
@@ -53,7 +54,7 @@ public abstract class CareerFile
 
     private protected abstract byte[]? Bytes { get; }
 
-    internal string FilePath => Path.Combine(BackupStorage.GetSlotPath(SlotController.CurrentSlot), "Mods", _modId + ".json");
+    internal string FilePath => Path.Combine(BackupStorage.GetSlotPath(SlotController.CurrentSlot), Folder, _modId + ".json");
 
     private protected TData? Read<TData>() where TData : class
     {
@@ -117,15 +118,45 @@ internal static class SaveStartedPatch
     }
 }
 
-/// <summary>Runs on the game's own save thread, and only if everything before it was written.</summary>
-[HarmonyPatch(typeof(SaveWriter), nameof(SaveWriter.Write))]
+/// <summary>
+/// Runs on the game's own save thread, and writes only if everything before it was written. SaveWriter.Write, which this calls, must stay
+/// unpatched: the loader swallows an error in a patched function. The game needs that error to tell the player, and to save the same matches
+/// again next time.
+/// </summary>
+[HarmonyPatch(typeof(SaveWriter), nameof(SaveWriter.Run))]
 internal static class SaveWrittenPatch
 {
     private static void Postfix(SaveWriter.Job? job, bool __runOriginal)
     {
-        if (job == null || !SaveStartedPatch.Waiting.TryRemove(job.Pointer, out var save) || !__runOriginal) return;
+        // Looked at first: the game keeps the error here only until its main thread hears of it, which can be right now.
+        var failed = SaveWriter._failure != null;
+        if (job == null || !SaveStartedPatch.Waiting.TryRemove(job.Pointer, out var save) || !__runOriginal || failed) return;
         var complete = true;
         foreach (var (path, bytes) in save.Copies) complete &= CareerFile.Write(path, bytes);
         if (complete && save.Deferred != null) Autosaves.Written(save.Deferred);
+    }
+}
+
+/// <summary>
+/// The game copies the career's folder to its backups before each save, and one file it can't read stops the whole save. That must never be a mod's
+/// file, so while another program holds one, it's left out of the backup.
+/// </summary>
+[HarmonyPatch(typeof(BackupStorage), nameof(BackupStorage.IsSameFile))]
+internal static class BackupPatch
+{
+    private static bool Prefix(string? __0, ref bool __result)
+    {
+        try
+        {
+            if (__0 == null || Path.GetFileName(Path.GetDirectoryName(__0)) != CareerFile.Folder) return true;
+            using var file = new FileStream(__0, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+            return true;
+        }
+        catch (Exception e)
+        {
+            Plugin.Logger.LogWarning($"{Path.GetFileName(__0)} is left out of this backup, because it can't be read: {e.Message}");
+            __result = true; // The game doesn't copy a file that hasn't changed.
+            return false;
+        }
     }
 }

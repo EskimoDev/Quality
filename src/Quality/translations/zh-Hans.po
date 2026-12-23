@@ -1,0 +1,3721 @@
+# Quality in Simplified Chinese.
+#
+# Is something wrong? Change the text between the quotes after msgstr, and leave msgid as it is.
+# Keep {0}, {1} and so on: the game puts a name or a number there. They may move to another place.
+# A text with nothing after msgstr stays English. More: https://eskimodev.github.io/Quality/correct-a-translation
+msgid ""
+msgstr ""
+"Language: zh-Hans\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. {0} = EnoughMaps, which is 10
+#: Averages.cs
+msgid "The ends are the lowest and highest of everyone with at least {0} maps."
+msgstr "两端分别为至少打过 {0} 张地图的选手中的最低值和最高值。"
+
+#: Averages.cs
+msgid "The ends are the lowest and highest of everyone who played."
+msgstr "两端分别为所有上场选手中的最低值和最高值。"
+
+#. {0} = write(average)
+#: Averages.cs
+msgid "average {0}"
+msgstr "平均 {0}"
+
+#. Name of a page in the menu, at most 22 letters
+#. Option in the menu
+#: Cheats.cs
+msgid "Cheats"
+msgstr "作弊"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Money, skill, morale and fitness changes are saved in your career and can't be undone."
+msgstr "资金、技能、士气和体能的改动会存入生涯，无法撤销。"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Cheat mode"
+msgstr "作弊模式"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Keeps this page one click or key away while you play."
+msgstr "游戏中点一下鼠标或按一下键就能打开本页。"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Cheats key"
+msgstr "作弊快捷键"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Opens and closes this page. There is also a Cheats button at the top of the screen."
+msgstr "打开或关闭本页。屏幕顶部也有“作弊”按钮。"
+
+#. Heading
+#. Column title, at most 6 letters
+#. Column title, at most 25 letters
+#: Cheats.cs LoanWatch.cs PlayerCareer.cs Summary.cs TeamPage.cs WinRecord.cs
+msgid "Matches"
+msgstr "比赛"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Main team matches"
+msgstr "主队比赛"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Works for skipped and watched matches."
+msgstr "无论跳过还是观看比赛都有效。"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Academy matches"
+msgstr "青训队比赛"
+
+#. Heading
+#: Cheats.cs
+msgid "Deals"
+msgstr "交易"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Academy at any age"
+msgstr "青训营不限年龄"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Move or sign older players for your academy. You still need room and a deal they accept."
+msgstr "可以将超龄选手调入青训营，也可以直接签下他们。青训营仍需有空位，选手也得同意。"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Offers always accepted"
+msgstr "报价总会被接受"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Transfers, loans, contracts and the price you ask when selling. Players who have just moved or agreed to join someone else still refuse."
+msgstr "适用于转会、租借、合同和出售时的要价。刚转会或已同意加盟其他俱乐部的选手仍会拒绝。"
+
+#. Explanation
+#: Cheats.cs
+msgid "With the iamgri mod's Realism Pack, players still refuse a wage far below what they expect."
+msgstr "启用 iamgri 模组的 Realism Pack 后，如果开出的工资远低于选手预期，选手仍会拒绝。"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Sponsors always sign"
+msgstr "赞助商总会签约"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Your rating no longer matters. The game's limit on how many you can have stays."
+msgstr "你的评分不再影响签约。游戏对赞助商数量的限制仍然有效。"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Free shop"
+msgstr "商店免费购物"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Basecamps, gear and everything else in the shop cost nothing."
+msgstr "基地、外设和商店里的其他商品全部免费。"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Unlock the whole shop"
+msgstr "解锁整个商店"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Buy any item, whatever the level of your basecamp."
+msgstr "无论基地等级如何，都能购买任意商品。"
+
+#. Explanation
+#: Cheats.cs
+msgid "The iamgri mod's own shop page keeps items locked, so \"Unlock the whole shop\" does nothing there."
+msgstr "iamgri 模组自带的商店页面仍会锁定商品，“解锁整个商店”在那里无效。"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Sponsor goals"
+msgstr "赞助商目标"
+
+#. Button, at most 28 letters
+#: Cheats.cs
+msgid "Complete all"
+msgstr "全部完成"
+
+#. Heading
+#: Cheats.cs
+msgid "Players and staff"
+msgstr "选手和员工"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "See every player's skills"
+msgstr "查看所有选手的技能"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Ignores your scout's level."
+msgstr "不受球探等级限制。"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "No injuries or illness"
+msgstr "不会受伤或生病"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Covers the main team and the academy."
+msgstr "对主队和青训队均有效。"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Best morale"
+msgstr "士气最高"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Raises everyone's morale and keeps it there, which also prevents burnout."
+msgstr "将所有人的士气提升至最高并保持，防止出现倦怠。"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Top form"
+msgstr "最佳状态"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Keeps every player in their best form."
+msgstr "让所有选手始终保持最佳状态。"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Full fitness"
+msgstr "体能满值"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Everyone is fit every day. Anyone injured, on holiday or at an event comes straight back."
+msgstr "所有人每天都体能充沛。受伤、休假或参加活动的人会立即归队。"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Full language cohesion"
+msgstr "语言 co-hesion 满值"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Players understand each other perfectly, wherever they are from."
+msgstr "无论来自哪里，选手之间都能顺畅沟通。"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Loyal players"
+msgstr "选手忠诚"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Nobody asks to leave, for more playing time or for a higher wage."
+msgstr "没人会要求离队、增加上场时间或加薪。"
+
+#. Heading
+#: Cheats.cs
+msgid "Longer skips"
+msgstr "跳过更多天数"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Longest skip"
+msgstr "最多跳过"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs
+msgid "7 days (normal)"
+msgstr "7 天（常规）"
+
+#. Choice in the options menu, at most 28 letters
+#. {0} = days
+#. {0} = v
+#: Cheats.cs ComingUp.cs Roster.cs StopSkip.cs Summary.cs Tournaments.cs
+msgid "1 day"
+msgid_plural "{0} days"
+msgstr[0] "{0} 天"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Skips still stop for anything you have to answer."
+msgstr "遇到必须由你回复的事项时，仍会停止跳过。"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Skip to date"
+msgstr "跳至日期"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Year-month-day, such as 2026-08-31. Leave empty to turn off."
+msgstr "按年-月-日填写，例如 2026-08-31。留空即可关闭。"
+
+#. Heading
+#: Cheats.cs
+msgid "Set off an event"
+msgstr "触发事件"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Event"
+msgstr "事件"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs
+msgid "Legal case"
+msgstr "法律案件"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs
+msgid "Media revenue"
+msgstr "媒体收入"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs
+msgid "Scout report"
+msgstr "球探报告"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs
+msgid "Scout tip"
+msgstr "球探推荐"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs
+msgid "Tournament invitation"
+msgstr "锦标赛邀请"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Selected event"
+msgstr "所选事件"
+
+#. Button, at most 28 letters
+#: Cheats.cs
+msgid "Send now"
+msgstr "立即发送"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Invitations go to the team chosen below."
+msgstr "邀请将发给下方选中的战队。"
+
+#. Heading
+#: Cheats.cs Options.cs Summary.cs
+msgid "Money"
+msgstr "资金"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Budget"
+msgstr "预算"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Amount"
+msgstr "金额"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Add money"
+msgstr "增加资金"
+
+#. Button, at most 28 letters
+#: Cheats.cs
+msgid "Add"
+msgstr "添加"
+
+#. Heading
+#: Cheats.cs
+msgid "Change people now"
+msgstr "立即调整选手和员工"
+
+#. Option in the menu
+#: Cheats.cs HallOfFame.cs PlayerCareer.cs
+msgid "Team"
+msgstr "战队"
+
+#. Choice in the options menu, at most 28 letters
+#. Button, at most 28 letters
+#: Cheats.cs ContractWindow.cs Tournaments.cs
+msgid "Main team"
+msgstr "主队"
+
+#. Choice in the options menu, at most 28 letters
+#. Button, at most 28 letters
+#: Cheats.cs ContractWindow.cs Tournaments.cs
+msgid "Academy"
+msgstr "青训营"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Who the buttons below apply to."
+msgstr "下方按钮对所选战队生效。"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Player skills and potential"
+msgstr "选手技能和潜力"
+
+#. Button, at most 28 letters
+#: Cheats.cs
+msgid "Set to maximum"
+msgstr "设为最高"
+
+#. {0} = team, {1} = n
+#: Cheats.cs
+msgid "{0}: 1 player at maximum skill."
+msgid_plural "{0}: {1} players at maximum skill."
+msgstr[0] "{0}：{1} 名选手的技能已达最高。"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Staff skills"
+msgstr "员工技能"
+
+#. {0} = team, {1} = n
+#: Cheats.cs
+msgid "{0}: 1 staff member at maximum skill."
+msgid_plural "{0}: {1} staff at maximum skill."
+msgstr[0] "{0}：{1} 名员工的技能已达最高。"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Morale"
+msgstr "士气"
+
+#. {0} = team, {1} = n
+#: Cheats.cs
+msgid "{0}: 1 person at best morale."
+msgid_plural "{0}: {1} people at best morale."
+msgstr[0] "{0}：{1} 人的士气已达最高。"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Injuries, holidays and events"
+msgstr "伤病、休假和活动"
+
+#. Button, at most 28 letters
+#: Cheats.cs
+msgid "Bring everyone back"
+msgstr "全员归队"
+
+#. {0} = team, {1} = n
+#: Cheats.cs
+msgid "{0}: 1 person brought back."
+msgid_plural "{0}: {1} people brought back."
+msgstr[0] "{0}：{1} 人已归队。"
+
+#. Heading
+#: Cheats.cs
+msgid "Ranking and invitations"
+msgstr "排名与邀请"
+
+#. Explanation
+#: Cheats.cs
+msgid "These apply only while they are on. Turn them off and the game's own ranking returns."
+msgstr "以下选项仅在开启时生效。关闭后将恢复游戏原有的排名。"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Main team ranking points"
+msgstr "主队排名积分"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "The fewest points the main team can have."
+msgstr "主队的最低积分。"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Academy ranking points"
+msgstr "青训队排名积分"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "The fewest points the academy can have."
+msgstr "青训队的最低积分。"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Invite main team to everything"
+msgstr "所有赛事都邀请主队"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Invitations ignore the ranking."
+msgstr "邀请不受排名限制。"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Invite academy to everything"
+msgstr "所有赛事都邀请青训队"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Both teams in one tournament"
+msgstr "两队参加同一赛事"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Normally only one of them can enter. Sign the second team up with its own invitation in Mail."
+msgstr "通常只能有一支队伍参赛。请在“邮件”中用另一队收到的邀请为该队报名。"
+
+#: Cheats.cs
+msgid "Skip to date isn't a date the mod can read. Write it like 2026-08-31."
+msgstr "模组无法识别“跳至日期”中的日期。请按 2026-08-31 的格式填写。"
+
+#: Cheats.cs
+msgid "Off"
+msgstr "关闭"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs Options.cs
+msgid "Transfers"
+msgstr "转会"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs Options.cs
+msgid "Wages"
+msgstr "工资"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs Options.cs
+msgid "Marketing"
+msgstr "营销"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs Options.cs
+msgid "Operating"
+msgstr "运营"
+
+#: Cheats.cs
+msgid "Always win"
+msgstr "必胜"
+
+#: Cheats.cs
+msgid "Always lose"
+msgstr "必败"
+
+#: Cheats.cs
+msgid "Normal"
+msgstr "正常"
+
+#: Cheats.cs
+msgid "Your sponsors have no open goals."
+msgstr "赞助商没有待完成的目标。"
+
+#. {0} = goals
+#: Cheats.cs
+msgid "Completed 1 sponsor goal."
+msgid_plural "Completed {0} sponsor goals."
+msgstr[0] "已完成 {0} 个赞助商目标。"
+
+#: Cheats.cs
+msgid "A legal case has arrived."
+msgstr "收到一起法律案件。"
+
+#: Cheats.cs
+msgid "No legal case could be sent."
+msgstr "未能发送法律案件。"
+
+#: Cheats.cs
+msgid "Media revenue has arrived."
+msgstr "媒体收入已到账。"
+
+#: Cheats.cs
+msgid "No media revenue could be sent."
+msgstr "未能发放媒体收入。"
+
+#: Cheats.cs
+msgid "Your scout has sent a report."
+msgstr "球探已发来报告。"
+
+#: Cheats.cs
+msgid "You need a scout first."
+msgstr "你得先有一名球探。"
+
+#: Cheats.cs
+msgid "Your scout has a tip for you."
+msgstr "球探有了新的推荐。"
+
+#: Cheats.cs
+msgid "Your club has no academy."
+msgstr "你的俱乐部没有青训营。"
+
+#: Cheats.cs
+msgid "There is no tournament left to invite you to."
+msgstr "已没有可邀请你参加的赛事。"
+
+#. {0} = team.Name, {1} = tournament.Name
+#: Cheats.cs
+msgid "{0} is invited to {1}."
+msgstr "{0} 已受邀参加 {1}。"
+
+#: Cheats.cs
+msgid "The game can't handle more money than this."
+msgstr "游戏无法处理更多的资金。"
+
+#. {0} = added, {1} = NameOf(_budget)
+#: Cheats.cs
+msgid "Added ${0} to {1}."
+msgstr "已为“{1}”增加 ${0}。"
+
+#: Cheats.cs
+msgid "Load a career first."
+msgstr "请先加载生涯。"
+
+#. Option in the menu
+#. Name of a page in the menu, at most 22 letters
+#. Title of a window
+#: ComingUp.cs ContractWindow.cs
+msgid "Contracts"
+msgstr "合同工作"
+
+#. Explanation under an option
+#: ComingUp.cs
+msgid "Players and staff, in the main team and the academy."
+msgstr "主队和青训队的选手及员工。"
+
+#. Option in the menu
+#: ComingUp.cs
+msgid "Days ahead for contracts"
+msgstr "合同提前显示天数"
+
+#. Option in the menu
+#: ComingUp.cs
+msgid "Loans"
+msgstr "租借"
+
+#. Explanation under an option
+#: ComingUp.cs
+msgid "Players and staff you have on loan, and yours at other clubs."
+msgstr "包括你租入的选手和员工，以及你租给其他俱乐部的人员。"
+
+#: ComingUp.cs
+msgid "Promises"
+msgstr "承诺"
+
+#. Option in the menu
+#. Name of a page in the menu, at most 22 letters
+#: ComingUp.cs Tournaments.cs
+msgid "Tournaments"
+msgstr "赛事"
+
+#. Explanation under an option
+#: ComingUp.cs
+msgid "Only those your main team or academy is in."
+msgstr "仅显示主队或青训队参与的事项。"
+
+#. Option in the menu
+#: ComingUp.cs
+msgid "Days ahead for the rest"
+msgstr "其他事项提前显示天数"
+
+#: ComingUp.cs
+msgid "overdue"
+msgstr "已逾期"
+
+#: ComingUp.cs Roster.cs
+msgid "today"
+msgstr "今天"
+
+#. Explanation
+#: ComingUp.cs
+msgid "Nothing runs out or starts soon."
+msgstr "近期没有到期或开始的事项。"
+
+#. Button, at most 28 letters
+#. {0} = items.Count - MostRows
+#. {0} = found.Count - MostLines
+#: ComingUp.cs StopSkip.cs
+msgid "and {0} more"
+msgstr "另有 {0} 项"
+
+#. Title of a window
+#. Option in the menu
+#: ComingUp.cs Home.cs
+msgid "Coming up"
+msgstr "近期事项"
+
+#. Column title, at most 24 letters
+#. Column title
+#: ComingUp.cs ContractWindow.cs
+msgid "Name"
+msgstr "名称"
+
+#. Column title
+#: ComingUp.cs
+msgid "What"
+msgstr "事项"
+
+#. Column title, at most 14 letters
+#. Column title, at most 17 letters
+#: ComingUp.cs MatchReport.cs TeamPage.cs
+msgid "Date"
+msgstr "日期"
+
+#. Column title, at most 11 letters
+#: ComingUp.cs
+msgid "Days to go"
+msgstr "剩余天数"
+
+#: ComingUp.cs
+msgid "academy staff contract ends"
+msgstr "青训营员工合同到期"
+
+#: ComingUp.cs
+msgid "academy contract ends"
+msgstr "青训合同到期"
+
+#: ComingUp.cs
+msgid "staff contract ends"
+msgstr "员工合同到期"
+
+#: ComingUp.cs
+msgid "contract ends"
+msgstr "合同到期"
+
+#. {0} = Club(LoanEngine.ResolveLoanParentId(person.Contract))
+#: ComingUp.cs
+msgid "returns to {0}"
+msgstr "返回 {0}"
+
+#. {0} = Club(person.TeamId)
+#: ComingUp.cs
+msgid "back from {0}"
+msgstr "从 {0} 归队"
+
+#: ComingUp.cs
+msgid "promise runs out"
+msgstr "承诺到期"
+
+#: ComingUp.cs
+msgid "starts"
+msgstr "开始"
+
+#: ComingUp.cs
+msgid "starts for the academy"
+msgstr "青训队参赛"
+
+#: ComingUp.cs
+msgid "their club"
+msgstr "原俱乐部"
+
+#: ContractWindow.cs
+msgid "Contracts is available on the club's pages between days, after the tutorial."
+msgstr "教程结束后，每天推进日期前可在俱乐部页面打开“合同工作”。"
+
+#. {0} = m
+#. {0} = MonthsLeft
+#. {0} = months
+#. Choice in the options menu, at most 28 letters
+#. {0} = v
+#: Contracts.cs ContractWindow.cs Roster.cs StopSkip.cs
+msgid "1 month"
+msgid_plural "{0} months"
+msgstr[0] "{0} 个月"
+
+#: ContractWindow.cs
+msgid "Same as now"
+msgstr "维持现状"
+
+#: ContractWindow.cs
+msgid "Market value"
+msgstr "市场价格"
+
+#: ContractWindow.cs
+msgid "Above market value"
+msgstr "高于市场价格"
+
+#. Option in the menu
+#: ContractWindow.cs
+msgid "Offer renewals to players and staff"
+msgstr "向选手和员工发出续约报价"
+
+#. Button, at most 28 letters
+#: ContractWindow.cs
+msgid "Open Contracts"
+msgstr "打开“合同工作”"
+
+#: ContractWindow.cs
+msgid "Not on the payroll"
+msgstr "不在工资单上"
+
+#. Explanation
+#: ContractWindow.cs
+msgid "Replies arrive by email as days pass. Sending an offer has no immediate effect on morale. A refusal can pause new talks."
+msgstr "接下来几天，回复会陆续通过邮件发来。发送报价不会立即影响士气。若遭拒绝，可能要等一段时间才能再次谈判。"
+
+#. Option in the menu
+#: ContractWindow.cs
+msgid "Contract length"
+msgstr "合同期限"
+
+#. Option in the menu
+#: ContractWindow.cs
+msgid "Monthly wage"
+msgstr "月薪"
+
+#. Option in the menu
+#: ContractWindow.cs
+msgid "Percent above market"
+msgstr "高于市场价格的百分比"
+
+#. Explanation under an option
+#: ContractWindow.cs
+msgid "Enter a whole number, such as 10."
+msgstr "请输入整数，例如 10。"
+
+#. Button, at most 28 letters
+#: ContractWindow.cs
+msgid "Send offers"
+msgstr "发送报价"
+
+#. Button, at most 28 letters
+#: ContractWindow.cs
+msgid "Everyone"
+msgstr "全选"
+
+#. Button, at most 28 letters
+#: ContractWindow.cs
+msgid "Nobody"
+msgstr "全不选"
+
+#. Button, at most 28 letters
+#: ContractWindow.cs
+msgid "Within 6 months"
+msgstr "6 个月内"
+
+#. Button, at most 28 letters
+#: ContractWindow.cs
+msgid "Staff"
+msgstr "员工"
+
+#. Column title, at most 11 letters
+#: ContractWindow.cs
+msgid "Group"
+msgstr "分组"
+
+#. Column title, at most 16 letters
+#: ContractWindow.cs PlayerCareer.cs
+msgid "Role"
+msgstr "角色"
+
+#. Column title, at most 9 letters
+#. Option in the menu
+#: ContractWindow.cs StopSkip.cs
+msgid "Months left"
+msgstr "剩余月数"
+
+#. Column title, at most 11 letters
+#: ContractWindow.cs
+msgid "Wage / mo"
+msgstr "月薪"
+
+#. Column title, at most 11 letters
+#: ContractWindow.cs
+msgid "Market / mo"
+msgstr "市场价/月"
+
+#. Column title, at most 11 letters
+#: ContractWindow.cs
+msgid "Offer / mo"
+msgstr "报价/月"
+
+#. Column title, at most 19 letters
+#: ContractWindow.cs
+msgid "Availability"
+msgstr "能否报价"
+
+#: ContractWindow.cs
+msgid "Enter a whole percentage of 0 or more."
+msgstr "请输入不小于 0 的整数百分比。"
+
+#. {0} = Money(main.Now + academy.Now), {1} = Money(main.After + academy.After)
+#: ContractWindow.cs
+msgid "Monthly wages  {0} now  →  {1} after"
+msgstr "月薪总额  当前 {0}  →  续约后 {1}"
+
+#. {0} = _selected.Count, {1} = _length, {2} = Money(main.Budget)
+#: ContractWindow.cs
+msgid "{0} selected · {1} mo · Wage budget  {2}"
+msgstr "已选 {0} 人 · {1} 个月 · 薪资预算  {2}"
+
+#. {0} = Money(academy.Budget)
+#: ContractWindow.cs
+msgid ", and {0} in the academy's own purse"
+msgstr "，青训营另有独立预算 {0}"
+
+#: ContractWindow.cs
+msgid "Already over the wage budget."
+msgstr "已超出薪资预算。"
+
+#: ContractWindow.cs
+msgid "The selected offers go over the wage budget."
+msgstr "所选报价会超出薪资预算。"
+
+#. {0} = tooHigh, {1} = Money(_renewals.MostPerMonth)
+#: ContractWindow.cs
+msgid "1 of them is left out. The game takes at most {0} a month, twice the wage budget."
+msgid_plural "{0} of them are left out. The game takes at most {1} a month, twice the wage budget."
+msgstr[0] "已排除其中 {0} 份报价。游戏允许的月薪上限为 {1}，即薪资预算的两倍。"
+
+#. Heading
+#. {0} = result.Sent
+#: ContractWindow.cs
+msgid "1 offer sent"
+msgid_plural "{0} offers sent"
+msgstr[0] "已发送 {0} 份报价"
+
+#. Explanation
+#: ContractWindow.cs
+msgid "Replies arrive in your inbox as days pass."
+msgstr "接下来几天，回复会陆续送达收件箱。"
+
+#. Button, at most 28 letters
+#: ContractWindow.cs
+msgid "Back"
+msgstr "返回"
+
+#. Heading
+#: ContractWindow.cs
+msgid "Left out"
+msgstr "已排除"
+
+#. Column title, at most 37 letters
+#: ContractWindow.cs
+msgid "Reason"
+msgstr "原因"
+
+#. {0} = Job
+#: Contracts.cs
+msgid "{0} in the academy"
+msgstr "青训营{0}"
+
+#: Contracts.cs
+msgid "player"
+msgstr "选手"
+
+#: Contracts.cs
+msgid "coach"
+msgstr "教练"
+
+#: Contracts.cs
+msgid "physiotherapist"
+msgstr "理疗师"
+
+#: Contracts.cs
+msgid "scout"
+msgstr "球探"
+
+#: Contracts.cs
+msgid "psychologist"
+msgstr "心理学家"
+
+#: Contracts.cs
+msgid "analyst"
+msgstr "分析师"
+
+#: Contracts.cs
+msgid "PR manager"
+msgstr "公关经理"
+
+#: Contracts.cs
+msgid "CFO"
+msgstr "首席财务官"
+
+#: Contracts.cs
+msgid "lawyer"
+msgstr "律师"
+
+#: Contracts.cs
+msgid "event manager"
+msgstr "活动经理"
+
+#: Contracts.cs
+msgid "CEO"
+msgstr "首席执行官"
+
+#: ErsHistory.cs PlayerInDepth.cs TacticResults.cs
+msgid "Whole career"
+msgstr "整个生涯"
+
+#. {0} = years
+#: ErsHistory.cs
+msgid "1 year"
+msgid_plural "{0} years"
+msgstr[0] "{0} 年"
+
+#. {0} = TeamOf(page).Name
+#: ErsHistory.cs
+msgid "{0}: ERS history"
+msgstr "{0}：ERS 历史"
+
+#. Name of a page in the menu, at most 22 letters
+#: ErsHistory.cs HallOfFame.cs MatchReport.cs PlayerCareer.cs Plugin.cs TacticResults.cs TeamPage.cs
+msgid "Ratings"
+msgstr "评分"
+
+#. Option in the menu
+#: ErsHistory.cs
+msgid "ERS history"
+msgstr "ERS 历史"
+
+#. Explanation under an option
+#. {0} = Button
+#: ErsHistory.cs
+msgid "A page with any team's ranking over the whole career. Open it with {0} on Organization, on Statistics or under Your ranking on Home."
+msgstr "查看任意战队整个生涯的排名变化。在“组织”或“统计”页，或在“首页”的“你的排名”下，点击“{0}”即可打开。"
+
+#. Button, at most 28 letters
+#: ErsHistory.cs TeamPage.cs
+msgid "Team Squad"
+msgstr "战队阵容"
+
+#. Explanation
+#: ErsHistory.cs
+msgid "Still reading past years."
+msgstr "正在读取往年数据。"
+
+#. Explanation
+#. {0} = team.Name
+#: ErsHistory.cs
+msgid "{0} has no ranking points yet."
+msgstr "{0} 暂无排名积分。"
+
+#. Explanation
+#: ErsHistory.cs
+msgid "There is only one month of ranking history so far."
+msgstr "目前只有一个月的排名记录。"
+
+#. Explanation
+#: ErsHistory.cs
+msgid "Still reading past years, the newest first. The graph gets longer each time another year is ready, and the best rank can still change."
+msgstr "正在从近到远读取往年数据。每读完一年，图表就会延长，最高排名也可能变化。"
+
+#. Below a number, keep it short
+#: ErsHistory.cs
+msgid "rank now"
+msgstr "当前排名"
+
+#. Below a number, keep it short
+#: ErsHistory.cs
+msgid "points now"
+msgstr "当前积分"
+
+#. Below a number, keep it short
+#. {0} = best
+#: ErsHistory.cs
+msgid "about #{0}"
+msgstr "约第 {0} 名"
+
+#. Below a number, keep it short
+#. {0} = there[0].Month
+#: ErsHistory.cs
+msgid "best rank, first in {0}"
+msgstr "最高排名（首次达到：{0}）"
+
+#. Below a number, keep it short
+#: ErsHistory.cs
+msgid "month at the best rank"
+msgid_plural "months at the best rank"
+msgstr[0] "保持最高排名的月数"
+
+#. Explanation
+#: ErsHistory.cs
+msgid "Each point is the place at the end of a month. For a team ranked today, the last point shows today's rank and line-up. Earlier line-ups are the five who played most in the last tournament the team had finished by then."
+msgstr "每个点表示月末排名。若战队今天仍在榜上，最后一个点显示今天的排名和阵容。以往的阵容取自战队截至当时打完的最后一项赛事，列出上场最多的五名选手。"
+
+#. Explanation
+#: ErsHistory.cs
+msgid "The paler part is less exact. The game forgets a team's points after about a year, so these come from what was noted when teams entered tournaments."
+msgstr "浅色部分为估算值。游戏只保留约一年的战队积分，较早的数据取自各队报名参赛时的记录。"
+
+#. {0} = At.Points
+#: ErsHistory.cs
+msgid "1 point"
+msgid_plural "{0} points"
+msgstr[0] "{0} 分"
+
+#. {0} = number
+#. {0} = top
+#: ErsHistory.cs TeamPage.cs
+msgid "about {0}"
+msgstr "约 {0}"
+
+#. {0} = Up
+#: ErsHistory.cs
+msgid "up {0}"
+msgstr "上升 {0}"
+
+#. {0} = -Up
+#: ErsHistory.cs
+msgid "down {0}"
+msgstr "下降 {0}"
+
+#: ErsHistory.cs
+msgid "no change"
+msgstr "未变化"
+
+#. Name of a page in the menu, at most 22 letters
+#: Faster.cs
+msgid "Speed"
+msgstr "速度"
+
+#. Explanation
+#: Faster.cs
+msgid "Makes the game itself faster."
+msgstr "加快游戏本身的运行速度。"
+
+#. Heading
+#: Faster.cs
+msgid "Skipping days"
+msgstr "跳过天数"
+
+#. Option in the menu
+#: Faster.cs
+msgid "Pause between days"
+msgstr "两天之间的停顿"
+
+#. Choice in the options menu, at most 28 letters
+#: Faster.cs
+msgid "1 s (normal)"
+msgstr "1 秒（常规）"
+
+#. Choice in the options menu, at most 28 letters
+#: Faster.cs TeamPage.cs
+msgid "None"
+msgstr "无"
+
+#. Choice in the options menu, at most 28 letters
+#. {0} = ms / 1000f
+#: Faster.cs
+msgid "{0} s"
+msgstr "{0} 秒"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "The game waits this long after every day, with nothing going on."
+msgstr "每天结束后，游戏会空等这么长时间。"
+
+#. Option in the menu
+#: Faster.cs
+msgid "Faster transfer market"
+msgstr "加快转会市场处理"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "The other clubs' transfers take the longest. This stops the game working out the same players' strength again and again."
+msgstr "其他俱乐部的转会最耗时。开启后，游戏无需反复计算同一批选手的实力。"
+
+#. Option in the menu
+#: Faster.cs
+msgid "Fewer autosaves"
+msgstr "减少自动存档次数"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "Saves every three days on ordinary Continue. Match saves, month changes and the end of a skip still save. A crash or power cut can lose more progress."
+msgstr "平时用“继续”推进日期时，每三天存档一次。比赛、跨月和跳过结束时仍会照常存档。游戏崩溃或断电时可能丢失更多进度。"
+
+#. Heading
+#: Faster.cs
+msgid "Pages"
+msgstr "页面"
+
+#. Option in the menu
+#: Faster.cs
+msgid "Faster Mail and Talk"
+msgstr "加快“邮件”和“交谈”页加载"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "The game draws the whole list again each time you open a message. This draws only the ones that changed."
+msgstr "每次打开消息，游戏都会重新绘制整个列表。开启后只重绘有变化的条目。"
+
+#. Option in the menu
+#: Faster.cs
+msgid "Faster portraits and logos"
+msgstr "加快头像和标志加载"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "Stops the game looking on disk again and again for custom pictures that aren't there."
+msgstr "避免游戏反复在磁盘上查找不存在的自定义图片。"
+
+#. Option in the menu
+#: Faster.cs
+msgid "Faster trophy boards"
+msgstr "加快奖杯墙加载"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "A club's details and Statistics open every past season to show trophies. This remembers them after the first time."
+msgstr "俱乐部详情和“统计”页会读取所有过往赛季来显示奖杯。开启后，首次读取的结果会保留下来。"
+
+#. Option in the menu
+#: Faster.cs
+msgid "Faster Scouting"
+msgstr "加快“球探”页加载"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "For every price on the list the game ranks that player's whole team again. This ranks each team once. Prices stay the same."
+msgstr "游戏每计算一个标价，都会给该选手的全队重新排名。开启后每队只排一次，价格不变。"
+
+#. Heading
+#: Faster.cs
+msgid "Starting the game"
+msgstr "游戏启动"
+
+#. Option in the menu
+#: Faster.cs
+msgid "Skip the intro"
+msgstr "跳过开场动画"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "Goes straight to the main menu, without the opening video. Counts from the next start."
+msgstr "跳过开场视频，直接进入主菜单。下次启动时生效。"
+
+#. {0} = year
+#. {0} = y
+#: HallOfFame.cs
+msgid "Top 20 of {0}"
+msgstr "{0} 年前 20 名"
+
+#. Option in the menu
+#: HallOfFame.cs
+msgid "Hall of fame"
+msgstr "名人堂"
+
+#. Explanation under an option
+#: HallOfFame.cs
+msgid "A page below Tournaments with the best players of your career, and every year's top 20 with a card for each player."
+msgstr "在“赛事”下方新增页面，列出整个生涯的最佳选手和历年前 20 名，每位上榜选手都有个人卡片。"
+
+#: HallOfFame.cs
+msgid "Best players"
+msgstr "最佳选手"
+
+#. Explanation
+#: HallOfFame.cs
+msgid "Still reading past years, the newest first. Season ratings from the years before that don't count yet, so the order can still change."
+msgstr "正在从近到远读取往年数据。尚未读取的赛季评分暂不计入，排名仍可能变化。"
+
+#. Explanation
+#: HallOfFame.cs
+msgid "Still counting what everyone has won."
+msgstr "正在统计所有选手获得的荣誉。"
+
+#. Explanation
+#: HallOfFame.cs
+msgid "Nobody has won anything yet. Players appear here once they win an MVP award or a tournament from tier 2 up, or reach a yearly top 20."
+msgstr "暂无选手获奖。获得 MVP、赢得 2 级或更高级别赛事冠军，或进入年度前 20 名的选手会出现在这里。"
+
+#. Column title
+#: HallOfFame.cs
+msgid "Player"
+msgstr "选手"
+
+#. Column title, at most 10 letters
+#. Label of a fact, at most 16 letters
+#. Choice in the options menu, at most 28 letters
+#: HallOfFame.cs Home.cs Plugin.cs
+msgid "Points"
+msgstr "积分"
+
+#. Column title, at most 17 letters
+#: HallOfFame.cs
+msgid "Best season"
+msgstr "最佳赛季"
+
+#. Column title, at most 16 letters
+#. Column title, at most 10 letters
+#: HallOfFame.cs Mail.cs PlayerCareer.cs
+msgid "Top 20"
+msgstr "前20名"
+
+#. Column title, at most 13 letters
+#: HallOfFame.cs PlayerCareer.cs
+msgid "MVP awards"
+msgstr "MVP次数"
+
+#. Column title, at most 10 letters
+#: HallOfFame.cs Tournaments.cs
+msgid "Majors"
+msgstr "Major"
+
+#. Column title, at most 10 letters
+#: HallOfFame.cs Tournaments.cs
+msgid "Tier 1"
+msgstr "1 级"
+
+#. Column title, at most 10 letters
+#: HallOfFame.cs Tournaments.cs
+msgid "Tier 2"
+msgstr "2 级"
+
+#. {0} = season.All.Rating, {1} = season.Year
+#: HallOfFame.cs
+msgid "{0} in {1}"
+msgstr "{1} 年 {0}"
+
+#. {0} = top.Count, {1} = top.Min(h => h.Place)
+#: HallOfFame.cs
+msgid "{0}, best #{1}"
+msgstr "{0} 次，最高第 {1} 名"
+
+#. Explanation
+#. {0} = FullSeason, which is 40
+#: HallOfFame.cs
+msgid "Click a player for their accolades. The points are Quality's own. They count places in the yearly top 20, MVP awards, titles from tier 2 up, and how far a season's EMTV rating is above 1.00. A season needs at least {0} maps for that."
+msgstr "点击选手查看个人荣誉。积分由 Quality 计算，计入年度前 20 名的名次、MVP 奖项、2 级及以上赛事冠军，以及赛季 EMTV 评分超出 1.00 的部分。该赛季至少要打满 {0} 张地图，评分才计入积分。"
+
+#. Label of a fact, at most 16 letters
+#: HallOfFame.cs PlayerCareer.cs
+msgid "Age"
+msgstr "年龄"
+
+#. Label of a fact, at most 16 letters
+#: HallOfFame.cs PlayerCareer.cs TeamPage.cs
+msgid "Country"
+msgstr "国家"
+
+#. Explanation
+#: HallOfFame.cs
+msgid "retired"
+msgstr "已退役"
+
+#. Explanation
+#: HallOfFame.cs
+msgid "free agent"
+msgstr "自由球员"
+
+#. Button, at most 28 letters
+#: HallOfFame.cs PlayerCareer.cs
+msgid "Accolades"
+msgstr "个人荣誉"
+
+#. Button, at most 28 letters
+#: HallOfFame.cs
+msgid "Player page"
+msgstr "选手页面"
+
+#: HallOfFame.cs
+msgid "MVP"
+msgstr "MVP"
+
+#. {0} = h.Place, {1} = h.Year
+#: HallOfFame.cs
+msgid "#{0} in {1}"
+msgstr "{1} 年第 {0} 名"
+
+#. Explanation
+#. {0} = tournaments, {1} = won.Count - named
+#: HallOfFame.cs
+msgid "{0} and {1} more"
+msgstr "{0}，另有 {1} 项"
+
+#. Explanation
+#. {0} = FullSeason, which is 40
+#: HallOfFame.cs
+msgid "No season with {0} maps yet."
+msgstr "尚无打满 {0} 张地图的赛季。"
+
+#. Explanation
+#. {0} = best.Year, {1} = best.All.Maps
+#: HallOfFame.cs
+msgid "Best season: {0}, 1 map"
+msgid_plural "Best season: {0}, {1} maps"
+msgstr[0] "最佳赛季：{0} 年，{1} 张地图"
+
+#. Below a number, keep it short
+#: HallOfFame.cs Home.cs PlayerInDepth.cs
+msgid "EMTV rating"
+msgstr "EMTV 评分"
+
+#: HallOfFame.cs PlayerCareer.cs
+msgid "Kills per round"
+msgstr "每回合击杀"
+
+#: HallOfFame.cs
+msgid "Survival"
+msgstr "存活率"
+
+#: HallOfFame.cs PlayerCareer.cs
+msgid "Damage per round"
+msgstr "每回合伤害"
+
+#. Column title, at most 8 letters
+#: HallOfFame.cs PlayerCareer.cs
+msgid "KAST"
+msgstr "KAST"
+
+#. Column title, at most 7 letters
+#. Below a number, keep it short
+#. Column title, at most 8 letters
+#: HallOfFame.cs Home.cs PlayerCareer.cs
+msgid "K/D"
+msgstr "K/D"
+
+#. {0} = g.Key * CardsPerTab + 1, {1} = (g.Key + 1) * CardsPerTab
+#. {0} = Amount(before), {1} = Amount(after)
+#: HallOfFame.cs Summary.cs
+msgid "{0} to {1}"
+msgstr "{0} 至 {1}"
+
+#. Explanation
+#. {0} = year
+#: HallOfFame.cs
+msgid "Still reading past years, the newest first. Until {0} is ready, teams, bars and fourth places can be missing."
+msgstr "正在从近到远读取往年数据。{0} 年的数据读完前，可能会缺少部分战队、条形图和第四名记录。"
+
+#. Explanation
+#. {0} = year, {1} = averages.Ends
+#: HallOfFame.cs
+msgid "The mark on each line is the average in {0}. {1} Results are from Majors, tier 1 and tier 2."
+msgstr "每条线上的标记表示 {0} 年的平均值。{1} 仅统计 Major、1 级和 2 级赛事的成绩。"
+
+#: HallOfFame.cs
+msgid "Age that year"
+msgstr "当年年龄"
+
+#. Explanation
+#: HallOfFame.cs
+msgid "No MVP awards."
+msgstr "未获得 MVP。"
+
+#: HallOfFame.cs
+msgid "MVP award"
+msgid_plural "MVP awards"
+msgstr[0] "MVP 奖项"
+
+#: HallOfFame.cs
+msgid "1st"
+msgstr "第1名"
+
+#: HallOfFame.cs
+msgid "2nd"
+msgstr "第2名"
+
+#: HallOfFame.cs
+msgid "3rd-4th"
+msgstr "第3-4名"
+
+#. Explanation
+#: HallOfFame.cs
+msgid "Still reading this year."
+msgstr "正在读取该年数据。"
+
+#. Explanation
+#: HallOfFame.cs
+msgid "No numbers for this year."
+msgstr "该年暂无数据。"
+
+#. Explanation
+#. {0} = own.Maps
+#: HallOfFame.cs
+msgid "1 map"
+msgid_plural "{0} maps"
+msgstr[0] "{0} 张地图"
+
+#: Home.cs
+msgid "Stage 3"
+msgstr "第 3 阶段"
+
+#: Home.cs
+msgid "Stage 2"
+msgstr "第 2 阶段"
+
+#: Home.cs
+msgid "Stage 1"
+msgstr "第 1 阶段"
+
+#: Home.cs
+msgid "Coming Up"
+msgstr "近期事项"
+
+#. Option in the menu
+#: Home.cs
+msgid "Season"
+msgstr "赛季"
+
+#: Home.cs
+msgid "Squad Ratings"
+msgstr "阵容评分"
+
+#: Home.cs
+msgid "Loan Watch"
+msgstr "租借追踪"
+
+#. Option in the menu
+#. Column title, at most 6 letters
+#. Heading
+#. Column title, at most 8 letters
+#: Home.cs MatchReport.cs PlayerCareer.cs PlayerInDepth.cs
+msgid "Maps"
+msgstr "地图"
+
+#: Home.cs
+msgid "How Long the Money Lasts"
+msgstr "资金还能撑多久"
+
+#: Home.cs
+msgid "Top Players"
+msgstr "顶尖选手"
+
+#: Home.cs
+msgid "Player of the Week"
+msgstr "本周最佳选手"
+
+#: Home.cs
+msgid "Next Events"
+msgstr "近期赛事"
+
+#: Home.cs
+msgid "Your Ranking"
+msgstr "你的排名"
+
+#. Name of a page in the menu, at most 22 letters
+#: Home.cs
+msgid "Home"
+msgstr "首页"
+
+#. Explanation
+#: Home.cs
+msgid "Adds panels to the Home page, next to the game's own ones."
+msgstr "在“首页”原有面板旁添加新面板。"
+
+#: Home.cs
+msgid "a Home page"
+msgstr "首页"
+
+#: Home.cs
+msgid "Extra panels"
+msgstr "额外面板"
+
+#. Explanation under an option
+#: Home.cs
+msgid "Maps won, tournaments, playoffs and titles this year."
+msgstr "今年赢下的地图数、参赛次数、晋级淘汰赛次数和夺冠次数。"
+
+#. Option in the menu
+#: Home.cs
+msgid "Squad ratings"
+msgstr "阵容评分"
+
+#. Explanation under an option
+#: Home.cs
+msgid "Your five players this year, in every tournament."
+msgstr "你的五名选手今年在所有赛事中的表现。"
+
+#. Explanation under an option
+#: Home.cs
+msgid "How often you win on each map this year."
+msgstr "今年各张地图的胜率。"
+
+#. Option in the menu
+#: Home.cs
+msgid "Top players"
+msgstr "顶尖选手"
+
+#. Explanation under an option
+#. {0} = TopPlayers, which is 10, {1} = FullMaps, which is 10
+#: Home.cs
+msgid "The best {0} players this year. Counts only tier 1 tournaments and Majors, and players with at least {1} maps."
+msgstr "今年表现最好的 {0} 名选手。仅统计 1 级赛事和 Major，选手至少要打满 {1} 张地图。"
+
+#. Option in the menu
+#: Home.cs
+msgid "Player of the week"
+msgstr "本周最佳选手"
+
+#. Explanation under an option
+#. {0} = WeekDays, which is 7, {1} = WeekMaps, which is 5
+#. Explanation
+#: Home.cs
+msgid "The best EMTV rating of the last {0} days, from at least {1} maps. Every tournament counts, but no qualifiers or scrims."
+msgstr "过去 {0} 天内至少打满 {1} 张地图且 EMTV 评分最高的选手。统计所有赛事，不含预选赛和练习赛。"
+
+#. Option in the menu
+#: Home.cs
+msgid "Next events"
+msgstr "近期赛事"
+
+#. Explanation under an option
+#. {0} = NextEvents, which is 6
+#: Home.cs
+msgid "The next {0} tournaments and the days until they start. Shows Majors, tier 1, and any that your main team or academy is in."
+msgstr "接下来 {0} 项赛事及距开赛的天数。显示 Major、1 级赛事以及主队或青训队参加的所有赛事。"
+
+#. Option in the menu
+#: Home.cs
+msgid "Your ranking"
+msgstr "你的排名"
+
+#. Explanation under an option
+#: Home.cs
+msgid "Your place and points over time, who is just above and below you, and how far you are from the Major stages."
+msgstr "查看名次和积分变化、排名紧邻你的战队，以及你与 Major 各阶段入围线的分差。"
+
+#. Option in the menu
+#: Home.cs
+msgid "Graph"
+msgstr "图表"
+
+#. Choice in the options menu, at most 28 letters
+#. Column title, at most 10 letters
+#: Home.cs Plugin.cs
+msgid "Place"
+msgstr "名次"
+
+#. Option in the menu
+#: Home.cs
+msgid "Teams around you"
+msgstr "排名相近的战队"
+
+#. Explanation under an option
+#. {0} = Around, which is 10
+#: Home.cs
+msgid "Shows the {0} teams closest to you in the ranking in the graph, with their logos."
+msgstr "在图表中显示排名与你最接近的 {0} 支战队及其队标。"
+
+#. Explanation under an option
+#: Home.cs
+msgid "Contracts, loans and promises that run out, and your next tournaments, soonest first. Click a row to open its page."
+msgstr "即将到期的合同、租借和承诺，以及即将参加的赛事，按时间先后排列。点击任意一行打开对应页面。"
+
+#. Option in the menu
+#: Home.cs
+msgid "Loan watch"
+msgstr "租借追踪"
+
+#. Explanation under an option
+#: Home.cs
+msgid "Your players on loan at other clubs and the ones you have on loan: matches, EMTV rating and change in skills since the loan began. For loans that are already running, it counts from the first day this is on. Hidden while there are none."
+msgstr "查看租出和租入选手自租借开始以来的比赛场次、EMTV 评分和技能变化。已开始的租借从开启此项的第一天算起。没有租借时隐藏。"
+
+#. Option in the menu
+#: Home.cs
+msgid "How long the money lasts"
+msgstr "资金还能撑多久"
+
+#. Explanation under an option
+#: Home.cs
+msgid "For how many months each budget covers its fixed monthly costs, which are the wages of both teams. Not counted: prizes, sponsors and other income, transfer and loan fees, travel, fines, the shop, and signings or raises still to come."
+msgstr "各项预算还能支付几个月的固定开支，即两队的工资。不计奖金、赞助及其他收入，也不计转会费、租借费、差旅费、罚款、商店消费以及今后的签约和加薪。"
+
+#. Below a number, keep it short
+#: Home.cs
+msgid "maps won"
+msgstr "获胜地图数"
+
+#. Below a number, keep it short
+#: Home.cs
+msgid "event"
+msgid_plural "events"
+msgstr[0] "参赛次数"
+
+#. Below a number, keep it short
+#: Home.cs
+msgid "playoff"
+msgid_plural "playoffs"
+msgstr[0] "晋级淘汰赛"
+
+#. Below a number, keep it short
+#: Home.cs
+msgid "title"
+msgid_plural "titles"
+msgstr[0] "冠军"
+
+#. Column title, at most 7 letters
+#. Below a number, keep it short
+#. Column title, at most 8 letters
+#: Home.cs PlayerCareer.cs
+msgid "ADR"
+msgstr "ADR"
+
+#. Column title, at most 8 letters
+#. Column title, at most 6 letters
+#. Column title, at most 10 letters
+#: Home.cs LoanWatch.cs MatchReport.cs PlayerCareer.cs PlayerInDepth.cs
+msgid "Rating"
+msgstr "评分"
+
+#. Explanation
+#: Home.cs
+msgid "No maps played this year yet."
+msgstr "今年还没打过任何地图。"
+
+#. {0} = (double)m.Won / m.Played, {1} = m.Played
+#. {0} = (double)map.Won / map.Played, {1} = map.Played
+#. {0} = (double)part.Won / part.Played, {1} = part.Played
+#: Home.cs MatchReport.cs TacticResults.cs
+msgid "{0} of {1}"
+msgstr "{1} 项中的 {0} 项"
+
+#. Explanation
+#. {0} = FullMaps, which is 10
+#: Home.cs
+msgid "Nobody has played {0} maps in tier 1 tournaments and Majors this year yet."
+msgstr "今年还没有选手在 1 级赛事和 Major 中打满 {0} 张地图。"
+
+#. Explanation
+#: Home.cs
+msgid "Still reading the last matches."
+msgstr "正在读取最近的比赛。"
+
+#. Explanation
+#. {0} = WeekMaps, which is 5, {1} = WeekDays, which is 7
+#: Home.cs
+msgid "Nobody has played {0} maps in the last {1} days."
+msgstr "过去 {1} 天内没有选手打满 {0} 张地图。"
+
+#. Below a number, keep it short
+#: Home.cs PlayerCareer.cs PlayerInDepth.cs
+msgid "maps"
+msgstr "地图数"
+
+#. Explanation
+#: Home.cs
+msgid "No big tournament is scheduled for the rest of the year."
+msgstr "今年余下时间暂无大型赛事安排。"
+
+#. Column title, at most 8 letters
+#: Home.cs
+msgid "Starts"
+msgstr "开赛"
+
+#. Below a number, keep it short
+#: Home.cs
+msgid "place"
+msgstr "名次"
+
+#. Below a number, keep it short
+#: Home.cs
+msgid "points"
+msgstr "积分"
+
+#. Below a number, keep it short
+#: Home.cs
+msgid "this month"
+msgstr "本月"
+
+#. Explanation
+#. {0} = ahead, {1} = table[1].Name
+#: Home.cs
+msgid "First in the world, 1 point ahead of {0} in second place."
+msgid_plural "First in the world, {0} points ahead of {1} in second place."
+msgstr[0] "世界第一，领先第二名 {1} 共 {0} 分。"
+
+#. Explanation
+#. {0} = stage, {1} = above, {2} = below.Name
+#: Home.cs
+msgid "{0} of a Major: 1 point above {1}, the first team below the line."
+msgid_plural "{0} of a Major: {1} points above {2}, the first team below the line."
+msgstr[0] "Major {0}：领先入围线下的第一支战队 {2} 共 {1} 分。"
+
+#. Explanation
+#. {0} = stage, {1} = missing, {2} = last.Name
+#: Home.cs
+msgid "{0}: 1 more point to pass {1}."
+msgid_plural "{0}: {1} more points to pass {2}."
+msgstr[0] "{0}：再得 {1} 分即可超过 {2}。"
+
+#: Home.cs
+msgid "level"
+msgstr "同分"
+
+#. {0} = gap
+#: Home.cs
+msgid "{0} ahead"
+msgstr "领先 {0}"
+
+#. {0} = -gap
+#: Home.cs
+msgid "{0} behind"
+msgstr "落后 {0}"
+
+#. Explanation
+#. {0} = what
+#: Iamgri.cs
+msgid "Off while the iamgri mod is installed, because it has {0} of its own. Your choices here are kept for when it isn't."
+msgstr "iamgri 模组自带“{0}”，安装期间此项关闭。卸载后会恢复你在这里的选择。"
+
+#. Explanation
+#: LastMatches.cs
+msgid "Still reading older matches."
+msgstr "正在读取更早的比赛。"
+
+#. Explanation
+#: LastMatches.cs
+msgid "No matches yet."
+msgstr "暂无比赛。"
+
+#. Column title
+#: LoanWatch.cs
+msgid "Out on loan"
+msgstr "租出"
+
+#. Column title
+#: LoanWatch.cs
+msgid "On loan here"
+msgstr "租入"
+
+#. Explanation
+#. {0} = string.Join(", ", late.Select(l => T($"{l.Player.Nick} from {l.Note.Fr...
+#: LoanWatch.cs
+msgid "The loan had already begun, so this counts from a later day: {0}."
+msgstr "以下租借已提前开始，统计从所列日期算起：{0}。"
+
+#. {0} = l.Player.Nick, {1} = l.Note.From
+#: LoanWatch.cs
+msgid "{0} from {1}"
+msgstr "{0} 自 {1} 起"
+
+#. Column title, at most 5 letters
+#: LoanWatch.cs
+msgid "Skills"
+msgstr "技能"
+
+#. Column title, at most 12 letters
+#: LoanWatch.cs
+msgid "Ends"
+msgstr "结束日期"
+
+#. Name of a page in the menu, at most 22 letters
+#: Mail.cs
+msgid "Mail"
+msgstr "邮件"
+
+#. Explanation
+#: Mail.cs
+msgid "Contract reminders and transfer news are off while the iamgri mod is installed, because it has its own. Your choices here are kept for when it isn't."
+msgstr "iamgri 模组自带合同提醒和转会消息，安装期间这两项关闭。卸载后会恢复你在这里的选择。"
+
+#. Option in the menu
+#: Mail.cs
+msgid "Staff contract reminders"
+msgstr "员工合同提醒"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "An email 6, 3 and 1 months before a staff contract ends, in both teams. The game already does this for players."
+msgstr "主队和青训队的员工合同到期前 6、3 和 1 个月，你都会收到邮件提醒。游戏已为选手提供此功能。"
+
+#. Option in the menu
+#: Mail.cs
+msgid "Fill in counter-offers"
+msgstr "自动填写还价"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "Start with the wage and contract length they asked for. You can still edit the offer before sending it."
+msgstr "预先填入对方要求的工资和合同期限。发送前仍可修改报价。"
+
+#. Option in the menu
+#: Mail.cs
+msgid "Rating in top 20 emails"
+msgstr "前 20 名邮件显示评分"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "The EMTV rating and ADR of that year instead of points and match MVPs, and a button to the whole top 20 if Hall of fame is on."
+msgstr "将积分和比赛 MVP 次数替换为当年的 EMTV 评分和 ADR。开启“名人堂”后，还会显示查看前 20 名完整榜单的按钮。"
+
+#. Option in the menu
+#: Mail.cs
+msgid "Watch my saved players"
+msgstr "关注已收藏的选手"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "At most one email a day when a player you starred in Scouting is put up for sale or loan, wants to leave, loses their club or has six months or less left on the contract. Leaves out what your scout can't see."
+msgstr "如果你在“球探”页标星的选手被挂牌出售或出租、想要离队、成为自由球员或合同只剩六个月或更短，你每天最多会收到一封邮件。球探看不到的信息不会列出。"
+
+#. Option in the menu
+#: Mail.cs
+msgid "Transfer news"
+msgstr "转会消息"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "Once a week"
+msgstr "每周一次"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs Tournaments.cs
+msgid "Never"
+msgstr "从不"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "Every day"
+msgstr "每天"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "The game sends an email about other clubs' transfers every day. Once a week puts them all in one."
+msgstr "游戏每天都会发邮件告知其他俱乐部的转会动态。选择“每周一次”可将一周的消息汇总为一封邮件。"
+
+#. Option in the menu
+#: Mail.cs
+msgid "Delete read emails"
+msgstr "删除已读邮件"
+
+#. Choice in the options menu, at most 28 letters
+#. {0} = a
+#: Mail.cs
+msgid "After 1 day"
+msgid_plural "After {0} days"
+msgstr[0] "{0} 天后"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "Only emails you have read, and never one that still needs an answer. The game itself deletes the oldest ones once you have 500."
+msgstr "只删除已读且无需再回复的邮件。邮件达到 500 封时，游戏本身就会删除最早的邮件。"
+
+#. {0} = Emails.Link(e.Person), {1} = e.Role, {2} = e.Until
+#: Mail.cs
+msgid "{0}, {1}: until {2}"
+msgstr "{0}（{1}）：截至 {2}"
+
+#. Email
+#. {0} = ending[0].Role, {1} = group.Key
+#: Mail.cs
+msgid "Your {0}'s contract ends in {1}"
+msgstr "{0}的合同将在 {1} 后到期"
+
+#. Email
+#. {0} = ending.Count, {1} = group.Key
+#: Mail.cs
+msgid "1 staff contract ends in {0}"
+msgid_plural "{0} staff contracts end in {1}"
+msgstr[0] "{0} 份员工合同将在 {1} 后到期"
+
+#. Email
+#. {0} = group.Key, {1} = string.Join("\n", lines)
+#: Mail.cs
+msgid "This contract ends in {0}:\n\n{1}\n\nIf you want to keep them, offer a new contract in time."
+msgstr "以下合同将在 {0} 后到期：\n\n{1}\n\n如想留人，请及时提出续约。"
+
+#. Email
+#. {0} = group.Key, {1} = string.Join("\n", lines)
+#: Mail.cs
+msgid "These contracts end in {0}:\n\n{1}\n\nIf you want to keep them, offer a new contract in time."
+msgstr "以下合同将在 {0} 后到期：\n\n{1}\n\n如想留人，请及时提出续约。"
+
+#. Heading
+#. Title of a window
+#: MatchReport.cs
+msgid "Match report"
+msgstr "比赛报告"
+
+#. Option in the menu
+#: MatchReport.cs
+msgid "Report before a match"
+msgstr "赛前报告"
+
+#. Explanation under an option
+#: MatchReport.cs
+msgid "A button in the window before a match. It shows how both teams do on each map, their line-ups, last results and earlier meetings."
+msgstr "在赛前窗口添加按钮，查看两队在各张地图上的表现、阵容、近期赛果和交手记录。"
+
+#. Option in the menu
+#: MatchReport.cs
+msgid "Open it by itself"
+msgstr "自动打开"
+
+#. Explanation under an option
+#: MatchReport.cs
+msgid "Once for each match."
+msgstr "每场比赛打开一次。"
+
+#. Option in the menu
+#. Heading
+#: MatchReport.cs
+msgid "Why this win chance"
+msgstr "获胜概率怎么算"
+
+#. Explanation under an option
+#: MatchReport.cs
+msgid "Starts the report with the points behind the game's percentage, such as form and map training, and how often you really win at each percentage."
+msgstr "报告开头列出游戏计算获胜概率时考虑的因素和对应分值，如状态和地图练习，并显示各预测概率下的实际胜率。"
+
+#. Button, at most 28 letters
+#: MatchReport.cs
+msgid "Report"
+msgstr "报告"
+
+#. Heading
+#: MatchReport.cs
+msgid "How often you really win"
+msgstr "实际胜率"
+
+#. Explanation
+#. {0} = report.From, {1} = report.To, {2} = FewMaps, which is 5
+#: MatchReport.cs
+msgid "Maps and ratings use whole tournaments that ended or were under way from {0} to {1}, excluding qualifiers. Player ratings follow the player across teams. Grey numbers come from fewer than {2} maps."
+msgstr "地图和评分数据取自 {0} 至 {1} 期间结束或进行中的完整赛事，不含预选赛。选手转队前后的评分一并统计。灰色数字表示样本不足 {2} 张地图。"
+
+#. Heading
+#: MatchReport.cs
+msgid "Line-ups"
+msgstr "阵容"
+
+#. Heading
+#: MatchReport.cs
+msgid "Last results"
+msgstr "近期赛果"
+
+#. Heading
+#: MatchReport.cs
+msgid "Earlier meetings"
+msgstr "交手记录"
+
+#. Column title
+#: MatchReport.cs
+msgid "Better on it"
+msgstr "优势方"
+
+#: MatchReport.cs
+msgid "Too few maps"
+msgstr "地图数不足"
+
+#: MatchReport.cs
+msgid "About even"
+msgstr "势均力敌"
+
+#. {0} = played, {1} = team.Team.Name
+#: MatchReport.cs
+msgid "of {0} maps won by {1}"
+msgstr "由 {1} 赢下（共 {0} 张地图）"
+
+#. Explanation
+#: MatchReport.cs
+msgid "Neither team has played a match yet."
+msgstr "两队都还没打过比赛。"
+
+#. Column title, at most 10 letters
+#: MatchReport.cs
+msgid "Score"
+msgstr "比分"
+
+#. Explanation
+#: MatchReport.cs
+msgid "They haven't met before."
+msgstr "两队此前从未交手。"
+
+#. Column title
+#: MatchReport.cs TeamPage.cs
+msgid "Tournament"
+msgstr "赛事"
+
+#. Column title, at most 32 letters
+#: MatchReport.cs
+msgid "Winner"
+msgstr "胜方"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Ask me"
+msgstr "询问我"
+
+#: Options.cs
+msgid "Decline"
+msgstr "拒绝"
+
+#: Options.cs
+msgid "Monthly raise"
+msgstr "月薪增加额"
+
+#: Options.cs
+msgid "Estimated monthly wage"
+msgstr "预计月薪"
+
+#: Options.cs
+msgid "Office upgrade cost"
+msgstr "办公室升级费用"
+
+#: Options.cs
+msgid "The fine"
+msgstr "罚款"
+
+#: Options.cs
+msgid "Accept"
+msgstr "接受"
+
+#. Name of a page in the menu, at most 22 letters
+#: Options.cs ScoutWishes.cs StopSkip.cs Summary.cs
+msgid "Skip day"
+msgstr "跳过一天"
+
+#. Explanation
+#: Options.cs
+msgid "Answers routine prompts when you press Continue or skip. \"Ask me\" keeps the game's normal prompt."
+msgstr "点击“继续”或跳过时，自动回应常规提示。选择“询问我”可保留游戏原有的提示。"
+
+#. Explanation
+#: Options.cs
+msgid "The iamgri mod can share out sponsor income itself. With its Realism Pack it also books flights and hotels, and scouts send no tips. Those options then have nothing to answer."
+msgstr "iamgri 模组可以自行分配赞助收入。启用其 Realism Pack 后，它还会预订机票和酒店，球探也不再发来推荐。届时相应选项就没有需要回应的提示了。"
+
+#. Option in the menu
+#: Options.cs
+msgid "Unallocated funds go to"
+msgstr "未分配资金转入"
+
+#. Option in the menu
+#: Options.cs
+msgid "Income and sponsor emails"
+msgstr "收入和赞助商邮件"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Confirm"
+msgstr "确认"
+
+#. Option in the menu
+#: Options.cs
+msgid "Sponsor goal rewards"
+msgstr "赞助商目标奖励"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Claim"
+msgstr "领取"
+
+#. Option in the menu
+#: Options.cs
+msgid "Legal cases"
+msgstr "法律案件"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Pay the fine"
+msgstr "支付罚款"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Go to court"
+msgstr "诉诸法庭"
+
+#. Explanation under an option
+#: Options.cs
+msgid "The fine is half the claim. You are asked if the budget can't cover it."
+msgstr "罚款为索赔额的一半。预算不足时会询问你。"
+
+#. Option in the menu
+#: Options.cs
+msgid "Pay only if"
+msgstr "仅在以下条件下支付"
+
+#. Option in the menu
+#: Options.cs
+msgid "otherwise"
+msgstr "否则"
+
+#. Heading
+#: Options.cs
+msgid "Travel and events"
+msgstr "出行与活动"
+
+#. Option in the menu
+#: Options.cs
+msgid "Business-class flights"
+msgstr "商务舱机票"
+
+#. Option in the menu
+#: Options.cs
+msgid "Accept only if"
+msgstr "仅在以下条件下接受"
+
+#. Option in the menu
+#: Options.cs
+msgid "Five-star hotels"
+msgstr "五星级酒店"
+
+#. Option in the menu
+#: Options.cs
+msgid "Promotional events"
+msgstr "宣传活动"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Promo weeks, photoshoots, streams and social media. Players miss training while away."
+msgstr "包括宣传周、拍摄、直播和社交媒体活动。选手外出期间无法参加训练。"
+
+#. Heading
+#: Options.cs
+msgid "Health and time off"
+msgstr "健康与休假"
+
+#. Option in the menu
+#: Options.cs
+msgid "Sick or injured"
+msgstr "生病或受伤"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Acknowledge"
+msgstr "知悉"
+
+#. Option in the menu
+#: Options.cs
+msgid "Physio about an injury"
+msgstr "理疗师询问伤情处理方式"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Let them recover"
+msgstr "等待康复"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Assess first"
+msgstr "先检查"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Keep playing"
+msgstr "继续上场"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Let them recover starts physiotherapy."
+msgstr "选择“等待康复”会开始理疗。"
+
+#. Option in the menu
+#: Options.cs
+msgid "Vacation requests"
+msgstr "休假申请"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Accept confirms a week off for the player or staff member."
+msgstr "选择“接受”即批准选手或员工休假一周。"
+
+#: Options.cs
+msgid "Psychological help"
+msgstr "心理辅导"
+
+#: Options.cs
+msgid "Arrange a session"
+msgstr "安排辅导"
+
+#: Options.cs
+msgid "Decline the session"
+msgstr "拒绝辅导"
+
+#: Options.cs
+msgid "The psychologist helps the named player immediately, with no extra charge."
+msgstr "心理学家会立即为指定选手提供辅导，不另收费。"
+
+#. Heading
+#: Options.cs
+msgid "Contracts and wages"
+msgstr "合同与工资"
+
+#: Options.cs
+msgid "Renewal requests"
+msgstr "续约请求"
+
+#: Options.cs
+msgid "Promise to renew"
+msgstr "承诺续约"
+
+#: Options.cs
+msgid "Refuse to renew"
+msgstr "拒绝续约"
+
+#: Options.cs
+msgid "Players and staff, including newcomers. You still have to negotiate and sign in time. A broken promise hurts morale."
+msgstr "适用于选手和员工，包括新人。你仍需及时完成谈判和签约。失信会降低士气。"
+
+#. Option in the menu
+#: Options.cs
+msgid "Promise only if"
+msgstr "仅在以下条件下承诺"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Checks payroll using the higher of current and estimated market wages. The actual wage is agreed later."
+msgstr "核算工资总额时取当前工资和市场预估工资中较高的一项。实际工资待后续商定。"
+
+#. Option in the menu
+#: Options.cs
+msgid "Pay raises"
+msgstr "加薪"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Accept changes the monthly wage straight away. You are asked if the wage budget can't cover payroll."
+msgstr "选择“接受”会立即调整月薪。薪资预算不足以支付全部工资时会询问你。"
+
+#. Option in the menu
+#: Options.cs
+msgid "Agreed contracts"
+msgstr "已谈妥的合同"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Signings and renewals on your terms. You are asked if the squad or budget has no room."
+msgstr "按你的条件签约或续约。阵容没有空位或预算不足时会询问你。"
+
+#: Options.cs
+msgid "Transfer requests"
+msgstr "转会申请"
+
+#: Options.cs
+msgid "List for sale"
+msgstr "挂牌出售"
+
+#: Options.cs
+msgid "Refuse to list"
+msgstr "拒绝挂牌"
+
+#: Options.cs
+msgid "List for sale puts the player on the transfer list immediately if the game allows it."
+msgstr "只要游戏允许，选择“挂牌出售”就会立即将选手加入转会名单。"
+
+#. Heading
+#: Options.cs
+msgid "Squad and staff"
+msgstr "阵容与员工"
+
+#. Option in the menu
+#: Options.cs
+msgid "Scout player tips"
+msgstr "球探推荐选手"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Accept opens the offer window, so the skip stops there."
+msgstr "选择“接受”会打开报价窗口，跳过也会随之停止。"
+
+#. Option in the menu
+#: Options.cs
+msgid "Staff requests"
+msgstr "员工请求"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Training, sponsors, transfer budget and equipment. Accept is a promise you still have to keep."
+msgstr "涉及训练、赞助商、转会预算和外设。选择“接受”即作出承诺，之后还得由你兑现。"
+
+#. Option in the menu
+#: Options.cs
+msgid "Benched players"
+msgstr "替补选手"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Be patient"
+msgstr "请耐心等待"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Promise to play"
+msgstr "承诺上场"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Players told to be patient too often ask to leave."
+msgstr "太常选择“请耐心等待”，选手就会要求离队。"
+
+#: Options.cs
+msgid "Short starting five"
+msgstr "首发不足五人"
+
+#: Options.cs
+msgid "Promise to fill the line-up"
+msgstr "承诺补齐阵容"
+
+#: Options.cs
+msgid "Keep the line-up"
+msgstr "保留现有阵容"
+
+#: Options.cs
+msgid "You still have to fill all five places. Quality asks if you would need to sign someone. A broken promise hurts morale."
+msgstr "你仍需凑齐五名首发。若需要签下新人，Quality 会询问你。失信会降低士气。"
+
+#: Options.cs
+msgid "Inactive starters"
+msgstr "首发选手不活跃"
+
+#: Options.cs
+msgid "Promise active starters"
+msgstr "承诺让首发全员保持活跃"
+
+#: Options.cs
+msgid "Keep the starters"
+msgstr "保留现有首发"
+
+#: Options.cs
+msgid "You still need every starter to become active or be replaced. A broken promise hurts morale."
+msgstr "你仍需让所有首发选手恢复活跃，或换掉不活跃的选手。失信会降低士气。"
+
+#: Options.cs
+msgid "Office complaints"
+msgstr "对办公室不满"
+
+#: Options.cs
+msgid "Promise an upgrade"
+msgstr "承诺升级"
+
+#: Options.cs
+msgid "Keep the office"
+msgstr "保留现有办公室"
+
+#: Options.cs
+msgid "You still have to equip a higher-level office. Quality checks the cost against the shop budget. A broken promise hurts morale."
+msgstr "你仍需配备更高级的办公室。Quality 会核对商店预算是否足够。失信会降低士气。"
+
+#. Heading
+#: Options.cs
+msgid "Training"
+msgstr "训练"
+
+#. Option in the menu
+#: Options.cs
+msgid "Training plans"
+msgstr "训练计划"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Fill empty plans"
+msgstr "补全空白计划"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Train weakest skills"
+msgstr "训练最弱的技能"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Train skills for the role"
+msgstr "训练角色所需技能"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Leave to me"
+msgstr "由我安排"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Covers both teams, for each trainer you employ. The last two keep every plan up to date, including ones you set yourself. Training for the role isn't proven to be better."
+msgstr "适用于两队的每位在职教练。后两种训练方式会持续更新所有计划，包括你亲自制定的计划。尚无证据表明按角色训练效果更好。"
+
+#: Options.cs
+msgid "Defer the decision"
+msgstr "推迟决定"
+
+#. Explanation
+#. {0} = plans
+#: Options.cs
+msgid "Set 1 training plan"
+msgid_plural "Set {0} training plans"
+msgstr[0] "已制定 {0} 份训练计划"
+
+#. Name of a page in the menu, at most 22 letters
+#: PageKeys.cs
+msgid "Hotkeys"
+msgstr "快捷键"
+
+#. Option in the menu
+#: PageKeys.cs
+msgid "Tab between text boxes"
+msgstr "用 Tab 切换输入框"
+
+#. Explanation under an option
+#: PageKeys.cs
+msgid "While editing, Tab moves to the next box in this window and Shift+Tab to the previous one."
+msgstr "输入时按 Tab 跳到当前窗口的下一个输入框，按 Shift+Tab 返回上一个。"
+
+#. Option in the menu
+#: PageKeys.cs
+msgid "Page hotkeys"
+msgstr "页面快捷键"
+
+#. Explanation under an option
+#: PageKeys.cs
+msgid "Jump to a page with one key. They work whenever you could click that page yourself."
+msgstr "一键跳转到指定页面。只要能点击打开该页面，就能使用快捷键。"
+
+#. Explanation
+#: PageKeys.cs
+msgid "Click a key to change it, then press the new one. Backspace clears it and Escape cancels."
+msgstr "点击要更改的按键，再按下新键。按 Backspace 清除绑定，按 Escape 取消。"
+
+#. {0} = twice.Key, {1} = string.Join(T(" and "), twice.Select(k => T(k.Title)))
+#: PageKeys.cs
+msgid "{0} is used for {1}. Only the first will open."
+msgstr "{0} 同时用于“{1}”，只会打开第一个页面。"
+
+#: PageKeys.cs
+msgid "and"
+msgstr "和"
+
+#: PlayerCareer.cs
+msgid "In depth"
+msgstr "深入分析"
+
+#: PlayerCareer.cs
+msgid "Years"
+msgstr "历年"
+
+#. {0} = player.Nick
+#: PlayerCareer.cs
+msgid "{0}: career"
+msgstr "{0}：生涯"
+
+#: PlayerCareer.cs
+msgid "Career"
+msgstr "生涯"
+
+#. Option in the menu
+#: PlayerCareer.cs
+msgid "Player career"
+msgstr "选手生涯"
+
+#. Explanation under an option
+#: PlayerCareer.cs
+msgid "A Career button on every player's page, and Career in the menu on a right-click. It opens their rating compared with everyone else, how they do on each map, every year, last matches and accolades."
+msgstr "在每位选手的页面添加“生涯”按钮，右键菜单中也有“生涯”选项。可查看该选手与其他所有选手的评分对比、各张地图和历年的表现、近期比赛及个人荣誉。"
+
+#. Explanation
+#: PlayerCareer.cs
+msgid "Open this page from a player's own page."
+msgstr "请从选手个人页面打开本页。"
+
+#. Explanation
+#: PlayerCareer.cs
+msgid "No accolades yet."
+msgstr "暂无个人荣誉。"
+
+#: PlayerCareer.cs
+msgid "Nothing won yet. This page lists places in the yearly top 20, MVP awards, Majors, tier 1 and tier 2 wins, and second places in tier 2."
+msgstr "暂无获奖记录。这里列出年度前 20 名的名次、MVP 奖项、Major、1 级和 2 级赛事冠军，以及 2 级赛事亚军。"
+
+#: PlayerCareer.cs
+msgid "Retired"
+msgstr "已退役"
+
+#: PlayerCareer.cs
+msgid "Free agent"
+msgstr "自由球员"
+
+#: PlayerCareer.cs
+msgid ", in-game leader"
+msgstr "，兼任指挥"
+
+#. {0} = best.Place
+#: PlayerCareer.cs
+msgid "Top 20, best #{0}"
+msgstr "前 20 名，最高第 {0} 名"
+
+#: PlayerCareer.cs
+msgid "Top 20 of the year"
+msgstr "年度前 20 名"
+
+#: PlayerCareer.cs
+msgid "Majors won"
+msgstr "Major 冠军"
+
+#: PlayerCareer.cs
+msgid "Tier 1 wins"
+msgstr "1 级赛事冠军"
+
+#: PlayerCareer.cs
+msgid "Tier 2 wins"
+msgstr "2 级赛事冠军"
+
+#: PlayerCareer.cs
+msgid "Tier 2 second places"
+msgstr "2 级赛事亚军"
+
+#. Explanation
+#: PlayerCareer.cs
+msgid "Still reading past years, the newest first. No tournament maps so far."
+msgstr "正在从近到远读取往年数据。暂未找到赛事地图记录。"
+
+#. Explanation
+#: PlayerCareer.cs
+msgid "No tournament maps yet."
+msgstr "暂无赛事地图记录。"
+
+#. Below a number, keep it short
+#. {0} = year
+#: PlayerCareer.cs
+msgid "EMTV rating in {0}"
+msgstr "{0} 年 EMTV 评分"
+
+#. Below a number, keep it short
+#: PlayerCareer.cs
+msgid "in tier 1 and Majors"
+msgstr "仅计 1 级赛事和 Major"
+
+#: PlayerCareer.cs
+msgid "Deaths per round"
+msgstr "每回合死亡"
+
+#: PlayerCareer.cs
+msgid "Rounds with 2+ kills"
+msgstr "单回合 2 杀及以上的回合数"
+
+#: PlayerCareer.cs
+msgid "Opening duels won"
+msgstr "首杀对决获胜"
+
+#: PlayerCareer.cs PlayerInDepth.cs
+msgid "Clutches won"
+msgstr "残局获胜"
+
+#: PlayerCareer.cs
+msgid "AWP kills per round"
+msgstr "每回合 AWP 击杀"
+
+#. Explanation
+#. {0} = year, {1} = averages.Ends
+#: PlayerCareer.cs
+msgid "The mark on each line is the average in {0}. {1} For deaths, fewer is better."
+msgstr "每条线上的标记表示 {0} 年的平均值。{1} 死亡次数越少越好。"
+
+#. Explanation
+#. {0} = player.Nick, {1} = EnoughMaps, {2} = year
+#: PlayerCareer.cs
+msgid "{0} played fewer than {1} maps in {2}, so these numbers don't mean much yet."
+msgstr "{0} 在 {2} 年打的地图不足 {1} 张，这些数据的参考价值还很有限。"
+
+#. Explanation
+#: PlayerCareer.cs
+msgid "Still reading past years, the newest first. The table gets longer each time another year is ready."
+msgstr "正在从近到远读取往年数据。每读完一年，表格就会增加一年的记录。"
+
+#. {0} = s.Year, {1} = s.All.Rating, {2} = s.All.Maps
+#: PlayerCareer.cs
+msgid "{0}\n{1} in {2} maps"
+msgstr "{0} 年\n{2} 张地图，评分 {1}"
+
+#. Column title, at most 8 letters
+#. Column title, at most 10 letters
+#: PlayerCareer.cs
+msgid "Year"
+msgstr "年份"
+
+#. Column title
+#: PlayerCareer.cs
+msgid "Teams"
+msgstr "战队"
+
+#. Column title, at most 12 letters
+#: PlayerCareer.cs
+msgid "Big events"
+msgstr "大型赛事"
+
+#: PlayerCareer.cs
+msgid "Total"
+msgstr "总计"
+
+#. Explanation
+#: PlayerCareer.cs
+msgid "Big events are tier 1 tournaments and Majors, with the rating in those only. Qualifiers and scrims are left out everywhere."
+msgstr "大型赛事包括 1 级赛事和 Major，该栏评分只统计这些赛事。所有数据均不含预选赛和练习赛。"
+
+#. {0} = LastMatches.Most, {1} = player.Nick
+#: PlayerCareer.cs
+msgid "The last {0} matches {1} played in, with their rating over the whole match. Qualifiers and scrims are left out. Tournaments have a name if they are from this year."
+msgstr "{1} 参加的最近 {0} 场比赛及每场的整场评分。不含预选赛和练习赛。仅显示今年的赛事名称。"
+
+#. {0} = honour.Place
+#: PlayerCareer.cs
+msgid "#{0} in the world"
+msgstr "世界第 {0} 名"
+
+#: PlayerInDepth.cs
+msgid "This year"
+msgstr "今年"
+
+#. Explanation
+#. {0} = InDepth.ReadBackTo
+#: PlayerInDepth.cs
+msgid "Still reading old maps, the newest first. So far back to {0}. The numbers change each time another year is ready."
+msgstr "正在从近到远读取过往地图，已读至 {0}。每读完一年，数据都会更新。"
+
+#. Explanation
+#: PlayerInDepth.cs
+msgid "Still reading the maps of this year."
+msgstr "正在读取今年的地图。"
+
+#. Explanation
+#: PlayerInDepth.cs
+msgid "No maps yet."
+msgstr "暂无地图记录。"
+
+#. Explanation
+#: PlayerInDepth.cs
+msgid "No maps yet this year."
+msgstr "今年暂无地图记录。"
+
+#. Below a number, keep it short
+#: PlayerInDepth.cs
+msgid "rounds"
+msgstr "回合"
+
+#. Below a number, keep it short
+#. {0} = Written(First(total))
+#: PlayerInDepth.cs
+msgid "first to fight, average {0}"
+msgstr "参与首杀对决，平均 {0}"
+
+#. Explanation
+#. {0} = EnoughMaps
+#: PlayerInDepth.cs
+msgid "The averages are of everyone with at least {0} maps."
+msgstr "平均值按至少打满 {0} 张地图的所有选手计算。"
+
+#. Explanation
+#: PlayerInDepth.cs
+msgid "The averages are of everyone who played."
+msgstr "平均值按所有上场选手计算。"
+
+#. Explanation
+#: PlayerInDepth.cs
+msgid "First to fight means the first kill or the first death of a round, and the first kill wins that duel."
+msgstr "拿到回合首杀或第一个阵亡都算参与首杀对决，拿到首杀的一方获胜。"
+
+#. Explanation
+#: PlayerInDepth.cs
+msgid "Rounds won are the team's, with this player in it. The game keeps kills and damage for a whole map only, so there is no rating for one side, pistol rounds or clutches. Trades and the time to a kill are left out, because skipped matches don't have them or make them up."
+msgstr "获胜回合指该选手上场时战队赢下的回合。游戏只记录整张地图的击杀和伤害，因此没有单独的进攻方、防守方、手枪局或残局评分。跳过比赛时，游戏会省略或虚构补枪和击杀用时数据，因此不予统计。"
+
+#. Explanation
+#: PlayerInDepth.cs
+msgid "Qualifiers and scrims are left out. A map counts on the day it was played, so a tournament around New Year can make the year differ from the other tabs."
+msgstr "不含预选赛和练习赛。地图按实际比赛日期统计，因此跨年赛事可能导致本页与其他标签页的年度数据不同。"
+
+#: PlayerInDepth.cs
+msgid "Attack rounds won"
+msgstr "进攻方获胜回合"
+
+#: PlayerInDepth.cs
+msgid "Defence rounds won"
+msgstr "防守方获胜回合"
+
+#: PlayerInDepth.cs
+msgid "Pistol rounds won"
+msgstr "手枪局获胜"
+
+#: PlayerInDepth.cs
+msgid "Opening duels on attack"
+msgstr "进攻方首杀对决"
+
+#: PlayerInDepth.cs
+msgid "Opening duels on defence"
+msgstr "防守方首杀对决"
+
+#. Explanation
+#. {0} = FewRounds, which is 20
+#: PlayerInDepth.cs
+msgid "The mark on each line is the average. The ends are the lowest and highest of those with at least {0} such rounds."
+msgstr "每条线上的标记表示平均值。两端分别为打满 {0} 个此类回合的选手中的最低值和最高值。"
+
+#. Column title
+#: PlayerInDepth.cs
+msgid "Few rounds"
+msgstr "回合数较少"
+
+#. Column title, at most 11 letters
+#. Column title, at most 10 letters
+#: PlayerInDepth.cs TacticResults.cs
+msgid "Rounds"
+msgstr "回合数"
+
+#. Column title, at most 11 letters
+#. Column title, at most 8 letters
+#. Column title, at most 25 letters
+#: PlayerInDepth.cs TacticResults.cs WinRecord.cs
+msgid "Won"
+msgstr "胜"
+
+#. Column title, at most 11 letters
+#. Column title, at most 10 letters
+#: PlayerInDepth.cs
+msgid "Average"
+msgstr "平均"
+
+#. Explanation
+#. {0} = FewRounds, which is 20
+#: PlayerInDepth.cs
+msgid "These are grey because there are fewer than {0} rounds of each, so a little luck changes them a lot."
+msgstr "这些项目各自都不足 {0} 个回合，运气稍有变化就会大幅影响结果，因此显示为灰色。"
+
+#. Column title
+#. Column title, at most 12 letters
+#: PlayerInDepth.cs TacticResults.cs
+msgid "Map"
+msgstr "地图"
+
+#. Column title, at most 12 letters
+#: PlayerInDepth.cs
+msgid "Attack won"
+msgstr "进攻胜"
+
+#. Column title, at most 12 letters
+#: PlayerInDepth.cs
+msgid "Defence won"
+msgstr "防守胜"
+
+#. Explanation
+#. {0} = FewMaps, which is 5
+#: PlayerInDepth.cs
+msgid "A map played fewer than {0} times is grey, because one good or bad day decides those numbers."
+msgstr "打过不足 {0} 次的地图显示为灰色，因为一天的发挥好坏就足以左右这些数据。"
+
+#. Column title
+#: PlayerInDepth.cs
+msgid "Clutches"
+msgstr "残局"
+
+#. {0} = opponents
+#: PlayerInDepth.cs
+msgid "1 against {0}"
+msgstr "1 对 {0}"
+
+#. Explanation
+#. {0} = FewRounds, which is 20
+#: PlayerInDepth.cs
+msgid "A kind of clutch played fewer than {0} times is grey, because one round more or less changes it a lot."
+msgstr "某类残局出现不足 {0} 次时显示为灰色，因为多赢或少赢一个回合都会大幅影响结果。"
+
+#. Heading
+#: Plugin.cs
+msgid "Players"
+msgstr "选手"
+
+#. Option in the menu
+#: Plugin.cs
+msgid "Rating closer to HLTV's"
+msgstr "更接近 HLTV 的评分"
+
+#. Explanation under an option
+#: Plugin.cs
+msgid "On Squad instead of KDA, on player, match and statistics pages, and for MVPs and the yearly top 20. Morale and prices keep using the game's own rating."
+msgstr "在“阵容”页替代 KDA，也用于选手页、比赛页和“统计”页，以及 MVP 和年度前 20 名评选。士气和价格仍按游戏原有评分计算。"
+
+#: Plugin.cs
+msgid "a rating"
+msgstr "评分"
+
+#. Heading
+#. Column title
+#: Plugin.cs TeamPage.cs
+msgid "World ranking"
+msgstr "世界排名"
+
+#. Option in the menu
+#: Plugin.cs
+msgid "Points before a match"
+msgstr "赛前积分预览"
+
+#. Explanation under an option
+#: Plugin.cs
+msgid "Shows what a win or a loss would do to your points and place, in the window before a match."
+msgstr "在赛前窗口显示胜负对积分和名次的影响。"
+
+#. Name of a page in the menu, at most 22 letters
+#: Plugin.cs
+msgid "Look"
+msgstr "外观"
+
+#. Option in the menu
+#: Plugin.cs
+msgid "Style"
+msgstr "风格"
+
+#. Choice in the options menu, at most 28 letters
+#: Plugin.cs
+msgid "System"
+msgstr "系统"
+
+#. Explanation under an option
+#: Plugin.cs
+msgid "EM26 looks like the game. System is plain and calm. Every mod that uses Quality's menu follows it."
+msgstr "“EM26”沿用游戏外观，“系统”简洁素雅。所有使用 Quality 菜单的模组都会采用所选风格。"
+
+#: Plugin.cs
+msgid "If you win"
+msgstr "若获胜"
+
+#: Plugin.cs
+msgid "If you lose"
+msgstr "若落败"
+
+#. Explanation
+#: Roster.cs
+msgid "Still reading past years, so players and dates can still be missing."
+msgstr "正在读取往年数据，部分选手和日期可能尚未显示。"
+
+#. Explanation
+#. {0} = team.Name
+#: Roster.cs
+msgid "Nobody is known to have played for {0} since the career began."
+msgstr "生涯开始以来，暂无选手代表 {0} 出赛的记录。"
+
+#. Explanation
+#. {0} = team.Name
+#: Roster.cs
+msgid "Nobody is known to have played for {0} in this time."
+msgstr "这段时间内，暂无选手代表 {0} 出赛的记录。"
+
+#. Button, at most 28 letters
+#. {0} = players.Count
+#: Roster.cs
+msgid "Show all {0}"
+msgstr "显示全部 {0} 人"
+
+#. Explanation
+#: Roster.cs
+msgid "A bar that fades out has a start or end that isn't known or was before the career, and a paler bar comes from the monthly line-ups, so it is only right to the month."
+msgstr "条形一端渐隐，表示该端的日期未知或早于生涯开始时间。浅色条形来自每月阵容记录，时间只精确到月。"
+
+#: Roster.cs
+msgid "From:"
+msgstr "开始："
+
+#. {0} = stay.Start
+#. {0} = stay.End
+#: Roster.cs
+msgid "not known, in the line-up in {0}"
+msgstr "未知，{0} 在阵中"
+
+#: Roster.cs
+msgid "before the career"
+msgstr "生涯开始前"
+
+#: Roster.cs
+msgid "not known"
+msgstr "未知"
+
+#: Roster.cs
+msgid "To:"
+msgstr "结束："
+
+#. {0} = Length(stay.Start, stay.End)
+#: Roster.cs
+msgid "at least {0}"
+msgstr "至少 {0}"
+
+#. {0} = club
+#: Roster.cs
+msgid "Came on loan from {0}"
+msgstr "从 {0} 租借加盟"
+
+#. {0} = played
+#: Roster.cs
+msgid "1 map in tournaments"
+msgid_plural "{0} maps in tournaments"
+msgstr[0] "赛事中出战 {0} 张地图"
+
+#: Runway.cs
+msgid "Academy wages"
+msgstr "青训营工资"
+
+#: Runway.cs
+msgid "no fixed costs"
+msgstr "无固定开支"
+
+#: Runway.cs
+msgid "less than a month at today's wages"
+msgstr "按当前工资计算不足一个月"
+
+#. {0} = left
+#: Runway.cs
+msgid "1 month at today's wages"
+msgid_plural "{0} months at today's wages"
+msgstr[0] "按当前工资计算可维持 {0} 个月"
+
+#: SavedPlayers.cs
+msgid "has retired"
+msgstr "已退役"
+
+#: SavedPlayers.cs
+msgid "no longer has a club"
+msgstr "已无所属俱乐部"
+
+#: SavedPlayers.cs
+msgid "up for loan"
+msgstr "可租借"
+
+#: SavedPlayers.cs
+msgid "up for sale"
+msgstr "已挂牌出售"
+
+#: SavedPlayers.cs
+msgid "wants to leave"
+msgstr "想要离队"
+
+#. {0} = end
+#: SavedPlayers.cs
+msgid "contract ends on {0}"
+msgstr "合同于 {0} 到期"
+
+#. Email
+#. {0} = LinkFormatter.DisplayName(changed[0].Player)
+#: SavedPlayers.cs
+msgid "News about {0}"
+msgstr "{0} 的最新消息"
+
+#. Email
+#. {0} = changed.Count
+#: SavedPlayers.cs
+msgid "News about 1 saved player"
+msgid_plural "News about {0} saved players"
+msgstr[0] "{0} 名已收藏选手的最新消息"
+
+#. Email
+#. {0} = string.Join("\n", lines)
+#: SavedPlayers.cs
+msgid "This changed for a player you saved in Scouting:\n\n{0}"
+msgstr "你在“球探”页收藏的一名选手有以下变化：\n\n{0}"
+
+#. Email
+#. {0} = string.Join("\n", lines)
+#: SavedPlayers.cs
+msgid "This changed for players you saved in Scouting:\n\n{0}"
+msgstr "你在“球探”页收藏的选手有以下变化：\n\n{0}"
+
+#: ScoutWishes.cs
+msgid "Europe (EU)"
+msgstr "欧洲（EU）"
+
+#: ScoutWishes.cs
+msgid "CIS"
+msgstr "独联体"
+
+#: ScoutWishes.cs
+msgid "Ukraine (UA)"
+msgstr "乌克兰（UA）"
+
+#: ScoutWishes.cs
+msgid "North America (NA)"
+msgstr "北美洲（NA）"
+
+#: ScoutWishes.cs
+msgid "Brazil (BR)"
+msgstr "巴西（BR）"
+
+#: ScoutWishes.cs
+msgid "South America (SA)"
+msgstr "南美洲（SA）"
+
+#: ScoutWishes.cs
+msgid "China (CN)"
+msgstr "中国（CN）"
+
+#: ScoutWishes.cs
+msgid "Asia (ASIA)"
+msgstr "亚洲（ASIA）"
+
+#: ScoutWishes.cs
+msgid "Oceania (OCE)"
+msgstr "大洋洲（OCE）"
+
+#: ScoutWishes.cs
+msgid "Middle East and North Africa (MENA)"
+msgstr "中东和北非（MENA）"
+
+#: ScoutWishes.cs
+msgid "Other"
+msgstr "其他"
+
+#: ScoutWishes.cs
+msgid "AWPer"
+msgstr "AWPer"
+
+#: ScoutWishes.cs
+msgid "Rifler"
+msgstr "Rifler"
+
+#: ScoutWishes.cs
+msgid "In-game leader"
+msgstr "指挥"
+
+#: ScoutWishes.cs
+msgid "Support"
+msgstr "Support"
+
+#: ScoutWishes.cs
+msgid "Lurker"
+msgstr "Lurker"
+
+#: ScoutWishes.cs
+msgid "Sniper"
+msgstr "Sniper"
+
+#. Heading
+#: ScoutWishes.cs
+msgid "Scout reports"
+msgstr "球探报告"
+
+#. Option in the menu
+#: ScoutWishes.cs
+msgid "Tell the scout what you want"
+msgstr "告诉球探你想找什么样的选手"
+
+#. Explanation under an option
+#: ScoutWishes.cs
+msgid "Limits the scout's report every 14 days to the players you pick here. If nobody fits, you get the usual list and the email says so. Tips in Talk stay as they are."
+msgstr "球探每 14 天发来一次报告，只列出符合此处条件的选手。若无人符合，球探会发来常规名单并在邮件中说明。“交谈”中的推荐不变。"
+
+#. Explanation
+#: ScoutWishes.cs
+msgid "Regions, as on the Scouting page. Leave them all off for every region."
+msgstr "地区与“球探”页一致。全部关闭表示不限地区。"
+
+#. Option in the menu
+#: ScoutWishes.cs
+msgid "Age from"
+msgstr "最低年龄"
+
+#. Choice in the options menu, at most 28 letters
+#: ScoutWishes.cs
+msgid "Any"
+msgstr "不限"
+
+#. Option in the menu
+#: ScoutWishes.cs
+msgid "Age to"
+msgstr "最高年龄"
+
+#. Explanation
+#: ScoutWishes.cs
+msgid "Roles. One of them is enough. Leave them all off for every role."
+msgstr "符合任一所选角色即可。全部关闭表示不限角色。"
+
+#. Title of a window
+#: StopSkip.cs
+msgid "Why the skip stopped"
+msgstr "停止跳过的原因"
+
+#. Heading
+#: StopSkip.cs
+msgid "Stop the skip when..."
+msgstr "遇到以下情况时停止跳过"
+
+#. Explanation
+#: StopSkip.cs
+msgid "A message says why. Each reason stops once for each person or budget, and again if it was settled and comes back. Write amounts such as 50000, 200K or 1.5M, or leave them empty for no stop."
+msgstr "停止时会有消息说明原因。对每个人或每项预算，同一原因只会触发一次。问题解决后再次出现时会重新触发。金额可填 50000、200K 或 1.5M 等，留空则不会因此停止。"
+
+#. {0} = budget.Name
+#: StopSkip.cs
+msgid "{0} falls below"
+msgstr "{0}低于"
+
+#. {0} = _budgets.First(b => IsMistake(b.Below)).Below.Value
+#: StopSkip.cs
+msgid "\"{0}\" isn't an amount Quality can read, so the skip doesn't stop for it."
+msgstr "Quality 无法识别金额“{0}”，跳过时不会因此停止。"
+
+#. Option in the menu
+#: StopSkip.cs
+msgid "A contract is about to end"
+msgstr "合同即将到期"
+
+#. Explanation under an option
+#: StopSkip.cs
+msgid "Players and staff, in the main team and the academy. The CEO is left out, because the game renews that contract itself."
+msgstr "包括主队和青训队的选手和员工。首席执行官的合同由游戏自动续签，不在此列。"
+
+#: StopSkip.cs
+msgid "A promise is about to run out"
+msgstr "承诺即将到期"
+
+#. Option in the menu
+#: StopSkip.cs
+msgid "Days left"
+msgstr "剩余天数"
+
+#. Option in the menu
+#: StopSkip.cs
+msgid "A player's mood falls too low"
+msgstr "选手情绪过低"
+
+#. Explanation under an option
+#: StopSkip.cs
+msgid "Players in the main team and the academy."
+msgstr "包括主队和青训队的选手。"
+
+#. Option in the menu
+#: StopSkip.cs
+msgid "Below"
+msgstr "低于"
+
+#. Explanation under an option
+#: StopSkip.cs
+msgid "The game's own steps, from low to high."
+msgstr "游戏中的情绪等级，从低到高排列。"
+
+#: StopSkip.cs
+msgid "Crushed"
+msgstr "崩溃"
+
+#: StopSkip.cs
+msgid "Burnout"
+msgstr "倦怠"
+
+#: StopSkip.cs
+msgid "Irritated"
+msgstr "烦躁"
+
+#: StopSkip.cs
+msgid "Depressed"
+msgstr "低落"
+
+#: StopSkip.cs
+msgid "Nervous"
+msgstr "紧张"
+
+#: StopSkip.cs
+msgid "Focused"
+msgstr "专注"
+
+#: StopSkip.cs
+msgid "Calm"
+msgstr "平静"
+
+#: StopSkip.cs
+msgid "Happy"
+msgstr "开心"
+
+#: StopSkip.cs
+msgid "Motivated"
+msgstr "积极"
+
+#: StopSkip.cs
+msgid "Charged"
+msgstr "斗志昂扬"
+
+#. {0} = (now < 0 ? "-" : ""), {1} = Math.Abs(now), {2} = limit
+#: StopSkip.cs
+msgid "{0}${1}, below ${2}"
+msgstr "{0}${1}，低于 ${2}"
+
+#. {0} = ending.Role, {1} = ending.Until, {2} = ending.In
+#: StopSkip.cs
+msgid "{0}, contract ends on {1}, within {2}"
+msgstr "{0}，合同于 {1} 到期，剩余时间不超过 {2}"
+
+#. {0} = end, {1} = ComingUp.DaysLeft(left)
+#: StopSkip.cs
+msgid "your promise runs out on {0} ({1})"
+msgstr "你的承诺将于 {0} 到期（{1}）"
+
+#. {0} = NameOf(mood.CurrentStatus), {1} = NameOf(_mood.Value)
+#: StopSkip.cs
+msgid "mood is {0}, below {1}"
+msgstr "当前情绪为“{0}”，低于“{1}”"
+
+#: StopSkip.cs
+msgid "Skip stopped"
+msgstr "已停止跳过"
+
+#: StopSkip.cs
+msgid "Open page"
+msgstr "打开页面"
+
+#: StopSkip.cs
+msgid "Show all"
+msgstr "显示全部"
+
+#. Title of a window
+#: Summary.cs
+msgid "Your skip"
+msgstr "本次跳过"
+
+#. Heading
+#: Summary.cs
+msgid "After a skip"
+msgstr "跳过结束后"
+
+#. Option in the menu
+#: Summary.cs
+msgid "Show a summary"
+msgstr "显示摘要"
+
+#. Choice in the options menu, at most 28 letters
+#: Summary.cs
+msgid "Short message"
+msgstr "简短消息"
+
+#. Choice in the options menu, at most 28 letters
+#: Summary.cs
+msgid "Full summary"
+msgstr "完整摘要"
+
+#. Choice in the options menu, at most 28 letters
+#: Summary.cs
+msgid "Nothing"
+msgstr "不显示"
+
+#. Explanation under an option
+#: Summary.cs
+msgid "The message has a button for the full summary."
+msgstr "消息中有按钮可打开“完整摘要”。"
+
+#. Option in the menu
+#: Summary.cs
+msgid "Last skip"
+msgstr "上次跳过"
+
+#. Button, at most 28 letters
+#: Summary.cs
+msgid "Show summary"
+msgstr "显示摘要"
+
+#. {0} = ending
+#: Summary.cs
+msgid "A contract is running out"
+msgid_plural "{0} contracts are running out"
+msgstr[0] "{0} 份合同即将到期"
+
+#. {0} = Days(report.Days)
+#: Summary.cs
+msgid "{0} skipped"
+msgstr "已跳过 {0}"
+
+#. {0} = report.Done.Count
+#: Summary.cs
+msgid "{0} handled for you"
+msgstr "已替你处理 {0} 项"
+
+#. Explanation
+#. {0} = report.From, {1} = report.To, {2} = Days(report.Days)
+#: Summary.cs
+msgid "{0} to {1}, {2}."
+msgstr "{0} 至 {1}，共 {2}。"
+
+#. Explanation
+#: Summary.cs
+msgid "No change."
+msgstr "未变化。"
+
+#. {0} = DataTeams.Get(first ? match.Team1Id : match.Team2Id)?.Name, {1} = DataTeams.Get(first ? match.Team2Id : match.Team1Id)?.Name
+#: Summary.cs
+msgid "{0} against {1}"
+msgstr "{0} 对阵 {1}"
+
+#. {0} = us, {1} = them
+#: Summary.cs
+msgid "Won {0}-{1}"
+msgstr "{0}-{1} 胜"
+
+#. {0} = us, {1} = them
+#: Summary.cs
+msgid "Lost {0}-{1}"
+msgstr "{0}-{1} 负"
+
+#. Explanation
+#: Summary.cs
+msgid "None played."
+msgstr "期间没有比赛。"
+
+#. Heading
+#: Summary.cs
+msgid "Contracts running out"
+msgstr "即将到期的合同"
+
+#. {0} = e.In
+#: Summary.cs
+msgid "in {0}"
+msgstr "{0} 后"
+
+#. Heading
+#: Summary.cs
+msgid "Handled for you"
+msgstr "已替你处理"
+
+#. Explanation
+#. {0} = same.Key, {1} = same.Count()
+#: Summary.cs
+msgid "{0} (1 time)"
+msgid_plural "{0} ({1} times)"
+msgstr[0] "{0}（{1} 次）"
+
+#. Explanation
+#: Summary.cs
+msgid "Nothing needed an answer."
+msgstr "没有需要回复的事项。"
+
+#: TacticResults.cs
+msgid "Attack"
+msgstr "进攻"
+
+#: TacticResults.cs
+msgid "Defence"
+msgstr "防守"
+
+#: TacticResults.cs
+msgid "Last month"
+msgstr "过去一月"
+
+#: TacticResults.cs
+msgid "Last 3 months"
+msgstr "过去 3 个月"
+
+#: TacticResults.cs
+msgid "Last 6 months"
+msgstr "过去 6 个月"
+
+#: TacticResults.cs
+msgid "Last 12 months"
+msgstr "过去 12 个月"
+
+#: TacticResults.cs
+msgid "Pistol"
+msgstr "手枪"
+
+#: TacticResults.cs
+msgid "Eco"
+msgstr "经济"
+
+#: TacticResults.cs
+msgid "Force buy"
+msgstr "强起"
+
+#: TacticResults.cs
+msgid "Semi-buy"
+msgstr "半起"
+
+#: TacticResults.cs
+msgid "Full buy"
+msgstr "全甲全枪"
+
+#. Option in the menu
+#: TacticResults.cs
+msgid "How your tactics do"
+msgstr "战术表现"
+
+#: TacticResults.cs
+msgid "Tactic results"
+msgstr "战术效果"
+
+#. Heading
+#: TacticResults.cs
+msgid "Tactics"
+msgstr "战术"
+
+#. Explanation under an option
+#: TacticResults.cs
+msgid "A page below Strategies with how often each tactic wins rounds, by map, side and what the opponent bought. Only counts matches you watched."
+msgstr "在“策略”下方新增页面，按地图、阵营和对手的购买类型显示各战术的回合胜率。只统计你观看过的比赛。"
+
+#. Explanation
+#: TacticResults.cs
+msgid "Still counting rounds."
+msgstr "正在统计回合数。"
+
+#: TacticResults.cs
+msgid "All maps"
+msgstr "所有地图"
+
+#. Explanation
+#: TacticResults.cs
+msgid "No rounds from watched matches in this period."
+msgstr "这段时间没有你观看过的比赛回合。"
+
+#. Explanation
+#. {0} = _skipped
+#: TacticResults.cs
+msgid "1 round from skipped matches is left out. There the game works out the round first and then notes down one of your tactics at random, so it says nothing about the tactic."
+msgid_plural "{0} rounds from skipped matches are left out. There the game works out the round first and then notes down one of your tactics at random, so it says nothing about the tactic."
+msgstr[0] "已排除跳过比赛中的 {0} 个回合。跳过比赛时，游戏先算出回合结果，再随机记下你的一个战术，因此无法据此判断战术效果。"
+
+#. Explanation
+#: TacticResults.cs
+msgid "Practice matches you watched count too. The game keeps the last 30,000 rounds of all your careers together, so the oldest can be missing."
+msgstr "你观看过的训练赛也计入统计。所有生涯合计只保留最近 30,000 个回合，因此可能缺少最早的记录。"
+
+#. Explanation
+#: TacticResults.cs
+msgid "No rounds on this side."
+msgstr "该阵营暂无回合记录。"
+
+#. Column title
+#: TacticResults.cs
+msgid "Tactic"
+msgstr "战术"
+
+#: TacticResults.cs
+msgid "Deleted tactic"
+msgstr "已删除的战术"
+
+#. Explanation
+#. {0} = FewRounds, which is 20
+#: TacticResults.cs
+msgid "The last five columns are the rounds won against what the opponent bought. Numbers from fewer than {0} rounds are grey and stay at the bottom when you sort by them."
+msgstr "最后五列按对手的购买类型列出获胜回合。样本不足 {0} 个回合的数值显示为灰色，按该列排序时始终排在末尾。"
+
+#: TeamPage.cs
+msgid "Roster"
+msgstr "阵容"
+
+#: TeamPage.cs
+msgid "Trophies"
+msgstr "冠军奖杯"
+
+#. {0} = ErsHistory.TeamOf(page).Name
+#: TeamPage.cs
+msgid "{0}: overview"
+msgstr "{0}：概览"
+
+#: TeamPage.cs
+msgid "Overview"
+msgstr "概览"
+
+#. Option in the menu
+#: TeamPage.cs
+msgid "Team overview"
+msgstr "战队概览"
+
+#. Explanation under an option
+#: TeamPage.cs
+msgid "A page about any team, with its line-up, ranking, matches, roster over the years and trophies. Open it with Overview on Squad or beside the ERS graph on Organization and Statistics."
+msgstr "查看任意战队的出场阵容、排名、比赛、历年阵容和冠军奖杯。点击“阵容”页的“概览”，或“组织”和“统计”页 ERS 图表旁的“概览”即可打开。"
+
+#. Explanation
+#: TeamPage.cs
+msgid "No trophies yet."
+msgstr "暂无奖杯。"
+
+#. Explanation
+#: TeamPage.cs
+msgid "Nobody is in the line-up."
+msgstr "出场阵容为空。"
+
+#. Explanation
+#: TeamPage.cs
+msgid "The game notes the ranking once a month, so the time in the top 30 is in months and not in weeks."
+msgstr "游戏每月记录一次排名，因此进入前 30 名的时长按月统计，无法精确到周。"
+
+#. {0} = there, {1} = months.Count
+#: TeamPage.cs
+msgid "{0} of 1 month"
+msgid_plural "{0} of {1} months"
+msgstr[0] "{1} 个月中有 {0} 个月"
+
+#. {0} = top
+#: TeamPage.cs
+msgid "{0} so far"
+msgstr "截至目前 {0}"
+
+#: TeamPage.cs
+msgid "World rank"
+msgstr "世界排名"
+
+#. {0} = Top, which is 30
+#: TeamPage.cs
+msgid "In the top {0}"
+msgstr "位列前 {0} 名"
+
+#: TeamPage.cs
+msgid "Average age"
+msgstr "平均年龄"
+
+#: TeamPage.cs
+msgid "Coach"
+msgstr "教练"
+
+#: TeamPage.cs
+msgid "No maps this year"
+msgstr "今年暂无地图记录"
+
+#. {0} = year.Rating
+#: TeamPage.cs
+msgid "Rating {0} this year"
+msgstr "今年评分 {0}"
+
+#. Explanation
+#: TeamPage.cs
+msgid "No coming matches yet. A team that goes through to the next stage of a tournament is listed again once that stage has started."
+msgstr "暂无即将进行的比赛。战队晋级赛事下一阶段后，要等该阶段开始才会重新列出。"
+
+#. Column title
+#: TeamPage.cs
+msgid "Coming match"
+msgstr "即将进行的比赛"
+
+#. Column title, at most 12 letters
+#: TeamPage.cs
+msgid "Format"
+msgstr "赛制"
+
+#: TeamPage.cs
+msgid "Not drawn yet"
+msgstr "尚未抽签"
+
+#. {0} = (int)maps
+#: TeamPage.cs
+msgid "Best of {0}"
+msgstr "{0}局制"
+
+#. Explanation
+#: TeamPage.cs
+msgid "Without a format, the date is the day the tournament starts."
+msgstr "未列出赛制时，日期为赛事开始日。"
+
+#. {0} = LastMatches.Most
+#: TeamPage.cs
+msgid "The last {0} matches. Qualifiers and scrims are left out."
+msgstr "最近 {0} 场比赛，不含预选赛和练习赛。"
+
+#. {0} = tournament.Name
+#: TeamPage.cs
+msgid "{0}, if they qualify"
+msgstr "{0}（若成功晋级）"
+
+#: TeamPage.cs
+msgid "Nothing won yet. This page lists Majors, tier 1 and tier 2 wins, and second places in tier 2."
+msgstr "暂无获奖记录。这里列出 Major、1 级和 2 级赛事冠军，以及 2 级赛事亚军。"
+
+#. Explanation
+#. {0} = older
+#: TeamPage.cs
+msgid "The game doesn't say which tournaments 1 older win was in, so it isn't listed."
+msgid_plural "The game doesn't say which tournaments {0} older wins were in, so they aren't listed."
+msgstr[0] "有 {0} 次早期夺冠未列出，因为游戏没有记录对应的赛事。"
+
+#: Tournaments.cs
+msgid "Tier 3"
+msgstr "3 级"
+
+#: Tournaments.cs
+msgid "Tier 4"
+msgstr "4 级"
+
+#. Explanation
+#: Tournaments.cs
+msgid "Answers invitations when you press Continue or skip. A team can only be in one tournament at a time, so better tiers come first. If both teams are invited to the same one, the main team gets it, unless a cheat lets both in."
+msgstr "点击“继续”或跳过时自动回复邀请。每队同一时间只能参加一项赛事，因此优先选择级别更高的赛事。两队受邀参加同一赛事时，优先让主队参赛，除非已开启允许两队同时参赛的作弊选项。"
+
+#. Explanation
+#: Tournaments.cs
+msgid "The iamgri mod's Realism Pack has invitations of its own, which these options can't answer. Reply to those on the tournament's page."
+msgstr "iamgri 模组的 Realism Pack 有自己的邀请，这些选项无法代为回复。请在相应的赛事页面回复。"
+
+#. Option in the menu
+#: Tournaments.cs
+msgid "Wait for a better tier"
+msgstr "等待更高级别的赛事"
+
+#. Explanation under an option
+#: Tournaments.cs
+msgid "Skips a tournament if a better tier you accept opens within this time and the two would clash."
+msgstr "若在这段时间内有你愿意参加的更高级别赛事开放报名，且两项赛事时间冲突，则跳过当前赛事。"
+
+#: WinChance.cs
+msgid "Team power"
+msgstr "战队实力"
+
+#: WinChance.cs
+msgid "Home advantage"
+msgstr "主场优势"
+
+#: WinChance.cs
+msgid "Form"
+msgstr "状态"
+
+#: WinChance.cs
+msgid "Language cohesion"
+msgstr "语言 co-hesion"
+
+#: WinChance.cs
+msgid "Recent results"
+msgstr "近期战绩"
+
+#: WinChance.cs
+msgid "Prestige"
+msgstr "声望"
+
+#: WinChance.cs
+msgid "A cheat or another mod changes this match, so the game's own numbers wouldn't explain it."
+msgstr "作弊选项或其他模组改变了这场比赛，游戏原有数据无法解释胜率。"
+
+#: WinChance.cs
+msgid "The game's numbers couldn't be read. The log says why."
+msgstr "无法读取游戏数据。原因请查看日志。"
+
+#. Explanation
+#. {0} = ours, {1} = _limit
+#: WinChance.cs
+msgid "The game adds up these points for each map and turns them into the percentage. Plus is good for {0}. Everything except team power and home advantage counts for at most {1} points together."
+msgstr "游戏会按地图分别加总这些分值，再换算成百分比。正值对 {0} 有利。除战队实力和主场优势外，其余各项合计最多 {1} 分。"
+
+#. Column title
+#: WinChance.cs
+msgid "Difference"
+msgstr "差值"
+
+#. Explanation
+#: WinChance.cs
+msgid "Added on each map. All maps of the pool are here, because this doesn't tell which ones will be played."
+msgstr "按地图分别加分。由于此处无法确定将使用哪些地图，因此列出地图池中的全部地图。"
+
+#. Column title, at most 25 letters
+#: WinChance.cs
+msgid "Map training"
+msgstr "地图练习"
+
+#. Column title, at most 25 letters
+#: WinChance.cs
+msgid "Favourite map"
+msgstr "最喜欢的地图"
+
+#. Explanation
+#. {0} = played, {1} = Enough, which is 10, {2} = notes.ChancesFrom
+#: WinRecord.cs
+msgid "{0} of the {1} matches needed to compare the game's win chance with your results have been counted since {2}."
+msgstr "自 {2} 起已统计 {0} 场比赛。需满 {1} 场才能对比游戏预测的获胜概率和实际赛果。"
+
+#. Explanation
+#. {0} = notes.ChancesFrom
+#: WinRecord.cs
+msgid "Your main team's matches since {0}. Expected is how many wins the game's chances add up to. A few matches can be far off by luck alone."
+msgstr "主队自 {0} 以来的比赛。“预期胜场”是游戏给出的各场获胜概率之和。场次较少时，仅凭运气就可能产生很大偏差。"
+
+#. Column title, at most 24 letters
+#: WinRecord.cs
+msgid "Win chance"
+msgstr "获胜概率"
+
+#. Column title
+#: WinRecord.cs
+msgid "Expected"
+msgstr "预期胜场"
+
+#. {0} = step * 10, {1} = step * 10 + 10
+#: WinRecord.cs
+msgid "{0}% to {1}%"
+msgstr "{0}% 至 {1}%"
+
+#: WinRecord.cs
+msgid "All"
+msgstr "全部"

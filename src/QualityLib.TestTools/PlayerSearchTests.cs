@@ -19,7 +19,13 @@ internal static class PlayerSearchTests
         Now("find players: limits and order", Limits);
         Now("find players: answers are kept for the day", KeptForTheDay);
 
-        static void Now(string name, Action run) => Tests.BuiltIn(name, Mod, () => { run(); return Enumerable.Empty<Wait>(); }, fresh: true);
+        static void Now(string name, Action run) => Tests.BuiltIn(name, Mod, () =>
+        {
+            var scout = DataStaffs.GetMyStaffByRole(StaffRole.Scout);
+            try { run(); }
+            finally { if (scout != null) scout.Role = StaffRole.Scout; } // Later tests in the same career need one.
+            return Enumerable.Empty<Wait>();
+        }, fresh: true);
     }
 
     private static readonly PlayerQuestion Everyone = new(), AnyPriceAndWage = new() { PriceFrom = 0, WageFrom = 0 };

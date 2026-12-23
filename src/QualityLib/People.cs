@@ -11,7 +11,7 @@ public static class People
     /// <summary>Return true to stop a team's players and staff from getting injured or ill.</summary>
     public static event Func<DataTeam, bool>? NeverInjured
     {
-        add { Plugin.Need("no injuries", typeof(InjuryPatch)); _neverInjured += value; }
+        add { Plugin.Need(Mark("no injuries"), typeof(InjuryPatch)); _neverInjured += value; }
         remove => _neverInjured -= value;
     }
     private static Func<DataTeam, bool>? _neverInjured;
@@ -19,7 +19,7 @@ public static class People
     /// <summary>Return true to stop a team's morale from dropping, which is also what leads to burnout.</summary>
     public static event Func<DataTeam, bool>? MoraleHeld
     {
-        add { Plugin.Need("best morale", typeof(MoralePatch)); _moraleHeld += value; }
+        add { Plugin.Need(Mark("best morale"), typeof(MoralePatch)); _moraleHeld += value; }
         remove => _moraleHeld -= value;
     }
     private static Func<DataTeam, bool>? _moraleHeld;
@@ -27,7 +27,7 @@ public static class People
     /// <summary>Return true to stop a team's players asking for a transfer, more playing time or a higher wage.</summary>
     public static event Func<DataTeam, bool>? NeverUnsettled
     {
-        add { Plugin.Need("loyal players", typeof(DemandsPatch), typeof(TransferRequestPatch)); _neverUnsettled += value; }
+        add { Plugin.Need(Mark("loyal players"), typeof(DemandsPatch), typeof(TransferRequestPatch)); _neverUnsettled += value; }
         remove => _neverUnsettled -= value;
     }
     private static Func<DataTeam, bool>? _neverUnsettled;
@@ -35,7 +35,7 @@ public static class People
     /// <summary>Return true to have a team's players understand each other perfectly, whatever languages they speak.</summary>
     public static event Func<DataTeam, bool>? FullCohesion
     {
-        add { Plugin.Need("full language cohesion", typeof(CohesionPatch)); _fullCohesion += value; }
+        add { Plugin.Need(Mark("full language cohesion"), typeof(CohesionPatch)); _fullCohesion += value; }
         remove => _fullCohesion -= value;
     }
     private static Func<DataTeam, bool>? _fullCohesion;
@@ -43,7 +43,7 @@ public static class People
     /// <summary>Return true to show every skill of every player, whatever your scout's level.</summary>
     public static event Func<bool>? FullyScouted
     {
-        add { Plugin.Need("every player's skills", typeof(ScoutGatePatch), typeof(ScoutListPatch)); _fullyScouted += value; }
+        add { Plugin.Need(Mark("every player's skills"), typeof(ScoutGatePatch), typeof(ScoutListPatch)); _fullyScouted += value; }
         remove => _fullyScouted -= value;
     }
     private static Func<bool>? _fullyScouted;

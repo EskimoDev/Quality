@@ -11,9 +11,9 @@ namespace Quality;
 internal sealed class TacticResults
 {
     private const int FewRounds = 20;
-    private static readonly string[] Sides = { "Attack", "Defence" }; // In the order of TeamSide.
-    private static readonly (string Name, int Months)[] Periods = { ("Last month", 1), ("Last 3 months", 3), ("Last 6 months", 6), ("Last 12 months", 12), ("Whole career", 0) };
-    private static readonly (string Name, BuyType Buy)[] Buys = { ("Pistol", BuyType.Pistol), ("Eco", BuyType.Eco), ("Force buy", BuyType.Force), ("Semi-buy", BuyType.SemiBuy), ("Full buy", BuyType.FullBuy) };
+    private static string[] Sides => new[] { T("Attack"), T("Defence") }; // In the order of TeamSide.
+    private static (string Name, int Months)[] Periods => new[] { (T("Last month"), 1), (T("Last 3 months"), 3), (T("Last 6 months"), 6), (T("Last 12 months"), 12), (T("Whole career"), 0) };
+    private static (string Name, BuyType Buy)[] Buys => new[] { (T("Pistol"), BuyType.Pistol), (T("Eco"), BuyType.Eco), (T("Force buy"), BuyType.Force), (T("Semi-buy"), BuyType.SemiBuy), (T("Full buy"), BuyType.FullBuy) };
 
     /// <summary>What has to be known about a match, kept because opening an old one takes the game a moment.</summary>
     private sealed record Played(DateTime Date, string Team1Id, string Team2Id, HashSet<string> Watched);
@@ -29,22 +29,22 @@ internal sealed class TacticResults
     internal TacticResults(ConfigFile file)
     {
         _on = file.Bind("Ratings", "TacticResults", false, "Adds a page with how often each of your tactics wins rounds in matches you watched.");
-        ModPages.Add(Plugin.Id, "tactic-results", _ => "How your tactics do", Draw, button: "Tactic results", after: "tactic", isShown: () => _on.Value);
+        ModPages.Add(Plugin.Id, "tactic-results", _ => T("How your tactics do"), Draw, button: T("Tactic results"), after: "tactic", isShown: () => _on.Value);
         _on.SettingChanged += (_, _) => ModPages.Refresh();
         GameEvents.CareerOpened += () => { _countedFor = default; _map = null; _matches.Clear(); };
         GameEvents.MatchFinished += _ => _countedFor = default;
     }
 
-    internal void AddRow() => ModMenu.Page(Plugin.Id, "Quality").SubPage("Ratings")
-        .Header("Tactics")
-        .Toggle("How your tactics do", _on, "A page below Strategies with how often each tactic wins rounds, by map, side and what the opponent bought. Only counts matches you watched.");
+    internal void AddRow() => ModMenu.Page(Plugin.Id, "Quality").SubPage(T("Ratings"))
+        .Header(T("Tactics"))
+        .Toggle(T("How your tactics do"), _on, T("A page below Strategies with how often each tactic wins rounds, by map, side and what the opponent bought. Only counts matches you watched."));
 
     private void Draw(ModPage page, Panel panel)
     {
         panel.Dropdown(Periods.Select(p => p.Name).ToList(), _period, at => { _period = at; page.Refresh(); });
         if (!Count())
         {
-            panel.Note("Still counting rounds.");
+            panel.Note(T("Still counting rounds."));
             page.Refresh();
             return;
         }
@@ -53,33 +53,34 @@ internal sealed class TacticResults
         if (_map != null && !maps.Contains(_map)) _map = null;
         if (maps.Count > 0)
         {
-            panel.Dropdown(maps.Select(NameOf).Prepend("All maps").ToList(), _map == null ? 0 : maps.IndexOf(_map) + 1, at => { _map = at == 0 ? null : maps[at - 1]; page.Refresh(); });
+            panel.Dropdown(maps.Select(NameOf).Prepend(T("All maps")).ToList(), _map == null ? 0 : maps.IndexOf(_map) + 1, at => { _map = at == 0 ? null : maps[at - 1]; page.Refresh(); });
             panel.Tabs(Sides, _side, at => { _side = at; page.Refresh(); });
             DrawTable(panel);
         }
-        else panel.Note("No rounds from watched matches in this period.");
+        else panel.Note(T("No rounds from watched matches in this period."));
 
-        if (_skipped > 0) panel.Note($"{_skipped} {(_skipped == 1 ? "round" : "rounds")} from skipped matches {(_skipped == 1 ? "is" : "are")} left out. There the game works out the round first and then notes down one of your tactics at random, so it says nothing about the tactic.");
-        panel.Note("Practice matches you watched count too. The game keeps the last 30,000 rounds of all your careers together, so the oldest can be missing.");
+        if (_skipped > 0) panel.Note(T(_skipped, "1 round from skipped matches is left out. There the game works out the round first and then notes down one of your tactics at random, so it says nothing about the tactic.",
+            $"{_skipped} rounds from skipped matches are left out. There the game works out the round first and then notes down one of your tactics at random, so it says nothing about the tactic."));
+        panel.Note(T("Practice matches you watched count too. The game keeps the last 30,000 rounds of all your careers together, so the oldest can be missing."));
     }
 
     private void DrawTable(Panel panel)
     {
         var shown = _tactics.Where(t => (int)t.Key.Side == _side && (_map == null || t.Key.Map == _map)).ToList();
-        if (shown.Count == 0) { panel.Note("No rounds on this side."); return; }
+        if (shown.Count == 0) { panel.Note(T("No rounds on this side.")); return; }
 
         var tactics = StrategyPersistance.Instance._strategyManager;
-        panel.SortedTable(_sorting, new Column[] { new("Tactic"), new("Map", 110f), new("Rounds", 90f, Right: true), new("Won", 80f, Right: true) }
+        panel.SortedTable(_sorting, new Column[] { new(T("Tactic")), new(T("Map"), 110f), new(T("Rounds"), 90f, Right: true), new(T("Won"), 80f, Right: true) }
             .Concat(Buys.Select(b => new Column(b.Name, 120f, Right: true))).ToArray());
         foreach (var ((id, map, _), buys) in shown)
         {
             var (played, won) = (buys.Values.Sum(b => b.Played), buys.Values.Sum(b => b.Won));
             var tone = played < FewRounds ? Tone.Soft : Tone.Normal;
             var name = tactics.GetTacticsById(id)?.name;
-            panel.Row(new Cell[] { new(string.IsNullOrEmpty(name) ? "Deleted tactic" : name, tone), new(NameOf(map), tone), new($"{played}", tone), Share(played, won, $"{(double)won / played:P0}") }
-                .Concat(Buys.Select(b => buys.TryGetValue(b.Buy, out var part) ? Share(part.Played, part.Won, $"{(double)part.Won / part.Played:P0} of {part.Played}") : new Cell("-", Tone.Soft))).ToArray());
+            panel.Row(new Cell[] { new(string.IsNullOrEmpty(name) ? T("Deleted tactic") : name, tone), new(NameOf(map), tone), new($"{played}", tone), Share(played, won, T($"{(double)won / played:P0}")) }
+                .Concat(Buys.Select(b => buys.TryGetValue(b.Buy, out var part) ? Share(part.Played, part.Won, T($"{(double)part.Won / part.Played:P0} of {part.Played}")) : new Cell("-", Tone.Soft))).ToArray());
         }
-        panel.Note($"The last five columns are the rounds won against what the opponent bought. Numbers from fewer than {FewRounds} rounds are grey and stay at the bottom when you sort by them.");
+        panel.Note(T($"The last five columns are the rounds won against what the opponent bought. Numbers from fewer than {FewRounds} rounds are grey and stay at the bottom when you sort by them."));
 
         // Without a number a cell stays below the others, so one lucky round is never the best tactic.
         static Cell Share(int played, int won, string text) => played < FewRounds ? new(text, Tone.Soft) : new(text) { Number = (double)won / played };

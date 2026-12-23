@@ -13,17 +13,17 @@ internal sealed class ScoutWishes
     // The same regions as the filter on the Scouting page, with the short names it shows.
     private static readonly (NationalityBarrier.ERegion Region, string Name)[] AllRegions =
     {
-        (NationalityBarrier.ERegion.EU, "Europe (EU)"), (NationalityBarrier.ERegion.CIS, "CIS"), (NationalityBarrier.ERegion.UA, "Ukraine (UA)"),
-        (NationalityBarrier.ERegion.NA, "North America (NA)"), (NationalityBarrier.ERegion.BR, "Brazil (BR)"), (NationalityBarrier.ERegion.SA, "South America (SA)"),
-        (NationalityBarrier.ERegion.CN, "China (CN)"), (NationalityBarrier.ERegion.ASIA, "Asia (ASIA)"), (NationalityBarrier.ERegion.OCE, "Oceania (OCE)"),
-        (NationalityBarrier.ERegion.MENA, "Middle East and North Africa (MENA)"), (NationalityBarrier.ERegion.Other, "Other"),
+        (NationalityBarrier.ERegion.EU, T("Europe (EU)")), (NationalityBarrier.ERegion.CIS, T("CIS")), (NationalityBarrier.ERegion.UA, T("Ukraine (UA)")),
+        (NationalityBarrier.ERegion.NA, T("North America (NA)")), (NationalityBarrier.ERegion.BR, T("Brazil (BR)")), (NationalityBarrier.ERegion.SA, T("South America (SA)")),
+        (NationalityBarrier.ERegion.CN, T("China (CN)")), (NationalityBarrier.ERegion.ASIA, T("Asia (ASIA)")), (NationalityBarrier.ERegion.OCE, T("Oceania (OCE)")),
+        (NationalityBarrier.ERegion.MENA, T("Middle East and North Africa (MENA)")), (NationalityBarrier.ERegion.Other, T("Other")),
     };
 
     // The same roles as the filter on the Scouting page. A player can have several.
     private static readonly (PlayerRoles Role, string Name)[] AllRoles =
     {
-        (PlayerRoles.AWPer, "AWPer"), (PlayerRoles.Rifler, "Rifler"), (PlayerRoles.Leader, "In-game leader"),
-        (PlayerRoles.Support, "Support"), (PlayerRoles.Lurker, "Lurker"), (PlayerRoles.Sniper, "Sniper"),
+        (PlayerRoles.AWPer, T("AWPer")), (PlayerRoles.Rifler, T("Rifler")), (PlayerRoles.Leader, T("In-game leader")),
+        (PlayerRoles.Support, T("Support")), (PlayerRoles.Lurker, T("Lurker")), (PlayerRoles.Sniper, T("Sniper")),
     };
 
     private readonly ConfigEntry<bool> _on;
@@ -44,16 +44,16 @@ internal sealed class ScoutWishes
         Start();
     }
 
-    internal void AddRows() => ModMenu.Page(Plugin.Id, "Quality").SubPage("Skip day")
-        .Header("Scout reports")
-        .Toggle("Tell the scout what you want", _on, "Limits the scout's report every 14 days to the players you pick here. If nobody fits, you get the usual list and the email says so. Tips in Talk stay as they are.")
+    internal void AddRows() => ModMenu.Page(Plugin.Id, "Quality").SubPage(T("Skip day"))
+        .Header(T("Scout reports"))
+        .Toggle(T("Tell the scout what you want"), _on, T("Limits the scout's report every 14 days to the players you pick here. If nobody fits, you get the usual list and the email says so. Tips in Talk stay as they are."))
         .Group(() => _on.Value, rows =>
         {
-            rows.Note("Regions, as on the Scouting page. Leave them all off for every region.");
+            rows.Note(T("Regions, as on the Scouting page. Leave them all off for every region."));
             foreach (var (_, name, wanted) in _regions) rows.Toggle($"   {name}", wanted);
-            rows.Slider("   Age from", _ageFrom, Youngest, Oldest, v => v <= Youngest ? "Any" : $"{v}")
-                .Slider("   Age to", _ageTo, Youngest, Oldest, v => v >= Oldest ? "Any" : $"{v}")
-                .Note("Roles. One of them is enough. Leave them all off for every role.");
+            rows.Slider(T("   Age from"), _ageFrom, Youngest, Oldest, v => v <= Youngest ? T("Any") : $"{v}")
+                .Slider(T("   Age to"), _ageTo, Youngest, Oldest, v => v >= Oldest ? T("Any") : $"{v}")
+                .Note(T("Roles. One of them is enough. Leave them all off for every role."));
             foreach (var (_, name, wanted) in _roles) rows.Toggle($"   {name}", wanted);
         });
 

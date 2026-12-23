@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using BepInEx.Configuration;
 using UnityEngine;
@@ -23,10 +24,12 @@ internal static class LibraryTests
         Tests.Register("hotkeys: first page wins", Quality, SharedKey);
         Tests.Register("rules: adding a rule during a check", Quality, AddedRule);
         Tests.Register("library: mods that need a newer one", Quality, Outdated);
+        Tests.Register("library: the game knows the version of the files", Quality, SameVersion);
         Tests.Register("library: broken ranking and invitation rules", Quality, BrokenRules);
         Tests.Register("events: an event inside a handler", Quality, NextFrame);
         Tests.Register("windows: opening another on close", Quality, OnClose);
         Tests.Register("windows: slider with saving off", Quality, SliderSaving);
+        Tests.Register("windows: close when the settings can't be saved", Quality, CloseWithoutSaving);
         Tests.Register("saved data: ids differing only in case", Quality, SameId);
         Tests.Register("example: monthly stop in another career", Quality, MonthlyStop);
     }
@@ -271,6 +274,28 @@ internal static class LibraryTests
         Check(!file.SaveOnConfigSet, "closing the window turned saving on");
     }
 
+    /// <summary>A settings file that is locked or read-only, for example by a sync program.</summary>
+    private static IEnumerable<Wait> CloseWithoutSaving()
+    {
+        var file = ConfigOf(Quality);
+        var days = (ConfigEntry<int>)file[file.Keys.Single(k => k.Key == "LongestSkip")];
+        ModMenu.Open(ModMenu.Window(Plugin.Id, "Locked").Slider("Days", days, 7, 365));
+        yield return Wait.Pause(0f);
+        try
+        {
+            file.SaveOnConfigSet = true;
+            using (new FileStream(file.ConfigFilePath, FileMode.Open, FileAccess.Read, FileShare.Read))
+            {
+                Overlay.Root.GetComponentsInChildren<Slider>().Single().value = 21;
+                ModMenu.Close();
+            }
+        }
+        finally { file.SaveOnConfigSet = false; }
+        yield return Wait.Pause(0f);
+        Same(0, Overlay.Root.GetComponentsInChildren<RectTransform>().Count(t => t.name == "ModOptionsWindow"), "windows left behind");
+        Check(Errors.Take().Any(e => e.Contains("saving the settings")), "the failed save was not logged");
+    }
+
     private static IEnumerable<Wait> SameId()
     {
         // EventTests already owns Plugin.Id.
@@ -299,6 +324,19 @@ internal static class LibraryTests
             Check(DayAdvance.ShouldStop(), "the earlier career's stop was remembered");
         }
         finally { (stop.Value, file.SaveOnConfigSet) = (before.Value, before.SaveOnConfigSet); }
+    }
+
+    /// <summary>The loader, the problem report and other mods' dependencies go by the version in the code, not by the one of the file.</summary>
+    private static IEnumerable<Wait> SameVersion()
+    {
+        var plugins = BepInEx.Unity.IL2CPP.IL2CPPChainloader.Instance.Plugins;
+        foreach (var id in new[] { QualityLib.Plugin.Id, Quality })
+        {
+            var plugin = plugins[id];
+            var file = System.Diagnostics.FileVersionInfo.GetVersionInfo(plugin.Location).ProductVersion!.Split('+')[0];
+            Same($"{plugin.Metadata.Name} {file}", $"{plugin}", "the name and version the loader shows");
+        }
+        yield break;
     }
 
     private static IEnumerable<Wait> Outdated()

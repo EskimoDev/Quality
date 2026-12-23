@@ -20,7 +20,7 @@ internal sealed class StopSkip
     private readonly ConfigEntry<bool> _contracts, _promises, _moods;
     private readonly ConfigEntry<int> _contractMonths, _promiseDays;
     private readonly ConfigEntry<MentalStatusType> _mood;
-    private readonly MenuPage _window = ModMenu.Window(Plugin.Id, "Why the skip stopped");
+    private readonly MenuPage _window = ModMenu.Window(Plugin.Id, Mark("Why the skip stopped"));
 
     internal StopSkip(ConfigFile file)
     {
@@ -37,21 +37,29 @@ internal sealed class StopSkip
 
     internal void AddRows()
     {
-        var page = ModMenu.Page(Plugin.Id, "Quality").SubPage("Skip day")
-            .Header("Stop the skip when...")
-            .Note("A message says why. Each reason stops once for each person or budget, and again if it was settled and comes back. Write amounts such as 50000, 200K or 1.5M, or leave them empty for no stop.");
-        foreach (var (budget, below) in _budgets) page.Text($"{budget.Name} falls below", below);
+        var page = ModMenu.Page(Plugin.Id, "Quality").SubPage(T("Skip day"))
+            .Header(T("Stop the skip when..."))
+            .Note(T("A message says why. Each reason stops once for each person or budget, and again if it was settled and comes back. Write amounts such as 50000, 200K or 1.5M, or leave them empty for no stop."));
+        foreach (var (budget, below) in _budgets) page.Text(T($"{budget.Name} falls below"), below);
         page.Group(() => _budgets.Any(b => IsMistake(b.Below)), rows => rows
-                .Note(() => $"\"{_budgets.First(b => IsMistake(b.Below)).Below.Value}\" isn't an amount Quality can read, so the skip doesn't stop for it."))
-            .Toggle("A contract is about to end", _contracts, "Players and staff, in the main team and the academy. The CEO is left out, because the game renews that contract itself.")
-            .Group(() => _contracts.Value, rows => rows.Slider("   Months left", _contractMonths, 1, 24, v => v == 1 ? "1 month" : $"{v} months"))
-            .Toggle("A promise is about to run out", _promises)
-            .Group(() => _promises.Value, rows => rows.Slider("   Days left", _promiseDays, 1, 60, v => v == 1 ? "1 day" : $"{v} days"))
-            .Toggle("A player's mood falls too low", _moods, "Players in the main team and the academy.")
+                .Note(() => T($"\"{_budgets.First(b => IsMistake(b.Below)).Below.Value}\" isn't an amount Quality can read, so the skip doesn't stop for it.")))
+            .Toggle(T("A contract is about to end"), _contracts, T("Players and staff, in the main team and the academy. The CEO is left out, because the game renews that contract itself."))
+            .Group(() => _contracts.Value, rows => rows.Slider(T("   Months left"), _contractMonths, 1, 24, v => T(v, "1 month", $"{v} months")))
+            .Toggle(T("A promise is about to run out"), _promises)
+            .Group(() => _promises.Value, rows => rows.Slider(T("   Days left"), _promiseDays, 1, 60, v => T(v, "1 day", $"{v} days")))
+            .Toggle(T("A player's mood falls too low"), _moods, T("Players in the main team and the academy."))
             .Group(() => _moods.Value, rows => rows
-                .Choice("   Below", Moods.Select(m => $"{m}").ToArray(), () => Math.Max(0, Array.IndexOf(Moods, _mood.Value)), i => _mood.Value = Moods[i], "The game's own steps, from low to high.")
+                .Choice(T("   Below"), Moods.Select(NameOf).ToArray(), () => Math.Max(0, Array.IndexOf(Moods, _mood.Value)), i => _mood.Value = Moods[i], T("The game's own steps, from low to high."))
                 .Resets(_mood));
     }
+
+    private static string NameOf(MentalStatusType mood) => mood switch
+    {
+        MentalStatusType.Crushed => T("Crushed"), MentalStatusType.Burnout => T("Burnout"), MentalStatusType.Irritated => T("Irritated"),
+        MentalStatusType.Depressed => T("Depressed"), MentalStatusType.Nervous => T("Nervous"), MentalStatusType.Focused => T("Focused"),
+        MentalStatusType.Calm => T("Calm"), MentalStatusType.Happy => T("Happy"), MentalStatusType.Motivated => T("Motivated"),
+        MentalStatusType.Charged => T("Charged"), _ => $"{mood}",
+    };
 
     private static bool IsMistake(ConfigEntry<string> amount) => !string.IsNullOrWhiteSpace(amount.Value) && QualityLib.Conditions.Read(amount.Value) == null;
 
@@ -76,14 +84,14 @@ internal sealed class StopSkip
         foreach (var (budget, below) in _budgets)
             // In full, because the game has a namespace called Conditions.
             if (QualityLib.Conditions.Read(below.Value) is { } limit && budget.Value(0) is var now && now < limit)
-                yield return new(budget.Name, budget.Name, $"{(now < 0 ? "-" : "")}${Math.Abs(now):N0}, below ${limit:N0}", () => GamePages.Open("finances"));
+                yield return new(budget.Name, T(budget.Name), T($"{(now < 0 ? "-" : "")}${Math.Abs(now):N0}, below ${limit:N0}"), () => GamePages.Open("finances"));
 
         if (_contracts.Value)
             foreach (var (person, inAcademy, end) in Contracts.Running(TypeContract.FULLTIME))
             {
                 if (end.AddMonths(-_contractMonths.Value) > today || person.TryCast<DataStaff>()?.Role == StaffRole.CEO) continue;
                 var ending = new Contracts.Ending(person, inAcademy, _contractMonths.Value);
-                yield return new($"contract {person.Id}", ending.Name, $"{ending.Role}, contract ends on {ending.Until}, within {ending.In}", () => ComingUp.OpenPerson(person));
+                yield return new($"contract {person.Id}", ending.Name, T($"{ending.Role}, contract ends on {ending.Until}, within {ending.In}"), () => ComingUp.OpenPerson(person));
             }
 
         if (_promises.Value)
@@ -94,22 +102,22 @@ internal sealed class StopSkip
                 var left = (end - today).Days;
                 if (left > _promiseDays.Value) continue;
                 // One person can have several. Each is a matter of its own.
-                yield return new($"promise {promise.AuthorId} {promise.Subject} {end:yyyy-MM-dd}", LinkFormatter.DisplayName(author), $"your promise runs out on {end:d MMMM yyyy} ({ComingUp.DaysLeft(left)})", () => ComingUp.OpenPerson(author));
+                yield return new($"promise {promise.AuthorId} {promise.Subject} {end:yyyy-MM-dd}", LinkFormatter.DisplayName(author), T($"your promise runs out on {end:d MMMM yyyy} ({ComingUp.DaysLeft(left)})"), () => ComingUp.OpenPerson(author));
             }
 
         if (_moods.Value)
             foreach (var player in GlobalValues.DataTeam.GetAllPlayersAndAcademy().Snapshot())
                 if (player.MentalStatus is { } mood && mood.CurrentStatus < _mood.Value)
-                    yield return new($"mood {player.Id}", LinkFormatter.DisplayName(player), $"mood is {mood.CurrentStatus}, below {_mood.Value}", () => ComingUp.OpenPerson(player));
+                    yield return new($"mood {player.Id}", LinkFormatter.DisplayName(player), T($"mood is {NameOf(mood.CurrentStatus)}, below {NameOf(_mood.Value)}"), () => ComingUp.OpenPerson(player));
     }
 
     private void Tell(List<Reason> found)
     {
-        var lines = found.Take(MostLines).Select(r => $"{r.Name}: {r.Why}").Prepend("Skip stopped");
-        if (found.Count > MostLines) lines = lines.Append($"and {found.Count - MostLines} more");
+        var lines = found.Take(MostLines).Select(r => $"{r.Name}: {r.Why}").Prepend(T("Skip stopped"));
+        if (found.Count > MostLines) lines = lines.Append(T($"and {found.Count - MostLines} more"));
         var text = string.Join("\n", lines);
-        if (found.Count == 1) Messages.Show(text, 20f, "Open page", found[0].Open);
-        else Messages.Show(text, 20f, "Show all", () => OpenAll(found));
+        if (found.Count == 1) Messages.Show(text, 20f, T("Open page"), found[0].Open);
+        else Messages.Show(text, 20f, T("Show all"), () => OpenAll(found));
     }
 
     private void OpenAll(List<Reason> found) => ModMenu.Open(_window.Clear().Panel(panel =>

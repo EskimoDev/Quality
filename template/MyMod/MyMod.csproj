@@ -23,6 +23,8 @@
     <Reference Include="$(Game)/BepInEx/interop/Il2Cppmscorlib.dll;$(Game)/BepInEx/interop/EsportsManager.dll;$(Game)/BepInEx/interop/UnityEngine.CoreModule.dll" Private="false" />
     <Reference Include="$(Game)/BepInEx/plugins/QualityLib/QualityLib.dll" Private="false" />
   </ItemGroup>
+  <!-- Other languages, if you have any: https://eskimodev.github.io/Quality/translations -->
+  <ItemGroup><Translation Include="translations/*.po" /></ItemGroup>
   <!-- run-tests.ps1 sets BuildTests. Leave it out when building for players. -->
   <ItemGroup Condition="'$(BuildTests)'=='true'">
     <Compile Include="WinTest.cs" />
@@ -34,5 +36,6 @@
   </Target>
   <Target Name="CopyToGame" AfterTargets="Build">
     <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(Game)/BepInEx/plugins/$(TargetName)" />
+    <Copy SourceFiles="@(Translation)" DestinationFolder="$(Game)/BepInEx/plugins/$(TargetName)/translations" />
   </Target>
 </Project>

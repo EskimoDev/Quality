@@ -10,8 +10,10 @@ public static class Career
     /// <summary>Adds money to one of the club's budgets. A negative amount takes it away.</summary>
     public static void AddMoney(BudgetType budget, int amount)
     {
-        // The game keeps budgets as 32-bit numbers, so stop short of overflowing.
-        var room = int.MaxValue / 2 - (long)DataFinances.Get(budget);
+        // The game keeps budgets as 32-bit numbers, and so is their sum, which ends the career once it has been below zero for two months.
+        // Stop short of overflowing either.
+        var all = new[] { BudgetType.TRANSFER, BudgetType.WAGE, BudgetType.OPERATIONAL, BudgetType.MARKETING, BudgetType.UNALLOCATED }.Sum(b => (long)DataFinances.Get(b));
+        var room = int.MaxValue / 2 - Math.Max(all, DataFinances.Get(budget));
         DataFinances.Club.Add(budget, (int)Math.Min(amount, Math.Max(room, 0)));
         DataFinances.OnChangeBudget?.Invoke();
     }
@@ -66,7 +68,7 @@ public static class Career
     /// </summary>
     public static event Func<DataTeam, int>? MinimumRankingPoints
     {
-        add { Plugin.Need("ranking points", typeof(RankingPatch), typeof(RankingDonePatch)); _minimumRankingPoints += value; }
+        add { Plugin.Need(Mark("ranking points"), typeof(RankingPatch), typeof(RankingDonePatch)); _minimumRankingPoints += value; }
         remove => _minimumRankingPoints -= value;
     }
     private static Func<DataTeam, int>? _minimumRankingPoints;
@@ -74,7 +76,7 @@ public static class Career
     /// <summary>Return true to have a team invited to every tournament, whatever its ranking.</summary>
     public static event Func<DataTeam, bool>? AlwaysInvited
     {
-        add { Plugin.Need("invitations to every tournament", typeof(InvitePatch)); _alwaysInvited += value; }
+        add { Plugin.Need(Mark("invitations to every tournament"), typeof(InvitePatch)); _alwaysInvited += value; }
         remove => _alwaysInvited -= value;
     }
     private static Func<DataTeam, bool>? _alwaysInvited;

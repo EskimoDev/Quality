@@ -10,11 +10,7 @@ nav_order: 3
 - The game with [EM26 ModKit](https://www.nexusmods.com/esportsmanager2026/mods/66) 2.3.0, a mod loader based on BepInEx 6.
 - The game started once with ModKit, which creates `BepInEx/interop`. Your code compiles against those files.
 - The .NET 8 SDK.
-- `QualityLib.dll` in `BepInEx/plugins/QualityLib`. There is no download yet, so build it once: clone [the repository](https://github.com/EskimoDev/Quality), run the command below in it, and copy the DLL and the XML file from `src/QualityLib/bin/Release/net6.0`. The XML file gives your editor the descriptions.
-
-```
-dotnet build src/Quality -c Release -p:Loader="<game folder>"
-```
+- `QualityLib.dll` in `BepInEx/plugins/QualityLib`. Every [Quality download](https://github.com/EskimoDev/Quality/releases) has it, with the XML file that gives your editor the descriptions.
 
 ## Start from the template
 

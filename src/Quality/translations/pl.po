@@ -1,0 +1,3785 @@
+# Quality in Polish.
+#
+# Is something wrong? Change the text between the quotes after msgstr, and leave msgid as it is.
+# Keep {0}, {1} and so on: the game puts a name or a number there. They may move to another place.
+# A text with nothing after msgstr stays English. More: https://eskimodev.github.io/Quality/correct-a-translation
+msgid ""
+msgstr ""
+"Language: pl\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+
+#. {0} = EnoughMaps, which is 10
+#: Averages.cs
+msgid "The ends are the lowest and highest of everyone with at least {0} maps."
+msgstr "Krańce skali to najniższy i najwyższy wynik wśród graczy, którzy rozegrali co najmniej {0} map."
+
+#: Averages.cs
+msgid "The ends are the lowest and highest of everyone who played."
+msgstr "Krańce skali to najniższy i najwyższy wynik wśród wszystkich, którzy grali."
+
+#. {0} = write(average)
+#: Averages.cs
+msgid "average {0}"
+msgstr "średnia {0}"
+
+#. Name of a page in the menu, at most 22 letters
+#. Option in the menu
+#: Cheats.cs
+msgid "Cheats"
+msgstr "Kody"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Money, skill, morale and fitness changes are saved in your career and can't be undone."
+msgstr "Zmiany stanu konta, umiejętności, morale i poziomu fitness zapisują się w karierze. Nie można ich cofnąć."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Cheat mode"
+msgstr "Tryb kodów"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Keeps this page one click or key away while you play."
+msgstr "Podczas gry otworzysz tę stronę jednym kliknięciem lub naciśnięciem klawisza."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Cheats key"
+msgstr "Klawisz kodów"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Opens and closes this page. There is also a Cheats button at the top of the screen."
+msgstr "Otwiera i zamyka tę stronę. U góry ekranu znajdziesz też przycisk „Kody”."
+
+#. Heading
+#. Column title, at most 6 letters
+#. Column title, at most 25 letters
+#: Cheats.cs LoanWatch.cs PlayerCareer.cs Summary.cs TeamPage.cs WinRecord.cs
+msgid "Matches"
+msgstr "Mecze"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Main team matches"
+msgstr "Mecze głównej drużyny"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Works for skipped and watched matches."
+msgstr "Działa w meczach pomijanych i oglądanych."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Academy matches"
+msgstr "Mecze akademii"
+
+#. Heading
+#: Cheats.cs
+msgid "Deals"
+msgstr "Umowy i transfery"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Academy at any age"
+msgstr "Akademia bez limitu wieku"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Move or sign older players for your academy. You still need room and a deal they accept."
+msgstr "Możesz przenosić starszych graczy do akademii i podpisywać z nimi kontrakty. Nadal potrzebujesz wolnego miejsca i zgody gracza na warunki."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Offers always accepted"
+msgstr "Oferty zawsze przyjmowane"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Transfers, loans, contracts and the price you ask when selling. Players who have just moved or agreed to join someone else still refuse."
+msgstr "Dotyczy transferów, wypożyczeń, kontraktów i ceny, której żądasz przy sprzedaży. Gracze, którzy właśnie zmienili klub lub zgodzili się przejść do innego, nadal odmawiają."
+
+#. Explanation
+#: Cheats.cs
+msgid "With the iamgri mod's Realism Pack, players still refuse a wage far below what they expect."
+msgstr "Jeśli używasz pakietu Realism Pack z moda iamgri, gracze nadal odmawiają, gdy pensja jest znacznie niższa od oczekiwanej."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Sponsors always sign"
+msgstr "Sponsorzy zawsze podpisują umowy"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Your rating no longer matters. The game's limit on how many you can have stays."
+msgstr "Rating klubu nie ma już znaczenia. Nadal obowiązuje limit liczby sponsorów ustalony przez grę."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Free shop"
+msgstr "Darmowe zakupy"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Basecamps, gear and everything else in the shop cost nothing."
+msgstr "Bazy, sprzęt i cała reszta asortymentu sklepu są za darmo."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Unlock the whole shop"
+msgstr "Odblokuj cały sklep"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Buy any item, whatever the level of your basecamp."
+msgstr "Kupuj dowolne przedmioty niezależnie od poziomu bazy."
+
+#. Explanation
+#: Cheats.cs
+msgid "The iamgri mod's own shop page keeps items locked, so \"Unlock the whole shop\" does nothing there."
+msgstr "W sklepie moda iamgri przedmioty pozostają zablokowane, więc opcja „Odblokuj cały sklep” tam nie działa."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Sponsor goals"
+msgstr "Cele sponsorów"
+
+#. Button, at most 28 letters
+#: Cheats.cs
+msgid "Complete all"
+msgstr "Zrealizuj wszystkie"
+
+#. Heading
+#: Cheats.cs
+msgid "Players and staff"
+msgstr "Gracze i personel"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "See every player's skills"
+msgstr "Pokaż umiejętności wszystkich graczy"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Ignores your scout's level."
+msgstr "Pomija poziom twojego skauta."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "No injuries or illness"
+msgstr "Bez kontuzji i chorób"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Covers the main team and the academy."
+msgstr "Dotyczy głównej drużyny i akademii."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Best morale"
+msgstr "Najwyższe morale"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Raises everyone's morale and keeps it there, which also prevents burnout."
+msgstr "Podnosi morale wszystkich do maksimum i utrzymuje je na tym poziomie, co zapobiega też wypaleniu."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Top form"
+msgstr "Szczytowa forma"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Keeps every player in their best form."
+msgstr "Utrzymuje wszystkich graczy w szczytowej formie."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Full fitness"
+msgstr "Maksymalny fitness"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Everyone is fit every day. Anyone injured, on holiday or at an event comes straight back."
+msgstr "Każdy jest codziennie w pełni sił. Osoby z kontuzją, na urlopie lub na wydarzeniu od razu wracają."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Full language cohesion"
+msgstr "Pełne zgranie językowe"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Players understand each other perfectly, wherever they are from."
+msgstr "Gracze doskonale się rozumieją niezależnie od pochodzenia."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Loyal players"
+msgstr "Lojalni gracze"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Nobody asks to leave, for more playing time or for a higher wage."
+msgstr "Nikt nie prosi o odejście, więcej czasu w grze ani wyższą pensję."
+
+#. Heading
+#: Cheats.cs
+msgid "Longer skips"
+msgstr "Pomijanie większej liczby dni"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Longest skip"
+msgstr "Maksymalna liczba pomijanych dni"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs
+msgid "7 days (normal)"
+msgstr "7 dni (standardowo)"
+
+#. Choice in the options menu, at most 28 letters
+#. {0} = days
+#. {0} = v
+#: Cheats.cs ComingUp.cs Roster.cs StopSkip.cs Summary.cs Tournaments.cs
+msgid "1 day"
+msgid_plural "{0} days"
+msgstr[0] "{0} dzień"
+msgstr[1] "{0} dni"
+msgstr[2] "{0} dni"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Skips still stop for anything you have to answer."
+msgstr "Gra nadal zatrzymuje się, gdy musisz odpowiedzieć."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Skip to date"
+msgstr "Pomiń dni do daty"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Year-month-day, such as 2026-08-31. Leave empty to turn off."
+msgstr "Rok-miesiąc-dzień, np. 2026-08-31. Zostaw puste pole, aby wyłączyć opcję."
+
+#. Heading
+#: Cheats.cs
+msgid "Set off an event"
+msgstr "Wywołaj zdarzenie"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Event"
+msgstr "Zdarzenie"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs
+msgid "Legal case"
+msgstr "Sprawa sądowa"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs
+msgid "Media revenue"
+msgstr "Przychody z mediów"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs
+msgid "Scout report"
+msgstr "Raport skauta"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs
+msgid "Scout tip"
+msgstr "Wskazówka skauta"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs
+msgid "Tournament invitation"
+msgstr "Zaproszenie na turniej"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Selected event"
+msgstr "Wybrane zdarzenie"
+
+#. Button, at most 28 letters
+#: Cheats.cs
+msgid "Send now"
+msgstr "Wyślij teraz"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Invitations go to the team chosen below."
+msgstr "Zaproszenia trafią do drużyny wybranej poniżej."
+
+#. Heading
+#: Cheats.cs Options.cs Summary.cs
+msgid "Money"
+msgstr "Pieniądze"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Budget"
+msgstr "Budżet"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Amount"
+msgstr "Kwota"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Add money"
+msgstr "Dodaj pieniądze"
+
+#. Button, at most 28 letters
+#: Cheats.cs
+msgid "Add"
+msgstr "Dodaj"
+
+#. Heading
+#: Cheats.cs
+msgid "Change people now"
+msgstr "Natychmiastowe zmiany w drużynie"
+
+#. Option in the menu
+#: Cheats.cs HallOfFame.cs PlayerCareer.cs
+msgid "Team"
+msgstr "Drużyna"
+
+#. Choice in the options menu, at most 28 letters
+#. Button, at most 28 letters
+#: Cheats.cs ContractWindow.cs Tournaments.cs
+msgid "Main team"
+msgstr "Główna drużyna"
+
+#. Choice in the options menu, at most 28 letters
+#. Button, at most 28 letters
+#: Cheats.cs ContractWindow.cs Tournaments.cs
+msgid "Academy"
+msgstr "Akademia"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Who the buttons below apply to."
+msgstr "Wybierz, kogo dotyczą przyciski poniżej."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Player skills and potential"
+msgstr "Umiejętności i potencjał graczy"
+
+#. Button, at most 28 letters
+#: Cheats.cs
+msgid "Set to maximum"
+msgstr "Ustaw maksimum"
+
+#. {0} = team, {1} = n
+#: Cheats.cs
+msgid "{0}: 1 player at maximum skill."
+msgid_plural "{0}: {1} players at maximum skill."
+msgstr[0] "{0}: {1} gracz z maksymalnymi umiejętnościami."
+msgstr[1] "{0}: {1} graczy z maksymalnymi umiejętnościami."
+msgstr[2] "{0}: {1} graczy z maksymalnymi umiejętnościami."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Staff skills"
+msgstr "Umiejętności personelu"
+
+#. {0} = team, {1} = n
+#: Cheats.cs
+msgid "{0}: 1 staff member at maximum skill."
+msgid_plural "{0}: {1} staff at maximum skill."
+msgstr[0] "{0}: {1} członek personelu z maksymalnymi umiejętnościami."
+msgstr[1] "{0}: {1} osoby z personelu z maksymalnymi umiejętnościami."
+msgstr[2] "{0}: {1} osób z personelu z maksymalnymi umiejętnościami."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Morale"
+msgstr "Morale"
+
+#. {0} = team, {1} = n
+#: Cheats.cs
+msgid "{0}: 1 person at best morale."
+msgid_plural "{0}: {1} people at best morale."
+msgstr[0] "{0}: {1} osoba z najwyższym morale."
+msgstr[1] "{0}: {1} osoby z najwyższym morale."
+msgstr[2] "{0}: {1} osób z najwyższym morale."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Injuries, holidays and events"
+msgstr "Kontuzje, urlopy i wydarzenia"
+
+#. Button, at most 28 letters
+#: Cheats.cs
+msgid "Bring everyone back"
+msgstr "Sprowadź wszystkich"
+
+#. {0} = team, {1} = n
+#: Cheats.cs
+msgid "{0}: 1 person brought back."
+msgid_plural "{0}: {1} people brought back."
+msgstr[0] "{0}: wróciła {1} osoba."
+msgstr[1] "{0}: wróciły {1} osoby."
+msgstr[2] "{0}: wróciło {1} osób."
+
+#. Heading
+#: Cheats.cs
+msgid "Ranking and invitations"
+msgstr "Ranking i zaproszenia"
+
+#. Explanation
+#: Cheats.cs
+msgid "These apply only while they are on. Turn them off and the game's own ranking returns."
+msgstr "Te opcje działają tylko wtedy, gdy są włączone. Po ich wyłączeniu wraca ranking z gry."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Main team ranking points"
+msgstr "Punkty rankingowe głównej drużyny"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "The fewest points the main team can have."
+msgstr "Minimalna liczba punktów głównej drużyny."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Academy ranking points"
+msgstr "Punkty rankingowe akademii"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "The fewest points the academy can have."
+msgstr "Minimalna liczba punktów akademii."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Invite main team to everything"
+msgstr "Zapraszaj główną drużynę na każdy turniej"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Invitations ignore the ranking."
+msgstr "Przy zaproszeniach ranking nie ma znaczenia."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Invite academy to everything"
+msgstr "Zapraszaj akademię na każdy turniej"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Both teams in one tournament"
+msgstr "Obie drużyny w jednym turnieju"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Normally only one of them can enter. Sign the second team up with its own invitation in Mail."
+msgstr "Zwykle w turnieju może zagrać tylko jedna z nich. Zgłoś drugą drużynę za pomocą jej zaproszenia na stronie „Poczta”."
+
+#: Cheats.cs
+msgid "Skip to date isn't a date the mod can read. Write it like 2026-08-31."
+msgstr "Mod nie rozpoznaje daty w polu „Pomiń dni do daty”. Wpisz ją w formacie 2026-08-31."
+
+#: Cheats.cs
+msgid "Off"
+msgstr "Wyłączone"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs Options.cs
+msgid "Transfers"
+msgstr "Transfery"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs Options.cs
+msgid "Wages"
+msgstr "Płace"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs Options.cs
+msgid "Marketing"
+msgstr "Marketing"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs Options.cs
+msgid "Operating"
+msgstr "Operacyjne"
+
+#: Cheats.cs
+msgid "Always win"
+msgstr "Zawsze wygrywaj"
+
+#: Cheats.cs
+msgid "Always lose"
+msgstr "Zawsze przegrywaj"
+
+#: Cheats.cs
+msgid "Normal"
+msgstr "Normalnie"
+
+#: Cheats.cs
+msgid "Your sponsors have no open goals."
+msgstr "Twoi sponsorzy nie mają obecnie żadnych celów do realizacji."
+
+#. {0} = goals
+#: Cheats.cs
+msgid "Completed 1 sponsor goal."
+msgid_plural "Completed {0} sponsor goals."
+msgstr[0] "Zrealizowano {0} cel sponsora."
+msgstr[1] "Zrealizowano {0} cele sponsorów."
+msgstr[2] "Zrealizowano {0} celów sponsorów."
+
+#: Cheats.cs
+msgid "A legal case has arrived."
+msgstr "Nadeszła wiadomość o sprawie sądowej."
+
+#: Cheats.cs
+msgid "No legal case could be sent."
+msgstr "Nie udało się wysłać wiadomości o sprawie sądowej."
+
+#: Cheats.cs
+msgid "Media revenue has arrived."
+msgstr "Wpłynęły przychody z mediów."
+
+#: Cheats.cs
+msgid "No media revenue could be sent."
+msgstr "Nie udało się przekazać przychodów z mediów."
+
+#: Cheats.cs
+msgid "Your scout has sent a report."
+msgstr "Twój skaut przesłał raport."
+
+#: Cheats.cs
+msgid "You need a scout first."
+msgstr "Najpierw potrzebujesz skauta."
+
+#: Cheats.cs
+msgid "Your scout has a tip for you."
+msgstr "Twój skaut ma dla ciebie wskazówkę."
+
+#: Cheats.cs
+msgid "Your club has no academy."
+msgstr "Twój klub nie ma akademii."
+
+#: Cheats.cs
+msgid "There is no tournament left to invite you to."
+msgstr "Nie ma już turniejów, na które można cię zaprosić."
+
+#. {0} = team.Name, {1} = tournament.Name
+#: Cheats.cs
+msgid "{0} is invited to {1}."
+msgstr "Drużyna {0} otrzymała zaproszenie na turniej {1}."
+
+#: Cheats.cs
+msgid "The game can't handle more money than this."
+msgstr "Gra nie obsłuży większej kwoty."
+
+#. {0} = added, {1} = NameOf(_budget)
+#: Cheats.cs
+msgid "Added ${0} to {1}."
+msgstr "Dodano ${0} do kategorii „{1}”."
+
+#: Cheats.cs
+msgid "Load a career first."
+msgstr "Najpierw wczytaj karierę."
+
+#. Option in the menu
+#. Name of a page in the menu, at most 22 letters
+#. Title of a window
+#: ComingUp.cs ContractWindow.cs
+msgid "Contracts"
+msgstr "Umowy"
+
+#. Explanation under an option
+#: ComingUp.cs
+msgid "Players and staff, in the main team and the academy."
+msgstr "Dotyczy graczy i personelu głównej drużyny oraz akademii."
+
+#. Option in the menu
+#: ComingUp.cs
+msgid "Days ahead for contracts"
+msgstr "Kontrakty – ile dni wcześniej"
+
+#. Option in the menu
+#: ComingUp.cs
+msgid "Loans"
+msgstr "Wypożyczenia"
+
+#. Explanation under an option
+#: ComingUp.cs
+msgid "Players and staff you have on loan, and yours at other clubs."
+msgstr "Gracze i personel wypożyczeni do twojego klubu oraz z niego do innych klubów."
+
+#: ComingUp.cs
+msgid "Promises"
+msgstr "Obietnice"
+
+#. Option in the menu
+#. Name of a page in the menu, at most 22 letters
+#: ComingUp.cs Tournaments.cs
+msgid "Tournaments"
+msgstr "Turnieje"
+
+#. Explanation under an option
+#: ComingUp.cs
+msgid "Only those your main team or academy is in."
+msgstr "Tylko te, w których bierze udział główna drużyna lub akademia."
+
+#. Option in the menu
+#: ComingUp.cs
+msgid "Days ahead for the rest"
+msgstr "Pozostałe – ile dni wcześniej"
+
+#: ComingUp.cs
+msgid "overdue"
+msgstr "po terminie"
+
+#: ComingUp.cs Roster.cs
+msgid "today"
+msgstr "dziś"
+
+#. Explanation
+#: ComingUp.cs
+msgid "Nothing runs out or starts soon."
+msgstr "W najbliższym czasie nic się nie kończy ani nie zaczyna."
+
+#. Button, at most 28 letters
+#. {0} = items.Count - MostRows
+#. {0} = found.Count - MostLines
+#: ComingUp.cs StopSkip.cs
+msgid "and {0} more"
+msgstr "i jeszcze {0}"
+
+#. Title of a window
+#. Option in the menu
+#: ComingUp.cs Home.cs
+msgid "Coming up"
+msgstr "Wkrótce"
+
+#. Column title, at most 24 letters
+#. Column title
+#: ComingUp.cs ContractWindow.cs
+msgid "Name"
+msgstr "Nazwa"
+
+#. Column title
+#: ComingUp.cs
+msgid "What"
+msgstr "Zdarzenie"
+
+#. Column title, at most 14 letters
+#. Column title, at most 17 letters
+#: ComingUp.cs MatchReport.cs TeamPage.cs
+msgid "Date"
+msgstr "Data"
+
+#. Column title, at most 11 letters
+#: ComingUp.cs
+msgid "Days to go"
+msgstr "Zostało dni"
+
+#: ComingUp.cs
+msgid "academy staff contract ends"
+msgstr "wygasa kontrakt pracownika akademii"
+
+#: ComingUp.cs
+msgid "academy contract ends"
+msgstr "wygasa kontrakt gracza akademii"
+
+#: ComingUp.cs
+msgid "staff contract ends"
+msgstr "wygasa kontrakt pracownika"
+
+#: ComingUp.cs
+msgid "contract ends"
+msgstr "wygasa kontrakt"
+
+#. {0} = Club(LoanEngine.ResolveLoanParentId(person.Contract))
+#: ComingUp.cs
+msgid "returns to {0}"
+msgstr "wraca do klubu {0}"
+
+#. {0} = Club(person.TeamId)
+#: ComingUp.cs
+msgid "back from {0}"
+msgstr "wraca z klubu {0}"
+
+#: ComingUp.cs
+msgid "promise runs out"
+msgstr "upływa termin spełnienia obietnicy"
+
+#: ComingUp.cs
+msgid "starts"
+msgstr "rozpoczyna się"
+
+#: ComingUp.cs
+msgid "starts for the academy"
+msgstr "rozpoczyna się dla akademii"
+
+#: ComingUp.cs
+msgid "their club"
+msgstr "macierzystego"
+
+#: ContractWindow.cs
+msgid "Contracts is available on the club's pages between days, after the tutorial."
+msgstr "Po ukończeniu samouczka możesz otworzyć „Umowy” na stronach klubu między kolejnymi dniami gry."
+
+#. {0} = m
+#. {0} = MonthsLeft
+#. {0} = months
+#. Choice in the options menu, at most 28 letters
+#. {0} = v
+#: Contracts.cs ContractWindow.cs Roster.cs StopSkip.cs
+msgid "1 month"
+msgid_plural "{0} months"
+msgstr[0] "{0} miesiąc"
+msgstr[1] "{0} miesiące"
+msgstr[2] "{0} miesięcy"
+
+#: ContractWindow.cs
+msgid "Same as now"
+msgstr "Bez zmian"
+
+#: ContractWindow.cs
+msgid "Market value"
+msgstr "Wartość rynkowa"
+
+#: ContractWindow.cs
+msgid "Above market value"
+msgstr "Powyżej wartości rynkowej"
+
+#. Option in the menu
+#: ContractWindow.cs
+msgid "Offer renewals to players and staff"
+msgstr "Przedłużenia dla graczy i personelu"
+
+#. Button, at most 28 letters
+#: ContractWindow.cs
+msgid "Open Contracts"
+msgstr "Otwórz „Umowy”"
+
+#: ContractWindow.cs
+msgid "Not on the payroll"
+msgstr "Poza listą płac"
+
+#. Explanation
+#: ContractWindow.cs
+msgid "Replies arrive by email as days pass. Sending an offer has no immediate effect on morale. A refusal can pause new talks."
+msgstr "Odpowiedzi przyjdą e-mailem w kolejnych dniach. Samo wysłanie oferty nie wpływa od razu na morale. Po odmowie trzeba czasem odczekać przed wznowieniem rozmów."
+
+#. Option in the menu
+#: ContractWindow.cs
+msgid "Contract length"
+msgstr "Długość kontraktu"
+
+#. Option in the menu
+#: ContractWindow.cs
+msgid "Monthly wage"
+msgstr "Miesięczna pensja"
+
+#. Option in the menu
+#: ContractWindow.cs
+msgid "Percent above market"
+msgstr "Procent powyżej wartości rynkowej"
+
+#. Explanation under an option
+#: ContractWindow.cs
+msgid "Enter a whole number, such as 10."
+msgstr "Wpisz liczbę całkowitą, np. 10."
+
+#. Button, at most 28 letters
+#: ContractWindow.cs
+msgid "Send offers"
+msgstr "Wyślij oferty"
+
+#. Button, at most 28 letters
+#: ContractWindow.cs
+msgid "Everyone"
+msgstr "Wszyscy"
+
+#. Button, at most 28 letters
+#: ContractWindow.cs
+msgid "Nobody"
+msgstr "Nikt"
+
+#. Button, at most 28 letters
+#: ContractWindow.cs
+msgid "Within 6 months"
+msgstr "W ciągu 6 miesięcy"
+
+#. Button, at most 28 letters
+#: ContractWindow.cs
+msgid "Staff"
+msgstr "Personel"
+
+#. Column title, at most 11 letters
+#: ContractWindow.cs
+msgid "Group"
+msgstr "Grupa"
+
+#. Column title, at most 16 letters
+#: ContractWindow.cs PlayerCareer.cs
+msgid "Role"
+msgstr "Rola"
+
+#. Column title, at most 9 letters
+#. Option in the menu
+#: ContractWindow.cs StopSkip.cs
+msgid "Months left"
+msgstr "Poz.mies."
+
+#. Column title, at most 11 letters
+#: ContractWindow.cs
+msgid "Wage / mo"
+msgstr "Pens./mies."
+
+#. Column title, at most 11 letters
+#: ContractWindow.cs
+msgid "Market / mo"
+msgstr "Rynek/mies."
+
+#. Column title, at most 11 letters
+#: ContractWindow.cs
+msgid "Offer / mo"
+msgstr "Of./mies."
+
+#. Column title, at most 19 letters
+#: ContractWindow.cs
+msgid "Availability"
+msgstr "Dostępność"
+
+#: ContractWindow.cs
+msgid "Enter a whole percentage of 0 or more."
+msgstr "Podaj procent jako liczbę całkowitą nie mniejszą niż 0."
+
+#. {0} = Money(main.Now + academy.Now), {1} = Money(main.After + academy.After)
+#: ContractWindow.cs
+msgid "Monthly wages  {0} now  →  {1} after"
+msgstr "Miesięczne płace  {0} teraz  →  {1} po zmianie"
+
+#. {0} = _selected.Count, {1} = _length, {2} = Money(main.Budget)
+#: ContractWindow.cs
+msgid "{0} selected · {1} mo · Wage budget  {2}"
+msgstr "Wybrano: {0} · {1} mies. · Budżet płac  {2}"
+
+#. {0} = Money(academy.Budget)
+#: ContractWindow.cs
+msgid ", and {0} in the academy's own purse"
+msgstr ", a w osobnym budżecie akademii {0}"
+
+#: ContractWindow.cs
+msgid "Already over the wage budget."
+msgstr "Budżet płac jest już przekroczony."
+
+#: ContractWindow.cs
+msgid "The selected offers go over the wage budget."
+msgstr "Wybrane oferty przekraczają budżet płac."
+
+#. {0} = tooHigh, {1} = Money(_renewals.MostPerMonth)
+#: ContractWindow.cs
+msgid "1 of them is left out. The game takes at most {0} a month, twice the wage budget."
+msgid_plural "{0} of them are left out. The game takes at most {1} a month, twice the wage budget."
+msgstr[0] "Pominięto {0} ofertę. Gra pozwala na maksymalnie {1} miesięcznie, czyli dwukrotność budżetu płac."
+msgstr[1] "Pominięto {0} oferty. Gra pozwala na maksymalnie {1} miesięcznie, czyli dwukrotność budżetu płac."
+msgstr[2] "Pominięto {0} ofert. Gra pozwala na maksymalnie {1} miesięcznie, czyli dwukrotność budżetu płac."
+
+#. Heading
+#. {0} = result.Sent
+#: ContractWindow.cs
+msgid "1 offer sent"
+msgid_plural "{0} offers sent"
+msgstr[0] "Wysłano {0} ofertę"
+msgstr[1] "Wysłano {0} oferty"
+msgstr[2] "Wysłano {0} ofert"
+
+#. Explanation
+#: ContractWindow.cs
+msgid "Replies arrive in your inbox as days pass."
+msgstr "Odpowiedzi trafią do skrzynki odbiorczej w kolejnych dniach."
+
+#. Button, at most 28 letters
+#: ContractWindow.cs
+msgid "Back"
+msgstr "Wstecz"
+
+#. Heading
+#: ContractWindow.cs
+msgid "Left out"
+msgstr "Pominięto"
+
+#. Column title, at most 37 letters
+#: ContractWindow.cs
+msgid "Reason"
+msgstr "Powód"
+
+#. {0} = Job
+#: Contracts.cs
+msgid "{0} in the academy"
+msgstr "{0} w akademii"
+
+#: Contracts.cs
+msgid "player"
+msgstr "gracz"
+
+#: Contracts.cs
+msgid "coach"
+msgstr "trener"
+
+#: Contracts.cs
+msgid "physiotherapist"
+msgstr "fizjoterapeuta"
+
+#: Contracts.cs
+msgid "scout"
+msgstr "skaut"
+
+#: Contracts.cs
+msgid "psychologist"
+msgstr "psycholog"
+
+#: Contracts.cs
+msgid "analyst"
+msgstr "analityk"
+
+#: Contracts.cs
+msgid "PR manager"
+msgstr "Menedżer PR"
+
+#: Contracts.cs
+msgid "CFO"
+msgstr "Dyrektor finansowy"
+
+#: Contracts.cs
+msgid "lawyer"
+msgstr "prawnik"
+
+#: Contracts.cs
+msgid "event manager"
+msgstr "menedżer wydarzeń"
+
+#: Contracts.cs
+msgid "CEO"
+msgstr "Prezes"
+
+#: ErsHistory.cs PlayerInDepth.cs TacticResults.cs
+msgid "Whole career"
+msgstr "Cała kariera"
+
+#. {0} = years
+#: ErsHistory.cs
+msgid "1 year"
+msgid_plural "{0} years"
+msgstr[0] "{0} rok"
+msgstr[1] "{0} lata"
+msgstr[2] "{0} lat"
+
+#. {0} = TeamOf(page).Name
+#: ErsHistory.cs
+msgid "{0}: ERS history"
+msgstr "{0} – historia ERS"
+
+#. Name of a page in the menu, at most 22 letters
+#: ErsHistory.cs HallOfFame.cs MatchReport.cs PlayerCareer.cs Plugin.cs TacticResults.cs TeamPage.cs
+msgid "Ratings"
+msgstr "Oceny"
+
+#. Option in the menu
+#: ErsHistory.cs
+msgid "ERS history"
+msgstr "Historia ERS"
+
+#. Explanation under an option
+#. {0} = Button
+#: ErsHistory.cs
+msgid "A page with any team's ranking over the whole career. Open it with {0} on Organization, on Statistics or under Your ranking on Home."
+msgstr "Strona z historią pozycji dowolnej drużyny w rankingu przez całą karierę. Otworzysz ją przyciskiem „{0}” na stronie „Organizacja” lub „Statystyki” albo pod sekcją „Twój ranking” na stronie „Główna”."
+
+#. Button, at most 28 letters
+#: ErsHistory.cs TeamPage.cs
+msgid "Team Squad"
+msgstr "Skład drużyny"
+
+#. Explanation
+#: ErsHistory.cs
+msgid "Still reading past years."
+msgstr "Trwa wczytywanie poprzednich lat."
+
+#. Explanation
+#. {0} = team.Name
+#: ErsHistory.cs
+msgid "{0} has no ranking points yet."
+msgstr "Drużyna {0} nie ma jeszcze punktów rankingowych."
+
+#. Explanation
+#: ErsHistory.cs
+msgid "There is only one month of ranking history so far."
+msgstr "Historia rankingu obejmuje na razie tylko jeden miesiąc."
+
+#. Explanation
+#: ErsHistory.cs
+msgid "Still reading past years, the newest first. The graph gets longer each time another year is ready, and the best rank can still change."
+msgstr "Trwa wczytywanie poprzednich lat, od najnowszych. Wykres wydłuża się z każdym wczytanym rokiem, a najlepsze miejsce może się jeszcze zmienić."
+
+#. Below a number, keep it short
+#: ErsHistory.cs
+msgid "rank now"
+msgstr "obecne miejsce"
+
+#. Below a number, keep it short
+#: ErsHistory.cs
+msgid "points now"
+msgstr "obecne punkty"
+
+#. Below a number, keep it short
+#. {0} = best
+#: ErsHistory.cs
+msgid "about #{0}"
+msgstr "ok. #{0}"
+
+#. Below a number, keep it short
+#. {0} = there[0].Month
+#: ErsHistory.cs
+msgid "best rank, first in {0}"
+msgstr "najlepsze miejsce, pierwszy raz: {0}"
+
+#. Below a number, keep it short
+#: ErsHistory.cs
+msgid "month at the best rank"
+msgid_plural "months at the best rank"
+msgstr[0] "miesiąc na najlepszym miejscu"
+msgstr[1] "miesiące na najlepszym miejscu"
+msgstr[2] "miesięcy na najlepszym miejscu"
+
+#. Explanation
+#: ErsHistory.cs
+msgid "Each point is the place at the end of a month. For a team ranked today, the last point shows today's rank and line-up. Earlier line-ups are the five who played most in the last tournament the team had finished by then."
+msgstr "Każdy punkt oznacza miejsce na koniec miesiąca. Jeśli drużyna jest dziś w rankingu, ostatni punkt pokazuje jej obecne miejsce i skład. Dla wcześniejszych miesięcy widać pięciu graczy, którzy grali najwięcej w ostatnim turnieju ukończonym do tego czasu przez drużynę."
+
+#. Explanation
+#: ErsHistory.cs
+msgid "The paler part is less exact. The game forgets a team's points after about a year, so these come from what was noted when teams entered tournaments."
+msgstr "Jaśniejsza część wykresu jest mniej dokładna. Gra przechowuje punkty drużyny przez około rok, więc starsze wartości pochodzą z danych zapisanych przy zgłoszeniach do turniejów."
+
+#. {0} = At.Points
+#: ErsHistory.cs
+msgid "1 point"
+msgid_plural "{0} points"
+msgstr[0] "{0} punkt"
+msgstr[1] "{0} punkty"
+msgstr[2] "{0} punktów"
+
+#. {0} = number
+#. {0} = top
+#: ErsHistory.cs TeamPage.cs
+msgid "about {0}"
+msgstr "ok. {0}"
+
+#. {0} = Up
+#: ErsHistory.cs
+msgid "up {0}"
+msgstr "awans o {0}"
+
+#. {0} = -Up
+#: ErsHistory.cs
+msgid "down {0}"
+msgstr "spadek o {0}"
+
+#: ErsHistory.cs
+msgid "no change"
+msgstr "bez zmian"
+
+#. Name of a page in the menu, at most 22 letters
+#: Faster.cs
+msgid "Speed"
+msgstr "Prędkość"
+
+#. Explanation
+#: Faster.cs
+msgid "Makes the game itself faster."
+msgstr "Przyspiesza działanie samej gry."
+
+#. Heading
+#: Faster.cs
+msgid "Skipping days"
+msgstr "Pomijanie dni"
+
+#. Option in the menu
+#: Faster.cs
+msgid "Pause between days"
+msgstr "Przerwa między dniami"
+
+#. Choice in the options menu, at most 28 letters
+#: Faster.cs
+msgid "1 s (normal)"
+msgstr "1 s (standardowo)"
+
+#. Choice in the options menu, at most 28 letters
+#: Faster.cs TeamPage.cs
+msgid "None"
+msgstr "Brak"
+
+#. Choice in the options menu, at most 28 letters
+#. {0} = ms / 1000f
+#: Faster.cs
+msgid "{0} s"
+msgstr "{0} s"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "The game waits this long after every day, with nothing going on."
+msgstr "Tyle czasu gra czeka bezczynnie po każdym dniu."
+
+#. Option in the menu
+#: Faster.cs
+msgid "Faster transfer market"
+msgstr "Szybszy rynek transferowy"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "The other clubs' transfers take the longest. This stops the game working out the same players' strength again and again."
+msgstr "Najwięcej czasu zajmują transfery innych klubów. Dzięki tej opcji gra nie oblicza wielokrotnie siły tych samych graczy."
+
+#. Option in the menu
+#: Faster.cs
+msgid "Fewer autosaves"
+msgstr "Mniej autozapisów"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "Saves every three days on ordinary Continue. Match saves, month changes and the end of a skip still save. A crash or power cut can lose more progress."
+msgstr "Gdy używasz przycisku „Kontynuuj”, gra zapisuje się co trzy dni. Nadal zapisuje się przy meczach, zmianie miesiąca i po zakończeniu pomijania dni. W razie awarii lub przerwy w zasilaniu możesz stracić więcej postępów."
+
+#. Heading
+#: Faster.cs
+msgid "Pages"
+msgstr "Strony"
+
+#. Option in the menu
+#: Faster.cs
+msgid "Faster Mail and Talk"
+msgstr "Szybsze działanie stron „Poczta” i „Rozmawiaj”"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "The game draws the whole list again each time you open a message. This draws only the ones that changed."
+msgstr "Przy każdym otwarciu wiadomości gra odświeża całą listę. Ta opcja odświeża tylko zmienione pozycje."
+
+#. Option in the menu
+#: Faster.cs
+msgid "Faster portraits and logos"
+msgstr "Szybsze wczytywanie portretów i logo"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "Stops the game looking on disk again and again for custom pictures that aren't there."
+msgstr "Gra przestaje wielokrotnie szukać na dysku brakujących obrazów użytkownika."
+
+#. Option in the menu
+#: Faster.cs
+msgid "Faster trophy boards"
+msgstr "Szybsze wczytywanie gablot z trofeami"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "A club's details and Statistics open every past season to show trophies. This remembers them after the first time."
+msgstr "Aby wyświetlić trofea w szczegółach klubu i na stronie „Statystyki”, gra wczytuje wszystkie poprzednie sezony. Ta opcja zapamiętuje je po pierwszym wczytaniu."
+
+#. Option in the menu
+#: Faster.cs
+msgid "Faster Scouting"
+msgstr "Szybsze działanie strony „Scouting”"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "For every price on the list the game ranks that player's whole team again. This ranks each team once. Prices stay the same."
+msgstr "Dla każdej ceny na liście gra ponownie ustala ranking całej drużyny gracza. Ta opcja robi to raz dla każdej drużyny. Ceny się nie zmieniają."
+
+#. Heading
+#: Faster.cs
+msgid "Starting the game"
+msgstr "Uruchamianie gry"
+
+#. Option in the menu
+#: Faster.cs
+msgid "Skip the intro"
+msgstr "Pomiń intro"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "Goes straight to the main menu, without the opening video. Counts from the next start."
+msgstr "Gra od razu przechodzi do menu głównego, bez filmu wprowadzającego. Zmiana zadziała przy następnym uruchomieniu."
+
+#. {0} = year
+#. {0} = y
+#: HallOfFame.cs
+msgid "Top 20 of {0}"
+msgstr "Top 20 – {0}"
+
+#. Option in the menu
+#: HallOfFame.cs
+msgid "Hall of fame"
+msgstr "Galeria sław"
+
+#. Explanation under an option
+#: HallOfFame.cs
+msgid "A page below Tournaments with the best players of your career, and every year's top 20 with a card for each player."
+msgstr "Strona pod pozycją „Turnieje” z najlepszymi graczami twojej kariery i rankingiem top 20 z każdego roku. Każdy gracz w rankingu ma własną kartę."
+
+#: HallOfFame.cs
+msgid "Best players"
+msgstr "Najlepsi gracze"
+
+#. Explanation
+#: HallOfFame.cs
+msgid "Still reading past years, the newest first. Season ratings from the years before that don't count yet, so the order can still change."
+msgstr "Trwa wczytywanie poprzednich lat, od najnowszych. Oceny sezonowe z wcześniejszych lat nie są jeszcze uwzględnione, więc kolejność może się zmienić."
+
+#. Explanation
+#: HallOfFame.cs
+msgid "Still counting what everyone has won."
+msgstr "Trwa zliczanie osiągnięć wszystkich graczy."
+
+#. Explanation
+#: HallOfFame.cs
+msgid "Nobody has won anything yet. Players appear here once they win an MVP award or a tournament from tier 2 up, or reach a yearly top 20."
+msgstr "Nikt jeszcze nic nie wygrał. Gracze pojawią się tutaj, gdy zdobędą nagrodę MVP, wygrają turniej Tier 2 lub wyższej rangi albo trafią do rocznego top 20."
+
+#. Column title
+#: HallOfFame.cs
+msgid "Player"
+msgstr "Gracz"
+
+#. Column title, at most 10 letters
+#. Label of a fact, at most 16 letters
+#. Choice in the options menu, at most 28 letters
+#: HallOfFame.cs Home.cs Plugin.cs
+msgid "Points"
+msgstr "Punkty"
+
+#. Column title, at most 17 letters
+#: HallOfFame.cs
+msgid "Best season"
+msgstr "Najlepszy sezon"
+
+#. Column title, at most 16 letters
+#. Column title, at most 10 letters
+#: HallOfFame.cs Mail.cs PlayerCareer.cs
+msgid "Top 20"
+msgstr "Top 20"
+
+#. Column title, at most 13 letters
+#: HallOfFame.cs PlayerCareer.cs
+msgid "MVP awards"
+msgstr "Nagrody MVP"
+
+#. Column title, at most 10 letters
+#: HallOfFame.cs Tournaments.cs
+msgid "Majors"
+msgstr "Majory"
+
+#. Column title, at most 10 letters
+#: HallOfFame.cs Tournaments.cs
+msgid "Tier 1"
+msgstr "Tier 1"
+
+#. Column title, at most 10 letters
+#: HallOfFame.cs Tournaments.cs
+msgid "Tier 2"
+msgstr "Tier 2"
+
+#. {0} = season.All.Rating, {1} = season.Year
+#: HallOfFame.cs
+msgid "{0} in {1}"
+msgstr "{0} w roku {1}"
+
+#. {0} = top.Count, {1} = top.Min(h => h.Place)
+#: HallOfFame.cs
+msgid "{0}, best #{1}"
+msgstr "{0}, najwyżej #{1}"
+
+#. Explanation
+#. {0} = FullSeason, which is 40
+#: HallOfFame.cs
+msgid "Click a player for their accolades. The points are Quality's own. They count places in the yearly top 20, MVP awards, titles from tier 2 up, and how far a season's EMTV rating is above 1.00. A season needs at least {0} maps for that."
+msgstr "Kliknij gracza, aby zobaczyć jego osiągnięcia. Quality przyznaje własne punkty za miejsca w rocznym top 20, nagrody MVP, tytuły w turniejach Tier 2 i wyższych oraz za to, o ile sezonowa ocena EMTV przekracza 1.00. Aby ocena się liczyła, gracz musi rozegrać co najmniej {0} map w sezonie."
+
+#. Label of a fact, at most 16 letters
+#: HallOfFame.cs PlayerCareer.cs
+msgid "Age"
+msgstr "Wiek"
+
+#. Label of a fact, at most 16 letters
+#: HallOfFame.cs PlayerCareer.cs TeamPage.cs
+msgid "Country"
+msgstr "Kraj"
+
+#. Explanation
+#: HallOfFame.cs
+msgid "retired"
+msgstr "emerytura"
+
+#. Explanation
+#: HallOfFame.cs
+msgid "free agent"
+msgstr "wolny agent"
+
+#. Button, at most 28 letters
+#: HallOfFame.cs PlayerCareer.cs
+msgid "Accolades"
+msgstr "Osiągnięcia"
+
+#. Button, at most 28 letters
+#: HallOfFame.cs
+msgid "Player page"
+msgstr "Strona gracza"
+
+#: HallOfFame.cs
+msgid "MVP"
+msgstr "MVP"
+
+#. {0} = h.Place, {1} = h.Year
+#: HallOfFame.cs
+msgid "#{0} in {1}"
+msgstr "#{0} w roku {1}"
+
+#. Explanation
+#. {0} = tournaments, {1} = won.Count - named
+#: HallOfFame.cs
+msgid "{0} and {1} more"
+msgstr "{0} i jeszcze {1}"
+
+#. Explanation
+#. {0} = FullSeason, which is 40
+#: HallOfFame.cs
+msgid "No season with {0} maps yet."
+msgstr "Nie ma jeszcze sezonu z co najmniej {0} rozegranymi mapami."
+
+#. Explanation
+#. {0} = best.Year, {1} = best.All.Maps
+#: HallOfFame.cs
+msgid "Best season: {0}, 1 map"
+msgid_plural "Best season: {0}, {1} maps"
+msgstr[0] "Najlepszy sezon: {0}, {1} mapa"
+msgstr[1] "Najlepszy sezon: {0}, {1} mapy"
+msgstr[2] "Najlepszy sezon: {0}, {1} map"
+
+#. Below a number, keep it short
+#: HallOfFame.cs Home.cs PlayerInDepth.cs
+msgid "EMTV rating"
+msgstr "ocena EMTV"
+
+#: HallOfFame.cs PlayerCareer.cs
+msgid "Kills per round"
+msgstr "Zabójstwa na rundę"
+
+#: HallOfFame.cs
+msgid "Survival"
+msgstr "Przeżywalność"
+
+#: HallOfFame.cs PlayerCareer.cs
+msgid "Damage per round"
+msgstr "Obrażenia na rundę"
+
+#. Column title, at most 8 letters
+#: HallOfFame.cs PlayerCareer.cs
+msgid "KAST"
+msgstr "KAST"
+
+#. Column title, at most 7 letters
+#. Below a number, keep it short
+#. Column title, at most 8 letters
+#: HallOfFame.cs Home.cs PlayerCareer.cs
+msgid "K/D"
+msgstr "K/D"
+
+#. {0} = g.Key * CardsPerTab + 1, {1} = (g.Key + 1) * CardsPerTab
+#. {0} = Amount(before), {1} = Amount(after)
+#: HallOfFame.cs Summary.cs
+msgid "{0} to {1}"
+msgstr "{0} – {1}"
+
+#. Explanation
+#. {0} = year
+#: HallOfFame.cs
+msgid "Still reading past years, the newest first. Until {0} is ready, teams, bars and fourth places can be missing."
+msgstr "Trwa wczytywanie poprzednich lat, od najnowszych. Do czasu wczytania roku {0} może brakować drużyn, słupków i czwartych miejsc."
+
+#. Explanation
+#. {0} = year, {1} = averages.Ends
+#: HallOfFame.cs
+msgid "The mark on each line is the average in {0}. {1} Results are from Majors, tier 1 and tier 2."
+msgstr "Znacznik na każdej linii pokazuje średnią z roku {0}. {1} Wyniki pochodzą z Majorów oraz turniejów Tier 1 i Tier 2."
+
+#: HallOfFame.cs
+msgid "Age that year"
+msgstr "Wiek w danym roku"
+
+#. Explanation
+#: HallOfFame.cs
+msgid "No MVP awards."
+msgstr "Brak nagród MVP."
+
+#: HallOfFame.cs
+msgid "MVP award"
+msgid_plural "MVP awards"
+msgstr[0] "nagroda MVP"
+msgstr[1] "nagrody MVP"
+msgstr[2] "nagród MVP"
+
+#: HallOfFame.cs
+msgid "1st"
+msgstr "1."
+
+#: HallOfFame.cs
+msgid "2nd"
+msgstr "2."
+
+#: HallOfFame.cs
+msgid "3rd-4th"
+msgstr "3.-4."
+
+#. Explanation
+#: HallOfFame.cs
+msgid "Still reading this year."
+msgstr "Trwa wczytywanie danych z tego roku."
+
+#. Explanation
+#: HallOfFame.cs
+msgid "No numbers for this year."
+msgstr "Brak danych z tego roku."
+
+#. Explanation
+#. {0} = own.Maps
+#: HallOfFame.cs
+msgid "1 map"
+msgid_plural "{0} maps"
+msgstr[0] "{0} mapa"
+msgstr[1] "{0} mapy"
+msgstr[2] "{0} map"
+
+#: Home.cs
+msgid "Stage 3"
+msgstr "Etap 3"
+
+#: Home.cs
+msgid "Stage 2"
+msgstr "Etap 2"
+
+#: Home.cs
+msgid "Stage 1"
+msgstr "Etap 1"
+
+#: Home.cs
+msgid "Coming Up"
+msgstr "Wkrótce"
+
+#. Option in the menu
+#: Home.cs
+msgid "Season"
+msgstr "Sezon"
+
+#: Home.cs
+msgid "Squad Ratings"
+msgstr "Oceny składu"
+
+#: Home.cs
+msgid "Loan Watch"
+msgstr "Przegląd wypożyczeń"
+
+#. Option in the menu
+#. Column title, at most 6 letters
+#. Heading
+#. Column title, at most 8 letters
+#: Home.cs MatchReport.cs PlayerCareer.cs PlayerInDepth.cs
+msgid "Maps"
+msgstr "Mapy"
+
+#: Home.cs
+msgid "How Long the Money Lasts"
+msgstr "Na ile wystarczy pieniędzy"
+
+#: Home.cs
+msgid "Top Players"
+msgstr "Najlepsi gracze"
+
+#: Home.cs
+msgid "Player of the Week"
+msgstr "Gracz tygodnia"
+
+#: Home.cs
+msgid "Next Events"
+msgstr "Nadchodzące turnieje"
+
+#: Home.cs
+msgid "Your Ranking"
+msgstr "Twój ranking"
+
+#. Name of a page in the menu, at most 22 letters
+#: Home.cs
+msgid "Home"
+msgstr "Główna"
+
+#. Explanation
+#: Home.cs
+msgid "Adds panels to the Home page, next to the game's own ones."
+msgstr "Dodaje panele na stronie „Główna” obok paneli gry."
+
+#: Home.cs
+msgid "a Home page"
+msgstr "strona „Główna”"
+
+#: Home.cs
+msgid "Extra panels"
+msgstr "Dodatkowe panele"
+
+#. Explanation under an option
+#: Home.cs
+msgid "Maps won, tournaments, playoffs and titles this year."
+msgstr "Wygrane mapy, turnieje, play-offy i tytuły w tym roku."
+
+#. Option in the menu
+#: Home.cs
+msgid "Squad ratings"
+msgstr "Oceny składu"
+
+#. Explanation under an option
+#: Home.cs
+msgid "Your five players this year, in every tournament."
+msgstr "Twoja piątka we wszystkich tegorocznych turniejach."
+
+#. Explanation under an option
+#: Home.cs
+msgid "How often you win on each map this year."
+msgstr "Jak często wygrywasz w tym roku na poszczególnych mapach."
+
+#. Option in the menu
+#: Home.cs
+msgid "Top players"
+msgstr "Najlepsi gracze"
+
+#. Explanation under an option
+#. {0} = TopPlayers, which is 10, {1} = FullMaps, which is 10
+#: Home.cs
+msgid "The best {0} players this year. Counts only tier 1 tournaments and Majors, and players with at least {1} maps."
+msgstr "{0} najlepszych graczy tego roku. Liczą się tylko turnieje Tier 1 i Majory oraz gracze z co najmniej {1} rozegranymi mapami."
+
+#. Option in the menu
+#: Home.cs
+msgid "Player of the week"
+msgstr "Gracz tygodnia"
+
+#. Explanation under an option
+#. {0} = WeekDays, which is 7, {1} = WeekMaps, which is 5
+#. Explanation
+#: Home.cs
+msgid "The best EMTV rating of the last {0} days, from at least {1} maps. Every tournament counts, but no qualifiers or scrims."
+msgstr "Najwyższa ocena EMTV z ostatnich {0} dni przy co najmniej {1} rozegranych mapach. Liczą się wszystkie turnieje z pominięciem kwalifikacji i scrimów."
+
+#. Option in the menu
+#: Home.cs
+msgid "Next events"
+msgstr "Nadchodzące turnieje"
+
+#. Explanation under an option
+#. {0} = NextEvents, which is 6
+#: Home.cs
+msgid "The next {0} tournaments and the days until they start. Shows Majors, tier 1, and any that your main team or academy is in."
+msgstr "{0} najbliższych turniejów i liczba dni do ich rozpoczęcia. Widać tu Majory, turnieje Tier 1 i wszystkie turnieje z udziałem głównej drużyny lub akademii."
+
+#. Option in the menu
+#: Home.cs
+msgid "Your ranking"
+msgstr "Twój ranking"
+
+#. Explanation under an option
+#: Home.cs
+msgid "Your place and points over time, who is just above and below you, and how far you are from the Major stages."
+msgstr "Jak zmieniają się twoje miejsce i punkty, kto jest tuż przed tobą i za tobą oraz ile brakuje ci do poszczególnych etapów Majora."
+
+#. Option in the menu
+#: Home.cs
+msgid "Graph"
+msgstr "Wykres"
+
+#. Choice in the options menu, at most 28 letters
+#. Column title, at most 10 letters
+#: Home.cs Plugin.cs
+msgid "Place"
+msgstr "Miejsce"
+
+#. Option in the menu
+#: Home.cs
+msgid "Teams around you"
+msgstr "Sąsiedzi w rankingu"
+
+#. Explanation under an option
+#. {0} = Around, which is 10
+#: Home.cs
+msgid "Shows the {0} teams closest to you in the ranking in the graph, with their logos."
+msgstr "Pokazuje na wykresie {0} drużyn najbliższych ci w rankingu wraz z ich logo."
+
+#. Explanation under an option
+#: Home.cs
+msgid "Contracts, loans and promises that run out, and your next tournaments, soonest first. Click a row to open its page."
+msgstr "Wygasające kontrakty, wypożyczenia i obietnice oraz nadchodzące turnieje w kolejności od najbliższego terminu. Kliknij wiersz, aby otworzyć odpowiednią stronę."
+
+#. Option in the menu
+#: Home.cs
+msgid "Loan watch"
+msgstr "Przegląd wypożyczeń"
+
+#. Explanation under an option
+#: Home.cs
+msgid "Your players on loan at other clubs and the ones you have on loan: matches, EMTV rating and change in skills since the loan began. For loans that are already running, it counts from the first day this is on. Hidden while there are none."
+msgstr "Gracze wypożyczeni do innych klubów i do twojej drużyny. Zobaczysz ich mecze, ocenę EMTV i zmiany umiejętności od początku wypożyczenia. Dla trwających już wypożyczeń dane są zbierane od dnia włączenia opcji. Panel jest ukryty, gdy nie ma wypożyczeń."
+
+#. Option in the menu
+#: Home.cs
+msgid "How long the money lasts"
+msgstr "Na ile wystarczy pieniędzy"
+
+#. Explanation under an option
+#: Home.cs
+msgid "For how many months each budget covers its fixed monthly costs, which are the wages of both teams. Not counted: prizes, sponsors and other income, transfer and loan fees, travel, fines, the shop, and signings or raises still to come."
+msgstr "Pokazuje, na ile miesięcy wystarczy każdy budżet przy stałych kosztach, czyli płacach obu drużyn. Pomija nagrody, wpływy od sponsorów i inne przychody, opłaty za transfery i wypożyczenia, podróże, kary, zakupy w sklepie oraz przyszłe kontrakty i podwyżki."
+
+#. Below a number, keep it short
+#: Home.cs
+msgid "maps won"
+msgstr "wygrane mapy"
+
+#. Below a number, keep it short
+#: Home.cs
+msgid "event"
+msgid_plural "events"
+msgstr[0] "turniej"
+msgstr[1] "turnieje"
+msgstr[2] "turniejów"
+
+#. Below a number, keep it short
+#: Home.cs
+msgid "playoff"
+msgid_plural "playoffs"
+msgstr[0] "play-off"
+msgstr[1] "play-offy"
+msgstr[2] "play-offów"
+
+#. Below a number, keep it short
+#: Home.cs
+msgid "title"
+msgid_plural "titles"
+msgstr[0] "tytuł"
+msgstr[1] "tytuły"
+msgstr[2] "tytułów"
+
+#. Column title, at most 7 letters
+#. Below a number, keep it short
+#. Column title, at most 8 letters
+#: Home.cs PlayerCareer.cs
+msgid "ADR"
+msgstr "ADR"
+
+#. Column title, at most 8 letters
+#. Column title, at most 6 letters
+#. Column title, at most 10 letters
+#: Home.cs LoanWatch.cs MatchReport.cs PlayerCareer.cs PlayerInDepth.cs
+msgid "Rating"
+msgstr "Ocena"
+
+#. Explanation
+#: Home.cs
+msgid "No maps played this year yet."
+msgstr "W tym roku nie rozegrano jeszcze żadnej mapy."
+
+#. {0} = (double)m.Won / m.Played, {1} = m.Played
+#. {0} = (double)map.Won / map.Played, {1} = map.Played
+#. {0} = (double)part.Won / part.Played, {1} = part.Played
+#: Home.cs MatchReport.cs TacticResults.cs
+msgid "{0} of {1}"
+msgstr "{0} z {1}"
+
+#. Explanation
+#. {0} = FullMaps, which is 10
+#: Home.cs
+msgid "Nobody has played {0} maps in tier 1 tournaments and Majors this year yet."
+msgstr "Nikt jeszcze nie rozegrał w tym roku {0} map w turniejach Tier 1 i na Majorach."
+
+#. Explanation
+#: Home.cs
+msgid "Still reading the last matches."
+msgstr "Trwa wczytywanie ostatnich meczów."
+
+#. Explanation
+#. {0} = WeekMaps, which is 5, {1} = WeekDays, which is 7
+#: Home.cs
+msgid "Nobody has played {0} maps in the last {1} days."
+msgstr "Nikt nie rozegrał {0} map w ciągu ostatnich {1} dni."
+
+#. Below a number, keep it short
+#: Home.cs PlayerCareer.cs PlayerInDepth.cs
+msgid "maps"
+msgstr "mapy"
+
+#. Explanation
+#: Home.cs
+msgid "No big tournament is scheduled for the rest of the year."
+msgstr "Do końca roku nie zaplanowano już żadnego dużego turnieju."
+
+#. Column title, at most 8 letters
+#: Home.cs
+msgid "Starts"
+msgstr "Start"
+
+#. Below a number, keep it short
+#: Home.cs
+msgid "place"
+msgstr "miejsce"
+
+#. Below a number, keep it short
+#: Home.cs
+msgid "points"
+msgstr "punkty"
+
+#. Below a number, keep it short
+#: Home.cs
+msgid "this month"
+msgstr "w tym miesiącu"
+
+#. Explanation
+#. {0} = ahead, {1} = table[1].Name
+#: Home.cs
+msgid "First in the world, 1 point ahead of {0} in second place."
+msgid_plural "First in the world, {0} points ahead of {1} in second place."
+msgstr[0] "Pierwsze miejsce na świecie. Masz {0} punkt przewagi nad drugą drużyną w rankingu ({1})."
+msgstr[1] "Pierwsze miejsce na świecie. Masz {0} punkty przewagi nad drugą drużyną w rankingu ({1})."
+msgstr[2] "Pierwsze miejsce na świecie. Masz {0} punktów przewagi nad drugą drużyną w rankingu ({1})."
+
+#. Explanation
+#. {0} = stage, {1} = above, {2} = below.Name
+#: Home.cs
+msgid "{0} of a Major: 1 point above {1}, the first team below the line."
+msgid_plural "{0} of a Major: {1} points above {2}, the first team below the line."
+msgstr[0] "{0} Majora: masz {1} punkt przewagi nad pierwszą drużyną pod kreską ({2})."
+msgstr[1] "{0} Majora: masz {1} punkty przewagi nad pierwszą drużyną pod kreską ({2})."
+msgstr[2] "{0} Majora: masz {1} punktów przewagi nad pierwszą drużyną pod kreską ({2})."
+
+#. Explanation
+#. {0} = stage, {1} = missing, {2} = last.Name
+#: Home.cs
+msgid "{0}: 1 more point to pass {1}."
+msgid_plural "{0}: {1} more points to pass {2}."
+msgstr[0] "{0}: zdobądź jeszcze {1} punkt, by wyprzedzić drużynę {2}."
+msgstr[1] "{0}: zdobądź jeszcze {1} punkty, by wyprzedzić drużynę {2}."
+msgstr[2] "{0}: zdobądź jeszcze {1} punktów, by wyprzedzić drużynę {2}."
+
+#: Home.cs
+msgid "level"
+msgstr "po równo"
+
+#. {0} = gap
+#: Home.cs
+msgid "{0} ahead"
+msgstr "{0} przewagi"
+
+#. {0} = -gap
+#: Home.cs
+msgid "{0} behind"
+msgstr "{0} straty"
+
+#. Explanation
+#. {0} = what
+#: Iamgri.cs
+msgid "Off while the iamgri mod is installed, because it has {0} of its own. Your choices here are kept for when it isn't."
+msgstr "Opcja jest wyłączona, gdy masz zainstalowany mod iamgri, bo oferuje on własną wersję tej funkcji ({0}). Twoje ustawienia zostaną zachowane na wypadek usunięcia moda."
+
+#. Explanation
+#: LastMatches.cs
+msgid "Still reading older matches."
+msgstr "Trwa wczytywanie starszych meczów."
+
+#. Explanation
+#: LastMatches.cs
+msgid "No matches yet."
+msgstr "Brak meczów."
+
+#. Column title
+#: LoanWatch.cs
+msgid "Out on loan"
+msgstr "Wypożyczeni do innych klubów"
+
+#. Column title
+#: LoanWatch.cs
+msgid "On loan here"
+msgstr "Wypożyczeni do nas"
+
+#. Explanation
+#. {0} = string.Join(", ", late.Select(l => T($"{l.Player.Nick} from {l.Note.Fr...
+#: LoanWatch.cs
+msgid "The loan had already begun, so this counts from a later day: {0}."
+msgstr "Wypożyczenie już trwało, więc dane są liczone od późniejszej daty: {0}."
+
+#. {0} = l.Player.Nick, {1} = l.Note.From
+#: LoanWatch.cs
+msgid "{0} from {1}"
+msgstr "{0} od {1}"
+
+#. Column title, at most 5 letters
+#: LoanWatch.cs
+msgid "Skills"
+msgstr "Um."
+
+#. Column title, at most 12 letters
+#: LoanWatch.cs
+msgid "Ends"
+msgstr "Koniec"
+
+#. Name of a page in the menu, at most 22 letters
+#: Mail.cs
+msgid "Mail"
+msgstr "Poczta"
+
+#. Explanation
+#: Mail.cs
+msgid "Contract reminders and transfer news are off while the iamgri mod is installed, because it has its own. Your choices here are kept for when it isn't."
+msgstr "Przypomnienia o kontraktach i wiadomości transferowe są wyłączone, gdy masz zainstalowany mod iamgri, bo wysyła on własne. Twoje ustawienia zostaną zachowane na wypadek usunięcia moda."
+
+#. Option in the menu
+#: Mail.cs
+msgid "Staff contract reminders"
+msgstr "Przypomnienia o kontraktach personelu"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "An email 6, 3 and 1 months before a staff contract ends, in both teams. The game already does this for players."
+msgstr "Dostaniesz e-mail na 6 miesięcy, 3 miesiące i 1 miesiąc przed końcem kontraktu członka personelu. Dotyczy obu drużyn. Gra już wysyła takie przypomnienia w przypadku graczy."
+
+#. Option in the menu
+#: Mail.cs
+msgid "Fill in counter-offers"
+msgstr "Uzupełniaj kontroferty"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "Start with the wage and contract length they asked for. You can still edit the offer before sending it."
+msgstr "Na początek wpisuje żądaną pensję i długość kontraktu. Przed wysłaniem nadal możesz zmienić ofertę."
+
+#. Option in the menu
+#: Mail.cs
+msgid "Rating in top 20 emails"
+msgstr "Ocena w e-mailach o top 20"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "The EMTV rating and ADR of that year instead of points and match MVPs, and a button to the whole top 20 if Hall of fame is on."
+msgstr "Pokazuje ocenę EMTV i ADR z danego roku zamiast punktów i tytułów MVP meczów. Gdy opcja „Galeria sław” jest włączona, dodaje też przycisk otwierający pełne top 20."
+
+#. Option in the menu
+#: Mail.cs
+msgid "Watch my saved players"
+msgstr "Obserwuj zapisanych graczy"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "At most one email a day when a player you starred in Scouting is put up for sale or loan, wants to leave, loses their club or has six months or less left on the contract. Leaves out what your scout can't see."
+msgstr "Dostaniesz najwyżej jeden e-mail dziennie o graczach oznaczonych gwiazdką na stronie „Scouting”. Dowiesz się, gdy gracz będzie na sprzedaż lub do wypożyczenia, zechce odejść, straci klub albo do końca kontraktu zostanie mu najwyżej sześć miesięcy. E-mail pomija informacje niedostępne dla twojego skauta."
+
+#. Option in the menu
+#: Mail.cs
+msgid "Transfer news"
+msgstr "Wiadomości transferowe"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "Once a week"
+msgstr "Raz w tygodniu"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs Tournaments.cs
+msgid "Never"
+msgstr "Nigdy"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "Every day"
+msgstr "Codziennie"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "The game sends an email about other clubs' transfers every day. Once a week puts them all in one."
+msgstr "Gra codziennie wysyła e-mail o transferach innych klubów. Opcja „Raz w tygodniu” zbiera je w jednej wiadomości."
+
+#. Option in the menu
+#: Mail.cs
+msgid "Delete read emails"
+msgstr "Usuwaj przeczytane e-maile"
+
+#. Choice in the options menu, at most 28 letters
+#. {0} = a
+#: Mail.cs
+msgid "After 1 day"
+msgid_plural "After {0} days"
+msgstr[0] "Po {0} dniu"
+msgstr[1] "Po {0} dniach"
+msgstr[2] "Po {0} dniach"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "Only emails you have read, and never one that still needs an answer. The game itself deletes the oldest ones once you have 500."
+msgstr "Tylko przeczytane e-maile, które nie wymagają już odpowiedzi. Gdy masz 500 wiadomości, gra sama usuwa najstarsze."
+
+#. {0} = Emails.Link(e.Person), {1} = e.Role, {2} = e.Until
+#: Mail.cs
+msgid "{0}, {1}: until {2}"
+msgstr "{0}, {1}: do {2}"
+
+#. Email
+#. {0} = ending[0].Role, {1} = group.Key
+#: Mail.cs
+msgid "Your {0}'s contract ends in {1}"
+msgstr "Kontrakt wygasa za {1} – {0}"
+
+#. Email
+#. {0} = ending.Count, {1} = group.Key
+#: Mail.cs
+msgid "1 staff contract ends in {0}"
+msgid_plural "{0} staff contracts end in {1}"
+msgstr[0] "Za {1} wygasa {0} kontrakt członka personelu"
+msgstr[1] "Za {1} wygasają {0} kontrakty członków personelu"
+msgstr[2] "Za {1} wygasa {0} kontraktów członków personelu"
+
+#. Email
+#. {0} = group.Key, {1} = string.Join("\n", lines)
+#: Mail.cs
+msgid "This contract ends in {0}:\n\n{1}\n\nIf you want to keep them, offer a new contract in time."
+msgstr "Za {0} wygasa następujący kontrakt:\n\n{1}\n\nJeśli chcesz zatrzymać tę osobę, w porę zaproponuj jej nowy kontrakt."
+
+#. Email
+#. {0} = group.Key, {1} = string.Join("\n", lines)
+#: Mail.cs
+msgid "These contracts end in {0}:\n\n{1}\n\nIf you want to keep them, offer a new contract in time."
+msgstr "Za {0} wygasają następujące kontrakty:\n\n{1}\n\nJeśli chcesz zatrzymać te osoby, w porę zaproponuj im nowe kontrakty."
+
+#. Heading
+#. Title of a window
+#: MatchReport.cs
+msgid "Match report"
+msgstr "Raport meczowy"
+
+#. Option in the menu
+#: MatchReport.cs
+msgid "Report before a match"
+msgstr "Raport przed meczem"
+
+#. Explanation under an option
+#: MatchReport.cs
+msgid "A button in the window before a match. It shows how both teams do on each map, their line-ups, last results and earlier meetings."
+msgstr "Dodaje przycisk w oknie przed meczem. Raport pokazuje wyniki obu drużyn na poszczególnych mapach, składy, ostatnie wyniki i wcześniejsze spotkania."
+
+#. Option in the menu
+#: MatchReport.cs
+msgid "Open it by itself"
+msgstr "Otwieraj automatycznie"
+
+#. Explanation under an option
+#: MatchReport.cs
+msgid "Once for each match."
+msgstr "Raz na mecz."
+
+#. Option in the menu
+#. Heading
+#: MatchReport.cs
+msgid "Why this win chance"
+msgstr "Skąd taka szansa na wygraną"
+
+#. Explanation under an option
+#: MatchReport.cs
+msgid "Starts the report with the points behind the game's percentage, such as form and map training, and how often you really win at each percentage."
+msgstr "Na początku raportu zobaczysz punkty, z których gra wylicza szansę na wygraną (np. za formę i trening map), oraz rzeczywisty procent wygranych przy danej prognozie."
+
+#. Button, at most 28 letters
+#: MatchReport.cs
+msgid "Report"
+msgstr "Raport"
+
+#. Heading
+#: MatchReport.cs
+msgid "How often you really win"
+msgstr "Jak często naprawdę wygrywasz"
+
+#. Explanation
+#. {0} = report.From, {1} = report.To, {2} = FewMaps, which is 5
+#: MatchReport.cs
+msgid "Maps and ratings use whole tournaments that ended or were under way from {0} to {1}, excluding qualifiers. Player ratings follow the player across teams. Grey numbers come from fewer than {2} maps."
+msgstr "Statystyki map i oceny obejmują całe turnieje, które zakończyły się lub trwały w okresie od {0} do {1}, z pominięciem kwalifikacji. Oceny graczy uwzględniają występy we wszystkich drużynach. Szare liczby opierają się na mniej niż {2} mapach."
+
+#. Heading
+#: MatchReport.cs
+msgid "Line-ups"
+msgstr "Składy"
+
+#. Heading
+#: MatchReport.cs
+msgid "Last results"
+msgstr "Ostatnie wyniki"
+
+#. Heading
+#: MatchReport.cs
+msgid "Earlier meetings"
+msgstr "Poprzednie spotkania"
+
+#. Column title
+#: MatchReport.cs
+msgid "Better on it"
+msgstr "Lepsza drużyna"
+
+#: MatchReport.cs
+msgid "Too few maps"
+msgstr "Za mało map"
+
+#: MatchReport.cs
+msgid "About even"
+msgstr "Mniej więcej po równo"
+
+#. {0} = played, {1} = team.Team.Name
+#: MatchReport.cs
+msgid "of {0} maps won by {1}"
+msgstr "map wygrywa drużyna {1} (rozegrano: {0})"
+
+#. Explanation
+#: MatchReport.cs
+msgid "Neither team has played a match yet."
+msgstr "Żadna z drużyn nie rozegrała jeszcze meczu."
+
+#. Column title, at most 10 letters
+#: MatchReport.cs
+msgid "Score"
+msgstr "Wynik"
+
+#. Explanation
+#: MatchReport.cs
+msgid "They haven't met before."
+msgstr "Te drużyny jeszcze ze sobą nie grały."
+
+#. Column title
+#: MatchReport.cs TeamPage.cs
+msgid "Tournament"
+msgstr "Turniej"
+
+#. Column title, at most 32 letters
+#: MatchReport.cs
+msgid "Winner"
+msgstr "Zwycięzca"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Ask me"
+msgstr "Pytaj mnie"
+
+#: Options.cs
+msgid "Decline"
+msgstr "Odrzuć"
+
+#: Options.cs
+msgid "Monthly raise"
+msgstr "Miesięczna podwyżka"
+
+#: Options.cs
+msgid "Estimated monthly wage"
+msgstr "Szacowana miesięczna pensja"
+
+#: Options.cs
+msgid "Office upgrade cost"
+msgstr "Koszt ulepszenia biura"
+
+#: Options.cs
+msgid "The fine"
+msgstr "Kwota kary"
+
+#: Options.cs
+msgid "Accept"
+msgstr "Przyjmij"
+
+#. Name of a page in the menu, at most 22 letters
+#: Options.cs ScoutWishes.cs StopSkip.cs Summary.cs
+msgid "Skip day"
+msgstr "Pomiń dzień"
+
+#. Explanation
+#: Options.cs
+msgid "Answers routine prompts when you press Continue or skip. \"Ask me\" keeps the game's normal prompt."
+msgstr "Odpowiada na rutynowe pytania, gdy klikasz „Kontynuuj” lub pomijasz dni. Opcja „Pytaj mnie” zachowuje standardowe pytanie z gry."
+
+#. Explanation
+#: Options.cs
+msgid "The iamgri mod can share out sponsor income itself. With its Realism Pack it also books flights and hotels, and scouts send no tips. Those options then have nothing to answer."
+msgstr "Mod iamgri może sam rozdzielać wpływy od sponsorów. Z pakietem Realism Pack rezerwuje też loty i hotele, a skauci nie wysyłają wskazówek. Te opcje nie mają wtedy na co odpowiadać."
+
+#. Option in the menu
+#: Options.cs
+msgid "Unallocated funds go to"
+msgstr "Przeznacz nierozdysponowane środki na"
+
+#. Option in the menu
+#: Options.cs
+msgid "Income and sponsor emails"
+msgstr "E-maile o przychodach i sponsorach"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Confirm"
+msgstr "Potwierdź"
+
+#. Option in the menu
+#: Options.cs
+msgid "Sponsor goal rewards"
+msgstr "Nagrody za realizację celów sponsorów"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Claim"
+msgstr "Odbierz"
+
+#. Option in the menu
+#: Options.cs
+msgid "Legal cases"
+msgstr "Sprawy sądowe"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Pay the fine"
+msgstr "Zapłać karę"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Go to court"
+msgstr "Idź do sądu"
+
+#. Explanation under an option
+#: Options.cs
+msgid "The fine is half the claim. You are asked if the budget can't cover it."
+msgstr "Kara wynosi połowę kwoty roszczenia. Jeśli budżet nie wystarczy, gra zapyta cię o decyzję."
+
+#. Option in the menu
+#: Options.cs
+msgid "Pay only if"
+msgstr "Zapłać, tylko jeśli"
+
+#. Option in the menu
+#: Options.cs
+msgid "otherwise"
+msgstr "w przeciwnym razie"
+
+#. Heading
+#: Options.cs
+msgid "Travel and events"
+msgstr "Podróże i wydarzenia"
+
+#. Option in the menu
+#: Options.cs
+msgid "Business-class flights"
+msgstr "Loty w klasie biznes"
+
+#. Option in the menu
+#: Options.cs
+msgid "Accept only if"
+msgstr "Przyjmij, tylko jeśli"
+
+#. Option in the menu
+#: Options.cs
+msgid "Five-star hotels"
+msgstr "Hotele pięciogwiazdkowe"
+
+#. Option in the menu
+#: Options.cs
+msgid "Promotional events"
+msgstr "Wydarzenia promocyjne"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Promo weeks, photoshoots, streams and social media. Players miss training while away."
+msgstr "Tygodnie promocyjne, sesje zdjęciowe, streamy i media społecznościowe. Podczas nieobecności gracze nie trenują."
+
+#. Heading
+#: Options.cs
+msgid "Health and time off"
+msgstr "Zdrowie i czas wolny"
+
+#. Option in the menu
+#: Options.cs
+msgid "Sick or injured"
+msgstr "Choroba lub kontuzja"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Acknowledge"
+msgstr "Przyjmij do wiadomości"
+
+#. Option in the menu
+#: Options.cs
+msgid "Physio about an injury"
+msgstr "Fizjoterapeuta o kontuzji"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Let them recover"
+msgstr "Daj czas na regenerację"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Assess first"
+msgstr "Najpierw oceń stan zdrowia"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Keep playing"
+msgstr "Graj dalej"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Let them recover starts physiotherapy."
+msgstr "Opcja „Daj czas na regenerację” rozpoczyna fizjoterapię."
+
+#. Option in the menu
+#: Options.cs
+msgid "Vacation requests"
+msgstr "Prośby o urlop"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Accept confirms a week off for the player or staff member."
+msgstr "Opcja „Przyjmij” przyznaje graczowi lub członkowi personelu tydzień wolnego."
+
+#: Options.cs
+msgid "Psychological help"
+msgstr "Pomoc psychologiczna"
+
+#: Options.cs
+msgid "Arrange a session"
+msgstr "Umów sesję"
+
+#: Options.cs
+msgid "Decline the session"
+msgstr "Odmów sesji"
+
+#: Options.cs
+msgid "The psychologist helps the named player immediately, with no extra charge."
+msgstr "Psycholog od razu pomaga wskazanemu graczowi bez dodatkowych opłat."
+
+#. Heading
+#: Options.cs
+msgid "Contracts and wages"
+msgstr "Kontrakty i płace"
+
+#: Options.cs
+msgid "Renewal requests"
+msgstr "Prośby o przedłużenie kontraktu"
+
+#: Options.cs
+msgid "Promise to renew"
+msgstr "Obiecaj przedłużenie"
+
+#: Options.cs
+msgid "Refuse to renew"
+msgstr "Odmów przedłużenia"
+
+#: Options.cs
+msgid "Players and staff, including newcomers. You still have to negotiate and sign in time. A broken promise hurts morale."
+msgstr "Dotyczy graczy i personelu, także nowych osób. Nadal musisz na czas wynegocjować i podpisać kontrakt. Złamanie obietnicy obniża morale."
+
+#. Option in the menu
+#: Options.cs
+msgid "Promise only if"
+msgstr "Obiecaj, tylko jeśli"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Checks payroll using the higher of current and estimated market wages. The actual wage is agreed later."
+msgstr "Przy sprawdzaniu listy płac uwzględnia wyższą z dwóch pensji – obecną lub szacowaną rynkową. Faktyczną pensję uzgodnisz później."
+
+#. Option in the menu
+#: Options.cs
+msgid "Pay raises"
+msgstr "Podwyżki"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Accept changes the monthly wage straight away. You are asked if the wage budget can't cover payroll."
+msgstr "Opcja „Przyjmij” od razu zmienia miesięczną pensję. Jeśli budżet płac nie wystarczy na wypłaty, gra zapyta cię o decyzję."
+
+#. Option in the menu
+#: Options.cs
+msgid "Agreed contracts"
+msgstr "Uzgodnione kontrakty"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Signings and renewals on your terms. You are asked if the squad or budget has no room."
+msgstr "Nowe kontrakty i przedłużenia na twoich warunkach. Jeśli brakuje miejsca w składzie lub środków w budżecie, gra zapyta cię o decyzję."
+
+#: Options.cs
+msgid "Transfer requests"
+msgstr "Prośby o transfer"
+
+#: Options.cs
+msgid "List for sale"
+msgstr "Wystaw na listę transferową"
+
+#: Options.cs
+msgid "Refuse to list"
+msgstr "Odmów wystawienia"
+
+#: Options.cs
+msgid "List for sale puts the player on the transfer list immediately if the game allows it."
+msgstr "Opcja „Wystaw na listę transferową” od razu umieszcza gracza na liście transferowej, jeśli gra na to pozwala."
+
+#. Heading
+#: Options.cs
+msgid "Squad and staff"
+msgstr "Skład i personel"
+
+#. Option in the menu
+#: Options.cs
+msgid "Scout player tips"
+msgstr "Wskazówki skauta o graczach"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Accept opens the offer window, so the skip stops there."
+msgstr "Opcja „Przyjmij” otwiera okno oferty i zatrzymuje pomijanie dni."
+
+#. Option in the menu
+#: Options.cs
+msgid "Staff requests"
+msgstr "Prośby personelu"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Training, sponsors, transfer budget and equipment. Accept is a promise you still have to keep."
+msgstr "Dotyczą treningu, sponsorów, budżetu transferowego i sprzętu. Wybierając „Przyjmij”, składasz obietnicę, której musisz dotrzymać."
+
+#. Option in the menu
+#: Options.cs
+msgid "Benched players"
+msgstr "Gracze na ławce"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Be patient"
+msgstr "Poproś o cierpliwość"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Promise to play"
+msgstr "Obiecaj grę"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Players told to be patient too often ask to leave."
+msgstr "Jeśli zbyt często każesz graczom czekać, poproszą o odejście."
+
+#: Options.cs
+msgid "Short starting five"
+msgstr "Niepełna podstawowa piątka"
+
+#: Options.cs
+msgid "Promise to fill the line-up"
+msgstr "Obiecaj uzupełnienie składu"
+
+#: Options.cs
+msgid "Keep the line-up"
+msgstr "Zostaw obecny skład"
+
+#: Options.cs
+msgid "You still have to fill all five places. Quality asks if you would need to sign someone. A broken promise hurts morale."
+msgstr "Nadal musisz obsadzić wszystkie pięć miejsc. Jeśli wymaga to podpisania kontraktu, Quality zapyta cię o decyzję. Złamanie obietnicy obniża morale."
+
+#: Options.cs
+msgid "Inactive starters"
+msgstr "Nieaktywni gracze podstawowego składu"
+
+#: Options.cs
+msgid "Promise active starters"
+msgstr "Obiecaj aktywny skład"
+
+#: Options.cs
+msgid "Keep the starters"
+msgstr "Zostaw podstawowy skład"
+
+#: Options.cs
+msgid "You still need every starter to become active or be replaced. A broken promise hurts morale."
+msgstr "Każdy gracz podstawowego składu musi wrócić do aktywności lub zostać zastąpiony. Złamanie obietnicy obniża morale."
+
+#: Options.cs
+msgid "Office complaints"
+msgstr "Skargi na biuro"
+
+#: Options.cs
+msgid "Promise an upgrade"
+msgstr "Obiecaj ulepszenie"
+
+#: Options.cs
+msgid "Keep the office"
+msgstr "Zostaw obecne biuro"
+
+#: Options.cs
+msgid "You still have to equip a higher-level office. Quality checks the cost against the shop budget. A broken promise hurts morale."
+msgstr "Nadal musisz wyposażyć bazę w biuro wyższego poziomu. Quality sprawdza, czy budżet na zakupy pokryje koszt. Złamanie obietnicy obniża morale."
+
+#. Heading
+#: Options.cs
+msgid "Training"
+msgstr "Trening"
+
+#. Option in the menu
+#: Options.cs
+msgid "Training plans"
+msgstr "Plany treningowe"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Fill empty plans"
+msgstr "Uzupełniaj puste plany"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Train weakest skills"
+msgstr "Ćwicz najsłabsze strony"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Train skills for the role"
+msgstr "Trenuj pod kątem roli"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Leave to me"
+msgstr "Zostaw to mnie"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Covers both teams, for each trainer you employ. The last two keep every plan up to date, including ones you set yourself. Training for the role isn't proven to be better."
+msgstr "Dotyczy obu drużyn i każdego zatrudnionego trenera. Opcje „Ćwicz najsłabsze strony” i „Trenuj pod kątem roli” aktualizują na bieżąco wszystkie plany, także twoje własne. Nie potwierdzono, że trening pod kątem roli daje lepsze wyniki."
+
+#: Options.cs
+msgid "Defer the decision"
+msgstr "Odłóż decyzję"
+
+#. Explanation
+#. {0} = plans
+#: Options.cs
+msgid "Set 1 training plan"
+msgid_plural "Set {0} training plans"
+msgstr[0] "Ustalono {0} plan treningowy"
+msgstr[1] "Ustalono {0} plany treningowe"
+msgstr[2] "Ustalono {0} planów treningowych"
+
+#. Name of a page in the menu, at most 22 letters
+#: PageKeys.cs
+msgid "Hotkeys"
+msgstr "Skróty klawiszowe"
+
+#. Option in the menu
+#: PageKeys.cs
+msgid "Tab between text boxes"
+msgstr "Tab przełącza pola tekstowe"
+
+#. Explanation under an option
+#: PageKeys.cs
+msgid "While editing, Tab moves to the next box in this window and Shift+Tab to the previous one."
+msgstr "Podczas edycji Tab przenosi do następnego pola w tym oknie, a Shift+Tab do poprzedniego."
+
+#. Option in the menu
+#: PageKeys.cs
+msgid "Page hotkeys"
+msgstr "Skróty do stron"
+
+#. Explanation under an option
+#: PageKeys.cs
+msgid "Jump to a page with one key. They work whenever you could click that page yourself."
+msgstr "Otwórz stronę jednym klawiszem. Skrót działa zawsze, gdy możesz otworzyć stronę kliknięciem."
+
+#. Explanation
+#: PageKeys.cs
+msgid "Click a key to change it, then press the new one. Backspace clears it and Escape cancels."
+msgstr "Kliknij przypisany klawisz, a następnie naciśnij nowy. Backspace usuwa skrót, a Escape anuluje zmianę."
+
+#. {0} = twice.Key, {1} = string.Join(T(" and "), twice.Select(k => T(k.Title)))
+#: PageKeys.cs
+msgid "{0} is used for {1}. Only the first will open."
+msgstr "Klawisz {0} przypisano do kilku stron: {1}. Otworzy się tylko pierwsza."
+
+#: PageKeys.cs
+msgid "and"
+msgstr "i"
+
+#: PlayerCareer.cs
+msgid "In depth"
+msgstr "Szczegóły"
+
+#: PlayerCareer.cs
+msgid "Years"
+msgstr "Lata"
+
+#. {0} = player.Nick
+#: PlayerCareer.cs
+msgid "{0}: career"
+msgstr "{0} – kariera"
+
+#: PlayerCareer.cs
+msgid "Career"
+msgstr "Kariera"
+
+#. Option in the menu
+#: PlayerCareer.cs
+msgid "Player career"
+msgstr "Kariera gracza"
+
+#. Explanation under an option
+#: PlayerCareer.cs
+msgid "A Career button on every player's page, and Career in the menu on a right-click. It opens their rating compared with everyone else, how they do on each map, every year, last matches and accolades."
+msgstr "Dodaje przycisk „Kariera” na stronie każdego gracza i pozycję „Kariera” w menu pod prawym przyciskiem myszy. Zobaczysz ocenę gracza na tle innych, wyniki na poszczególnych mapach i w kolejnych latach, ostatnie mecze oraz osiągnięcia."
+
+#. Explanation
+#: PlayerCareer.cs
+msgid "Open this page from a player's own page."
+msgstr "Otwórz tę stronę z poziomu strony gracza."
+
+#. Explanation
+#: PlayerCareer.cs
+msgid "No accolades yet."
+msgstr "Brak osiągnięć."
+
+#: PlayerCareer.cs
+msgid "Nothing won yet. This page lists places in the yearly top 20, MVP awards, Majors, tier 1 and tier 2 wins, and second places in tier 2."
+msgstr "Na razie bez wygranych. Ta strona pokazuje miejsca w rocznym top 20, nagrody MVP, zwycięstwa na Majorach i w turniejach Tier 1 i Tier 2 oraz drugie miejsca w turniejach Tier 2."
+
+#: PlayerCareer.cs
+msgid "Retired"
+msgstr "Emerytura"
+
+#: PlayerCareer.cs
+msgid "Free agent"
+msgstr "Wolny agent"
+
+#: PlayerCareer.cs
+msgid ", in-game leader"
+msgstr ", prowadzący (IGL)"
+
+#. {0} = best.Place
+#: PlayerCareer.cs
+msgid "Top 20, best #{0}"
+msgstr "Top 20, najwyżej #{0}"
+
+#: PlayerCareer.cs
+msgid "Top 20 of the year"
+msgstr "Top 20 roku"
+
+#: PlayerCareer.cs
+msgid "Majors won"
+msgstr "Wygrane Majory"
+
+#: PlayerCareer.cs
+msgid "Tier 1 wins"
+msgstr "Wygrane w Tier 1"
+
+#: PlayerCareer.cs
+msgid "Tier 2 wins"
+msgstr "Wygrane w Tier 2"
+
+#: PlayerCareer.cs
+msgid "Tier 2 second places"
+msgstr "Drugie miejsca w Tier 2"
+
+#. Explanation
+#: PlayerCareer.cs
+msgid "Still reading past years, the newest first. No tournament maps so far."
+msgstr "Trwa wczytywanie poprzednich lat, od najnowszych. Na razie brak map turniejowych."
+
+#. Explanation
+#: PlayerCareer.cs
+msgid "No tournament maps yet."
+msgstr "Brak map turniejowych."
+
+#. Below a number, keep it short
+#. {0} = year
+#: PlayerCareer.cs
+msgid "EMTV rating in {0}"
+msgstr "ocena EMTV w roku {0}"
+
+#. Below a number, keep it short
+#: PlayerCareer.cs
+msgid "in tier 1 and Majors"
+msgstr "w Tier 1 i na Majorach"
+
+#: PlayerCareer.cs
+msgid "Deaths per round"
+msgstr "Zgony na rundę"
+
+#: PlayerCareer.cs
+msgid "Rounds with 2+ kills"
+msgstr "Rundy z 2+ zabójstwami"
+
+#: PlayerCareer.cs
+msgid "Opening duels won"
+msgstr "Wygrane pojedynki otwierające"
+
+#: PlayerCareer.cs PlayerInDepth.cs
+msgid "Clutches won"
+msgstr "Wygrane clutche"
+
+#: PlayerCareer.cs
+msgid "AWP kills per round"
+msgstr "Zabójstwa z AWP na rundę"
+
+#. Explanation
+#. {0} = year, {1} = averages.Ends
+#: PlayerCareer.cs
+msgid "The mark on each line is the average in {0}. {1} For deaths, fewer is better."
+msgstr "Znacznik na każdej linii pokazuje średnią z roku {0}. {1} W przypadku zgonów im mniej, tym lepiej."
+
+#. Explanation
+#. {0} = player.Nick, {1} = EnoughMaps, {2} = year
+#: PlayerCareer.cs
+msgid "{0} played fewer than {1} maps in {2}, so these numbers don't mean much yet."
+msgstr "Gracz {0} ma na koncie mniej niż {1} map w roku {2}, więc te liczby jeszcze niewiele mówią."
+
+#. Explanation
+#: PlayerCareer.cs
+msgid "Still reading past years, the newest first. The table gets longer each time another year is ready."
+msgstr "Trwa wczytywanie poprzednich lat, od najnowszych. Tabela wydłuża się z każdym wczytanym rokiem."
+
+#. {0} = s.Year, {1} = s.All.Rating, {2} = s.All.Maps
+#: PlayerCareer.cs
+msgid "{0}\n{1} in {2} maps"
+msgstr "{0}\n{1} (mapy: {2})"
+
+#. Column title, at most 8 letters
+#. Column title, at most 10 letters
+#: PlayerCareer.cs
+msgid "Year"
+msgstr "Rok"
+
+#. Column title
+#: PlayerCareer.cs
+msgid "Teams"
+msgstr "Drużyny"
+
+#. Column title, at most 12 letters
+#: PlayerCareer.cs
+msgid "Big events"
+msgstr "Duże turn."
+
+#: PlayerCareer.cs
+msgid "Total"
+msgstr "Łącznie"
+
+#. Explanation
+#: PlayerCareer.cs
+msgid "Big events are tier 1 tournaments and Majors, with the rating in those only. Qualifiers and scrims are left out everywhere."
+msgstr "Do dużych turniejów zaliczają się turnieje Tier 1 i Majory. Ocena w tej kolumnie obejmuje tylko te rozgrywki. Kwalifikacje i scrimy są wszędzie pomijane."
+
+#. {0} = LastMatches.Most, {1} = player.Nick
+#: PlayerCareer.cs
+msgid "The last {0} matches {1} played in, with their rating over the whole match. Qualifiers and scrims are left out. Tournaments have a name if they are from this year."
+msgstr "Ostatnie mecze gracza {1} ({0}) z oceną za cały mecz. Pominięto kwalifikacje i scrimy. Nazwy turniejów widać tylko przy meczach z tego roku."
+
+#. {0} = honour.Place
+#: PlayerCareer.cs
+msgid "#{0} in the world"
+msgstr "#{0} na świecie"
+
+#: PlayerInDepth.cs
+msgid "This year"
+msgstr "Ten rok"
+
+#. Explanation
+#. {0} = InDepth.ReadBackTo
+#: PlayerInDepth.cs
+msgid "Still reading old maps, the newest first. So far back to {0}. The numbers change each time another year is ready."
+msgstr "Trwa wczytywanie starszych map, od najnowszych. Najstarsze wczytane dane: {0}. Liczby zmieniają się z każdym wczytanym rokiem."
+
+#. Explanation
+#: PlayerInDepth.cs
+msgid "Still reading the maps of this year."
+msgstr "Trwa wczytywanie tegorocznych map."
+
+#. Explanation
+#: PlayerInDepth.cs
+msgid "No maps yet."
+msgstr "Brak rozegranych map."
+
+#. Explanation
+#: PlayerInDepth.cs
+msgid "No maps yet this year."
+msgstr "W tym roku nie rozegrano jeszcze żadnej mapy."
+
+#. Below a number, keep it short
+#: PlayerInDepth.cs
+msgid "rounds"
+msgstr "rundy"
+
+#. Below a number, keep it short
+#. {0} = Written(First(total))
+#: PlayerInDepth.cs
+msgid "first to fight, average {0}"
+msgstr "udział w otwarciach, średnia {0}"
+
+#. Explanation
+#. {0} = EnoughMaps
+#: PlayerInDepth.cs
+msgid "The averages are of everyone with at least {0} maps."
+msgstr "Średnie obejmują wszystkich graczy, którzy rozegrali co najmniej {0} map."
+
+#. Explanation
+#: PlayerInDepth.cs
+msgid "The averages are of everyone who played."
+msgstr "Średnie obejmują wszystkich, którzy grali."
+
+#. Explanation
+#: PlayerInDepth.cs
+msgid "First to fight means the first kill or the first death of a round, and the first kill wins that duel."
+msgstr "Udział w otwarciach oznacza, że gracz jako pierwszy w rundzie kogoś zabił lub zginął. Pojedynek wygrywa ten, kto zdobył pierwsze zabójstwo."
+
+#. Explanation
+#: PlayerInDepth.cs
+msgid "Rounds won are the team's, with this player in it. The game keeps kills and damage for a whole map only, so there is no rating for one side, pistol rounds or clutches. Trades and the time to a kill are left out, because skipped matches don't have them or make them up."
+msgstr "Liczą się rundy wygrane przez drużynę z tym graczem w składzie. Gra zapisuje zabójstwa i obrażenia tylko dla całej mapy, więc nie ma osobnych ocen dla stron, rund pistoletowych ani clutchy. Pomijamy wymiany i czas do zabójstwa, bo w pominiętych meczach gra nie zapisuje tych danych lub je wymyśla."
+
+#. Explanation
+#: PlayerInDepth.cs
+msgid "Qualifiers and scrims are left out. A map counts on the day it was played, so a tournament around New Year can make the year differ from the other tabs."
+msgstr "Pominięto kwalifikacje i scrimy. Mapa liczy się w dniu rozegrania, więc przy turniejach na przełomie roku dane roczne mogą się różnić od tych na innych kartach."
+
+#: PlayerInDepth.cs
+msgid "Attack rounds won"
+msgstr "Wygrane rundy w ataku"
+
+#: PlayerInDepth.cs
+msgid "Defence rounds won"
+msgstr "Wygrane rundy w obronie"
+
+#: PlayerInDepth.cs
+msgid "Pistol rounds won"
+msgstr "Wygrane rundy pistoletowe"
+
+#: PlayerInDepth.cs
+msgid "Opening duels on attack"
+msgstr "Pojedynki otwierające w ataku"
+
+#: PlayerInDepth.cs
+msgid "Opening duels on defence"
+msgstr "Pojedynki otwierające w obronie"
+
+#. Explanation
+#. {0} = FewRounds, which is 20
+#: PlayerInDepth.cs
+msgid "The mark on each line is the average. The ends are the lowest and highest of those with at least {0} such rounds."
+msgstr "Znacznik na każdej linii pokazuje średnią. Krańce skali to najniższy i najwyższy wynik wśród graczy, którzy rozegrali co najmniej {0} takich rund."
+
+#. Column title
+#: PlayerInDepth.cs
+msgid "Few rounds"
+msgstr "Mało rund"
+
+#. Column title, at most 11 letters
+#. Column title, at most 10 letters
+#: PlayerInDepth.cs TacticResults.cs
+msgid "Rounds"
+msgstr "Rundy"
+
+#. Column title, at most 11 letters
+#. Column title, at most 8 letters
+#. Column title, at most 25 letters
+#: PlayerInDepth.cs TacticResults.cs WinRecord.cs
+msgid "Won"
+msgstr "Wygrane"
+
+#. Column title, at most 11 letters
+#. Column title, at most 10 letters
+#: PlayerInDepth.cs
+msgid "Average"
+msgstr "Średnia"
+
+#. Explanation
+#. {0} = FewRounds, which is 20
+#: PlayerInDepth.cs
+msgid "These are grey because there are fewer than {0} rounds of each, so a little luck changes them a lot."
+msgstr "Szare liczby dotyczą mniej niż {0} rund danego typu, więc odrobina szczęścia może mocno wpłynąć na wynik."
+
+#. Column title
+#. Column title, at most 12 letters
+#: PlayerInDepth.cs TacticResults.cs
+msgid "Map"
+msgstr "Mapa"
+
+#. Column title, at most 12 letters
+#: PlayerInDepth.cs
+msgid "Attack won"
+msgstr "Wygr. atak"
+
+#. Column title, at most 12 letters
+#: PlayerInDepth.cs
+msgid "Defence won"
+msgstr "Wygr. obrona"
+
+#. Explanation
+#. {0} = FewMaps, which is 5
+#: PlayerInDepth.cs
+msgid "A map played fewer than {0} times is grey, because one good or bad day decides those numbers."
+msgstr "Mapy rozegrane mniej niż {0} razy są oznaczone na szaro, bo jeden dobry lub zły dzień może przesądzić o wyniku."
+
+#. Column title
+#: PlayerInDepth.cs
+msgid "Clutches"
+msgstr "Clutche"
+
+#. {0} = opponents
+#: PlayerInDepth.cs
+msgid "1 against {0}"
+msgstr "1 na {0}"
+
+#. Explanation
+#. {0} = FewRounds, which is 20
+#: PlayerInDepth.cs
+msgid "A kind of clutch played fewer than {0} times is grey, because one round more or less changes it a lot."
+msgstr "Typy clutchy rozegrane mniej niż {0} razy są oznaczone na szaro, bo jedna runda więcej lub mniej mocno zmienia wynik."
+
+#. Heading
+#: Plugin.cs
+msgid "Players"
+msgstr "Gracze"
+
+#. Option in the menu
+#: Plugin.cs
+msgid "Rating closer to HLTV's"
+msgstr "Ocena bliższa ocenie HLTV"
+
+#. Explanation under an option
+#: Plugin.cs
+msgid "On Squad instead of KDA, on player, match and statistics pages, and for MVPs and the yearly top 20. Morale and prices keep using the game's own rating."
+msgstr "Zastępuje KDA na stronie „Skład”. Obowiązuje też na stronach gracza i meczu, na stronie „Statystyki”, przy wyborze MVP i ustalaniu rocznego top 20. Morale i ceny nadal zależą od oceny z gry."
+
+#: Plugin.cs
+msgid "a rating"
+msgstr "ocena"
+
+#. Heading
+#. Column title
+#: Plugin.cs TeamPage.cs
+msgid "World ranking"
+msgstr "Ranking światowy"
+
+#. Option in the menu
+#: Plugin.cs
+msgid "Points before a match"
+msgstr "Punkty przed meczem"
+
+#. Explanation under an option
+#: Plugin.cs
+msgid "Shows what a win or a loss would do to your points and place, in the window before a match."
+msgstr "W oknie przed meczem pokazuje, jak wygrana lub przegrana wpłynie na twoje punkty i miejsce w rankingu."
+
+#. Name of a page in the menu, at most 22 letters
+#: Plugin.cs
+msgid "Look"
+msgstr "Wygląd"
+
+#. Option in the menu
+#: Plugin.cs
+msgid "Style"
+msgstr "Styl"
+
+#. Choice in the options menu, at most 28 letters
+#: Plugin.cs
+msgid "System"
+msgstr "Systemowy"
+
+#. Explanation under an option
+#: Plugin.cs
+msgid "EM26 looks like the game. System is plain and calm. Every mod that uses Quality's menu follows it."
+msgstr "Styl „EM26” pasuje do wyglądu gry. Styl „Systemowy” jest prosty i stonowany. Wybrany styl obowiązuje we wszystkich modach korzystających z menu Quality."
+
+#: Plugin.cs
+msgid "If you win"
+msgstr "Jeśli wygrasz"
+
+#: Plugin.cs
+msgid "If you lose"
+msgstr "Jeśli przegrasz"
+
+#. Explanation
+#: Roster.cs
+msgid "Still reading past years, so players and dates can still be missing."
+msgstr "Trwa wczytywanie poprzednich lat, więc może jeszcze brakować niektórych graczy i dat."
+
+#. Explanation
+#. {0} = team.Name
+#: Roster.cs
+msgid "Nobody is known to have played for {0} since the career began."
+msgstr "Brak danych o tym, kto grał w drużynie {0} od początku kariery."
+
+#. Explanation
+#. {0} = team.Name
+#: Roster.cs
+msgid "Nobody is known to have played for {0} in this time."
+msgstr "Brak danych o tym, kto grał w drużynie {0} w tym okresie."
+
+#. Button, at most 28 letters
+#. {0} = players.Count
+#: Roster.cs
+msgid "Show all {0}"
+msgstr "Pokaż wszystkich ({0})"
+
+#. Explanation
+#: Roster.cs
+msgid "A bar that fades out has a start or end that isn't known or was before the career, and a paler bar comes from the monthly line-ups, so it is only right to the month."
+msgstr "Zanikający koniec paska oznacza, że data rozpoczęcia lub zakończenia jest nieznana albo przypada przed początkiem kariery. Jaśniejszy pasek opiera się na miesięcznych składach i jest dokładny tylko co do miesiąca."
+
+#: Roster.cs
+msgid "From:"
+msgstr "Początek:"
+
+#. {0} = stay.Start
+#. {0} = stay.End
+#: Roster.cs
+msgid "not known, in the line-up in {0}"
+msgstr "data nieznana, w składzie: {0}"
+
+#: Roster.cs
+msgid "before the career"
+msgstr "przed rozpoczęciem kariery"
+
+#: Roster.cs
+msgid "not known"
+msgstr "data nieznana"
+
+#: Roster.cs
+msgid "To:"
+msgstr "Koniec:"
+
+#. {0} = Length(stay.Start, stay.End)
+#: Roster.cs
+msgid "at least {0}"
+msgstr "co najmniej {0}"
+
+#. {0} = club
+#: Roster.cs
+msgid "Came on loan from {0}"
+msgstr "Wypożyczenie z klubu {0}"
+
+#. {0} = played
+#: Roster.cs
+msgid "1 map in tournaments"
+msgid_plural "{0} maps in tournaments"
+msgstr[0] "{0} mapa w turniejach"
+msgstr[1] "{0} mapy w turniejach"
+msgstr[2] "{0} map w turniejach"
+
+#: Runway.cs
+msgid "Academy wages"
+msgstr "Płace akademii"
+
+#: Runway.cs
+msgid "no fixed costs"
+msgstr "brak kosztów stałych"
+
+#: Runway.cs
+msgid "less than a month at today's wages"
+msgstr "mniej niż miesiąc przy obecnych płacach"
+
+#. {0} = left
+#: Runway.cs
+msgid "1 month at today's wages"
+msgid_plural "{0} months at today's wages"
+msgstr[0] "{0} miesiąc przy obecnych płacach"
+msgstr[1] "{0} miesiące przy obecnych płacach"
+msgstr[2] "{0} miesięcy przy obecnych płacach"
+
+#: SavedPlayers.cs
+msgid "has retired"
+msgstr "koniec kariery"
+
+#: SavedPlayers.cs
+msgid "no longer has a club"
+msgstr "już bez klubu"
+
+#: SavedPlayers.cs
+msgid "up for loan"
+msgstr "do wypożyczenia"
+
+#: SavedPlayers.cs
+msgid "up for sale"
+msgstr "na sprzedaż"
+
+#: SavedPlayers.cs
+msgid "wants to leave"
+msgstr "chce odejść"
+
+#. {0} = end
+#: SavedPlayers.cs
+msgid "contract ends on {0}"
+msgstr "kontrakt wygasa {0}"
+
+#. Email
+#. {0} = LinkFormatter.DisplayName(changed[0].Player)
+#: SavedPlayers.cs
+msgid "News about {0}"
+msgstr "Wiadomości o graczu {0}"
+
+#. Email
+#. {0} = changed.Count
+#: SavedPlayers.cs
+msgid "News about 1 saved player"
+msgid_plural "News about {0} saved players"
+msgstr[0] "Wiadomości o {0} zapisanym graczu"
+msgstr[1] "Wiadomości o {0} zapisanych graczach"
+msgstr[2] "Wiadomości o {0} zapisanych graczach"
+
+#. Email
+#. {0} = string.Join("\n", lines)
+#: SavedPlayers.cs
+msgid "This changed for a player you saved in Scouting:\n\n{0}"
+msgstr "Zmiany dotyczące gracza zapisanego na stronie „Scouting”:\n\n{0}"
+
+#. Email
+#. {0} = string.Join("\n", lines)
+#: SavedPlayers.cs
+msgid "This changed for players you saved in Scouting:\n\n{0}"
+msgstr "Zmiany dotyczące graczy zapisanych na stronie „Scouting”:\n\n{0}"
+
+#: ScoutWishes.cs
+msgid "Europe (EU)"
+msgstr "Europa (EU)"
+
+#: ScoutWishes.cs
+msgid "CIS"
+msgstr "WNP (CIS)"
+
+#: ScoutWishes.cs
+msgid "Ukraine (UA)"
+msgstr "Ukraina (UA)"
+
+#: ScoutWishes.cs
+msgid "North America (NA)"
+msgstr "Ameryka Północna (NA)"
+
+#: ScoutWishes.cs
+msgid "Brazil (BR)"
+msgstr "Brazylia (BR)"
+
+#: ScoutWishes.cs
+msgid "South America (SA)"
+msgstr "Ameryka Południowa (SA)"
+
+#: ScoutWishes.cs
+msgid "China (CN)"
+msgstr "Chiny (CN)"
+
+#: ScoutWishes.cs
+msgid "Asia (ASIA)"
+msgstr "Azja (ASIA)"
+
+#: ScoutWishes.cs
+msgid "Oceania (OCE)"
+msgstr "Oceania (OCE)"
+
+#: ScoutWishes.cs
+msgid "Middle East and North Africa (MENA)"
+msgstr "Bliski Wschód i Afryka Północna (MENA)"
+
+#: ScoutWishes.cs
+msgid "Other"
+msgstr "Inne"
+
+#: ScoutWishes.cs
+msgid "AWPer"
+msgstr "AWPer"
+
+#: ScoutWishes.cs
+msgid "Rifler"
+msgstr "Rifler"
+
+#: ScoutWishes.cs
+msgid "In-game leader"
+msgstr "Prowadzący (IGL)"
+
+#: ScoutWishes.cs
+msgid "Support"
+msgstr "Support"
+
+#: ScoutWishes.cs
+msgid "Lurker"
+msgstr "Lurker"
+
+#: ScoutWishes.cs
+msgid "Sniper"
+msgstr "Sniper"
+
+#. Heading
+#: ScoutWishes.cs
+msgid "Scout reports"
+msgstr "Raporty skauta"
+
+#. Option in the menu
+#: ScoutWishes.cs
+msgid "Tell the scout what you want"
+msgstr "Powiedz skautowi, kogo szukasz"
+
+#. Explanation under an option
+#: ScoutWishes.cs
+msgid "Limits the scout's report every 14 days to the players you pick here. If nobody fits, you get the usual list and the email says so. Tips in Talk stay as they are."
+msgstr "W raporcie wysyłanym co 14 dni skaut uwzględni tylko graczy spełniających wybrane tu kryteria. Jeśli nikt nie pasuje, dostaniesz standardową listę z wyjaśnieniem w e-mailu. Wskazówki na stronie „Rozmawiaj” pozostają bez zmian."
+
+#. Explanation
+#: ScoutWishes.cs
+msgid "Regions, as on the Scouting page. Leave them all off for every region."
+msgstr "Regiony jak na stronie „Scouting”. Nie zaznaczaj żadnego, aby uwzględnić wszystkie."
+
+#. Option in the menu
+#: ScoutWishes.cs
+msgid "Age from"
+msgstr "Wiek od"
+
+#. Choice in the options menu, at most 28 letters
+#: ScoutWishes.cs
+msgid "Any"
+msgstr "Dowolny"
+
+#. Option in the menu
+#: ScoutWishes.cs
+msgid "Age to"
+msgstr "Wiek do"
+
+#. Explanation
+#: ScoutWishes.cs
+msgid "Roles. One of them is enough. Leave them all off for every role."
+msgstr "Role. Wystarczy jedna z zaznaczonych. Nie zaznaczaj żadnej, aby uwzględnić wszystkie."
+
+#. Title of a window
+#: StopSkip.cs
+msgid "Why the skip stopped"
+msgstr "Dlaczego przerwano pomijanie dni"
+
+#. Heading
+#: StopSkip.cs
+msgid "Stop the skip when..."
+msgstr "Przerwij pomijanie dni, gdy..."
+
+#. Explanation
+#: StopSkip.cs
+msgid "A message says why. Each reason stops once for each person or budget, and again if it was settled and comes back. Write amounts such as 50000, 200K or 1.5M, or leave them empty for no stop."
+msgstr "Komunikat wyjaśni przyczynę. Ten sam problem przerywa pomijanie dni tylko raz dla danej osoby lub budżetu, chyba że ustąpi i pojawi się ponownie. Wpisz kwotę, np. 50000, 200K lub 1.5M, albo zostaw pole puste, aby pominąć ten warunek."
+
+#. {0} = budget.Name
+#: StopSkip.cs
+msgid "{0} falls below"
+msgstr "{0} – saldo poniżej"
+
+#. {0} = _budgets.First(b => IsMistake(b.Below)).Below.Value
+#: StopSkip.cs
+msgid "\"{0}\" isn't an amount Quality can read, so the skip doesn't stop for it."
+msgstr "Quality nie rozpoznaje kwoty „{0}”, więc ten warunek nie przerwie pomijania dni."
+
+#. Option in the menu
+#: StopSkip.cs
+msgid "A contract is about to end"
+msgstr "Zbliża się koniec kontraktu"
+
+#. Explanation under an option
+#: StopSkip.cs
+msgid "Players and staff, in the main team and the academy. The CEO is left out, because the game renews that contract itself."
+msgstr "Dotyczy graczy i personelu głównej drużyny oraz akademii. Pomija prezesa, bo gra sama przedłuża jego kontrakt."
+
+#: StopSkip.cs
+msgid "A promise is about to run out"
+msgstr "Zbliża się termin spełnienia obietnicy"
+
+#. Option in the menu
+#: StopSkip.cs
+msgid "Days left"
+msgstr "Pozostałe dni"
+
+#. Option in the menu
+#: StopSkip.cs
+msgid "A player's mood falls too low"
+msgstr "Nastrój gracza za bardzo się pogarsza"
+
+#. Explanation under an option
+#: StopSkip.cs
+msgid "Players in the main team and the academy."
+msgstr "Dotyczy graczy głównej drużyny i akademii."
+
+#. Option in the menu
+#: StopSkip.cs
+msgid "Below"
+msgstr "Poniżej"
+
+#. Explanation under an option
+#: StopSkip.cs
+msgid "The game's own steps, from low to high."
+msgstr "Poziomy z gry, od najniższego do najwyższego."
+
+#: StopSkip.cs
+msgid "Crushed"
+msgstr "Zdruzgotany"
+
+#: StopSkip.cs
+msgid "Burnout"
+msgstr "Wypalony"
+
+#: StopSkip.cs
+msgid "Irritated"
+msgstr "Zirytowany"
+
+#: StopSkip.cs
+msgid "Depressed"
+msgstr "Przygnębiony"
+
+#: StopSkip.cs
+msgid "Nervous"
+msgstr "Zdenerwowany"
+
+#: StopSkip.cs
+msgid "Focused"
+msgstr "Skupiony"
+
+#: StopSkip.cs
+msgid "Calm"
+msgstr "Spokojny"
+
+#: StopSkip.cs
+msgid "Happy"
+msgstr "Szczęśliwy"
+
+#: StopSkip.cs
+msgid "Motivated"
+msgstr "Zmotywowany"
+
+#: StopSkip.cs
+msgid "Charged"
+msgstr "Pełen energii"
+
+#. {0} = (now < 0 ? "-" : ""), {1} = Math.Abs(now), {2} = limit
+#: StopSkip.cs
+msgid "{0}${1}, below ${2}"
+msgstr "{0}${1}, poniżej ${2}"
+
+#. {0} = ending.Role, {1} = ending.Until, {2} = ending.In
+#: StopSkip.cs
+msgid "{0}, contract ends on {1}, within {2}"
+msgstr "{0}, kontrakt wygasa {1} (do końca najwyżej {2})"
+
+#. {0} = end, {1} = ComingUp.DaysLeft(left)
+#: StopSkip.cs
+msgid "your promise runs out on {0} ({1})"
+msgstr "termin spełnienia twojej obietnicy upływa {0} ({1})"
+
+#. {0} = NameOf(mood.CurrentStatus), {1} = NameOf(_mood.Value)
+#: StopSkip.cs
+msgid "mood is {0}, below {1}"
+msgstr "nastrój „{0}” poniżej poziomu „{1}”"
+
+#: StopSkip.cs
+msgid "Skip stopped"
+msgstr "Przerwano pomijanie dni"
+
+#: StopSkip.cs
+msgid "Open page"
+msgstr "Otwórz stronę"
+
+#: StopSkip.cs
+msgid "Show all"
+msgstr "Pokaż wszystko"
+
+#. Title of a window
+#: Summary.cs
+msgid "Your skip"
+msgstr "Pominięte dni"
+
+#. Heading
+#: Summary.cs
+msgid "After a skip"
+msgstr "Po pominięciu dni"
+
+#. Option in the menu
+#: Summary.cs
+msgid "Show a summary"
+msgstr "Pokaż podsumowanie"
+
+#. Choice in the options menu, at most 28 letters
+#: Summary.cs
+msgid "Short message"
+msgstr "Krótki komunikat"
+
+#. Choice in the options menu, at most 28 letters
+#: Summary.cs
+msgid "Full summary"
+msgstr "Pełne podsumowanie"
+
+#. Choice in the options menu, at most 28 letters
+#: Summary.cs
+msgid "Nothing"
+msgstr "Nic"
+
+#. Explanation under an option
+#: Summary.cs
+msgid "The message has a button for the full summary."
+msgstr "Komunikat zawiera przycisk otwierający pełne podsumowanie."
+
+#. Option in the menu
+#: Summary.cs
+msgid "Last skip"
+msgstr "Ostatnie pominięcie dni"
+
+#. Button, at most 28 letters
+#: Summary.cs
+msgid "Show summary"
+msgstr "Pokaż podsumowanie"
+
+#. {0} = ending
+#: Summary.cs
+msgid "A contract is running out"
+msgid_plural "{0} contracts are running out"
+msgstr[0] "Wkrótce wygasa {0} kontrakt"
+msgstr[1] "Wkrótce wygasają {0} kontrakty"
+msgstr[2] "Wkrótce wygasa {0} kontraktów"
+
+#. {0} = Days(report.Days)
+#: Summary.cs
+msgid "{0} skipped"
+msgstr "Pominięto {0}"
+
+#. {0} = report.Done.Count
+#: Summary.cs
+msgid "{0} handled for you"
+msgstr "Załatwiono za ciebie: {0}"
+
+#. Explanation
+#. {0} = report.From, {1} = report.To, {2} = Days(report.Days)
+#: Summary.cs
+msgid "{0} to {1}, {2}."
+msgstr "{0} – {1}, {2}."
+
+#. Explanation
+#: Summary.cs
+msgid "No change."
+msgstr "Bez zmian."
+
+#. {0} = DataTeams.Get(first ? match.Team1Id : match.Team2Id)?.Name, {1} = DataTeams.Get(first ? match.Team2Id : match.Team1Id)?.Name
+#: Summary.cs
+msgid "{0} against {1}"
+msgstr "{0} kontra {1}"
+
+#. {0} = us, {1} = them
+#: Summary.cs
+msgid "Won {0}-{1}"
+msgstr "Wygrana {0}-{1}"
+
+#. {0} = us, {1} = them
+#: Summary.cs
+msgid "Lost {0}-{1}"
+msgstr "Przegrana {0}-{1}"
+
+#. Explanation
+#: Summary.cs
+msgid "None played."
+msgstr "Nie rozegrano żadnego meczu."
+
+#. Heading
+#: Summary.cs
+msgid "Contracts running out"
+msgstr "Wygasające kontrakty"
+
+#. {0} = e.In
+#: Summary.cs
+msgid "in {0}"
+msgstr "za {0}"
+
+#. Heading
+#: Summary.cs
+msgid "Handled for you"
+msgstr "Załatwiono za ciebie"
+
+#. Explanation
+#. {0} = same.Key, {1} = same.Count()
+#: Summary.cs
+msgid "{0} (1 time)"
+msgid_plural "{0} ({1} times)"
+msgstr[0] "{0} ({1} raz)"
+msgstr[1] "{0} ({1} razy)"
+msgstr[2] "{0} ({1} razy)"
+
+#. Explanation
+#: Summary.cs
+msgid "Nothing needed an answer."
+msgstr "Nic nie wymagało odpowiedzi."
+
+#: TacticResults.cs
+msgid "Attack"
+msgstr "Atak"
+
+#: TacticResults.cs
+msgid "Defence"
+msgstr "Obrona"
+
+#: TacticResults.cs
+msgid "Last month"
+msgstr "Ostatni miesiąc"
+
+#: TacticResults.cs
+msgid "Last 3 months"
+msgstr "Ostatnie 3 miesiące"
+
+#: TacticResults.cs
+msgid "Last 6 months"
+msgstr "Ostatnie 6 miesięcy"
+
+#: TacticResults.cs
+msgid "Last 12 months"
+msgstr "Ostatnie 12 miesięcy"
+
+#: TacticResults.cs
+msgid "Pistol"
+msgstr "Pistolet"
+
+#: TacticResults.cs
+msgid "Eco"
+msgstr "Eco"
+
+#: TacticResults.cs
+msgid "Force buy"
+msgstr "Force buy"
+
+#: TacticResults.cs
+msgid "Semi-buy"
+msgstr "Półzakup"
+
+#: TacticResults.cs
+msgid "Full buy"
+msgstr "Pełny zakup"
+
+#. Option in the menu
+#: TacticResults.cs
+msgid "How your tactics do"
+msgstr "Skuteczność twoich taktyk"
+
+#: TacticResults.cs
+msgid "Tactic results"
+msgstr "Wyniki taktyk"
+
+#. Heading
+#: TacticResults.cs
+msgid "Tactics"
+msgstr "Taktyki"
+
+#. Explanation under an option
+#: TacticResults.cs
+msgid "A page below Strategies with how often each tactic wins rounds, by map, side and what the opponent bought. Only counts matches you watched."
+msgstr "Strona pod pozycją „Strategie” z procentem rund wygranych każdą taktyką w podziale na mapy, strony i typy zakupów przeciwnika. Liczą się tylko oglądane mecze."
+
+#. Explanation
+#: TacticResults.cs
+msgid "Still counting rounds."
+msgstr "Trwa zliczanie rund."
+
+#: TacticResults.cs
+msgid "All maps"
+msgstr "Wszystkie mapy"
+
+#. Explanation
+#: TacticResults.cs
+msgid "No rounds from watched matches in this period."
+msgstr "Brak rund z oglądanych meczów w tym okresie."
+
+#. Explanation
+#. {0} = _skipped
+#: TacticResults.cs
+msgid "1 round from skipped matches is left out. There the game works out the round first and then notes down one of your tactics at random, so it says nothing about the tactic."
+msgid_plural "{0} rounds from skipped matches are left out. There the game works out the round first and then notes down one of your tactics at random, so it says nothing about the tactic."
+msgstr[0] "Ze statystyk wyłączono {0} rundę z pominiętych meczów. W takich meczach gra najpierw ustala wynik rundy, a potem losowo przypisuje jej jedną z twoich taktyk. Wynik nic więc nie mówi o skuteczności taktyki."
+msgstr[1] "Ze statystyk wyłączono {0} rundy z pominiętych meczów. W takich meczach gra najpierw ustala wynik rundy, a potem losowo przypisuje jej jedną z twoich taktyk. Wynik nic więc nie mówi o skuteczności taktyki."
+msgstr[2] "Ze statystyk wyłączono {0} rund z pominiętych meczów. W takich meczach gra najpierw ustala wynik rundy, a potem losowo przypisuje jej jedną z twoich taktyk. Wynik nic więc nie mówi o skuteczności taktyki."
+
+#. Explanation
+#: TacticResults.cs
+msgid "Practice matches you watched count too. The game keeps the last 30,000 rounds of all your careers together, so the oldest can be missing."
+msgstr "Liczą się też oglądane mecze treningowe. Gra przechowuje ostatnie 30,000 rund ze wszystkich twoich karier łącznie, więc najstarszych może brakować."
+
+#. Explanation
+#: TacticResults.cs
+msgid "No rounds on this side."
+msgstr "Brak rund po tej stronie."
+
+#. Column title
+#: TacticResults.cs
+msgid "Tactic"
+msgstr "Taktyka"
+
+#: TacticResults.cs
+msgid "Deleted tactic"
+msgstr "Usunięta taktyka"
+
+#. Explanation
+#. {0} = FewRounds, which is 20
+#: TacticResults.cs
+msgid "The last five columns are the rounds won against what the opponent bought. Numbers from fewer than {0} rounds are grey and stay at the bottom when you sort by them."
+msgstr "Ostatnie pięć kolumn pokazuje rundy wygrane w zależności od zakupów przeciwnika. Wyniki z mniej niż {0} rund są szare i przy sortowaniu według danej kolumny pozostają na dole."
+
+#: TeamPage.cs
+msgid "Roster"
+msgstr "Skład"
+
+#: TeamPage.cs
+msgid "Trophies"
+msgstr "Trofea"
+
+#. {0} = ErsHistory.TeamOf(page).Name
+#: TeamPage.cs
+msgid "{0}: overview"
+msgstr "{0} – przegląd"
+
+#: TeamPage.cs
+msgid "Overview"
+msgstr "Przegląd"
+
+#. Option in the menu
+#: TeamPage.cs
+msgid "Team overview"
+msgstr "Przegląd drużyny"
+
+#. Explanation under an option
+#: TeamPage.cs
+msgid "A page about any team, with its line-up, ranking, matches, roster over the years and trophies. Open it with Overview on Squad or beside the ERS graph on Organization and Statistics."
+msgstr "Strona dowolnej drużyny z jej aktualną piątką, rankingiem, meczami, historią składu i trofeami. Otworzysz ją przyciskiem „Przegląd” na stronie „Skład” lub obok wykresu ERS na stronach „Organizacja” i „Statystyki”."
+
+#. Explanation
+#: TeamPage.cs
+msgid "No trophies yet."
+msgstr "Brak trofeów."
+
+#. Explanation
+#: TeamPage.cs
+msgid "Nobody is in the line-up."
+msgstr "Skład jest pusty."
+
+#. Explanation
+#: TeamPage.cs
+msgid "The game notes the ranking once a month, so the time in the top 30 is in months and not in weeks."
+msgstr "Gra zapisuje ranking raz w miesiącu, więc czas w top 30 jest podany w miesiącach, a nie w tygodniach."
+
+#. {0} = there, {1} = months.Count
+#: TeamPage.cs
+msgid "{0} of 1 month"
+msgid_plural "{0} of {1} months"
+msgstr[0] "{0} z {1} miesiąca"
+msgstr[1] "{0} z {1} miesięcy"
+msgstr[2] "{0} z {1} miesięcy"
+
+#. {0} = top
+#: TeamPage.cs
+msgid "{0} so far"
+msgstr "jak dotąd {0}"
+
+#: TeamPage.cs
+msgid "World rank"
+msgstr "Miejsce na świecie"
+
+#. {0} = Top, which is 30
+#: TeamPage.cs
+msgid "In the top {0}"
+msgstr "W top {0}"
+
+#: TeamPage.cs
+msgid "Average age"
+msgstr "Średni wiek"
+
+#: TeamPage.cs
+msgid "Coach"
+msgstr "Trener"
+
+#: TeamPage.cs
+msgid "No maps this year"
+msgstr "Brak map w tym roku"
+
+#. {0} = year.Rating
+#: TeamPage.cs
+msgid "Rating {0} this year"
+msgstr "Tegoroczna ocena: {0}"
+
+#. Explanation
+#: TeamPage.cs
+msgid "No coming matches yet. A team that goes through to the next stage of a tournament is listed again once that stage has started."
+msgstr "Na razie brak nadchodzących meczów. Jeśli drużyna awansuje do kolejnego etapu turnieju, pojawi się ponownie na liście po jego rozpoczęciu."
+
+#. Column title
+#: TeamPage.cs
+msgid "Coming match"
+msgstr "Nadchodzący mecz"
+
+#. Column title, at most 12 letters
+#: TeamPage.cs
+msgid "Format"
+msgstr "Format"
+
+#: TeamPage.cs
+msgid "Not drawn yet"
+msgstr "Przed losowaniem"
+
+#. {0} = (int)maps
+#: TeamPage.cs
+msgid "Best of {0}"
+msgstr "BO{0}"
+
+#. Explanation
+#: TeamPage.cs
+msgid "Without a format, the date is the day the tournament starts."
+msgstr "Jeśli nie ma formatu, podana data oznacza początek turnieju."
+
+#. {0} = LastMatches.Most
+#: TeamPage.cs
+msgid "The last {0} matches. Qualifiers and scrims are left out."
+msgstr "Ostatnie mecze ({0}). Pominięto kwalifikacje i scrimy."
+
+#. {0} = tournament.Name
+#: TeamPage.cs
+msgid "{0}, if they qualify"
+msgstr "{0}, jeśli drużyna się zakwalifikuje"
+
+#: TeamPage.cs
+msgid "Nothing won yet. This page lists Majors, tier 1 and tier 2 wins, and second places in tier 2."
+msgstr "Na razie bez wygranych. Ta strona pokazuje zwycięstwa na Majorach i w turniejach Tier 1 i Tier 2 oraz drugie miejsca w turniejach Tier 2."
+
+#. Explanation
+#. {0} = older
+#: TeamPage.cs
+msgid "The game doesn't say which tournaments 1 older win was in, so it isn't listed."
+msgid_plural "The game doesn't say which tournaments {0} older wins were in, so they aren't listed."
+msgstr[0] "Gra nie podaje, z którego turnieju pochodzi {0} wcześniejsze zwycięstwo, więc nie ma go na liście."
+msgstr[1] "Gra nie podaje, z których turniejów pochodzą {0} wcześniejsze zwycięstwa, więc nie ma ich na liście."
+msgstr[2] "Gra nie podaje, z których turniejów pochodzi {0} wcześniejszych zwycięstw, więc nie ma ich na liście."
+
+#: Tournaments.cs
+msgid "Tier 3"
+msgstr "Tier 3"
+
+#: Tournaments.cs
+msgid "Tier 4"
+msgstr "Tier 4"
+
+#. Explanation
+#: Tournaments.cs
+msgid "Answers invitations when you press Continue or skip. A team can only be in one tournament at a time, so better tiers come first. If both teams are invited to the same one, the main team gets it, unless a cheat lets both in."
+msgstr "Odpowiada na zaproszenia, gdy klikasz „Kontynuuj” lub pomijasz dni. Drużyna może grać tylko w jednym turnieju naraz, więc pierwszeństwo mają turnieje wyższej rangi. Jeśli obie drużyny dostaną zaproszenie na ten sam turniej, zagra główna drużyna, chyba że kod pozwala na udział obu."
+
+#. Explanation
+#: Tournaments.cs
+msgid "The iamgri mod's Realism Pack has invitations of its own, which these options can't answer. Reply to those on the tournament's page."
+msgstr "Pakiet Realism Pack z moda iamgri ma własne zaproszenia, na które te opcje nie mogą odpowiedzieć. Odpowiedz na nie na stronie turnieju."
+
+#. Option in the menu
+#: Tournaments.cs
+msgid "Wait for a better tier"
+msgstr "Czekaj na turniej wyższej rangi"
+
+#. Explanation under an option
+#: Tournaments.cs
+msgid "Skips a tournament if a better tier you accept opens within this time and the two would clash."
+msgstr "Pomija turniej, jeśli w tym czasie ruszą zapisy na turniej wyższej rangi, którą akceptujesz, a terminy obu turniejów się pokrywają."
+
+#: WinChance.cs
+msgid "Team power"
+msgstr "Siła drużyny"
+
+#: WinChance.cs
+msgid "Home advantage"
+msgstr "Atut własnego terenu"
+
+#: WinChance.cs
+msgid "Form"
+msgstr "Forma"
+
+#: WinChance.cs
+msgid "Language cohesion"
+msgstr "Zgranie językowe"
+
+#: WinChance.cs
+msgid "Recent results"
+msgstr "Ostatnie wyniki"
+
+#: WinChance.cs
+msgid "Prestige"
+msgstr "Prestiż"
+
+#: WinChance.cs
+msgid "A cheat or another mod changes this match, so the game's own numbers wouldn't explain it."
+msgstr "Na ten mecz wpływa kod lub inny mod, więc dane z gry nie wyjaśnią wyniku."
+
+#: WinChance.cs
+msgid "The game's numbers couldn't be read. The log says why."
+msgstr "Nie udało się odczytać danych z gry. Przyczynę znajdziesz w dzienniku."
+
+#. Explanation
+#. {0} = ours, {1} = _limit
+#: WinChance.cs
+msgid "The game adds up these points for each map and turns them into the percentage. Plus is good for {0}. Everything except team power and home advantage counts for at most {1} points together."
+msgstr "Gra sumuje te punkty dla każdej mapy i przelicza je na procenty. Plus działa na korzyść drużyny {0}. Poza siłą drużyny i atutem własnego terenu wszystkie czynniki mają wspólny limit punktów: {1}."
+
+#. Column title
+#: WinChance.cs
+msgid "Difference"
+msgstr "Różnica"
+
+#. Explanation
+#: WinChance.cs
+msgid "Added on each map. All maps of the pool are here, because this doesn't tell which ones will be played."
+msgstr "Doliczane na każdej mapie. Widać tu całą pulę map, bo z tych danych nie wynika, które mapy zostaną rozegrane."
+
+#. Column title, at most 25 letters
+#: WinChance.cs
+msgid "Map training"
+msgstr "Trening map"
+
+#. Column title, at most 25 letters
+#: WinChance.cs
+msgid "Favourite map"
+msgstr "Ulubiona mapa"
+
+#. Explanation
+#. {0} = played, {1} = Enough, which is 10, {2} = notes.ChancesFrom
+#: WinRecord.cs
+msgid "{0} of the {1} matches needed to compare the game's win chance with your results have been counted since {2}."
+msgstr "Od {2} zliczono {0} z {1} meczów potrzebnych do porównania szans na wygraną według gry z twoimi wynikami."
+
+#. Explanation
+#. {0} = notes.ChancesFrom
+#: WinRecord.cs
+msgid "Your main team's matches since {0}. Expected is how many wins the game's chances add up to. A few matches can be far off by luck alone."
+msgstr "Mecze głównej drużyny od {0}. Kolumna „Oczekiwane” pokazuje liczbę wygranych wynikającą z sumy szans obliczonych przez grę. Przy kilku meczach sam przypadek może spowodować dużą różnicę."
+
+#. Column title, at most 24 letters
+#: WinRecord.cs
+msgid "Win chance"
+msgstr "Szansa na wygraną"
+
+#. Column title
+#: WinRecord.cs
+msgid "Expected"
+msgstr "Oczekiwane"
+
+#. {0} = step * 10, {1} = step * 10 + 10
+#: WinRecord.cs
+msgid "{0}% to {1}%"
+msgstr "{0}% – {1}%"
+
+#: WinRecord.cs
+msgid "All"
+msgstr "Wszystkie"

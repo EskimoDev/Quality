@@ -77,7 +77,7 @@ public sealed class PendingOffer
 /// </summary>
 public static class Offers
 {
-    private static readonly Rules<Func<PendingOffer, OfferReply>> Registered = new("offer", "transfers and contracts");
+    private static readonly Rules<Func<PendingOffer, OfferReply>> Registered = new("offer", Mark("transfers and contracts"));
 
     /// <summary>Adds a rule. The first rule that does not return Leave decides.</summary>
     public static void Register(string modId, Func<PendingOffer, OfferReply> rule) => Registered.Add(modId, rule);
@@ -120,7 +120,9 @@ public static class Offers
                     ContractEngine.Instance.SendUserCounterTransferOfferAsSeller(offer.Offer, reply.Price, offer.Offer.TransferDate, offer.Offer.TypeContract, offer.IsLoan ? offer.Offer.GetLoanDurationMonths() : 0);
                     break;
             }
-            Skips.Note(mod, $"{(reply.Kind switch { OfferReply.Kinds.Ask => $"Asked ${reply.Price:N0}", OfferReply.Kinds.Accept => "Accepted", _ => "Declined" })}: {(offer.Kind == OfferKind.BidForYours ? $"${offer.Price:N0} for" : "deal with")} {Skips.NameOf(offer.Person)}");
+            var name = Skips.NameOf(offer.Person);
+            var deal = offer.Kind == OfferKind.BidForYours ? T($"${offer.Price:N0} for {name}") : T($"deal with {name}");
+            Skips.Note(mod, reply.Kind switch { OfferReply.Kinds.Ask => T($"Asked ${reply.Price:N0}: {deal}"), OfferReply.Kinds.Accept => T($"Accepted: {deal}"), _ => T($"Declined: {deal}") });
         }
     }
 }

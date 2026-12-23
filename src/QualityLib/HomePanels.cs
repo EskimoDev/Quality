@@ -24,7 +24,7 @@ public static class HomePanels
     /// <param name="order">Panels with a lower number come first.</param>
     public static void Add(string modId, string title, HomeColumn column, Func<bool> isShown, Action<Panel> draw, int order = 0)
     {
-        Plugin.Need("panels on the Home page", typeof(HomePatch));
+        Plugin.Need(Mark("panels on the Home page"), typeof(HomePatch));
         All.Add(new(modId, title, column, isShown, draw, order));
     }
 
@@ -32,7 +32,7 @@ public static class HomePanels
     /// <param name="state">Asked each time Home opens while the panel is shown, and with Home open at the end of a day and after a change of a budget or your squads. The panels are drawn again if the number is another one than before.</param>
     public static void Add(string modId, string title, HomeColumn column, Func<bool> isShown, Action<Panel> draw, Func<int> state, int order = 0)
     {
-        Plugin.Need("panels on the Home page", typeof(HomePatch));
+        Plugin.Need(Mark("panels on the Home page"), typeof(HomePatch));
         All.Add(new(modId, title, column, isShown, draw, order, state));
     }
 
@@ -160,7 +160,7 @@ public static class HomePanels
         var chevron = Ui.Text(box, "»", 24f, Look.Amber);
         chevron.fontStyle = FontStyles.Bold;
         Ui.Place(chevron.rectTransform, -20f, 21f, 20f, 26f);
-        var heading = Ui.Text(box, entry.Title, 18f, Look.Text);
+        var heading = Ui.Text(box, Translations.Of(entry.ModId).Text(entry.Title), 18f, Look.Text);
         heading.fontStyle = FontStyles.Bold;
         Ui.Place(heading.rectTransform, 0f, 21f, width, 30f);
 
@@ -170,7 +170,7 @@ public static class HomePanels
         catch (Exception e)
         {
             Plugin.Logger.LogError($"{entry.ModId}: the Home panel {entry.Title} failed: {e}");
-            panel.Note("This panel could not be drawn. The log has the details.");
+            panel.Note(T("This panel could not be drawn. The log has the details."));
         }
         var inside = Look.IsGame ? panel.ContentHeight : panel.Height;
         Ui.Place(content, 0f, title + pad, width, inside);

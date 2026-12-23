@@ -10,7 +10,7 @@ namespace Quality;
 internal sealed class PlayerInDepth
 {
     private const int FewMaps = 5, FewRounds = 20, Columns = 3;
-    private static readonly string[] Periods = { "This year", "Whole career" };
+    private static string[] Periods => new[] { T("This year"), T("Whole career") };
 
     private int _period;
 
@@ -21,11 +21,11 @@ internal sealed class PlayerInDepth
         var players = InDepth.Of(whole);
         var reading = InDepth.IsReading;
         if (reading) panel.Note(whole
-            ? $"Still reading old maps, the newest first. So far back to {InDepth.ReadBackTo:MMMM yyyy}. The numbers change each time another year is ready."
-            : "Still reading the maps of this year.");
+            ? T($"Still reading old maps, the newest first. So far back to {InDepth.ReadBackTo:MMMM yyyy}. The numbers change each time another year is ready.")
+            : T("Still reading the maps of this year."));
         if (!players.TryGetValue(player.Id, out var own))
         {
-            if (!reading) panel.Note(whole ? "No maps yet." : "No maps yet this year.");
+            if (!reading) panel.Note(whole ? T("No maps yet.") : T("No maps yet this year."));
             return;
         }
 
@@ -35,16 +35,17 @@ internal sealed class PlayerInDepth
         foreach (var other in everyone) total.Add(other);
 
         var all = own.All;
-        panel.Numbers((Cell.Rating(all.Rating), "EMTV rating"), ($"{all.Maps}", "maps"), ($"{all.Rounds}", "rounds"),
-            (Written(First(own)), $"first to fight, average {Written(First(total))}"));
+        panel.Numbers((Cell.Rating(all.Rating), T("EMTV rating")), ($"{all.Maps}", T("maps")), ($"{all.Rounds}", T("rounds")),
+            (Written(First(own)), T($"first to fight, average {Written(First(total))}")));
 
         DrawShares(panel, own, total, everyone);
         DrawMaps(panel, own, total);
         DrawClutches(panel, own, total);
 
-        panel.Note($"The averages are of {(regulars.Count > 1 ? $"everyone with at least {EnoughMaps} maps" : "everyone who played")}. First to fight means the first kill or the first death of a round, and the first kill wins that duel.");
-        panel.Note("Rounds won are the team's, with this player in it. The game keeps kills and damage for a whole map only, so there is no rating for one side, pistol rounds or clutches. Trades and the time to a kill are left out, because skipped matches don't have them or make them up.");
-        panel.Note("Qualifiers and scrims are left out. A map counts on the day it was played, so a tournament around New Year can make the year differ from the other tabs.");
+        panel.Note((regulars.Count > 1 ? T($"The averages are of everyone with at least {EnoughMaps} maps.") : T("The averages are of everyone who played."))
+            + " " + T("First to fight means the first kill or the first death of a round, and the first kill wins that duel."));
+        panel.Note(T("Rounds won are the team's, with this player in it. The game keeps kills and damage for a whole map only, so there is no rating for one side, pistol rounds or clutches. Trades and the time to a kill are left out, because skipped matches don't have them or make them up."));
+        panel.Note(T("Qualifiers and scrims are left out. A map counts on the day it was played, so a tournament around New Year can make the year differ from the other tabs."));
     }
 
     /// <summary>A bar for everything with enough rounds. The rest goes in a grey table, as a bar would make luck look like skill.</summary>
@@ -52,29 +53,29 @@ internal sealed class PlayerInDepth
     {
         var parts = new (string Label, Func<PlayerDepth, Tally> Of)[]
         {
-            ("Attack rounds won", p => p.Rounds(Side.T)), ("Defence rounds won", p => p.Rounds(Side.CT)), ("Pistol rounds won", p => p.Pistols),
-            ("Opening duels on attack", p => p.OpeningDuels(Side.T)), ("Opening duels on defence", p => p.OpeningDuels(Side.CT)), ("Clutches won", AllClutches),
+            (T("Attack rounds won"), p => p.Rounds(Side.T)), (T("Defence rounds won"), p => p.Rounds(Side.CT)), (T("Pistol rounds won"), p => p.Pistols),
+            (T("Opening duels on attack"), p => p.OpeningDuels(Side.T)), (T("Opening duels on defence"), p => p.OpeningDuels(Side.CT)), (T("Clutches won"), AllClutches),
         };
         var bars = Shown(parts.Select(part => Bar(everyone, total, own, part.Label, p => Enough(part.Of(p)), Percent)).ToArray());
         if (bars.Count > 0)
         {
             panel.Space().StatBars(bars, Columns);
-            panel.Note($"The mark on each line is the average. The ends are the lowest and highest of those with at least {FewRounds} such rounds.");
+            panel.Note(T($"The mark on each line is the average. The ends are the lowest and highest of those with at least {FewRounds} such rounds."));
         }
 
         var few = parts.Where(part => part.Of(own).Played is > 0 and < FewRounds).ToList();
         if (few.Count == 0) return;
-        panel.Space().Table(new("Few rounds"), new("Rounds", 100f, Right: true), new("Won", 100f, Right: true), new("Average", 100f, Right: true));
+        panel.Space().Table(new(T("Few rounds")), new(T("Rounds"), 100f, Right: true), new(T("Won"), 100f, Right: true), new(T("Average"), 100f, Right: true));
         foreach (var (label, of) in few) ShareRow(panel, label, of(own), of(total));
-        panel.Note($"These are grey because there are fewer than {FewRounds} rounds of each, so a little luck changes them a lot.");
+        panel.Note(T($"These are grey because there are fewer than {FewRounds} rounds of each, so a little luck changes them a lot."));
 
         static double? Enough(Tally tally) => tally.Played < FewRounds ? null : tally.Share;
     }
 
     private static void DrawMaps(Panel panel, PlayerDepth own, PlayerDepth total)
     {
-        panel.Space().Table(new("Map"), new("Maps", 80f, Right: true), new("Rounds", 90f, Right: true), new("Rating", 90f, Right: true), new("Average", 90f, Right: true),
-            new("Attack won", 110f, Right: true), new("Average", 90f, Right: true), new("Defence won", 110f, Right: true), new("Average", 90f, Right: true));
+        panel.Space().Table(new(T("Map")), new(T("Maps"), 80f, Right: true), new(T("Rounds"), 90f, Right: true), new(T("Rating"), 90f, Right: true), new(T("Average"), 90f, Right: true),
+            new(T("Attack won"), 110f, Right: true), new(T("Average"), 90f, Right: true), new(T("Defence won"), 110f, Right: true), new(T("Average"), 90f, Right: true));
         foreach (var (map, stats) in own.Maps.OrderByDescending(m => m.Value.Rounds))
         {
             var few = stats.Maps < FewMaps;
@@ -88,17 +89,17 @@ internal sealed class PlayerInDepth
                 new(Written(own.Rounds(Side.CT, map).Share), tone), new(Written(total.Rounds(Side.CT, map).Share), Tone.Soft),
             });
         }
-        if (own.Maps.Values.Any(m => m.Maps < FewMaps)) panel.Note($"A map played fewer than {FewMaps} times is grey, because one good or bad day decides those numbers.");
+        if (own.Maps.Values.Any(m => m.Maps < FewMaps)) panel.Note(T($"A map played fewer than {FewMaps} times is grey, because one good or bad day decides those numbers."));
     }
 
     private static void DrawClutches(Panel panel, PlayerDepth own, PlayerDepth total)
     {
         if (AllClutches(own).Played == 0) return;
-        panel.Space().Table(new("Clutches"), new("Rounds", 100f, Right: true), new("Won", 100f, Right: true), new("Average", 100f, Right: true));
+        panel.Space().Table(new(T("Clutches")), new(T("Rounds"), 100f, Right: true), new(T("Won"), 100f, Right: true), new(T("Average"), 100f, Right: true));
         for (var opponents = 1; opponents <= PlayerDepth.MostOpponents; opponents++)
-            if (own.Clutches(opponents) is { Played: > 0 } clutches) ShareRow(panel, $"1 against {opponents}", clutches, total.Clutches(opponents));
+            if (own.Clutches(opponents) is { Played: > 0 } clutches) ShareRow(panel, T($"1 against {opponents}"), clutches, total.Clutches(opponents));
         if (Enumerable.Range(1, PlayerDepth.MostOpponents).Any(n => own.Clutches(n).Played is > 0 and < FewRounds))
-            panel.Note($"A kind of clutch played fewer than {FewRounds} times is grey, because one round more or less changes it a lot.");
+            panel.Note(T($"A kind of clutch played fewer than {FewRounds} times is grey, because one round more or less changes it a lot."));
     }
 
     private static void ShareRow(Panel panel, string label, Tally own, Tally total)

@@ -25,7 +25,7 @@ public static class PlayerTabs
     /// <param name="isShown">Asked each time the page opens. Call <see cref="Refresh"/> after an option behind it changes.</param>
     public static void Add(string modId, string caption, Action<DataPlayer> onClick, Func<bool>? isShown = null)
     {
-        Plugin.Need("buttons on a player's page", typeof(PlayerTabsPatch));
+        Plugin.Need(Mark("buttons on a player's page"), typeof(PlayerTabsPatch));
         All.Add(new(modId, caption, onClick, isShown));
     }
 
@@ -33,6 +33,14 @@ public static class PlayerTabs
     public static void Refresh()
     {
         if (_page != null) Show(_page); // Gone after leaving the career.
+    }
+
+    internal static void Rename()
+    {
+        if (_page == null || _page._statisticButton == null) return;
+        foreach (var entry in All)
+            if (_page._statisticButton.transform.parent.Find(entry.Name) is { } tab && tab != null) Ui.Remove(tab.GetComponent<RectTransform>());
+        Refresh();
     }
 
     internal static void Show(Player page) => Ui.Safely("the buttons on a player's page", () =>
@@ -49,7 +57,7 @@ public static class PlayerTabs
             if (tab == null)
             {
                 if (!shown) continue;
-                tab = Native.Button(button, row, entry.Name, entry.Caption, () => { if (page._player is { } player) entry.OnClick(player); });
+                tab = Native.Button(button, row, entry.Name, Translations.Of(entry.ModId).Text(entry.Caption), () => { if (page._player is { } player) entry.OnClick(player); });
                 // The game lights up the open tab. The copy opens a page of its own, so it never is.
                 if (model.Bg != null)
                     foreach (var part in tab.GetComponentsInChildren<Transform>(true).Where(t => t.name == model.Bg.name && t.name != entry.Name)) part.gameObject.SetActive(false);

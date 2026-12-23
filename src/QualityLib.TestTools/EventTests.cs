@@ -199,6 +199,10 @@ internal static class EventTests
         Tests.Set(Mod, "LegalCases", "PayFine");
         Tests.Set(Mod, "LegalCasesIf", "The fine");
         Tests.Set(Mod, "LegalCasesIs", false);
+        Tests.Set(Mod, "LegalCasesAmount", "1");
+        Check(Trigger.LegalCase(), "no legal case could be sent");
+        Check(Situation.DayIsHeld(), "a fine over the limit was answered before anyone chose what to do then");
+        Tests.Set(Mod, "LegalCasesOtherwise", "GoToCourt");
         foreach (var (limit, paid) in new[] { ("900M", true), ("1", false) })
         {
             Situation.Clear();

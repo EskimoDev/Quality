@@ -16,8 +16,8 @@ public sealed class DayAdvancing
 /// <summary>Runs code each time Continue or skip is about to move to the next day.</summary>
 public static class DayAdvance
 {
-    private static readonly Rules<Action<DayAdvancing>> Registered = new("day", "the end of a day", allRun: true);
-    private static readonly Rules<Action> Begun = new("new day", "the start of a day", allRun: true);
+    private static readonly Rules<Action<DayAdvancing>> Registered = new("day", Mark("the end of a day"), allRun: true);
+    private static readonly Rules<Action> Begun = new("new day", Mark("the start of a day"), allRun: true);
     private static int _refreshPending;
     private static long _leaving;
     private static Il2CppSystem.Action? _budgetChanged;

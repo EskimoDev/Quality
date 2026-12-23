@@ -33,12 +33,12 @@ internal static class ProblemReport
         new(@"(?<!\d)76561(?=19)\d{12}(?!\d)|STEAM_\d:\d:\d+|U:1:\d+", AnyCase), // Steam ids.
     };
 
-    private static readonly MenuPage Window = ModMenu.Window(Plugin.Id, "Problem report");
+    private static readonly MenuPage Window = ModMenu.Window(Plugin.Id, Mark("Problem report"));
 
     internal static readonly MenuPage Page = new MenuPage(Plugin.Id, "QualityLib", null)
-        .Note("The library behind Quality and other mods that use this menu.")
-        .Header("Problems")
-        .Button("Copy a problem report", "Show", Open, "Something to paste when you report a bug. You see it first, and nothing is sent anywhere.");
+        .Note(Mark("The library behind Quality and other mods that use this menu."))
+        .Header(Mark("Problems"))
+        .Button(Mark("Copy a problem report"), Mark("Show"), Open, Mark("Something to paste when you report a bug. You see it first, and nothing is sent anywhere."));
 
     private static void Open()
     {
@@ -48,14 +48,14 @@ internal static class ProblemReport
         {
             // Without the names there is no telling what is private, so there is no report either.
             Plugin.Logger.LogError($"Could not make a problem report: {e}");
-            text = "The report could not be made. The log has the details.";
+            text = T("The report could not be made. The log has the details.");
         }
 
         var copied = false;
-        Window.Clear().Note("This is everything in the report. Names and folders are replaced by \"...\", but read it once before you post it.");
+        Window.Clear().Note(T("This is everything in the report. Names and folders are replaced by \"...\", but read it once before you post it."));
         foreach (var part in text.Split("\n\n")) Window.PlainText(part);
-        Window.WindowAction("Copy", () => { GUIUtility.systemCopyBuffer = text; copied = true; }, () => true)
-            .Status(() => copied ? "Copied. You can paste it now." : "");
+        Window.WindowAction(T("Copy"), () => { GUIUtility.systemCopyBuffer = text; copied = true; }, () => true)
+            .Status(() => copied ? T("Copied. You can paste it now.") : "");
         ModMenu.Open(Window);
     }
 

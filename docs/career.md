@@ -9,7 +9,7 @@ nav_order: 6
 
 | Function | What it does | Saved? |
 |---|---|---|
-| `AddMoney(budget, amount)` | Adds to a budget. Negative amounts take away. | Yes |
+| `AddMoney(budget, amount)` | Adds to a budget, up to about $1 billion in all of them together. Negative amounts take away. | Yes |
 | `MaxPlayers(team)` | Every player skill to 20, and potential to its maximum | Yes |
 | `MaxStaff(team)` | Every staff skill to 20 | Yes |
 | `MaxMorale(team)` | Best morale for everyone | Yes |

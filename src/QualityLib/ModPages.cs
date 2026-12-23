@@ -81,8 +81,8 @@ public static class ModPages
     /// <param name="isShown">Whether the button is there. Asked every time the left side is set up and after your page's settings change.</param>
     public static ModPage Add(string modId, string name, Func<ModPage, string> title, Action<ModPage, Panel> draw, string? button = null, string? icon = null, string after = "statistic", Func<bool>? isShown = null)
     {
-        Plugin.Need("pages of mods", typeof(PagesReadyPatch), typeof(PageDropdownClosedPatch), typeof(PageLeftPatch));
-        if (button != null) Plugin.Need("the left menu highlight", typeof(MenuHighlightPatch));
+        Plugin.Need(Mark("pages of mods"), typeof(PagesReadyPatch), typeof(PageDropdownClosedPatch), typeof(PageLeftPatch));
+        if (button != null) Plugin.Need(Mark("the left menu highlight"), typeof(MenuHighlightPatch));
         var page = new ModPage { ModId = modId, Name = $"{modId}.{name}".ToLowerInvariant(), Title = title, Draw = draw, Button = button, After = after, IsShown = isShown };
         if (icon != null) page.Icon = Pictures.Load(Assembly.GetCallingAssembly(), icon);
         All.Add(page);
@@ -121,6 +121,13 @@ public static class ModPages
         }
     }
 
+    /// <summary>The pages themselves are drawn when they open, so only their buttons are left.</summary>
+    internal static void Rename()
+    {
+        foreach (var page in All)
+            if (page.Side != null) page.Side.GetComponentInChildren<TMP_Text>(true).text = Translations.Of(page.ModId).Text(page.Button!);
+    }
+
     private static void SetUp(ModPage page, MainWindows windows)
     {
         // Made like the game makes its own trophy room: an empty page next to the others.
@@ -146,7 +153,7 @@ public static class ModPages
         var text = side.GetComponentInChildren<TMP_Text>(true);
         // Otherwise the game would translate it back to the button it was copied from.
         foreach (var part in text.GetComponents<MonoBehaviour>()) if (part.GetIl2CppType().Name == "LocalizeStringEvent") UnityEngine.Object.DestroyImmediate(part);
-        text.text = page.Button;
+        text.text = Translations.Of(page.ModId).Text(page.Button);
         if (page.Icon != null && side.transform.Find("IconBack") is { } back)
             foreach (var image in back.GetComponentsInChildren<Image>(true)) (image.sprite, image.preserveAspect) = (page.Icon, true);
         var click = side.GetComponent<Button>();

@@ -47,5 +47,8 @@ public sealed class Conflict
     public bool IsActive => OtherMods.IsLoaded(OtherModId);
 
     /// <summary>The line the menu shows.</summary>
-    public string Text => $"Off while {OtherMods.NameOf(OtherModId)} is installed, because {_reason}. Your choices here are kept for when it isn't.";
+    public string Text => Say(Plugin.Id);
+
+    /// <param name="modId">The mod that gave the reason, whose language files have it.</param>
+    internal string Say(string modId) => T($"Off while {OtherMods.NameOf(OtherModId)} is installed, because {Translations.Of(modId).Text(_reason)}. Your choices here are kept for when it isn't.");
 }

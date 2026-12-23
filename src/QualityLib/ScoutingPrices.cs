@@ -15,7 +15,7 @@ namespace QualityLib;
 /// </summary>
 internal static class ScoutingPrices
 {
-    private const string Part = "faster Scouting";
+    private static readonly string Part = Mark("faster Scouting");
 
     private delegate int Price(IntPtr page, IntPtr player, IntPtr method);
     private delegate int Cost(IntPtr player, IntPtr method);

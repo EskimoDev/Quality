@@ -141,67 +141,67 @@ internal sealed class Cheats
 
     internal void AddPage()
     {
-        var page = ModMenu.Page(Plugin.Id, "Quality").SubPage("Cheats");
+        var page = ModMenu.Page(Plugin.Id, "Quality").SubPage(T("Cheats"));
         AddRows(page);
-        ScreenButtons.Add(Plugin.Id, "Cheats", () => ModMenu.Open(page), () => InCheatMode);
+        ScreenButtons.Add(Plugin.Id, T("Cheats"), () => ModMenu.Open(page), () => InCheatMode);
         Hotkeys.Register(Plugin.Id, _key, () => { if (ModMenu.IsOpen) ModMenu.Close(); else ModMenu.Open(page); }, () => InCheatMode);
     }
 
     private void AddRows(MenuPage cheats) => cheats
-        .Toggle("Cheats", _on, "Money, skill, morale and fitness changes are saved in your career and can't be undone.")
+        .Toggle(T("Cheats"), _on, T("Money, skill, morale and fitness changes are saved in your career and can't be undone."))
         .Group(() => _on.Value, page => page
-            .Toggle("Cheat mode", _mode, "Keeps this page one click or key away while you play."))
+            .Toggle(T("Cheat mode"), _mode, T("Keeps this page one click or key away while you play.")))
         .Group(() => InCheatMode, page => page
-            .Key("Cheats key", _key, "Opens and closes this page. There is also a Cheats button at the top of the screen."))
+            .Key(T("Cheats key"), _key, T("Opens and closes this page. There is also a Cheats button at the top of the screen.")))
         .Group(() => _on.Value, page => page
-            .Header("Matches")
-            .EnumChoice("Main team matches", _matchesMain, Outcome, "Works for skipped and watched matches.")
-            .EnumChoice("Academy matches", _matchesAcademy, Outcome, "Works for skipped and watched matches.")
-            .Header("Deals")
-            .Toggle("Academy at any age", _anyAge, "Move or sign older players for your academy. You still need room and a deal they accept.")
-            .Toggle("Offers always accepted", _offers, "Transfers, loans, contracts and the price you ask when selling. Players who have just moved or agreed to join someone else still refuse."))
+            .Header(T("Matches"))
+            .EnumChoice(T("Main team matches"), _matchesMain, Outcome, T("Works for skipped and watched matches."))
+            .EnumChoice(T("Academy matches"), _matchesAcademy, Outcome, T("Works for skipped and watched matches."))
+            .Header(T("Deals"))
+            .Toggle(T("Academy at any age"), _anyAge, T("Move or sign older players for your academy. You still need room and a deal they accept."))
+            .Toggle(T("Offers always accepted"), _offers, T("Transfers, loans, contracts and the price you ask when selling. Players who have just moved or agreed to join someone else still refuse.")))
         .Group(() => _on.Value && Iamgri.IsHere, page => page
-            .Note("With the iamgri mod's Realism Pack, players still refuse a wage far below what they expect."))
+            .Note(T("With the iamgri mod's Realism Pack, players still refuse a wage far below what they expect.")))
         .Group(() => _on.Value, page => page
-            .Toggle("Sponsors always sign", _sponsors, "Your rating no longer matters. The game's limit on how many you can have stays.")
-            .Toggle("Free shop", _free, "Basecamps, gear and everything else in the shop cost nothing.")
-            .Toggle("Unlock the whole shop", _unlocked, "Buy any item, whatever the level of your basecamp."))
+            .Toggle(T("Sponsors always sign"), _sponsors, T("Your rating no longer matters. The game's limit on how many you can have stays."))
+            .Toggle(T("Free shop"), _free, T("Basecamps, gear and everything else in the shop cost nothing."))
+            .Toggle(T("Unlock the whole shop"), _unlocked, T("Buy any item, whatever the level of your basecamp.")))
         .Group(() => _on.Value && Iamgri.IsHere, page => page
-            .Note("The iamgri mod's own shop page keeps items locked, so \"Unlock the whole shop\" does nothing there."))
+            .Note(T("The iamgri mod's own shop page keeps items locked, so \"Unlock the whole shop\" does nothing there.")))
         .Group(() => _on.Value, page => page
-            .Button("Sponsor goals", "Complete all", CompleteGoals)
-            .Header("Players and staff")
-            .Toggle("See every player's skills", _scouted, "Ignores your scout's level.")
-            .Toggle("No injuries or illness", _injuries, "Covers the main team and the academy.")
-            .Toggle("Best morale", _morale, "Raises everyone's morale and keeps it there, which also prevents burnout.")
-            .Toggle("Top form", _form, "Keeps every player in their best form.")
-            .Toggle("Full fitness", _fit, "Everyone is fit every day. Anyone injured, on holiday or at an event comes straight back.")
-            .Toggle("Full language cohesion", _cohesion, "Players understand each other perfectly, wherever they are from.")
-            .Toggle("Loyal players", _loyal, "Nobody asks to leave, for more playing time or for a higher wage.")
-            .Header("Longer skips")
-            .Slider("Longest skip", _skipDays, 7, 365, days => days == 7 ? "7 days (normal)" : $"{days} days", "Skips still stop for anything you have to answer.")
-            .Text("Skip to date", _skipTo, "Year-month-day, such as 2026-08-31. Leave empty to turn off.")
-            .Header("Set off an event")
-            .Choice("Event", new[] { "Legal case", "Media revenue", "Scout report", "Scout tip", "Tournament invitation" }, () => (int)_event, i => _event = (Event)i)
-            .Button("Selected event", "Send now", SendEvent, "Invitations go to the team chosen below.")
-            .Header("Money")
-            .Choice("Budget", Enum.GetNames<Budget>(), () => (int)_budget, i => _budget = (Budget)i)
-            .Choice("Amount", Array.ConvertAll(Amounts, a => $"${a:N0}"), () => _amount, i => _amount = i)
-            .Button("Add money", "Add", AddMoney)
-            .Header("Change people now")
-            .Choice("Team", new[] { "Main team", "Academy" }, () => (int)_squad, i => _squad = (Squad)i, "Who the buttons below apply to.")
-            .Button("Player skills and potential", "Set to maximum", () => ForTeam("players at maximum skill", Career.MaxPlayers))
-            .Button("Staff skills", "Set to maximum", () => ForTeam("staff at maximum skill", Career.MaxStaff))
-            .Button("Morale", "Set to maximum", () => ForTeam("people at best morale", Career.MaxMorale))
-            .Button("Injuries, holidays and events", "Bring everyone back", () => ForTeam("people brought back", Career.MakeAvailable))
-            .Header("Ranking and invitations")
-            .Note("These apply only while they are on. Turn them off and the game's own ranking returns.")
-            .Slider("Main team ranking points", _pointsMain, 0, 2500, Points, "The fewest points the main team can have.")
-            .Slider("Academy ranking points", _pointsAcademy, 0, 2500, Points, "The fewest points the academy can have.")
-            .Toggle("Invite main team to everything", _inviteMain, "Invitations ignore the ranking.")
-            .Toggle("Invite academy to everything", _inviteAcademy, "Invitations ignore the ranking.")
-            .Toggle("Both teams in one tournament", _together, "Normally only one of them can enter. Sign the second team up with its own invitation in Mail."))
-        .Status(() => _result != "" || _skipTo.Value.Trim() == "" || SkipTo() != null ? _result : "Skip to date isn't a date the mod can read. Write it like 2026-08-31.")
+            .Button(T("Sponsor goals"), T("Complete all"), CompleteGoals)
+            .Header(T("Players and staff"))
+            .Toggle(T("See every player's skills"), _scouted, T("Ignores your scout's level."))
+            .Toggle(T("No injuries or illness"), _injuries, T("Covers the main team and the academy."))
+            .Toggle(T("Best morale"), _morale, T("Raises everyone's morale and keeps it there, which also prevents burnout."))
+            .Toggle(T("Top form"), _form, T("Keeps every player in their best form."))
+            .Toggle(T("Full fitness"), _fit, T("Everyone is fit every day. Anyone injured, on holiday or at an event comes straight back."))
+            .Toggle(T("Full language cohesion"), _cohesion, T("Players understand each other perfectly, wherever they are from."))
+            .Toggle(T("Loyal players"), _loyal, T("Nobody asks to leave, for more playing time or for a higher wage."))
+            .Header(T("Longer skips"))
+            .Slider(T("Longest skip"), _skipDays, 7, 365, days => days == 7 ? T("7 days (normal)") : T(days, "1 day", $"{days} days"), T("Skips still stop for anything you have to answer."))
+            .Text(T("Skip to date"), _skipTo, T("Year-month-day, such as 2026-08-31. Leave empty to turn off."))
+            .Header(T("Set off an event"))
+            .Choice(T("Event"), new[] { T("Legal case"), T("Media revenue"), T("Scout report"), T("Scout tip"), T("Tournament invitation") }, () => (int)_event, i => _event = (Event)i)
+            .Button(T("Selected event"), T("Send now"), SendEvent, T("Invitations go to the team chosen below."))
+            .Header(T("Money"))
+            .Choice(T("Budget"), Enum.GetValues<Budget>().Select(NameOf).ToArray(), () => (int)_budget, i => _budget = (Budget)i)
+            .Choice(T("Amount"), Array.ConvertAll(Amounts, a => T($"${a:N0}")), () => _amount, i => _amount = i)
+            .Button(T("Add money"), T("Add"), AddMoney)
+            .Header(T("Change people now"))
+            .Choice(T("Team"), new[] { T("Main team"), T("Academy") }, () => (int)_squad, i => _squad = (Squad)i, T("Who the buttons below apply to."))
+            .Button(T("Player skills and potential"), T("Set to maximum"), () => ForTeam((team, n) => T(n, $"{team}: 1 player at maximum skill.", $"{team}: {n} players at maximum skill."), Career.MaxPlayers))
+            .Button(T("Staff skills"), T("Set to maximum"), () => ForTeam((team, n) => T(n, $"{team}: 1 staff member at maximum skill.", $"{team}: {n} staff at maximum skill."), Career.MaxStaff))
+            .Button(T("Morale"), T("Set to maximum"), () => ForTeam((team, n) => T(n, $"{team}: 1 person at best morale.", $"{team}: {n} people at best morale."), Career.MaxMorale))
+            .Button(T("Injuries, holidays and events"), T("Bring everyone back"), () => ForTeam((team, n) => T(n, $"{team}: 1 person brought back.", $"{team}: {n} people brought back."), Career.MakeAvailable))
+            .Header(T("Ranking and invitations"))
+            .Note(T("These apply only while they are on. Turn them off and the game's own ranking returns."))
+            .Slider(T("Main team ranking points"), _pointsMain, 0, 2500, Points, T("The fewest points the main team can have."))
+            .Slider(T("Academy ranking points"), _pointsAcademy, 0, 2500, Points, T("The fewest points the academy can have."))
+            .Toggle(T("Invite main team to everything"), _inviteMain, T("Invitations ignore the ranking."))
+            .Toggle(T("Invite academy to everything"), _inviteAcademy, T("Invitations ignore the ranking."))
+            .Toggle(T("Both teams in one tournament"), _together, T("Normally only one of them can enter. Sign the second team up with its own invitation in Mail.")))
+        .Status(() => _result != "" || _skipTo.Value.Trim() == "" || SkipTo() != null ? _result : T("Skip to date isn't a date the mod can read. Write it like 2026-08-31."))
         .OnClosed(() =>
         {
             _result = "";
@@ -211,20 +211,25 @@ internal sealed class Cheats
             Career.RefreshRanking();
         });
 
-    private static string Points(int points) => points == 0 ? "Off" : points.ToString("N0");
+    private static string Points(int points) => points == 0 ? T("Off") : points.ToString("N0");
+
+    private static string NameOf(Budget budget) => budget switch
+    {
+        Budget.Transfers => T("Transfers"), Budget.Wages => T("Wages"), Budget.Marketing => T("Marketing"), _ => T("Operating"),
+    };
 
     private static string Outcome(MatchOutcome outcome) => outcome switch
     {
-        MatchOutcome.Win => "Always win",
-        MatchOutcome.Lose => "Always lose",
-        _ => "Normal",
+        MatchOutcome.Win => T("Always win"),
+        MatchOutcome.Lose => T("Always lose"),
+        _ => T("Normal"),
     };
 
     private void CompleteGoals()
     {
         if (!InCareer()) return;
         var goals = Trigger.SponsorGoalsMet();
-        _result = goals == 0 ? "Your sponsors have no open goals." : $"Completed {goals} sponsor goals.";
+        _result = goals == 0 ? T("Your sponsors have no open goals.") : T(goals, "Completed 1 sponsor goal.", $"Completed {goals} sponsor goals.");
     }
 
     private void SendEvent()
@@ -232,10 +237,10 @@ internal sealed class Cheats
         if (!InCareer()) return;
         _result = _event switch
         {
-            Event.LegalCase => Trigger.LegalCase() ? "A legal case has arrived." : "No legal case could be sent.",
-            Event.MediaRevenue => Trigger.MediaRevenue() ? "Media revenue has arrived." : "No media revenue could be sent.",
-            Event.ScoutReport => Trigger.ScoutReport() ? "Your scout has sent a report." : "You need a scout first.",
-            Event.ScoutTip => Trigger.ScoutTip() ? "Your scout has a tip for you." : "You need a scout first.",
+            Event.LegalCase => Trigger.LegalCase() ? T("A legal case has arrived.") : T("No legal case could be sent."),
+            Event.MediaRevenue => Trigger.MediaRevenue() ? T("Media revenue has arrived.") : T("No media revenue could be sent."),
+            Event.ScoutReport => Trigger.ScoutReport() ? T("Your scout has sent a report.") : T("You need a scout first."),
+            Event.ScoutTip => Trigger.ScoutTip() ? T("Your scout has a tip for you.") : T("You need a scout first."),
             _ => Invite(),
         };
     }
@@ -243,9 +248,9 @@ internal sealed class Cheats
     private string Invite()
     {
         var team = Team();
-        if (team == null) return "Your club has no academy.";
+        if (team == null) return T("Your club has no academy.");
         var tournament = Trigger.Invitation(team);
-        return tournament == null ? "There is no tournament left to invite you to." : $"{team.Name} is invited to {tournament.Name}.";
+        return tournament == null ? T("There is no tournament left to invite you to.") : T($"{team.Name} is invited to {tournament.Name}.");
     }
 
     private DataTeam? Team() => _squad == Squad.MainTeam ? GlobalValues.DataTeam : GlobalValues.DataTeam.GetAcademyTeam();
@@ -263,20 +268,20 @@ internal sealed class Cheats
         var before = DataFinances.Get(budget);
         Career.AddMoney(budget, Amounts[_amount]);
         var added = (long)DataFinances.Get(budget) - before;
-        _result = added == 0 ? $"{_budget} is full." : $"Added ${added:N0} to {_budget}.";
+        _result = added == 0 ? T("The game can't handle more money than this.") : T($"Added ${added:N0} to {NameOf(_budget)}.");
     }
 
-    private void ForTeam(string what, Func<DataTeam, int> cheat)
+    private void ForTeam(Func<string, int, string> say, Func<DataTeam, int> cheat)
     {
         if (!InCareer()) return;
         var team = Team();
-        _result = team == null ? "Your club has no academy." : $"{team.Name}: {cheat(team)} {what}.";
+        _result = team == null ? T("Your club has no academy.") : say(team.Name, cheat(team));
     }
 
     private bool InCareer()
     {
         var inCareer = CalendarController.Instance != null && GlobalValues.DataTeam != null;
-        if (!inCareer) _result = "Load a career first.";
+        if (!inCareer) _result = T("Load a career first.");
         return inCareer;
     }
 }

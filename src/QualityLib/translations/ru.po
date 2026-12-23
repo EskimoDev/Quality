@@ -1,0 +1,1053 @@
+# QualityLib in Russian.
+#
+# Is something wrong? Change the text between the quotes after msgstr, and leave msgid as it is.
+# Keep {0}, {1} and so on: the game puts a name or a number there. They may move to another place.
+# A text with nothing after msgstr stays English. More: https://eskimodev.github.io/Quality/correct-a-translation
+msgid ""
+msgstr ""
+"Language: ru\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+
+#: Academy.cs
+msgid "academy at any age"
+msgstr "академия в любом возрасте"
+
+#: Autosaves.cs
+msgid "fewer autosaves"
+msgstr "реже автосохранения"
+
+#: Career.cs
+msgid "ranking points"
+msgstr "очки рейтинга"
+
+#: Career.cs
+msgid "invitations to every tournament"
+msgstr "приглашения на все турниры"
+
+#: Chats.cs
+msgid "chats"
+msgstr "чаты"
+
+#. {0} = name
+#: Chats.cs
+msgid "Acknowledged illness reported by {0}"
+msgstr "Принято к сведению: {0} болеет"
+
+#. {0} = name
+#: Chats.cs
+msgid "Acknowledged injury reported by {0}"
+msgstr "Принято к сведению: у {0} травма"
+
+#. {0} = name
+#: Chats.cs
+msgid "Physio {0}: Let them recover"
+msgstr "Физиотерапевт {0}: дать восстановиться"
+
+#. {0} = name
+#: Chats.cs
+msgid "Physio {0}: Keep playing"
+msgstr "Физиотерапевт {0}: продолжать играть"
+
+#. {0} = name
+#: Chats.cs
+msgid "Physio {0}: Assess first"
+msgstr "Физиотерапевт {0}: сначала обследовать"
+
+#. {0} = name, {1} = NameOf(subject)
+#: Chats.cs
+msgid "Said yes to {0}: {1}"
+msgstr "Ответ «да», {0}: {1}"
+
+#. {0} = name, {1} = NameOf(subject)
+#: Chats.cs
+msgid "Said no to {0}: {1}"
+msgstr "Ответ «нет», {0}: {1}"
+
+#. {0} = name, {1} = NameOf(subject)
+#: Chats.cs
+msgid "Said maybe to {0}: {1}"
+msgstr "Ответ «возможно», {0}: {1}"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "contract renewal"
+msgstr "продление контракта"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "contract renewal newcomer"
+msgstr "продление контракта новичка"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "psychological help"
+msgstr "помощь психолога"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "mainsquad not full"
+msgstr "неполный основной состав"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "players not active"
+msgstr "неактивные игроки"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "player complaints about office"
+msgstr "жалобы игроков на офис"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "transfer request bad streak"
+msgstr "просьба о трансфере: серия поражений"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "transfer request prestige decline"
+msgstr "просьба о трансфере: падение престижа"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "transfer request morale collapse"
+msgstr "просьба о трансфере: упала мораль"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "transfer request ambition mismatch"
+msgstr "просьба о трансфере: не те амбиции"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "transfer request low loyalty"
+msgstr "просьба о трансфере: низкая лояльность"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "vacation"
+msgstr "отпуск"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "wage demand"
+msgstr "просьба о повышении зарплаты"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "business class tickets"
+msgstr "билеты в бизнес-класс"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "five star hotel"
+msgstr "пятизвёздочный отель"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "training stopped due to event"
+msgstr "пропуск тренировок из-за мероприятия"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "photoshoot"
+msgstr "фотосессия"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "charity stream"
+msgstr "благотворительный стрим"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "social media promotion"
+msgstr "продвижение в соцсетях"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "technical training of the team"
+msgstr "технический тренинг команды"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "psychology training of the team"
+msgstr "психологический тренинг команды"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "physio training of the team"
+msgstr "физический тренинг команды"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "sponsors needed"
+msgstr "нужны спонсоры"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "sponsors better"
+msgstr "нужны спонсоры получше"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "increase the transfer budget"
+msgstr "увеличение трансферного бюджета"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "purchasing new peripherals"
+msgstr "покупка новой периферии"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "bench sitting"
+msgstr "сидит на скамейке"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "fire sale news"
+msgstr "новости о распродаже состава"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "form surge interest"
+msgstr "интерес к игроку на пике формы"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "contract expiry interest"
+msgstr "интерес к игроку с истекающим контрактом"
+
+#: ContractRenewals.cs
+msgid "Player"
+msgstr "Игрок"
+
+#: ContractRenewals.cs
+msgid "The offer would be $0"
+msgstr "Предложение было бы $0"
+
+#: ContractRenewals.cs
+msgid "Over the wage limit"
+msgstr "Выше лимита зарплаты"
+
+#: ContractRenewals.cs
+msgid "Career or day changed"
+msgstr "Сменился день или карьера"
+
+#: ContractRenewals.cs
+msgid "Current wage changed"
+msgstr "Текущая зарплата изменилась"
+
+#: ContractRenewals.cs
+msgid "Game declined to send"
+msgstr "Игра отказалась отправлять"
+
+#: ContractRenewals.cs
+msgid "Game error while sending"
+msgstr "Ошибка игры при отправке"
+
+#: ContractRenewals.cs
+msgid "Outside your club"
+msgstr "Не в вашем клубе"
+
+#: ContractRenewals.cs
+msgid "On loan"
+msgstr "В аренде"
+
+#: ContractRenewals.cs
+msgid "Retiring"
+msgstr "Завершает карьеру"
+
+#: ContractRenewals.cs
+msgid "Already signed"
+msgstr "Уже подписан"
+
+#: ContractRenewals.cs
+msgid "Already in talks"
+msgstr "Уже идут переговоры"
+
+#: ContractRenewals.cs
+msgid "Refusal cooldown"
+msgstr "Пауза после отказа"
+
+#: ContractRenewals.cs
+msgid "No current contract"
+msgstr "Нет контракта"
+
+#: ContractRenewals.cs
+msgid "Contract promise"
+msgstr "Обещание по контракту"
+
+#: ContractRenewals.cs
+msgid "Can't be emailed"
+msgstr "Нельзя написать письмо"
+
+#: ContractRenewals.cs
+msgid "CEO auto-renews"
+msgstr "CEO продлевается сам"
+
+#: ContractRenewals.cs
+msgid "Just signed"
+msgstr "Только что подписан"
+
+#: ContractRenewals.cs
+msgid "Compatriots only"
+msgstr "Только соотечественники"
+
+#: ContractRenewals.cs
+msgid "Recently released"
+msgstr "Недавно отпущен"
+
+#: ContractRenewals.cs
+msgid "Game blocks offers"
+msgstr "Игра не даёт предложить"
+
+#: DayAdvance.cs
+msgid "the end of a day"
+msgstr "конец дня"
+
+#: DayAdvance.cs
+msgid "the start of a day"
+msgstr "начало дня"
+
+#: Emails.cs
+msgid "emails"
+msgstr "письма"
+
+#. Explanation
+#. {0} = claim
+#: Emails.cs
+msgid "Went to court over a claim of ${0}"
+msgstr "Дело передано в суд, сумма иска ${0}"
+
+#. Explanation
+#. {0} = claim
+#: Emails.cs
+msgid "Settled a claim of ${0} for half"
+msgstr "Иск на ${0} урегулирован за половину"
+
+#. Explanation
+#. {0} = Skips.Plain(email.Subject)
+#: Emails.cs
+msgid "Confirmed: {0}"
+msgstr "Подтверждено: {0}"
+
+#. Explanation
+#. {0} = Skips.Plain(email.Subject)
+#. {0} = deal
+#: Emails.cs Offers.cs
+msgid "Declined: {0}"
+msgstr "Отклонено: {0}"
+
+#: Emails.cs
+msgid "transfer news once a week"
+msgstr "новости трансферов раз в неделю"
+
+#. {0} = string.Join(T(" and "), mods), {1} = Plugin.Version
+#: GameCheck.cs
+msgid "{0} can't start: QualityLib {1} is too old. Update the QualityLib folder as well."
+msgstr "{0}: запуск невозможен. QualityLib {1} устарела. Обновите и папку QualityLib."
+
+#: GameCheck.cs
+msgid "and"
+msgstr "и"
+
+#. {0} = version
+#: GameCheck.cs
+msgid "Game version {0} is newer than Quality."
+msgstr "Версия игры {0} новее, чем Quality."
+
+#. {0} = string.Join(", ", broken.Select(T))
+#: GameCheck.cs
+msgid "Not working: {0}"
+msgstr "Не работает: {0}"
+
+#. {0} = string.Join(", ", taken.Select(T))
+#: GameCheck.cs
+msgid "Off, because another mod changes the same thing: {0}"
+msgstr "Выключено, потому что другой мод меняет то же самое: {0}"
+
+#. {0} = TestedOn, {1} = version
+#: GameCheck.cs
+msgid "Tested on game version {0}. You have {1}, and every part is still in place."
+msgstr "Проверено на версии игры {0}. У вас {1}, и все части на месте."
+
+#: GameEvents.cs
+msgid "departure events for mods"
+msgstr "события для модов: уход из клуба"
+
+#: GameEvents.cs
+msgid "retirement events for mods"
+msgstr "события для модов: завершение карьеры"
+
+#: GameEvents.cs
+msgid "injury events for mods"
+msgstr "события для модов: травмы"
+
+#: GameEvents.cs
+msgid "tournament events for mods"
+msgstr "события для модов: турниры"
+
+#: GamePages.cs
+msgid "Home"
+msgstr "Главная"
+
+#: GamePages.cs
+msgid "Mail"
+msgstr "Почта"
+
+#: GamePages.cs
+msgid "Talk"
+msgstr "Разговор"
+
+#: GamePages.cs
+msgid "Squad"
+msgstr "Состав"
+
+#: GamePages.cs
+msgid "Staff"
+msgstr "Штат"
+
+#: GamePages.cs
+msgid "Training"
+msgstr "Тренировка"
+
+#: GamePages.cs
+msgid "Strategies"
+msgstr "Стратегии"
+
+#: GamePages.cs
+msgid "Scouting"
+msgstr "Скаутинг"
+
+#: GamePages.cs Money.cs
+msgid "Transfers"
+msgstr "Трансферы"
+
+#: GamePages.cs
+msgid "Tournaments"
+msgstr "Турниры"
+
+#: GamePages.cs
+msgid "Statistics"
+msgstr "Статистика"
+
+#: GamePages.cs
+msgid "Basecamp"
+msgstr "База"
+
+#: GamePages.cs
+msgid "Shop"
+msgstr "Магазин"
+
+#: GamePages.cs
+msgid "Sponsors"
+msgstr "Спонсоры"
+
+#: GamePages.cs
+msgid "Finances"
+msgstr "Финансы"
+
+#: GamePages.cs
+msgid "Glossary"
+msgstr "Глоссарий"
+
+#: GamePages.cs
+msgid "Settings"
+msgstr "Настройки"
+
+#: HomePanels.cs
+msgid "panels on the Home page"
+msgstr "панели на странице «Главная»"
+
+#. Explanation
+#: HomePanels.cs
+msgid "This panel could not be drawn. The log has the details."
+msgstr "Не удалось нарисовать эту панель. Подробности в логе."
+
+#: Invitations.cs
+msgid "tournament invitations"
+msgstr "приглашения на турниры"
+
+#: Invitations.cs
+msgid "both teams in one tournament"
+msgstr "обе команды на одном турнире"
+
+#. Explanation
+#. {0} = tournament
+#: Invitations.cs
+msgid "Declined {0} for the academy"
+msgstr "Академия отказалась: {0}"
+
+#. Explanation
+#. {0} = tournament
+#: Invitations.cs
+msgid "Declined {0} for the main team"
+msgstr "Основная команда отказалась: {0}"
+
+#. Explanation
+#. {0} = tournament
+#: Invitations.cs
+msgid "Signed the academy up for {0}"
+msgstr "Академия заявлена: {0}"
+
+#. Explanation
+#. {0} = tournament
+#: Invitations.cs
+msgid "Signed the main team up for {0}"
+msgstr "Основная команда заявлена: {0}"
+
+#: MatchPanels.cs
+msgid "panels before a match"
+msgstr "панели перед матчем"
+
+#: Matches.cs
+msgid "match results"
+msgstr "результаты матчей"
+
+#. Explanation under an option
+#: MenuWindow.cs
+msgid "Close"
+msgstr "Закрыть"
+
+#. Explanation under an option
+#: MenuWindow.cs
+msgid "Reset page"
+msgstr "Сбросить"
+
+#: MenuWindow.cs
+msgid "On"
+msgstr "Вкл."
+
+#: MenuWindow.cs
+msgid "Off"
+msgstr "Выкл."
+
+#. Explanation under an option
+#: MenuWindow.cs
+msgid "None"
+msgstr "Нет"
+
+#: MenuWindow.cs
+msgid "Press a key"
+msgstr "Нажмите клавишу"
+
+#. Option in the menu
+#. two rows below each other, such as "is: At least" and "this amount: 200K", after a row such as "Accept only if: Wage budget"
+#: ModMenu.cs
+msgid "is"
+msgstr "это"
+
+#. Choice in the options menu, at most 28 letters
+#. two rows below each other, such as "is: At least" and "this amount: 200K", after a row such as "Accept only if: Wage budget"
+#: ModMenu.cs
+msgid "At least"
+msgstr "Не меньше"
+
+#. Choice in the options menu, at most 28 letters
+#. two rows below each other, such as "is: At least" and "this amount: 200K", after a row such as "Accept only if: Wage budget"
+#: ModMenu.cs
+msgid "At most"
+msgstr "Не больше"
+
+#. Option in the menu
+#. two rows below each other, such as "is: At least" and "this amount: 200K", after a row such as "Accept only if: Wage budget"
+#: ModMenu.cs
+msgid "this amount"
+msgstr "такой суммы"
+
+#. Explanation under an option
+#. two rows below each other, such as "is: At least" and "this amount: 200K", after a row such as "Accept only if: Wage budget"
+#: ModMenu.cs
+msgid "Such as 50000, 200K or 1.5M."
+msgstr "Например, 50000, 200K или 1.5M."
+
+#. {0} = condition.Amount.Value
+#: ModMenu.cs
+msgid "\"{0}\" isn't an amount Quality can read, so you will be asked every time."
+msgstr "Quality не понимает сумму «{0}», поэтому каждый раз будет спрашивать вас."
+
+#. {0} = condition.Fact.Value
+#: ModMenu.cs
+msgid "\"{0}\" isn't one of the choices, so you will be asked every time."
+msgstr "Варианта «{0}» нет в списке, поэтому Quality каждый раз будет спрашивать вас."
+
+#. Explanation
+#: ModMenu.cs
+msgid "This part could not be drawn. The log has the details."
+msgstr "Не удалось нарисовать эту часть. Подробности в логе."
+
+#: ModOrder.cs
+msgid "Mod order"
+msgstr "Порядок модов"
+
+#. Explanation
+#: ModOrder.cs
+msgid "These mods can answer prompts for you or add to the menu on a person. If two of them answer the same prompt, the higher mod decides. The next mod only gets a turn if it leaves the prompt alone. A change works at once."
+msgstr "Эти моды могут отвечать за вас на запросы или добавлять пункты в меню игроков и сотрудников. Если на один запрос отвечают двое, решает мод, который стоит выше. Следующий получает слово, только если первый не ответил. Изменения действуют сразу."
+
+#. Explanation
+#. {0} = string.Join(", ", Kinds.Where(k => k.Has(mod)).Select(k => T(k.About!)...
+#: ModOrder.cs
+msgid "Has rules for: {0}."
+msgstr "Есть правила для: {0}."
+
+#. Option in the menu
+#. {0} = name
+#: ModOrder.cs
+msgid "Ask {0} earlier"
+msgstr "Спрашивать {0} раньше"
+
+#. Button, at most 28 letters
+#: ModOrder.cs
+msgid "Move up"
+msgstr "Выше"
+
+#. Option in the menu
+#. {0} = name
+#: ModOrder.cs
+msgid "Ask {0} later"
+msgstr "Спрашивать {0} позже"
+
+#. Button, at most 28 letters
+#: ModOrder.cs
+msgid "Move down"
+msgstr "Ниже"
+
+#. Heading
+#: ModOrder.cs
+msgid "Handled by more than one mod"
+msgstr "Обрабатывают несколько модов"
+
+#: ModOrder.cs
+msgid ", then"
+msgstr ", затем"
+
+#. Explanation
+#: ModOrder.cs
+msgid "All of them count, in this order."
+msgstr "Учитываются все, в этом порядке."
+
+#. Heading
+#: ModOrder.cs
+msgid "Not in this list"
+msgstr "Чего нет в этом списке"
+
+#. Explanation
+#: ModOrder.cs
+msgid "Hotkeys, and changes that don't say which mod they come from, such as match results and longer skips. The order here doesn't change those."
+msgstr "Горячие клавиши и изменения, которые не сообщают, от какого они мода, например результаты матчей и более длинные пропуски. Порядок здесь на них не влияет."
+
+#: ModPages.cs
+msgid "pages of mods"
+msgstr "страницы модов"
+
+#: ModPages.cs
+msgid "the left menu highlight"
+msgstr "подсветка в меню слева"
+
+#: Money.cs
+msgid "unallocated money"
+msgstr "нераспределённые деньги"
+
+#: Money.cs
+msgid "Wages"
+msgstr "Зарплаты"
+
+#: Money.cs
+msgid "Operating"
+msgstr "Операционный"
+
+#: Money.cs
+msgid "Marketing"
+msgstr "Маркетинг"
+
+#: Money.cs
+msgid "Unallocated"
+msgstr "Не распределено"
+
+#. Explanation
+#. {0} = amount, {1} = NameOf(target.Value)
+#: Money.cs
+msgid "Moved ${0} to {1}"
+msgstr "${0} переведено в бюджет «{1}»"
+
+#: Money.cs
+msgid "sponsor goals"
+msgstr "цели спонсоров"
+
+#. Explanation
+#. {0} = claimed
+#: Money.cs
+msgid "Claimed a sponsor goal reward"
+msgid_plural "Claimed {0} sponsor goal rewards"
+msgstr[0] "Получена {0} награда за цель спонсора"
+msgstr[1] "Получены {0} награды за цели спонсоров"
+msgstr[2] "Получено {0} наград за цели спонсоров"
+
+#. {0} = to, {1} = of
+#: NativeUi.cs
+msgid "{0} of {1}"
+msgstr "{0} из {1}"
+
+#. Button, at most 28 letters
+#: NativeUi.cs
+msgid "Yes"
+msgstr "Да"
+
+#: Negotiations.cs
+msgid "contract counter-offers"
+msgstr "встречные предложения по контрактам"
+
+#: Negotiations.cs
+msgid "offers always accepted"
+msgstr "предложения всегда принимаются"
+
+#: Negotiations.cs
+msgid "sponsors always sign"
+msgstr "спонсоры всегда подписывают"
+
+#: Offers.cs
+msgid "transfers and contracts"
+msgstr "трансферы и контракты"
+
+#. {0} = offer.Price, {1} = name
+#: Offers.cs
+msgid "${0} for {1}"
+msgstr "${0} за {1}"
+
+#. {0} = name
+#: Offers.cs
+msgid "deal with {0}"
+msgstr "сделка, {0}"
+
+#. Explanation
+#. {0} = reply.Price, {1} = deal
+#: Offers.cs
+msgid "Asked ${0}: {1}"
+msgstr "Запрошено ${0}: {1}"
+
+#. Explanation
+#. {0} = deal
+#: Offers.cs
+msgid "Accepted: {0}"
+msgstr "Принято: {0}"
+
+#: OnlyIf.cs
+msgid "Transfer budget"
+msgstr "Трансферный бюджет"
+
+#: OnlyIf.cs
+msgid "Wage budget"
+msgstr "Бюджет зарплат"
+
+#: OnlyIf.cs
+msgid "Operating budget"
+msgstr "Операционный бюджет"
+
+#: OnlyIf.cs
+msgid "Marketing budget"
+msgstr "Маркетинговый бюджет"
+
+#: OnlyIf.cs
+msgid "Always"
+msgstr "Всегда"
+
+#. {0} = OtherMods.NameOf(OtherModId), {1} = Translations.Of(modId).Text(_reason)
+#: OtherMods.cs
+msgid "Off while {0} is installed, because {1}. Your choices here are kept for when it isn't."
+msgstr "Выключено, пока установлен {0}: {1}. Ваш выбор сохранится до тех пор, пока его не удалят."
+
+#: Panel.cs
+msgid "Date"
+msgstr "Дата"
+
+#: Panel.cs
+msgid "Opponent"
+msgstr "Соперник"
+
+#: Panel.cs
+msgid "Tournament"
+msgstr "Турнир"
+
+#: Panel.cs
+msgid "Rating"
+msgstr "Рейтинг"
+
+#: Panel.cs
+msgid "Score"
+msgstr "Счёт"
+
+#. Explanation
+#: Panel.cs
+msgid "The graph starts once there are two results."
+msgstr "График появится, когда наберётся два результата."
+
+#: PanelTimeline.cs
+msgid "Today"
+msgstr "Сегодня"
+
+#: People.cs
+msgid "no injuries"
+msgstr "без травм"
+
+#: People.cs
+msgid "best morale"
+msgstr "лучшая мораль"
+
+#: People.cs
+msgid "loyal players"
+msgstr "лояльные игроки"
+
+#: People.cs
+msgid "full language cohesion"
+msgstr "полная языковая сыгранность"
+
+#: People.cs
+msgid "every player's skills"
+msgstr "навыки всех игроков"
+
+#: PersonMenu.cs
+msgid "entries in the menu on a person"
+msgstr "пункты в меню игрока или сотрудника"
+
+#: PlayerTabs.cs
+msgid "buttons on a player's page"
+msgstr "кнопки на странице игрока"
+
+#: Plugin.cs
+msgid "automatic answers"
+msgstr "автоматические ответы"
+
+#: Plugin.cs
+msgid "automatic answers after squad changes"
+msgstr "автоматические ответы после изменений в составе"
+
+#: Plugin.cs
+msgid "the button on the Settings page"
+msgstr "кнопка на странице «Настройки»"
+
+#: Plugin.cs
+msgid "Escape in the options menu"
+msgstr "Escape в меню настроек"
+
+#: Plugin.cs
+msgid "longer skips"
+msgstr "более длинные пропуски"
+
+#: Plugin.cs
+msgid "things done each new day"
+msgstr "действия в начале каждого дня"
+
+#: Plugin.cs
+msgid "hotkeys and screen buttons"
+msgstr "горячие клавиши и кнопки на экране"
+
+#: Plugin.cs
+msgid "match events for mods"
+msgstr "события для модов: матчи"
+
+#: Plugin.cs
+msgid "signing events for mods"
+msgstr "события для модов: подписания"
+
+#: Plugin.cs
+msgid "saved data for mods"
+msgstr "сохранённые данные модов"
+
+#: Plugin.cs Speed.cs
+msgid "faster transfer market"
+msgstr "быстрый трансферный рынок"
+
+#: Plugin.cs
+msgid "shorter pause between days"
+msgstr "короткая пауза между днями"
+
+#: Plugin.cs
+msgid "skipping the intro"
+msgstr "пропуск заставки"
+
+#. Title of a window
+#: ProblemReport.cs
+msgid "Problem report"
+msgstr "Отчёт о проблеме"
+
+#. Explanation
+#: ProblemReport.cs
+msgid "The library behind Quality and other mods that use this menu."
+msgstr "Библиотека, на которой работают Quality и другие моды с этим меню."
+
+#. Heading
+#: ProblemReport.cs
+msgid "Problems"
+msgstr "Проблемы"
+
+#. Option in the menu
+#: ProblemReport.cs
+msgid "Copy a problem report"
+msgstr "Скопировать отчёт о проблеме"
+
+#. Button, at most 28 letters
+#: ProblemReport.cs
+msgid "Show"
+msgstr "Показать"
+
+#. Explanation under an option
+#: ProblemReport.cs
+msgid "Something to paste when you report a bug. You see it first, and nothing is sent anywhere."
+msgstr "Текст, который можно вставить в сообщение об ошибке. Сначала вы его увидите, и он никуда не отправляется."
+
+#: ProblemReport.cs
+msgid "The report could not be made. The log has the details."
+msgstr "Не удалось составить отчёт. Подробности в логе."
+
+#. Explanation
+#: ProblemReport.cs
+msgid "This is everything in the report. Names and folders are replaced by \"...\", but read it once before you post it."
+msgstr "Это весь отчёт. Имена и папки заменены на «...», но всё же прочитайте его, прежде чем публиковать."
+
+#. Button, at most 28 letters
+#: ProblemReport.cs
+msgid "Copy"
+msgstr "Копировать"
+
+#: ProblemReport.cs
+msgid "Copied. You can paste it now."
+msgstr "Скопировано. Теперь можно вставить."
+
+#. {0} = card._year
+#: RatingPatches.cs
+msgid "RATING {0}"
+msgstr "РЕЙТИНГ {0}"
+
+#: Ratings.cs
+msgid "the HLTV-style rating"
+msgstr "рейтинг в стиле HLTV"
+
+#: ScoutReports.cs
+msgid "what the scout reports on"
+msgstr "о чём сообщает скаут"
+
+#: ScoutReports.cs
+msgid "Nobody I can recommend fits what you asked for, so this is my usual list."
+msgstr "Никто из тех, кого я могу порекомендовать, не подходит под ваш запрос, поэтому вот мой обычный список."
+
+#: ScoutingPrices.cs
+msgid "faster Scouting"
+msgstr "быстрый скаутинг"
+
+#: Shop.cs
+msgid "free shop"
+msgstr "бесплатный магазин"
+
+#: Shop.cs
+msgid "unlocking the shop"
+msgstr "открытие всего магазина"
+
+#: Skips.cs
+msgid "someone"
+msgstr "кто-то"
+
+#: Speed.cs
+msgid "faster Mail and Talk"
+msgstr "быстрые Почта и Разговор"
+
+#: Speed.cs
+msgid "faster portraits and logos"
+msgstr "быстрые портреты и логотипы"
+
+#: Speed.cs
+msgid "faster trophy boards"
+msgstr "быстрые доски трофеев"
+
+#: TeamButtons.cs
+msgid "buttons beside the ERS graph"
+msgstr "кнопки рядом с графиком ERS"
+
+#: TeamButtons.cs
+msgid "buttons on Squad"
+msgstr "кнопки на странице «Состав»"
+
+#: TopPlayerEmails.cs
+msgid "ratings in the email about the top 20"
+msgstr "рейтинги в письме о топ-20"
+
+#: TopPlayerEmails.cs
+msgid "EMTV rating"
+msgstr "Рейтинг EMTV"
+
+#: TopPlayerEmails.cs
+msgid "ADR"
+msgstr "ADR"
+
+#. the order of a date. d is the day, MMMM the name of the month, MMM its short name, yyyy the year. Other letters go between '...'
+#: Translations.cs
+msgid "d MMMM yyyy"
+msgstr "d MMMM yyyy"
+
+#. the order of a date. d is the day, MMMM the name of the month, MMM its short name, yyyy the year. Other letters go between '...'
+#: Translations.cs
+msgid "d MMM yyyy"
+msgstr "d MMM yyyy"
+
+#. the order of a date. d is the day, MMMM the name of the month, MMM its short name, yyyy the year. Other letters go between '...'
+#: Translations.cs
+msgid "d MMMM"
+msgstr "d MMMM"
+
+#. the order of a date. d is the day, MMMM the name of the month, MMM its short name, yyyy the year. Other letters go between '...'
+#: Translations.cs
+msgid "d MMM"
+msgstr "d MMM"
+
+#. the order of a date. d is the day, MMMM the name of the month, MMM its short name, yyyy the year. Other letters go between '...'
+#: Translations.cs
+msgid "MMMM yyyy"
+msgstr "MMMM yyyy"
+
+#. the order of a date. d is the day, MMMM the name of the month, MMM its short name, yyyy the year. Other letters go between '...'
+#: Translations.cs
+msgid "MMM yyyy"
+msgstr "MMM yyyy"
+
+#: Translations.cs
+msgid "Coach"
+msgstr "Тренер"
+
+#: Translations.cs
+msgid "Physiotherapist"
+msgstr "Физиотерапевт"
+
+#: Translations.cs
+msgid "Scout"
+msgstr "Скаут"
+
+#: Translations.cs
+msgid "Psychologist"
+msgstr "Психолог"
+
+#: Translations.cs
+msgid "Analyst"
+msgstr "Аналитик"
+
+#: Translations.cs
+msgid "PR manager"
+msgstr "PR-менеджер"
+
+#: Translations.cs
+msgid "CFO"
+msgstr "CFO"
+
+#: Translations.cs
+msgid "Lawyer"
+msgstr "Юрист"
+
+#: Translations.cs
+msgid "Event manager"
+msgstr "Ивент-менеджер"
+
+#: Translations.cs
+msgid "CEO"
+msgstr "CEO"

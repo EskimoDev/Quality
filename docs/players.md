@@ -11,6 +11,8 @@ Press Escape to close the menu or a window, including the skip summary. If a lis
 
 Every automatic answer starts on "Ask me", which keeps the game's normal prompt, and training plans start on "Leave to me". Answers are only given when you press Continue or skip, so you can still deal with a waiting prompt yourself first.
 
+**Languages:** the menu, pages and emails follow the language you picked in the game. The translations were made by a machine, so [corrections are welcome](correct-a-translation).
+
 ## Skip day
 
 | Option | Choices |

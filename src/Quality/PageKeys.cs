@@ -38,18 +38,18 @@ internal sealed class PageKeys
 
     internal void AddPage()
     {
-        var page = ModMenu.Page(Plugin.Id, "Quality").SubPage("Hotkeys");
-        page.Toggle("Tab between text boxes", _tab, "While editing, Tab moves to the next box in this window and Shift+Tab to the previous one.")
-            .Toggle("Page hotkeys", _on, "Jump to a page with one key. They work whenever you could click that page yourself.")
+        var page = ModMenu.Page(Plugin.Id, "Quality").SubPage(T("Hotkeys"));
+        page.Toggle(T("Tab between text boxes"), _tab, T("While editing, Tab moves to the next box in this window and Shift+Tab to the previous one."))
+            .Toggle(T("Page hotkeys"), _on, T("Jump to a page with one key. They work whenever you could click that page yourself."))
             .Group(() => _on.Value, rows =>
             {
-                rows.Note("Click a key to change it, then press the new one. Backspace clears it and Escape cancels.");
+                rows.Note(T("Click a key to change it, then press the new one. Backspace clears it and Escape cancels."));
                 foreach (var (title, key) in _keys) rows.Key(title, key);
             })
             .Status(() =>
             {
                 var twice = _on.Value ? _keys.Where(k => k.Key.Value != KeyCode.None).GroupBy(k => k.Key.Value).FirstOrDefault(g => g.Count() > 1) : null;
-                return twice == null ? "" : $"{twice.Key} is used for {string.Join(" and ", twice.Select(k => k.Title))}. Only the first will open.";
+                return twice == null ? "" : T($"{twice.Key} is used for {string.Join(T(" and "), twice.Select(k => T(k.Title)))}. Only the first will open.");
             });
     }
 }
