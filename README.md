@@ -119,7 +119,7 @@ Cheats are off until you turn them on, and you pick each one separately. **Cheat
 
 ## Installation
 
-**The first public beta isn't out yet,** so there is nothing to download under Releases. Until then, you can [build Quality yourself](#build-it-yourself). Back up any career you care about, and [report what goes wrong](#help-and-contributions).
+Quality is in public beta. Back up any career you care about, and [report what goes wrong](#help-and-contributions).
 
 ### With the installer
 
