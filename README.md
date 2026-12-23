@@ -11,7 +11,7 @@
 
 [Install](#installation) · [All options](https://eskimodev.github.io/Quality/players) · [For modders](#for-modders) · [Docs](https://eskimodev.github.io/Quality/)
 
-![Version](https://img.shields.io/badge/version-0.13.0-orange)
+![Version](https://img.shields.io/badge/version-0.14.0-orange)
 ![Game version](https://img.shields.io/badge/game-1.1.4.8-informational)
 ![Loader](https://img.shields.io/badge/loader-EM26%20ModKit-informational)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
@@ -25,7 +25,7 @@
 
 Quality began as a way to skip days without interruptions and has grown well past that. Each part has its own option in the game, under **Settings → Quality**. It's open source, and other mods can build on it.
 
-Automatic answers start on **Ask me**, which keeps the game's normal prompt, and cheats start off. The ratings, new pages, Home panels, points preview, staff contract reminders, skip summary and faster skipping are on from the start. Match reports, reasons to stop a skip, emails about saved players and fewer autosaves are yours to turn on.
+Automatic answers start on **Ask me**, which keeps the game's normal prompt, and cheats start off. The ratings, new pages, Home panels, points preview, staff contract reminders, skip summary and faster skipping are on from the start. Match reports, tactic results, reasons to stop a skip, emails about saved players and fewer autosaves are yours to turn on.
 
 ### Skip days without the interruptions
 
@@ -53,22 +53,28 @@ Automatic answers start on **Ask me**, which keeps the game's normal prompt, and
 
 <img src="docs/assets/hall-of-fame.png" alt="The Hall of fame page, with a card for each of the best three players" width="100%">
 
-- **Player pages:** a rating compared with everyone else, every year, last matches, and everything a player has won.
+- **Player pages:** a rating compared with everyone else, numbers for each map and side, every year, last matches, and everything a player has won.
 - **Hall of fame:** the best players of your career, and every year's top 20.
-- **Team pages:** the line-up, results and trophies of any team, and its world ranking over your whole career.
-- **Home panels:** your season, squad ratings, win rate on each map, the year's top players, and your ranking over the last year. Turn on more, such as a list of contracts, loans and promises that run out soon.
+- **Team pages:** the line-up, results and trophies of any team, who played for it over the years, and its world ranking over your whole career. Point at a month to see the five who played then.
+- **Home panels:** your season, squad ratings, win rate on each map, the year's top players, and your ranking over the last year. Turn on more, such as what runs out soon, how players on loan are doing, and how many months your budgets will last.
 - **Ratings close to HLTV's:** 1.00 is average, and deaths count. They show on the player, match, tournament and statistics pages, and pick MVPs and the yearly top 20.
 - **Points before a match:** see what a win or a loss would do to your world ranking.
-- **Match report**, if you turn it on: both teams' maps, line-ups, last results and earlier meetings, and what raises or lowers the game's win chance.
+- **Match report**, if you turn it on: both teams' maps, line-ups, last results and earlier meetings, what raises or lowers the game's win chance, and how often you really win at each chance.
+- **Tactic results**, if you turn them on: how often each of your tactics wins rounds in matches you watched, by map, side and what the opponent bought.
+- **Scout reports**, if you turn it on: only players from the regions, ages and roles you pick.
 - **Contracts:** offer renewals to players and staff from one window, with the effect on your wage budget before you send anything.
 - **Mail:** get reminders before staff contracts end, have transfer news weekly or not at all, hear about changes for players you saved, and clear out old emails you've read.
 
 <details>
-<summary>See the player page, ranking history, match window, match report, Contracts, skip summary, Tournaments page and Cheats page</summary>
+<summary>See the player page, team roster, ranking history, match window, match report, Contracts, skip summary, Tournaments page and Cheats page</summary>
 
 <p>
   <a href="docs/assets/player-page.png"><img src="docs/assets/player-page.png" alt="A player's page, with their trophies and each number compared with the average" width="49%"></a>
-  <a href="docs/assets/ranking-history.png"><img src="docs/assets/ranking-history.png" alt="A team's place in the world ranking over the last two years, with a choice of time scales" width="49%"></a>
+  <a href="docs/assets/ranking-history.png"><img src="docs/assets/ranking-history.png" alt="A team's place in the world ranking over the whole career, with a card that shows its rank and line-up in one month" width="49%"></a>
+</p>
+<p>
+  <a href="docs/assets/team-roster.png"><img src="docs/assets/team-roster.png" alt="A team's page, with a bar for each time a player was there" width="49%"></a>
+  <a href="docs/assets/tactic-results.png"><img src="docs/assets/tactic-results.png" alt="The page with how often each tactic wins rounds, with made-up numbers" width="49%"></a>
 </p>
 <p>
   <a href="docs/assets/match-preview.png"><img src="docs/assets/match-preview.png" alt="The window before a match, with the points and place after a win and after a loss" width="49%"></a>
@@ -87,7 +93,7 @@ Automatic answers start on **Ask me**, which keeps the game's normal prompt, and
 ### Wait less
 
 - **Faster skipping:** 28 days took 20 seconds instead of 61 in a test career, with exactly the same results. That was with no pause between days. Quality starts with a short one, which you can turn off. [How it works →](https://eskimodev.github.io/Quality/how-it-works#speed)
-- **Less waiting between pages:** Mail and trophy boards open faster in long careers, and a click in Talk took 50 ms instead of 132 in a test career.
+- **Less waiting between pages:** Mail and trophy boards open faster in long careers, Scouting has less to work out, and a click in Talk took 50 ms instead of 132 in a test career.
 - **Tab** moves between text boxes, such as length and wage in a contract offer.
 - **Fewer autosaves**, if you turn it on: Continue saves every three days instead of every day. A crash can then lose more progress.
 - **Skip the intro** and go straight to the main menu.
@@ -162,11 +168,11 @@ Start with [your first mod](https://eskimodev.github.io/Quality/getting-started)
 
 ## Coming next
 
-Planned for later versions, so not in 0.13.0:
+Planned for later versions, so not in 0.14.0:
 
-- Entries of your own in the menu the game opens on a player
-- A panel that follows players on loan
-- How many months each budget will last
+- Quality in more languages
+- An offer to pause a mod that keeps failing
+- Short notes in the game on what changed after an update
 
 ## Common questions
 

@@ -54,6 +54,14 @@ internal static class MatchReportTests
     internal static Button? ReportButton() => Active<Button>().FirstOrDefault(b => b.name == "Report" && b.transform.parent.name == "QualityMatchPanel");
     internal static bool IsReportOpen => MenuWindow.Current?.Page.Title == "Match report";
 
+    /// <summary>Whether the parts that glow behind the logos are drawn. Null if some are and some aren't.</summary>
+    private static bool? Glow()
+    {
+        var window = PopupCreator.Instance._debugMatch;
+        var drawn = window._logo1ps.Concat(window._logo2ps).Select(p => p.GetComponent<ParticleSystemRenderer>().enabled).Distinct().ToList();
+        return drawn.Count == 1 ? drawn[0] : null;
+    }
+
     private static IEnumerable<Wait> Report()
     {
         DataTournament tournament = null!;
@@ -83,19 +91,24 @@ internal static class MatchReportTests
                 window.Init();
                 yield return Wait.Pause(0.1f);
                 Check(!IsReportOpen, "the report opened by itself with that option off");
+                Check(Glow() == true, "the logos have no glow before the report opens");
                 (ReportButton() ?? throw new TestFailed("there is no Report button")).onClick.Invoke();
                 yield return Ready(() => IsReportOpen, 0.1f);
                 Check(IsReportOpen, "the button didn't open the report");
+                Check(Glow() == false, "the glow of the logos shines through the report");
                 CheckNumbers(ours, ours: true);
                 CheckNumbers(rival, ours: false);
                 Check(Shows(ours.Name), $"{ours.Name} isn't in the report");
                 foreach (var player in ours.GetMainSquadPlayers().Snapshot().Concat(rival.GetMainSquadPlayers().Snapshot())) Check(Shows(player.Nick), $"{player.Nick} isn't in the line-ups");
                 ModMenu.Close();
+                yield return Wait.Pause(0.1f);
+                Check(Glow() == true, "the glow of the logos didn't come back after the report");
 
                 Set(Mod, "OpenMatchReport", true);
                 window.Init();
                 yield return Wait.Pause(0.1f);
                 Check(IsReportOpen, "the report didn't open by itself");
+                Check(Glow() == false, "the glow of the logos shines through a report that opened by itself");
                 ModMenu.Close();
                 window.Init();
                 yield return Wait.Pause(0.1f);

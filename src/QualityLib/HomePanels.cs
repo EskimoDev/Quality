@@ -29,7 +29,7 @@ public static class HomePanels
     }
 
     /// <summary>The same for a panel that can also change between days, for example after an answer in Talk.</summary>
-    /// <param name="state">Asked each time Home opens while the panel is shown. The panels are drawn again if the number is another one than before.</param>
+    /// <param name="state">Asked each time Home opens while the panel is shown, and with Home open at the end of a day and after a change of a budget or your squads. The panels are drawn again if the number is another one than before.</param>
     public static void Add(string modId, string title, HomeColumn column, Func<bool> isShown, Action<Panel> draw, Func<int> state, int order = 0)
     {
         Plugin.Need("panels on the Home page", typeof(HomePatch));
@@ -60,6 +60,18 @@ public static class HomePanels
         _late = false;
         if (_home != null && _home.gameObject.activeInHierarchy) Draw(_home);
         else _drawnFor = default;
+    }
+
+    /// <summary>After a budget or squad change with Home open. A change during a day waits for <see cref="DayDone"/>.</summary>
+    internal static void RefreshIfChanged()
+    {
+        if (CalendarController.Instance is { IsDayInProgress: false }) DayDone();
+    }
+
+    /// <summary>The game fills an open Home while it still works out the day, so what changes after that would only show once the page is opened again.</summary>
+    internal static void DayDone()
+    {
+        if (_home != null && GamePages.Current == "home") Draw(_home);
     }
 
     // The page is filled again every time it opens, but the panels only change when something has happened.

@@ -7,6 +7,7 @@ namespace Quality;
 
 internal sealed class ContractWindow
 {
+    private const string NotNow = "Contracts is available on the club's pages between days, after the tutorial.";
     private static readonly string[] Lengths = Enumerable.Range(MinMonths, MaxMonths - MinMonths + 1).Select(m => $"{m} months").ToArray();
     private static readonly string[] Rules = { "Same as now", "Market value", "Above market value" };
 
@@ -20,10 +21,18 @@ internal sealed class ContractWindow
 
     internal static void Add()
     {
-        ScreenButtons.Add(Plugin.Id, "Contracts", Open,
-            () => (GamePages.Current is "squad" or "staffsquad") && Available && IsOwnTeam() && !GamePages.IsCovered());
+        foreach (var page in new[] { "squad", "staffsquad" }) PageButtons.Add(Plugin.Id, page, "Contracts", Open, () => Available && IsOwnTeam());
         ModMenu.Page(Plugin.Id, "Quality").SubPage("Contracts")
             .Button("Offer renewals to players and staff", "Open Contracts", Open);
+        PersonMenu.Add(Plugin.Id, "Contracts", person => Open(person.Id), person => GamePages.IsOpen && DataTeam.IsOwnedByUser(person.TeamId), WhyNot);
+    }
+
+    /// <summary>Why this person can't be ticked, as in the window itself.</summary>
+    private static string? WhyNot(DataUser person)
+    {
+        if (GamePages.IsCovered() || Read() is not { } renewals) return NotNow;
+        var member = renewals.Members.FirstOrDefault(m => m.Id == person.Id);
+        return member == null ? "Not on the payroll" : member.Blocked;
     }
 
     /// <summary>Squad and Staff show other clubs as well, and the window is only about yours.</summary>
@@ -34,14 +43,19 @@ internal sealed class ContractWindow
         return team == null || team.Id == GlobalValues.TeamId || team.Id == GlobalValues.DataTeam?.GetAcademyTeam()?.Id;
     }
 
-    private static void Open()
+    private static void Open() => Open(null);
+
+    /// <param name="ticked">Id of the person to start with, or null for nobody.</param>
+    private static void Open(string? ticked)
     {
         if (!GamePages.IsOpen || GamePages.IsCovered() || Read() is not { } renewal)
         {
-            ModMenu.Open(ModMenu.Window(Plugin.Id, "Contracts").Note("Contracts is available on the club's pages between days, after the tutorial."));
+            ModMenu.Open(ModMenu.Window(Plugin.Id, "Contracts").Note(NotNow));
             return;
         }
-        new ContractWindow(renewal).Show();
+        var window = new ContractWindow(renewal);
+        window.Select(member => member.Id == ticked);
+        window.Show();
     }
 
     private bool GetTerms(out Terms terms)
@@ -61,7 +75,7 @@ internal sealed class ContractWindow
                 p => p.Text("Percent above market", () => _percent, value => _percent = value, "Enter a whole number, such as 10."))
             .Panel(Draw)
             .StatusWithTone(Totals)
-            .WindowAction("Send offers", Send, () => !_sending && _selected.Count > 0 && GetTerms(out _));
+            .WindowAction("Send offers", Send, () => !_sending && GetTerms(out var terms) && Chosen().Any(m => _renewals.WhyNot(m, terms) == null));
         ModMenu.Open(page);
     }
 
@@ -74,7 +88,7 @@ internal sealed class ContractWindow
             ("Main team", () => Select(m => m.Group == Group.MainTeam)),
             ("Academy", () => Select(m => m.Group == Group.Academy)),
             ("Staff", () => Select(m => m.Group == Group.Staff)));
-        panel.Table(new("", 42), new("Name") { FitText = true }, new("Group", 94), new("Role", 156) { FitText = true }, new("Months left", 84, Right: true),
+        panel.Table(new("", 42), new("Name") { FitText = true }, new("Group", 100), new("Role", 150) { FitText = true }, new("Months left", 84, Right: true),
             new("Wage / mo", 106, Right: true) { FitText = true }, new("Market / mo", 106, Right: true) { FitText = true },
             new("Offer / mo", 106, Right: true) { FitText = true }, new("", 14), new("Availability", 176) { FitText = true });
         foreach (var member in _renewals.Members)
@@ -86,14 +100,19 @@ internal sealed class ContractWindow
             var wage = Money(member.Wage);
             var market = Money(member.MarketWage);
             var available = member.Blocked == null;
-            panel.CheckRow(() => new Cell[] { name, group, role, months, wage, market, Offer(member), "", member.Blocked ?? "" },
+            panel.CheckRow(() => new Cell[] { name, group, role, months, wage, market, Offer(member), "", Note(member) },
                 () => _selected.Contains(member.Id),
                 on => { if (on) _selected.Add(member.Id); else _selected.Remove(member.Id); }, available);
         }
     }
 
+    private IEnumerable<Member> Chosen() => _renewals.Members.Where(m => _selected.Contains(m.Id));
+
     private Cell Offer(Member member) => _selected.Contains(member.Id) && GetTerms(out var terms)
-        ? new Cell(Money(_renewals.Wage(member, terms)), Tone.Good) : "";
+        ? new Cell(Money(_renewals.Wage(member, terms)), _renewals.WhyNot(member, terms) == null ? Tone.Good : Tone.Bad) : "";
+
+    private Cell Note(Member member) => _selected.Contains(member.Id) && GetTerms(out var terms) && _renewals.WhyNot(member, terms) is { } reason
+        ? new Cell(reason, Tone.Bad) : member.Blocked ?? "";
 
     private void Select(System.Func<Member, bool> matches)
     {
@@ -112,7 +131,9 @@ internal sealed class ContractWindow
             + (academy.Budget > 0 ? $", and {Money(academy.Budget)} in the academy's own purse" : "");
         if (main.Now > main.Budget) text += "\nAlready over the wage budget.";
         if (selectionOver) text += "\nThe selected offers go over the wage budget.";
-        return (text, selectionOver ? Tone.Bad : Tone.Soft);
+        var tooHigh = Chosen().Count(m => _renewals.WhyNot(m, terms) != null);
+        if (tooHigh > 0) text += $"\n{(tooHigh == 1 ? "1 of them is" : $"{tooHigh} of them are")} left out. The game takes at most {Money(_renewals.MostPerMonth)} a month, twice the wage budget.";
+        return (text, selectionOver || tooHigh > 0 ? Tone.Bad : Tone.Soft);
     }
 
     private void Send()

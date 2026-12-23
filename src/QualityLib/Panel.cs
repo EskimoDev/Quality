@@ -52,7 +52,7 @@ public readonly record struct Column(string Title, float Width = 0f, bool Right 
 }
 
 /// <summary>One point of a graph in a <see cref="Panel"/>, for a long history. An empty label is left out below the graph.</summary>
-public readonly record struct GraphPoint(string Label, double Value)
+public readonly partial record struct GraphPoint(string Label, double Value)
 {
     /// <summary>Shown while the mouse is over the point, on as many lines as you like. Without it, that is the label and the number.</summary>
     public string? Tip { get; init; }
@@ -107,7 +107,7 @@ public sealed class Sorting
 }
 
 /// <summary>Draws tables, numbers and graphs from top to bottom, in the game's look. You get one to fill whenever it has to be drawn.</summary>
-public sealed class Panel
+public sealed partial class Panel
 {
     private const float RowHeight = 40f, TitleHeight = 26f, Gap = 10f;
 
@@ -134,7 +134,7 @@ public sealed class Panel
         for (var i = 0; i < buttons.Length; i++)
         {
             var (caption, run) = buttons[i];
-            var (rect, _) = Ui.Button(_box, caption, caption, Ui.Kind.Field, () => { run(); Update(); });
+            var (rect, _) = Ui.Button(_box, caption, caption, Ui.Kind.Side, () => { run(); Update(); });
             Ui.Place(rect, i * (width + Gap), Height, width, RowHeight);
         }
         Advance(RowHeight, Gap);
@@ -192,15 +192,29 @@ public sealed class Panel
     {
         Start(columns);
         if (columns.All(c => c.Title == "")) return this;
-        Draw(columns.Select(c => new Cell(c.Title, Tone.Soft)).ToArray(), null, 14f, TitleHeight);
+        Draw(columns.Select(c => new Cell(c.Title, Look.IsGame ? Tone.Normal : Tone.Soft)).ToArray(), Titles(), 14f, TitleHeight);
         return this;
+    }
+
+    /// <summary>What the titles of a table are on. The game has a dark strip there.</summary>
+    private RectTransform Titles()
+    {
+        var strip = Ui.Layer(_box, "Titles", null!, Look.IsGame ? Look.Input : UnityEngine.Color.clear);
+        Ui.Place(strip, 0f, Height, _width, TitleHeight);
+        return strip;
     }
 
     private void Start(Column[] columns)
     {
-        var free = (_width - 20f - columns.Where(c => c.Width > 0f).Sum(c => c.Width)) / Math.Max(1, columns.Count(c => c.Width <= 0f));
-        _columns = columns.Select(c => c.Width > 0f ? c : c with { Width = free }).ToArray();
+        _columns = Spread(columns, _width);
         (_rows, _sorted) = (0, null);
+    }
+
+    /// <summary>Gives the columns without a width the space that is left.</summary>
+    internal static Column[] Spread(Column[] columns, float width)
+    {
+        var free = (width - 20f - columns.Where(c => c.Width > 0f).Sum(c => c.Width)) / Math.Max(1, columns.Count(c => c.Width <= 0f));
+        return columns.Select(c => c.Width > 0f ? c : c with { Width = free }).ToArray();
     }
 
     /// <summary>
@@ -215,12 +229,13 @@ public sealed class Panel
         var rows = _sorted = new SortedRows(sorting, _columns);
         Action mark = () => { };
         var x = 10f;
+        var strip = columns.Any(c => c.Title != "") ? Titles() : _box;
         for (var i = 0; i < _columns.Length; x += _columns[i++].Width)
         {
             var (index, column) = (i, _columns[i]);
             if (column.Title == "") continue;
-            var box = Ui.Box(_box, $"Sort {column.Title}", UnityEngine.Color.clear);
-            Ui.Place(box, x, Height, column.Width, TitleHeight);
+            var box = Ui.Box(strip, $"Sort {column.Title}", UnityEngine.Color.clear);
+            Ui.Place(box, x, 0f, column.Width, TitleHeight);
             var title = Ui.Text(box, column.Title, 14f, Look.Text, column.Right ? TextAlignmentOptions.MidlineRight : TextAlignmentOptions.MidlineLeft);
             title.overflowMode = TextOverflowModes.Ellipsis;
             title.textWrappingMode = TextWrappingModes.NoWrap;
@@ -255,7 +270,7 @@ public sealed class Panel
     }
 
     /// <summary>The rows of a sorted table. They are drawn once, and a click only moves them.</summary>
-    private sealed class SortedRows
+    internal sealed class SortedRows
     {
         private sealed record Line(RectTransform Row, Image Fill, Func<Cell[]> Read)
         {
@@ -268,7 +283,9 @@ public sealed class Panel
         private readonly List<float> _places = new();
         private List<Line> _shown = new();
 
-        internal SortedRows(Sorting by, Column[] columns) => (_by, _columns) = (by, columns);
+        private readonly Func<int, Color> _stripe;
+
+        internal SortedRows(Sorting by, Column[] columns, Func<int, Color>? stripe = null) => (_by, _columns, _stripe) = (by, columns, stripe ?? Stripe);
 
         internal void Add(RectTransform row, Image fill, Func<Cell[]> cells)
         {
@@ -283,6 +300,13 @@ public sealed class Panel
         private Cell[] Numbered(Cell[] cells) => cells.Select((cell, i) =>
             cell.Number == null && _columns[i].Right && double.TryParse(cell.Text, NumberStyles.Number, CultureInfo.CurrentCulture, out var number) ? cell with { Number = number } : cell).ToArray();
 
+        internal void Clear()
+        {
+            _added.Clear();
+            _places.Clear();
+            _shown.Clear();
+        }
+
         internal void Sort()
         {
             foreach (var line in _added) line.Cells = Numbered(line.Read()); // A check row's texts may have changed.
@@ -295,7 +319,7 @@ public sealed class Panel
             for (var i = from; i < _shown.Count; i++)
             {
                 _shown[i].Row.anchoredPosition = new Vector2(0f, _places[i]);
-                _shown[i].Fill.color = Stripe(i);
+                _shown[i].Fill.color = _stripe(i);
             }
         }
 
@@ -346,18 +370,17 @@ public sealed class Panel
         var row = RowBox(false, null, () => cells().Prepend(new Cell("")).ToArray());
         var labels = new List<TextMeshProUGUI>();
         Draw(first, row, 18f, RowHeight, labels, start: 1);
-        var (check, mark) = Ui.Button(row, "Check", "✓", Ui.Kind.Field, () => { select(!selected()); Update(); });
-        check.GetComponent<Button>().interactable = enabled;
-        Ui.Place(check, 10f, 5f, 30f, 30f);
-        Ui.Fill(mark.rectTransform, 0f);
+        var check = NativeUi.Toggle(row, "", enabled && selected(), on => { select(on); Update(); }).Place(2f, 0f, 40f, RowHeight);
+        check.Rect.name = "Check";
+        check.Enabled = enabled;
+        if (Look.IsGame) check.Rect.GetComponentInChildren<Toggle>(true).image.color = UnityEngine.Color.white with { a = 0.16f }; // The game's dark box can't be seen on a dark row.
         _updates.Add(DrawValues);
         DrawValues();
         return this;
 
         void DrawValues()
         {
-            mark.text = enabled && selected() ? "✓" : "";
-            mark.color = Look.Accent;
+            check.Value = enabled && selected();
             var values = cells();
             for (var i = 0; i < labels.Count; i++)
             {
@@ -416,7 +439,7 @@ public sealed class Panel
 
     /// <summary>A logo, flag, badge or photo in a square.</summary>
     /// <param name="whole">Shows all of a player's photo. Otherwise only the face, as nothing else is readable in a row.</param>
-    private static void Picture(Transform parent, Cell cell, float x, float y, float side, bool whole = false)
+    internal static void Picture(Transform parent, Cell cell, float x, float y, float side, bool whole = false)
     {
         var picture = Ui.Empty(parent, "Picture");
         Ui.Place(picture, x, y, side, side);
@@ -540,25 +563,7 @@ public sealed class Panel
     /// <param name="pick">Gets the number of the one the player picked.</param>
     public Panel Dropdown(IReadOnlyList<string> choices, int current, Action<int> pick)
     {
-        const float width = 280f;
-        var rect = Ui.Box(_box, "Dropdown", UnityEngine.Color.white); // The game's part gives it a colour.
-        Ui.Place(rect, 0f, Height, width, RowHeight);
-        var field = rect.gameObject.AddComponent<StyledDropdown>();
-        foreach (var choice in choices) field.options.Add(new TMP_Dropdown.OptionData(choice));
-        var caption = Ui.Text(rect, choices[current], 18f, Look.Text);
-        caption.overflowMode = TextOverflowModes.Ellipsis;
-        caption.textWrappingMode = TextWrappingModes.NoWrap;
-        Ui.Place(caption.rectTransform, 14f, 0f, width - 52f, RowHeight);
-        var arrow = Ui.Text(rect, ">", 18f, Look.Text, TextAlignmentOptions.Center).rectTransform;
-        Ui.Place(arrow, 0f, 0f, 24f, 24f);
-        arrow.pivot = new Vector2(0.5f, 0.5f);
-        arrow.anchoredPosition = new Vector2(width - 22f, -RowHeight / 2f);
-        arrow.localEulerAngles = new Vector3(0f, 0f, -90f);
-
-        field.m_CaptionText = caption;
-        field.value = current;
-        field.ApplyFieldStyle(); // Again, now that there is a caption.
-        field.m_OnValueChanged.AddListener((UnityEngine.Events.UnityAction<int>)(Action<int>)(at => Ui.Safely("a dropdown", () => { pick(at); Update(); })));
+        NativeUi.Dropdown(_box, choices, current, at => { pick(at); Update(); }).Place(0f, Height, 280f, RowHeight);
         Advance(RowHeight, Gap);
         return this;
     }
@@ -592,17 +597,7 @@ public sealed class Panel
     /// <param name="pick">Gets the number of the one the player clicked.</param>
     public Panel Tabs(IReadOnlyList<string> names, int current, Action<int> pick)
     {
-        var x = 0f;
-        for (var i = 0; i < names.Count; i++)
-        {
-            var at = i;
-            var (tab, caption) = Ui.Button(_box, $"Tab {names[i]}", names[i], Ui.Kind.Tab, () => { pick(at); Update(); });
-            caption.color = i == current ? Look.Text : Look.Soft;
-            var width = caption.GetPreferredValues(names[i], _width, 0f).x + 36f;
-            Ui.Place(tab, x, Height, width, RowHeight);
-            if (i == current) Ui.Place(Ui.Layer(tab, "Here", null!, Look.Accent), 0f, RowHeight - 3f, width, 3f);
-            x += width + Gap;
-        }
+        NativeUi.Tabs(_box, names, current, at => { pick(at); Update(); }, again: true).Place(0f, Height);
         Ui.Rule(_box, 0f, Height + RowHeight, _width);
         Advance(RowHeight + 1f, Gap);
         return this;
@@ -861,6 +856,17 @@ public sealed class Panel
         var width = Math.Min(_width, Math.Max(160f, text.GetPreferredValues(text.text, _width, 0f).x + 40f));
         Ui.Place(button, (_width - width) / 2f, Height + Gap, width, height);
         Advance(Gap + height, Gap);
+        return this;
+    }
+
+    /// <summary>A place to put things of your own, such as the parts in <see cref="NativeUi"/>.</summary>
+    /// <param name="draw">Gets the empty space, as wide as the panel. Its size is in <c>sizeDelta</c>.</param>
+    public Panel Box(float height, Action<RectTransform> draw)
+    {
+        var box = Ui.Empty(_box, "Box");
+        Ui.Place(box, 0f, Height, _width, height);
+        Advance(height, Gap);
+        draw(box);
         return this;
     }
 

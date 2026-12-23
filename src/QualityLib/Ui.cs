@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
@@ -10,7 +11,8 @@ namespace QualityLib;
 internal static class Ui
 {
     /// <summary>What a box is for. Its looks come from the player's style.</summary>
-    internal enum Kind { Window, Field, Main, Tab, Plain }
+    /// <remarks>Main is the button that matters, Side any other one.</remarks>
+    internal enum Kind { Window, Field, Main, Side, Tab, Plain }
 
     internal static TMP_FontAsset Font = null!;
 
@@ -104,12 +106,17 @@ internal static class Ui
         {
             Kind.Window => (Look.Window, Look.WindowLine, 14),
             Kind.Main => (Look.Main, Look.Main, 8),
-            Kind.Field => (Look.Field, Look.FieldLine, 8),
+            Kind.Field or Kind.Side => (Look.Field, Look.FieldLine, 8),
             _ => (Color.clear, Color.clear, 8),
         };
         var outer = Empty(parent, name);
         Shape(outer, Look.Box(radius), line);
         if (kind is Kind.Tab or Kind.Plain) return outer;
+        if (Look.IsGame && kind == Kind.Field)
+        {
+            outer.GetComponent<Image>().color = Look.Input; // One see-through box, as the game's.
+            return outer;
+        }
         Layer(outer, "Fill", Look.Box(radius - 1), fill, 1f);
         if (Look.IsGame && kind == Kind.Window)
         {
@@ -143,7 +150,7 @@ internal static class Ui
     internal static (RectTransform Rect, TextMeshProUGUI Caption) Button(Transform parent, string name, string caption, Kind kind, Action onClick,
         TextAlignmentOptions align = TextAlignmentOptions.Center)
     {
-        var green = kind == Kind.Main && Look.IsGame;
+        var green = kind is Kind.Main or Kind.Side && Look.IsGame;
         var rect = green ? Box(parent, name, Color.clear) : Framed(parent, name, kind);
         var button = rect.gameObject.AddComponent<Button>();
         button.onClick.AddListener((UnityAction)(() => Safely(name, onClick)));
@@ -153,6 +160,11 @@ internal static class Ui
         {
             button.enabled = false; // Start in the normal state once the face and its colours are ready.
             GreenButton(button, text);
+            if (kind == Kind.Side)
+            {
+                NativeUi.Tint(button.targetGraphic.Cast<Image>(), ButtonColor.Cyan);
+                text.fontSize = 16f; // As in the game's windows, so that several fit beside each other.
+            }
             text.textWrappingMode = TextWrappingModes.NoWrap;
             button.enabled = true;
         }
@@ -213,7 +225,7 @@ internal static class Ui
     /// <summary>A vertical scroll area. Add children to the returned content, then set its height with SetHeight.</summary>
     internal static RectTransform Scroll(Transform parent, float x, float y, float width, float height)
     {
-        const float barWidth = 6f;
+        var barWidth = Look.IsGame ? 10f : 6f;
         var view = Box(parent, "Scroll", Color.clear); // Clear but still catches the wheel and drags.
         Place(view, x, y, width, height);
         view.gameObject.AddComponent<RectMask2D>();
@@ -221,10 +233,10 @@ internal static class Ui
         var content = Empty(view, "Content");
         Place(content, 0f, 0f, width - barWidth - 8f, height);
 
-        var track = Box(parent, "Scrollbar", Color.clear);
+        var track = Box(parent, "Scrollbar", Look.IsGame ? Look.Input : Color.clear);
         Place(track, x + width - barWidth, y, barWidth, height);
         var handle = Empty(track, "Handle");
-        Shape(handle, Look.Rounded(3), Look.Soft with { a = 0.55f });
+        Shape(handle, Look.Box(3), Look.IsGame ? Color.white with { a = 0.5f } : Look.Soft with { a = 0.55f });
         Fill(handle, 0f);
         var bar = track.gameObject.AddComponent<Scrollbar>();
         bar.handleRect = handle;
@@ -240,6 +252,128 @@ internal static class Ui
         scroll.verticalScrollbar = bar;
         scroll.verticalScrollbarVisibility = ScrollRect.ScrollbarVisibility.AutoHide;
         return content;
+    }
+
+    /// <summary>A slider without a value yet.</summary>
+    internal static RectTransform Slider(Transform parent)
+    {
+        const float knob = 20f;
+        var root = Box(parent, "Slider", Color.clear);
+        var track = Layer(root, "Track", Look.Rounded(3), Look.IsGame ? Look.Field : Look.FieldLine);
+        Middle(track, 6f);
+        var fillArea = Empty(root, "FillArea");
+        Middle(fillArea, 6f);
+        var fill = Layer(fillArea, "Fill", Look.Rounded(3), Look.Accent);
+        var handleArea = Empty(root, "HandleArea");
+        Middle(handleArea, knob);
+        handleArea.sizeDelta = new Vector2(-knob, knob);
+        var handle = Layer(handleArea, "Handle", Look.Rounded(10), Color.white);
+        handle.GetComponent<Image>().raycastTarget = true;
+        handle.sizeDelta = new Vector2(knob, 0f);
+
+        var slider = root.gameObject.AddComponent<Slider>();
+        slider.fillRect = fill;
+        slider.handleRect = handle;
+        slider.targetGraphic = handle.GetComponent<Image>();
+        return root;
+
+        static void Middle(RectTransform rect, float height)
+        {
+            rect.anchorMin = new Vector2(0f, 0.5f);
+            rect.anchorMax = new Vector2(1f, 0.5f);
+            rect.anchoredPosition = Vector2.zero;
+            rect.sizeDelta = new Vector2(0f, height);
+        }
+    }
+
+    /// <summary>An empty text box for one line.</summary>
+    internal static RectTransform TextBox(Transform parent, string name)
+    {
+        var frame = Framed(parent, name, Kind.Field);
+        frame.gameObject.SetActive(false); // The input box needs its parts before it wakes up.
+        var area = Empty(frame, "TextArea");
+        Fill(area, 14f, 4f);
+        area.gameObject.AddComponent<RectMask2D>();
+        var text = Text(area, "", 20f, Color.white);
+        text.textWrappingMode = TextWrappingModes.NoWrap;
+        Fill(text.rectTransform, 0f);
+
+        var input = frame.gameObject.AddComponent<TMP_InputField>();
+        input.textViewport = area;
+        input.textComponent = text;
+        input.fontAsset = Font;
+        input.pointSize = 20f;
+        input.lineType = TMP_InputField.LineType.SingleLine;
+        input.targetGraphic = frame.GetComponent<Image>();
+        frame.gameObject.SetActive(true);
+        return frame;
+    }
+
+    /// <summary>A list to pick from, next to the box it belongs to. A click anywhere else on the layer closes it.</summary>
+    /// <param name="layer">Covers everything the list may lie over. Its middle is at zero.</param>
+    /// <param name="lowest">How far below the middle the list may reach. If it doesn't fit, it opens upwards.</param>
+    internal static RectTransform List(RectTransform layer, RectTransform from, float lowest, IReadOnlyList<string> choices, int selected, Action<int> pick, Action close)
+    {
+        const float item = 42f, most = 8f;
+        var corner = from.rect;
+        var width = corner.width;
+        var catcher = Box(layer, "ListCatcher", Color.clear);
+        catcher.gameObject.SetActive(false);
+        Fill(catcher, 0f);
+        catcher.gameObject.AddComponent<Button>().onClick.AddListener((UnityAction)close);
+
+        var height = Mathf.Min(choices.Count, most) * item + 4f;
+        var frame = Framed(catcher, "List", Kind.Window);
+        Vector2 below = layer.InverseTransformPoint(from.TransformPoint(new Vector3(corner.xMin, corner.yMin, 0f)));
+        Vector2 above = layer.InverseTransformPoint(from.TransformPoint(new Vector3(corner.xMin, corner.yMax, 0f)));
+        var fits = below.y - height - 4f > lowest;
+        frame.anchorMin = frame.anchorMax = new Vector2(0.5f, 0.5f);
+        frame.pivot = new Vector2(0f, fits ? 1f : 0f);
+        frame.anchoredPosition = fits ? below + new Vector2(0f, -4f) : above + new Vector2(0f, 4f);
+        frame.sizeDelta = new Vector2(width, height);
+
+        var content = Scroll(frame, 2f, 2f, width - 4f, height - 4f);
+        var full = choices.Count <= most ? width - 4f : content.sizeDelta.x;
+        content.sizeDelta = new Vector2(full, choices.Count * item);
+        for (var i = 0; i < choices.Count; i++)
+        {
+            var index = i;
+            var (rect, name) = Button(content, choices[i], choices[i], Kind.Plain, () => { close(); pick(index); }, TextAlignmentOptions.MidlineLeft);
+            if (i == selected) name.color = Look.Accent;
+            Hover(rect);
+            Place(rect, 0f, i * item, full, item);
+        }
+        catcher.gameObject.SetActive(true);
+        return catcher;
+    }
+
+    /// <summary>The box that opens a list, with a small arrow at its right end.</summary>
+    internal static (RectTransform Rect, TextMeshProUGUI Caption) ListBox(Transform parent, string name, Action onClick)
+    {
+        var (rect, caption) = Button(parent, name, "", Kind.Field, onClick, Look.IsGame ? TextAlignmentOptions.Center : TextAlignmentOptions.MidlineLeft);
+        var arrow = Text(rect, ">", 20f, Color.white, TextAlignmentOptions.Center).rectTransform;
+        arrow.anchorMin = arrow.anchorMax = new Vector2(1f, 0.5f);
+        arrow.pivot = new Vector2(0.5f, 0.5f);
+        arrow.anchoredPosition = new Vector2(-26f, 0f);
+        arrow.sizeDelta = new Vector2(24f, 24f);
+        arrow.localRotation = Quaternion.Euler(0f, 0f, -90f);
+        return (rect, caption);
+    }
+
+    /// <summary>A soft light under the mouse.</summary>
+    internal static void Hover(RectTransform rect)
+    {
+        var light = Layer(rect, "Hover", Look.IsGame ? Look.FadeRight : Look.Rounded(8), Color.white);
+        light.SetAsFirstSibling();
+        var button = rect.GetComponent<Button>();
+        button.targetGraphic = light.GetComponent<Image>();
+        var colors = button.colors;
+        colors.normalColor = colors.selectedColor = new Color(1f, 1f, 1f, 0f);
+        colors.highlightedColor = new Color(1f, 1f, 1f, 0.07f);
+        colors.pressedColor = new Color(1f, 1f, 1f, 0.14f);
+        // Start transparent. Otherwise the first transition fades out a solid white rectangle.
+        button.targetGraphic.canvasRenderer.SetColor(colors.normalColor);
+        button.colors = colors;
     }
 
     internal static void SetHeight(RectTransform content, float height) => content.sizeDelta = new Vector2(content.sizeDelta.x, height);

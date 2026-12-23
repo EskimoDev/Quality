@@ -72,6 +72,18 @@ public static class Speed
     }
     private static bool _fasterTrophies;
 
+    /// <summary>Ranks each team once while Scouting fills its list, instead of again for each of its players. Prices stay the same.</summary>
+    public static bool FasterScouting
+    {
+        get => _fasterScouting;
+        set
+        {
+            if (value) ScoutingPrices.Attach();
+            _fasterScouting = value;
+        }
+    }
+    private static bool _fasterScouting;
+
     /// <summary>For tests: works out every remembered answer again, and counts the ones that are different.</summary>
     internal static bool Checking;
     internal static int Remembered, Different;
@@ -117,7 +129,7 @@ internal static class PlayerPower
         return Speed.Checking ? Check(rating, _compute(player, role, method)) : rating;
     }
 
-    private static float Check(float remembered, float real)
+    internal static T Check<T>(T remembered, T real) where T : struct, IEquatable<T>
     {
         Speed.Remembered++;
         if (!real.Equals(remembered)) Speed.Different++;
@@ -128,6 +140,14 @@ internal static class PlayerPower
     internal static void Begin() => _known = Speed.FasterTransferMarket && Plugin.IsAttached(typeof(PowerChangedPatch)) ? new(8192) : null;
     internal static void End() => _known = null;
     internal static void Forget() => _known?.Clear();
+
+    /// <summary>Remembers in this list from now on, on this thread only. Returns the one before, to put back afterwards.</summary>
+    internal static Dictionary<(IntPtr Player, int Role), float>? Use(Dictionary<(IntPtr Player, int Role), float>? known)
+    {
+        var before = _known;
+        _known = known;
+        return before;
+    }
 }
 
 [HarmonyPatch(typeof(ContractEngine), nameof(ContractEngine.NextDay))]

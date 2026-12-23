@@ -42,7 +42,7 @@ The script turns on [the tests](test-tools#tests-for-your-own-mod) for that buil
 dotnet build src/ExampleMod -c Release -p:Loader="<game folder>"
 ```
 
-Copy `ExampleMod.dll` from `src/ExampleMod/bin/Release/net6.0` into `BepInEx/plugins/ExampleMod`, start the game, and open Settings, then Quality.
+Copy `ExampleMod.dll` from `src/ExampleMod/bin/Release/net6.0` into `BepInEx/plugins/ExampleMod`, start the game, and open Settings, then Quality. In a career it also adds a Player finder page, made of [the game's own parts](native).
 
 ## The basics
 

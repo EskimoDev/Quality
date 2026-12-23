@@ -85,16 +85,12 @@ internal sealed class ErsHistory
                 (there.Any(m => m.IsExact) ? $"#{best}" : $"about #{best}", $"best rank, first in {there[0].Month:MMMM yyyy}"),
                 ($"{there.Count}", there.Count == 1 ? "month at the best rank" : "months at the best rank"));
 
-            var tips = Tips(team, months, lineUps, place > 0);
+            var moments = Moments(team, months, lineUps, place > 0);
             // By date, because months in which a team had no points are missing from the list.
             var thisMonth = new DateTime(GlobalValues.CurrentDate.Year, GlobalValues.CurrentDate.Month, 1);
             int From(int length) => length == 0 ? 0 : months.FindIndex(m => m.Month >= thisMonth.AddMonths(-length));
             // Only the ones that would leave something out, and still have two months to draw.
-            var spans = Spans.Where(s => s.Months == 0 || From(s.Months) is > 0 and var at && at < months.Count - 1).ToList();
-            var span = spans.FindIndex(s => s.Months == _span);
-            if (span < 0) span = spans.Count - 1;
-            if (spans.Count > 1) panel.Tabs(spans.Select(s => s.Name).ToList(), span, at => { _span = spans[at].Months; refresh(); });
-            var from = From(spans[span].Months);
+            var from = From(PickSpan(panel, length => From(length) is > 0 and var at && at < months.Count - 1, refresh));
             var shown = months.Skip(from).ToList();
 
             // Fewer names of months the longer it is. Years are always there.
@@ -104,7 +100,7 @@ internal sealed class ErsHistory
             string Label(DateTime month, bool first) => month.Month == 1 ? $"{month:yyyy}" : (month.Month - 1) % step == 0 || first && !yearSoon ? $"{month:MMM}" : "";
             panel.Graph(shown.Select((m, i) => new GraphPoint(Label(m.Month, i == 0), m.Place)
             {
-                Tip = tips[from + i], Mark = m.Month.Month == 1, Faint = !m.IsExact,
+                Tip = moments[from + i].Tip, Card = moments[from + i].Draw, Mark = m.Month.Month == 1, Faint = !m.IsExact,
             }).ToList(), v => $"#{v:0}", lowIsBest: true, height: height);
 
             panel.Note("Each point is the place at the end of a month. For a team ranked today, the last point shows today's rank and line-up. Earlier line-ups are the five who played most in the last tournament the team had finished by then.");
@@ -112,10 +108,57 @@ internal sealed class ErsHistory
         }
     }
 
-    /// <summary>What each month shows under the mouse.</summary>
-    private static List<string> Tips(DataTeam team, List<RankingMonth> months, IReadOnlyDictionary<DateTime, IReadOnlyList<string>> lineUps, bool rankedNow)
+    /// <summary>Tabs for how far back to look, the same choice for every page. Gives the months to show, or 0 for the whole career.</summary>
+    /// <param name="useful">Whether a number of months is worth a tab.</param>
+    internal static int PickSpan(Panel panel, Func<int, bool> useful, Action refresh)
     {
-        var tips = new List<string>();
+        var spans = Spans.Where(s => s.Months == 0 || useful(s.Months)).ToList();
+        var span = spans.FindIndex(s => s.Months == _span);
+        if (span < 0) span = spans.Count - 1;
+        if (spans.Count > 1) panel.Tabs(spans.Select(s => s.Name).ToList(), span, at => { _span = spans[at].Months; refresh(); });
+        return spans[span].Months;
+    }
+
+    /// <summary>What a month shows under the mouse, as a card and as plain text.</summary>
+    /// <param name="Up">How many places it went up, or null if the month before isn't known.</param>
+    /// <param name="More">The same for the points.</param>
+    /// <param name="Players">The ids of the line-up.</param>
+    private sealed record Moment(DataTeam Team, string Date, RankingMonth At, int? Up, int? More, IReadOnlyList<string> Players)
+    {
+        private string About => At.IsExact ? "" : "about ";
+        private string Rank => $"{About}#{At.Place}";
+        private string Points => $"{About}{At.Points:N0} points";
+        private string Gained => $"{More:+#,0;-#,0;0}";
+
+        internal string Tip
+        {
+            get
+            {
+                var change = Up switch { null => "", > 0 => $", up {Up}", < 0 => $", down {-Up}", _ => ", no change" };
+                var lines = new List<string> { Date, Rank + change, Points + (More == null ? "" : $" ({Gained})") };
+                if (Players.Count > 0) lines.Add(string.Join(", ", Players.Select(NameOf)));
+                return string.Join("\n", lines);
+            }
+        }
+
+        internal void Draw(Panel panel)
+        {
+            panel.Table(new("", 44f), new("") { FitText = true }, new("", 180f, Right: true));
+            panel.Row(new Cell[] { Cell.Team(Team.Id), Team.Name, new(Date, Tone.Soft) });
+            var change = Up switch { null => new Cell(""), > 0 => new Cell($"up {Up}", Tone.Good), < 0 => new Cell($"down {-Up}", Tone.Bad), _ => new Cell("-", Tone.Soft) };
+            panel.Table(new("", 120f), new(""), new("", 190f, Right: true), new("", 76f, Right: true));
+            panel.Row(new Cell[] { Rank, change, Points, new(Gained, More > 0 ? Tone.Good : More < 0 ? Tone.Bad : Tone.Soft) });
+            if (Players.Count > 0) panel.Space().Faces(Players.Select(id => (Cell.Player(id), NameOf(id))).ToList());
+        }
+
+        // Someone who left the game's lists only has their id left.
+        private static string NameOf(string id) => DataPlayers.Get(id)?.Nick is { Length: > 0 } nick ? nick : id;
+    }
+
+    /// <summary>What each month shows under the mouse.</summary>
+    private static List<Moment> Moments(DataTeam team, List<RankingMonth> months, IReadOnlyDictionary<DateTime, IReadOnlyList<string>> lineUps, bool rankedNow)
+    {
+        var moments = new List<Moment>();
         var waiting = new Queue<KeyValuePair<DateTime, IReadOnlyList<string>>>(lineUps.OrderBy(l => l.Key));
         IReadOnlyList<string> players = Array.Empty<string>();
         for (var i = 0; i < months.Count; i++)
@@ -125,20 +168,11 @@ internal sealed class ErsHistory
             var now = rankedNow && i == months.Count - 1;
             if (now) players = team.GetMainSquadPlayers().Snapshot().Select(p => p.Id).ToList();
 
-            var (rank, points) = ($"{(month.IsExact ? "" : "about ")}#{month.Place}", $"{month.Points:N0} points");
+            int? up = null, more = null;
             // Only next to the month before, as a year can still be missing in between.
-            if (i > 0 && months[i - 1].Month.AddMonths(1) == month.Month)
-            {
-                var (up, more) = (months[i - 1].Place - month.Place, month.Points - months[i - 1].Points);
-                rank += up > 0 ? $", up {up}" : up < 0 ? $", down {-up}" : ", no change";
-                points += $" ({more:+#,0;-#,0;0})";
-            }
-            var lines = new List<string> { now ? $"{new DateTime(GlobalValues.CurrentDate.Ticks):d MMMM yyyy}" : $"{month.Month:MMMM yyyy}", rank, points };
-            // Someone who left the game's lists has no name to show.
-            var names = players.Select(id => DataPlayers.Get(id)?.Nick).Where(nick => !string.IsNullOrEmpty(nick)).ToList();
-            if (names.Count > 0) lines.Add(string.Join(", ", names));
-            tips.Add(string.Join("\n", lines));
+            if (i > 0 && months[i - 1].Month.AddMonths(1) == month.Month) (up, more) = (months[i - 1].Place - month.Place, month.Points - months[i - 1].Points);
+            moments.Add(new(team, now ? $"{new DateTime(GlobalValues.CurrentDate.Ticks):d MMMM yyyy}" : $"{month.Month:MMMM yyyy}", month, up, more, players));
         }
-        return tips;
+        return moments;
     }
 }

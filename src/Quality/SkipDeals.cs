@@ -80,8 +80,13 @@ internal static class SkipDeals
     private static long Payroll(DataTeam team)
     {
         var members = Members(team);
-        return members.Sum(m => (long)(m.Contract?.Salary ?? 0)) + Booked(team).Sum(b => AddedWage(b, members));
+        return Wages(members) + Booked(team).Sum(b => AddedWage(b, members));
     }
+
+    /// <summary>What a team pays each month now, to the people the game pays on the 1st.</summary>
+    internal static long Wages(DataTeam team) => Wages(Members(team));
+
+    private static long Wages(List<DataUser> members) => members.Sum(m => (long)(m.Contract?.Salary ?? 0));
 
     private static List<DataUser> Members(DataTeam team) =>
         (team.Id == GlobalValues.TeamId ? UserEventEngine.GetFirstTeamPayroll(team) : team.GetAllMembers()).Snapshot();

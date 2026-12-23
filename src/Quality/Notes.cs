@@ -15,4 +15,16 @@ internal sealed class Notes
     /// <summary>What is known about each saved player, by id, and the day of the last look.</summary>
     public Dictionary<string, List<string>> SavedPlayers { get; set; } = new();
     public DateTime SavedPlayersSeen { get; set; }
+
+    /// <summary>How each loan has gone, by the player's id, and the day of the last look.</summary>
+    public Dictionary<string, LoanNote> Loans { get; set; } = new();
+    public DateTime LoansSeen { get; set; }
+
+    /// <summary>How matches went at each win chance, by step of 10 percent from 0 to 9, and the first day that counts.</summary>
+    public Dictionary<int, ChanceNote> Chances { get; set; } = new();
+    public DateTime ChancesFrom { get; set; }
+
+    /// <summary>The match the game last showed a win chance for, until it is counted, and that chance in percent.</summary>
+    public string ShownMatch { get; set; } = "";
+    public double ShownChance { get; set; }
 }

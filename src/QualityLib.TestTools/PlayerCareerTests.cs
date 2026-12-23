@@ -24,15 +24,16 @@ internal static class PlayerCareerTests
     }
 
     private static Transform? Page => Active<RectTransform>().FirstOrDefault(r => r.name == PageName);
-    private static RectTransform[] Parts(string name) => Page is { } page ? page.GetComponentsInChildren<RectTransform>().Where(r => r.name == name).ToArray() : Array.Empty<RectTransform>();
-    private static string[] Texts(Component? of) => of == null ? Array.Empty<string>() : of.GetComponentsInChildren<TMP_Text>().Select(t => t.text).ToArray();
-    private static string[][] Rows() => Parts("Row").OrderByDescending(r => r.position.y).Select(r => Texts(r)).ToArray();
+    internal static RectTransform[] Parts(string name) => Page is { } page ? page.GetComponentsInChildren<RectTransform>().Where(r => r.name == name).ToArray() : Array.Empty<RectTransform>();
+    internal static bool Says(string start) => Texts(Page).Any(t => t.StartsWith(start));
+    internal static string[] Texts(Component? of) => of == null ? Array.Empty<string>() : of.GetComponentsInChildren<TMP_Text>().Select(t => t.text).ToArray();
+    internal static string[][] Rows() => Parts("Row").OrderByDescending(r => r.position.y).Select(r => Texts(r)).ToArray();
 
     // The game keeps its page after leaving it, so look for the player as well.
     private static bool IsOn(DataPlayer player) => GamePages.Current is not ("home" or PageName) && Active<Player>().Any(p => p._player?.Id == player.Id);
-    private static Button? CareerButton() => Active<Player>().SelectMany(p => p.GetComponentsInChildren<Button>()).FirstOrDefault(b => b.name == ButtonName);
+    internal static Button? CareerButton() => Active<Player>().SelectMany(p => p.GetComponentsInChildren<Button>()).FirstOrDefault(b => b.name == ButtonName);
 
-    private static IEnumerable<Wait> OpenProfile(DataPlayer player)
+    internal static IEnumerable<Wait> OpenProfile(DataPlayer player)
     {
         GamePages.Open("home");
         yield return PageReady("home", 0.5f);
@@ -41,7 +42,7 @@ internal static class PlayerCareerTests
         yield return Wait.Pause(0.3f);
     }
 
-    private static IEnumerable<Wait> OpenCareer(DataPlayer player, string tab)
+    internal static IEnumerable<Wait> OpenCareer(DataPlayer player, string tab)
     {
         foreach (var wait in OpenProfile(player)) yield return wait;
         var button = CareerButton() ?? throw new TestFailed("the player's page has no Career button");
@@ -50,11 +51,11 @@ internal static class PlayerCareerTests
         foreach (var wait in Pick(tab)) yield return wait;
     }
 
-    private static IEnumerable<Wait> Pick(string tab)
+    internal static IEnumerable<Wait> Pick(string tab)
     {
         Click($"Tab {tab}");
         yield return Wait.Pause(0.1f);
-        Check(Parts($"Tab {tab}").Single().Find("Here") != null, $"{tab} isn't marked as the open tab");
+        Check(Parts($"Tab {tab}").Single().Find("Here")?.gameObject.activeSelf == true, $"{tab} isn't marked as the open tab");
     }
 
     /// <summary>Someone who played in a finished tournament.</summary>

@@ -10,27 +10,44 @@ namespace QualityLib;
 /// <summary>Small buttons at the top of the screen while a career is open.</summary>
 public static class ScreenButtons
 {
-    private sealed record Entry(string ModId, string Caption, Action OnClick, Func<bool>? Visible);
+    /// <param name="Page">The only page it belongs to, or null for all of them.</param>
+    /// <param name="At">Its place on that page, or null for the bar at the top.</param>
+    internal sealed record Entry(string ModId, string Caption, Action OnClick, Func<bool>? Visible, string? Page = null, ButtonColor Color = ButtonColor.Green, Vector2? At = null)
+    {
+        internal NativeButton? OnPage;
+    }
 
-    private const float MinWidth = 120f, Height = 36f, Gap = 8f;
+    private const float Height = 36f, Gap = 8f;
     private static readonly List<Entry> Entries = new();
     private static RectTransform? _bar;
     private static string _shown = "";
 
     /// <summary>Adds a button. It hides by itself in the main menu, in a watched match and while the options menu is open.</summary>
     /// <param name="visible">Checked a few times a second. Leave it out to always show the button.</param>
-    public static void Add(string modId, string caption, Action onClick, Func<bool>? visible = null)
+    public static void Add(string modId, string caption, Action onClick, Func<bool>? visible = null) => Add(new(modId, caption, onClick, visible));
+
+    internal static void Add(Entry entry)
     {
-        if (string.IsNullOrEmpty(modId)) throw new ArgumentException("Pass your plugin's id.", nameof(modId));
-        Entries.Add(new(modId, caption, onClick, visible));
+        if (string.IsNullOrEmpty(entry.ModId)) throw new ArgumentException("Pass your plugin's id.");
+        Entries.Add(entry);
+        _page = default;
     }
 
-    internal static void Redraw() => _shown = "\n"; // Never matches, so everything is drawn again.
+    internal static void Redraw()
+    {
+        _shown = "\n"; // Never matches, so everything is drawn again.
+        foreach (var entry in Entries)
+        {
+            if (entry.OnPage is { Exists: true } old) old.Remove();
+            entry.OnPage = null;
+        }
+        _page = default;
+    }
 
-    private static (IntPtr Page, IntPtr About) _page;
+    private static (IntPtr Page, IntPtr About) _page; // Squad also shows other teams, and is then the same page about something else.
     private static int _frame;
 
-    /// <summary>These buttons are not part of a page, so they have to go in the same frame as the page they belong to.</summary>
+    /// <summary>Runs at the end of every frame, so that a button goes in the same one as the page it belongs to.</summary>
     internal static void Tick()
     {
         if (Entries.Count == 0) return;
@@ -45,7 +62,11 @@ public static class ScreenButtons
     internal static void Refresh()
     {
         if (Entries.Count == 0) return;
-        var show = !ModMenu.IsOpen && GamePages.IsOpen ? Entries.Where(IsVisible).ToList() : new();
+        var page = GamePages.Current;
+        var here = page == null ? new() : Entries.Where(e => (e.Page == null || e.Page == page) && IsVisible(e)).ToList();
+        ShowOnPages(here);
+
+        var show = ModMenu.IsOpen ? new() : here.Where(e => e.At == null).ToList();
         var now = string.Join("\n", show.Select(e => e.ModId + e.Caption));
         if (now == _shown && (_bar != null || show.Count == 0)) return;
         _shown = now;
@@ -53,20 +74,32 @@ public static class ScreenButtons
         _bar = null;
         if (show.Count == 0) return;
 
-        _bar = Ui.Empty(Overlay.Root, "ScreenButtons");
+        // In the game's own bar, so windows cover them like the rest of it. The iamgri mod draws its own over that.
+        var bar = OtherMods.IsLoaded("com.gri.emskin") ? Overlay.Root : MainWindows._instance._nameWindow.transform.parent.parent;
+        _bar = Ui.Empty(bar, "ScreenButtons");
         _bar.anchorMin = _bar.anchorMax = _bar.pivot = new Vector2(0.5f, 1f);
         _bar.anchoredPosition = new Vector2(190f, -22f); // Between the page title and the notifications.
         var x = 0f;
         foreach (var entry in show)
         {
-            var (rect, caption) = Ui.Button(_bar, entry.Caption, entry.Caption, Ui.Kind.Main, entry.OnClick);
-            caption.fontSize = 18f;
-            caption.textWrappingMode = TextWrappingModes.NoWrap;
-            var width = Mathf.Max(MinWidth, Mathf.Ceil(caption.GetPreferredValues(caption.text, 1000f, 0f).x) + 36f);
-            Ui.Place(rect, x, 0f, width, Height);
+            var button = NativeUi.Button(_bar, entry.Caption, entry.OnClick, entry.Color);
+            var width = button.Seen.x;
+            button.Place(x, 0f, width, Height);
             x += width + Gap;
         }
         _bar.sizeDelta = new Vector2(x - Gap, Height);
+    }
+
+    // These are part of their page, so they leave with it by themselves.
+    private static void ShowOnPages(List<Entry> here)
+    {
+        foreach (var entry in Entries)
+        {
+            if (entry.At is not { } at) continue;
+            var show = here.Contains(entry);
+            if (show && entry.OnPage is not { Exists: true }) entry.OnPage = NativeUi.Button(MainWindows._instance._currentWindow.transform, entry.Caption, entry.OnClick, entry.Color).Place(at.x, at.y);
+            if (entry.OnPage is { Exists: true } button && entry.Page == GamePages.Current && button.Visible != show) button.Visible = show;
+        }
     }
 
     private static bool IsVisible(Entry entry)

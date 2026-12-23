@@ -42,7 +42,7 @@ internal static class TeamPageTests
         yield return Wait.Until(() => GamePages.Current == PageName && Title.Contains(team.Name) && Parts($"Tab {tab}").Length == 1, "the page about the team", 5f);
         Click($"Tab {tab}");
         yield return Wait.Pause(0.1f);
-        Check(Parts($"Tab {tab}").Single().Find("Here") != null, $"{tab} isn't marked as the open tab");
+        Check(Parts($"Tab {tab}").Single().Find("Here")?.gameObject.activeSelf == true, $"{tab} isn't marked as the open tab");
     }
 
     private static string Fact(string label)

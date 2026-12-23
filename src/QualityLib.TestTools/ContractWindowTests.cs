@@ -47,7 +47,8 @@ internal static class ContractWindowTests
                 yield return Wait.Pause(0f);
 
                 var box = Overlay.Root.Find("ModOptionsWindow/Box").GetComponent<RectTransform>();
-                var fill = box.Find("Fill")?.GetComponent<Image>();
+                // The game's windows have a blurred picture of the page behind them.
+                var fill = box.Find(style == MenuStyle.EM26 ? "bg (1)" : "Fill")?.GetComponent<Image>();
                 Check(fill != null && fill.isActiveAndEnabled && !fill.canvasRenderer.cull
                     && fill.color.a == 1f && fill.canvasRenderer.GetColor().a == 1f,
                     $"{style} Contracts did not draw an opaque background");
@@ -82,7 +83,7 @@ internal static class ContractWindowTests
                 Click("Monthly wage");
                 Click("Above market value");
                 var percent = box.GetComponentInChildren<TMP_InputField>();
-                percent.text = "10000";
+                percent.text = "100"; // More than the budget together, but nobody over the limit for one offer.
                 percent.onEndEdit.Invoke(percent.text);
                 yield return Wait.Pause(0f);
                 // Changing the wage can draw the window again, so look its parts up again.

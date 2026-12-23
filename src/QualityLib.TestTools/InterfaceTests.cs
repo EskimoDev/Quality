@@ -80,13 +80,24 @@ internal static class InterfaceTests
             old.onClick.Invoke();
             Check(!old.gameObject.activeInHierarchy, "the previous page was still active");
             Check(Shown("Page Home")!.image.canvasRenderer.GetColor().a == 0f, "a page tab flashed white");
-            Shown("Style")!.onClick.Invoke();
-            var list = Shown("ListCatcher")!;
-            var lights = list.GetComponentsInChildren<Image>().Where(i => i.name == "Hover").ToList();
-            Check(lights.Count == 2 && lights.All(i => i.canvasRenderer.GetColor().a == 0f), "a list item flashed white");
-            Escape();
-            Check(!list.gameObject.activeInHierarchy && Shown("Style") != null, "Escape didn't close just the list");
-            Same(style.ToString(), Shown("Style")!.GetComponentInChildren<TMP_Text>().text, "choice after Escape");
+            if (style == MenuStyle.EM26)
+            {
+                Check(BuiltInCommands.OpenDropdown("Style") && StyledDropdown.IsListOpen, "the game's list didn't open");
+                Escape();
+                Check(!StyledDropdown.IsListOpen, "Escape didn't close the list");
+            }
+            else
+            {
+                Shown("Style")!.onClick.Invoke();
+                var list = Shown("ListCatcher")!;
+                var lights = list.GetComponentsInChildren<Image>().Where(i => i.name == "Hover").ToList();
+                Check(lights.Count == 2 && lights.All(i => i.canvasRenderer.GetColor().a == 0f), "a list item flashed white");
+                Escape();
+                Check(!list.gameObject.activeInHierarchy, "Escape didn't close the list");
+            }
+            var box = BuiltInCommands.Active<RectTransform>().SingleOrDefault(r => r.name == "Style" && r.GetComponent<Selectable>() != null);
+            Check(ModMenu.IsOpen && box != null, "Escape closed more than the list");
+            Same(style.ToString(), box!.GetComponentInChildren<TMP_Text>().text, "choice after Escape");
             yield return Wait.Pause(0f);
             Escape();
             Check(Shown("Close") == null, "the page stayed open");

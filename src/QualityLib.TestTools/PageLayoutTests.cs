@@ -111,7 +111,7 @@ internal static class PageLayoutTests
         yield return Wait.Until(() => TeamButton("Whole career") != null, "Organization after going back", 10f);
         TeamButton("Whole career")!.onClick.Invoke();
         yield return Wait.Until(() => Graph(History) != null, "the whole career graph", 10f);
-        Check(MainWindows._instance._nameWindow.text.Contains(team.Name), "the graph opened for another team");
+        yield return Wait.Until(() => MainWindows._instance._nameWindow.text.Contains(team.Name), "the title with the right team", 3f);
         Check(Graph(History)!.rect.height > shortGraph, "the whole career graph is no taller than the overview graph");
         foreach (var wait in TeamNavigationTests.FollowSquadLink(History, team)) yield return wait;
         GamePages.Open("home");

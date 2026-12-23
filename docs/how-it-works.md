@@ -31,9 +31,17 @@ Every match that isn't watched to the end passes through `MatchesEngine.Generate
 
 The window before a match, `PopupStartDebugMatch`, shows `GlobalValues.CurrentMatch`. The day check opens it for the main team only (`GlobalValues.TryGetTodayMatch`). Like that window, the match report takes a team's results from the game's own list, `TeamStatsDatabase.Get(id).OverAll._matchHistory`, with the oldest first and without scrims. Two teams have met in the matches that are in both lists. `MatchStorage` keeps only a few months in memory, so older matches are read from disk.
 
+`Init` of that window keeps the chance it shows in `_team1SeriesChance`, seen from the first team. **How often you really win** notes it there and counts the match when `RecordMatchResults` has run. `EndMatch` saves the career before mods hear of the result, so the noted chance is kept with the career too, and a match that was over but not counted yet is counted when the career opens. `ByTechicalIssue` marks a walkover. The game also sets it while a match is being watched.
+
 `DataTournament.RecordResults` puts every match in `MatchIdList`, but returns before `RecordTournamentStats` for a qualifier (`TypeMatch.QUALIFICATION`). `TeamsStats` and `PlayersStats` therefore leave qualifiers out, and so do Quality's ratings and map shares. The report also leaves qualifiers out of the last results and earlier meetings. A tournament counts in full if it ended in the period or is still going on.
 
 A watched match is a real simulation in `SimMod.dll`. Every bullet, grenade and bomb blast goes through `SimManager.PerformShooting`, so the side that must lose is made to miss there. If you leave early, the remaining maps go through `GenerateSeriesMaps`.
+
+### Rounds and tactics
+
+`TacticsUsageStats.records` has the last 30,000 rounds with the tactic, side, map, opponent and purchases. It is one list for all careers, saved outside the career's folder, so going back to a backup doesn't change it. **How your tactics do** takes the rounds whose match is in the open career's `MatchStorage`, with the same opponent. A full list keeps its length, so the page looks at the newest round to see that something was added. After opening an old month it waits ten frames before it counts on.
+
+In a skipped match the tactic has no effect. `MatchAIGenerator` works out the round, and then `QuickMatchTacticsRecorder.Record` picks a random tactic from a strategy for that side and purchase. It leaves `opponentTacticId` empty. The page therefore counts a round only if its map was watched (`MapRecord.CountsAsLiveSim`) or it names the opponent's tactic. The second check is for a map you leave early, which the game can mark as skipped as a whole.
 
 ## Offers
 
@@ -41,7 +49,7 @@ A watched match is a real simulation in `SimMod.dll`. Every bullet, grenade and 
 
 `TransferOfferPopup.InitByOffer` uses a positive `CounterOffer` for the fee. In a contract reply that figure is a wage, but `ContractOfferPopup.InitByOffer` passes the old salary to `SetupWindow`. QualityLib changes the arguments there. It also uses an outstanding wage or length demand, or raises a short term to the minimum the player checks when answering. The loan term is fixed. The first contract after a transfer still starts with a blank wage.
 
-Bulk renewals use the same first offer as `ContractOfferPopup.CreateOffer`. Its full-time length is 3–60 months and the wage limit is twice the main wage budget. The game's window would send an offer of $0, but the bulk window leaves that person out. Academy players stay in the academy. The market column uses the base `ComputeWage` used by `ScoutAdvisor`, before its term adjustment and scout estimate. On payday `UserEventEngine.PayAcademyWages` takes the academy's wages from `DataFinances.Academy`, and `FinancesEventEngine.CoverAcademyWageDebt` then takes whatever is missing there from the club's `WageBudget`. So the two only have separate budgets while the academy's purse has money.
+Bulk renewals use the same first offer as `ContractOfferPopup.CreateOffer`. Its full-time length is 3–60 months and the wage limit is twice the main wage budget. `ValidateInputs` turns down a wage over that limit with a warning and doesn't lower it, so the bulk window leaves that person out too. The game's window would send an offer of $0, and the bulk window doesn't. Academy players stay in the academy. The market column uses the base `ComputeWage` used by `ScoutAdvisor`, before its term adjustment and scout estimate. On payday `UserEventEngine.PayAcademyWages` takes the academy's wages from `DataFinances.Academy`, and `FinancesEventEngine.CoverAcademyWageDebt` then takes whatever is missing there from the club's `WageBudget`. So the two only have separate budgets while the academy's purse has money.
 
 `GlobalValues.CurrentDate` is also a clock: it moves on by minutes while a career is open. Compare days with `CurrentDate.Date`.
 
@@ -49,6 +57,16 @@ Bulk renewals use the same first offer as `ContractOfferPopup.CreateOffer`. Its 
 
 `CreateContractOffer` puts each offer in `DataOffers.ContractOffers` and writes an outgoing email carrying the offer's ID. The offer goes in first, and `EmailAuthorFactory.Create` throws if the player or their team has no `Nick`. The bulk window leaves those people out. If the email still fails, it takes the offer out again and doesn't count it as sent. `CreateContractOffer` leaves morale alone when it sends. `TickDueContractOfferReplies` checks each offer's own reply date and can answer several in one day. `OfferResponseEngine` can add a refusal to `DataOffers.BanPlayers`. It stops the game's next offer until that ban expires.
 `ContractOfferPopup.CreateOffer` starts a fresh offer for personal terms and carries over only the agreed transfer fee. It carries the last counter-offer forward only within the personal talks.
+
+## Fixed monthly costs
+
+Wages are the only cost the game books every month. On the 1st, `UserEventEngine.CheckEvents` takes the `Salary` of everyone in the main team and staff from the club's `WageBudget`. That is the list `GetFirstTeamPayroll` gives, but its code is compiled into `CheckEvents`, so a hook on it doesn't see payday. The academy follows, as described under [Offers](#offers).
+
+`FinancesEventEngine.FinanceToBudgetMap` says which budget pays for what: `TRANSFER` for transfer and loan fees, and `OPERATIONAL` for travel, hotels, the shop, ended contracts, events and fines. Those are all booked once, when they happen. Nothing in the map uses `MARKETING`. **How long the money lasts** therefore only counts wages.
+
+Quality's Home panels with a state, such as this one, are checked again on the frame after a budget or squad change while Home is open.
+
+They are also checked at the end of each day, after the `DayAdvance.After` handlers. `MainWindows.NextDayEvent` fills an open Home while the day is still being worked out, which is before **Loan watch** looks at the day's matches.
 
 ## Academy age
 
@@ -60,15 +78,30 @@ Bulk renewals use the same first offer as `ContractOfferPopup.CreateOffer`. Its 
 
 ## Quality's own screen layer
 
-The options menu and screen buttons live on their own canvas, above the game's. The EM26 style reads the frame around the squad on Home and the image, lettering and hover settings of Continue. If it can't find them, it draws its own.
+The options menu lives on its own canvas, above the game's. Screen buttons are in the game's bar at the top. The EM26 style reads the frame around the squad on Home and the image, lettering and hover settings of Continue. If it can't find them, it draws its own.
 
-All menu windows use the same solid background in each style, including windows with a fixed action beside Close.
+In the EM26 style, the menu and its windows are a copy of the game's message window, with the game's own lists, tick boxes, sliders and text boxes in them. See [copying the game's interface](#copying-the-games-interface). The page behind them is blurred, so nothing on it can be read through the window. Before a career has been opened, and in the System style, they are drawn on a solid background instead.
 
 Startup messages wait for a game font before they appear.
 
 `SettingsWindow.OnEnable` gives Quality the Settings page. DOTween's `LateUpdate` checks it after clicks, since a page can still be active when another has taken its place.
 
 Hotkeys are read from DOTween's `Update`. Several game windows check Escape in their own `Update`, and `StyledDropdown` also gets `OnCancel`. Quality keeps the press for the whole frame, whichever runs first.
+
+## Copying the game's interface
+
+[`NativeUi`](native) looks up a part on one of the game's pages, open or not, and copies it into a holder that is switched off, so nothing in it wakes up. There it takes out every script that isn't Unity's own, except the few that do the work, such as `StyledDropdown` and `DiagramWithGradLine`. Clicks get a new event, because a copied one still calls the original. The cleaned copy is kept, and later parts are made from it, also in the main menu.
+
+The sources are fields where possible, such as `SettingsWindow._musicSlider`, `StatisticTeams._rows` and `PopupCreator._notification`. If one is gone after an update, only that part is drawn instead.
+
+`MainWindows` doesn't close the last three pages, but parks them 100,000 to the right. So a page can be active while the player looks at another one. What is on a page moves away with it. The buttons in the bar at the top belong to no page, so `ScreenButtons` looks at `_currentWindow` at the end of every frame.
+
+The game's question and message windows are used directly, through `PopupCreator.ShowConfirmation` and `ShowInfoPopup`. Its tooltips come from a `StatusTooltip` on the part.
+## The menu on a person
+
+`UserContextMenuInput` finds the person under a right-click and calls `UserContextMenuBuilder.ShowFor`. `BuildItems` makes the list, `ShowFor` looks up every label and hint in the game's translations, and `UserContextMenu.Show` draws it. A mod's caption isn't in those tables, so QualityLib remembers the list after `BuildItems` and adds to it just before `Show`. The quick filter in Scouting uses `Show` too, with a list of its own, which is left alone.
+
+`Show` makes a row for every item, 30 high, and sets the height from their number. `Place` opens the menu to the other side of the mouse at the right and bottom edge, then keeps it inside the screen.
 
 ## Sharing the game with other mods
 
@@ -87,6 +120,18 @@ In the open conversation, `TalkContent.Renew` still calls `TalkChatRow.Init` for
 ## Saved players
 
 `DataSavedUsers.Saved` has the players and staff starred in Scouting, as link ids. `LinkHelper.ResolveUserLink` finds the person. `ScoutingVisibility.IsHiddenFromScout` compares a player's rating with the scout's level. `ScoutingQuickFilter` asks it before it looks at sales, loans and players who want to leave, but `ScoutingRow` shows the club and the end of the contract to everyone. **Watch my saved players** does the same. What it already told is kept with the career, in `Mods/eskimodev.quality.json`.
+
+## Finding players
+
+`ScoutingRow` shows a question mark for the price and the wage if `ScoutingVisibility.IsHiddenFromScout` says so, and the rest of the row to everyone. The number filters of the page (`MemberScouting.IsFitFilters`) don't ask, so there a hidden wage can be found by moving the limit. `PlayerSearch` leaves those players out instead. It uses the game's functions for each fact: `PlayerScouting.GetDisplayPrice`, `ContractHelper.GetContractMonthsRemaining` and `NationalityBarrier.GetRegion`. It compares them with the limits itself, because `IsFitFilters` reads its limits from the controls on the page.
+
+## Scout reports
+
+`ScoutEventEngine.TryScoutReport` counts the days and sends the report on the 14th. The scout must not be ill, injured, away, Crushed or in Burnout, and needs at least 1 in Evaluation. If something is missing, no email comes and the count starts again. The report doesn't look at the season, the tutorial or the room in the inbox. Above 500 emails, `DataEmails.Add` drops the oldest one that needs no answer.
+
+`CollectReportCandidates` lists free agents and players with at most 14 days left on their contract, rated from 3 below to 5 above `DataTeam.Rating`. That number follows the club's place in the ranking (`TeamRatingDrift`). Players on loan, with a transfer agreed or who have just moved don't count, nor do foreigners in a career with compatriots only. A strong club can therefore have nobody on the list, and then gets no report. The game shuffles the list and takes as many as the scout's Evaluation. `ScoutReports.LeftOut` takes players off the list before that and never adds any, so the report can't name anyone the game wouldn't have named by itself. `SendScoutReportEmail` writes the email straight after, and QualityLib adds a line to it if nobody was left.
+
+`NationalityBarrier.GetRegion` gives the region that the Scouting page filters by. Scout tips in Talk come from `ScoutChatFeed`, which gets its players from the other clubs' weekly transfer checks.
 
 ## Skipping
 
@@ -115,9 +160,15 @@ The button itself doesn't check the squad or the money. `TickDueTransfers` check
 ### What runs out
 
 - `TickPlayerContractExpiries` and `TickStaffContractExpiries` end a contract on its `EndDate`. A player's contract waits while the club plays a tournament, and one with an agreed deal waits for that. A CEO gets five more years instead.
-- A loan is a `MemberContract` of type `LOAN`. `LoanParentTeamId` is the club that lent the person, but it stays filled in after the loan, so check the type first. `LoanEngine.ResolveLoanParentId` also covers loans without it. The return is a new contract and can wait for a tournament too.
+- A loan is a `MemberContract` of type `LOAN`. `LoanParentTeamId` is the club that lent the person, but it stays filled in after the loan, so check the type first. `LoanEngine.ResolveLoanParentId` also covers loans without it. The return is a new contract and can wait for a tournament too. **Loan watch** tells one loan from the next by the `Id` of the contract's `CurrentOffer`, which is saved with the career.
 - `CheckPromises` breaks a promise on its `FinishDate`, so the day before is the last one to keep it.
 - `DataSponsor` has no end date. `NextDateAvailable` is when a sponsor that refused can be asked again.
+
+### Who was where
+
+- `MemberContract.History` gets an entry when someone changes clubs, not for a renewal. `Departures` gets one when they leave without a new club. `TransferDate` is the day it happened in both, and `TeamOutput` the club they left. The end of a loan is an entry in `History` too.
+- The contracts a career starts with aren't in `History`, and their start dates are made up.
+- A move between a club and its academy isn't noted anywhere. The Roster tab then only has the monthly line-ups to go by.
 
 ### Requests in Talk
 
@@ -147,6 +198,8 @@ The game keeps only one past year open at a time (`GetMaxColdChunks`), so a ques
 
 The game adds up players by tournament only, so `Ratings.InLastDays` goes through the maps of each match (`MapOverallRecord._playerStats`). It reads each match once, for at most 10 milliseconds when asked and 4 in each frame after that. Matches and maps are in a file for each month, and opening one holds up a frame.
 
+`InDepth` goes through the same maps for **In depth** on the career page, from now back in time. `MapRecord.AddRoundStats` adds each round to the player's map. It keeps rounds won by side (`_statsBySide`) and by purchase (`_roundPerformanceByType`), the first kill and first death by side (`EntryStats`) and clutches by the number of opponents. Kills, damage and KAST are for the whole map, and `RoundPerformance.Kills` is never filled in, so there can't be a rating for a side or for pistol rounds. In a skipped match the time to a kill is a random number and no kill is a trade. It opens one month at a time with ten frames in between, works for at most 8 milliseconds a frame, and stops when the page draws something else.
+
 `DataTournaments.ActiveTournaments` only has tournaments that end this year. A tournament starts on its `DateStart`, which the game works out from `DateEnd` and its stages. Season totals count a whole tournament in its end year. Older Quality totals that could count a New Year tournament twice are read again, one year at a time.
 
 `StatisticEngine.OnNextDayHandler` notes the ranking on the first day of a month only. Team links open Squad. `SquadWindow.Init` sets the team ID and calls `Renew` through the game's virtual table. Quality adds Overview after Details, beyond the status bars if it needs more room. Details opens Organization. `OrganizationWindow.Renew` fills the graph and calls `SetupMatches`, where Quality adds the graph buttons. On Statistics they are added after `StatisticTeams.OnRowClickHandler`.
@@ -175,7 +228,11 @@ Nearly all the other time is `ContractEngine.NextDay`, the other clubs' transfer
 
 The game seeds its dice for each day, so the same career always plays out the same way. The test `speed: a week ends the same` relies on that: it compares every player and club after a week with and without the change, and works out every remembered answer again.
 
-Use `bench days 28`, `bench load 2`, `bench save 3`, `bench pages` and `bench frames 30` from the [test tools](test-tools) to measure.
+`MemberScouting.Renew` fills the Scouting list on every opening, search, filter and sort. It calls `PlayerScouting.BeginPass`, which empties the page's own `_priceCache`, so that cache only helps within one pass. Then `GetDisplayPriceCached` asks `GetEffectiveMarketRate` for each player. That works out `TransferCost` twice, and `GetPlayerRankOnTeam` lists and sorts the whole club with its academy again for each of its players.
+
+A price depends on the date, contract, age, roles, skills, results, titles, a wish to leave, the price list, the club's budget and ranking points, and the rank in the club. Many of those are fields the game writes directly, so no hook can say when one changes. `Speed.FasterScouting` therefore remembers ranks and ratings for one pass only, and `TransferCost` only within one price. A pass is a single call in one frame. The next one starts empty, and nothing is remembered while a day passes. Only calls from `GetDisplayPriceCached` get a remembered answer. The rows on screen and deals always ask the game.
+
+Use `bench days 28`, `bench load 2`, `bench save 3`, `bench pages`, `bench scouting 10` and `bench frames 30` from the [test tools](test-tools) to measure.
 
 Changes that only cheats need, and those for `Left`, `Retired`, `Injured` and `TournamentFinished`, are attached the first time a mod subscribes to their event, not at startup.
 

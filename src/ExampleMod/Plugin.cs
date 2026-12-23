@@ -5,7 +5,10 @@ using QualityLib;
 
 namespace ExampleMod;
 
-/// <summary>A small working mod: gives holidays automatically, can stop a skip on the first of the month, and counts wins in each career.</summary>
+/// <summary>
+/// A small working mod: gives holidays automatically, can stop a skip on the first of the month, counts wins in each career, and has a page
+/// of the game's own parts in <see cref="PlayerFinder"/>.
+/// </summary>
 [BepInPlugin(Id, "Example mod", "1.0.0")]
 [BepInDependency(QualityLib.Plugin.Id, QualityLib.Plugin.ThisOrNewer)]
 public class Plugin : BasePlugin
@@ -38,6 +41,8 @@ public class Plugin : BasePlugin
             if (!weAreFirst && match.Team2Id != GlobalValues.TeamId) return;
             if (match.Team1Score > match.Team2Score == weAreFirst) Log.LogInfo($"Wins with this mod: {++Saved.Value.Wins}");
         };
+
+        _ = new PlayerFinder(Id);
 
         var stoppedOn = 0;
         GameEvents.CareerOpened += () => stoppedOn = 0;

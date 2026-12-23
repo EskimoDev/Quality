@@ -26,6 +26,7 @@ public sealed class Plugin : BasePlugin
         Logger = Log;
         if (!SeparateSaves.AreSeparate) return; // The game is already closing.
         BuiltInCommands.Register();
+        NativeCommands.Register();
         CheatCommands.Register();
         StatsCommands.Register();
         if (Config.Bind("Test tools", "ShowDemoPage", true, "Adds a page with one of every menu control. Turn it off for pictures of the menu.").Value) DemoPage.Add(Config);
@@ -53,6 +54,7 @@ public sealed class Plugin : BasePlugin
         PictureReviewTests.Register();
         MatchReportTests.Register();
         WinChanceTests.Register();
+        WinRecordTests.Register();
         ChartTests.Register();
         ModOrderTests.Register();
         CareerEventTests.Register();
@@ -60,9 +62,11 @@ public sealed class Plugin : BasePlugin
         ShotsTests.Register();
         AutosaveTests.Register();
         ErsHistoryTests.Register();
+        GraphCardTests.Register();
         PlayerCareerTests.Register();
         HallOfFameTests.Register();
         TeamPageTests.Register();
+        RosterTests.Register();
         TeamNavigationTests.Register();
         PageLayoutTests.Register();
         PageRegressionTests.Register();
@@ -71,6 +75,17 @@ public sealed class Plugin : BasePlugin
         StopSkipTests.Register();
         ProblemReportTests.Register();
         NextVersionTests.Register();
+        NativeTests.Register();
+        ScoutReportTests.Register();
+        TacticResultTests.Register();
+        PlayerInDepthTests.Register();
+        TacticAndDepthReviewTests.Register();
+        PlayerSearchTests.Register();
+        LoanWatchTests.Register();
+        OpenHomeTests.Register();
+        RunwayTests.Register();
+        PersonMenuTests.Register();
+        ScoutingSpeedTests.Register();
         Bench.Register(new Harmony(Id + ".bench"));
         new Harmony(Id).CreateClassProcessor(typeof(Runner)).Patch();
         Logger.LogInfo("Ready.");

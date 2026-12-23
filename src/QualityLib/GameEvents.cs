@@ -111,6 +111,8 @@ public static class GameEvents
             PlayerTabs.Forget();
             TopPlayerEmails.Forget();
             RecentMatches.Forget();
+            InDepth.Forget();
+            PlayerSearch.Forget();
             return;
         }
 

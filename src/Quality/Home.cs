@@ -25,6 +25,8 @@ internal sealed class Home
     private readonly ConfigEntry<bool> _around;
     private readonly ErsHistory _history;
     private readonly ComingUp _coming;
+    private readonly LoanWatch _loans;
+    private readonly Runway _runway;
 
     internal Home(ConfigFile file, ErsHistory history)
     {
@@ -41,6 +43,8 @@ internal sealed class Home
         _graph = file.Bind(s, "RankingGraph", Graph.Place, "What the graph of your ranking shows.");
         _around = file.Bind(s, "RankingRivals", false, "Adds the ten teams around you to the graph of your ranking.");
         _coming = new(file, s);
+        _loans = new(file, s);
+        _runway = new(file, s);
         file.SettingChanged += (_, change) => { if (change.ChangedSetting.Definition.Section == s) HomePanels.Refresh(); };
 
         bool IsShown(ConfigEntry<bool> option) => _on.Value && option.Value && !Iamgri.IsHere && GlobalValues.DataTeam != null;
@@ -49,7 +53,10 @@ internal sealed class Home
         HomePanels.Add(Plugin.Id, "Coming Up", HomeColumn.Middle, () => IsShown(_coming.On), _coming.Draw, _coming.State, -1);
         Add("Season", HomeColumn.Left, _season, DrawSeason, 0);
         Add("Squad Ratings", HomeColumn.Left, _squad, DrawSquad, 1);
+        HomePanels.Add(Plugin.Id, "Loan Watch", HomeColumn.Left, () => IsShown(_loans.On) && _loans.HasLoans, _loans.Draw, _loans.State, 1);
+        DayAdvance.After(Plugin.Id, () => { if (IsShown(_loans.On)) _loans.Look(); });
         Add("Maps", HomeColumn.Left, _maps, DrawMaps, 2);
+        HomePanels.Add(Plugin.Id, "How Long the Money Lasts", HomeColumn.Left, () => IsShown(_runway.On), _runway.Draw, _runway.State, 3);
         Add("Top Players", HomeColumn.Middle, _top, DrawTop, 0);
         Add("Player of the Week", HomeColumn.Middle, _week, DrawWeek, 1);
         Add("Next Events", HomeColumn.Middle, _events, DrawEvents, 2);
@@ -70,7 +77,9 @@ internal sealed class Home
             .Toggle("Your ranking", _ranking, "Your place and points over time, who is just above and below you, and how far you are from the Major stages."))
         .Group(() => _on.Value && _ranking.Value, page => page.EnumChoice("   Graph", _graph).Toggle("   Teams around you", _around, $"Shows the {Around} teams closest to you in the ranking in the graph, with their logos."))
         .Group(() => _on.Value, page => page.Toggle("Coming up", _coming.On, "Contracts, loans and promises that run out, and your next tournaments, soonest first. Click a row to open its page."))
-        .Group(() => _on.Value && _coming.On.Value, _coming.AddRows);
+        .Group(() => _on.Value && _coming.On.Value, _coming.AddRows)
+        .Group(() => _on.Value, page => page.Toggle("Loan watch", _loans.On, "Your players on loan at other clubs and the ones you have on loan: matches, EMTV rating and change in skills since the loan began. For loans that are already running, it counts from the first day this is on. Hidden while there are none.")
+            .Toggle("How long the money lasts", _runway.On, "For how many months each budget covers its fixed monthly costs, which are the wages of both teams. Not counted: prizes, sponsors and other income, transfer and loan fees, travel, fines, the shop, and signings or raises still to come."));
 
     internal static DateTime Today => new(GlobalValues.CurrentDate.Ticks);
     private static DateTime NewYear => new(Today.Year, 1, 1);

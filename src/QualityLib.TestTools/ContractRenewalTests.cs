@@ -116,17 +116,37 @@ internal static class ContractRenewalTests
         var budget = DataFinances.WageBudget;
         try
         {
+            // Below the limit of twice the budget the game takes a wage, and above it says no. An offer must never be lowered without a word.
             DataFinances.WageBudget = 0;
+            var market = new ContractRenewals.Terms(24, ContractRenewals.WageRule.Market, 0);
             var broke = ContractRenewals.Read() ?? throw new TestFailed("could not read the test club");
+            var everyone = broke.Members.Where(m => m.Blocked == null && m.MarketWage > 0).OrderBy(m => m.MarketWage).ToList();
             var queued = DataOffers.ContractOffers.Count;
-            broke.Send(broke.Members.Where(m => m.Blocked == null).Select(m => m.Id).ToHashSet(), new(24, ContractRenewals.WageRule.Market, 0));
-            Same(queued, DataOffers.ContractOffers.Count, "game offers without a wage budget");
+            Check(everyone.Count > 1 && everyone.All(m => broke.Wage(m, market) == m.MarketWage && broke.WhyNot(m, market) == "Over the wage limit"), "without a wage budget the offers aren't shown in full with the reason");
+            var none = broke.Send(everyone.Select(m => m.Id).ToHashSet(), market);
+            Same((0, queued), (none.Sent, DataOffers.ContractOffers.Count), "offers sent without a wage budget");
+            Same(everyone.Count, none.LeftOut.Count(o => o.Reason == "Over the wage limit"), "people left out without a wage budget");
 
-            DataFinances.WageBudget = 1;
+            // Enough for the cheapest, not for the most expensive.
+            var (low, high) = (everyone[0], everyone[^1]);
+            DataFinances.WageBudget = (low.MarketWage + 1) / 2;
+            Check(high.MarketWage > 2 * DataFinances.WageBudget, "everyone in the test club earns about the same");
+            var small = ContractRenewals.Read() ?? throw new TestFailed("could not read the test club");
+            var two = new HashSet<string> { low.Id, high.Id };
+            var (planned, _) = small.Project(two, market);
+            Same(planned.Now - low.Wage + low.MarketWage, planned.After, "payroll with only the offer that can be sent");
+            var some = small.Send(two, market);
+            Same(1, some.Sent, "offers sent with a small wage budget");
+            Same("Over the wage limit", some.LeftOut.Single(o => o.Name == high.Name).Reason, "why the other is left out");
+            var only = DataOffers.ContractOffers[queued];
+            Same((low.Id, low.MarketWage), (only.UserId, only.Salary), "the offer that was sent");
+
+            var target = everyone.First(m => m.Group == ContractRenewals.Group.MainTeam && m.Id != low.Id);
+            DataFinances.WageBudget = target.MarketWage;
             var renewals = ContractRenewals.Read() ?? throw new TestFailed("could not read the test club");
-            var member = renewals.Members.First(m => m.Group == ContractRenewals.Group.MainTeam && m.Blocked == null && m.MarketWage > 0);
+            var member = renewals.Members.Single(m => m.Id == target.Id);
             var selected = new HashSet<string> { member.Id };
-            var terms = new ContractRenewals.Terms(100, ContractRenewals.WageRule.AboveMarket, int.MaxValue);
+            var terms = new ContractRenewals.Terms(100, ContractRenewals.WageRule.AboveMarket, 50);
             var (payroll, _) = renewals.Project(selected, terms);
             Check(!payroll.Covered, "the test club should be over its wage budget");
             Career.MaxMorale(GlobalValues.DataTeam);
@@ -140,11 +160,11 @@ internal static class ContractRenewalTests
             Same(offers + 1, DataOffers.ContractOffers.Count, "game offers when payroll is over budget");
             var offer = DataOffers.ContractOffers[offers];
             Same(60, offer.DurationMonth, "the game's maximum full-time term");
-            Same(2, offer.Salary, "the game window's maximum salary with this budget");
-            Same(morale, person.MentalStatus.CurrentStatus, "morale when a happy player receives a low offer");
+            Same((member.MarketWage * 150 + 50) / 100, offer.Salary, "the wage that was offered");
+            Same(morale, person.MentalStatus.CurrentStatus, "morale when a happy player receives an offer");
             var roster = UserEventEngine.GetFirstTeamPayroll(GlobalValues.DataTeam).Snapshot();
             Same(roster.Sum(p => p.Id == offer.UserId ? (long)offer.Salary : p.Contract.Salary), payroll.After, "payroll on the actual offer terms");
-            Same(1, DataFinances.WageBudget, "the wage budget after making an offer");
+            Same(target.MarketWage, DataFinances.WageBudget, "the wage budget after making an offer");
         }
         finally { DataFinances.WageBudget = budget; }
         yield break;
@@ -210,7 +230,7 @@ internal static class ContractRenewalTests
             var reserves = academy.GetAllMembers().Snapshot();
             var now = main.Concat(reserves).Sum(p => (long)(p.Contract?.Salary ?? 0));
             var wages = main.Concat(reserves).Where(p => ids.Contains(p.Id)).ToDictionary(p => p.Id,
-                p => Math.Clamp(p.ComputeWage(club.Id, false), 0, 2 * Math.Max(0, DataFinances.WageBudget)));
+                p => p.ComputeWage(club.Id, false));
             var after = main.Concat(reserves).Sum(p => wages.TryGetValue(p.Id, out var wage) ? (long)wage : (p.Contract?.Salary ?? 0));
             Check(Active<TMP_Text>().Any(text => text.text.StartsWith($"Monthly wages  ${now:N0} now  →  ${after:N0} after")),
                 "the preview did not show the club's monthly payroll and the cost of the selected changes");
@@ -267,11 +287,12 @@ internal static class ContractRenewalTests
         Check(!string.IsNullOrEmpty(mail.Subject) && !string.IsNullOrEmpty(mail.Body), "the outgoing contract email has no subject or body");
     }
 
-    private static Button Find(string name) => Active<Button>().FirstOrDefault(button => button.name == name)
+    private static Button Find(string name) => (Active<Button>().FirstOrDefault(button => button.name == name) ?? Active<Button>().FirstOrDefault(button => Caption(button) == name))
         ?? throw new TestFailed($"could not find the {name} button");
 
     private static void Click(string name)
     {
+        if (OpenDropdown(name)) return;
         var button = Find(name);
         Check(button.interactable, $"the {name} button was disabled");
         button.onClick.Invoke();

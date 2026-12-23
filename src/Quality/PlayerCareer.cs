@@ -10,8 +10,8 @@ namespace Quality;
 /// <summary>A page with everything a player has done: rating, every year, last matches and what they won. It only reads.</summary>
 internal sealed class PlayerCareer
 {
-    private static readonly string[] Parts = { "Rating", "Years", "Matches", "Accolades" };
-    private const int Accolades = 3, Columns = 3;
+    private static readonly string[] Parts = { "Rating", "In depth", "Years", "Matches", "Accolades" };
+    private const int Accolades = 4, Columns = 3;
 
     private readonly ConfigEntry<bool> _on;
     private readonly ModPage _page;
@@ -22,6 +22,7 @@ internal sealed class PlayerCareer
         _on = file.Bind("Ratings", "PlayerCareer", true, "Adds a Career button to every player's page. It opens a page with their rating, years, matches and accolades.");
         _page = ModPages.Add(Plugin.Id, "player-career", page => page.Player is { } player ? $"{player.Nick}: career" : "Career", Draw);
         PlayerTabs.Add(Plugin.Id, "Career", player => _page.Open(player), () => _on.Value);
+        PersonMenu.Add(Plugin.Id, "Career", person => _page.Open(person.Cast<DataPlayer>()), person => _on.Value && GamePages.IsOpen && person.TryCast<DataPlayer>() != null);
         _on.SettingChanged += (_, _) => PlayerTabs.Refresh();
         GameEvents.CareerOpened += () => _part = 0;
     }
@@ -35,7 +36,7 @@ internal sealed class PlayerCareer
     }
 
     internal void AddRow() => ModMenu.Page(Plugin.Id, "Quality").SubPage("Ratings")
-        .Toggle("Player career", _on, "A Career button on every player's page. It opens their rating compared with everyone else, every year, last matches and accolades.");
+        .Toggle("Player career", _on, "A Career button on every player's page, and Career in the menu on a right-click. It opens their rating compared with everyone else, how they do on each map, every year, last matches and accolades.");
 
     private void Draw(ModPage page, Panel panel)
     {
@@ -49,8 +50,9 @@ internal sealed class PlayerCareer
         switch (_part)
         {
             case 0: DrawRating(panel, player); break;
-            case 1: DrawYears(panel, player, honours); break;
-            case 2: DrawMatches(page, panel, player); break;
+            case 1: _inDepth.Draw(page, panel, player); break;
+            case 2: DrawYears(panel, player, honours); break;
+            case 3: DrawMatches(page, panel, player); break;
             default: DrawAccolades(panel, honours, "Nothing won yet. This page lists places in the yearly top 20, MVP awards, Majors, tier 1 and tier 2 wins, and second places in tier 2."); break;
         }
     }
@@ -150,6 +152,7 @@ internal sealed class PlayerCareer
         });
     }
 
+    private readonly PlayerInDepth _inDepth = new();
     private readonly LastMatches _matches = new();
 
     private void DrawMatches(ModPage page, Panel panel, DataPlayer player) =>

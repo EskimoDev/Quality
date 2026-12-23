@@ -1,0 +1,174 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using TMPro;
+using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.UI;
+
+namespace QualityLib;
+
+/// <summary>A table made with <see cref="NativeUi.Table"/>.</summary>
+public sealed class NativeTable : NativePart
+{
+    private const float TitleHeight = 40f, RowHeight = 42f, Side = 10f;
+
+    private readonly Column[] _columns;
+    private readonly Panel.SortedRows? _sorted;
+    private readonly List<RectTransform> _rows = new();
+    private readonly float _width;
+
+    internal NativeTable(Transform into, float width, Column[] columns, Sorting? sorting) : base(Ui.Empty(into, "Table"), true)
+    {
+        if (sorting != null && (sorting.Column < 0 || sorting.Column >= columns.Length)) throw new ArgumentException($"The table has {columns.Length} columns, so it can't be sorted by column {sorting.Column}.", nameof(sorting));
+        _width = width;
+        _columns = Panel.Spread(columns, width);
+        if (sorting != null) _sorted = new(sorting, _columns, Stripe);
+
+        var strip = Ui.Layer(Rect, "Titles", null!, new Color(0f, 0f, 0f, 0.4f));
+        Ui.Place(strip, 0f, 0f, width, TitleHeight);
+        Action mark = () => { };
+        var x = Side;
+        for (var i = 0; i < _columns.Length; x += _columns[i++].Width)
+        {
+            var (index, column) = (i, _columns[i]);
+            if (column.Title == "") continue;
+            var title = Title(strip);
+            var words = title.GetComponent<TMP_Text>();
+            (words.text, words.alignment) = (column.Title, Alignment(column));
+            Ui.Place(title, x, 0f, column.Width, TitleHeight);
+            var (up, down) = (Native.Inside(title, "Up"), Native.Inside(title, "Down"));
+            foreach (var line in new[] { up, down })
+            {
+                line.gameObject.SetActive(false);
+                var end = line == up ? 1f : 0f;
+                (line.anchorMin, line.anchorMax) = (new Vector2(column.Right ? 0.5f : 0f, end), new Vector2(column.Right ? 0.5f : 0f, end));
+                line.anchoredPosition = new Vector2(column.Right ? 0f : line.sizeDelta.x / 2f, 0f);
+            }
+            if (sorting == null) { title.GetComponent<Button>().enabled = false; continue; }
+            title.GetComponent<Button>().onClick.AddListener((UnityAction)(() => Ui.Safely("sorting a table", () =>
+            {
+                sorting.Pick(index, column.Right);
+                _sorted!.Sort();
+                mark();
+            })));
+            mark += () =>
+            {
+                up.gameObject.SetActive(sorting.Column == index && !sorting.Down);
+                down.gameObject.SetActive(sorting.Column == index && sorting.Down);
+            };
+        }
+        mark();
+        Native.Size(Rect, width, Height);
+    }
+
+    /// <summary>How tall the table is with the rows it has now.</summary>
+    public float Height => TitleHeight + _rows.Count * RowHeight;
+
+    /// <summary>Adds a row.</summary>
+    /// <param name="marked">Lights it up the way the game marks the row that is chosen.</param>
+    /// <param name="onClick">Runs when the player clicks the row.</param>
+    public NativeTable Row(Cell[] cells, bool marked = false, Action? onClick = null)
+    {
+        if (cells.Length != _columns.Length) throw new ArgumentException($"The table has {_columns.Length} columns, but the row has {cells.Length} cells.", nameof(cells));
+        var row = Native.Take("TableRow", Rect, Model, Prepare) ?? Drawn();
+        Ui.Place(row, 0f, Height, _width, RowHeight);
+        var fill = row.GetComponent<Image>();
+        fill.color = Stripe(_rows.Count);
+        row.Find("Highlight").gameObject.SetActive(marked);
+        var button = row.GetComponent<Button>();
+        if (onClick != null) button.onClick.AddListener((UnityAction)(() => Ui.Safely("a row", onClick)));
+        else button.enabled = false;
+
+        var first = Native.Inside(row, "Words").GetComponent<TMP_Text>();
+        var texts = new Queue<TMP_Text>(new[] { first });
+        var x = Side;
+        for (var i = 0; i < cells.Length; x += _columns[i++].Width)
+        {
+            var (cell, column) = (cells[i], _columns[i]);
+            if (cell.HasPicture) { Panel.Picture(row, cell, x + (column.Right ? (column.Width - 34f) / 2f : 0f), 4f, 34f); continue; }
+            var text = texts.Count > 0 ? texts.Dequeue() : UnityEngine.Object.Instantiate(first.gameObject, row, false).GetComponent<TMP_Text>();
+            (text.text, text.alignment, text.color) = (cell.Text, Alignment(column), cell.Tone == Tone.Normal ? new Color(1f, 1f, 1f, marked ? 1f : 0.75f) : Panel.Color(cell.Tone));
+            Ui.Place(text.rectTransform, x, 0f, column.Width - (column.Right ? 0f : 6f), RowHeight);
+        }
+        if (texts.Count > 0) first.gameObject.SetActive(false);
+        _sorted?.Add(row, fill, () => cells);
+        _rows.Add(row);
+        Fit();
+        return this;
+    }
+
+    /// <summary>Takes every row out, for example to show the next page.</summary>
+    public void Clear()
+    {
+        foreach (var row in _rows) Ui.Remove(row);
+        _rows.Clear();
+        _sorted?.Clear();
+        Fit();
+    }
+
+    private void Fit() => Rect.sizeDelta = new Vector2(_width, Height);
+
+    private static Color Stripe(int row) => new(0f, 0f, 0f, row % 2 == 0 ? 0f : 0.15f);
+
+    private static TextAlignmentOptions Alignment(Column column) => column.Right ? TextAlignmentOptions.Center : TextAlignmentOptions.MidlineLeft;
+
+    private static Component? Model()
+    {
+        var rows = Native.Page<StatisticWindow>()?._teams?._rows;
+        return rows is { Count: > 0 } ? rows[0] : null;
+    }
+
+    private static void Prepare(RectTransform model)
+    {
+        var row = model.GetComponent<StatisticTeamRow>();
+        var words = row._name.rectTransform;
+        words.SetParent(model, false);
+        words.name = "Words";
+        row._highlight.name = "Highlight";
+        // The original may be marked in a colour that means something on its own page.
+        foreach (var image in row._highlight.GetComponentsInChildren<Image>(true)) image.color = new Color(1f, 0.91f, 0f, image.color.a);
+        for (var i = model.childCount - 1; i >= 0; i--)
+            if (model.GetChild(i) is var child && child.name is not ("Words" or "Highlight")) Native.Drop(child);
+        foreach (var layout in model.GetComponentsInChildren<LayoutGroup>(true)) UnityEngine.Object.DestroyImmediate(layout);
+        foreach (var layout in model.GetComponentsInChildren<LayoutElement>(true)) UnityEngine.Object.DestroyImmediate(layout);
+        model.GetComponent<Button>().onClick = new Button.ButtonClickedEvent();
+        var text = words.GetComponent<TMP_Text>();
+        (text.overflowMode, text.textWrappingMode) = (TextOverflowModes.Ellipsis, TextWrappingModes.NoWrap);
+    }
+
+    private RectTransform Drawn()
+    {
+        IsNative = false;
+        var row = Ui.Box(Rect, "TableRow", Color.clear);
+        Ui.Layer(row, "Highlight", Look.FadeRight, Look.Own);
+        var words = Ui.Text(row, "", 16f, Look.Text);
+        words.name = "Words";
+        (words.overflowMode, words.textWrappingMode) = (TextOverflowModes.Ellipsis, TextWrappingModes.NoWrap);
+        row.gameObject.AddComponent<Button>();
+        return row;
+    }
+
+    private RectTransform Title(Transform strip)
+    {
+        var title = Native.Take("TableTitle", strip, () => Native.Page<StatisticWindow>()?._teams?._sortHeaders?.GetComponentsInChildren<StringTableHeader>(true).LastOrDefault(), model =>
+        {
+            var header = model.GetComponent<StringTableHeader>();
+            (header._ascMarker.name, header._descMarker.name) = ("Up", "Down");
+            model.GetComponent<Button>().onClick = new Button.ButtonClickedEvent();
+            foreach (var layout in model.GetComponents<LayoutElement>()) UnityEngine.Object.DestroyImmediate(layout);
+            model.GetComponent<TMP_Text>().textWrappingMode = TextWrappingModes.NoWrap;
+        });
+        if (title != null) return title;
+        IsNative = false;
+        var words = Ui.Text(strip, "", 14f, Look.Soft);
+        words.raycastTarget = true;
+        words.gameObject.AddComponent<Button>();
+        foreach (var name in new[] { "Up", "Down" })
+        {
+            var line = Ui.Layer(words.transform, name, null!, Look.Accent);
+            (line.anchorMin, line.anchorMax, line.sizeDelta) = (Vector2.zero, Vector2.zero, new Vector2(50f, 4f));
+        }
+        return words.rectTransform;
+    }
+}

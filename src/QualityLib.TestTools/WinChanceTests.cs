@@ -59,7 +59,7 @@ internal static class WinChanceTests
         }
     }
 
-    private static IEnumerable<Wait> OpenReport(PopupStartDebugMatch window)
+    internal static IEnumerable<Wait> OpenReport(PopupStartDebugMatch window)
     {
         ModMenu.Close();
         window.Init();

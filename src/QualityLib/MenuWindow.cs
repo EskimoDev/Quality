@@ -45,6 +45,7 @@ internal static class SettingsButton
         TextFieldTab.Finish();
         // The click that closed Settings may have come after our Update.
         Ui.Safely("the settings button", Refresh);
+        Ui.Safely("screen buttons", ScreenButtons.Tick);
     }
 
     internal static void Redraw()
@@ -106,6 +107,7 @@ internal sealed class MenuWindow
     internal static MenuWindow? Current { get; private set; }
 
     private readonly RectTransform _shade, _box;
+    private readonly TMP_Text? _title;
     private readonly HashSet<BepInEx.Configuration.ConfigFile> _unsaved = new();
     private RectTransform? _body, _list, _content, _side;
     private List<MenuRow> _shown = new();
@@ -122,10 +124,23 @@ internal sealed class MenuWindow
         var root = Overlay.Root;
 
         // Covers the screen, so clicks cannot reach the game underneath.
-        _shade = Ui.Box(root, WindowName, Look.Shade);
-        Ui.Fill(_shade, 0f);
+        if (Look.IsGame)
+        {
+            (_shade, _) = NativeWindow.Take(root);
+            _box = Native.Inside(_shade, "Box");
+            _title = Native.Inside(_box, "Title").GetComponent<TMP_Text>();
+            var cross = Native.Inside(_box, "Close").GetComponent<Button>();
+            cross.name = "X";
+            cross.onClick.AddListener((UnityAction)Close);
+        }
+        else
+        {
+            _shade = Ui.Box(root, WindowName, Look.Shade);
+            Ui.Fill(_shade, 0f);
+            _box = Ui.Framed(_shade, "Box", Ui.Kind.Window);
+        }
+        _shade.name = WindowName;
         _shade.SetAsLastSibling();
-        _box = Ui.Framed(_shade, "Box", Ui.Kind.Window);
         _box.sizeDelta = new Vector2(Width, Height);
 
         var close = Ui.Button(_box, "Close", "Close", Ui.Kind.Main, Close).Rect;
@@ -247,7 +262,7 @@ internal sealed class MenuWindow
         var hasReset = page.Settings.Count > 0;
         if (hasReset)
         {
-            Ui.Place(Ui.Button(_body, "Reset", "Reset page", Ui.Kind.Field, Reset).Rect, Width - Pad - used - FooterButtonWidth, FooterY, FooterButtonWidth, FooterButtonHeight);
+            Ui.Place(Ui.Button(_body, "Reset", "Reset page", Ui.Kind.Side, Reset).Rect, Width - Pad - used - FooterButtonWidth, FooterY, FooterButtonWidth, FooterButtonHeight);
             used += FooterButtonWidth + Gap;
         }
         Ui.Place(_status.rectTransform, Pad, FooterY, Width - Pad * 2f - used, FooterButtonHeight);
@@ -255,13 +270,8 @@ internal sealed class MenuWindow
         var message = page.IsWindow ? null : GameCheck.Message;
         if (Look.IsGame)
         {
-            // A lit strip with the title in the middle, as on the game's own windows.
-            var strip = Ui.Layer(_body, "Strip", Look.FadeOut, new Color(1f, 1f, 1f, 0.035f));
-            Ui.Place(strip, 1f, 1f, Width - 2f, 48f);
-            Ui.Place(Ui.Text(_body, (page.IsWindow ? page.Title : (page.Parent ?? page).Title).ToUpperInvariant(), 22f, Look.Text, TextAlignmentOptions.Center).rectTransform, Pad, 1f, Width - Pad * 2, 48f);
+            _title!.text = (page.IsWindow ? page.Title : (page.Parent ?? page).Title).ToUpperInvariant();
             if (message != null) Ui.Place(Ui.Text(_body, message.Value.Text, 16f, message.Value.IsProblem ? Look.Amber : Look.Soft, TextAlignmentOptions.Center).rectTransform, Pad, 48f, Width - Pad * 2, 30f);
-            var (x26, _) = Ui.Button(_body, "X", "X", Ui.Kind.Plain, Close);
-            Ui.Place(x26, Width - 56f, 1f, 48f, 48f);
         }
         else
         {
@@ -303,7 +313,7 @@ internal sealed class MenuWindow
             var (tab, name) = Ui.Button(side, $"Page {other.Title}", other.Title, Ui.Kind.Tab, () => Show(other), TextAlignmentOptions.MidlineLeft);
             name.color = here || other == page.Parent ? Look.Text : Look.Soft;
             if (here) Highlight(tab, tall);
-            else Hover(tab);
+            else Ui.Hover(tab);
             Ui.Place(tab, indent, y, side.sizeDelta.x - indent, tall);
             y += tall + 4f;
         }
@@ -319,9 +329,7 @@ internal sealed class MenuWindow
                 var above = y > 0f ? 18f : 0f;
                 if (Look.IsGame)
                 {
-                    Ui.Rule(content, 0f, y + above, width);
-                    Ui.Place(Ui.Text(content, "<b>»</b>", 26f, Look.Amber).rectTransform, 0f, y + above - 2f, 24f, 40f);
-                    Ui.Place(Ui.Text(content, $"<b>{header.Text}</b>", 20f, Look.Heading).rectTransform, 26f, y + above, width - 26f, 40f);
+                    NativeUi.Heading(content, header.Text).Place(0f, y + above, width, 40f);
                     Ui.Rule(content, 0f, y + above + 40f, width);
                     return above + 54f;
                 }
@@ -350,7 +358,7 @@ internal sealed class MenuWindow
             case SliderRow slider: AddSlider(slot, slider); break;
             case TextRow text: AddText(slot, text); break;
             case KeyRow key: AddKey(slot, key); break;
-            case ButtonRow button: Ui.Fill(Ui.Button(slot, button.Label, button.Caption, Ui.Kind.Field, () => { button.OnClick(); Changed(); }).Rect, 0f); break;
+            case ButtonRow button: Ui.Fill(Ui.Button(slot, button.Label, button.Caption, Ui.Kind.Side, () => { button.OnClick(); Changed(); }).Rect, 0f); break;
         }
         return Mathf.Max(used, ControlHeight) + Gap;
     }
@@ -367,68 +375,31 @@ internal sealed class MenuWindow
 
     private void AddChoice(RectTransform slot, ChoiceRow row)
     {
-        RectTransform rect = null!;
-        TextMeshProUGUI caption = null!;
+        NativeControl<int> list = null!;
         void Refresh()
         {
             var now = row.Get();
-            caption.text = now >= 0 && now < row.Choices.Count ? row.Choices[now] : "";
+            list.Value = now;
             var quiet = row.Quiet < 0 || now == row.Quiet;
-            caption.color = quiet ? Look.Text : Look.Accent; // Anything changed from its default stands out.
+            list.Rect.GetComponentInChildren<TMP_Text>().color = quiet ? Look.Text : Look.Accent; // Anything changed from its default stands out.
         }
-        (rect, caption) = Ui.Button(slot, row.Label, "", Ui.Kind.Field, () => OpenList(rect, row, Refresh), Look.IsGame ? TextAlignmentOptions.Center : TextAlignmentOptions.MidlineLeft);
-        Ui.Fill(rect, 0f);
-        var arrow = Ui.Text(rect, ">", 20f, Color.white, TextAlignmentOptions.Center).rectTransform;
-        Ui.Place(arrow, ControlWidth - 38f, 10f, 24f, 24f);
-        arrow.pivot = new Vector2(0.5f, 0.5f);
-        arrow.anchoredPosition = new Vector2(ControlWidth - 26f, -ControlHeight / 2f);
-        arrow.localRotation = Quaternion.Euler(0f, 0f, -90f);
-        Refresh();
-    }
-
-    private void OpenList(RectTransform from, ChoiceRow row, Action refresh)
-    {
-        const float item = 42f, most = 8f;
-        CloseList();
-        _list = Ui.Box(_shade, "ListCatcher", Color.clear); // A click anywhere else closes the list.
-        _list.gameObject.SetActive(false);
-        Ui.Fill(_list, 0f);
-        _list.gameObject.AddComponent<Button>().onClick.AddListener((UnityAction)(() => CloseList()));
-
-        var height = Mathf.Min(row.Choices.Count, most) * item + 4f;
-        var frame = Ui.Framed(_list, "List", Ui.Kind.Window);
-        var corner = from.rect;
-        Vector2 below = _shade.InverseTransformPoint(from.TransformPoint(new Vector3(corner.xMin, corner.yMin, 0f)));
-        Vector2 above = _shade.InverseTransformPoint(from.TransformPoint(new Vector3(corner.xMin, corner.yMax, 0f)));
-        var fits = below.y - height - 4f > -Height / 2f; // Inside the window, so the list never covers Close.
-        frame.anchorMin = frame.anchorMax = new Vector2(0.5f, 0.5f);
-        frame.pivot = new Vector2(0f, fits ? 1f : 0f);
-        frame.anchoredPosition = fits ? below + new Vector2(0f, -4f) : above + new Vector2(0f, 4f);
-        frame.sizeDelta = new Vector2(ControlWidth, height);
-
-        var content = Ui.Scroll(frame, 2f, 2f, ControlWidth - 4f, height - 4f);
-        var full = row.Choices.Count <= most ? ControlWidth - 4f : content.sizeDelta.x;
-        content.sizeDelta = new Vector2(full, row.Choices.Count * item);
-        for (var i = 0; i < row.Choices.Count; i++)
+        list = NativeUi.Dropdown(slot, row.Choices, row.Get(), index => { row.Set(index); Refresh(); Changed(); }, (from, now, pick) =>
         {
-            var index = i;
-            var here = i == row.Get();
-            var (rect, name) = Ui.Button(content, row.Choices[i], row.Choices[i], Ui.Kind.Plain, () =>
-            {
-                CloseList();
-                row.Set(index);
-                refresh();
-                Changed();
-            }, TextAlignmentOptions.MidlineLeft);
-            if (here) name.color = Look.Accent;
-            Hover(rect);
-            Ui.Place(rect, 0f, i * item, full, item);
-        }
-        _list.gameObject.SetActive(true);
+            CloseList();
+            // Inside the window, so the list never covers Close.
+            _list = Ui.List(_shade, from, -Height / 2f, row.Choices, now, pick, () => CloseList());
+        }).Place(0f, 0f, ControlWidth, ControlHeight);
+        list.Rect.name = row.Label;
+        Refresh();
     }
 
     internal bool CloseList()
     {
+        if (StyledDropdown.IsListOpen && StyledDropdown._owner is { } owner && owner.transform.IsChildOf(_shade)) // Not one on the page behind.
+        {
+            StyledDropdown.CloseList();
+            return true;
+        }
         if (_list == null) return false;
         Ui.Remove(_list);
         _list = null;
@@ -437,35 +408,39 @@ internal sealed class MenuWindow
 
     private void AddToggle(RectTransform slot, ToggleRow row)
     {
-        Action draw = null!;
+        if (Look.IsGame)
+        {
+            NativeControl<bool> box = null!;
+            void Name() => Native.Inside(box.Rect, "Caption").GetComponent<TMP_Text>().text = row.Get() ? "On" : "Off";
+            box = NativeUi.Toggle(slot, "", row.Get(), on =>
+            {
+                row.Set(on);
+                box.Value = row.Get();
+                Name();
+                Changed();
+            }).Place(0f, 0f, 120f, ControlHeight);
+            box.Rect.name = row.Label;
+            Name();
+            return;
+        }
+
         var rect = Ui.Framed(slot, row.Label, Ui.Kind.Plain);
+        Ui.Place(rect, ControlWidth - 52f, 6f, 52f, 28f);
+        var track = Ui.Layer(rect, "Track", Look.Rounded(14), Look.Field);
+        var knob = Ui.Layer(rect, "Knob", Look.Rounded(11), Color.white);
         rect.gameObject.AddComponent<Button>().onClick.AddListener((UnityAction)(() => Ui.Safely(row.Label, () =>
         {
             row.Set(!row.Get());
             Refresh();
             Changed();
         })));
-        if (Look.IsGame)
-        {
-            // The game's own tick box: a dark square with a green cross.
-            Ui.Place(rect, ControlWidth - 100f, 0f, 100f, ControlHeight);
-            var box = Ui.Layer(rect, "Box", null!, Look.Field);
-            Ui.Place(box, 72f, 6f, 28f, 28f);
-            var cross = Ui.Text(box, "<b>X</b>", 21f, Look.Accent, TextAlignmentOptions.Center);
-            Ui.Fill(cross.rectTransform, 0f);
-            var word = Ui.Text(rect, "", 18f, Look.Soft, TextAlignmentOptions.MidlineRight);
-            Ui.Place(word.rectTransform, 0f, 0f, 60f, ControlHeight);
-            draw = () => { cross.gameObject.SetActive(row.Get()); word.text = row.Get() ? "On" : "Off"; word.color = row.Get() ? Look.Text : Look.Soft; };
-        }
-        else
-        {
-            Ui.Place(rect, ControlWidth - 52f, 6f, 52f, 28f);
-            var track = Ui.Layer(rect, "Track", Look.Rounded(14), Look.Field);
-            var knob = Ui.Layer(rect, "Knob", Look.Rounded(11), Color.white);
-            draw = () => { track.GetComponent<Image>().color = row.Get() ? Look.Main : Look.FieldLine; Ui.Place(knob, row.Get() ? 27f : 3f, 3f, 22f, 22f); };
-        }
-        void Refresh() => draw();
         Refresh();
+
+        void Refresh()
+        {
+            track.GetComponent<Image>().color = row.Get() ? Look.Main : Look.FieldLine;
+            Ui.Place(knob, row.Get() ? 27f : 3f, 3f, 22f, 22f);
+        }
     }
 
     /// <summary>Marks the page that is open.</summary>
@@ -479,22 +454,6 @@ internal sealed class MenuWindow
         Ui.Layer(tab, "Here", Look.Rounded(8), Look.Field).SetAsFirstSibling();
         var bar = Ui.Layer(tab, "Bar", Look.Rounded(2), Look.Accent);
         Ui.Place(bar, 0f, 10f, 4f, tall - 20f);
-    }
-
-    /// <summary>A soft light under the mouse.</summary>
-    private static void Hover(RectTransform rect)
-    {
-        var light = Ui.Layer(rect, "Hover", Look.IsGame ? Look.FadeRight : Look.Rounded(8), Color.white);
-        light.SetAsFirstSibling();
-        var button = rect.GetComponent<Button>();
-        button.targetGraphic = light.GetComponent<Image>();
-        var colors = button.colors;
-        colors.normalColor = colors.selectedColor = new Color(1f, 1f, 1f, 0f);
-        colors.highlightedColor = new Color(1f, 1f, 1f, 0.07f);
-        colors.pressedColor = new Color(1f, 1f, 1f, 0.14f);
-        // Start transparent. Otherwise the first transition fades out a solid white rectangle.
-        button.targetGraphic.canvasRenderer.SetColor(colors.normalColor);
-        button.colors = colors;
     }
 
     private void AddKey(RectTransform slot, KeyRow row)
@@ -519,33 +478,11 @@ internal sealed class MenuWindow
 
     private void AddSlider(RectTransform slot, SliderRow row)
     {
-        const float valueWidth = 96f, knob = 20f;
+        const float valueWidth = 96f;
         var value = Ui.Text(slot, row.Show(row.Get()), 18f, Look.Text, TextAlignmentOptions.MidlineRight);
         Ui.Place(value.rectTransform, ControlWidth - valueWidth, 0f, valueWidth, ControlHeight);
 
-        var root = Ui.Box(slot, "Slider", Color.clear);
-        Ui.Place(root, 0f, 0f, ControlWidth - valueWidth - 12f, ControlHeight);
-        var track = Ui.Layer(root, "Track", Look.Rounded(3), Look.IsGame ? Look.Field : Look.FieldLine);
-        Middle(track, 0f, 6f);
-        var fillArea = Ui.Empty(root, "FillArea");
-        Middle(fillArea, 0f, 6f);
-        var fill = Ui.Layer(fillArea, "Fill", Look.Rounded(3), Look.Accent);
-        var handleArea = Ui.Empty(root, "HandleArea");
-        Ui.Fill(handleArea, knob / 2f, (ControlHeight - knob) / 2f);
-        var handle = Ui.Layer(handleArea, "Handle", Look.Rounded(10), Color.white);
-        handle.GetComponent<Image>().raycastTarget = true;
-        handle.sizeDelta = new Vector2(knob, 0f);
-
-        var slider = root.gameObject.AddComponent<Slider>();
-        slider.fillRect = fill;
-        slider.handleRect = handle;
-        slider.targetGraphic = handle.GetComponent<Image>();
-        slider.minValue = row.Min;
-        slider.maxValue = row.Max;
-        slider.wholeNumbers = row.Whole;
-        slider.value = row.Get();
-
-        slider.onValueChanged.AddListener((UnityAction<float>)(Action<float>)(v => Ui.Safely(row.Label, () =>
+        NativeUi.Slider(slot, row.Get(), row.Min, row.Max, v =>
         {
             // A drag changes the value many times, so the file is written once, when the page closes.
             var files = _page.Files.Where(file => file.SaveOnConfigSet).ToArray();
@@ -554,44 +491,15 @@ internal sealed class MenuWindow
             finally { foreach (var file in files) file.SaveOnConfigSet = true; }
             value.text = row.Show(row.Get());
             Changed();
-        })));
-
-        static void Middle(RectTransform rect, float side, float height)
-        {
-            rect.anchorMin = new Vector2(0f, 0.5f);
-            rect.anchorMax = new Vector2(1f, 0.5f);
-            rect.anchoredPosition = Vector2.zero;
-            rect.sizeDelta = new Vector2(-2f * side, height);
-        }
+        }, row.Whole).Place(0f, 10f, ControlWidth - valueWidth - 12f, 20f);
     }
 
     private void AddText(RectTransform slot, TextRow row)
     {
-        var frame = Ui.Framed(slot, row.Label, Ui.Kind.Field);
-        Ui.Fill(frame, 0f);
-        frame.gameObject.SetActive(false); // The input box needs its parts before it wakes up.
-        var area = Ui.Empty(frame, "TextArea");
-        Ui.Fill(area, 14f, 4f);
-        area.gameObject.AddComponent<RectMask2D>();
-        var text = Ui.Text(area, "", 20f, Color.white);
-        text.textWrappingMode = TextWrappingModes.NoWrap;
-        Ui.Fill(text.rectTransform, 0f);
-
-        var input = frame.gameObject.AddComponent<TMP_InputField>();
-        input.textViewport = area;
-        input.textComponent = text;
-        input.fontAsset = Ui.Font;
-        input.pointSize = 20f;
-        input.lineType = TMP_InputField.LineType.SingleLine;
-        input.targetGraphic = frame.GetComponent<Image>();
-        input.text = row.Get();
-        input.onEndEdit.AddListener((UnityAction<string>)(Action<string>)(v => Ui.Safely(row.Label, () =>
+        NativeUi.TextBox(slot, row.Get(), v =>
         {
-            Hotkeys.EndEdit();
-            if (v == row.Get()) return;
             row.Set(v);
             Changed();
-        })));
-        frame.gameObject.SetActive(true);
+        }).Place(0f, 0f, ControlWidth, ControlHeight).Rect.name = row.Label;
     }
 }

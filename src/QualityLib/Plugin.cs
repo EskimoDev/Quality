@@ -42,6 +42,7 @@ public sealed class Plugin : BasePlugin
         Patch(typeof(ContinueLockPatch), "automatic answers");
         Patch(typeof(ContinueSquadPatch), "automatic answers after squad changes");
         GameEvents.CareerOpened += DayAdvance.WatchBudgets;
+        GameEvents.CareerOpened += Native.Retry;
         Patch(typeof(SettingsPatch), "the button on the Settings page");
         Patch(typeof(SettingsButton), "the button on the Settings page");
         Patch(typeof(EscapePatch), "Escape in the options menu");

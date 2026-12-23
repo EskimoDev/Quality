@@ -87,18 +87,18 @@ internal static class ErsHistoryTests
             foreach (var (at, words) in new[]
             {
                 (0, new[] { $"{new DateTime(first, 1, 1):MMMM yyyy}", "about #1", $"{3000:N0} points", squad[0].Nick }),
-                (2, new[] { $"{new DateTime(first, 3, 1):MMMM yyyy}", "about #2, down 1" }),
+                (2, new[] { $"{new DateTime(first, 3, 1):MMMM yyyy}", "about #2 | down 1" }),
                 (areas.Length - 1, new[] { $"#{table.IndexOf(team) + 1}", $"{team.ERS:N0} points", squad[0].Nick }),
             })
             {
                 var pointer = new PointerEventData(EventSystem.current);
                 var parts = areas[at].GetComponentsInChildren<Selectable>();
                 foreach (var part in parts) part.OnPointerEnter(pointer);
-                yield return Wait.Pause(0f);
+                yield return Wait.Until(() => Shown() != "", $"the card of month {at + 1}", 5f);
                 var shown = Shown();
                 foreach (var word in words) Check(shown.Contains(word), $"month {at + 1} shows \"{shown}\" without {word}");
                 foreach (var part in parts) part.OnPointerExit(pointer);
-                yield return Wait.Pause(0f);
+                yield return Wait.Until(() => Shown() == "", $"the card of month {at + 1} to go", 5f);
             }
 
             // Months from before the career are the game's invention and stay out.
@@ -115,8 +115,7 @@ internal static class ErsHistoryTests
             GamePages.Open("home");
         }
 
-        static string Shown() => string.Join(" | ", Parts("Value").Where(Seen).Select(r => r.GetComponentInChildren<TMP_Text>()).Where(t => Seen(t.rectTransform)).Select(t => t.text));
-        static bool Seen(RectTransform rect) => rect.GetComponent<CanvasRenderer>().GetColor().a > 0f;
+        static string Shown() => string.Join(" | ", GraphCardTests.Texts());
     }
 
     private static Button? ButtonIn<T>() where T : Component =>

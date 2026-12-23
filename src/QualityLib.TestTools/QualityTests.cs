@@ -609,15 +609,20 @@ internal static class QualityTests
         }
     }
 
-    private static IEnumerable<Wait> Skipping()
+    /// <summary>So that only its length can end a skip.</summary>
+    internal static void AnswerEverything()
     {
-        // Everything has an answer, so only the length of the skip can end it.
         Set("UnallocatedFunds", "Transfers");
         foreach (var setting in new[] { "ScoutTips", "BusinessClassFlights", "FiveStarHotels", "PromotionalEvents", "StaffRequests", "BenchedPlayers" }) Set(setting, "Decline");
         Set("LegalCases", "GoToCourt");
         Set("IncomeEmails", "Confirm");
         Set("SponsorGoalRewards", "Confirm");
         foreach (var tier in new[] { "Major", "Tier1", "Tier2", "Tier3", "Tier4" }) Set(tier, "Decline");
+    }
+
+    private static IEnumerable<Wait> Skipping()
+    {
+        AnswerEverything();
         foreach (var wait in SkipLasts(() => 7, "a normal skip")) yield return wait;
         Set("Cheats:Enabled", true);
         Set("LongestSkip", 9);
@@ -668,13 +673,13 @@ internal static class QualityTests
 
     private static IEnumerable<Wait> CheatModeButton()
     {
-        bool Shown() => Overlay.Root.GetComponentsInChildren<UnityEngine.UI.Button>().Any(b => b.name == "Cheats");
+        bool Shown() => BuiltInCommands.Active<UnityEngine.UI.Button>().Any(b => b.name == "Cheats");
         yield return Wait.Pause(0.6f);
         Check(!Shown(), "the Cheats button is on screen with cheat mode off");
         Set("Cheats:Enabled", true);
         Set("CheatMode", true);
         yield return Wait.Until(Shown, "the Cheats button", 3f);
-        Overlay.Root.GetComponentsInChildren<UnityEngine.UI.Button>().First(b => b.name == "Cheats").onClick.Invoke();
+        BuiltInCommands.Active<UnityEngine.UI.Button>().First(b => b.name == "Cheats").onClick.Invoke();
         Check(ModMenu.IsOpen, "the Cheats button didn't open the menu");
         yield return BuiltInCommands.Ready(() => ModMenu.IsOpen && !Shown(), 0.6f);
         ModMenu.Close();

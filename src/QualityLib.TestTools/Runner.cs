@@ -163,7 +163,11 @@ internal static class Errors
         public LogLevel LogLevelFilter => LogLevel.Error | LogLevel.Fatal;
         public void LogEvent(object sender, LogEventArgs e)
         {
-            if ((e.Level & LogLevelFilter) != 0 && e.Source.SourceName != "QualityLib.TestTools") Add($"{e.Source.SourceName}: {e.Data}".Split('\n')[0]);
+            if ((e.Level & LogLevelFilter) == 0 || e.Source.SourceName == "QualityLib.TestTools") return;
+            var lines = $"{e.Source.SourceName}: {e.Data}".Split('\n');
+            // For an error inside a patched game function, what went wrong and where is only on the lines below the message.
+            var keep = lines.Length > 1 && lines[1].StartsWith("Exception:") ? 6 : 1;
+            Add(string.Join(" / ", lines.Take(keep).Select(l => l.Trim())));
         }
         public void Dispose() { }
     }

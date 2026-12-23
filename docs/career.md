@@ -49,6 +49,7 @@ These events are asked each time the game is about to decide something. Return t
 | `People.NeverUnsettled` | `true` | Players in this team never ask for a transfer, playing time or a raise |
 | `People.FullCohesion` | `true` | Players in this team understand each other perfectly |
 | `People.FullyScouted` | `true` | Every skill of every player is shown |
+| `ScoutReports.LeftOut` | `true` | This player isn't in the scout's regular report. If that leaves nobody, the game's own list is used |
 | `Shop.Free` | `true` | Everything in the shop is free |
 | `Shop.Unlocked` | `true` | Every item in the shop can be bought |
 | `DayAdvance.KeepSkipping` | `true` or `false` | Carries on past 7 days, or stops here. `null` leaves the game's limit |
@@ -69,7 +70,35 @@ Negotiations.AlwaysAccepted += offer => !DataTeam.IsOwnedByUser(offer.TeamOutput
 - If one throws, the library logs the error and asks the next mod.
 - `Matches.Outcome` is asked for every team in the world, not only the player's.
 - `Matches.OddsAreChanged(match)` is `true` if an answer to `Matches.Outcome` decides this match, or another mod has changed how the game works out the odds. Check it before you show the game's own odds.
+- `Matches.ResultIsChanged(match)` is also `true` if another mod has changed one of the functions that make or record a result. It can't tell whether that mod only listens there. Check it before you count a result as the game's own.
 - If a buyer can't afford your price, the library covers the shortfall while the club answers and again on sale day. The buyer keeps no unspent advance.
+
+## Find players the fair way
+
+`PlayerSearch.Find` looks for players with the filters of the Scouting page, and doesn't give away what the club's own scout can't see.
+
+```csharp
+var answer = PlayerSearch.Find(new()
+{
+    Roles = PlayerRoles.AWPer | PlayerRoles.Sniper, // One of them is enough
+    AgeTo = 22,
+    PriceTo = 200_000,
+    MonthsTo = 12,
+    Regions = new[] { NationalityBarrier.ERegion.EU, NationalityBarrier.ERegion.CIS },
+    SortBy = PlayerOrder.Rating,
+    Descending = true,
+});
+foreach (var player in answer.Players.Take(5)) Logger.LogInfo($"{player.Player.Nick}, {player.Age}, ${player.Price}");
+if (answer.LeftOut > 0) Logger.LogInfo($"Your scout can't tell the price of {answer.LeftOut} more.");
+```
+
+There are also `AgeFrom`, `PriceFrom`, `MonthsFrom`, `WageFrom`, `WageTo`, `TeamId` and `FreeAgentsOnly`. Anything you leave out sets no limit. Your own players are in the answer too, as on the page. Players who have retired aren't.
+
+- **Hidden means the price and the wage**, as on the Scouting page. `IsHidden` is then `true`, and `Price` and `Wage` are `null`. Free agents and your own players are never hidden.
+- **With a limit on the price or the wage**, hidden players are left out. `LeftOut` says how many fit the rest of the question. If you sort by one of those, they come last.
+- **Take the price and the wage from the answer.** `Player` is the game's own object and knows everything.
+- **You can ask often.** The library keeps the answer for the day. It works it out again after a match or a signing, or when your scout sees more or less. Someone released without a new club can show up a day late.
+- `answer.Has(player)` tells if one player is in it.
 
 ## Training plans
 

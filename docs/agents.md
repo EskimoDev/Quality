@@ -27,6 +27,7 @@ Read this before changing the repository or writing a mod with QualityLib. [`AGE
 | Work with ratings, rankings, past seasons or emails | [Ratings, rankings and panels](stats) |
 | Add a panel to Home or a page of your own | [Panels](stats#panels-on-home-and-before-a-match) and [pages](stats#a-page-of-your-own) |
 | Understand why something happens | [How it works](how-it-works) |
+| Use the game's own buttons, tables and windows | [The game's own parts](native) |
 | Copy a working mod | [`src/ExampleMod`](https://github.com/EskimoDev/Quality/tree/main/src/ExampleMod) |
 
 ## Testing a change

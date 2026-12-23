@@ -108,9 +108,9 @@ internal static class HallOfFameTests
         foreach (var wait in OpenHall()) yield return wait;
         var field = Parts("Dropdown").Single().GetComponent<StyledDropdown>();
         if (field.value != 0) field.SelectOption(0);
-        yield return Wait.Until(() => Parts("Card").Length > 0 && !Texts(Page).Any(t => t.StartsWith("Still")), "the best players", 20f);
+        // The page can still show the five cards of a year for a moment.
+        yield return Wait.Until(() => Parts("Card").Length is > 0 and <= 3 && !Texts(Page).Any(t => t.StartsWith("Still")), "the best players, with at most three large cards", 20f);
         var cards = Parts("Card");
-        Check(cards.Length <= 3, $"{cards.Length} large cards instead of three");
         var row = Texts(cards[0]);
         Check(row.Contains($"#1 {players[0].Nick}"), $"the first card is {string.Join(" | ", row)}");
         Check(!Parts("Row").Any(r => Texts(r).Contains(players[0].Nick)), "the best player is in the list below as well");

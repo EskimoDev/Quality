@@ -44,6 +44,19 @@ foreach (var season in Seasons.Of(player.Id)) // Newest first
 - Past years are read from disk one at a time, a little in every frame, after something first asks for them. Until `Seasons.AllRead` is true, `Seasons.Years` and the lists can be missing some, so ask again later. The summaries are kept with the career, so this happens once.
 - `Seasons.IsReading` is true while something you asked for is still on its way. Check it after getting your numbers and say so on your page. A [page of your own](#a-page-of-your-own) is drawn again each time another year is there.
 
+## Maps, sides and clutches
+
+```csharp
+if (InDepth.Of(wholeCareer: false).TryGetValue(player.Id, out var depth))
+    foreach (var (map, stats) in depth.Maps)
+        panel.Note($"{map}: {stats.Rating:0.00}, {depth.Rounds(Side.T, map).Share:P0} of attack rounds won");
+if (InDepth.IsReading) panel.Note("Still reading.");
+```
+
+- `InDepth.Of` has everyone's `PlayerDepth` for this year or the whole career, by player id, as far as it has been read. Use it on a [page of your own](#a-page-of-your-own): it only reads while the page that asked is open, and draws the page again when a year is complete.
+- `Pistols`, `Rounds(side)`, `OpeningDuels(side)` and `Clutches(opponents)` are a `Tally`: how often it was played and won. `Share` is `null` if it never was.
+- `InDepth.ReadBackTo` is the first day that has been read. Nothing is kept after the career is closed.
+
 ## Accolades
 
 ```csharp
@@ -93,7 +106,7 @@ HomePanels.Add(Id, "Free agents", HomeColumn.Middle, () => enabled.Value, panel 
 - A panel can also have `Numbers`, `Bars`, a `Graph`, a `Note`, a `Button` and a `Space`, and a [`SortedTable`](menu#a-table-the-player-can-sort) or a [`BarChart`](menu#graphs-and-bar-charts). [Pages of the options menu](menu#tables-and-bars) can hold panels too.
 - A cell is a text, `Cell.Player(id)`, `Cell.Team(id)`, `Cell.Flag(country)`, `Cell.TournamentLogo(logoKey)`, `Cell.Honour(honour)` or `Cell.Rating(value)`. `new Cell("+12", Tone.Good)` gives a text a colour. Leave one column without a width, and it gets the space that is left.
 - Panels are drawn for each new day, match and signing. Call `HomePanels.Refresh()` when something else changes yours, such as an option.
-- If a panel can change without you noticing, such as after an answer in Talk, pass a function after `draw` that returns a number for what it shows. It is asked each time Home opens, and another number draws the panels again.
+- If a panel can change without you noticing, such as after an answer in Talk, pass a function after `draw` that returns a number for what it shows. It is asked each time Home opens. While Home stays open, it is also asked at the end of each day and after a change of a budget or your squads. Another number draws the panels again.
 - `MatchPanels.Add` puts a panel between the two logos in the window before a match. There is room for about five rows. For more, add a `Button` that opens a [window](menu#a-window-of-your-own).
 - Panels with a lower `order` come first.
 - If a panel throws, the error is logged and the others are still drawn.
@@ -138,7 +151,7 @@ Board.Open(player);  // For one player, who is then page.Player
 Board.Open(team);    // For one team, which is then page.Team
 ```
 
-- The page has the game's title and back button, and scrolls by itself. Fill it like a panel.
+- The page has the game's title and back button, and scrolls by itself. Fill it like a panel, or with [the game's own parts](native).
 - `button` adds a button to the page list on the left, below the page named in `after`. The names are in `GamePages.Names`. Leave `button` out for a page you only open from somewhere else, such as a row on Home.
 - `icon` is the name of a white PNG inside your DLL. In your `.csproj`: `<EmbeddedResource Include="icon.png" LogicalName="icon.png" />`.
 - It is drawn when it opens, and again after each day, match and signing, and when another past year has been read. Call `Board.Refresh()` when something else changes it.

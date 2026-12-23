@@ -84,7 +84,7 @@ public static class Hotkeys
         bool Held(KeyCode left, KeyCode right) => isHeld(left) || isHeld(right);
     }
 
-    private static bool IsTyping() => FocusedField() != null;
+    internal static bool IsTyping() => FocusedField() != null;
 
     private static TMP_InputField? FocusedField()
     {
@@ -125,6 +125,7 @@ internal static class FramePatch
     {
         Ui.Safely("game events", GameEvents.Tick);
         Ui.Safely("Continue after budget and squad changes", DayAdvance.RefreshIfChanged);
+        Ui.Safely("windows when a day begins", DayAdvance.CloseWindows);
         Autosaves.Tick();
         Ui.Safely("the skip report", Skips.Tick);
         Ui.Safely("messages", Messages.Tick);
@@ -133,8 +134,11 @@ internal static class FramePatch
         Ui.Safely("the last matches", RecentMatches.Tick);
         Ui.Safely("Home panels", HomePanels.Tick);
         Ui.Safely("pages", ModPages.Tick);
+        Ui.Safely("the card of a graph", GraphCard.Tick);
         Ui.Safely("past years", Seasons.Tick);
+        Ui.Safely("the maps of a career", InDepth.Tick);
         Ui.Safely("screen buttons", ScreenButtons.Tick);
         Ui.Safely("panels before a match", MatchPanels.Tick);
+        Ui.Safely("windows", NativeWindow.Tick);
     }
 }

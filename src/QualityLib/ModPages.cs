@@ -68,6 +68,7 @@ public static class ModPages
     {
         Seasons.Read += () => _shown?.Refresh();
         RecentMatches.Read += () => _shown?.Refresh();
+        InDepth.Read += () => _shown?.Refresh();
     }
 
     /// <summary>Adds a page. Call it when your mod loads.</summary>
@@ -125,7 +126,7 @@ public static class ModPages
         // Made like the game makes its own trophy room: an empty page next to the others.
         var model = windows._home.GetComponent<RectTransform>();
         var rect = Ui.Empty(model.parent, page.Name);
-        (rect.anchorMin, rect.anchorMax, rect.pivot, rect.anchoredPosition, rect.sizeDelta) = (model.anchorMin, model.anchorMax, model.pivot, model.anchoredPosition, model.sizeDelta);
+        (rect.anchorMin, rect.anchorMax, rect.pivot, rect.anchoredPosition, rect.sizeDelta) = (model.anchorMin, model.anchorMax, model.pivot, new Vector2(0f, model.anchoredPosition.y), model.sizeDelta); // Home itself may be parked far to the side.
         rect.SetSiblingIndex(model.GetSiblingIndex());
         rect.gameObject.SetActive(false);
         windows._windows[page.Name] = rect.gameObject.AddComponent<TacticWindow>(); // Does nothing by itself. Unity can't add the plain kind of page.
@@ -292,6 +293,7 @@ public static class ModPages
         if (!opened && (Skips.IsSkipping || !page.Stale && now == _drawnFor)) return;
         (page.Player, page.Team, page.Stale, _shown, _drawnFor, _drawnParams) = (parameters?.TryCast<DataPlayer>(), parameters?.TryCast<DataTeam>(), false, page, now, pointer);
         Ui.Font ??= windows._nameWindow.font;
+        InDepth.Pause(); // Until this page asks for it.
         try { Fill(page, windows, keepScroll: !opened); }
         catch (Exception e) { Plugin.Logger.LogError($"{page.ModId}: the page {page.Name} failed: {e}"); }
     }

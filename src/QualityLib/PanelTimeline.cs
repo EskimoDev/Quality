@@ -1,0 +1,140 @@
+using System;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace QualityLib;
+
+/// <summary>One bar in a row of <see cref="Panel.Timeline"/>.</summary>
+public readonly record struct TimelineBar(DateTime Start, DateTime End)
+{
+    /// <summary>Lets the bar fade in, for a start that isn't known.</summary>
+    public bool OpenStart { get; init; }
+
+    /// <summary>Lets the bar fade out, for an end that isn't known.</summary>
+    public bool OpenEnd { get; init; }
+
+    /// <summary>Makes the bar paler, for dates that are less exact.</summary>
+    public bool Faint { get; init; }
+
+    public Tone Tone { get; init; }
+
+    /// <summary>Shown while the mouse is over the bar, on as many lines as you like.</summary>
+    public string? Tip { get; init; }
+}
+
+/// <summary>One row of <see cref="Panel.Timeline"/>: a picture, a name and any number of bars.</summary>
+/// <param name="Picture">Such as <see cref="Cell.Player"/>. An empty text leaves it out.</param>
+public sealed record TimelineRow(Cell Picture, string Name, IReadOnlyList<TimelineBar> Bars)
+{
+    /// <summary>Runs when the player clicks the row.</summary>
+    public Action? OnClick { get; init; }
+}
+
+public sealed partial class Panel
+{
+    /// <summary>Bars over time, one row for each person or thing, with a line at each new year. Draws nothing without rows.</summary>
+    /// <param name="rows">From top to bottom. About twenty fit on a page.</param>
+    /// <param name="from">The day at the left end. Bars from before it are cut off there.</param>
+    /// <param name="to">The day at the right end.</param>
+    public Panel Timeline(IReadOnlyList<TimelineRow> rows, DateTime from, DateTime to)
+    {
+        if (rows.Count == 0) return this;
+        const float head = 26f, line = 36f, side = 28f, left = 210f, thick = 16f;
+        if (from >= to) from = to.AddDays(-1);
+        var width = _width - left - Gap;
+        var tall = head + line * rows.Count;
+        float At(DateTime day) => left + width * (float)Math.Clamp((day - from).TotalDays / (to - from).TotalDays, 0, 1);
+
+        var area = Ui.Empty(_box, "Timeline");
+        Ui.Place(area, 0f, Height, _width, tall);
+        DrawYears();
+
+        // The texts under the mouse come last, so that they are above every row.
+        var tips = new List<(RectTransform Reach, string Tip, float Middle, float Top)>();
+        for (var i = 0; i < rows.Count; i++) DrawRow(rows[i], i);
+        foreach (var tip in tips) DrawTip(tip.Reach, tip.Tip, tip.Middle, tip.Top);
+        Advance(tall, Gap);
+        return this;
+
+        void DrawYears()
+        {
+            var last = float.MinValue;
+            for (var year = new DateTime(from.Year, 1, 1); year <= to; year = year.AddYears(1))
+            {
+                if (year < from) continue;
+                var x = At(year);
+                Ui.Place(Ui.Layer(area, "Mark", null!, Look.Soft with { a = 0.3f }), x, head, 1f, tall - head);
+                if (last == float.MinValue && x > left + 100f) Write($"{from:MMM yyyy}", left, TextAlignmentOptions.MidlineLeft);
+                if (x - last < 44f) continue; // Every year still has its line.
+                Write($"{year:yyyy}", x - 40f, TextAlignmentOptions.Center);
+                last = x;
+            }
+            if (last == float.MinValue) Write($"{from:MMM yyyy}", left, TextAlignmentOptions.MidlineLeft);
+            if (last < left + width - 80f) Write(to.Date == new DateTime(GlobalValues.CurrentDate.Ticks).Date ? "Today" : $"{to:MMM yyyy}", left + width - 80f, TextAlignmentOptions.MidlineRight);
+        }
+
+        void Write(string what, float x, TextAlignmentOptions align) => Ui.Place(Ui.Text(area, what, 13f, Look.Soft, align).rectTransform, x, 0f, 80f, head);
+
+        void DrawRow(TimelineRow data, int index)
+        {
+            var top = head + index * line;
+            var row = Ui.Box(area, "TimelineRow", Stripe(index));
+            Ui.Place(row, 0f, top, _width, line);
+            if (data.OnClick is { } onClick) row.gameObject.AddComponent<Button>().onClick.AddListener((UnityEngine.Events.UnityAction)(() => Ui.Safely("a timeline row", onClick)));
+            if (data.Picture.HasPicture) Picture(row, data.Picture, 10f, (line - side) / 2f, side);
+            var name = Ui.Text(row, data.Name, 16f, Look.Text);
+            name.overflowMode = TextOverflowModes.Ellipsis;
+            name.textWrappingMode = TextWrappingModes.NoWrap;
+            var x = data.Picture.HasPicture ? 18f + side : 10f;
+            Ui.Place(name.rectTransform, x, 0f, left - x - 8f, line);
+
+            foreach (var bar in data.Bars)
+            {
+                if (bar.End < from || bar.Start > to) continue;
+                // Where the time scale cuts a bar off, its real start or end is somewhere else.
+                var (openStart, openEnd) = (bar.OpenStart && bar.Start >= from, bar.OpenEnd && bar.End <= to);
+                var (start, end) = (At(bar.Start), At(bar.End));
+                var wide = Math.Max(end - start, openStart || openEnd ? 20f : 4f);
+                // A short bar grows to the side that isn't known.
+                if (openStart && !openEnd) start = end - wide;
+                start = Mathf.Clamp(start, left, left + width - wide);
+
+                var stay = Ui.Empty(row, "Bar");
+                Ui.Place(stay, start, (line - thick) / 2f, wide, thick);
+                var color = bar.Tone == Tone.Normal ? Look.Bar : Color(bar.Tone);
+                if (bar.Faint) color.a *= 0.45f;
+                var fade = Math.Min(24f, openStart && openEnd ? wide / 2f : wide);
+                var (before, after) = (openStart ? fade : 0f, openEnd ? fade : 0f);
+                if (openStart)
+                {
+                    var part = Ui.Layer(stay, "Open start", Look.FadeRight, color);
+                    Ui.Place(part, fade, 0f, fade, thick);
+                    part.localScale = new Vector3(-1f, 1f, 1f); // Turned around, so that it is gone on the left.
+                }
+                if (wide - before - after > 0f) Ui.Place(Ui.Layer(stay, "Full", openStart || openEnd ? null! : Look.Box(4), color), before, 0f, wide - before - after, thick);
+                if (openEnd) Ui.Place(Ui.Layer(stay, "Open end", Look.FadeRight, color), wide - fade, 0f, fade, thick);
+
+                if (string.IsNullOrEmpty(bar.Tip)) continue;
+                var reach = Ui.Empty(row, "Reach"); // Inside the row, so that a click on it still reaches the row.
+                Ui.Place(reach, start, 0f, wide, line);
+                tips.Add((reach, bar.Tip, start + wide / 2f, top));
+            }
+        }
+
+        void DrawTip(RectTransform reach, string words, float middle, float top)
+        {
+            var tip = Ui.Layer(area, "Value", Look.Box(4), Look.Field);
+            var text = Ui.Text(tip, words, 14f, Look.Text, TextAlignmentOptions.Center);
+            text.textWrappingMode = TextWrappingModes.NoWrap;
+            var size = text.GetPreferredValues(words, _width, 0f);
+            var (wide, deep) = (Math.Min(_width, size.x + 16f), size.y + 12f);
+            var y = top >= deep ? top - deep : Math.Min(top + line, Math.Max(0f, tall - deep));
+            Ui.Place(tip, Mathf.Clamp(middle - wide / 2f, 0f, _width - wide), y, wide, deep);
+            Ui.Fill(text.rectTransform, 0f);
+            text.ForceMeshUpdate(false, false); // As in the graph: all letters have to exist before the text is hidden.
+            ShowUnderMouse(reach, tip.GetComponent<Image>(), text);
+        }
+    }
+}

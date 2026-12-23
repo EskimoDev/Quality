@@ -31,10 +31,14 @@ internal sealed class Averages
     internal string Ends => $"The ends are the lowest and highest of {(AreRegulars ? $"everyone with at least {EnoughMaps} maps" : "everyone who played")}.";
 
     /// <summary>A bar for one number, or null if the game doesn't have it for this player or this year.</summary>
-    internal StatBar? Bar(PlayerStats own, string label, Func<PlayerStats, double?> number, Func<double, string> write, bool lowIsBest = false)
+    internal StatBar? Bar(PlayerStats own, string label, Func<PlayerStats, double?> number, Func<double, string> write, bool lowIsBest = false) =>
+        Bar(_everyone, Total, own, label, number, write, lowIsBest);
+
+    /// <summary>The same for other numbers than <see cref="PlayerStats"/>.</summary>
+    internal static StatBar? Bar<T>(IEnumerable<T> everyone, T total, T own, string label, Func<T, double?> number, Func<double, string> write, bool lowIsBest = false)
     {
-        if (number(own) is not { } mine || number(Total) is not { } average) return null;
-        var all = _everyone.Select(number).OfType<double>().ToList();
+        if (number(own) is not { } mine || number(total) is not { } average) return null;
+        var all = everyone.Select(number).OfType<double>().ToList();
         if (all.Count == 0) return null;
         var (low, high) = lowIsBest ? (all.Max(), all.Min()) : (all.Min(), all.Max());
         return new StatBar(label, mine, average, low, high, write(mine)) { Compared = $"average {write(average)}" };

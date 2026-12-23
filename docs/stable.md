@@ -77,16 +77,20 @@ Not covered: the game's own types, such as `DataTeam`, what a game update breaks
 These are new, or Quality doesn't use them itself, so they are less proven. You can use them, but expect to adjust your mod.
 
 - **Pages of your own:** `ModPages` and `ModPage`
+- **[The game's own parts](native):** `NativeUi`, `PageButtons` and `ButtonColor`, with `NativePart`, `NativeButton`, `NativeText`, `NativeControl`, `NativeTable`, `NativePages`, `NativeScroll` and `NativeWindow`
 - **Past seasons:** `Seasons`, `PlayerSeason`, `Rankings.LongHistory`, `Rankings.LineUps` and `RankingMonth.IsExact`
 - **The last days:** `Ratings.InLastDays`
+- **Maps, sides and clutches:** `InDepth`, `PlayerDepth` and `Tally`
 - **Accolades:** `Honours`, `Honour`, `HonourKind` and `Placing`
 - **Buttons on the game's pages:** `TeamButtons`, `PlayerTabs`, and `TopPlayerEmails` except `ShowRating`
+- **[Entries in the menu on a person](menu#the-menu-on-a-player-or-staff-member):** `PersonMenu.Add`
 - **Newer events:** `GameEvents.Left`, `Retired`, `Injured` and `TournamentFinished`, with `Departure`
 - **[Calls on a later day](events#do-something-on-a-later-day)** `Later` and `LaterCall`
 - **[Key events on Home](events#add-a-line-to-key-events-on-home)** `KeyEvents.Add`
 - **Panels in the menu:** `MenuPage.Panel` and `MenuPage.WindowAction`
-- **Newer parts of a panel:** `SortedTable`, `Sorting`, `Cell.Number`, `BarChart`, `CheckRow`, `Buttons`, `Graph` with `GraphPoint`, `StatBars` with `StatBar`, `Profile`, `Trophies`, `Photos`, `Tabs`, `Results` with `MatchResult`, `Dropdown`, `Card`, `Cell.Flag`, `Cell.TournamentLogo` and `Cell.Honour`
+- **Newer parts of a panel:** `SortedTable`, `Sorting`, `Cell.Number`, `BarChart`, `CheckRow`, `Buttons`, `Graph` with `GraphPoint`, `StatBars` with `StatBar`, `Timeline` with `TimelineRow` and `TimelineBar`, `Profile`, `Trophies`, `Photos`, `Faces`, `Tabs`, `Results` with `MatchResult`, `Dropdown`, `Card`, `Box`, `Cell.Flag`, `Cell.TournamentLogo` and `Cell.Honour`
 - **Training for the role:** `Training.Fill` with `forRole`
+- **[Finding players](career#find-players-the-fair-way)** `PlayerSearch`, `PlayerQuestion`, `PlayersFound`, `FoundPlayer`, `PlayerRoles` and `PlayerOrder`
 - **Stepping aside for another mod:** `Conflict` and `MenuPage.OffWhile`
 - **Small parts the guides don't cover:** `Training.PlanSize`, `Training.Roles`, `OnlyIf.IsReadable`, `MenuPage.ModId`, `MenuPage.Title`, and `PlayerStats.Of` for one of the game's totals
 

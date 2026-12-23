@@ -28,9 +28,28 @@ public static class MatchPanels
 
     internal static void Follow(RectTransform box, RectTransform versus) => (_box, _versus) = (box, versus.GetComponentInChildren<TMP_Text>(true));
 
+    private static PopupStartDebugMatch? _match;
+    private static bool _covered;
+
+    internal static void Opened(PopupStartDebugMatch match)
+    {
+        _match = match;
+        Glow(_covered = false);
+    }
+
+    /// <summary>The glow behind the two logos is part of the scene, not of the window, so it shines through a window of ours on top of it.</summary>
+    private static void Glow(bool covered)
+    {
+        foreach (var part in _match!._logo1ps.Concat(_match._logo2ps))
+            if (part != null && part.GetComponent<ParticleSystemRenderer>() is { } drawn && drawn != null) drawn.enabled = !covered;
+    }
+
+
     /// <summary>The game moves its VS up when the odds are shown. The panels get smaller for as long as there is less room above it.</summary>
     internal static void Tick()
     {
+        if (_match != null && (ModMenu.IsOpen || NativeWindow.IsAnyOpen) != _covered) Glow(_covered = !_covered);
+
         const float gap = 14f, smallest = 0.6f;
         if (_box == null || _versus == null || !_box.gameObject.activeInHierarchy || _box.rect.height <= 0f) return;
         var window = _box.parent.GetComponent<RectTransform>();
@@ -50,6 +69,7 @@ internal static class MatchWindowPatch
     {
         try
         {
+            MatchPanels.Opened(__instance);
             var window = __instance._holderCg.transform;
             for (var i = window.childCount - 1; i >= 0; i--)
                 if (window.GetChild(i).name == Mark) UnityEngine.Object.DestroyImmediate(window.GetChild(i).gameObject);

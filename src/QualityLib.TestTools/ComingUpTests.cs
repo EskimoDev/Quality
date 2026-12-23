@@ -43,7 +43,7 @@ internal static class ComingUpTests
         yield return PageReady("home", 0.5f);
     }
 
-    private static IEnumerable<Wait> NextDay()
+    internal static IEnumerable<Wait> NextDay()
     {
         // Clearing what holds up the day also drops the promises.
         var promises = DataTalks.Promises.Snapshot();
@@ -122,10 +122,10 @@ internal static class ComingUpTests
         foreach (var wait in NextDay()) yield return wait;
         SkipIf(guest.TeamId == club.Id, "the game holds the loan until a tournament is over");
         Same(null, DaysOf(guest, returns), "the days left after the other loan has ended");
-
-        static void Lend(DataPlayer who, DataTeam from, DataTeam to) => ContractEngine.CreateNewContractPlayer(
-            new ContractOffer(GlobalValues.CurrentDate, 6, who, to.Id, 5000, 0, TypeContract.LOAN, 6) { TeamOutput = from.Id });
     }
+
+    internal static void Lend(DataPlayer who, DataTeam from, DataTeam to) => ContractEngine.CreateNewContractPlayer(
+        new ContractOffer(GlobalValues.CurrentDate, 6, who, to.Id, 5000, 0, TypeContract.LOAN, 6) { TeamOutput = from.Id });
 
     private static IEnumerable<Wait> PromisesRunOut()
     {

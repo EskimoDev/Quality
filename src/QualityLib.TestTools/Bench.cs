@@ -17,11 +17,11 @@ internal static class Bench
 
     internal static void Register(Harmony harmony)
     {
-        TestCommands.Register("bench", "bench days <count> [frames a second]|load <times>|pages|save <times>|frames <seconds>: measures the game's speed, without a frame limit unless you give one. On its own, measures frames for one second.", Run);
+        TestCommands.Register("bench", "bench days <count> [frames a second]|load <times>|pages|scouting <times>|save <times>|frames <seconds>: measures the game's speed, without a frame limit unless you give one. On its own, measures frames for one second.", Run);
         TestCommands.Register("speed", "speed on|off|check: turns the library's speed-ups on or off, or on while checking every remembered answer.", a =>
         {
             Speed.Checking = a[0] == "check";
-            Speed.FasterTransferMarket = a[0] != "off";
+            Speed.FasterTransferMarket = Speed.FasterScouting = a[0] != "off";
             Speed.PauseBetweenDays = a[0] == "off" ? 1f : 0f;
             (Speed.Remembered, Speed.Different) = (0, 0);
         });
@@ -126,7 +126,7 @@ internal static class Bench
         try
         {
             var times = words.Length > 1 ? int.Parse(words[1]) : 1;
-            var steps = words.FirstOrDefault() switch { "days" => Days(times), "load" => Loads(times), "save" => Saves(times), "pages" => Pages(), "frames" or null => JustFrames(times), _ => throw new TestFailed("bench days, load, save, pages or frames") };
+            var steps = words.FirstOrDefault() switch { "days" => Days(times), "load" => Loads(times), "save" => Saves(times), "pages" => Pages(), "scouting" => Scouting(times), "frames" or null => JustFrames(times), _ => throw new TestFailed("bench days, load, save, pages, scouting or frames") };
             foreach (var wait in steps) yield return wait;
         }
         finally
@@ -220,6 +220,31 @@ internal static class Bench
         Start();
         yield return Wait.Pause(seconds);
         Print(FrameTimes());
+    }
+
+    /// <summary>Opens Scouting again and again, with its speed-up off and on.</summary>
+    private static IEnumerable<Wait> Scouting(int times)
+    {
+        var before = Speed.FasterScouting;
+        try
+        {
+            foreach (var on in new[] { false, true })
+            {
+                Speed.FasterScouting = on;
+                var opened = new List<double>();
+                for (var i = 0; i <= times; i++)
+                {
+                    MainWindows._instance.SwitchWindows("home");
+                    yield return Wait.Pause(0.6f);
+                    var watch = Stopwatch.StartNew();
+                    MainWindows._instance.SwitchWindows("scouting");
+                    if (i > 0) opened.Add(watch.Elapsed.TotalMilliseconds); // The first time also builds the page.
+                    yield return Wait.Pause(0.6f);
+                }
+                Print($"scouting, faster {(on ? "on" : "off")}: average {opened.Average():0.0} ms, fastest {opened.Min():0.0} ms, slowest {opened.Max():0.0} ms, {times} times");
+            }
+        }
+        finally { Speed.FasterScouting = before; }
     }
 
     private static IEnumerable<Wait> Pages()

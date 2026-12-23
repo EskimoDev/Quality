@@ -92,7 +92,15 @@ public sealed class ContractRenewals
         return months;
     }
 
-    /// <summary>Applies the wage rule and caps it at the same limit as the game window.</summary>
+    /// <summary>The highest wage the game's own window accepts: twice the wage budget.</summary>
+    public int MostPerMonth => _wageLimit;
+
+    /// <summary>Why this person can't get an offer on these terms, or null. The game's window turns down a wage over the limit, so it isn't lowered here either.</summary>
+    public string? WhyNot(Member member, Terms terms) => member.Blocked ?? WhyNot(Wage(member, terms), _wageLimit);
+
+    private static string? WhyNot(int wage, int limit) => wage == 0 ? "The offer would be $0" : wage > limit ? "Over the wage limit" : null;
+
+    /// <summary>What the wage rule comes to.</summary>
     public int Wage(Member member, Terms terms)
     {
         var wage = terms.Rule switch
@@ -101,7 +109,7 @@ public sealed class ContractRenewals
             WageRule.AboveMarket => ((long)member.MarketWage * (100L + Math.Max(0, terms.AboveMarketPercent)) + 50) / 100,
             _ => member.MarketWage,
         };
-        return (int)Math.Clamp(wage, 0, _wageLimit);
+        return (int)Math.Clamp(wage, 0, int.MaxValue);
     }
 
     /// <summary>
@@ -113,7 +121,7 @@ public sealed class ContractRenewals
         long mainNow = 0, mainAfter = 0, academyNow = 0, academyAfter = 0;
         foreach (var member in Members)
         {
-            var after = member.Blocked == null && selected.Contains(member.Id) ? Wage(member, terms) : member.Wage;
+            var after = selected.Contains(member.Id) && WhyNot(member, terms) == null ? Wage(member, terms) : member.Wage;
             if (member.InAcademy) { academyNow += member.Wage; academyAfter += after; }
             else { mainNow += member.Wage; mainAfter += after; }
         }
@@ -148,9 +156,7 @@ public sealed class ContractRenewals
             string? why;
             try
             {
-                why = member.Blocked ?? Blocked(entry.Person, entry.TeamId);
-                if (why == null && wage > WageLimit()) why = "Wage limit changed";
-                if (why == null && wage == 0) why = "The offer would be $0";
+                why = member.Blocked ?? Blocked(entry.Person, entry.TeamId) ?? WhyNot(wage, WageLimit());
                 if (why == null && terms.Rule == WageRule.Current && entry.Person.Contract.Salary != member.Wage) why = "Current wage changed";
                 if (why != null) { omitted.Add(new(member.Name, why)); continue; }
                 before = DataOffers.ContractOffers.Count;

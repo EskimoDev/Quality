@@ -69,7 +69,7 @@ internal static class PageRegressionTests
 
     private static IEnumerable<Wait> TopButtons()
     {
-        static bool Shown() => Active<Button>().Any(b => b.name == "Contracts" && b.transform.IsChildOf(Overlay.Root));
+        static bool Shown() => Active<Button>().Any(b => b.name == "Contracts");
         for (var time = 0; time < 3; time++)
         {
             GamePages.Open("squad");

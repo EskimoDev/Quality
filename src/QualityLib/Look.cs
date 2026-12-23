@@ -27,6 +27,7 @@ public static class Look
             ScreenButtons.Redraw();
             SettingsButton.Redraw();
             Ui.Safely("the Home panels", HomePanels.Refresh);
+            foreach (var page in ModPages.All) page.Refresh();
             ModMenu.Restyle();
         }
     }
@@ -41,6 +42,7 @@ public static class Look
     internal static Color WindowLow => Pick(C(0x171B24), C(0x15171C));
     internal static Color WindowLine => Pick(C(0x8C94A0), C(0x2B2F38));
     internal static Color Field => Pick(C(0x11151D), C(0x22252D));
+    internal static Color Input => C(0x000000, 0.5f);
     internal static Color FieldLine => Pick(C(0x11151D), C(0x343944));
     internal static Color Main => C(0x2E9E5B);
     internal static Color Accent => Pick(C(0x35E06F), C(0x4FD18B));

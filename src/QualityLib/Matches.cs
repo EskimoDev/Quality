@@ -27,6 +27,16 @@ public static class Matches
     public static bool OddsAreChanged(DataMatch match) =>
         FirstTeamWins(match.Team1Id, match.Team2Id) != null || AccessTools.GetDeclaredMethods(typeof(MatchOddsCalculator)).Any(Hooks.IsChangedByOthers);
 
+    /// <summary>
+    /// True if <see cref="OddsAreChanged"/>, or another mod has changed a function that makes or records a result. It can't tell whether that
+    /// mod really changes the result. Also true for a mod that only listens there, so use <see cref="GameEvents.MatchFinished"/> for that.
+    /// </summary>
+    public static bool ResultIsChanged(DataMatch match) =>
+        OddsAreChanged(match)
+        || AccessTools.GetDeclaredMethods(typeof(MatchesEngine)).Where(m => m.Name is nameof(MatchesEngine.ResolveSeries) or nameof(MatchesEngine.ForceSeries)
+            or nameof(MatchesEngine.GenerateSeriesMaps) or nameof(MatchesEngine.FastSimulation) or nameof(MatchesEngine.EndMatch) or nameof(MatchesEngine.CloseWatchedMatch)).Any(Hooks.IsChangedByOthers)
+        || AccessTools.GetDeclaredMethods(typeof(SimManager)).Where(m => m.Name is nameof(SimManager.PerformShooting) or nameof(SimManager.GetRandomFloat)).Any(Hooks.IsChangedByOthers);
+
     /// <summary>True if the first team must win, false if the second must, null if the match is open.</summary>
     internal static bool? FirstTeamWins(string? first, string? second)
     {

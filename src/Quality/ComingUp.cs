@@ -128,8 +128,10 @@ internal sealed class ComingUp
     private static (IntPtr Club, long Day, long Contracts) _awayFor;
     private static List<DataUser> _away = new();
 
+    private static IEnumerable<DataUser> Away() => LentOut().Where(p => !Contracts.HasSigned(p));
+
     /// <summary>The club's own people who are on loan at another one.</summary>
-    private static IEnumerable<DataUser> Away()
+    internal static IEnumerable<DataUser> LentOut()
     {
         var now = (GlobalValues.DataTeam.Pointer, GlobalValues.CurrentDate.Date.Ticks, MemberContract.StartedContractsVersion);
         if (now != _awayFor)
@@ -139,6 +141,6 @@ internal sealed class ComingUp
             _away = everyone.Where(p => ContractEngine.IsOnLoan(p) && DataTeam.IsOwnedByUser(LoanEngine.ResolveLoanParentId(p.Contract))).ToList();
             _awayFor = now;
         }
-        return _away.Where(p => ContractEngine.IsOnLoan(p) && !DataTeam.IsOwnedByUser(p.TeamId) && !Contracts.HasSigned(p));
+        return _away.Where(p => ContractEngine.IsOnLoan(p) && !DataTeam.IsOwnedByUser(p.TeamId));
     }
 }

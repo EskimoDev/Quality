@@ -71,7 +71,7 @@ internal static class ModOrder
         if (mods.Count < 2) return;
         ModMenu.Pages.Add(Page);
 
-        Page.Note("These mods can answer prompts for you. If two of them answer the same one, the higher mod decides. The next mod only gets a turn if it leaves the prompt alone. A change works at once.");
+        Page.Note("These mods can answer prompts for you or add to the menu on a person. If two of them answer the same prompt, the higher mod decides. The next mod only gets a turn if it leaves the prompt alone. A change works at once.");
         for (var i = 0; i < mods.Count; i++)
         {
             var mod = mods[i];
@@ -84,7 +84,7 @@ internal static class ModOrder
         var shared = Kinds.Select(k => (Kind: k, Names: mods.Where(k.Has).Select(OtherMods.NameOf).ToList())).Where(s => s.Names.Count > 1).ToList();
         if (shared.Count > 0) Page.Header("Handled by more than one mod");
         foreach (var (kind, names) in shared)
-            Page.Note($"{char.ToUpperInvariant(kind.About![0])}{kind.About[1..]}: {string.Join(", then ", names)}.{(kind.AllRun ? " All of them run, in this order." : "")}");
+            Page.Note($"{char.ToUpperInvariant(kind.About![0])}{kind.About[1..]}: {string.Join(", then ", names)}.{(kind.AllRun ? " All of them count, in this order." : "")}");
 
         Page.Header("Not in this list").Note("Hotkeys, and changes that don't say which mod they come from, such as match results and longer skips. The order here doesn't change those.");
     }

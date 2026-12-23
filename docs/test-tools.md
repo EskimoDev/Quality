@@ -44,7 +44,7 @@ FAIL cheats: free shop, 0.1s: the bill should be 0 but is 120
 | `-NoBuild` | Use the DLLs already in the copy |
 | `-Timeout 300` | Give up after this many seconds. Normally 600 |
 
-Every test starts with the mod on its default settings and nothing waiting, and your settings are put back afterwards. A test also fails if the game or a mod logs an error while it runs.
+Every test starts with the mod on its default settings and nothing waiting, and your settings are put back afterwards. A test also fails if the game or a mod logs an error while it runs. The errors are listed after the reason if it failed for something else too, and an error inside a patched game function comes with where it happened.
 
 Only the test output has `TIME` lines. They give seconds for each load, each Continue or Skip including retries, and each test. `prep` includes any load the runner does. `body` includes loads the test starts itself.
 
@@ -91,6 +91,8 @@ static IEnumerable<Wait> RestTest()
 | `ContinueIsUsable`, `WaitingEmails`, `OpenChats`, `Budget(budget)` | What the player would see |
 
 [`Trigger`](career#setting-off-events) raises prompts.
+
+If you add a finished match to the career, give it the `TournamentId` of a tournament that exists, such as one from `Invitations.Scheduled`. Home looks up the tournament of every recent match, and stops halfway if there is none. Panels are then missing too.
 
 ### Tests for your own mod
 
@@ -150,7 +152,7 @@ state
 | `bid <fee>`, `wage <wage> <months>`, `sign`, `target` | Sign one player step by step, over several days |
 | `deals` | List open offers, agreed moves and the newest emails |
 | `sponsors <count>`, `injuries`, `sadden`, `scouted`, `shop` | Put the game in that situation and count what happens |
-| `bench`, `bench days 28`, `bench load 2`, `bench save 3`, `bench pages`, `bench frames 30` | Measure the game's speed. `bench` alone measures frames for one second. Add a number after the days to limit frames a second |
+| `bench`, `bench days 28`, `bench load 2`, `bench save 3`, `bench pages`, `bench scouting 10`, `bench frames 30` | Measure the game's speed. `bench` alone measures frames for one second. `bench scouting` opens Scouting that many times with its speed-up off, then on. Add a number after the days to limit frames a second |
 | `speed on`, `speed off`, `speed check`, `checked` | Turn the speed-ups on or off, or check every remembered answer |
 | `play 2026-06-01` | Skip to a date the way a player would. Matches get an instant result, and it stops at anything the mods leave open |
 | `timing SquadWindow.Renew` | From then on, show how long each call of a game function takes. Takes several names |
@@ -171,6 +173,11 @@ state
 | `shot <name>` | Save a screenshot in `BepInEx`. For pictures of the menu, first run `set eskimodev.qualitylib.testtools ShowDemoPage false` and restart, so the test tools' own page isn't listed |
 | `shots [em26, system or both] [filter]` | Save a [picture of every page](#pictures-of-every-page) |
 | `tree <object> [depth]` | List what is inside something on screen, with sizes |
+| `point <object>` | Put the mouse over something, such as to show its tooltip |
+| `gallery`, `gallerywindow`, `gallerycost` | Open a page or a window with every one of [the game's own parts](native), or say how long each takes to make |
+| `pagebuttons on` or `off` | Show two extra buttons on Squad |
+| `census <type> [text]` | List every loaded interface part of a type, such as `Button` or `StyledDropdown`, also on pages that aren't open |
+| `dump <part of a path> [depth]` | Write what is inside something to `BepInEx/test-dump.txt`, also when it isn't on screen. Use ? for a space |
 | `scrollto <object> <0 to 1>` | Scroll the list this object is in. 0 is the top |
 | `tournament <name> [players or teams]` | Open a tournament of this year, or its statistics |
 | `ignore`, `clearemails`, `add <budget> <amount>` | Clear chats, clear emails, change a budget |

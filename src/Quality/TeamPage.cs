@@ -6,11 +6,11 @@ using QualityLib;
 
 namespace Quality;
 
-/// <summary>A page about any team: line-up, rank over the whole career, matches and trophies. It only reads.</summary>
+/// <summary>A page about any team: line-up, rank over the whole career, matches, who played for it and trophies. It only reads.</summary>
 internal sealed class TeamPage
 {
     private const int Top = 30;
-    private static readonly string[] Parts = { "World ranking", "Matches", "Trophies" };
+    private static readonly string[] Parts = { "World ranking", "Matches", "Roster", "Trophies" };
 
     /// <summary>A match still to be played, or a tournament that hasn't started. Then there is no opponent or format yet.</summary>
     private sealed record Coming(DateTime Date, string? RivalId, string Tournament, SeriesType? Series);
@@ -21,10 +21,11 @@ internal sealed class TeamPage
     private (string Team, long Day, int Place, int Points, int Years, bool Reading) _monthsFor;
     private List<RankingMonth> _months = new();
     private int _part;
+    private string? _wholeRosterOf; // The team with everyone on the roster shown.
 
     internal TeamPage(ConfigFile file)
     {
-        GameEvents.CareerOpened += () => { _monthsFor = default; _part = 0; };
+        GameEvents.CareerOpened += () => { _monthsFor = default; _part = 0; _wholeRosterOf = null; };
         _on = file.Bind("Ratings", "TeamPage", true, "Adds an Overview button on Squad and beside the ERS graphs.");
         _page = ModPages.Add(Plugin.Id, "team", page => $"{ErsHistory.TeamOf(page).Name}: overview", Draw);
         TeamButtons.Add(Plugin.Id, "Overview", team => _page.Open(team), () => _on.Value, onSquad: true);
@@ -32,7 +33,7 @@ internal sealed class TeamPage
     }
 
     internal void AddRow() => ModMenu.Page(Plugin.Id, "Quality").SubPage("Ratings")
-        .Toggle("Team overview", _on, "A page about any team, with its line-up, ranking, matches and trophies. Open it with Overview on Squad or beside the ERS graph on Organization and Statistics.");
+        .Toggle("Team overview", _on, "A page about any team, with its line-up, ranking, matches, roster over the years and trophies. Open it with Overview on Squad or beside the ERS graph on Organization and Statistics.");
 
     private void Draw(ModPage page, Panel panel)
     {
@@ -57,6 +58,7 @@ internal sealed class TeamPage
                 if (months.Count > 1) panel.Note("The game notes the ranking once a month, so the time in the top 30 is in months and not in weeks.");
                 break;
             case 1: DrawMatches(page, panel, team); break;
+            case 2: Roster.Draw(panel, team, _wholeRosterOf == team.Id, page.Refresh, () => { _wholeRosterOf = team.Id; page.Refresh(); }); break;
             default: DrawTrophies(panel, team, honours); break;
         }
         panel.Buttons(("Team Squad", () => GamePages.OpenTeam(team)));

@@ -9,7 +9,8 @@ namespace Quality;
 /// <summary>What there is to know about both teams before a match, behind a button in the window before it. It only reads.</summary>
 internal sealed class MatchReport
 {
-    private const int Months = 6, FewMaps = 5, LastResults = 5, LastMeetings = 3;
+    internal const int FewMaps = 5;
+    private const int Months = 6, LastResults = 5, LastMeetings = 3;
 
     private sealed record TeamForm(DataTeam Team, List<string> History, TeamStats Stats, List<(DataPlayer Player, PlayerStats Stats)> Squad, List<DataMatch> Results);
     private sealed record Report(DateTime From, DateTime To, TeamForm Ours, TeamForm Theirs, List<DataMatch> Meetings, WinChance? Chance);
@@ -24,6 +25,7 @@ internal sealed class MatchReport
         _chance = file.Bind("Ratings", "WhyThisWinChance", false, "Shows in the report what raises or lowers the game's win chance. Needs MatchReport.");
         MatchPanels.Add(Plugin.Id, () => _button.Value, AddButton, 1);
         GameEvents.CareerOpened += () => _opened = null;
+        WinRecord.Start();
     }
 
     internal void AddRows() => ModMenu.Page(Plugin.Id, "Quality").SubPage("Ratings")
@@ -31,7 +33,7 @@ internal sealed class MatchReport
         .Toggle("Report before a match", _button, "A button in the window before a match. It shows how both teams do on each map, their line-ups, last results and earlier meetings.")
         .Group(() => _button.Value, page => page
             .Toggle("   Open it by itself", _byItself, "Once for each match.")
-            .Toggle("   Why this win chance", _chance, "Starts the report with the points behind the game's percentage, such as form and map training."));
+            .Toggle("   Why this win chance", _chance, "Starts the report with the points behind the game's percentage, such as form and map training, and how often you really win at each percentage."));
 
     private void AddButton(DataMatch match, Panel panel)
     {
@@ -69,7 +71,10 @@ internal sealed class MatchReport
     {
         // A new window each time, so nothing holds on to the report once it is closed.
         var window = ModMenu.Window(Plugin.Id, "Match report");
-        if (report.Chance is { } chance) window.Header("Why this win chance").Panel(panel => chance.Draw(panel, report.Ours.Team.Name, report.Theirs.Team.Name));
+        if (report.Chance is { } chance)
+            window
+                .Header("Why this win chance").Panel(panel => chance.Draw(panel, report.Ours.Team.Name, report.Theirs.Team.Name))
+                .Header("How often you really win").Panel(WinRecord.Draw);
         window
             .Note($"Maps and ratings use whole tournaments that ended or were under way from {report.From:d MMMM yyyy} to {report.To:d MMMM yyyy}, excluding qualifiers. Player ratings follow the player across teams. Grey numbers come from fewer than {FewMaps} maps.")
             .Header("Maps").Panel(panel => DrawMaps(panel, report))

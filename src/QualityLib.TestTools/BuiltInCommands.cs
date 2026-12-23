@@ -40,7 +40,6 @@ internal static class BuiltInCommands
         TestCommands.Register("save", "Saves the career.", _ => SaveNow());
         TestCommands.Register("until", "until <yyyy-mm-dd>: keeps skipping to this date. The club's matches get an instant result, contracts are extended and prompts are ignored.", a => Until(DateTime.ParseExact(a[0], "yyyy-MM-dd", CultureInfo.InvariantCulture)));
         TestCommands.Register("play", "play <yyyy-mm-dd>: skips to this date the way a player would. Matches get an instant result, and only the mods answer prompts, so it stops at anything they leave open.", a => Played(DateTime.Parse(a[0])));
-        TestCommands.Register("native", "Puts a copy of the game's Continue button and of its Organization panel next to the real ones on Home.", _ => NativeTrial());
         TestCommands.Register("hover", "hover <object>: moves the mouse onto a button for a moment, as far as the button knows, and says how its colour changes.", a => Hover(string.Join(' ', a)));
         TestCommands.Register("wait", "wait <seconds>: only needed for things no command waits for.", a => Paused(float.Parse(a[0])));
         TestCommands.Register("test", "test [start of a name]: runs the automatic tests and reports pass or fail.", Tests.RunAll);
@@ -134,7 +133,7 @@ internal static class BuiltInCommands
 
     private static string Value(string word) => word == "\"\"" ? "" : word;
 
-    private static string Caption(Component c) => string.Join(" ", c.GetComponentsInChildren<TMP_Text>().Select(t => t.text)).Trim();
+    internal static string Caption(Component c) => string.Join(" ", c.GetComponentsInChildren<TMP_Text>().Select(t => t.text)).Trim();
 
     internal static IEnumerable<Wait> Paused(float seconds) { yield return Wait.Pause(seconds); }
 
@@ -215,20 +214,6 @@ internal static class BuiltInCommands
     {
         SlotController.AutoSave();
         SaveWriter.WaitForPendingSave();
-    }
-
-    private static void NativeTrial()
-    {
-        var real = CalendarController.Instance._continueText.GetComponentInParent<Button>();
-        var button = Native.Button(real, real.transform.parent, "NativeButton", "Copy", () => Print("the copy was clicked"));
-        button.anchoredPosition = real.GetComponent<RectTransform>().anchoredPosition - new Vector2(330f, 0f);
-
-        var panel = Active<HomeWindow_rd2>()[0].orgRt;
-        var column = panel.parent;
-        Native.Copy(panel, column, "NativePanel").SetSiblingIndex(0);
-        var title = Native.Copy(column.GetChild(panel.GetSiblingIndex() - 1).GetComponent<RectTransform>(), column, "NativeTitle");
-        title.SetSiblingIndex(0);
-        foreach (var text in title.GetComponentsInChildren<TMP_Text>()) text.text = "Copied Panel";
     }
 
     private static IEnumerable<Wait> Hover(string name)
@@ -405,8 +390,17 @@ internal static class BuiltInCommands
         yield return Wait.Until(() => File.Exists(file) && new FileInfo(file).Length > 0, "the screenshot");
     }
 
+    /// <summary>The game's dropdowns are not buttons. Their choices are.</summary>
+    internal static bool OpenDropdown(string name)
+    {
+        var field = Active<StyledDropdown>().FirstOrDefault(d => d.name == name && d.IsInteractable());
+        field?.OnPointerClick(new PointerEventData(EventSystem.current) { button = PointerEventData.InputButton.Left });
+        return field != null;
+    }
+
     internal static void Click(string wanted)
     {
+        if (OpenDropdown(wanted)) return;
         var usable = Active<Button>().Where(b => b.IsInteractable()).ToArray();
         var button = usable.FirstOrDefault(b => b.name == wanted) ?? usable.FirstOrDefault(b => Caption(b).Contains(wanted, StringComparison.OrdinalIgnoreCase));
         if (button == null) Fail($"nothing to click is called \"{wanted}\"");

@@ -122,6 +122,7 @@ If two or more mods have rules, the menu gets a **Mod order** page, where the pl
 - The highest mod that gives an answer decides. Your own rules stay in the order you registered them.
 - Mods the player hasn't placed yet come last, in the order they registered. A mod that was removed gets its place back when it returns.
 - Every `DayAdvance.Before` and `DayAdvance.After` runs, whatever the order. A higher mod only runs earlier.
+- Entries in [the menu on a person](menu#the-menu-on-a-player-or-staff-member) are all shown, those of a higher mod first.
 - Hotkeys ignore the order: every mod that uses the key reacts.
 - Events such as `DayAdvance.KeepSkipping` or those for match results aren't on the page, because they don't say which mod they come from. They are asked in the order mods subscribed.
 

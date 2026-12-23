@@ -19,6 +19,7 @@ public static class DayAdvance
     private static readonly Rules<Action<DayAdvancing>> Registered = new("day", "the end of a day", allRun: true);
     private static readonly Rules<Action> Begun = new("new day", "the start of a day", allRun: true);
     private static int _refreshPending;
+    private static long _leaving;
     private static Il2CppSystem.Action? _budgetChanged;
 
     /// <summary>Called each time the day is ready to advance, after prompts are settled. After a stop, pressing Continue calls it again on the same date.</summary>
@@ -28,6 +29,11 @@ public static class DayAdvance
     public static void After(string modId, Action run) => Begun.Add(modId, run);
 
     internal static void HasBegun() => Begun.Each(run => run());
+
+    internal static long Today => GlobalValues.CurrentDate.Ticks / TimeSpan.TicksPerDay;
+
+    /// <summary>The day something belongs to that happens now. Once the day is ready to advance, that is the next one.</summary>
+    internal static long Day => Today is var today && today == _leaving ? today + 1 : today;
 
     /// <summary>Call after changing something your rules depend on, so a greyed-out Continue is checked again.</summary>
     public static void Refresh()
@@ -46,12 +52,25 @@ public static class DayAdvance
         DataFinances.OnChangeBudget = Il2CppSystem.Delegate.Combine(others, _budgetChanged).Cast<Il2CppSystem.Action>();
     }
 
+    private static bool _passing;
+    private static MenuWindow? _open;
+
+    /// <summary>A window of ours from before the day would stay on top of the game's screen for passing days. One that opens meanwhile is about that day.</summary>
+    internal static void CloseWindows()
+    {
+        var passing = CalendarController.Instance is { IsDayInProgress: true };
+        if (passing && !_passing && _open != null && _open == MenuWindow.Current) ModMenu.Close();
+        (_passing, _open) = (passing, MenuWindow.Current);
+    }
+
     internal static void QueueRefresh() => Interlocked.Exchange(ref _refreshPending, 1);
 
     internal static void RefreshIfChanged()
     {
         // Budget sliders and squad moves can notify us before the full change is done.
-        if (Interlocked.Exchange(ref _refreshPending, 0) != 0 && GameEvents.IsCareerOpen) Refresh();
+        if (Interlocked.Exchange(ref _refreshPending, 0) == 0 || !GameEvents.IsCareerOpen) return;
+        Refresh();
+        HomePanels.RefreshIfChanged();
     }
 
     /// <summary>
@@ -64,6 +83,7 @@ public static class DayAdvance
 
     internal static bool ShouldStop()
     {
+        _leaving = Today;
         var day = new DayAdvancing();
         Registered.Each(run => run(day));
         return day.Stopped;
@@ -167,6 +187,8 @@ internal static class DayBegunPatch
 {
     private static void Postfix(bool __result)
     {
-        if (!__result) DayAdvance.HasBegun();
+        if (__result) return;
+        DayAdvance.HasBegun();
+        Ui.Safely("the Home panels after a day", HomePanels.DayDone);
     }
 }

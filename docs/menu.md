@@ -72,6 +72,7 @@ page.Panel(panel =>
 - It is drawn again each time the page is, so work out anything slow beforehand. A change on the page only updates its check rows. If a choice above changes the rest, call `ModMenu.Refresh()` from [`OnChanged`](#reacting).
 - `Button(caption, onClick)` doesn't draw the page again by itself. Call `ModMenu.Refresh()` if the click changes what it shows.
 - `GamePages.OpenPlayer` and the like do nothing while the menu is open. Call `ModMenu.Close()` first.
+- `Box(height, box => ...)` makes room for [the game's own parts](native) or anything else of yours.
 - If a panel throws, the error is logged and the other rows are still drawn.
 
 ### A table the player can sort
@@ -99,6 +100,7 @@ panel.BarChart(new[] { ("Jan", 40.0), ("Feb", -15.0), ("Mar", 85.0) }, v => $"{v
 
 - `Graph` shows the label and number of a point while the mouse is over it. It leaves that out when the points are less than 8 pixels apart.
 - For a long history, give it a list of `GraphPoint` instead. `Tip` is your own text under the mouse, on as many lines as you like, and works down to 4 pixels between points. `Mark` draws an upright line, such as at each new year. `Faint` makes the line paler up to the next point, for numbers that are less exact: `new GraphPoint("2027", 4) { Tip = "January 2027\n#4, up 2", Mark = true }`.
+- `Card` fills a small panel that is shown in place of `Tip`, for example with a line-up: `Card = card => card.Note("January 2027").Faces(people)`. It runs once the mouse is over the point, so a long graph costs nothing extra. The panel is 500 wide, and clicks go through it. Give the points as a `List`, and set `Tip` too if they can be less than 8 pixels apart.
 - Comparison lines share the same scale for all the values shown, including earlier results.
 - `BarChart` draws upright bars with the number above and the label below. Negative numbers hang down in red. About twelve bars fit on a menu page and six on Home.
 
@@ -113,6 +115,24 @@ panel.StatBars(new StatBar[]
 ```
 
 After the label come the number, the average, and the numbers at the left and right end. A mark shows the average, and the colour says whether the number is clearly better or worse. With `columns: 3` each number gets a box of its own, and `Compared` adds a small text below it, such as "average 0.68".
+
+### Bars over time
+
+```csharp
+panel.Timeline(new[]
+{
+    new TimelineRow(Cell.Player(player.Id), player.Nick, new[]
+    {
+        new TimelineBar(joined, left) { Tip = "Here for a year" },
+        new TimelineBar(back, today) { OpenStart = true, Faint = true },
+    }) { OnClick = () => GamePages.OpenPlayer(player) },
+}, careerStart, today);
+```
+
+- `Timeline` draws a row for each person or thing, with a picture and a name on the left and a line at each new year. The two dates at the end are the left and right side. Bars are cut off there.
+- `OpenStart` and `OpenEnd` let a bar fade out where a date isn't known. `Faint` makes it paler, for dates that are less exact. `Tone` changes its colour.
+- `Tip` is your text under the mouse, on as many lines as you like. `OnClick` works on the whole row.
+- About twenty rows fit. It needs the width of a [page](stats#a-page-of-your-own), and is too wide for Home.
 
 ### Parts for a page
 
@@ -129,11 +149,12 @@ panel.Card((2f, left => left.Note("Twice as wide")), (1f, right => right.StatBar
 - `Profile` is the top of a page about one player or team: a large picture, a name and a few facts.
 - `Trophies` shows what someone won on one line, each with a picture and how often. About six fit. Give it `onClick` to do something when one is clicked.
 - `Photos` puts people beside each other with a large photo, a name and one or two lines of text. About five fit. The last part is what a click does, or `null`.
+- `Faces` is the small version, with only a photo and a name: `panel.Faces(squad.Select(p => (Cell.Player(p.Id), p.Nick)).ToList())`. It fits on Home and in the `Card` of a graph too.
 - `Tabs` only draws the line of tabs. Keep the open one in a field and draw the page again when it changes.
 - `Results` lists matches, with the score green for a win. The tournament and the rating only get a column if a match has one. `OnClick` makes a row clickable.
 - `Dropdown` is the game's own, for a list too long for tabs. It works like `Tabs`: keep the chosen one in a field and draw the page again when it changes.
 - `Card` puts panels beside each other in one frame. The numbers say how wide each is compared with the others. Every part of a panel works inside, but a page with many cards takes a moment to draw, so spread them over tabs.
-- They need the width of a [page](stats#a-page-of-your-own), and are too wide for Home.
+- The others need the width of a [page](stats#a-page-of-your-own), and are too wide for Home.
 
 ## Hotkeys and screen buttons
 
@@ -147,9 +168,26 @@ ScreenButtons.Add(Id, "My mod", () => ModMenu.Open(page), () => showButton.Value
 
 - Hotkeys are ignored while the player is typing, or holding Ctrl, Alt or Shift. The optional last argument says when a key should work.
 - Screen buttons sit at the top of the screen while a career is open and make room for their captions. They hide in the main menu, in watched matches and behind the options menu.
+- For a button on just one of the game's pages, use [`PageButtons`](native#a-button-on-one-of-the-games-pages).
 - `GamePages.Open("squad")` opens one of the game's pages, as long as the player could click it at that moment. `GamePages.Names` lists the names, and `GamePages.IsOpen` is true while those pages are on screen.
 - `GamePages.OpenPlayer(player)`, `OpenStaff(staff)`, `OpenTeam(team)` and `OpenTournament(tournament)` open the page of one of those, as a click on their picture or logo does.
 - `ModMenu.IsOpen` tells you whether the menu or a window is open, and `ModMenu.Close()` closes it. Escape closes it too.
+
+## The menu on a player or staff member
+
+```csharp
+PersonMenu.Add(Id, "Scouting report", person => ShowReport(person),
+    isShown: person => enabled.Value && person.TryCast<DataPlayer>() != null,
+    whyNot: person => HasScout() ? null : "You need a scout");
+```
+
+- Adds an entry to the menu the game opens on a right-click on a person. Call it when your mod loads.
+- `isShown` says for whom it is there. Leave it out for everyone, players and staff.
+- `whyNot` gives the reason it can't be used now, or `null` if it can. The entry is then grey, and the reason shows beside it under the mouse.
+- Both are asked each time the menu opens, so keep them quick.
+- Your entries come below the game's own. Several mods follow the [Mod order](prompts#when-several-mods-answer) page.
+- An entry that throws is logged and left out. The menu still opens.
+- The menu grows with its rows and stays on the screen. Keep captions short, as the game cuts off long ones.
 
 ## A window of your own
 
@@ -182,7 +220,7 @@ The player picks a style for every mod at once, so use the menu's own rows and l
 Messages.Show("Three players are out of contract soon.", 8f, "Show me", ShowReport);
 ```
 
-Messages appear in the bottom right corner. They go away by themselves, when clicked, and when the player moves on: to the next day, another page or window, or a match. The button is optional.
+Messages appear in the bottom right corner. They go away by themselves, when clicked, and when the player moves on: to the next day, another page or window, or a match. One that you show while a skip is going on goes when the skip carries on to another day. The button is optional.
 
 For a message that must stay its full time, give all five arguments: `Messages.Show("Saved.", 8f, null, null, stay: true)`.
 

@@ -176,7 +176,7 @@ public static class Tests
                 Runner.Timing($"test prep={started - began:F2} body={Time.realtimeSinceStartup - started:F2}");
                 var failure = steps.Failure;
                 errors.AddRange(Errors.Take());
-                if (failure == null && errors.Count > 0) failure = "errors were logged: " + string.Join(" | ", errors);
+                if (errors.Count > 0) failure = (failure == null ? "" : failure + "; ") + "errors were logged: " + string.Join(" | ", errors);
                 previous = failure == null && steps.Skipped == null ? test : null;
                 if (failure != null || (prepared && test.Opens && steps.Skipped != null)) haveCareer = false;
                 else if (prepared) haveCareer = BuiltInCommands.InCareer && GameEvents.IsCareerOpen;

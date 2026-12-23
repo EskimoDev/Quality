@@ -24,6 +24,7 @@ public static class Messages
         internal float Shown, Until;
         internal bool Stay;
         internal Place? Place;
+        internal long Day;
     }
 
     private const float Widest = 460f, Pad = 12f, Edge = 20f, Gap = 6f, LineHeight = 24f;
@@ -66,7 +67,7 @@ public static class Messages
         if (movedOn) DropOld();
         while (Shown.Count < Most && !Waiting.IsEmpty && Overlay.HasFont() && Waiting.TryDequeue(out var next))
         {
-            Shown.Add(new() { Box = Draw(next), Shown = Time.unscaledTime, Until = Time.unscaledTime + next.Seconds, Stay = next.Stay });
+            Shown.Add(new() { Box = Draw(next), Shown = Time.unscaledTime, Until = Time.unscaledTime + next.Seconds, Stay = next.Stay, Day = DayAdvance.Day });
             changed = true;
         }
         if (!changed) return;
@@ -80,10 +81,14 @@ public static class Messages
         }
     }
 
-    /// <summary>A message shown while a day passes belongs to wherever the player ends up.</summary>
+    /// <summary>A message shown while a day passes belongs to wherever the player ends up. If a skip goes on to another day, it goes.</summary>
     private static bool Left(Toast toast, Place? here)
     {
-        if (toast.Place is not { } place) { toast.Place = here; return false; }
+        if (toast.Place is not { } place)
+        {
+            toast.Place = here;
+            return here == null && CalendarController.Instance is { IsDayInProgress: true } && DayAdvance.Today > toast.Day;
+        }
         if (here == place) return false;
         if (here == null || here.Value.Day != place.Day || Time.unscaledTime - toast.Shown > Settle) return true;
         toast.Place = here;

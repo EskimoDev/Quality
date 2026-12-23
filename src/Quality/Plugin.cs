@@ -19,6 +19,7 @@ public sealed class Plugin : BasePlugin
         Logger = Log;
         var options = new Options(Config);
         options.AddPage();
+        new ScoutWishes(Config).AddRows();
         new StopSkip(Config).AddRows();
         new Summary(Config).AddRows();
 
@@ -58,6 +59,7 @@ public sealed class Plugin : BasePlugin
         history.AddRow();
         team.AddRow();
         new MatchReport(Config).AddRows();
+        new TacticResults(Config).AddRow();
 
         var style = Config.Bind("Look", "Style", MenuStyle.EM26, "How Quality's menu, messages and buttons look.");
         Look.Style = style.Value;
