@@ -19,7 +19,7 @@ internal sealed class Home
 
     public enum Graph { Place, Points }
 
-    private readonly ConfigEntry<bool> _on, _top, _ranking, _squad, _squadFirst, _maps, _season, _week, _events;
+    private readonly ConfigEntry<bool> _on, _top, _ranking, _squad, _squadFirst, _graphOpen, _maps, _season, _week, _events;
     private const int Around = 10;
     private readonly ConfigEntry<Graph> _graph;
     private readonly ConfigEntry<bool> _around;
@@ -41,12 +41,13 @@ internal sealed class Home
         _week = file.Bind(s, "PlayerOfTheWeek", false, "The player with the best rating of the last seven days.");
         _events = file.Bind(s, "NextEvents", false, "The next big tournaments and your own, with the days to go.");
         _ranking = file.Bind(s, "Ranking", true, "Your place in the ranking, over time and compared with the Major stages.");
+        _graphOpen = file.Bind(s, "RankingGraphOpen", false, "Whether the tab with the graph of your ranking was open last.");
         _graph = file.Bind(s, "RankingGraph", Graph.Place, "What the graph of your ranking shows.");
         _around = file.Bind(s, "RankingRivals", false, "Adds the ten teams around you to the graph of your ranking.");
         _coming = new(file, s);
         _loans = new(file, s);
         _runway = new(file, s);
-        file.SettingChanged += (_, change) => { if (change.ChangedSetting.Definition.Section == s) HomePanels.Refresh(); };
+        file.SettingChanged += (_, change) => { if (change.ChangedSetting.Definition.Section == s && change.ChangedSetting != _graphOpen) HomePanels.Refresh(); };
 
         bool IsShown(ConfigEntry<bool> option) => _on.Value && option.Value && !Iamgri.IsHere && GlobalValues.DataTeam != null;
         void Add(string title, HomeColumn column, ConfigEntry<bool> option, Action<Panel> draw, int order) =>
@@ -61,7 +62,7 @@ internal sealed class Home
         Add(T("Top Players"), HomeColumn.Middle, _top, DrawTop, 0);
         Add(T("Player of the Week"), HomeColumn.Middle, _week, DrawWeek, 1);
         Add(T("Next Events"), HomeColumn.Middle, _events, DrawEvents, 2);
-        Add(T("Your Ranking"), HomeColumn.Right, _ranking, DrawRanking, 0);
+        HomePanels.AddRankingTab(Plugin.Id, T("Graph"), () => IsShown(_ranking), () => _graphOpen.Value, open => _graphOpen.Value = open, DrawRanking);
     }
 
     internal void AddPage() => ModMenu.Page(Plugin.Id, "Quality").SubPage(T("Home"))
@@ -78,7 +79,7 @@ internal sealed class Home
             .Toggle(T("Player of the week"), _week, T($"The best EMTV rating of the last {WeekDays} days, from at least {WeekMaps} maps. Every tournament counts, but no qualifiers or scrims."))
             .Toggle(T("Next events"), _events, T($"The next {NextEvents} tournaments and the days until they start. Shows Majors, tier 1, and any that your main team or academy is in."))
             .Toggle(T("Your ranking"), _ranking, T("Your place and points over time, who is just above and below you, and how far you are from the Major stages.")))
-        .Group(() => _on.Value && _ranking.Value, page => page.EnumChoice(T("   Graph"), _graph, g => g == Graph.Place ? T("Place") : T("Points")).Toggle(T("   Teams around you"), _around, T($"Shows the {Around} teams closest to you in the ranking in the graph, with their logos.")))
+        .Group(() => _on.Value && _ranking.Value, page => page.EnumChoice(T("   Graph"), _graph, g => g == Graph.Place ? T("Place") : T("Points")).Toggle(T("   Teams around you"), _around, T($"Shows the {Around} teams closest to you in the ranking in the graph, with their logos.")).Resets(_graphOpen))
         .Group(() => _on.Value, page => page.Toggle(T("Coming up"), _coming.On, T("Contracts, loans and promises that run out, and your next tournaments, soonest first. Click a row to open its page.")))
         .Group(() => _on.Value && _coming.On.Value, _coming.AddRows)
         .Group(() => _on.Value, page => page.Toggle(T("Loan watch"), _loans.On, T("Your players on loan at other clubs and the ones you have on loan: matches, EMTV rating and change in skills since the loan began. For loans that are already running, it counts from the first day this is on. Hidden while there are none."))
@@ -196,7 +197,7 @@ internal sealed class Home
         }
     }
 
-    private void DrawRanking(Panel panel)
+    private void DrawRanking(Panel panel, float extra)
     {
         var club = GlobalValues.DataTeam;
         var table = new List<DataTeam>();
@@ -207,7 +208,7 @@ internal sealed class Home
         panel.Numbers((place == 0 ? "-" : $"#{place}", T("place")), (T($"{club.ERS:N0}"), T("points")),
             (new(T($"{change:+#,0;-#,0;0}"), change > 0 ? Tone.Good : change < 0 ? Tone.Bad : Tone.Normal), T("this month")));
         var places = _graph.Value == Graph.Place;
-        panel.Graph(history.Select((h, i) => (i % 2 == (history.Count - 1) % 2 ? T($"{h.Month:MMM}") : "", (double)(places ? h.Place : h.Points))).ToList(), v => places ? T($"#{v:0}") : T($"{v:N0}"), lowIsBest: places, height: _around.Value ? 230f : 90f,
+        panel.Graph(history.Select((h, i) => (i % 2 == (history.Count - 1) % 2 ? T($"{h.Month:MMM}") : "", (double)(places ? h.Place : h.Points))).ToList(), v => places ? T($"#{v:0}") : T($"{v:N0}"), lowIsBest: places, height: (_around.Value ? 230f : 90f) + extra,
             others: _around.Value && place > 0 ? Neighbours().Select(t => (t.Id, Line(t))) : null, team: club.Id);
         if (_history.IsOn) panel.Buttons((ErsHistory.Button, () => _history.Open(club)));
         if (place == 0) return;

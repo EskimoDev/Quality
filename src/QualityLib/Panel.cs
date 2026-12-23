@@ -712,7 +712,7 @@ public sealed partial class Panel
         var all = lines.SelectMany(line => line.Values).Concat(points.Select(p => p.Value)).ToList();
         var (low, high) = (all.Min(), all.Max());
         if (high - low < 1e-9) (low, high) = (low - 1, high + 1);
-        const float logo = 18f, lead = 16f; // Each logo with its margin, and the room for the thin lines to them.
+        const float logo = 18f, lead = 26f; // Each logo with its margin, and the room for the thin lines to them.
         var (width, tall) = (_width - side - (lines.Count > 0 ? lead + logo : pad), height - pad);
         Vector2 At(int i, double value)
         {
@@ -726,6 +726,14 @@ public sealed partial class Panel
         {
             Ui.Rule(area, side, y, width);
             Ui.Place(Ui.Text(area, write(value), 13f, Look.Soft).rectTransform, 0f, y - 10f, side, 20f);
+        }
+        var ends = new HashSet<string> { write(low), write(high) };
+        foreach (var value in Between(low, high, tall, all.All(v => v == Math.Round(v))))
+        {
+            if (!ends.Add(write(value))) continue; // The format leaves out what makes them different.
+            var y = At(0, value).y;
+            Ui.Place(Ui.Layer(area, "Step", null!, Look.Soft with { a = 0.1f }), side, y, width, 1f);
+            Ui.Place(Ui.Text(area, write(value), 13f, Look.Soft with { a = Look.Soft.a * 0.75f }).rectTransform, 0f, y - 10f, side, 20f);
         }
         for (var i = 0; i < points.Count; i++)
             if (points[i].Mark) Ui.Place(Ui.Layer(area, "Mark", null!, Look.Soft with { a = 0.3f }), At(i, low).x, pad, 1f, tall);
@@ -741,20 +749,24 @@ public sealed partial class Panel
         Ui.Place(Ui.Layer(area, "Now", Look.Rounded(4), Look.Text), last.x - 3f, last.y - 3f, 6f, 6f);
         if (lines.Count > 0)
         {
-            var ends = lines.Select(l => (l.Team, At(points.Count - 1, l.Values[^1]).y, Color: TeamColor(l.Team))).ToList();
-            if (team != null) ends.Add((team, last.y, Look.Graph));
-            ends = ends.OrderBy(e => e.y).ToList();
-            var size = Math.Min(logo, height / ends.Count); // Smaller if there are too many for a low graph.
-            var at = Spread(ends.Select(e => e.y), size, height);
+            var sides = lines.Select(l => (l.Team, At(points.Count - 1, l.Values[^1]).y, Color: TeamColor(l.Team))).ToList();
+            if (team != null) sides.Add((team, last.y, Look.Graph));
+            sides = sides.OrderBy(e => e.y).ToList();
+            // Half a logo can hang below the graph, next to the labels, so that the last one is level with its line as well.
+            List<float> Beside(float size) => Spread(sides.Select(e => e.y), size, height + size / 2f);
+            var size = Math.Min(logo, height / sides.Count); // Smaller if there are too many for a low graph.
+            var at = Beside(size);
+            // Many teams close together need long lines to their logos. Smaller logos stay nearer to where they belong.
+            if (sides.Select((e, i) => Mathf.Abs(e.y - at[i])).Max() > logo) at = Beside(size = Math.Min(size, 15f));
             // All lines first, so that none crosses a logo. Faint, or they would look like a part of the graph where every team drops.
-            for (var i = 0; i < at.Count; i++) Stroke("Lead", new Vector2(last.x, ends[i].y), new Vector2(last.x + lead + logo / 2f, at[i]), ends[i].Color with { a = 0.55f }, 1.2f);
+            for (var i = 0; i < at.Count; i++) Stroke("Lead", new Vector2(last.x, sides[i].y), new Vector2(last.x + lead + logo / 2f, at[i]), sides[i].Color with { a = 0.55f }, 1.2f);
             for (var i = 0; i < at.Count; i++)
             {
                 var picture = Ui.Empty(area, "Logo");
                 Ui.Place(picture, last.x + lead + (logo - size) / 2f + 1f, at[i] - size / 2f + 1f, size - 2f, size - 2f);
                 var image = picture.gameObject.AddComponent<Image>();
                 (image.preserveAspect, image.raycastTarget) = (true, false);
-                picture.gameObject.AddComponent<ImageLoader>().Init(ends[i].Team, ImageLoaderType.TEAM, false);
+                picture.gameObject.AddComponent<ImageLoader>().Init(sides[i].Team, ImageLoaderType.TEAM, false);
             }
         }
 
@@ -807,6 +819,19 @@ public sealed partial class Panel
             line.pivot = new Vector2(0f, 0.5f);
             line.localEulerAngles = new Vector3(0f, 0f, Mathf.Atan2(from.y - to.y, to.x - from.x) * Mathf.Rad2Deg);
         }
+    }
+
+    /// <summary>Round numbers for the scale of a graph, such as 10, 20 and 30, that have room between the lowest and the highest.</summary>
+    /// <param name="whole">Nothing between whole numbers, such as places.</param>
+    private static IEnumerable<double> Between(double low, double high, float tall, bool whole)
+    {
+        const float apart = 38f, room = 20f; // From one to the next, and to the numbers at the ends.
+        var least = (high - low) * apart / tall;
+        if (whole) least = Math.Max(least, 1);
+        var power = Math.Pow(10, Math.Floor(Math.Log10(least)));
+        var step = new[] { 1, 2, 5, 10 }.Select(n => n * power).First(s => s >= least * 0.999);
+        for (var n = Math.Ceiling(low / step); n * step < high; n++)
+            if (Math.Min(n * step - low, high - n * step) * tall / (high - low) >= room) yield return n * step;
     }
 
     /// <summary>The middles of boxes below each other, each group of close ones centred on where they belong. They keep their order and stay between 0 and the height.</summary>

@@ -16,6 +16,8 @@ internal static class SmallFixTests
 
     internal static void Register()
     {
+        Tests.BuiltIn("charts: round numbers on the scale of a graph", Mod, Scale);
+        Tests.BuiltIn("home: the ranking and its graph share a place", Mod, RankingTabs, applies: StatsTests.HomeApplies);
         Tests.BuiltIn("charts: a line from each team to its logo", Mod, Logos);
         Tests.BuiltIn("home: teams around you, with a line to each logo", Mod, TeamsAround, applies: StatsTests.HomeApplies);
         Tests.BuiltIn("home: one row for the wages of both teams", Mod, OneWagesRow, fresh: true, applies: StatsTests.HomeApplies);
@@ -57,7 +59,8 @@ internal static class SmallFixTests
             var middle = Start(logos[i]) + size / 2f;
             Check(Vector2.Distance(end, middle) < 0.5f, $"thin line {i + 1} ends at {end}, but the middle of its logo is at {middle}");
             const float below = 30f; // The labels and the space under them.
-            Check(middle.y - size.y / 2f >= -0.1f && middle.y + size.y / 2f <= graph.sizeDelta.y - below + 0.1f && middle.x + size.x / 2f <= graph.sizeDelta.x + 0.1f, $"logo {i + 1} is outside the graph");
+            // The last logo can hang half below the graph, beside the labels.
+            Check(middle.y - size.y / 2f >= -0.1f && middle.y <= graph.sizeDelta.y - below + 0.6f && middle.x + size.x / 2f <= graph.sizeDelta.x + 0.1f, $"logo {i + 1} is outside the graph");
             if (i > 0)
             {
                 Check(start.y >= ends[i - 1] - 0.1f, $"logo {i + 1} belongs above the one before it");
@@ -66,6 +69,34 @@ internal static class SmallFixTests
             (ends[i], middles[i]) = (start.y, middle.y);
         }
         return (ends, middles);
+    }
+
+    private static IEnumerable<Wait> Scale()
+    {
+        foreach (var (values, format, lowIsBest, height, expected) in new (double[], string, bool, float, string)[]
+        {
+            (new double[] { 1, 33, 12 }, "#0", true, 230f, "#1 #10 #20 #30 #33"),
+            (new double[] { 1, 33, 12 }, "#0", true, 90f, "#1 #20 #33"),
+            (new double[] { 1, 33, 12 }, "#0", true, 40f, "#1 #33"),
+            (new double[] { 1, 3, 2 }, "#0", true, 230f, "#1 #2 #3"), // Nobody is on place 1.5.
+            (new double[] { 1200, 2000, 1500 }, "0", false, 230f, "2000 1800 1600 1400 1200"),
+            (new double[] { 0.92, 1.18, 1.0 }, "0.00", false, 230f, "1.18 1.15 1.10 1.05 1.00 0.95 0.92"),
+            (new double[] { 5, 5, 5 }, "0", false, 230f, "6 5 4"),
+        })
+        {
+            ModMenu.Close();
+            yield return Wait.Pause(0f);
+            string Write(double v) => format == "#0" ? $"#{v:0}" : v.ToString(format, System.Globalization.CultureInfo.InvariantCulture);
+            ModMenu.Open(ModMenu.Window("test", "Scale").Panel(panel => panel.Graph(values.Select(v => ("", v)).ToArray(), Write, lowIsBest, height)));
+            yield return Ready(() => Parts(Overlay.Root, "Graph").Length == 1, 0.1f);
+            var graph = Parts(Overlay.Root, "Graph").Single();
+            // Only the numbers on the left, not the ones shown under the mouse.
+            var scale = Enumerable.Range(0, graph.childCount).Select(i => graph.GetChild(i).GetComponent<TMP_Text>()).Where(t => t != null)
+                .Select(t => t.rectTransform).Where(t => t.anchoredPosition.x < 1f).OrderByDescending(t => t.anchoredPosition.y).ToList();
+            Same(expected, string.Join(" ", scale.Select(t => t.GetComponent<TMP_Text>().text)), $"the scale of {string.Join(", ", values)} at a height of {height}");
+            for (var i = 1; i < scale.Count; i++) Check(scale[i - 1].anchoredPosition.y - scale[i].anchoredPosition.y >= 17f, $"{scale[i].GetComponent<TMP_Text>().text} is too close to the number above it");
+        }
+        ModMenu.Close();
     }
 
     private static IEnumerable<Wait> Logos()
@@ -84,6 +115,8 @@ internal static class SmallFixTests
 
                 var (alone, group) = lowIsBest ? (2, 3) : (6, 2);
                 Check(Mathf.Abs(ends[alone] - logos[alone]) < 0.5f, $"the logo of a team by itself is {logos[alone] - ends[alone]} away from its line");
+                var edge = Math.Abs(ends[^1] - logos[^1]);
+                Check(lowIsBest || edge < 0.6f, $"the logo of the last team is {edge} away from its line at the bottom");
                 var away = logos.Skip(group).Take(4).Average() - ends.Skip(group).Take(4).Average();
                 Check(Math.Abs(away) < 0.5f, $"four logos close together are {away} away from the middle of their lines");
                 Check(logos[group] < ends[group] && logos[group + 3] > ends[group + 3], "the logos of a group only move one way");
@@ -107,17 +140,61 @@ internal static class SmallFixTests
         static RectTransform Graph() => Parts(Overlay.Root, "Graph").Single();
     }
 
-    private static IEnumerable<Wait> TeamsAround()
+    /// <summary>The line with the tabs, and the panel if one of them is open.</summary>
+    private static RectTransform[] RankingParts() => Active<HomeWindow_rd2>().SelectMany(home => home.GetComponentsInChildren<RectTransform>())
+        .Where(r => r.name == "QualityRankingTab").OrderBy(r => r.GetSiblingIndex()).ToArray();
+
+    private static IEnumerable<Wait> RankingTabs()
     {
-        const string title = "Your Ranking";
         GamePages.Open("home");
         yield return PageReady("home", 0.5f);
-        var graph = Parts(HomePanel(title), "Graph").SingleOrDefault();
+        yield return Wait.Until(() => RankingParts().Length > 0, "the tabs on Home", 3f);
+        var home = Active<HomeWindow_rd2>()[0];
+        var list = home.ranksScrollRect.GetComponent<RectTransform>();
+        Check(list.gameObject.activeInHierarchy && RankingParts().Length == 1, "the game's ranking isn't what shows first");
+        var place = Corners(list);
+        Check(Corners(RankingParts()[0]).Min.y >= place.Max.y - 1f, "the tabs cover the ranking");
+
+        Click("Tab Graph");
+        yield return Wait.Until(() => RankingParts().Length == 2, "the graph", 3f);
+        Check(!list.gameObject.activeInHierarchy, "the game's ranking is still there, under the graph");
+        var panel = RankingParts()[1];
+        Check(Vector2.Distance(Corners(panel).Min, place.Min) < 1f && Vector2.Distance(Corners(panel).Max, place.Max) < 1f, "the graph doesn't take the place of the ranking");
+        var graph = Parts(panel, "Graph").SingleOrDefault();
+        SkipIf(graph == null, "the club has no ranking history yet");
+        Check(graph!.rect.height > 180f, $"the graph is only {graph.rect.height} high");
+        foreach (var part in panel.GetComponentsInChildren<TMP_Text>())
+            Check(Corners(part.rectTransform).Min.y >= place.Min.y - 1f, $"\"{part.text}\" is below the panel");
+
+        // It is still open after another page, and after the game has filled Home again.
+        GamePages.Open("squad");
+        yield return PageReady("squad", 0.3f);
+        GamePages.Open("home");
+        yield return PageReady("home", 0.5f);
+        Check(RankingParts().Length == 2 && !list.gameObject.activeInHierarchy, "the graph didn't stay open");
+
+        Click("Tab Ranking");
+        yield return Wait.Until(() => RankingParts().Length == 1, "the ranking to come back", 3f);
+        Check(list.gameObject.activeInHierarchy && Vector2.Distance(Corners(list).Min, place.Min) < 1f && Vector2.Distance(Corners(list).Max, place.Max) < 1f, "the game's ranking didn't get its place back");
+
+        Set(Mod, "RankingGraphOpen", true);
+        Set(Mod, "Home:Ranking", false);
+        Check(RankingParts().Length == 0 && list.gameObject.activeInHierarchy, "the option is off, but the game's ranking isn't as it was");
+
+        static (Vector2 Min, Vector2 Max) Corners(RectTransform rect) => (rect.TransformPoint(rect.rect.min), rect.TransformPoint(rect.rect.max));
+    }
+
+    private static IEnumerable<Wait> TeamsAround()
+    {
+        Set(Mod, "RankingGraphOpen", true);
+        foreach (var wait in ComingUpTests.ReopenHome()) yield return wait;
+        yield return Wait.Until(() => RankingParts().Length == 2, "the Graph tab on Home", 3f);
+        var graph = Parts(RankingParts()[1], "Graph").SingleOrDefault();
         SkipIf(graph == null, "the club has no ranking history yet");
         Same(0, Parts(graph, "Lead").Length + Parts(graph, "Logo").Length, "thin lines and logos with the option off");
 
         Set(Mod, "RankingRivals", true);
-        graph = Parts(HomePanel(title), "Graph").Single();
+        graph = Parts(RankingParts()[1], "Graph").Single();
         SkipIf(Parts(graph, "Logo").Length == 0, "the club isn't in the ranking");
         CheckLogos(graph, 11);
     }

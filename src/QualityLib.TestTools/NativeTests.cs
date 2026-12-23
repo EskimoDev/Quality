@@ -120,10 +120,11 @@ internal static class NativeTests
         Said();
 
         var table = Parts["table"].Rect;
-        var before = Order(table);
+        var (before, ratings) = (Order(table), Order(table, 1));
         PressWords("Rating", table);
         yield return BuiltInCommands.Ready(() => !Order(table).SequenceEqual(before), 0.1f);
-        Check(Order(table).SequenceEqual(before.AsEnumerable().Reverse()), $"a click on Rating changed {string.Join(", ", before)} to {string.Join(", ", Order(table))}");
+        // By the numbers, because players with the same rating stay in the order they had.
+        Check(Order(table, 1).SequenceEqual(ratings.AsEnumerable().Reverse()), $"a click on Rating changed {string.Join(", ", ratings)} to {string.Join(", ", Order(table, 1))}");
         PressWords("Rating", table);
         var first = Order(table)[0];
         PressWords(first, table);
@@ -348,8 +349,8 @@ internal static class NativeTests
 
     private static RectTransform? Shown(string name) => BuiltInCommands.Active<Button>().FirstOrDefault(b => b.name == name)?.GetComponent<RectTransform>();
 
-    private static List<string> Order(RectTransform table) => table.GetComponentsInChildren<RectTransform>().Where(r => r.name == "TableRow").OrderByDescending(r => r.anchoredPosition.y)
-        .Select(r => r.GetComponentsInChildren<TMP_Text>().OrderBy(t => t.rectTransform.anchoredPosition.x).First().text).ToList();
+    private static List<string> Order(RectTransform table, int column = 0) => table.GetComponentsInChildren<RectTransform>().Where(r => r.name == "TableRow").OrderByDescending(r => r.anchoredPosition.y)
+        .Select(r => r.GetComponentsInChildren<TMP_Text>().OrderBy(t => t.rectTransform.anchoredPosition.x).ElementAt(column).text).ToList();
 
     private static void Said(params string[] expected)
     {

@@ -11,7 +11,7 @@
 
 [Install](#installation) · [All options](https://eskimodev.github.io/Quality/players) · [For modders](#for-modders) · [Docs](https://eskimodev.github.io/Quality/)
 
-![Version](https://img.shields.io/badge/version-0.14.2-orange)
+![Version](https://img.shields.io/badge/version-0.14.4-orange)
 ![Game version](https://img.shields.io/badge/game-1.1.4.8-informational)
 ![Loader](https://img.shields.io/badge/loader-EM26%20ModKit-informational)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
@@ -178,7 +178,7 @@ Start with [your first mod](https://eskimodev.github.io/Quality/getting-started)
 
 ## Coming next
 
-Planned for later versions, so not in 0.14.2:
+Planned for later versions, so not in 0.14.4:
 
 - An offer to pause a mod that keeps failing
 - Short notes in the game on what changed after an update

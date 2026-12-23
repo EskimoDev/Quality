@@ -47,6 +47,19 @@ public static class HomePanels
         All.Add(new(modId, title, HomeColumn.Left, isShown, draw, order, InPlace: inPlace));
     }
 
+    private sealed record RankingTab(string ModId, string Caption, Func<bool> IsShown, Func<bool> IsOpen, Action<bool> Open, Action<Panel, float> Draw);
+    private static readonly List<RankingTab> RankingTabs = new();
+
+    /// <summary>Adds a tab beside the game's own ranking. Your panel then takes the whole place of the ranking while its tab is open.</summary>
+    /// <param name="isOpen">Whether your tab is the open one. Keep it where it suits you, such as in a setting.</param>
+    /// <param name="open">Called with true when the player opens your tab, and with false when they open another.</param>
+    /// <param name="draw">Fills the panel. It is called twice: first with 0, then with the height that is left over, for a graph that uses all the room.</param>
+    public static void AddRankingTab(string modId, string caption, Func<bool> isShown, Func<bool> isOpen, Action<bool> open, Action<Panel, float> draw)
+    {
+        Plugin.Need(Mark("panels on the Home page"), typeof(HomePatch));
+        RankingTabs.Add(new(modId, caption, isShown, isOpen, open, draw));
+    }
+
     /// <summary>
     /// Draws the panels again now. They are drawn for each new day, match and signing, so call this after anything else that changes yours,
     /// such as an option.
@@ -57,7 +70,7 @@ public static class HomePanels
         if (All.Count > 0 && _home != null) Draw(_home);
     }
 
-    private const string Mark = "QualityPanel";
+    private const string Mark = "QualityPanel", TabMark = "QualityRankingTab";
     private static HomeWindow_rd2? _home;
     private static Image? _frame;
 
@@ -92,6 +105,7 @@ public static class HomePanels
     {
         var state = Skips.IsSkipping ? 0 : All.Where(e => e.State != null && IsShown(e)).Aggregate(0, (sum, e) => HashCode.Combine(sum, StateOf(e)));
         if (!Skips.IsSkipping && All.Any(IsInstead)) state = HashCode.Combine(state, OrganizationState(home));
+        if (!Skips.IsSkipping) state = HashCode.Combine(state, RankingTabs.FindIndex(t => Asked(t, t.IsShown) && Asked(t, t.IsOpen)));
         var now = (home.Pointer, GlobalValues.CurrentDate.Date.Ticks, GameEvents.Career, GameEvents.Changes, state);
         if (now == _drawnFor) return;
         _home = home;
@@ -108,7 +122,7 @@ public static class HomePanels
         var right = ranking.parent;
         foreach (var column in new[] { left, middle, right })
             for (var i = column.childCount - 1; i >= 0; i--)
-                if (column.GetChild(i).name == Mark) UnityEngine.Object.DestroyImmediate(column.GetChild(i).gameObject);
+                if (column.GetChild(i).name is Mark or TabMark) UnityEngine.Object.DestroyImmediate(column.GetChild(i).gameObject);
 
         // The game's own part comes back first, and only goes again once a panel is in its place.
         foreach (var part in Hidden) if (part != null) part.SetActive(true);
@@ -137,6 +151,7 @@ public static class HomePanels
         // The ranking starts below them, and keeps its bottom edge.
         title.anchoredPosition = new Vector2(title.anchoredPosition.x, _space.Value.Title - used);
         ranking.offsetMax = new Vector2(ranking.offsetMax.x, _space.Value.List - used);
+        DrawRankingTabs(right, title, ranking);
         LayoutRebuilder.MarkLayoutForRebuild(left.GetComponent<RectTransform>());
         LayoutRebuilder.MarkLayoutForRebuild(middle.GetComponent<RectTransform>());
     }
@@ -274,6 +289,73 @@ public static class HomePanels
         foreach (var letters in copy.GetComponentsInChildren<TMP_SubMeshUI>(true)) UnityEngine.Object.DestroyImmediate(letters.gameObject);
         Ui.Place(copy.GetComponent<RectTransform>(), 0f, 0f, width > 1f ? Mathf.Min(width, box.sizeDelta.x) : box.sizeDelta.x, height);
     });
+
+    /// <summary>The tabs are level with the game's title, at the other end of its line, so the ranking keeps its height.</summary>
+    private static void DrawRankingTabs(Transform right, RectTransform title, RectTransform ranking)
+    {
+        var shown = RankingTabs.Where(t => Asked(t, t.IsShown)).ToList();
+        if (shown.Count == 0) return;
+        try
+        {
+            var open = shown.FindIndex(t => Asked(t, t.IsOpen));
+            var bar = Ui.Empty(right, TabMark);
+            var tabs = NativeUi.Tabs(bar, shown.Select(t => Translations.Of(t.ModId).Text(t.Caption)).Prepend(T("Ranking")).ToList(), open + 1, at =>
+            {
+                for (var i = 0; i < shown.Count; i++) shown[i].Open(i == at - 1);
+                (_drawnFor, _late) = (default, true); // Not now: the tab that was clicked goes with it.
+            });
+            tabs.Place(0f, 0f);
+            bar.pivot = new Vector2(1f, 0.5f);
+            bar.sizeDelta = tabs.Rect.sizeDelta;
+            var line = right.InverseTransformPoint(title.TransformPoint(title.rect.center)).y;
+            var end = right.InverseTransformPoint(ranking.TransformPoint(new Vector3(ranking.rect.xMax, 0f))).x;
+            bar.localPosition = new Vector3(end, line);
+            // In some languages the title and the tabs are long. Smaller tabs then stay clear of it.
+            var words = title.GetComponentsInChildren<Graphic>().Max(part => right.InverseTransformPoint(part.rectTransform.TransformPoint(new Vector3(part.TryCast<TMP_Text>() is { } text ? text.textBounds.max.x : part.rectTransform.rect.xMax, 0f))).x);
+            var free = end - words - 14f;
+            if (bar.sizeDelta.x > free) bar.localScale = Vector3.one * Mathf.Clamp(free / bar.sizeDelta.x, 0.6f, 1f);
+            if (open < 0) return;
+
+            const float width = 480f, side = 20f;
+            var pad = Look.IsGame ? 15f : 10f;
+            var box = Ui.Empty(right, TabMark);
+            (box.anchorMin, box.anchorMax, box.pivot) = (ranking.anchorMin, ranking.anchorMax, ranking.pivot);
+            (box.offsetMin, box.offsetMax) = (ranking.offsetMin, ranking.offsetMax);
+            var room = box.rect.size;
+            var (content, used) = Fill(0f);
+            if (room.y - 2f * pad - used is > 1f and var left)
+            {
+                UnityEngine.Object.DestroyImmediate(content.gameObject);
+                (content, used) = Fill(left);
+            }
+            Frame(box, (room.x - width) / 2f - side, 0f, width + 2f * side, room.y);
+            if (Look.IsGame) content.SetAsLastSibling();
+            ranking.gameObject.SetActive(false);
+            Hidden.Add(ranking.gameObject);
+
+            (RectTransform Content, float Height) Fill(float extra)
+            {
+                var inner = Ui.Empty(box, "Content");
+                var panel = new Panel(inner, width);
+                shown[open].Draw(panel, extra);
+                Ui.Place(inner, (room.x - width) / 2f, pad, width, panel.ContentHeight);
+                return (inner, panel.ContentHeight);
+            }
+        }
+        catch (Exception e)
+        {
+            Plugin.Logger.LogError($"Could not draw the tabs beside the ranking on Home, so the game's own part stays: {e}");
+            for (var i = right.childCount - 1; i >= 0; i--)
+                if (right.GetChild(i).name == TabMark) UnityEngine.Object.DestroyImmediate(right.GetChild(i).gameObject);
+        }
+
+    }
+
+    private static bool Asked(RankingTab tab, Func<bool> ask)
+    {
+        try { return ask(); }
+        catch (Exception e) { Plugin.Logger.LogError($"{tab.ModId}: could not check the tab {tab.Caption} on Home: {e}"); return false; }
+    }
 
     private static void Stack(List<Entry> shown, HomeColumn column, Transform into, int index)
     {

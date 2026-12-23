@@ -156,7 +156,7 @@ internal static class StatsTests
     {
         GamePages.Open("home");
         yield return PageReady("home", 0.3f);
-        var all = new[] { "Season", "Squad Ratings", "Maps", "Top Players", "Your Ranking" };
+        var all = new[] { "Season", "Squad Ratings", "Maps", "Top Players" };
         Same(string.Join(", ", all.OrderBy(n => n)), string.Join(", ", Panels().OrderBy(n => n)), "the panels on Home");
         var list = Active<HomeWindow_rd2>()[0].ranksScrollRect.GetComponent<UnityEngine.RectTransform>();
         var below = list.rect.height;
@@ -164,9 +164,9 @@ internal static class StatsTests
         Check(!Panels().Contains("Top Players") && Panels().Count() == all.Length - 1, "one panel was turned off, but the page has " + string.Join(", ", Panels()));
         Tests.Set(Mod, "Home:Enabled", false);
         Same(0, Panels().Count(), "panels with all of them off");
-        Check(list.rect.height > below + 100f, "the game's ranking didn't get its place back");
+        Same(below, list.rect.height, "the height of the game's ranking without any panels");
         Tests.Set(Mod, "Home:Enabled", true);
-        Same(below, list.rect.height, "the height of the ranking with the panels back");
+        Same(below, list.rect.height, "the height of the game's ranking with the panels back");
     }
 
     private static bool _own, _broken;

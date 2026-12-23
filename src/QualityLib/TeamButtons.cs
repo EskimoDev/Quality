@@ -17,6 +17,7 @@ public static class TeamButtons
     private static readonly List<Entry> All = new();
     private static readonly Dictionary<string, (RectTransform Parent, TMP_Text? Title, DataTeam Team)> Places = new();
     private static readonly List<RectTransform> SquadCopies = new();
+    private static readonly List<(RectTransform Part, Vector2 Place)> Moved = new(); // What made room for them, and where the game has it.
     private static SquadWindow? _squad;
 
     /// <summary>Adds a button. Call it when your mod loads.</summary>
@@ -70,15 +71,20 @@ public static class TeamButtons
         };
         var beforeBars = bars.Min(part => Edge(part, part.rect.xMin));
         var afterBars = bars.Max(part => Edge(part, part.rect.xMax));
-        var left = Edge(rect, rect.rect.xMax) + gap;
+        var end = Edge(rect, rect.rect.xMax);
         var padding = Mathf.Max(12f, rect.rect.width - label.rectTransform.rect.width);
+        var buttons = shown.Select(entry => (Entry: entry, Caption: Translations.Of(entry.ModId).Text(entry.Caption)))
+            .Select(b => (b.Entry, b.Caption, Width: Mathf.Max(rect.rect.width, Mathf.Ceil(label.GetPreferredValues(b.Caption, 1000f, 0f).x) + padding))).ToList();
         try
         {
-            foreach (var entry in shown)
+            // The bars move over by what the buttons take, so that they stay as far from the last button as they were from Details.
+            var left = end + gap;
+            var shift = beforeBars > end ? buttons.Sum(b => b.Width + gap) : 0f;
+            var pageRect = page.GetComponent<RectTransform>();
+            if (afterBars + shift + gap > Edge(pageRect, pageRect.rect.xMax)) left = afterBars + gap; // No room on this screen.
+            else if (shift > 0f) MoveOver(bars, rect, shift);
+            foreach (var (entry, caption, width) in buttons)
             {
-                var caption = Translations.Of(entry.ModId).Text(entry.Caption);
-                var width = Mathf.Max(rect.rect.width, Mathf.Ceil(label.GetPreferredValues(caption, 1000f, 0f).x) + padding);
-                if (left < afterBars && left + width + gap > beforeBars) left = afterBars + gap;
                 var copy = Native.Button(source, rect.parent, entry.Caption, caption, () => entry.OnClick(team));
                 SquadCopies.Add(copy);
                 copy.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, width);
@@ -94,10 +100,27 @@ public static class TeamButtons
         }
     });
 
+    /// <summary>Moves the largest parts that hold the bars but not the button, so that whatever belongs to a bar comes along.</summary>
+    private static void MoveOver(IEnumerable<RectTransform> bars, RectTransform button, float shift)
+    {
+        foreach (var bar in bars)
+        {
+            Transform part = bar;
+            while (part.parent != null && !button.IsChildOf(part.parent)) part = part.parent;
+            var whole = part.GetComponent<RectTransform>();
+            if (Moved.Any(m => m.Part == whole)) continue;
+            Moved.Add((whole, whole.anchoredPosition));
+            whole.anchoredPosition += Vector2.right * whole.parent.InverseTransformVector(button.parent.TransformVector(new Vector3(shift, 0f))).x;
+        }
+    }
+
     private static void RemoveSquadButtons()
     {
         foreach (var copy in SquadCopies) Ui.Remove(copy);
         SquadCopies.Clear();
+        foreach (var (part, place) in Moved)
+            if (part != null) part.anchoredPosition = place;
+        Moved.Clear();
     }
 
     internal static void Show(OrganizationWindow page) => Ui.Safely("the team page buttons", () =>

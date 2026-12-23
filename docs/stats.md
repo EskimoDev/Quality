@@ -107,6 +107,7 @@ HomePanels.Add(Id, "Free agents", HomeColumn.Middle, () => enabled.Value, panel 
 - A cell is a text, `Cell.Player(id)`, `Cell.Team(id)`, `Cell.Flag(country)`, `Cell.TournamentLogo(logoKey)`, `Cell.Honour(honour)` or `Cell.Rating(value)`. `new Cell("+12", Tone.Good)` gives a text a colour. Leave one column without a width, and it gets the space that is left.
 - Panels are drawn for each new day, match and signing. Call `HomePanels.Refresh()` when something else changes yours, such as an option.
 - If a panel can change without you noticing, such as after an answer in Talk, pass a function after `draw` that returns a number for what it shows. It is asked each time Home opens. While Home stays open, it is also asked at the end of each day and after a change of a budget or your squads. Another number draws the panels again.
+- `HomePanels.AddRankingTab` adds a tab beside the game's own ranking on Home. Your panel takes the whole place of the ranking while the tab is open. `draw` also gets the height that is left over, for a graph that uses all the room.
 - `MatchPanels.Add` puts a panel between the two logos in the window before a match. There is room for about five rows. For more, add a `Button` that opens a [window](menu#a-window-of-your-own).
 - Panels with a lower `order` come first.
 - If a panel throws, the error is logged and the others are still drawn.

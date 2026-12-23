@@ -64,6 +64,7 @@ internal static class TeamNavigationTests
         var size = details.rect.size;
         var position = details.anchoredPosition;
         Check(Button() == null, "Squad shows Overview with the option off");
+        var bars = Bars();
 
         Set(Mod, "TeamPage", true);
         yield return Wait.Until(() => Button() != null, "Overview on Squad", 5f);
@@ -74,7 +75,14 @@ internal static class TeamNavigationTests
         var caption = overview.GetComponentInChildren<TMP_Text>();
         caption.ForceMeshUpdate(false, false);
         Check(!caption.isTextTruncated && caption.textBounds.size.x + 4f <= overview.rect.width, "Overview's caption doesn't fit its button");
-        Check(Edge(details, details.rect.xMax) < Edge(overview, overview.rect.xMin), "Overview overlaps Details");
+        Check(Edge(overview, overview.rect.xMin) - Edge(details, details.rect.xMax) is > 4f and < 16f, "Overview isn't right beside Details");
+        Check(Mathf.Abs(overview.position.y - details.position.y) < 0.01f && Mathf.Abs(overview.rect.height - details.rect.height) < 0.01f, "Overview isn't level with Details, or has another height");
+        // All bars move by the same, and stay as far from the last button as they were from Details.
+        var moved = Bars().Zip(bars, (now, then) => now - then).ToList();
+        Check(moved.All(m => Mathf.Abs(m - moved[0]) < 0.1f), $"the bars moved by {string.Join(", ", moved.Select(m => $"{m:0.0}"))}");
+        Check(Mathf.Abs(moved[0] - (Edge(overview, overview.rect.xMax) - Edge(details, details.rect.xMax))) < 0.5f, $"the bars moved by {moved[0]}, which isn't what Overview takes");
+        var page = squad.GetComponent<RectTransform>();
+        Check(Edge(squad._cohesionBar.rectTransform, squad._cohesionBar.rectTransform.rect.xMax) < Edge(page, page.rect.xMax), "the last bar leaves the page");
         foreach (var part in new[] { physical, squad._physicalBar.rectTransform, squad._moraleBar.rectTransform, squad._cohesionBar.rectTransform })
             Check(Edge(overview, overview.rect.xMax) < Edge(part, part.rect.xMin) || Edge(overview, overview.rect.xMin) > Edge(part, part.rect.xMax),
                 "Overview overlaps a squad status bar");
@@ -92,8 +100,12 @@ internal static class TeamNavigationTests
         details = Details(Squad(team))!.GetComponent<RectTransform>();
         Same(size, details.rect.size, "the restored Details size");
         Same(position, details.anchoredPosition, "the restored Details position");
+        squad = Squad(team)!;
+        Check(Bars().Zip(bars, (now, then) => Mathf.Abs(now - then)).All(m => m < 0.1f), "the bars didn't go back to where the game has them");
         GamePages.Open("home");
 
+        float[] Bars() => new[] { squad._physicalLabel.rectTransform, squad._physicalValue.rectTransform, squad._physicalBar.rectTransform, squad._moraleLabel.rectTransform, squad._moraleBar.rectTransform, squad._cohesionLabel.rectTransform, squad._cohesionBar.rectTransform }
+            .Select(r => Edge(r, r.rect.xMin)).ToArray();
         Button? Button() => Squad(team)?.GetComponentsInChildren<Button>().FirstOrDefault(b => b.name == "Overview");
         float Edge(RectTransform rect, float x) => details.parent.InverseTransformPoint(rect.TransformPoint(new Vector3(x, 0f))).x;
     }

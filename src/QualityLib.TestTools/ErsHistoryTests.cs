@@ -146,9 +146,10 @@ internal static class ErsHistoryTests
         MainWindows._instance.GoBack();
         yield return Wait.Until(() => Title.Contains(teamName), "the first team after going back", 5f);
 
+        Set(Mod, "RankingGraphOpen", true);
         GamePages.Open("home");
         yield return PageReady("home", 0.5f);
-        Check(OtherMods.IsLoaded("com.gri.emskin") || ButtonIn<HomeWindow_rd2>() != null, "Your ranking on Home has no button");
+        Check(OtherMods.IsLoaded("com.gri.emskin") || ButtonIn<HomeWindow_rd2>() != null, "the Graph tab on Home has no button");
 
         Set(Mod, "ErsHistory", false);
         yield return Wait.Pause(0.1f);

@@ -98,7 +98,7 @@ panel.Graph(new[] { ("Jan", 12.0), ("Feb", 18.0), ("Mar", 9.0) }, v => $"{v:0} p
 panel.BarChart(new[] { ("Jan", 40.0), ("Feb", -15.0), ("Mar", 85.0) }, v => $"{v:0}K");
 ```
 
-- `Graph` shows the label and number of a point while the mouse is over it. It leaves that out when the points are less than 8 pixels apart.
+- `Graph` shows the label and number of a point while the mouse is over it. It leaves that out when the points are less than 8 pixels apart. The scale on the left has the lowest and the highest number, and round ones in between where there is room.
 - For a long history, give it a list of `GraphPoint` instead. `Tip` is your own text under the mouse, on as many lines as you like, and works down to 4 pixels between points. `Mark` draws an upright line, such as at each new year. `Faint` makes the line paler up to the next point, for numbers that are less exact: `new GraphPoint("2027", 4) { Tip = "January 2027\n#4, up 2", Mark = true }`.
 - `Card` fills a small panel that is shown in place of `Tip`, for example with a line-up: `Card = card => card.Note("January 2027").Faces(people)`. It runs once the mouse is over the point, so a long graph costs nothing extra. The panel is 500 wide, and clicks go through it. Give the points as a `List`, and set `Tip` too if they can be less than 8 pixels apart.
 - Comparison lines share the same scale for all the values shown, including earlier results. A thin line in the team's colour leads from the end of each to its logo, because logos need more room than lines that end close together.
