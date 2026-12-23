@@ -88,7 +88,8 @@ These are new, or Quality doesn't use them itself, so they are less proven. You 
 - **[Calls on a later day](events#do-something-on-a-later-day)** `Later` and `LaterCall`
 - **[Key events on Home](events#add-a-line-to-key-events-on-home)** `KeyEvents.Add`
 - **[Waiting for a free page](menu#hotkeys-and-screen-buttons):** `GamePages.WhenFree`
-- **Panels in the menu:** `MenuPage.Panel` and `MenuPage.WindowAction`
+- **Newer parts of the menu:** `MenuPage.Panel`, `MenuPage.WindowAction`, `MenuPage.Choices` and `MenuPage.StatusWithTone`
+- **[The scout's report](career):** `ScoutReports.LeftOut`
 - **Newer parts of a panel:** `SortedTable`, `Sorting`, `Cell.Number`, `BarChart`, `CheckRow`, `Buttons`, `Graph` with `GraphPoint`, `StatBars` with `StatBar`, `Timeline` with `TimelineRow`, `TimelineBar` and `TimelineLegend`, `Profile`, `Trophies`, `Photos`, `Faces`, `Tabs`, `Results` with `MatchResult`, `Dropdown`, `Card`, `Box`, `Cell.Flag`, `Cell.TournamentLogo` and `Cell.Honour`
 - **Training for the role:** `Training.Fill` with `forRole`
 - **[Finding players](career#find-players-the-fair-way)** `PlayerSearch`, `PlayerQuestion`, `PlayersFound`, `FoundPlayer`, `PlayerRoles` and `PlayerOrder`
@@ -100,7 +101,7 @@ These are new, or Quality doesn't use them itself, so they are less proven. You 
 
 Quality uses only what is public, so a few things are public just for that. They can change in any version. Leave them alone in your own mod.
 
-- **Switches Quality sets from its own pages:** everything in `Speed`, `Ratings.OnGamePages`, `Negotiations.FillCounterOffers`, `TransferNews`, `TopPlayerEmails.ShowRating`, and changing `Look.Style`. There is one of each for the whole game, so two mods would undo each other's choice
+- **Switches Quality sets from its own pages:** everything in `Speed`, `Ratings.OnGamePages`, `Negotiations.FillCounterOffers`, `TransferNews`, `TopPlayerEmails.ShowRating`, `Hotkeys.TabBetweenFields`, and changing `Look.Style`. There is one of each for the whole game, so two mods would undo each other's choice
 - **The Contracts window:** `ContractRenewals` and everything in it
 - **Organization on Home:** `HomePanels.AddInsteadOfOrganization` and `Cell.Portrait`. Only one panel can be in that place
 - **Tabs beside the ranking on Home:** `HomePanels.AddRankingTab`

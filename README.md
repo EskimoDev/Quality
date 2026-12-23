@@ -25,7 +25,7 @@
 
 Quality began as a way to skip days without interruptions and has grown well past that. Each part has its own option in the game, under **Settings → Quality**. It's open source, and other mods can build on it.
 
-Automatic answers start on **Ask me**, which keeps the game's normal prompt, and cheats start off. The ratings, new pages, Home panels, points preview, staff contract reminders, skip summary and faster skipping are on from the start. Match reports, tactic results, reasons to stop a skip, emails about saved players and fewer autosaves are yours to turn on.
+Automatic answers start on **Ask me**, which keeps the game's normal prompt, and cheats start off. The ratings, player and team pages, Hall of fame, main Home panels, points preview, staff contract reminders, a short message after a skip and faster skipping are on from the start. Match reports, tactic results, the other Home panels, limits for scout reports, reasons to stop a skip, emails about saved players, page hotkeys, skipping the intro and fewer autosaves are yours to turn on.
 
 ### Skip days without the interruptions
 
@@ -53,17 +53,17 @@ Automatic answers start on **Ask me**, which keeps the game's normal prompt, and
 
 <img src="docs/assets/hall-of-fame.png" alt="The Hall of fame page, with a card for each of the best three players" width="100%">
 
-- **Player pages:** a rating compared with everyone else, numbers for each map and side, every year, last matches, and everything a player has won.
+- **Player pages:** a rating compared with everyone else, numbers for each map and side, every year, last matches, top 20 places, MVP awards and titles from tier 2 up.
 - **Hall of fame:** the best players of your career, and every year's top 20.
 - **Team pages:** the line-up, results and trophies of any team, who played for it over the years, and its world ranking over your whole career. Point at a month to see the five who played then.
-- **Home panels:** your season, squad ratings, win rate on each map, the year's top players, and your ranking over the last year. Turn on more, such as what runs out soon, how players on loan are doing, and how many months your budgets will last.
-- **Ratings close to HLTV's:** 1.00 is average, and deaths count. They show on the player, match, tournament and statistics pages, and pick MVPs and the yearly top 20.
+- **Home panels:** your season, squad ratings, win rate on each map and the year's top players. A **Graph** tab beside the ranking shows the last year for you and the ten teams around you. Turn on more panels, such as what runs out soon, how players on loan are doing, and how many months your budgets will last.
+- **Ratings closer to HLTV's:** 1.00 is average, and deaths count. They show on the player, match, tournament and statistics pages, and pick MVPs and the yearly top 20.
 - **Points before a match:** see what a win or a loss would do to your world ranking.
-- **Match report**, if you turn it on: both teams' maps, line-ups, last results and earlier meetings, what raises or lowers the game's win chance, and how often you really win at each chance.
+- **Match report**, if you turn it on: both teams' maps, line-ups, last results and earlier meetings. **Why this win chance**, a second option, adds what raises or lowers the game's win chance and how often you really win at each chance.
 - **Tactic results**, if you turn them on: how often each of your tactics wins rounds in matches you watched, by map, side and what the opponent bought.
 - **Scout reports**, if you turn it on: only players from the regions, ages and roles you pick.
 - **Contracts:** offer renewals to players and staff from one window, with the effect on your wage budget before you send anything.
-- **Mail:** get reminders before staff contracts end, have transfer news weekly or not at all, hear about changes for players you saved, and clear out old emails you've read.
+- **Mail:** get reminders before staff contracts end. If you choose to, have transfer news weekly or not at all, hear about changes for players you saved, and clear out old emails you've read.
 
 <details>
 <summary>See the player page, team roster, ranking history, match window, match report, Contracts, skip summary, Tournaments page and Cheats page</summary>
@@ -78,11 +78,11 @@ Automatic answers start on **Ask me**, which keeps the game's normal prompt, and
 </p>
 <p>
   <a href="docs/assets/match-preview.png"><img src="docs/assets/match-preview.png" alt="The window before a match, with the points and place after a win and after a loss" width="49%"></a>
-  <a href="docs/assets/match-report.png"><img src="docs/assets/match-report.png" alt="The match report, with what is behind the win chance and how both teams do on each map" width="49%"></a>
+  <a href="docs/assets/match-report.png"><img src="docs/assets/match-report.png" alt="The match report, with the points behind the win chance and what map training and favourite maps add on each map" width="49%"></a>
 </p>
 <p>
   <a href="docs/assets/contracts.png"><img src="docs/assets/contracts.png" alt="The Contracts window, with players and staff ticked and the wages before and after" width="49%"></a>
-  <a href="docs/assets/skip-summary.png"><img src="docs/assets/skip-summary.png" alt="The summary after a skip, with the change in each budget and what was handled" width="49%"></a>
+  <a href="docs/assets/skip-summary.png"><img src="docs/assets/skip-summary.png" alt="The summary after a skip, with the budget that changed and what was handled" width="49%"></a>
 </p>
 <p>
   <a href="docs/assets/menu-tournaments.png"><img src="docs/assets/menu-tournaments.png" alt="The Tournaments page, with a choice for each tier" width="49%"></a>
@@ -97,7 +97,7 @@ Automatic answers start on **Ask me**, which keeps the game's normal prompt, and
 - **Tab** moves between text boxes, such as length and wage in a contract offer.
 - **Back** opens the previous page on the first click after a skip from Home.
 - **Fewer autosaves**, if you turn it on: Continue saves every three days instead of every day. A crash can then lose more progress.
-- **Skip the intro** and go straight to the main menu.
+- **Skip the intro**, if you turn it on, and go straight to the main menu.
 - **Page hotkeys**, if you turn them on, jump to a page with one key, such as F4 for Squad.
 
 Quality doesn't reskin the game. Its own menu, windows and panels follow the game's design, or a plainer style if you prefer. [Every option explained →](https://eskimodev.github.io/Quality/players)
@@ -195,7 +195,7 @@ Match days, transfer bids and counteroffers still need you. So does anything lef
 <details>
 <summary>Is it safe for my career?</summary>
 
-Automatic answers do what the game's own buttons do. Your options are kept outside your saves, and the ratings keep a small file of their own next to each career. Cheats change your career for good, so try them in one you don't mind changing.
+Automatic answers do what the game's own buttons do. Your options are kept outside your saves, and Quality keeps small files of its own with each career. Cheats change your career for good, so try them in one you don't mind changing.
 </details>
 
 <details>

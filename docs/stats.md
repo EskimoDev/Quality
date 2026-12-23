@@ -90,7 +90,7 @@ The game makes up the months before a career's first day, `GlobalValues.StartGam
 TeamButtons.Add(Id, "My page", team => Board.Open(team), () => enabled.Value);
 ```
 
-Call `TeamButtons.Refresh()` after an option behind it changes.
+With `onSquad: true` at the end, the button is also beside Details on Squad. Call `TeamButtons.Refresh()` after an option behind it changes.
 
 ## Panels on Home and before a match
 

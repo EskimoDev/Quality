@@ -110,6 +110,7 @@ The sources are fields where possible, such as `SettingsWindow._musicSlider`, `S
 `MainWindows` doesn't close the last three pages, but parks them 100,000 to the right. So a page can be active while the player looks at another one. What is on a page moves away with it. The buttons in the bar at the top belong to no page, so `ScreenButtons` looks at `_currentWindow` at the end of every frame.
 
 The game's question and message windows are used directly, through `PopupCreator.ShowConfirmation` and `ShowInfoPopup`. Its tooltips come from a `StatusTooltip` on the part.
+
 ## The menu on a person
 
 `UserContextMenuInput` finds the person under a right-click and calls `UserContextMenuBuilder.ShowFor`. `BuildItems` makes the list, `ShowFor` looks up every label and hint in the game's translations, and `UserContextMenu.Show` draws it. A mod's caption isn't in those tables, so QualityLib remembers the list after `BuildItems` and adds to it just before `Show`. The quick filter in Scouting uses `Show` too, with a list of its own, which is left alone.
@@ -216,7 +217,7 @@ The game adds up players by tournament only, so `Ratings.InLastDays` goes throug
 
 `DataTournaments.ActiveTournaments` only has tournaments that end this year. A tournament starts on its `DateStart`, which the game works out from `DateEnd` and its stages. Season totals count a whole tournament in its end year. Older Quality totals that could count a New Year tournament twice are read again, one year at a time.
 
-`StatisticEngine.OnNextDayHandler` notes the ranking on the first day of a month only. Team links open Squad. `SquadWindow.Init` sets the team ID and calls `Renew` through the game's virtual table. Quality adds Overview after Details, beyond the status bars if it needs more room. Details opens Organization. `OrganizationWindow.Renew` fills the graph and calls `SetupMatches`, where Quality adds the graph buttons. On Statistics they are added after `StatisticTeams.OnRowClickHandler`.
+`StatisticEngine.OnNextDayHandler` notes the ranking on the first day of a month only. Team links open Squad. `SquadWindow.Init` sets the team ID and calls `Renew` through the game's virtual table. Quality adds Overview after Details and moves the status bars to the right to make room. If the screen is too narrow for that, the bars stay and the button goes after them. Details opens Organization. `OrganizationWindow.Renew` fills the graph and calls `SetupMatches`, where Quality adds the graph buttons. On Statistics they are added after `StatisticTeams.OnRowClickHandler`.
 
 Mod pages use the game's back history. Escape closes an open dropdown first, then goes back. Leaving a page closes its shared dropdown list even if the game keeps the page built off screen. The left menu's layout group places extra buttons under their game buttons. Its spacers shrink evenly first, then the buttons get shorter if more room is needed. Hiding the extra buttons restores that space. The gold bar follows the selected button.
 
