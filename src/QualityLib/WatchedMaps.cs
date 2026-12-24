@@ -11,7 +11,7 @@ namespace QualityLib;
 internal static class WatchedMaps
 {
     /// <summary>Goes up when the averages in <see cref="PlayerStats"/> change, so that older careers are looked through again.</summary>
-    private const int Averages = 1;
+    internal const int Averages = 1;
 
     public sealed class Kept
     {
@@ -62,10 +62,25 @@ internal static class WatchedMaps
         if (kept.LookedBackTo <= today.AddYears(-1)) return;
 
         var from = kept.LookedBackTo.AddMonths(-1);
-        var clubs = Clubs().ToList();
-        foreach (var match in MatchStorage.GetByDateRange(new(from.Ticks), new(kept.LookedBackTo.AddTicks(-1).Ticks), null).Snapshot())
-            if (match.IsMatchOver && (clubs.Contains(match.Team1Id) || clubs.Contains(match.Team2Id)) && !kept.Changes.Values.Any(matches => matches.ContainsKey(match.Id))) Add(match);
+        AddMissing(from, kept.LookedBackTo);
         kept.LookedBackTo = from;
+    }
+
+    /// <summary>
+    /// The game saves at the end of a match, before mods hear of the result. If it was closed right after that, today's match is in the career but
+    /// not in here.
+    /// </summary>
+    internal static void CatchUp()
+    {
+        var today = new DateTime(GlobalValues.CurrentDate.Ticks).Date;
+        AddMissing(today, today.AddDays(1));
+    }
+
+    private static void AddMissing(DateTime from, DateTime to)
+    {
+        var clubs = Clubs().ToList();
+        foreach (var match in MatchStorage.GetByDateRange(new(from.Ticks), new(to.AddTicks(-1).Ticks), null).Snapshot())
+            if (match.IsMatchOver && (clubs.Contains(match.Team1Id) || clubs.Contains(match.Team2Id)) && !Now.Changes.Values.Any(matches => matches.ContainsKey(match.Id))) Add(match);
     }
 
     private static bool IsOurs(DataMatch match) => Clubs().Any(id => id == match.Team1Id || id == match.Team2Id);

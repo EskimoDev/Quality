@@ -1,0 +1,1296 @@
+# QualityLib in Hungarian.
+#
+# Is something wrong? Change the text between the quotes after msgstr, and leave msgid as it is.
+# Keep {0}, {1} and so on: the game puts a name or a number there. They may move to another place.
+# A text with nothing after msgstr stays English. More: https://eskimodev.github.io/Quality/correct-a-translation
+msgid ""
+msgstr ""
+"Language: hu\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: Academy.cs
+msgid "academy at any age"
+msgstr "akadémia bármilyen életkorban"
+
+#: AcademyClosingPatch.cs
+msgid "academy closing"
+msgstr "az akadémia bezárása"
+
+#: Autosaves.cs
+msgid "fewer autosaves"
+msgstr "ritkább automatikus mentés"
+
+#. Title of a window
+#: Autosaves.cs
+msgid "Your progress is not saved"
+msgstr "Az előrehaladásod nincs elmentve"
+
+#. Explanation
+#: Autosaves.cs
+msgid "The save before closing the game failed or took too long, so your latest days are not saved. The disk may be full, or another program may be using the save. If you close the game again while this window is open, it closes without saving."
+msgstr "A játék bezárása előtti mentés nem sikerült, vagy túl sokáig tartott, ezért a legutóbbi napjaid nincsenek elmentve. Lehet, hogy megtelt a lemez, vagy egy másik program használja a mentést. Ha újra bezárod a játékot, amíg ez az ablak nyitva van, mentés nélkül záródik be."
+
+#. Option in the menu
+#: Autosaves.cs
+msgid "Save and close the game"
+msgstr "Mentés és a játék bezárása"
+
+#. Button, at most 28 letters
+#: Autosaves.cs
+msgid "Try again"
+msgstr "Próbáld újra"
+
+#. Explanation under an option
+#: Autosaves.cs
+msgid "Tries the same save once more."
+msgstr "Még egyszer megpróbálja ugyanazt a mentést."
+
+#. Option in the menu
+#: Autosaves.cs
+msgid "Go back to the career"
+msgstr "Vissza a karrierhez"
+
+#. Button, at most 28 letters
+#: Autosaves.cs
+msgid "Keep playing"
+msgstr "Játék folytatása"
+
+#. Explanation under an option
+#: Autosaves.cs
+msgid "The next save includes these days."
+msgstr "A következő mentésbe ezek a napok is bekerülnek."
+
+#. Option in the menu
+#: Autosaves.cs
+msgid "Close the game anyway"
+msgstr "A játék bezárása mindenképp"
+
+#. Button, at most 28 letters
+#: Autosaves.cs
+msgid "Quit without saving"
+msgstr "Kilépés mentés nélkül"
+
+#. Explanation under an option
+#: Autosaves.cs
+msgid "You lose everything since the last save that worked."
+msgstr "Mindent elveszítesz, ami az utolsó sikeres mentés óta történt."
+
+#: Career.cs
+msgid "ranking points"
+msgstr "rangsorpontok"
+
+#: Career.cs
+msgid "invitations to every tournament"
+msgstr "meghívó minden tornára"
+
+#. {0} = file
+#: CareerData.cs
+msgid "The backup was not restored, and nothing in this career has changed. Another program is using {0}. Close that program or wait a moment, then try again."
+msgstr "A biztonsági mentés nem lett visszaállítva, és semmi sem változott ebben a karrierben. Egy másik program használja ezt a fájlt: {0}. Zárd be azt a programot, vagy várj egy kicsit, majd próbáld újra."
+
+#: Chats.cs
+msgid "chats"
+msgstr "beszélgetések"
+
+#. {0} = name
+#: Chats.cs
+msgid "Acknowledged illness reported by {0}"
+msgstr "Betegség tudomásul véve, jelezte: {0}"
+
+#. {0} = name
+#: Chats.cs
+msgid "Acknowledged injury reported by {0}"
+msgstr "Sérülés tudomásul véve, jelezte: {0}"
+
+#. {0} = name
+#: Chats.cs
+msgid "Physio {0}: Let them recover"
+msgstr "{0} gyúró: Épüljön fel"
+
+#. {0} = name
+#: Chats.cs
+msgid "Physio {0}: Keep playing"
+msgstr "{0} gyúró: Játsszon tovább"
+
+#. {0} = name
+#: Chats.cs
+msgid "Physio {0}: Assess first"
+msgstr "{0} gyúró: Előbb vizsgálat"
+
+#. {0} = name, {1} = NameOf(subject)
+#: Chats.cs
+msgid "Said yes to {0}: {1}"
+msgstr "Igen a válasz {0} kérésére: {1}"
+
+#. {0} = name, {1} = NameOf(subject)
+#: Chats.cs
+msgid "Said no to {0}: {1}"
+msgstr "Nem a válasz {0} kérésére: {1}"
+
+#. {0} = name, {1} = NameOf(subject)
+#: Chats.cs
+msgid "Said maybe to {0}: {1}"
+msgstr "Talán a válasz {0} kérésére: {1}"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "contract renewal"
+msgstr "szerződéshosszabbítás"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "contract renewal newcomer"
+msgstr "új igazolás szerződéshosszabbítása"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "psychological help"
+msgstr "pszichológiai segítség"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "mainsquad not full"
+msgstr "hiányos alapkeret"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "players not active"
+msgstr "inaktív játékosok"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "player complaints about office"
+msgstr "játékosok panasza az irodára"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "transfer request bad streak"
+msgstr "távozási kérelem rossz sorozat miatt"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "transfer request prestige decline"
+msgstr "távozási kérelem csökkenő presztízs miatt"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "transfer request morale collapse"
+msgstr "távozási kérelem összeomlott morál miatt"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "transfer request ambition mismatch"
+msgstr "távozási kérelem eltérő ambíciók miatt"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "transfer request low loyalty"
+msgstr "távozási kérelem alacsony hűség miatt"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "vacation"
+msgstr "szabadság"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "wage demand"
+msgstr "fizetési igény"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "business class tickets"
+msgstr "business osztályú jegyek"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "five star hotel"
+msgstr "ötcsillagos hotel"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "training stopped due to event"
+msgstr "esemény miatt leállított edzés"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "photoshoot"
+msgstr "fotózás"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "charity stream"
+msgstr "jótékonysági stream"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "social media promotion"
+msgstr "közösségimédia-kampány"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "technical training of the team"
+msgstr "a csapat technikai edzése"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "psychology training of the team"
+msgstr "a csapat mentális edzése"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "physio training of the team"
+msgstr "a csapat fizikai edzése"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "sponsors needed"
+msgstr "szponzorok kellenek"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "sponsors better"
+msgstr "jobb szponzorok kellenek"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "increase the transfer budget"
+msgstr "az átigazolási keret növelése"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "purchasing new peripherals"
+msgstr "új perifériák vásárlása"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "bench sitting"
+msgstr "kispadon ülés"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "fire sale news"
+msgstr "hír a kiárusításról"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "form surge interest"
+msgstr "érdeklődés a jó forma miatt"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "contract expiry interest"
+msgstr "érdeklődés a lejáró szerződés miatt"
+
+#: ContractRenewals.cs
+msgid "Player"
+msgstr "Játékos"
+
+#: ContractRenewals.cs
+msgid "The offer would be $0"
+msgstr "Az ajánlat $0 lenne"
+
+#: ContractRenewals.cs
+msgid "Over the wage limit"
+msgstr "Meghaladja a fizetési plafont"
+
+#: ContractRenewals.cs
+msgid "Career or day changed"
+msgstr "A karrier vagy a nap megváltozott"
+
+#: ContractRenewals.cs
+msgid "Current wage changed"
+msgstr "A jelenlegi fizetés megváltozott"
+
+#: ContractRenewals.cs
+msgid "Game declined to send"
+msgstr "A játék nem küldte el"
+
+#: ContractRenewals.cs
+msgid "Game error while sending"
+msgstr "Játékhiba küldés közben"
+
+#: ContractRenewals.cs
+msgid "Outside your club"
+msgstr "Nem a klubod tagja"
+
+#: ContractRenewals.cs
+msgid "On loan"
+msgstr "Kölcsönben"
+
+#: ContractRenewals.cs
+msgid "Retiring"
+msgstr "Visszavonul"
+
+#: ContractRenewals.cs
+msgid "Already signed"
+msgstr "Már aláírt"
+
+#: ContractRenewals.cs
+msgid "Already in talks"
+msgstr "Már tárgyal"
+
+#: ContractRenewals.cs
+msgid "Refusal cooldown"
+msgstr "Várakozás elutasítás után"
+
+#: ContractRenewals.cs
+msgid "No current contract"
+msgstr "Nincs jelenlegi szerződése"
+
+#: ContractRenewals.cs
+msgid "Contract promise"
+msgstr "Szerződési ígéret"
+
+#: ContractRenewals.cs
+msgid "Can't be emailed"
+msgstr "Nem küldhető neki levél"
+
+#: ContractRenewals.cs
+msgid "Just signed"
+msgstr "Most írt alá"
+
+#: ContractRenewals.cs
+msgid "Compatriots only"
+msgstr "Csak honfitársak"
+
+#: ContractRenewals.cs
+msgid "Recently released"
+msgstr "Nemrég elbocsátva"
+
+#: ContractRenewals.cs
+msgid "Game blocks offers"
+msgstr "A játék tiltja az ajánlatot"
+
+#: DayAdvance.cs
+msgid "the end of a day"
+msgstr "a nap vége"
+
+#: DayAdvance.cs
+msgid "the start of a day"
+msgstr "a nap kezdete"
+
+#: Emails.cs
+msgid "emails"
+msgstr "levelek"
+
+#. Explanation
+#. {0} = claim
+#: Emails.cs
+msgid "Went to court over a claim of ${0}"
+msgstr "Bírósági eljárás ${0} követelés miatt"
+
+#. Explanation
+#. {0} = claim
+#: Emails.cs
+msgid "Settled a claim of ${0} for half"
+msgstr "${0} követelés rendezve a feléért"
+
+#. Explanation
+#. {0} = Skips.Plain(email.Subject)
+#: Emails.cs
+msgid "Confirmed: {0}"
+msgstr "Megerősítve: {0}"
+
+#. Explanation
+#. {0} = Skips.Plain(email.Subject)
+#. {0} = deal
+#: Emails.cs Offers.cs
+msgid "Declined: {0}"
+msgstr "Elutasítva: {0}"
+
+#: Emails.cs
+msgid "transfer news once a week"
+msgstr "átigazolási hírek hetente egyszer"
+
+#. {0} = string.Join(T(" and "), mods), {1} = Plugin.Version
+#: GameCheck.cs
+msgid "{0} can't start: QualityLib {1} is too old. Update the QualityLib folder as well."
+msgstr "{0} nem tud elindulni: a QualityLib {1} túl régi. Frissítsd a QualityLib mappát is."
+
+#: GameCheck.cs
+msgid "and"
+msgstr "és"
+
+#. {0} = version
+#: GameCheck.cs
+msgid "Game version {0} is newer than Quality."
+msgstr "A játék {0} verziója újabb, mint a Quality."
+
+#. {0} = string.Join(", ", broken.Select(T))
+#: GameCheck.cs
+msgid "Not working: {0}"
+msgstr "Nem működik: {0}"
+
+#. {0} = string.Join(", ", taken.Select(T))
+#: GameCheck.cs
+msgid "Off, because another mod changes the same thing: {0}"
+msgstr "Kikapcsolva, mert egy másik mod ugyanezt módosítja: {0}"
+
+#. {0} = TestedOn, {1} = version
+#: GameCheck.cs
+msgid "Tested on game version {0}. You have {1}, and every part is still in place."
+msgstr "A játék {0} verziójával tesztelve. A te verziód: {1}, és ebben is minden rész a helyén van még."
+
+#: GameEvents.cs
+msgid "departure events for mods"
+msgstr "távozási események modoknak"
+
+#: GameEvents.cs
+msgid "retirement events for mods"
+msgstr "visszavonulási események modoknak"
+
+#: GameEvents.cs
+msgid "injury events for mods"
+msgstr "sérülési események modoknak"
+
+#: GameEvents.cs
+msgid "tournament events for mods"
+msgstr "tornaesemények modoknak"
+
+#: GamePages.cs
+msgid "Home"
+msgstr "Kezdőlap"
+
+#: GamePages.cs
+msgid "Mail"
+msgstr "Levelek"
+
+#: GamePages.cs
+msgid "Talk"
+msgstr "Beszélgetés"
+
+#: GamePages.cs
+msgid "Squad"
+msgstr "Keret"
+
+#: GamePages.cs
+msgid "Staff"
+msgstr "Stáb"
+
+#: GamePages.cs
+msgid "Training"
+msgstr "Edzés"
+
+#: GamePages.cs
+msgid "Strategies"
+msgstr "Stratégiák"
+
+#: GamePages.cs
+msgid "Scouting"
+msgstr "Felderítés"
+
+#: GamePages.cs Money.cs
+msgid "Transfers"
+msgstr "Átigazolások"
+
+#: GamePages.cs
+msgid "Tournaments"
+msgstr "Tornák"
+
+#: GamePages.cs
+msgid "Statistics"
+msgstr "Statisztika"
+
+#: GamePages.cs
+msgid "Basecamp"
+msgstr "Bázis"
+
+#: GamePages.cs
+msgid "Shop"
+msgstr "Bolt"
+
+#: GamePages.cs
+msgid "Sponsors"
+msgstr "Szponzorok"
+
+#: GamePages.cs
+msgid "Finances"
+msgstr "Pénzügyek"
+
+#: GamePages.cs
+msgid "Glossary"
+msgstr "Fogalomtár"
+
+#: GamePages.cs
+msgid "Settings"
+msgstr "Beállítások"
+
+#: GameParts.cs MenuSections.cs ModPages.cs
+msgid "pages of mods"
+msgstr "modok oldalai"
+
+#: GameParts.cs
+msgid "the numbers on a player's page"
+msgstr "a számok a játékosoldalon"
+
+#. Title of a window
+#: HomeEditor.cs
+msgid "Reset Home"
+msgstr "Kezdőlap visszaállítása"
+
+#: HomeEditor.cs
+msgid "Which Home do you want back?"
+msgstr "Melyik „Kezdőlap” oldalt szeretnéd visszakapni?"
+
+#. Explanation under an option
+#: HomeEditor.cs
+msgid "The layout to start with"
+msgstr "A kiinduló elrendezés"
+
+#. Explanation under an option
+#: HomeEditor.cs
+msgid "The game's own page"
+msgstr "A játék saját oldala"
+
+#: HomeEditor.cs
+msgid "Done"
+msgstr "Kész"
+
+#: HomeEditor.cs
+msgid "Reset"
+msgstr "Alaphelyzet"
+
+#: HomeEditor.cs
+msgid "Undo"
+msgstr "Visszavonás"
+
+#: HomeEditor.cs
+msgid "One screen"
+msgstr "Egy képernyő"
+
+#: HomeEditor.cs
+msgid "Columns scroll"
+msgstr "Oszlopgörgetés"
+
+#: HomeEditor.cs
+msgid "Edit Home"
+msgstr "Kezdőlapszerkesztés"
+
+#: HomeEditor.cs
+msgid "Drag a panel to another place. The others make room."
+msgstr "Húzz egy panelt egy másik helyre. A többi panel helyet ad neki."
+
+#: HomeEditor.cs
+msgid "Drag a panel to another place. Whatever was there takes its old place."
+msgstr "Húzz egy panelt egy másik helyre. Ami ott volt, az a panel régi helyére kerül."
+
+#. Explanation under an option
+#: HomeEditor.cs
+msgid "Not on Home. Drag one down to add it."
+msgstr "Nincs a „Kezdőlap” oldalon. Húzz le egy panelt a hozzáadásához."
+
+#. a small panel on Home, as on clothes. One letter, or two at most
+#: HomeEditor.cs
+msgid "S"
+msgstr "S"
+
+#. a medium panel on Home, as on clothes. One letter, or two at most
+#: HomeEditor.cs
+msgid "M"
+msgstr "M"
+
+#. a large panel on Home, as on clothes. One letter, or two at most
+#: HomeEditor.cs
+msgid "L"
+msgstr "L"
+
+#. Explanation
+#: HomeGrid.cs HomeMatches.cs
+msgid "No matches today."
+msgstr "Ma nincs mérkőzés."
+
+#. Below a number, keep it short
+#: HomeGrid.cs
+msgid "place"
+msgstr "helyezés"
+
+#. Below a number, keep it short
+#: HomeGrid.cs
+msgid "points"
+msgstr "pont"
+
+#. Below a number, keep it short
+#: HomeGrid.cs
+msgid "this month"
+msgstr "ebben a hónapban"
+
+#. Explanation
+#. {0} = next.Name
+#: HomeGrid.cs
+msgid "Level with {0}."
+msgstr "Azonos pontszám: {0}."
+
+#. Explanation
+#. {0} = gap, {1} = next.Name
+#: HomeGrid.cs
+msgid "1 point ahead of {0}."
+msgid_plural "{0} points ahead of {1}."
+msgstr[0] "{0} ponttal {1} előtt."
+msgstr[1] "{0} ponttal {1} előtt."
+
+#. Explanation
+#. {0} = gap, {1} = next.Name
+#: HomeGrid.cs
+msgid "1 point behind {0}."
+msgid_plural "{0} points behind {1}."
+msgstr[0] "{0} ponttal {1} mögött."
+msgstr[1] "{0} ponttal {1} mögött."
+
+#: HomeGrid.cs
+msgid "Organization"
+msgstr "Szervezet"
+
+#: HomeGrid.cs
+msgid "Today's Matches"
+msgstr "Mai mérkőzések"
+
+#: HomeGrid.cs
+msgid "Featured Match"
+msgstr "Kiemelt mérkőzés"
+
+#: HomeGrid.cs
+msgid "Recent Results"
+msgstr "Friss eredmények"
+
+#: HomeGrid.cs
+msgid "ERS Global Ranking"
+msgstr "ERS világranglista"
+
+#. Explanation
+#: HomeMatches.cs
+msgid "No other matches today."
+msgstr "Ma nincs más mérkőzés."
+
+#: HomeMatches.cs
+msgid "vs"
+msgstr "vs"
+
+#. Explanation
+#: HomeMatches.cs
+msgid "No match today, and your next one isn't known yet."
+msgstr "Ma nincs mérkőzésed, és a következő még nem ismert."
+
+#: HomeMatches.cs
+msgid "Not drawn yet"
+msgstr "Még nincs kisorsolva"
+
+#. Explanation
+#: HomeMatches.cs
+msgid "No results in the last days."
+msgstr "Az elmúlt napokban nem volt eredmény."
+
+#: HomePanels.cs
+msgid "panels on the Home page"
+msgstr "panelek a „Kezdőlap” oldalon"
+
+#: HomePanels.cs
+msgid "Continue while Home is edited"
+msgstr "„Folytatás” a „Kezdőlap” szerkesztése közben"
+
+#: HomePanels.cs
+msgid "Ranking"
+msgstr "Rangsor"
+
+#. Explanation
+#: HomePanels.cs
+msgid "This panel could not be drawn. The log has the details."
+msgstr "Ezt a panelt nem sikerült megjeleníteni. A részletek a naplóban vannak."
+
+#: Invitations.cs
+msgid "tournament invitations"
+msgstr "tornameghívók"
+
+#: Invitations.cs
+msgid "both teams in one tournament"
+msgstr "mindkét csapat egy tornán"
+
+#. Explanation
+#. {0} = tournament
+#: Invitations.cs
+msgid "Declined {0} for the academy"
+msgstr "Elutasítva az akadémia nevében: {0}"
+
+#. Explanation
+#. {0} = tournament
+#: Invitations.cs
+msgid "Declined {0} for the main team"
+msgstr "Elutasítva az alapkeret nevében: {0}"
+
+#. Explanation
+#. {0} = tournament
+#: Invitations.cs
+msgid "Signed the academy up for {0}"
+msgstr "Az akadémia benevezve: {0}"
+
+#. Explanation
+#. {0} = tournament
+#: Invitations.cs
+msgid "Signed the main team up for {0}"
+msgstr "Az alapkeret benevezve: {0}"
+
+#: LoanContractDates.cs
+msgid "exact contract dates after loans"
+msgstr "pontos szerződési dátumok kölcsön után"
+
+#: MatchPanels.cs
+msgid "panels before a match"
+msgstr "panelek mérkőzés előtt"
+
+#: MatchSaves.cs
+msgid "One save per match"
+msgstr "Mérkőzésenként egy mentés"
+
+#: Matches.cs
+msgid "match results"
+msgstr "mérkőzéseredmények"
+
+#: MenuSections.cs ModPages.cs
+msgid "the left menu highlight"
+msgstr "a bal oldali menü kiemelése"
+
+#. Explanation under an option
+#: MenuWindow.cs
+msgid "Close"
+msgstr "Bezárás"
+
+#. Explanation under an option
+#: MenuWindow.cs
+msgid "Reset page"
+msgstr "Oldal visszaállítása"
+
+#: MenuWindow.cs
+msgid "On"
+msgstr "Be"
+
+#: MenuWindow.cs
+msgid "Off"
+msgstr "Ki"
+
+#. Explanation under an option
+#: MenuWindow.cs
+msgid "None"
+msgstr "Nincs"
+
+#: MenuWindow.cs
+msgid "Press a key"
+msgstr "Nyomj meg egy billentyűt"
+
+#. Option in the menu
+#. two rows below each other, such as "is: At least" and "this amount: 200K", after a row such as "Accept only if: Wage budget"
+#: ModMenu.cs
+msgid "is"
+msgstr "értéke"
+
+#. Choice in the options menu, at most 28 letters
+#. two rows below each other, such as "is: At least" and "this amount: 200K", after a row such as "Accept only if: Wage budget"
+#: ModMenu.cs
+msgid "At least"
+msgstr "Legalább"
+
+#. Choice in the options menu, at most 28 letters
+#. two rows below each other, such as "is: At least" and "this amount: 200K", after a row such as "Accept only if: Wage budget"
+#: ModMenu.cs
+msgid "At most"
+msgstr "Legfeljebb"
+
+#. Option in the menu
+#. two rows below each other, such as "is: At least" and "this amount: 200K", after a row such as "Accept only if: Wage budget"
+#: ModMenu.cs
+msgid "this amount"
+msgstr "ez az összeg"
+
+#. Explanation under an option
+#. two rows below each other, such as "is: At least" and "this amount: 200K", after a row such as "Accept only if: Wage budget"
+#: ModMenu.cs
+msgid "Such as 50000, 200K or 1.5M."
+msgstr "Például 50000, 200K vagy 1.5M."
+
+#. {0} = condition.Amount.Value
+#: ModMenu.cs
+msgid "\"{0}\" isn't an amount Quality can read, so you will be asked every time."
+msgstr "A Quality nem tudja összegként értelmezni ezt: „{0}”, ezért minden alkalommal megkérdez."
+
+#. {0} = condition.Fact.Value
+#: ModMenu.cs
+msgid "\"{0}\" isn't one of the choices, so you will be asked every time."
+msgstr "Ez nem szerepel a választási lehetőségek között: „{0}”, ezért minden alkalommal kérdést kapsz."
+
+#. Explanation
+#: ModMenu.cs
+msgid "This part could not be drawn. The log has the details."
+msgstr "Ezt a részt nem sikerült megjeleníteni. A részletek a naplóban vannak."
+
+#: ModOrder.cs
+msgid "Mod order"
+msgstr "Modok sorrendje"
+
+#. Explanation
+#: ModOrder.cs
+msgid "These mods can answer prompts for you or add to the menu on a person. If two of them answer the same prompt, the higher mod decides. The next mod only gets a turn if it leaves the prompt alone. A change works at once."
+msgstr "Ezek a modok válaszolhatnak helyetted a kérdésekre, vagy bővíthetik egy személy menüjét. Ha kettő is ugyanarra a kérdésre válaszolna, a feljebb lévő mod dönt. A következő csak akkor kerül sorra, ha az előző nem nyúl a kérdéshez. A változtatás azonnal érvényes."
+
+#. Explanation
+#. {0} = string.Join(", ", Kinds.Where(k => k.Has(mod)).Select(k => T(k.About!)...
+#: ModOrder.cs
+msgid "Has rules for: {0}."
+msgstr "Erre van szabálya: {0}."
+
+#. Option in the menu
+#. {0} = name
+#: ModOrder.cs
+msgid "Ask {0} earlier"
+msgstr "Előbb kerüljön sorra: {0}"
+
+#. Button, at most 28 letters
+#: ModOrder.cs
+msgid "Move up"
+msgstr "Feljebb"
+
+#. Option in the menu
+#. {0} = name
+#: ModOrder.cs
+msgid "Ask {0} later"
+msgstr "Később kerüljön sorra: {0}"
+
+#. Button, at most 28 letters
+#: ModOrder.cs
+msgid "Move down"
+msgstr "Lejjebb"
+
+#. Heading
+#: ModOrder.cs
+msgid "Handled by more than one mod"
+msgstr "Több mod is kezeli"
+
+#: ModOrder.cs
+msgid ", then"
+msgstr ", majd"
+
+#. Explanation
+#: ModOrder.cs
+msgid "All of them count, in this order."
+msgstr "Mindegyik számít, ebben a sorrendben."
+
+#. Heading
+#: ModOrder.cs
+msgid "Not in this list"
+msgstr "Nincs a listán"
+
+#. Explanation
+#: ModOrder.cs
+msgid "Hotkeys, and changes that don't say which mod they come from, such as match results and longer skips. The order here doesn't change those."
+msgstr "Gyorsbillentyűk és olyan változtatások, amelyeknél nem derül ki, melyik modból származnak, például a mérkőzéseredmények és a hosszabb átugrás. Ezekre az itteni sorrend nincs hatással."
+
+#: Money.cs
+msgid "unallocated money"
+msgstr "fel nem osztott pénz"
+
+#: Money.cs
+msgid "Wages"
+msgstr "Fizetések"
+
+#: Money.cs
+msgid "Operating"
+msgstr "Működés"
+
+#: Money.cs
+msgid "Marketing"
+msgstr "Marketing"
+
+#: Money.cs
+msgid "Unallocated"
+msgstr "Fel nem osztott"
+
+#. Explanation
+#. {0} = amount, {1} = NameOf(target.Value)
+#: Money.cs
+msgid "Moved ${0} to {1}"
+msgstr "${0} áthelyezve ide: {1}"
+
+#: Money.cs Plugin.cs
+msgid "sponsor goals"
+msgstr "szponzori célok"
+
+#. Explanation
+#. {0} = claimed
+#: Money.cs
+msgid "Claimed a sponsor goal reward"
+msgid_plural "Claimed {0} sponsor goal rewards"
+msgstr[0] "{0} szponzori cél jutalma átvéve"
+msgstr[1] "{0} szponzori cél jutalma átvéve"
+
+#. {0} = to, {1} = of
+#: NativeUi.cs
+msgid "{0} of {1}"
+msgstr "{0} / {1}"
+
+#. Button, at most 28 letters
+#: NativeUi.cs
+msgid "Yes"
+msgstr "Igen"
+
+#: Negotiations.cs
+msgid "contract counter-offers"
+msgstr "ellenajánlatok szerződésekre"
+
+#: Negotiations.cs
+msgid "offers always accepted"
+msgstr "mindig elfogadott ajánlatok"
+
+#: Negotiations.cs
+msgid "sponsors always sign"
+msgstr "mindig aláíró szponzorok"
+
+#: Offers.cs
+msgid "transfers and contracts"
+msgstr "átigazolások és szerződések"
+
+#. {0} = offer.Price, {1} = name
+#: Offers.cs
+msgid "${0} for {1}"
+msgstr "{1}, ${0}"
+
+#. {0} = name
+#: Offers.cs
+msgid "deal with {0}"
+msgstr "megállapodás vele: {0}"
+
+#. Explanation
+#. {0} = reply.Price, {1} = deal
+#: Offers.cs
+msgid "Asked ${0}: {1}"
+msgstr "Kértél ${0} összeget: {1}"
+
+#. Explanation
+#. {0} = deal
+#: Offers.cs
+msgid "Accepted: {0}"
+msgstr "Elfogadva: {0}"
+
+#: OnlyIf.cs
+msgid "Transfer budget"
+msgstr "Átigazolási keret"
+
+#: OnlyIf.cs
+msgid "Wage budget"
+msgstr "Bérkeret"
+
+#: OnlyIf.cs
+msgid "Operating budget"
+msgstr "Működési keret"
+
+#: OnlyIf.cs
+msgid "Marketing budget"
+msgstr "Marketingkeret"
+
+#: OnlyIf.cs
+msgid "Always"
+msgstr "Mindig"
+
+#. {0} = OtherMods.NameOf(OtherModId), {1} = Translations.Of(modId).Text(_reason)
+#: OtherMods.cs
+msgid "Off while {0} is installed, because {1}. Your choices here are kept for when it isn't."
+msgstr "Kikapcsolva, amíg ez telepítve van: {0}. Ok: {1}. Az itteni beállításaid megmaradnak arra az esetre, ha már nem lesz telepítve."
+
+#: Panel.cs
+msgid "Date"
+msgstr "Dátum"
+
+#: Panel.cs
+msgid "Opponent"
+msgstr "Ellenfél"
+
+#: Panel.cs
+msgid "Tournament"
+msgstr "Torna"
+
+#: Panel.cs
+msgid "K-D"
+msgstr "K-D"
+
+#: Panel.cs TopPlayerEmails.cs
+msgid "ADR"
+msgstr "ADR"
+
+#: Panel.cs RatingLabels.cs
+msgid "Rating"
+msgstr "Értékelés"
+
+#: Panel.cs
+msgid "Score"
+msgstr "Eredmény"
+
+#. Explanation
+#: Panel.cs
+msgid "The graph starts once there are two results."
+msgstr "A grafikon két eredménytől jelenik meg."
+
+#: PanelLists.cs
+msgid "Search"
+msgstr "Keresés"
+
+#: PanelTimeline.cs
+msgid "Today"
+msgstr "Ma"
+
+#: People.cs
+msgid "no injuries"
+msgstr "nincs sérülés"
+
+#: People.cs
+msgid "best morale"
+msgstr "legjobb morál"
+
+#: People.cs
+msgid "loyal players"
+msgstr "hűséges játékosok"
+
+#: People.cs
+msgid "full language cohesion"
+msgstr "teljes nyelvi összhang"
+
+#: People.cs
+msgid "every player's skills"
+msgstr "minden játékos készségei"
+
+#: PersonMenu.cs
+msgid "entries in the menu on a person"
+msgstr "menüpontok egy személy menüjében"
+
+#: PlayerTabs.cs
+msgid "buttons on a player's page"
+msgstr "gombok a játékosok oldalán"
+
+#: Plugin.cs
+msgid "automatic answers"
+msgstr "automatikus válaszok"
+
+#: Plugin.cs
+msgid "automatic answers after squad changes"
+msgstr "automatikus válaszok a keret változásai után"
+
+#: Plugin.cs
+msgid "the button on the Settings page"
+msgstr "a gomb a „Beállítások” oldalon"
+
+#: Plugin.cs
+msgid "Escape in the options menu"
+msgstr "Escape a beállítások menüjében"
+
+#: Plugin.cs
+msgid "longer skips"
+msgstr "hosszabb átugrás"
+
+#: Plugin.cs
+msgid "things done each new day"
+msgstr "teendők minden új napon"
+
+#: Plugin.cs
+msgid "hotkeys and screen buttons"
+msgstr "gyorsbillentyűk és képernyőgombok"
+
+#: Plugin.cs
+msgid "match events for mods"
+msgstr "mérkőzésesemények modoknak"
+
+#: Plugin.cs
+msgid "signing events for mods"
+msgstr "igazolási események modoknak"
+
+#: Plugin.cs
+msgid "saved data for mods"
+msgstr "mentett adatok modoknak"
+
+#: Plugin.cs Speed.cs
+msgid "faster transfer market"
+msgstr "gyorsabb átigazolási piac"
+
+#: Plugin.cs
+msgid "shorter pause between days"
+msgstr "rövidebb szünet a napok között"
+
+#: Plugin.cs
+msgid "skipping the intro"
+msgstr "az intró átugrása"
+
+#: Plugin.cs Ratings.cs
+msgid "the HLTV-style rating"
+msgstr "a HLTV-hez hasonló értékelés"
+
+#. Title of a window
+#: ProblemReport.cs
+msgid "Problem report"
+msgstr "Hibajelentés"
+
+#. Explanation
+#: ProblemReport.cs
+msgid "The library behind Quality and other mods that use this menu."
+msgstr "A Quality és az ezt a menüt használó többi mod közös könyvtára."
+
+#. Heading
+#: ProblemReport.cs
+msgid "Problems"
+msgstr "Hibák"
+
+#. Option in the menu
+#: ProblemReport.cs
+msgid "Copy a problem report"
+msgstr "Hibajelentés másolása"
+
+#. Button, at most 28 letters
+#: ProblemReport.cs
+msgid "Show"
+msgstr "Megjelenítés"
+
+#. Explanation under an option
+#: ProblemReport.cs
+msgid "Something to paste when you report a bug. You see it first, and nothing is sent anywhere."
+msgstr "Ezt illesztheted be, amikor hibát jelentesz. Előbb te látod, és semmi sem lesz elküldve sehova."
+
+#: ProblemReport.cs
+msgid "The report could not be made. The log has the details."
+msgstr "A jelentést nem sikerült elkészíteni. A részletek a naplóban vannak."
+
+#. Explanation
+#: ProblemReport.cs
+msgid "This is everything in the report. Names and folders are replaced by \"...\", but read it once before you post it."
+msgstr "Ez a jelentés teljes tartalma. A nevek és a mappák helyén „...” áll, de olvasd át egyszer, mielőtt közzéteszed."
+
+#. Button, at most 28 letters
+#: ProblemReport.cs
+msgid "Copy"
+msgstr "Másolás"
+
+#: ProblemReport.cs
+msgid "Copied. You can paste it now."
+msgstr "Másolva. Most már beillesztheted."
+
+#. {0} = card._year
+#: RatingPatches.cs
+msgid "RATING {0}"
+msgstr "ÉRTÉKELÉS {0}"
+
+#: ScoutReports.cs
+msgid "what the scout reports on"
+msgstr "miről szóljon a felderítő jelentése"
+
+#: ScoutReports.cs
+msgid "Nobody I can recommend fits what you asked for, so this is my usual list."
+msgstr "Akit ajánlani tudnék, azok közül senki sem felel meg a kérésének, ezért a szokásos listámat küldöm."
+
+#: ScoutingPrices.cs
+msgid "faster Scouting"
+msgstr "gyorsabb „Felderítés”"
+
+#: Shop.cs
+msgid "free shop"
+msgstr "ingyenes bolt"
+
+#: Shop.cs
+msgid "unlocking the shop"
+msgstr "a bolt feloldása"
+
+#: Skips.cs
+msgid "someone"
+msgstr "valaki"
+
+#: Speed.cs
+msgid "faster Mail and Talk"
+msgstr "gyorsabb „Levelek” és „Beszélgetés”"
+
+#: Speed.cs
+msgid "faster portraits and logos"
+msgstr "gyorsabb portrék és logók"
+
+#: Speed.cs
+msgid "faster trophy boards"
+msgstr "gyorsabb trófeafalak"
+
+#: TeamButtons.cs
+msgid "buttons beside the ERS graph"
+msgstr "gombok az ERS-grafikon mellett"
+
+#: TeamButtons.cs
+msgid "buttons on Squad"
+msgstr "gombok a „Keret” oldalon"
+
+#: TopPlayerEmails.cs
+msgid "ratings in the email about the top 20"
+msgstr "értékelések a top 20-ról szóló levélben"
+
+#: TopPlayerEmails.cs
+msgid "EMTV rating"
+msgstr "EMTV-értékelés"
+
+#. the order of a date. d is the day, MMMM the name of the month, MMM its short name, yyyy the year. Other letters go between '...'
+#: Translations.cs
+msgid "d MMMM yyyy"
+msgstr "yyyy. MMMM d."
+
+#. the order of a date. d is the day, MMMM the name of the month, MMM its short name, yyyy the year. Other letters go between '...'
+#: Translations.cs
+msgid "d MMM yyyy"
+msgstr "yyyy. MMM d."
+
+#. the order of a date. d is the day, MMMM the name of the month, MMM its short name, yyyy the year. Other letters go between '...'
+#: Translations.cs
+msgid "d MMMM"
+msgstr "MMMM d."
+
+#. the order of a date. d is the day, MMMM the name of the month, MMM its short name, yyyy the year. Other letters go between '...'
+#: Translations.cs
+msgid "d MMM"
+msgstr "MMM d."
+
+#. the order of a date. d is the day, MMMM the name of the month, MMM its short name, yyyy the year. Other letters go between '...'
+#: Translations.cs
+msgid "MMMM yyyy"
+msgstr "yyyy. MMMM"
+
+#. the order of a date. d is the day, MMMM the name of the month, MMM its short name, yyyy the year. Other letters go between '...'
+#: Translations.cs
+msgid "MMM yyyy"
+msgstr "yyyy. MMM"
+
+#: Translations.cs
+msgid "Coach"
+msgstr "Edző"
+
+#: Translations.cs
+msgid "Physiotherapist"
+msgstr "Gyúró"
+
+#: Translations.cs
+msgid "Scout"
+msgstr "Felderítő"
+
+#: Translations.cs
+msgid "Psychologist"
+msgstr "Pszichológus"
+
+#: Translations.cs
+msgid "Analyst"
+msgstr "Elemző"
+
+#: Translations.cs
+msgid "PR manager"
+msgstr "PR-menedzser"
+
+#: Translations.cs
+msgid "CFO"
+msgstr "Pénzügyi igazgató"
+
+#: Translations.cs
+msgid "Lawyer"
+msgstr "Ügyvéd"
+
+#: Translations.cs
+msgid "Event manager"
+msgstr "Eseményszervező"
+
+#: Translations.cs
+msgid "CEO"
+msgstr "Vezérigazgató"

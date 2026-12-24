@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using BepInEx.Configuration;
 using QualityLib;
@@ -11,6 +12,9 @@ internal sealed class Home
 {
     private const int FullMaps = 20, TopPlayers = 10, NextEvents = 6;
 
+    // On an arranged Home the lists scroll. One with fewer top players than this says who counts.
+    private const int MostRows = 20, FewRows = 10;
+
     // About two best of threes. One good match shouldn't be enough.
     private const int WeekDays = 7, WeekMaps = 5;
 
@@ -19,7 +23,11 @@ internal sealed class Home
 
     public enum Graph { Place, Points }
 
-    private readonly ConfigEntry<bool> _on, _top, _ranking, _squad, _squadFirst, _graphOpen, _maps, _season, _week, _events;
+    // Home as it is before a player has moved anything.
+    private const string StartLayout = "game.organization=1/1/1/M, eskimodev.quality.squad=1/1/3/M, game.featured=1/2/1/S, game.today=1/2/2/M, game.results=1/2/4/S, game.ranking=1/3/1/M, eskimodev.quality.top=1/3/3/M";
+
+    private readonly ConfigEntry<string> _layout;
+    private readonly ConfigEntry<bool> _on, _arranged, _top, _ranking, _squad, _squadFirst, _graphOpen, _maps, _season, _week, _events;
     private const int Around = 10;
     private readonly ConfigEntry<Graph> _graph;
     private readonly ConfigEntry<bool> _around;
@@ -28,11 +36,17 @@ internal sealed class Home
     private readonly LoanWatch _loans;
     private readonly Runway _runway;
 
-    internal Home(ConfigFile file, ErsHistory history)
+    /// <param name="isNew">A player who hasn't had Quality before.</param>
+    internal Home(ConfigFile file, ErsHistory history, bool isNew)
     {
         _history = history;
         const string s = "Home";
         _on = file.Bind(s, "Enabled", true, "Adds panels to the Home page.");
+        // Whoever updates keeps the panels they had: without a layout of their own, those go on the second page.
+        var isUpdate = !isNew && !File.ReadLines(file.ConfigFilePath).Any(line => line.StartsWith("Arranged = "));
+        _arranged = file.Bind(s, "Arranged", true, "Home with fixed places that you arrange yourself.");
+        _layout = file.Bind(s, "Layout", StartLayout, "Which panel is where on a Home you arrange yourself: page, column, place and size. Empty is the layout to start with, and the other panels that are on.");
+        if (isUpdate) _layout.Value = "";
         _season = file.Bind(s, "Season", true, "Your season in numbers.");
         _squad = file.Bind(s, "SquadRatings", true, "Your players' ratings this season.");
         _squadFirst = file.Bind(s, "SquadRatingsInPlace", false, "Shows the squad ratings instead of the game's Organization part, with the same lines.");
@@ -45,44 +59,63 @@ internal sealed class Home
         _graph = file.Bind(s, "RankingGraph", Graph.Place, "What the graph of your ranking shows.");
         _around = file.Bind(s, "RankingRivals", true, "Adds the ten teams around you to the graph of your ranking.");
         _coming = new(file, s);
-        _loans = new(file, s);
+        _loans = new(file, s, WatchesLoans);
         _runway = new(file, s);
         file.SettingChanged += (_, change) => { if (change.ChangedSetting.Definition.Section == s && change.ChangedSetting != _graphOpen) HomePanels.Refresh(); };
 
-        bool IsShown(ConfigEntry<bool> option) => _on.Value && option.Value && !Iamgri.IsHere && GlobalValues.DataTeam != null;
-        void Add(string title, HomeColumn column, ConfigEntry<bool> option, Action<Panel> draw, int order) =>
-            HomePanels.Add(Plugin.Id, title, column, () => IsShown(option), draw, order);
-        HomePanels.Add(Plugin.Id, T("Coming Up"), HomeColumn.Middle, () => IsShown(_coming.On), _coming.Draw, _coming.State, -1);
-        Add(T("Season"), HomeColumn.Left, _season, DrawSeason, 0);
-        HomePanels.AddInsteadOfOrganization(Plugin.Id, T("Squad Ratings"), () => IsShown(_squad), () => _squadFirst.Value, DrawSquad, 1);
-        HomePanels.Add(Plugin.Id, T("Loan Watch"), HomeColumn.Left, () => IsShown(_loans.On) && _loans.HasLoans, _loans.Draw, _loans.State, 1);
-        DayAdvance.After(Plugin.Id, () => { if (IsShown(_loans.On)) _loans.Look(); });
-        Add(T("Maps"), HomeColumn.Left, _maps, DrawMaps, 2);
-        HomePanels.Add(Plugin.Id, T("How Long the Money Lasts"), HomeColumn.Left, () => IsShown(_runway.On), _runway.Draw, _runway.State, 3);
-        Add(T("Top Players"), HomeColumn.Middle, _top, DrawTop, 0);
-        Add(T("Player of the Week"), HomeColumn.Middle, _week, DrawWeek, 1);
-        Add(T("Next Events"), HomeColumn.Middle, _events, DrawEvents, 2);
-        HomePanels.AddRankingTab(Plugin.Id, T("Graph"), () => IsShown(_ranking), () => _graphOpen.Value, open => _graphOpen.Value = open, DrawRanking);
+        bool IsShown(ConfigEntry<bool> option) => _on.Value && option.Value && GlobalValues.DataTeam != null;
+        void Add(string id, string title, HomeColumn column, HomeSize[] sizes, ConfigEntry<bool> option, Action<Panel, HomeSize?> draw, int order) =>
+            HomePanels.Add(Plugin.Id, id, title, column, sizes, () => IsShown(option), draw, order: order);
+        HomeSize[] small = { HomeSize.Small }, medium = { HomeSize.Medium }, both = { HomeSize.Small, HomeSize.Medium };
+        HomePanels.Arrange(Plugin.Id, () => IsArranged, () => _layout.Value, layout => _layout.Value = layout, StartLayout, turnOff: () => _arranged.Value = false);
+        PageButtons.Add(Plugin.Id, "home", T("Edit Home"), HomePanels.Edit, () => HomePanels.CanEdit, ButtonColor.Cyan);
+        HomePanels.Add(Plugin.Id, "coming", T("Coming Up"), HomeColumn.Middle, both, () => IsShown(_coming.On), _coming.Draw, _coming.State, -1);
+        Add("season", T("Season"), HomeColumn.Left, small, _season, DrawSeason, 0);
+        HomePanels.AddInsteadOfOrganization(Plugin.Id, "squad", T("Squad Ratings"), medium, () => IsShown(_squad), () => _squadFirst.Value, DrawSquad, 1);
+        // An arranged Home keeps its place without loans too. The player's first change saves what is there, and would leave it out for good.
+        HomePanels.Add(Plugin.Id, "loans", T("Loan Watch"), HomeColumn.Left, both, () => IsShown(_loans.On) && (IsArranged || _loans.HasLoans), _loans.Draw, _loans.State, 1);
+        DayAdvance.After(Plugin.Id, () => { if (WatchesLoans() && GlobalValues.DataTeam != null) _loans.Look(); });
+        Add("maps", T("Maps"), HomeColumn.Left, both, _maps, DrawMaps, 2);
+        HomePanels.Add(Plugin.Id, "money", T("How Long the Money Lasts"), HomeColumn.Left, small, () => IsShown(_runway.On), _runway.Draw, _runway.State, 3);
+        Add("top", T("Top Players"), HomeColumn.Middle, both, _top, DrawTop, 0);
+        Add("week", T("Player of the Week"), HomeColumn.Middle, small, _week, DrawWeek, 1);
+        Add("events", T("Next Events"), HomeColumn.Middle, both, _events, DrawEvents, 2);
+        HomePanels.AddRankingTab(Plugin.Id, T("Graph"), () => IsArranged ? GlobalValues.DataTeam != null : IsShown(_ranking), () => _graphOpen.Value, open => _graphOpen.Value = open, DrawRanking);
     }
 
+    private bool IsArranged => _on.Value && _arranged.Value;
+    private bool HasSwitches => _on.Value && !_arranged.Value;
+
+    // On an arranged Home the layout says which panels are there. Until the player has changed it, a panel that was on is still on.
+    private bool WatchesLoans() => IsArranged && _layout.Value != "" ? _layout.Value.Contains($"{Plugin.Id}.loans=") : _on.Value && _loans.On.Value;
+
+    /// <summary>The titles of a table. The smallest size has no room for them, and a table without titles has no line for them.</summary>
+    internal static string Title(HomeSize? size, string title) => size == HomeSize.Small ? "" : title;
+
+    /// <summary>How high a panel can be. There is no limit where Home isn't arranged.</summary>
+    internal static float Room(HomeSize? size) => size is { } place ? HomePanels.Room(place) : float.MaxValue;
+
     internal void AddPage() => ModMenu.Page(Plugin.Id, "Quality").SubPage(T("Home"))
+        .Group(() => _on.Value, page => page.Toggle(T("Arrange Home yourself"), _arranged, T("Every part of Home gets a fixed place. You choose which panels are there, where they are and how large. Off puts Quality's panels between the game's own parts, and you switch each one on or off here.")).Resets(_layout))
+        .Group(() => IsArranged && GamePages.IsOpen, page => page.Button(T("Panels and their places"), T("Edit Home"), HomePanels.Edit, T("Opens Home, where you drag the panels to their places. The same button is at the top of Home.")))
         .Note(T("Adds panels to the Home page, next to the game's own ones."))
-        .OffNote(T("a Home page"))
         .Toggle(T("Extra panels"), _on)
-        .Group(() => _on.Value, page => page
+        .Group(() => HasSwitches, page => page
             .Toggle(T("Season"), _season, T("Maps won, tournaments, playoffs and titles this year."))
             .Toggle(T("Squad ratings"), _squad, T("Your five players this year, in every tournament.")))
-        .Group(() => _on.Value && _squad.Value, page => page.Toggle(T("   Squad ratings instead of the squad pictures"), _squadFirst, T("Puts them at the top, in place of the game's Organization. Its lines about training, your players and the club stay, and a coloured mark beside a player means the same as the ring around the picture.")))
-        .Group(() => _on.Value, page => page
+        .Group(() => HasSwitches && _squad.Value, page => page.Toggle(T("   Squad ratings instead of the squad pictures"), _squadFirst, T("Puts them at the top, in place of the game's Organization. Its lines about training, your players and the club stay, and a coloured mark beside a player means the same as the ring around the picture.")))
+        .Group(() => HasSwitches, page => page
             .Toggle(T("Maps"), _maps, T("How often you win on each map this year."))
             .Toggle(T("Top players"), _top, T($"The best {TopPlayers} players this year. Counts only tier 1 tournaments and Majors, and players with at least {FullMaps} maps."))
             .Toggle(T("Player of the week"), _week, T($"The best EMTV rating of the last {WeekDays} days, from at least {WeekMaps} maps. Every tournament counts, but no qualifiers or scrims."))
             .Toggle(T("Next events"), _events, T($"The next {NextEvents} tournaments and the days until they start. Shows Majors, tier 1, and any that your main team or academy is in."))
-            .Toggle(T("Your ranking"), _ranking, T("Your place and points over time, who is just above and below you, and how far you are from the Major stages.")))
-        .Group(() => _on.Value && _ranking.Value, page => page.EnumChoice(T("   Graph"), _graph, g => g == Graph.Place ? T("Place") : T("Points")).Toggle(T("   Teams around you"), _around, T($"Shows the {Around} teams closest to you in the ranking in the graph, with their logos.")).Resets(_graphOpen))
-        .Group(() => _on.Value, page => page.Toggle(T("Coming up"), _coming.On, T("Contracts, loans and promises that run out, and your next tournaments, soonest first. Click a row to open its page.")))
-        .Group(() => _on.Value && _coming.On.Value, _coming.AddRows)
-        .Group(() => _on.Value, page => page.Toggle(T("Loan watch"), _loans.On, T("Your players on loan at other clubs and the ones you have on loan: matches, EMTV rating and change in skills since the loan began. For loans that are already running, it counts from the first day this is on. Hidden while there are none."))
+            .Toggle(T("Your ranking"), _ranking, T("Your place and points over time, and how far you are from the Major stages. With \"Teams around you\" off, it also lists who is just above and below you.")))
+        .Group(() => IsArranged, page => page.Header(T("Your ranking")))
+        .Group(() => IsArranged || _on.Value && _ranking.Value, page => page.EnumChoice(T("   Graph"), _graph, g => g == Graph.Place ? T("Place") : T("Points")).Toggle(T("   Teams around you"), _around, T($"Shows the {Around} teams closest to you in the ranking in the graph, with their logos.")).Resets(_graphOpen))
+        .Group(() => IsArranged, page => page.Header(T("Coming up")))
+        .Group(() => HasSwitches, page => page.Toggle(T("Coming up"), _coming.On, T("Contracts, loans and promises that run out, and your next tournaments, soonest first. Click a row to open its page.")))
+        .Group(() => IsArranged || _on.Value && _coming.On.Value, _coming.AddRows)
+        .Group(() => HasSwitches, page => page.Toggle(T("Loan watch"), _loans.On, T("Your players on loan at other clubs and the ones you have on loan: matches, EMTV rating and change in skills since the loan began. For loans that are already running, it counts from the first day this is on. Hidden while there are none."))
             .Toggle(T("How long the money lasts"), _runway.On, T("For how many months each budget covers its fixed monthly costs, which are the wages of both teams. Not counted: prizes, sponsors and other income, transfer and loan fees, travel, fines, the shop, and signings or raises still to come.")));
 
     internal static DateTime Today => new(GlobalValues.CurrentDate.Ticks);
@@ -100,9 +133,11 @@ internal sealed class Home
         return _teamSeason;
     }
 
-    private static void DrawSeason(Panel panel)
+    private static void DrawSeason(Panel panel, HomeSize? size)
     {
+        const float height = 66f; // Of the numbers.
         var season = TeamSeason();
+        if (size is { } place) panel.Space((HomePanels.Room(place) - height) / 2f);
         panel.Numbers(
             (season.MapsPlayed == 0 ? "-" : T($"{(double)season.MapsWon / season.MapsPlayed:P0}"), T("maps won")),
             ($"{season.Tournaments}", T(season.Tournaments, "event", "events")),
@@ -110,46 +145,55 @@ internal sealed class Home
             ($"{season.Titles}", T(season.Titles, "title", "titles")));
     }
 
-    private static void DrawSquad(Panel panel)
+    private static void DrawSquad(Panel panel, HomeSize? size)
     {
         panel.Table(new("", 44f), new(""), new(T("Maps"), 60f, Right: true), new(T("K/D"), 70f, Right: true), new(T("ADR"), 70f, Right: true), new(T("Rating"), 76f, Right: true));
         var squad = new List<(DataPlayer, PlayerStats Stats)>();
         foreach (var player in GlobalValues.DataTeam.GetMainSquadPlayers()) squad.Add((player, Ratings.InTournaments(player, NewYear, Today)));
-        foreach (var (player, s) in squad.OrderByDescending(p => p.Stats.Rating))
+        foreach (var (player, s) in squad.OrderByDescending(p => p.Stats.Rating).Take(size == null ? squad.Count : 5))
         {
             panel.Row(s.Maps == 0
                 ? new Cell[] { Cell.Portrait(player.Id), player.Nick, new("0", Tone.Soft), new("-", Tone.Soft), new("-", Tone.Soft), new("-", Tone.Soft) }
                 : new Cell[] { Cell.Portrait(player.Id), player.Nick, $"{s.Maps}", T($"{(double)s.Kills / Math.Max(1, s.Deaths):0.00}"), T($"{s.DamagePerRound:0}"), Cell.Rating(s.Rating) }, onClick: () => GamePages.OpenPlayer(player));
         }
+        if (size == null) return;
+        panel.Space();
+        DrawSeason(panel, null);
     }
 
-    private static void DrawMaps(Panel panel)
+    private static void DrawMaps(Panel panel, HomeSize? size)
     {
+        const float step = 32f, gap = 6f; // From one bar to the next, and between them.
         var maps = TeamSeason().Maps;
         if (maps.Count == 0) panel.Note(T("No maps played this year yet."));
-        else panel.Bars(maps.OrderByDescending(m => (double)m.Won / m.Played).Select(m => ($"{m.Map}", (double)m.Won / m.Played, T($"{(double)m.Won / m.Played:P0} of {m.Played}"))));
+        else if (maps.Count * step - gap > Room(size)) panel.Scroll(Room(size), Bars);
+        else Bars(panel);
+
+        void Bars(Panel on) => on.Bars(maps.OrderByDescending(m => (double)m.Won / m.Played).Select(m => ($"{m.Map}", (double)m.Won / m.Played, T($"{(double)m.Won / m.Played:P0} of {m.Played}"))));
     }
 
-    private static void DrawTop(Panel panel)
+    private static void DrawTop(Panel panel, HomeSize? size)
     {
+        // Someone who has retired since may be gone from the game's list.
         var best = Ratings.InTournaments(NewYear, Today, t => t.Tier is TournamentType.Major or TournamentType.T1)
-            .Where(p => p.Value.Maps >= FullMaps).OrderByDescending(p => p.Value.Rating).Take(TopPlayers).ToList();
+            .Where(p => p.Value.Maps >= FullMaps).OrderByDescending(p => p.Value.Rating).Select(p => (Player: DataPlayers.Get(p.Key), Stats: p.Value))
+            .Where(p => p.Player != null).Take(size == null ? TopPlayers : MostRows).ToList();
         if (best.Count == 0)
         {
             panel.Note(T($"Nobody has played {FullMaps} maps in tier 1 tournaments and Majors this year yet."));
             return;
         }
-        panel.Table(new("", 34f), new("", 44f), new(""), new(T("Maps"), 60f, Right: true), new(T("K/D"), 70f, Right: true), new(T("Rating"), 76f, Right: true));
-        foreach (var (id, s) in best)
+        var columns = new Column[] { new("", 34f), new("", 44f), new(""), new(Title(size, T("Maps")), 60f, Right: true), new(Title(size, T("K/D")), 70f, Right: true), new(Title(size, T("Rating")), 76f, Right: true) };
+        panel.ScrollingTable(Room(size), columns, best.Count, (rows, at) =>
         {
-            if (DataPlayers.Get(id) is not { } player) continue;
+            var (player, s) = best[at];
             var team = string.IsNullOrEmpty(player.TeamId) ? "" : (Cell)Cell.Team(player.TeamId);
-            panel.Row(new[] { new($"{best.FindIndex(b => b.Key == id) + 1}", Tone.Soft), team, player.Nick, $"{s.Maps}", T($"{(double)s.Kills / Math.Max(1, s.Deaths):0.00}"), Cell.Rating(s.Rating) },
+            rows.Row(new[] { new($"{at + 1}", Tone.Soft), team, player.Nick, $"{s.Maps}", T($"{(double)s.Kills / Math.Max(1, s.Deaths):0.00}"), Cell.Rating(s.Rating) },
                 own: player.TeamId == GlobalValues.TeamId, onClick: () => GamePages.OpenPlayer(player));
-        }
+        }, size != null && best.Count < FewRows ? T($"Players with at least {FullMaps} maps in tier 1 tournaments and Majors this year.") : "");
     }
 
-    private static void DrawWeek(Panel panel)
+    private static void DrawWeek(Panel panel, HomeSize? size)
     {
         if (Ratings.InLastDays(WeekDays - 1) is not { } players)
         {
@@ -169,7 +213,7 @@ internal sealed class Home
         panel.Row(new[] { Cell.Player(player.Id), player.Nick, string.IsNullOrEmpty(player.TeamId) ? "" : Cell.Team(player.TeamId) },
             own: player.TeamId == GlobalValues.TeamId, onClick: () => GamePages.OpenPlayer(player));
         panel.Space().Numbers((Cell.Rating(s.Rating), T("EMTV rating")), ($"{s.Maps}", T("maps")), (T($"{(double)s.Kills / Math.Max(1, s.Deaths):0.00}"), T("K/D")), (T($"{s.DamagePerRound:0}"), T("ADR")));
-        panel.Note(T($"The best EMTV rating of the last {WeekDays} days, from at least {WeekMaps} maps. Every tournament counts, but no qualifiers or scrims."));
+        if (size == null) panel.Note(T($"The best EMTV rating of the last {WeekDays} days, from at least {WeekMaps} maps. Every tournament counts, but no qualifiers or scrims."));
     }
 
     /// <summary>Tournaments that are still to start. Own means the main team or the academy is in it.</summary>
@@ -178,23 +222,23 @@ internal sealed class Home
             .Select(t => (Event: t, Start: new DateTime(t.DateStart.Ticks).Date, Own: t.IsParticipant || t.IsAcademyParticipant))
             .Where(t => t.Start >= Today.Date);
 
-    private static void DrawEvents(Panel panel)
+    private static void DrawEvents(Panel panel, HomeSize? size)
     {
-        var next = NotStarted().Where(t => t.Own || Seasons.IsBig(t.Event)).OrderBy(t => t.Start).Take(NextEvents).ToList();
+        var next = NotStarted().Where(t => t.Own || Seasons.IsBig(t.Event)).OrderBy(t => t.Start).Take(size == null ? NextEvents : MostRows).ToList();
         if (next.Count == 0)
         {
             panel.Note(T("No big tournament is scheduled for the rest of the year."));
             return;
         }
-        panel.Table(new("", 44f), new(""), new(T("Starts"), 80f), new("", 90f, Right: true));
-        foreach (var (tournament, start, own) in next)
+        panel.ScrollingTable(Room(size), new Column[] { new("", 44f), new(""), new(Title(size, T("Starts")), 80f), new("", 90f, Right: true) }, next.Count, (rows, at) =>
         {
-            panel.Row(new Cell[]
+            var (tournament, start, own) = next[at];
+            rows.Row(new Cell[]
             {
                 string.IsNullOrEmpty(tournament.LogoKey) ? "" : Cell.TournamentLogo(tournament.LogoKey), tournament.Name, new(T($"{start:d MMM}"), Tone.Soft),
                 ComingUp.DaysLeft((start - Today.Date).Days),
             }, own, () => GamePages.OpenTournament(tournament));
-        }
+        });
     }
 
     private void DrawRanking(Panel panel, float extra)
@@ -208,8 +252,9 @@ internal sealed class Home
         panel.Numbers((place == 0 ? "-" : $"#{place}", T("place")), (T($"{club.ERS:N0}"), T("points")),
             (new(T($"{change:+#,0;-#,0;0}"), change > 0 ? Tone.Good : change < 0 ? Tone.Bad : Tone.Normal), T("this month")));
         var places = _graph.Value == Graph.Place;
-        panel.Graph(history.Select((h, i) => (i % 2 == (history.Count - 1) % 2 ? T($"{h.Month:MMM}") : "", (double)(places ? h.Place : h.Points))).ToList(), v => places ? T($"#{v:0}") : T($"{v:N0}"), lowIsBest: places, height: (_around.Value ? 230f : 90f) + extra,
+        panel.Graph(history.Select((h, i) => (i % 2 == (history.Count - 1) % 2 ? T($"{h.Month:MMM}") : "", (double)(places ? h.Place : h.Points))).ToList(), v => places ? T($"#{v:0}") : T($"{v:N0}"), lowIsBest: places, height: (_around.Value && !IsArranged ? 230f : 90f) + extra,
             others: _around.Value && place > 0 ? Neighbours().Select(t => (t.Id, Line(t))) : null, team: club.Id);
+        if (IsArranged) return; // Its place can be low, and the graph uses all of it.
         if (_history.IsOn) panel.Buttons((ErsHistory.Button, () => _history.Open(club)));
         if (place == 0) return;
 

@@ -1,0 +1,4101 @@
+# Quality in Korean.
+#
+# Is something wrong? Change the text between the quotes after msgstr, and leave msgid as it is.
+# Keep {0}, {1} and so on: the game puts a name or a number there. They may move to another place.
+# A text with nothing after msgstr stays English. More: https://eskimodev.github.io/Quality/correct-a-translation
+msgid ""
+msgstr ""
+"Language: ko\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. {0} = EnoughMaps, which is 10
+#: Averages.cs
+msgid "The ends are the lowest and highest of everyone with at least {0} maps."
+msgstr "양 끝은 맵을 {0}개 이상 플레이한 선수 중 최저치와 최고치입니다."
+
+#: Averages.cs
+msgid "The ends are the lowest and highest of everyone who played."
+msgstr "양 끝은 출전한 모든 선수 중 최저치와 최고치입니다."
+
+#. {0} = write(average)
+#: Averages.cs
+msgid "average {0}"
+msgstr "평균 {0}"
+
+#. Name of a page in the menu, at most 22 letters
+#. Option in the menu
+#: Cheats.cs
+msgid "Cheats"
+msgstr "치트"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Money, skill, morale and fitness changes are saved in your career and can't be undone."
+msgstr "자금, 능력치, 사기, 체력 변경은 커리어에 저장되며 되돌릴 수 없습니다."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Cheat mode"
+msgstr "치트 모드"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Keeps this page one click or key away while you play."
+msgstr "플레이하는 동안 클릭 한 번이나 키 하나로 이 페이지를 열 수 있습니다."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Cheats key"
+msgstr "치트 키"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Opens and closes this page. There is also a Cheats button at the top of the screen."
+msgstr "이 페이지를 열고 닫습니다. 화면 위쪽에도 '치트' 버튼이 있습니다."
+
+#. Heading
+#. Column title, at most 25 letters
+#: Cheats.cs LoanWatch.cs PlayerCareer.cs PlayerStatisticsTab.cs Summary.cs TeamPage.cs WinRecord.cs
+msgid "Matches"
+msgstr "경기"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Main team matches"
+msgstr "주전 팀 경기"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Works for skipped and watched matches."
+msgstr "건너뛴 경기와 관전한 경기 모두에 적용됩니다."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Academy matches"
+msgstr "아카데미 경기"
+
+#. Heading
+#: Cheats.cs
+msgid "Deals"
+msgstr "거래"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Academy at any age"
+msgstr "나이 제한 없는 아카데미"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Move or sign older players for your academy. You still need room and a deal they accept."
+msgstr "나이가 많은 선수도 아카데미로 옮기거나 영입할 수 있습니다. 단, 빈자리가 있어야 하고 선수가 계약 조건을 받아들여야 합니다."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Offers always accepted"
+msgstr "제안 항상 수락"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Transfers, loans, contracts and the price you ask when selling. Players who have just moved or agreed to join someone else still refuse."
+msgstr "이적, 임대, 계약, 그리고 판매할 때 요구하는 금액에 적용됩니다. 막 이적했거나 다른 팀 합류에 합의한 선수는 여전히 거절합니다."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Sponsors always sign"
+msgstr "스폰서 항상 계약"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Your rating no longer matters. The game's limit on how many you can have stays."
+msgstr "클럽 평점이 더 이상 영향을 주지 않습니다. 스폰서 수에 대한 게임의 제한은 그대로입니다."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Free shop"
+msgstr "무료 상점"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Basecamps, gear and everything else in the shop cost nothing."
+msgstr "베이스캠프, 장비 등 상점의 모든 것이 무료입니다."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Unlock the whole shop"
+msgstr "상점 전체 잠금 해제"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Buy any item, whatever the level of your basecamp."
+msgstr "베이스캠프 등급과 관계없이 모든 아이템을 구매할 수 있습니다."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Sponsor goals"
+msgstr "스폰서 목표"
+
+#. Button, at most 28 letters
+#: Cheats.cs
+msgid "Complete all"
+msgstr "모두 완료"
+
+#. Heading
+#: Cheats.cs
+msgid "Players and staff"
+msgstr "선수 및 스태프"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "See every player's skills"
+msgstr "모든 선수의 능력치 보기"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Ignores your scout's level."
+msgstr "스카우트의 등급과 관계없이 적용됩니다."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "No injuries or illness"
+msgstr "부상 및 질병 없음"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Covers the main team and the academy."
+msgstr "주전 팀과 아카데미에 적용됩니다."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Best morale"
+msgstr "최고 사기"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Raises everyone's morale and keeps it there, which also prevents burnout."
+msgstr "모두의 사기를 최고로 올려 유지합니다. 번아웃도 방지됩니다."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Top form"
+msgstr "최고의 폼"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Keeps every player in their best form."
+msgstr "모든 선수가 최고의 폼을 유지합니다."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Full fitness"
+msgstr "완전한 체력"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Everyone is fit every day. Anyone injured, on holiday or at an event comes straight back."
+msgstr "모두가 매일 최상의 몸 상태를 유지합니다. 부상, 휴가, 행사로 빠진 사람도 바로 복귀합니다."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Full language cohesion"
+msgstr "완벽한 언어 결속력"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Players understand each other perfectly, wherever they are from."
+msgstr "출신지와 관계없이 선수들이 서로를 완벽하게 이해합니다."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Loyal players"
+msgstr "충성스러운 선수"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Nobody asks to leave, for more playing time or for a higher wage."
+msgstr "아무도 이적, 출전 시간 증가, 급여 인상을 요구하지 않습니다."
+
+#. Heading
+#: Cheats.cs
+msgid "Longer skips"
+msgstr "더 긴 건너뛰기"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Longest skip"
+msgstr "최대 건너뛰기 기간"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs
+msgid "7 days (normal)"
+msgstr "7일 (기본)"
+
+#. Choice in the options menu, at most 28 letters
+#. {0} = days
+#. {0} = v
+#: Cheats.cs ComingUp.cs Roster.cs StopSkip.cs Summary.cs Tournaments.cs
+msgid "1 day"
+msgid_plural "{0} days"
+msgstr[0] "{0}일"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Skips still stop for anything you have to answer."
+msgstr "답변이 필요한 일이 생기면 여전히 건너뛰기가 멈춥니다."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Skip to date"
+msgstr "날짜 지정 건너뛰기"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Year-month-day, such as 2026-08-31. Leave empty to turn off."
+msgstr "2026-08-31처럼 연-월-일로 입력하세요. 비워 두면 꺼집니다."
+
+#. Heading
+#: Cheats.cs
+msgid "Set off an event"
+msgstr "이벤트 발생시키기"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Event"
+msgstr "이벤트"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs
+msgid "Legal case"
+msgstr "소송"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs
+msgid "Media revenue"
+msgstr "미디어 수익"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs
+msgid "Scout report"
+msgstr "스카우트 보고서"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs
+msgid "Scout tip"
+msgstr "스카우트 추천"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs
+msgid "Tournament invitation"
+msgstr "대회 초대"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Selected event"
+msgstr "선택한 이벤트"
+
+#. Button, at most 28 letters
+#: Cheats.cs
+msgid "Send now"
+msgstr "지금 보내기"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Invitations go to the team chosen below."
+msgstr "초대는 아래에서 선택한 팀에게 전송됩니다."
+
+#. Heading
+#: Cheats.cs Options.cs Summary.cs
+msgid "Money"
+msgstr "자금"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Budget"
+msgstr "예산"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Amount"
+msgstr "금액"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Add money"
+msgstr "자금 추가"
+
+#. Button, at most 28 letters
+#: Cheats.cs
+msgid "Add"
+msgstr "추가"
+
+#. Heading
+#: Cheats.cs
+msgid "Change people now"
+msgstr "선수 및 스태프 바로 변경"
+
+#. Option in the menu
+#: Cheats.cs HallOfFame.cs PlayerCareer.cs Plugin.cs StatisticsPage.cs
+msgid "Team"
+msgstr "팀"
+
+#. Choice in the options menu, at most 28 letters
+#. Button, at most 28 letters
+#: Cheats.cs ContractWindow.cs Tournaments.cs
+msgid "Main team"
+msgstr "주전 팀"
+
+#. Choice in the options menu, at most 28 letters
+#. Button, at most 28 letters
+#: Cheats.cs ContractWindow.cs Tournaments.cs
+msgid "Academy"
+msgstr "아카데미"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Who the buttons below apply to."
+msgstr "아래 버튼을 적용할 대상입니다."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Player skills and potential"
+msgstr "선수 능력치와 잠재력"
+
+#. Button, at most 28 letters
+#: Cheats.cs
+msgid "Set to maximum"
+msgstr "최대로 설정"
+
+#. {0} = team, {1} = n
+#: Cheats.cs
+msgid "{0}: 1 player at maximum skill."
+msgid_plural "{0}: {1} players at maximum skill."
+msgstr[0] "{0}: 선수 {1}명의 능력치가 최대입니다."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Staff skills"
+msgstr "스태프 능력치"
+
+#. {0} = team, {1} = n
+#: Cheats.cs
+msgid "{0}: 1 staff member at maximum skill."
+msgid_plural "{0}: {1} staff at maximum skill."
+msgstr[0] "{0}: 스태프 {1}명의 능력치가 최대입니다."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Morale"
+msgstr "사기"
+
+#. {0} = team, {1} = n
+#: Cheats.cs
+msgid "{0}: 1 person at best morale."
+msgid_plural "{0}: {1} people at best morale."
+msgstr[0] "{0}: {1}명의 사기가 최고입니다."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Injuries, holidays and events"
+msgstr "부상, 휴가, 행사"
+
+#. Button, at most 28 letters
+#: Cheats.cs
+msgid "Bring everyone back"
+msgstr "모두 복귀시키기"
+
+#. {0} = team, {1} = n
+#: Cheats.cs
+msgid "{0}: 1 person brought back."
+msgid_plural "{0}: {1} people brought back."
+msgstr[0] "{0}: {1}명이 복귀했습니다."
+
+#. Heading
+#: Cheats.cs
+msgid "Ranking and invitations"
+msgstr "랭킹 및 초대"
+
+#. Explanation
+#: Cheats.cs
+msgid "These apply only while they are on. Turn them off and the game's own ranking returns."
+msgstr "켜져 있는 동안에만 적용됩니다. 끄면 게임의 원래 랭킹으로 돌아갑니다."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Main team ranking points"
+msgstr "주전 팀 랭킹 포인트"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "The fewest points the main team can have."
+msgstr "주전 팀이 가질 수 있는 최소 포인트입니다."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Academy ranking points"
+msgstr "아카데미 랭킹 포인트"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "The fewest points the academy can have."
+msgstr "아카데미가 가질 수 있는 최소 포인트입니다."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Invite main team to everything"
+msgstr "주전 팀을 모든 대회에 초대"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Invitations ignore the ranking."
+msgstr "랭킹과 관계없이 초대받습니다."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Invite academy to everything"
+msgstr "아카데미를 모든 대회에 초대"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Both teams in one tournament"
+msgstr "한 대회에 두 팀 모두 참가"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Normally only one of them can enter. Sign the second team up with its own invitation in Mail."
+msgstr "원래는 두 팀 중 한 팀만 참가할 수 있습니다. 두 번째 팀은 '메일'에 있는 해당 팀의 초대로 등록하세요."
+
+#: Cheats.cs
+msgid "Skip to date isn't a date the mod can read. Write it like 2026-08-31."
+msgstr "'날짜 지정 건너뛰기'에 입력한 날짜를 모드가 읽을 수 없습니다. 2026-08-31처럼 입력하세요."
+
+#: Cheats.cs
+msgid "Off"
+msgstr "끄기"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs Options.cs
+msgid "Transfers"
+msgstr "이적"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs Options.cs
+msgid "Wages"
+msgstr "급여"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs Options.cs
+msgid "Marketing"
+msgstr "마케팅"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs Options.cs
+msgid "Operating"
+msgstr "운영비"
+
+#: Cheats.cs
+msgid "Always win"
+msgstr "항상 승리"
+
+#: Cheats.cs
+msgid "Always lose"
+msgstr "항상 패배"
+
+#: Cheats.cs
+msgid "Normal"
+msgstr "기본"
+
+#: Cheats.cs
+msgid "Your sponsors have no open goals."
+msgstr "스폰서의 남은 목표가 없습니다."
+
+#. {0} = goals
+#: Cheats.cs
+msgid "Completed 1 sponsor goal."
+msgid_plural "Completed {0} sponsor goals."
+msgstr[0] "스폰서 목표 {0}개를 완료했습니다."
+
+#: Cheats.cs
+msgid "A legal case has arrived."
+msgstr "소송이 접수되었습니다."
+
+#: Cheats.cs
+msgid "No legal case could be sent."
+msgstr "소송을 보낼 수 없었습니다."
+
+#: Cheats.cs
+msgid "Media revenue has arrived."
+msgstr "미디어 수익이 들어왔습니다."
+
+#: Cheats.cs
+msgid "No media revenue could be sent."
+msgstr "미디어 수익을 보낼 수 없었습니다."
+
+#: Cheats.cs
+msgid "Your scout has sent a report."
+msgstr "스카우트가 보고서를 보냈습니다."
+
+#: Cheats.cs
+msgid "You need a scout first."
+msgstr "먼저 스카우트가 필요합니다."
+
+#: Cheats.cs
+msgid "Your scout has a tip for you."
+msgstr "스카우트가 추천할 선수가 있다고 합니다."
+
+#: Cheats.cs
+msgid "Your club has no academy."
+msgstr "클럽에 아카데미가 없습니다."
+
+#: Cheats.cs
+msgid "There is no tournament left to invite you to."
+msgstr "초대할 수 있는 대회가 남아 있지 않습니다."
+
+#. {0} = team.Name, {1} = tournament.Name
+#: Cheats.cs
+msgid "{0} is invited to {1}."
+msgstr "{0}, {1} 초대 완료."
+
+#: Cheats.cs
+msgid "The game can't handle more money than this."
+msgstr "게임에서는 이보다 많은 자금을 처리할 수 없습니다."
+
+#. {0} = added, {1} = NameOf(_budget)
+#: Cheats.cs
+msgid "Added ${0} to {1}."
+msgstr "{1}에 ${0}을(를) 추가했습니다."
+
+#: Cheats.cs
+msgid "Load a career first."
+msgstr "먼저 커리어를 불러오세요."
+
+#. Option in the menu
+#. Name of a page in the menu, at most 22 letters
+#. Title of a window
+#: ComingUp.cs ContractWindow.cs
+msgid "Contracts"
+msgstr "계약"
+
+#. Explanation under an option
+#: ComingUp.cs
+msgid "Players and staff, in the main team and the academy."
+msgstr "주전 팀과 아카데미의 선수 및 스태프입니다."
+
+#. Option in the menu
+#: ComingUp.cs
+msgid "Days ahead for contracts"
+msgstr "계약 표시 기간 (일)"
+
+#. Option in the menu
+#: ComingUp.cs
+msgid "Loans"
+msgstr "임대"
+
+#. Explanation under an option
+#: ComingUp.cs
+msgid "Players and staff you have on loan, and yours at other clubs."
+msgstr "임대로 데려온 선수와 스태프, 그리고 다른 클럽에 임대 보낸 선수와 스태프입니다."
+
+#: ComingUp.cs
+msgid "Promises"
+msgstr "약속"
+
+#. Option in the menu
+#. Name of a page in the menu, at most 22 letters
+#: ComingUp.cs PlayerStatisticsTab.cs Tournaments.cs
+msgid "Tournaments"
+msgstr "대회"
+
+#. Explanation under an option
+#: ComingUp.cs
+msgid "Only those your main team or academy is in."
+msgstr "주전 팀이나 아카데미가 참가하는 대회만 표시합니다."
+
+#. Option in the menu
+#: ComingUp.cs
+msgid "Days ahead for the rest"
+msgstr "나머지 표시 기간 (일)"
+
+#: ComingUp.cs
+msgid "overdue"
+msgstr "기한 지남"
+
+#: ComingUp.cs Roster.cs
+msgid "today"
+msgstr "오늘"
+
+#. Explanation
+#: ComingUp.cs
+msgid "Nothing runs out or starts soon."
+msgstr "곧 만료되거나 시작되는 항목이 없습니다."
+
+#. Button, at most 28 letters
+#. {0} = items.Count - count
+#. {0} = found.Count - MostLines
+#: ComingUp.cs StopSkip.cs
+msgid "and {0} more"
+msgstr "외 {0}개"
+
+#. Title of a window
+#. Heading
+#. Option in the menu
+#: ComingUp.cs Home.cs
+msgid "Coming up"
+msgstr "다가오는 일정"
+
+#. Column title, at most 24 letters
+#. Column title
+#: ComingUp.cs ContractWindow.cs
+msgid "Name"
+msgstr "이름"
+
+#. Column title
+#: ComingUp.cs
+msgid "What"
+msgstr "내용"
+
+#. Column title, at most 14 letters
+#. Column title, at most 17 letters
+#: ComingUp.cs MatchReport.cs TeamPage.cs
+msgid "Date"
+msgstr "날짜"
+
+#. Column title, at most 11 letters
+#: ComingUp.cs
+msgid "Days to go"
+msgstr "남은 일수"
+
+#: ComingUp.cs
+msgid "academy staff contract ends"
+msgstr "아카데미 스태프 계약 종료"
+
+#: ComingUp.cs
+msgid "academy contract ends"
+msgstr "아카데미 계약 종료"
+
+#: ComingUp.cs
+msgid "staff contract ends"
+msgstr "스태프 계약 종료"
+
+#: ComingUp.cs
+msgid "contract ends"
+msgstr "계약 종료"
+
+#. {0} = Club(LoanEngine.ResolveLoanParentId(person.Contract))
+#: ComingUp.cs
+msgid "returns to {0}"
+msgstr "임대 복귀: {0}"
+
+#. {0} = Club(person.TeamId)
+#: ComingUp.cs
+msgid "back from {0}"
+msgstr "{0}에서 복귀"
+
+#: ComingUp.cs
+msgid "promise runs out"
+msgstr "약속 만료"
+
+#: ComingUp.cs
+msgid "starts"
+msgstr "시작"
+
+#: ComingUp.cs
+msgid "starts for the academy"
+msgstr "시작 (아카데미)"
+
+#: ComingUp.cs
+msgid "their club"
+msgstr "원소속 클럽"
+
+#: ContractWindow.cs
+msgid "Contracts is available on the club's pages between days, after the tutorial."
+msgstr "'계약'은 튜토리얼이 끝난 뒤, 날짜가 진행 중이 아닐 때 클럽 페이지에서 이용할 수 있습니다."
+
+#. {0} = m
+#. {0} = MonthsLeft
+#. {0} = months
+#. Choice in the options menu, at most 28 letters
+#. {0} = v
+#: Contracts.cs ContractWindow.cs Roster.cs StopSkip.cs
+msgid "1 month"
+msgid_plural "{0} months"
+msgstr[0] "{0}개월"
+
+#: ContractWindow.cs
+msgid "Same as now"
+msgstr "현재와 동일"
+
+#: ContractWindow.cs
+msgid "Market value"
+msgstr "시장 가치"
+
+#: ContractWindow.cs
+msgid "Above market value"
+msgstr "시장 가치 초과"
+
+#. Option in the menu
+#: ContractWindow.cs
+msgid "Offer renewals to players and staff"
+msgstr "선수와 스태프에게 재계약 제안"
+
+#. Button, at most 28 letters
+#: ContractWindow.cs
+msgid "Open Contracts"
+msgstr "계약 열기"
+
+#: ContractWindow.cs
+msgid "Not on the payroll"
+msgstr "급여 지급 대상 아님"
+
+#. Explanation
+#: ContractWindow.cs
+msgid "Replies arrive by email as days pass. Sending an offer has no immediate effect on morale. A refusal can pause new talks."
+msgstr "답변은 며칠에 걸쳐 이메일로 도착합니다. 제안을 보내도 사기에 바로 영향을 주지는 않습니다. 거절당하면 한동안 새 협상을 하지 못할 수 있습니다."
+
+#. Option in the menu
+#: ContractWindow.cs
+msgid "Contract length"
+msgstr "계약 기간"
+
+#. Option in the menu
+#: ContractWindow.cs
+msgid "Monthly wage"
+msgstr "월 급여"
+
+#. Option in the menu
+#: ContractWindow.cs
+msgid "Percent above market"
+msgstr "시장 가치 대비 초과율(%)"
+
+#. Explanation under an option
+#: ContractWindow.cs
+msgid "Enter a whole number, such as 10."
+msgstr "10과 같은 정수를 입력하세요."
+
+#. Button, at most 28 letters
+#: ContractWindow.cs
+msgid "Send offers"
+msgstr "제안 보내기"
+
+#. Button, at most 28 letters
+#: ContractWindow.cs StatisticsPage.cs
+msgid "Everyone"
+msgstr "모두"
+
+#. Button, at most 28 letters
+#: ContractWindow.cs
+msgid "Nobody"
+msgstr "선택 안 함"
+
+#. Button, at most 28 letters
+#: ContractWindow.cs
+msgid "Within 6 months"
+msgstr "6개월 이내"
+
+#. Button, at most 28 letters
+#: ContractWindow.cs
+msgid "Staff"
+msgstr "스태프"
+
+#. Column title, at most 11 letters
+#: ContractWindow.cs
+msgid "Group"
+msgstr "구분"
+
+#. Column title, at most 16 letters
+#: ContractWindow.cs PlayerCareer.cs StatisticsPage.cs
+msgid "Role"
+msgstr "역할"
+
+#. Column title, at most 9 letters
+#. Option in the menu
+#: ContractWindow.cs StopSkip.cs
+msgid "Months left"
+msgstr "남은 달"
+
+#. Column title, at most 11 letters
+#: ContractWindow.cs
+msgid "Wage / mo"
+msgstr "월 급여"
+
+#. Column title, at most 11 letters
+#: ContractWindow.cs
+msgid "Market / mo"
+msgstr "월 시장가"
+
+#. Column title, at most 11 letters
+#: ContractWindow.cs
+msgid "Offer / mo"
+msgstr "월 제안액"
+
+#. Column title, at most 19 letters
+#: ContractWindow.cs
+msgid "Availability"
+msgstr "제안 가능 여부"
+
+#: ContractWindow.cs
+msgid "Enter a whole percentage of 0 or more."
+msgstr "0 이상의 정수로 퍼센트를 입력하세요."
+
+#. {0} = Money(main.Now + academy.Now), {1} = Money(main.After + academy.After)
+#: ContractWindow.cs
+msgid "Monthly wages  {0} now  →  {1} after"
+msgstr "월 급여  현재 {0}  →  이후 {1}"
+
+#. {0} = _selected.Count, {1} = _length, {2} = Money(main.Budget)
+#: ContractWindow.cs
+msgid "{0} selected · {1} mo · Wage budget  {2}"
+msgstr "{0}명 선택 · {1}개월 · 급여 예산  {2}"
+
+#. {0} = Money(academy.Budget)
+#: ContractWindow.cs
+msgid ", and {0} in the academy's own purse"
+msgstr ", 아카데미 자체 예산 {0}"
+
+#: ContractWindow.cs
+msgid "Already over the wage budget."
+msgstr "이미 급여 예산을 초과했습니다."
+
+#: ContractWindow.cs
+msgid "The selected offers go over the wage budget."
+msgstr "선택한 제안이 급여 예산을 초과합니다."
+
+#. {0} = tooHigh, {1} = Money(_renewals.MostPerMonth)
+#: ContractWindow.cs
+msgid "1 of them is left out. The game takes at most {0} a month, twice the wage budget."
+msgid_plural "{0} of them are left out. The game takes at most {1} a month, twice the wage budget."
+msgstr[0] "그중 {0}건이 제외됩니다. 게임에서는 급여 예산의 두 배인 월 {1}까지만 허용됩니다."
+
+#. Heading
+#. {0} = result.Sent
+#: ContractWindow.cs
+msgid "1 offer sent"
+msgid_plural "{0} offers sent"
+msgstr[0] "제안 {0}건 전송됨"
+
+#. Explanation
+#: ContractWindow.cs
+msgid "Replies arrive in your inbox as days pass."
+msgstr "답변은 며칠에 걸쳐 받은 편지함에 도착합니다."
+
+#. Button, at most 28 letters
+#: ContractWindow.cs
+msgid "Back"
+msgstr "뒤로"
+
+#. Heading
+#: ContractWindow.cs
+msgid "Left out"
+msgstr "제외됨"
+
+#. Column title, at most 37 letters
+#: ContractWindow.cs
+msgid "Reason"
+msgstr "사유"
+
+#. {0} = Job
+#: Contracts.cs
+msgid "{0} in the academy"
+msgstr "아카데미 {0}"
+
+#: Contracts.cs
+msgid "player"
+msgstr "선수"
+
+#: Contracts.cs
+msgid "coach"
+msgstr "코치"
+
+#: Contracts.cs
+msgid "physiotherapist"
+msgstr "물리치료사"
+
+#: Contracts.cs
+msgid "scout"
+msgstr "스카우트"
+
+#: Contracts.cs
+msgid "psychologist"
+msgstr "심리학자"
+
+#: Contracts.cs
+msgid "analyst"
+msgstr "분석가"
+
+#: Contracts.cs
+msgid "PR manager"
+msgstr "홍보 매니저"
+
+#: Contracts.cs
+msgid "CFO"
+msgstr "CFO"
+
+#: Contracts.cs
+msgid "lawyer"
+msgstr "변호사"
+
+#: Contracts.cs
+msgid "event manager"
+msgstr "이벤트 매니저"
+
+#: Contracts.cs
+msgid "CEO"
+msgstr "CEO"
+
+#: ErsHistory.cs PlayerInDepth.cs StatFilters.cs TacticResults.cs
+msgid "Whole career"
+msgstr "커리어 전체"
+
+#. {0} = years
+#: ErsHistory.cs
+msgid "1 year"
+msgid_plural "{0} years"
+msgstr[0] "{0}년"
+
+#. {0} = TeamOf(page).Name
+#: ErsHistory.cs
+msgid "{0}: ERS history"
+msgstr "{0}: ERS 기록"
+
+#. Name of a page in the menu, at most 22 letters
+#: ErsHistory.cs HallOfFame.cs MatchReport.cs PlayerCareer.cs PlayerStatisticsTab.cs Plugin.cs StatisticsPage.cs TacticResults.cs TeamPage.cs
+msgid "Ratings"
+msgstr "레이팅"
+
+#. Option in the menu
+#: ErsHistory.cs
+msgid "ERS history"
+msgstr "ERS 기록"
+
+#. Explanation under an option
+#. {0} = Button
+#: ErsHistory.cs
+msgid "A page with any team's ranking over the whole career. Open it with {0} on Organization, on Statistics or on the Graph tab of the ranking on Home."
+msgstr "모든 팀의 커리어 전체 랭킹을 볼 수 있는 페이지입니다. '조직', '통계' 또는 '홈'에 있는 랭킹의 '그래프' 탭에서 '{0}' 버튼으로 여세요."
+
+#. Button, at most 28 letters
+#: ErsHistory.cs TeamPage.cs
+msgid "Team Squad"
+msgstr "팀 스쿼드"
+
+#. Explanation
+#: ErsHistory.cs
+msgid "Still reading past years."
+msgstr "지난 연도의 기록을 아직 불러오는 중입니다."
+
+#. Explanation
+#. {0} = team.Name
+#: ErsHistory.cs
+msgid "{0} has no ranking points yet."
+msgstr "{0}의 랭킹 포인트가 아직 없습니다."
+
+#. Explanation
+#: ErsHistory.cs
+msgid "There is only one month of ranking history so far."
+msgstr "랭킹 기록이 아직 한 달분뿐입니다."
+
+#. Explanation
+#: ErsHistory.cs
+msgid "Still reading past years, the newest first. The graph gets longer each time another year is ready, and the best rank can still change."
+msgstr "지난 연도의 기록을 최신순으로 아직 불러오는 중입니다. 한 해가 준비될 때마다 그래프가 길어지며, 최고 순위도 바뀔 수 있습니다."
+
+#. Below a number, keep it short
+#: ErsHistory.cs
+msgid "rank now"
+msgstr "현재 순위"
+
+#. Below a number, keep it short
+#: ErsHistory.cs
+msgid "points now"
+msgstr "현재 포인트"
+
+#. Below a number, keep it short
+#. {0} = best
+#: ErsHistory.cs
+msgid "about #{0}"
+msgstr "약 {0}위"
+
+#. Below a number, keep it short
+#. {0} = there[0].Month
+#: ErsHistory.cs
+msgid "best rank, first in {0}"
+msgstr "최고 순위, 첫 달성 {0}"
+
+#. Below a number, keep it short
+#: ErsHistory.cs
+msgid "month at the best rank"
+msgid_plural "months at the best rank"
+msgstr[0] "개월간 최고 순위"
+
+#. Explanation
+#: ErsHistory.cs
+msgid "Each point is the place at the end of a month. For a team ranked today, the last point shows today's rank and line-up. Earlier line-ups are the five who played most in the last tournament the team had finished by then."
+msgstr "각 점은 월말 순위입니다. 현재 랭킹에 있는 팀은 마지막 점이 오늘의 순위와 라인업을 나타냅니다. 이전 라인업은 그 시점까지 팀이 마친 마지막 대회에서 가장 많이 출전한 5명입니다."
+
+#. Explanation
+#: ErsHistory.cs
+msgid "The paler part is less exact. The game forgets a team's points after about a year, so these come from what was noted when teams entered tournaments."
+msgstr "옅은 부분은 정확도가 낮습니다. 게임은 약 1년이 지나면 팀의 포인트를 지우므로, 이 부분은 팀이 대회에 참가할 때 기록된 값을 사용합니다."
+
+#. {0} = At.Points
+#: ErsHistory.cs
+msgid "1 point"
+msgid_plural "{0} points"
+msgstr[0] "{0}포인트"
+
+#. {0} = number
+#. {0} = top
+#: ErsHistory.cs TeamPage.cs
+msgid "about {0}"
+msgstr "약 {0}"
+
+#. {0} = Up
+#: ErsHistory.cs
+msgid "up {0}"
+msgstr "{0} 상승"
+
+#. {0} = -Up
+#: ErsHistory.cs
+msgid "down {0}"
+msgstr "{0} 하락"
+
+#: ErsHistory.cs
+msgid "no change"
+msgstr "변동 없음"
+
+#. Name of a page in the menu, at most 22 letters
+#: Faster.cs
+msgid "Speed"
+msgstr "속도"
+
+#. Explanation
+#: Faster.cs
+msgid "Makes the game itself faster."
+msgstr "게임 자체를 더 빠르게 만듭니다."
+
+#. Heading
+#: Faster.cs
+msgid "Skipping days"
+msgstr "날짜 건너뛰기"
+
+#. Option in the menu
+#: Faster.cs
+msgid "Pause between days"
+msgstr "날짜 사이 대기 시간"
+
+#. Choice in the options menu, at most 28 letters
+#: Faster.cs
+msgid "1 s (normal)"
+msgstr "1초 (기본)"
+
+#. Choice in the options menu, at most 28 letters
+#: Faster.cs TeamPage.cs
+msgid "None"
+msgstr "없음"
+
+#. Choice in the options menu, at most 28 letters
+#. {0} = ms / 1000f
+#: Faster.cs
+msgid "{0} s"
+msgstr "{0}초"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "The game waits this long after every day, with nothing going on."
+msgstr "매일 하루가 끝난 뒤 게임이 아무 작업 없이 기다리는 시간입니다."
+
+#. Option in the menu
+#: Faster.cs
+msgid "Faster transfer market"
+msgstr "이적 시장 속도 향상"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "The other clubs' transfers take the longest. This stops the game working out the same players' strength again and again."
+msgstr "다른 클럽들의 이적 처리에 가장 오랜 시간이 걸립니다. 게임이 같은 선수의 실력을 반복해서 계산하지 않게 합니다."
+
+#. Option in the menu
+#: Faster.cs
+msgid "Fewer autosaves"
+msgstr "자동 저장 줄이기"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "Saves every three days on ordinary Continue. Match saves, month changes and the end of a skip still save. A crash or power cut can lose more progress."
+msgstr "일반적인 '계속' 진행 시 3일마다 저장합니다. 경기, 월 변경, 건너뛰기 종료 시에는 그대로 저장됩니다. 게임이 비정상 종료되거나 정전되면 더 많은 진행 상황을 잃을 수 있습니다."
+
+#. Option in the menu
+#: Faster.cs
+msgid "One save per match"
+msgstr "경기당 저장 하나"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "Keeps the save with the result when the game saves twice for a match. Closing the game during a watched match takes you back to the last save before the match, as if it hadn't started."
+msgstr "게임이 한 경기에 두 번 저장할 때 결과가 담긴 저장을 남깁니다. 경기 관전 중에 게임을 닫으면 경기가 시작되지 않았던 것처럼 경기 전 마지막 저장으로 돌아갑니다."
+
+#. Heading
+#: Faster.cs
+msgid "Pages"
+msgstr "페이지"
+
+#. Option in the menu
+#: Faster.cs
+msgid "Faster Mail and Talk"
+msgstr "메일과 대화 속도 향상"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "The game draws the whole list again each time you open a message. This draws only the ones that changed."
+msgstr "게임은 메시지를 열 때마다 목록 전체를 다시 그립니다. 이 옵션을 켜면 바뀐 항목만 다시 그립니다."
+
+#. Option in the menu
+#: Faster.cs
+msgid "Faster portraits and logos"
+msgstr "초상화와 로고 속도 향상"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "Stops the game looking on disk again and again for custom pictures that aren't there."
+msgstr "게임이 디스크에서 존재하지 않는 커스텀 이미지를 반복해서 찾지 않게 합니다."
+
+#. Option in the menu
+#: Faster.cs
+msgid "Faster trophy boards"
+msgstr "트로피 보드 속도 향상"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "A club's details and Statistics open every past season to show trophies. This remembers them after the first time."
+msgstr "클럽 상세 정보와 '통계'는 트로피를 표시하려고 지난 시즌을 모두 엽니다. 이 옵션을 켜면 처음 한 번 연 뒤로는 트로피를 기억합니다."
+
+#. Option in the menu
+#: Faster.cs
+msgid "Faster Scouting"
+msgstr "스카우팅 속도 향상"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "For every price on the list the game ranks that player's whole team again. This ranks each team once. Prices stay the same."
+msgstr "게임은 목록의 가격마다 해당 선수의 팀 전체 순위를 다시 매깁니다. 이 옵션을 켜면 팀마다 한 번만 매깁니다. 가격은 그대로입니다."
+
+#. Heading
+#: Faster.cs
+msgid "Starting the game"
+msgstr "게임 시작"
+
+#. Option in the menu
+#: Faster.cs
+msgid "Skip the intro"
+msgstr "인트로 건너뛰기"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "Goes straight to the main menu, without the opening video. Counts from the next start."
+msgstr "오프닝 영상 없이 바로 메인 메뉴로 이동합니다. 다음 실행부터 적용됩니다."
+
+#. {0} = year
+#. {0} = y
+#: HallOfFame.cs
+msgid "Top 20 of {0}"
+msgstr "{0}년 톱 20"
+
+#. Option in the menu
+#: HallOfFame.cs
+msgid "Hall of fame"
+msgstr "명예의 전당"
+
+#. Explanation under an option
+#: HallOfFame.cs
+msgid "A page below Tournaments with the best players of your career, and every year's top 20 with a card for each player."
+msgstr "커리어 최고의 선수들과 매년 톱 20을 선수별 카드와 함께 보여 주는 페이지입니다. '대회' 아래에 있습니다."
+
+#: HallOfFame.cs
+msgid "Best players"
+msgstr "최고의 선수"
+
+#. Explanation
+#: HallOfFame.cs
+msgid "Still reading past years, the newest first. Season ratings from the years before that don't count yet, so the order can still change."
+msgstr "지난 연도의 기록을 최신순으로 아직 불러오는 중입니다. 그 이전 연도의 시즌 레이팅은 아직 반영되지 않아 순서가 바뀔 수 있습니다."
+
+#. Explanation
+#: HallOfFame.cs
+msgid "Still counting what everyone has won."
+msgstr "모두의 수상 기록을 아직 집계하는 중입니다."
+
+#. Explanation
+#: HallOfFame.cs
+msgid "Nobody has won anything yet. Players appear here once they win an MVP award or a tournament from tier 2 up, or reach a yearly top 20."
+msgstr "아직 수상한 선수가 없습니다. MVP를 수상하거나, 2티어 이상 대회에서 우승하거나, 연간 톱 20에 들면 여기에 표시됩니다."
+
+#. Column title
+#: HallOfFame.cs StatisticsPage.cs
+msgid "Player"
+msgstr "선수"
+
+#. Column title, at most 10 letters
+#. Label of a fact, at most 16 letters
+#. Choice in the options menu, at most 28 letters
+#: HallOfFame.cs Home.cs Plugin.cs
+msgid "Points"
+msgstr "포인트"
+
+#. Column title, at most 17 letters
+#: HallOfFame.cs
+msgid "Best season"
+msgstr "최고 시즌"
+
+#. Column title, at most 16 letters
+#. Column title, at most 10 letters
+#: HallOfFame.cs Mail.cs PlayerCareer.cs
+msgid "Top 20"
+msgstr "톱 20"
+
+#. Column title, at most 13 letters
+#: HallOfFame.cs PlayerCareer.cs
+msgid "MVP awards"
+msgstr "MVP 수상"
+
+#. Column title, at most 10 letters
+#: HallOfFame.cs StatFilters.cs Tournaments.cs
+msgid "Majors"
+msgstr "메이저"
+
+#. Column title, at most 10 letters
+#: HallOfFame.cs PlayerStatisticsTab.cs StatFilters.cs Tournaments.cs
+msgid "Tier 1"
+msgstr "1티어"
+
+#. Column title, at most 10 letters
+#: HallOfFame.cs PlayerStatisticsTab.cs StatFilters.cs Tournaments.cs
+msgid "Tier 2"
+msgstr "2티어"
+
+#. {0} = season.All.Rating, {1} = season.Year
+#: HallOfFame.cs
+msgid "{0} in {1}"
+msgstr "{0} ({1}년)"
+
+#. {0} = top.Count, {1} = top.Min(h => h.Place)
+#: HallOfFame.cs
+msgid "{0}, best #{1}"
+msgstr "{0}회, 최고 {1}위"
+
+#. Explanation
+#. {0} = FullSeason, which is 40
+#: HallOfFame.cs
+msgid "Click a player for their accolades. The points are Quality's own. They count places in the yearly top 20, MVP awards, titles from tier 2 up, and how far a season's EMTV rating is above 1.00. A season needs at least {0} maps for that."
+msgstr "선수를 클릭하면 수상 경력을 볼 수 있습니다. 포인트는 Quality의 자체 기준입니다. 연간 톱 20 순위, MVP 수상, 2티어 이상 대회 우승, 그리고 시즌 EMTV 레이팅이 1.00을 얼마나 넘는지를 반영합니다. 레이팅은 한 시즌에 맵을 {0}개 이상 플레이해야 반영됩니다."
+
+#. Label of a fact, at most 16 letters
+#: HallOfFame.cs PlayerCareer.cs StatisticsPage.cs
+msgid "Age"
+msgstr "나이"
+
+#. Label of a fact, at most 16 letters
+#: HallOfFame.cs PlayerCareer.cs TeamPage.cs
+msgid "Country"
+msgstr "국가"
+
+#. Explanation
+#: HallOfFame.cs
+msgid "retired"
+msgstr "은퇴"
+
+#. Explanation
+#: HallOfFame.cs
+msgid "free agent"
+msgstr "자유계약 선수"
+
+#. Button, at most 28 letters
+#: HallOfFame.cs PlayerCareer.cs
+msgid "Accolades"
+msgstr "수상 경력"
+
+#. Button, at most 28 letters
+#: HallOfFame.cs StatisticsPage.cs
+msgid "Player page"
+msgstr "선수 페이지"
+
+#: HallOfFame.cs PlayerStatisticsTab.cs
+msgid "MVP"
+msgstr "MVP"
+
+#. {0} = h.Place, {1} = h.Year
+#: HallOfFame.cs
+msgid "#{0} in {1}"
+msgstr "{1}년 {0}위"
+
+#. Explanation
+#. {0} = tournaments, {1} = won.Count - named
+#: HallOfFame.cs
+msgid "{0} and {1} more"
+msgstr "{0} 외 {1}개"
+
+#. Explanation
+#. {0} = FullSeason, which is 40
+#: HallOfFame.cs
+msgid "No season with {0} maps yet."
+msgstr "맵을 {0}개 이상 플레이한 시즌이 아직 없습니다."
+
+#. Explanation
+#. {0} = best.Year, {1} = best.All.Maps
+#: HallOfFame.cs
+msgid "Best season: {0}, 1 map"
+msgid_plural "Best season: {0}, {1} maps"
+msgstr[0] "최고 시즌: {0}년, 맵 {1}개"
+
+#. Below a number, keep it short
+#: HallOfFame.cs Home.cs PlayerInDepth.cs StatFilters.cs
+msgid "EMTV rating"
+msgstr "EMTV 레이팅"
+
+#: HallOfFame.cs PlayerCareer.cs StatFilters.cs
+msgid "Kills per round"
+msgstr "라운드당 킬"
+
+#: HallOfFame.cs
+msgid "Survival"
+msgstr "생존"
+
+#: HallOfFame.cs PlayerCareer.cs StatFilters.cs
+msgid "Damage per round"
+msgstr "라운드당 피해량"
+
+#. Column title, at most 8 letters
+#: HallOfFame.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs
+msgid "KAST"
+msgstr "KAST"
+
+#. Column title, at most 7 letters
+#. Below a number, keep it short
+#. Column title, at most 8 letters
+#: HallOfFame.cs Home.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs
+msgid "K/D"
+msgstr "K/D"
+
+#. {0} = g.Key * CardsPerTab + 1, {1} = (g.Key + 1) * CardsPerTab
+#. {0} = Amount(before), {1} = Amount(after)
+#: HallOfFame.cs Summary.cs
+msgid "{0} to {1}"
+msgstr "{0} ~ {1}"
+
+#. Explanation
+#. {0} = year
+#: HallOfFame.cs
+msgid "Still reading past years, the newest first. Until {0} is ready, teams, bars and fourth places can be missing."
+msgstr "지난 연도의 기록을 최신순으로 아직 불러오는 중입니다. {0}년이 준비될 때까지 팀, 막대, 4위 기록이 빠져 있을 수 있습니다."
+
+#. Explanation
+#. {0} = year, {1} = averages.Ends
+#: HallOfFame.cs
+msgid "The mark on each line is the average in {0}. {1} Results are from Majors, tier 1 and tier 2."
+msgstr "각 선의 표시는 {0}년 평균입니다. {1} 결과는 메이저, 1티어, 2티어 대회 기준입니다."
+
+#: HallOfFame.cs
+msgid "Age that year"
+msgstr "당시 나이"
+
+#. Explanation
+#: HallOfFame.cs
+msgid "No MVP awards."
+msgstr "MVP 수상 없음."
+
+#: HallOfFame.cs
+msgid "MVP award"
+msgid_plural "MVP awards"
+msgstr[0] "MVP 수상"
+
+#: HallOfFame.cs
+msgid "1st"
+msgstr "1위"
+
+#: HallOfFame.cs
+msgid "2nd"
+msgstr "2위"
+
+#: HallOfFame.cs
+msgid "3rd-4th"
+msgstr "3-4위"
+
+#. Explanation
+#: HallOfFame.cs
+msgid "Still reading this year."
+msgstr "이 연도의 기록을 아직 불러오는 중입니다."
+
+#. Explanation
+#: HallOfFame.cs
+msgid "No numbers for this year."
+msgstr "이 연도의 데이터가 없습니다."
+
+#. Explanation
+#. {0} = own.Maps
+#. {0} = maps
+#. {0} = n
+#: HallOfFame.cs PlayerStatisticsTab.cs StatFilters.cs
+msgid "1 map"
+msgid_plural "{0} maps"
+msgstr[0] "맵 {0}개"
+
+#: Home.cs
+msgid "Stage 3"
+msgstr "스테이지 3"
+
+#: Home.cs
+msgid "Stage 2"
+msgstr "스테이지 2"
+
+#: Home.cs
+msgid "Stage 1"
+msgstr "스테이지 1"
+
+#. Button, at most 28 letters
+#: Home.cs
+msgid "Edit Home"
+msgstr "홈 편집"
+
+#: Home.cs
+msgid "Coming Up"
+msgstr "다가오는 일정"
+
+#. Option in the menu
+#: Home.cs
+msgid "Season"
+msgstr "시즌"
+
+#: Home.cs
+msgid "Squad Ratings"
+msgstr "스쿼드 레이팅"
+
+#: Home.cs
+msgid "Loan Watch"
+msgstr "임대 현황"
+
+#. Option in the menu
+#. Column title, at most 6 letters
+#. Heading
+#. Column title, at most 8 letters
+#: Home.cs MatchReport.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
+msgid "Maps"
+msgstr "맵"
+
+#: Home.cs
+msgid "How Long the Money Lasts"
+msgstr "자금 유지 기간"
+
+#: Home.cs
+msgid "Top Players"
+msgstr "최고의 선수"
+
+#: Home.cs
+msgid "Player of the Week"
+msgstr "이주의 선수"
+
+#: Home.cs
+msgid "Next Events"
+msgstr "다음 대회"
+
+#. Option in the menu
+#: Home.cs
+msgid "Graph"
+msgstr "그래프"
+
+#. Name of a page in the menu, at most 22 letters
+#: Home.cs
+msgid "Home"
+msgstr "홈"
+
+#. Option in the menu
+#: Home.cs
+msgid "Arrange Home yourself"
+msgstr "홈 직접 배치"
+
+#. Explanation under an option
+#: Home.cs
+msgid "Every part of Home gets a fixed place. You choose which panels are there, where they are and how large. Off puts Quality's panels between the game's own parts, and you switch each one on or off here."
+msgstr "'홈'의 모든 부분에 고정된 자리가 생깁니다. 어떤 패널을 어디에 어떤 크기로 둘지 직접 선택합니다. 끄면 Quality의 패널이 게임의 기존 부분 사이에 들어가며, 여기에서 패널을 하나씩 켜거나 끕니다."
+
+#. Option in the menu
+#: Home.cs
+msgid "Panels and their places"
+msgstr "패널과 자리"
+
+#. Explanation under an option
+#: Home.cs
+msgid "Opens Home, where you drag the panels to their places. The same button is at the top of Home."
+msgstr "'홈'을 엽니다. 그곳에서 패널을 제자리로 끌어 놓으세요. 같은 버튼이 '홈' 상단에도 있습니다."
+
+#. Explanation
+#: Home.cs
+msgid "Adds panels to the Home page, next to the game's own ones."
+msgstr "'홈' 페이지에 게임의 기존 패널과 함께 새 패널을 추가합니다."
+
+#: Home.cs
+msgid "Extra panels"
+msgstr "추가 패널"
+
+#. Explanation under an option
+#: Home.cs
+msgid "Maps won, tournaments, playoffs and titles this year."
+msgstr "올해의 맵 승리, 대회, 플레이오프, 우승 횟수입니다."
+
+#. Option in the menu
+#: Home.cs
+msgid "Squad ratings"
+msgstr "스쿼드 레이팅"
+
+#. Explanation under an option
+#: Home.cs
+msgid "Your five players this year, in every tournament."
+msgstr "올해 모든 대회에서 선발 5인이 거둔 성적입니다."
+
+#. Option in the menu
+#: Home.cs
+msgid "Squad ratings instead of the squad pictures"
+msgstr "스쿼드 사진 대신 스쿼드 레이팅 표시"
+
+#. Explanation under an option
+#: Home.cs
+msgid "Puts them at the top, in place of the game's Organization. Its lines about training, your players and the club stay, and a coloured mark beside a player means the same as the ring around the picture."
+msgstr "게임의 '조직' 대신 맨 위에 스쿼드 레이팅을 표시합니다. 훈련, 선수, 클럽에 관한 내용은 그대로 남으며, 선수 옆의 색상 표시는 사진 둘레의 테두리와 같은 의미입니다."
+
+#. Explanation under an option
+#: Home.cs
+msgid "How often you win on each map this year."
+msgstr "올해 맵별 승률입니다."
+
+#. Option in the menu
+#. Column title
+#: Home.cs StatisticsPage.cs
+msgid "Top players"
+msgstr "최고의 선수"
+
+#. Explanation under an option
+#. {0} = TopPlayers, which is 10, {1} = FullMaps, which is 20
+#: Home.cs
+msgid "The best {0} players this year. Counts only tier 1 tournaments and Majors, and players with at least {1} maps."
+msgstr "올해 최고의 선수 {0}명입니다. 1티어 대회와 메이저만 집계하며, 맵을 {1}개 이상 플레이한 선수만 포함합니다."
+
+#. Option in the menu
+#: Home.cs
+msgid "Player of the week"
+msgstr "이주의 선수"
+
+#. Explanation under an option
+#. {0} = WeekDays, which is 7, {1} = WeekMaps, which is 5
+#. Explanation
+#: Home.cs
+msgid "The best EMTV rating of the last {0} days, from at least {1} maps. Every tournament counts, but no qualifiers or scrims."
+msgstr "최근 {0}일 동안 맵을 {1}개 이상 플레이한 선수 중 EMTV 레이팅이 가장 높은 선수입니다. 모든 대회를 집계하며, 예선과 스크림은 제외합니다."
+
+#. Option in the menu
+#: Home.cs
+msgid "Next events"
+msgstr "다음 대회"
+
+#. Explanation under an option
+#. {0} = NextEvents, which is 6
+#: Home.cs
+msgid "The next {0} tournaments and the days until they start. Shows Majors, tier 1, and any that your main team or academy is in."
+msgstr "다음 대회 {0}개와 시작까지 남은 일수입니다. 메이저, 1티어 대회, 그리고 주전 팀이나 아카데미가 참가하는 모든 대회를 표시합니다."
+
+#. Option in the menu
+#. Heading
+#: Home.cs
+msgid "Your ranking"
+msgstr "내 랭킹"
+
+#. Explanation under an option
+#: Home.cs
+msgid "Your place and points over time, and how far you are from the Major stages. With \"Teams around you\" off, it also lists who is just above and below you."
+msgstr "시간에 따른 순위와 포인트, 메이저 각 스테이지까지의 격차를 보여 줍니다. '주변 팀'이 꺼져 있으면 바로 위아래 팀도 표시합니다."
+
+#. Choice in the options menu, at most 28 letters
+#. Column title, at most 10 letters
+#: Home.cs PlayerStatisticsTab.cs Plugin.cs
+msgid "Place"
+msgstr "순위"
+
+#. Option in the menu
+#: Home.cs
+msgid "Teams around you"
+msgstr "주변 팀"
+
+#. Explanation under an option
+#. {0} = Around, which is 10
+#: Home.cs
+msgid "Shows the {0} teams closest to you in the ranking in the graph, with their logos."
+msgstr "랭킹에서 가장 가까운 팀 {0}개를 로고와 함께 그래프에 표시합니다."
+
+#. Explanation under an option
+#: Home.cs
+msgid "Contracts, loans and promises that run out, and your next tournaments, soonest first. Click a row to open its page."
+msgstr "만료되는 계약, 임대, 약속과 다음 대회를 가까운 순서대로 보여 줍니다. 행을 클릭하면 해당 페이지가 열립니다."
+
+#. Option in the menu
+#: Home.cs
+msgid "Loan watch"
+msgstr "임대 현황"
+
+#. Explanation under an option
+#: Home.cs
+msgid "Your players on loan at other clubs and the ones you have on loan: matches, EMTV rating and change in skills since the loan began. For loans that are already running, it counts from the first day this is on. Hidden while there are none."
+msgstr "다른 클럽에 임대 보낸 선수와 임대로 데려온 선수의 경기, EMTV 레이팅, 임대 시작 이후의 능력치 변화를 보여 줍니다. 이미 진행 중인 임대는 이 옵션을 켠 첫날부터 집계합니다. 해당하는 선수가 없으면 숨겨집니다."
+
+#. Option in the menu
+#: Home.cs
+msgid "How long the money lasts"
+msgstr "자금 유지 기간"
+
+#. Explanation under an option
+#: Home.cs
+msgid "For how many months each budget covers its fixed monthly costs, which are the wages of both teams. Not counted: prizes, sponsors and other income, transfer and loan fees, travel, fines, the shop, and signings or raises still to come."
+msgstr "각 예산으로 매달 나가는 고정 비용, 즉 두 팀의 급여를 몇 개월간 감당할 수 있는지 보여 줍니다. 상금, 스폰서 및 기타 수입, 이적료와 임대료, 출장비, 벌금, 상점, 앞으로의 영입과 급여 인상은 포함하지 않습니다."
+
+#. Below a number, keep it short
+#: Home.cs StatisticsPage.cs
+msgid "maps won"
+msgstr "맵 승리"
+
+#. Below a number, keep it short
+#: Home.cs
+msgid "event"
+msgid_plural "events"
+msgstr[0] "대회"
+
+#. Below a number, keep it short
+#: Home.cs
+msgid "playoff"
+msgid_plural "playoffs"
+msgstr[0] "플레이오프"
+
+#. Below a number, keep it short
+#: Home.cs
+msgid "title"
+msgid_plural "titles"
+msgstr[0] "우승"
+
+#. Column title, at most 7 letters
+#. Below a number, keep it short
+#. Column title, at most 8 letters
+#: Home.cs PlayerCareer.cs PlayerStatisticsTab.cs StatisticsPage.cs
+msgid "ADR"
+msgstr "ADR"
+
+#. Column title, at most 8 letters
+#. Column title, at most 10 letters
+#. Below a number, keep it short
+#: Home.cs LoanWatch.cs MatchReport.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
+msgid "Rating"
+msgstr "레이팅"
+
+#. Explanation
+#: Home.cs
+msgid "No maps played this year yet."
+msgstr "올해 플레이한 맵이 아직 없습니다."
+
+#. {0} = (double)m.Won / m.Played, {1} = m.Played
+#. {0} = (double)map.Won / map.Played, {1} = map.Played
+#. {0} = m.Value.Won, {1} = m.Value.Played
+#. {0} = (double)part.Won / part.Played, {1} = part.Played
+#: Home.cs MatchReport.cs StatisticsPage.cs TacticResults.cs
+msgid "{0} of {1}"
+msgstr "{0} / {1}"
+
+#. Explanation
+#. {0} = FullMaps, which is 20
+#: Home.cs
+msgid "Nobody has played {0} maps in tier 1 tournaments and Majors this year yet."
+msgstr "올해 1티어 대회와 메이저에서 맵을 {0}개 이상 플레이한 선수가 아직 없습니다."
+
+#. {0} = FullMaps, which is 20
+#: Home.cs
+msgid "Players with at least {0} maps in tier 1 tournaments and Majors this year."
+msgstr "올해 1티어 대회와 메이저에서 {0}맵 이상 출전한 선수입니다."
+
+#. Explanation
+#: Home.cs
+msgid "Still reading the last matches."
+msgstr "최근 경기를 아직 불러오는 중입니다."
+
+#. Explanation
+#. {0} = WeekMaps, which is 5, {1} = WeekDays, which is 7
+#: Home.cs
+msgid "Nobody has played {0} maps in the last {1} days."
+msgstr "최근 {1}일 동안 맵을 {0}개 이상 플레이한 선수가 없습니다."
+
+#. Below a number, keep it short
+#: Home.cs PlayerCareer.cs PlayerInDepth.cs StatisticsPage.cs
+msgid "maps"
+msgstr "맵"
+
+#. Explanation
+#: Home.cs
+msgid "No big tournament is scheduled for the rest of the year."
+msgstr "올해 남은 기간에 예정된 큰 대회가 없습니다."
+
+#: Home.cs
+msgid "Starts"
+msgstr "시작"
+
+#. Below a number, keep it short
+#: Home.cs
+msgid "place"
+msgstr "순위"
+
+#. Below a number, keep it short
+#: Home.cs
+msgid "points"
+msgstr "포인트"
+
+#. Below a number, keep it short
+#: Home.cs
+msgid "this month"
+msgstr "이번 달"
+
+#. Explanation
+#. {0} = ahead, {1} = table[1].Name
+#: Home.cs
+msgid "First in the world, 1 point ahead of {0} in second place."
+msgid_plural "First in the world, {0} points ahead of {1} in second place."
+msgstr[0] "세계 1위입니다. 2위 {1}보다 {0}포인트 앞서 있습니다."
+
+#. Explanation
+#. {0} = stage, {1} = above, {2} = below.Name
+#: Home.cs
+msgid "{0} of a Major: 1 point above {1}, the first team below the line."
+msgid_plural "{0} of a Major: {1} points above {2}, the first team below the line."
+msgstr[0] "메이저 {0}: 진출권 바로 아래 팀 {2}보다 {1}포인트 앞서 있습니다."
+
+#. Explanation
+#. {0} = stage, {1} = missing, {2} = last.Name
+#: Home.cs
+msgid "{0}: 1 more point to pass {1}."
+msgid_plural "{0}: {1} more points to pass {2}."
+msgstr[0] "{0}: {2} 추월까지 {1}포인트 남았습니다."
+
+#: Home.cs
+msgid "level"
+msgstr "동점"
+
+#. {0} = gap
+#: Home.cs
+msgid "{0} ahead"
+msgstr "{0} 앞섬"
+
+#. {0} = -gap
+#: Home.cs
+msgid "{0} behind"
+msgstr "{0} 뒤처짐"
+
+#. Explanation
+#: LastMatches.cs
+msgid "Still reading older matches."
+msgstr "이전 경기를 아직 불러오는 중입니다."
+
+#. Explanation
+#: LastMatches.cs
+msgid "No matches yet."
+msgstr "경기가 아직 없습니다."
+
+#. Explanation
+#: LoanWatch.cs
+msgid "Nobody is on loan, at your club or from it."
+msgstr "클럽에 임대로 데려온 선수도, 임대 보낸 선수도 없습니다."
+
+#: LoanWatch.cs
+msgid "Out on loan"
+msgstr "임대 보낸 선수"
+
+#: LoanWatch.cs
+msgid "On loan here"
+msgstr "임대로 데려온 선수"
+
+#. Explanation
+#. {0} = string.Join(", ", late.Select(l => T($"{l.Player.Nick} from {l.Note.Fr...
+#: LoanWatch.cs
+msgid "The loan had already begun, so this counts from a later day: {0}."
+msgstr "임대가 이미 시작된 상태여서 더 늦은 날짜부터 집계합니다: {0}."
+
+#. {0} = l.Player.Nick, {1} = l.Note.From
+#: LoanWatch.cs
+msgid "{0} from {1}"
+msgstr "{0} ({1}부터)"
+
+#: LoanWatch.cs
+msgid "Skills"
+msgstr "능력"
+
+#: LoanWatch.cs
+msgid "Ends"
+msgstr "종료"
+
+#. Name of a page in the menu, at most 22 letters
+#: Mail.cs
+msgid "Mail"
+msgstr "메일"
+
+#. Option in the menu
+#: Mail.cs
+msgid "Staff contract reminders"
+msgstr "스태프 계약 알림"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "An email 6, 3 and 1 months before a staff contract ends, in both teams. The game already does this for players."
+msgstr "두 팀 모두 스태프 계약이 끝나기 6개월, 3개월, 1개월 전에 이메일을 받습니다. 선수 계약은 게임에서 이미 알려 줍니다."
+
+#. Option in the menu
+#: Mail.cs
+msgid "Fill in counter-offers"
+msgstr "역제안 자동 입력"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "Start with the wage and contract length they asked for. You can still edit the offer before sending it."
+msgstr "상대가 요구한 급여와 계약 기간을 미리 입력합니다. 보내기 전에 제안을 수정할 수 있습니다."
+
+#. Option in the menu
+#: Mail.cs
+msgid "Rating in top 20 emails"
+msgstr "톱 20 이메일에 레이팅 표시"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "The EMTV rating and ADR of that year instead of points and match MVPs, and a button to the whole top 20 if Hall of fame is on."
+msgstr "포인트와 경기 MVP 대신 그해의 EMTV 레이팅과 ADR을 표시합니다. '명예의 전당'이 켜져 있으면 톱 20 전체를 보는 버튼도 추가됩니다."
+
+#. Option in the menu
+#: Mail.cs
+msgid "Watch my saved players"
+msgstr "즐겨찾기 선수 지켜보기"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "At most one email a day when a player you starred in Scouting is put up for sale or loan, wants to leave, loses their club or has six months or less left on the contract. Leaves out what your scout can't see."
+msgstr "'스카우팅'에서 즐겨찾기한 선수가 이적 또는 임대 명단에 오르거나, 떠나고 싶어 하거나, 소속 클럽을 잃거나, 계약이 6개월 이하로 남으면 하루 최대 한 통의 이메일로 알려 줍니다. 스카우트가 볼 수 없는 정보는 제외됩니다."
+
+#. Option in the menu
+#: Mail.cs
+msgid "Transfer news"
+msgstr "이적 소식"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "Once a week"
+msgstr "주 1회"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs Tournaments.cs
+msgid "Never"
+msgstr "안 함"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "Every day"
+msgstr "매일"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "The game sends an email about other clubs' transfers every day. Once a week puts them all in one."
+msgstr "게임은 다른 클럽들의 이적 소식을 매일 이메일로 보냅니다. '주 1회'를 선택하면 한 통으로 모아 보냅니다."
+
+#. Option in the menu
+#: Mail.cs
+msgid "Delete read emails"
+msgstr "읽은 이메일 삭제"
+
+#. Choice in the options menu, at most 28 letters
+#. {0} = a
+#: Mail.cs
+msgid "After 1 day"
+msgid_plural "After {0} days"
+msgstr[0] "{0}일 후"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "Only emails you have read, and never one that still needs an answer. The game itself deletes the oldest ones once you have 500."
+msgstr "읽은 이메일만 삭제하며, 답변이 필요한 이메일은 삭제하지 않습니다. 게임 자체는 이메일이 500통이 되면 가장 오래된 것부터 삭제합니다."
+
+#. {0} = Emails.Link(e.Person), {1} = e.Role, {2} = e.Until
+#: Mail.cs
+msgid "{0}, {1}: until {2}"
+msgstr "{0}, {1}: {2}까지"
+
+#. Email
+#. {0} = ending[0].Role, {1} = group.Key
+#: Mail.cs
+msgid "Your {0}'s contract ends in {1}"
+msgstr "{0} 계약 종료까지 {1}"
+
+#. Email
+#. {0} = ending.Count, {1} = group.Key
+#: Mail.cs
+msgid "1 staff contract ends in {0}"
+msgid_plural "{0} staff contracts end in {1}"
+msgstr[0] "스태프 계약 {0}건, 종료까지 {1}"
+
+#. Email
+#. {0} = group.Key, {1} = string.Join("\n", lines)
+#: Mail.cs
+msgid "This contract ends in {0}:\n\n{1}\n\nIf you want to keep them, offer a new contract in time."
+msgstr "다음 계약의 종료까지 {0} 남았습니다:\n\n{1}\n\n계속 함께하고 싶다면 늦지 않게 새 계약을 제안하세요."
+
+#. Email
+#. {0} = group.Key, {1} = string.Join("\n", lines)
+#: Mail.cs
+msgid "These contracts end in {0}:\n\n{1}\n\nIf you want to keep them, offer a new contract in time."
+msgstr "다음 계약들의 종료까지 {0} 남았습니다:\n\n{1}\n\n계속 함께하고 싶다면 늦지 않게 새 계약을 제안하세요."
+
+#. Heading
+#. Title of a window
+#: MatchReport.cs
+msgid "Match report"
+msgstr "경기 보고서"
+
+#. Option in the menu
+#: MatchReport.cs
+msgid "Report before a match"
+msgstr "경기 전 보고서"
+
+#. Explanation under an option
+#: MatchReport.cs
+msgid "A button in the window before a match. It shows how both teams do on each map, their line-ups, last results and earlier meetings."
+msgstr "경기 전 창에 버튼을 추가합니다. 두 팀의 맵별 성적, 라인업, 최근 결과, 상대 전적을 보여 줍니다."
+
+#. Option in the menu
+#: MatchReport.cs
+msgid "Open it by itself"
+msgstr "자동으로 열기"
+
+#. Explanation under an option
+#: MatchReport.cs
+msgid "Once for each match."
+msgstr "경기마다 한 번씩 열립니다."
+
+#. Option in the menu
+#. Heading
+#: MatchReport.cs
+msgid "Why this win chance"
+msgstr "승리 확률의 근거"
+
+#. Explanation under an option
+#: MatchReport.cs
+msgid "Starts the report with the points behind the game's percentage, such as form and map training, and how often you really win at each percentage."
+msgstr "폼과 맵 훈련 등 게임의 승리 확률을 결정하는 포인트와, 확률별 실제 승률을 보고서 맨 앞에 보여 줍니다."
+
+#. Button, at most 28 letters
+#: MatchReport.cs
+msgid "Report"
+msgstr "보고서"
+
+#. Heading
+#: MatchReport.cs
+msgid "How often you really win"
+msgstr "실제 승률"
+
+#. Explanation
+#. {0} = report.From, {1} = report.To, {2} = FewMaps, which is 5
+#: MatchReport.cs
+msgid "Maps and ratings use whole tournaments that ended or were under way from {0} to {1}, excluding qualifiers. Player ratings follow the player across teams. Grey numbers come from fewer than {2} maps."
+msgstr "맵과 레이팅은 {0}부터 {1}까지 끝났거나 진행 중이던 대회 전체를 기준으로 하며, 예선은 제외합니다. 선수 레이팅은 팀을 옮겨도 이어집니다. 회색 숫자는 맵이 {2}개 미만인 경우입니다."
+
+#. Heading
+#: MatchReport.cs
+msgid "Line-ups"
+msgstr "라인업"
+
+#. Heading
+#: MatchReport.cs
+msgid "Last results"
+msgstr "최근 결과"
+
+#. Heading
+#: MatchReport.cs
+msgid "Earlier meetings"
+msgstr "상대 전적"
+
+#. Column title
+#: MatchReport.cs
+msgid "Better on it"
+msgstr "우세한 팀"
+
+#: MatchReport.cs
+msgid "Too few maps"
+msgstr "맵 수 부족"
+
+#: MatchReport.cs
+msgid "About even"
+msgstr "비슷함"
+
+#. {0} = played, {1} = team.Team.Name
+#: MatchReport.cs
+msgid "of {0} maps won by {1}"
+msgstr "{1}의 맵 승률 (맵 {0}개)"
+
+#. Explanation
+#: MatchReport.cs
+msgid "Neither team has played a match yet."
+msgstr "두 팀 모두 아직 치른 경기가 없습니다."
+
+#. Column title, at most 10 letters
+#: MatchReport.cs
+msgid "Score"
+msgstr "스코어"
+
+#. Explanation
+#: MatchReport.cs
+msgid "They haven't met before."
+msgstr "아직 맞붙은 적이 없습니다."
+
+#. Column title
+#: MatchReport.cs PlayerStatisticsTab.cs TeamPage.cs
+msgid "Tournament"
+msgstr "대회"
+
+#. Column title, at most 32 letters
+#: MatchReport.cs
+msgid "Winner"
+msgstr "승리 팀"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Ask me"
+msgstr "나에게 묻기"
+
+#: Options.cs
+msgid "Decline"
+msgstr "거절"
+
+#: Options.cs
+msgid "Monthly raise"
+msgstr "월 급여 인상액"
+
+#: Options.cs
+msgid "Estimated monthly wage"
+msgstr "예상 월 급여"
+
+#: Options.cs
+msgid "Office upgrade cost"
+msgstr "사무실 업그레이드 비용"
+
+#: Options.cs
+msgid "The fine"
+msgstr "벌금"
+
+#: Options.cs
+msgid "Accept"
+msgstr "수락"
+
+#. Name of a page in the menu, at most 22 letters
+#: Options.cs ScoutWishes.cs StopSkip.cs Summary.cs
+msgid "Skip day"
+msgstr "날짜 건너뛰기"
+
+#. Explanation
+#: Options.cs
+msgid "Answers routine prompts when you press Continue or skip. \"Ask me\" keeps the game's normal prompt."
+msgstr "'계속'을 누르거나 건너뛸 때 일상적인 요청에 자동으로 답합니다. '나에게 묻기'는 게임의 기본 창을 그대로 표시합니다."
+
+#. Option in the menu
+#: Options.cs
+msgid "Unallocated funds go to"
+msgstr "미배정 자금을 보낼 곳"
+
+#. Option in the menu
+#: Options.cs
+msgid "Income and sponsor emails"
+msgstr "수입 및 스폰서 이메일"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Confirm"
+msgstr "확인"
+
+#. Option in the menu
+#: Options.cs
+msgid "Sponsor goal rewards"
+msgstr "스폰서 목표 보상"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Claim"
+msgstr "받기"
+
+#. Option in the menu
+#: Options.cs
+msgid "Legal cases"
+msgstr "소송"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Pay the fine"
+msgstr "벌금 내기"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Go to court"
+msgstr "재판 진행"
+
+#. Explanation under an option
+#: Options.cs
+msgid "The fine is half the claim. You are asked if the budget can't cover it."
+msgstr "벌금은 청구 금액의 절반입니다. 예산이 부족하면 물어봅니다."
+
+#. Option in the menu
+#: Options.cs
+msgid "Pay only if"
+msgstr "벌금 납부 조건"
+
+#. Option in the menu
+#: Options.cs
+msgid "otherwise"
+msgstr "그 외에는"
+
+#. Heading
+#: Options.cs
+msgid "Travel and events"
+msgstr "출장 및 행사"
+
+#. Option in the menu
+#: Options.cs
+msgid "Business-class flights"
+msgstr "비즈니스 클래스 항공편"
+
+#. Option in the menu
+#: Options.cs
+msgid "Accept only if"
+msgstr "수락 조건"
+
+#. Option in the menu
+#: Options.cs
+msgid "Five-star hotels"
+msgstr "5성급 호텔"
+
+#. Option in the menu
+#: Options.cs
+msgid "Promotional events"
+msgstr "홍보 이벤트"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Promo weeks, photoshoots, streams and social media. Players miss training while away."
+msgstr "홍보 주간, 화보 촬영, 스트림, 소셜 미디어입니다. 자리를 비운 동안 선수들은 훈련에 참여하지 못합니다."
+
+#. Heading
+#: Options.cs
+msgid "Health and time off"
+msgstr "건강 및 휴식"
+
+#. Option in the menu
+#: Options.cs
+msgid "Sick or injured"
+msgstr "질병 또는 부상"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Acknowledge"
+msgstr "확인"
+
+#. Option in the menu
+#: Options.cs
+msgid "Physio about an injury"
+msgstr "부상에 관한 물리치료사 문의"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Let them recover"
+msgstr "회복시키기"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Assess first"
+msgstr "먼저 검사"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Keep playing"
+msgstr "계속 출전"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Let them recover starts physiotherapy."
+msgstr "'회복시키기'를 선택하면 물리치료가 시작됩니다."
+
+#. Option in the menu
+#: Options.cs
+msgid "Vacation requests"
+msgstr "휴가 요청"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Accept confirms a week off for the player or staff member."
+msgstr "'수락'을 선택하면 해당 선수나 스태프의 일주일 휴가가 확정됩니다."
+
+#: Options.cs
+msgid "Psychological help"
+msgstr "심리 상담"
+
+#: Options.cs
+msgid "Arrange a session"
+msgstr "상담 진행"
+
+#: Options.cs
+msgid "Decline the session"
+msgstr "상담 거절"
+
+#: Options.cs
+msgid "The psychologist helps the named player immediately, with no extra charge."
+msgstr "심리학자가 해당 선수를 추가 비용 없이 즉시 돕습니다."
+
+#. Heading
+#: Options.cs
+msgid "Contracts and wages"
+msgstr "계약 및 급여"
+
+#: Options.cs
+msgid "Renewal requests"
+msgstr "재계약 요청"
+
+#: Options.cs
+msgid "Promise to renew"
+msgstr "재계약 약속"
+
+#: Options.cs
+msgid "Refuse to renew"
+msgstr "재계약 거절"
+
+#: Options.cs
+msgid "Players and staff, including newcomers. You still have to negotiate and sign in time. A broken promise hurts morale."
+msgstr "신입을 포함한 선수와 스태프에게 적용됩니다. 제때 협상하고 계약하는 일은 직접 해야 합니다. 약속을 어기면 사기가 떨어집니다."
+
+#. Option in the menu
+#: Options.cs
+msgid "Promise only if"
+msgstr "약속 조건"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Checks payroll using the higher of current and estimated market wages. The actual wage is agreed later."
+msgstr "현재 급여와 예상 시장 급여 중 더 높은 쪽으로 급여 총액을 확인합니다. 실제 급여는 나중에 합의합니다."
+
+#. Option in the menu
+#: Options.cs
+msgid "Pay raises"
+msgstr "급여 인상"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Accept changes the monthly wage straight away. You are asked if the wage budget can't cover payroll."
+msgstr "'수락'을 선택하면 월 급여가 바로 변경됩니다. 급여 예산으로 급여 총액을 감당할 수 없으면 물어봅니다."
+
+#. Option in the menu
+#: Options.cs
+msgid "Agreed contracts"
+msgstr "합의된 계약"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Signings and renewals on your terms. You are asked if the squad or budget has no room."
+msgstr "제시한 조건에 합의한 영입과 재계약입니다. 스쿼드에 자리가 없거나 예산이 부족하면 물어봅니다."
+
+#: Options.cs
+msgid "Transfer requests"
+msgstr "이적 요청"
+
+#: Options.cs
+msgid "List for sale"
+msgstr "이적 명단에 올리기"
+
+#: Options.cs
+msgid "Refuse to list"
+msgstr "명단 등록 거절"
+
+#: Options.cs
+msgid "List for sale puts the player on the transfer list immediately if the game allows it."
+msgstr "'이적 명단에 올리기'를 선택하면 게임에서 허용하는 경우 선수를 즉시 이적 명단에 올립니다."
+
+#. Heading
+#: Options.cs
+msgid "Squad and staff"
+msgstr "스쿼드 및 스태프"
+
+#. Option in the menu
+#: Options.cs
+msgid "Scout player tips"
+msgstr "스카우트의 선수 추천"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Accept opens the offer window, so the skip stops there."
+msgstr "'수락'을 선택하면 제안 창이 열리므로 건너뛰기가 그 시점에서 멈춥니다."
+
+#. Option in the menu
+#: Options.cs
+msgid "Staff requests"
+msgstr "스태프 요청"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Training, sponsors, transfer budget and equipment. Accept is a promise you still have to keep."
+msgstr "훈련, 스폰서, 이적 예산, 장비에 관한 요청입니다. '수락'은 직접 지켜야 하는 약속입니다."
+
+#. Option in the menu
+#: Options.cs
+msgid "Benched players"
+msgstr "벤치에 있는 선수"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Be patient"
+msgstr "기다려 달라고 하기"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Promise to play"
+msgstr "출전 약속"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Players told to be patient too often ask to leave."
+msgstr "기다려 달라는 말을 너무 자주 들은 선수는 이적을 요청합니다."
+
+#: Options.cs
+msgid "Short starting five"
+msgstr "선발 5인 부족"
+
+#: Options.cs
+msgid "Promise to fill the line-up"
+msgstr "라인업 충원 약속"
+
+#: Options.cs
+msgid "Keep the line-up"
+msgstr "라인업 유지"
+
+#: Options.cs
+msgid "You still have to fill all five places. Quality asks if you would need to sign someone. A broken promise hurts morale."
+msgstr "다섯 자리를 채우는 일은 직접 해야 합니다. 새로 영입해야 하는 경우에는 Quality가 물어봅니다. 약속을 어기면 사기가 떨어집니다."
+
+#: Options.cs
+msgid "Inactive starters"
+msgstr "활동하지 않는 선발 선수"
+
+#: Options.cs
+msgid "Promise active starters"
+msgstr "선발 선수 활동 약속"
+
+#: Options.cs
+msgid "Keep the starters"
+msgstr "선발 유지"
+
+#: Options.cs
+msgid "You still need every starter to become active or be replaced. A broken promise hurts morale."
+msgstr "모든 선발 선수가 활동하게 하거나 다른 선수로 교체하는 일은 직접 해야 합니다. 약속을 어기면 사기가 떨어집니다."
+
+#: Options.cs
+msgid "Office complaints"
+msgstr "사무실 불만"
+
+#: Options.cs
+msgid "Promise an upgrade"
+msgstr "업그레이드 약속"
+
+#: Options.cs
+msgid "Keep the office"
+msgstr "현재 사무실 유지"
+
+#: Options.cs
+msgid "You still have to equip a higher-level office. Quality checks the cost against the shop budget. A broken promise hurts morale."
+msgstr "더 높은 등급의 사무실을 적용하는 일은 직접 해야 합니다. Quality가 비용을 상점 예산과 비교합니다. 약속을 어기면 사기가 떨어집니다."
+
+#. Heading
+#: Options.cs
+msgid "Training"
+msgstr "훈련"
+
+#. Option in the menu
+#: Options.cs
+msgid "Training plans"
+msgstr "훈련 계획"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Fill empty plans"
+msgstr "빈 계획 채우기"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Train weakest skills"
+msgstr "가장 약한 능력치 훈련"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Train skills for the role"
+msgstr "역할에 맞는 능력치 훈련"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Leave to me"
+msgstr "직접 관리"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Covers both teams, for each trainer you employ. The last two keep every plan up to date, including ones you set yourself. Training for the role isn't proven to be better."
+msgstr "고용한 트레이너별로 두 팀 모두에 적용됩니다. 마지막 두 선택지는 직접 설정한 것을 포함해 모든 계획을 최신 상태로 유지합니다. 역할에 맞춘 훈련이 더 낫다고 입증된 것은 아닙니다."
+
+#: Options.cs
+msgid "Defer the decision"
+msgstr "결정 미루기"
+
+#. Explanation
+#. {0} = plans
+#: Options.cs
+msgid "Set 1 training plan"
+msgid_plural "Set {0} training plans"
+msgstr[0] "훈련 계획 {0}개 설정됨"
+
+#. Name of a page in the menu, at most 22 letters
+#: PageKeys.cs
+msgid "Hotkeys"
+msgstr "단축키"
+
+#. Option in the menu
+#: PageKeys.cs
+msgid "Tab between text boxes"
+msgstr "Tab으로 입력란 이동"
+
+#. Explanation under an option
+#: PageKeys.cs
+msgid "While editing, Tab moves to the next box in this window and Shift+Tab to the previous one."
+msgstr "편집 중에 Tab을 누르면 이 창의 다음 입력란으로, Shift+Tab을 누르면 이전 입력란으로 이동합니다."
+
+#. Option in the menu
+#: PageKeys.cs
+msgid "Page hotkeys"
+msgstr "페이지 단축키"
+
+#. Explanation under an option
+#: PageKeys.cs
+msgid "Jump to a page with one key. They work whenever you could click that page yourself."
+msgstr "키 하나로 페이지를 바로 엽니다. 해당 페이지를 직접 클릭할 수 있을 때 언제든 작동합니다."
+
+#. Explanation
+#: PageKeys.cs
+msgid "Click a key to change it, then press the new one. Backspace clears it and Escape cancels."
+msgstr "변경할 키를 클릭한 다음 새 키를 누르세요. Backspace는 지우기, Escape는 취소입니다."
+
+#. {0} = twice.Key, {1} = string.Join(T(" and "), twice.Select(k => T(k.Title)))
+#: PageKeys.cs
+msgid "{0} is used for {1}. Only the first will open."
+msgstr "{0} 키가 여러 곳에 사용됩니다: {1}. 첫 번째만 열립니다."
+
+#: PageKeys.cs
+msgid "and"
+msgstr "및"
+
+#: PlayerCareer.cs
+msgid "In depth"
+msgstr "심층 분석"
+
+#: PlayerCareer.cs
+msgid "Years"
+msgstr "연도별"
+
+#. {0} = player.Nick
+#: PlayerCareer.cs
+msgid "{0}: career"
+msgstr "{0}: 커리어"
+
+#: PlayerCareer.cs
+msgid "Career"
+msgstr "커리어"
+
+#. Option in the menu
+#: PlayerCareer.cs
+msgid "Player career"
+msgstr "선수 커리어"
+
+#. Explanation under an option
+#: PlayerCareer.cs
+msgid "A Career button on every player's page, and Career in the menu on a right-click. It opens their rating compared with everyone else, how they do on each map, every year, last matches and accolades."
+msgstr "모든 선수 페이지에 '커리어' 버튼을, 오른쪽 클릭 메뉴에 '커리어'를 추가합니다. 다른 모든 선수와 비교한 레이팅, 맵별 성적, 연도별 기록, 최근 경기, 수상 경력을 볼 수 있습니다."
+
+#. Explanation
+#: PlayerCareer.cs
+msgid "Open this page from a player's own page."
+msgstr "이 페이지는 선수 페이지에서 여세요."
+
+#. Explanation
+#: PlayerCareer.cs
+msgid "No accolades yet."
+msgstr "수상 경력이 아직 없습니다."
+
+#: PlayerCareer.cs
+msgid "Nothing won yet. This page lists places in the yearly top 20, MVP awards, Majors, tier 1 and tier 2 wins, and second places in tier 2."
+msgstr "아직 수상 기록이 없습니다. 이 페이지에는 연간 톱 20 순위, MVP 수상, 메이저, 1티어 및 2티어 우승, 2티어 준우승이 표시됩니다."
+
+#: PlayerCareer.cs
+msgid "Retired"
+msgstr "은퇴"
+
+#: PlayerCareer.cs StatisticsPage.cs
+msgid "Free agent"
+msgstr "자유계약 선수"
+
+#: PlayerCareer.cs
+msgid ", in-game leader"
+msgstr ", IGL"
+
+#. {0} = first.Place
+#: PlayerCareer.cs
+msgid "Top 20, best #{0}"
+msgstr "톱 20, 최고 {0}위"
+
+#: PlayerCareer.cs
+msgid "Top 20 of the year"
+msgstr "올해의 톱 20"
+
+#: PlayerCareer.cs
+msgid "Majors won"
+msgstr "메이저 우승"
+
+#: PlayerCareer.cs
+msgid "Tier 1 wins"
+msgstr "1티어 우승"
+
+#: PlayerCareer.cs
+msgid "Tier 2 wins"
+msgstr "2티어 우승"
+
+#: PlayerCareer.cs
+msgid "Tier 2 second places"
+msgstr "2티어 준우승"
+
+#. Explanation
+#: PlayerCareer.cs
+msgid "Still reading past years, the newest first. No tournament maps so far."
+msgstr "지난 연도의 기록을 최신순으로 아직 불러오는 중입니다. 지금까지는 대회 맵이 없습니다."
+
+#. Explanation
+#: PlayerCareer.cs
+msgid "No tournament maps yet."
+msgstr "대회 맵이 아직 없습니다."
+
+#. Below a number, keep it short
+#. {0} = year
+#: PlayerCareer.cs
+msgid "EMTV rating in {0}"
+msgstr "{0}년 EMTV 레이팅"
+
+#. Below a number, keep it short
+#: PlayerCareer.cs
+msgid "in tier 1 and Majors"
+msgstr "1티어 및 메이저"
+
+#: PlayerCareer.cs StatFilters.cs
+msgid "Deaths per round"
+msgstr "라운드당 데스"
+
+#: PlayerCareer.cs StatFilters.cs
+msgid "Rounds with 2+ kills"
+msgstr "2킬 이상 라운드"
+
+#: PlayerCareer.cs StatFilters.cs
+msgid "Opening duels won"
+msgstr "첫 교전 승리"
+
+#: PlayerCareer.cs PlayerInDepth.cs StatFilters.cs
+msgid "Clutches won"
+msgstr "클러치 승리"
+
+#: PlayerCareer.cs StatFilters.cs
+msgid "AWP kills per round"
+msgstr "라운드당 AWP 킬"
+
+#. Explanation
+#. {0} = year, {1} = averages.Ends
+#: PlayerCareer.cs
+msgid "The mark on each line is the average in {0}. {1} For deaths, fewer is better."
+msgstr "각 선의 표시는 {0}년 평균입니다. {1} 데스는 적을수록 좋습니다."
+
+#. Explanation
+#. {0} = player.Nick, {1} = EnoughMaps, {2} = year
+#: PlayerCareer.cs
+msgid "{0} played fewer than {1} maps in {2}, so these numbers don't mean much yet."
+msgstr "{0}: {2}년에 플레이한 맵이 {1}개 미만이라 아직 이 수치에는 큰 의미가 없습니다."
+
+#. Explanation
+#: PlayerCareer.cs
+msgid "Still reading past years, the newest first. The table gets longer each time another year is ready."
+msgstr "지난 연도의 기록을 최신순으로 아직 불러오는 중입니다. 한 해가 준비될 때마다 표가 길어집니다."
+
+#. {0} = s.Year, {1} = s.All.Rating, {2} = s.All.Maps
+#: PlayerCareer.cs
+msgid "{0}\n{1} in {2} maps"
+msgstr "{0}년\n{1}, 맵 {2}개"
+
+#. Column title, at most 8 letters
+#. Column title, at most 10 letters
+#: PlayerCareer.cs PlayerStatisticsTab.cs
+msgid "Year"
+msgstr "연도"
+
+#. Column title
+#: PlayerCareer.cs StatisticsPage.cs
+msgid "Teams"
+msgstr "팀"
+
+#. Column title, at most 12 letters
+#: PlayerCareer.cs
+msgid "Big events"
+msgstr "주요 대회"
+
+#: PlayerCareer.cs
+msgid "Total"
+msgstr "합계"
+
+#. Explanation
+#: PlayerCareer.cs
+msgid "Big events are tier 1 tournaments and Majors, with the rating in those only. Qualifiers and scrims are left out everywhere."
+msgstr "주요 대회는 1티어 대회와 메이저이며, 레이팅도 이 대회들만 기준으로 합니다. 예선과 스크림은 모든 항목에서 제외됩니다."
+
+#. {0} = LastMatches.Most, {1} = player.Nick
+#: PlayerCareer.cs
+msgid "The last {0} matches {1} played in, with their rating over the whole match. Qualifiers and scrims are left out. Tournaments have a name if they are from this year."
+msgstr "{1} 선수가 출전한 최근 {0}경기와 경기 전체 레이팅입니다. 예선과 스크림은 제외됩니다. 올해 대회만 이름이 표시됩니다."
+
+#. {0} = honour.Place
+#: PlayerCareer.cs
+msgid "#{0} in the world"
+msgstr "세계 {0}위"
+
+#: PlayerInDepth.cs StatFilters.cs
+msgid "This year"
+msgstr "올해"
+
+#. Explanation
+#. {0} = InDepth.ReadBackTo
+#: PlayerInDepth.cs
+msgid "Still reading old maps, the newest first. So far back to {0}. The numbers change each time another year is ready."
+msgstr "이전 맵을 최신순으로 아직 불러오는 중입니다. 현재 {0}까지 불러왔습니다. 한 해가 준비될 때마다 수치가 바뀝니다."
+
+#. Explanation
+#: PlayerInDepth.cs
+msgid "Still reading the maps of this year."
+msgstr "올해의 맵을 아직 불러오는 중입니다."
+
+#. Explanation
+#: PlayerInDepth.cs
+msgid "No maps yet."
+msgstr "맵이 아직 없습니다."
+
+#. Explanation
+#: PlayerInDepth.cs
+msgid "No maps yet this year."
+msgstr "올해 플레이한 맵이 아직 없습니다."
+
+#. Below a number, keep it short
+#: PlayerInDepth.cs
+msgid "rounds"
+msgstr "라운드"
+
+#. Below a number, keep it short
+#. {0} = Written(First(total))
+#: PlayerInDepth.cs
+msgid "first to fight, average {0}"
+msgstr "첫 교전 참여, 평균 {0}"
+
+#. Explanation
+#. {0} = EnoughMaps
+#: PlayerInDepth.cs
+msgid "The averages are of everyone with at least {0} maps."
+msgstr "평균은 맵을 {0}개 이상 플레이한 모든 선수를 기준으로 합니다."
+
+#. Explanation
+#: PlayerInDepth.cs
+msgid "The averages are of everyone who played."
+msgstr "평균은 출전한 모든 선수를 기준으로 합니다."
+
+#. Explanation
+#: PlayerInDepth.cs
+msgid "First to fight means the first kill or the first death of a round, and the first kill wins that duel."
+msgstr "첫 교전 참여는 라운드의 첫 킬 또는 첫 데스를 기록했다는 뜻이며, 첫 킬을 올린 쪽이 그 교전의 승자입니다."
+
+#. Explanation
+#: PlayerInDepth.cs
+msgid "Rounds won are the team's, with this player in it. The game keeps kills and damage for a whole map only, so there is no rating for one side, pistol rounds or clutches. Trades and the time to a kill are left out, because skipped matches don't have them or make them up."
+msgstr "라운드 승리는 이 선수가 출전했을 때 팀이 거둔 승리입니다. 게임은 킬과 피해량을 맵 단위로만 저장하므로 진영별, 권총 라운드, 클러치 레이팅은 없습니다. 트레이드와 킬까지 걸린 시간은 건너뛴 경기에 없거나 임의로 만들어지므로 제외됩니다."
+
+#. Explanation
+#: PlayerInDepth.cs
+msgid "Qualifiers and scrims are left out. A map counts on the day it was played, so a tournament around New Year can make the year differ from the other tabs."
+msgstr "예선과 스크림은 제외됩니다. 맵은 플레이한 날짜를 기준으로 집계되므로, 새해 전후에 열린 대회 때문에 연도별 수치가 다른 탭과 다를 수 있습니다."
+
+#: PlayerInDepth.cs
+msgid "Attack rounds won"
+msgstr "공격 라운드 승리"
+
+#: PlayerInDepth.cs
+msgid "Defence rounds won"
+msgstr "수비 라운드 승리"
+
+#: PlayerInDepth.cs
+msgid "Pistol rounds won"
+msgstr "권총 라운드 승리"
+
+#: PlayerInDepth.cs
+msgid "Opening duels on attack"
+msgstr "공격 첫 교전"
+
+#: PlayerInDepth.cs
+msgid "Opening duels on defence"
+msgstr "수비 첫 교전"
+
+#. Explanation
+#. {0} = FewRounds, which is 20
+#: PlayerInDepth.cs
+msgid "The mark on each line is the average. The ends are the lowest and highest of those with at least {0} such rounds."
+msgstr "각 선의 표시는 평균입니다. 양 끝은 해당 라운드를 {0}회 이상 치른 선수 중 최저치와 최고치입니다."
+
+#. Column title
+#: PlayerInDepth.cs
+msgid "Few rounds"
+msgstr "적은 라운드"
+
+#. Column title, at most 11 letters
+#. Column title, at most 10 letters
+#: PlayerInDepth.cs TacticResults.cs
+msgid "Rounds"
+msgstr "라운드"
+
+#. Column title, at most 11 letters
+#. Column title, at most 8 letters
+#. Column title, at most 25 letters
+#: PlayerInDepth.cs StatisticsPage.cs TacticResults.cs WinRecord.cs
+msgid "Won"
+msgstr "승리"
+
+#. Column title, at most 11 letters
+#. Column title, at most 10 letters
+#: PlayerInDepth.cs
+msgid "Average"
+msgstr "평균"
+
+#. Explanation
+#. {0} = FewRounds, which is 20
+#: PlayerInDepth.cs
+msgid "These are grey because there are fewer than {0} rounds of each, so a little luck changes them a lot."
+msgstr "각 항목의 라운드가 {0}회 미만이라 작은 운에도 크게 바뀌므로 회색으로 표시됩니다."
+
+#. Column title
+#. Column title, at most 12 letters
+#: PlayerInDepth.cs TacticResults.cs
+msgid "Map"
+msgstr "맵"
+
+#. Column title, at most 12 letters
+#: PlayerInDepth.cs
+msgid "Attack won"
+msgstr "공격 승리"
+
+#. Column title, at most 12 letters
+#: PlayerInDepth.cs
+msgid "Defence won"
+msgstr "수비 승리"
+
+#. Explanation
+#. {0} = FewMaps, which is 5
+#: PlayerInDepth.cs
+msgid "A map played fewer than {0} times is grey, because one good or bad day decides those numbers."
+msgstr "{0}회 미만 플레이한 맵은 하루의 좋고 나쁨이 수치를 좌우하므로 회색으로 표시됩니다."
+
+#. Column title
+#: PlayerInDepth.cs StatisticsPage.cs
+msgid "Clutches"
+msgstr "클러치"
+
+#. {0} = opponents
+#: PlayerInDepth.cs
+msgid "1 against {0}"
+msgstr "1대{0}"
+
+#. Explanation
+#. {0} = FewRounds, which is 20
+#: PlayerInDepth.cs
+msgid "A kind of clutch played fewer than {0} times is grey, because one round more or less changes it a lot."
+msgstr "{0}회 미만 치른 클러치 유형은 한 라운드 차이로도 크게 바뀌므로 회색으로 표시됩니다."
+
+#. Option in the menu
+#: PlayerStatisticsTab.cs
+msgid "New Statistics tab"
+msgstr "새 '통계' 탭"
+
+#. Explanation under an option
+#: PlayerStatisticsTab.cs
+msgid "On a player's page: their numbers by kind of tournament and time, compared with everyone else, with every tournament and the last matches. Turn it off to get the game's own tab back."
+msgstr "선수 페이지에서 대회 종류와 기간별 수치를 다른 모든 선수와 비교해 보여 줍니다. 모든 대회와 최근 경기도 볼 수 있습니다. 끄면 게임의 원래 탭으로 돌아갑니다."
+
+#. Explanation
+#: PlayerStatisticsTab.cs StatisticsPage.cs
+msgid "Older tournaments are still being added up, so the numbers will change."
+msgstr "이전 대회를 아직 집계하는 중이므로 수치가 앞으로 바뀝니다."
+
+#. Explanation
+#: PlayerStatisticsTab.cs
+msgid "No maps in these tournaments. Pick more events or a longer time."
+msgstr "이 대회들에서 플레이한 맵이 없습니다. 대회를 더 많이 선택하거나 기간을 늘리세요."
+
+#. {0} = line.MapsWon, {1} = line.Stats.Maps
+#: PlayerStatisticsTab.cs
+msgid "{0} of 1 map won."
+msgid_plural "{0} of {1} maps won."
+msgstr[0] "맵 {1}개 중 {0}개 승리."
+
+#. Explanation
+#. {0} = needed
+#: PlayerStatisticsTab.cs StatisticsPage.cs
+msgid "The mark is the average of everyone who played."
+msgid_plural "The mark is the average of everyone with at least {0} maps."
+msgstr[0] "표시는 맵을 {0}개 이상 플레이한 모든 선수의 평균입니다."
+
+#: PlayerStatisticsTab.cs
+msgid "Major"
+msgstr "메이저"
+
+#: PlayerStatisticsTab.cs Tournaments.cs
+msgid "Tier 3"
+msgstr "3티어"
+
+#: PlayerStatisticsTab.cs Tournaments.cs
+msgid "Tier 4"
+msgstr "4티어"
+
+#: PlayerStatisticsTab.cs
+msgid "Tier"
+msgstr "티어"
+
+#: PlayerStatisticsTab.cs StatisticsPage.cs
+msgid "HS"
+msgstr "HS"
+
+#. {0} = MostMatches, which is 20
+#: PlayerStatisticsTab.cs
+msgid "The last {0} matches in these tournaments. Click one for its details."
+msgstr "이 대회들의 최근 {0}경기입니다. 경기를 클릭하면 세부 정보를 볼 수 있습니다."
+
+#. Explanation
+#: PlayerStatisticsTab.cs
+msgid "The graph starts once there are two tournaments. Pick more events or a longer time."
+msgstr "그래프는 대회가 두 개 이상일 때부터 표시됩니다. 대회를 더 많이 선택하거나 기간을 늘리세요."
+
+#. Heading
+#: Plugin.cs StatisticsPage.cs
+msgid "Players"
+msgstr "선수"
+
+#. Option in the menu
+#: Plugin.cs
+msgid "Rating closer to HLTV's"
+msgstr "HLTV에 더 가까운 레이팅"
+
+#. Explanation under an option
+#: Plugin.cs
+msgid "On Squad instead of KDA, on player, match and statistics pages, and for MVPs and the yearly top 20. Morale and prices keep using the game's own rating."
+msgstr "'로스터'에서 KDA 대신 표시되며, 선수, 경기, 통계 페이지와 MVP 및 연간 톱 20에도 사용됩니다. 사기와 가격에는 게임의 기본 레이팅이 계속 사용됩니다."
+
+#. Heading
+#. Column title
+#: Plugin.cs TeamPage.cs
+msgid "World ranking"
+msgstr "세계 랭킹"
+
+#. Option in the menu
+#: Plugin.cs
+msgid "Points before a match"
+msgstr "경기 전 포인트"
+
+#. Explanation under an option
+#: Plugin.cs
+msgid "Shows what a win or a loss would do to your points and place, in the window before a match."
+msgstr "경기 전 창에서 승리하거나 패배했을 때 포인트와 순위가 어떻게 바뀌는지 보여 줍니다."
+
+#. Name of a page in the menu, at most 22 letters
+#: Plugin.cs
+msgid "Look"
+msgstr "외형"
+
+#. Option in the menu
+#: Plugin.cs
+msgid "Style"
+msgstr "스타일"
+
+#. Choice in the options menu, at most 28 letters
+#: Plugin.cs
+msgid "System"
+msgstr "시스템"
+
+#. Explanation under an option
+#: Plugin.cs
+msgid "EM26 looks like the game. System is plain and calm. Every mod that uses Quality's menu follows it."
+msgstr "'EM26'은 게임과 같은 모습입니다. '시스템'은 단순하고 차분합니다. Quality의 메뉴를 사용하는 모든 모드에 적용됩니다."
+
+#. Option in the menu
+#: Plugin.cs
+msgid "Names in the left menu"
+msgstr "왼쪽 메뉴의 이름"
+
+#. Explanation under an option
+#: Plugin.cs
+msgid "A name above each group of buttons on the left, such as Team and Market. The buttons get a little lower to make room."
+msgstr "왼쪽의 각 버튼 그룹 위에 '팀', '시장' 같은 이름을 표시합니다. 공간을 만들기 위해 버튼 높이가 조금 낮아집니다."
+
+#: Plugin.cs
+msgid "Market"
+msgstr "시장"
+
+#: Plugin.cs
+msgid "Competition"
+msgstr "경기"
+
+#: Plugin.cs
+msgid "Facilities"
+msgstr "시설"
+
+#: Plugin.cs
+msgid "Business"
+msgstr "비즈니스"
+
+#: Plugin.cs
+msgid "If you win"
+msgstr "승리 시"
+
+#: Plugin.cs
+msgid "If you lose"
+msgstr "패배 시"
+
+#. Explanation
+#: Roster.cs
+msgid "Still reading past years, so players and dates can still be missing."
+msgstr "지난 연도의 기록을 아직 불러오는 중이므로 일부 선수와 날짜가 빠져 있을 수 있습니다."
+
+#. Explanation
+#. {0} = team.Name
+#: Roster.cs
+msgid "Nobody is known to have played for {0} since the career began."
+msgstr "커리어 시작 이후 {0}에서 뛴 것으로 알려진 선수가 없습니다."
+
+#. Explanation
+#. {0} = team.Name
+#: Roster.cs
+msgid "Nobody is known to have played for {0} in this time."
+msgstr "이 기간에 {0}에서 뛴 것으로 알려진 선수가 없습니다."
+
+#: Roster.cs
+msgid "In the five, or not known"
+msgstr "선발 5인 또는 알 수 없음"
+
+#: Roster.cs
+msgid "In the five"
+msgstr "선발 5인"
+
+#: Roster.cs
+msgid "On the bench"
+msgstr "후보"
+
+#: Roster.cs
+msgid "Only known to the month"
+msgstr "월 단위까지만 확인됨"
+
+#. Button, at most 28 letters
+#. {0} = players.Count
+#: Roster.cs
+msgid "Show all {0}"
+msgstr "모두 보기 ({0})"
+
+#. Explanation
+#: Roster.cs
+msgid "A bar that fades out has a start or end that isn't known or was before the career, and a paler bar comes from the monthly line-ups, so it is only right to the month."
+msgstr "흐려지는 막대는 시작이나 끝을 알 수 없거나 커리어 이전인 경우입니다. 더 옅은 막대는 월별 라인업을 바탕으로 하므로 월 단위까지만 정확합니다."
+
+#: Roster.cs
+msgid "From:"
+msgstr "시작:"
+
+#. {0} = stay.Start
+#. {0} = stay.End
+#: Roster.cs
+msgid "not known, in the line-up in {0}"
+msgstr "알 수 없음, {0} 라인업에 포함"
+
+#: Roster.cs
+msgid "before the career"
+msgstr "커리어 이전"
+
+#: Roster.cs
+msgid "not known"
+msgstr "알 수 없음"
+
+#: Roster.cs
+msgid "To:"
+msgstr "종료:"
+
+#. {0} = Length(stay.Start, stay.End)
+#: Roster.cs
+msgid "at least {0}"
+msgstr "최소 {0}"
+
+#. {0} = five
+#: Roster.cs
+msgid "In the five: {0}"
+msgstr "선발 5인: {0}"
+
+#. {0} = bench
+#: Roster.cs
+msgid "On the bench: {0}"
+msgstr "후보: {0}"
+
+#. {0} = unknown
+#: Roster.cs
+msgid "Not known: {0}"
+msgstr "알 수 없음: {0}"
+
+#. {0} = club
+#: Roster.cs
+msgid "Came on loan from {0}"
+msgstr "{0}에서 임대"
+
+#. {0} = played
+#: Roster.cs
+msgid "1 map in tournaments"
+msgid_plural "{0} maps in tournaments"
+msgstr[0] "대회 맵 {0}개"
+
+#. Explanation
+#: Runway.cs
+msgid "In months, at today's wages. A dash means no fixed costs."
+msgstr "현재 급여 기준 개월 수입니다. 줄표는 고정 비용이 없다는 뜻입니다."
+
+#: Runway.cs
+msgid "no fixed costs"
+msgstr "고정 비용 없음"
+
+#: Runway.cs
+msgid "less than a month at today's wages"
+msgstr "현재 급여 기준 한 달 미만"
+
+#. {0} = left
+#: Runway.cs
+msgid "1 month at today's wages"
+msgid_plural "{0} months at today's wages"
+msgstr[0] "현재 급여 기준 {0}개월"
+
+#: SavedPlayers.cs
+msgid "has retired"
+msgstr "은퇴함"
+
+#: SavedPlayers.cs
+msgid "no longer has a club"
+msgstr "소속 클럽이 없어짐"
+
+#: SavedPlayers.cs
+msgid "up for loan"
+msgstr "임대 명단에 오름"
+
+#: SavedPlayers.cs
+msgid "up for sale"
+msgstr "이적 명단에 오름"
+
+#: SavedPlayers.cs
+msgid "wants to leave"
+msgstr "떠나고 싶어 함"
+
+#. {0} = end
+#: SavedPlayers.cs
+msgid "contract ends on {0}"
+msgstr "계약 종료일 {0}"
+
+#. Email
+#. {0} = LinkFormatter.DisplayName(changed[0].Player)
+#: SavedPlayers.cs
+msgid "News about {0}"
+msgstr "{0} 소식"
+
+#. Email
+#. {0} = changed.Count
+#: SavedPlayers.cs
+msgid "News about 1 saved player"
+msgid_plural "News about {0} saved players"
+msgstr[0] "즐겨찾기 선수 {0}명 소식"
+
+#. Email
+#. {0} = string.Join("\n", lines)
+#: SavedPlayers.cs
+msgid "This changed for a player you saved in Scouting:\n\n{0}"
+msgstr "'스카우팅'에서 즐겨찾기한 선수에게 다음 변화가 있었습니다:\n\n{0}"
+
+#. Email
+#. {0} = string.Join("\n", lines)
+#: SavedPlayers.cs
+msgid "This changed for players you saved in Scouting:\n\n{0}"
+msgstr "'스카우팅'에서 즐겨찾기한 선수들에게 다음 변화가 있었습니다:\n\n{0}"
+
+#: ScoutWishes.cs
+msgid "Europe (EU)"
+msgstr "유럽 (EU)"
+
+#: ScoutWishes.cs
+msgid "CIS"
+msgstr "CIS"
+
+#: ScoutWishes.cs
+msgid "Ukraine (UA)"
+msgstr "우크라이나 (UA)"
+
+#: ScoutWishes.cs
+msgid "North America (NA)"
+msgstr "북미 (NA)"
+
+#: ScoutWishes.cs
+msgid "Brazil (BR)"
+msgstr "브라질 (BR)"
+
+#: ScoutWishes.cs
+msgid "South America (SA)"
+msgstr "남미 (SA)"
+
+#: ScoutWishes.cs
+msgid "China (CN)"
+msgstr "중국 (CN)"
+
+#: ScoutWishes.cs
+msgid "Asia (ASIA)"
+msgstr "아시아 (ASIA)"
+
+#: ScoutWishes.cs
+msgid "Oceania (OCE)"
+msgstr "오세아니아 (OCE)"
+
+#: ScoutWishes.cs
+msgid "Middle East and North Africa (MENA)"
+msgstr "중동 및 북아프리카 (MENA)"
+
+#: ScoutWishes.cs
+msgid "Other"
+msgstr "기타"
+
+#: ScoutWishes.cs
+msgid "AWPer"
+msgstr "AWPer"
+
+#: ScoutWishes.cs
+msgid "Rifler"
+msgstr "Rifler"
+
+#: ScoutWishes.cs
+msgid "In-game leader"
+msgstr "IGL"
+
+#: ScoutWishes.cs
+msgid "Support"
+msgstr "Support"
+
+#: ScoutWishes.cs
+msgid "Lurker"
+msgstr "Lurker"
+
+#: ScoutWishes.cs
+msgid "Sniper"
+msgstr "Sniper"
+
+#. Heading
+#: ScoutWishes.cs
+msgid "Scout reports"
+msgstr "스카우트 보고서"
+
+#. Option in the menu
+#: ScoutWishes.cs
+msgid "Tell the scout what you want"
+msgstr "스카우트에게 원하는 조건 전달"
+
+#. Explanation under an option
+#: ScoutWishes.cs
+msgid "Limits the scout's report every 14 days to the players you pick here. If nobody fits, you get the usual list and the email says so. Tips in Talk stay as they are."
+msgstr "14일마다 오는 스카우트 보고서를 여기서 고른 조건의 선수로 제한합니다. 맞는 선수가 없으면 평소와 같은 명단을 받으며, 이메일에 그 사실이 표시됩니다. '대화'로 오는 추천은 그대로입니다."
+
+#. Explanation
+#: ScoutWishes.cs
+msgid "Regions, as on the Scouting page. Leave them all off for every region."
+msgstr "'스카우팅' 페이지와 같은 지역입니다. 모든 지역을 원하면 전부 꺼 두세요."
+
+#. Option in the menu
+#: ScoutWishes.cs
+msgid "Age from"
+msgstr "최소 나이"
+
+#. Choice in the options menu, at most 28 letters
+#: ScoutWishes.cs
+msgid "Any"
+msgstr "제한 없음"
+
+#. Option in the menu
+#: ScoutWishes.cs
+msgid "Age to"
+msgstr "최대 나이"
+
+#. Explanation
+#: ScoutWishes.cs
+msgid "Roles. One of them is enough. Leave them all off for every role."
+msgstr "역할입니다. 하나만 맞아도 됩니다. 모든 역할을 원하면 전부 꺼 두세요."
+
+#: StatFilters.cs
+msgid "Majors and tier 1"
+msgstr "메이저 및 1티어"
+
+#: StatFilters.cs
+msgid "All events"
+msgstr "모든 대회"
+
+#: StatFilters.cs
+msgid "Tier 3 and 4"
+msgstr "3티어 및 4티어"
+
+#: StatFilters.cs TacticResults.cs
+msgid "Last 12 months"
+msgstr "최근 12개월"
+
+#: StatFilters.cs TacticResults.cs
+msgid "Last 3 months"
+msgstr "최근 3개월"
+
+#: StatFilters.cs TacticResults.cs
+msgid "Last 6 months"
+msgstr "최근 6개월"
+
+#: StatFilters.cs
+msgid "LAN and online"
+msgstr "LAN 및 온라인"
+
+#: StatFilters.cs
+msgid "LAN"
+msgstr "LAN"
+
+#: StatFilters.cs
+msgid "Online"
+msgstr "온라인"
+
+#. {0} = Automatic(maps)
+#: StatFilters.cs
+msgid "Automatic ({0})"
+msgstr "자동 ({0})"
+
+#: StatFilters.cs
+msgid "Headshots"
+msgstr "헤드샷"
+
+#: StatFilters.cs
+msgid "Maps won"
+msgstr "맵 승리"
+
+#: StatisticsPage.cs TeamPage.cs
+msgid "Overview"
+msgstr "개요"
+
+#. Button, at most 28 letters
+#: StatisticsPage.cs
+msgid "Compare"
+msgstr "비교"
+
+#: StatisticsPage.cs
+msgid "KPR"
+msgstr "KPR"
+
+#: StatisticsPage.cs
+msgid "Opening"
+msgstr "첫 교전"
+
+#: StatisticsPage.cs
+msgid "AWP"
+msgstr "AWP"
+
+#. Option in the menu
+#: StatisticsPage.cs
+msgid "New Statistics page"
+msgstr "새 '통계' 페이지"
+
+#. Explanation under an option
+#: StatisticsPage.cs
+msgid "The best players and teams by kind of tournament and time, the leaders in each number, and two players side by side. Turn it off to get the game's own page back."
+msgstr "대회 종류와 기간별 최고의 선수와 팀, 각 수치의 1위, 두 선수의 비교를 보여 줍니다. 끄면 게임의 원래 페이지로 돌아갑니다."
+
+#: StatisticsPage.cs
+msgid "Events"
+msgstr "대회"
+
+#: StatisticsPage.cs
+msgid "Time"
+msgstr "기간"
+
+#: StatisticsPage.cs
+msgid "LAN or online"
+msgstr "LAN/온라인"
+
+#: StatisticsPage.cs
+msgid "At least"
+msgstr "최소"
+
+#: StatisticsPage.cs
+msgid "AWPers"
+msgstr "AWPer"
+
+#: StatisticsPage.cs
+msgid "Riflers"
+msgstr "Rifler"
+
+#: StatisticsPage.cs
+msgid "In-game leaders"
+msgstr "IGL"
+
+#: StatisticsPage.cs
+msgid "Any age"
+msgstr "모든 나이"
+
+#: StatisticsPage.cs
+msgid "21 or younger"
+msgstr "21세 이하"
+
+#: StatisticsPage.cs
+msgid "18 or younger"
+msgstr "18세 이하"
+
+#. {0} = needed
+#: StatisticsPage.cs
+msgid "Nobody has played in these tournaments. Pick more events or a longer time."
+msgid_plural "Nobody has played {0} maps in these tournaments. Pick more events, a longer time or fewer maps."
+msgstr[0] "이 대회들에서 맵을 {0}개 이상 플레이한 선수가 없습니다. 대회를 더 많이 선택하거나, 기간을 늘리거나, 맵 수를 줄이세요."
+
+#. {0} = needed
+#: StatisticsPage.cs
+msgid "No team has played in these tournaments. Pick more events or a longer time."
+msgid_plural "No team has played {0} maps in these tournaments. Pick more events, a longer time or fewer maps."
+msgstr[0] "이 대회들에서 맵을 {0}개 이상 플레이한 팀이 없습니다. 대회를 더 많이 선택하거나, 기간을 늘리거나, 맵 수를 줄이세요."
+
+#. Column title
+#: StatisticsPage.cs
+msgid "Top teams"
+msgstr "최고의 팀"
+
+#. Explanation
+#. {0} = answer.Events, {1} = answer.Maps, {2} = people.Count
+#: StatisticsPage.cs
+msgid "Counted here: {0} tournaments, {1} maps, {2} players with enough maps. Qualifiers and scrims are left out."
+msgstr "집계 대상: 대회 {0}개, 맵 {1}개, 맵 수가 충분한 선수 {2}명. 예선과 스크림은 제외됩니다."
+
+#: StatisticsPage.cs
+msgid "Best aged 21 or younger"
+msgstr "21세 이하 최고 선수"
+
+#. Column title
+#: StatisticsPage.cs
+msgid "Leaders"
+msgstr "부문별 1위"
+
+#: StatisticsPage.cs
+msgid "Nobody with this role and age has enough maps. Pick another role or age, more events or fewer maps."
+msgstr "이 역할과 나이에 해당하는 선수 중 맵 수가 충분한 선수가 없습니다. 다른 역할이나 나이를 선택하거나, 대회를 늘리거나, 맵 수를 줄이세요."
+
+#. {0} = listed.Count
+#: StatisticsPage.cs
+msgid "1 player"
+msgid_plural "{0} players"
+msgstr[0] "선수 {0}명"
+
+#. {0} = player.Age
+#: StatisticsPage.cs
+msgid "Age {0}"
+msgstr "{0}세"
+
+#: StatisticsPage.cs TacticResults.cs
+msgid "Attack"
+msgstr "공격"
+
+#: StatisticsPage.cs TacticResults.cs
+msgid "Defence"
+msgstr "수비"
+
+#: StatisticsPage.cs
+msgid "Pistols"
+msgstr "권총"
+
+#: StatisticsPage.cs
+msgid "Titles"
+msgstr "우승"
+
+#. {0} = listed.Count
+#: StatisticsPage.cs
+msgid "1 team"
+msgid_plural "{0} teams"
+msgstr[0] "팀 {0}개"
+
+#. {0} = place
+#: StatisticsPage.cs
+msgid "World rank #{0}"
+msgstr "세계 {0}위"
+
+#: StatisticsPage.cs
+msgid "Not ranked"
+msgstr "순위 없음"
+
+#. Below a number, keep it short
+#: StatisticsPage.cs
+msgid "titles"
+msgstr "우승"
+
+#. Button, at most 28 letters
+#: StatisticsPage.cs
+msgid "Team page"
+msgstr "팀 페이지"
+
+#. Explanation
+#: StatisticsPage.cs
+msgid "Only one player has played in these tournaments. Pick more events or a longer time."
+msgstr "이 대회들에서 플레이한 선수가 한 명뿐입니다. 대회를 더 많이 선택하거나 기간을 늘리세요."
+
+#. Explanation
+#. {0} = needed
+#: StatisticsPage.cs
+msgid "Someone here hasn't played in these tournaments."
+msgid_plural "Someone here has fewer than {0} maps, so these numbers don't mean much yet."
+msgstr[0] "플레이한 맵이 {0}개 미만인 선수가 있어 이 수치는 아직 큰 의미가 없습니다."
+
+#: StatisticsPage.cs
+msgid "Search for a player"
+msgstr "선수 검색"
+
+#. Title of a window
+#: StopSkip.cs
+msgid "Why the skip stopped"
+msgstr "건너뛰기가 멈춘 이유"
+
+#. Heading
+#: StopSkip.cs
+msgid "Stop the skip when..."
+msgstr "건너뛰기를 멈추는 경우"
+
+#. Explanation
+#: StopSkip.cs
+msgid "A message says why. Each reason stops once for each person or budget, and again if it was settled and comes back. Write amounts such as 50000, 200K or 1.5M, or leave them empty for no stop."
+msgstr "멈춘 이유를 메시지로 알려 줍니다. 같은 이유로는 사람이나 예산마다 한 번씩만 멈추며, 해결된 뒤 다시 발생하면 또 멈춥니다. 금액은 50000, 200K, 1.5M처럼 입력하세요. 비워 두면 멈추지 않습니다."
+
+#. {0} = budget.Name
+#: StopSkip.cs
+msgid "{0} falls below"
+msgstr "다음 금액 미만: {0}"
+
+#. {0} = _budgets.First(b => IsMistake(b.Below)).Below.Value
+#: StopSkip.cs
+msgid "\"{0}\" isn't an amount Quality can read, so the skip doesn't stop for it."
+msgstr "Quality가 '{0}'을(를) 금액으로 읽을 수 없어 이 조건으로는 건너뛰기가 멈추지 않습니다."
+
+#. Option in the menu
+#: StopSkip.cs
+msgid "A contract is about to end"
+msgstr "계약 종료 임박"
+
+#. Explanation under an option
+#: StopSkip.cs
+msgid "Players and staff, in the main team and the academy. The CEO is left out, because the game renews that contract itself."
+msgstr "주전 팀과 아카데미의 선수 및 스태프입니다. CEO의 계약은 게임이 자동으로 연장하므로 제외됩니다."
+
+#: StopSkip.cs
+msgid "A promise is about to run out"
+msgstr "약속 만료 임박"
+
+#. Option in the menu
+#: StopSkip.cs
+msgid "Days left"
+msgstr "남은 일수"
+
+#. Option in the menu
+#: StopSkip.cs
+msgid "A player's mood falls too low"
+msgstr "선수의 기분이 너무 나빠짐"
+
+#. Explanation under an option
+#: StopSkip.cs
+msgid "Players in the main team and the academy."
+msgstr "주전 팀과 아카데미의 선수입니다."
+
+#. Option in the menu
+#: StopSkip.cs
+msgid "Below"
+msgstr "다음 단계 미만"
+
+#. Explanation under an option
+#: StopSkip.cs
+msgid "The game's own steps, from low to high."
+msgstr "게임에서 쓰는 단계이며, 낮은 것부터 높은 순서입니다."
+
+#: StopSkip.cs
+msgid "Crushed"
+msgstr "좌절"
+
+#: StopSkip.cs
+msgid "Burnout"
+msgstr "번아웃"
+
+#: StopSkip.cs
+msgid "Irritated"
+msgstr "짜증"
+
+#: StopSkip.cs
+msgid "Depressed"
+msgstr "우울"
+
+#: StopSkip.cs
+msgid "Nervous"
+msgstr "긴장"
+
+#: StopSkip.cs
+msgid "Focused"
+msgstr "집중"
+
+#: StopSkip.cs
+msgid "Calm"
+msgstr "평온"
+
+#: StopSkip.cs
+msgid "Happy"
+msgstr "행복"
+
+#: StopSkip.cs
+msgid "Motivated"
+msgstr "의욕"
+
+#: StopSkip.cs
+msgid "Charged"
+msgstr "활력"
+
+#. {0} = (now < 0 ? "-" : ""), {1} = Math.Abs(now), {2} = limit
+#: StopSkip.cs
+msgid "{0}${1}, below ${2}"
+msgstr "{0}${1}, ${2} 미만"
+
+#. {0} = ending.Role, {1} = ending.Until, {2} = ending.In
+#: StopSkip.cs
+msgid "{0}, contract ends on {1}, within {2}"
+msgstr "{0}, 계약 종료일 {1}, {2} 이내"
+
+#. {0} = end, {1} = ComingUp.DaysLeft(left)
+#: StopSkip.cs
+msgid "your promise runs out on {0} ({1})"
+msgstr "약속 만료일 {0} ({1})"
+
+#. {0} = NameOf(mood.CurrentStatus), {1} = NameOf(_mood.Value)
+#: StopSkip.cs
+msgid "mood is {0}, below {1}"
+msgstr "기분: {0}, {1} 미만"
+
+#: StopSkip.cs
+msgid "Skip stopped"
+msgstr "건너뛰기 멈춤"
+
+#: StopSkip.cs
+msgid "Open page"
+msgstr "페이지 열기"
+
+#: StopSkip.cs
+msgid "Show all"
+msgstr "모두 보기"
+
+#. Title of a window
+#: Summary.cs
+msgid "Your skip"
+msgstr "건너뛰기 결과"
+
+#. Heading
+#: Summary.cs
+msgid "After a skip"
+msgstr "건너뛴 후"
+
+#. Option in the menu
+#: Summary.cs
+msgid "Show a summary"
+msgstr "요약 표시"
+
+#. Choice in the options menu, at most 28 letters
+#: Summary.cs
+msgid "Short message"
+msgstr "짧은 메시지"
+
+#. Choice in the options menu, at most 28 letters
+#: Summary.cs
+msgid "Full summary"
+msgstr "전체 요약"
+
+#. Choice in the options menu, at most 28 letters
+#: Summary.cs
+msgid "Nothing"
+msgstr "표시 안 함"
+
+#. Explanation under an option
+#: Summary.cs
+msgid "The message has a button for the full summary."
+msgstr "메시지에 전체 요약을 여는 버튼이 있습니다."
+
+#. Option in the menu
+#: Summary.cs
+msgid "Last skip"
+msgstr "마지막 건너뛰기"
+
+#. Button, at most 28 letters
+#: Summary.cs
+msgid "Show summary"
+msgstr "요약 보기"
+
+#. {0} = ending
+#: Summary.cs
+msgid "A contract is running out"
+msgid_plural "{0} contracts are running out"
+msgstr[0] "만료 임박 계약 {0}건"
+
+#. {0} = Days(report.Days)
+#: Summary.cs
+msgid "{0} skipped"
+msgstr "{0} 건너뜀"
+
+#. {0} = report.Done.Count
+#: Summary.cs
+msgid "{0} handled for you"
+msgstr "자동 처리 {0}건"
+
+#. Explanation
+#. {0} = report.From, {1} = report.To, {2} = Days(report.Days)
+#: Summary.cs
+msgid "{0} to {1}, {2}."
+msgstr "{0} ~ {1}, {2}."
+
+#. Explanation
+#: Summary.cs
+msgid "No change."
+msgstr "변동 없음."
+
+#. {0} = DataTeams.Get(first ? match.Team1Id : match.Team2Id)?.Name, {1} = DataTeams.Get(first ? match.Team2Id : match.Team1Id)?.Name
+#: Summary.cs
+msgid "{0} against {1}"
+msgstr "{0} vs {1}"
+
+#. {0} = us, {1} = them
+#: Summary.cs
+msgid "Won {0}-{1}"
+msgstr "{0}-{1} 승리"
+
+#. {0} = us, {1} = them
+#: Summary.cs
+msgid "Lost {0}-{1}"
+msgstr "{0}-{1} 패배"
+
+#. Explanation
+#: Summary.cs
+msgid "None played."
+msgstr "치른 경기 없음."
+
+#. Heading
+#: Summary.cs
+msgid "Contracts running out"
+msgstr "만료 임박 계약"
+
+#. {0} = e.In
+#: Summary.cs
+msgid "in {0}"
+msgstr "{0} 후"
+
+#. Heading
+#: Summary.cs
+msgid "Handled for you"
+msgstr "자동 처리"
+
+#. Explanation
+#. {0} = same.Key, {1} = same.Count()
+#: Summary.cs
+msgid "{0} (1 time)"
+msgid_plural "{0} ({1} times)"
+msgstr[0] "{0} ({1}회)"
+
+#. Explanation
+#: Summary.cs
+msgid "Nothing needed an answer."
+msgstr "답변이 필요한 일이 없었습니다."
+
+#: TacticResults.cs
+msgid "Last month"
+msgstr "최근 1개월"
+
+#: TacticResults.cs
+msgid "Pistol"
+msgstr "권총"
+
+#: TacticResults.cs
+msgid "Eco"
+msgstr "에코"
+
+#: TacticResults.cs
+msgid "Force buy"
+msgstr "포스 바이"
+
+#: TacticResults.cs
+msgid "Semi-buy"
+msgstr "세미 바이"
+
+#: TacticResults.cs
+msgid "Full buy"
+msgstr "풀 바이"
+
+#. Option in the menu
+#: TacticResults.cs
+msgid "How your tactics do"
+msgstr "내 전술의 성적"
+
+#: TacticResults.cs
+msgid "Tactic results"
+msgstr "전술 결과"
+
+#. Heading
+#: TacticResults.cs
+msgid "Tactics"
+msgstr "전술"
+
+#. Explanation under an option
+#: TacticResults.cs
+msgid "A page below Strategies with how often each tactic wins rounds, by map, side and what the opponent bought. Only counts matches you watched."
+msgstr "각 전술의 라운드 승률을 맵, 진영, 상대의 구매 유형별로 보여 주는 페이지입니다. '전략' 아래에 있습니다. 관전한 경기만 집계합니다."
+
+#. Explanation
+#: TacticResults.cs
+msgid "Still counting rounds."
+msgstr "라운드를 아직 집계하는 중입니다."
+
+#: TacticResults.cs
+msgid "All maps"
+msgstr "모든 맵"
+
+#. Explanation
+#: TacticResults.cs
+msgid "No rounds from watched matches in this period."
+msgstr "이 기간에 관전한 경기의 라운드가 없습니다."
+
+#. Explanation
+#. {0} = _skipped
+#: TacticResults.cs
+msgid "1 round from skipped matches is left out. There the game works out the round first and then notes down one of your tactics at random, so it says nothing about the tactic."
+msgid_plural "{0} rounds from skipped matches are left out. There the game works out the round first and then notes down one of your tactics at random, so it says nothing about the tactic."
+msgstr[0] "건너뛴 경기의 라운드 {0}개는 제외됩니다. 건너뛴 경기에서는 게임이 라운드 결과를 먼저 계산한 뒤 내 전술 중 하나를 무작위로 기록하므로, 전술의 성적을 알 수 없습니다."
+
+#. Explanation
+#: TacticResults.cs
+msgid "Practice matches you watched count too. The game keeps the last 30,000 rounds of all your careers together, so the oldest can be missing."
+msgstr "관전한 연습 경기도 집계합니다. 게임은 모든 커리어를 합쳐 최근 30,000라운드만 보관하므로 가장 오래된 라운드는 빠져 있을 수 있습니다."
+
+#. Explanation
+#: TacticResults.cs
+msgid "No rounds on this side."
+msgstr "이 진영의 라운드가 없습니다."
+
+#. Column title
+#: TacticResults.cs
+msgid "Tactic"
+msgstr "전술"
+
+#: TacticResults.cs
+msgid "Deleted tactic"
+msgstr "삭제된 전술"
+
+#. Explanation
+#. {0} = FewRounds, which is 20
+#: TacticResults.cs
+msgid "The last five columns are the rounds won against what the opponent bought. Numbers from fewer than {0} rounds are grey and stay at the bottom when you sort by them."
+msgstr "마지막 다섯 열은 상대의 구매 유형별 라운드 승리입니다. {0}라운드 미만의 수치는 회색이며, 해당 열로 정렬해도 맨 아래에 남습니다."
+
+#: TeamPage.cs
+msgid "Roster"
+msgstr "로스터"
+
+#: TeamPage.cs
+msgid "Trophies"
+msgstr "트로피"
+
+#. {0} = ErsHistory.TeamOf(page).Name
+#: TeamPage.cs
+msgid "{0}: overview"
+msgstr "{0}: 개요"
+
+#. Option in the menu
+#: TeamPage.cs
+msgid "Team overview"
+msgstr "팀 개요"
+
+#. Explanation under an option
+#: TeamPage.cs
+msgid "A page about any team, with its line-up, ranking, matches, roster over the years and trophies. Open it with Overview on Squad or beside the ERS graph on Organization and Statistics."
+msgstr "모든 팀의 라인업, 랭킹, 경기, 역대 로스터, 트로피를 볼 수 있는 페이지입니다. '로스터' 페이지, 또는 '조직'과 '통계'의 ERS 그래프 옆에 있는 '개요' 버튼으로 여세요."
+
+#. Explanation
+#: TeamPage.cs
+msgid "No trophies yet."
+msgstr "트로피가 아직 없습니다."
+
+#. Explanation
+#: TeamPage.cs
+msgid "Nobody is in the line-up."
+msgstr "라인업에 선수가 없습니다."
+
+#. Explanation
+#: TeamPage.cs
+msgid "The game notes the ranking once a month, so the time in the top 30 is in months and not in weeks."
+msgstr "게임은 랭킹을 한 달에 한 번 기록하므로, 톱 30에 머문 기간은 주가 아닌 월 단위로 표시됩니다."
+
+#. {0} = there, {1} = months.Count
+#: TeamPage.cs
+msgid "{0} of 1 month"
+msgid_plural "{0} of {1} months"
+msgstr[0] "{0}개월 (총 {1}개월 중)"
+
+#. {0} = top
+#: TeamPage.cs
+msgid "{0} so far"
+msgstr "지금까지 {0}"
+
+#: TeamPage.cs
+msgid "World rank"
+msgstr "세계 순위"
+
+#. {0} = Top, which is 30
+#: TeamPage.cs
+msgid "In the top {0}"
+msgstr "톱 {0} 유지 기간"
+
+#: TeamPage.cs
+msgid "Average age"
+msgstr "평균 나이"
+
+#: TeamPage.cs
+msgid "Coach"
+msgstr "코치"
+
+#: TeamPage.cs
+msgid "No maps this year"
+msgstr "올해 플레이한 맵 없음"
+
+#. {0} = year.Rating
+#: TeamPage.cs
+msgid "Rating {0} this year"
+msgstr "올해 레이팅 {0}"
+
+#. Explanation
+#: TeamPage.cs
+msgid "No coming matches yet. A team that goes through to the next stage of a tournament is listed again once that stage has started."
+msgstr "예정된 경기가 아직 없습니다. 대회의 다음 스테이지에 진출한 팀은 그 스테이지가 시작되면 다시 표시됩니다."
+
+#. Column title
+#: TeamPage.cs
+msgid "Coming match"
+msgstr "예정된 경기"
+
+#. Column title, at most 12 letters
+#: TeamPage.cs
+msgid "Format"
+msgstr "경기 방식"
+
+#: TeamPage.cs
+msgid "Not drawn yet"
+msgstr "대진 미정"
+
+#. {0} = (int)maps
+#: TeamPage.cs
+msgid "Best of {0}"
+msgstr "{0}판제"
+
+#. Explanation
+#: TeamPage.cs
+msgid "Without a format, the date is the day the tournament starts."
+msgstr "경기 방식이 없으면 날짜는 대회 시작일입니다."
+
+#. {0} = LastMatches.Most
+#: TeamPage.cs
+msgid "The last {0} matches. Qualifiers and scrims are left out."
+msgstr "최근 {0}경기입니다. 예선과 스크림은 제외됩니다."
+
+#. {0} = tournament.Name
+#: TeamPage.cs
+msgid "{0}, if they qualify"
+msgstr "{0} (진출 시)"
+
+#: TeamPage.cs
+msgid "Nothing won yet. This page lists Majors, tier 1 and tier 2 wins, and second places in tier 2."
+msgstr "아직 수상 기록이 없습니다. 이 페이지에는 메이저, 1티어 및 2티어 우승, 2티어 준우승이 표시됩니다."
+
+#. Explanation
+#. {0} = older
+#: TeamPage.cs
+msgid "The game doesn't say which tournaments 1 older win was in, so it isn't listed."
+msgid_plural "The game doesn't say which tournaments {0} older wins were in, so they aren't listed."
+msgstr[0] "이전 우승 {0}회는 어느 대회였는지 게임에 나오지 않아 표시되지 않습니다."
+
+#. Explanation
+#: Tournaments.cs
+msgid "Answers invitations when you press Continue or skip. A team can only be in one tournament at a time, so better tiers come first. If both teams are invited to the same one, the main team gets it, unless a cheat lets both in."
+msgstr "'계속'을 누르거나 건너뛸 때 초대에 자동으로 답합니다. 한 팀은 한 번에 한 대회에만 참가할 수 있으므로 더 높은 티어를 우선합니다. 두 팀이 같은 대회에 초대받으면 주전 팀이 참가합니다. 단, 치트로 두 팀 모두 참가할 수 있는 경우는 예외입니다."
+
+#. Option in the menu
+#: Tournaments.cs
+msgid "Wait for a better tier"
+msgstr "더 높은 티어 기다리기"
+
+#. Explanation under an option
+#: Tournaments.cs
+msgid "Skips a tournament if a better tier you accept opens within this time and the two would clash."
+msgstr "수락하도록 설정한 더 높은 티어의 대회가 이 기간 안에 열리고 두 대회의 일정이 겹치면, 낮은 티어의 대회를 건너뜁니다."
+
+#. Title of a window
+#: Welcome.cs
+msgid "Welcome to Quality"
+msgstr "Quality에 오신 것을 환영합니다"
+
+#. Option in the menu
+#: Welcome.cs
+msgid "Answer the simplest prompts for me"
+msgstr "가장 간단한 요청에 대신 답하기"
+
+#. Button, at most 28 letters
+#: Welcome.cs
+msgid "Quick setup"
+msgstr "빠른 설정"
+
+#. Explanation
+#: Welcome.cs
+msgid "Quality can answer routine prompts for you when you press Continue or skip, and it adds ratings, statistics and new pages. It answers nothing until you choose it. You find everything under Settings, then Quality."
+msgstr "'계속'을 누르거나 건너뛸 때 Quality가 일상적인 요청에 대신 답할 수 있으며, 레이팅, 통계, 새 페이지도 추가합니다. 직접 선택하기 전에는 어떤 요청에도 답하지 않습니다. 모든 항목은 '설정'의 'Quality'에서 찾을 수 있습니다."
+
+#. Explanation under an option
+#: Welcome.cs
+msgid "Sets three answers. Income and sponsor emails: Confirm. Sponsor goal rewards: Claim. Sick or injured: Acknowledge. They cost nothing, and everything else stays on \"Ask me\"."
+msgstr "답변 세 개를 설정합니다. '수입 및 스폰서 이메일': '확인'. '스폰서 목표 보상': '받기'. '질병 또는 부상': '확인'. 비용은 전혀 들지 않으며, 나머지는 모두 '나에게 묻기'로 유지됩니다."
+
+#. Option in the menu
+#: Welcome.cs
+msgid "Pick each answer myself"
+msgstr "각 답변을 직접 선택하기"
+
+#. Button, at most 28 letters
+#: Welcome.cs
+msgid "Choose myself"
+msgstr "직접 선택"
+
+#. Explanation under an option
+#: Welcome.cs
+msgid "Opens Quality's options."
+msgstr "Quality의 옵션을 엽니다."
+
+#. Option in the menu
+#: Welcome.cs
+msgid "Leave it as it is"
+msgstr "그대로 두기"
+
+#. Button, at most 28 letters
+#: Welcome.cs
+msgid "Keep asking me"
+msgstr "계속 물어보기"
+
+#. Explanation under an option
+#: Welcome.cs
+msgid "Changes nothing. You still get every prompt, and can choose answers later."
+msgstr "아무것도 변경하지 않습니다. 지금처럼 모든 요청이 표시되며, 답변은 나중에 선택할 수 있습니다."
+
+#: WinChance.cs
+msgid "Team power"
+msgstr "팀 전력"
+
+#: WinChance.cs
+msgid "Home advantage"
+msgstr "홈 이점"
+
+#: WinChance.cs
+msgid "Form"
+msgstr "폼"
+
+#: WinChance.cs
+msgid "Language cohesion"
+msgstr "언어 결속력"
+
+#: WinChance.cs
+msgid "Recent results"
+msgstr "최근 결과"
+
+#: WinChance.cs
+msgid "Prestige"
+msgstr "명성"
+
+#: WinChance.cs
+msgid "A cheat or another mod changes this match, so the game's own numbers wouldn't explain it."
+msgstr "치트나 다른 모드가 이 경기를 변경하므로 게임의 수치로는 설명할 수 없습니다."
+
+#: WinChance.cs
+msgid "The game's numbers couldn't be read. The log says why."
+msgstr "게임의 수치를 읽지 못했습니다. 이유는 로그에 있습니다."
+
+#. Explanation
+#. {0} = ours, {1} = _limit
+#: WinChance.cs
+msgid "The game adds up these points for each map and turns them into the percentage. Plus is good for {0}. Everything except team power and home advantage counts for at most {1} points together."
+msgstr "게임은 맵마다 이 포인트를 더해 확률로 바꿉니다. 플러스는 {0}에 유리합니다. 팀 전력과 홈 이점을 제외한 모든 항목은 합쳐서 최대 {1}포인트까지만 반영됩니다."
+
+#. Column title
+#: WinChance.cs
+msgid "Difference"
+msgstr "차이"
+
+#. Explanation
+#: WinChance.cs
+msgid "Added on each map. All maps of the pool are here, because this doesn't tell which ones will be played."
+msgstr "맵마다 더해지는 포인트입니다. 어느 맵을 플레이할지는 여기서 알 수 없으므로 맵 풀의 모든 맵을 표시합니다."
+
+#. Column title, at most 25 letters
+#: WinChance.cs
+msgid "Map training"
+msgstr "맵 훈련"
+
+#. Column title, at most 25 letters
+#: WinChance.cs
+msgid "Favourite map"
+msgstr "선호 맵"
+
+#. Explanation
+#. {0} = played, {1} = Enough, which is 10, {2} = notes.ChancesFrom
+#: WinRecord.cs
+msgid "{0} of the {1} matches needed to compare the game's win chance with your results have been counted since {2}."
+msgstr "게임의 승리 확률과 실제 결과를 비교하려면 {1}경기가 필요하며, {2}부터 지금까지 {0}경기를 집계했습니다."
+
+#. Explanation
+#. {0} = notes.ChancesFrom
+#: WinRecord.cs
+msgid "Your main team's matches since {0}. Expected is how many wins the game's chances add up to. A few matches can be far off by luck alone."
+msgstr "{0} 이후 주전 팀의 경기입니다. '예상 승리'는 게임의 승리 확률을 모두 더한 승리 횟수입니다. 경기 수가 적으면 운만으로도 크게 달라질 수 있습니다."
+
+#. Column title, at most 24 letters
+#: WinRecord.cs
+msgid "Win chance"
+msgstr "승리 확률"
+
+#. Column title
+#: WinRecord.cs
+msgid "Expected"
+msgstr "예상 승리"
+
+#. {0} = step * 10, {1} = step * 10 + 10
+#: WinRecord.cs
+msgid "{0}% to {1}%"
+msgstr "{0}%~{1}%"
+
+#: WinRecord.cs
+msgid "All"
+msgstr "전체"

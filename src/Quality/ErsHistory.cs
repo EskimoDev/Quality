@@ -34,7 +34,7 @@ internal sealed class ErsHistory
     internal void Open(DataTeam team) => _page.Open(team);
 
     internal void AddRow() => ModMenu.Page(Plugin.Id, "Quality").SubPage(T("Ratings"))
-        .Toggle(T("ERS history"), _on, T($"A page with any team's ranking over the whole career. Open it with {Button} on Organization, on Statistics or under Your ranking on Home."));
+        .Toggle(T("ERS history"), _on, T($"A page with any team's ranking over the whole career. Open it with {Button} on Organization, on Statistics or on the Graph tab of the ranking on Home."));
 
     internal static DataTeam TeamOf(ModPage page) => page.Team ?? GlobalValues.DataTeam;
 

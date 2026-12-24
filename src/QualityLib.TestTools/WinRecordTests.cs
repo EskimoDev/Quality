@@ -12,8 +12,7 @@ internal static class WinRecordTests
 {
     private const string Mod = "eskimodev.quality", Title = "How often you really win";
 
-    internal static void Register() => Tests.BuiltIn("win record: counts each match at its chance", Mod, Record, fresh: true,
-        applies: () => SkipIf(OtherMods.Setting("com.gri.emskin", "GameplayChanges") == "true", "the Realism Pack's invitations hold up the day"));
+    internal static void Register() => Tests.BuiltIn("win record: counts each match at its chance", Mod, Record, fresh: true);
 
     private static PopupStartDebugMatch Window => PopupCreator.Instance._debugMatch;
 

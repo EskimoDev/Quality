@@ -1,0 +1,4179 @@
+# Quality in Croatian.
+#
+# Is something wrong? Change the text between the quotes after msgstr, and leave msgid as it is.
+# Keep {0}, {1} and so on: the game puts a name or a number there. They may move to another place.
+# A text with nothing after msgstr stays English. More: https://eskimodev.github.io/Quality/correct-a-translation
+msgid ""
+msgstr ""
+"Language: hr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+
+#. {0} = EnoughMaps, which is 10
+#: Averages.cs
+msgid "The ends are the lowest and highest of everyone with at least {0} maps."
+msgstr "Krajevi crte najniža su i najviša vrijednost među svima s najmanje {0} mapa."
+
+#: Averages.cs
+msgid "The ends are the lowest and highest of everyone who played."
+msgstr "Krajevi crte najniža su i najviša vrijednost među svima koji su igrali."
+
+#. {0} = write(average)
+#: Averages.cs
+msgid "average {0}"
+msgstr "prosjek {0}"
+
+#. Name of a page in the menu, at most 22 letters
+#. Option in the menu
+#: Cheats.cs
+msgid "Cheats"
+msgstr "Cheatovi"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Money, skill, morale and fitness changes are saved in your career and can't be undone."
+msgstr "Promjene novca, vještina, morala i kondicije spremaju se u karijeru i ne mogu se poništiti."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Cheat mode"
+msgstr "Način s cheatovima"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Keeps this page one click or key away while you play."
+msgstr "Ova ti je stranica tijekom igre dostupna jednim klikom ili tipkom."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Cheats key"
+msgstr "Tipka za cheatove"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Opens and closes this page. There is also a Cheats button at the top of the screen."
+msgstr "Otvara i zatvara ovu stranicu. Na vrhu zaslona nalazi se i gumb „Cheatovi”."
+
+#. Heading
+#. Column title, at most 25 letters
+#: Cheats.cs LoanWatch.cs PlayerCareer.cs PlayerStatisticsTab.cs Summary.cs TeamPage.cs WinRecord.cs
+msgid "Matches"
+msgstr "Mečevi"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Main team matches"
+msgstr "Utakmice glavnog sastava"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Works for skipped and watched matches."
+msgstr "Vrijedi za preskočene i gledane utakmice."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Academy matches"
+msgstr "Utakmice akademije"
+
+#. Heading
+#: Cheats.cs
+msgid "Deals"
+msgstr "Dogovori"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Academy at any age"
+msgstr "Akademija bez dobne granice"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Move or sign older players for your academy. You still need room and a deal they accept."
+msgstr "Premjesti ili dovedi starije igrače u akademiju. I dalje trebaš slobodno mjesto i dogovor na koji pristaju."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Offers always accepted"
+msgstr "Ponude se uvijek prihvaćaju"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Transfers, loans, contracts and the price you ask when selling. Players who have just moved or agreed to join someone else still refuse."
+msgstr "Transferi, posudbe, ugovori i cijena koju tražiš pri prodaji. Igrači koji su tek prešli ili su se dogovorili s drugim klubom i dalje odbijaju."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Sponsors always sign"
+msgstr "Sponzori uvijek potpisuju"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Your rating no longer matters. The game's limit on how many you can have stays."
+msgstr "Tvoj rejting više nije važan. Ograničenje igre na broj sponzora ostaje."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Free shop"
+msgstr "Besplatna trgovina"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Basecamps, gear and everything else in the shop cost nothing."
+msgstr "Bazni kampovi, oprema i sve ostalo u trgovini ne košta ništa."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Unlock the whole shop"
+msgstr "Otključaj cijelu trgovinu"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Buy any item, whatever the level of your basecamp."
+msgstr "Kupi bilo koji artikl, bez obzira na razinu baznog kampa."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Sponsor goals"
+msgstr "Sponzorski ciljevi"
+
+#. Button, at most 28 letters
+#: Cheats.cs
+msgid "Complete all"
+msgstr "Ispuni sve"
+
+#. Heading
+#: Cheats.cs
+msgid "Players and staff"
+msgstr "Igrači i osoblje"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "See every player's skills"
+msgstr "Prikaži vještine svih igrača"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Ignores your scout's level."
+msgstr "Zanemaruje razinu tvog skauta."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "No injuries or illness"
+msgstr "Bez ozljeda i bolesti"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Covers the main team and the academy."
+msgstr "Vrijedi za glavni sastav i akademiju."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Best morale"
+msgstr "Najbolji moral"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Raises everyone's morale and keeps it there, which also prevents burnout."
+msgstr "Svima podiže moral i održava ga, čime sprječava i sagorijevanje."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Top form"
+msgstr "Vrhunska forma"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Keeps every player in their best form."
+msgstr "Održava sve igrače u najboljoj formi."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Full fitness"
+msgstr "Puna kondicija"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Everyone is fit every day. Anyone injured, on holiday or at an event comes straight back."
+msgstr "Svi su svaki dan spremni. Tko je ozlijeđen, na odmoru ili na događaju, odmah se vraća."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Full language cohesion"
+msgstr "Potpuna jezična povezanost"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Players understand each other perfectly, wherever they are from."
+msgstr "Igrači se savršeno razumiju, bez obzira na to odakle dolaze."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Loyal players"
+msgstr "Odani igrači"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Nobody asks to leave, for more playing time or for a higher wage."
+msgstr "Nitko ne traži odlazak, više igranja ni veću plaću."
+
+#. Heading
+#: Cheats.cs
+msgid "Longer skips"
+msgstr "Dulje preskakanje"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Longest skip"
+msgstr "Najdulje preskakanje"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs
+msgid "7 days (normal)"
+msgstr "7 dana (normalno)"
+
+#. Choice in the options menu, at most 28 letters
+#. {0} = days
+#. {0} = v
+#: Cheats.cs ComingUp.cs Roster.cs StopSkip.cs Summary.cs Tournaments.cs
+msgid "1 day"
+msgid_plural "{0} days"
+msgstr[0] "{0} dan"
+msgstr[1] "{0} dana"
+msgstr[2] "{0} dana"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Skips still stop for anything you have to answer."
+msgstr "Preskakanje se i dalje zaustavlja na svemu što traži tvoj odgovor."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Skip to date"
+msgstr "Preskoči do datuma"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Year-month-day, such as 2026-08-31. Leave empty to turn off."
+msgstr "Godina-mjesec-dan, na primjer 2026-08-31. Ostavi prazno za isključivanje."
+
+#. Heading
+#: Cheats.cs
+msgid "Set off an event"
+msgstr "Pokreni događaj"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Event"
+msgstr "Događaj"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs
+msgid "Legal case"
+msgstr "Pravni slučaj"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs
+msgid "Media revenue"
+msgstr "Medijski prihod"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs
+msgid "Scout report"
+msgstr "Skautski izvještaj"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs
+msgid "Scout tip"
+msgstr "Savjet skauta"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs
+msgid "Tournament invitation"
+msgstr "Pozivnica na turnir"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Selected event"
+msgstr "Odabrani događaj"
+
+#. Button, at most 28 letters
+#: Cheats.cs
+msgid "Send now"
+msgstr "Pošalji sada"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Invitations go to the team chosen below."
+msgstr "Pozivnice idu momčadi odabranoj u nastavku."
+
+#. Heading
+#: Cheats.cs Options.cs Summary.cs
+msgid "Money"
+msgstr "Novac"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Budget"
+msgstr "Proračun"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Amount"
+msgstr "Iznos"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Add money"
+msgstr "Dodaj novac"
+
+#. Button, at most 28 letters
+#: Cheats.cs
+msgid "Add"
+msgstr "Dodaj"
+
+#. Heading
+#: Cheats.cs
+msgid "Change people now"
+msgstr "Promijeni ljude odmah"
+
+#. Option in the menu
+#: Cheats.cs HallOfFame.cs PlayerCareer.cs Plugin.cs StatisticsPage.cs
+msgid "Team"
+msgstr "Momčad"
+
+#. Choice in the options menu, at most 28 letters
+#. Button, at most 28 letters
+#: Cheats.cs ContractWindow.cs Tournaments.cs
+msgid "Main team"
+msgstr "Glavni sastav"
+
+#. Choice in the options menu, at most 28 letters
+#. Button, at most 28 letters
+#: Cheats.cs ContractWindow.cs Tournaments.cs
+msgid "Academy"
+msgstr "Akademija"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Who the buttons below apply to."
+msgstr "Na koga se odnose gumbi u nastavku."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Player skills and potential"
+msgstr "Vještine i potencijal igrača"
+
+#. Button, at most 28 letters
+#: Cheats.cs
+msgid "Set to maximum"
+msgstr "Postavi na maksimum"
+
+#. {0} = team, {1} = n
+#: Cheats.cs
+msgid "{0}: 1 player at maximum skill."
+msgid_plural "{0}: {1} players at maximum skill."
+msgstr[0] "{0}: {1} igrač s maksimalnim vještinama."
+msgstr[1] "{0}: {1} igrača s maksimalnim vještinama."
+msgstr[2] "{0}: {1} igrača s maksimalnim vještinama."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Staff skills"
+msgstr "Vještine osoblja"
+
+#. {0} = team, {1} = n
+#: Cheats.cs
+msgid "{0}: 1 staff member at maximum skill."
+msgid_plural "{0}: {1} staff at maximum skill."
+msgstr[0] "{0}: {1} član osoblja s maksimalnim vještinama."
+msgstr[1] "{0}: {1} člana osoblja s maksimalnim vještinama."
+msgstr[2] "{0}: {1} članova osoblja s maksimalnim vještinama."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Morale"
+msgstr "Moral"
+
+#. {0} = team, {1} = n
+#: Cheats.cs
+msgid "{0}: 1 person at best morale."
+msgid_plural "{0}: {1} people at best morale."
+msgstr[0] "{0}: {1} osoba s najboljim moralom."
+msgstr[1] "{0}: {1} osobe s najboljim moralom."
+msgstr[2] "{0}: {1} osoba s najboljim moralom."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Injuries, holidays and events"
+msgstr "Ozljede, odmori i događaji"
+
+#. Button, at most 28 letters
+#: Cheats.cs
+msgid "Bring everyone back"
+msgstr "Vrati sve"
+
+#. {0} = team, {1} = n
+#: Cheats.cs
+msgid "{0}: 1 person brought back."
+msgid_plural "{0}: {1} people brought back."
+msgstr[0] "{0}: vraćena {1} osoba."
+msgstr[1] "{0}: vraćene {1} osobe."
+msgstr[2] "{0}: vraćeno {1} osoba."
+
+#. Heading
+#: Cheats.cs
+msgid "Ranking and invitations"
+msgstr "Ljestvica i pozivnice"
+
+#. Explanation
+#: Cheats.cs
+msgid "These apply only while they are on. Turn them off and the game's own ranking returns."
+msgstr "Ovo vrijedi samo dok je uključeno. Kad to isključiš, vraća se ljestvica same igre."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Main team ranking points"
+msgstr "Bodovi glavnog sastava"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "The fewest points the main team can have."
+msgstr "Najmanji broj bodova koji glavni sastav može imati."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Academy ranking points"
+msgstr "Bodovi akademije"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "The fewest points the academy can have."
+msgstr "Najmanji broj bodova koji akademija može imati."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Invite main team to everything"
+msgstr "Pozovi glavni sastav na sve"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Invitations ignore the ranking."
+msgstr "Pozivnice zanemaruju ljestvicu."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Invite academy to everything"
+msgstr "Pozovi akademiju na sve"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Both teams in one tournament"
+msgstr "Obje momčadi na istom turniru"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Normally only one of them can enter. Sign the second team up with its own invitation in Mail."
+msgstr "Inače može nastupiti samo jedna. Drugu momčad prijavi njezinom pozivnicom na stranici „Pošta”."
+
+#: Cheats.cs
+msgid "Skip to date isn't a date the mod can read. Write it like 2026-08-31."
+msgstr "Mod ne može pročitati datum u polju „Preskoči do datuma”. Upiši ga ovako: 2026-08-31."
+
+#: Cheats.cs
+msgid "Off"
+msgstr "Isključeno"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs Options.cs
+msgid "Transfers"
+msgstr "Transferi"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs Options.cs
+msgid "Wages"
+msgstr "Plaće"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs Options.cs
+msgid "Marketing"
+msgstr "Marketing"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs Options.cs
+msgid "Operating"
+msgstr "Operativni"
+
+#: Cheats.cs
+msgid "Always win"
+msgstr "Uvijek pobijedi"
+
+#: Cheats.cs
+msgid "Always lose"
+msgstr "Uvijek izgubi"
+
+#: Cheats.cs
+msgid "Normal"
+msgstr "Normalno"
+
+#: Cheats.cs
+msgid "Your sponsors have no open goals."
+msgstr "Tvoji sponzori nemaju otvorenih ciljeva."
+
+#. {0} = goals
+#: Cheats.cs
+msgid "Completed 1 sponsor goal."
+msgid_plural "Completed {0} sponsor goals."
+msgstr[0] "Ispunjen {0} sponzorski cilj."
+msgstr[1] "Ispunjena {0} sponzorska cilja."
+msgstr[2] "Ispunjeno {0} sponzorskih ciljeva."
+
+#: Cheats.cs
+msgid "A legal case has arrived."
+msgstr "Stigao je pravni slučaj."
+
+#: Cheats.cs
+msgid "No legal case could be sent."
+msgstr "Pravni slučaj nije moguće poslati."
+
+#: Cheats.cs
+msgid "Media revenue has arrived."
+msgstr "Stigao je medijski prihod."
+
+#: Cheats.cs
+msgid "No media revenue could be sent."
+msgstr "Medijski prihod nije moguće poslati."
+
+#: Cheats.cs
+msgid "Your scout has sent a report."
+msgstr "Skaut ti je poslao izvještaj."
+
+#: Cheats.cs
+msgid "You need a scout first."
+msgstr "Prvo trebaš skauta."
+
+#: Cheats.cs
+msgid "Your scout has a tip for you."
+msgstr "Skaut ima savjet za tebe."
+
+#: Cheats.cs
+msgid "Your club has no academy."
+msgstr "Tvoj klub nema akademiju."
+
+#: Cheats.cs
+msgid "There is no tournament left to invite you to."
+msgstr "Nema više turnira na koji te se može pozvati."
+
+#. {0} = team.Name, {1} = tournament.Name
+#: Cheats.cs
+msgid "{0} is invited to {1}."
+msgstr "{0} ima pozivnicu na turnir: {1}."
+
+#: Cheats.cs
+msgid "The game can't handle more money than this."
+msgstr "Igra ne podnosi više novca od ovoga."
+
+#. {0} = added, {1} = NameOf(_budget)
+#: Cheats.cs
+msgid "Added ${0} to {1}."
+msgstr "Dodano ${0} u: {1}."
+
+#: Cheats.cs
+msgid "Load a career first."
+msgstr "Prvo učitaj karijeru."
+
+#. Option in the menu
+#. Name of a page in the menu, at most 22 letters
+#. Title of a window
+#: ComingUp.cs ContractWindow.cs
+msgid "Contracts"
+msgstr "Ugovori"
+
+#. Explanation under an option
+#: ComingUp.cs
+msgid "Players and staff, in the main team and the academy."
+msgstr "Igrači i osoblje, u glavnom sastavu i akademiji."
+
+#. Option in the menu
+#: ComingUp.cs
+msgid "Days ahead for contracts"
+msgstr "Dana unaprijed za ugovore"
+
+#. Option in the menu
+#: ComingUp.cs
+msgid "Loans"
+msgstr "Posudbe"
+
+#. Explanation under an option
+#: ComingUp.cs
+msgid "Players and staff you have on loan, and yours at other clubs."
+msgstr "Igrači i osoblje koje imaš na posudbi te tvoji u drugim klubovima."
+
+#: ComingUp.cs
+msgid "Promises"
+msgstr "Obećanja"
+
+#. Option in the menu
+#. Name of a page in the menu, at most 22 letters
+#: ComingUp.cs PlayerStatisticsTab.cs Tournaments.cs
+msgid "Tournaments"
+msgstr "Turniri"
+
+#. Explanation under an option
+#: ComingUp.cs
+msgid "Only those your main team or academy is in."
+msgstr "Samo ona koja se tiču tvog glavnog sastava ili akademije."
+
+#. Option in the menu
+#: ComingUp.cs
+msgid "Days ahead for the rest"
+msgstr "Dana unaprijed za ostalo"
+
+#: ComingUp.cs
+msgid "overdue"
+msgstr "rok je prošao"
+
+#: ComingUp.cs Roster.cs
+msgid "today"
+msgstr "danas"
+
+#. Explanation
+#: ComingUp.cs
+msgid "Nothing runs out or starts soon."
+msgstr "Uskoro ništa ne istječe i ne počinje."
+
+#. Button, at most 28 letters
+#. {0} = items.Count - count
+#. {0} = found.Count - MostLines
+#: ComingUp.cs StopSkip.cs
+msgid "and {0} more"
+msgstr "i još {0}"
+
+#. Title of a window
+#. Heading
+#. Option in the menu
+#: ComingUp.cs Home.cs
+msgid "Coming up"
+msgstr "Uskoro"
+
+#. Column title, at most 24 letters
+#. Column title
+#: ComingUp.cs ContractWindow.cs
+msgid "Name"
+msgstr "Ime"
+
+#. Column title
+#: ComingUp.cs
+msgid "What"
+msgstr "Što"
+
+#. Column title, at most 14 letters
+#. Column title, at most 17 letters
+#: ComingUp.cs MatchReport.cs TeamPage.cs
+msgid "Date"
+msgstr "Datum"
+
+#. Column title, at most 11 letters
+#: ComingUp.cs
+msgid "Days to go"
+msgstr "Još dana"
+
+#: ComingUp.cs
+msgid "academy staff contract ends"
+msgstr "istječe ugovor osoblja akademije"
+
+#: ComingUp.cs
+msgid "academy contract ends"
+msgstr "istječe ugovor s akademijom"
+
+#: ComingUp.cs
+msgid "staff contract ends"
+msgstr "istječe ugovor osoblja"
+
+#: ComingUp.cs
+msgid "contract ends"
+msgstr "istječe ugovor"
+
+#. {0} = Club(LoanEngine.ResolveLoanParentId(person.Contract))
+#: ComingUp.cs
+msgid "returns to {0}"
+msgstr "vraća se u {0}"
+
+#. {0} = Club(person.TeamId)
+#: ComingUp.cs
+msgid "back from {0}"
+msgstr "povratak s posudbe ({0})"
+
+#: ComingUp.cs
+msgid "promise runs out"
+msgstr "istječe obećanje"
+
+#: ComingUp.cs
+msgid "starts"
+msgstr "početak"
+
+#: ComingUp.cs
+msgid "starts for the academy"
+msgstr "početak za akademiju"
+
+#: ComingUp.cs
+msgid "their club"
+msgstr "drugi klub"
+
+#: ContractWindow.cs
+msgid "Contracts is available on the club's pages between days, after the tutorial."
+msgstr "„Ugovori” su dostupni na stranicama kluba između dana, nakon vodiča."
+
+#. {0} = m
+#. {0} = MonthsLeft
+#. {0} = months
+#. Choice in the options menu, at most 28 letters
+#. {0} = v
+#: Contracts.cs ContractWindow.cs Roster.cs StopSkip.cs
+msgid "1 month"
+msgid_plural "{0} months"
+msgstr[0] "{0} mjesec"
+msgstr[1] "{0} mjeseca"
+msgstr[2] "{0} mjeseci"
+
+#: ContractWindow.cs
+msgid "Same as now"
+msgstr "Isto kao sada"
+
+#: ContractWindow.cs
+msgid "Market value"
+msgstr "Tržišna vrijednost"
+
+#: ContractWindow.cs
+msgid "Above market value"
+msgstr "Iznad tržišne vrijednosti"
+
+#. Option in the menu
+#: ContractWindow.cs
+msgid "Offer renewals to players and staff"
+msgstr "Ponudi produljenje igračima i osoblju"
+
+#. Button, at most 28 letters
+#: ContractWindow.cs
+msgid "Open Contracts"
+msgstr "Otvori ugovore"
+
+#: ContractWindow.cs
+msgid "Not on the payroll"
+msgstr "Nije na platnom popisu"
+
+#. Explanation
+#: ContractWindow.cs
+msgid "Replies arrive by email as days pass. Sending an offer has no immediate effect on morale. A refusal can pause new talks."
+msgstr "Odgovori stižu e-poštom tijekom sljedećih dana. Slanje ponude ne utječe odmah na moral. Odbijanje može privremeno zaustaviti nove pregovore."
+
+#. Option in the menu
+#: ContractWindow.cs
+msgid "Contract length"
+msgstr "Trajanje ugovora"
+
+#. Option in the menu
+#: ContractWindow.cs
+msgid "Monthly wage"
+msgstr "Mjesečna plaća"
+
+#. Option in the menu
+#: ContractWindow.cs
+msgid "Percent above market"
+msgstr "Postotak iznad tržišta"
+
+#. Explanation under an option
+#: ContractWindow.cs
+msgid "Enter a whole number, such as 10."
+msgstr "Upiši cijeli broj, na primjer 10."
+
+#. Button, at most 28 letters
+#: ContractWindow.cs
+msgid "Send offers"
+msgstr "Pošalji ponude"
+
+#. Button, at most 28 letters
+#: ContractWindow.cs StatisticsPage.cs
+msgid "Everyone"
+msgstr "Svi"
+
+#. Button, at most 28 letters
+#: ContractWindow.cs
+msgid "Nobody"
+msgstr "Nitko"
+
+#. Button, at most 28 letters
+#: ContractWindow.cs
+msgid "Within 6 months"
+msgstr "Unutar 6 mjeseci"
+
+#. Button, at most 28 letters
+#: ContractWindow.cs
+msgid "Staff"
+msgstr "Osoblje"
+
+#. Column title, at most 11 letters
+#: ContractWindow.cs
+msgid "Group"
+msgstr "Grupa"
+
+#. Column title, at most 16 letters
+#: ContractWindow.cs PlayerCareer.cs StatisticsPage.cs
+msgid "Role"
+msgstr "Uloga"
+
+#. Column title, at most 9 letters
+#. Option in the menu
+#: ContractWindow.cs StopSkip.cs
+msgid "Months left"
+msgstr "Još mjes."
+
+#. Column title, at most 11 letters
+#: ContractWindow.cs
+msgid "Wage / mo"
+msgstr "Plaća/mj."
+
+#. Column title, at most 11 letters
+#: ContractWindow.cs
+msgid "Market / mo"
+msgstr "Tržište/mj."
+
+#. Column title, at most 11 letters
+#: ContractWindow.cs
+msgid "Offer / mo"
+msgstr "Ponuda/mj."
+
+#. Column title, at most 19 letters
+#: ContractWindow.cs
+msgid "Availability"
+msgstr "Dostupnost"
+
+#: ContractWindow.cs
+msgid "Enter a whole percentage of 0 or more."
+msgstr "Upiši cijeli postotak, 0 ili više."
+
+#. {0} = Money(main.Now + academy.Now), {1} = Money(main.After + academy.After)
+#: ContractWindow.cs
+msgid "Monthly wages  {0} now  →  {1} after"
+msgstr "Mjesečne plaće  sada {0}  →  poslije {1}"
+
+#. {0} = _selected.Count, {1} = _length, {2} = Money(main.Budget)
+#: ContractWindow.cs
+msgid "{0} selected · {1} mo · Wage budget  {2}"
+msgstr "Odabrano: {0} · {1} mj. · Proračun za plaće  {2}"
+
+#. {0} = Money(academy.Budget)
+#: ContractWindow.cs
+msgid ", and {0} in the academy's own purse"
+msgstr ", a u vlastitom proračunu akademije {0}"
+
+#: ContractWindow.cs
+msgid "Already over the wage budget."
+msgstr "Proračun za plaće već je premašen."
+
+#: ContractWindow.cs
+msgid "The selected offers go over the wage budget."
+msgstr "Odabrane ponude premašuju proračun za plaće."
+
+#. {0} = tooHigh, {1} = Money(_renewals.MostPerMonth)
+#: ContractWindow.cs
+msgid "1 of them is left out. The game takes at most {0} a month, twice the wage budget."
+msgid_plural "{0} of them are left out. The game takes at most {1} a month, twice the wage budget."
+msgstr[0] "Izostavljena je {0} ponuda. Igra prihvaća najviše {1} mjesečno, dvostruki proračun za plaće."
+msgstr[1] "Izostavljene su {0} ponude. Igra prihvaća najviše {1} mjesečno, dvostruki proračun za plaće."
+msgstr[2] "Izostavljeno je {0} ponuda. Igra prihvaća najviše {1} mjesečno, dvostruki proračun za plaće."
+
+#. Heading
+#. {0} = result.Sent
+#: ContractWindow.cs
+msgid "1 offer sent"
+msgid_plural "{0} offers sent"
+msgstr[0] "Poslana {0} ponuda"
+msgstr[1] "Poslane {0} ponude"
+msgstr[2] "Poslano {0} ponuda"
+
+#. Explanation
+#: ContractWindow.cs
+msgid "Replies arrive in your inbox as days pass."
+msgstr "Odgovori ti stižu u pristiglu poštu tijekom sljedećih dana."
+
+#. Button, at most 28 letters
+#: ContractWindow.cs
+msgid "Back"
+msgstr "Natrag"
+
+#. Heading
+#: ContractWindow.cs
+msgid "Left out"
+msgstr "Izostavljeno"
+
+#. Column title, at most 37 letters
+#: ContractWindow.cs
+msgid "Reason"
+msgstr "Razlog"
+
+#. {0} = Job
+#: Contracts.cs
+msgid "{0} in the academy"
+msgstr "{0} u akademiji"
+
+#: Contracts.cs
+msgid "player"
+msgstr "igrač"
+
+#: Contracts.cs
+msgid "coach"
+msgstr "trener"
+
+#: Contracts.cs
+msgid "physiotherapist"
+msgstr "fizioterapeut"
+
+#: Contracts.cs
+msgid "scout"
+msgstr "skaut"
+
+#: Contracts.cs
+msgid "psychologist"
+msgstr "psiholog"
+
+#: Contracts.cs
+msgid "analyst"
+msgstr "analitičar"
+
+#: Contracts.cs
+msgid "PR manager"
+msgstr "PR menadžer"
+
+#: Contracts.cs
+msgid "CFO"
+msgstr "Financijski direktor"
+
+#: Contracts.cs
+msgid "lawyer"
+msgstr "odvjetnik"
+
+#: Contracts.cs
+msgid "event manager"
+msgstr "voditelj događaja"
+
+#: Contracts.cs
+msgid "CEO"
+msgstr "Direktor"
+
+#: ErsHistory.cs PlayerInDepth.cs StatFilters.cs TacticResults.cs
+msgid "Whole career"
+msgstr "Cijela karijera"
+
+#. {0} = years
+#: ErsHistory.cs
+msgid "1 year"
+msgid_plural "{0} years"
+msgstr[0] "{0} godina"
+msgstr[1] "{0} godine"
+msgstr[2] "{0} godina"
+
+#. {0} = TeamOf(page).Name
+#: ErsHistory.cs
+msgid "{0}: ERS history"
+msgstr "{0}: povijest ERS-a"
+
+#. Name of a page in the menu, at most 22 letters
+#: ErsHistory.cs HallOfFame.cs MatchReport.cs PlayerCareer.cs PlayerStatisticsTab.cs Plugin.cs StatisticsPage.cs TacticResults.cs TeamPage.cs
+msgid "Ratings"
+msgstr "Ocjene"
+
+#. Option in the menu
+#: ErsHistory.cs
+msgid "ERS history"
+msgstr "Povijest ERS-a"
+
+#. Explanation under an option
+#. {0} = Button
+#: ErsHistory.cs
+msgid "A page with any team's ranking over the whole career. Open it with {0} on Organization, on Statistics or on the Graph tab of the ranking on Home."
+msgstr "Stranica s plasmanom bilo koje momčadi kroz cijelu karijeru. Otvori je gumbom „{0}” na stranici „Organizacija”, na stranici „Statistika” ili na kartici „Grafikon” ljestvice na stranici „Početna”."
+
+#. Button, at most 28 letters
+#: ErsHistory.cs TeamPage.cs
+msgid "Team Squad"
+msgstr "Sastav momčadi"
+
+#. Explanation
+#: ErsHistory.cs
+msgid "Still reading past years."
+msgstr "Prošle se godine još učitavaju."
+
+#. Explanation
+#. {0} = team.Name
+#: ErsHistory.cs
+msgid "{0} has no ranking points yet."
+msgstr "{0} još nema bodova na ljestvici."
+
+#. Explanation
+#: ErsHistory.cs
+msgid "There is only one month of ranking history so far."
+msgstr "Zasad postoji samo jedan mjesec povijesti ljestvice."
+
+#. Explanation
+#: ErsHistory.cs
+msgid "Still reading past years, the newest first. The graph gets longer each time another year is ready, and the best rank can still change."
+msgstr "Prošle se godine još učitavaju, počevši od najnovije. Grafikon se produljuje sa svakom učitanom godinom, a najbolje se mjesto još može promijeniti."
+
+#. Below a number, keep it short
+#: ErsHistory.cs
+msgid "rank now"
+msgstr "mjesto sada"
+
+#. Below a number, keep it short
+#: ErsHistory.cs
+msgid "points now"
+msgstr "bodovi sada"
+
+#. Below a number, keep it short
+#. {0} = best
+#: ErsHistory.cs
+msgid "about #{0}"
+msgstr "oko #{0}"
+
+#. Below a number, keep it short
+#. {0} = there[0].Month
+#: ErsHistory.cs
+msgid "best rank, first in {0}"
+msgstr "najbolje mjesto, prvi put: {0}"
+
+#. Below a number, keep it short
+#: ErsHistory.cs
+msgid "month at the best rank"
+msgid_plural "months at the best rank"
+msgstr[0] "mjesec na najboljem mjestu"
+msgstr[1] "mjeseca na najboljem mjestu"
+msgstr[2] "mjeseci na najboljem mjestu"
+
+#. Explanation
+#: ErsHistory.cs
+msgid "Each point is the place at the end of a month. For a team ranked today, the last point shows today's rank and line-up. Earlier line-ups are the five who played most in the last tournament the team had finished by then."
+msgstr "Svaka točka prikazuje mjesto na kraju mjeseca. Za momčad koja je danas na ljestvici zadnja točka prikazuje današnje mjesto i postavu. Ranije postave čini pet igrača koji su najviše igrali na zadnjem turniru koji je momčad dotad završila."
+
+#. Explanation
+#: ErsHistory.cs
+msgid "The paler part is less exact. The game forgets a team's points after about a year, so these come from what was noted when teams entered tournaments."
+msgstr "Bljeđi je dio manje točan. Igra zaboravlja bodove momčadi nakon otprilike godinu dana, pa su ovi preuzeti iz podataka zabilježenih pri prijavi momčadi na turnire."
+
+#. {0} = At.Points
+#: ErsHistory.cs
+msgid "1 point"
+msgid_plural "{0} points"
+msgstr[0] "{0} bod"
+msgstr[1] "{0} boda"
+msgstr[2] "{0} bodova"
+
+#. {0} = number
+#. {0} = top
+#: ErsHistory.cs TeamPage.cs
+msgid "about {0}"
+msgstr "otprilike {0}"
+
+#. {0} = Up
+#: ErsHistory.cs
+msgid "up {0}"
+msgstr "gore za {0}"
+
+#. {0} = -Up
+#: ErsHistory.cs
+msgid "down {0}"
+msgstr "dolje za {0}"
+
+#: ErsHistory.cs
+msgid "no change"
+msgstr "bez promjene"
+
+#. Name of a page in the menu, at most 22 letters
+#: Faster.cs
+msgid "Speed"
+msgstr "Brzina"
+
+#. Explanation
+#: Faster.cs
+msgid "Makes the game itself faster."
+msgstr "Ubrzava samu igru."
+
+#. Heading
+#: Faster.cs
+msgid "Skipping days"
+msgstr "Preskakanje dana"
+
+#. Option in the menu
+#: Faster.cs
+msgid "Pause between days"
+msgstr "Stanka između dana"
+
+#. Choice in the options menu, at most 28 letters
+#: Faster.cs
+msgid "1 s (normal)"
+msgstr "1 s (normalno)"
+
+#. Choice in the options menu, at most 28 letters
+#: Faster.cs TeamPage.cs
+msgid "None"
+msgstr "Ništa"
+
+#. Choice in the options menu, at most 28 letters
+#. {0} = ms / 1000f
+#: Faster.cs
+msgid "{0} s"
+msgstr "{0} s"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "The game waits this long after every day, with nothing going on."
+msgstr "Igra ovoliko čeka nakon svakog dana, a da se ništa ne događa."
+
+#. Option in the menu
+#: Faster.cs
+msgid "Faster transfer market"
+msgstr "Brže tržište transfera"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "The other clubs' transfers take the longest. This stops the game working out the same players' strength again and again."
+msgstr "Najdulje traju transferi drugih klubova. Uz ovo igra ne računa iznova snagu istih igrača."
+
+#. Option in the menu
+#: Faster.cs
+msgid "Fewer autosaves"
+msgstr "Rjeđe automatsko spremanje"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "Saves every three days on ordinary Continue. Match saves, month changes and the end of a skip still save. A crash or power cut can lose more progress."
+msgstr "Uz običan „Nastavi” sprema svaka tri dana. I dalje se sprema kod utakmica, promjene mjeseca i na kraju preskakanja. Pri rušenju igre ili nestanku struje možeš izgubiti više napretka."
+
+#. Option in the menu
+#: Faster.cs
+msgid "One save per match"
+msgstr "Jedno spremanje po utakmici"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "Keeps the save with the result when the game saves twice for a match. Closing the game during a watched match takes you back to the last save before the match, as if it hadn't started."
+msgstr "Zadržava spremanje s rezultatom kad igra za jednu utakmicu sprema dvaput. Ako zatvoriš igru tijekom utakmice koju gledaš, vraćaš se na zadnje spremanje prije utakmice, kao da nije ni počela."
+
+#. Heading
+#: Faster.cs
+msgid "Pages"
+msgstr "Stranice"
+
+#. Option in the menu
+#: Faster.cs
+msgid "Faster Mail and Talk"
+msgstr "Brža Pošta i Razgovor"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "The game draws the whole list again each time you open a message. This draws only the ones that changed."
+msgstr "Igra iznova iscrtava cijeli popis svaki put kad otvoriš poruku. Uz ovo se iscrtavaju samo promijenjene poruke."
+
+#. Option in the menu
+#: Faster.cs
+msgid "Faster portraits and logos"
+msgstr "Brži portreti i logotipi"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "Stops the game looking on disk again and again for custom pictures that aren't there."
+msgstr "Igra više ne traži iznova na disku prilagođene slike kojih nema."
+
+#. Option in the menu
+#: Faster.cs
+msgid "Faster trophy boards"
+msgstr "Brži prikazi trofeja"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "A club's details and Statistics open every past season to show trophies. This remembers them after the first time."
+msgstr "Detalji kluba i „Statistika” otvaraju svaku prošlu sezonu da bi prikazali trofeje. Uz ovo se trofeji pamte nakon prvog puta."
+
+#. Option in the menu
+#: Faster.cs
+msgid "Faster Scouting"
+msgstr "Brži Skauting"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "For every price on the list the game ranks that player's whole team again. This ranks each team once. Prices stay the same."
+msgstr "Za svaku cijenu na popisu igra iznova rangira cijelu momčad tog igrača. Uz ovo se svaka momčad rangira jednom. Cijene ostaju iste."
+
+#. Heading
+#: Faster.cs
+msgid "Starting the game"
+msgstr "Pokretanje igre"
+
+#. Option in the menu
+#: Faster.cs
+msgid "Skip the intro"
+msgstr "Preskoči uvod"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "Goes straight to the main menu, without the opening video. Counts from the next start."
+msgstr "Otvara odmah glavni izbornik, bez uvodnog videa. Vrijedi od sljedećeg pokretanja."
+
+#. {0} = year
+#. {0} = y
+#: HallOfFame.cs
+msgid "Top 20 of {0}"
+msgstr "Top 20 za {0}. godinu"
+
+#. Option in the menu
+#: HallOfFame.cs
+msgid "Hall of fame"
+msgstr "Kuća slavnih"
+
+#. Explanation under an option
+#: HallOfFame.cs
+msgid "A page below Tournaments with the best players of your career, and every year's top 20 with a card for each player."
+msgstr "Stranica ispod stavke „Turniri” s najboljim igračima tvoje karijere i top 20 svake godine, s karticom za svakog igrača."
+
+#: HallOfFame.cs
+msgid "Best players"
+msgstr "Najbolji igrači"
+
+#. Explanation
+#: HallOfFame.cs
+msgid "Still reading past years, the newest first. Season ratings from the years before that don't count yet, so the order can still change."
+msgstr "Prošle se godine još učitavaju, počevši od najnovije. Ocjene sezona iz ranijih godina još se ne računaju, pa se poredak može promijeniti."
+
+#. Explanation
+#: HallOfFame.cs
+msgid "Still counting what everyone has won."
+msgstr "Još se zbraja što je tko osvojio."
+
+#. Explanation
+#: HallOfFame.cs
+msgid "Nobody has won anything yet. Players appear here once they win an MVP award or a tournament from tier 2 up, or reach a yearly top 20."
+msgstr "Još nitko ništa nije osvojio. Igrači se ovdje pojavljuju kad osvoje MVP titulu ili turnir razine 2 ili bolje, ili uđu u godišnji top 20."
+
+#. Column title
+#: HallOfFame.cs StatisticsPage.cs
+msgid "Player"
+msgstr "Igrač"
+
+#. Column title, at most 10 letters
+#. Label of a fact, at most 16 letters
+#. Choice in the options menu, at most 28 letters
+#: HallOfFame.cs Home.cs Plugin.cs
+msgid "Points"
+msgstr "Bodovi"
+
+#. Column title, at most 17 letters
+#: HallOfFame.cs
+msgid "Best season"
+msgstr "Najbolja sezona"
+
+#. Column title, at most 16 letters
+#. Column title, at most 10 letters
+#: HallOfFame.cs Mail.cs PlayerCareer.cs
+msgid "Top 20"
+msgstr "Top 20"
+
+#. Column title, at most 13 letters
+#: HallOfFame.cs PlayerCareer.cs
+msgid "MVP awards"
+msgstr "MVP titule"
+
+#. Column title, at most 10 letters
+#: HallOfFame.cs StatFilters.cs Tournaments.cs
+msgid "Majors"
+msgstr "Majori"
+
+#. Column title, at most 10 letters
+#: HallOfFame.cs PlayerStatisticsTab.cs StatFilters.cs Tournaments.cs
+msgid "Tier 1"
+msgstr "Razina 1"
+
+#. Column title, at most 10 letters
+#: HallOfFame.cs PlayerStatisticsTab.cs StatFilters.cs Tournaments.cs
+msgid "Tier 2"
+msgstr "Razina 2"
+
+#. {0} = season.All.Rating, {1} = season.Year
+#: HallOfFame.cs
+msgid "{0} in {1}"
+msgstr "{0} u {1}."
+
+#. {0} = top.Count, {1} = top.Min(h => h.Place)
+#: HallOfFame.cs
+msgid "{0}, best #{1}"
+msgstr "{0}×, najbolje #{1}"
+
+#. Explanation
+#. {0} = FullSeason, which is 40
+#: HallOfFame.cs
+msgid "Click a player for their accolades. The points are Quality's own. They count places in the yearly top 20, MVP awards, titles from tier 2 up, and how far a season's EMTV rating is above 1.00. A season needs at least {0} maps for that."
+msgstr "Klikni igrača za njegova priznanja. Bodove dodjeljuje sam Quality. Računaju se mjesta u godišnjem top 20, MVP titule, osvojeni turniri razine 2 ili bolje i koliko je EMTV ocjena sezone iznad 1.00. Za to sezona mora imati najmanje {0} mapa."
+
+#. Label of a fact, at most 16 letters
+#: HallOfFame.cs PlayerCareer.cs StatisticsPage.cs
+msgid "Age"
+msgstr "Dob"
+
+#. Label of a fact, at most 16 letters
+#: HallOfFame.cs PlayerCareer.cs TeamPage.cs
+msgid "Country"
+msgstr "Zemlja"
+
+#. Explanation
+#: HallOfFame.cs
+msgid "retired"
+msgstr "u mirovini"
+
+#. Explanation
+#: HallOfFame.cs
+msgid "free agent"
+msgstr "slobodan igrač"
+
+#. Button, at most 28 letters
+#: HallOfFame.cs PlayerCareer.cs
+msgid "Accolades"
+msgstr "Priznanja"
+
+#. Button, at most 28 letters
+#: HallOfFame.cs StatisticsPage.cs
+msgid "Player page"
+msgstr "Stranica igrača"
+
+#: HallOfFame.cs PlayerStatisticsTab.cs
+msgid "MVP"
+msgstr "MVP"
+
+#. {0} = h.Place, {1} = h.Year
+#: HallOfFame.cs
+msgid "#{0} in {1}"
+msgstr "#{0} u {1}."
+
+#. Explanation
+#. {0} = tournaments, {1} = won.Count - named
+#: HallOfFame.cs
+msgid "{0} and {1} more"
+msgstr "{0} i još {1}"
+
+#. Explanation
+#. {0} = FullSeason, which is 40
+#: HallOfFame.cs
+msgid "No season with {0} maps yet."
+msgstr "Još nema sezone s {0} mapa."
+
+#. Explanation
+#. {0} = best.Year, {1} = best.All.Maps
+#: HallOfFame.cs
+msgid "Best season: {0}, 1 map"
+msgid_plural "Best season: {0}, {1} maps"
+msgstr[0] "Najbolja sezona: {0}., {1} mapa"
+msgstr[1] "Najbolja sezona: {0}., {1} mape"
+msgstr[2] "Najbolja sezona: {0}., {1} mapa"
+
+#. Below a number, keep it short
+#: HallOfFame.cs Home.cs PlayerInDepth.cs StatFilters.cs
+msgid "EMTV rating"
+msgstr "EMTV ocjena"
+
+#: HallOfFame.cs PlayerCareer.cs StatFilters.cs
+msgid "Kills per round"
+msgstr "Ubojstva po rundi"
+
+#: HallOfFame.cs
+msgid "Survival"
+msgstr "Preživljavanje"
+
+#: HallOfFame.cs PlayerCareer.cs StatFilters.cs
+msgid "Damage per round"
+msgstr "Šteta po rundi"
+
+#. Column title, at most 8 letters
+#: HallOfFame.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs
+msgid "KAST"
+msgstr "KAST"
+
+#. Column title, at most 7 letters
+#. Below a number, keep it short
+#. Column title, at most 8 letters
+#: HallOfFame.cs Home.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs
+msgid "K/D"
+msgstr "K/D"
+
+#. {0} = g.Key * CardsPerTab + 1, {1} = (g.Key + 1) * CardsPerTab
+#. {0} = Amount(before), {1} = Amount(after)
+#: HallOfFame.cs Summary.cs
+msgid "{0} to {1}"
+msgstr "{0} do {1}"
+
+#. Explanation
+#. {0} = year
+#: HallOfFame.cs
+msgid "Still reading past years, the newest first. Until {0} is ready, teams, bars and fourth places can be missing."
+msgstr "Prošle se godine još učitavaju, počevši od najnovije. Dok {0}. ne bude spremna, mogu nedostajati momčadi, trake i četvrta mjesta."
+
+#. Explanation
+#. {0} = year, {1} = averages.Ends
+#: HallOfFame.cs
+msgid "The mark on each line is the average in {0}. {1} Results are from Majors, tier 1 and tier 2."
+msgstr "Oznaka na svakoj crti prosjek je za {0}. godinu. {1} Rezultati su s Majora te turnira razine 1 i razine 2."
+
+#: HallOfFame.cs
+msgid "Age that year"
+msgstr "Dob te godine"
+
+#. Explanation
+#: HallOfFame.cs
+msgid "No MVP awards."
+msgstr "Nema MVP titula."
+
+#: HallOfFame.cs
+msgid "MVP award"
+msgid_plural "MVP awards"
+msgstr[0] "MVP titula"
+msgstr[1] "MVP titule"
+msgstr[2] "MVP titula"
+
+#: HallOfFame.cs
+msgid "1st"
+msgstr "1."
+
+#: HallOfFame.cs
+msgid "2nd"
+msgstr "2."
+
+#: HallOfFame.cs
+msgid "3rd-4th"
+msgstr "3.-4."
+
+#. Explanation
+#: HallOfFame.cs
+msgid "Still reading this year."
+msgstr "Ova se godina još učitava."
+
+#. Explanation
+#: HallOfFame.cs
+msgid "No numbers for this year."
+msgstr "Nema podataka za ovu godinu."
+
+#. Explanation
+#. {0} = own.Maps
+#. {0} = maps
+#. {0} = n
+#: HallOfFame.cs PlayerStatisticsTab.cs StatFilters.cs
+msgid "1 map"
+msgid_plural "{0} maps"
+msgstr[0] "{0} mapa"
+msgstr[1] "{0} mape"
+msgstr[2] "{0} mapa"
+
+#: Home.cs
+msgid "Stage 3"
+msgstr "Faza 3"
+
+#: Home.cs
+msgid "Stage 2"
+msgstr "Faza 2"
+
+#: Home.cs
+msgid "Stage 1"
+msgstr "Faza 1"
+
+#. Button, at most 28 letters
+#: Home.cs
+msgid "Edit Home"
+msgstr "Uredi Početnu"
+
+#: Home.cs
+msgid "Coming Up"
+msgstr "Uskoro"
+
+#. Option in the menu
+#: Home.cs
+msgid "Season"
+msgstr "Sezona"
+
+#: Home.cs
+msgid "Squad Ratings"
+msgstr "Ocjene sastava"
+
+#: Home.cs
+msgid "Loan Watch"
+msgstr "Praćenje posudbi"
+
+#. Option in the menu
+#. Column title, at most 6 letters
+#. Heading
+#. Column title, at most 8 letters
+#: Home.cs MatchReport.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
+msgid "Maps"
+msgstr "Mape"
+
+#: Home.cs
+msgid "How Long the Money Lasts"
+msgstr "Koliko će novac trajati"
+
+#: Home.cs
+msgid "Top Players"
+msgstr "Najbolji igrači"
+
+#: Home.cs
+msgid "Player of the Week"
+msgstr "Igrač tjedna"
+
+#: Home.cs
+msgid "Next Events"
+msgstr "Sljedeći turniri"
+
+#. Option in the menu
+#: Home.cs
+msgid "Graph"
+msgstr "Grafikon"
+
+#. Name of a page in the menu, at most 22 letters
+#: Home.cs
+msgid "Home"
+msgstr "Početna"
+
+#. Option in the menu
+#: Home.cs
+msgid "Arrange Home yourself"
+msgstr "Složi stranicu „Početna” po svom"
+
+#. Explanation under an option
+#: Home.cs
+msgid "Every part of Home gets a fixed place. You choose which panels are there, where they are and how large. Off puts Quality's panels between the game's own parts, and you switch each one on or off here."
+msgstr "Svaki dio stranice „Početna” dobiva stalno mjesto. Ti biraš koji su paneli ondje, gdje su i koliko su veliki. Kad je isključeno, paneli moda Quality stoje između dijelova same igre, a svaki uključuješ ili isključuješ ovdje."
+
+#. Option in the menu
+#: Home.cs
+msgid "Panels and their places"
+msgstr "Paneli i njihova mjesta"
+
+#. Explanation under an option
+#: Home.cs
+msgid "Opens Home, where you drag the panels to their places. The same button is at the top of Home."
+msgstr "Otvara stranicu „Početna”, gdje povlačiš panele na njihova mjesta. Isti gumb nalazi se na vrhu stranice „Početna”."
+
+#. Explanation
+#: Home.cs
+msgid "Adds panels to the Home page, next to the game's own ones."
+msgstr "Dodaje panele na stranicu „Početna”, uz one koje igra već ima."
+
+#: Home.cs
+msgid "Extra panels"
+msgstr "Dodatni paneli"
+
+#. Explanation under an option
+#: Home.cs
+msgid "Maps won, tournaments, playoffs and titles this year."
+msgstr "Dobivene mape, turniri, doigravanja i titule ove godine."
+
+#. Option in the menu
+#: Home.cs
+msgid "Squad ratings"
+msgstr "Ocjene sastava"
+
+#. Explanation under an option
+#: Home.cs
+msgid "Your five players this year, in every tournament."
+msgstr "Tvojih pet igrača ove godine, na svim turnirima."
+
+#. Option in the menu
+#: Home.cs
+msgid "Squad ratings instead of the squad pictures"
+msgstr "Ocjene sastava umjesto slika sastava"
+
+#. Explanation under an option
+#: Home.cs
+msgid "Puts them at the top, in place of the game's Organization. Its lines about training, your players and the club stay, and a coloured mark beside a player means the same as the ring around the picture."
+msgstr "Stavlja ih na vrh, umjesto panela „Organizacija” iz igre. Njegovi redci o treningu, igračima i klubu ostaju, a obojena oznaka uz igrača znači isto što i prsten oko slike."
+
+#. Explanation under an option
+#: Home.cs
+msgid "How often you win on each map this year."
+msgstr "Koliko često pobjeđuješ na svakoj mapi ove godine."
+
+#. Option in the menu
+#. Column title
+#: Home.cs StatisticsPage.cs
+msgid "Top players"
+msgstr "Najbolji igrači"
+
+#. Explanation under an option
+#. {0} = TopPlayers, which is 10, {1} = FullMaps, which is 20
+#: Home.cs
+msgid "The best {0} players this year. Counts only tier 1 tournaments and Majors, and players with at least {1} maps."
+msgstr "Najboljih {0} igrača ove godine. Računaju se samo turniri razine 1 i Majori te igrači s najmanje {1} mapa."
+
+#. Option in the menu
+#: Home.cs
+msgid "Player of the week"
+msgstr "Igrač tjedna"
+
+#. Explanation under an option
+#. {0} = WeekDays, which is 7, {1} = WeekMaps, which is 5
+#. Explanation
+#: Home.cs
+msgid "The best EMTV rating of the last {0} days, from at least {1} maps. Every tournament counts, but no qualifiers or scrims."
+msgstr "Najbolja EMTV ocjena u zadnjih {0} dana, uz najmanje {1} mapa. Računaju se svi turniri, ali ne i kvalifikacije ni scrimovi."
+
+#. Option in the menu
+#: Home.cs
+msgid "Next events"
+msgstr "Sljedeći turniri"
+
+#. Explanation under an option
+#. {0} = NextEvents, which is 6
+#: Home.cs
+msgid "The next {0} tournaments and the days until they start. Shows Majors, tier 1, and any that your main team or academy is in."
+msgstr "Sljedećih {0} turnira i broj dana do početka. Prikazuje Majore, razinu 1 i sve turnire na kojima je tvoj glavni sastav ili akademija."
+
+#. Option in the menu
+#. Heading
+#: Home.cs
+msgid "Your ranking"
+msgstr "Tvoj plasman"
+
+#. Explanation under an option
+#: Home.cs
+msgid "Your place and points over time, and how far you are from the Major stages. With \"Teams around you\" off, it also lists who is just above and below you."
+msgstr "Tvoje mjesto i bodovi kroz vrijeme i koliko ti nedostaje do faza Majora. Kad je „Momčadi oko tebe” isključeno, prikazuje i tko je odmah iznad i ispod tebe."
+
+#. Choice in the options menu, at most 28 letters
+#. Column title, at most 10 letters
+#: Home.cs PlayerStatisticsTab.cs Plugin.cs
+msgid "Place"
+msgstr "Mjesto"
+
+#. Option in the menu
+#: Home.cs
+msgid "Teams around you"
+msgstr "Momčadi oko tebe"
+
+#. Explanation under an option
+#. {0} = Around, which is 10
+#: Home.cs
+msgid "Shows the {0} teams closest to you in the ranking in the graph, with their logos."
+msgstr "Na grafikonu prikazuje {0} momčadi koje su ti najbliže na ljestvici, s logotipima."
+
+#. Explanation under an option
+#: Home.cs
+msgid "Contracts, loans and promises that run out, and your next tournaments, soonest first. Click a row to open its page."
+msgstr "Ugovori, posudbe i obećanja koji istječu te tvoji sljedeći turniri, najbliži prvi. Klikni redak da otvoriš njegovu stranicu."
+
+#. Option in the menu
+#: Home.cs
+msgid "Loan watch"
+msgstr "Praćenje posudbi"
+
+#. Explanation under an option
+#: Home.cs
+msgid "Your players on loan at other clubs and the ones you have on loan: matches, EMTV rating and change in skills since the loan began. For loans that are already running, it counts from the first day this is on. Hidden while there are none."
+msgstr "Tvoji igrači na posudbi u drugim klubovima i oni koje imaš na posudbi: utakmice, EMTV ocjena i promjena vještina od početka posudbe. Za posudbe koje već traju računa se od prvog dana otkad je ovo uključeno. Skriveno dok ih nema."
+
+#. Option in the menu
+#: Home.cs
+msgid "How long the money lasts"
+msgstr "Koliko će novac trajati"
+
+#. Explanation under an option
+#: Home.cs
+msgid "For how many months each budget covers its fixed monthly costs, which are the wages of both teams. Not counted: prizes, sponsors and other income, transfer and loan fees, travel, fines, the shop, and signings or raises still to come."
+msgstr "Koliko mjeseci svaki proračun pokriva svoje stalne mjesečne troškove, odnosno plaće obiju momčadi. Ne računaju se nagrade, sponzori i drugi prihodi, odštete i naknade za posudbe, putovanja, kazne, trgovina ni buduća dovođenja i povišice."
+
+#. Below a number, keep it short
+#: Home.cs StatisticsPage.cs
+msgid "maps won"
+msgstr "dobivenih mapa"
+
+#. Below a number, keep it short
+#: Home.cs
+msgid "event"
+msgid_plural "events"
+msgstr[0] "turnir"
+msgstr[1] "turnira"
+msgstr[2] "turnira"
+
+#. Below a number, keep it short
+#: Home.cs
+msgid "playoff"
+msgid_plural "playoffs"
+msgstr[0] "doigravanje"
+msgstr[1] "doigravanja"
+msgstr[2] "doigravanja"
+
+#. Below a number, keep it short
+#: Home.cs
+msgid "title"
+msgid_plural "titles"
+msgstr[0] "titula"
+msgstr[1] "titule"
+msgstr[2] "titula"
+
+#. Column title, at most 7 letters
+#. Below a number, keep it short
+#. Column title, at most 8 letters
+#: Home.cs PlayerCareer.cs PlayerStatisticsTab.cs StatisticsPage.cs
+msgid "ADR"
+msgstr "ADR"
+
+#. Column title, at most 8 letters
+#. Column title, at most 10 letters
+#. Below a number, keep it short
+#: Home.cs LoanWatch.cs MatchReport.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
+msgid "Rating"
+msgstr "Ocjena"
+
+#. Explanation
+#: Home.cs
+msgid "No maps played this year yet."
+msgstr "Ove godine još nije odigrana nijedna mapa."
+
+#. {0} = (double)m.Won / m.Played, {1} = m.Played
+#. {0} = (double)map.Won / map.Played, {1} = map.Played
+#. {0} = m.Value.Won, {1} = m.Value.Played
+#. {0} = (double)part.Won / part.Played, {1} = part.Played
+#: Home.cs MatchReport.cs StatisticsPage.cs TacticResults.cs
+msgid "{0} of {1}"
+msgstr "{0} od {1}"
+
+#. Explanation
+#. {0} = FullMaps, which is 20
+#: Home.cs
+msgid "Nobody has played {0} maps in tier 1 tournaments and Majors this year yet."
+msgstr "Ove godine još nitko nema {0} mapa na turnirima razine 1 i Majorima."
+
+#. {0} = FullMaps, which is 20
+#: Home.cs
+msgid "Players with at least {0} maps in tier 1 tournaments and Majors this year."
+msgstr "Igrači s najmanje {0} mapa na turnirima razine 1 i Majorima ove godine."
+
+#. Explanation
+#: Home.cs
+msgid "Still reading the last matches."
+msgstr "Zadnje se utakmice još učitavaju."
+
+#. Explanation
+#. {0} = WeekMaps, which is 5, {1} = WeekDays, which is 7
+#: Home.cs
+msgid "Nobody has played {0} maps in the last {1} days."
+msgstr "Nitko nema {0} mapa u zadnjih {1} dana."
+
+#. Below a number, keep it short
+#: Home.cs PlayerCareer.cs PlayerInDepth.cs StatisticsPage.cs
+msgid "maps"
+msgstr "mapa"
+
+#. Explanation
+#: Home.cs
+msgid "No big tournament is scheduled for the rest of the year."
+msgstr "Do kraja godine nema zakazanog velikog turnira."
+
+#: Home.cs
+msgid "Starts"
+msgstr "Početak"
+
+#. Below a number, keep it short
+#: Home.cs
+msgid "place"
+msgstr "mjesto"
+
+#. Below a number, keep it short
+#: Home.cs
+msgid "points"
+msgstr "bodova"
+
+#. Below a number, keep it short
+#: Home.cs
+msgid "this month"
+msgstr "ovaj mjesec"
+
+#. Explanation
+#. {0} = ahead, {1} = table[1].Name
+#: Home.cs
+msgid "First in the world, 1 point ahead of {0} in second place."
+msgid_plural "First in the world, {0} points ahead of {1} in second place."
+msgstr[0] "Prvo mjesto na svijetu, {0} bod ispred drugoplasirane momčadi ({1})."
+msgstr[1] "Prvo mjesto na svijetu, {0} boda ispred drugoplasirane momčadi ({1})."
+msgstr[2] "Prvo mjesto na svijetu, {0} bodova ispred drugoplasirane momčadi ({1})."
+
+#. Explanation
+#. {0} = stage, {1} = above, {2} = below.Name
+#: Home.cs
+msgid "{0} of a Major: 1 point above {1}, the first team below the line."
+msgid_plural "{0} of a Major: {1} points above {2}, the first team below the line."
+msgstr[0] "Major, {0}: {1} bod iznad prve momčadi ispod crte ({2})."
+msgstr[1] "Major, {0}: {1} boda iznad prve momčadi ispod crte ({2})."
+msgstr[2] "Major, {0}: {1} bodova iznad prve momčadi ispod crte ({2})."
+
+#. Explanation
+#. {0} = stage, {1} = missing, {2} = last.Name
+#: Home.cs
+msgid "{0}: 1 more point to pass {1}."
+msgid_plural "{0}: {1} more points to pass {2}."
+msgstr[0] "{0}: još {1} bod da prestigneš momčad {2}."
+msgstr[1] "{0}: još {1} boda da prestigneš momčad {2}."
+msgstr[2] "{0}: još {1} bodova da prestigneš momčad {2}."
+
+#: Home.cs
+msgid "level"
+msgstr "izjednačeno"
+
+#. {0} = gap
+#: Home.cs
+msgid "{0} ahead"
+msgstr "{0} ispred"
+
+#. {0} = -gap
+#: Home.cs
+msgid "{0} behind"
+msgstr "{0} iza"
+
+#. Explanation
+#: LastMatches.cs
+msgid "Still reading older matches."
+msgstr "Starije se utakmice još učitavaju."
+
+#. Explanation
+#: LastMatches.cs
+msgid "No matches yet."
+msgstr "Još nema utakmica."
+
+#. Explanation
+#: LoanWatch.cs
+msgid "Nobody is on loan, at your club or from it."
+msgstr "Nitko nije na posudbi, ni u tvom klubu ni iz njega."
+
+#: LoanWatch.cs
+msgid "Out on loan"
+msgstr "Na posudbi drugdje"
+
+#: LoanWatch.cs
+msgid "On loan here"
+msgstr "Na posudbi ovdje"
+
+#. Explanation
+#. {0} = string.Join(", ", late.Select(l => T($"{l.Player.Nick} from {l.Note.Fr...
+#: LoanWatch.cs
+msgid "The loan had already begun, so this counts from a later day: {0}."
+msgstr "Posudba je već trajala, pa se ovdje računa od kasnijeg dana: {0}."
+
+#. {0} = l.Player.Nick, {1} = l.Note.From
+#: LoanWatch.cs
+msgid "{0} from {1}"
+msgstr "{0} (od {1})"
+
+#: LoanWatch.cs
+msgid "Skills"
+msgstr "Vješ."
+
+#: LoanWatch.cs
+msgid "Ends"
+msgstr "Istječe"
+
+#. Name of a page in the menu, at most 22 letters
+#: Mail.cs
+msgid "Mail"
+msgstr "Pošta"
+
+#. Option in the menu
+#: Mail.cs
+msgid "Staff contract reminders"
+msgstr "Podsjetnici o ugovorima osoblja"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "An email 6, 3 and 1 months before a staff contract ends, in both teams. The game already does this for players."
+msgstr "E-poruka 6, 3 i 1 mjesec prije isteka ugovora člana osoblja, u obje momčadi. Za igrače to igra već radi."
+
+#. Option in the menu
+#: Mail.cs
+msgid "Fill in counter-offers"
+msgstr "Ispuni protuponude"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "Start with the wage and contract length they asked for. You can still edit the offer before sending it."
+msgstr "Počni s plaćom i trajanjem ugovora koje traže. Ponudu i dalje možeš urediti prije slanja."
+
+#. Option in the menu
+#: Mail.cs
+msgid "Rating in top 20 emails"
+msgstr "Ocjena u e-porukama o top 20"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "The EMTV rating and ADR of that year instead of points and match MVPs, and a button to the whole top 20 if Hall of fame is on."
+msgstr "EMTV ocjena i ADR te godine umjesto bodova i MVP titula utakmica, uz gumb za cijeli top 20 ako je uključena „Kuća slavnih”."
+
+#. Option in the menu
+#: Mail.cs
+msgid "Watch my saved players"
+msgstr "Prati moje spremljene igrače"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "At most one email a day when a player you starred in Scouting is put up for sale or loan, wants to leave, loses their club or has six months or less left on the contract. Leaves out what your scout can't see."
+msgstr "Najviše jedna e-poruka dnevno kad igrač označen zvjezdicom u Skautingu dođe na prodaju ili posudbu, želi otići, ostane bez kluba ili ima šest mjeseci ugovora ili manje. Izostavlja ono što tvoj skaut ne vidi."
+
+#. Option in the menu
+#: Mail.cs
+msgid "Transfer news"
+msgstr "Vijesti o transferima"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "Once a week"
+msgstr "Jednom tjedno"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs Tournaments.cs
+msgid "Never"
+msgstr "Nikad"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "Every day"
+msgstr "Svaki dan"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "The game sends an email about other clubs' transfers every day. Once a week puts them all in one."
+msgstr "Igra svaki dan šalje e-poruku o transferima drugih klubova. „Jednom tjedno” ih sve objedinjuje u jednoj."
+
+#. Option in the menu
+#: Mail.cs
+msgid "Delete read emails"
+msgstr "Izbriši pročitane e-poruke"
+
+#. Choice in the options menu, at most 28 letters
+#. {0} = a
+#: Mail.cs
+msgid "After 1 day"
+msgid_plural "After {0} days"
+msgstr[0] "Nakon {0} dana"
+msgstr[1] "Nakon {0} dana"
+msgstr[2] "Nakon {0} dana"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "Only emails you have read, and never one that still needs an answer. The game itself deletes the oldest ones once you have 500."
+msgstr "Samo pročitane e-poruke i nikad one koje još traže odgovor. Igra sama briše najstarije kad ih imaš 500."
+
+#. {0} = Emails.Link(e.Person), {1} = e.Role, {2} = e.Until
+#: Mail.cs
+msgid "{0}, {1}: until {2}"
+msgstr "{0}, {1}: do {2}"
+
+#. Email
+#. {0} = ending[0].Role, {1} = group.Key
+#: Mail.cs
+msgid "Your {0}'s contract ends in {1}"
+msgstr "Ugovor istječe za {1}: {0}"
+
+#. Email
+#. {0} = ending.Count, {1} = group.Key
+#: Mail.cs
+msgid "1 staff contract ends in {0}"
+msgid_plural "{0} staff contracts end in {1}"
+msgstr[0] "{0} ugovor osoblja istječe za {1}"
+msgstr[1] "{0} ugovora osoblja istječu za {1}"
+msgstr[2] "{0} ugovora osoblja istječe za {1}"
+
+#. Email
+#. {0} = group.Key, {1} = string.Join("\n", lines)
+#: Mail.cs
+msgid "This contract ends in {0}:\n\n{1}\n\nIf you want to keep them, offer a new contract in time."
+msgstr "Ovaj ugovor istječe za {0}:\n\n{1}\n\nAko želiš zadržati tu osobu, na vrijeme joj ponudi novi ugovor."
+
+#. Email
+#. {0} = group.Key, {1} = string.Join("\n", lines)
+#: Mail.cs
+msgid "These contracts end in {0}:\n\n{1}\n\nIf you want to keep them, offer a new contract in time."
+msgstr "Ovi ugovori istječu za {0}:\n\n{1}\n\nAko želiš zadržati te ljude, na vrijeme im ponudi novi ugovor."
+
+#. Heading
+#. Title of a window
+#: MatchReport.cs
+msgid "Match report"
+msgstr "Izvještaj o utakmici"
+
+#. Option in the menu
+#: MatchReport.cs
+msgid "Report before a match"
+msgstr "Izvještaj prije utakmice"
+
+#. Explanation under an option
+#: MatchReport.cs
+msgid "A button in the window before a match. It shows how both teams do on each map, their line-ups, last results and earlier meetings."
+msgstr "Gumb u prozoru prije utakmice. Prikazuje učinak obiju momčadi na svakoj mapi, njihove postave, zadnje rezultate i ranije susrete."
+
+#. Option in the menu
+#: MatchReport.cs
+msgid "Open it by itself"
+msgstr "Otvori automatski"
+
+#. Explanation under an option
+#: MatchReport.cs
+msgid "Once for each match."
+msgstr "Jednom za svaku utakmicu."
+
+#. Option in the menu
+#. Heading
+#: MatchReport.cs
+msgid "Why this win chance"
+msgstr "Zašto ta šansa za pobjedu"
+
+#. Explanation under an option
+#: MatchReport.cs
+msgid "Starts the report with the points behind the game's percentage, such as form and map training, and how often you really win at each percentage."
+msgstr "Na početku izvještaja prikazuje bodove iza postotka igre, poput forme i treninga mapa, te koliko često stvarno pobjeđuješ uz svaki postotak."
+
+#. Button, at most 28 letters
+#: MatchReport.cs
+msgid "Report"
+msgstr "Izvještaj"
+
+#. Heading
+#: MatchReport.cs
+msgid "How often you really win"
+msgstr "Koliko često stvarno pobjeđuješ"
+
+#. Explanation
+#. {0} = report.From, {1} = report.To, {2} = FewMaps, which is 5
+#: MatchReport.cs
+msgid "Maps and ratings use whole tournaments that ended or were under way from {0} to {1}, excluding qualifiers. Player ratings follow the player across teams. Grey numbers come from fewer than {2} maps."
+msgstr "Za mape i ocjene uzimaju se cijeli turniri koji su završili ili trajali od {0} do {1}, bez kvalifikacija. Ocjena igrača prati ga iz momčadi u momčad. Sive brojke temelje se na manje od {2} mapa."
+
+#. Heading
+#: MatchReport.cs
+msgid "Line-ups"
+msgstr "Postave"
+
+#. Heading
+#: MatchReport.cs
+msgid "Last results"
+msgstr "Zadnji rezultati"
+
+#. Heading
+#: MatchReport.cs
+msgid "Earlier meetings"
+msgstr "Raniji susreti"
+
+#. Column title
+#: MatchReport.cs
+msgid "Better on it"
+msgstr "Bolja momčad"
+
+#: MatchReport.cs
+msgid "Too few maps"
+msgstr "Premalo mapa"
+
+#: MatchReport.cs
+msgid "About even"
+msgstr "Podjednako"
+
+#. {0} = played, {1} = team.Team.Name
+#: MatchReport.cs
+msgid "of {0} maps won by {1}"
+msgstr "pobjeda momčadi {1} (odigrano mapa: {0})"
+
+#. Explanation
+#: MatchReport.cs
+msgid "Neither team has played a match yet."
+msgstr "Nijedna momčad još nije odigrala utakmicu."
+
+#. Column title, at most 10 letters
+#: MatchReport.cs
+msgid "Score"
+msgstr "Rezultat"
+
+#. Explanation
+#: MatchReport.cs
+msgid "They haven't met before."
+msgstr "Još se nisu susrele."
+
+#. Column title
+#: MatchReport.cs PlayerStatisticsTab.cs TeamPage.cs
+msgid "Tournament"
+msgstr "Turnir"
+
+#. Column title, at most 32 letters
+#: MatchReport.cs
+msgid "Winner"
+msgstr "Pobjednik"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Ask me"
+msgstr "Pitaj me"
+
+#: Options.cs
+msgid "Decline"
+msgstr "Odbij"
+
+#: Options.cs
+msgid "Monthly raise"
+msgstr "Mjesečna povišica"
+
+#: Options.cs
+msgid "Estimated monthly wage"
+msgstr "Procijenjena mjesečna plaća"
+
+#: Options.cs
+msgid "Office upgrade cost"
+msgstr "Trošak nadogradnje ureda"
+
+#: Options.cs
+msgid "The fine"
+msgstr "Kazna"
+
+#: Options.cs
+msgid "Accept"
+msgstr "Prihvati"
+
+#. Name of a page in the menu, at most 22 letters
+#: Options.cs ScoutWishes.cs StopSkip.cs Summary.cs
+msgid "Skip day"
+msgstr "Preskakanje dana"
+
+#. Explanation
+#: Options.cs
+msgid "Answers routine prompts when you press Continue or skip. \"Ask me\" keeps the game's normal prompt."
+msgstr "Odgovara na uobičajene upite kad pritisneš „Nastavi” ili preskačeš dane. „Pitaj me” zadržava uobičajeni upit igre."
+
+#. Option in the menu
+#: Options.cs
+msgid "Unallocated funds go to"
+msgstr "Neraspoređena sredstva idu u"
+
+#. Option in the menu
+#: Options.cs
+msgid "Income and sponsor emails"
+msgstr "E-poruke o prihodima i sponzorima"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Confirm"
+msgstr "Potvrdi"
+
+#. Option in the menu
+#: Options.cs
+msgid "Sponsor goal rewards"
+msgstr "Nagrade za sponzorske ciljeve"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Claim"
+msgstr "Preuzmi"
+
+#. Option in the menu
+#: Options.cs
+msgid "Legal cases"
+msgstr "Pravni slučajevi"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Pay the fine"
+msgstr "Plati kaznu"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Go to court"
+msgstr "Idi na sud"
+
+#. Explanation under an option
+#: Options.cs
+msgid "The fine is half the claim. You are asked if the budget can't cover it."
+msgstr "Kazna iznosi polovicu zahtjeva. Ako je proračun ne može pokriti, igra te pita."
+
+#. Option in the menu
+#: Options.cs
+msgid "Pay only if"
+msgstr "Plati samo ako"
+
+#. Option in the menu
+#: Options.cs
+msgid "otherwise"
+msgstr "inače"
+
+#. Heading
+#: Options.cs
+msgid "Travel and events"
+msgstr "Putovanja i događaji"
+
+#. Option in the menu
+#: Options.cs
+msgid "Business-class flights"
+msgstr "Letovi u poslovnoj klasi"
+
+#. Option in the menu
+#: Options.cs
+msgid "Accept only if"
+msgstr "Prihvati samo ako"
+
+#. Option in the menu
+#: Options.cs
+msgid "Five-star hotels"
+msgstr "Hoteli s pet zvjezdica"
+
+#. Option in the menu
+#: Options.cs
+msgid "Promotional events"
+msgstr "Promotivni događaji"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Promo weeks, photoshoots, streams and social media. Players miss training while away."
+msgstr "Promotivni tjedni, fotografiranja, streamovi i društvene mreže. Igrači propuštaju trening dok ih nema."
+
+#. Heading
+#: Options.cs
+msgid "Health and time off"
+msgstr "Zdravlje i odmor"
+
+#. Option in the menu
+#: Options.cs
+msgid "Sick or injured"
+msgstr "Bolesni ili ozlijeđeni"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Acknowledge"
+msgstr "Primi na znanje"
+
+#. Option in the menu
+#: Options.cs
+msgid "Physio about an injury"
+msgstr "Fizioterapeut o ozljedi"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Let them recover"
+msgstr "Neka se oporavi"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Assess first"
+msgstr "Prvo procijeni"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Keep playing"
+msgstr "Nastavi igrati"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Let them recover starts physiotherapy."
+msgstr "„Neka se oporavi” pokreće fizioterapiju."
+
+#. Option in the menu
+#: Options.cs
+msgid "Vacation requests"
+msgstr "Zahtjevi za odmor"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Accept confirms a week off for the player or staff member."
+msgstr "„Prihvati” odobrava tjedan odmora igraču ili članu osoblja."
+
+#: Options.cs
+msgid "Psychological help"
+msgstr "Psihološka pomoć"
+
+#: Options.cs
+msgid "Arrange a session"
+msgstr "Dogovori seansu"
+
+#: Options.cs
+msgid "Decline the session"
+msgstr "Odbij seansu"
+
+#: Options.cs
+msgid "The psychologist helps the named player immediately, with no extra charge."
+msgstr "Psiholog odmah pomaže navedenom igraču, bez dodatnih troškova."
+
+#. Heading
+#: Options.cs
+msgid "Contracts and wages"
+msgstr "Ugovori i plaće"
+
+#: Options.cs
+msgid "Renewal requests"
+msgstr "Zahtjevi za produljenje"
+
+#: Options.cs
+msgid "Promise to renew"
+msgstr "Obećaj produljenje"
+
+#: Options.cs
+msgid "Refuse to renew"
+msgstr "Odbij produljenje"
+
+#: Options.cs
+msgid "Players and staff, including newcomers. You still have to negotiate and sign in time. A broken promise hurts morale."
+msgstr "Igrači i osoblje, uključujući nove članove. I dalje moraš na vrijeme pregovarati i potpisati. Prekršeno obećanje šteti moralu."
+
+#. Option in the menu
+#: Options.cs
+msgid "Promise only if"
+msgstr "Obećaj samo ako"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Checks payroll using the higher of current and estimated market wages. The actual wage is agreed later."
+msgstr "Provjerava ukupne plaće prema većem od dva iznosa: trenutnoj ili procijenjenoj tržišnoj plaći. Stvarna se plaća dogovara kasnije."
+
+#. Option in the menu
+#: Options.cs
+msgid "Pay raises"
+msgstr "Povišice"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Accept changes the monthly wage straight away. You are asked if the wage budget can't cover payroll."
+msgstr "„Prihvati” odmah mijenja mjesečnu plaću. Ako proračun za plaće ne može pokriti sve plaće, igra te pita."
+
+#. Option in the menu
+#: Options.cs
+msgid "Agreed contracts"
+msgstr "Dogovoreni ugovori"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Signings and renewals on your terms. You are asked if the squad or budget has no room."
+msgstr "Dovođenja i produljenja pod tvojim uvjetima. Ako u sastavu ili proračunu nema mjesta, igra te pita."
+
+#: Options.cs
+msgid "Transfer requests"
+msgstr "Zahtjevi za transfer"
+
+#: Options.cs
+msgid "List for sale"
+msgstr "Stavi na transfer listu"
+
+#: Options.cs
+msgid "Refuse to list"
+msgstr "Odbij stavljanje na listu"
+
+#: Options.cs
+msgid "List for sale puts the player on the transfer list immediately if the game allows it."
+msgstr "„Stavi na transfer listu” odmah stavlja igrača na transfer listu ako igra to dopušta."
+
+#. Heading
+#: Options.cs
+msgid "Squad and staff"
+msgstr "Sastav i osoblje"
+
+#. Option in the menu
+#: Options.cs
+msgid "Scout player tips"
+msgstr "Skautovi savjeti o igračima"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Accept opens the offer window, so the skip stops there."
+msgstr "„Prihvati” otvara prozor ponude, pa se preskakanje ondje zaustavlja."
+
+#. Option in the menu
+#: Options.cs
+msgid "Staff requests"
+msgstr "Zahtjevi osoblja"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Training, sponsors, transfer budget and equipment. Accept is a promise you still have to keep."
+msgstr "Trening, sponzori, transferni proračun i oprema. „Prihvati” je obećanje koje još moraš ispuniti."
+
+#. Option in the menu
+#: Options.cs
+msgid "Benched players"
+msgstr "Igrači na klupi"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Be patient"
+msgstr "Zatraži strpljenje"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Promise to play"
+msgstr "Obećaj igranje"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Players told to be patient too often ask to leave."
+msgstr "Igrači od kojih prečesto tražiš strpljenje traže odlazak."
+
+#: Options.cs
+msgid "Short starting five"
+msgstr "Nepotpuna početna postava"
+
+#: Options.cs
+msgid "Promise to fill the line-up"
+msgstr "Obećaj popuniti postavu"
+
+#: Options.cs
+msgid "Keep the line-up"
+msgstr "Zadrži postavu"
+
+#: Options.cs
+msgid "You still have to fill all five places. Quality asks if you would need to sign someone. A broken promise hurts morale."
+msgstr "I dalje moraš popuniti svih pet mjesta. Quality te pita ako za to moraš nekoga dovesti. Prekršeno obećanje šteti moralu."
+
+#: Options.cs
+msgid "Inactive starters"
+msgstr "Neaktivni igrači početne postave"
+
+#: Options.cs
+msgid "Promise active starters"
+msgstr "Obećaj aktivnu postavu"
+
+#: Options.cs
+msgid "Keep the starters"
+msgstr "Zadrži početnu postavu"
+
+#: Options.cs
+msgid "You still need every starter to become active or be replaced. A broken promise hurts morale."
+msgstr "I dalje svaki igrač početne postave mora postati aktivan ili biti zamijenjen. Prekršeno obećanje šteti moralu."
+
+#: Options.cs
+msgid "Office complaints"
+msgstr "Pritužbe na ured"
+
+#: Options.cs
+msgid "Promise an upgrade"
+msgstr "Obećaj nadogradnju"
+
+#: Options.cs
+msgid "Keep the office"
+msgstr "Zadrži ured"
+
+#: Options.cs
+msgid "You still have to equip a higher-level office. Quality checks the cost against the shop budget. A broken promise hurts morale."
+msgstr "I dalje moraš opremiti ured više razine. Quality uspoređuje trošak s proračunom za trgovinu. Prekršeno obećanje šteti moralu."
+
+#. Heading
+#: Options.cs
+msgid "Training"
+msgstr "Trening"
+
+#. Option in the menu
+#: Options.cs
+msgid "Training plans"
+msgstr "Planovi treninga"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Fill empty plans"
+msgstr "Popuni prazne planove"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Train weakest skills"
+msgstr "Treniraj najslabije vještine"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Train skills for the role"
+msgstr "Treniraj vještine za ulogu"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Leave to me"
+msgstr "Prepusti meni"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Covers both teams, for each trainer you employ. The last two keep every plan up to date, including ones you set yourself. Training for the role isn't proven to be better."
+msgstr "Vrijedi za obje momčadi, za svakog trenera kojeg zaposliš. Zadnje dvije opcije održavaju sve planove ažurnima, i one koje ti postaviš. Nije dokazano da je trening za ulogu bolji."
+
+#: Options.cs
+msgid "Defer the decision"
+msgstr "Odgodi odluku"
+
+#. Explanation
+#. {0} = plans
+#: Options.cs
+msgid "Set 1 training plan"
+msgid_plural "Set {0} training plans"
+msgstr[0] "Postavljen {0} plan treninga"
+msgstr[1] "Postavljena {0} plana treninga"
+msgstr[2] "Postavljeno {0} planova treninga"
+
+#. Name of a page in the menu, at most 22 letters
+#: PageKeys.cs
+msgid "Hotkeys"
+msgstr "Prečaci"
+
+#. Option in the menu
+#: PageKeys.cs
+msgid "Tab between text boxes"
+msgstr "Tab između tekstnih polja"
+
+#. Explanation under an option
+#: PageKeys.cs
+msgid "While editing, Tab moves to the next box in this window and Shift+Tab to the previous one."
+msgstr "Tijekom uređivanja Tab prelazi na sljedeće polje u ovom prozoru, a Shift+Tab na prethodno."
+
+#. Option in the menu
+#: PageKeys.cs
+msgid "Page hotkeys"
+msgstr "Prečaci za stranice"
+
+#. Explanation under an option
+#: PageKeys.cs
+msgid "Jump to a page with one key. They work whenever you could click that page yourself."
+msgstr "Otvori stranicu jednom tipkom. Prečaci rade kad god tu stranicu možeš i kliknuti."
+
+#. Explanation
+#: PageKeys.cs
+msgid "Click a key to change it, then press the new one. Backspace clears it and Escape cancels."
+msgstr "Klikni tipku koju želiš promijeniti, a zatim pritisni novu. Backspace je briše, a Escape prekida."
+
+#. {0} = twice.Key, {1} = string.Join(T(" and "), twice.Select(k => T(k.Title)))
+#: PageKeys.cs
+msgid "{0} is used for {1}. Only the first will open."
+msgstr "{0} se koristi za: {1}. Otvorit će se samo prva stranica."
+
+#: PageKeys.cs
+msgid "and"
+msgstr "i"
+
+#: PlayerCareer.cs
+msgid "In depth"
+msgstr "Detaljno"
+
+#: PlayerCareer.cs
+msgid "Years"
+msgstr "Godine"
+
+#. {0} = player.Nick
+#: PlayerCareer.cs
+msgid "{0}: career"
+msgstr "{0}: karijera"
+
+#: PlayerCareer.cs
+msgid "Career"
+msgstr "Karijera"
+
+#. Option in the menu
+#: PlayerCareer.cs
+msgid "Player career"
+msgstr "Karijera igrača"
+
+#. Explanation under an option
+#: PlayerCareer.cs
+msgid "A Career button on every player's page, and Career in the menu on a right-click. It opens their rating compared with everyone else, how they do on each map, every year, last matches and accolades."
+msgstr "Gumb „Karijera” na stranici svakog igrača i stavka „Karijera” u izborniku desnog klika. Otvara ocjenu u usporedbi sa svima ostalima, učinak na svakoj mapi, sve godine, zadnje utakmice i priznanja."
+
+#. Explanation
+#: PlayerCareer.cs
+msgid "Open this page from a player's own page."
+msgstr "Otvori ovu stranicu sa stranice igrača."
+
+#. Explanation
+#: PlayerCareer.cs
+msgid "No accolades yet."
+msgstr "Još nema priznanja."
+
+#: PlayerCareer.cs
+msgid "Nothing won yet. This page lists places in the yearly top 20, MVP awards, Majors, tier 1 and tier 2 wins, and second places in tier 2."
+msgstr "Još ništa nije osvojeno. Ovdje su mjesta u godišnjem top 20, MVP titule, osvojeni Majori i turniri razine 1 i razine 2 te druga mjesta na razini 2."
+
+#: PlayerCareer.cs
+msgid "Retired"
+msgstr "U mirovini"
+
+#: PlayerCareer.cs StatisticsPage.cs
+msgid "Free agent"
+msgstr "Slobodan igrač"
+
+#: PlayerCareer.cs
+msgid ", in-game leader"
+msgstr ", IGL"
+
+#. {0} = first.Place
+#: PlayerCareer.cs
+msgid "Top 20, best #{0}"
+msgstr "Top 20, najbolje #{0}"
+
+#: PlayerCareer.cs
+msgid "Top 20 of the year"
+msgstr "Top 20 godine"
+
+#: PlayerCareer.cs
+msgid "Majors won"
+msgstr "Osvojeni Majori"
+
+#: PlayerCareer.cs
+msgid "Tier 1 wins"
+msgstr "Titule razine 1"
+
+#: PlayerCareer.cs
+msgid "Tier 2 wins"
+msgstr "Titule razine 2"
+
+#: PlayerCareer.cs
+msgid "Tier 2 second places"
+msgstr "Druga mjesta na razini 2"
+
+#. Explanation
+#: PlayerCareer.cs
+msgid "Still reading past years, the newest first. No tournament maps so far."
+msgstr "Prošle se godine još učitavaju, počevši od najnovije. Zasad nema mapa na turnirima."
+
+#. Explanation
+#: PlayerCareer.cs
+msgid "No tournament maps yet."
+msgstr "Još nema mapa na turnirima."
+
+#. Below a number, keep it short
+#. {0} = year
+#: PlayerCareer.cs
+msgid "EMTV rating in {0}"
+msgstr "EMTV ocjena u {0}."
+
+#. Below a number, keep it short
+#: PlayerCareer.cs
+msgid "in tier 1 and Majors"
+msgstr "na razini 1 i Majorima"
+
+#: PlayerCareer.cs StatFilters.cs
+msgid "Deaths per round"
+msgstr "Smrti po rundi"
+
+#: PlayerCareer.cs StatFilters.cs
+msgid "Rounds with 2+ kills"
+msgstr "Runde s 2+ ubojstva"
+
+#: PlayerCareer.cs StatFilters.cs
+msgid "Opening duels won"
+msgstr "Dobiveni uvodni dvoboji"
+
+#: PlayerCareer.cs PlayerInDepth.cs StatFilters.cs
+msgid "Clutches won"
+msgstr "Dobiveni clutchevi"
+
+#: PlayerCareer.cs StatFilters.cs
+msgid "AWP kills per round"
+msgstr "AWP ubojstva po rundi"
+
+#. Explanation
+#. {0} = year, {1} = averages.Ends
+#: PlayerCareer.cs
+msgid "The mark on each line is the average in {0}. {1} For deaths, fewer is better."
+msgstr "Oznaka na svakoj crti prosjek je za {0}. godinu. {1} Kod smrti je manje bolje."
+
+#. Explanation
+#. {0} = player.Nick, {1} = EnoughMaps, {2} = year
+#: PlayerCareer.cs
+msgid "{0} played fewer than {1} maps in {2}, so these numbers don't mean much yet."
+msgstr "{0} u {2}. ima manje od {1} mapa, pa ove brojke još ne znače mnogo."
+
+#. Explanation
+#: PlayerCareer.cs
+msgid "Still reading past years, the newest first. The table gets longer each time another year is ready."
+msgstr "Prošle se godine još učitavaju, počevši od najnovije. Tablica se produljuje sa svakom učitanom godinom."
+
+#. {0} = s.Year, {1} = s.All.Rating, {2} = s.All.Maps
+#: PlayerCareer.cs
+msgid "{0}\n{1} in {2} maps"
+msgstr "{0}.\n{1}, mapa: {2}"
+
+#. Column title, at most 8 letters
+#. Column title, at most 10 letters
+#: PlayerCareer.cs PlayerStatisticsTab.cs
+msgid "Year"
+msgstr "Godina"
+
+#. Column title
+#: PlayerCareer.cs StatisticsPage.cs
+msgid "Teams"
+msgstr "Momčadi"
+
+#. Column title, at most 12 letters
+#: PlayerCareer.cs
+msgid "Big events"
+msgstr "Vel. turniri"
+
+#: PlayerCareer.cs
+msgid "Total"
+msgstr "Ukupno"
+
+#. Explanation
+#: PlayerCareer.cs
+msgid "Big events are tier 1 tournaments and Majors, with the rating in those only. Qualifiers and scrims are left out everywhere."
+msgstr "Veliki su turniri oni razine 1 i Majori, a ocjena vrijedi samo za njih. Kvalifikacije i scrimovi nigdje se ne računaju."
+
+#. {0} = LastMatches.Most, {1} = player.Nick
+#: PlayerCareer.cs
+msgid "The last {0} matches {1} played in, with their rating over the whole match. Qualifiers and scrims are left out. Tournaments have a name if they are from this year."
+msgstr "Zadnje utakmice igrača {1} (najviše {0}), s ocjenom za cijelu utakmicu. Kvalifikacije i scrimovi se ne računaju. Turniri imaju naziv ako su od ove godine."
+
+#. {0} = honour.Place
+#: PlayerCareer.cs
+msgid "#{0} in the world"
+msgstr "#{0} na svijetu"
+
+#: PlayerInDepth.cs StatFilters.cs
+msgid "This year"
+msgstr "Ova godina"
+
+#. Explanation
+#. {0} = InDepth.ReadBackTo
+#: PlayerInDepth.cs
+msgid "Still reading old maps, the newest first. So far back to {0}. The numbers change each time another year is ready."
+msgstr "Stare se mape još učitavaju, počevši od najnovijih (zasad do: {0}). Brojke se mijenjaju sa svakom učitanom godinom."
+
+#. Explanation
+#: PlayerInDepth.cs
+msgid "Still reading the maps of this year."
+msgstr "Mape ove godine još se učitavaju."
+
+#. Explanation
+#: PlayerInDepth.cs
+msgid "No maps yet."
+msgstr "Još nema mapa."
+
+#. Explanation
+#: PlayerInDepth.cs
+msgid "No maps yet this year."
+msgstr "Ove godine još nema mapa."
+
+#. Below a number, keep it short
+#: PlayerInDepth.cs
+msgid "rounds"
+msgstr "rundi"
+
+#. Below a number, keep it short
+#. {0} = Written(First(total))
+#: PlayerInDepth.cs
+msgid "first to fight, average {0}"
+msgstr "u uvodnom dvoboju, prosjek {0}"
+
+#. Explanation
+#. {0} = EnoughMaps
+#: PlayerInDepth.cs
+msgid "The averages are of everyone with at least {0} maps."
+msgstr "Prosjeci su za sve s najmanje {0} mapa."
+
+#. Explanation
+#: PlayerInDepth.cs
+msgid "The averages are of everyone who played."
+msgstr "Prosjeci su za sve koji su igrali."
+
+#. Explanation
+#: PlayerInDepth.cs
+msgid "First to fight means the first kill or the first death of a round, and the first kill wins that duel."
+msgstr "U uvodnom je dvoboju onaj tko u rundi ima prvo ubojstvo ili prvi pogine, a dvoboj dobiva onaj s prvim ubojstvom."
+
+#. Explanation
+#: PlayerInDepth.cs
+msgid "Rounds won are the team's, with this player in it. The game keeps kills and damage for a whole map only, so there is no rating for one side, pistol rounds or clutches. Trades and the time to a kill are left out, because skipped matches don't have them or make them up."
+msgstr "Dobivene runde pripadaju momčadi s ovim igračem u postavi. Igra bilježi ubojstva i štetu samo za cijelu mapu, pa nema ocjene za jednu stranu, pištoljske runde ili clutcheve. Tradeovi i vrijeme do ubojstva izostavljeni su jer ih preskočene utakmice nemaju ili ih izmišljaju."
+
+#. Explanation
+#: PlayerInDepth.cs
+msgid "Qualifiers and scrims are left out. A map counts on the day it was played, so a tournament around New Year can make the year differ from the other tabs."
+msgstr "Kvalifikacije i scrimovi se ne računaju. Mapa se računa na dan kad je odigrana, pa se zbog turnira oko Nove godine podaci za godinu mogu razlikovati od drugih kartica."
+
+#: PlayerInDepth.cs
+msgid "Attack rounds won"
+msgstr "Dobivene runde u napadu"
+
+#: PlayerInDepth.cs
+msgid "Defence rounds won"
+msgstr "Dobivene runde u obrani"
+
+#: PlayerInDepth.cs
+msgid "Pistol rounds won"
+msgstr "Dobivene pištoljske runde"
+
+#: PlayerInDepth.cs
+msgid "Opening duels on attack"
+msgstr "Uvodni dvoboji u napadu"
+
+#: PlayerInDepth.cs
+msgid "Opening duels on defence"
+msgstr "Uvodni dvoboji u obrani"
+
+#. Explanation
+#. {0} = FewRounds, which is 20
+#: PlayerInDepth.cs
+msgid "The mark on each line is the average. The ends are the lowest and highest of those with at least {0} such rounds."
+msgstr "Oznaka na svakoj crti je prosjek. Krajevi su najniža i najviša vrijednost među onima s najmanje {0} takvih rundi."
+
+#. Column title
+#: PlayerInDepth.cs
+msgid "Few rounds"
+msgstr "Malo rundi"
+
+#. Column title, at most 11 letters
+#. Column title, at most 10 letters
+#: PlayerInDepth.cs TacticResults.cs
+msgid "Rounds"
+msgstr "Runde"
+
+#. Column title, at most 11 letters
+#. Column title, at most 8 letters
+#. Column title, at most 25 letters
+#: PlayerInDepth.cs StatisticsPage.cs TacticResults.cs WinRecord.cs
+msgid "Won"
+msgstr "Pobjede"
+
+#. Column title, at most 11 letters
+#. Column title, at most 10 letters
+#: PlayerInDepth.cs
+msgid "Average"
+msgstr "Prosjek"
+
+#. Explanation
+#. {0} = FewRounds, which is 20
+#: PlayerInDepth.cs
+msgid "These are grey because there are fewer than {0} rounds of each, so a little luck changes them a lot."
+msgstr "Ovo je sivo jer svake vrste ima manje od {0} rundi, pa i malo sreće mnogo mijenja."
+
+#. Column title
+#. Column title, at most 12 letters
+#: PlayerInDepth.cs TacticResults.cs
+msgid "Map"
+msgstr "Mapa"
+
+#. Column title, at most 12 letters
+#: PlayerInDepth.cs
+msgid "Attack won"
+msgstr "Dob. napad"
+
+#. Column title, at most 12 letters
+#: PlayerInDepth.cs
+msgid "Defence won"
+msgstr "Dob. obrana"
+
+#. Explanation
+#. {0} = FewMaps, which is 5
+#: PlayerInDepth.cs
+msgid "A map played fewer than {0} times is grey, because one good or bad day decides those numbers."
+msgstr "Mapa odigrana manje od {0} puta je siva jer o tim brojkama odlučuje jedan dobar ili loš dan."
+
+#. Column title
+#: PlayerInDepth.cs StatisticsPage.cs
+msgid "Clutches"
+msgstr "Clutchevi"
+
+#. {0} = opponents
+#: PlayerInDepth.cs
+msgid "1 against {0}"
+msgstr "1 protiv {0}"
+
+#. Explanation
+#. {0} = FewRounds, which is 20
+#: PlayerInDepth.cs
+msgid "A kind of clutch played fewer than {0} times is grey, because one round more or less changes it a lot."
+msgstr "Vrsta clutcha odigrana manje od {0} puta je siva jer je jedna runda više ili manje mnogo mijenja."
+
+#. Option in the menu
+#: PlayerStatisticsTab.cs
+msgid "New Statistics tab"
+msgstr "Nova kartica „Statistika”"
+
+#. Explanation under an option
+#: PlayerStatisticsTab.cs
+msgid "On a player's page: their numbers by kind of tournament and time, compared with everyone else, with every tournament and the last matches. Turn it off to get the game's own tab back."
+msgstr "Na stranici igrača: njegove brojke po vrsti turnira i razdoblju, u usporedbi sa svima ostalima, te svi turniri i zadnje utakmice. Isključi za povratak na izvornu karticu igre."
+
+#. Explanation
+#: PlayerStatisticsTab.cs StatisticsPage.cs
+msgid "Older tournaments are still being added up, so the numbers will change."
+msgstr "Stariji turniri još se zbrajaju, pa će se brojke mijenjati."
+
+#. Explanation
+#: PlayerStatisticsTab.cs
+msgid "No maps in these tournaments. Pick more events or a longer time."
+msgstr "Nema mapa na ovim turnirima. Odaberi više turnira ili dulje razdoblje."
+
+#. {0} = line.MapsWon, {1} = line.Stats.Maps
+#: PlayerStatisticsTab.cs
+msgid "{0} of 1 map won."
+msgid_plural "{0} of {1} maps won."
+msgstr[0] "Dobiveno {0} od {1} mape."
+msgstr[1] "Dobiveno {0} od {1} mape."
+msgstr[2] "Dobiveno {0} od {1} mapa."
+
+#. Explanation
+#. {0} = needed
+#: PlayerStatisticsTab.cs StatisticsPage.cs
+msgid "The mark is the average of everyone who played."
+msgid_plural "The mark is the average of everyone with at least {0} maps."
+msgstr[0] "Oznaka je prosjek svih koji imaju najmanje {0} mapu."
+msgstr[1] "Oznaka je prosjek svih koji imaju najmanje {0} mape."
+msgstr[2] "Oznaka je prosjek svih koji imaju najmanje {0} mapa."
+
+#: PlayerStatisticsTab.cs
+msgid "Major"
+msgstr "Major"
+
+#: PlayerStatisticsTab.cs Tournaments.cs
+msgid "Tier 3"
+msgstr "Razina 3"
+
+#: PlayerStatisticsTab.cs Tournaments.cs
+msgid "Tier 4"
+msgstr "Razina 4"
+
+#: PlayerStatisticsTab.cs
+msgid "Tier"
+msgstr "Razina"
+
+#: PlayerStatisticsTab.cs StatisticsPage.cs
+msgid "HS"
+msgstr "HS"
+
+#. {0} = MostMatches, which is 20
+#: PlayerStatisticsTab.cs
+msgid "The last {0} matches in these tournaments. Click one for its details."
+msgstr "Zadnje utakmice na ovim turnirima (najviše {0}). Klikni na utakmicu za detalje."
+
+#. Explanation
+#: PlayerStatisticsTab.cs
+msgid "The graph starts once there are two tournaments. Pick more events or a longer time."
+msgstr "Grafikon počinje kad postoje dva turnira. Odaberi više turnira ili dulje razdoblje."
+
+#. Heading
+#: Plugin.cs StatisticsPage.cs
+msgid "Players"
+msgstr "Igrači"
+
+#. Option in the menu
+#: Plugin.cs
+msgid "Rating closer to HLTV's"
+msgstr "Ocjena bliža HLTV-ovoj"
+
+#. Explanation under an option
+#: Plugin.cs
+msgid "On Squad instead of KDA, on player, match and statistics pages, and for MVPs and the yearly top 20. Morale and prices keep using the game's own rating."
+msgstr "Na stranici „Sastav” umjesto KDA, na stranicama igrača, utakmica i statistike te za MVP titule i godišnji top 20. Moral i cijene i dalje koriste ocjenu same igre."
+
+#. Heading
+#. Column title
+#: Plugin.cs TeamPage.cs
+msgid "World ranking"
+msgstr "Svjetska ljestvica"
+
+#. Option in the menu
+#: Plugin.cs
+msgid "Points before a match"
+msgstr "Bodovi prije utakmice"
+
+#. Explanation under an option
+#: Plugin.cs
+msgid "Shows what a win or a loss would do to your points and place, in the window before a match."
+msgstr "U prozoru prije utakmice prikazuje kako bi pobjeda ili poraz utjecali na tvoje bodove i mjesto."
+
+#. Name of a page in the menu, at most 22 letters
+#: Plugin.cs
+msgid "Look"
+msgstr "Izgled"
+
+#. Option in the menu
+#: Plugin.cs
+msgid "Style"
+msgstr "Stil"
+
+#. Choice in the options menu, at most 28 letters
+#: Plugin.cs
+msgid "System"
+msgstr "Sustav"
+
+#. Explanation under an option
+#: Plugin.cs
+msgid "EM26 looks like the game. System is plain and calm. Every mod that uses Quality's menu follows it."
+msgstr "„EM26” izgleda kao igra. „Sustav” je jednostavan i miran. Slijede ga svi modovi koji koriste izbornik moda Quality."
+
+#. Option in the menu
+#: Plugin.cs
+msgid "Names in the left menu"
+msgstr "Nazivi u lijevom izborniku"
+
+#. Explanation under an option
+#: Plugin.cs
+msgid "A name above each group of buttons on the left, such as Team and Market. The buttons get a little lower to make room."
+msgstr "Naziv iznad svake skupine gumba na lijevoj strani, na primjer „Momčad” i „Tržište”. Gumbi su zbog toga malo niži."
+
+#: Plugin.cs
+msgid "Market"
+msgstr "Tržište"
+
+#: Plugin.cs
+msgid "Competition"
+msgstr "Natjecanje"
+
+#: Plugin.cs
+msgid "Facilities"
+msgstr "Objekti"
+
+#: Plugin.cs
+msgid "Business"
+msgstr "Poslovanje"
+
+#: Plugin.cs
+msgid "If you win"
+msgstr "Ako pobijediš"
+
+#: Plugin.cs
+msgid "If you lose"
+msgstr "Ako izgubiš"
+
+#. Explanation
+#: Roster.cs
+msgid "Still reading past years, so players and dates can still be missing."
+msgstr "Prošle se godine još učitavaju, pa neki igrači i datumi mogu nedostajati."
+
+#. Explanation
+#. {0} = team.Name
+#: Roster.cs
+msgid "Nobody is known to have played for {0} since the career began."
+msgstr "Od početka karijere nije poznat nijedan igrač momčadi {0}."
+
+#. Explanation
+#. {0} = team.Name
+#: Roster.cs
+msgid "Nobody is known to have played for {0} in this time."
+msgstr "Za ovo razdoblje nije poznat nijedan igrač momčadi {0}."
+
+#: Roster.cs
+msgid "In the five, or not known"
+msgstr "U početnoj postavi ili nepoznato"
+
+#: Roster.cs
+msgid "In the five"
+msgstr "U početnoj postavi"
+
+#: Roster.cs
+msgid "On the bench"
+msgstr "Na klupi"
+
+#: Roster.cs
+msgid "Only known to the month"
+msgstr "Poznato samo na razini mjeseca"
+
+#. Button, at most 28 letters
+#. {0} = players.Count
+#: Roster.cs
+msgid "Show all {0}"
+msgstr "Prikaži sve ({0})"
+
+#. Explanation
+#: Roster.cs
+msgid "A bar that fades out has a start or end that isn't known or was before the career, and a paler bar comes from the monthly line-ups, so it is only right to the month."
+msgstr "Traka koja blijedi ima početak ili kraj koji nije poznat ili je bio prije karijere, a bljeđa traka dolazi iz mjesečnih postava, pa je točna samo na razini mjeseca."
+
+#: Roster.cs
+msgid "From:"
+msgstr "Od:"
+
+#. {0} = stay.Start
+#. {0} = stay.End
+#: Roster.cs
+msgid "not known, in the line-up in {0}"
+msgstr "nepoznato, u postavi: {0}"
+
+#: Roster.cs
+msgid "before the career"
+msgstr "prije početka karijere"
+
+#: Roster.cs
+msgid "not known"
+msgstr "nepoznato"
+
+#: Roster.cs
+msgid "To:"
+msgstr "Do:"
+
+#. {0} = Length(stay.Start, stay.End)
+#: Roster.cs
+msgid "at least {0}"
+msgstr "najmanje {0}"
+
+#. {0} = five
+#: Roster.cs
+msgid "In the five: {0}"
+msgstr "U početnoj postavi: {0}"
+
+#. {0} = bench
+#: Roster.cs
+msgid "On the bench: {0}"
+msgstr "Na klupi: {0}"
+
+#. {0} = unknown
+#: Roster.cs
+msgid "Not known: {0}"
+msgstr "Nepoznato: {0}"
+
+#. {0} = club
+#: Roster.cs
+msgid "Came on loan from {0}"
+msgstr "Na posudbi iz {0}"
+
+#. {0} = played
+#: Roster.cs
+msgid "1 map in tournaments"
+msgid_plural "{0} maps in tournaments"
+msgstr[0] "{0} mapa na turnirima"
+msgstr[1] "{0} mape na turnirima"
+msgstr[2] "{0} mapa na turnirima"
+
+#. Explanation
+#: Runway.cs
+msgid "In months, at today's wages. A dash means no fixed costs."
+msgstr "U mjesecima, uz današnje plaće. Crtica znači da nema stalnih troškova."
+
+#: Runway.cs
+msgid "no fixed costs"
+msgstr "nema stalnih troškova"
+
+#: Runway.cs
+msgid "less than a month at today's wages"
+msgstr "manje od mjesec dana uz današnje plaće"
+
+#. {0} = left
+#: Runway.cs
+msgid "1 month at today's wages"
+msgid_plural "{0} months at today's wages"
+msgstr[0] "{0} mjesec uz današnje plaće"
+msgstr[1] "{0} mjeseca uz današnje plaće"
+msgstr[2] "{0} mjeseci uz današnje plaće"
+
+#: SavedPlayers.cs
+msgid "has retired"
+msgstr "u mirovini"
+
+#: SavedPlayers.cs
+msgid "no longer has a club"
+msgstr "više nema klub"
+
+#: SavedPlayers.cs
+msgid "up for loan"
+msgstr "dostupno za posudbu"
+
+#: SavedPlayers.cs
+msgid "up for sale"
+msgstr "na prodaju"
+
+#: SavedPlayers.cs
+msgid "wants to leave"
+msgstr "želi otići"
+
+#. {0} = end
+#: SavedPlayers.cs
+msgid "contract ends on {0}"
+msgstr "ugovor istječe {0}"
+
+#. Email
+#. {0} = LinkFormatter.DisplayName(changed[0].Player)
+#: SavedPlayers.cs
+msgid "News about {0}"
+msgstr "Novosti: {0}"
+
+#. Email
+#. {0} = changed.Count
+#: SavedPlayers.cs
+msgid "News about 1 saved player"
+msgid_plural "News about {0} saved players"
+msgstr[0] "Novosti o {0} spremljenom igraču"
+msgstr[1] "Novosti o {0} spremljena igrača"
+msgstr[2] "Novosti o {0} spremljenih igrača"
+
+#. Email
+#. {0} = string.Join("\n", lines)
+#: SavedPlayers.cs
+msgid "This changed for a player you saved in Scouting:\n\n{0}"
+msgstr "Ovo se promijenilo za igrača kojeg pratiš u Skautingu:\n\n{0}"
+
+#. Email
+#. {0} = string.Join("\n", lines)
+#: SavedPlayers.cs
+msgid "This changed for players you saved in Scouting:\n\n{0}"
+msgstr "Ovo se promijenilo za igrače koje pratiš u Skautingu:\n\n{0}"
+
+#: ScoutWishes.cs
+msgid "Europe (EU)"
+msgstr "Europa (EU)"
+
+#: ScoutWishes.cs
+msgid "CIS"
+msgstr "ZND"
+
+#: ScoutWishes.cs
+msgid "Ukraine (UA)"
+msgstr "Ukrajina (UA)"
+
+#: ScoutWishes.cs
+msgid "North America (NA)"
+msgstr "Sjeverna Amerika (NA)"
+
+#: ScoutWishes.cs
+msgid "Brazil (BR)"
+msgstr "Brazil (BR)"
+
+#: ScoutWishes.cs
+msgid "South America (SA)"
+msgstr "Južna Amerika (SA)"
+
+#: ScoutWishes.cs
+msgid "China (CN)"
+msgstr "Kina (CN)"
+
+#: ScoutWishes.cs
+msgid "Asia (ASIA)"
+msgstr "Azija (ASIA)"
+
+#: ScoutWishes.cs
+msgid "Oceania (OCE)"
+msgstr "Oceanija (OCE)"
+
+#: ScoutWishes.cs
+msgid "Middle East and North Africa (MENA)"
+msgstr "Bliski istok i sjeverna Afrika (MENA)"
+
+#: ScoutWishes.cs
+msgid "Other"
+msgstr "Ostalo"
+
+#: ScoutWishes.cs
+msgid "AWPer"
+msgstr "AWPer"
+
+#: ScoutWishes.cs
+msgid "Rifler"
+msgstr "Rifler"
+
+#: ScoutWishes.cs
+msgid "In-game leader"
+msgstr "IGL"
+
+#: ScoutWishes.cs
+msgid "Support"
+msgstr "Support"
+
+#: ScoutWishes.cs
+msgid "Lurker"
+msgstr "Lurker"
+
+#: ScoutWishes.cs
+msgid "Sniper"
+msgstr "Sniper"
+
+#. Heading
+#: ScoutWishes.cs
+msgid "Scout reports"
+msgstr "Skautski izvještaji"
+
+#. Option in the menu
+#: ScoutWishes.cs
+msgid "Tell the scout what you want"
+msgstr "Reci skautu što želiš"
+
+#. Explanation under an option
+#: ScoutWishes.cs
+msgid "Limits the scout's report every 14 days to the players you pick here. If nobody fits, you get the usual list and the email says so. Tips in Talk stay as they are."
+msgstr "Ograničava skautov izvještaj svakih 14 dana na igrače kakve ovdje odabereš. Ako nitko ne odgovara, dobivaš uobičajeni popis i to piše u e-poruci. Savjeti na stranici „Razgovor” ostaju isti."
+
+#. Explanation
+#: ScoutWishes.cs
+msgid "Regions, as on the Scouting page. Leave them all off for every region."
+msgstr "Regije, kao na stranici „Skauting”. Ostavi sve isključeno za sve regije."
+
+#. Option in the menu
+#: ScoutWishes.cs
+msgid "Age from"
+msgstr "Dob od"
+
+#. Choice in the options menu, at most 28 letters
+#: ScoutWishes.cs
+msgid "Any"
+msgstr "Bilo koja"
+
+#. Option in the menu
+#: ScoutWishes.cs
+msgid "Age to"
+msgstr "Dob do"
+
+#. Explanation
+#: ScoutWishes.cs
+msgid "Roles. One of them is enough. Leave them all off for every role."
+msgstr "Uloge. Dovoljna je jedna od njih. Ostavi sve isključeno za sve uloge."
+
+#: StatFilters.cs
+msgid "Majors and tier 1"
+msgstr "Majori i razina 1"
+
+#: StatFilters.cs
+msgid "All events"
+msgstr "Svi događaji"
+
+#: StatFilters.cs
+msgid "Tier 3 and 4"
+msgstr "Razina 3 i 4"
+
+#: StatFilters.cs TacticResults.cs
+msgid "Last 12 months"
+msgstr "Zadnjih 12 mjeseci"
+
+#: StatFilters.cs TacticResults.cs
+msgid "Last 3 months"
+msgstr "Zadnja 3 mjeseca"
+
+#: StatFilters.cs TacticResults.cs
+msgid "Last 6 months"
+msgstr "Zadnjih 6 mjeseci"
+
+#: StatFilters.cs
+msgid "LAN and online"
+msgstr "LAN i online"
+
+#: StatFilters.cs
+msgid "LAN"
+msgstr "LAN"
+
+#: StatFilters.cs
+msgid "Online"
+msgstr "Online"
+
+#. {0} = Automatic(maps)
+#: StatFilters.cs
+msgid "Automatic ({0})"
+msgstr "Automatski ({0})"
+
+#: StatFilters.cs
+msgid "Headshots"
+msgstr "Headshotovi"
+
+#: StatFilters.cs
+msgid "Maps won"
+msgstr "Dobivene mape"
+
+#: StatisticsPage.cs TeamPage.cs
+msgid "Overview"
+msgstr "Pregled"
+
+#. Button, at most 28 letters
+#: StatisticsPage.cs
+msgid "Compare"
+msgstr "Usporedi"
+
+#: StatisticsPage.cs
+msgid "KPR"
+msgstr "KPR"
+
+#: StatisticsPage.cs
+msgid "Opening"
+msgstr "Uvodni"
+
+#: StatisticsPage.cs
+msgid "AWP"
+msgstr "AWP"
+
+#. Option in the menu
+#: StatisticsPage.cs
+msgid "New Statistics page"
+msgstr "Nova stranica „Statistika”"
+
+#. Explanation under an option
+#: StatisticsPage.cs
+msgid "The best players and teams by kind of tournament and time, the leaders in each number, and two players side by side. Turn it off to get the game's own page back."
+msgstr "Najbolji igrači i momčadi po vrsti turnira i razdoblju, vodeći u svakoj statistici i dva igrača jedan uz drugog. Isključi za povratak na izvornu stranicu igre."
+
+#: StatisticsPage.cs
+msgid "Events"
+msgstr "Turniri"
+
+#: StatisticsPage.cs
+msgid "Time"
+msgstr "Razdoblje"
+
+#: StatisticsPage.cs
+msgid "LAN or online"
+msgstr "LAN ili online"
+
+#: StatisticsPage.cs
+msgid "At least"
+msgstr "Najmanje"
+
+#: StatisticsPage.cs
+msgid "AWPers"
+msgstr "AWPeri"
+
+#: StatisticsPage.cs
+msgid "Riflers"
+msgstr "Rifleri"
+
+#: StatisticsPage.cs
+msgid "In-game leaders"
+msgstr "IGL-ovi"
+
+#: StatisticsPage.cs
+msgid "Any age"
+msgstr "Bilo koja dob"
+
+#: StatisticsPage.cs
+msgid "21 or younger"
+msgstr "21 godina ili manje"
+
+#: StatisticsPage.cs
+msgid "18 or younger"
+msgstr "18 godina ili manje"
+
+#. {0} = needed
+#: StatisticsPage.cs
+msgid "Nobody has played in these tournaments. Pick more events or a longer time."
+msgid_plural "Nobody has played {0} maps in these tournaments. Pick more events, a longer time or fewer maps."
+msgstr[0] "Nitko nije odigrao {0} mapu na ovim turnirima. Odaberi više turnira, dulje razdoblje ili manje mapa."
+msgstr[1] "Nitko nije odigrao {0} mape na ovim turnirima. Odaberi više turnira, dulje razdoblje ili manje mapa."
+msgstr[2] "Nitko nije odigrao {0} mapa na ovim turnirima. Odaberi više turnira, dulje razdoblje ili manje mapa."
+
+#. {0} = needed
+#: StatisticsPage.cs
+msgid "No team has played in these tournaments. Pick more events or a longer time."
+msgid_plural "No team has played {0} maps in these tournaments. Pick more events, a longer time or fewer maps."
+msgstr[0] "Nijedna momčad nije odigrala {0} mapu na ovim turnirima. Odaberi više turnira, dulje razdoblje ili manje mapa."
+msgstr[1] "Nijedna momčad nije odigrala {0} mape na ovim turnirima. Odaberi više turnira, dulje razdoblje ili manje mapa."
+msgstr[2] "Nijedna momčad nije odigrala {0} mapa na ovim turnirima. Odaberi više turnira, dulje razdoblje ili manje mapa."
+
+#. Column title
+#: StatisticsPage.cs
+msgid "Top teams"
+msgstr "Najbolje momčadi"
+
+#. Explanation
+#. {0} = answer.Events, {1} = answer.Maps, {2} = people.Count
+#: StatisticsPage.cs
+msgid "Counted here: {0} tournaments, {1} maps, {2} players with enough maps. Qualifiers and scrims are left out."
+msgstr "Ovdje se računaju – turniri: {0}, mape: {1}, igrači s dovoljno mapa: {2}. Kvalifikacije i scrimovi se ne računaju."
+
+#: StatisticsPage.cs
+msgid "Best aged 21 or younger"
+msgstr "Najbolji do 21 godine"
+
+#. Column title
+#: StatisticsPage.cs
+msgid "Leaders"
+msgstr "Vodeći"
+
+#: StatisticsPage.cs
+msgid "Nobody with this role and age has enough maps. Pick another role or age, more events or fewer maps."
+msgstr "Nitko s ovom ulogom i u ovoj dobi nema dovoljno mapa. Odaberi drugu ulogu ili dob, više turnira ili manje mapa."
+
+#. {0} = listed.Count
+#: StatisticsPage.cs
+msgid "1 player"
+msgid_plural "{0} players"
+msgstr[0] "{0} igrač"
+msgstr[1] "{0} igrača"
+msgstr[2] "{0} igrača"
+
+#. {0} = player.Age
+#: StatisticsPage.cs
+msgid "Age {0}"
+msgstr "Dob: {0}"
+
+#: StatisticsPage.cs TacticResults.cs
+msgid "Attack"
+msgstr "Napad"
+
+#: StatisticsPage.cs TacticResults.cs
+msgid "Defence"
+msgstr "Obrana"
+
+#: StatisticsPage.cs
+msgid "Pistols"
+msgstr "Pištolj"
+
+#: StatisticsPage.cs
+msgid "Titles"
+msgstr "Naslovi"
+
+#. {0} = listed.Count
+#: StatisticsPage.cs
+msgid "1 team"
+msgid_plural "{0} teams"
+msgstr[0] "{0} momčad"
+msgstr[1] "{0} momčadi"
+msgstr[2] "{0} momčadi"
+
+#. {0} = place
+#: StatisticsPage.cs
+msgid "World rank #{0}"
+msgstr "{0}. mjesto na svijetu"
+
+#: StatisticsPage.cs
+msgid "Not ranked"
+msgstr "Bez plasmana"
+
+#. Below a number, keep it short
+#: StatisticsPage.cs
+msgid "titles"
+msgstr "naslovi"
+
+#. Button, at most 28 letters
+#: StatisticsPage.cs
+msgid "Team page"
+msgstr "Stranica momčadi"
+
+#. Explanation
+#: StatisticsPage.cs
+msgid "Only one player has played in these tournaments. Pick more events or a longer time."
+msgstr "Samo je jedan igrač igrao na ovim turnirima. Odaberi više turnira ili dulje razdoblje."
+
+#. Explanation
+#. {0} = needed
+#: StatisticsPage.cs
+msgid "Someone here hasn't played in these tournaments."
+msgid_plural "Someone here has fewer than {0} maps, so these numbers don't mean much yet."
+msgstr[0] "Netko ovdje ima manje od {0} mape, pa ove brojke još ne znače puno."
+msgstr[1] "Netko ovdje ima manje od {0} mape, pa ove brojke još ne znače puno."
+msgstr[2] "Netko ovdje ima manje od {0} mapa, pa ove brojke još ne znače puno."
+
+#: StatisticsPage.cs
+msgid "Search for a player"
+msgstr "Traži igrača"
+
+#. Title of a window
+#: StopSkip.cs
+msgid "Why the skip stopped"
+msgstr "Zašto je preskakanje stalo"
+
+#. Heading
+#: StopSkip.cs
+msgid "Stop the skip when..."
+msgstr "Zaustavi preskakanje kad..."
+
+#. Explanation
+#: StopSkip.cs
+msgid "A message says why. Each reason stops once for each person or budget, and again if it was settled and comes back. Write amounts such as 50000, 200K or 1.5M, or leave them empty for no stop."
+msgstr "Poruka navodi razlog. Svaki razlog zaustavlja jednom za svaku osobu ili proračun, i ponovno ako se riješi pa se vrati. Upiši iznose poput 50000, 200K ili 1.5M ili ostavi prazno da se ne zaustavlja."
+
+#. {0} = budget.Name
+#: StopSkip.cs
+msgid "{0} falls below"
+msgstr "{0} padne ispod"
+
+#. {0} = _budgets.First(b => IsMistake(b.Below)).Below.Value
+#: StopSkip.cs
+msgid "\"{0}\" isn't an amount Quality can read, so the skip doesn't stop for it."
+msgstr "Quality ne može pročitati „{0}” kao iznos, pa se preskakanje zbog toga ne zaustavlja."
+
+#. Option in the menu
+#: StopSkip.cs
+msgid "A contract is about to end"
+msgstr "Ugovor uskoro istječe"
+
+#. Explanation under an option
+#: StopSkip.cs
+msgid "Players and staff, in the main team and the academy. The CEO is left out, because the game renews that contract itself."
+msgstr "Igrači i osoblje, u glavnom sastavu i akademiji. Direktor je izostavljen jer njegov ugovor igra sama produljuje."
+
+#: StopSkip.cs
+msgid "A promise is about to run out"
+msgstr "Obećanje uskoro istječe"
+
+#. Option in the menu
+#: StopSkip.cs
+msgid "Days left"
+msgstr "Još dana"
+
+#. Option in the menu
+#: StopSkip.cs
+msgid "A player's mood falls too low"
+msgstr "Raspoloženje igrača padne prenisko"
+
+#. Explanation under an option
+#: StopSkip.cs
+msgid "Players in the main team and the academy."
+msgstr "Igrači u glavnom sastavu i akademiji."
+
+#. Option in the menu
+#: StopSkip.cs
+msgid "Below"
+msgstr "Ispod"
+
+#. Explanation under an option
+#: StopSkip.cs
+msgid "The game's own steps, from low to high."
+msgstr "Stupnjevi same igre, od niskog do visokog."
+
+#: StopSkip.cs
+msgid "Crushed"
+msgstr "Slomljen"
+
+#: StopSkip.cs
+msgid "Burnout"
+msgstr "Izgorio"
+
+#: StopSkip.cs
+msgid "Irritated"
+msgstr "Razdražen"
+
+#: StopSkip.cs
+msgid "Depressed"
+msgstr "Potišten"
+
+#: StopSkip.cs
+msgid "Nervous"
+msgstr "Nervozan"
+
+#: StopSkip.cs
+msgid "Focused"
+msgstr "Usredotočen"
+
+#: StopSkip.cs
+msgid "Calm"
+msgstr "Smiren"
+
+#: StopSkip.cs
+msgid "Happy"
+msgstr "Sretan"
+
+#: StopSkip.cs
+msgid "Motivated"
+msgstr "Motiviran"
+
+#: StopSkip.cs
+msgid "Charged"
+msgstr "Pun energije"
+
+#. {0} = (now < 0 ? "-" : ""), {1} = Math.Abs(now), {2} = limit
+#: StopSkip.cs
+msgid "{0}${1}, below ${2}"
+msgstr "{0}${1}, ispod ${2}"
+
+#. {0} = ending.Role, {1} = ending.Until, {2} = ending.In
+#: StopSkip.cs
+msgid "{0}, contract ends on {1}, within {2}"
+msgstr "{0}, ugovor istječe {1}, za najviše {2}"
+
+#. {0} = end, {1} = ComingUp.DaysLeft(left)
+#: StopSkip.cs
+msgid "your promise runs out on {0} ({1})"
+msgstr "tvoje obećanje istječe {0} ({1})"
+
+#. {0} = NameOf(mood.CurrentStatus), {1} = NameOf(_mood.Value)
+#: StopSkip.cs
+msgid "mood is {0}, below {1}"
+msgstr "raspoloženje: {0}, ispod: {1}"
+
+#: StopSkip.cs
+msgid "Skip stopped"
+msgstr "Preskakanje zaustavljeno"
+
+#: StopSkip.cs
+msgid "Open page"
+msgstr "Otvori stranicu"
+
+#: StopSkip.cs
+msgid "Show all"
+msgstr "Prikaži sve"
+
+#. Title of a window
+#: Summary.cs
+msgid "Your skip"
+msgstr "Tvoje preskakanje"
+
+#. Heading
+#: Summary.cs
+msgid "After a skip"
+msgstr "Nakon preskakanja"
+
+#. Option in the menu
+#: Summary.cs
+msgid "Show a summary"
+msgstr "Prikaži sažetak"
+
+#. Choice in the options menu, at most 28 letters
+#: Summary.cs
+msgid "Short message"
+msgstr "Kratka poruka"
+
+#. Choice in the options menu, at most 28 letters
+#: Summary.cs
+msgid "Full summary"
+msgstr "Cijeli sažetak"
+
+#. Choice in the options menu, at most 28 letters
+#: Summary.cs
+msgid "Nothing"
+msgstr "Ništa"
+
+#. Explanation under an option
+#: Summary.cs
+msgid "The message has a button for the full summary."
+msgstr "Poruka ima gumb za cijeli sažetak."
+
+#. Option in the menu
+#: Summary.cs
+msgid "Last skip"
+msgstr "Zadnje preskakanje"
+
+#. Button, at most 28 letters
+#: Summary.cs
+msgid "Show summary"
+msgstr "Prikaži sažetak"
+
+#. {0} = ending
+#: Summary.cs
+msgid "A contract is running out"
+msgid_plural "{0} contracts are running out"
+msgstr[0] "{0} ugovor uskoro istječe"
+msgstr[1] "{0} ugovora uskoro istječu"
+msgstr[2] "{0} ugovora uskoro istječe"
+
+#. {0} = Days(report.Days)
+#: Summary.cs
+msgid "{0} skipped"
+msgstr "Preskočeno: {0}"
+
+#. {0} = report.Done.Count
+#: Summary.cs
+msgid "{0} handled for you"
+msgstr "Obavljeno umjesto tebe: {0}"
+
+#. Explanation
+#. {0} = report.From, {1} = report.To, {2} = Days(report.Days)
+#: Summary.cs
+msgid "{0} to {1}, {2}."
+msgstr "{0} do {1}, {2}."
+
+#. Explanation
+#: Summary.cs
+msgid "No change."
+msgstr "Bez promjene."
+
+#. {0} = DataTeams.Get(first ? match.Team1Id : match.Team2Id)?.Name, {1} = DataTeams.Get(first ? match.Team2Id : match.Team1Id)?.Name
+#: Summary.cs
+msgid "{0} against {1}"
+msgstr "{0} protiv {1}"
+
+#. {0} = us, {1} = them
+#: Summary.cs
+msgid "Won {0}-{1}"
+msgstr "Pobjeda {0}-{1}"
+
+#. {0} = us, {1} = them
+#: Summary.cs
+msgid "Lost {0}-{1}"
+msgstr "Poraz {0}-{1}"
+
+#. Explanation
+#: Summary.cs
+msgid "None played."
+msgstr "Nema odigranih."
+
+#. Heading
+#: Summary.cs
+msgid "Contracts running out"
+msgstr "Ugovori koji istječu"
+
+#. {0} = e.In
+#: Summary.cs
+msgid "in {0}"
+msgstr "za {0}"
+
+#. Heading
+#: Summary.cs
+msgid "Handled for you"
+msgstr "Obavljeno umjesto tebe"
+
+#. Explanation
+#. {0} = same.Key, {1} = same.Count()
+#: Summary.cs
+msgid "{0} (1 time)"
+msgid_plural "{0} ({1} times)"
+msgstr[0] "{0} ({1} put)"
+msgstr[1] "{0} ({1} puta)"
+msgstr[2] "{0} ({1} puta)"
+
+#. Explanation
+#: Summary.cs
+msgid "Nothing needed an answer."
+msgstr "Ništa nije tražilo odgovor."
+
+#: TacticResults.cs
+msgid "Last month"
+msgstr "Zadnji mjesec"
+
+#: TacticResults.cs
+msgid "Pistol"
+msgstr "Pištolj"
+
+#: TacticResults.cs
+msgid "Eco"
+msgstr "Eco"
+
+#: TacticResults.cs
+msgid "Force buy"
+msgstr "Force buy"
+
+#: TacticResults.cs
+msgid "Semi-buy"
+msgstr "Semi-buy"
+
+#: TacticResults.cs
+msgid "Full buy"
+msgstr "Full buy"
+
+#. Option in the menu
+#: TacticResults.cs
+msgid "How your tactics do"
+msgstr "Učinak tvojih taktika"
+
+#: TacticResults.cs
+msgid "Tactic results"
+msgstr "Rezultati taktika"
+
+#. Heading
+#: TacticResults.cs
+msgid "Tactics"
+msgstr "Taktike"
+
+#. Explanation under an option
+#: TacticResults.cs
+msgid "A page below Strategies with how often each tactic wins rounds, by map, side and what the opponent bought. Only counts matches you watched."
+msgstr "Stranica ispod stavke „Strategije” koja prikazuje koliko često svaka taktika dobiva runde, prema mapi, strani i kupnji protivnika. Računaju se samo gledane utakmice."
+
+#. Explanation
+#: TacticResults.cs
+msgid "Still counting rounds."
+msgstr "Runde se još zbrajaju."
+
+#: TacticResults.cs
+msgid "All maps"
+msgstr "Sve mape"
+
+#. Explanation
+#: TacticResults.cs
+msgid "No rounds from watched matches in this period."
+msgstr "U ovom razdoblju nema rundi iz gledanih utakmica."
+
+#. Explanation
+#. {0} = _skipped
+#: TacticResults.cs
+msgid "1 round from skipped matches is left out. There the game works out the round first and then notes down one of your tactics at random, so it says nothing about the tactic."
+msgid_plural "{0} rounds from skipped matches are left out. There the game works out the round first and then notes down one of your tactics at random, so it says nothing about the tactic."
+msgstr[0] "Izostavljena je {0} runda iz preskočenih utakmica. U njima igra prvo izračuna rundu, a zatim nasumično zabilježi jednu od tvojih taktika, pa to ništa ne govori o taktici."
+msgstr[1] "Izostavljene su {0} runde iz preskočenih utakmica. U njima igra prvo izračuna rundu, a zatim nasumično zabilježi jednu od tvojih taktika, pa to ništa ne govori o taktici."
+msgstr[2] "Izostavljeno je {0} rundi iz preskočenih utakmica. U njima igra prvo izračuna rundu, a zatim nasumično zabilježi jednu od tvojih taktika, pa to ništa ne govori o taktici."
+
+#. Explanation
+#: TacticResults.cs
+msgid "Practice matches you watched count too. The game keeps the last 30,000 rounds of all your careers together, so the oldest can be missing."
+msgstr "Računaju se i gledane trening utakmice. Igra čuva zadnjih 30.000 rundi svih tvojih karijera zajedno, pa najstarije mogu nedostajati."
+
+#. Explanation
+#: TacticResults.cs
+msgid "No rounds on this side."
+msgstr "Nema rundi na ovoj strani."
+
+#. Column title
+#: TacticResults.cs
+msgid "Tactic"
+msgstr "Taktika"
+
+#: TacticResults.cs
+msgid "Deleted tactic"
+msgstr "Izbrisana taktika"
+
+#. Explanation
+#. {0} = FewRounds, which is 20
+#: TacticResults.cs
+msgid "The last five columns are the rounds won against what the opponent bought. Numbers from fewer than {0} rounds are grey and stay at the bottom when you sort by them."
+msgstr "Zadnjih pet stupaca prikazuje dobivene runde prema kupnji protivnika. Brojke iz manje od {0} rundi su sive i ostaju na dnu kad po njima sortiraš."
+
+#: TeamPage.cs
+msgid "Roster"
+msgstr "Sastav"
+
+#: TeamPage.cs
+msgid "Trophies"
+msgstr "Trofeji"
+
+#. {0} = ErsHistory.TeamOf(page).Name
+#: TeamPage.cs
+msgid "{0}: overview"
+msgstr "{0}: pregled"
+
+#. Option in the menu
+#: TeamPage.cs
+msgid "Team overview"
+msgstr "Pregled momčadi"
+
+#. Explanation under an option
+#: TeamPage.cs
+msgid "A page about any team, with its line-up, ranking, matches, roster over the years and trophies. Open it with Overview on Squad or beside the ERS graph on Organization and Statistics."
+msgstr "Stranica o bilo kojoj momčadi, s postavom, plasmanom, utakmicama, sastavom kroz godine i trofejima. Otvori je gumbom „Pregled” na stranici „Sastav” ili uz ERS grafikon na stranicama „Organizacija” i „Statistika”."
+
+#. Explanation
+#: TeamPage.cs
+msgid "No trophies yet."
+msgstr "Još nema trofeja."
+
+#. Explanation
+#: TeamPage.cs
+msgid "Nobody is in the line-up."
+msgstr "U postavi nema nikoga."
+
+#. Explanation
+#: TeamPage.cs
+msgid "The game notes the ranking once a month, so the time in the top 30 is in months and not in weeks."
+msgstr "Igra bilježi ljestvicu jednom mjesečno, pa je vrijeme u top 30 u mjesecima, a ne u tjednima."
+
+#. {0} = there, {1} = months.Count
+#: TeamPage.cs
+msgid "{0} of 1 month"
+msgid_plural "{0} of {1} months"
+msgstr[0] "{0} od {1} mjeseca"
+msgstr[1] "{0} od {1} mjeseca"
+msgstr[2] "{0} od {1} mjeseci"
+
+#. {0} = top
+#: TeamPage.cs
+msgid "{0} so far"
+msgstr "{0} dosad"
+
+#: TeamPage.cs
+msgid "World rank"
+msgstr "Mjesto na svijetu"
+
+#. {0} = Top, which is 30
+#: TeamPage.cs
+msgid "In the top {0}"
+msgstr "U top {0}"
+
+#: TeamPage.cs
+msgid "Average age"
+msgstr "Prosječna dob"
+
+#: TeamPage.cs
+msgid "Coach"
+msgstr "Trener"
+
+#: TeamPage.cs
+msgid "No maps this year"
+msgstr "Ove godine nema mapa"
+
+#. {0} = year.Rating
+#: TeamPage.cs
+msgid "Rating {0} this year"
+msgstr "Ocjena {0} ove godine"
+
+#. Explanation
+#: TeamPage.cs
+msgid "No coming matches yet. A team that goes through to the next stage of a tournament is listed again once that stage has started."
+msgstr "Još nema nadolazećih utakmica. Momčad koja prođe u sljedeću fazu turnira ponovno je na popisu kad ta faza počne."
+
+#. Column title
+#: TeamPage.cs
+msgid "Coming match"
+msgstr "Nadolazeća utakmica"
+
+#. Column title, at most 12 letters
+#: TeamPage.cs
+msgid "Format"
+msgstr "Format"
+
+#: TeamPage.cs
+msgid "Not drawn yet"
+msgstr "Još nije izvučeno"
+
+#. {0} = (int)maps
+#: TeamPage.cs
+msgid "Best of {0}"
+msgstr "Best of {0}"
+
+#. Explanation
+#: TeamPage.cs
+msgid "Without a format, the date is the day the tournament starts."
+msgstr "Ako nema formata, datum je dan početka turnira."
+
+#. {0} = LastMatches.Most
+#: TeamPage.cs
+msgid "The last {0} matches. Qualifiers and scrims are left out."
+msgstr "Zadnje utakmice (najviše {0}). Kvalifikacije i scrimovi se ne računaju."
+
+#. {0} = tournament.Name
+#: TeamPage.cs
+msgid "{0}, if they qualify"
+msgstr "{0}, ako se kvalificiraju"
+
+#: TeamPage.cs
+msgid "Nothing won yet. This page lists Majors, tier 1 and tier 2 wins, and second places in tier 2."
+msgstr "Još ništa nije osvojeno. Ovdje su osvojeni Majori i turniri razine 1 i razine 2 te druga mjesta na razini 2."
+
+#. Explanation
+#. {0} = older
+#: TeamPage.cs
+msgid "The game doesn't say which tournaments 1 older win was in, so it isn't listed."
+msgid_plural "The game doesn't say which tournaments {0} older wins were in, so they aren't listed."
+msgstr[0] "Igra ne navodi na kojem je turniru ostvarena {0} starija pobjeda, pa nije na popisu."
+msgstr[1] "Igra ne navodi na kojim su turnirima ostvarene {0} starije pobjede, pa nisu na popisu."
+msgstr[2] "Igra ne navodi na kojim je turnirima ostvareno {0} starijih pobjeda, pa nisu na popisu."
+
+#. Explanation
+#: Tournaments.cs
+msgid "Answers invitations when you press Continue or skip. A team can only be in one tournament at a time, so better tiers come first. If both teams are invited to the same one, the main team gets it, unless a cheat lets both in."
+msgstr "Odgovara na pozivnice kad pritisneš „Nastavi” ili preskačeš dane. Momčad može biti samo na jednom turniru odjednom, pa bolje razine imaju prednost. Ako su obje momčadi pozvane na isti turnir, ide glavni sastav, osim ako cheat pušta obje."
+
+#. Option in the menu
+#: Tournaments.cs
+msgid "Wait for a better tier"
+msgstr "Čekaj bolju razinu"
+
+#. Explanation under an option
+#: Tournaments.cs
+msgid "Skips a tournament if a better tier you accept opens within this time and the two would clash."
+msgstr "Preskače turnir ako se u tom roku otvori turnir bolje razine koju prihvaćaš, a termini bi im se preklapali."
+
+#. Title of a window
+#: Welcome.cs
+msgid "Welcome to Quality"
+msgstr "Dobro došli u Quality"
+
+#. Option in the menu
+#: Welcome.cs
+msgid "Answer the simplest prompts for me"
+msgstr "Odgovaraj umjesto mene na najjednostavnije upite"
+
+#. Button, at most 28 letters
+#: Welcome.cs
+msgid "Quick setup"
+msgstr "Brzo postavljanje"
+
+#. Explanation
+#: Welcome.cs
+msgid "Quality can answer routine prompts for you when you press Continue or skip, and it adds ratings, statistics and new pages. It answers nothing until you choose it. You find everything under Settings, then Quality."
+msgstr "Quality može umjesto tebe odgovarati na uobičajene upite kad pritisneš „Nastavi” ili preskačeš dane, a dodaje i ocjene, statistiku i nove stranice. Ne odgovara ni na što dok to ne odabereš. Sve ćeš pronaći pod „Postavke”, zatim „Quality”."
+
+#. Explanation under an option
+#: Welcome.cs
+msgid "Sets three answers. Income and sponsor emails: Confirm. Sponsor goal rewards: Claim. Sick or injured: Acknowledge. They cost nothing, and everything else stays on \"Ask me\"."
+msgstr "Postavlja tri odgovora. „E-poruke o prihodima i sponzorima”: „Potvrdi”. „Nagrade za sponzorske ciljeve”: „Preuzmi”. „Bolesni ili ozlijeđeni”: „Primi na znanje”. Ne koštaju ništa, a sve ostalo ostaje na „Pitaj me”."
+
+#. Option in the menu
+#: Welcome.cs
+msgid "Pick each answer myself"
+msgstr "Svaki odgovor biram ja"
+
+#. Button, at most 28 letters
+#: Welcome.cs
+msgid "Choose myself"
+msgstr "Biram ja"
+
+#. Explanation under an option
+#: Welcome.cs
+msgid "Opens Quality's options."
+msgstr "Otvara opcije za Quality."
+
+#. Option in the menu
+#: Welcome.cs
+msgid "Leave it as it is"
+msgstr "Ostavi kako jest"
+
+#. Button, at most 28 letters
+#: Welcome.cs
+msgid "Keep asking me"
+msgstr "Nastavi me pitati"
+
+#. Explanation under an option
+#: Welcome.cs
+msgid "Changes nothing. You still get every prompt, and can choose answers later."
+msgstr "Ne mijenja ništa. I dalje dobivaš svaki upit, a odgovore možeš odabrati kasnije."
+
+#: WinChance.cs
+msgid "Team power"
+msgstr "Snaga momčadi"
+
+#: WinChance.cs
+msgid "Home advantage"
+msgstr "Prednost domaćeg terena"
+
+#: WinChance.cs
+msgid "Form"
+msgstr "Forma"
+
+#: WinChance.cs
+msgid "Language cohesion"
+msgstr "Jezična povezanost"
+
+#: WinChance.cs
+msgid "Recent results"
+msgstr "Nedavni rezultati"
+
+#: WinChance.cs
+msgid "Prestige"
+msgstr "Prestiž"
+
+#: WinChance.cs
+msgid "A cheat or another mod changes this match, so the game's own numbers wouldn't explain it."
+msgstr "Cheat ili drugi mod mijenja ovu utakmicu, pa je brojke same igre ne bi objasnile."
+
+#: WinChance.cs
+msgid "The game's numbers couldn't be read. The log says why."
+msgstr "Brojke igre nije moguće pročitati. Razlog je u zapisniku."
+
+#. Explanation
+#. {0} = ours, {1} = _limit
+#: WinChance.cs
+msgid "The game adds up these points for each map and turns them into the percentage. Plus is good for {0}. Everything except team power and home advantage counts for at most {1} points together."
+msgstr "Igra zbraja ove bodove za svaku mapu i pretvara ih u postotak. Plus ide u korist momčadi {0}. Sve osim snage momčadi i prednosti domaćeg terena zajedno vrijedi najviše {1} bodova."
+
+#. Column title
+#: WinChance.cs
+msgid "Difference"
+msgstr "Razlika"
+
+#. Explanation
+#: WinChance.cs
+msgid "Added on each map. All maps of the pool are here, because this doesn't tell which ones will be played."
+msgstr "Dodaje se na svakoj mapi. Ovdje su sve mape iz poola jer se odavde ne vidi koje će se igrati."
+
+#. Column title, at most 25 letters
+#: WinChance.cs
+msgid "Map training"
+msgstr "Trening mapa"
+
+#. Column title, at most 25 letters
+#: WinChance.cs
+msgid "Favourite map"
+msgstr "Omiljena mapa"
+
+#. Explanation
+#. {0} = played, {1} = Enough, which is 10, {2} = notes.ChancesFrom
+#: WinRecord.cs
+msgid "{0} of the {1} matches needed to compare the game's win chance with your results have been counted since {2}."
+msgstr "Za usporedbu šanse za pobjedu u igri s tvojim rezultatima treba {1} utakmica. Od {2} dosad ih je ubrojeno {0}."
+
+#. Explanation
+#. {0} = notes.ChancesFrom
+#: WinRecord.cs
+msgid "Your main team's matches since {0}. Expected is how many wins the game's chances add up to. A few matches can be far off by luck alone."
+msgstr "Utakmice tvog glavnog sastava od {0} nadalje. „Očekivano” je broj pobjeda koji daje zbroj šansi iz igre. Kod malo utakmica odstupanje može biti veliko i zbog same sreće."
+
+#. Column title, at most 24 letters
+#: WinRecord.cs
+msgid "Win chance"
+msgstr "Šansa za pobjedu"
+
+#. Column title
+#: WinRecord.cs
+msgid "Expected"
+msgstr "Očekivano"
+
+#. {0} = step * 10, {1} = step * 10 + 10
+#: WinRecord.cs
+msgid "{0}% to {1}%"
+msgstr "{0}% do {1}%"
+
+#: WinRecord.cs
+msgid "All"
+msgstr "Sve"

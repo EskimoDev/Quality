@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using UnityEngine;
 
 namespace QualityLib;
 
@@ -15,21 +16,40 @@ public static class Rankings
     public static IReadOnlyList<RankingMonth> History(DataTeam team)
     {
         var months = new List<RankingMonth>();
-        if (team.ERSData?.History is not { Count: > 0 } own) return months;
-        var others = new List<Il2CppSystem.Collections.Generic.List<float>>();
-        foreach (var other in DataTeams.ERSTable()) if (other.Id != team.Id && other.ERSData?.History is { } history) others.Add(history);
+        var all = Read();
+        if (!all.TryGetValue(team.Id, out var own)) own = PointsOf(team);
+        var others = all.Where(other => other.Key != team.Id).Select(other => other.Value).ToList();
 
         var today = GlobalValues.CurrentDate;
         var month = new DateTime(today.Year, today.Month, 1);
-        for (var ago = own.Count - 1; ago >= 0; ago--)
+        for (var ago = own.Length - 1; ago >= 0; ago--)
         {
-            var points = own[own.Count - 1 - ago];
+            var points = own[^(ago + 1)];
             if (points <= 0) continue; // The game fills months it knows nothing about with zero.
-            var place = 1;
-            foreach (var history in others) if (history.Count > ago && history[history.Count - 1 - ago] > points) place++;
+            var place = 1 + others.Count(other => other.Length > ago && other[^(ago + 1)] > points);
             months.Add(new(month.AddMonths(-ago), (int)points, place) { IsExact = true });
         }
         return months;
+    }
+
+    // Every place takes the points of all teams, and a graph asks for many teams in a row. Reading them from the game is the slow part.
+    private static (int Frame, Dictionary<string, float[]> Points) _read = (-1, new());
+
+    private static Dictionary<string, float[]> Read()
+    {
+        if (_read.Frame == Time.frameCount) return _read.Points;
+        var points = new Dictionary<string, float[]>();
+        foreach (var team in DataTeams.ERSTable()) points[team.Id] = PointsOf(team);
+        _read = (Time.frameCount, points);
+        return points;
+    }
+
+    private static float[] PointsOf(DataTeam team)
+    {
+        if (team.ERSData?.History is not { Count: > 0 } history) return Array.Empty<float>();
+        var points = new float[history.Count];
+        for (var i = 0; i < points.Length; i++) points[i] = history[i];
+        return points;
     }
 
     /// <summary>

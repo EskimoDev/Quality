@@ -29,8 +29,21 @@ internal static class Shots
     /// <summary>The pictures of the last run, in order. The warnings are about the whole page, and are with its first picture.</summary>
     internal static readonly List<Picture> Taken = new();
 
-    internal static void Register() => TestCommands.Register("shots",
+    internal static void Register()
+    {
+        TestCommands.Register("fits", "fits: lists every text on screen that is cut off.", _ => { PrintWhatDoesNotFit(); return Enumerable.Empty<Wait>(); });
+        TestCommands.Register("shots",
         "shots [em26|system|both] [filter]: saves a picture of every page of the menu, of mods and of Quality in BepInEx/shots, and warns about text that doesn't fit, rows that overlap and errors. The filter is part of a page's name, such as menu: or home.", Run);
+    }
+
+    internal static void PrintWhatDoesNotFit()
+    {
+        foreach (var text in new[] { Overlay.Root, MainWindows._instance.transform }.SelectMany(r => r.GetComponentsInChildren<TMP_Text>()).Where(t => t.isActiveAndEnabled && t.color.a > 0.05f))
+        {
+            if (!Fits(text)) TestCommands.Print($"cut off: {Short(text.text)} [{text.transform.parent?.name}, {text.rectTransform.rect.width:0} wide]");
+            if (TranslationTests.MissingLetters(text) is { Length: > 0 } letters) TestCommands.Print($"no letters {letters}: {Short(text.text)}");
+        }
+    }
 
     private static IEnumerable<Wait> Run(string[] words)
     {
@@ -102,6 +115,7 @@ internal static class Shots
         if (hasQuality)
         {
             all.Add(new("Window: Contracts", () => Opened(() => PressRow("Contracts", "Offer renewals to players and staff"), () => IsWindow("Contracts"))));
+            all.Add(new("Window: Welcome to Quality", () => Opened(() => PressRow("Skip day", "Answer the simplest prompts for me"), () => IsWindow("Welcome to Quality"))));
             all.Add(new("Window: Your skip", () => Opened(() =>
             {
                 Skips.Last ??= ExampleSkip();
@@ -109,6 +123,8 @@ internal static class Shots
             }, () => IsWindow("Your skip")), () => Skips.Last = skip));
             all.Add(new("Window: Match report", () => OpenMatch(report: true), CloseMatch));
         }
+
+        all.Add(new("Window: Your progress is not saved", () => Opened(() => HarmonyLib.AccessTools.Method(typeof(Autosaves), "Ask").Invoke(null, null), () => IsWindow("Your progress is not saved"))));
 
         foreach (var page in ModPages.All)
             all.Add(new($"Page: {page.Name}", () => Opened(() => { if (page.Button == null) page.Open(BuiltInCommands.Player()); else page.Open(); }, () => GamePages.Current == page.Name)));
@@ -119,6 +135,8 @@ internal static class Shots
             all.Add(GamePage("squad"));
             all.Add(GamePage("staffsquad"));
             all.Add(new("Game: Statistics", OpenStatistics));
+            foreach (var tab in new[] { "Overview", "Players", "Teams", "Compare" }) all.Add(new($"Statistics: {tab}", () => OpenStatisticsTab(tab)));
+            all.Add(new("Statistics: of a player", OpenPlayerStatistics));
             all.Add(new("Game: Player", OpenPlayer));
             all.Add(new("Game: Tournament statistics", OpenTournament));
         }
@@ -156,6 +174,29 @@ internal static class Shots
         yield return Wait.Until(() => Current<StatisticWindow>() != null, "the statistics", 5f);
         yield return Wait.Pause(0.5f);
         Current<StatisticWindow>().ShowPlayers();
+    }
+
+    private static IEnumerable<Wait> OpenStatisticsTab(string tab)
+    {
+        GamePages.Open("home");
+        yield return Wait.Pause(0.5f);
+        GamePages.Open("statistic");
+        var name = $"Tab {Translations.Of(Quality).Text(tab)}";
+        Button? Find() => MainWindows._instance._currentWindow.GetComponentsInChildren<Button>().FirstOrDefault(b => b.name == name);
+        yield return Wait.Until(() => Find() != null && !Statistics.IsReading, $"the tab {tab}", 30f);
+        yield return Wait.Pause(0.5f);
+        Find()!.onClick.Invoke();
+        yield return Wait.Pause(0.5f);
+    }
+
+    private static IEnumerable<Wait> OpenPlayerStatistics()
+    {
+        GamePages.Open("home");
+        yield return Wait.Pause(0.5f);
+        GamePages.OpenPlayerStatistics(BuiltInCommands.Player());
+        yield return Wait.Pause(1f);
+        yield return Wait.Until(() => !Statistics.IsReading, "the statistics", 30f);
+        yield return Wait.Pause(0.5f);
     }
 
     private static IEnumerable<Wait> OpenPlayer()
@@ -320,6 +361,7 @@ internal static class Shots
         {
             var shown = Shown();
             if (ModPages.All.Any(p => p.Name == GamePages.Current) && !GamePages.IsCovered()) roots.Add(shown);
+            else if (GamePages.Current is "statistic" && !GamePages.IsCovered()) roots.Add(shown);
             else roots.AddRange(shown.GetComponentsInChildren<RectTransform>().Where(r => r.name is "QualityPanel" or "QualityMatchPanel"));
         }
         var found = new List<string>();

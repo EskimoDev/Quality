@@ -16,7 +16,7 @@ internal static class NextVersionTests
     internal static void Register()
     {
         Tests.BuiltIn("skip day: a raise leaves room for the academy's wages", Mod, RaiseWithAcademy, fresh: true);
-        Tests.BuiltIn("home: coming up, a deal that waits past its date", Mod, WaitingDeal, fresh: true, applies: StatsTests.HomeApplies);
+        Tests.BuiltIn("home: coming up, a deal that waits past its date", Mod, WaitingDeal, fresh: true);
         Tests.BuiltIn("ers history: a year with months missing", Mod, MissingMonths, fresh: true);
     }
 

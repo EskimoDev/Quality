@@ -14,7 +14,19 @@ public enum HomeColumn { Left, Middle, Right }
 /// <summary>Adds panels to the game's Home page, between its own ones and in the same look.</summary>
 public static class HomePanels
 {
-    internal sealed record Entry(string ModId, string Title, HomeColumn Column, Func<bool> IsShown, Action<Panel> Draw, int Order, Func<int>? State = null, Func<bool>? InPlace = null);
+    internal sealed record Entry(string ModId, string Title, HomeColumn Column, Func<bool> IsShown, Action<Panel> Draw, int Order, Func<int>? State = null, Func<bool>? InPlace = null)
+    {
+        /// <summary>What a saved layout calls the panel, so it must stay the same in every language and version.</summary>
+        internal string Id { get; init; } = NameOf(ModId, Title);
+
+        /// <summary>The sizes it can have on an arranged Home, smallest first. The first one is what it gets when it is added.</summary>
+        internal IReadOnlyList<HomeSize> Sizes { get; init; } = new[] { HomeSize.Medium, HomeSize.Large };
+
+        /// <summary>Fills the panel for the room of a size. Null means it draws all it has, and a place too small for that scrolls.</summary>
+        internal Action<Panel, HomeSize>? DrawSized { get; init; }
+
+        internal static string NameOf(string modId, string id) => $"{modId}.{id}".Replace(',', '-').Replace('=', '-');
+    }
 
     internal static readonly List<Entry> All = new();
 
@@ -47,8 +59,73 @@ public static class HomePanels
         All.Add(new(modId, title, HomeColumn.Left, isShown, draw, order, InPlace: inPlace));
     }
 
+    /// <summary>
+    /// Adds a panel that fits itself to the room it gets when players arrange Home themselves, see <see cref="Arrange"/>. Otherwise it is
+    /// between the others in its column, as with the other ways to add one.
+    /// </summary>
+    /// <param name="id">A short name in English that never changes. A player's layout is saved with it.</param>
+    /// <param name="sizes">The sizes it can have, smallest first. The first one is what it gets when a player adds it.</param>
+    /// <param name="isShown">Asked where Home isn't arranged. On an arranged Home the player's layout says which panels are there.</param>
+    /// <param name="draw">Fills the panel. With a size, the content must not be higher than <see cref="Room"/> of it. Null means there is no limit.</param>
+    public static void Add(string modId, string id, string title, HomeColumn column, HomeSize[] sizes, Func<bool> isShown, Action<Panel, HomeSize?> draw, Func<int>? state = null, int order = 0)
+    {
+        Plugin.Need(Mark("panels on the Home page"), typeof(HomePatch));
+        All.Add(Sized(new(modId, title, column, isShown, panel => draw(panel, null), order, state), id, sizes, draw));
+    }
+
+    /// <summary>The same for a panel that can take the place of Organization where Home isn't arranged.</summary>
+    public static void AddInsteadOfOrganization(string modId, string id, string title, HomeSize[] sizes, Func<bool> isShown, Func<bool> inPlace, Action<Panel, HomeSize?> draw, int order = 0)
+    {
+        Plugin.Need(Mark("panels on the Home page"), typeof(HomePatch));
+        All.Add(Sized(new(modId, title, HomeColumn.Left, isShown, panel => draw(panel, null), order, InPlace: inPlace), id, sizes, draw));
+    }
+
+    private static Entry Sized(Entry entry, string id, HomeSize[] sizes, Action<Panel, HomeSize?> draw) =>
+        entry with { Id = Entry.NameOf(entry.ModId, id), Sizes = sizes, DrawSized = (panel, size) => draw(panel, size) };
+
+    /// <summary>How high the content of a panel can be at a size, in the same units as <see cref="Panel.Box"/>. It is always 480 wide.</summary>
+    public static float Room(HomeSize size) => (int)size * 200f - 75f;
+
+    internal sealed record Arrangement(string ModId, Func<bool> IsOn, Func<string> Read, Action<string> Save, string Start, Action? TurnOff);
+    internal static Arrangement? Arranged { get; set; }
+
+    /// <summary>Whether the panels a player had on Home before find a place on it when they haven't arranged it yet.</summary>
+    internal static bool CarryOver { get; set; } = true;
+
+    /// <summary>
+    /// Lets players arrange Home. Every panel and every part of the game's own page then has a fixed place, and an edit mode moves them.
+    /// Only one mod can do this.
+    /// </summary>
+    /// <param name="isOn">False leaves Home as the game has it, with the panels between its parts.</param>
+    /// <param name="read">The saved layout. Empty until the player has changed something.</param>
+    /// <param name="save">Keeps the layout, for example in a setting.</param>
+    /// <param name="start">The layout to begin with and to go back to, in the same form as a saved one. The game's own parts are called game.organization, game.featured, game.today, game.results and game.ranking.</param>
+    /// <param name="keepShown">Until the player has changed something, panels that are on and not in <paramref name="start"/> go to the second page, and those that are off are left out. False uses <paramref name="start"/> as it is.</param>
+    /// <param name="turnOff">Makes <paramref name="isOn"/> false, for a player who wants the game's own page back. Without it, the edit mode doesn't offer that.</param>
+    public static void Arrange(string modId, Func<bool> isOn, Func<string> read, Action<string> save, string start, bool keepShown = true, Action? turnOff = null)
+    {
+        Plugin.Need(Mark("panels on the Home page"), typeof(HomePatch));
+        Plugin.Need(Mark("Continue while Home is edited"), typeof(ContinueWhileEditingPatch));
+        (Arranged, CarryOver) = (new(modId, isOn, read, save, start, turnOff), keepShown);
+    }
+
+    /// <summary>True while an arranged Home is on screen and isn't being edited yet, for a button that calls <see cref="Edit"/>.</summary>
+    public static bool CanEdit => GamePages.Current == "home" && HomeGrid.Layer != null && !HomeEditor.IsOpen;
+
+    /// <summary>
+    /// Lets the player move the panels of an arranged Home, see <see cref="Arrange"/>. Closes the options menu and opens Home first if that
+    /// is needed. Does nothing where Home isn't arranged.
+    /// </summary>
+    public static void Edit()
+    {
+        ModMenu.Close();
+        if (GamePages.Current == "home") HomeEditor.Open();
+        else if (GamePages.Open("home")) GamePages.WhenFree("home", HomeEditor.Open);
+    }
+
     private sealed record RankingTab(string ModId, string Caption, Func<bool> IsShown, Func<bool> IsOpen, Action<bool> Open, Action<Panel, float> Draw);
     private static readonly List<RankingTab> RankingTabs = new();
+    private static readonly Dictionary<(string ModId, string Caption, float Room), float> LeftOver = new();
 
     /// <summary>Adds a tab beside the game's own ranking. Your panel then takes the whole place of the ranking while its tab is open.</summary>
     /// <param name="isOpen">Whether your tab is the open one. Keep it where it suits you, such as in a setting.</param>
@@ -66,11 +143,26 @@ public static class HomePanels
     /// </summary>
     public static void Refresh()
     {
+        if (HomeGrid.IsSaving) return;
         _drawnFor = default;
-        if (All.Count > 0 && _home != null) Draw(_home);
+        if (All.Count > 0 || Arranged != null) DrawIfChanged();
     }
 
-    private const string Mark = "QualityPanel", TabMark = "QualityRankingTab";
+    /// <summary>Saves a layout whose panels are moved without drawing them all. They still are if something else has changed too.</summary>
+    internal static void Keep(HomeGrid.Page page, Action save)
+    {
+        var isRight = StateNow(page, true) == _drawnFor;
+        save();
+        if (isRight) _drawnFor = StateNow(page, true);
+    }
+
+    internal static void DrawIfChanged()
+    {
+        if (_home != null) Draw(_home);
+    }
+
+    internal const string Mark = "QualityPanel";
+    internal const string TabMark = "QualityRankingTab";
     private static HomeWindow_rd2? _home;
     private static Image? _frame;
 
@@ -80,7 +172,9 @@ public static class HomePanels
 
     internal static void Tick()
     {
-        if (!_late || Skips.IsSkipping) return;
+        HomeGrid.Tick();
+        HomeEditor.Tick();
+        if (!_late || Skips.IsSkipping || HomeEditor.IsDragging) return;
         _late = false;
         if (_home != null && _home.gameObject.activeInHierarchy) Draw(_home);
         else _drawnFor = default;
@@ -99,35 +193,38 @@ public static class HomePanels
     }
 
     // The page is filled again every time it opens, but the panels only change when something has happened.
-    private static (IntPtr Page, long Day, int Career, int Changes, int State) _drawnFor;
+    private static (IntPtr Page, long Day, int Career, int Changes, bool IsArranged, int State) _drawnFor;
+
+    private static (IntPtr Page, long Day, int Career, int Changes, bool IsArranged, int State) StateNow(HomeGrid.Page page, bool arranged)
+    {
+        var state = Skips.IsSkipping ? 0 : arranged ? HomeGrid.State(page) : All.Where(e => e.State != null && IsShown(e)).Aggregate(0, (sum, e) => HashCode.Combine(sum, StateOf(e)));
+        if (!Skips.IsSkipping && !arranged && All.Any(IsInstead)) state = HashCode.Combine(state, OrganizationState(page.Home));
+        if (!Skips.IsSkipping) state = HashCode.Combine(state, RankingTabs.FindIndex(t => Asked(t, t.IsShown) && Asked(t, t.IsOpen)));
+        return (page.Home.Pointer, GlobalValues.CurrentDate.Date.Ticks, GameEvents.Career, GameEvents.Changes, arranged, state);
+    }
 
     internal static void Draw(HomeWindow_rd2 home)
     {
-        var state = Skips.IsSkipping ? 0 : All.Where(e => e.State != null && IsShown(e)).Aggregate(0, (sum, e) => HashCode.Combine(sum, StateOf(e)));
-        if (!Skips.IsSkipping && All.Any(IsInstead)) state = HashCode.Combine(state, OrganizationState(home));
-        if (!Skips.IsSkipping) state = HashCode.Combine(state, RankingTabs.FindIndex(t => Asked(t, t.IsShown) && Asked(t, t.IsOpen)));
-        var now = (home.Pointer, GlobalValues.CurrentDate.Date.Ticks, GameEvents.Career, GameEvents.Changes, state);
+        var page = HomeGrid.Of(home);
+        var arranged = HomeGrid.Settle(page);
+        var now = StateNow(page, arranged);
         if (now == _drawnFor) return;
         _home = home;
         // Nobody can read the page while days fly by, and drawing it takes as long as part of a day. Tick does it when the skip has ended.
         if (Skips.IsSkipping) { _late = true; return; }
+        if (!arranged) Clear(page);
         (_home, _drawnFor) = (home, now);
         Ui.Font ??= home.taskTxt.font;
         if (home.ranks.Concat(home.additionalRanks).FirstOrDefault(r => r.highlightOurTeamImg.gameObject.activeSelf)?.highlightOurTeamImg is { } own) (Look.Own, Look.OwnShape) = (own.color, own.sprite);
+        if (arranged)
+        {
+            _frame = Look.IsGame ? page.Frame : null;
+            HomeGrid.Draw(page);
+            return;
+        }
 
-        // Every column is a list of titles and boxes. The page's own parts lead to them.
-        var left = home.orgRt.parent;
-        var middle = home.todayMatchesHolder.parent;
-        var ranking = home.ranksScrollRect.GetComponent<RectTransform>();
-        var right = ranking.parent;
-        foreach (var column in new[] { left, middle, right })
-            for (var i = column.childCount - 1; i >= 0; i--)
-                if (column.GetChild(i).name is Mark or TabMark) UnityEngine.Object.DestroyImmediate(column.GetChild(i).gameObject);
-
-        // The game's own part comes back first, and only goes again once a panel is in its place.
-        foreach (var part in Hidden) if (part != null) part.SetActive(true);
-        Hidden.Clear();
-
+        // Every column is a list of titles and boxes.
+        var (left, middle, right, ranking) = (page.Left, page.Middle, page.Right, page.List);
         var shown = All.Where(IsShown).OrderBy(e => e.Order).ToList();
         _frame = null;
         if (Look.IsGame && shown.Count > 0)
@@ -144,37 +241,57 @@ public static class HomePanels
         Stack(shown, HomeColumn.Left, left, first);
         Stack(shown, HomeColumn.Middle, middle, home.todayMatchesHolder.GetSiblingIndex() + 1);
 
-        var title = right.Find("titleHolder").GetComponent<RectTransform>();
+        var title = page.Title ?? throw new InvalidOperationException("the title of the ranking isn't there");
         _space ??= (title.anchoredPosition.y, ranking.offsetMax.y);
         var used = 0f;
         foreach (var entry in shown.Where(e => e.Column == HomeColumn.Right)) used += Place(entry, right, 0, used);
         // The ranking starts below them, and keeps its bottom edge.
         title.anchoredPosition = new Vector2(title.anchoredPosition.x, _space.Value.Title - used);
         ranking.offsetMax = new Vector2(ranking.offsetMax.x, _space.Value.List - used);
-        DrawRankingTabs(right, title, ranking);
-        LayoutRebuilder.MarkLayoutForRebuild(left.GetComponent<RectTransform>());
-        LayoutRebuilder.MarkLayoutForRebuild(middle.GetComponent<RectTransform>());
+        DrawRankingTabs(right, title, ranking, ranking.gameObject);
+        LayoutRebuilder.MarkLayoutForRebuild(left);
+        LayoutRebuilder.MarkLayoutForRebuild(middle);
     }
 
     private static (float Title, float List)? _space;
 
-    // Look for the resizable image around the whole squad, excluding alerts and player pictures.
-    private static Image? FindFrame(RectTransform panel)
+    /// <summary>Takes the panels out of the page's columns and gives the game's own parts their room back.</summary>
+    internal static void Clear(HomeGrid.Page page)
+    {
+        _drawnFor = default;
+        foreach (var column in page.Columns)
+            for (var i = column.childCount - 1; i >= 0; i--)
+                if (column.GetChild(i).name is Mark or TabMark) UnityEngine.Object.DestroyImmediate(column.GetChild(i).gameObject);
+        // The game's own part comes back first, and only goes again once a panel is in its place.
+        ShowHidden();
+        if (_space is not { } space || page.Title == null) return;
+        page.Title.anchoredPosition = new Vector2(page.Title.anchoredPosition.x, space.Title);
+        page.List.offsetMax = new Vector2(page.List.offsetMax.x, space.List);
+    }
+
+    internal static void ShowHidden()
+    {
+        foreach (var part in Hidden) if (part != null) part.SetActive(true);
+        Hidden.Clear();
+    }
+
+    // Look for the resizable image around the whole squad, excluding alerts and player pictures. One that only cuts off a list isn't a frame.
+    internal static Image? FindFrame(RectTransform panel)
     {
         if (panel == null) return null;
         return panel.GetComponentsInChildren<Image>(true).FirstOrDefault(image =>
-            image.enabled && image.sprite != null && (image.type is Image.Type.Sliced or Image.Type.Tiled) &&
+            image.enabled && image.sprite != null && (image.type is Image.Type.Sliced or Image.Type.Tiled) && image.GetComponent<Mask>() == null &&
             image.sprite.border != Vector4.zero && image.rectTransform.rect.width >= 480f &&
             image.rectTransform.rect.height >= panel.rect.height - 30f);
     }
 
-    private static bool IsShown(Entry entry)
+    internal static bool IsShown(Entry entry)
     {
         try { return entry.IsShown(); }
         catch (Exception e) { Plugin.Logger.LogError($"{entry.ModId}: could not check whether to show {entry.Title}: {e}"); return false; }
     }
 
-    private static int StateOf(Entry entry)
+    internal static int StateOf(Entry entry)
     {
         try { return entry.State!(); }
         catch (Exception e) { Plugin.Logger.LogError($"{entry.ModId}: could not check whether {entry.Title} has changed: {e}"); return 0; }
@@ -267,7 +384,7 @@ public static class HomePanels
     }
 
     /// <summary>The word above the box, or null if nothing above it has words. Then it is in the box itself.</summary>
-    private static GameObject? TitleOf(HomeWindow_rd2 home)
+    internal static GameObject? TitleOf(HomeWindow_rd2 home)
     {
         for (var i = home.orgRt.GetSiblingIndex() - 1; i >= 0; i--)
         {
@@ -291,10 +408,13 @@ public static class HomePanels
     });
 
     /// <summary>The tabs are level with the game's title, at the other end of its line, so the ranking keeps its height.</summary>
-    private static void DrawRankingTabs(Transform right, RectTransform title, RectTransform ranking)
+    /// <param name="ranking">Where the panel of an open tab goes.</param>
+    /// <param name="list">The game's ranking, which is switched off then.</param>
+    /// <returns>What was drawn in place of the ranking, or null if that is still there.</returns>
+    internal static (RectTransform Box, RectTransform Content, float Height)? DrawRankingTabs(Transform right, RectTransform title, RectTransform ranking, GameObject list)
     {
         var shown = RankingTabs.Where(t => Asked(t, t.IsShown)).ToList();
-        if (shown.Count == 0) return;
+        if (shown.Count == 0) return null;
         try
         {
             var open = shown.FindIndex(t => Asked(t, t.IsOpen));
@@ -311,10 +431,11 @@ public static class HomePanels
             var end = right.InverseTransformPoint(ranking.TransformPoint(new Vector3(ranking.rect.xMax, 0f))).x;
             bar.localPosition = new Vector3(end, line);
             // In some languages the title and the tabs are long. Smaller tabs then stay clear of it.
-            var words = title.GetComponentsInChildren<Graphic>().Max(part => right.InverseTransformPoint(part.rectTransform.TransformPoint(new Vector3(part.TryCast<TMP_Text>() is { } text ? text.textBounds.max.x : part.rectTransform.rect.xMax, 0f))).x);
+            var words = title.GetComponentsInChildren<Graphic>().Where(part => part.TryCast<TMP_SubMeshUI>() == null).Max(part => // Letters from a second font are a part as wide as the whole line.
+                 right.InverseTransformPoint(part.rectTransform.TransformPoint(new Vector3(part.TryCast<TMP_Text>() is { } text ? text.textBounds.max.x : part.rectTransform.rect.xMax, 0f))).x);
             var free = end - words - 14f;
             if (bar.sizeDelta.x > free) bar.localScale = Vector3.one * Mathf.Clamp(free / bar.sizeDelta.x, 0.6f, 1f);
-            if (open < 0) return;
+            if (open < 0) return null;
 
             const float width = 480f, side = 20f;
             var pad = Look.IsGame ? 15f : 10f;
@@ -322,16 +443,30 @@ public static class HomePanels
             (box.anchorMin, box.anchorMax, box.pivot) = (ranking.anchorMin, ranking.anchorMax, ranking.pivot);
             (box.offsetMin, box.offsetMax) = (ranking.offsetMin, ranking.offsetMax);
             var room = box.rect.size;
-            var (content, used) = Fill(0f);
-            if (room.y - 2f * pad - used is > 1f and var left)
+            // A graph takes longest to draw, so try the height that was left over in this place last time.
+            var place = (shown[open].ModId, shown[open].Caption, room.y);
+            var (content, used) = Fill(LeftOver.GetValueOrDefault(place));
+            var left = room.y - 2f * pad - used;
+            if (left < -1f && LeftOver.Remove(place) || left > 1f)
             {
-                UnityEngine.Object.DestroyImmediate(content.gameObject);
-                (content, used) = Fill(left);
+                if (left < 0f) Again(0f);
+                if (room.y - 2f * pad - used is > 1f and var rest)
+                {
+                    LeftOver[place] = LeftOver.GetValueOrDefault(place) + rest;
+                    Again(LeftOver[place]);
+                }
             }
             Frame(box, (room.x - width) / 2f - side, 0f, width + 2f * side, room.y);
             if (Look.IsGame) content.SetAsLastSibling();
-            ranking.gameObject.SetActive(false);
-            Hidden.Add(ranking.gameObject);
+            list.SetActive(false);
+            Hidden.Add(list);
+            return (box, content, used);
+
+            void Again(float extra)
+            {
+                UnityEngine.Object.DestroyImmediate(content.gameObject);
+                (content, used) = Fill(extra);
+            }
 
             (RectTransform Content, float Height) Fill(float extra)
             {
@@ -347,8 +482,8 @@ public static class HomePanels
             Plugin.Logger.LogError($"Could not draw the tabs beside the ranking on Home, so the game's own part stays: {e}");
             for (var i = right.childCount - 1; i >= 0; i--)
                 if (right.GetChild(i).name == TabMark) UnityEngine.Object.DestroyImmediate(right.GetChild(i).gameObject);
+            return null;
         }
-
     }
 
     private static bool Asked(RankingTab tab, Func<bool> ask)
@@ -371,21 +506,9 @@ public static class HomePanels
         Ui.Place(box, 0f, 0f, width, title);
         box.SetSiblingIndex(index);
 
-        var chevron = Ui.Text(box, "»", 24f, Look.Amber);
-        chevron.fontStyle = FontStyles.Bold;
-        Ui.Place(chevron.rectTransform, -20f, 21f, 20f, 26f);
-        var heading = Ui.Text(box, Translations.Of(entry.ModId).Text(entry.Title), 18f, Look.Text);
-        heading.fontStyle = FontStyles.Bold;
-        Ui.Place(heading.rectTransform, 0f, 21f, width, 30f);
-
+        Heading(box, Translations.Of(entry.ModId).Text(entry.Title), 0f, 21f);
         var content = Ui.Empty(box, "Content");
-        var panel = new Panel(content, width);
-        try { entry.Draw(panel); }
-        catch (Exception e)
-        {
-            Plugin.Logger.LogError($"{entry.ModId}: the Home panel {entry.Title} failed: {e}");
-            panel.Note(T("This panel could not be drawn. The log has the details."));
-        }
+        var panel = Fill(content, width, entry.ModId, entry.Title, entry.Draw);
         var inside = Look.IsGame ? panel.ContentHeight : panel.Height;
         Ui.Place(content, 0f, title + pad, width, inside);
         var height = title + inside + 2f * pad;
@@ -400,8 +523,33 @@ public static class HomePanels
         return height;
     }
 
+    /// <summary>The title of a panel, with the game's sign to the left of it.</summary>
+    internal static TextMeshProUGUI Heading(RectTransform box, string title, float x, float y)
+    {
+        var chevron = Ui.Text(box, "»", 24f, Look.Amber);
+        chevron.fontStyle = FontStyles.Bold;
+        Ui.Place(chevron.rectTransform, x - 20f, y, 20f, 26f);
+        var heading = Ui.Text(box, title, 18f, Look.Text, TextAlignmentOptions.Left); // On one line with the other titles, whatever letters they have.
+        heading.fontStyle = FontStyles.Bold;
+        Ui.Place(heading.rectTransform, x, y, 480f, 30f);
+        return heading;
+    }
+
+    /// <summary>Lets a panel draw itself. If that fails, only this one says so.</summary>
+    internal static Panel Fill(RectTransform content, float width, string modId, string title, Action<Panel> draw)
+    {
+        var panel = new Panel(content, width);
+        try { draw(panel); }
+        catch (Exception e)
+        {
+            Plugin.Logger.LogError($"{modId}: the Home panel {title} failed: {e}");
+            panel.Note(T("This panel could not be drawn. The log has the details."));
+        }
+        return panel;
+    }
+
     /// <summary>The game draws a thin box with brighter corners around each part of the page.</summary>
-    private static void Frame(RectTransform box, float x, float y, float width, float height)
+    internal static void Frame(RectTransform box, float x, float y, float width, float height)
     {
         if (Look.IsGame)
         {

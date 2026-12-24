@@ -108,7 +108,6 @@ internal static class LibraryTests
 
     private static IEnumerable<Wait> ShopLocks()
     {
-        SkipIf(OtherMods.IsLoaded("com.gri.emskin"), "the skin uses its own shop");
         Set(Quality, "Cheats:Enabled", true);
         GamePages.Open("home");
         yield return Wait.Pause(0.4f);

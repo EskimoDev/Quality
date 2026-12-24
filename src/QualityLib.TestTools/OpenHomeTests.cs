@@ -14,7 +14,7 @@ internal static class OpenHomeTests
     private const string Mod = "eskimodev.quality", Option = "LoanWatch", Title = "Loan Watch";
 
     internal static void Register() =>
-        Tests.BuiltIn("home: loan watch, Home stays open over a day", Mod, StaysOpen, fresh: true, applies: StatsTests.HomeApplies);
+        Tests.BuiltIn("home: loan watch, Home stays open over a day", Mod, StaysOpen, fresh: true);
 
     private static RectTransform? Find() =>
         Active<RectTransform>().FirstOrDefault(r => r.name == "QualityPanel" && r.GetChild(1).GetComponent<TMP_Text>().text == Title);

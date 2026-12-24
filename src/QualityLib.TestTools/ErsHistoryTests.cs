@@ -123,6 +123,8 @@ internal static class ErsHistoryTests
 
     private static IEnumerable<Wait> OpensForAnyTeam()
     {
+        Set(Mod, "StatisticsPage", false); // The game only fills its own lists without Quality's page over them.
+        yield return Wait.Pause(0.1f);
         GamePages.Open("statistic");
         yield return Wait.Until(() => Active<StatisticWindow>().Length > 0, "Statistics", 15f);
         Active<StatisticWindow>()[0].ShowTeams();
@@ -149,7 +151,7 @@ internal static class ErsHistoryTests
         Set(Mod, "RankingGraphOpen", true);
         GamePages.Open("home");
         yield return PageReady("home", 0.5f);
-        Check(OtherMods.IsLoaded("com.gri.emskin") || ButtonIn<HomeWindow_rd2>() != null, "the Graph tab on Home has no button");
+        Check(ButtonIn<HomeWindow_rd2>() != null, "the Graph tab on Home has no button");
 
         Set(Mod, "ErsHistory", false);
         yield return Wait.Pause(0.1f);

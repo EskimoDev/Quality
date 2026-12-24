@@ -2,8 +2,10 @@ using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.IO;
+using System.Runtime.InteropServices;
 using System.Text.Json;
 using HarmonyLib;
+using Microsoft.Win32.SafeHandles;
 
 namespace QualityLib;
 
@@ -159,4 +161,45 @@ internal static class BackupPatch
             return false;
         }
     }
+}
+
+/// <summary>
+/// The game puts a backup back one file at a time, and stops at the first it can't replace. That would leave half of the old career and half of
+/// the new one, so while another program holds a mod's file, the backup isn't touched and the player hears why.
+/// </summary>
+[HarmonyPatch(typeof(SlotController), nameof(SlotController.Restore))]
+internal static class RestorePatch
+{
+    private const uint Delete = 0x00010000; // What the game needs to replace or remove a file. .NET can't ask for it.
+    private const int SharingViolation = 32;
+
+    private static bool Prefix(string? slotId, ref bool __result)
+    {
+        try
+        {
+            SaveWriter.WaitForPendingSave(); // It writes these files last.
+            var folder = Path.Combine(BackupStorage.GetSlotPath(slotId), CareerFile.Folder);
+            if (!Directory.Exists(folder) || Array.Find(Directory.GetFiles(folder), IsHeld) is not { } held) return true;
+            var file = Path.GetFileName(held);
+            Plugin.Logger.LogWarning($"The backup was not restored, because another program is using {file}.");
+            Messages.Show(T($"The backup was not restored, and nothing in this career has changed. Another program is using {file}. Close that program or wait a moment, then try again."), 15f, null, null, true);
+            __result = false;
+            return false;
+        }
+        catch (Exception e)
+        {
+            Plugin.Logger.LogError($"Could not check the mods' files before going back to a backup. {e}");
+            return true;
+        }
+    }
+
+    private static bool IsHeld(string path)
+    {
+        if (path.EndsWith(".temp")) return false; // The game leaves these alone.
+        using var handle = CreateFileW(path, Delete, FileShare.ReadWrite | FileShare.Delete, IntPtr.Zero, FileMode.Open, 0, IntPtr.Zero);
+        return handle.IsInvalid && Marshal.GetLastWin32Error() == SharingViolation;
+    }
+
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode, ExactSpelling = true, SetLastError = true)]
+    private static extern SafeFileHandle CreateFileW(string path, uint access, FileShare share, IntPtr security, FileMode mode, uint flags, IntPtr template);
 }

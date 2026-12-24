@@ -14,9 +14,68 @@ msgstr ""
 msgid "academy at any age"
 msgstr "her yaşta akademi"
 
+#: AcademyClosingPatch.cs
+msgid "academy closing"
+msgstr "akademinin kapatılması"
+
 #: Autosaves.cs
 msgid "fewer autosaves"
 msgstr "daha az otomatik kayıt"
+
+#. Title of a window
+#: Autosaves.cs
+msgid "Your progress is not saved"
+msgstr "İlerlemeniz kaydedilmedi"
+
+#. Explanation
+#: Autosaves.cs
+msgid "The save before closing the game failed or took too long, so your latest days are not saved. The disk may be full, or another program may be using the save. If you close the game again while this window is open, it closes without saving."
+msgstr "Oyun kapanmadan önceki kayıt başarısız oldu veya çok uzun sürdü, bu yüzden son günleriniz kaydedilmedi. Disk dolu olabilir veya başka bir program kaydı kullanıyor olabilir. Bu pencere açıkken oyunu tekrar kapatırsanız oyun kaydedilmeden kapanır."
+
+#. Option in the menu
+#: Autosaves.cs
+msgid "Save and close the game"
+msgstr "Kaydet ve oyunu kapat"
+
+#. Button, at most 28 letters
+#: Autosaves.cs
+msgid "Try again"
+msgstr "Tekrar dene"
+
+#. Explanation under an option
+#: Autosaves.cs
+msgid "Tries the same save once more."
+msgstr "Aynı kaydı bir kez daha dener."
+
+#. Option in the menu
+#: Autosaves.cs
+msgid "Go back to the career"
+msgstr "Kariyere dön"
+
+#. Button, at most 28 letters
+#: Autosaves.cs
+msgid "Keep playing"
+msgstr "Oyuna devam et"
+
+#. Explanation under an option
+#: Autosaves.cs
+msgid "The next save includes these days."
+msgstr "Sonraki kayıt bu günleri de içerir."
+
+#. Option in the menu
+#: Autosaves.cs
+msgid "Close the game anyway"
+msgstr "Oyunu yine de kapat"
+
+#. Button, at most 28 letters
+#: Autosaves.cs
+msgid "Quit without saving"
+msgstr "Kaydetmeden çık"
+
+#. Explanation under an option
+#: Autosaves.cs
+msgid "You lose everything since the last save that worked."
+msgstr "Son başarılı kayıttan sonraki her şeyi kaybedersiniz."
 
 #: Career.cs
 msgid "ranking points"
@@ -25,6 +84,11 @@ msgstr "sıralama puanları"
 #: Career.cs
 msgid "invitations to every tournament"
 msgstr "her turnuvaya davet"
+
+#. {0} = file
+#: CareerData.cs
+msgid "The backup was not restored, and nothing in this career has changed. Another program is using {0}. Close that program or wait a moment, then try again."
+msgstr "Yedek geri yüklenmedi ve bu kariyerde hiçbir şey değişmedi. Başka bir program {0} dosyasını kullanıyor. O programı kapatın veya biraz bekleyin, ardından tekrar deneyin."
 
 #: Chats.cs
 msgid "chats"
@@ -454,9 +518,177 @@ msgstr "Sözlük"
 msgid "Settings"
 msgstr "Ayarlar"
 
+#: GameParts.cs MenuSections.cs ModPages.cs
+msgid "pages of mods"
+msgstr "mod sayfaları"
+
+#: GameParts.cs
+msgid "the numbers on a player's page"
+msgstr "oyuncu sayfasındaki istatistikler"
+
+#. Title of a window
+#: HomeEditor.cs
+msgid "Reset Home"
+msgstr "Ana Sayfa'yı sıfırla"
+
+#: HomeEditor.cs
+msgid "Which Home do you want back?"
+msgstr "Hangi Ana Sayfa'yı geri istiyorsunuz?"
+
+#. Explanation under an option
+#: HomeEditor.cs
+msgid "The layout to start with"
+msgstr "Başlangıçtaki düzen"
+
+#. Explanation under an option
+#: HomeEditor.cs
+msgid "The game's own page"
+msgstr "Oyunun kendi sayfası"
+
+#: HomeEditor.cs
+msgid "Done"
+msgstr "Bitti"
+
+#: HomeEditor.cs
+msgid "Reset"
+msgstr "Sıfırla"
+
+#: HomeEditor.cs
+msgid "Undo"
+msgstr "Geri al"
+
+#: HomeEditor.cs
+msgid "One screen"
+msgstr "Tek ekran"
+
+#: HomeEditor.cs
+msgid "Columns scroll"
+msgstr "Kayan sütunlar"
+
+#: HomeEditor.cs
+msgid "Edit Home"
+msgstr "Ana Sayfa'yı düzenle"
+
+#: HomeEditor.cs
+msgid "Drag a panel to another place. The others make room."
+msgstr "Bir paneli başka bir yere sürükleyin. Diğerleri yer açar."
+
+#: HomeEditor.cs
+msgid "Drag a panel to another place. Whatever was there takes its old place."
+msgstr "Bir paneli başka bir yere sürükleyin. Orada ne varsa onun eski yerine geçer."
+
+#. Explanation under an option
+#: HomeEditor.cs
+msgid "Not on Home. Drag one down to add it."
+msgstr "Ana Sayfa'da olmayanlar. Eklemek için birini aşağı sürükleyin."
+
+#. a small panel on Home, as on clothes. One letter, or two at most
+#: HomeEditor.cs
+msgid "S"
+msgstr "S"
+
+#. a medium panel on Home, as on clothes. One letter, or two at most
+#: HomeEditor.cs
+msgid "M"
+msgstr "M"
+
+#. a large panel on Home, as on clothes. One letter, or two at most
+#: HomeEditor.cs
+msgid "L"
+msgstr "L"
+
+#. Explanation
+#: HomeGrid.cs HomeMatches.cs
+msgid "No matches today."
+msgstr "Bugün maç yok."
+
+#. Below a number, keep it short
+#: HomeGrid.cs
+msgid "place"
+msgstr "sıra"
+
+#. Below a number, keep it short
+#: HomeGrid.cs
+msgid "points"
+msgstr "puan"
+
+#. Below a number, keep it short
+#: HomeGrid.cs
+msgid "this month"
+msgstr "bu ay"
+
+#. Explanation
+#. {0} = next.Name
+#: HomeGrid.cs
+msgid "Level with {0}."
+msgstr "{0} ile aynı puanda."
+
+#. Explanation
+#. {0} = gap, {1} = next.Name
+#: HomeGrid.cs
+msgid "1 point ahead of {0}."
+msgid_plural "{0} points ahead of {1}."
+msgstr[0] "{1} takımının {0} puan önünde."
+msgstr[1] "{1} takımının {0} puan önünde."
+
+#. Explanation
+#. {0} = gap, {1} = next.Name
+#: HomeGrid.cs
+msgid "1 point behind {0}."
+msgid_plural "{0} points behind {1}."
+msgstr[0] "{1} takımının {0} puan gerisinde."
+msgstr[1] "{1} takımının {0} puan gerisinde."
+
+#: HomeGrid.cs
+msgid "Organization"
+msgstr "Organizasyon"
+
+#: HomeGrid.cs
+msgid "Today's Matches"
+msgstr "Bugünün Maçları"
+
+#: HomeGrid.cs
+msgid "Featured Match"
+msgstr "Öne Çıkan Maç"
+
+#: HomeGrid.cs
+msgid "Recent Results"
+msgstr "Son sonuçlar"
+
+#: HomeGrid.cs
+msgid "ERS Global Ranking"
+msgstr "ERS Küresel Sıralaması"
+
+#. Explanation
+#: HomeMatches.cs
+msgid "No other matches today."
+msgstr "Bugün başka maç yok."
+
+#: HomeMatches.cs
+msgid "vs"
+msgstr "vs"
+
+#. Explanation
+#: HomeMatches.cs
+msgid "No match today, and your next one isn't known yet."
+msgstr "Bugün maç yok ve sonraki maçınız henüz belli değil."
+
+#: HomeMatches.cs
+msgid "Not drawn yet"
+msgstr "Kura henüz çekilmedi"
+
+#. Explanation
+#: HomeMatches.cs
+msgid "No results in the last days."
+msgstr "Son günlerde sonuç yok."
+
 #: HomePanels.cs
 msgid "panels on the Home page"
 msgstr "Ana Sayfa panelleri"
+
+#: HomePanels.cs
+msgid "Continue while Home is edited"
+msgstr "Ana Sayfa düzenlenirken “Devam”"
 
 #: HomePanels.cs
 msgid "Ranking"
@@ -499,13 +731,25 @@ msgstr "Akademi turnuvaya kaydedildi: {0}"
 msgid "Signed the main team up for {0}"
 msgstr "Ana takım turnuvaya kaydedildi: {0}"
 
+#: LoanContractDates.cs
+msgid "exact contract dates after loans"
+msgstr "kiralama sonrası kesin sözleşme tarihleri"
+
 #: MatchPanels.cs
 msgid "panels before a match"
 msgstr "maç öncesi paneller"
 
+#: MatchSaves.cs
+msgid "One save per match"
+msgstr "Maç başına tek kayıt"
+
 #: Matches.cs
 msgid "match results"
 msgstr "maç sonuçları"
+
+#: MenuSections.cs ModPages.cs
+msgid "the left menu highlight"
+msgstr "sol menüdeki vurgu"
 
 #. Explanation under an option
 #: MenuWindow.cs
@@ -640,14 +884,6 @@ msgstr "Bu listede olmayanlar"
 msgid "Hotkeys, and changes that don't say which mod they come from, such as match results and longer skips. The order here doesn't change those."
 msgstr "Kısayol tuşları ile maç sonuçları ve daha uzun atlamalar gibi hangi moddan geldiği belirtilmeyen değişiklikler. Buradaki sıra bunları etkilemez."
 
-#: ModPages.cs
-msgid "pages of mods"
-msgstr "mod sayfaları"
-
-#: ModPages.cs
-msgid "the left menu highlight"
-msgstr "sol menüdeki vurgu"
-
 #: Money.cs
 msgid "unallocated money"
 msgstr "tahsis edilmemiş para"
@@ -674,7 +910,7 @@ msgstr "Tahsis edilmemiş"
 msgid "Moved ${0} to {1}"
 msgstr "${0} aktarıldı: {1}"
 
-#: Money.cs
+#: Money.cs Plugin.cs
 msgid "sponsor goals"
 msgstr "sponsor hedefleri"
 
@@ -772,6 +1008,14 @@ msgid "Tournament"
 msgstr "Turnuva"
 
 #: Panel.cs
+msgid "K-D"
+msgstr "K-D"
+
+#: Panel.cs TopPlayerEmails.cs
+msgid "ADR"
+msgstr "ADR"
+
+#: Panel.cs RatingLabels.cs
 msgid "Rating"
 msgstr "Reyting"
 
@@ -783,6 +1027,10 @@ msgstr "Skor"
 #: Panel.cs
 msgid "The graph starts once there are two results."
 msgstr "Grafik, iki sonuç olduğunda başlar."
+
+#: PanelLists.cs
+msgid "Search"
+msgstr "Ara"
 
 #: PanelTimeline.cs
 msgid "Today"
@@ -868,6 +1116,10 @@ msgstr "günler arasında daha kısa duraklama"
 msgid "skipping the intro"
 msgstr "giriş videosunu atlama"
 
+#: Plugin.cs Ratings.cs
+msgid "the HLTV-style rating"
+msgstr "HLTV tarzı reyting"
+
 #. Title of a window
 #: ProblemReport.cs
 msgid "Problem report"
@@ -921,10 +1173,6 @@ msgstr "Kopyalandı. Şimdi yapıştırabilirsiniz."
 msgid "RATING {0}"
 msgstr "REYTİNG {0}"
 
-#: Ratings.cs
-msgid "the HLTV-style rating"
-msgstr "HLTV tarzı reyting"
-
 #: ScoutReports.cs
 msgid "what the scout reports on"
 msgstr "gözlemcinin rapor konuları"
@@ -976,10 +1224,6 @@ msgstr "ilk 20 e-postasındaki reytingler"
 #: TopPlayerEmails.cs
 msgid "EMTV rating"
 msgstr "EMTV reytingi"
-
-#: TopPlayerEmails.cs
-msgid "ADR"
-msgstr "ADR"
 
 #. the order of a date. d is the day, MMMM the name of the month, MMM its short name, yyyy the year. Other letters go between '...'
 #: Translations.cs

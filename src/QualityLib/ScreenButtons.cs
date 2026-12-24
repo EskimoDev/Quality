@@ -75,9 +75,8 @@ public static class ScreenButtons
         _bar = null;
         if (show.Count == 0) return;
 
-        // In the game's own bar, so windows cover them like the rest of it. The iamgri mod draws its own over that.
-        var bar = OtherMods.IsLoaded("com.gri.emskin") ? Overlay.Root : MainWindows._instance._nameWindow.transform.parent.parent;
-        _bar = Ui.Empty(bar, "ScreenButtons");
+        // In the game's own bar, so windows cover them like the rest of it.
+        _bar = Ui.Empty(MainWindows._instance._nameWindow.transform.parent.parent, "ScreenButtons");
         _bar.anchorMin = _bar.anchorMax = _bar.pivot = new Vector2(0.5f, 1f);
         _bar.anchoredPosition = new Vector2(190f, -22f); // Between the page title and the notifications.
         var x = 0f;

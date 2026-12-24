@@ -255,11 +255,7 @@ public static class NativeUi
     internal static NativeControl<int> Dropdown(Transform into, IReadOnlyList<string> choices, int selected, Action<int> onChanged, Action<RectTransform, int, Action<int>>? open)
     {
         Ready();
-        var rect = Native.Take("Dropdown", into, () => Native.Page<SettingsWindow>()?._simSpeedDropdown, model =>
-        {
-            model.GetComponent<TMP_Dropdown>().onValueChanged = new TMP_Dropdown.DropdownEvent();
-            Native.Size(model, 200f, 44f);
-        }, nameof(StyledDropdown));
+        var rect = TakeDropdown(into);
         if (rect != null)
         {
             var field = rect.GetComponent<TMP_Dropdown>();
@@ -318,13 +314,7 @@ public static class NativeUi
     public static NativeControl<string> SearchBox(Transform into, Action<string> onTyped, string hint = "")
     {
         Ready();
-        var rect = Native.Take("SearchBox", into, () => Native.Page<StatisticWindow>()?._teams?._searchInput, model =>
-        {
-            Native.Drop(model.Find("TeamCount"));
-            Unhook(model.GetComponentInChildren<TMP_InputField>(true));
-            foreach (var button in model.GetComponentsInChildren<Button>(true)) button.onClick = new Button.ButtonClickedEvent();
-            Native.Size(model, 200f, 35f);
-        });
+        var rect = TakeSearchBox(into);
         var native = rect != null;
         if (rect == null) Native.Size(rect = Ui.TextBox(into, "SearchBox"), 200f, 35f);
         var input = rect.GetComponentInChildren<TMP_InputField>(true);
@@ -349,11 +339,7 @@ public static class NativeUi
         for (var i = 0; i < names.Count; i++)
         {
             var (index, name) = (i, names[i]);
-            var tab = Native.Take("Tab", holder, () => Native.Page<ScoutingWindow>()?._playersButton, model =>
-            {
-                model.GetComponent<Button>().onClick = new Button.ButtonClickedEvent();
-                model.Find("bg").name = "Here";
-            });
+            var tab = TakeTab(holder);
             if (tab == null)
             {
                 native = false;
@@ -399,8 +385,7 @@ public static class NativeUi
             Ui.Safely("page numbers", () => onChanged(to));
         }
 
-        var rect = Native.Take("PageNumbers", into, () => Native.Page<StatisticWindow>()?._teams?._pagination, model => Native.Size(model, 460f, 50f),
-            nameof(PaginationWithNumbers), nameof(PaginationButton));
+        var rect = TakePageNumbers(into);
         if (rect != null)
         {
             // The game counts its pages from 0.
@@ -493,27 +478,27 @@ public static class NativeUi
     }
 
     /// <summary>
-    /// The box of the game's tooltip with a small panel in it, for when a line of text isn't enough: photos, a table, a few numbers. It is
-    /// as high as what you put in. Place it yourself, and show or hide it with <see cref="NativePart.Visible"/>. Clicks go through it.
+    /// A small box in front of the page with a panel in it, for when a line of text isn't enough: photos, a table, a few numbers. It has
+    /// the look of the game's boxes, and is as high as what you put in. Place it yourself, and show or hide it with
+    /// <see cref="NativePart.Visible"/>. Clicks go through it.
     /// </summary>
     public static NativePart Bubble(Transform into, float width, Action<Panel> draw)
     {
         Ready();
         const float pad = 14f;
-        var rect = Native.Take("Bubble", into, () => TooltipController.Instance?.tooltipRect, model =>
-        {
-            foreach (var words in model.GetComponentsInChildren<TMP_Text>(true).ToList()) Native.Drop(words);
-            model.gameObject.SetActive(true);
-        });
-        var native = rect != null;
-        rect ??= Ui.Framed(into, "Bubble", Ui.Kind.Window);
+        // The box the game puts graphs and lists in. Its tooltip is made for one line of text: the glow in it gets blurry when it is larger.
+        var rect = Ui.Empty(into, "Bubble");
+        var box = Panel(rect);
+        Ui.Fill(box.Rect, 0f);
+        // The game's box alone is see-through.
+        if (box.IsNative) Ui.Layer(rect, "Dark", null!, Look.WindowLow with { a = 0.97f }).SetAsFirstSibling();
         var inside = Ui.Empty(rect, "Content");
         var panel = new Panel(inside, width - 2f * pad);
         draw(panel);
         Ui.Place(inside, pad, pad, width - 2f * pad, panel.ContentHeight);
         Native.Size(rect, width, panel.ContentHeight + 2f * pad);
         rect.gameObject.AddComponent<CanvasGroup>().blocksRaycasts = false;
-        return new(rect, native);
+        return new(rect, box.IsNative);
     }
 
     /// <summary>A table like the ones on Statistics and Scouting. Add its rows with <see cref="NativeTable.Row"/>.</summary>
@@ -818,6 +803,32 @@ public static class NativeUi
         else ModMenu.Open(ModMenu.Window("", title).Note(text));
     }
 
+    // Bare copies, which GameParts also has made ahead of time.
+    internal static RectTransform? TakeDropdown(Transform into) => Native.Take("Dropdown", into, () => Native.Page<SettingsWindow>()?._simSpeedDropdown, model =>
+    {
+        model.GetComponent<TMP_Dropdown>().onValueChanged = new TMP_Dropdown.DropdownEvent();
+        Native.Size(model, 200f, 44f);
+    }, nameof(StyledDropdown));
+
+    internal static RectTransform? TakeSearchBox(Transform into) => Native.Take("SearchBox", into, () => Native.Page<StatisticWindow>()?._teams?._searchInput, model =>
+    {
+        Native.Drop(model.Find("TeamCount"));
+        Unhook(model.GetComponentInChildren<TMP_InputField>(true));
+        foreach (var button in model.GetComponentsInChildren<Button>(true)) button.onClick = new Button.ButtonClickedEvent();
+        Native.Size(model, 200f, 35f);
+        // The game's own starts almost at the edge of the box.
+        if (model.GetComponentInChildren<TMP_InputField>(true).transform.parent.TryCast<RectTransform>() is { } words && words != model) words.offsetMin += new Vector2(8f, 0f);
+    });
+
+    internal static RectTransform? TakeTab(Transform into) => Native.Take("Tab", into, () => Native.Page<ScoutingWindow>()?._playersButton, model =>
+    {
+        model.GetComponent<Button>().onClick = new Button.ButtonClickedEvent();
+        model.Find("bg").name = "Here";
+    });
+
+    internal static RectTransform? TakePageNumbers(Transform into) => Native.Take("PageNumbers", into, () => Native.Page<StatisticWindow>()?._teams?._pagination, model => Native.Size(model, 460f, 50f),
+        nameof(PaginationWithNumbers), nameof(PaginationButton));
+
     private static PlayerSquadCard? Card() => Native.Page<SquadWindow>()?._mainSquadViews?.GetComponentInChildren<PlayerSquadCard>(true);
 
     private static void Ready()
@@ -841,6 +852,8 @@ public static class NativeUi
         {
             var text = Ui.Text(input.textComponent.transform.parent, hint, input.pointSize, Look.Soft with { a = 0.6f });
             Ui.Fill(text.rectTransform, 0f);
+            // Where the typed text will be.
+            if (input.textComponent.rectTransform is var typed && typed.anchorMin == Vector2.zero && typed.anchorMax == Vector2.one) (text.rectTransform.offsetMin, text.rectTransform.offsetMax) = (typed.offsetMin, typed.offsetMax);
             input.placeholder = text;
         }
     }

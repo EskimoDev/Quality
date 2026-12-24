@@ -34,6 +34,18 @@ public static class Speed
     }
     private static bool _fewerAutosaves;
 
+    /// <summary>Keeps the result save when starting your watched match or when an automatic result stops a skip.</summary>
+    public static bool OneSavePerMatch
+    {
+        get => _oneSavePerMatch;
+        set
+        {
+            if (value) MatchSaves.Attach();
+            _oneSavePerMatch = value;
+        }
+    }
+    private static bool _oneSavePerMatch;
+
     /// <summary>Opens emails and conversations without drawing the whole list again for each click.</summary>
     public static bool FasterMessages
     {

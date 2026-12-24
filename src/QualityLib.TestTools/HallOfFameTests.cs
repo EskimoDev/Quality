@@ -91,7 +91,8 @@ internal static class HallOfFameTests
         yield return PageReady("home", 0.5f);
         var button = SideButton ?? throw new TestFailed("there is no Hall of fame button on the left");
         button.onClick.Invoke();
-        yield return Wait.Until(() => GamePages.Current == PageName && Parts("Dropdown").Length == 1 && !Texts(Page).Any(t => t.StartsWith("Still")), "the hall of fame", 20f);
+        // Until the next frame draws it, the page still has what an earlier test showed on it.
+        yield return Wait.Until(() => ModPages.IsShown && GamePages.Current == PageName && Parts("Dropdown").Length == 1 && !Texts(Page).Any(t => t.StartsWith("Still")), "the hall of fame", 20f);
     }
 
     private static IEnumerable<Wait> Best() => MadeUp(BestOf);

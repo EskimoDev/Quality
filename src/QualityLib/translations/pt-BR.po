@@ -14,9 +14,68 @@ msgstr ""
 msgid "academy at any age"
 msgstr "academia sem limite de idade"
 
+#: AcademyClosingPatch.cs
+msgid "academy closing"
+msgstr "fechamento da academia"
+
 #: Autosaves.cs
 msgid "fewer autosaves"
 msgstr "menos salvamentos automáticos"
+
+#. Title of a window
+#: Autosaves.cs
+msgid "Your progress is not saved"
+msgstr "Seu progresso não foi salvo"
+
+#. Explanation
+#: Autosaves.cs
+msgid "The save before closing the game failed or took too long, so your latest days are not saved. The disk may be full, or another program may be using the save. If you close the game again while this window is open, it closes without saving."
+msgstr "O salvamento antes de fechar o jogo falhou ou demorou demais, então seus últimos dias não foram salvos. O disco pode estar cheio ou outro programa pode estar usando o jogo salvo. Se você fechar o jogo de novo com esta janela aberta, ele fecha sem salvar."
+
+#. Option in the menu
+#: Autosaves.cs
+msgid "Save and close the game"
+msgstr "Salvar e fechar o jogo"
+
+#. Button, at most 28 letters
+#: Autosaves.cs
+msgid "Try again"
+msgstr "Tentar novamente"
+
+#. Explanation under an option
+#: Autosaves.cs
+msgid "Tries the same save once more."
+msgstr "Tenta o mesmo salvamento mais uma vez."
+
+#. Option in the menu
+#: Autosaves.cs
+msgid "Go back to the career"
+msgstr "Voltar à carreira"
+
+#. Button, at most 28 letters
+#: Autosaves.cs
+msgid "Keep playing"
+msgstr "Continuar jogando"
+
+#. Explanation under an option
+#: Autosaves.cs
+msgid "The next save includes these days."
+msgstr "O próximo salvamento inclui esses dias."
+
+#. Option in the menu
+#: Autosaves.cs
+msgid "Close the game anyway"
+msgstr "Fechar o jogo mesmo assim"
+
+#. Button, at most 28 letters
+#: Autosaves.cs
+msgid "Quit without saving"
+msgstr "Sair sem salvar"
+
+#. Explanation under an option
+#: Autosaves.cs
+msgid "You lose everything since the last save that worked."
+msgstr "Você perde tudo desde o último salvamento que deu certo."
 
 #: Career.cs
 msgid "ranking points"
@@ -25,6 +84,11 @@ msgstr "pontos do ranking"
 #: Career.cs
 msgid "invitations to every tournament"
 msgstr "convites para todos os torneios"
+
+#. {0} = file
+#: CareerData.cs
+msgid "The backup was not restored, and nothing in this career has changed. Another program is using {0}. Close that program or wait a moment, then try again."
+msgstr "O backup não foi restaurado e nada mudou nesta carreira. Outro programa está usando {0}. Feche esse programa ou espere um momento e tente novamente."
 
 #: Chats.cs
 msgid "chats"
@@ -454,9 +518,177 @@ msgstr "Glossário"
 msgid "Settings"
 msgstr "Configurações"
 
+#: GameParts.cs MenuSections.cs ModPages.cs
+msgid "pages of mods"
+msgstr "páginas de mods"
+
+#: GameParts.cs
+msgid "the numbers on a player's page"
+msgstr "números da página do jogador"
+
+#. Title of a window
+#: HomeEditor.cs
+msgid "Reset Home"
+msgstr "Redefinir Início"
+
+#: HomeEditor.cs
+msgid "Which Home do you want back?"
+msgstr "Qual página “Início” você quer de volta?"
+
+#. Explanation under an option
+#: HomeEditor.cs
+msgid "The layout to start with"
+msgstr "O layout inicial"
+
+#. Explanation under an option
+#: HomeEditor.cs
+msgid "The game's own page"
+msgstr "A página do próprio jogo"
+
+#: HomeEditor.cs
+msgid "Done"
+msgstr "Concluir"
+
+#: HomeEditor.cs
+msgid "Reset"
+msgstr "Redefinir"
+
+#: HomeEditor.cs
+msgid "Undo"
+msgstr "Desfazer"
+
+#: HomeEditor.cs
+msgid "One screen"
+msgstr "Uma tela"
+
+#: HomeEditor.cs
+msgid "Columns scroll"
+msgstr "Rolar colunas"
+
+#: HomeEditor.cs
+msgid "Edit Home"
+msgstr "Editar Início"
+
+#: HomeEditor.cs
+msgid "Drag a panel to another place. The others make room."
+msgstr "Arraste um painel para outro lugar. Os outros abrem espaço."
+
+#: HomeEditor.cs
+msgid "Drag a panel to another place. Whatever was there takes its old place."
+msgstr "Arraste um painel para outro lugar. O que estava lá passa para o lugar que ficou livre."
+
+#. Explanation under an option
+#: HomeEditor.cs
+msgid "Not on Home. Drag one down to add it."
+msgstr "Fora da página “Início”. Arraste um painel para baixo para adicioná-lo."
+
+#. a small panel on Home, as on clothes. One letter, or two at most
+#: HomeEditor.cs
+msgid "S"
+msgstr "P"
+
+#. a medium panel on Home, as on clothes. One letter, or two at most
+#: HomeEditor.cs
+msgid "M"
+msgstr "M"
+
+#. a large panel on Home, as on clothes. One letter, or two at most
+#: HomeEditor.cs
+msgid "L"
+msgstr "G"
+
+#. Explanation
+#: HomeGrid.cs HomeMatches.cs
+msgid "No matches today."
+msgstr "Nenhuma partida hoje."
+
+#. Below a number, keep it short
+#: HomeGrid.cs
+msgid "place"
+msgstr "colocação"
+
+#. Below a number, keep it short
+#: HomeGrid.cs
+msgid "points"
+msgstr "pontos"
+
+#. Below a number, keep it short
+#: HomeGrid.cs
+msgid "this month"
+msgstr "neste mês"
+
+#. Explanation
+#. {0} = next.Name
+#: HomeGrid.cs
+msgid "Level with {0}."
+msgstr "Empate em pontos com {0}."
+
+#. Explanation
+#. {0} = gap, {1} = next.Name
+#: HomeGrid.cs
+msgid "1 point ahead of {0}."
+msgid_plural "{0} points ahead of {1}."
+msgstr[0] "{0} ponto à frente de {1}."
+msgstr[1] "{0} pontos à frente de {1}."
+
+#. Explanation
+#. {0} = gap, {1} = next.Name
+#: HomeGrid.cs
+msgid "1 point behind {0}."
+msgid_plural "{0} points behind {1}."
+msgstr[0] "{0} ponto atrás de {1}."
+msgstr[1] "{0} pontos atrás de {1}."
+
+#: HomeGrid.cs
+msgid "Organization"
+msgstr "Organização"
+
+#: HomeGrid.cs
+msgid "Today's Matches"
+msgstr "Partidas de hoje"
+
+#: HomeGrid.cs
+msgid "Featured Match"
+msgstr "Partida em destaque"
+
+#: HomeGrid.cs
+msgid "Recent Results"
+msgstr "Resultados recentes"
+
+#: HomeGrid.cs
+msgid "ERS Global Ranking"
+msgstr "Ranking Global ERS"
+
+#. Explanation
+#: HomeMatches.cs
+msgid "No other matches today."
+msgstr "Nenhuma outra partida hoje."
+
+#: HomeMatches.cs
+msgid "vs"
+msgstr "vs"
+
+#. Explanation
+#: HomeMatches.cs
+msgid "No match today, and your next one isn't known yet."
+msgstr "Nenhuma partida hoje, e a sua próxima ainda não é conhecida."
+
+#: HomeMatches.cs
+msgid "Not drawn yet"
+msgstr "Ainda não sorteado"
+
+#. Explanation
+#: HomeMatches.cs
+msgid "No results in the last days."
+msgstr "Nenhum resultado nos últimos dias."
+
 #: HomePanels.cs
 msgid "panels on the Home page"
 msgstr "painéis na página Início"
+
+#: HomePanels.cs
+msgid "Continue while Home is edited"
+msgstr "“Continuar” durante a edição da página Início"
 
 #: HomePanels.cs
 msgid "Ranking"
@@ -499,13 +731,25 @@ msgstr "Academia inscrita no torneio {0}"
 msgid "Signed the main team up for {0}"
 msgstr "Equipe principal inscrita no torneio {0}"
 
+#: LoanContractDates.cs
+msgid "exact contract dates after loans"
+msgstr "datas exatas de contrato após empréstimos"
+
 #: MatchPanels.cs
 msgid "panels before a match"
 msgstr "painéis antes da partida"
 
+#: MatchSaves.cs
+msgid "One save per match"
+msgstr "Um salvamento por partida"
+
 #: Matches.cs
 msgid "match results"
 msgstr "resultados das partidas"
+
+#: MenuSections.cs ModPages.cs
+msgid "the left menu highlight"
+msgstr "destaque no menu à esquerda"
 
 #. Explanation under an option
 #: MenuWindow.cs
@@ -640,14 +884,6 @@ msgstr "Fora desta lista"
 msgid "Hotkeys, and changes that don't say which mod they come from, such as match results and longer skips. The order here doesn't change those."
 msgstr "Atalhos e mudanças que não informam de qual mod vêm, como resultados de partidas e pular mais dias. A ordem aqui não altera isso."
 
-#: ModPages.cs
-msgid "pages of mods"
-msgstr "páginas de mods"
-
-#: ModPages.cs
-msgid "the left menu highlight"
-msgstr "destaque no menu à esquerda"
-
 #: Money.cs
 msgid "unallocated money"
 msgstr "dinheiro não alocado"
@@ -674,7 +910,7 @@ msgstr "Não alocado"
 msgid "Moved ${0} to {1}"
 msgstr "${0} movidos para {1}"
 
-#: Money.cs
+#: Money.cs Plugin.cs
 msgid "sponsor goals"
 msgstr "metas de patrocinadores"
 
@@ -772,6 +1008,14 @@ msgid "Tournament"
 msgstr "Torneio"
 
 #: Panel.cs
+msgid "K-D"
+msgstr "K-D"
+
+#: Panel.cs TopPlayerEmails.cs
+msgid "ADR"
+msgstr "ADR"
+
+#: Panel.cs RatingLabels.cs
 msgid "Rating"
 msgstr "Nota"
 
@@ -783,6 +1027,10 @@ msgstr "Placar"
 #: Panel.cs
 msgid "The graph starts once there are two results."
 msgstr "O gráfico começa quando houver dois resultados."
+
+#: PanelLists.cs
+msgid "Search"
+msgstr "Buscar"
 
 #: PanelTimeline.cs
 msgid "Today"
@@ -868,6 +1116,10 @@ msgstr "pausa mais curta entre os dias"
 msgid "skipping the intro"
 msgstr "pular a abertura"
 
+#: Plugin.cs Ratings.cs
+msgid "the HLTV-style rating"
+msgstr "nota no estilo da HLTV"
+
 #. Title of a window
 #: ProblemReport.cs
 msgid "Problem report"
@@ -921,10 +1173,6 @@ msgstr "Copiado. Agora você pode colar."
 msgid "RATING {0}"
 msgstr "NOTA EM {0}"
 
-#: Ratings.cs
-msgid "the HLTV-style rating"
-msgstr "nota no estilo da HLTV"
-
 #: ScoutReports.cs
 msgid "what the scout reports on"
 msgstr "conteúdo dos relatórios do olheiro"
@@ -976,10 +1224,6 @@ msgstr "notas no e-mail sobre o top 20"
 #: TopPlayerEmails.cs
 msgid "EMTV rating"
 msgstr "Nota EMTV"
-
-#: TopPlayerEmails.cs
-msgid "ADR"
-msgstr "ADR"
 
 #. the order of a date. d is the day, MMMM the name of the month, MMM its short name, yyyy the year. Other letters go between '...'
 #: Translations.cs

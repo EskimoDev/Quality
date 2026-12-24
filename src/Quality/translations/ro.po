@@ -1,0 +1,4179 @@
+# Quality in Romanian.
+#
+# Is something wrong? Change the text between the quotes after msgstr, and leave msgid as it is.
+# Keep {0}, {1} and so on: the game puts a name or a number there. They may move to another place.
+# A text with nothing after msgstr stays English. More: https://eskimodev.github.io/Quality/correct-a-translation
+msgid ""
+msgstr ""
+"Language: ro\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n%100>0 && n%100<20)) ? 1 : 2);\n"
+
+#. {0} = EnoughMaps, which is 10
+#: Averages.cs
+msgid "The ends are the lowest and highest of everyone with at least {0} maps."
+msgstr "Capetele arată cea mai mică și cea mai mare valoare dintre toți cei cu cel puțin {0} hărți."
+
+#: Averages.cs
+msgid "The ends are the lowest and highest of everyone who played."
+msgstr "Capetele arată cea mai mică și cea mai mare valoare dintre toți cei care au jucat."
+
+#. {0} = write(average)
+#: Averages.cs
+msgid "average {0}"
+msgstr "media {0}"
+
+#. Name of a page in the menu, at most 22 letters
+#. Option in the menu
+#: Cheats.cs
+msgid "Cheats"
+msgstr "Cheat-uri"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Money, skill, morale and fitness changes are saved in your career and can't be undone."
+msgstr "Schimbările de bani, abilități, moral și condiție fizică se salvează în carieră și nu pot fi anulate."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Cheat mode"
+msgstr "Modul cheat"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Keeps this page one click or key away while you play."
+msgstr "Ține această pagină la un clic sau la o tastă distanță în timp ce joci."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Cheats key"
+msgstr "Tasta pentru cheat-uri"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Opens and closes this page. There is also a Cheats button at the top of the screen."
+msgstr "Deschide și închide această pagină. Există și un buton „Cheat-uri” în partea de sus a ecranului."
+
+#. Heading
+#. Column title, at most 25 letters
+#: Cheats.cs LoanWatch.cs PlayerCareer.cs PlayerStatisticsTab.cs Summary.cs TeamPage.cs WinRecord.cs
+msgid "Matches"
+msgstr "Jocuri"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Main team matches"
+msgstr "Meciurile echipei principale"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Works for skipped and watched matches."
+msgstr "Funcționează pentru meciurile sărite și pentru cele urmărite."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Academy matches"
+msgstr "Meciurile academiei"
+
+#. Heading
+#: Cheats.cs
+msgid "Deals"
+msgstr "Înțelegeri"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Academy at any age"
+msgstr "Academie la orice vârstă"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Move or sign older players for your academy. You still need room and a deal they accept."
+msgstr "Mută sau adu jucători mai în vârstă la academie. Ai nevoie în continuare de loc și de o înțelegere pe care să o accepte."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Offers always accepted"
+msgstr "Oferte acceptate mereu"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Transfers, loans, contracts and the price you ask when selling. Players who have just moved or agreed to join someone else still refuse."
+msgstr "Transferuri, împrumuturi, contracte și prețul pe care îl ceri la vânzare. Jucătorii care tocmai s-au transferat sau au acceptat să meargă la alt club refuză în continuare."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Sponsors always sign"
+msgstr "Sponsorii semnează mereu"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Your rating no longer matters. The game's limit on how many you can have stays."
+msgstr "Ratingul tău nu mai contează. Limita jocului privind numărul de sponsori rămâne."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Free shop"
+msgstr "Magazin gratuit"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Basecamps, gear and everything else in the shop cost nothing."
+msgstr "Basecamp-urile, echipamentul și tot restul din magazin nu costă nimic."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Unlock the whole shop"
+msgstr "Deblochează tot magazinul"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Buy any item, whatever the level of your basecamp."
+msgstr "Cumpără orice articol, indiferent de nivelul basecamp-ului tău."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Sponsor goals"
+msgstr "Obiective de la sponsori"
+
+#. Button, at most 28 letters
+#: Cheats.cs
+msgid "Complete all"
+msgstr "Finalizează-le pe toate"
+
+#. Heading
+#: Cheats.cs
+msgid "Players and staff"
+msgstr "Jucători și staff"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "See every player's skills"
+msgstr "Vezi abilitățile tuturor jucătorilor"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Ignores your scout's level."
+msgstr "Ignoră nivelul scouterului tău."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "No injuries or illness"
+msgstr "Fără accidentări sau boli"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Covers the main team and the academy."
+msgstr "Se aplică echipei principale și academiei."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Best morale"
+msgstr "Moral maxim"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Raises everyone's morale and keeps it there, which also prevents burnout."
+msgstr "Ridică moralul tuturor și îl menține acolo, ceea ce previne și burnout-ul."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Top form"
+msgstr "Formă maximă"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Keeps every player in their best form."
+msgstr "Menține fiecare jucător în cea mai bună formă."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Full fitness"
+msgstr "Condiție fizică maximă"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Everyone is fit every day. Anyone injured, on holiday or at an event comes straight back."
+msgstr "Toți sunt apți în fiecare zi. Cine este accidentat, în vacanță sau la un eveniment revine imediat."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Full language cohesion"
+msgstr "Coeziune lingvistică maximă"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Players understand each other perfectly, wherever they are from."
+msgstr "Jucătorii se înțeleg perfect, indiferent de unde vin."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Loyal players"
+msgstr "Jucători loiali"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Nobody asks to leave, for more playing time or for a higher wage."
+msgstr "Nimeni nu cere să plece, mai mult timp de joc sau un salariu mai mare."
+
+#. Heading
+#: Cheats.cs
+msgid "Longer skips"
+msgstr "Salturi mai lungi"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Longest skip"
+msgstr "Cel mai lung salt"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs
+msgid "7 days (normal)"
+msgstr "7 zile (normal)"
+
+#. Choice in the options menu, at most 28 letters
+#. {0} = days
+#. {0} = v
+#: Cheats.cs ComingUp.cs Roster.cs StopSkip.cs Summary.cs Tournaments.cs
+msgid "1 day"
+msgid_plural "{0} days"
+msgstr[0] "{0} zi"
+msgstr[1] "{0} zile"
+msgstr[2] "{0} de zile"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Skips still stop for anything you have to answer."
+msgstr "Salturile se opresc în continuare pentru orice necesită un răspuns."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Skip to date"
+msgstr "Sari până la data"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Year-month-day, such as 2026-08-31. Leave empty to turn off."
+msgstr "An-lună-zi, de exemplu 2026-08-31. Lasă gol pentru a dezactiva."
+
+#. Heading
+#: Cheats.cs
+msgid "Set off an event"
+msgstr "Declanșează un eveniment"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Event"
+msgstr "Eveniment"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs
+msgid "Legal case"
+msgstr "Caz juridic"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs
+msgid "Media revenue"
+msgstr "Venituri media"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs
+msgid "Scout report"
+msgstr "Raport de scouting"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs
+msgid "Scout tip"
+msgstr "Pont de la scouter"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs
+msgid "Tournament invitation"
+msgstr "Invitație la turneu"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Selected event"
+msgstr "Evenimentul selectat"
+
+#. Button, at most 28 letters
+#: Cheats.cs
+msgid "Send now"
+msgstr "Trimite acum"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Invitations go to the team chosen below."
+msgstr "Invitațiile merg la echipa aleasă mai jos."
+
+#. Heading
+#: Cheats.cs Options.cs Summary.cs
+msgid "Money"
+msgstr "Bani"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Budget"
+msgstr "Buget"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Amount"
+msgstr "Sumă"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Add money"
+msgstr "Adaugă bani"
+
+#. Button, at most 28 letters
+#: Cheats.cs
+msgid "Add"
+msgstr "Adaugă"
+
+#. Heading
+#: Cheats.cs
+msgid "Change people now"
+msgstr "Modifică persoanele acum"
+
+#. Option in the menu
+#: Cheats.cs HallOfFame.cs PlayerCareer.cs Plugin.cs StatisticsPage.cs
+msgid "Team"
+msgstr "Echipă"
+
+#. Choice in the options menu, at most 28 letters
+#. Button, at most 28 letters
+#: Cheats.cs ContractWindow.cs Tournaments.cs
+msgid "Main team"
+msgstr "Principală"
+
+#. Choice in the options menu, at most 28 letters
+#. Button, at most 28 letters
+#: Cheats.cs ContractWindow.cs Tournaments.cs
+msgid "Academy"
+msgstr "Academie"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Who the buttons below apply to."
+msgstr "Cui i se aplică butoanele de mai jos."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Player skills and potential"
+msgstr "Abilitățile și potențialul jucătorilor"
+
+#. Button, at most 28 letters
+#: Cheats.cs
+msgid "Set to maximum"
+msgstr "Setează la maximum"
+
+#. {0} = team, {1} = n
+#: Cheats.cs
+msgid "{0}: 1 player at maximum skill."
+msgid_plural "{0}: {1} players at maximum skill."
+msgstr[0] "{0}: {1} jucător cu abilități maxime."
+msgstr[1] "{0}: {1} jucători cu abilități maxime."
+msgstr[2] "{0}: {1} de jucători cu abilități maxime."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Staff skills"
+msgstr "Abilitățile staff-ului"
+
+#. {0} = team, {1} = n
+#: Cheats.cs
+msgid "{0}: 1 staff member at maximum skill."
+msgid_plural "{0}: {1} staff at maximum skill."
+msgstr[0] "{0}: {1} membru al staff-ului cu abilități maxime."
+msgstr[1] "{0}: {1} membri ai staff-ului cu abilități maxime."
+msgstr[2] "{0}: {1} de membri ai staff-ului cu abilități maxime."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Morale"
+msgstr "Moral"
+
+#. {0} = team, {1} = n
+#: Cheats.cs
+msgid "{0}: 1 person at best morale."
+msgid_plural "{0}: {1} people at best morale."
+msgstr[0] "{0}: {1} persoană cu moral maxim."
+msgstr[1] "{0}: {1} persoane cu moral maxim."
+msgstr[2] "{0}: {1} de persoane cu moral maxim."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Injuries, holidays and events"
+msgstr "Accidentări, vacanțe și evenimente"
+
+#. Button, at most 28 letters
+#: Cheats.cs
+msgid "Bring everyone back"
+msgstr "Readu-i pe toți"
+
+#. {0} = team, {1} = n
+#: Cheats.cs
+msgid "{0}: 1 person brought back."
+msgid_plural "{0}: {1} people brought back."
+msgstr[0] "{0}: {1} persoană readusă."
+msgstr[1] "{0}: {1} persoane readuse."
+msgstr[2] "{0}: {1} de persoane readuse."
+
+#. Heading
+#: Cheats.cs
+msgid "Ranking and invitations"
+msgstr "Clasament și invitații"
+
+#. Explanation
+#: Cheats.cs
+msgid "These apply only while they are on. Turn them off and the game's own ranking returns."
+msgstr "Acestea se aplică doar cât timp sunt pornite. Dacă le oprești, revine clasamentul jocului."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Main team ranking points"
+msgstr "Punctele echipei principale"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "The fewest points the main team can have."
+msgstr "Numărul minim de puncte pe care îl poate avea echipa principală."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Academy ranking points"
+msgstr "Punctele academiei"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "The fewest points the academy can have."
+msgstr "Numărul minim de puncte pe care îl poate avea academia."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Invite main team to everything"
+msgstr "Invită echipa principală peste tot"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Invitations ignore the ranking."
+msgstr "Invitațiile ignoră clasamentul."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Invite academy to everything"
+msgstr "Invită academia peste tot"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Both teams in one tournament"
+msgstr "Ambele echipe la același turneu"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Normally only one of them can enter. Sign the second team up with its own invitation in Mail."
+msgstr "În mod normal, doar una dintre ele poate participa. Înscrie a doua echipă prin propria invitație din „Mail”."
+
+#: Cheats.cs
+msgid "Skip to date isn't a date the mod can read. Write it like 2026-08-31."
+msgstr "„Sari până la data” nu conține o dată pe care mod-ul o poate citi. Scrie-o ca 2026-08-31."
+
+#: Cheats.cs
+msgid "Off"
+msgstr "Oprit"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs Options.cs
+msgid "Transfers"
+msgstr "Transferuri"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs Options.cs
+msgid "Wages"
+msgstr "Salarii"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs Options.cs
+msgid "Marketing"
+msgstr "Marketing"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs Options.cs
+msgid "Operating"
+msgstr "Operaționale"
+
+#: Cheats.cs
+msgid "Always win"
+msgstr "Câștigă mereu"
+
+#: Cheats.cs
+msgid "Always lose"
+msgstr "Pierde mereu"
+
+#: Cheats.cs
+msgid "Normal"
+msgstr "Normal"
+
+#: Cheats.cs
+msgid "Your sponsors have no open goals."
+msgstr "Sponsorii tăi nu au obiective deschise."
+
+#. {0} = goals
+#: Cheats.cs
+msgid "Completed 1 sponsor goal."
+msgid_plural "Completed {0} sponsor goals."
+msgstr[0] "{0} obiectiv de la sponsori finalizat."
+msgstr[1] "{0} obiective de la sponsori finalizate."
+msgstr[2] "{0} de obiective de la sponsori finalizate."
+
+#: Cheats.cs
+msgid "A legal case has arrived."
+msgstr "A sosit un caz juridic."
+
+#: Cheats.cs
+msgid "No legal case could be sent."
+msgstr "Nu s-a putut trimite niciun caz juridic."
+
+#: Cheats.cs
+msgid "Media revenue has arrived."
+msgstr "Au sosit venituri media."
+
+#: Cheats.cs
+msgid "No media revenue could be sent."
+msgstr "Nu s-au putut trimite venituri media."
+
+#: Cheats.cs
+msgid "Your scout has sent a report."
+msgstr "Scouterul tău a trimis un raport."
+
+#: Cheats.cs
+msgid "You need a scout first."
+msgstr "Ai nevoie mai întâi de un scouter."
+
+#: Cheats.cs
+msgid "Your scout has a tip for you."
+msgstr "Scouterul tău are un pont pentru tine."
+
+#: Cheats.cs
+msgid "Your club has no academy."
+msgstr "Clubul tău nu are academie."
+
+#: Cheats.cs
+msgid "There is no tournament left to invite you to."
+msgstr "Nu mai există niciun turneu la care să primești invitație."
+
+#. {0} = team.Name, {1} = tournament.Name
+#: Cheats.cs
+msgid "{0} is invited to {1}."
+msgstr "{0} a primit o invitație la {1}."
+
+#: Cheats.cs
+msgid "The game can't handle more money than this."
+msgstr "Jocul nu poate gestiona mai mulți bani de atât."
+
+#. {0} = added, {1} = NameOf(_budget)
+#: Cheats.cs
+msgid "Added ${0} to {1}."
+msgstr "{1}: s-au adăugat ${0}."
+
+#: Cheats.cs
+msgid "Load a career first."
+msgstr "Încarcă mai întâi o carieră."
+
+#. Option in the menu
+#. Name of a page in the menu, at most 22 letters
+#. Title of a window
+#: ComingUp.cs ContractWindow.cs
+msgid "Contracts"
+msgstr "Contracte"
+
+#. Explanation under an option
+#: ComingUp.cs
+msgid "Players and staff, in the main team and the academy."
+msgstr "Jucători și staff, din echipa principală și din academie."
+
+#. Option in the menu
+#: ComingUp.cs
+msgid "Days ahead for contracts"
+msgstr "Zile în avans pentru contracte"
+
+#. Option in the menu
+#: ComingUp.cs
+msgid "Loans"
+msgstr "Împrumuturi"
+
+#. Explanation under an option
+#: ComingUp.cs
+msgid "Players and staff you have on loan, and yours at other clubs."
+msgstr "Jucătorii și membrii staff-ului pe care îi ai cu împrumut și cei ai tăi de la alte cluburi."
+
+#: ComingUp.cs
+msgid "Promises"
+msgstr "Promisiuni"
+
+#. Option in the menu
+#. Name of a page in the menu, at most 22 letters
+#: ComingUp.cs PlayerStatisticsTab.cs Tournaments.cs
+msgid "Tournaments"
+msgstr "Turnee"
+
+#. Explanation under an option
+#: ComingUp.cs
+msgid "Only those your main team or academy is in."
+msgstr "Doar cele care privesc echipa ta principală sau academia."
+
+#. Option in the menu
+#: ComingUp.cs
+msgid "Days ahead for the rest"
+msgstr "Zile în avans pentru rest"
+
+#: ComingUp.cs
+msgid "overdue"
+msgstr "termen depășit"
+
+#: ComingUp.cs Roster.cs
+msgid "today"
+msgstr "azi"
+
+#. Explanation
+#: ComingUp.cs
+msgid "Nothing runs out or starts soon."
+msgstr "Nimic nu expiră și nu începe în curând."
+
+#. Button, at most 28 letters
+#. {0} = items.Count - count
+#. {0} = found.Count - MostLines
+#: ComingUp.cs StopSkip.cs
+msgid "and {0} more"
+msgstr "și încă {0}"
+
+#. Title of a window
+#. Heading
+#. Option in the menu
+#: ComingUp.cs Home.cs
+msgid "Coming up"
+msgstr "Urmează"
+
+#. Column title, at most 24 letters
+#. Column title
+#: ComingUp.cs ContractWindow.cs
+msgid "Name"
+msgstr "Nume"
+
+#. Column title
+#: ComingUp.cs
+msgid "What"
+msgstr "Ce"
+
+#. Column title, at most 14 letters
+#. Column title, at most 17 letters
+#: ComingUp.cs MatchReport.cs TeamPage.cs
+msgid "Date"
+msgstr "Data"
+
+#. Column title, at most 11 letters
+#: ComingUp.cs
+msgid "Days to go"
+msgstr "Zile rămase"
+
+#: ComingUp.cs
+msgid "academy staff contract ends"
+msgstr "se încheie contractul de staff la academie"
+
+#: ComingUp.cs
+msgid "academy contract ends"
+msgstr "se încheie contractul la academie"
+
+#: ComingUp.cs
+msgid "staff contract ends"
+msgstr "se încheie contractul de staff"
+
+#: ComingUp.cs
+msgid "contract ends"
+msgstr "se încheie contractul"
+
+#. {0} = Club(LoanEngine.ResolveLoanParentId(person.Contract))
+#: ComingUp.cs
+msgid "returns to {0}"
+msgstr "revine la {0}"
+
+#. {0} = Club(person.TeamId)
+#: ComingUp.cs
+msgid "back from {0}"
+msgstr "revine de la {0}"
+
+#: ComingUp.cs
+msgid "promise runs out"
+msgstr "expiră promisiunea"
+
+#: ComingUp.cs
+msgid "starts"
+msgstr "începe"
+
+#: ComingUp.cs
+msgid "starts for the academy"
+msgstr "începe pentru academie"
+
+#: ComingUp.cs
+msgid "their club"
+msgstr "clubul său"
+
+#: ContractWindow.cs
+msgid "Contracts is available on the club's pages between days, after the tutorial."
+msgstr "„Contracte” este disponibil pe paginile clubului între zile, după tutorial."
+
+#. {0} = m
+#. {0} = MonthsLeft
+#. {0} = months
+#. Choice in the options menu, at most 28 letters
+#. {0} = v
+#: Contracts.cs ContractWindow.cs Roster.cs StopSkip.cs
+msgid "1 month"
+msgid_plural "{0} months"
+msgstr[0] "{0} lună"
+msgstr[1] "{0} luni"
+msgstr[2] "{0} de luni"
+
+#: ContractWindow.cs
+msgid "Same as now"
+msgstr "La fel ca acum"
+
+#: ContractWindow.cs
+msgid "Market value"
+msgstr "Valoarea de piață"
+
+#: ContractWindow.cs
+msgid "Above market value"
+msgstr "Peste valoarea de piață"
+
+#. Option in the menu
+#: ContractWindow.cs
+msgid "Offer renewals to players and staff"
+msgstr "Oferă prelungiri jucătorilor și staff-ului"
+
+#. Button, at most 28 letters
+#: ContractWindow.cs
+msgid "Open Contracts"
+msgstr "Deschide „Contracte”"
+
+#: ContractWindow.cs
+msgid "Not on the payroll"
+msgstr "Nu este pe statul de plată"
+
+#. Explanation
+#: ContractWindow.cs
+msgid "Replies arrive by email as days pass. Sending an offer has no immediate effect on morale. A refusal can pause new talks."
+msgstr "Răspunsurile vin prin email pe măsură ce trec zilele. Trimiterea unei oferte nu are efect imediat asupra moralului. Un refuz poate întrerupe pentru o vreme noile negocieri."
+
+#. Option in the menu
+#: ContractWindow.cs
+msgid "Contract length"
+msgstr "Durata contractului"
+
+#. Option in the menu
+#: ContractWindow.cs
+msgid "Monthly wage"
+msgstr "Salariu lunar"
+
+#. Option in the menu
+#: ContractWindow.cs
+msgid "Percent above market"
+msgstr "Procent peste piață"
+
+#. Explanation under an option
+#: ContractWindow.cs
+msgid "Enter a whole number, such as 10."
+msgstr "Introdu un număr întreg, de exemplu 10."
+
+#. Button, at most 28 letters
+#: ContractWindow.cs
+msgid "Send offers"
+msgstr "Trimite ofertele"
+
+#. Button, at most 28 letters
+#: ContractWindow.cs StatisticsPage.cs
+msgid "Everyone"
+msgstr "Toți"
+
+#. Button, at most 28 letters
+#: ContractWindow.cs
+msgid "Nobody"
+msgstr "Nimeni"
+
+#. Button, at most 28 letters
+#: ContractWindow.cs
+msgid "Within 6 months"
+msgstr "În următoarele 6 luni"
+
+#. Button, at most 28 letters
+#: ContractWindow.cs
+msgid "Staff"
+msgstr "Staff"
+
+#. Column title, at most 11 letters
+#: ContractWindow.cs
+msgid "Group"
+msgstr "Grup"
+
+#. Column title, at most 16 letters
+#: ContractWindow.cs PlayerCareer.cs StatisticsPage.cs
+msgid "Role"
+msgstr "Rol"
+
+#. Column title, at most 9 letters
+#. Option in the menu
+#: ContractWindow.cs StopSkip.cs
+msgid "Months left"
+msgstr "Luni răm."
+
+#. Column title, at most 11 letters
+#: ContractWindow.cs
+msgid "Wage / mo"
+msgstr "Sal./lună"
+
+#. Column title, at most 11 letters
+#: ContractWindow.cs
+msgid "Market / mo"
+msgstr "Piață/lună"
+
+#. Column title, at most 11 letters
+#: ContractWindow.cs
+msgid "Offer / mo"
+msgstr "Ofertă/lună"
+
+#. Column title, at most 19 letters
+#: ContractWindow.cs
+msgid "Availability"
+msgstr "Disponibilitate"
+
+#: ContractWindow.cs
+msgid "Enter a whole percentage of 0 or more."
+msgstr "Introdu un procent întreg de cel puțin 0."
+
+#. {0} = Money(main.Now + academy.Now), {1} = Money(main.After + academy.After)
+#: ContractWindow.cs
+msgid "Monthly wages  {0} now  →  {1} after"
+msgstr "Salarii lunare  {0} acum  →  {1} după"
+
+#. {0} = _selected.Count, {1} = _length, {2} = Money(main.Budget)
+#: ContractWindow.cs
+msgid "{0} selected · {1} mo · Wage budget  {2}"
+msgstr "Selectați: {0} · Luni: {1} · Bugetul de salarii  {2}"
+
+#. {0} = Money(academy.Budget)
+#: ContractWindow.cs
+msgid ", and {0} in the academy's own purse"
+msgstr ", iar {0} în bugetul propriu al academiei"
+
+#: ContractWindow.cs
+msgid "Already over the wage budget."
+msgstr "Bugetul de salarii este deja depășit."
+
+#: ContractWindow.cs
+msgid "The selected offers go over the wage budget."
+msgstr "Ofertele selectate depășesc bugetul de salarii."
+
+#. {0} = tooHigh, {1} = Money(_renewals.MostPerMonth)
+#: ContractWindow.cs
+msgid "1 of them is left out. The game takes at most {0} a month, twice the wage budget."
+msgid_plural "{0} of them are left out. The game takes at most {1} a month, twice the wage budget."
+msgstr[0] "{0} ofertă a fost omisă. Jocul acceptă cel mult {1} pe lună, dublul bugetului de salarii."
+msgstr[1] "{0} oferte au fost omise. Jocul acceptă cel mult {1} pe lună, dublul bugetului de salarii."
+msgstr[2] "{0} de oferte au fost omise. Jocul acceptă cel mult {1} pe lună, dublul bugetului de salarii."
+
+#. Heading
+#. {0} = result.Sent
+#: ContractWindow.cs
+msgid "1 offer sent"
+msgid_plural "{0} offers sent"
+msgstr[0] "{0} ofertă trimisă"
+msgstr[1] "{0} oferte trimise"
+msgstr[2] "{0} de oferte trimise"
+
+#. Explanation
+#: ContractWindow.cs
+msgid "Replies arrive in your inbox as days pass."
+msgstr "Răspunsurile vin în „Primite” pe măsură ce trec zilele."
+
+#. Button, at most 28 letters
+#: ContractWindow.cs
+msgid "Back"
+msgstr "Înapoi"
+
+#. Heading
+#: ContractWindow.cs
+msgid "Left out"
+msgstr "Omiși"
+
+#. Column title, at most 37 letters
+#: ContractWindow.cs
+msgid "Reason"
+msgstr "Motiv"
+
+#. {0} = Job
+#: Contracts.cs
+msgid "{0} in the academy"
+msgstr "{0} la academie"
+
+#: Contracts.cs
+msgid "player"
+msgstr "jucător"
+
+#: Contracts.cs
+msgid "coach"
+msgstr "antrenor"
+
+#: Contracts.cs
+msgid "physiotherapist"
+msgstr "fizioterapeut"
+
+#: Contracts.cs
+msgid "scout"
+msgstr "scouter"
+
+#: Contracts.cs
+msgid "psychologist"
+msgstr "psiholog"
+
+#: Contracts.cs
+msgid "analyst"
+msgstr "analist"
+
+#: Contracts.cs
+msgid "PR manager"
+msgstr "Manager PR"
+
+#: Contracts.cs
+msgid "CFO"
+msgstr "Director financiar"
+
+#: Contracts.cs
+msgid "lawyer"
+msgstr "avocat"
+
+#: Contracts.cs
+msgid "event manager"
+msgstr "manager de evenimente"
+
+#: Contracts.cs
+msgid "CEO"
+msgstr "CEO"
+
+#: ErsHistory.cs PlayerInDepth.cs StatFilters.cs TacticResults.cs
+msgid "Whole career"
+msgstr "Toată cariera"
+
+#. {0} = years
+#: ErsHistory.cs
+msgid "1 year"
+msgid_plural "{0} years"
+msgstr[0] "{0} an"
+msgstr[1] "{0} ani"
+msgstr[2] "{0} de ani"
+
+#. {0} = TeamOf(page).Name
+#: ErsHistory.cs
+msgid "{0}: ERS history"
+msgstr "{0}: istoric ERS"
+
+#. Name of a page in the menu, at most 22 letters
+#: ErsHistory.cs HallOfFame.cs MatchReport.cs PlayerCareer.cs PlayerStatisticsTab.cs Plugin.cs StatisticsPage.cs TacticResults.cs TeamPage.cs
+msgid "Ratings"
+msgstr "Ratinguri"
+
+#. Option in the menu
+#: ErsHistory.cs
+msgid "ERS history"
+msgstr "Istoric ERS"
+
+#. Explanation under an option
+#. {0} = Button
+#: ErsHistory.cs
+msgid "A page with any team's ranking over the whole career. Open it with {0} on Organization, on Statistics or on the Graph tab of the ranking on Home."
+msgstr "O pagină cu evoluția în clasament a oricărei echipe pe toată durata carierei. O deschizi cu „{0}” din „Organizație”, din „Statistici” sau din fila „Grafic” a clasamentului din „Acasă”."
+
+#. Button, at most 28 letters
+#: ErsHistory.cs TeamPage.cs
+msgid "Team Squad"
+msgstr "Lotul echipei"
+
+#. Explanation
+#: ErsHistory.cs
+msgid "Still reading past years."
+msgstr "Se citesc încă anii trecuți."
+
+#. Explanation
+#. {0} = team.Name
+#: ErsHistory.cs
+msgid "{0} has no ranking points yet."
+msgstr "{0} nu are încă puncte în clasament."
+
+#. Explanation
+#: ErsHistory.cs
+msgid "There is only one month of ranking history so far."
+msgstr "Deocamdată există o singură lună de istoric în clasament."
+
+#. Explanation
+#: ErsHistory.cs
+msgid "Still reading past years, the newest first. The graph gets longer each time another year is ready, and the best rank can still change."
+msgstr "Se citesc încă anii trecuți, începând cu cei mai recenți. Graficul se lungește cu fiecare an încărcat, iar cel mai bun loc se mai poate schimba."
+
+#. Below a number, keep it short
+#: ErsHistory.cs
+msgid "rank now"
+msgstr "locul acum"
+
+#. Below a number, keep it short
+#: ErsHistory.cs
+msgid "points now"
+msgstr "puncte acum"
+
+#. Below a number, keep it short
+#. {0} = best
+#: ErsHistory.cs
+msgid "about #{0}"
+msgstr "cam #{0}"
+
+#. Below a number, keep it short
+#. {0} = there[0].Month
+#: ErsHistory.cs
+msgid "best rank, first in {0}"
+msgstr "cel mai bun loc, prima dată în {0}"
+
+#. Below a number, keep it short
+#: ErsHistory.cs
+msgid "month at the best rank"
+msgid_plural "months at the best rank"
+msgstr[0] "lună pe cel mai bun loc"
+msgstr[1] "luni pe cel mai bun loc"
+msgstr[2] "luni pe cel mai bun loc"
+
+#. Explanation
+#: ErsHistory.cs
+msgid "Each point is the place at the end of a month. For a team ranked today, the last point shows today's rank and line-up. Earlier line-ups are the five who played most in the last tournament the team had finished by then."
+msgstr "Fiecare punct arată locul de la sfârșitul unei luni. Pentru o echipă aflată azi în clasament, ultimul punct arată locul și formația de azi. Formațiile mai vechi sunt cei cinci care au jucat cel mai mult în ultimul turneu încheiat de echipă până atunci."
+
+#. Explanation
+#: ErsHistory.cs
+msgid "The paler part is less exact. The game forgets a team's points after about a year, so these come from what was noted when teams entered tournaments."
+msgstr "Partea mai palidă este mai puțin exactă. Jocul uită punctele unei echipe după aproximativ un an, așa că acestea provin din ce s-a notat când echipele s-au înscris la turnee."
+
+#. {0} = At.Points
+#: ErsHistory.cs
+msgid "1 point"
+msgid_plural "{0} points"
+msgstr[0] "{0} punct"
+msgstr[1] "{0} puncte"
+msgstr[2] "{0} de puncte"
+
+#. {0} = number
+#. {0} = top
+#: ErsHistory.cs TeamPage.cs
+msgid "about {0}"
+msgstr "aproximativ {0}"
+
+#. {0} = Up
+#: ErsHistory.cs
+msgid "up {0}"
+msgstr "cu {0} mai sus"
+
+#. {0} = -Up
+#: ErsHistory.cs
+msgid "down {0}"
+msgstr "cu {0} mai jos"
+
+#: ErsHistory.cs
+msgid "no change"
+msgstr "neschimbat"
+
+#. Name of a page in the menu, at most 22 letters
+#: Faster.cs
+msgid "Speed"
+msgstr "Viteză"
+
+#. Explanation
+#: Faster.cs
+msgid "Makes the game itself faster."
+msgstr "Face jocul în sine mai rapid."
+
+#. Heading
+#: Faster.cs
+msgid "Skipping days"
+msgstr "Sărirea zilelor"
+
+#. Option in the menu
+#: Faster.cs
+msgid "Pause between days"
+msgstr "Pauza dintre zile"
+
+#. Choice in the options menu, at most 28 letters
+#: Faster.cs
+msgid "1 s (normal)"
+msgstr "1 s (normal)"
+
+#. Choice in the options menu, at most 28 letters
+#: Faster.cs TeamPage.cs
+msgid "None"
+msgstr "Niciuna"
+
+#. Choice in the options menu, at most 28 letters
+#. {0} = ms / 1000f
+#: Faster.cs
+msgid "{0} s"
+msgstr "{0} s"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "The game waits this long after every day, with nothing going on."
+msgstr "Jocul așteaptă atât după fiecare zi, fără să se întâmple nimic."
+
+#. Option in the menu
+#: Faster.cs
+msgid "Faster transfer market"
+msgstr "Piață de transferuri mai rapidă"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "The other clubs' transfers take the longest. This stops the game working out the same players' strength again and again."
+msgstr "Transferurile celorlalte cluburi durează cel mai mult. Opțiunea împiedică jocul să recalculeze întruna forța acelorași jucători."
+
+#. Option in the menu
+#: Faster.cs
+msgid "Fewer autosaves"
+msgstr "Mai puține salvări automate"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "Saves every three days on ordinary Continue. Match saves, month changes and the end of a skip still save. A crash or power cut can lose more progress."
+msgstr "Salvează o dată la trei zile când apeși normal pe „Continuă”. Se salvează în continuare la meciuri, la schimbarea lunii și la sfârșitul unui salt. La o blocare a jocului sau o pană de curent poți pierde mai mult progres."
+
+#. Option in the menu
+#: Faster.cs
+msgid "One save per match"
+msgstr "O singură salvare pe meci"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "Keeps the save with the result when the game saves twice for a match. Closing the game during a watched match takes you back to the last save before the match, as if it hadn't started."
+msgstr "Păstrează salvarea cu rezultatul atunci când jocul salvează de două ori pentru un meci. Dacă închizi jocul în timpul unui meci urmărit, revii la ultima salvare dinaintea meciului, ca și cum nu ar fi început."
+
+#. Heading
+#: Faster.cs
+msgid "Pages"
+msgstr "Pagini"
+
+#. Option in the menu
+#: Faster.cs
+msgid "Faster Mail and Talk"
+msgstr "„Mail” și „Discută” mai rapide"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "The game draws the whole list again each time you open a message. This draws only the ones that changed."
+msgstr "Jocul redesenează toată lista de fiecare dată când deschizi un mesaj. Opțiunea redesenează doar ce s-a schimbat."
+
+#. Option in the menu
+#: Faster.cs
+msgid "Faster portraits and logos"
+msgstr "Portrete și logouri mai rapide"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "Stops the game looking on disk again and again for custom pictures that aren't there."
+msgstr "Împiedică jocul să caute întruna pe disc imagini personalizate care nu există."
+
+#. Option in the menu
+#: Faster.cs
+msgid "Faster trophy boards"
+msgstr "Panouri cu trofee mai rapide"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "A club's details and Statistics open every past season to show trophies. This remembers them after the first time."
+msgstr "Detaliile unui club și „Statistici” deschid toate sezoanele trecute pentru a arăta trofeele. Opțiunea le reține după prima deschidere."
+
+#. Option in the menu
+#: Faster.cs
+msgid "Faster Scouting"
+msgstr "Scouting mai rapid"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "For every price on the list the game ranks that player's whole team again. This ranks each team once. Prices stay the same."
+msgstr "Pentru fiecare preț din listă, jocul reface clasificarea întregii echipe a jucătorului. Opțiunea clasifică fiecare echipă o singură dată. Prețurile rămân la fel."
+
+#. Heading
+#: Faster.cs
+msgid "Starting the game"
+msgstr "Pornirea jocului"
+
+#. Option in the menu
+#: Faster.cs
+msgid "Skip the intro"
+msgstr "Sari peste introducere"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "Goes straight to the main menu, without the opening video. Counts from the next start."
+msgstr "Trece direct la meniul principal, fără videoclipul de început. Se aplică de la următoarea pornire."
+
+#. {0} = year
+#. {0} = y
+#: HallOfFame.cs
+msgid "Top 20 of {0}"
+msgstr "Top 20 în {0}"
+
+#. Option in the menu
+#: HallOfFame.cs
+msgid "Hall of fame"
+msgstr "Sala faimei"
+
+#. Explanation under an option
+#: HallOfFame.cs
+msgid "A page below Tournaments with the best players of your career, and every year's top 20 with a card for each player."
+msgstr "O pagină sub „Turnee” cu cei mai buni jucători din cariera ta și top 20 al fiecărui an, cu un card pentru fiecare jucător."
+
+#: HallOfFame.cs
+msgid "Best players"
+msgstr "Cei mai buni jucători"
+
+#. Explanation
+#: HallOfFame.cs
+msgid "Still reading past years, the newest first. Season ratings from the years before that don't count yet, so the order can still change."
+msgstr "Se citesc încă anii trecuți, începând cu cei mai recenți. Ratingurile de sezon din anii mai vechi nu contează încă, așa că ordinea se mai poate schimba."
+
+#. Explanation
+#: HallOfFame.cs
+msgid "Still counting what everyone has won."
+msgstr "Se numără încă ce a câștigat fiecare."
+
+#. Explanation
+#: HallOfFame.cs
+msgid "Nobody has won anything yet. Players appear here once they win an MVP award or a tournament from tier 2 up, or reach a yearly top 20."
+msgstr "Nimeni nu a câștigat încă nimic. Jucătorii apar aici după ce câștigă un premiu MVP sau un turneu de la Tier 2 în sus ori intră în top 20 al unui an."
+
+#. Column title
+#: HallOfFame.cs StatisticsPage.cs
+msgid "Player"
+msgstr "Jucător"
+
+#. Column title, at most 10 letters
+#. Label of a fact, at most 16 letters
+#. Choice in the options menu, at most 28 letters
+#: HallOfFame.cs Home.cs Plugin.cs
+msgid "Points"
+msgstr "Puncte"
+
+#. Column title, at most 17 letters
+#: HallOfFame.cs
+msgid "Best season"
+msgstr "Cel mai bun sezon"
+
+#. Column title, at most 16 letters
+#. Column title, at most 10 letters
+#: HallOfFame.cs Mail.cs PlayerCareer.cs
+msgid "Top 20"
+msgstr "Top 20"
+
+#. Column title, at most 13 letters
+#: HallOfFame.cs PlayerCareer.cs
+msgid "MVP awards"
+msgstr "Premii MVP"
+
+#. Column title, at most 10 letters
+#: HallOfFame.cs StatFilters.cs Tournaments.cs
+msgid "Majors"
+msgstr "Majoruri"
+
+#. Column title, at most 10 letters
+#: HallOfFame.cs PlayerStatisticsTab.cs StatFilters.cs Tournaments.cs
+msgid "Tier 1"
+msgstr "Tier 1"
+
+#. Column title, at most 10 letters
+#: HallOfFame.cs PlayerStatisticsTab.cs StatFilters.cs Tournaments.cs
+msgid "Tier 2"
+msgstr "Tier 2"
+
+#. {0} = season.All.Rating, {1} = season.Year
+#: HallOfFame.cs
+msgid "{0} in {1}"
+msgstr "{0} în {1}"
+
+#. {0} = top.Count, {1} = top.Min(h => h.Place)
+#: HallOfFame.cs
+msgid "{0}, best #{1}"
+msgstr "{0}, cel mai bun: #{1}"
+
+#. Explanation
+#. {0} = FullSeason, which is 40
+#: HallOfFame.cs
+msgid "Click a player for their accolades. The points are Quality's own. They count places in the yearly top 20, MVP awards, titles from tier 2 up, and how far a season's EMTV rating is above 1.00. A season needs at least {0} maps for that."
+msgstr "Dă clic pe un jucător pentru a-i vedea distincțiile. Punctele sunt calculate de Quality. Contează locurile în top 20 anual, premiile MVP, titlurile de la Tier 2 în sus și cât de mult trece de 1.00 ratingul EMTV al unui sezon. Pentru rating, un sezon trebuie să aibă cel puțin {0} de hărți."
+
+#. Label of a fact, at most 16 letters
+#: HallOfFame.cs PlayerCareer.cs StatisticsPage.cs
+msgid "Age"
+msgstr "Vârstă"
+
+#. Label of a fact, at most 16 letters
+#: HallOfFame.cs PlayerCareer.cs TeamPage.cs
+msgid "Country"
+msgstr "Țară"
+
+#. Explanation
+#: HallOfFame.cs
+msgid "retired"
+msgstr "retras"
+
+#. Explanation
+#: HallOfFame.cs
+msgid "free agent"
+msgstr "jucător liber"
+
+#. Button, at most 28 letters
+#: HallOfFame.cs PlayerCareer.cs
+msgid "Accolades"
+msgstr "Distincții"
+
+#. Button, at most 28 letters
+#: HallOfFame.cs StatisticsPage.cs
+msgid "Player page"
+msgstr "Pagina jucătorului"
+
+#: HallOfFame.cs PlayerStatisticsTab.cs
+msgid "MVP"
+msgstr "MVP"
+
+#. {0} = h.Place, {1} = h.Year
+#: HallOfFame.cs
+msgid "#{0} in {1}"
+msgstr "#{0} în {1}"
+
+#. Explanation
+#. {0} = tournaments, {1} = won.Count - named
+#: HallOfFame.cs
+msgid "{0} and {1} more"
+msgstr "{0} și încă {1}"
+
+#. Explanation
+#. {0} = FullSeason, which is 40
+#: HallOfFame.cs
+msgid "No season with {0} maps yet."
+msgstr "Încă niciun sezon cu {0} de hărți."
+
+#. Explanation
+#. {0} = best.Year, {1} = best.All.Maps
+#: HallOfFame.cs
+msgid "Best season: {0}, 1 map"
+msgid_plural "Best season: {0}, {1} maps"
+msgstr[0] "Cel mai bun sezon: {0}, {1} hartă"
+msgstr[1] "Cel mai bun sezon: {0}, {1} hărți"
+msgstr[2] "Cel mai bun sezon: {0}, {1} de hărți"
+
+#. Below a number, keep it short
+#: HallOfFame.cs Home.cs PlayerInDepth.cs StatFilters.cs
+msgid "EMTV rating"
+msgstr "Rating EMTV"
+
+#: HallOfFame.cs PlayerCareer.cs StatFilters.cs
+msgid "Kills per round"
+msgstr "Eliminări pe rundă"
+
+#: HallOfFame.cs
+msgid "Survival"
+msgstr "Supraviețuire"
+
+#: HallOfFame.cs PlayerCareer.cs StatFilters.cs
+msgid "Damage per round"
+msgstr "Daune pe rundă"
+
+#. Column title, at most 8 letters
+#: HallOfFame.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs
+msgid "KAST"
+msgstr "KAST"
+
+#. Column title, at most 7 letters
+#. Below a number, keep it short
+#. Column title, at most 8 letters
+#: HallOfFame.cs Home.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs
+msgid "K/D"
+msgstr "K/D"
+
+#. {0} = g.Key * CardsPerTab + 1, {1} = (g.Key + 1) * CardsPerTab
+#. {0} = Amount(before), {1} = Amount(after)
+#: HallOfFame.cs Summary.cs
+msgid "{0} to {1}"
+msgstr "de la {0} la {1}"
+
+#. Explanation
+#. {0} = year
+#: HallOfFame.cs
+msgid "Still reading past years, the newest first. Until {0} is ready, teams, bars and fourth places can be missing."
+msgstr "Se citesc încă anii trecuți, începând cu cei mai recenți. Până când {0} este gata, pot lipsi echipe, bare și clasări pe locul 4."
+
+#. Explanation
+#. {0} = year, {1} = averages.Ends
+#: HallOfFame.cs
+msgid "The mark on each line is the average in {0}. {1} Results are from Majors, tier 1 and tier 2."
+msgstr "Marcajul de pe fiecare linie este media din {0}. {1} Rezultatele sunt de la Majoruri, Tier 1 și Tier 2."
+
+#: HallOfFame.cs
+msgid "Age that year"
+msgstr "Vârsta în acel an"
+
+#. Explanation
+#: HallOfFame.cs
+msgid "No MVP awards."
+msgstr "Niciun premiu MVP."
+
+#: HallOfFame.cs
+msgid "MVP award"
+msgid_plural "MVP awards"
+msgstr[0] "premiu MVP"
+msgstr[1] "premii MVP"
+msgstr[2] "premii MVP"
+
+#: HallOfFame.cs
+msgid "1st"
+msgstr "Locul 1"
+
+#: HallOfFame.cs
+msgid "2nd"
+msgstr "Locul 2"
+
+#: HallOfFame.cs
+msgid "3rd-4th"
+msgstr "Locurile 3-4"
+
+#. Explanation
+#: HallOfFame.cs
+msgid "Still reading this year."
+msgstr "Se citește încă acest an."
+
+#. Explanation
+#: HallOfFame.cs
+msgid "No numbers for this year."
+msgstr "Nu există date pentru acest an."
+
+#. Explanation
+#. {0} = own.Maps
+#. {0} = maps
+#. {0} = n
+#: HallOfFame.cs PlayerStatisticsTab.cs StatFilters.cs
+msgid "1 map"
+msgid_plural "{0} maps"
+msgstr[0] "{0} hartă"
+msgstr[1] "{0} hărți"
+msgstr[2] "{0} de hărți"
+
+#: Home.cs
+msgid "Stage 3"
+msgstr "Faza 3"
+
+#: Home.cs
+msgid "Stage 2"
+msgstr "Faza 2"
+
+#: Home.cs
+msgid "Stage 1"
+msgstr "Faza 1"
+
+#. Button, at most 28 letters
+#: Home.cs
+msgid "Edit Home"
+msgstr "Editează „Acasă”"
+
+#: Home.cs
+msgid "Coming Up"
+msgstr "Urmează"
+
+#. Option in the menu
+#: Home.cs
+msgid "Season"
+msgstr "Sezon"
+
+#: Home.cs
+msgid "Squad Ratings"
+msgstr "Ratingurile lotului"
+
+#: Home.cs
+msgid "Loan Watch"
+msgstr "Urmărirea împrumuturilor"
+
+#. Option in the menu
+#. Column title, at most 6 letters
+#. Heading
+#. Column title, at most 8 letters
+#: Home.cs MatchReport.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
+msgid "Maps"
+msgstr "Hărți"
+
+#: Home.cs
+msgid "How Long the Money Lasts"
+msgstr "Cât țin banii"
+
+#: Home.cs
+msgid "Top Players"
+msgstr "Cei mai buni jucători"
+
+#: Home.cs
+msgid "Player of the Week"
+msgstr "Jucătorul săptămânii"
+
+#: Home.cs
+msgid "Next Events"
+msgstr "Următoarele turnee"
+
+#. Option in the menu
+#: Home.cs
+msgid "Graph"
+msgstr "Grafic"
+
+#. Name of a page in the menu, at most 22 letters
+#: Home.cs
+msgid "Home"
+msgstr "Acasă"
+
+#. Option in the menu
+#: Home.cs
+msgid "Arrange Home yourself"
+msgstr "Aranjează tu pagina „Acasă”"
+
+#. Explanation under an option
+#: Home.cs
+msgid "Every part of Home gets a fixed place. You choose which panels are there, where they are and how large. Off puts Quality's panels between the game's own parts, and you switch each one on or off here."
+msgstr "Fiecare parte a paginii „Acasă” primește un loc fix. Tu alegi ce panouri sunt acolo, unde se află și cât de mari sunt. Când opțiunea este oprită, panourile Quality stau între părțile proprii ale jocului, iar pe fiecare îl pornești sau îl oprești aici."
+
+#. Option in the menu
+#: Home.cs
+msgid "Panels and their places"
+msgstr "Panourile și locurile lor"
+
+#. Explanation under an option
+#: Home.cs
+msgid "Opens Home, where you drag the panels to their places. The same button is at the top of Home."
+msgstr "Deschide pagina „Acasă”, unde tragi panourile la locurile lor. Același buton se află în partea de sus a paginii „Acasă”."
+
+#. Explanation
+#: Home.cs
+msgid "Adds panels to the Home page, next to the game's own ones."
+msgstr "Adaugă panouri pe pagina „Acasă”, lângă cele ale jocului."
+
+#: Home.cs
+msgid "Extra panels"
+msgstr "Panouri suplimentare"
+
+#. Explanation under an option
+#: Home.cs
+msgid "Maps won, tournaments, playoffs and titles this year."
+msgstr "Hărți câștigate, turnee, playoff-uri și titluri anul acesta."
+
+#. Option in the menu
+#: Home.cs
+msgid "Squad ratings"
+msgstr "Ratingurile lotului"
+
+#. Explanation under an option
+#: Home.cs
+msgid "Your five players this year, in every tournament."
+msgstr "Cei cinci titulari ai tăi anul acesta, în toate turneele."
+
+#. Option in the menu
+#: Home.cs
+msgid "Squad ratings instead of the squad pictures"
+msgstr "Ratingurile lotului în locul imaginilor lotului"
+
+#. Explanation under an option
+#: Home.cs
+msgid "Puts them at the top, in place of the game's Organization. Its lines about training, your players and the club stay, and a coloured mark beside a player means the same as the ring around the picture."
+msgstr "Le pune sus, în locul secțiunii „Organizație” a jocului. Rândurile despre antrenament, jucătorii tăi și club rămân, iar un marcaj colorat lângă un jucător înseamnă același lucru ca inelul din jurul imaginii."
+
+#. Explanation under an option
+#: Home.cs
+msgid "How often you win on each map this year."
+msgstr "Cât de des câștigi pe fiecare hartă anul acesta."
+
+#. Option in the menu
+#. Column title
+#: Home.cs StatisticsPage.cs
+msgid "Top players"
+msgstr "Cei mai buni jucători"
+
+#. Explanation under an option
+#. {0} = TopPlayers, which is 10, {1} = FullMaps, which is 20
+#: Home.cs
+msgid "The best {0} players this year. Counts only tier 1 tournaments and Majors, and players with at least {1} maps."
+msgstr "Cei mai buni {0} jucători ai anului. Contează doar turneele Tier 1 și Majorurile, și doar jucătorii cu cel puțin {1} hărți."
+
+#. Option in the menu
+#: Home.cs
+msgid "Player of the week"
+msgstr "Jucătorul săptămânii"
+
+#. Explanation under an option
+#. {0} = WeekDays, which is 7, {1} = WeekMaps, which is 5
+#. Explanation
+#: Home.cs
+msgid "The best EMTV rating of the last {0} days, from at least {1} maps. Every tournament counts, but no qualifiers or scrims."
+msgstr "Cel mai bun rating EMTV din ultimele {0} zile, din cel puțin {1} hărți. Contează toate turneele, dar nu și calificările sau scrim-urile."
+
+#. Option in the menu
+#: Home.cs
+msgid "Next events"
+msgstr "Următoarele turnee"
+
+#. Explanation under an option
+#. {0} = NextEvents, which is 6
+#: Home.cs
+msgid "The next {0} tournaments and the days until they start. Shows Majors, tier 1, and any that your main team or academy is in."
+msgstr "Următoarele {0} turnee și zilele rămase până la începerea lor. Arată Majorurile, Tier 1 și orice turneu la care participă echipa ta principală sau academia."
+
+#. Option in the menu
+#. Heading
+#: Home.cs
+msgid "Your ranking"
+msgstr "Clasamentul tău"
+
+#. Explanation under an option
+#: Home.cs
+msgid "Your place and points over time, and how far you are from the Major stages. With \"Teams around you\" off, it also lists who is just above and below you."
+msgstr "Locul și punctele tale în timp și cât mai ai până la fazele Majorului. Când „Echipele din jurul tău” este oprit, arată și cine este imediat deasupra și dedesubtul tău."
+
+#. Choice in the options menu, at most 28 letters
+#. Column title, at most 10 letters
+#: Home.cs PlayerStatisticsTab.cs Plugin.cs
+msgid "Place"
+msgstr "Loc"
+
+#. Option in the menu
+#: Home.cs
+msgid "Teams around you"
+msgstr "Echipele din jurul tău"
+
+#. Explanation under an option
+#. {0} = Around, which is 10
+#: Home.cs
+msgid "Shows the {0} teams closest to you in the ranking in the graph, with their logos."
+msgstr "Arată în grafic cele {0} echipe cele mai apropiate de tine în clasament, cu logourile lor."
+
+#. Explanation under an option
+#: Home.cs
+msgid "Contracts, loans and promises that run out, and your next tournaments, soonest first. Click a row to open its page."
+msgstr "Contractele, împrumuturile și promisiunile care expiră și următoarele tale turnee, începând cu cele mai apropiate. Dă clic pe un rând pentru a-i deschide pagina."
+
+#. Option in the menu
+#: Home.cs
+msgid "Loan watch"
+msgstr "Urmărirea împrumuturilor"
+
+#. Explanation under an option
+#: Home.cs
+msgid "Your players on loan at other clubs and the ones you have on loan: matches, EMTV rating and change in skills since the loan began. For loans that are already running, it counts from the first day this is on. Hidden while there are none."
+msgstr "Jucătorii tăi împrumutați la alte cluburi și cei pe care îi ai cu împrumut: meciuri, rating EMTV și schimbarea abilităților de la începutul împrumutului. Pentru împrumuturile deja în curs, se numără din prima zi în care opțiunea este pornită. Ascuns când nu există niciunul."
+
+#. Option in the menu
+#: Home.cs
+msgid "How long the money lasts"
+msgstr "Cât țin banii"
+
+#. Explanation under an option
+#: Home.cs
+msgid "For how many months each budget covers its fixed monthly costs, which are the wages of both teams. Not counted: prizes, sponsors and other income, transfer and loan fees, travel, fines, the shop, and signings or raises still to come."
+msgstr "Pentru câte luni acoperă fiecare buget costurile lunare fixe, adică salariile ambelor echipe. Nu sunt incluse: premiile, sponsorii și alte venituri, taxele de transfer și de împrumut, călătoriile, amenzile, magazinul și viitoarele transferuri sau măriri de salariu."
+
+#. Below a number, keep it short
+#: Home.cs StatisticsPage.cs
+msgid "maps won"
+msgstr "hărți câștigate"
+
+#. Below a number, keep it short
+#: Home.cs
+msgid "event"
+msgid_plural "events"
+msgstr[0] "turneu"
+msgstr[1] "turnee"
+msgstr[2] "turnee"
+
+#. Below a number, keep it short
+#: Home.cs
+msgid "playoff"
+msgid_plural "playoffs"
+msgstr[0] "playoff"
+msgstr[1] "playoff-uri"
+msgstr[2] "playoff-uri"
+
+#. Below a number, keep it short
+#: Home.cs
+msgid "title"
+msgid_plural "titles"
+msgstr[0] "titlu"
+msgstr[1] "titluri"
+msgstr[2] "titluri"
+
+#. Column title, at most 7 letters
+#. Below a number, keep it short
+#. Column title, at most 8 letters
+#: Home.cs PlayerCareer.cs PlayerStatisticsTab.cs StatisticsPage.cs
+msgid "ADR"
+msgstr "ADR"
+
+#. Column title, at most 8 letters
+#. Column title, at most 10 letters
+#. Below a number, keep it short
+#: Home.cs LoanWatch.cs MatchReport.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
+msgid "Rating"
+msgstr "Rating"
+
+#. Explanation
+#: Home.cs
+msgid "No maps played this year yet."
+msgstr "Nicio hartă jucată anul acesta încă."
+
+#. {0} = (double)m.Won / m.Played, {1} = m.Played
+#. {0} = (double)map.Won / map.Played, {1} = map.Played
+#. {0} = m.Value.Won, {1} = m.Value.Played
+#. {0} = (double)part.Won / part.Played, {1} = part.Played
+#: Home.cs MatchReport.cs StatisticsPage.cs TacticResults.cs
+msgid "{0} of {1}"
+msgstr "{0} din {1}"
+
+#. Explanation
+#. {0} = FullMaps, which is 20
+#: Home.cs
+msgid "Nobody has played {0} maps in tier 1 tournaments and Majors this year yet."
+msgstr "Nimeni nu a jucat încă {0} hărți la turnee Tier 1 și Majoruri anul acesta."
+
+#. {0} = FullMaps, which is 20
+#: Home.cs
+msgid "Players with at least {0} maps in tier 1 tournaments and Majors this year."
+msgstr "Jucători cu cel puțin {0} de hărți în turnee de tier 1 și la Majoruri anul acesta."
+
+#. Explanation
+#: Home.cs
+msgid "Still reading the last matches."
+msgstr "Se citesc încă ultimele meciuri."
+
+#. Explanation
+#. {0} = WeekMaps, which is 5, {1} = WeekDays, which is 7
+#: Home.cs
+msgid "Nobody has played {0} maps in the last {1} days."
+msgstr "Nimeni nu a jucat {0} hărți în ultimele {1} zile."
+
+#. Below a number, keep it short
+#: Home.cs PlayerCareer.cs PlayerInDepth.cs StatisticsPage.cs
+msgid "maps"
+msgstr "hărți"
+
+#. Explanation
+#: Home.cs
+msgid "No big tournament is scheduled for the rest of the year."
+msgstr "Nu mai este programat niciun turneu mare anul acesta."
+
+#: Home.cs
+msgid "Starts"
+msgstr "Începe"
+
+#. Below a number, keep it short
+#: Home.cs
+msgid "place"
+msgstr "loc"
+
+#. Below a number, keep it short
+#: Home.cs
+msgid "points"
+msgstr "puncte"
+
+#. Below a number, keep it short
+#: Home.cs
+msgid "this month"
+msgstr "luna aceasta"
+
+#. Explanation
+#. {0} = ahead, {1} = table[1].Name
+#: Home.cs
+msgid "First in the world, 1 point ahead of {0} in second place."
+msgid_plural "First in the world, {0} points ahead of {1} in second place."
+msgstr[0] "Locul 1 mondial, cu {0} punct înaintea echipei de pe locul 2, {1}."
+msgstr[1] "Locul 1 mondial, cu {0} puncte înaintea echipei de pe locul 2, {1}."
+msgstr[2] "Locul 1 mondial, cu {0} de puncte înaintea echipei de pe locul 2, {1}."
+
+#. Explanation
+#. {0} = stage, {1} = above, {2} = below.Name
+#: Home.cs
+msgid "{0} of a Major: 1 point above {1}, the first team below the line."
+msgid_plural "{0} of a Major: {1} points above {2}, the first team below the line."
+msgstr[0] "{0} la Major: cu {1} punct peste {2}, prima echipă de sub linie."
+msgstr[1] "{0} la Major: cu {1} puncte peste {2}, prima echipă de sub linie."
+msgstr[2] "{0} la Major: cu {1} de puncte peste {2}, prima echipă de sub linie."
+
+#. Explanation
+#. {0} = stage, {1} = missing, {2} = last.Name
+#: Home.cs
+msgid "{0}: 1 more point to pass {1}."
+msgid_plural "{0}: {1} more points to pass {2}."
+msgstr[0] "{0}: încă {1} punct pentru a depăși {2}."
+msgstr[1] "{0}: încă {1} puncte pentru a depăși {2}."
+msgstr[2] "{0}: încă {1} de puncte pentru a depăși {2}."
+
+#: Home.cs
+msgid "level"
+msgstr "la egalitate"
+
+#. {0} = gap
+#: Home.cs
+msgid "{0} ahead"
+msgstr "{0} în față"
+
+#. {0} = -gap
+#: Home.cs
+msgid "{0} behind"
+msgstr "{0} în urmă"
+
+#. Explanation
+#: LastMatches.cs
+msgid "Still reading older matches."
+msgstr "Se citesc încă meciurile mai vechi."
+
+#. Explanation
+#: LastMatches.cs
+msgid "No matches yet."
+msgstr "Încă niciun meci."
+
+#. Explanation
+#: LoanWatch.cs
+msgid "Nobody is on loan, at your club or from it."
+msgstr "Nimeni nu este împrumutat, nici la clubul tău, nici de la el."
+
+#: LoanWatch.cs
+msgid "Out on loan"
+msgstr "Dați cu împrumut"
+
+#: LoanWatch.cs
+msgid "On loan here"
+msgstr "Luați cu împrumut"
+
+#. Explanation
+#. {0} = string.Join(", ", late.Select(l => T($"{l.Player.Nick} from {l.Note.Fr...
+#: LoanWatch.cs
+msgid "The loan had already begun, so this counts from a later day: {0}."
+msgstr "Împrumutul începuse deja, așa că se numără de la o dată ulterioară: {0}."
+
+#. {0} = l.Player.Nick, {1} = l.Note.From
+#: LoanWatch.cs
+msgid "{0} from {1}"
+msgstr "{0} din {1}"
+
+#: LoanWatch.cs
+msgid "Skills"
+msgstr "Abil."
+
+#: LoanWatch.cs
+msgid "Ends"
+msgstr "Se încheie"
+
+#. Name of a page in the menu, at most 22 letters
+#: Mail.cs
+msgid "Mail"
+msgstr "Mail"
+
+#. Option in the menu
+#: Mail.cs
+msgid "Staff contract reminders"
+msgstr "Reamintiri de contract pentru staff"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "An email 6, 3 and 1 months before a staff contract ends, in both teams. The game already does this for players."
+msgstr "Un email cu 6 luni, 3 luni și 1 lună înainte de încheierea unui contract de staff, la ambele echipe. Pentru jucători, jocul face deja asta."
+
+#. Option in the menu
+#: Mail.cs
+msgid "Fill in counter-offers"
+msgstr "Completează contraofertele"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "Start with the wage and contract length they asked for. You can still edit the offer before sending it."
+msgstr "Pornește de la salariul și durata contractului pe care le-au cerut. Poți modifica oferta înainte de a o trimite."
+
+#. Option in the menu
+#: Mail.cs
+msgid "Rating in top 20 emails"
+msgstr "Rating în email-urile despre top 20"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "The EMTV rating and ADR of that year instead of points and match MVPs, and a button to the whole top 20 if Hall of fame is on."
+msgstr "Ratingul EMTV și ADR din acel an în loc de puncte și MVP-uri de meci, plus un buton către tot top 20 dacă „Sala faimei” este pornită."
+
+#. Option in the menu
+#: Mail.cs
+msgid "Watch my saved players"
+msgstr "Urmărește jucătorii mei salvați"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "At most one email a day when a player you starred in Scouting is put up for sale or loan, wants to leave, loses their club or has six months or less left on the contract. Leaves out what your scout can't see."
+msgstr "Cel mult un email pe zi când un jucător marcat cu stea în „Scouting” este scos la vânzare sau la împrumut, vrea să plece, rămâne fără club sau mai are cel mult șase luni de contract. Nu include ce nu poate vedea scouterul tău."
+
+#. Option in the menu
+#: Mail.cs
+msgid "Transfer news"
+msgstr "Știri despre transferuri"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "Once a week"
+msgstr "O dată pe săptămână"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs Tournaments.cs
+msgid "Never"
+msgstr "Niciodată"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "Every day"
+msgstr "În fiecare zi"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "The game sends an email about other clubs' transfers every day. Once a week puts them all in one."
+msgstr "Jocul trimite zilnic un email despre transferurile altor cluburi. „O dată pe săptămână” le adună pe toate într-unul singur."
+
+#. Option in the menu
+#: Mail.cs
+msgid "Delete read emails"
+msgstr "Șterge email-urile citite"
+
+#. Choice in the options menu, at most 28 letters
+#. {0} = a
+#: Mail.cs
+msgid "After 1 day"
+msgid_plural "After {0} days"
+msgstr[0] "După {0} zi"
+msgstr[1] "După {0} zile"
+msgstr[2] "După {0} de zile"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "Only emails you have read, and never one that still needs an answer. The game itself deletes the oldest ones once you have 500."
+msgstr "Doar email-urile pe care le-ai citit, niciodată unul care mai are nevoie de răspuns. Jocul le șterge singur pe cele mai vechi când ajungi la 500."
+
+#. {0} = Emails.Link(e.Person), {1} = e.Role, {2} = e.Until
+#: Mail.cs
+msgid "{0}, {1}: until {2}"
+msgstr "{0}, {1}: până la {2}"
+
+#. Email
+#. {0} = ending[0].Role, {1} = group.Key
+#: Mail.cs
+msgid "Your {0}'s contract ends in {1}"
+msgstr "Contractul se încheie peste {1}: {0}"
+
+#. Email
+#. {0} = ending.Count, {1} = group.Key
+#: Mail.cs
+msgid "1 staff contract ends in {0}"
+msgid_plural "{0} staff contracts end in {1}"
+msgstr[0] "{0} contract de staff se încheie peste {1}"
+msgstr[1] "{0} contracte de staff se încheie peste {1}"
+msgstr[2] "{0} de contracte de staff se încheie peste {1}"
+
+#. Email
+#. {0} = group.Key, {1} = string.Join("\n", lines)
+#: Mail.cs
+msgid "This contract ends in {0}:\n\n{1}\n\nIf you want to keep them, offer a new contract in time."
+msgstr "Acest contract se încheie peste {0}:\n\n{1}\n\nDacă vrei să păstrezi această persoană, oferă-i la timp un contract nou."
+
+#. Email
+#. {0} = group.Key, {1} = string.Join("\n", lines)
+#: Mail.cs
+msgid "These contracts end in {0}:\n\n{1}\n\nIf you want to keep them, offer a new contract in time."
+msgstr "Aceste contracte se încheie peste {0}:\n\n{1}\n\nDacă vrei să păstrezi aceste persoane, oferă-le la timp contracte noi."
+
+#. Heading
+#. Title of a window
+#: MatchReport.cs
+msgid "Match report"
+msgstr "Raport de meci"
+
+#. Option in the menu
+#: MatchReport.cs
+msgid "Report before a match"
+msgstr "Raport înainte de meci"
+
+#. Explanation under an option
+#: MatchReport.cs
+msgid "A button in the window before a match. It shows how both teams do on each map, their line-ups, last results and earlier meetings."
+msgstr "Un buton în fereastra dinaintea meciului. Arată cum se descurcă ambele echipe pe fiecare hartă, formațiile, ultimele rezultate și întâlnirile anterioare."
+
+#. Option in the menu
+#: MatchReport.cs
+msgid "Open it by itself"
+msgstr "Deschidere automată"
+
+#. Explanation under an option
+#: MatchReport.cs
+msgid "Once for each match."
+msgstr "O singură dată pentru fiecare meci."
+
+#. Option in the menu
+#. Heading
+#: MatchReport.cs
+msgid "Why this win chance"
+msgstr "De ce această șansă de victorie"
+
+#. Explanation under an option
+#: MatchReport.cs
+msgid "Starts the report with the points behind the game's percentage, such as form and map training, and how often you really win at each percentage."
+msgstr "Raportul începe cu punctele din spatele procentului calculat de joc, cum ar fi forma și antrenamentul pe hartă, și cu cât de des câștigi de fapt la fiecare procent."
+
+#. Button, at most 28 letters
+#: MatchReport.cs
+msgid "Report"
+msgstr "Raport"
+
+#. Heading
+#: MatchReport.cs
+msgid "How often you really win"
+msgstr "Cât de des câștigi de fapt"
+
+#. Explanation
+#. {0} = report.From, {1} = report.To, {2} = FewMaps, which is 5
+#: MatchReport.cs
+msgid "Maps and ratings use whole tournaments that ended or were under way from {0} to {1}, excluding qualifiers. Player ratings follow the player across teams. Grey numbers come from fewer than {2} maps."
+msgstr "Hărțile și ratingurile folosesc turnee întregi încheiate sau aflate în desfășurare de la {0} până la {1}, fără calificări. Ratingurile jucătorilor îi urmează de la o echipă la alta. Numerele gri provin din mai puțin de {2} hărți."
+
+#. Heading
+#: MatchReport.cs
+msgid "Line-ups"
+msgstr "Formații"
+
+#. Heading
+#: MatchReport.cs
+msgid "Last results"
+msgstr "Ultimele rezultate"
+
+#. Heading
+#: MatchReport.cs
+msgid "Earlier meetings"
+msgstr "Întâlniri anterioare"
+
+#. Column title
+#: MatchReport.cs
+msgid "Better on it"
+msgstr "Mai bună aici"
+
+#: MatchReport.cs
+msgid "Too few maps"
+msgstr "Prea puține hărți"
+
+#: MatchReport.cs
+msgid "About even"
+msgstr "Aproape la egalitate"
+
+#. {0} = played, {1} = team.Team.Name
+#: MatchReport.cs
+msgid "of {0} maps won by {1}"
+msgstr "din {0}: hărți câștigate de {1}"
+
+#. Explanation
+#: MatchReport.cs
+msgid "Neither team has played a match yet."
+msgstr "Niciuna dintre echipe nu a jucat încă vreun meci."
+
+#. Column title, at most 10 letters
+#: MatchReport.cs
+msgid "Score"
+msgstr "Scor"
+
+#. Explanation
+#: MatchReport.cs
+msgid "They haven't met before."
+msgstr "Nu s-au mai întâlnit până acum."
+
+#. Column title
+#: MatchReport.cs PlayerStatisticsTab.cs TeamPage.cs
+msgid "Tournament"
+msgstr "Turneu"
+
+#. Column title, at most 32 letters
+#: MatchReport.cs
+msgid "Winner"
+msgstr "Câștigător"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Ask me"
+msgstr "Întreabă-mă"
+
+#: Options.cs
+msgid "Decline"
+msgstr "Refuză"
+
+#: Options.cs
+msgid "Monthly raise"
+msgstr "Mărirea lunară"
+
+#: Options.cs
+msgid "Estimated monthly wage"
+msgstr "Salariul lunar estimat"
+
+#: Options.cs
+msgid "Office upgrade cost"
+msgstr "Costul îmbunătățirii biroului"
+
+#: Options.cs
+msgid "The fine"
+msgstr "Amenda"
+
+#: Options.cs
+msgid "Accept"
+msgstr "Acceptă"
+
+#. Name of a page in the menu, at most 22 letters
+#: Options.cs ScoutWishes.cs StopSkip.cs Summary.cs
+msgid "Skip day"
+msgstr "Sărirea zilelor"
+
+#. Explanation
+#: Options.cs
+msgid "Answers routine prompts when you press Continue or skip. \"Ask me\" keeps the game's normal prompt."
+msgstr "Răspunde la întrebările de rutină când apeși pe „Continuă” sau sari peste zile. „Întreabă-mă” păstrează întrebarea obișnuită a jocului."
+
+#. Option in the menu
+#: Options.cs
+msgid "Unallocated funds go to"
+msgstr "Fondurile nealocate merg la"
+
+#. Option in the menu
+#: Options.cs
+msgid "Income and sponsor emails"
+msgstr "Email-uri despre venituri și sponsori"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Confirm"
+msgstr "Confirmă"
+
+#. Option in the menu
+#: Options.cs
+msgid "Sponsor goal rewards"
+msgstr "Recompense pentru obiectivele de la sponsori"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Claim"
+msgstr "Revendică"
+
+#. Option in the menu
+#: Options.cs
+msgid "Legal cases"
+msgstr "Cazuri juridice"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Pay the fine"
+msgstr "Plătește amenda"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Go to court"
+msgstr "Mergi în instanță"
+
+#. Explanation under an option
+#: Options.cs
+msgid "The fine is half the claim. You are asked if the budget can't cover it."
+msgstr "Amenda este jumătate din suma pretinsă. Primești întrebarea dacă bugetul nu o poate acoperi."
+
+#. Option in the menu
+#: Options.cs
+msgid "Pay only if"
+msgstr "Plătește doar dacă"
+
+#. Option in the menu
+#: Options.cs
+msgid "otherwise"
+msgstr "altfel"
+
+#. Heading
+#: Options.cs
+msgid "Travel and events"
+msgstr "Călătorii și evenimente"
+
+#. Option in the menu
+#: Options.cs
+msgid "Business-class flights"
+msgstr "Zboruri la clasa business"
+
+#. Option in the menu
+#: Options.cs
+msgid "Accept only if"
+msgstr "Acceptă doar dacă"
+
+#. Option in the menu
+#: Options.cs
+msgid "Five-star hotels"
+msgstr "Hoteluri de cinci stele"
+
+#. Option in the menu
+#: Options.cs
+msgid "Promotional events"
+msgstr "Evenimente promoționale"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Promo weeks, photoshoots, streams and social media. Players miss training while away."
+msgstr "Săptămâni promoționale, ședințe foto, stream-uri și rețele sociale. Jucătorii pierd antrenamente cât sunt plecați."
+
+#. Heading
+#: Options.cs
+msgid "Health and time off"
+msgstr "Sănătate și timp liber"
+
+#. Option in the menu
+#: Options.cs
+msgid "Sick or injured"
+msgstr "Bolnav sau accidentat"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Acknowledge"
+msgstr "Ia la cunoștință"
+
+#. Option in the menu
+#: Options.cs
+msgid "Physio about an injury"
+msgstr "Fizioterapeutul despre accidentări"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Let them recover"
+msgstr "Lasă timp de recuperare"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Assess first"
+msgstr "Evaluează mai întâi"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Keep playing"
+msgstr "Joacă în continuare"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Let them recover starts physiotherapy."
+msgstr "„Lasă timp de recuperare” pornește fizioterapia."
+
+#. Option in the menu
+#: Options.cs
+msgid "Vacation requests"
+msgstr "Cereri de vacanță"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Accept confirms a week off for the player or staff member."
+msgstr "„Acceptă” confirmă o săptămână liberă pentru jucător sau membrul staff-ului."
+
+#: Options.cs
+msgid "Psychological help"
+msgstr "Ajutor psihologic"
+
+#: Options.cs
+msgid "Arrange a session"
+msgstr "Programează o ședință"
+
+#: Options.cs
+msgid "Decline the session"
+msgstr "Refuză ședința"
+
+#: Options.cs
+msgid "The psychologist helps the named player immediately, with no extra charge."
+msgstr "Psihologul îl ajută imediat pe jucătorul numit, fără costuri suplimentare."
+
+#. Heading
+#: Options.cs
+msgid "Contracts and wages"
+msgstr "Contracte și salarii"
+
+#: Options.cs
+msgid "Renewal requests"
+msgstr "Cereri de prelungire"
+
+#: Options.cs
+msgid "Promise to renew"
+msgstr "Promite prelungirea"
+
+#: Options.cs
+msgid "Refuse to renew"
+msgstr "Refuză prelungirea"
+
+#: Options.cs
+msgid "Players and staff, including newcomers. You still have to negotiate and sign in time. A broken promise hurts morale."
+msgstr "Jucători și staff, inclusiv nou-veniți. Trebuie totuși să negociezi și să semnezi la timp. O promisiune încălcată scade moralul."
+
+#. Option in the menu
+#: Options.cs
+msgid "Promise only if"
+msgstr "Promite doar dacă"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Checks payroll using the higher of current and estimated market wages. The actual wage is agreed later."
+msgstr "Verifică totalul salariilor folosind valoarea mai mare dintre salariul actual și cel estimat pe piață. Salariul propriu-zis se stabilește mai târziu."
+
+#. Option in the menu
+#: Options.cs
+msgid "Pay raises"
+msgstr "Măriri de salariu"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Accept changes the monthly wage straight away. You are asked if the wage budget can't cover payroll."
+msgstr "„Acceptă” schimbă imediat salariul lunar. Primești întrebarea dacă bugetul de salarii nu poate acoperi toate salariile."
+
+#. Option in the menu
+#: Options.cs
+msgid "Agreed contracts"
+msgstr "Contracte convenite"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Signings and renewals on your terms. You are asked if the squad or budget has no room."
+msgstr "Transferuri și prelungiri în termenii tăi. Primești întrebarea dacă nu mai e loc în lot sau în buget."
+
+#: Options.cs
+msgid "Transfer requests"
+msgstr "Cereri de transfer"
+
+#: Options.cs
+msgid "List for sale"
+msgstr "Pune pe lista de transferuri"
+
+#: Options.cs
+msgid "Refuse to list"
+msgstr "Refuză punerea pe listă"
+
+#: Options.cs
+msgid "List for sale puts the player on the transfer list immediately if the game allows it."
+msgstr "„Pune pe lista de transferuri” trece imediat jucătorul pe lista de transferuri, dacă jocul permite."
+
+#. Heading
+#: Options.cs
+msgid "Squad and staff"
+msgstr "Lot și staff"
+
+#. Option in the menu
+#: Options.cs
+msgid "Scout player tips"
+msgstr "Ponturi despre jucători de la scouter"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Accept opens the offer window, so the skip stops there."
+msgstr "„Acceptă” deschide fereastra ofertei, așa că saltul se oprește acolo."
+
+#. Option in the menu
+#: Options.cs
+msgid "Staff requests"
+msgstr "Cereri ale staff-ului"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Training, sponsors, transfer budget and equipment. Accept is a promise you still have to keep."
+msgstr "Antrenament, sponsori, buget de transferuri și echipament. „Acceptă” este o promisiune pe care trebuie să o respecți."
+
+#. Option in the menu
+#: Options.cs
+msgid "Benched players"
+msgstr "Jucători pe bancă"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Be patient"
+msgstr "Cere răbdare"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Promise to play"
+msgstr "Promite că va juca"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Players told to be patient too often ask to leave."
+msgstr "Jucătorii cărora li se cere prea des răbdare vor să plece."
+
+#: Options.cs
+msgid "Short starting five"
+msgstr "Formație incompletă"
+
+#: Options.cs
+msgid "Promise to fill the line-up"
+msgstr "Promite completarea formației"
+
+#: Options.cs
+msgid "Keep the line-up"
+msgstr "Păstrează formația"
+
+#: Options.cs
+msgid "You still have to fill all five places. Quality asks if you would need to sign someone. A broken promise hurts morale."
+msgstr "Trebuie totuși să ocupi toate cele cinci locuri. Quality te întreabă dacă ar fi nevoie să aduci pe cineva. O promisiune încălcată scade moralul."
+
+#: Options.cs
+msgid "Inactive starters"
+msgstr "Titulari inactivi"
+
+#: Options.cs
+msgid "Promise active starters"
+msgstr "Promite titulari activi"
+
+#: Options.cs
+msgid "Keep the starters"
+msgstr "Păstrează titularii"
+
+#: Options.cs
+msgid "You still need every starter to become active or be replaced. A broken promise hurts morale."
+msgstr "Fiecare titular trebuie totuși să devină activ sau să fie înlocuit. O promisiune încălcată scade moralul."
+
+#: Options.cs
+msgid "Office complaints"
+msgstr "Plângeri despre birou"
+
+#: Options.cs
+msgid "Promise an upgrade"
+msgstr "Promite o îmbunătățire"
+
+#: Options.cs
+msgid "Keep the office"
+msgstr "Păstrează biroul"
+
+#: Options.cs
+msgid "You still have to equip a higher-level office. Quality checks the cost against the shop budget. A broken promise hurts morale."
+msgstr "Trebuie totuși să echipezi un birou de nivel superior. Quality compară costul cu bugetul pentru magazin. O promisiune încălcată scade moralul."
+
+#. Heading
+#: Options.cs
+msgid "Training"
+msgstr "Antrenament"
+
+#. Option in the menu
+#: Options.cs
+msgid "Training plans"
+msgstr "Planuri de antrenament"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Fill empty plans"
+msgstr "Completează planurile goale"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Train weakest skills"
+msgstr "Cele mai slabe abilități"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Train skills for the role"
+msgstr "Abilitățile pentru rol"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Leave to me"
+msgstr "Lasă în seama mea"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Covers both teams, for each trainer you employ. The last two keep every plan up to date, including ones you set yourself. Training for the role isn't proven to be better."
+msgstr "Se aplică ambelor echipe, pentru fiecare antrenor pe care îl ai. Ultimele două țin toate planurile la zi, inclusiv pe cele făcute de tine. Nu este dovedit că antrenamentul pentru rol e mai bun."
+
+#: Options.cs
+msgid "Defer the decision"
+msgstr "Amână decizia"
+
+#. Explanation
+#. {0} = plans
+#: Options.cs
+msgid "Set 1 training plan"
+msgid_plural "Set {0} training plans"
+msgstr[0] "{0} plan de antrenament stabilit"
+msgstr[1] "{0} planuri de antrenament stabilite"
+msgstr[2] "{0} de planuri de antrenament stabilite"
+
+#. Name of a page in the menu, at most 22 letters
+#: PageKeys.cs
+msgid "Hotkeys"
+msgstr "Taste rapide"
+
+#. Option in the menu
+#: PageKeys.cs
+msgid "Tab between text boxes"
+msgstr "Tab între casetele de text"
+
+#. Explanation under an option
+#: PageKeys.cs
+msgid "While editing, Tab moves to the next box in this window and Shift+Tab to the previous one."
+msgstr "În timpul editării, Tab trece la următoarea casetă din această fereastră, iar Shift+Tab la cea anterioară."
+
+#. Option in the menu
+#: PageKeys.cs
+msgid "Page hotkeys"
+msgstr "Taste rapide pentru pagini"
+
+#. Explanation under an option
+#: PageKeys.cs
+msgid "Jump to a page with one key. They work whenever you could click that page yourself."
+msgstr "Sari la o pagină cu o singură tastă. Funcționează oricând ai putea da clic pe pagina respectivă."
+
+#. Explanation
+#: PageKeys.cs
+msgid "Click a key to change it, then press the new one. Backspace clears it and Escape cancels."
+msgstr "Dă clic pe o tastă pentru a o schimba, apoi apasă-o pe cea nouă. Backspace o șterge, iar Escape anulează."
+
+#. {0} = twice.Key, {1} = string.Join(T(" and "), twice.Select(k => T(k.Title)))
+#: PageKeys.cs
+msgid "{0} is used for {1}. Only the first will open."
+msgstr "{0} este folosită pentru {1}. Se va deschide doar prima."
+
+#: PageKeys.cs
+msgid "and"
+msgstr "și"
+
+#: PlayerCareer.cs
+msgid "In depth"
+msgstr "În detaliu"
+
+#: PlayerCareer.cs
+msgid "Years"
+msgstr "Ani"
+
+#. {0} = player.Nick
+#: PlayerCareer.cs
+msgid "{0}: career"
+msgstr "{0}: carieră"
+
+#: PlayerCareer.cs
+msgid "Career"
+msgstr "Carieră"
+
+#. Option in the menu
+#: PlayerCareer.cs
+msgid "Player career"
+msgstr "Cariera jucătorului"
+
+#. Explanation under an option
+#: PlayerCareer.cs
+msgid "A Career button on every player's page, and Career in the menu on a right-click. It opens their rating compared with everyone else, how they do on each map, every year, last matches and accolades."
+msgstr "Un buton „Carieră” pe pagina fiecărui jucător și opțiunea „Carieră” în meniul de la clic dreapta. Deschide ratingul comparat cu al tuturor celorlalți, evoluția pe fiecare hartă și în fiecare an, ultimele meciuri și distincțiile."
+
+#. Explanation
+#: PlayerCareer.cs
+msgid "Open this page from a player's own page."
+msgstr "Deschide această pagină de pe pagina unui jucător."
+
+#. Explanation
+#: PlayerCareer.cs
+msgid "No accolades yet."
+msgstr "Încă nicio distincție."
+
+#: PlayerCareer.cs
+msgid "Nothing won yet. This page lists places in the yearly top 20, MVP awards, Majors, tier 1 and tier 2 wins, and second places in tier 2."
+msgstr "Nimic câștigat încă. Această pagină arată locurile în top 20 anual, premiile MVP, Majorurile, victoriile la Tier 1 și Tier 2 și locurile 2 la Tier 2."
+
+#: PlayerCareer.cs
+msgid "Retired"
+msgstr "Retras"
+
+#: PlayerCareer.cs StatisticsPage.cs
+msgid "Free agent"
+msgstr "Jucător liber"
+
+#: PlayerCareer.cs
+msgid ", in-game leader"
+msgstr ", IGL"
+
+#. {0} = first.Place
+#: PlayerCareer.cs
+msgid "Top 20, best #{0}"
+msgstr "Top 20, cel mai bun: #{0}"
+
+#: PlayerCareer.cs
+msgid "Top 20 of the year"
+msgstr "Top 20 al anului"
+
+#: PlayerCareer.cs
+msgid "Majors won"
+msgstr "Majoruri câștigate"
+
+#: PlayerCareer.cs
+msgid "Tier 1 wins"
+msgstr "Victorii la Tier 1"
+
+#: PlayerCareer.cs
+msgid "Tier 2 wins"
+msgstr "Victorii la Tier 2"
+
+#: PlayerCareer.cs
+msgid "Tier 2 second places"
+msgstr "Locuri 2 la Tier 2"
+
+#. Explanation
+#: PlayerCareer.cs
+msgid "Still reading past years, the newest first. No tournament maps so far."
+msgstr "Se citesc încă anii trecuți, începând cu cei mai recenți. Nicio hartă de turneu până acum."
+
+#. Explanation
+#: PlayerCareer.cs
+msgid "No tournament maps yet."
+msgstr "Încă nicio hartă de turneu."
+
+#. Below a number, keep it short
+#. {0} = year
+#: PlayerCareer.cs
+msgid "EMTV rating in {0}"
+msgstr "Rating EMTV în {0}"
+
+#. Below a number, keep it short
+#: PlayerCareer.cs
+msgid "in tier 1 and Majors"
+msgstr "la Tier 1 și Majoruri"
+
+#: PlayerCareer.cs StatFilters.cs
+msgid "Deaths per round"
+msgstr "Morți pe rundă"
+
+#: PlayerCareer.cs StatFilters.cs
+msgid "Rounds with 2+ kills"
+msgstr "Runde cu 2+ eliminări"
+
+#: PlayerCareer.cs StatFilters.cs
+msgid "Opening duels won"
+msgstr "Dueluri de deschidere câștigate"
+
+#: PlayerCareer.cs PlayerInDepth.cs StatFilters.cs
+msgid "Clutches won"
+msgstr "Clutch-uri câștigate"
+
+#: PlayerCareer.cs StatFilters.cs
+msgid "AWP kills per round"
+msgstr "Eliminări cu AWP pe rundă"
+
+#. Explanation
+#. {0} = year, {1} = averages.Ends
+#: PlayerCareer.cs
+msgid "The mark on each line is the average in {0}. {1} For deaths, fewer is better."
+msgstr "Marcajul de pe fiecare linie este media din {0}. {1} La morți, mai puține înseamnă mai bine."
+
+#. Explanation
+#. {0} = player.Nick, {1} = EnoughMaps, {2} = year
+#: PlayerCareer.cs
+msgid "{0} played fewer than {1} maps in {2}, so these numbers don't mean much yet."
+msgstr "{0} a jucat mai puțin de {1} hărți în {2}, așa că aceste numere nu spun încă mare lucru."
+
+#. Explanation
+#: PlayerCareer.cs
+msgid "Still reading past years, the newest first. The table gets longer each time another year is ready."
+msgstr "Se citesc încă anii trecuți, începând cu cei mai recenți. Tabelul se lungește cu fiecare an încărcat."
+
+#. {0} = s.Year, {1} = s.All.Rating, {2} = s.All.Maps
+#: PlayerCareer.cs
+msgid "{0}\n{1} in {2} maps"
+msgstr "{0}\n{1}, hărți: {2}"
+
+#. Column title, at most 8 letters
+#. Column title, at most 10 letters
+#: PlayerCareer.cs PlayerStatisticsTab.cs
+msgid "Year"
+msgstr "An"
+
+#. Column title
+#: PlayerCareer.cs StatisticsPage.cs
+msgid "Teams"
+msgstr "Echipe"
+
+#. Column title, at most 12 letters
+#: PlayerCareer.cs
+msgid "Big events"
+msgstr "Turnee mari"
+
+#: PlayerCareer.cs
+msgid "Total"
+msgstr "Total"
+
+#. Explanation
+#: PlayerCareer.cs
+msgid "Big events are tier 1 tournaments and Majors, with the rating in those only. Qualifiers and scrims are left out everywhere."
+msgstr "Turneele mari sunt cele Tier 1 și Majorurile, iar ratingul este doar din acestea. Calificările și scrim-urile nu sunt incluse nicăieri."
+
+#. {0} = LastMatches.Most, {1} = player.Nick
+#: PlayerCareer.cs
+msgid "The last {0} matches {1} played in, with their rating over the whole match. Qualifiers and scrims are left out. Tournaments have a name if they are from this year."
+msgstr "Ultimele meciuri în care a jucat {1} (cel mult {0}), cu ratingul pe tot meciul. Calificările și scrim-urile nu sunt incluse. Turneele au nume dacă sunt din acest an."
+
+#. {0} = honour.Place
+#: PlayerCareer.cs
+msgid "#{0} in the world"
+msgstr "#{0} în lume"
+
+#: PlayerInDepth.cs StatFilters.cs
+msgid "This year"
+msgstr "Anul acesta"
+
+#. Explanation
+#. {0} = InDepth.ReadBackTo
+#: PlayerInDepth.cs
+msgid "Still reading old maps, the newest first. So far back to {0}. The numbers change each time another year is ready."
+msgstr "Se citesc încă hărțile vechi, începând cu cele mai recente. Până acum s-a ajuns la {0}. Numerele se schimbă cu fiecare an încărcat."
+
+#. Explanation
+#: PlayerInDepth.cs
+msgid "Still reading the maps of this year."
+msgstr "Se citesc încă hărțile din acest an."
+
+#. Explanation
+#: PlayerInDepth.cs
+msgid "No maps yet."
+msgstr "Încă nicio hartă."
+
+#. Explanation
+#: PlayerInDepth.cs
+msgid "No maps yet this year."
+msgstr "Încă nicio hartă anul acesta."
+
+#. Below a number, keep it short
+#: PlayerInDepth.cs
+msgid "rounds"
+msgstr "runde"
+
+#. Below a number, keep it short
+#. {0} = Written(First(total))
+#: PlayerInDepth.cs
+msgid "first to fight, average {0}"
+msgstr "primul în luptă, media {0}"
+
+#. Explanation
+#. {0} = EnoughMaps
+#: PlayerInDepth.cs
+msgid "The averages are of everyone with at least {0} maps."
+msgstr "Mediile sunt ale tuturor celor cu cel puțin {0} hărți."
+
+#. Explanation
+#: PlayerInDepth.cs
+msgid "The averages are of everyone who played."
+msgstr "Mediile sunt ale tuturor celor care au jucat."
+
+#. Explanation
+#: PlayerInDepth.cs
+msgid "First to fight means the first kill or the first death of a round, and the first kill wins that duel."
+msgstr "„Primul în luptă” înseamnă prima eliminare sau prima moarte dintr-o rundă, iar prima eliminare câștigă acel duel."
+
+#. Explanation
+#: PlayerInDepth.cs
+msgid "Rounds won are the team's, with this player in it. The game keeps kills and damage for a whole map only, so there is no rating for one side, pistol rounds or clutches. Trades and the time to a kill are left out, because skipped matches don't have them or make them up."
+msgstr "Rundele câștigate sunt ale echipei, cu acest jucător în formație. Jocul păstrează eliminările și daunele doar pentru o hartă întreagă, așa că nu există rating pentru o singură parte, pentru rundele de pistoale sau pentru clutch-uri. Trade-urile și timpul până la eliminare nu sunt incluse, deoarece meciurile sărite nu le au sau le inventează."
+
+#. Explanation
+#: PlayerInDepth.cs
+msgid "Qualifiers and scrims are left out. A map counts on the day it was played, so a tournament around New Year can make the year differ from the other tabs."
+msgstr "Calificările și scrim-urile nu sunt incluse. O hartă contează în ziua în care a fost jucată, așa că, la un turneu din preajma Anului Nou, anul poate diferi față de celelalte file."
+
+#: PlayerInDepth.cs
+msgid "Attack rounds won"
+msgstr "Runde de atac câștigate"
+
+#: PlayerInDepth.cs
+msgid "Defence rounds won"
+msgstr "Runde de apărare câștigate"
+
+#: PlayerInDepth.cs
+msgid "Pistol rounds won"
+msgstr "Runde de pistoale câștigate"
+
+#: PlayerInDepth.cs
+msgid "Opening duels on attack"
+msgstr "Dueluri de deschidere în atac"
+
+#: PlayerInDepth.cs
+msgid "Opening duels on defence"
+msgstr "Dueluri de deschidere în apărare"
+
+#. Explanation
+#. {0} = FewRounds, which is 20
+#: PlayerInDepth.cs
+msgid "The mark on each line is the average. The ends are the lowest and highest of those with at least {0} such rounds."
+msgstr "Marcajul de pe fiecare linie este media. Capetele arată cea mai mică și cea mai mare valoare dintre cei cu cel puțin {0} de astfel de runde."
+
+#. Column title
+#: PlayerInDepth.cs
+msgid "Few rounds"
+msgstr "Puține runde"
+
+#. Column title, at most 11 letters
+#. Column title, at most 10 letters
+#: PlayerInDepth.cs TacticResults.cs
+msgid "Rounds"
+msgstr "Runde"
+
+#. Column title, at most 11 letters
+#. Column title, at most 8 letters
+#. Column title, at most 25 letters
+#: PlayerInDepth.cs StatisticsPage.cs TacticResults.cs WinRecord.cs
+msgid "Won"
+msgstr "Câștig."
+
+#. Column title, at most 11 letters
+#. Column title, at most 10 letters
+#: PlayerInDepth.cs
+msgid "Average"
+msgstr "Media"
+
+#. Explanation
+#. {0} = FewRounds, which is 20
+#: PlayerInDepth.cs
+msgid "These are grey because there are fewer than {0} rounds of each, so a little luck changes them a lot."
+msgstr "Acestea sunt gri deoarece sunt mai puțin de {0} de runde din fiecare, așa că puțin noroc le schimbă mult."
+
+#. Column title
+#. Column title, at most 12 letters
+#: PlayerInDepth.cs TacticResults.cs
+msgid "Map"
+msgstr "Hartă"
+
+#. Column title, at most 12 letters
+#: PlayerInDepth.cs
+msgid "Attack won"
+msgstr "Atac câșt."
+
+#. Column title, at most 12 letters
+#: PlayerInDepth.cs
+msgid "Defence won"
+msgstr "Apăr. câșt."
+
+#. Explanation
+#. {0} = FewMaps, which is 5
+#: PlayerInDepth.cs
+msgid "A map played fewer than {0} times is grey, because one good or bad day decides those numbers."
+msgstr "O hartă jucată de mai puțin de {0} ori este gri, deoarece o singură zi bună sau proastă decide acele numere."
+
+#. Column title
+#: PlayerInDepth.cs StatisticsPage.cs
+msgid "Clutches"
+msgstr "Clutch-uri"
+
+#. {0} = opponents
+#: PlayerInDepth.cs
+msgid "1 against {0}"
+msgstr "1 contra {0}"
+
+#. Explanation
+#. {0} = FewRounds, which is 20
+#: PlayerInDepth.cs
+msgid "A kind of clutch played fewer than {0} times is grey, because one round more or less changes it a lot."
+msgstr "Un tip de clutch jucat de mai puțin de {0} de ori este gri, deoarece o rundă în plus sau în minus îl schimbă mult."
+
+#. Option in the menu
+#: PlayerStatisticsTab.cs
+msgid "New Statistics tab"
+msgstr "Fila nouă „Statistici”"
+
+#. Explanation under an option
+#: PlayerStatisticsTab.cs
+msgid "On a player's page: their numbers by kind of tournament and time, compared with everyone else, with every tournament and the last matches. Turn it off to get the game's own tab back."
+msgstr "Pe pagina unui jucător: cifrele lui pe tipuri de turnee și perioade, comparate cu ale tuturor celorlalți, plus toate turneele și ultimele meciuri. Oprește opțiunea ca să revii la fila originală a jocului."
+
+#. Explanation
+#: PlayerStatisticsTab.cs StatisticsPage.cs
+msgid "Older tournaments are still being added up, so the numbers will change."
+msgstr "Turneele mai vechi încă se adună, așa că cifrele se vor schimba."
+
+#. Explanation
+#: PlayerStatisticsTab.cs
+msgid "No maps in these tournaments. Pick more events or a longer time."
+msgstr "Nicio hartă în aceste turnee. Alege mai multe turnee sau o perioadă mai lungă."
+
+#. {0} = line.MapsWon, {1} = line.Stats.Maps
+#: PlayerStatisticsTab.cs
+msgid "{0} of 1 map won."
+msgid_plural "{0} of {1} maps won."
+msgstr[0] "{0} din {1} hartă câștigată."
+msgstr[1] "{0} din {1} hărți câștigate."
+msgstr[2] "{0} din {1} de hărți câștigate."
+
+#. Explanation
+#. {0} = needed
+#: PlayerStatisticsTab.cs StatisticsPage.cs
+msgid "The mark is the average of everyone who played."
+msgid_plural "The mark is the average of everyone with at least {0} maps."
+msgstr[0] "Marcajul este media tuturor celor care au jucat."
+msgstr[1] "Marcajul este media tuturor celor cu cel puțin {0} hărți."
+msgstr[2] "Marcajul este media tuturor celor cu cel puțin {0} de hărți."
+
+#: PlayerStatisticsTab.cs
+msgid "Major"
+msgstr "Major"
+
+#: PlayerStatisticsTab.cs Tournaments.cs
+msgid "Tier 3"
+msgstr "Tier 3"
+
+#: PlayerStatisticsTab.cs Tournaments.cs
+msgid "Tier 4"
+msgstr "Tier 4"
+
+#: PlayerStatisticsTab.cs
+msgid "Tier"
+msgstr "Tier"
+
+#: PlayerStatisticsTab.cs StatisticsPage.cs
+msgid "HS"
+msgstr "HS"
+
+#. {0} = MostMatches, which is 20
+#: PlayerStatisticsTab.cs
+msgid "The last {0} matches in these tournaments. Click one for its details."
+msgstr "Ultimele meciuri din aceste turnee (cel mult {0}). Apasă pe unul pentru detalii."
+
+#. Explanation
+#: PlayerStatisticsTab.cs
+msgid "The graph starts once there are two tournaments. Pick more events or a longer time."
+msgstr "Graficul apare de la două turnee în sus. Alege mai multe turnee sau o perioadă mai lungă."
+
+#. Heading
+#: Plugin.cs StatisticsPage.cs
+msgid "Players"
+msgstr "Jucători"
+
+#. Option in the menu
+#: Plugin.cs
+msgid "Rating closer to HLTV's"
+msgstr "Rating mai apropiat de HLTV"
+
+#. Explanation under an option
+#: Plugin.cs
+msgid "On Squad instead of KDA, on player, match and statistics pages, and for MVPs and the yearly top 20. Morale and prices keep using the game's own rating."
+msgstr "În „Lot” în loc de KDA, pe paginile jucătorilor, ale meciurilor și de statistici, precum și pentru MVP-uri și top 20 anual. Moralul și prețurile folosesc în continuare ratingul jocului."
+
+#. Heading
+#. Column title
+#: Plugin.cs TeamPage.cs
+msgid "World ranking"
+msgstr "Clasament mondial"
+
+#. Option in the menu
+#: Plugin.cs
+msgid "Points before a match"
+msgstr "Puncte înainte de meci"
+
+#. Explanation under an option
+#: Plugin.cs
+msgid "Shows what a win or a loss would do to your points and place, in the window before a match."
+msgstr "Arată ce efect ar avea o victorie sau o înfrângere asupra punctelor și locului tău, în fereastra dinaintea meciului."
+
+#. Name of a page in the menu, at most 22 letters
+#: Plugin.cs
+msgid "Look"
+msgstr "Aspect"
+
+#. Option in the menu
+#: Plugin.cs
+msgid "Style"
+msgstr "Stil"
+
+#. Choice in the options menu, at most 28 letters
+#: Plugin.cs
+msgid "System"
+msgstr "Sistem"
+
+#. Explanation under an option
+#: Plugin.cs
+msgid "EM26 looks like the game. System is plain and calm. Every mod that uses Quality's menu follows it."
+msgstr "„EM26” arată ca jocul. „Sistem” este simplu și calm. Toate mod-urile care folosesc meniul Quality îl urmează."
+
+#. Option in the menu
+#: Plugin.cs
+msgid "Names in the left menu"
+msgstr "Nume în meniul din stânga"
+
+#. Explanation under an option
+#: Plugin.cs
+msgid "A name above each group of buttons on the left, such as Team and Market. The buttons get a little lower to make room."
+msgstr "Un nume deasupra fiecărui grup de butoane din stânga, de exemplu „Echipă” și „Piață”. Butoanele devin puțin mai scunde ca să încapă."
+
+#: Plugin.cs
+msgid "Market"
+msgstr "Piață"
+
+#: Plugin.cs
+msgid "Competition"
+msgstr "Competiție"
+
+#: Plugin.cs
+msgid "Facilities"
+msgstr "Facilități"
+
+#: Plugin.cs
+msgid "Business"
+msgstr "Afaceri"
+
+#: Plugin.cs
+msgid "If you win"
+msgstr "Dacă câștigi"
+
+#: Plugin.cs
+msgid "If you lose"
+msgstr "Dacă pierzi"
+
+#. Explanation
+#: Roster.cs
+msgid "Still reading past years, so players and dates can still be missing."
+msgstr "Se citesc încă anii trecuți, așa că pot lipsi jucători și date."
+
+#. Explanation
+#. {0} = team.Name
+#: Roster.cs
+msgid "Nobody is known to have played for {0} since the career began."
+msgstr "Nu se știe ca cineva să fi jucat pentru {0} de la începutul carierei."
+
+#. Explanation
+#. {0} = team.Name
+#: Roster.cs
+msgid "Nobody is known to have played for {0} in this time."
+msgstr "Nu se știe ca cineva să fi jucat pentru {0} în această perioadă."
+
+#: Roster.cs
+msgid "In the five, or not known"
+msgstr "Titular sau necunoscut"
+
+#: Roster.cs
+msgid "In the five"
+msgstr "Titular"
+
+#: Roster.cs
+msgid "On the bench"
+msgstr "Pe bancă"
+
+#: Roster.cs
+msgid "Only known to the month"
+msgstr "Cunoscut doar la nivel de lună"
+
+#. Button, at most 28 letters
+#. {0} = players.Count
+#: Roster.cs
+msgid "Show all {0}"
+msgstr "Arată toți ({0})"
+
+#. Explanation
+#: Roster.cs
+msgid "A bar that fades out has a start or end that isn't known or was before the career, and a paler bar comes from the monthly line-ups, so it is only right to the month."
+msgstr "O bară care se estompează are un început sau un sfârșit necunoscut ori dinaintea carierei, iar o bară mai palidă provine din formațiile lunare, deci este exactă doar la nivel de lună."
+
+#: Roster.cs
+msgid "From:"
+msgstr "De la:"
+
+#. {0} = stay.Start
+#. {0} = stay.End
+#: Roster.cs
+msgid "not known, in the line-up in {0}"
+msgstr "necunoscut, în formație în {0}"
+
+#: Roster.cs
+msgid "before the career"
+msgstr "înainte de carieră"
+
+#: Roster.cs
+msgid "not known"
+msgstr "necunoscut"
+
+#: Roster.cs
+msgid "To:"
+msgstr "Până la:"
+
+#. {0} = Length(stay.Start, stay.End)
+#: Roster.cs
+msgid "at least {0}"
+msgstr "cel puțin {0}"
+
+#. {0} = five
+#: Roster.cs
+msgid "In the five: {0}"
+msgstr "Titular: {0}"
+
+#. {0} = bench
+#: Roster.cs
+msgid "On the bench: {0}"
+msgstr "Pe bancă: {0}"
+
+#. {0} = unknown
+#: Roster.cs
+msgid "Not known: {0}"
+msgstr "Necunoscut: {0}"
+
+#. {0} = club
+#: Roster.cs
+msgid "Came on loan from {0}"
+msgstr "A venit cu împrumut de la {0}"
+
+#. {0} = played
+#: Roster.cs
+msgid "1 map in tournaments"
+msgid_plural "{0} maps in tournaments"
+msgstr[0] "{0} hartă în turnee"
+msgstr[1] "{0} hărți în turnee"
+msgstr[2] "{0} de hărți în turnee"
+
+#. Explanation
+#: Runway.cs
+msgid "In months, at today's wages. A dash means no fixed costs."
+msgstr "În luni, la salariile de azi. O liniuță înseamnă că nu există costuri fixe."
+
+#: Runway.cs
+msgid "no fixed costs"
+msgstr "fără costuri fixe"
+
+#: Runway.cs
+msgid "less than a month at today's wages"
+msgstr "mai puțin de o lună la salariile de azi"
+
+#. {0} = left
+#: Runway.cs
+msgid "1 month at today's wages"
+msgid_plural "{0} months at today's wages"
+msgstr[0] "{0} lună la salariile de azi"
+msgstr[1] "{0} luni la salariile de azi"
+msgstr[2] "{0} de luni la salariile de azi"
+
+#: SavedPlayers.cs
+msgid "has retired"
+msgstr "s-a retras din activitate"
+
+#: SavedPlayers.cs
+msgid "no longer has a club"
+msgstr "nu mai are club"
+
+#: SavedPlayers.cs
+msgid "up for loan"
+msgstr "disponibil pentru împrumut"
+
+#: SavedPlayers.cs
+msgid "up for sale"
+msgstr "scos la vânzare"
+
+#: SavedPlayers.cs
+msgid "wants to leave"
+msgstr "vrea să plece"
+
+#. {0} = end
+#: SavedPlayers.cs
+msgid "contract ends on {0}"
+msgstr "contractul se încheie pe {0}"
+
+#. Email
+#. {0} = LinkFormatter.DisplayName(changed[0].Player)
+#: SavedPlayers.cs
+msgid "News about {0}"
+msgstr "Noutăți despre {0}"
+
+#. Email
+#. {0} = changed.Count
+#: SavedPlayers.cs
+msgid "News about 1 saved player"
+msgid_plural "News about {0} saved players"
+msgstr[0] "Noutăți despre {0} jucător salvat"
+msgstr[1] "Noutăți despre {0} jucători salvați"
+msgstr[2] "Noutăți despre {0} de jucători salvați"
+
+#. Email
+#. {0} = string.Join("\n", lines)
+#: SavedPlayers.cs
+msgid "This changed for a player you saved in Scouting:\n\n{0}"
+msgstr "S-a schimbat ceva la un jucător salvat de tine în „Scouting”:\n\n{0}"
+
+#. Email
+#. {0} = string.Join("\n", lines)
+#: SavedPlayers.cs
+msgid "This changed for players you saved in Scouting:\n\n{0}"
+msgstr "S-a schimbat ceva la jucătorii salvați de tine în „Scouting”:\n\n{0}"
+
+#: ScoutWishes.cs
+msgid "Europe (EU)"
+msgstr "Europa (EU)"
+
+#: ScoutWishes.cs
+msgid "CIS"
+msgstr "CSI"
+
+#: ScoutWishes.cs
+msgid "Ukraine (UA)"
+msgstr "Ucraina (UA)"
+
+#: ScoutWishes.cs
+msgid "North America (NA)"
+msgstr "America de Nord (NA)"
+
+#: ScoutWishes.cs
+msgid "Brazil (BR)"
+msgstr "Brazilia (BR)"
+
+#: ScoutWishes.cs
+msgid "South America (SA)"
+msgstr "America de Sud (SA)"
+
+#: ScoutWishes.cs
+msgid "China (CN)"
+msgstr "China (CN)"
+
+#: ScoutWishes.cs
+msgid "Asia (ASIA)"
+msgstr "Asia (ASIA)"
+
+#: ScoutWishes.cs
+msgid "Oceania (OCE)"
+msgstr "Oceania (OCE)"
+
+#: ScoutWishes.cs
+msgid "Middle East and North Africa (MENA)"
+msgstr "Orientul Mijlociu și Africa de Nord (MENA)"
+
+#: ScoutWishes.cs
+msgid "Other"
+msgstr "Altele"
+
+#: ScoutWishes.cs
+msgid "AWPer"
+msgstr "AWPer"
+
+#: ScoutWishes.cs
+msgid "Rifler"
+msgstr "Rifler"
+
+#: ScoutWishes.cs
+msgid "In-game leader"
+msgstr "IGL"
+
+#: ScoutWishes.cs
+msgid "Support"
+msgstr "Support"
+
+#: ScoutWishes.cs
+msgid "Lurker"
+msgstr "Lurker"
+
+#: ScoutWishes.cs
+msgid "Sniper"
+msgstr "Sniper"
+
+#. Heading
+#: ScoutWishes.cs
+msgid "Scout reports"
+msgstr "Rapoarte de scouting"
+
+#. Option in the menu
+#: ScoutWishes.cs
+msgid "Tell the scout what you want"
+msgstr "Spune-i scouterului ce vrei"
+
+#. Explanation under an option
+#: ScoutWishes.cs
+msgid "Limits the scout's report every 14 days to the players you pick here. If nobody fits, you get the usual list and the email says so. Tips in Talk stay as they are."
+msgstr "Limitează raportul scouterului, trimis la fiecare 14 zile, la jucătorii pe care îi alegi aici. Dacă nu se potrivește nimeni, primești lista obișnuită, iar emailul îți spune asta. Ponturile din „Discută” rămân la fel."
+
+#. Explanation
+#: ScoutWishes.cs
+msgid "Regions, as on the Scouting page. Leave them all off for every region."
+msgstr "Regiuni, ca pe pagina „Scouting”. Lasă-le pe toate oprite pentru orice regiune."
+
+#. Option in the menu
+#: ScoutWishes.cs
+msgid "Age from"
+msgstr "Vârsta de la"
+
+#. Choice in the options menu, at most 28 letters
+#: ScoutWishes.cs
+msgid "Any"
+msgstr "Oricare"
+
+#. Option in the menu
+#: ScoutWishes.cs
+msgid "Age to"
+msgstr "Vârsta până la"
+
+#. Explanation
+#: ScoutWishes.cs
+msgid "Roles. One of them is enough. Leave them all off for every role."
+msgstr "Roluri. Este suficient unul dintre ele. Lasă-le pe toate oprite pentru orice rol."
+
+#: StatFilters.cs
+msgid "Majors and tier 1"
+msgstr "Majoruri și Tier 1"
+
+#: StatFilters.cs
+msgid "All events"
+msgstr "Toate evenimentele"
+
+#: StatFilters.cs
+msgid "Tier 3 and 4"
+msgstr "Tier 3 și 4"
+
+#: StatFilters.cs TacticResults.cs
+msgid "Last 12 months"
+msgstr "Ultimele 12 luni"
+
+#: StatFilters.cs TacticResults.cs
+msgid "Last 3 months"
+msgstr "Ultimele 3 luni"
+
+#: StatFilters.cs TacticResults.cs
+msgid "Last 6 months"
+msgstr "Ultimele 6 luni"
+
+#: StatFilters.cs
+msgid "LAN and online"
+msgstr "LAN și online"
+
+#: StatFilters.cs
+msgid "LAN"
+msgstr "LAN"
+
+#: StatFilters.cs
+msgid "Online"
+msgstr "Online"
+
+#. {0} = Automatic(maps)
+#: StatFilters.cs
+msgid "Automatic ({0})"
+msgstr "Automat ({0})"
+
+#: StatFilters.cs
+msgid "Headshots"
+msgstr "Headshot-uri"
+
+#: StatFilters.cs
+msgid "Maps won"
+msgstr "Hărți câștigate"
+
+#: StatisticsPage.cs TeamPage.cs
+msgid "Overview"
+msgstr "Prezentare"
+
+#. Button, at most 28 letters
+#: StatisticsPage.cs
+msgid "Compare"
+msgstr "Compară"
+
+#: StatisticsPage.cs
+msgid "KPR"
+msgstr "KPR"
+
+#: StatisticsPage.cs
+msgid "Opening"
+msgstr "Deschid."
+
+#: StatisticsPage.cs
+msgid "AWP"
+msgstr "AWP"
+
+#. Option in the menu
+#: StatisticsPage.cs
+msgid "New Statistics page"
+msgstr "Pagina nouă „Statistici”"
+
+#. Explanation under an option
+#: StatisticsPage.cs
+msgid "The best players and teams by kind of tournament and time, the leaders in each number, and two players side by side. Turn it off to get the game's own page back."
+msgstr "Cei mai buni jucători și cele mai bune echipe pe tipuri de turnee și perioade, liderii la fiecare statistică și doi jucători față în față. Oprește opțiunea ca să revii la pagina originală a jocului."
+
+#: StatisticsPage.cs
+msgid "Events"
+msgstr "Turnee"
+
+#: StatisticsPage.cs
+msgid "Time"
+msgstr "Perioadă"
+
+#: StatisticsPage.cs
+msgid "LAN or online"
+msgstr "LAN sau online"
+
+#: StatisticsPage.cs
+msgid "At least"
+msgstr "Cel puțin"
+
+#: StatisticsPage.cs
+msgid "AWPers"
+msgstr "AWPeri"
+
+#: StatisticsPage.cs
+msgid "Riflers"
+msgstr "Rifleri"
+
+#: StatisticsPage.cs
+msgid "In-game leaders"
+msgstr "IGL-i"
+
+#: StatisticsPage.cs
+msgid "Any age"
+msgstr "Orice vârstă"
+
+#: StatisticsPage.cs
+msgid "21 or younger"
+msgstr "Cel mult 21 de ani"
+
+#: StatisticsPage.cs
+msgid "18 or younger"
+msgstr "Cel mult 18 ani"
+
+#. {0} = needed
+#: StatisticsPage.cs
+msgid "Nobody has played in these tournaments. Pick more events or a longer time."
+msgid_plural "Nobody has played {0} maps in these tournaments. Pick more events, a longer time or fewer maps."
+msgstr[0] "Nimeni nu a jucat în aceste turnee. Alege mai multe turnee sau o perioadă mai lungă."
+msgstr[1] "Nimeni nu a jucat {0} hărți în aceste turnee. Alege mai multe turnee, o perioadă mai lungă sau mai puține hărți."
+msgstr[2] "Nimeni nu a jucat {0} de hărți în aceste turnee. Alege mai multe turnee, o perioadă mai lungă sau mai puține hărți."
+
+#. {0} = needed
+#: StatisticsPage.cs
+msgid "No team has played in these tournaments. Pick more events or a longer time."
+msgid_plural "No team has played {0} maps in these tournaments. Pick more events, a longer time or fewer maps."
+msgstr[0] "Nicio echipă nu a jucat în aceste turnee. Alege mai multe turnee sau o perioadă mai lungă."
+msgstr[1] "Nicio echipă nu a jucat {0} hărți în aceste turnee. Alege mai multe turnee, o perioadă mai lungă sau mai puține hărți."
+msgstr[2] "Nicio echipă nu a jucat {0} de hărți în aceste turnee. Alege mai multe turnee, o perioadă mai lungă sau mai puține hărți."
+
+#. Column title
+#: StatisticsPage.cs
+msgid "Top teams"
+msgstr "Cele mai bune echipe"
+
+#. Explanation
+#. {0} = answer.Events, {1} = answer.Maps, {2} = people.Count
+#: StatisticsPage.cs
+msgid "Counted here: {0} tournaments, {1} maps, {2} players with enough maps. Qualifiers and scrims are left out."
+msgstr "Luate în calcul aici – turnee: {0}, hărți: {1}, jucători cu destule hărți: {2}. Calificările și scrim-urile nu sunt incluse."
+
+#: StatisticsPage.cs
+msgid "Best aged 21 or younger"
+msgstr "Cel mai bun sub 22 de ani"
+
+#. Column title
+#: StatisticsPage.cs
+msgid "Leaders"
+msgstr "Lideri"
+
+#: StatisticsPage.cs
+msgid "Nobody with this role and age has enough maps. Pick another role or age, more events or fewer maps."
+msgstr "Nimeni cu acest rol și această vârstă nu are destule hărți. Alege alt rol sau altă vârstă, mai multe turnee sau mai puține hărți."
+
+#. {0} = listed.Count
+#: StatisticsPage.cs
+msgid "1 player"
+msgid_plural "{0} players"
+msgstr[0] "{0} jucător"
+msgstr[1] "{0} jucători"
+msgstr[2] "{0} de jucători"
+
+#. {0} = player.Age
+#: StatisticsPage.cs
+msgid "Age {0}"
+msgstr "Vârstă: {0}"
+
+#: StatisticsPage.cs TacticResults.cs
+msgid "Attack"
+msgstr "Atac"
+
+#: StatisticsPage.cs TacticResults.cs
+msgid "Defence"
+msgstr "Apărare"
+
+#: StatisticsPage.cs
+msgid "Pistols"
+msgstr "Pistoale"
+
+#: StatisticsPage.cs
+msgid "Titles"
+msgstr "Titluri"
+
+#. {0} = listed.Count
+#: StatisticsPage.cs
+msgid "1 team"
+msgid_plural "{0} teams"
+msgstr[0] "{0} echipă"
+msgstr[1] "{0} echipe"
+msgstr[2] "{0} de echipe"
+
+#. {0} = place
+#: StatisticsPage.cs
+msgid "World rank #{0}"
+msgstr "Locul {0} mondial"
+
+#: StatisticsPage.cs
+msgid "Not ranked"
+msgstr "Fără clasare"
+
+#. Below a number, keep it short
+#: StatisticsPage.cs
+msgid "titles"
+msgstr "titluri"
+
+#. Button, at most 28 letters
+#: StatisticsPage.cs
+msgid "Team page"
+msgstr "Pagina echipei"
+
+#. Explanation
+#: StatisticsPage.cs
+msgid "Only one player has played in these tournaments. Pick more events or a longer time."
+msgstr "Un singur jucător a jucat în aceste turnee. Alege mai multe turnee sau o perioadă mai lungă."
+
+#. Explanation
+#. {0} = needed
+#: StatisticsPage.cs
+msgid "Someone here hasn't played in these tournaments."
+msgid_plural "Someone here has fewer than {0} maps, so these numbers don't mean much yet."
+msgstr[0] "Cineva de aici nu a jucat în aceste turnee."
+msgstr[1] "Cineva de aici are mai puțin de {0} hărți, așa că cifrele acestea nu spun încă mare lucru."
+msgstr[2] "Cineva de aici are mai puțin de {0} de hărți, așa că cifrele acestea nu spun încă mare lucru."
+
+#: StatisticsPage.cs
+msgid "Search for a player"
+msgstr "Caută un jucător"
+
+#. Title of a window
+#: StopSkip.cs
+msgid "Why the skip stopped"
+msgstr "De ce s-a oprit saltul"
+
+#. Heading
+#: StopSkip.cs
+msgid "Stop the skip when..."
+msgstr "Oprește saltul când..."
+
+#. Explanation
+#: StopSkip.cs
+msgid "A message says why. Each reason stops once for each person or budget, and again if it was settled and comes back. Write amounts such as 50000, 200K or 1.5M, or leave them empty for no stop."
+msgstr "Un mesaj îți spune de ce. Fiecare motiv oprește saltul o dată pentru fiecare persoană sau buget și din nou dacă s-a rezolvat și reapare. Scrie sume precum 50000, 200K sau 1.5M ori lasă gol ca să nu se oprească."
+
+#. {0} = budget.Name
+#: StopSkip.cs
+msgid "{0} falls below"
+msgstr "{0} scade sub"
+
+#. {0} = _budgets.First(b => IsMistake(b.Below)).Below.Value
+#: StopSkip.cs
+msgid "\"{0}\" isn't an amount Quality can read, so the skip doesn't stop for it."
+msgstr "„{0}” nu este o sumă pe care Quality o poate citi, așa că saltul nu se oprește pentru ea."
+
+#. Option in the menu
+#: StopSkip.cs
+msgid "A contract is about to end"
+msgstr "Un contract este pe cale să se încheie"
+
+#. Explanation under an option
+#: StopSkip.cs
+msgid "Players and staff, in the main team and the academy. The CEO is left out, because the game renews that contract itself."
+msgstr "Jucători și staff, din echipa principală și din academie. CEO-ul nu este inclus, deoarece jocul îi prelungește singur contractul."
+
+#: StopSkip.cs
+msgid "A promise is about to run out"
+msgstr "O promisiune este pe cale să expire"
+
+#. Option in the menu
+#: StopSkip.cs
+msgid "Days left"
+msgstr "Zile rămase"
+
+#. Option in the menu
+#: StopSkip.cs
+msgid "A player's mood falls too low"
+msgstr "Moralul unui jucător scade prea mult"
+
+#. Explanation under an option
+#: StopSkip.cs
+msgid "Players in the main team and the academy."
+msgstr "Jucătorii din echipa principală și din academie."
+
+#. Option in the menu
+#: StopSkip.cs
+msgid "Below"
+msgstr "Sub"
+
+#. Explanation under an option
+#: StopSkip.cs
+msgid "The game's own steps, from low to high."
+msgstr "Treptele jocului, de la cea mai mică la cea mai mare."
+
+#: StopSkip.cs
+msgid "Crushed"
+msgstr "Zdrobit"
+
+#: StopSkip.cs
+msgid "Burnout"
+msgstr "Burnout"
+
+#: StopSkip.cs
+msgid "Irritated"
+msgstr "Iritat"
+
+#: StopSkip.cs
+msgid "Depressed"
+msgstr "Deprimat"
+
+#: StopSkip.cs
+msgid "Nervous"
+msgstr "Neliniștit"
+
+#: StopSkip.cs
+msgid "Focused"
+msgstr "Concentrat"
+
+#: StopSkip.cs
+msgid "Calm"
+msgstr "Calm"
+
+#: StopSkip.cs
+msgid "Happy"
+msgstr "Fericit"
+
+#: StopSkip.cs
+msgid "Motivated"
+msgstr "Motivat"
+
+#: StopSkip.cs
+msgid "Charged"
+msgstr "Plin de energie"
+
+#. {0} = (now < 0 ? "-" : ""), {1} = Math.Abs(now), {2} = limit
+#: StopSkip.cs
+msgid "{0}${1}, below ${2}"
+msgstr "{0}${1}, sub ${2}"
+
+#. {0} = ending.Role, {1} = ending.Until, {2} = ending.In
+#: StopSkip.cs
+msgid "{0}, contract ends on {1}, within {2}"
+msgstr "{0}, contractul se încheie pe {1}, în cel mult {2}"
+
+#. {0} = end, {1} = ComingUp.DaysLeft(left)
+#: StopSkip.cs
+msgid "your promise runs out on {0} ({1})"
+msgstr "promisiunea ta expiră pe {0} ({1})"
+
+#. {0} = NameOf(mood.CurrentStatus), {1} = NameOf(_mood.Value)
+#: StopSkip.cs
+msgid "mood is {0}, below {1}"
+msgstr "moral: {0}, sub {1}"
+
+#: StopSkip.cs
+msgid "Skip stopped"
+msgstr "Salt oprit"
+
+#: StopSkip.cs
+msgid "Open page"
+msgstr "Deschide pagina"
+
+#: StopSkip.cs
+msgid "Show all"
+msgstr "Arată tot"
+
+#. Title of a window
+#: Summary.cs
+msgid "Your skip"
+msgstr "Saltul tău"
+
+#. Heading
+#: Summary.cs
+msgid "After a skip"
+msgstr "După un salt"
+
+#. Option in the menu
+#: Summary.cs
+msgid "Show a summary"
+msgstr "Arată un rezumat"
+
+#. Choice in the options menu, at most 28 letters
+#: Summary.cs
+msgid "Short message"
+msgstr "Mesaj scurt"
+
+#. Choice in the options menu, at most 28 letters
+#: Summary.cs
+msgid "Full summary"
+msgstr "Rezumat complet"
+
+#. Choice in the options menu, at most 28 letters
+#: Summary.cs
+msgid "Nothing"
+msgstr "Nimic"
+
+#. Explanation under an option
+#: Summary.cs
+msgid "The message has a button for the full summary."
+msgstr "Mesajul are un buton pentru rezumatul complet."
+
+#. Option in the menu
+#: Summary.cs
+msgid "Last skip"
+msgstr "Ultimul salt"
+
+#. Button, at most 28 letters
+#: Summary.cs
+msgid "Show summary"
+msgstr "Arată rezumatul"
+
+#. {0} = ending
+#: Summary.cs
+msgid "A contract is running out"
+msgid_plural "{0} contracts are running out"
+msgstr[0] "Un contract este pe final"
+msgstr[1] "{0} contracte sunt pe final"
+msgstr[2] "{0} de contracte sunt pe final"
+
+#. {0} = Days(report.Days)
+#: Summary.cs
+msgid "{0} skipped"
+msgstr "Ai sărit peste {0}"
+
+#. {0} = report.Done.Count
+#: Summary.cs
+msgid "{0} handled for you"
+msgstr "Rezolvate pentru tine: {0}"
+
+#. Explanation
+#. {0} = report.From, {1} = report.To, {2} = Days(report.Days)
+#: Summary.cs
+msgid "{0} to {1}, {2}."
+msgstr "{0} – {1}, {2}."
+
+#. Explanation
+#: Summary.cs
+msgid "No change."
+msgstr "Nicio schimbare."
+
+#. {0} = DataTeams.Get(first ? match.Team1Id : match.Team2Id)?.Name, {1} = DataTeams.Get(first ? match.Team2Id : match.Team1Id)?.Name
+#: Summary.cs
+msgid "{0} against {1}"
+msgstr "{0} vs {1}"
+
+#. {0} = us, {1} = them
+#: Summary.cs
+msgid "Won {0}-{1}"
+msgstr "Victorie {0}-{1}"
+
+#. {0} = us, {1} = them
+#: Summary.cs
+msgid "Lost {0}-{1}"
+msgstr "Înfrângere {0}-{1}"
+
+#. Explanation
+#: Summary.cs
+msgid "None played."
+msgstr "Niciunul jucat."
+
+#. Heading
+#: Summary.cs
+msgid "Contracts running out"
+msgstr "Contracte pe final"
+
+#. {0} = e.In
+#: Summary.cs
+msgid "in {0}"
+msgstr "peste {0}"
+
+#. Heading
+#: Summary.cs
+msgid "Handled for you"
+msgstr "Rezolvate pentru tine"
+
+#. Explanation
+#. {0} = same.Key, {1} = same.Count()
+#: Summary.cs
+msgid "{0} (1 time)"
+msgid_plural "{0} ({1} times)"
+msgstr[0] "{0} ({1} dată)"
+msgstr[1] "{0} ({1} ori)"
+msgstr[2] "{0} ({1} de ori)"
+
+#. Explanation
+#: Summary.cs
+msgid "Nothing needed an answer."
+msgstr "Nimic nu a avut nevoie de răspuns."
+
+#: TacticResults.cs
+msgid "Last month"
+msgstr "Ultima lună"
+
+#: TacticResults.cs
+msgid "Pistol"
+msgstr "Pistoale"
+
+#: TacticResults.cs
+msgid "Eco"
+msgstr "Eco"
+
+#: TacticResults.cs
+msgid "Force buy"
+msgstr "Force Buy"
+
+#: TacticResults.cs
+msgid "Semi-buy"
+msgstr "Semi-Buy"
+
+#: TacticResults.cs
+msgid "Full buy"
+msgstr "Full Buy"
+
+#. Option in the menu
+#: TacticResults.cs
+msgid "How your tactics do"
+msgstr "Cum merg tacticile tale"
+
+#: TacticResults.cs
+msgid "Tactic results"
+msgstr "Rezultatele tacticilor"
+
+#. Heading
+#: TacticResults.cs
+msgid "Tactics"
+msgstr "Tactici"
+
+#. Explanation under an option
+#: TacticResults.cs
+msgid "A page below Strategies with how often each tactic wins rounds, by map, side and what the opponent bought. Only counts matches you watched."
+msgstr "O pagină sub „Strategii” care arată cât de des câștigă runde fiecare tactică, în funcție de hartă, de parte și de ce a cumpărat adversarul. Contează doar meciurile pe care le-ai urmărit."
+
+#. Explanation
+#: TacticResults.cs
+msgid "Still counting rounds."
+msgstr "Se numără încă rundele."
+
+#: TacticResults.cs
+msgid "All maps"
+msgstr "Toate hărțile"
+
+#. Explanation
+#: TacticResults.cs
+msgid "No rounds from watched matches in this period."
+msgstr "Nicio rundă din meciuri urmărite în această perioadă."
+
+#. Explanation
+#. {0} = _skipped
+#: TacticResults.cs
+msgid "1 round from skipped matches is left out. There the game works out the round first and then notes down one of your tactics at random, so it says nothing about the tactic."
+msgid_plural "{0} rounds from skipped matches are left out. There the game works out the round first and then notes down one of your tactics at random, so it says nothing about the tactic."
+msgstr[0] "{0} rundă din meciuri sărite nu este inclusă. Acolo jocul calculează mai întâi runda și apoi notează la întâmplare una dintre tacticile tale, așa că nu spune nimic despre tactică."
+msgstr[1] "{0} runde din meciuri sărite nu sunt incluse. Acolo jocul calculează mai întâi runda și apoi notează la întâmplare una dintre tacticile tale, așa că nu spune nimic despre tactică."
+msgstr[2] "{0} de runde din meciuri sărite nu sunt incluse. Acolo jocul calculează mai întâi runda și apoi notează la întâmplare una dintre tacticile tale, așa că nu spune nimic despre tactică."
+
+#. Explanation
+#: TacticResults.cs
+msgid "Practice matches you watched count too. The game keeps the last 30,000 rounds of all your careers together, so the oldest can be missing."
+msgstr "Contează și meciurile de antrenament pe care le-ai urmărit. Jocul păstrează ultimele 30.000 de runde din toate carierele tale la un loc, așa că cele mai vechi pot lipsi."
+
+#. Explanation
+#: TacticResults.cs
+msgid "No rounds on this side."
+msgstr "Nicio rundă pe această parte."
+
+#. Column title
+#: TacticResults.cs
+msgid "Tactic"
+msgstr "Tactică"
+
+#: TacticResults.cs
+msgid "Deleted tactic"
+msgstr "Tactică ștearsă"
+
+#. Explanation
+#. {0} = FewRounds, which is 20
+#: TacticResults.cs
+msgid "The last five columns are the rounds won against what the opponent bought. Numbers from fewer than {0} rounds are grey and stay at the bottom when you sort by them."
+msgstr "Ultimele cinci coloane arată rundele câștigate în funcție de ce a cumpărat adversarul. Numerele din mai puțin de {0} de runde sunt gri și rămân jos când sortezi după ele."
+
+#: TeamPage.cs
+msgid "Roster"
+msgstr "Lot"
+
+#: TeamPage.cs
+msgid "Trophies"
+msgstr "Trofee"
+
+#. {0} = ErsHistory.TeamOf(page).Name
+#: TeamPage.cs
+msgid "{0}: overview"
+msgstr "{0}: prezentare"
+
+#. Option in the menu
+#: TeamPage.cs
+msgid "Team overview"
+msgstr "Prezentarea echipei"
+
+#. Explanation under an option
+#: TeamPage.cs
+msgid "A page about any team, with its line-up, ranking, matches, roster over the years and trophies. Open it with Overview on Squad or beside the ERS graph on Organization and Statistics."
+msgstr "O pagină despre orice echipă, cu formația, locul în clasament, meciurile, lotul de-a lungul anilor și trofeele. O deschizi cu „Prezentare” din „Lot” sau de lângă graficul ERS din „Organizație” și „Statistici”."
+
+#. Explanation
+#: TeamPage.cs
+msgid "No trophies yet."
+msgstr "Încă niciun trofeu."
+
+#. Explanation
+#: TeamPage.cs
+msgid "Nobody is in the line-up."
+msgstr "Nu este nimeni în formație."
+
+#. Explanation
+#: TeamPage.cs
+msgid "The game notes the ranking once a month, so the time in the top 30 is in months and not in weeks."
+msgstr "Jocul notează clasamentul o dată pe lună, așa că timpul petrecut în top 30 este în luni, nu în săptămâni."
+
+#. {0} = there, {1} = months.Count
+#: TeamPage.cs
+msgid "{0} of 1 month"
+msgid_plural "{0} of {1} months"
+msgstr[0] "{0} din {1} lună"
+msgstr[1] "{0} din {1} luni"
+msgstr[2] "{0} din {1} de luni"
+
+#. {0} = top
+#: TeamPage.cs
+msgid "{0} so far"
+msgstr "{0} până acum"
+
+#: TeamPage.cs
+msgid "World rank"
+msgstr "Loc mondial"
+
+#. {0} = Top, which is 30
+#: TeamPage.cs
+msgid "In the top {0}"
+msgstr "În top {0}"
+
+#: TeamPage.cs
+msgid "Average age"
+msgstr "Vârsta medie"
+
+#: TeamPage.cs
+msgid "Coach"
+msgstr "Antrenor"
+
+#: TeamPage.cs
+msgid "No maps this year"
+msgstr "Nicio hartă anul acesta"
+
+#. {0} = year.Rating
+#: TeamPage.cs
+msgid "Rating {0} this year"
+msgstr "Rating {0} anul acesta"
+
+#. Explanation
+#: TeamPage.cs
+msgid "No coming matches yet. A team that goes through to the next stage of a tournament is listed again once that stage has started."
+msgstr "Încă niciun meci viitor. O echipă care trece în faza următoare a unui turneu apare din nou după începerea acelei faze."
+
+#. Column title
+#: TeamPage.cs
+msgid "Coming match"
+msgstr "Meci viitor"
+
+#. Column title, at most 12 letters
+#: TeamPage.cs
+msgid "Format"
+msgstr "Format"
+
+#: TeamPage.cs
+msgid "Not drawn yet"
+msgstr "Încă netras la sorți"
+
+#. {0} = (int)maps
+#: TeamPage.cs
+msgid "Best of {0}"
+msgstr "Best of {0}"
+
+#. Explanation
+#: TeamPage.cs
+msgid "Without a format, the date is the day the tournament starts."
+msgstr "Dacă lipsește formatul, data este ziua în care începe turneul."
+
+#. {0} = LastMatches.Most
+#: TeamPage.cs
+msgid "The last {0} matches. Qualifiers and scrims are left out."
+msgstr "Ultimele meciuri (cel mult {0}). Calificările și scrim-urile nu sunt incluse."
+
+#. {0} = tournament.Name
+#: TeamPage.cs
+msgid "{0}, if they qualify"
+msgstr "{0}, dacă se califică"
+
+#: TeamPage.cs
+msgid "Nothing won yet. This page lists Majors, tier 1 and tier 2 wins, and second places in tier 2."
+msgstr "Nimic câștigat încă. Această pagină arată Majorurile, victoriile la Tier 1 și Tier 2 și locurile 2 la Tier 2."
+
+#. Explanation
+#. {0} = older
+#: TeamPage.cs
+msgid "The game doesn't say which tournaments 1 older win was in, so it isn't listed."
+msgid_plural "The game doesn't say which tournaments {0} older wins were in, so they aren't listed."
+msgstr[0] "Jocul nu spune la ce turneu a fost {0} victorie mai veche, așa că nu apare în listă."
+msgstr[1] "Jocul nu spune la ce turnee au fost {0} victorii mai vechi, așa că nu apar în listă."
+msgstr[2] "Jocul nu spune la ce turnee au fost {0} de victorii mai vechi, așa că nu apar în listă."
+
+#. Explanation
+#: Tournaments.cs
+msgid "Answers invitations when you press Continue or skip. A team can only be in one tournament at a time, so better tiers come first. If both teams are invited to the same one, the main team gets it, unless a cheat lets both in."
+msgstr "Răspunde la invitații când apeși pe „Continuă” sau sari peste zile. O echipă poate fi la un singur turneu odată, așa că tier-urile mai bune au prioritate. Dacă ambele echipe sunt invitate la același turneu, merge echipa principală, cu excepția cazului în care un cheat le permite pe amândouă."
+
+#. Option in the menu
+#: Tournaments.cs
+msgid "Wait for a better tier"
+msgstr "Așteaptă un tier mai bun"
+
+#. Explanation under an option
+#: Tournaments.cs
+msgid "Skips a tournament if a better tier you accept opens within this time and the two would clash."
+msgstr "Sare peste un turneu dacă în acest interval se deschide unul de un tier mai bun pe care îl accepți și cele două s-ar suprapune."
+
+#. Title of a window
+#: Welcome.cs
+msgid "Welcome to Quality"
+msgstr "Bun venit în Quality"
+
+#. Option in the menu
+#: Welcome.cs
+msgid "Answer the simplest prompts for me"
+msgstr "Răspunde în locul meu la cele mai simple întrebări"
+
+#. Button, at most 28 letters
+#: Welcome.cs
+msgid "Quick setup"
+msgstr "Configurare rapidă"
+
+#. Explanation
+#: Welcome.cs
+msgid "Quality can answer routine prompts for you when you press Continue or skip, and it adds ratings, statistics and new pages. It answers nothing until you choose it. You find everything under Settings, then Quality."
+msgstr "Quality poate răspunde în locul tău la întrebările de rutină când apeși pe „Continuă” sau sari peste zile și adaugă ratinguri, statistici și pagini noi. Nu răspunde la nimic până nu alegi tu asta. Găsești totul în „Setări”, apoi „Quality”."
+
+#. Explanation under an option
+#: Welcome.cs
+msgid "Sets three answers. Income and sponsor emails: Confirm. Sponsor goal rewards: Claim. Sick or injured: Acknowledge. They cost nothing, and everything else stays on \"Ask me\"."
+msgstr "Stabilește trei răspunsuri. „Email-uri despre venituri și sponsori”: „Confirmă”. „Recompense pentru obiectivele de la sponsori”: „Revendică”. „Bolnav sau accidentat”: „Ia la cunoștință”. Nu costă nimic, iar tot restul rămâne pe „Întreabă-mă”."
+
+#. Option in the menu
+#: Welcome.cs
+msgid "Pick each answer myself"
+msgstr "Aleg eu fiecare răspuns"
+
+#. Button, at most 28 letters
+#: Welcome.cs
+msgid "Choose myself"
+msgstr "Aleg eu"
+
+#. Explanation under an option
+#: Welcome.cs
+msgid "Opens Quality's options."
+msgstr "Deschide opțiunile Quality."
+
+#. Option in the menu
+#: Welcome.cs
+msgid "Leave it as it is"
+msgstr "Lasă totul așa cum este"
+
+#. Button, at most 28 letters
+#: Welcome.cs
+msgid "Keep asking me"
+msgstr "Întreabă-mă în continuare"
+
+#. Explanation under an option
+#: Welcome.cs
+msgid "Changes nothing. You still get every prompt, and can choose answers later."
+msgstr "Nu schimbă nimic. Primești în continuare toate întrebările și poți alege răspunsurile mai târziu."
+
+#: WinChance.cs
+msgid "Team power"
+msgstr "Forța echipei"
+
+#: WinChance.cs
+msgid "Home advantage"
+msgstr "Avantajul terenului propriu"
+
+#: WinChance.cs
+msgid "Form"
+msgstr "Formă"
+
+#: WinChance.cs
+msgid "Language cohesion"
+msgstr "Coeziune lingvistică"
+
+#: WinChance.cs
+msgid "Recent results"
+msgstr "Rezultate recente"
+
+#: WinChance.cs
+msgid "Prestige"
+msgstr "Prestigiu"
+
+#: WinChance.cs
+msgid "A cheat or another mod changes this match, so the game's own numbers wouldn't explain it."
+msgstr "Un cheat sau un alt mod schimbă acest meci, așa că numerele jocului nu l-ar explica."
+
+#: WinChance.cs
+msgid "The game's numbers couldn't be read. The log says why."
+msgstr "Numerele jocului nu au putut fi citite. Motivul este în jurnal."
+
+#. Explanation
+#. {0} = ours, {1} = _limit
+#: WinChance.cs
+msgid "The game adds up these points for each map and turns them into the percentage. Plus is good for {0}. Everything except team power and home advantage counts for at most {1} points together."
+msgstr "Jocul adună aceste puncte pentru fiecare hartă și le transformă în procent. Plusul este bun pentru {0}. Tot restul, în afară de forța echipei și avantajul terenului propriu, are împreună o limită de puncte: {1}."
+
+#. Column title
+#: WinChance.cs
+msgid "Difference"
+msgstr "Diferență"
+
+#. Explanation
+#: WinChance.cs
+msgid "Added on each map. All maps of the pool are here, because this doesn't tell which ones will be played."
+msgstr "Se adaugă pe fiecare hartă. Sunt afișate toate hărțile din pool, deoarece de aici nu se știe care vor fi jucate."
+
+#. Column title, at most 25 letters
+#: WinChance.cs
+msgid "Map training"
+msgstr "Antrenament pe hartă"
+
+#. Column title, at most 25 letters
+#: WinChance.cs
+msgid "Favourite map"
+msgstr "Harta favorită"
+
+#. Explanation
+#. {0} = played, {1} = Enough, which is 10, {2} = notes.ChancesFrom
+#: WinRecord.cs
+msgid "{0} of the {1} matches needed to compare the game's win chance with your results have been counted since {2}."
+msgstr "Meciuri numărate începând cu {2}: {0} din cele {1} necesare pentru a compara șansa de victorie calculată de joc cu rezultatele tale."
+
+#. Explanation
+#. {0} = notes.ChancesFrom
+#: WinRecord.cs
+msgid "Your main team's matches since {0}. Expected is how many wins the game's chances add up to. A few matches can be far off by luck alone."
+msgstr "Meciurile echipei tale principale începând cu {0}. „Așteptate” arată câte victorii rezultă din adunarea șanselor calculate de joc. La puține meciuri, diferența poate fi mare doar din noroc."
+
+#. Column title, at most 24 letters
+#: WinRecord.cs
+msgid "Win chance"
+msgstr "Șansă de victorie"
+
+#. Column title
+#: WinRecord.cs
+msgid "Expected"
+msgstr "Așteptate"
+
+#. {0} = step * 10, {1} = step * 10 + 10
+#: WinRecord.cs
+msgid "{0}% to {1}%"
+msgstr "{0}% – {1}%"
+
+#: WinRecord.cs
+msgid "All"
+msgstr "Toate"

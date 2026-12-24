@@ -44,6 +44,8 @@ internal static class GraphCardTests
         foreach (var part in area.GetComponentsInChildren<Selectable>()) part.OnPointerEnter(pointer);
     }
 
+    internal static void Show(int at) => Enter(Areas()[at]); // For pictures only.
+
     private static void Exit(RectTransform area)
     {
         var pointer = new PointerEventData(EventSystem.current);

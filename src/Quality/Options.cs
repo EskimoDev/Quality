@@ -82,9 +82,7 @@ internal sealed class Options
         var menu = ModMenu.Page(Plugin.Id, "Quality").SubPage(T("Skip day"));
         menu.Note(T("Answers routine prompts when you press Continue or skip. \"Ask me\" keeps the game's normal prompt."));
         first(menu);
-        menu.Group(() => Iamgri.IsHere, page => page
-                .Note(T("The iamgri mod can share out sponsor income itself. With its Realism Pack it also books flights and hotels, and scouts send no tips. Those options then have nothing to answer.")))
-            .Header(T("Money"))
+        menu.Header(T("Money"))
             .EnumChoice(T("Unallocated funds go to"), _funds, v => v switch
             {
                 FundsChoice.Transfers => T("Transfers"), FundsChoice.Wages => T("Wages"), FundsChoice.Marketing => T("Marketing"),

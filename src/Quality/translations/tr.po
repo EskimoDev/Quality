@@ -56,9 +56,8 @@ msgid "Opens and closes this page. There is also a Cheats button at the top of t
 msgstr "Bu sayfayı açar ve kapatır. Ekranın üst kısmında da bir “Hileler” düğmesi vardır."
 
 #. Heading
-#. Column title, at most 6 letters
 #. Column title, at most 25 letters
-#: Cheats.cs LoanWatch.cs PlayerCareer.cs Summary.cs TeamPage.cs WinRecord.cs
+#: Cheats.cs LoanWatch.cs PlayerCareer.cs PlayerStatisticsTab.cs Summary.cs TeamPage.cs WinRecord.cs
 msgid "Matches"
 msgstr "Maçlar"
 
@@ -102,11 +101,6 @@ msgstr "Teklifler her zaman kabul edilir"
 msgid "Transfers, loans, contracts and the price you ask when selling. Players who have just moved or agreed to join someone else still refuse."
 msgstr "Transferler, kiralamalar, sözleşmeler ve satarken istediğiniz fiyat. Yeni transfer olan veya başka bir kulüple anlaşan oyuncular yine reddeder."
 
-#. Explanation
-#: Cheats.cs
-msgid "With the iamgri mod's Realism Pack, players still refuse a wage far below what they expect."
-msgstr "iamgri modunun Realism Pack özelliğiyle oyuncular, beklentilerinin çok altındaki maaşları yine reddeder."
-
 #. Option in the menu
 #: Cheats.cs
 msgid "Sponsors always sign"
@@ -136,11 +130,6 @@ msgstr "Tüm mağazanın kilidini aç"
 #: Cheats.cs
 msgid "Buy any item, whatever the level of your basecamp."
 msgstr "Üssünüzün seviyesi ne olursa olsun her öğeyi satın alın."
-
-#. Explanation
-#: Cheats.cs
-msgid "The iamgri mod's own shop page keeps items locked, so \"Unlock the whole shop\" does nothing there."
-msgstr "iamgri modunun kendi mağaza sayfası öğeleri kilitli tutar, bu yüzden “Tüm mağazanın kilidini aç” orada işe yaramaz."
 
 #. Option in the menu
 #: Cheats.cs
@@ -347,7 +336,7 @@ msgid "Change people now"
 msgstr "Kişileri şimdi değiştir"
 
 #. Option in the menu
-#: Cheats.cs HallOfFame.cs PlayerCareer.cs
+#: Cheats.cs HallOfFame.cs PlayerCareer.cs Plugin.cs StatisticsPage.cs
 msgid "Team"
 msgstr "Takım"
 
@@ -619,7 +608,7 @@ msgstr "Vaatler"
 
 #. Option in the menu
 #. Name of a page in the menu, at most 22 letters
-#: ComingUp.cs Tournaments.cs
+#: ComingUp.cs PlayerStatisticsTab.cs Tournaments.cs
 msgid "Tournaments"
 msgstr "Turnuvalar"
 
@@ -647,13 +636,14 @@ msgid "Nothing runs out or starts soon."
 msgstr "Yakında biten veya başlayan bir şey yok."
 
 #. Button, at most 28 letters
-#. {0} = items.Count - MostRows
+#. {0} = items.Count - count
 #. {0} = found.Count - MostLines
 #: ComingUp.cs StopSkip.cs
 msgid "and {0} more"
 msgstr "ve {0} tane daha"
 
 #. Title of a window
+#. Heading
 #. Option in the menu
 #: ComingUp.cs Home.cs
 msgid "Coming up"
@@ -795,7 +785,7 @@ msgid "Send offers"
 msgstr "Teklifleri gönder"
 
 #. Button, at most 28 letters
-#: ContractWindow.cs
+#: ContractWindow.cs StatisticsPage.cs
 msgid "Everyone"
 msgstr "Herkes"
 
@@ -820,7 +810,7 @@ msgid "Group"
 msgstr "Grup"
 
 #. Column title, at most 16 letters
-#: ContractWindow.cs PlayerCareer.cs
+#: ContractWindow.cs PlayerCareer.cs StatisticsPage.cs
 msgid "Role"
 msgstr "Rol"
 
@@ -961,7 +951,7 @@ msgstr "etkinlik yöneticisi"
 msgid "CEO"
 msgstr "CEO"
 
-#: ErsHistory.cs PlayerInDepth.cs TacticResults.cs
+#: ErsHistory.cs PlayerInDepth.cs StatFilters.cs TacticResults.cs
 msgid "Whole career"
 msgstr "Tüm kariyer"
 
@@ -978,7 +968,7 @@ msgid "{0}: ERS history"
 msgstr "{0}: ERS geçmişi"
 
 #. Name of a page in the menu, at most 22 letters
-#: ErsHistory.cs HallOfFame.cs MatchReport.cs PlayerCareer.cs Plugin.cs TacticResults.cs TeamPage.cs
+#: ErsHistory.cs HallOfFame.cs MatchReport.cs PlayerCareer.cs PlayerStatisticsTab.cs Plugin.cs StatisticsPage.cs TacticResults.cs TeamPage.cs
 msgid "Ratings"
 msgstr "Reytingler"
 
@@ -990,8 +980,8 @@ msgstr "ERS geçmişi"
 #. Explanation under an option
 #. {0} = Button
 #: ErsHistory.cs
-msgid "A page with any team's ranking over the whole career. Open it with {0} on Organization, on Statistics or under Your ranking on Home."
-msgstr "Herhangi bir takımın tüm kariyer boyunca sıralamasını gösteren bir sayfa. Organizasyon veya İstatistikler sayfasındaki ya da Ana Sayfa'da “Sıralamanız” altındaki “{0}” ile açın."
+msgid "A page with any team's ranking over the whole career. Open it with {0} on Organization, on Statistics or on the Graph tab of the ranking on Home."
+msgstr "Herhangi bir takımın tüm kariyer boyunca sıralamasını gösteren bir sayfa. “Organizasyon” veya “İstatistikler” sayfasındaki ya da “Ana Sayfa”daki sıralamanın “Grafik” sekmesindeki “{0}” düğmesiyle açın."
 
 #. Button, at most 28 letters
 #: ErsHistory.cs TeamPage.cs
@@ -1146,6 +1136,16 @@ msgstr "Daha az otomatik kayıt"
 msgid "Saves every three days on ordinary Continue. Match saves, month changes and the end of a skip still save. A crash or power cut can lose more progress."
 msgstr "Normal “Devam” kullanımında üç günde bir kaydeder. Maçlarda, ay değişimlerinde ve atlama sonunda yine kaydedilir. Çökme veya elektrik kesintisinde daha fazla ilerleme kaybolabilir."
 
+#. Option in the menu
+#: Faster.cs
+msgid "One save per match"
+msgstr "Maç başına tek kayıt"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "Keeps the save with the result when the game saves twice for a match. Closing the game during a watched match takes you back to the last save before the match, as if it hadn't started."
+msgstr "Oyun bir maç için iki kez kaydettiğinde yalnızca sonucu içeren kaydı tutar. İzlenen bir maç sırasında oyunu kapatırsanız maç hiç başlamamış gibi maçtan önceki son kayda dönersiniz."
+
 #. Heading
 #: Faster.cs
 msgid "Pages"
@@ -1242,7 +1242,7 @@ msgid "Nobody has won anything yet. Players appear here once they win an MVP awa
 msgstr "Henüz kimse bir şey kazanmadı. Oyuncular, bir MVP ödülü veya 2. kademe ya da üstü bir turnuva kazandığında ya da yılın ilk 20'sine girdiğinde burada görünür."
 
 #. Column title
-#: HallOfFame.cs
+#: HallOfFame.cs StatisticsPage.cs
 msgid "Player"
 msgstr "Oyuncu"
 
@@ -1270,17 +1270,17 @@ msgid "MVP awards"
 msgstr "MVP ödülleri"
 
 #. Column title, at most 10 letters
-#: HallOfFame.cs Tournaments.cs
+#: HallOfFame.cs StatFilters.cs Tournaments.cs
 msgid "Majors"
 msgstr "Majorlar"
 
 #. Column title, at most 10 letters
-#: HallOfFame.cs Tournaments.cs
+#: HallOfFame.cs PlayerStatisticsTab.cs StatFilters.cs Tournaments.cs
 msgid "Tier 1"
 msgstr "1. Kademe"
 
 #. Column title, at most 10 letters
-#: HallOfFame.cs Tournaments.cs
+#: HallOfFame.cs PlayerStatisticsTab.cs StatFilters.cs Tournaments.cs
 msgid "Tier 2"
 msgstr "2. Kademe"
 
@@ -1301,7 +1301,7 @@ msgid "Click a player for their accolades. The points are Quality's own. They co
 msgstr "Başarılarını görmek için bir oyuncuya tıklayın. Puanlar Quality'ye özgüdür. Yılın ilk 20'sindeki sıraları, MVP ödüllerini, 2. kademe ve üstü şampiyonlukları ve sezonun EMTV reytinginin 1.00 değerini ne kadar aştığını sayar. Sonuncusu için sezonda en az {0} harita gerekir."
 
 #. Label of a fact, at most 16 letters
-#: HallOfFame.cs PlayerCareer.cs
+#: HallOfFame.cs PlayerCareer.cs StatisticsPage.cs
 msgid "Age"
 msgstr "Yaş"
 
@@ -1326,11 +1326,11 @@ msgid "Accolades"
 msgstr "Başarılar"
 
 #. Button, at most 28 letters
-#: HallOfFame.cs
+#: HallOfFame.cs StatisticsPage.cs
 msgid "Player page"
 msgstr "Oyuncu sayfası"
 
-#: HallOfFame.cs
+#: HallOfFame.cs PlayerStatisticsTab.cs
 msgid "MVP"
 msgstr "MVP"
 
@@ -1360,11 +1360,11 @@ msgstr[0] "En iyi sezon: {0}, {1} harita"
 msgstr[1] "En iyi sezon: {0}, {1} harita"
 
 #. Below a number, keep it short
-#: HallOfFame.cs Home.cs PlayerInDepth.cs
+#: HallOfFame.cs Home.cs PlayerInDepth.cs StatFilters.cs
 msgid "EMTV rating"
 msgstr "EMTV reytingi"
 
-#: HallOfFame.cs PlayerCareer.cs
+#: HallOfFame.cs PlayerCareer.cs StatFilters.cs
 msgid "Kills per round"
 msgstr "Raund başına öldürme"
 
@@ -1372,19 +1372,19 @@ msgstr "Raund başına öldürme"
 msgid "Survival"
 msgstr "Hayatta kalma"
 
-#: HallOfFame.cs PlayerCareer.cs
+#: HallOfFame.cs PlayerCareer.cs StatFilters.cs
 msgid "Damage per round"
 msgstr "Raund başına hasar"
 
 #. Column title, at most 8 letters
-#: HallOfFame.cs PlayerCareer.cs
+#: HallOfFame.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs
 msgid "KAST"
 msgstr "KAST"
 
 #. Column title, at most 7 letters
 #. Below a number, keep it short
 #. Column title, at most 8 letters
-#: HallOfFame.cs Home.cs PlayerCareer.cs
+#: HallOfFame.cs Home.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs
 msgid "K/D"
 msgstr "K/D"
 
@@ -1445,7 +1445,9 @@ msgstr "Bu yıl için veri yok."
 
 #. Explanation
 #. {0} = own.Maps
-#: HallOfFame.cs
+#. {0} = maps
+#. {0} = n
+#: HallOfFame.cs PlayerStatisticsTab.cs StatFilters.cs
 msgid "1 map"
 msgid_plural "{0} maps"
 msgstr[0] "{0} harita"
@@ -1462,6 +1464,11 @@ msgstr "2. Aşama"
 #: Home.cs
 msgid "Stage 1"
 msgstr "1. Aşama"
+
+#. Button, at most 28 letters
+#: Home.cs
+msgid "Edit Home"
+msgstr "Ana Sayfa'yı düzenle"
 
 #: Home.cs
 msgid "Coming Up"
@@ -1484,7 +1491,7 @@ msgstr "Kiralık Takibi"
 #. Column title, at most 6 letters
 #. Heading
 #. Column title, at most 8 letters
-#: Home.cs MatchReport.cs PlayerCareer.cs PlayerInDepth.cs
+#: Home.cs MatchReport.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
 msgid "Maps"
 msgstr "Harita"
 
@@ -1514,14 +1521,30 @@ msgstr "Grafik"
 msgid "Home"
 msgstr "Ana Sayfa"
 
+#. Option in the menu
+#: Home.cs
+msgid "Arrange Home yourself"
+msgstr "Ana Sayfa'yı kendiniz düzenleyin"
+
+#. Explanation under an option
+#: Home.cs
+msgid "Every part of Home gets a fixed place. You choose which panels are there, where they are and how large. Off puts Quality's panels between the game's own parts, and you switch each one on or off here."
+msgstr "Ana Sayfa'nın her bölümü sabit bir yer alır. Orada hangi panellerin olacağını, nerede duracaklarını ve ne kadar büyük olacaklarını siz seçersiniz. Kapalıyken Quality'nin panelleri oyunun kendi bölümlerinin arasına yerleşir ve her birini buradan açıp kapatırsınız."
+
+#. Option in the menu
+#: Home.cs
+msgid "Panels and their places"
+msgstr "Paneller ve yerleri"
+
+#. Explanation under an option
+#: Home.cs
+msgid "Opens Home, where you drag the panels to their places. The same button is at the top of Home."
+msgstr "Panelleri yerlerine sürüklediğiniz Ana Sayfa'yı açar. Aynı düğme Ana Sayfa'nın üst kısmında da var."
+
 #. Explanation
 #: Home.cs
 msgid "Adds panels to the Home page, next to the game's own ones."
 msgstr "Ana Sayfa'ya, oyunun kendi panellerinin yanına yeni paneller ekler."
-
-#: Home.cs
-msgid "a Home page"
-msgstr "Ana Sayfa"
 
 #: Home.cs
 msgid "Extra panels"
@@ -1558,7 +1581,8 @@ msgid "How often you win on each map this year."
 msgstr "Bu yıl her haritada ne sıklıkla kazandığınız."
 
 #. Option in the menu
-#: Home.cs
+#. Column title
+#: Home.cs StatisticsPage.cs
 msgid "Top players"
 msgstr "En iyi oyuncular"
 
@@ -1592,18 +1616,19 @@ msgid "The next {0} tournaments and the days until they start. Shows Majors, tie
 msgstr "Sonraki {0} turnuva ve başlamalarına kalan günler. Majorları, 1. kademeyi ve ana takımınızın veya akademinizin katıldığı turnuvaları gösterir."
 
 #. Option in the menu
+#. Heading
 #: Home.cs
 msgid "Your ranking"
 msgstr "Sıralamanız"
 
 #. Explanation under an option
 #: Home.cs
-msgid "Your place and points over time, who is just above and below you, and how far you are from the Major stages."
-msgstr "Zaman içindeki sıranız ve puanınız, hemen üstünüzde ve altınızda kimlerin olduğu ve Major aşamalarına ne kadar uzak olduğunuz."
+msgid "Your place and points over time, and how far you are from the Major stages. With \"Teams around you\" off, it also lists who is just above and below you."
+msgstr "Zaman içindeki sıranız ve puanınız ile Major aşamalarına ne kadar uzak olduğunuz. “Çevrenizdeki takımlar” kapalıyken hemen üstünüzde ve altınızda kimlerin olduğunu da gösterir."
 
 #. Choice in the options menu, at most 28 letters
 #. Column title, at most 10 letters
-#: Home.cs Plugin.cs
+#: Home.cs PlayerStatisticsTab.cs Plugin.cs
 msgid "Place"
 msgstr "Sıra"
 
@@ -1644,7 +1669,7 @@ msgid "For how many months each budget covers its fixed monthly costs, which are
 msgstr "Her bütçenin aylık sabit giderlerini, yani iki takımın maaşlarını kaç ay karşılayacağı. Şunlar sayılmaz: ödüller, sponsorlar ve diğer gelirler, transfer ve kiralama ücretleri, seyahat, cezalar, mağaza ve gelecekteki transferler veya zamlar."
 
 #. Below a number, keep it short
-#: Home.cs
+#: Home.cs StatisticsPage.cs
 msgid "maps won"
 msgstr "kazanılan harita"
 
@@ -1672,14 +1697,14 @@ msgstr[1] "şampiyonluk"
 #. Column title, at most 7 letters
 #. Below a number, keep it short
 #. Column title, at most 8 letters
-#: Home.cs PlayerCareer.cs
+#: Home.cs PlayerCareer.cs PlayerStatisticsTab.cs StatisticsPage.cs
 msgid "ADR"
 msgstr "ADR"
 
 #. Column title, at most 8 letters
-#. Column title, at most 6 letters
 #. Column title, at most 10 letters
-#: Home.cs LoanWatch.cs MatchReport.cs PlayerCareer.cs PlayerInDepth.cs
+#. Below a number, keep it short
+#: Home.cs LoanWatch.cs MatchReport.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
 msgid "Rating"
 msgstr "Reyting"
 
@@ -1690,8 +1715,9 @@ msgstr "Bu yıl henüz harita oynanmadı."
 
 #. {0} = (double)m.Won / m.Played, {1} = m.Played
 #. {0} = (double)map.Won / map.Played, {1} = map.Played
+#. {0} = m.Value.Won, {1} = m.Value.Played
 #. {0} = (double)part.Won / part.Played, {1} = part.Played
-#: Home.cs MatchReport.cs TacticResults.cs
+#: Home.cs MatchReport.cs StatisticsPage.cs TacticResults.cs
 msgid "{0} of {1}"
 msgstr "{0} / {1}"
 
@@ -1700,6 +1726,11 @@ msgstr "{0} / {1}"
 #: Home.cs
 msgid "Nobody has played {0} maps in tier 1 tournaments and Majors this year yet."
 msgstr "Bu yıl henüz kimse 1. kademe turnuvalarda ve Majorlarda {0} harita oynamadı."
+
+#. {0} = FullMaps, which is 20
+#: Home.cs
+msgid "Players with at least {0} maps in tier 1 tournaments and Majors this year."
+msgstr "Bu yıl 1. kademe turnuvalarda ve Majorlarda en az {0} harita oynamış oyuncular."
 
 #. Explanation
 #: Home.cs
@@ -1713,7 +1744,7 @@ msgid "Nobody has played {0} maps in the last {1} days."
 msgstr "Son {1} günde kimse {0} harita oynamadı."
 
 #. Below a number, keep it short
-#: Home.cs PlayerCareer.cs PlayerInDepth.cs
+#: Home.cs PlayerCareer.cs PlayerInDepth.cs StatisticsPage.cs
 msgid "maps"
 msgstr "harita"
 
@@ -1722,7 +1753,6 @@ msgstr "harita"
 msgid "No big tournament is scheduled for the rest of the year."
 msgstr "Yılın geri kalanında planlanmış büyük turnuva yok."
 
-#. Column title, at most 8 letters
 #: Home.cs
 msgid "Starts"
 msgstr "Başlar"
@@ -1781,12 +1811,6 @@ msgid "{0} behind"
 msgstr "{0} geride"
 
 #. Explanation
-#. {0} = what
-#: Iamgri.cs
-msgid "Off while the iamgri mod is installed, because it has {0} of its own. Your choices here are kept for when it isn't."
-msgstr "iamgri modu yüklüyken kapalı, çünkü o modda zaten şu var: {0}. Buradaki seçimleriniz, yüklü olmadığı zamanlar için saklanır."
-
-#. Explanation
 #: LastMatches.cs
 msgid "Still reading older matches."
 msgstr "Eski maçlar hâlâ okunuyor."
@@ -1796,12 +1820,15 @@ msgstr "Eski maçlar hâlâ okunuyor."
 msgid "No matches yet."
 msgstr "Henüz maç yok."
 
-#. Column title
+#. Explanation
+#: LoanWatch.cs
+msgid "Nobody is on loan, at your club or from it."
+msgstr "Kulübünüze kiralık gelen veya kulübünüzden kiralık giden kimse yok."
+
 #: LoanWatch.cs
 msgid "Out on loan"
 msgstr "Kiralık giden"
 
-#. Column title
 #: LoanWatch.cs
 msgid "On loan here"
 msgstr "Kiralık gelen"
@@ -1817,12 +1844,10 @@ msgstr "Kiralama zaten başlamıştı, bu yüzden sayım daha sonraki bir günde
 msgid "{0} from {1}"
 msgstr "{0} ({1})"
 
-#. Column title, at most 5 letters
 #: LoanWatch.cs
 msgid "Skills"
 msgstr "Bec."
 
-#. Column title, at most 12 letters
 #: LoanWatch.cs
 msgid "Ends"
 msgstr "Bitiş"
@@ -1831,11 +1856,6 @@ msgstr "Bitiş"
 #: Mail.cs
 msgid "Mail"
 msgstr "Posta"
-
-#. Explanation
-#: Mail.cs
-msgid "Contract reminders and transfer news are off while the iamgri mod is installed, because it has its own. Your choices here are kept for when it isn't."
-msgstr "iamgri modu yüklüyken sözleşme hatırlatmaları ve transfer haberleri kapalıdır, çünkü o modun kendi özellikleri var. Buradaki seçimleriniz, yüklü olmadığı zamanlar için saklanır."
 
 #. Option in the menu
 #: Mail.cs
@@ -2053,7 +2073,7 @@ msgid "They haven't met before."
 msgstr "Daha önce karşılaşmadılar."
 
 #. Column title
-#: MatchReport.cs TeamPage.cs
+#: MatchReport.cs PlayerStatisticsTab.cs TeamPage.cs
 msgid "Tournament"
 msgstr "Turnuva"
 
@@ -2100,11 +2120,6 @@ msgstr "Gün atla"
 #: Options.cs
 msgid "Answers routine prompts when you press Continue or skip. \"Ask me\" keeps the game's normal prompt."
 msgstr "“Devam” düğmesine bastığınızda veya gün atladığınızda sıradan soruları yanıtlar. “Bana sor”, oyunun normal sorusunu korur."
-
-#. Explanation
-#: Options.cs
-msgid "The iamgri mod can share out sponsor income itself. With its Realism Pack it also books flights and hotels, and scouts send no tips. Those options then have nothing to answer."
-msgstr "iamgri modu sponsor gelirini kendisi dağıtabilir. Realism Pack ile uçuşları ve otelleri de ayarlar ve gözlemciler öneri göndermez. O zaman bu seçeneklerin yanıtlayacağı bir şey kalmaz."
 
 #. Option in the menu
 #: Options.cs
@@ -2548,7 +2563,7 @@ msgstr "Henüz bir şey kazanılmadı. Bu sayfa; yılın ilk 20'sindeki sıralar
 msgid "Retired"
 msgstr "Emekli"
 
-#: PlayerCareer.cs
+#: PlayerCareer.cs StatisticsPage.cs
 msgid "Free agent"
 msgstr "Serbest oyuncu"
 
@@ -2602,23 +2617,23 @@ msgstr "EMTV reytingi, {0}"
 msgid "in tier 1 and Majors"
 msgstr "1. kademe ve Majorlarda"
 
-#: PlayerCareer.cs
+#: PlayerCareer.cs StatFilters.cs
 msgid "Deaths per round"
 msgstr "Raund başına ölüm"
 
-#: PlayerCareer.cs
+#: PlayerCareer.cs StatFilters.cs
 msgid "Rounds with 2+ kills"
 msgstr "2+ öldürmeli raundlar"
 
-#: PlayerCareer.cs
+#: PlayerCareer.cs StatFilters.cs
 msgid "Opening duels won"
 msgstr "Kazanılan ilk düellolar"
 
-#: PlayerCareer.cs PlayerInDepth.cs
+#: PlayerCareer.cs PlayerInDepth.cs StatFilters.cs
 msgid "Clutches won"
 msgstr "Kazanılan clutchlar"
 
-#: PlayerCareer.cs
+#: PlayerCareer.cs StatFilters.cs
 msgid "AWP kills per round"
 msgstr "Raund başına AWP öldürmesi"
 
@@ -2646,12 +2661,12 @@ msgstr "{0}\n{2} haritada {1}"
 
 #. Column title, at most 8 letters
 #. Column title, at most 10 letters
-#: PlayerCareer.cs
+#: PlayerCareer.cs PlayerStatisticsTab.cs
 msgid "Year"
 msgstr "Yıl"
 
 #. Column title
-#: PlayerCareer.cs
+#: PlayerCareer.cs StatisticsPage.cs
 msgid "Teams"
 msgstr "Takımlar"
 
@@ -2679,7 +2694,7 @@ msgstr "{1} adlı oyuncunun oynadığı son {0} maç ve maçın tamamındaki rey
 msgid "#{0} in the world"
 msgstr "Dünyada #{0}"
 
-#: PlayerInDepth.cs
+#: PlayerInDepth.cs StatFilters.cs
 msgid "This year"
 msgstr "Bu yıl"
 
@@ -2781,7 +2796,7 @@ msgstr "Raundlar"
 #. Column title, at most 11 letters
 #. Column title, at most 8 letters
 #. Column title, at most 25 letters
-#: PlayerInDepth.cs TacticResults.cs WinRecord.cs
+#: PlayerInDepth.cs StatisticsPage.cs TacticResults.cs WinRecord.cs
 msgid "Won"
 msgstr "Kazanma"
 
@@ -2820,7 +2835,7 @@ msgid "A map played fewer than {0} times is grey, because one good or bad day de
 msgstr "{0} defadan az oynanan haritalar gridir, çünkü bu sayıları tek bir iyi veya kötü gün belirler."
 
 #. Column title
-#: PlayerInDepth.cs
+#: PlayerInDepth.cs StatisticsPage.cs
 msgid "Clutches"
 msgstr "Clutch"
 
@@ -2835,8 +2850,73 @@ msgstr "1'e karşı {0}"
 msgid "A kind of clutch played fewer than {0} times is grey, because one round more or less changes it a lot."
 msgstr "{0} defadan az oynanan clutch türleri gridir, çünkü bir raund fazlası veya eksiği sonucu çok değiştirir."
 
+#. Option in the menu
+#: PlayerStatisticsTab.cs
+msgid "New Statistics tab"
+msgstr "Yeni İstatistikler sekmesi"
+
+#. Explanation under an option
+#: PlayerStatisticsTab.cs
+msgid "On a player's page: their numbers by kind of tournament and time, compared with everyone else, with every tournament and the last matches. Turn it off to get the game's own tab back."
+msgstr "Oyuncu sayfasında: oyuncunun turnuva türüne ve döneme göre istatistikleri, diğer herkesle karşılaştırması, tüm turnuvaları ve son maçları. Oyunun kendi sekmesine dönmek için kapatın."
+
+#. Explanation
+#: PlayerStatisticsTab.cs StatisticsPage.cs
+msgid "Older tournaments are still being added up, so the numbers will change."
+msgstr "Daha eski turnuvalar hâlâ ekleniyor, bu yüzden sayılar değişecek."
+
+#. Explanation
+#: PlayerStatisticsTab.cs
+msgid "No maps in these tournaments. Pick more events or a longer time."
+msgstr "Bu turnuvalarda harita yok. Daha fazla turnuva veya daha uzun bir dönem seçin."
+
+#. {0} = line.MapsWon, {1} = line.Stats.Maps
+#: PlayerStatisticsTab.cs
+msgid "{0} of 1 map won."
+msgid_plural "{0} of {1} maps won."
+msgstr[0] "{1} haritanın {0} tanesi kazanıldı."
+msgstr[1] "{1} haritanın {0} tanesi kazanıldı."
+
+#. Explanation
+#. {0} = needed
+#: PlayerStatisticsTab.cs StatisticsPage.cs
+msgid "The mark is the average of everyone who played."
+msgid_plural "The mark is the average of everyone with at least {0} maps."
+msgstr[0] "İşaret, en az {0} harita oynayan herkesin ortalamasıdır."
+msgstr[1] "İşaret, en az {0} harita oynayan herkesin ortalamasıdır."
+
+#: PlayerStatisticsTab.cs
+msgid "Major"
+msgstr "Major"
+
+#: PlayerStatisticsTab.cs Tournaments.cs
+msgid "Tier 3"
+msgstr "3. Kademe"
+
+#: PlayerStatisticsTab.cs Tournaments.cs
+msgid "Tier 4"
+msgstr "4. Kademe"
+
+#: PlayerStatisticsTab.cs
+msgid "Tier"
+msgstr "Kademe"
+
+#: PlayerStatisticsTab.cs StatisticsPage.cs
+msgid "HS"
+msgstr "HS"
+
+#. {0} = MostMatches, which is 20
+#: PlayerStatisticsTab.cs
+msgid "The last {0} matches in these tournaments. Click one for its details."
+msgstr "Bu turnuvalardaki son {0} maç. Ayrıntılar için bir maça tıklayın."
+
+#. Explanation
+#: PlayerStatisticsTab.cs
+msgid "The graph starts once there are two tournaments. Pick more events or a longer time."
+msgstr "Grafik, iki turnuva olduğunda başlar. Daha fazla turnuva veya daha uzun bir dönem seçin."
+
 #. Heading
-#: Plugin.cs
+#: Plugin.cs StatisticsPage.cs
 msgid "Players"
 msgstr "Oyuncular"
 
@@ -2849,10 +2929,6 @@ msgstr "HLTV'ye daha yakın reyting"
 #: Plugin.cs
 msgid "On Squad instead of KDA, on player, match and statistics pages, and for MVPs and the yearly top 20. Morale and prices keep using the game's own rating."
 msgstr "Kadro sayfasında KDA yerine; oyuncu, maç ve istatistik sayfalarında; MVP'ler ve yılın ilk 20'si için. Moral ve fiyatlar oyunun kendi reytingini kullanmaya devam eder."
-
-#: Plugin.cs
-msgid "a rating"
-msgstr "reyting"
 
 #. Heading
 #. Column title
@@ -2889,6 +2965,32 @@ msgstr "Sistem"
 #: Plugin.cs
 msgid "EM26 looks like the game. System is plain and calm. Every mod that uses Quality's menu follows it."
 msgstr "“EM26” oyuna benzer. “Sistem” sade ve sakindir. Quality menüsünü kullanan her mod buna uyar."
+
+#. Option in the menu
+#: Plugin.cs
+msgid "Names in the left menu"
+msgstr "Sol menüdeki adlar"
+
+#. Explanation under an option
+#: Plugin.cs
+msgid "A name above each group of buttons on the left, such as Team and Market. The buttons get a little lower to make room."
+msgstr "Soldaki her düğme grubunun üstünde “Takım” ve “Piyasa” gibi bir ad. Yer açmak için düğmeler biraz aşağı kayar."
+
+#: Plugin.cs
+msgid "Market"
+msgstr "Piyasa"
+
+#: Plugin.cs
+msgid "Competition"
+msgstr "Rekabet"
+
+#: Plugin.cs
+msgid "Facilities"
+msgstr "Tesisler"
+
+#: Plugin.cs
+msgid "Business"
+msgstr "İşletme"
 
 #: Plugin.cs
 msgid "If you win"
@@ -2995,6 +3097,11 @@ msgid "1 map in tournaments"
 msgid_plural "{0} maps in tournaments"
 msgstr[0] "turnuvalarda {0} harita"
 msgstr[1] "turnuvalarda {0} harita"
+
+#. Explanation
+#: Runway.cs
+msgid "In months, at today's wages. A dash means no fixed costs."
+msgstr "Ay cinsinden, bugünkü maaşlarla. Çizgi, sabit gider olmadığı anlamına gelir."
 
 #: Runway.cs
 msgid "no fixed costs"
@@ -3169,6 +3276,235 @@ msgstr "En yüksek yaş"
 #: ScoutWishes.cs
 msgid "Roles. One of them is enough. Leave them all off for every role."
 msgstr "Roller. Birinin uyması yeterlidir. Tüm roller için hepsini kapalı bırakın."
+
+#: StatFilters.cs
+msgid "Majors and tier 1"
+msgstr "Majorlar ve 1. kademe"
+
+#: StatFilters.cs
+msgid "All events"
+msgstr "Tüm turnuvalar"
+
+#: StatFilters.cs
+msgid "Tier 3 and 4"
+msgstr "3. ve 4. kademe"
+
+#: StatFilters.cs TacticResults.cs
+msgid "Last 12 months"
+msgstr "Son 12 ay"
+
+#: StatFilters.cs TacticResults.cs
+msgid "Last 3 months"
+msgstr "Son 3 ay"
+
+#: StatFilters.cs TacticResults.cs
+msgid "Last 6 months"
+msgstr "Son 6 ay"
+
+#: StatFilters.cs
+msgid "LAN and online"
+msgstr "LAN ve çevrimiçi"
+
+#: StatFilters.cs
+msgid "LAN"
+msgstr "LAN"
+
+#: StatFilters.cs
+msgid "Online"
+msgstr "Çevrimiçi"
+
+#. {0} = Automatic(maps)
+#: StatFilters.cs
+msgid "Automatic ({0})"
+msgstr "Otomatik ({0})"
+
+#: StatFilters.cs
+msgid "Headshots"
+msgstr "Kafadan vuruşlar"
+
+#: StatFilters.cs
+msgid "Maps won"
+msgstr "Kazanılan haritalar"
+
+#: StatisticsPage.cs TeamPage.cs
+msgid "Overview"
+msgstr "Genel Bakış"
+
+#. Button, at most 28 letters
+#: StatisticsPage.cs
+msgid "Compare"
+msgstr "Karşılaştır"
+
+#: StatisticsPage.cs
+msgid "KPR"
+msgstr "KPR"
+
+#: StatisticsPage.cs
+msgid "Opening"
+msgstr "Düello"
+
+#: StatisticsPage.cs
+msgid "AWP"
+msgstr "AWP"
+
+#. Option in the menu
+#: StatisticsPage.cs
+msgid "New Statistics page"
+msgstr "Yeni İstatistikler sayfası"
+
+#. Explanation under an option
+#: StatisticsPage.cs
+msgid "The best players and teams by kind of tournament and time, the leaders in each number, and two players side by side. Turn it off to get the game's own page back."
+msgstr "Turnuva türüne ve döneme göre en iyi oyuncular ve takımlar, her istatistiğin liderleri ve yan yana iki oyuncu. Oyunun kendi sayfasına dönmek için kapatın."
+
+#: StatisticsPage.cs
+msgid "Events"
+msgstr "Turnuva"
+
+#: StatisticsPage.cs
+msgid "Time"
+msgstr "Dönem"
+
+#: StatisticsPage.cs
+msgid "LAN or online"
+msgstr "LAN veya çevrimiçi"
+
+#: StatisticsPage.cs
+msgid "At least"
+msgstr "En az"
+
+#: StatisticsPage.cs
+msgid "AWPers"
+msgstr "AWPerlar"
+
+#: StatisticsPage.cs
+msgid "Riflers"
+msgstr "Riflerlar"
+
+#: StatisticsPage.cs
+msgid "In-game leaders"
+msgstr "IGL'ler"
+
+#: StatisticsPage.cs
+msgid "Any age"
+msgstr "Tüm yaşlar"
+
+#: StatisticsPage.cs
+msgid "21 or younger"
+msgstr "21 yaş ve altı"
+
+#: StatisticsPage.cs
+msgid "18 or younger"
+msgstr "18 yaş ve altı"
+
+#. {0} = needed
+#: StatisticsPage.cs
+msgid "Nobody has played in these tournaments. Pick more events or a longer time."
+msgid_plural "Nobody has played {0} maps in these tournaments. Pick more events, a longer time or fewer maps."
+msgstr[0] "Bu turnuvalarda kimse {0} harita oynamadı. Daha fazla turnuva veya daha uzun bir dönem seçin."
+msgstr[1] "Bu turnuvalarda kimse {0} harita oynamadı. Daha fazla turnuva, daha uzun bir dönem veya daha az harita seçin."
+
+#. {0} = needed
+#: StatisticsPage.cs
+msgid "No team has played in these tournaments. Pick more events or a longer time."
+msgid_plural "No team has played {0} maps in these tournaments. Pick more events, a longer time or fewer maps."
+msgstr[0] "Bu turnuvalarda hiçbir takım {0} harita oynamadı. Daha fazla turnuva veya daha uzun bir dönem seçin."
+msgstr[1] "Bu turnuvalarda hiçbir takım {0} harita oynamadı. Daha fazla turnuva, daha uzun bir dönem veya daha az harita seçin."
+
+#. Column title
+#: StatisticsPage.cs
+msgid "Top teams"
+msgstr "En iyi takımlar"
+
+#. Explanation
+#. {0} = answer.Events, {1} = answer.Maps, {2} = people.Count
+#: StatisticsPage.cs
+msgid "Counted here: {0} tournaments, {1} maps, {2} players with enough maps. Qualifiers and scrims are left out."
+msgstr "Burada sayılanlar: {0} turnuva, {1} harita, yeterli haritası olan {2} oyuncu. Elemeler ve scrim maçları dahil değildir."
+
+#: StatisticsPage.cs
+msgid "Best aged 21 or younger"
+msgstr "21 yaş ve altı en iyi"
+
+#. Column title
+#: StatisticsPage.cs
+msgid "Leaders"
+msgstr "Liderler"
+
+#: StatisticsPage.cs
+msgid "Nobody with this role and age has enough maps. Pick another role or age, more events or fewer maps."
+msgstr "Bu role ve yaşa sahip hiç kimsenin yeterli haritası yok. Başka bir rol veya yaş, daha fazla turnuva ya da daha az harita seçin."
+
+#. {0} = listed.Count
+#: StatisticsPage.cs
+msgid "1 player"
+msgid_plural "{0} players"
+msgstr[0] "{0} oyuncu"
+msgstr[1] "{0} oyuncu"
+
+#. {0} = player.Age
+#: StatisticsPage.cs
+msgid "Age {0}"
+msgstr "{0} yaşında"
+
+#: StatisticsPage.cs TacticResults.cs
+msgid "Attack"
+msgstr "Saldırı"
+
+#: StatisticsPage.cs TacticResults.cs
+msgid "Defence"
+msgstr "Savunma"
+
+#: StatisticsPage.cs
+msgid "Pistols"
+msgstr "Tabanca"
+
+#: StatisticsPage.cs
+msgid "Titles"
+msgstr "Kupa"
+
+#. {0} = listed.Count
+#: StatisticsPage.cs
+msgid "1 team"
+msgid_plural "{0} teams"
+msgstr[0] "{0} takım"
+msgstr[1] "{0} takım"
+
+#. {0} = place
+#: StatisticsPage.cs
+msgid "World rank #{0}"
+msgstr "Dünya sırası: {0}"
+
+#: StatisticsPage.cs
+msgid "Not ranked"
+msgstr "Sıralamada yok"
+
+#. Below a number, keep it short
+#: StatisticsPage.cs
+msgid "titles"
+msgstr "kupa"
+
+#. Button, at most 28 letters
+#: StatisticsPage.cs
+msgid "Team page"
+msgstr "Takım sayfası"
+
+#. Explanation
+#: StatisticsPage.cs
+msgid "Only one player has played in these tournaments. Pick more events or a longer time."
+msgstr "Bu turnuvalarda yalnızca bir oyuncu oynadı. Daha fazla turnuva veya daha uzun bir dönem seçin."
+
+#. Explanation
+#. {0} = needed
+#: StatisticsPage.cs
+msgid "Someone here hasn't played in these tournaments."
+msgid_plural "Someone here has fewer than {0} maps, so these numbers don't mean much yet."
+msgstr[0] "Buradaki oyunculardan biri bu turnuvalarda {0} harita bile oynamadı."
+msgstr[1] "Buradaki oyunculardan biri {0} haritadan az oynadı, bu yüzden bu sayılar henüz pek bir şey ifade etmiyor."
+
+#: StatisticsPage.cs
+msgid "Search for a player"
+msgstr "Oyuncu ara"
 
 #. Title of a window
 #: StopSkip.cs
@@ -3428,28 +3764,8 @@ msgid "Nothing needed an answer."
 msgstr "Yanıt gerektiren bir şey olmadı."
 
 #: TacticResults.cs
-msgid "Attack"
-msgstr "Saldırı"
-
-#: TacticResults.cs
-msgid "Defence"
-msgstr "Savunma"
-
-#: TacticResults.cs
 msgid "Last month"
 msgstr "Son ay"
-
-#: TacticResults.cs
-msgid "Last 3 months"
-msgstr "Son 3 ay"
-
-#: TacticResults.cs
-msgid "Last 6 months"
-msgstr "Son 6 ay"
-
-#: TacticResults.cs
-msgid "Last 12 months"
-msgstr "Son 12 ay"
 
 #: TacticResults.cs
 msgid "Pistol"
@@ -3515,7 +3831,7 @@ msgstr[1] "Atlanan maçlardan {0} raund dahil edilmedi. Oyun orada önce raundu 
 #. Explanation
 #: TacticResults.cs
 msgid "Practice matches you watched count too. The game keeps the last 30,000 rounds of all your careers together, so the oldest can be missing."
-msgstr "İzlediğiniz antrenman maçları da sayılır. Oyun, tüm kariyerlerinizin toplam son 30,000 raundunu saklar, bu yüzden en eskileri eksik olabilir."
+msgstr "İzlediğiniz antrenman maçları da sayılır. Oyun, tüm kariyerlerinizin toplam son 30.000 raundunu saklar, bu yüzden en eskileri eksik olabilir."
 
 #. Explanation
 #: TacticResults.cs
@@ -3549,10 +3865,6 @@ msgstr "Kupalar"
 #: TeamPage.cs
 msgid "{0}: overview"
 msgstr "{0}: genel bakış"
-
-#: TeamPage.cs
-msgid "Overview"
-msgstr "Genel Bakış"
 
 #. Option in the menu
 #: TeamPage.cs
@@ -3665,26 +3977,13 @@ msgstr "Henüz bir şey kazanılmadı. Bu sayfa; Major, 1. ve 2. kademe şampiyo
 #: TeamPage.cs
 msgid "The game doesn't say which tournaments 1 older win was in, so it isn't listed."
 msgid_plural "The game doesn't say which tournaments {0} older wins were in, so they aren't listed."
-msgstr[0] "Oyun, {0} eski galibiyetin hangi turnuvada olduğunu belirtmiyor, bu yüzden listede yok."
-msgstr[1] "Oyun, {0} eski galibiyetin hangi turnuvalarda olduğunu belirtmiyor, bu yüzden listede yoklar."
-
-#: Tournaments.cs
-msgid "Tier 3"
-msgstr "3. Kademe"
-
-#: Tournaments.cs
-msgid "Tier 4"
-msgstr "4. Kademe"
+msgstr[0] "Oyun, {0} eski şampiyonluğun hangi turnuvada kazanıldığını belirtmiyor, bu yüzden listede yok."
+msgstr[1] "Oyun, {0} eski şampiyonluğun hangi turnuvalarda kazanıldığını belirtmiyor, bu yüzden listede yoklar."
 
 #. Explanation
 #: Tournaments.cs
 msgid "Answers invitations when you press Continue or skip. A team can only be in one tournament at a time, so better tiers come first. If both teams are invited to the same one, the main team gets it, unless a cheat lets both in."
 msgstr "“Devam” düğmesine bastığınızda veya gün atladığınızda davetleri yanıtlar. Bir takım aynı anda yalnızca bir turnuvada olabilir, bu yüzden daha iyi kademeler önce gelir. İki takım da aynı turnuvaya davet edilirse, bir hile ikisine de izin vermedikçe ana takım katılır."
-
-#. Explanation
-#: Tournaments.cs
-msgid "The iamgri mod's Realism Pack has invitations of its own, which these options can't answer. Reply to those on the tournament's page."
-msgstr "iamgri modunun Realism Pack özelliğinin kendi davetleri vardır ve bu seçenekler onları yanıtlayamaz. Onları turnuvanın sayfasından yanıtlayın."
 
 #. Option in the menu
 #: Tournaments.cs

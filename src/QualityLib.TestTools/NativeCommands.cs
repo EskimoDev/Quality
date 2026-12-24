@@ -17,6 +17,42 @@ internal static class NativeCommands
 {
     internal static void Register()
     {
+        TestCommands.Register("homeedit", "homeedit [end]: opens or ends the edit mode of Home.", a => { if (a.Length > 0) HomeEditor.Close(); else HomePanels.Edit(); return BuiltInCommands.Paused(0.4f); });
+        TestCommands.Register("homemouse", "homemouse press|move|release <x> <y>: what the mouse does in the edit mode of Home. Both go from 0 to 1, starting at the top left. After a press the real mouse is ignored until the release.", a =>
+        {
+            var at = new Vector2(float.Parse(a[1]) * Screen.width, (1f - float.Parse(a[2])) * Screen.height);
+            HomeEditor.ReadsMouse = a[0] == "release";
+            (a[0] switch { "press" => HomeEditor.Press, "move" => HomeEditor.Move, _ => (Action<Vector2>)HomeEditor.Release })(at);
+            return BuiltInCommands.Paused(0.4f);
+        });
+        TestCommands.Register("homecost", "homecost <times>: how long all panels of Home take to draw again, as after a new day.", a =>
+        {
+            var times = Enumerable.Range(0, int.Parse(a[0])).Select(_ =>
+            {
+                var clock = System.Diagnostics.Stopwatch.StartNew();
+                HomePanels.Refresh();
+                return clock.Elapsed.TotalMilliseconds;
+            }).ToList();
+            Print($"{(HomeGrid.Layer != null ? "arranged" : "as the game has it")}: first {times[0]:0.0} ms, then {times.Skip(1).Average():0.0} ms on average, worst {times.Skip(1).Max():0.0} ms");
+            if (HomeGrid.Layer is not { } layer) return;
+            var layout = HomeGrid.Layout;
+            foreach (var known in HomeGrid.All)
+            {
+                var size = layout.Find(known.Id) is { } spot ? (HomeSize)spot.Size : known.Sizes[0];
+                var box = Ui.Empty(layer, "Cost");
+                Ui.Place(box, 0f, 0f, HomeGrid.Width, (int)size * HomeGrid.Height);
+                var clock = System.Diagnostics.Stopwatch.StartNew();
+                for (var i = 0; i < 3; i++) known.Draw(box, size);
+                Print($"{known.Id} {size}: {clock.Elapsed.TotalMilliseconds / 3:0.0} ms");
+                UnityEngine.Object.DestroyImmediate(box.gameObject);
+            }
+        });
+        TestCommands.Register("homelayout", "homelayout [layout]: arranges Home this way, or shows how it is arranged.", a =>
+        {
+            if (a.Length > 0) HomeGrid.Change(HomeLayout.Parse(string.Join(' ', a)));
+            Print(HomeGrid.Layout.ToString());
+            return BuiltInCommands.Paused(0.4f);
+        });
         TestCommands.Register("census", "census <type> [text]: lists every loaded interface part of this type, such as Button, TMP_Dropdown or ToggleWithValue, grouped by how it looks.", a => Census(a[0], string.Join(' ', a.Skip(1))));
         TestCommands.Register("gallery", "Opens a page with a copy of each of the game's interface parts.", _ => Gallery());
         TestCommands.Register("gallerywindow", "Opens a window with the game's parts in it.", _ => OpenWindow());
@@ -29,6 +65,7 @@ internal static class NativeCommands
         TestCommands.Register("gallerycost", "Says how long each of those parts takes to make.", _ => Cost());
         PageButtons.Add(Plugin.Id, "squad", "Page button", () => Heard.Add("page button"), () => ShowButtons && MainWindows._instance._currentWindow.TryCast<SquadWindow>()?._team?.Id == GlobalValues.TeamId);
         PageButtons.Add(Plugin.Id, "squad", "On the page", () => Heard.Add("button on the page"), () => ShowButtons, ButtonColor.Cyan, new Vector2(1200f, 20f));
+        TestCommands.Register("card", "card <number>: shows the card of one point of the graph.", a => GraphCardTests.Show(int.Parse(a[0])));
         TestCommands.Register("pagebuttons", "pagebuttons on|off: shows two extra buttons on Squad.", a => ShowButtons = a[0] == "on");
         TestCommands.Register("dump", "dump <part of a path> [depth]: writes the first loaded object whose path contains this to test-dump.txt, also when it is off.", a => Dump(a[0].Replace('?', ' '), a.Length > 1 ? int.Parse(a[1]) : 8));
     }

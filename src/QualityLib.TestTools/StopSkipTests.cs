@@ -32,7 +32,7 @@ internal static class StopSkipTests
         Test("mood", Mood);
         Test("what was already so", AlreadySo);
 
-        static void Test(string name, Func<IEnumerable<Wait>> run) => Tests.BuiltIn($"skip day: stops for {name}", Mod, () => Prepared(run), fresh: true, applies: QualityTests.NeedsGameInvitations);
+        static void Test(string name, Func<IEnumerable<Wait>> run) => Tests.BuiltIn($"skip day: stops for {name}", Mod, () => Prepared(run), fresh: true);
     }
 
     private static DateTime Today => new DateTime(GlobalValues.CurrentDate.Ticks).Date;

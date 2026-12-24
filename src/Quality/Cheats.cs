@@ -159,16 +159,10 @@ internal sealed class Cheats
             .EnumChoice(T("Academy matches"), _matchesAcademy, Outcome, T("Works for skipped and watched matches."))
             .Header(T("Deals"))
             .Toggle(T("Academy at any age"), _anyAge, T("Move or sign older players for your academy. You still need room and a deal they accept."))
-            .Toggle(T("Offers always accepted"), _offers, T("Transfers, loans, contracts and the price you ask when selling. Players who have just moved or agreed to join someone else still refuse.")))
-        .Group(() => _on.Value && Iamgri.IsHere, page => page
-            .Note(T("With the iamgri mod's Realism Pack, players still refuse a wage far below what they expect.")))
-        .Group(() => _on.Value, page => page
+            .Toggle(T("Offers always accepted"), _offers, T("Transfers, loans, contracts and the price you ask when selling. Players who have just moved or agreed to join someone else still refuse."))
             .Toggle(T("Sponsors always sign"), _sponsors, T("Your rating no longer matters. The game's limit on how many you can have stays."))
             .Toggle(T("Free shop"), _free, T("Basecamps, gear and everything else in the shop cost nothing."))
-            .Toggle(T("Unlock the whole shop"), _unlocked, T("Buy any item, whatever the level of your basecamp.")))
-        .Group(() => _on.Value && Iamgri.IsHere, page => page
-            .Note(T("The iamgri mod's own shop page keeps items locked, so \"Unlock the whole shop\" does nothing there.")))
-        .Group(() => _on.Value, page => page
+            .Toggle(T("Unlock the whole shop"), _unlocked, T("Buy any item, whatever the level of your basecamp."))
             .Button(T("Sponsor goals"), T("Complete all"), CompleteGoals)
             .Header(T("Players and staff"))
             .Toggle(T("See every player's skills"), _scouted, T("Ignores your scout's level."))

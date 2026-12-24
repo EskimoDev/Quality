@@ -28,13 +28,14 @@ public static class Look
             SettingsButton.Redraw();
             Ui.Safely("the Home panels", HomePanels.Refresh);
             foreach (var page in ModPages.All) page.Refresh();
+            GameParts.Refresh();
             ModMenu.Restyle();
         }
     }
 
     internal static bool IsGame => _style == MenuStyle.EM26;
 
-    private static Color C(int rgb, float a = 1f) => new((rgb >> 16) / 255f, (rgb >> 8 & 255) / 255f, (rgb & 255) / 255f, a);
+    internal static Color C(int rgb, float a = 1f) => new((rgb >> 16) / 255f, (rgb >> 8 & 255) / 255f, (rgb & 255) / 255f, a);
     private static Color Pick(Color game, Color system) => IsGame ? game : system;
 
     internal static Color Shade => Pick(C(0x05070B, 0.72f), C(0x000000, 0.66f));

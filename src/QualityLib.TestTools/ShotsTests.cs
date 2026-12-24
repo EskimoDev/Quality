@@ -15,8 +15,7 @@ internal static class ShotsTests
     internal static void Register()
     {
         Tests.Register("shots: every page of the menu", Mod, EveryPage);
-        Tests.BuiltIn("shots: windows change nothing", Mod, Windows,
-            applies: () => SkipIf(OtherMods.Setting("com.gri.emskin", "GameplayChanges") == "true", "the Realism Pack's invitations hold up the day"));
+        Tests.BuiltIn("shots: windows change nothing", Mod, Windows);
         Tests.Register("shots: warnings", Mod, Warnings);
     }
 

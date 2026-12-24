@@ -16,8 +16,8 @@ internal static class HomeWeekTests
 
     internal static void Register()
     {
-        Tests.BuiltIn("home: player of the week", Mod, PlayerOfTheWeek, applies: StatsTests.HomeApplies);
-        Tests.BuiltIn("home: next events start on the day", Mod, NextEvents, applies: StatsTests.HomeApplies);
+        Tests.BuiltIn("home: player of the week", Mod, PlayerOfTheWeek);
+        Tests.BuiltIn("home: next events start on the day", Mod, NextEvents);
     }
 
     private static DateTime Today => new DateTime(GlobalValues.CurrentDate.Ticks).Date;

@@ -158,10 +158,11 @@ internal sealed class PlayerCareer
     private readonly LastMatches _matches = new();
 
     private void DrawMatches(ModPage page, Panel panel, DataPlayer player) =>
-        _matches.Draw(page, panel, player.Id, PlayerStatsDatabase.Get(player.Id)?.OverAll?._matchHistory, match => ResultOf(match, player.Id),
+        _matches.Draw(page.Refresh, panel, player.Id, PlayerStatsDatabase.Get(player.Id)?.OverAll?._matchHistory, match => ResultOf(match, player.Id),
             T($"The last {LastMatches.Most} matches {player.Nick} played in, with their rating over the whole match. Qualifiers and scrims are left out. Tournaments have a name if they are from this year."));
 
-    private static MatchResult? ResultOf(DataMatch match, string playerId)
+    /// <param name="numbers">Also kills, deaths and damage.</param>
+    internal static MatchResult? ResultOf(DataMatch match, string playerId, bool numbers = false)
     {
         var (stats, team) = (default(PlayerStats), "");
         foreach (var map in match.MapStats.Snapshot())
@@ -172,7 +173,7 @@ internal sealed class PlayerCareer
         }
         var first = team == match.Team1Id;
         if (stats.Maps == 0 || !first && team != match.Team2Id) return null;
-        return LastMatches.Seen(match, first) with { Rating = stats.Rating };
+        return LastMatches.Seen(match, first) with { Rating = stats.Rating, Stats = numbers ? stats : null };
     }
 
     internal static void DrawAccolades(Panel panel, IReadOnlyList<Honour> honours, string none)

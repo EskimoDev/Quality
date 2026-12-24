@@ -55,6 +55,7 @@ internal static class Autosaves
                 SlotController.CurrentSlot is not { Length: > 0 } slot || GlobalValues.DataTeam is not { } club) return true;
             var date = new DateTime(GlobalValues.CurrentDate.Ticks);
             if (date.Month != startingMonth || date.Day % 3 == 1) return true;
+            if (MatchSaves.Enabled && !MatchSaves.CanOmit()) return true;
             Volatile.Write(ref _deferred, new Deferred(GameEvents.Career, slot, club.Pointer));
             return false;
         }
@@ -71,7 +72,16 @@ internal static class Autosaves
     {
         try
         {
+            if (MatchSaves.QuittingDuringMatch()) return true;
             if (Pending is not { } deferred || ReferenceEquals(deferred, _releasedQuit) || !IsCurrent(deferred)) return true;
+            if (IsAsking)
+            {
+                // Closing the game again is an answer too, so nobody is stuck if the window can't be used. A second click can still be from before it.
+                if (Time.realtimeSinceStartup < _askedAt + 1f) return false;
+                _releasedQuit = deferred;
+                ModMenu.Close();
+                return true;
+            }
             _quitBy ??= Time.realtimeSinceStartup + QuitTimeout;
             return false;
         }
@@ -83,12 +93,16 @@ internal static class Autosaves
     {
         if (_quitBy is not { } deadline) return;
         var deferred = Pending;
+        var failed = false;
         try
         {
-            if (deferred != null && IsCurrent(deferred))
+            if (deferred != null && IsCurrent(deferred) && !MatchSaves.QuittingDuringMatch())
             {
                 if (Time.realtimeSinceStartup >= deadline)
-                    Plugin.Logger.LogWarning($"The save before closing did not finish within {QuitTimeout:0} seconds. Returning control to the game.");
+                {
+                    failed = true;
+                    Plugin.Logger.LogWarning($"The save before closing did not finish within {QuitTimeout:0} seconds.");
+                }
                 else
                 {
                     // AutoSave joins the previous writer itself. Only call it when the game and writer are idle.
@@ -102,19 +116,56 @@ internal static class Autosaves
                             SlotController.AutoSave();
                             return;
                         }
-                        Plugin.Logger.LogWarning("The save before closing failed. Returning control to the game.");
+                        failed = true;
+                        Plugin.Logger.LogWarning("The save before closing failed.");
                     }
                 }
             }
         }
-        catch (Exception e) { Plugin.Logger.LogError($"Could not save before closing the game. {e}"); }
+        catch (Exception e) { failed = deferred != null; Plugin.Logger.LogError($"Could not save before closing the game. {e}"); }
 
-        // A resumed request must reach both of the game's quit handlers, even if the save failed.
-        _releasedQuit = deferred;
         _quitBy = null;
         _quitSaveRequested = false;
+        // Without the question on screen, the game closes. It must never be stuck open.
+        if (failed && Ask()) return;
+        Release(deferred);
+    }
+
+    /// <summary>A resumed request must reach both of the game's quit handlers, even if the save failed.</summary>
+    private static void Release(Deferred? deferred)
+    {
+        _releasedQuit = deferred;
+        Quit();
+    }
+
+    private static void Quit()
+    {
         try { Application.Quit(); }
         catch (Exception e) { Plugin.Logger.LogError($"Could not resume closing the game. {e}"); }
+    }
+
+    private static readonly MenuPage Question = ModMenu.Window(Plugin.Id, Mark("Your progress is not saved")).Choices(500f, close: false);
+    private static float _askedAt;
+
+    private static bool IsAsking => MenuWindow.Current?.Page == Question;
+
+    /// <summary>False if the question could not be shown. Closing its window keeps the game open, and closing the game later tries the save again.</summary>
+    private static bool Ask()
+    {
+        Ui.Safely("the question about the save before closing", () =>
+        {
+            Question.Clear()
+                .Note(T("The save before closing the game failed or took too long, so your latest days are not saved. The disk may be full, or another program may be using the save. If you close the game again while this window is open, it closes without saving."))
+                .Button(T("Save and close the game"), T("Try again"), () => { ModMenu.Close(); Quit(); },
+                    T("Tries the same save once more."))
+                .Button(T("Go back to the career"), T("Keep playing"), ModMenu.Close,
+                    T("The next save includes these days."))
+                .Button(T("Close the game anyway"), T("Quit without saving"), () => { ModMenu.Close(); Release(Pending); },
+                    T("You lose everything since the last save that worked."));
+            ModMenu.Open(Question);
+            _askedAt = Time.realtimeSinceStartup;
+        });
+        return IsAsking;
     }
 }
 

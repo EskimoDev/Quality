@@ -95,6 +95,9 @@ public sealed record MatchResult(DateTime Date, string RivalId, int Score, int R
     /// <summary>A player's rating in the match.</summary>
     public double? Rating { get; init; }
 
+    /// <summary>What a player did in the match. Adds a column for kills and deaths and one for damage per round.</summary>
+    public PlayerStats? Stats { get; init; }
+
     /// <summary>Runs when the player clicks the row.</summary>
     public Action? OnClick { get; init; }
 }
@@ -232,15 +235,29 @@ public sealed partial class Panel
     /// <param name="sorting">What it is sorted by. Keep it in a field.</param>
     public Panel SortedTable(Sorting sorting, params Column[] columns)
     {
-        if (sorting.Column < 0 || sorting.Column >= columns.Length) throw new ArgumentException($"The table has {columns.Length} columns, so it can't be sorted by column {sorting.Column}.", nameof(sorting));
+        CheckSorting(sorting, columns.Length);
         Start(columns);
         var rows = _sorted = new SortedRows(sorting, _columns);
+        SortedTitles(sorting, rows.Sort);
+        return this;
+    }
+
+    private static void CheckSorting(Sorting sorting, int columns)
+    {
+        if (sorting.Column < 0 || sorting.Column >= columns) throw new ArgumentException($"The table has {columns} columns, so it can't be sorted by column {sorting.Column}.", nameof(sorting));
+    }
+
+    /// <summary>The titles of the table that was started, with an arrow at the one it is sorted by.</summary>
+    /// <param name="sort">Runs after a click on a title.</param>
+    private void SortedTitles(Sorting sorting, Action sort)
+    {
+        var columns = _columns;
         Action mark = () => { };
         var x = 10f;
         var strip = columns.Any(c => c.Title != "") ? Titles() : _box;
-        for (var i = 0; i < _columns.Length; x += _columns[i++].Width)
+        for (var i = 0; i < columns.Length; x += columns[i++].Width)
         {
-            var (index, column) = (i, _columns[i]);
+            var (index, column) = (i, columns[i]);
             if (column.Title == "") continue;
             var box = Ui.Box(strip, $"Sort {column.Title}", UnityEngine.Color.clear);
             Ui.Place(box, x, 0f, column.Width, TitleHeight);
@@ -250,9 +267,12 @@ public sealed partial class Panel
             Ui.Shrink(title);
             if (column.FitText) FitText(title, 14f);
             Ui.Fill(title.rectTransform, 0f);
+            // A title on the right gets smaller sooner, so the arrow never reaches into the column before it.
+            var room = column.Right ? column.Width - 14f : column.Width;
+            if (column.Right) title.rectTransform.offsetMin = new Vector2(14f, 0f);
 
             // On the free side of the title, turned to point up or down.
-            var end = Math.Min(column.Width, title.GetPreferredValues(column.Title, column.Width, 0f).x) + 9f;
+            var end = Math.Min(room, title.GetPreferredValues(column.Title, column.Width, 0f).x) + 9f;
             var arrow = Ui.Text(box, ">", 14f, Look.Text, TextAlignmentOptions.Center).rectTransform;
             Ui.Place(arrow, 0f, 0f, 14f, 14f);
             arrow.pivot = new Vector2(0.5f, 0.5f);
@@ -262,7 +282,7 @@ public sealed partial class Panel
             button.onClick.AddListener((UnityEngine.Events.UnityAction)(() => Ui.Safely("sorting a table", () =>
             {
                 sorting.Pick(index, column.Right);
-                rows.Sort();
+                sort();
                 mark();
             })));
             mark += () =>
@@ -275,7 +295,6 @@ public sealed partial class Panel
         }
         mark();
         if (columns.Any(c => c.Title != "")) Advance(TitleHeight);
-        return this;
     }
 
     /// <summary>The rows of a sorted table. They are drawn once, and a click only moves them.</summary>
@@ -298,7 +317,7 @@ public sealed partial class Panel
 
         internal void Add(RectTransform row, Image fill, Func<Cell[]> cells)
         {
-            var line = new Line(row, fill, cells) { Cells = Numbered(cells()) };
+            var line = new Line(row, fill, cells) { Cells = Numbered(cells(), _columns) };
             _added.Add(line);
             _places.Add(row.anchoredPosition.y);
             var at = _shown.FindLastIndex(other => Compare(other, line) <= 0) + 1;
@@ -306,8 +325,8 @@ public sealed partial class Panel
             Place(at);
         }
 
-        private Cell[] Numbered(Cell[] cells) => cells.Select((cell, i) =>
-            cell.Number == null && _columns[i].Right && double.TryParse(cell.Text, NumberStyles.Number, Translations.Culture, out var number) ? cell with { Number = number } : cell).ToArray();
+        internal static Cell[] Numbered(Cell[] cells, Column[] columns) => cells.Select((cell, i) =>
+            cell.Number == null && columns[i].Right && double.TryParse(cell.Text, NumberStyles.Number, Translations.Culture, out var number) ? cell with { Number = number } : cell).ToArray();
 
         internal void Clear()
         {
@@ -318,7 +337,7 @@ public sealed partial class Panel
 
         internal void Sort()
         {
-            foreach (var line in _added) line.Cells = Numbered(line.Read()); // A check row's texts may have changed.
+            foreach (var line in _added) line.Cells = Numbered(line.Read(), _columns); // A check row's texts may have changed.
             _shown = _added.OrderBy(line => line, Comparer<Line>.Create(Compare)).ToList(); // Rows that are equal stay in the order they were added.
             Place(0);
         }
@@ -332,12 +351,13 @@ public sealed partial class Panel
             }
         }
 
-        private int Compare(Line one, Line other)
+        private int Compare(Line one, Line other) => Compare(one.Cells[_by.Column], other.Cells[_by.Column], _by.Down);
+
+        internal static int Compare(Cell a, Cell b, bool down)
         {
-            var (a, b) = (one.Cells[_by.Column], other.Cells[_by.Column]);
             if (a.Number.HasValue != b.Number.HasValue) return a.Number.HasValue ? -1 : 1;
             var order = a.Number is { } x && b.Number is { } y ? x.CompareTo(y) : string.Compare(a.Text, b.Text, ignoreCase: true, Translations.Culture);
-            return _by.Down ? -order : order;
+            return down ? -order : order;
         }
     }
 
@@ -368,6 +388,42 @@ public sealed partial class Panel
         if (own) cells = cells.Select(cell => cell.Tone == Tone.Soft ? cell with { Tone = Tone.Normal } : cell).ToArray();
         Draw(cells, row, 18f, RowHeight);
         return this;
+    }
+
+    /// <summary>
+    /// Many rows of a table that starts above what the player sees, such as in a <see cref="Scroll"/>. The first ones are there at once, and the
+    /// rest come a few in every frame. The room for all of them is there from the start. In a <see cref="SortedTable"/> all come at once.
+    /// </summary>
+    /// <param name="draw">Gets the number of the row, counted from 0, and draws exactly one <see cref="Row"/> on the panel it gets.</param>
+    public Panel Rows(int count, Action<Panel, int> draw)
+    {
+        const int first = 15;
+        var now = _sorted == null ? Math.Min(count, first) : count;
+        for (var i = 0; i < now; i++) draw(this, i);
+        if (now >= count) return this;
+        var rest = new Panel(_box, _width, _changed) { _columns = _columns, _rows = _rows, ContentHeight = Height };
+        Waiting.Add((rest, now, count, draw));
+        _updates.Add(rest.Refresh);
+        _rows += count - now;
+        Advance((count - now) * RowHeight);
+        return this;
+    }
+
+    private static readonly List<(Panel On, int Next, int Count, Action<Panel, int> Draw)> Waiting = new();
+
+    /// <summary>Draws a few of the rows that are left. They end with the page they are on.</summary>
+    internal static void DrawWaiting()
+    {
+        const int each = 4;
+        for (var at = Waiting.Count - 1; at >= 0; at--)
+        {
+            var (on, next, count, draw) = Waiting[at];
+            Waiting.RemoveAt(at); // For good if one fails.
+            if (on._box == null) continue;
+            var end = Math.Min(count, next + each);
+            for (var i = next; i < end; i++) draw(on, i);
+            if (end < count) Waiting.Add((on, end, count, draw));
+        }
     }
 
     /// <summary>A row with a check box in its first column. Supply text cells for the remaining columns.</summary>
@@ -588,23 +644,43 @@ public sealed partial class Panel
     public Panel Card(params (float Width, Action<Panel> Draw)[] columns)
     {
         const float pad = 14f;
-        var card = Ui.Layer(_box, "Card", Look.Box(6), Look.Tile);
-        var (free, all) = (_width - pad * (columns.Length + 1), columns.Sum(c => c.Width));
+        return Beside(Ui.Layer(_box, "Card", Look.Box(6), Look.Tile), pad, pad, columns, out _);
+    }
+
+    /// <param name="pad">Around all of them.</param>
+    /// <param name="between">From one to the next.</param>
+    /// <param name="again">Draws one of them again, and says whether it still fits.</param>
+    private Panel Beside(RectTransform frame, float pad, float between, (float Width, Action<Panel> Draw)[] columns, out Func<int, bool> again)
+    {
+        var (free, all) = (_width - pad * 2f - between * (columns.Length - 1), columns.Sum(c => c.Width));
         var (x, height) = (pad, 0f);
-        foreach (var (share, draw) in columns)
+        var (boxes, panels) = (new RectTransform[columns.Length], new Panel[columns.Length]);
+        for (var i = 0; i < columns.Length; i++)
         {
-            var width = free * share / all;
-            var box = Ui.Empty(card, "Column");
-            var panel = new Panel(box, width, Update);
-            draw(panel);
-            Ui.Place(box, x, pad, width, panel.ContentHeight);
-            _updates.Add(panel.Refresh);
-            height = Math.Max(height, panel.ContentHeight);
-            x += width + pad;
+            var (at, width) = (i, free * columns[i].Width / all);
+            boxes[i] = Ui.Empty(frame, "Column");
+            Fill(i, x, width);
+            _updates.Add(() => panels[at].Refresh());
+            height = Math.Max(height, panels[i].ContentHeight);
+            x += width + between;
         }
-        Ui.Place(card, 0f, Height, _width, height + pad * 2f);
+        Ui.Place(frame, 0f, Height, _width, height + pad * 2f);
         Advance(height + pad * 2f, Gap);
+        again = at =>
+        {
+            if (boxes[at] == null) return true; // Gone with the page.
+            ModPages.Clear(boxes[at]);
+            Fill(at, boxes[at].anchoredPosition.x, panels[at]._width);
+            return panels[at].ContentHeight <= height + 0.5f;
+        };
         return this;
+
+        void Fill(int at, float left, float width)
+        {
+            var panel = panels[at] = new Panel(boxes[at], width, Update);
+            columns[at].Draw(panel);
+            Ui.Place(boxes[at], left, pad, width, panel.ContentHeight);
+        }
     }
 
     /// <summary>Tabs on one line. Keep the number of the open one in a field, and draw the page again when it changes.</summary>
@@ -622,9 +698,10 @@ public sealed partial class Panel
     /// <param name="results">In the order to show them.</param>
     public Panel Results(IReadOnlyList<MatchResult> results)
     {
-        var (events, ratings) = (results.Any(r => r.Event != ""), results.Any(r => r.Rating != null));
+        var (events, numbers, ratings) = (results.Any(r => r.Event != ""), results.Any(r => r.Stats != null), results.Any(r => r.Rating != null));
         var columns = new List<Column> { new(T("Date"), 130f), new("", 44f), new(T("Opponent")) };
         if (events) columns.Add(new(T("Tournament")));
+        if (numbers) columns.AddRange(new Column[] { new(T("K-D"), 80f, Right: true), new(T("ADR"), 60f, Right: true) });
         if (ratings) columns.Add(new(T("Rating"), 90f, Right: true));
         columns.Add(new(T("Score"), 90f, Right: true));
         Table(columns.ToArray());
@@ -632,6 +709,7 @@ public sealed partial class Panel
         {
             var cells = new List<Cell> { new(T($"{result.Date:d MMM yyyy}"), Tone.Soft), Cell.Team(result.RivalId), DataTeams.Get(result.RivalId)?.Name ?? "" };
             if (events) cells.Add(new(result.Event, Tone.Soft));
+            if (numbers) cells.AddRange(result.Stats is { } stats ? new Cell[] { $"{stats.Kills}-{stats.Deaths}", T($"{stats.DamagePerRound:0}") } : new Cell[] { new("-", Tone.Soft), new("-", Tone.Soft) });
             if (ratings) cells.Add(result.Rating is { } rating ? Cell.Rating(rating) : new("-", Tone.Soft));
             cells.Add(new($"{result.Score}-{result.RivalScore}", result.Score > result.RivalScore ? Tone.Good : result.Score < result.RivalScore ? Tone.Bad : Tone.Normal));
             Row(cells.ToArray(), onClick: result.OnClick);

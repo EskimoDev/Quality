@@ -1,0 +1,1299 @@
+# QualityLib in Slovak.
+#
+# Is something wrong? Change the text between the quotes after msgstr, and leave msgid as it is.
+# Keep {0}, {1} and so on: the game puts a name or a number there. They may move to another place.
+# A text with nothing after msgstr stays English. More: https://eskimodev.github.io/Quality/correct-a-translation
+msgid ""
+msgstr ""
+"Language: sk\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n>=2 && n<=4 ? 1 : 2);\n"
+
+#: Academy.cs
+msgid "academy at any age"
+msgstr "akadémia bez vekového limitu"
+
+#: AcademyClosingPatch.cs
+msgid "academy closing"
+msgstr "zatvorenie akadémie"
+
+#: Autosaves.cs
+msgid "fewer autosaves"
+msgstr "menej automatických uložení"
+
+#. Title of a window
+#: Autosaves.cs
+msgid "Your progress is not saved"
+msgstr "Tvoj postup nie je uložený"
+
+#. Explanation
+#: Autosaves.cs
+msgid "The save before closing the game failed or took too long, so your latest days are not saved. The disk may be full, or another program may be using the save. If you close the game again while this window is open, it closes without saving."
+msgstr "Uloženie pred zatvorením hry zlyhalo alebo trvalo príliš dlho, takže tvoje posledné dni nie sú uložené. Možno je plný disk alebo uloženú hru používa iný program. Ak hru znova zatvoríš, kým je toto okno otvorené, zatvorí sa bez uloženia."
+
+#. Option in the menu
+#: Autosaves.cs
+msgid "Save and close the game"
+msgstr "Uložiť a zavrieť hru"
+
+#. Button, at most 28 letters
+#: Autosaves.cs
+msgid "Try again"
+msgstr "Skúsiť znova"
+
+#. Explanation under an option
+#: Autosaves.cs
+msgid "Tries the same save once more."
+msgstr "Ešte raz skúsi to isté uloženie."
+
+#. Option in the menu
+#: Autosaves.cs
+msgid "Go back to the career"
+msgstr "Vrátiť sa do kariéry"
+
+#. Button, at most 28 letters
+#: Autosaves.cs
+msgid "Keep playing"
+msgstr "Hrať ďalej"
+
+#. Explanation under an option
+#: Autosaves.cs
+msgid "The next save includes these days."
+msgstr "Ďalšie uloženie zahrnie aj tieto dni."
+
+#. Option in the menu
+#: Autosaves.cs
+msgid "Close the game anyway"
+msgstr "Aj tak zavrieť hru"
+
+#. Button, at most 28 letters
+#: Autosaves.cs
+msgid "Quit without saving"
+msgstr "Odísť bez uloženia"
+
+#. Explanation under an option
+#: Autosaves.cs
+msgid "You lose everything since the last save that worked."
+msgstr "Prídeš o všetko od posledného úspešného uloženia."
+
+#: Career.cs
+msgid "ranking points"
+msgstr "body do rebríčka"
+
+#: Career.cs
+msgid "invitations to every tournament"
+msgstr "pozvánky na všetky turnaje"
+
+#. {0} = file
+#: CareerData.cs
+msgid "The backup was not restored, and nothing in this career has changed. Another program is using {0}. Close that program or wait a moment, then try again."
+msgstr "Záloha nebola obnovená a v tejto kariére sa nič nezmenilo. Iný program používa {0}. Zavri ho alebo chvíľu počkaj a potom to skús znova."
+
+#: Chats.cs
+msgid "chats"
+msgstr "chaty"
+
+#. {0} = name
+#: Chats.cs
+msgid "Acknowledged illness reported by {0}"
+msgstr "Choroba vzatá na vedomie: {0}"
+
+#. {0} = name
+#: Chats.cs
+msgid "Acknowledged injury reported by {0}"
+msgstr "Zranenie vzaté na vedomie: {0}"
+
+#. {0} = name
+#: Chats.cs
+msgid "Physio {0}: Let them recover"
+msgstr "Fyzioterapeut {0}: Nechať zotaviť"
+
+#. {0} = name
+#: Chats.cs
+msgid "Physio {0}: Keep playing"
+msgstr "Fyzioterapeut {0}: Nechať hrať ďalej"
+
+#. {0} = name
+#: Chats.cs
+msgid "Physio {0}: Assess first"
+msgstr "Fyzioterapeut {0}: Najprv vyšetriť"
+
+#. {0} = name, {1} = NameOf(subject)
+#: Chats.cs
+msgid "Said yes to {0}: {1}"
+msgstr "Odpoveď „áno“, {0}: {1}"
+
+#. {0} = name, {1} = NameOf(subject)
+#: Chats.cs
+msgid "Said no to {0}: {1}"
+msgstr "Odpoveď „nie“, {0}: {1}"
+
+#. {0} = name, {1} = NameOf(subject)
+#: Chats.cs
+msgid "Said maybe to {0}: {1}"
+msgstr "Odpoveď „možno“, {0}: {1}"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "contract renewal"
+msgstr "predĺženie zmluvy"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "contract renewal newcomer"
+msgstr "predĺženie zmluvy nováčika"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "psychological help"
+msgstr "psychologická pomoc"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "mainsquad not full"
+msgstr "neúplná hlavná súpiska"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "players not active"
+msgstr "neaktívni hráči"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "player complaints about office"
+msgstr "sťažnosti hráčov na kanceláriu"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "transfer request bad streak"
+msgstr "žiadosť o prestup pre sériu prehier"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "transfer request prestige decline"
+msgstr "žiadosť o prestup pre pokles prestíže"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "transfer request morale collapse"
+msgstr "žiadosť o prestup pre prepad morálky"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "transfer request ambition mismatch"
+msgstr "žiadosť o prestup pre rozdielne ambície"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "transfer request low loyalty"
+msgstr "žiadosť o prestup pre nízku lojalitu"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "vacation"
+msgstr "dovolenka"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "wage demand"
+msgstr "požiadavka na plat"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "business class tickets"
+msgstr "letenky v biznis triede"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "five star hotel"
+msgstr "päťhviezdičkový hotel"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "training stopped due to event"
+msgstr "prerušenie tréningu pre podujatie"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "photoshoot"
+msgstr "fotenie"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "charity stream"
+msgstr "charitatívny stream"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "social media promotion"
+msgstr "propagácia na sociálnych sieťach"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "technical training of the team"
+msgstr "technický tréning tímu"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "psychology training of the team"
+msgstr "psychologický tréning tímu"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "physio training of the team"
+msgstr "fyzický tréning tímu"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "sponsors needed"
+msgstr "potrební sponzori"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "sponsors better"
+msgstr "lepší sponzori"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "increase the transfer budget"
+msgstr "zvýšenie prestupového rozpočtu"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "purchasing new peripherals"
+msgstr "nákup nových periférií"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "bench sitting"
+msgstr "sedenie na lavičke"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "fire sale news"
+msgstr "správy o výpredaji"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "form surge interest"
+msgstr "záujem pre skvelú formu"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "contract expiry interest"
+msgstr "záujem pre končiacu zmluvu"
+
+#: ContractRenewals.cs
+msgid "Player"
+msgstr "Hráč"
+
+#: ContractRenewals.cs
+msgid "The offer would be $0"
+msgstr "Ponuka by bola $0"
+
+#: ContractRenewals.cs
+msgid "Over the wage limit"
+msgstr "Nad platovým limitom"
+
+#: ContractRenewals.cs
+msgid "Career or day changed"
+msgstr "Zmenila sa kariéra alebo deň"
+
+#: ContractRenewals.cs
+msgid "Current wage changed"
+msgstr "Zmenil sa aktuálny plat"
+
+#: ContractRenewals.cs
+msgid "Game declined to send"
+msgstr "Hra odmietla odoslanie"
+
+#: ContractRenewals.cs
+msgid "Game error while sending"
+msgstr "Chyba hry pri odosielaní"
+
+#: ContractRenewals.cs
+msgid "Outside your club"
+msgstr "Mimo tvojho klubu"
+
+#: ContractRenewals.cs
+msgid "On loan"
+msgstr "Na hosťovaní"
+
+#: ContractRenewals.cs
+msgid "Retiring"
+msgstr "Končí kariéru"
+
+#: ContractRenewals.cs
+msgid "Already signed"
+msgstr "Už podpísané"
+
+#: ContractRenewals.cs
+msgid "Already in talks"
+msgstr "Už prebiehajú rokovania"
+
+#: ContractRenewals.cs
+msgid "Refusal cooldown"
+msgstr "Čakanie po odmietnutí"
+
+#: ContractRenewals.cs
+msgid "No current contract"
+msgstr "Bez aktuálnej zmluvy"
+
+#: ContractRenewals.cs
+msgid "Contract promise"
+msgstr "Sľub zmluvy"
+
+#: ContractRenewals.cs
+msgid "Can't be emailed"
+msgstr "Nedá sa poslať email"
+
+#: ContractRenewals.cs
+msgid "Just signed"
+msgstr "Práve podpísané"
+
+#: ContractRenewals.cs
+msgid "Compatriots only"
+msgstr "Len krajania"
+
+#: ContractRenewals.cs
+msgid "Recently released"
+msgstr "Nedávne prepustenie"
+
+#: ContractRenewals.cs
+msgid "Game blocks offers"
+msgstr "Hra blokuje ponuky"
+
+#: DayAdvance.cs
+msgid "the end of a day"
+msgstr "koniec dňa"
+
+#: DayAdvance.cs
+msgid "the start of a day"
+msgstr "začiatok dňa"
+
+#: Emails.cs
+msgid "emails"
+msgstr "emaily"
+
+#. Explanation
+#. {0} = claim
+#: Emails.cs
+msgid "Went to court over a claim of ${0}"
+msgstr "Súd pre nárok vo výške ${0}"
+
+#. Explanation
+#. {0} = claim
+#: Emails.cs
+msgid "Settled a claim of ${0} for half"
+msgstr "Nárok vo výške ${0} urovnaný za polovicu"
+
+#. Explanation
+#. {0} = Skips.Plain(email.Subject)
+#: Emails.cs
+msgid "Confirmed: {0}"
+msgstr "Potvrdené: {0}"
+
+#. Explanation
+#. {0} = Skips.Plain(email.Subject)
+#. {0} = deal
+#: Emails.cs Offers.cs
+msgid "Declined: {0}"
+msgstr "Odmietnuté: {0}"
+
+#: Emails.cs
+msgid "transfer news once a week"
+msgstr "správy o prestupoch raz za týždeň"
+
+#. {0} = string.Join(T(" and "), mods), {1} = Plugin.Version
+#: GameCheck.cs
+msgid "{0} can't start: QualityLib {1} is too old. Update the QualityLib folder as well."
+msgstr "Nedá sa spustiť: {0}. QualityLib {1} je príliš starý. Aktualizuj aj priečinok QualityLib."
+
+#: GameCheck.cs
+msgid "and"
+msgstr "a"
+
+#. {0} = version
+#: GameCheck.cs
+msgid "Game version {0} is newer than Quality."
+msgstr "Verzia hry {0} je novšia ako Quality."
+
+#. {0} = string.Join(", ", broken.Select(T))
+#: GameCheck.cs
+msgid "Not working: {0}"
+msgstr "Nefunguje: {0}"
+
+#. {0} = string.Join(", ", taken.Select(T))
+#: GameCheck.cs
+msgid "Off, because another mod changes the same thing: {0}"
+msgstr "Vypnuté, pretože to isté mení iný mod: {0}"
+
+#. {0} = TestedOn, {1} = version
+#: GameCheck.cs
+msgid "Tested on game version {0}. You have {1}, and every part is still in place."
+msgstr "Testované na verzii hry {0}. Máš verziu {1} a všetky časti sú stále na svojom mieste."
+
+#: GameEvents.cs
+msgid "departure events for mods"
+msgstr "udalosti o odchodoch pre mody"
+
+#: GameEvents.cs
+msgid "retirement events for mods"
+msgstr "udalosti o konci kariéry pre mody"
+
+#: GameEvents.cs
+msgid "injury events for mods"
+msgstr "udalosti o zraneniach pre mody"
+
+#: GameEvents.cs
+msgid "tournament events for mods"
+msgstr "turnajové udalosti pre mody"
+
+#: GamePages.cs
+msgid "Home"
+msgstr "Domov"
+
+#: GamePages.cs
+msgid "Mail"
+msgstr "Pošta"
+
+#: GamePages.cs
+msgid "Talk"
+msgstr "Rozhovor"
+
+#: GamePages.cs
+msgid "Squad"
+msgstr "Súpiska"
+
+#: GamePages.cs
+msgid "Staff"
+msgstr "Personál"
+
+#: GamePages.cs
+msgid "Training"
+msgstr "Tréning"
+
+#: GamePages.cs
+msgid "Strategies"
+msgstr "Stratégie"
+
+#: GamePages.cs
+msgid "Scouting"
+msgstr "Skauting"
+
+#: GamePages.cs Money.cs
+msgid "Transfers"
+msgstr "Prestupy"
+
+#: GamePages.cs
+msgid "Tournaments"
+msgstr "Turnaje"
+
+#: GamePages.cs
+msgid "Statistics"
+msgstr "Štatistiky"
+
+#: GamePages.cs
+msgid "Basecamp"
+msgstr "Basecamp"
+
+#: GamePages.cs
+msgid "Shop"
+msgstr "Obchod"
+
+#: GamePages.cs
+msgid "Sponsors"
+msgstr "Sponzori"
+
+#: GamePages.cs
+msgid "Finances"
+msgstr "Financie"
+
+#: GamePages.cs
+msgid "Glossary"
+msgstr "Slovník pojmov"
+
+#: GamePages.cs
+msgid "Settings"
+msgstr "Nastavenia"
+
+#: GameParts.cs MenuSections.cs ModPages.cs
+msgid "pages of mods"
+msgstr "stránky modov"
+
+#: GameParts.cs
+msgid "the numbers on a player's page"
+msgstr "čísla na stránke hráča"
+
+#. Title of a window
+#: HomeEditor.cs
+msgid "Reset Home"
+msgstr "Obnoviť stránku Domov"
+
+#: HomeEditor.cs
+msgid "Which Home do you want back?"
+msgstr "Ktorú stránku Domov chceš späť?"
+
+#. Explanation under an option
+#: HomeEditor.cs
+msgid "The layout to start with"
+msgstr "Počiatočné rozloženie"
+
+#. Explanation under an option
+#: HomeEditor.cs
+msgid "The game's own page"
+msgstr "Vlastná stránka hry"
+
+#: HomeEditor.cs
+msgid "Done"
+msgstr "Hotovo"
+
+#: HomeEditor.cs
+msgid "Reset"
+msgstr "Obnoviť"
+
+#: HomeEditor.cs
+msgid "Undo"
+msgstr "Späť"
+
+#: HomeEditor.cs
+msgid "One screen"
+msgstr "1 obrazovka"
+
+#: HomeEditor.cs
+msgid "Columns scroll"
+msgstr "Posuvné stĺpce"
+
+#: HomeEditor.cs
+msgid "Edit Home"
+msgstr "Upraviť Domov"
+
+#: HomeEditor.cs
+msgid "Drag a panel to another place. The others make room."
+msgstr "Potiahni panel na iné miesto. Ostatné mu uvoľnia miesto."
+
+#: HomeEditor.cs
+msgid "Drag a panel to another place. Whatever was there takes its old place."
+msgstr "Potiahni panel na iné miesto. Čo tam bolo, presunie sa na jeho pôvodné miesto."
+
+#. Explanation under an option
+#: HomeEditor.cs
+msgid "Not on Home. Drag one down to add it."
+msgstr "Nie sú na stránke Domov. Potiahni niektorý nadol a pridáš ho."
+
+#. a small panel on Home, as on clothes. One letter, or two at most
+#: HomeEditor.cs
+msgid "S"
+msgstr "S"
+
+#. a medium panel on Home, as on clothes. One letter, or two at most
+#: HomeEditor.cs
+msgid "M"
+msgstr "M"
+
+#. a large panel on Home, as on clothes. One letter, or two at most
+#: HomeEditor.cs
+msgid "L"
+msgstr "L"
+
+#. Explanation
+#: HomeGrid.cs HomeMatches.cs
+msgid "No matches today."
+msgstr "Dnes nie sú žiadne zápasy."
+
+#. Below a number, keep it short
+#: HomeGrid.cs
+msgid "place"
+msgstr "miesto"
+
+#. Below a number, keep it short
+#: HomeGrid.cs
+msgid "points"
+msgstr "body"
+
+#. Below a number, keep it short
+#: HomeGrid.cs
+msgid "this month"
+msgstr "tento mesiac"
+
+#. Explanation
+#. {0} = next.Name
+#: HomeGrid.cs
+msgid "Level with {0}."
+msgstr "Rovnako bodov ako {0}."
+
+#. Explanation
+#. {0} = gap, {1} = next.Name
+#: HomeGrid.cs
+msgid "1 point ahead of {0}."
+msgid_plural "{0} points ahead of {1}."
+msgstr[0] "Náskok {0} bod pred tímom {1}."
+msgstr[1] "Náskok {0} body pred tímom {1}."
+msgstr[2] "Náskok {0} bodov pred tímom {1}."
+
+#. Explanation
+#. {0} = gap, {1} = next.Name
+#: HomeGrid.cs
+msgid "1 point behind {0}."
+msgid_plural "{0} points behind {1}."
+msgstr[0] "Strata {0} bod na tím {1}."
+msgstr[1] "Strata {0} body na tím {1}."
+msgstr[2] "Strata {0} bodov na tím {1}."
+
+#: HomeGrid.cs
+msgid "Organization"
+msgstr "Organizácia"
+
+#: HomeGrid.cs
+msgid "Today's Matches"
+msgstr "Dnešné zápasy"
+
+#: HomeGrid.cs
+msgid "Featured Match"
+msgstr "Hlavný zápas"
+
+#: HomeGrid.cs
+msgid "Recent Results"
+msgstr "Nedávne výsledky"
+
+#: HomeGrid.cs
+msgid "ERS Global Ranking"
+msgstr "Globálny rebríček ERS"
+
+#. Explanation
+#: HomeMatches.cs
+msgid "No other matches today."
+msgstr "Dnes nie sú žiadne iné zápasy."
+
+#: HomeMatches.cs
+msgid "vs"
+msgstr "vs"
+
+#. Explanation
+#: HomeMatches.cs
+msgid "No match today, and your next one isn't known yet."
+msgstr "Dnes nemáš zápas a ďalší ešte nie je známy."
+
+#: HomeMatches.cs
+msgid "Not drawn yet"
+msgstr "Ešte nevyžrebované"
+
+#. Explanation
+#: HomeMatches.cs
+msgid "No results in the last days."
+msgstr "Za posledné dni nie sú žiadne výsledky."
+
+#: HomePanels.cs
+msgid "panels on the Home page"
+msgstr "panely na stránke Domov"
+
+#: HomePanels.cs
+msgid "Continue while Home is edited"
+msgstr "„Pokračovať“ počas upravovania stránky Domov"
+
+#: HomePanels.cs
+msgid "Ranking"
+msgstr "Rebríček"
+
+#. Explanation
+#: HomePanels.cs
+msgid "This panel could not be drawn. The log has the details."
+msgstr "Tento panel sa nepodarilo zobraziť. Podrobnosti sú v logu."
+
+#: Invitations.cs
+msgid "tournament invitations"
+msgstr "pozvánky na turnaje"
+
+#: Invitations.cs
+msgid "both teams in one tournament"
+msgstr "oba tímy na jednom turnaji"
+
+#. Explanation
+#. {0} = tournament
+#: Invitations.cs
+msgid "Declined {0} for the academy"
+msgstr "Odmietnuté za akadémiu: {0}"
+
+#. Explanation
+#. {0} = tournament
+#: Invitations.cs
+msgid "Declined {0} for the main team"
+msgstr "Odmietnuté za hlavný tím: {0}"
+
+#. Explanation
+#. {0} = tournament
+#: Invitations.cs
+msgid "Signed the academy up for {0}"
+msgstr "Akadémia prihlásená na turnaj: {0}"
+
+#. Explanation
+#. {0} = tournament
+#: Invitations.cs
+msgid "Signed the main team up for {0}"
+msgstr "Hlavný tím prihlásený na turnaj: {0}"
+
+#: LoanContractDates.cs
+msgid "exact contract dates after loans"
+msgstr "presné dátumy zmlúv po hosťovaniach"
+
+#: MatchPanels.cs
+msgid "panels before a match"
+msgstr "panely pred zápasom"
+
+#: MatchSaves.cs
+msgid "One save per match"
+msgstr "Jedno uloženie na zápas"
+
+#: Matches.cs
+msgid "match results"
+msgstr "výsledky zápasov"
+
+#: MenuSections.cs ModPages.cs
+msgid "the left menu highlight"
+msgstr "zvýraznenie v ľavom menu"
+
+#. Explanation under an option
+#: MenuWindow.cs
+msgid "Close"
+msgstr "Zavrieť"
+
+#. Explanation under an option
+#: MenuWindow.cs
+msgid "Reset page"
+msgstr "Obnoviť stránku"
+
+#: MenuWindow.cs
+msgid "On"
+msgstr "Zapnuté"
+
+#: MenuWindow.cs
+msgid "Off"
+msgstr "Vypnuté"
+
+#. Explanation under an option
+#: MenuWindow.cs
+msgid "None"
+msgstr "Žiadny"
+
+#: MenuWindow.cs
+msgid "Press a key"
+msgstr "Stlač kláves"
+
+#. Option in the menu
+#. two rows below each other, such as "is: At least" and "this amount: 200K", after a row such as "Accept only if: Wage budget"
+#: ModMenu.cs
+msgid "is"
+msgstr "je"
+
+#. Choice in the options menu, at most 28 letters
+#. two rows below each other, such as "is: At least" and "this amount: 200K", after a row such as "Accept only if: Wage budget"
+#: ModMenu.cs
+msgid "At least"
+msgstr "Aspoň"
+
+#. Choice in the options menu, at most 28 letters
+#. two rows below each other, such as "is: At least" and "this amount: 200K", after a row such as "Accept only if: Wage budget"
+#: ModMenu.cs
+msgid "At most"
+msgstr "Najviac"
+
+#. Option in the menu
+#. two rows below each other, such as "is: At least" and "this amount: 200K", after a row such as "Accept only if: Wage budget"
+#: ModMenu.cs
+msgid "this amount"
+msgstr "táto suma"
+
+#. Explanation under an option
+#. two rows below each other, such as "is: At least" and "this amount: 200K", after a row such as "Accept only if: Wage budget"
+#: ModMenu.cs
+msgid "Such as 50000, 200K or 1.5M."
+msgstr "Napríklad 50000, 200K alebo 1.5M."
+
+#. {0} = condition.Amount.Value
+#: ModMenu.cs
+msgid "\"{0}\" isn't an amount Quality can read, so you will be asked every time."
+msgstr "Quality nerozumie sume „{0}“, preto dostaneš otázku zakaždým."
+
+#. {0} = condition.Fact.Value
+#: ModMenu.cs
+msgid "\"{0}\" isn't one of the choices, so you will be asked every time."
+msgstr "„{0}“ nie je jedna z možností, preto dostaneš otázku zakaždým."
+
+#. Explanation
+#: ModMenu.cs
+msgid "This part could not be drawn. The log has the details."
+msgstr "Túto časť sa nepodarilo zobraziť. Podrobnosti sú v logu."
+
+#: ModOrder.cs
+msgid "Mod order"
+msgstr "Poradie modov"
+
+#. Explanation
+#: ModOrder.cs
+msgid "These mods can answer prompts for you or add to the menu on a person. If two of them answer the same prompt, the higher mod decides. The next mod only gets a turn if it leaves the prompt alone. A change works at once."
+msgstr "Tieto mody môžu za teba odpovedať na otázky hry alebo pridávať položky do menu pri osobe. Ak na tú istú otázku odpovedajú dva, rozhodne ten vyššie. Ďalší mod príde na rad, len ak vyšší nechá otázku bez odpovede. Zmena platí okamžite."
+
+#. Explanation
+#. {0} = string.Join(", ", Kinds.Where(k => k.Has(mod)).Select(k => T(k.About!)...
+#: ModOrder.cs
+msgid "Has rules for: {0}."
+msgstr "Má pravidlá pre: {0}."
+
+#. Option in the menu
+#. {0} = name
+#: ModOrder.cs
+msgid "Ask {0} earlier"
+msgstr "Opýtať sa skôr: {0}"
+
+#. Button, at most 28 letters
+#: ModOrder.cs
+msgid "Move up"
+msgstr "Posunúť vyššie"
+
+#. Option in the menu
+#. {0} = name
+#: ModOrder.cs
+msgid "Ask {0} later"
+msgstr "Opýtať sa neskôr: {0}"
+
+#. Button, at most 28 letters
+#: ModOrder.cs
+msgid "Move down"
+msgstr "Posunúť nižšie"
+
+#. Heading
+#: ModOrder.cs
+msgid "Handled by more than one mod"
+msgstr "Rieši viac modov"
+
+#: ModOrder.cs
+msgid ", then"
+msgstr ", potom"
+
+#. Explanation
+#: ModOrder.cs
+msgid "All of them count, in this order."
+msgstr "Platia všetky, v tomto poradí."
+
+#. Heading
+#: ModOrder.cs
+msgid "Not in this list"
+msgstr "Mimo tohto zoznamu"
+
+#. Explanation
+#: ModOrder.cs
+msgid "Hotkeys, and changes that don't say which mod they come from, such as match results and longer skips. The order here doesn't change those."
+msgstr "Klávesové skratky a zmeny, pri ktorých nie je uvedené, z ktorého modu sú, napríklad výsledky zápasov a dlhšie preskakovanie. Toto poradie na ne nemá vplyv."
+
+#: Money.cs
+msgid "unallocated money"
+msgstr "nepridelené peniaze"
+
+#: Money.cs
+msgid "Wages"
+msgstr "Platy"
+
+#: Money.cs
+msgid "Operating"
+msgstr "Prevádzka"
+
+#: Money.cs
+msgid "Marketing"
+msgstr "Marketing"
+
+#: Money.cs
+msgid "Unallocated"
+msgstr "Nepridelené"
+
+#. Explanation
+#. {0} = amount, {1} = NameOf(target.Value)
+#: Money.cs
+msgid "Moved ${0} to {1}"
+msgstr "{1}: presunutých ${0}"
+
+#: Money.cs Plugin.cs
+msgid "sponsor goals"
+msgstr "ciele sponzorov"
+
+#. Explanation
+#. {0} = claimed
+#: Money.cs
+msgid "Claimed a sponsor goal reward"
+msgid_plural "Claimed {0} sponsor goal rewards"
+msgstr[0] "Prevzatá {0} odmena za cieľ sponzora"
+msgstr[1] "Prevzaté {0} odmeny za ciele sponzorov"
+msgstr[2] "Prevzatých {0} odmien za ciele sponzorov"
+
+#. {0} = to, {1} = of
+#: NativeUi.cs
+msgid "{0} of {1}"
+msgstr "{0} z {1}"
+
+#. Button, at most 28 letters
+#: NativeUi.cs
+msgid "Yes"
+msgstr "Áno"
+
+#: Negotiations.cs
+msgid "contract counter-offers"
+msgstr "protiponuky pri zmluvách"
+
+#: Negotiations.cs
+msgid "offers always accepted"
+msgstr "ponuky vždy prijaté"
+
+#: Negotiations.cs
+msgid "sponsors always sign"
+msgstr "sponzori vždy podpíšu"
+
+#: Offers.cs
+msgid "transfers and contracts"
+msgstr "prestupy a zmluvy"
+
+#. {0} = offer.Price, {1} = name
+#: Offers.cs
+msgid "${0} for {1}"
+msgstr "${0} za {1}"
+
+#. {0} = name
+#: Offers.cs
+msgid "deal with {0}"
+msgstr "dohoda s {0}"
+
+#. Explanation
+#. {0} = reply.Price, {1} = deal
+#: Offers.cs
+msgid "Asked ${0}: {1}"
+msgstr "Požadovaná suma ${0}: {1}"
+
+#. Explanation
+#. {0} = deal
+#: Offers.cs
+msgid "Accepted: {0}"
+msgstr "Prijaté: {0}"
+
+#: OnlyIf.cs
+msgid "Transfer budget"
+msgstr "Prestupový rozpočet"
+
+#: OnlyIf.cs
+msgid "Wage budget"
+msgstr "Mzdový rozpočet"
+
+#: OnlyIf.cs
+msgid "Operating budget"
+msgstr "Prevádzkový rozpočet"
+
+#: OnlyIf.cs
+msgid "Marketing budget"
+msgstr "Marketingový rozpočet"
+
+#: OnlyIf.cs
+msgid "Always"
+msgstr "Vždy"
+
+#. {0} = OtherMods.NameOf(OtherModId), {1} = Translations.Of(modId).Text(_reason)
+#: OtherMods.cs
+msgid "Off while {0} is installed, because {1}. Your choices here are kept for when it isn't."
+msgstr "Vypnuté, kým je nainštalovaný mod {0}. Dôvod: {1}. Tvoj výber tu zostane uložený pre prípad, že ho odinštaluješ."
+
+#: Panel.cs
+msgid "Date"
+msgstr "Dátum"
+
+#: Panel.cs
+msgid "Opponent"
+msgstr "Súper"
+
+#: Panel.cs
+msgid "Tournament"
+msgstr "Turnaj"
+
+#: Panel.cs
+msgid "K-D"
+msgstr "K-D"
+
+#: Panel.cs TopPlayerEmails.cs
+msgid "ADR"
+msgstr "ADR"
+
+#: Panel.cs RatingLabels.cs
+msgid "Rating"
+msgstr "Hodnotenie"
+
+#: Panel.cs
+msgid "Score"
+msgstr "Skóre"
+
+#. Explanation
+#: Panel.cs
+msgid "The graph starts once there are two results."
+msgstr "Graf sa zobrazí, keď budú k dispozícii dva výsledky."
+
+#: PanelLists.cs
+msgid "Search"
+msgstr "Hľadať"
+
+#: PanelTimeline.cs
+msgid "Today"
+msgstr "Dnes"
+
+#: People.cs
+msgid "no injuries"
+msgstr "žiadne zranenia"
+
+#: People.cs
+msgid "best morale"
+msgstr "najlepšia morálka"
+
+#: People.cs
+msgid "loyal players"
+msgstr "lojálni hráči"
+
+#: People.cs
+msgid "full language cohesion"
+msgstr "plná jazyková súdržnosť"
+
+#: People.cs
+msgid "every player's skills"
+msgstr "zručnosti všetkých hráčov"
+
+#: PersonMenu.cs
+msgid "entries in the menu on a person"
+msgstr "položky v menu pri osobe"
+
+#: PlayerTabs.cs
+msgid "buttons on a player's page"
+msgstr "tlačidlá na stránke hráča"
+
+#: Plugin.cs
+msgid "automatic answers"
+msgstr "automatické odpovede"
+
+#: Plugin.cs
+msgid "automatic answers after squad changes"
+msgstr "automatické odpovede po zmenách v súpiske"
+
+#: Plugin.cs
+msgid "the button on the Settings page"
+msgstr "tlačidlo na stránke Nastavenia"
+
+#: Plugin.cs
+msgid "Escape in the options menu"
+msgstr "Escape v menu možností"
+
+#: Plugin.cs
+msgid "longer skips"
+msgstr "dlhšie preskakovanie"
+
+#: Plugin.cs
+msgid "things done each new day"
+msgstr "úkony na začiatku každého dňa"
+
+#: Plugin.cs
+msgid "hotkeys and screen buttons"
+msgstr "klávesové skratky a tlačidlá na obrazovke"
+
+#: Plugin.cs
+msgid "match events for mods"
+msgstr "zápasové udalosti pre mody"
+
+#: Plugin.cs
+msgid "signing events for mods"
+msgstr "udalosti o podpisoch pre mody"
+
+#: Plugin.cs
+msgid "saved data for mods"
+msgstr "uložené dáta pre mody"
+
+#: Plugin.cs Speed.cs
+msgid "faster transfer market"
+msgstr "rýchlejší prestupový trh"
+
+#: Plugin.cs
+msgid "shorter pause between days"
+msgstr "kratšia pauza medzi dňami"
+
+#: Plugin.cs
+msgid "skipping the intro"
+msgstr "preskočenie intra"
+
+#: Plugin.cs Ratings.cs
+msgid "the HLTV-style rating"
+msgstr "hodnotenie v štýle HLTV"
+
+#. Title of a window
+#: ProblemReport.cs
+msgid "Problem report"
+msgstr "Hlásenie problému"
+
+#. Explanation
+#: ProblemReport.cs
+msgid "The library behind Quality and other mods that use this menu."
+msgstr "Knižnica, na ktorej stojí Quality a ďalšie mody, ktoré používajú toto menu."
+
+#. Heading
+#: ProblemReport.cs
+msgid "Problems"
+msgstr "Problémy"
+
+#. Option in the menu
+#: ProblemReport.cs
+msgid "Copy a problem report"
+msgstr "Kopírovať hlásenie problému"
+
+#. Button, at most 28 letters
+#: ProblemReport.cs
+msgid "Show"
+msgstr "Zobraziť"
+
+#. Explanation under an option
+#: ProblemReport.cs
+msgid "Something to paste when you report a bug. You see it first, and nothing is sent anywhere."
+msgstr "Text, ktorý môžeš vložiť, keď nahlasuješ chybu. Najprv ho uvidíš a nikam sa nič neodosiela."
+
+#: ProblemReport.cs
+msgid "The report could not be made. The log has the details."
+msgstr "Hlásenie sa nepodarilo vytvoriť. Podrobnosti sú v logu."
+
+#. Explanation
+#: ProblemReport.cs
+msgid "This is everything in the report. Names and folders are replaced by \"...\", but read it once before you post it."
+msgstr "Toto je celý obsah hlásenia. Mená a priečinky sú nahradené „...“, ale pred zverejnením si ho raz prečítaj."
+
+#. Button, at most 28 letters
+#: ProblemReport.cs
+msgid "Copy"
+msgstr "Kopírovať"
+
+#: ProblemReport.cs
+msgid "Copied. You can paste it now."
+msgstr "Skopírované. Teraz ho môžeš vložiť."
+
+#. {0} = card._year
+#: RatingPatches.cs
+msgid "RATING {0}"
+msgstr "HODNOTENIE {0}"
+
+#: ScoutReports.cs
+msgid "what the scout reports on"
+msgstr "obsah skautských správ"
+
+#: ScoutReports.cs
+msgid "Nobody I can recommend fits what you asked for, so this is my usual list."
+msgstr "Nikto, koho môžem odporučiť, nespĺňa tvoje požiadavky, preto posielam svoj obvyklý zoznam."
+
+#: ScoutingPrices.cs
+msgid "faster Scouting"
+msgstr "rýchlejší Skauting"
+
+#: Shop.cs
+msgid "free shop"
+msgstr "obchod zadarmo"
+
+#: Shop.cs
+msgid "unlocking the shop"
+msgstr "odomknutie obchodu"
+
+#: Skips.cs
+msgid "someone"
+msgstr "niekto"
+
+#: Speed.cs
+msgid "faster Mail and Talk"
+msgstr "rýchlejšia Pošta a Rozhovor"
+
+#: Speed.cs
+msgid "faster portraits and logos"
+msgstr "rýchlejšie portréty a logá"
+
+#: Speed.cs
+msgid "faster trophy boards"
+msgstr "rýchlejšie tabule trofejí"
+
+#: TeamButtons.cs
+msgid "buttons beside the ERS graph"
+msgstr "tlačidlá vedľa grafu ERS"
+
+#: TeamButtons.cs
+msgid "buttons on Squad"
+msgstr "tlačidlá v Súpiske"
+
+#: TopPlayerEmails.cs
+msgid "ratings in the email about the top 20"
+msgstr "hodnotenia v emaile o top 20"
+
+#: TopPlayerEmails.cs
+msgid "EMTV rating"
+msgstr "Rating EMTV"
+
+#. the order of a date. d is the day, MMMM the name of the month, MMM its short name, yyyy the year. Other letters go between '...'
+#: Translations.cs
+msgid "d MMMM yyyy"
+msgstr "d. MMMM yyyy"
+
+#. the order of a date. d is the day, MMMM the name of the month, MMM its short name, yyyy the year. Other letters go between '...'
+#: Translations.cs
+msgid "d MMM yyyy"
+msgstr "d. M. yyyy"
+
+#. the order of a date. d is the day, MMMM the name of the month, MMM its short name, yyyy the year. Other letters go between '...'
+#: Translations.cs
+msgid "d MMMM"
+msgstr "d. MMMM"
+
+#. the order of a date. d is the day, MMMM the name of the month, MMM its short name, yyyy the year. Other letters go between '...'
+#: Translations.cs
+msgid "d MMM"
+msgstr "d. M."
+
+#. the order of a date. d is the day, MMMM the name of the month, MMM its short name, yyyy the year. Other letters go between '...'
+#: Translations.cs
+msgid "MMMM yyyy"
+msgstr "MMMM yyyy"
+
+#. the order of a date. d is the day, MMMM the name of the month, MMM its short name, yyyy the year. Other letters go between '...'
+#: Translations.cs
+msgid "MMM yyyy"
+msgstr "M'/'yyyy"
+
+#: Translations.cs
+msgid "Coach"
+msgstr "Tréner"
+
+#: Translations.cs
+msgid "Physiotherapist"
+msgstr "Fyzioterapeut"
+
+#: Translations.cs
+msgid "Scout"
+msgstr "Skaut"
+
+#: Translations.cs
+msgid "Psychologist"
+msgstr "Psychológ"
+
+#: Translations.cs
+msgid "Analyst"
+msgstr "Analytik"
+
+#: Translations.cs
+msgid "PR manager"
+msgstr "PR manažér"
+
+#: Translations.cs
+msgid "CFO"
+msgstr "Finančný riaditeľ"
+
+#: Translations.cs
+msgid "Lawyer"
+msgstr "Právnik"
+
+#: Translations.cs
+msgid "Event manager"
+msgstr "Manažér podujatí"
+
+#: Translations.cs
+msgid "CEO"
+msgstr "Riaditeľ"

@@ -16,9 +16,9 @@ internal static class RunwayTests
 
     internal static void Register()
     {
-        Tests.BuiltIn("home: how long the money lasts", Mod, Budgets, fresh: true, applies: StatsTests.HomeApplies);
-        Tests.BuiltIn("home: how long the money lasts, with an academy", Mod, WithAcademy, fresh: true, applies: StatsTests.HomeApplies);
-        Tests.BuiltIn("home: how long the money lasts, payday", Mod, Payday, fresh: true, applies: StatsTests.HomeApplies);
+        Tests.BuiltIn("home: how long the money lasts", Mod, Budgets, fresh: true);
+        Tests.BuiltIn("home: how long the money lasts, with an academy", Mod, WithAcademy, fresh: true);
+        Tests.BuiltIn("home: how long the money lasts, payday", Mod, Payday, fresh: true);
     }
 
     private static RectTransform? Find() =>

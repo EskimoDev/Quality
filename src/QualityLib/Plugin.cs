@@ -52,20 +52,26 @@ public sealed partial class Plugin : BasePlugin
         Patch(typeof(EscapePatch), Mark("Escape in the options menu"));
         Patch(typeof(SkipLimitPatch), Mark("longer skips"));
         Patch(typeof(PageHistoryPatch), Mark("longer skips"));
+        AcademyClosingPatch.Attach();
+        Patch(typeof(TournamentMvpGoalPatch), Mark("sponsor goals"));
         Patch(typeof(DayBegunPatch), Mark("things done each new day"));
         GameEvents.CareerOpened += Later.FindQueue;
         DayAdvance.After(Id, Later.RunDue);
         Patch(typeof(FramePatch), Mark("hotkeys and screen buttons"));
         Patch(typeof(MatchFinishedPatch), Mark("match events for mods"));
         Patch(typeof(SignedPatch), Mark("signing events for mods"));
+        LoanContractDates.Attach();
         Patch(typeof(SaveStartedPatch), Mark("saved data for mods"));
         Patch(typeof(SaveWrittenPatch), Mark("saved data for mods"));
         Patch(typeof(BackupPatch), Mark("saved data for mods"));
+        Patch(typeof(RestorePatch), Mark("saved data for mods"));
         Patch(typeof(TransferDayPatch), Mark("faster transfer market"));
         Patch(typeof(PowerChangedPatch), Mark("faster transfer market"));
         Patch(typeof(SkipPausePatch), Mark("shorter pause between days"));
         Patch(typeof(DayPausePatch), Mark("shorter pause between days"));
         Patch(typeof(IntroPatch), Mark("skipping the intro"));
+        Patch(typeof(PlayerLabelsPatch), Mark("the HLTV-style rating"));
+        Patch(typeof(ListLabelsPatch), Mark("the HLTV-style rating"));
         try { PlayerPower.Attach(); }
         catch (Exception e) { GameCheck.Broke(Mark("faster transfer market"), $"PlayerPower: {e.Message}"); Logger.LogError($"PlayerPower could not be attached: {e}"); }
         Logger.LogInfo($"Everything attached in {watch.ElapsedMilliseconds} ms.");

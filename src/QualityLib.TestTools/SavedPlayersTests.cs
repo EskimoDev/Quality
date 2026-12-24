@@ -12,7 +12,7 @@ internal static class SavedPlayersTests
 
     internal static void Register()
     {
-        Tests.BuiltIn("mail: a saved player is listed", Mod, Listed, fresh: true, applies: QualityTests.NeedsGameInvitations);
+        Tests.BuiltIn("mail: a saved player is listed", Mod, Listed, fresh: true);
         Now("mail: everything about saved players in one email", AllInOne);
         Now("mail: saved players the scout can't see", Hidden);
         Now("mail: saved players with the option off", Off);

@@ -126,8 +126,7 @@ public sealed class NativeTable : NativePart
         words.SetParent(model, false);
         words.name = "Words";
         row._highlight.name = "Highlight";
-        // The original may be marked in a colour that means something on its own page.
-        foreach (var image in row._highlight.GetComponentsInChildren<Image>(true)) image.color = new Color(1f, 0.91f, 0f, image.color.a);
+        Tint(row._highlight);
         for (var i = model.childCount - 1; i >= 0; i--)
             if (model.GetChild(i) is var child && child.name is not ("Words" or "Highlight")) Native.Drop(child);
         foreach (var layout in model.GetComponentsInChildren<LayoutGroup>(true)) UnityEngine.Object.DestroyImmediate(layout);
@@ -136,6 +135,20 @@ public sealed class NativeTable : NativePart
         var text = words.GetComponent<TMP_Text>();
         (text.overflowMode, text.textWrappingMode) = (TextOverflowModes.Ellipsis, TextWrappingModes.NoWrap);
         Ui.Shrink(text);
+    }
+
+    // The original may be marked in a colour that means something on its own page.
+    private static void Tint(Component highlight)
+    {
+        foreach (var image in highlight.GetComponentsInChildren<Image>(true)) image.color = new Color(1f, 0.91f, 0f, image.color.a);
+    }
+
+    /// <summary>Lights up a row of another table the way the game marks the one that is chosen. Goes behind what is in the row.</summary>
+    internal static void Highlight(RectTransform row)
+    {
+        var light = Native.Take("Highlight", row, () => Model()?.GetComponent<StatisticTeamRow>()._highlight, Tint) ?? Ui.Layer(row, "Highlight", Look.FadeRight, Look.Own);
+        Ui.Fill(light, 0f);
+        light.SetAsFirstSibling();
     }
 
     private RectTransform Drawn()

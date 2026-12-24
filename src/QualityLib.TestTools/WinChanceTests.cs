@@ -12,8 +12,7 @@ internal static class WinChanceTests
 {
     private const string Mod = "eskimodev.quality", Power = "Team power";
 
-    internal static void Register() => Tests.BuiltIn("win chance: the parts add up to the game's odds", Mod, Explain,
-        applies: () => SkipIf(OtherMods.Setting("com.gri.emskin", "GameplayChanges") == "true", "the Realism Pack's invitations hold up the day"));
+    internal static void Register() => Tests.BuiltIn("win chance: the parts add up to the game's odds", Mod, Explain);
 
     private static IEnumerable<Wait> Explain()
     {

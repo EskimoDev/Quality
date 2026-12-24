@@ -14,18 +14,14 @@ internal static class StatsTests
 
     internal static void Register()
     {
-        Tests.BuiltIn("ratings: they add up", Mod, AddUp, applies: () => SkipIf(OtherMods.Setting("com.gri.emskin", "GameplayChanges") == "true", "the Realism Pack's invitations hold up the day"));
-        Tests.BuiltIn("ratings: the game's pages show them", Mod, PagesShowThem, applies: RatingApplies);
-        Tests.BuiltIn("ratings: the game's own averages stay", Mod, OwnAveragesStay, applies: RatingApplies);
+        Tests.BuiltIn("ratings: they add up", Mod, AddUp);
+        Tests.BuiltIn("ratings: the game's pages show them", Mod, PagesShowThem);
+        Tests.BuiltIn("ratings: the game's own averages stay", Mod, OwnAveragesStay);
         Tests.Register("ranking: history and preview", Mod, () => { RankingIsRight(); return Enumerable.Empty<Wait>(); });
-        Tests.BuiltIn("home: panels come and go", Mod, PanelsComeAndGo, applies: HomeApplies);
-        Tests.BuiltIn("home: a mod's own panel", Mod, OwnPanel, applies: HomeApplies);
+        Tests.BuiltIn("home: panels come and go", Mod, PanelsComeAndGo);
+        Tests.BuiltIn("home: a mod's own panel", Mod, OwnPanel);
         Tests.BuiltIn("pages: a mod's own page", "eskimodev.quality", OwnPage);
     }
-
-    private static void RatingApplies() => SkipIf(OtherMods.IsLoaded("com.gri.emskin"), "the iamgri mod has a rating of its own");
-
-    internal static void HomeApplies() => SkipIf(OtherMods.IsLoaded("com.gri.emskin"), "the iamgri mod has a Home page of its own");
 
     private static DateTime Today => new(GlobalValues.CurrentDate.Ticks);
 
@@ -86,6 +82,7 @@ internal static class StatsTests
         var part = tournament.PlayersStats[player.Id].Stats;
         var career = PlayerStatsDatabase.Get(player.Id).OverAll;
 
+        Tests.Set(Mod, "PlayerStatisticsTab", false); // This is about the game's own tab.
         foreach (var on in new[] { true, false })
         {
             Tests.Set(Mod, "HltvStyle", on);

@@ -1,0 +1,1296 @@
+# QualityLib in Kazakh.
+#
+# Is something wrong? Change the text between the quotes after msgstr, and leave msgid as it is.
+# Keep {0}, {1} and so on: the game puts a name or a number there. They may move to another place.
+# A text with nothing after msgstr stays English. More: https://eskimodev.github.io/Quality/correct-a-translation
+msgid ""
+msgstr ""
+"Language: kk\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: Academy.cs
+msgid "academy at any age"
+msgstr "кез келген жаста академия"
+
+#: AcademyClosingPatch.cs
+msgid "academy closing"
+msgstr "академияны жабу"
+
+#: Autosaves.cs
+msgid "fewer autosaves"
+msgstr "автосақтауды азайту"
+
+#. Title of a window
+#: Autosaves.cs
+msgid "Your progress is not saved"
+msgstr "Прогресің сақталмаған"
+
+#. Explanation
+#: Autosaves.cs
+msgid "The save before closing the game failed or took too long, so your latest days are not saved. The disk may be full, or another program may be using the save. If you close the game again while this window is open, it closes without saving."
+msgstr "Ойынды жабар алдындағы сақтау сәтсіз аяқталды немесе тым ұзаққа созылды, сондықтан соңғы күндерің сақталмады. Диск толып қалған немесе сақталған ойынды басқа бағдарлама пайдаланып жатқан болуы мүмкін. Осы терезе ашық тұрғанда ойынды қайта жапсаң, ол сақтамай жабылады."
+
+#. Option in the menu
+#: Autosaves.cs
+msgid "Save and close the game"
+msgstr "Сақтап, ойынды жабу"
+
+#. Button, at most 28 letters
+#: Autosaves.cs
+msgid "Try again"
+msgstr "Қайталап көру"
+
+#. Explanation under an option
+#: Autosaves.cs
+msgid "Tries the same save once more."
+msgstr "Сол сақтауды тағы бір рет орындап көреді."
+
+#. Option in the menu
+#: Autosaves.cs
+msgid "Go back to the career"
+msgstr "Мансапқа оралу"
+
+#. Button, at most 28 letters
+#: Autosaves.cs
+msgid "Keep playing"
+msgstr "Ойнай беру"
+
+#. Explanation under an option
+#: Autosaves.cs
+msgid "The next save includes these days."
+msgstr "Келесі сақтауға бұл күндер де кіреді."
+
+#. Option in the menu
+#: Autosaves.cs
+msgid "Close the game anyway"
+msgstr "Бәрібір ойынды жабу"
+
+#. Button, at most 28 letters
+#: Autosaves.cs
+msgid "Quit without saving"
+msgstr "Сақтамай шығу"
+
+#. Explanation under an option
+#: Autosaves.cs
+msgid "You lose everything since the last save that worked."
+msgstr "Соңғы сәтті сақтаудан бергінің бәрін жоғалтасың."
+
+#: Career.cs
+msgid "ranking points"
+msgstr "рейтинг ұпайлары"
+
+#: Career.cs
+msgid "invitations to every tournament"
+msgstr "барлық турнирге шақыру"
+
+#. {0} = file
+#: CareerData.cs
+msgid "The backup was not restored, and nothing in this career has changed. Another program is using {0}. Close that program or wait a moment, then try again."
+msgstr "Сақтық көшірме қалпына келтірілмеді, бұл мансапта ештеңе өзгерген жоқ. Басқа бағдарлама мына файлды пайдаланып жатыр: {0}. Сол бағдарламаны жап немесе сәл күте тұр, содан кейін қайталап көр."
+
+#: Chats.cs
+msgid "chats"
+msgstr "чаттар"
+
+#. {0} = name
+#: Chats.cs
+msgid "Acknowledged illness reported by {0}"
+msgstr "{0} хабарлаған ауру назарға алынды"
+
+#. {0} = name
+#: Chats.cs
+msgid "Acknowledged injury reported by {0}"
+msgstr "{0} хабарлаған жарақат назарға алынды"
+
+#. {0} = name
+#: Chats.cs
+msgid "Physio {0}: Let them recover"
+msgstr "Физиотерапевт {0}: айығуына мүмкіндік беру"
+
+#. {0} = name
+#: Chats.cs
+msgid "Physio {0}: Keep playing"
+msgstr "Физиотерапевт {0}: ойнай беру"
+
+#. {0} = name
+#: Chats.cs
+msgid "Physio {0}: Assess first"
+msgstr "Физиотерапевт {0}: алдымен тексеру"
+
+#. {0} = name, {1} = NameOf(subject)
+#: Chats.cs
+msgid "Said yes to {0}: {1}"
+msgstr "{0} «иә» деген жауап алды: {1}"
+
+#. {0} = name, {1} = NameOf(subject)
+#: Chats.cs
+msgid "Said no to {0}: {1}"
+msgstr "{0} «жоқ» деген жауап алды: {1}"
+
+#. {0} = name, {1} = NameOf(subject)
+#: Chats.cs
+msgid "Said maybe to {0}: {1}"
+msgstr "{0} «мүмкін» деген жауап алды: {1}"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "contract renewal"
+msgstr "келісімшартты ұзарту"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "contract renewal newcomer"
+msgstr "жаңа ойыншының келісімшартын ұзарту"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "psychological help"
+msgstr "психологиялық көмек"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "mainsquad not full"
+msgstr "негізгі құрам толық емес"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "players not active"
+msgstr "ойыншылар белсенді емес"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "player complaints about office"
+msgstr "ойыншылардың кеңсеге шағымы"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "transfer request bad streak"
+msgstr "трансфер сұрауы: жеңілістер тізбегі"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "transfer request prestige decline"
+msgstr "трансфер сұрауы: беделдің түсуі"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "transfer request morale collapse"
+msgstr "трансфер сұрауы: рухтың түсуі"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "transfer request ambition mismatch"
+msgstr "трансфер сұрауы: мақсаттардың сәйкес келмеуі"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "transfer request low loyalty"
+msgstr "трансфер сұрауы: адалдықтың төмендігі"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "vacation"
+msgstr "демалыс"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "wage demand"
+msgstr "жалақыны көтеру талабы"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "business class tickets"
+msgstr "бизнес-класс билеттері"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "five star hotel"
+msgstr "бес жұлдызды қонақ үй"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "training stopped due to event"
+msgstr "іс-шараға байланысты тоқтаған жаттығу"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "photoshoot"
+msgstr "фотосессия"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "charity stream"
+msgstr "қайырымдылық стримі"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "social media promotion"
+msgstr "әлеуметтік желідегі жарнама"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "technical training of the team"
+msgstr "команданың техникалық жаттығуы"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "psychology training of the team"
+msgstr "команданың психологиялық жаттығуы"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "physio training of the team"
+msgstr "команданың физикалық жаттығуы"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "sponsors needed"
+msgstr "демеушілер керек"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "sponsors better"
+msgstr "жақсырақ демеушілер керек"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "increase the transfer budget"
+msgstr "трансфер бюджетін көбейту"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "purchasing new peripherals"
+msgstr "жаңа перифериялар сатып алу"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "bench sitting"
+msgstr "қосалқы құрамда отыру"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "fire sale news"
+msgstr "арзандатып сату жаңалығы"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "form surge interest"
+msgstr "формасы көтерілген ойыншыға қызығушылық"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "contract expiry interest"
+msgstr "келісімшарты бітетін ойыншыға қызығушылық"
+
+#: ContractRenewals.cs
+msgid "Player"
+msgstr "Ойыншы"
+
+#: ContractRenewals.cs
+msgid "The offer would be $0"
+msgstr "Ұсыныс $0 болар еді"
+
+#: ContractRenewals.cs
+msgid "Over the wage limit"
+msgstr "Жалақы шегінен көп"
+
+#: ContractRenewals.cs
+msgid "Career or day changed"
+msgstr "Мансап не күн өзгерді"
+
+#: ContractRenewals.cs
+msgid "Current wage changed"
+msgstr "Ағымдағы жалақы өзгерді"
+
+#: ContractRenewals.cs
+msgid "Game declined to send"
+msgstr "Ойын жіберуден бас тартты"
+
+#: ContractRenewals.cs
+msgid "Game error while sending"
+msgstr "Жіберу кезінде ойын қатесі шықты"
+
+#: ContractRenewals.cs
+msgid "Outside your club"
+msgstr "Клубыңда емес"
+
+#: ContractRenewals.cs
+msgid "On loan"
+msgstr "Жалға берілген"
+
+#: ContractRenewals.cs
+msgid "Retiring"
+msgstr "Мансабын аяқтайды"
+
+#: ContractRenewals.cs
+msgid "Already signed"
+msgstr "Қол қойып қойған"
+
+#: ContractRenewals.cs
+msgid "Already in talks"
+msgstr "Келіссөз жүруде"
+
+#: ContractRenewals.cs
+msgid "Refusal cooldown"
+msgstr "Бас тарту үзілісі"
+
+#: ContractRenewals.cs
+msgid "No current contract"
+msgstr "Келісімшарты жоқ"
+
+#: ContractRenewals.cs
+msgid "Contract promise"
+msgstr "Келісімшарт уәдесі"
+
+#: ContractRenewals.cs
+msgid "Can't be emailed"
+msgstr "Хат жіберілмейді"
+
+#: ContractRenewals.cs
+msgid "Just signed"
+msgstr "Жаңа қол қойған"
+
+#: ContractRenewals.cs
+msgid "Compatriots only"
+msgstr "Тек отандастар"
+
+#: ContractRenewals.cs
+msgid "Recently released"
+msgstr "Жақында босатылған"
+
+#: ContractRenewals.cs
+msgid "Game blocks offers"
+msgstr "Ойын бұғаттайды"
+
+#: DayAdvance.cs
+msgid "the end of a day"
+msgstr "күннің соңы"
+
+#: DayAdvance.cs
+msgid "the start of a day"
+msgstr "күннің басы"
+
+#: Emails.cs
+msgid "emails"
+msgstr "хаттар"
+
+#. Explanation
+#. {0} = claim
+#: Emails.cs
+msgid "Went to court over a claim of ${0}"
+msgstr "${0} талабы бойынша сотқа жүгінілді"
+
+#. Explanation
+#. {0} = claim
+#: Emails.cs
+msgid "Settled a claim of ${0} for half"
+msgstr "${0} талабы жарты сомаға реттелді"
+
+#. Explanation
+#. {0} = Skips.Plain(email.Subject)
+#: Emails.cs
+msgid "Confirmed: {0}"
+msgstr "Расталды: {0}"
+
+#. Explanation
+#. {0} = Skips.Plain(email.Subject)
+#. {0} = deal
+#: Emails.cs Offers.cs
+msgid "Declined: {0}"
+msgstr "Бас тартылды: {0}"
+
+#: Emails.cs
+msgid "transfer news once a week"
+msgstr "трансфер жаңалықтары аптасына бір рет"
+
+#. {0} = string.Join(T(" and "), mods), {1} = Plugin.Version
+#: GameCheck.cs
+msgid "{0} can't start: QualityLib {1} is too old. Update the QualityLib folder as well."
+msgstr "{0} іске қосылмайды: QualityLib {1} тым ескі. QualityLib қалтасын да жаңарт."
+
+#: GameCheck.cs
+msgid "and"
+msgstr "және"
+
+#. {0} = version
+#: GameCheck.cs
+msgid "Game version {0} is newer than Quality."
+msgstr "Ойынның {0} нұсқасы Quality модынан жаңарақ."
+
+#. {0} = string.Join(", ", broken.Select(T))
+#: GameCheck.cs
+msgid "Not working: {0}"
+msgstr "Жұмыс істемейді: {0}"
+
+#. {0} = string.Join(", ", taken.Select(T))
+#: GameCheck.cs
+msgid "Off, because another mod changes the same thing: {0}"
+msgstr "Өшірулі, өйткені басқа мод дәл осыны өзгертеді: {0}"
+
+#. {0} = TestedOn, {1} = version
+#: GameCheck.cs
+msgid "Tested on game version {0}. You have {1}, and every part is still in place."
+msgstr "Ойынның {0} нұсқасында сыналған. Сенде {1}, барлық бөлігі орнында."
+
+#: GameEvents.cs
+msgid "departure events for mods"
+msgstr "модтарға арналған клубтан кету оқиғалары"
+
+#: GameEvents.cs
+msgid "retirement events for mods"
+msgstr "модтарға арналған мансапты аяқтау оқиғалары"
+
+#: GameEvents.cs
+msgid "injury events for mods"
+msgstr "модтарға арналған жарақат оқиғалары"
+
+#: GameEvents.cs
+msgid "tournament events for mods"
+msgstr "модтарға арналған турнир оқиғалары"
+
+#: GamePages.cs
+msgid "Home"
+msgstr "Басты бет"
+
+#: GamePages.cs
+msgid "Mail"
+msgstr "Пошта"
+
+#: GamePages.cs
+msgid "Talk"
+msgstr "Сөйлесу"
+
+#: GamePages.cs
+msgid "Squad"
+msgstr "Құрам"
+
+#: GamePages.cs
+msgid "Staff"
+msgstr "Қызметкерлер"
+
+#: GamePages.cs
+msgid "Training"
+msgstr "Жаттығу"
+
+#: GamePages.cs
+msgid "Strategies"
+msgstr "Стратегиялар"
+
+#: GamePages.cs
+msgid "Scouting"
+msgstr "Скаутинг"
+
+#: GamePages.cs Money.cs
+msgid "Transfers"
+msgstr "Трансферлер"
+
+#: GamePages.cs
+msgid "Tournaments"
+msgstr "Турнирлер"
+
+#: GamePages.cs
+msgid "Statistics"
+msgstr "Статистика"
+
+#: GamePages.cs
+msgid "Basecamp"
+msgstr "Базалық лагерь"
+
+#: GamePages.cs
+msgid "Shop"
+msgstr "Дүкен"
+
+#: GamePages.cs
+msgid "Sponsors"
+msgstr "Демеушілер"
+
+#: GamePages.cs
+msgid "Finances"
+msgstr "Қаржы"
+
+#: GamePages.cs
+msgid "Glossary"
+msgstr "Глоссарий"
+
+#: GamePages.cs
+msgid "Settings"
+msgstr "Баптаулар"
+
+#: GameParts.cs MenuSections.cs ModPages.cs
+msgid "pages of mods"
+msgstr "мод беттері"
+
+#: GameParts.cs
+msgid "the numbers on a player's page"
+msgstr "ойыншы бетіндегі сандар"
+
+#. Title of a window
+#: HomeEditor.cs
+msgid "Reset Home"
+msgstr "Басты бетті қалпына келтіру"
+
+#: HomeEditor.cs
+msgid "Which Home do you want back?"
+msgstr "Басты беттің қай нұсқасын қайтарғың келеді?"
+
+#. Explanation under an option
+#: HomeEditor.cs
+msgid "The layout to start with"
+msgstr "Бастапқы орналасу"
+
+#. Explanation under an option
+#: HomeEditor.cs
+msgid "The game's own page"
+msgstr "Ойынның өз беті"
+
+#: HomeEditor.cs
+msgid "Done"
+msgstr "Дайын"
+
+#: HomeEditor.cs
+msgid "Reset"
+msgstr "Тазалау"
+
+#: HomeEditor.cs
+msgid "Undo"
+msgstr "Болдырмау"
+
+#: HomeEditor.cs
+msgid "One screen"
+msgstr "Бір экран"
+
+#: HomeEditor.cs
+msgid "Columns scroll"
+msgstr "Баған жылжиды"
+
+#: HomeEditor.cs
+msgid "Edit Home"
+msgstr "Басты бетті өзгерту"
+
+#: HomeEditor.cs
+msgid "Drag a panel to another place. The others make room."
+msgstr "Панельді басқа орынға сүйре. Қалғандары орын босатады."
+
+#: HomeEditor.cs
+msgid "Drag a panel to another place. Whatever was there takes its old place."
+msgstr "Панельді басқа орынға сүйре. Ол жерде тұрған панель оның бұрынғы орнына ауысады."
+
+#. Explanation under an option
+#: HomeEditor.cs
+msgid "Not on Home. Drag one down to add it."
+msgstr "Басты бетте жоқ. Қосу үшін біреуін төмен сүйре."
+
+#. a small panel on Home, as on clothes. One letter, or two at most
+#: HomeEditor.cs
+msgid "S"
+msgstr "S"
+
+#. a medium panel on Home, as on clothes. One letter, or two at most
+#: HomeEditor.cs
+msgid "M"
+msgstr "M"
+
+#. a large panel on Home, as on clothes. One letter, or two at most
+#: HomeEditor.cs
+msgid "L"
+msgstr "L"
+
+#. Explanation
+#: HomeGrid.cs HomeMatches.cs
+msgid "No matches today."
+msgstr "Бүгін матч жоқ."
+
+#. Below a number, keep it short
+#: HomeGrid.cs
+msgid "place"
+msgstr "орын"
+
+#. Below a number, keep it short
+#: HomeGrid.cs
+msgid "points"
+msgstr "ұпай"
+
+#. Below a number, keep it short
+#: HomeGrid.cs
+msgid "this month"
+msgstr "осы айда"
+
+#. Explanation
+#. {0} = next.Name
+#: HomeGrid.cs
+msgid "Level with {0}."
+msgstr "{0} командасымен тең."
+
+#. Explanation
+#. {0} = gap, {1} = next.Name
+#: HomeGrid.cs
+msgid "1 point ahead of {0}."
+msgid_plural "{0} points ahead of {1}."
+msgstr[0] "{1} командасынан {0} ұпай алда."
+msgstr[1] "{1} командасынан {0} ұпай алда."
+
+#. Explanation
+#. {0} = gap, {1} = next.Name
+#: HomeGrid.cs
+msgid "1 point behind {0}."
+msgid_plural "{0} points behind {1}."
+msgstr[0] "{1} командасынан {0} ұпай артта."
+msgstr[1] "{1} командасынан {0} ұпай артта."
+
+#: HomeGrid.cs
+msgid "Organization"
+msgstr "Ұйым"
+
+#: HomeGrid.cs
+msgid "Today's Matches"
+msgstr "Бүгінгі матчтар"
+
+#: HomeGrid.cs
+msgid "Featured Match"
+msgstr "Басты матч"
+
+#: HomeGrid.cs
+msgid "Recent Results"
+msgstr "Соңғы нәтижелер"
+
+#: HomeGrid.cs
+msgid "ERS Global Ranking"
+msgstr "ERS әлемдік рейтингі"
+
+#. Explanation
+#: HomeMatches.cs
+msgid "No other matches today."
+msgstr "Бүгін басқа матч жоқ."
+
+#: HomeMatches.cs
+msgid "vs"
+msgstr "vs"
+
+#. Explanation
+#: HomeMatches.cs
+msgid "No match today, and your next one isn't known yet."
+msgstr "Бүгін матчың жоқ, ал келесісі әлі белгісіз."
+
+#: HomeMatches.cs
+msgid "Not drawn yet"
+msgstr "Жеребе әлі тартылмаған"
+
+#. Explanation
+#: HomeMatches.cs
+msgid "No results in the last days."
+msgstr "Соңғы күндері нәтиже жоқ."
+
+#: HomePanels.cs
+msgid "panels on the Home page"
+msgstr "«Басты бет» панельдері"
+
+#: HomePanels.cs
+msgid "Continue while Home is edited"
+msgstr "Басты бет өзгертіліп жатқандағы «Жалғастыру»"
+
+#: HomePanels.cs
+msgid "Ranking"
+msgstr "Рейтинг"
+
+#. Explanation
+#: HomePanels.cs
+msgid "This panel could not be drawn. The log has the details."
+msgstr "Бұл панельді көрсету мүмкін болмады. Толығырақ журналда."
+
+#: Invitations.cs
+msgid "tournament invitations"
+msgstr "турнирге шақырулар"
+
+#: Invitations.cs
+msgid "both teams in one tournament"
+msgstr "екі команда бір турнирде"
+
+#. Explanation
+#. {0} = tournament
+#: Invitations.cs
+msgid "Declined {0} for the academy"
+msgstr "Академия қатысудан бас тартты: {0}"
+
+#. Explanation
+#. {0} = tournament
+#: Invitations.cs
+msgid "Declined {0} for the main team"
+msgstr "Негізгі құрам қатысудан бас тартты: {0}"
+
+#. Explanation
+#. {0} = tournament
+#: Invitations.cs
+msgid "Signed the academy up for {0}"
+msgstr "Академия турнирге тіркелді: {0}"
+
+#. Explanation
+#. {0} = tournament
+#: Invitations.cs
+msgid "Signed the main team up for {0}"
+msgstr "Негізгі құрам турнирге тіркелді: {0}"
+
+#: LoanContractDates.cs
+msgid "exact contract dates after loans"
+msgstr "жалдан кейінгі келісімшарттардың нақты күндері"
+
+#: MatchPanels.cs
+msgid "panels before a match"
+msgstr "матч алдындағы панельдер"
+
+#: MatchSaves.cs
+msgid "One save per match"
+msgstr "Бір матчқа бір сақтау"
+
+#: Matches.cs
+msgid "match results"
+msgstr "матч нәтижелері"
+
+#: MenuSections.cs ModPages.cs
+msgid "the left menu highlight"
+msgstr "сол жақ мәзірдегі белгілеу"
+
+#. Explanation under an option
+#: MenuWindow.cs
+msgid "Close"
+msgstr "Жабу"
+
+#. Explanation under an option
+#: MenuWindow.cs
+msgid "Reset page"
+msgstr "Қалпына келтіру"
+
+#: MenuWindow.cs
+msgid "On"
+msgstr "Қосулы"
+
+#: MenuWindow.cs
+msgid "Off"
+msgstr "Өшірулі"
+
+#. Explanation under an option
+#: MenuWindow.cs
+msgid "None"
+msgstr "Жоқ"
+
+#: MenuWindow.cs
+msgid "Press a key"
+msgstr "Пернені бас"
+
+#. Option in the menu
+#. two rows below each other, such as "is: At least" and "this amount: 200K", after a row such as "Accept only if: Wage budget"
+#: ModMenu.cs
+msgid "is"
+msgstr "шегі"
+
+#. Choice in the options menu, at most 28 letters
+#. two rows below each other, such as "is: At least" and "this amount: 200K", after a row such as "Accept only if: Wage budget"
+#: ModMenu.cs
+msgid "At least"
+msgstr "Кемінде"
+
+#. Choice in the options menu, at most 28 letters
+#. two rows below each other, such as "is: At least" and "this amount: 200K", after a row such as "Accept only if: Wage budget"
+#: ModMenu.cs
+msgid "At most"
+msgstr "Ең көбі"
+
+#. Option in the menu
+#. two rows below each other, such as "is: At least" and "this amount: 200K", after a row such as "Accept only if: Wage budget"
+#: ModMenu.cs
+msgid "this amount"
+msgstr "сомасы"
+
+#. Explanation under an option
+#. two rows below each other, such as "is: At least" and "this amount: 200K", after a row such as "Accept only if: Wage budget"
+#: ModMenu.cs
+msgid "Such as 50000, 200K or 1.5M."
+msgstr "Мысалы, 50000, 200K немесе 1.5M."
+
+#. {0} = condition.Amount.Value
+#: ModMenu.cs
+msgid "\"{0}\" isn't an amount Quality can read, so you will be asked every time."
+msgstr "Quality «{0}» сомасын оқи алмайды, сондықтан әр жолы өзіңнен сұралады."
+
+#. {0} = condition.Fact.Value
+#: ModMenu.cs
+msgid "\"{0}\" isn't one of the choices, so you will be asked every time."
+msgstr "«{0}» таңдаулардың арасында жоқ, сондықтан әр жолы өзіңнен сұралады."
+
+#. Explanation
+#: ModMenu.cs
+msgid "This part could not be drawn. The log has the details."
+msgstr "Бұл бөлікті көрсету мүмкін болмады. Толығырақ журналда."
+
+#: ModOrder.cs
+msgid "Mod order"
+msgstr "Модтар реті"
+
+#. Explanation
+#: ModOrder.cs
+msgid "These mods can answer prompts for you or add to the menu on a person. If two of them answer the same prompt, the higher mod decides. The next mod only gets a turn if it leaves the prompt alone. A change works at once."
+msgstr "Бұл модтар сұрауларға сенің орныңа жауап бере алады немесе адамның мәзіріне тармақ қоса алады. Екі мод бір сұрауға жауап берсе, жоғары тұрғаны шешеді. Ол сұрауды қозғамаса ғана, кезек келесі модқа өтеді. Өзгеріс бірден күшіне енеді."
+
+#. Explanation
+#. {0} = string.Join(", ", Kinds.Where(k => k.Has(mod)).Select(k => T(k.About!)...
+#: ModOrder.cs
+msgid "Has rules for: {0}."
+msgstr "Ережелері бар: {0}."
+
+#. Option in the menu
+#. {0} = name
+#: ModOrder.cs
+msgid "Ask {0} earlier"
+msgstr "{0} модынан ертерек сұрау"
+
+#. Button, at most 28 letters
+#: ModOrder.cs
+msgid "Move up"
+msgstr "Жоғары жылжыту"
+
+#. Option in the menu
+#. {0} = name
+#: ModOrder.cs
+msgid "Ask {0} later"
+msgstr "{0} модынан кейінірек сұрау"
+
+#. Button, at most 28 letters
+#: ModOrder.cs
+msgid "Move down"
+msgstr "Төмен жылжыту"
+
+#. Heading
+#: ModOrder.cs
+msgid "Handled by more than one mod"
+msgstr "Бірнеше мод өңдейді"
+
+#: ModOrder.cs
+msgid ", then"
+msgstr ", содан кейін"
+
+#. Explanation
+#: ModOrder.cs
+msgid "All of them count, in this order."
+msgstr "Бәрі осы ретпен ескеріледі."
+
+#. Heading
+#: ModOrder.cs
+msgid "Not in this list"
+msgstr "Бұл тізімде жоқ"
+
+#. Explanation
+#: ModOrder.cs
+msgid "Hotkeys, and changes that don't say which mod they come from, such as match results and longer skips. The order here doesn't change those."
+msgstr "Жылдам пернелер және қай модтан екенін көрсетпейтін өзгерістер, мысалы матч нәтижелері мен күндерді ұзағырақ өткізіп жіберу. Мұндағы рет оларға әсер етпейді."
+
+#: Money.cs
+msgid "unallocated money"
+msgstr "бөлінбеген ақша"
+
+#: Money.cs
+msgid "Wages"
+msgstr "Жалақы"
+
+#: Money.cs
+msgid "Operating"
+msgstr "Операциялық"
+
+#: Money.cs
+msgid "Marketing"
+msgstr "Маркетинг"
+
+#: Money.cs
+msgid "Unallocated"
+msgstr "Бөлінбеген"
+
+#. Explanation
+#. {0} = amount, {1} = NameOf(target.Value)
+#: Money.cs
+msgid "Moved ${0} to {1}"
+msgstr "${0} аударылды: {1}"
+
+#: Money.cs Plugin.cs
+msgid "sponsor goals"
+msgstr "демеуші мақсаттары"
+
+#. Explanation
+#. {0} = claimed
+#: Money.cs
+msgid "Claimed a sponsor goal reward"
+msgid_plural "Claimed {0} sponsor goal rewards"
+msgstr[0] "{0} демеуші мақсатының сыйақысы алынды"
+msgstr[1] "{0} демеуші мақсатының сыйақысы алынды"
+
+#. {0} = to, {1} = of
+#: NativeUi.cs
+msgid "{0} of {1}"
+msgstr "{1} ішінен {0}"
+
+#. Button, at most 28 letters
+#: NativeUi.cs
+msgid "Yes"
+msgstr "Иә"
+
+#: Negotiations.cs
+msgid "contract counter-offers"
+msgstr "келісімшарт бойынша қарсы ұсыныстар"
+
+#: Negotiations.cs
+msgid "offers always accepted"
+msgstr "ұсыныстар әрқашан қабылданады"
+
+#: Negotiations.cs
+msgid "sponsors always sign"
+msgstr "демеушілер әрқашан келіседі"
+
+#: Offers.cs
+msgid "transfers and contracts"
+msgstr "трансферлер мен келісімшарттар"
+
+#. {0} = offer.Price, {1} = name
+#: Offers.cs
+msgid "${0} for {1}"
+msgstr "{1} үшін ${0}"
+
+#. {0} = name
+#: Offers.cs
+msgid "deal with {0}"
+msgstr "{0} бойынша мәміле"
+
+#. Explanation
+#. {0} = reply.Price, {1} = deal
+#: Offers.cs
+msgid "Asked ${0}: {1}"
+msgstr "${0} сұралды: {1}"
+
+#. Explanation
+#. {0} = deal
+#: Offers.cs
+msgid "Accepted: {0}"
+msgstr "Қабылданды: {0}"
+
+#: OnlyIf.cs
+msgid "Transfer budget"
+msgstr "Трансфер бюджеті"
+
+#: OnlyIf.cs
+msgid "Wage budget"
+msgstr "Жалақы бюджеті"
+
+#: OnlyIf.cs
+msgid "Operating budget"
+msgstr "Операциялық бюджет"
+
+#: OnlyIf.cs
+msgid "Marketing budget"
+msgstr "Маркетинг бюджеті"
+
+#: OnlyIf.cs
+msgid "Always"
+msgstr "Әрқашан"
+
+#. {0} = OtherMods.NameOf(OtherModId), {1} = Translations.Of(modId).Text(_reason)
+#: OtherMods.cs
+msgid "Off while {0} is installed, because {1}. Your choices here are kept for when it isn't."
+msgstr "{0} орнатылған кезде өшірулі, себебі: {1}. Осындағы таңдауларың сақталады, ол мод жойылса, қайта күшіне енеді."
+
+#: Panel.cs
+msgid "Date"
+msgstr "Күні"
+
+#: Panel.cs
+msgid "Opponent"
+msgstr "Қарсылас"
+
+#: Panel.cs
+msgid "Tournament"
+msgstr "Турнир"
+
+#: Panel.cs
+msgid "K-D"
+msgstr "K-D"
+
+#: Panel.cs TopPlayerEmails.cs
+msgid "ADR"
+msgstr "ADR"
+
+#: Panel.cs RatingLabels.cs
+msgid "Rating"
+msgstr "Рейтинг"
+
+#: Panel.cs
+msgid "Score"
+msgstr "Есеп"
+
+#. Explanation
+#: Panel.cs
+msgid "The graph starts once there are two results."
+msgstr "График екі нәтиже жиналғанда басталады."
+
+#: PanelLists.cs
+msgid "Search"
+msgstr "Іздеу"
+
+#: PanelTimeline.cs
+msgid "Today"
+msgstr "Бүгін"
+
+#: People.cs
+msgid "no injuries"
+msgstr "жарақаттың болмауы"
+
+#: People.cs
+msgid "best morale"
+msgstr "ең жоғары рух"
+
+#: People.cs
+msgid "loyal players"
+msgstr "адал ойыншылар"
+
+#: People.cs
+msgid "full language cohesion"
+msgstr "толық тілдік бірлік"
+
+#: People.cs
+msgid "every player's skills"
+msgstr "барлық ойыншының шеберлігі"
+
+#: PersonMenu.cs
+msgid "entries in the menu on a person"
+msgstr "адам мәзіріндегі тармақтар"
+
+#: PlayerTabs.cs
+msgid "buttons on a player's page"
+msgstr "ойыншы бетіндегі батырмалар"
+
+#: Plugin.cs
+msgid "automatic answers"
+msgstr "автоматты жауаптар"
+
+#: Plugin.cs
+msgid "automatic answers after squad changes"
+msgstr "құрам өзгергеннен кейінгі автоматты жауаптар"
+
+#: Plugin.cs
+msgid "the button on the Settings page"
+msgstr "«Баптаулар» бетіндегі батырма"
+
+#: Plugin.cs
+msgid "Escape in the options menu"
+msgstr "опциялар мәзіріндегі Escape"
+
+#: Plugin.cs
+msgid "longer skips"
+msgstr "күндерді ұзағырақ өткізіп жіберу"
+
+#: Plugin.cs
+msgid "things done each new day"
+msgstr "әр жаңа күні орындалатын әрекеттер"
+
+#: Plugin.cs
+msgid "hotkeys and screen buttons"
+msgstr "жылдам пернелер мен экран батырмалары"
+
+#: Plugin.cs
+msgid "match events for mods"
+msgstr "модтарға арналған матч оқиғалары"
+
+#: Plugin.cs
+msgid "signing events for mods"
+msgstr "модтарға арналған келісімшартқа қол қою оқиғалары"
+
+#: Plugin.cs
+msgid "saved data for mods"
+msgstr "модтардың сақталған деректері"
+
+#: Plugin.cs Speed.cs
+msgid "faster transfer market"
+msgstr "жылдамырақ трансфер нарығы"
+
+#: Plugin.cs
+msgid "shorter pause between days"
+msgstr "күндер арасындағы қысқарақ үзіліс"
+
+#: Plugin.cs
+msgid "skipping the intro"
+msgstr "кіріспе бейнені өткізіп жіберу"
+
+#: Plugin.cs Ratings.cs
+msgid "the HLTV-style rating"
+msgstr "HLTV стиліндегі рейтинг"
+
+#. Title of a window
+#: ProblemReport.cs
+msgid "Problem report"
+msgstr "Ақау туралы есеп"
+
+#. Explanation
+#: ProblemReport.cs
+msgid "The library behind Quality and other mods that use this menu."
+msgstr "Quality мен осы мәзірді қолданатын басқа модтар негізделген кітапхана."
+
+#. Heading
+#: ProblemReport.cs
+msgid "Problems"
+msgstr "Ақаулар"
+
+#. Option in the menu
+#: ProblemReport.cs
+msgid "Copy a problem report"
+msgstr "Ақау туралы есепті көшіру"
+
+#. Button, at most 28 letters
+#: ProblemReport.cs
+msgid "Show"
+msgstr "Көрсету"
+
+#. Explanation under an option
+#: ProblemReport.cs
+msgid "Something to paste when you report a bug. You see it first, and nothing is sent anywhere."
+msgstr "Қате туралы хабарлағанда қоятын мәтін. Алдымен оны өзің көресің, ол ешқайда жіберілмейді."
+
+#: ProblemReport.cs
+msgid "The report could not be made. The log has the details."
+msgstr "Есепті жасау мүмкін болмады. Толығырақ журналда."
+
+#. Explanation
+#: ProblemReport.cs
+msgid "This is everything in the report. Names and folders are replaced by \"...\", but read it once before you post it."
+msgstr "Есептің толық мазмұны осы. Аттар мен қалталар «...» белгісімен ауыстырылған, бірақ жарияламас бұрын бір оқып шық."
+
+#. Button, at most 28 letters
+#: ProblemReport.cs
+msgid "Copy"
+msgstr "Көшіру"
+
+#: ProblemReport.cs
+msgid "Copied. You can paste it now."
+msgstr "Көшірілді. Енді қоя аласың."
+
+#. {0} = card._year
+#: RatingPatches.cs
+msgid "RATING {0}"
+msgstr "РЕЙТИНГ {0}"
+
+#: ScoutReports.cs
+msgid "what the scout reports on"
+msgstr "скаут есебінің мазмұны"
+
+#: ScoutReports.cs
+msgid "Nobody I can recommend fits what you asked for, so this is my usual list."
+msgstr "Мен ұсына алатындардың ешқайсысы сұрауыңызға сай келмеді, сондықтан әдеттегі тізімімді жіберіп отырмын."
+
+#: ScoutingPrices.cs
+msgid "faster Scouting"
+msgstr "жылдамырақ Скаутинг"
+
+#: Shop.cs
+msgid "free shop"
+msgstr "тегін дүкен"
+
+#: Shop.cs
+msgid "unlocking the shop"
+msgstr "дүкеннің құлпын ашу"
+
+#: Skips.cs
+msgid "someone"
+msgstr "біреу"
+
+#: Speed.cs
+msgid "faster Mail and Talk"
+msgstr "жылдамырақ Пошта мен Сөйлесу"
+
+#: Speed.cs
+msgid "faster portraits and logos"
+msgstr "жылдамырақ портреттер мен логотиптер"
+
+#: Speed.cs
+msgid "faster trophy boards"
+msgstr "жылдамырақ кубок тақталары"
+
+#: TeamButtons.cs
+msgid "buttons beside the ERS graph"
+msgstr "ERS графигінің жанындағы батырмалар"
+
+#: TeamButtons.cs
+msgid "buttons on Squad"
+msgstr "«Құрам» бетіндегі батырмалар"
+
+#: TopPlayerEmails.cs
+msgid "ratings in the email about the top 20"
+msgstr "топ-20 туралы хаттағы рейтингтер"
+
+#: TopPlayerEmails.cs
+msgid "EMTV rating"
+msgstr "EMTV рейтингі"
+
+#. the order of a date. d is the day, MMMM the name of the month, MMM its short name, yyyy the year. Other letters go between '...'
+#: Translations.cs
+msgid "d MMMM yyyy"
+msgstr "yyyy 'ж.' d MMMM"
+
+#. the order of a date. d is the day, MMMM the name of the month, MMM its short name, yyyy the year. Other letters go between '...'
+#: Translations.cs
+msgid "d MMM yyyy"
+msgstr "yyyy 'ж.' d MMM"
+
+#. the order of a date. d is the day, MMMM the name of the month, MMM its short name, yyyy the year. Other letters go between '...'
+#: Translations.cs
+msgid "d MMMM"
+msgstr "d MMMM"
+
+#. the order of a date. d is the day, MMMM the name of the month, MMM its short name, yyyy the year. Other letters go between '...'
+#: Translations.cs
+msgid "d MMM"
+msgstr "d MMM"
+
+#. the order of a date. d is the day, MMMM the name of the month, MMM its short name, yyyy the year. Other letters go between '...'
+#: Translations.cs
+msgid "MMMM yyyy"
+msgstr "yyyy 'ж.' MMMM"
+
+#. the order of a date. d is the day, MMMM the name of the month, MMM its short name, yyyy the year. Other letters go between '...'
+#: Translations.cs
+msgid "MMM yyyy"
+msgstr "yyyy 'ж.' MMM"
+
+#: Translations.cs
+msgid "Coach"
+msgstr "Жаттықтырушы"
+
+#: Translations.cs
+msgid "Physiotherapist"
+msgstr "Физиотерапевт"
+
+#: Translations.cs
+msgid "Scout"
+msgstr "Скаут"
+
+#: Translations.cs
+msgid "Psychologist"
+msgstr "Психолог"
+
+#: Translations.cs
+msgid "Analyst"
+msgstr "Аналитик"
+
+#: Translations.cs
+msgid "PR manager"
+msgstr "PR-менеджер"
+
+#: Translations.cs
+msgid "CFO"
+msgstr "Қаржы директоры"
+
+#: Translations.cs
+msgid "Lawyer"
+msgstr "Заңгер"
+
+#: Translations.cs
+msgid "Event manager"
+msgstr "Ивент-менеджер"
+
+#: Translations.cs
+msgid "CEO"
+msgstr "Бас директор"

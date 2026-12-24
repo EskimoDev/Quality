@@ -56,9 +56,8 @@ msgid "Opens and closes this page. There is also a Cheats button at the top of t
 msgstr "Otwiera i zamyka tę stronę. U góry ekranu znajdziesz też przycisk „Kody”."
 
 #. Heading
-#. Column title, at most 6 letters
 #. Column title, at most 25 letters
-#: Cheats.cs LoanWatch.cs PlayerCareer.cs Summary.cs TeamPage.cs WinRecord.cs
+#: Cheats.cs LoanWatch.cs PlayerCareer.cs PlayerStatisticsTab.cs Summary.cs TeamPage.cs WinRecord.cs
 msgid "Matches"
 msgstr "Mecze"
 
@@ -102,11 +101,6 @@ msgstr "Oferty zawsze przyjmowane"
 msgid "Transfers, loans, contracts and the price you ask when selling. Players who have just moved or agreed to join someone else still refuse."
 msgstr "Dotyczy transferów, wypożyczeń, kontraktów i ceny, której żądasz przy sprzedaży. Gracze, którzy właśnie zmienili klub lub zgodzili się przejść do innego, nadal odmawiają."
 
-#. Explanation
-#: Cheats.cs
-msgid "With the iamgri mod's Realism Pack, players still refuse a wage far below what they expect."
-msgstr "Jeśli używasz pakietu Realism Pack z moda iamgri, gracze nadal odmawiają, gdy pensja jest znacznie niższa od oczekiwanej."
-
 #. Option in the menu
 #: Cheats.cs
 msgid "Sponsors always sign"
@@ -136,11 +130,6 @@ msgstr "Odblokuj cały sklep"
 #: Cheats.cs
 msgid "Buy any item, whatever the level of your basecamp."
 msgstr "Kupuj dowolne przedmioty niezależnie od poziomu bazy."
-
-#. Explanation
-#: Cheats.cs
-msgid "The iamgri mod's own shop page keeps items locked, so \"Unlock the whole shop\" does nothing there."
-msgstr "W sklepie moda iamgri przedmioty pozostają zablokowane, więc opcja „Odblokuj cały sklep” tam nie działa."
 
 #. Option in the menu
 #: Cheats.cs
@@ -348,7 +337,7 @@ msgid "Change people now"
 msgstr "Natychmiastowe zmiany w drużynie"
 
 #. Option in the menu
-#: Cheats.cs HallOfFame.cs PlayerCareer.cs
+#: Cheats.cs HallOfFame.cs PlayerCareer.cs Plugin.cs StatisticsPage.cs
 msgid "Team"
 msgstr "Drużyna"
 
@@ -625,7 +614,7 @@ msgstr "Obietnice"
 
 #. Option in the menu
 #. Name of a page in the menu, at most 22 letters
-#: ComingUp.cs Tournaments.cs
+#: ComingUp.cs PlayerStatisticsTab.cs Tournaments.cs
 msgid "Tournaments"
 msgstr "Turnieje"
 
@@ -653,13 +642,14 @@ msgid "Nothing runs out or starts soon."
 msgstr "W najbliższym czasie nic się nie kończy ani nie zaczyna."
 
 #. Button, at most 28 letters
-#. {0} = items.Count - MostRows
+#. {0} = items.Count - count
 #. {0} = found.Count - MostLines
 #: ComingUp.cs StopSkip.cs
 msgid "and {0} more"
 msgstr "i jeszcze {0}"
 
 #. Title of a window
+#. Heading
 #. Option in the menu
 #: ComingUp.cs Home.cs
 msgid "Coming up"
@@ -802,7 +792,7 @@ msgid "Send offers"
 msgstr "Wyślij oferty"
 
 #. Button, at most 28 letters
-#: ContractWindow.cs
+#: ContractWindow.cs StatisticsPage.cs
 msgid "Everyone"
 msgstr "Wszyscy"
 
@@ -827,7 +817,7 @@ msgid "Group"
 msgstr "Grupa"
 
 #. Column title, at most 16 letters
-#: ContractWindow.cs PlayerCareer.cs
+#: ContractWindow.cs PlayerCareer.cs StatisticsPage.cs
 msgid "Role"
 msgstr "Rola"
 
@@ -970,7 +960,7 @@ msgstr "menedżer wydarzeń"
 msgid "CEO"
 msgstr "Prezes"
 
-#: ErsHistory.cs PlayerInDepth.cs TacticResults.cs
+#: ErsHistory.cs PlayerInDepth.cs StatFilters.cs TacticResults.cs
 msgid "Whole career"
 msgstr "Cała kariera"
 
@@ -988,7 +978,7 @@ msgid "{0}: ERS history"
 msgstr "{0} – historia ERS"
 
 #. Name of a page in the menu, at most 22 letters
-#: ErsHistory.cs HallOfFame.cs MatchReport.cs PlayerCareer.cs Plugin.cs TacticResults.cs TeamPage.cs
+#: ErsHistory.cs HallOfFame.cs MatchReport.cs PlayerCareer.cs PlayerStatisticsTab.cs Plugin.cs StatisticsPage.cs TacticResults.cs TeamPage.cs
 msgid "Ratings"
 msgstr "Oceny"
 
@@ -1000,8 +990,8 @@ msgstr "Historia ERS"
 #. Explanation under an option
 #. {0} = Button
 #: ErsHistory.cs
-msgid "A page with any team's ranking over the whole career. Open it with {0} on Organization, on Statistics or under Your ranking on Home."
-msgstr "Strona z historią pozycji dowolnej drużyny w rankingu przez całą karierę. Otworzysz ją przyciskiem „{0}” na stronie „Organizacja” lub „Statystyki” albo pod sekcją „Twój ranking” na stronie „Główna”."
+msgid "A page with any team's ranking over the whole career. Open it with {0} on Organization, on Statistics or on the Graph tab of the ranking on Home."
+msgstr "Strona z historią pozycji dowolnej drużyny w rankingu przez całą karierę. Otworzysz ją przyciskiem „{0}” na stronie „Organizacja” lub „Statystyki” albo na karcie „Wykres” rankingu na stronie „Główna”."
 
 #. Button, at most 28 letters
 #: ErsHistory.cs TeamPage.cs
@@ -1158,6 +1148,16 @@ msgstr "Mniej autozapisów"
 msgid "Saves every three days on ordinary Continue. Match saves, month changes and the end of a skip still save. A crash or power cut can lose more progress."
 msgstr "Gdy używasz przycisku „Kontynuuj”, gra zapisuje się co trzy dni. Nadal zapisuje się przy meczach, zmianie miesiąca i po zakończeniu pomijania dni. W razie awarii lub przerwy w zasilaniu możesz stracić więcej postępów."
 
+#. Option in the menu
+#: Faster.cs
+msgid "One save per match"
+msgstr "Jeden zapis na mecz"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "Keeps the save with the result when the game saves twice for a match. Closing the game during a watched match takes you back to the last save before the match, as if it hadn't started."
+msgstr "Gdy gra zapisuje się dwa razy przy jednym meczu, zachowuje tylko zapis z wynikiem. Jeśli zamkniesz grę podczas oglądania meczu, wrócisz do ostatniego zapisu sprzed meczu, tak jakby się nie zaczął."
+
 #. Heading
 #: Faster.cs
 msgid "Pages"
@@ -1254,7 +1254,7 @@ msgid "Nobody has won anything yet. Players appear here once they win an MVP awa
 msgstr "Nikt jeszcze nic nie wygrał. Gracze pojawią się tutaj, gdy zdobędą nagrodę MVP, wygrają turniej Tier 2 lub wyższej rangi albo trafią do rocznego top 20."
 
 #. Column title
-#: HallOfFame.cs
+#: HallOfFame.cs StatisticsPage.cs
 msgid "Player"
 msgstr "Gracz"
 
@@ -1282,17 +1282,17 @@ msgid "MVP awards"
 msgstr "Nagrody MVP"
 
 #. Column title, at most 10 letters
-#: HallOfFame.cs Tournaments.cs
+#: HallOfFame.cs StatFilters.cs Tournaments.cs
 msgid "Majors"
 msgstr "Majory"
 
 #. Column title, at most 10 letters
-#: HallOfFame.cs Tournaments.cs
+#: HallOfFame.cs PlayerStatisticsTab.cs StatFilters.cs Tournaments.cs
 msgid "Tier 1"
 msgstr "Tier 1"
 
 #. Column title, at most 10 letters
-#: HallOfFame.cs Tournaments.cs
+#: HallOfFame.cs PlayerStatisticsTab.cs StatFilters.cs Tournaments.cs
 msgid "Tier 2"
 msgstr "Tier 2"
 
@@ -1313,7 +1313,7 @@ msgid "Click a player for their accolades. The points are Quality's own. They co
 msgstr "Kliknij gracza, aby zobaczyć jego osiągnięcia. Quality przyznaje własne punkty za miejsca w rocznym top 20, nagrody MVP, tytuły w turniejach Tier 2 i wyższych oraz za to, o ile sezonowa ocena EMTV przekracza 1.00. Aby ocena się liczyła, gracz musi rozegrać co najmniej {0} map w sezonie."
 
 #. Label of a fact, at most 16 letters
-#: HallOfFame.cs PlayerCareer.cs
+#: HallOfFame.cs PlayerCareer.cs StatisticsPage.cs
 msgid "Age"
 msgstr "Wiek"
 
@@ -1338,11 +1338,11 @@ msgid "Accolades"
 msgstr "Osiągnięcia"
 
 #. Button, at most 28 letters
-#: HallOfFame.cs
+#: HallOfFame.cs StatisticsPage.cs
 msgid "Player page"
 msgstr "Strona gracza"
 
-#: HallOfFame.cs
+#: HallOfFame.cs PlayerStatisticsTab.cs
 msgid "MVP"
 msgstr "MVP"
 
@@ -1373,11 +1373,11 @@ msgstr[1] "Najlepszy sezon: {0}, {1} mapy"
 msgstr[2] "Najlepszy sezon: {0}, {1} map"
 
 #. Below a number, keep it short
-#: HallOfFame.cs Home.cs PlayerInDepth.cs
+#: HallOfFame.cs Home.cs PlayerInDepth.cs StatFilters.cs
 msgid "EMTV rating"
 msgstr "ocena EMTV"
 
-#: HallOfFame.cs PlayerCareer.cs
+#: HallOfFame.cs PlayerCareer.cs StatFilters.cs
 msgid "Kills per round"
 msgstr "Zabójstwa na rundę"
 
@@ -1385,19 +1385,19 @@ msgstr "Zabójstwa na rundę"
 msgid "Survival"
 msgstr "Przeżywalność"
 
-#: HallOfFame.cs PlayerCareer.cs
+#: HallOfFame.cs PlayerCareer.cs StatFilters.cs
 msgid "Damage per round"
 msgstr "Obrażenia na rundę"
 
 #. Column title, at most 8 letters
-#: HallOfFame.cs PlayerCareer.cs
+#: HallOfFame.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs
 msgid "KAST"
 msgstr "KAST"
 
 #. Column title, at most 7 letters
 #. Below a number, keep it short
 #. Column title, at most 8 letters
-#: HallOfFame.cs Home.cs PlayerCareer.cs
+#: HallOfFame.cs Home.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs
 msgid "K/D"
 msgstr "K/D"
 
@@ -1459,7 +1459,9 @@ msgstr "Brak danych z tego roku."
 
 #. Explanation
 #. {0} = own.Maps
-#: HallOfFame.cs
+#. {0} = maps
+#. {0} = n
+#: HallOfFame.cs PlayerStatisticsTab.cs StatFilters.cs
 msgid "1 map"
 msgid_plural "{0} maps"
 msgstr[0] "{0} mapa"
@@ -1477,6 +1479,11 @@ msgstr "Etap 2"
 #: Home.cs
 msgid "Stage 1"
 msgstr "Etap 1"
+
+#. Button, at most 28 letters
+#: Home.cs
+msgid "Edit Home"
+msgstr "Edytuj stronę główną"
 
 #: Home.cs
 msgid "Coming Up"
@@ -1499,7 +1506,7 @@ msgstr "Przegląd wypożyczeń"
 #. Column title, at most 6 letters
 #. Heading
 #. Column title, at most 8 letters
-#: Home.cs MatchReport.cs PlayerCareer.cs PlayerInDepth.cs
+#: Home.cs MatchReport.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
 msgid "Maps"
 msgstr "Mapy"
 
@@ -1529,14 +1536,30 @@ msgstr "Wykres"
 msgid "Home"
 msgstr "Główna"
 
+#. Option in the menu
+#: Home.cs
+msgid "Arrange Home yourself"
+msgstr "Samodzielnie ułóż stronę główną"
+
+#. Explanation under an option
+#: Home.cs
+msgid "Every part of Home gets a fixed place. You choose which panels are there, where they are and how large. Off puts Quality's panels between the game's own parts, and you switch each one on or off here."
+msgstr "Każda część strony „Główna” dostaje stałe miejsce. Wybierasz, które panele się tam znajdują, gdzie są i jak są duże. Po wyłączeniu panele Quality trafiają między części samej gry, a każdy z nich włączasz lub wyłączasz tutaj."
+
+#. Option in the menu
+#: Home.cs
+msgid "Panels and their places"
+msgstr "Panele i ich miejsca"
+
+#. Explanation under an option
+#: Home.cs
+msgid "Opens Home, where you drag the panels to their places. The same button is at the top of Home."
+msgstr "Otwiera stronę „Główna”, na której przeciągasz panele na ich miejsca. Ten sam przycisk jest u góry strony „Główna”."
+
 #. Explanation
 #: Home.cs
 msgid "Adds panels to the Home page, next to the game's own ones."
 msgstr "Dodaje panele na stronie „Główna” obok paneli gry."
-
-#: Home.cs
-msgid "a Home page"
-msgstr "strona „Główna”"
 
 #: Home.cs
 msgid "Extra panels"
@@ -1573,7 +1596,8 @@ msgid "How often you win on each map this year."
 msgstr "Jak często wygrywasz w tym roku na poszczególnych mapach."
 
 #. Option in the menu
-#: Home.cs
+#. Column title
+#: Home.cs StatisticsPage.cs
 msgid "Top players"
 msgstr "Najlepsi gracze"
 
@@ -1607,18 +1631,19 @@ msgid "The next {0} tournaments and the days until they start. Shows Majors, tie
 msgstr "{0} najbliższych turniejów i liczba dni do ich rozpoczęcia. Widać tu Majory, turnieje Tier 1 i wszystkie turnieje z udziałem głównej drużyny lub akademii."
 
 #. Option in the menu
+#. Heading
 #: Home.cs
 msgid "Your ranking"
 msgstr "Twój ranking"
 
 #. Explanation under an option
 #: Home.cs
-msgid "Your place and points over time, who is just above and below you, and how far you are from the Major stages."
-msgstr "Jak zmieniają się twoje miejsce i punkty, kto jest tuż przed tobą i za tobą oraz ile brakuje ci do poszczególnych etapów Majora."
+msgid "Your place and points over time, and how far you are from the Major stages. With \"Teams around you\" off, it also lists who is just above and below you."
+msgstr "Jak zmieniają się twoje miejsce i punkty oraz ile brakuje ci do poszczególnych etapów Majora. Gdy opcja „Sąsiedzi w rankingu” jest wyłączona, widać tu też, kto jest tuż przed tobą i za tobą."
 
 #. Choice in the options menu, at most 28 letters
 #. Column title, at most 10 letters
-#: Home.cs Plugin.cs
+#: Home.cs PlayerStatisticsTab.cs Plugin.cs
 msgid "Place"
 msgstr "Miejsce"
 
@@ -1659,7 +1684,7 @@ msgid "For how many months each budget covers its fixed monthly costs, which are
 msgstr "Pokazuje, na ile miesięcy wystarczy każdy budżet przy stałych kosztach, czyli płacach obu drużyn. Pomija nagrody, wpływy od sponsorów i inne przychody, opłaty za transfery i wypożyczenia, podróże, kary, zakupy w sklepie oraz przyszłe kontrakty i podwyżki."
 
 #. Below a number, keep it short
-#: Home.cs
+#: Home.cs StatisticsPage.cs
 msgid "maps won"
 msgstr "wygrane mapy"
 
@@ -1690,14 +1715,14 @@ msgstr[2] "tytułów"
 #. Column title, at most 7 letters
 #. Below a number, keep it short
 #. Column title, at most 8 letters
-#: Home.cs PlayerCareer.cs
+#: Home.cs PlayerCareer.cs PlayerStatisticsTab.cs StatisticsPage.cs
 msgid "ADR"
 msgstr "ADR"
 
 #. Column title, at most 8 letters
-#. Column title, at most 6 letters
 #. Column title, at most 10 letters
-#: Home.cs LoanWatch.cs MatchReport.cs PlayerCareer.cs PlayerInDepth.cs
+#. Below a number, keep it short
+#: Home.cs LoanWatch.cs MatchReport.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
 msgid "Rating"
 msgstr "Ocena"
 
@@ -1708,8 +1733,9 @@ msgstr "W tym roku nie rozegrano jeszcze żadnej mapy."
 
 #. {0} = (double)m.Won / m.Played, {1} = m.Played
 #. {0} = (double)map.Won / map.Played, {1} = map.Played
+#. {0} = m.Value.Won, {1} = m.Value.Played
 #. {0} = (double)part.Won / part.Played, {1} = part.Played
-#: Home.cs MatchReport.cs TacticResults.cs
+#: Home.cs MatchReport.cs StatisticsPage.cs TacticResults.cs
 msgid "{0} of {1}"
 msgstr "{0} z {1}"
 
@@ -1718,6 +1744,11 @@ msgstr "{0} z {1}"
 #: Home.cs
 msgid "Nobody has played {0} maps in tier 1 tournaments and Majors this year yet."
 msgstr "Nikt jeszcze nie rozegrał w tym roku {0} map w turniejach Tier 1 i na Majorach."
+
+#. {0} = FullMaps, which is 20
+#: Home.cs
+msgid "Players with at least {0} maps in tier 1 tournaments and Majors this year."
+msgstr "Zawodnicy, którzy w tym roku rozegrali co najmniej {0} map w turniejach tier 1 i na Majorach."
 
 #. Explanation
 #: Home.cs
@@ -1731,7 +1762,7 @@ msgid "Nobody has played {0} maps in the last {1} days."
 msgstr "Nikt nie rozegrał {0} map w ciągu ostatnich {1} dni."
 
 #. Below a number, keep it short
-#: Home.cs PlayerCareer.cs PlayerInDepth.cs
+#: Home.cs PlayerCareer.cs PlayerInDepth.cs StatisticsPage.cs
 msgid "maps"
 msgstr "mapy"
 
@@ -1740,7 +1771,6 @@ msgstr "mapy"
 msgid "No big tournament is scheduled for the rest of the year."
 msgstr "Do końca roku nie zaplanowano już żadnego dużego turnieju."
 
-#. Column title, at most 8 letters
 #: Home.cs
 msgid "Starts"
 msgstr "Start"
@@ -1802,12 +1832,6 @@ msgid "{0} behind"
 msgstr "{0} straty"
 
 #. Explanation
-#. {0} = what
-#: Iamgri.cs
-msgid "Off while the iamgri mod is installed, because it has {0} of its own. Your choices here are kept for when it isn't."
-msgstr "Opcja jest wyłączona, gdy masz zainstalowany mod iamgri, bo oferuje on własną wersję tej funkcji ({0}). Twoje ustawienia zostaną zachowane na wypadek usunięcia moda."
-
-#. Explanation
 #: LastMatches.cs
 msgid "Still reading older matches."
 msgstr "Trwa wczytywanie starszych meczów."
@@ -1817,12 +1841,15 @@ msgstr "Trwa wczytywanie starszych meczów."
 msgid "No matches yet."
 msgstr "Brak meczów."
 
-#. Column title
+#. Explanation
+#: LoanWatch.cs
+msgid "Nobody is on loan, at your club or from it."
+msgstr "Nikt nie jest wypożyczony ani do twojego klubu, ani z niego."
+
 #: LoanWatch.cs
 msgid "Out on loan"
 msgstr "Wypożyczeni do innych klubów"
 
-#. Column title
 #: LoanWatch.cs
 msgid "On loan here"
 msgstr "Wypożyczeni do nas"
@@ -1838,12 +1865,10 @@ msgstr "Wypożyczenie już trwało, więc dane są liczone od późniejszej daty
 msgid "{0} from {1}"
 msgstr "{0} od {1}"
 
-#. Column title, at most 5 letters
 #: LoanWatch.cs
 msgid "Skills"
 msgstr "Um."
 
-#. Column title, at most 12 letters
 #: LoanWatch.cs
 msgid "Ends"
 msgstr "Koniec"
@@ -1852,11 +1877,6 @@ msgstr "Koniec"
 #: Mail.cs
 msgid "Mail"
 msgstr "Poczta"
-
-#. Explanation
-#: Mail.cs
-msgid "Contract reminders and transfer news are off while the iamgri mod is installed, because it has its own. Your choices here are kept for when it isn't."
-msgstr "Przypomnienia o kontraktach i wiadomości transferowe są wyłączone, gdy masz zainstalowany mod iamgri, bo wysyła on własne. Twoje ustawienia zostaną zachowane na wypadek usunięcia moda."
 
 #. Option in the menu
 #: Mail.cs
@@ -2076,7 +2096,7 @@ msgid "They haven't met before."
 msgstr "Te drużyny jeszcze ze sobą nie grały."
 
 #. Column title
-#: MatchReport.cs TeamPage.cs
+#: MatchReport.cs PlayerStatisticsTab.cs TeamPage.cs
 msgid "Tournament"
 msgstr "Turniej"
 
@@ -2123,11 +2143,6 @@ msgstr "Pomiń dzień"
 #: Options.cs
 msgid "Answers routine prompts when you press Continue or skip. \"Ask me\" keeps the game's normal prompt."
 msgstr "Odpowiada na rutynowe pytania, gdy klikasz „Kontynuuj” lub pomijasz dni. Opcja „Pytaj mnie” zachowuje standardowe pytanie z gry."
-
-#. Explanation
-#: Options.cs
-msgid "The iamgri mod can share out sponsor income itself. With its Realism Pack it also books flights and hotels, and scouts send no tips. Those options then have nothing to answer."
-msgstr "Mod iamgri może sam rozdzielać wpływy od sponsorów. Z pakietem Realism Pack rezerwuje też loty i hotele, a skauci nie wysyłają wskazówek. Te opcje nie mają wtedy na co odpowiadać."
 
 #. Option in the menu
 #: Options.cs
@@ -2572,7 +2587,7 @@ msgstr "Na razie bez wygranych. Ta strona pokazuje miejsca w rocznym top 20, nag
 msgid "Retired"
 msgstr "Emerytura"
 
-#: PlayerCareer.cs
+#: PlayerCareer.cs StatisticsPage.cs
 msgid "Free agent"
 msgstr "Wolny agent"
 
@@ -2626,23 +2641,23 @@ msgstr "ocena EMTV w roku {0}"
 msgid "in tier 1 and Majors"
 msgstr "w Tier 1 i na Majorach"
 
-#: PlayerCareer.cs
+#: PlayerCareer.cs StatFilters.cs
 msgid "Deaths per round"
 msgstr "Zgony na rundę"
 
-#: PlayerCareer.cs
+#: PlayerCareer.cs StatFilters.cs
 msgid "Rounds with 2+ kills"
 msgstr "Rundy z 2+ zabójstwami"
 
-#: PlayerCareer.cs
+#: PlayerCareer.cs StatFilters.cs
 msgid "Opening duels won"
 msgstr "Wygrane pojedynki otwierające"
 
-#: PlayerCareer.cs PlayerInDepth.cs
+#: PlayerCareer.cs PlayerInDepth.cs StatFilters.cs
 msgid "Clutches won"
 msgstr "Wygrane clutche"
 
-#: PlayerCareer.cs
+#: PlayerCareer.cs StatFilters.cs
 msgid "AWP kills per round"
 msgstr "Zabójstwa z AWP na rundę"
 
@@ -2670,12 +2685,12 @@ msgstr "{0}\n{1} (mapy: {2})"
 
 #. Column title, at most 8 letters
 #. Column title, at most 10 letters
-#: PlayerCareer.cs
+#: PlayerCareer.cs PlayerStatisticsTab.cs
 msgid "Year"
 msgstr "Rok"
 
 #. Column title
-#: PlayerCareer.cs
+#: PlayerCareer.cs StatisticsPage.cs
 msgid "Teams"
 msgstr "Drużyny"
 
@@ -2703,7 +2718,7 @@ msgstr "Ostatnie mecze gracza {1} ({0}) z oceną za cały mecz. Pominięto kwali
 msgid "#{0} in the world"
 msgstr "#{0} na świecie"
 
-#: PlayerInDepth.cs
+#: PlayerInDepth.cs StatFilters.cs
 msgid "This year"
 msgstr "Ten rok"
 
@@ -2763,7 +2778,7 @@ msgstr "Liczą się rundy wygrane przez drużynę z tym graczem w składzie. Gra
 #. Explanation
 #: PlayerInDepth.cs
 msgid "Qualifiers and scrims are left out. A map counts on the day it was played, so a tournament around New Year can make the year differ from the other tabs."
-msgstr "Pominięto kwalifikacje i scrimy. Mapa liczy się w dniu rozegrania, więc przy turniejach na przełomie roku dane roczne mogą się różnić od tych na innych kartach."
+msgstr "Pominięto kwalifikacje i scrimy. Mapa liczy się w dniu rozegrania, więc przy turniejach na przełomie roku dane roczne mogą się różnić od tych w innych zakładkach."
 
 #: PlayerInDepth.cs
 msgid "Attack rounds won"
@@ -2805,7 +2820,7 @@ msgstr "Rundy"
 #. Column title, at most 11 letters
 #. Column title, at most 8 letters
 #. Column title, at most 25 letters
-#: PlayerInDepth.cs TacticResults.cs WinRecord.cs
+#: PlayerInDepth.cs StatisticsPage.cs TacticResults.cs WinRecord.cs
 msgid "Won"
 msgstr "Wygrane"
 
@@ -2844,7 +2859,7 @@ msgid "A map played fewer than {0} times is grey, because one good or bad day de
 msgstr "Mapy rozegrane mniej niż {0} razy są oznaczone na szaro, bo jeden dobry lub zły dzień może przesądzić o wyniku."
 
 #. Column title
-#: PlayerInDepth.cs
+#: PlayerInDepth.cs StatisticsPage.cs
 msgid "Clutches"
 msgstr "Clutche"
 
@@ -2859,8 +2874,75 @@ msgstr "1 na {0}"
 msgid "A kind of clutch played fewer than {0} times is grey, because one round more or less changes it a lot."
 msgstr "Typy clutchy rozegrane mniej niż {0} razy są oznaczone na szaro, bo jedna runda więcej lub mniej mocno zmienia wynik."
 
+#. Option in the menu
+#: PlayerStatisticsTab.cs
+msgid "New Statistics tab"
+msgstr "Nowa karta statystyk"
+
+#. Explanation under an option
+#: PlayerStatisticsTab.cs
+msgid "On a player's page: their numbers by kind of tournament and time, compared with everyone else, with every tournament and the last matches. Turn it off to get the game's own tab back."
+msgstr "Na stronie gracza: jego statystyki według rodzaju turnieju i okresu w porównaniu ze wszystkimi innymi, a także każdy turniej i ostatnie mecze. Wyłącz, aby przywrócić oryginalną kartę gry."
+
+#. Explanation
+#: PlayerStatisticsTab.cs StatisticsPage.cs
+msgid "Older tournaments are still being added up, so the numbers will change."
+msgstr "Starsze turnieje są jeszcze podliczane, więc liczby będą się zmieniać."
+
+#. Explanation
+#: PlayerStatisticsTab.cs
+msgid "No maps in these tournaments. Pick more events or a longer time."
+msgstr "Brak map w tych turniejach. Wybierz więcej turniejów lub dłuższy okres."
+
+#. {0} = line.MapsWon, {1} = line.Stats.Maps
+#: PlayerStatisticsTab.cs
+msgid "{0} of 1 map won."
+msgid_plural "{0} of {1} maps won."
+msgstr[0] "Wygrane: {0} z {1} mapy."
+msgstr[1] "Wygrane: {0} z {1} map."
+msgstr[2] "Wygrane: {0} z {1} map."
+
+#. Explanation
+#. {0} = needed
+#: PlayerStatisticsTab.cs StatisticsPage.cs
+msgid "The mark is the average of everyone who played."
+msgid_plural "The mark is the average of everyone with at least {0} maps."
+msgstr[0] "Znacznik pokazuje średnią wszystkich, którzy rozegrali co najmniej {0} mapę."
+msgstr[1] "Znacznik pokazuje średnią wszystkich, którzy rozegrali co najmniej {0} mapy."
+msgstr[2] "Znacznik pokazuje średnią wszystkich, którzy rozegrali co najmniej {0} map."
+
+#: PlayerStatisticsTab.cs
+msgid "Major"
+msgstr "Major"
+
+#: PlayerStatisticsTab.cs Tournaments.cs
+msgid "Tier 3"
+msgstr "Tier 3"
+
+#: PlayerStatisticsTab.cs Tournaments.cs
+msgid "Tier 4"
+msgstr "Tier 4"
+
+#: PlayerStatisticsTab.cs
+msgid "Tier"
+msgstr "Tier"
+
+#: PlayerStatisticsTab.cs StatisticsPage.cs
+msgid "HS"
+msgstr "HS"
+
+#. {0} = MostMatches, which is 20
+#: PlayerStatisticsTab.cs
+msgid "The last {0} matches in these tournaments. Click one for its details."
+msgstr "Ostatnie mecze w tych turniejach ({0}). Kliknij mecz, aby zobaczyć szczegóły."
+
+#. Explanation
+#: PlayerStatisticsTab.cs
+msgid "The graph starts once there are two tournaments. Pick more events or a longer time."
+msgstr "Wykres pojawi się, gdy będą co najmniej dwa turnieje. Wybierz więcej turniejów lub dłuższy okres."
+
 #. Heading
-#: Plugin.cs
+#: Plugin.cs StatisticsPage.cs
 msgid "Players"
 msgstr "Gracze"
 
@@ -2873,10 +2955,6 @@ msgstr "Ocena bliższa ocenie HLTV"
 #: Plugin.cs
 msgid "On Squad instead of KDA, on player, match and statistics pages, and for MVPs and the yearly top 20. Morale and prices keep using the game's own rating."
 msgstr "Zastępuje KDA na stronie „Skład”. Obowiązuje też na stronach gracza i meczu, na stronie „Statystyki”, przy wyborze MVP i ustalaniu rocznego top 20. Morale i ceny nadal zależą od oceny z gry."
-
-#: Plugin.cs
-msgid "a rating"
-msgstr "ocena"
 
 #. Heading
 #. Column title
@@ -2913,6 +2991,32 @@ msgstr "Systemowy"
 #: Plugin.cs
 msgid "EM26 looks like the game. System is plain and calm. Every mod that uses Quality's menu follows it."
 msgstr "Styl „EM26” pasuje do wyglądu gry. Styl „Systemowy” jest prosty i stonowany. Wybrany styl obowiązuje we wszystkich modach korzystających z menu Quality."
+
+#. Option in the menu
+#: Plugin.cs
+msgid "Names in the left menu"
+msgstr "Nazwy w lewym menu"
+
+#. Explanation under an option
+#: Plugin.cs
+msgid "A name above each group of buttons on the left, such as Team and Market. The buttons get a little lower to make room."
+msgstr "Nazwa nad każdą grupą przycisków po lewej stronie, np. „Drużyna” i „Rynek”. Przyciski przesuwają się nieco w dół, żeby zrobić miejsce."
+
+#: Plugin.cs
+msgid "Market"
+msgstr "Rynek"
+
+#: Plugin.cs
+msgid "Competition"
+msgstr "Rywalizacja"
+
+#: Plugin.cs
+msgid "Facilities"
+msgstr "Obiekty"
+
+#: Plugin.cs
+msgid "Business"
+msgstr "Biznes"
 
 #: Plugin.cs
 msgid "If you win"
@@ -3020,6 +3124,11 @@ msgid_plural "{0} maps in tournaments"
 msgstr[0] "{0} mapa w turniejach"
 msgstr[1] "{0} mapy w turniejach"
 msgstr[2] "{0} map w turniejach"
+
+#. Explanation
+#: Runway.cs
+msgid "In months, at today's wages. A dash means no fixed costs."
+msgstr "W miesiącach, przy obecnych płacach. Kreska oznacza brak kosztów stałych."
 
 #: Runway.cs
 msgid "no fixed costs"
@@ -3196,6 +3305,240 @@ msgstr "Wiek do"
 #: ScoutWishes.cs
 msgid "Roles. One of them is enough. Leave them all off for every role."
 msgstr "Role. Wystarczy jedna z zaznaczonych. Nie zaznaczaj żadnej, aby uwzględnić wszystkie."
+
+#: StatFilters.cs
+msgid "Majors and tier 1"
+msgstr "Majory i Tier 1"
+
+#: StatFilters.cs
+msgid "All events"
+msgstr "Wszystkie turnieje"
+
+#: StatFilters.cs
+msgid "Tier 3 and 4"
+msgstr "Tier 3 i 4"
+
+#: StatFilters.cs TacticResults.cs
+msgid "Last 12 months"
+msgstr "Ostatnie 12 miesięcy"
+
+#: StatFilters.cs TacticResults.cs
+msgid "Last 3 months"
+msgstr "Ostatnie 3 miesiące"
+
+#: StatFilters.cs TacticResults.cs
+msgid "Last 6 months"
+msgstr "Ostatnie 6 miesięcy"
+
+#: StatFilters.cs
+msgid "LAN and online"
+msgstr "LAN i online"
+
+#: StatFilters.cs
+msgid "LAN"
+msgstr "LAN"
+
+#: StatFilters.cs
+msgid "Online"
+msgstr "Online"
+
+#. {0} = Automatic(maps)
+#: StatFilters.cs
+msgid "Automatic ({0})"
+msgstr "Automatycznie ({0})"
+
+#: StatFilters.cs
+msgid "Headshots"
+msgstr "Headshoty"
+
+#: StatFilters.cs
+msgid "Maps won"
+msgstr "Wygrane mapy"
+
+#: StatisticsPage.cs TeamPage.cs
+msgid "Overview"
+msgstr "Przegląd"
+
+#. Button, at most 28 letters
+#: StatisticsPage.cs
+msgid "Compare"
+msgstr "Porównaj"
+
+#: StatisticsPage.cs
+msgid "KPR"
+msgstr "KPR"
+
+#: StatisticsPage.cs
+msgid "Opening"
+msgstr "Otwarcia"
+
+#: StatisticsPage.cs
+msgid "AWP"
+msgstr "AWP"
+
+#. Option in the menu
+#: StatisticsPage.cs
+msgid "New Statistics page"
+msgstr "Nowa strona statystyk"
+
+#. Explanation under an option
+#: StatisticsPage.cs
+msgid "The best players and teams by kind of tournament and time, the leaders in each number, and two players side by side. Turn it off to get the game's own page back."
+msgstr "Najlepsi gracze i drużyny według rodzaju turnieju i okresu, liderzy w każdej statystyce oraz porównanie dwóch graczy obok siebie. Wyłącz, aby przywrócić oryginalną stronę gry."
+
+#: StatisticsPage.cs
+msgid "Events"
+msgstr "Turnieje"
+
+#: StatisticsPage.cs
+msgid "Time"
+msgstr "Okres"
+
+#: StatisticsPage.cs
+msgid "LAN or online"
+msgstr "LAN lub online"
+
+#: StatisticsPage.cs
+msgid "At least"
+msgstr "Co najmniej"
+
+#: StatisticsPage.cs
+msgid "AWPers"
+msgstr "AWPerzy"
+
+#: StatisticsPage.cs
+msgid "Riflers"
+msgstr "Riflerzy"
+
+#: StatisticsPage.cs
+msgid "In-game leaders"
+msgstr "Prowadzący (IGL)"
+
+#: StatisticsPage.cs
+msgid "Any age"
+msgstr "Dowolny wiek"
+
+#: StatisticsPage.cs
+msgid "21 or younger"
+msgstr "21 lat lub mniej"
+
+#: StatisticsPage.cs
+msgid "18 or younger"
+msgstr "18 lat lub mniej"
+
+#. {0} = needed
+#: StatisticsPage.cs
+msgid "Nobody has played in these tournaments. Pick more events or a longer time."
+msgid_plural "Nobody has played {0} maps in these tournaments. Pick more events, a longer time or fewer maps."
+msgstr[0] "Nikt nie rozegrał {0} mapy w tych turniejach. Wybierz więcej turniejów lub dłuższy okres."
+msgstr[1] "Nikt nie rozegrał {0} map w tych turniejach. Wybierz więcej turniejów, dłuższy okres lub mniej map."
+msgstr[2] "Nikt nie rozegrał {0} map w tych turniejach. Wybierz więcej turniejów, dłuższy okres lub mniej map."
+
+#. {0} = needed
+#: StatisticsPage.cs
+msgid "No team has played in these tournaments. Pick more events or a longer time."
+msgid_plural "No team has played {0} maps in these tournaments. Pick more events, a longer time or fewer maps."
+msgstr[0] "Żadna drużyna nie rozegrała {0} mapy w tych turniejach. Wybierz więcej turniejów lub dłuższy okres."
+msgstr[1] "Żadna drużyna nie rozegrała {0} map w tych turniejach. Wybierz więcej turniejów, dłuższy okres lub mniej map."
+msgstr[2] "Żadna drużyna nie rozegrała {0} map w tych turniejach. Wybierz więcej turniejów, dłuższy okres lub mniej map."
+
+#. Column title
+#: StatisticsPage.cs
+msgid "Top teams"
+msgstr "Najlepsze drużyny"
+
+#. Explanation
+#. {0} = answer.Events, {1} = answer.Maps, {2} = people.Count
+#: StatisticsPage.cs
+msgid "Counted here: {0} tournaments, {1} maps, {2} players with enough maps. Qualifiers and scrims are left out."
+msgstr "Uwzględniono tu turnieje ({0}), mapy ({1}) i graczy z wystarczającą liczbą map ({2}). Pominięto kwalifikacje i scrimy."
+
+#: StatisticsPage.cs
+msgid "Best aged 21 or younger"
+msgstr "Najlepszy do 21 lat"
+
+#. Column title
+#: StatisticsPage.cs
+msgid "Leaders"
+msgstr "Liderzy"
+
+#: StatisticsPage.cs
+msgid "Nobody with this role and age has enough maps. Pick another role or age, more events or fewer maps."
+msgstr "Nikt z tą rolą i w tym wieku nie ma wystarczającej liczby map. Wybierz inną rolę lub wiek, więcej turniejów lub mniej map."
+
+#. {0} = listed.Count
+#: StatisticsPage.cs
+msgid "1 player"
+msgid_plural "{0} players"
+msgstr[0] "{0} gracz"
+msgstr[1] "{0} gracze"
+msgstr[2] "{0} graczy"
+
+#. {0} = player.Age
+#: StatisticsPage.cs
+msgid "Age {0}"
+msgstr "Wiek: {0}"
+
+#: StatisticsPage.cs TacticResults.cs
+msgid "Attack"
+msgstr "Atak"
+
+#: StatisticsPage.cs TacticResults.cs
+msgid "Defence"
+msgstr "Obrona"
+
+#: StatisticsPage.cs
+msgid "Pistols"
+msgstr "Pistolet"
+
+#: StatisticsPage.cs
+msgid "Titles"
+msgstr "Tytuły"
+
+#. {0} = listed.Count
+#: StatisticsPage.cs
+msgid "1 team"
+msgid_plural "{0} teams"
+msgstr[0] "{0} drużyna"
+msgstr[1] "{0} drużyny"
+msgstr[2] "{0} drużyn"
+
+#. {0} = place
+#: StatisticsPage.cs
+msgid "World rank #{0}"
+msgstr "{0}. miejsce na świecie"
+
+#: StatisticsPage.cs
+msgid "Not ranked"
+msgstr "Poza rankingiem"
+
+#. Below a number, keep it short
+#: StatisticsPage.cs
+msgid "titles"
+msgstr "tytuły"
+
+#. Button, at most 28 letters
+#: StatisticsPage.cs
+msgid "Team page"
+msgstr "Strona drużyny"
+
+#. Explanation
+#: StatisticsPage.cs
+msgid "Only one player has played in these tournaments. Pick more events or a longer time."
+msgstr "W tych turniejach grał tylko jeden gracz. Wybierz więcej turniejów lub dłuższy okres."
+
+#. Explanation
+#. {0} = needed
+#: StatisticsPage.cs
+msgid "Someone here hasn't played in these tournaments."
+msgid_plural "Someone here has fewer than {0} maps, so these numbers don't mean much yet."
+msgstr[0] "Ktoś tutaj nie rozegrał ani {0} mapy w tych turniejach."
+msgstr[1] "Ktoś tutaj ma mniej niż {0} mapy, więc te liczby niewiele jeszcze znaczą."
+msgstr[2] "Ktoś tutaj ma mniej niż {0} map, więc te liczby niewiele jeszcze znaczą."
+
+#: StatisticsPage.cs
+msgid "Search for a player"
+msgstr "Szukaj gracza"
 
 #. Title of a window
 #: StopSkip.cs
@@ -3457,28 +3800,8 @@ msgid "Nothing needed an answer."
 msgstr "Nic nie wymagało odpowiedzi."
 
 #: TacticResults.cs
-msgid "Attack"
-msgstr "Atak"
-
-#: TacticResults.cs
-msgid "Defence"
-msgstr "Obrona"
-
-#: TacticResults.cs
 msgid "Last month"
 msgstr "Ostatni miesiąc"
-
-#: TacticResults.cs
-msgid "Last 3 months"
-msgstr "Ostatnie 3 miesiące"
-
-#: TacticResults.cs
-msgid "Last 6 months"
-msgstr "Ostatnie 6 miesięcy"
-
-#: TacticResults.cs
-msgid "Last 12 months"
-msgstr "Ostatnie 12 miesięcy"
 
 #: TacticResults.cs
 msgid "Pistol"
@@ -3545,7 +3868,7 @@ msgstr[2] "Ze statystyk wyłączono {0} rund z pominiętych meczów. W takich me
 #. Explanation
 #: TacticResults.cs
 msgid "Practice matches you watched count too. The game keeps the last 30,000 rounds of all your careers together, so the oldest can be missing."
-msgstr "Liczą się też oglądane mecze treningowe. Gra przechowuje ostatnie 30,000 rund ze wszystkich twoich karier łącznie, więc najstarszych może brakować."
+msgstr "Liczą się też oglądane mecze treningowe. Gra przechowuje ostatnie 30 000 rund ze wszystkich twoich karier łącznie, więc najstarszych może brakować."
 
 #. Explanation
 #: TacticResults.cs
@@ -3579,10 +3902,6 @@ msgstr "Trofea"
 #: TeamPage.cs
 msgid "{0}: overview"
 msgstr "{0} – przegląd"
-
-#: TeamPage.cs
-msgid "Overview"
-msgstr "Przegląd"
 
 #. Option in the menu
 #: TeamPage.cs
@@ -3700,23 +4019,10 @@ msgstr[0] "Gra nie podaje, z którego turnieju pochodzi {0} wcześniejsze zwyci�
 msgstr[1] "Gra nie podaje, z których turniejów pochodzą {0} wcześniejsze zwycięstwa, więc nie ma ich na liście."
 msgstr[2] "Gra nie podaje, z których turniejów pochodzi {0} wcześniejszych zwycięstw, więc nie ma ich na liście."
 
-#: Tournaments.cs
-msgid "Tier 3"
-msgstr "Tier 3"
-
-#: Tournaments.cs
-msgid "Tier 4"
-msgstr "Tier 4"
-
 #. Explanation
 #: Tournaments.cs
 msgid "Answers invitations when you press Continue or skip. A team can only be in one tournament at a time, so better tiers come first. If both teams are invited to the same one, the main team gets it, unless a cheat lets both in."
 msgstr "Odpowiada na zaproszenia, gdy klikasz „Kontynuuj” lub pomijasz dni. Drużyna może grać tylko w jednym turnieju naraz, więc pierwszeństwo mają turnieje wyższej rangi. Jeśli obie drużyny dostaną zaproszenie na ten sam turniej, zagra główna drużyna, chyba że kod pozwala na udział obu."
-
-#. Explanation
-#: Tournaments.cs
-msgid "The iamgri mod's Realism Pack has invitations of its own, which these options can't answer. Reply to those on the tournament's page."
-msgstr "Pakiet Realism Pack z moda iamgri ma własne zaproszenia, na które te opcje nie mogą odpowiedzieć. Odpowiedz na nie na stronie turnieju."
 
 #. Option in the menu
 #: Tournaments.cs
@@ -3809,7 +4115,7 @@ msgstr "Prestiż"
 
 #: WinChance.cs
 msgid "A cheat or another mod changes this match, so the game's own numbers wouldn't explain it."
-msgstr "Na ten mecz wpływa kod lub inny mod, więc dane z gry nie wyjaśnią wyniku."
+msgstr "Na ten mecz wpływa kod lub inny mod, więc dane z gry nie wyjaśnią szansy na wygraną."
 
 #: WinChance.cs
 msgid "The game's numbers couldn't be read. The log says why."

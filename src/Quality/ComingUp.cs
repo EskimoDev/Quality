@@ -55,17 +55,21 @@ internal sealed class ComingUp
         return hash.ToHashCode();
     }
 
-    internal void Draw(Panel panel)
+    internal void Draw(Panel panel, HomeSize? size)
     {
         var items = Read();
+        var count = size == null ? Math.Min(MostRows, items.Count) : items.Count; // An arranged Home has all of them, in a list that scrolls.
         if (items.Count == 0)
         {
             panel.Note(T("Nothing runs out or starts soon."));
             return;
         }
-        panel.Table(new("") { FitText = true }, new("", 210f) { FitText = true }, new("", 80f, Right: true));
-        foreach (var item in items.Take(MostRows)) panel.Row(new Cell[] { item.Name, new(item.What, Tone.Soft), DaysLeft(item) }, onClick: item.Open);
-        if (items.Count > MostRows) panel.Buttons((T($"and {items.Count - MostRows} more"), OpenAll));
+        panel.ScrollingTable(Home.Room(size), new Column[] { new("") { FitText = true }, new("", 210f) { FitText = true }, new("", 80f, Right: true) }, count, (rows, at) =>
+        {
+            var item = items[at];
+            rows.Row(new Cell[] { item.Name, new(item.What, Tone.Soft), DaysLeft(item) }, onClick: item.Open);
+        });
+        if (items.Count > count) panel.Buttons((T($"and {items.Count - count} more"), OpenAll));
     }
 
     private void OpenAll() => ModMenu.Open(ModMenu.Window(Plugin.Id, Mark("Coming up")).Panel(panel =>

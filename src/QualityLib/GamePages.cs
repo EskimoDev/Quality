@@ -136,6 +136,22 @@ public static class GamePages
     /// <summary>Opens a player's page, as a click on their picture does.</summary>
     public static void OpenPlayer(DataPlayer player) => Click(ImageLoaderType.PLAYER, player.Id);
 
+    /// <summary>Opens a player's page on its Statistic tab.</summary>
+    public static void OpenPlayerStatistics(DataPlayer player)
+    {
+        if (!IsOpen || ModMenu.IsOpen) return;
+        if (Page() == null) OpenPlayer(player);
+        if (Page()?._statisticButton is { } tab && tab != null && tab.GetComponentInChildren<Button>(true) is { } button) button.onClick.Invoke();
+
+        // The page has its player as soon as it is open.
+        Player? Page()
+        {
+            var windows = MainWindows._instance;
+            if (windows._player == null || windows._currentWindow != windows._player) return null;
+            return windows._player.TryCast<Player>() is { } page && page._player?.Id == player.Id ? page : null;
+        }
+    }
+
     /// <summary>Opens a staff member's page, as a click on their picture does.</summary>
     public static void OpenStaff(DataStaff staff) => Click(ImageLoaderType.STAFF, staff.Id);
 

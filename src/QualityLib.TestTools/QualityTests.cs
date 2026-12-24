@@ -14,23 +14,16 @@ namespace QualityLib.TestTools;
 internal static class QualityTests
 {
     private const string Quality = "eskimodev.quality";
-    private const string Iamgri = "com.gri.emskin";
-
-    internal static void NeedsGameInvitations() => SkipIf(HasRealismPack, "the Realism Pack's invitations hold the day until they are answered on its own page");
-
-    private static void InvitationsApply() => SkipIf(HasRealismPack, "the Realism Pack has invitations of its own");
-
-    private static bool HasRealismPack => OtherMods.Setting(Iamgri, "GameplayChanges") == "true";
 
     internal static void Register()
     {
-        Now("library: every part is attached", () => { var off = GameCheck.PartsOff.Where(p => !(HasRealismPack && p == "faster transfer market")).ToList(); Check(off.Count == 0, "not attached: " + string.Join(", ", off)); });
+        Now("library: every part is attached", () => Check(GameCheck.PartsOff.Count == 0, "not attached: " + string.Join(", ", GameCheck.PartsOff)));
 
         Now("library: Continue stays locked for other mods", ContinueStaysLocked);
         Now("library: says what a game update broke", UpdateMessages);
 
         Now("skip day: unallocated funds", Funds);
-        Now("skip day: income emails", Income, applies: () => SkipIf(OtherMods.Setting(Iamgri, "AutoAllocate") == "true", "the iamgri mod shares out this income itself"));
+        Now("skip day: income emails", Income);
         Now("skip day: legal cases", LegalCases);
         Now("skip day: a fine you can't afford is left to you", UnaffordableFine);
         Now("skip day: sponsor goals", SponsorGoalRewards);
@@ -40,13 +33,13 @@ internal static class QualityTests
         Chat("staff requests", "StaffRequests", StaffRole.CEO, DialogSubject.technical_training_of_the_team, DialogSubject.psychology_training_of_the_team, DialogSubject.physio_training_of_the_team,
             DialogSubject.sponsors_needed, DialogSubject.sponsors_better, DialogSubject.increase_the_transfer_budget, DialogSubject.purchasing_new_peripherals);
         Now("skip day: benched players", () => ChatIsAnswered("BenchedPlayers", () => TalkEventEngine.Instance.CreateDialogBySubject(DialogSubject.bench_sitting, BuiltInCommands.Player(), "")));
-        Now("skip day: scout tips", ScoutTips, applies: () => SkipIf(HasRealismPack, "the Realism Pack doesn't raise this chat"));
+        Now("skip day: scout tips", ScoutTips);
         Now("skip day: training plans", TrainingPlans);
 
-        Now("tournaments: main team", () => InvitationsAreAnswered(GlobalValues.DataTeam, "Main team tournaments", t => t.IsParticipant), fresh: true, applies: InvitationsApply);
-        Now("tournaments: academy", () => InvitationsAreAnswered(Academy(), "Academy tournaments", t => t.IsAcademyParticipant), fresh: true, applies: InvitationsApply);
-        Now("cheats: both teams in one tournament", BothTeamsEnter, fresh: true, applies: InvitationsApply);
-        Now("tournaments: one of two invitations is taken", OneIsTaken, fresh: true, applies: InvitationsApply);
+        Now("tournaments: main team", () => InvitationsAreAnswered(GlobalValues.DataTeam, "Main team tournaments", t => t.IsParticipant), fresh: true);
+        Now("tournaments: academy", () => InvitationsAreAnswered(Academy(), "Academy tournaments", t => t.IsAcademyParticipant), fresh: true);
+        Now("cheats: both teams in one tournament", BothTeamsEnter, fresh: true);
+        Now("tournaments: one of two invitations is taken", OneIsTaken, fresh: true);
         Now("cheats: both teams win against each other", BothWin);
         Now("menu: reset covers every setting", ResetCoversAll);
         Now("settings: a choice that doesn't exist", UnknownChoice);
@@ -59,14 +52,13 @@ internal static class QualityTests
         Now("cheats: scouting", () => Cheat("FullyScouted", () => Hidden().SkillsHidden + Hidden().Missing));
         Now("cheats: loyal players", () => Cheat("LoyalPlayers", () => Unrest() is var (raises, bench, leave) ? raises + bench + leave : 0));
         Now("cheats: free shop", FreeShop);
-        Tests.BuiltIn("cheats: whole shop unlocked", Quality, ShopUnlocked, fresh: true,
-            applies: () => SkipIf(OtherMods.IsLoaded(Iamgri), "the iamgri mod's shop page has a lock of its own")); // The free shop test buys the best basecamp, which unlocks everything.
+        Tests.BuiltIn("cheats: whole shop unlocked", Quality, ShopUnlocked, fresh: true); // The free shop test buys the best basecamp, which unlocks everything.
         Now("cheats: morale, form, fitness and cohesion", Condition);
         Now("cheats: money and people", MoneyAndPeople);
         Now("cheats: ranking points", RankingPoints);
-        Now("cheats: set off events", SetOffEvents, applies: () => SkipIf(OtherMods.Setting(Iamgri, "AutoAllocate") == "true", "the iamgri mod shares out media revenue itself"));
+        Now("cheats: set off events", SetOffEvents);
 
-        Tests.BuiltIn("skipping: 7 days, longer, and to a date", Quality, Skipping, fresh: true, applies: NeedsGameInvitations);
+        Tests.BuiltIn("skipping: 7 days, longer, and to a date", Quality, Skipping, fresh: true);
         Tests.BuiltIn("speed: a week ends the same", Quality, Bench.SameResults, opens: true,
             applies: () => SkipIf(GameCheck.PartsOff.Contains("faster transfer market"), "another mod has its own version of this"));
         Now("speed: pause between days", PauseBetweenDays);
@@ -86,8 +78,8 @@ internal static class QualityTests
         Same(("Off, because another mod changes the same thing: match results", true), GameCheck.Describe(GameCheck.TestedOn, none, some[1..])!.Value, "the message with a clashing mod");
     }
 
-    private static void Now(string name, Action run, bool fresh = false, Action? applies = null) =>
-        Tests.BuiltIn(name, Quality, () => { run(); return Enumerable.Empty<Wait>(); }, fresh, applies);
+    private static void Now(string name, Action run, bool fresh = false) =>
+        Tests.BuiltIn(name, Quality, () => { run(); return Enumerable.Empty<Wait>(); }, fresh);
 
     private static void Set(string setting, object value) => Tests.Set(Quality, setting, value);
 
@@ -193,7 +185,7 @@ internal static class QualityTests
     {
         Career.AddMoney(BudgetType.OPERATIONAL, 10_000_000);
         foreach (var subject in subjects) ChatIsAnswered(setting, () => BuiltInCommands.Chat(subject, from), subject.ToString());
-    }, applies: () => SkipIf(HasRealismPack && from == StaffRole.EventManager && subjects.Length == 1, "the Realism Pack books travel itself"));
+    });
 
     private static void ChatIsAnswered(string setting, Action raise, string what = "a chat")
     {
@@ -424,7 +416,6 @@ internal static class QualityTests
         };
         foreach (var (what, make) in offers)
         {
-            if (what == "contract" && HasRealismPack) continue; // It has players refuse an absurd wage whatever Quality says.
             Set("Cheats:Enabled", false);
             Same(0, make().Count(r => r == Reply.Yes), $"absurd {what} offers accepted without cheats");
             Situation.Clear();
@@ -573,18 +564,16 @@ internal static class QualityTests
     // only while advancing, so the comparison weeks and other mods keep their defaults.
     internal static IEnumerable<Wait> AdvanceWithoutPause(bool skip)
     {
-        // Keep the normal pause while iamgri saves between days.
-        var skin = OtherMods.IsLoaded(Iamgri);
         var config = Tests.ConfigOf(Quality);
         var pause = config[config.Keys.Single(k => k.Section == "Speed" && k.Key == "PauseBetweenDays")];
         var before = pause.BoxedValue;
         try
         {
-            if (!skin) pause.BoxedValue = 0;
-            Same(skin ? 0.2f : 0f, Speed.PauseBetweenDays, "the pause during simulation");
+            pause.BoxedValue = 0;
+            Same(0f, Speed.PauseBetweenDays, "the pause during simulation");
             foreach (var wait in BuiltInCommands.Advance(skip)) yield return wait;
         }
-        finally { if (!skin) pause.BoxedValue = before; }
+        finally { pause.BoxedValue = before; }
     }
 
     private static void PauseBetweenDays()

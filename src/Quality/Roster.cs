@@ -21,17 +21,27 @@ internal static class Roster
     /// <summary>A part of a stay in the five or on the bench, or null for months nothing is known about.</summary>
     private sealed record Stretch(DateTime Start, DateTime End, bool? InFive);
 
+    /// <summary>In place of a team's id, for an academy that is gone.</summary>
+    private const string Unknown = "?";
+
     /// <param name="To">The new team, or empty for someone who left without one.</param>
-    /// <param name="LoanClub">For a loan to an academy, its club. The game names that one when the loan ends.</param>
-    private sealed record Move(DateTime Day, string From, string To, bool IsLoan, string? LoanClub);
+    /// <param name="Club">For a move to an academy, its club. The game names that one when a loan ends.</param>
+    private sealed record Move(DateTime Day, string From, string To, bool IsLoan, string? Club);
 
     /// <summary>The time between two moves, with the team at both ends. They differ if something in between wasn't noted.</summary>
     private sealed class Part
     {
         internal DateTime From, To;
         internal string? Begin, End; // Without a beginning, it is the start of the career.
-        internal string? LoanFrom, LoanClub;
+        internal string? LoanFrom, Club;
         internal readonly List<(DateTime Month, bool Here)> Seen = new();
+
+        internal void Close(DateTime day, string team)
+        {
+            (To, End) = (day, team);
+            // The club can have another academy by now, or none. The team they left says which one they joined.
+            if (Club != null && team != "" && team != Club) Begin = team;
+        }
     }
 
     internal static void Draw(Panel panel, DataTeam team, bool all, Action refresh, Action showAll)
@@ -172,11 +182,10 @@ internal static class Roster
             var move = moves.Where(m => m.Day == moves[0].Day).OrderBy(m => m.From == now.Begin ? 0 : 1).ThenBy(m => m.To == "" ? 0 : 1).First();
             moves.Remove(move);
             if (now.LoanFrom != null && now.LoanFrom == move.From && now.Begin == move.To) continue; // Bought after a loan, so they stayed.
-            now.To = move.Day;
-            now.End = now.Begin == "" ? "" : now.LoanClub != null && now.LoanClub == move.From ? now.Begin : move.From;
-            parts.Add(new() { From = move.Day, Begin = move.To, LoanFrom = move.IsLoan ? move.From : null, LoanClub = move.LoanClub });
+            now.Close(move.Day, now.Begin == "" ? "" : now.LoanFrom != null && now.Club != null && now.Club == move.From ? now.Begin! : move.From);
+            parts.Add(new() { From = move.Day, Begin = move.To, LoanFrom = move.IsLoan ? move.From : null, Club = move.Club });
         }
-        (parts[^1].To, parts[^1].End) = (today, player.TeamId ?? "");
+        parts[^1].Close(today, player.TeamId ?? "");
         return parts;
     }
 
@@ -185,9 +194,10 @@ internal static class Roster
         if (player.Contract is not { } contract) yield break;
         foreach (var offer in contract.History.Snapshot())
         {
-            var loan = offer.TypeContract == TypeContract.LOAN;
-            yield return new(Day(offer.TransferDate), offer.TeamOutput ?? "", (offer.ToAcademy ? MemberContract.ResolveDestinationTeamId(offer) : offer.TeamInput) ?? "",
-                loan, loan && offer.ToAcademy ? offer.TeamInput : null);
+            var to = offer.ToAcademy ? MemberContract.ResolveDestinationTeamId(offer) : offer.TeamInput;
+            // Without an academy, the game answers with the club itself.
+            if (offer.ToAcademy && to == offer.TeamInput) to = Unknown;
+            yield return new(Day(offer.TransferDate), offer.TeamOutput ?? "", to ?? "", offer.TypeContract == TypeContract.LOAN, offer.ToAcademy ? offer.TeamInput : null);
         }
         foreach (var offer in contract.Departures.Snapshot()) yield return new(Day(offer.TransferDate), offer.TeamOutput ?? "", "", false, null);
     }

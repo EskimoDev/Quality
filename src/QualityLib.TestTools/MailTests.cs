@@ -11,11 +11,9 @@ internal static class MailTests
 
     internal static void Register()
     {
-        Tests.BuiltIn("mail: contract reminders", Mod, RemindersCome,
-            applies: () => SkipIf(OtherMods.IsLoaded("com.gri.emskin"), "the iamgri mod has reminders of its own"));
+        Tests.BuiltIn("mail: contract reminders", Mod, RemindersCome);
         Tests.Register("mail: old emails are deleted", Mod, () => { OldOnesGo(); return Enumerable.Empty<Wait>(); });
-        Tests.BuiltIn("mail: transfer news once a week", Mod, () => { NewsComesWeekly(); return Enumerable.Empty<Wait>(); },
-            applies: () => SkipIf(OtherMods.IsLoaded("com.gri.emskin"), "the iamgri mod writes transfer news of its own"));
+        Tests.BuiltIn("mail: transfer news once a week", Mod, () => { NewsComesWeekly(); return Enumerable.Empty<Wait>(); });
     }
 
     private static DateTime Today => new DateTime(GlobalValues.CurrentDate.Ticks).Date;

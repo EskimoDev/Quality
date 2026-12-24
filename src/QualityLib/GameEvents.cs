@@ -108,11 +108,13 @@ public static class GameEvents
             Skips.Forget();
             GamePages.Forget();
             ModPages.Forget();
+            GameParts.Forget();
             TeamButtons.Clear();
             PlayerTabs.Forget();
             TopPlayerEmails.Forget();
             RecentMatches.Forget();
             InDepth.Forget();
+            Statistics.Forget();
             PlayerSearch.Forget();
             return;
         }

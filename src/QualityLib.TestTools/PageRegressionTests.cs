@@ -121,7 +121,8 @@ internal static class PageRegressionTests
         using var past = new ErsHistoryTests.PastYears(team, rival);
         foreach (var wait in TeamNavigationTests.OpenOrganization(team)) yield return wait;
         TeamNavigationTests.Organization(team)!.GetComponentsInChildren<Button>().Single(b => b.name == "Whole career").onClick.Invoke();
-        yield return Wait.Until(() => GamePages.Current == history && Years() > 0, "the graph", 10f);
+        // Until the next frame draws it, the page still has what it showed before.
+        yield return Wait.Until(() => ModPages.IsShown && GamePages.Current == history && HasTab("Whole career") && Years() > 0, "the graph and its tabs", 10f);
         Tab("Whole career").onClick.Invoke();
         yield return Wait.Pause(0.2f);
         var all = Years();
@@ -135,6 +136,7 @@ internal static class PageRegressionTests
         GamePages.Open("home");
 
         TacticWindow Page() => Active<TacticWindow>().Single(p => p.name == history);
+        bool HasTab(string name) => Page().GetComponentsInChildren<Button>().Any(b => b.name == $"Tab {name}");
         Button Tab(string name) => Page().GetComponentsInChildren<Button>().First(b => b.name == $"Tab {name}");
         // The years stand below the graph.
         int Years() => Page().GetComponentsInChildren<TMP_Text>().Count(t => t.text.Length == 4 && int.TryParse(t.text, out var year) && year > 2000);

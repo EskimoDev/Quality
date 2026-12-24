@@ -37,12 +37,12 @@ internal static class AutosaveTests
     {
         if (__runOriginal && SaveWriter._failure == null) Interlocked.Increment(ref _writes);
     }
-    private static int Writes() => Volatile.Read(ref _writes);
-    private static Wait WriterIdle() => Wait.Until(() => SaveWriter._writer?.IsAlive != true, "the save writer to finish", StepTimeout);
+    internal static int Writes() => Volatile.Read(ref _writes);
+    internal static Wait WriterIdle() => Wait.Until(() => SaveWriter._writer?.IsAlive != true, "the save writer to finish", StepTimeout);
     private static DateTime Today() => new DateTime(GlobalValues.CurrentDate.Ticks).Date;
-    private static long SavedDay(string slot) => new DateTime(SlotController.LoadSlot(slot).GlobalValuesData.CurrentDate.Ticks).Date.Ticks;
+    internal static long SavedDay(string slot) => new DateTime(SlotController.LoadSlot(slot).GlobalValuesData.CurrentDate.Ticks).Date.Ticks;
 
-    private static IEnumerable<Wait> WithinStep(IEnumerable<Wait> steps, string what, float limit = StepTimeout)
+    internal static IEnumerable<Wait> WithinStep(IEnumerable<Wait> steps, string what, float limit = StepTimeout)
     {
         var deadline = Time.realtimeSinceStartup + limit;
         foreach (var wait in steps)
@@ -148,7 +148,7 @@ internal static class AutosaveTests
         foreach (var (file, hash) in normal) Same(hash, fewer.GetValueOrDefault(file), $"{file} {when}");
     }
 
-    private static IEnumerable<Wait> OmitOne()
+    internal static IEnumerable<Wait> OmitOne()
     {
         yield return WriterIdle();
         while (true)

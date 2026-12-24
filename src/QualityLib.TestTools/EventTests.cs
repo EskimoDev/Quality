@@ -34,18 +34,15 @@ internal static class EventTests
         TestCommands.Register("reported", "Checks that every match remembered with expect was reported as finished.", _ => CheckReported());
 
         Tests.BuiltIn("events: opening a career", Mod, CareerIsOpened, opens: true);
-        Tests.BuiltIn("events: finished matches", Mod, MatchesFinish, fresh: true, after: CareerIsOpened,
-            applies: () => SkipIf(OtherMods.Setting("com.gri.emskin", "GameplayChanges") == "true", "the Realism Pack's invitations hold the day until they are answered on its own page. Use expect and reported"));
+        Tests.BuiltIn("events: finished matches", Mod, MatchesFinish, fresh: true, after: CareerIsOpened);
         Tests.Register("events: signings and renewals", Mod, PeopleSign);
         // The rule does nothing until a test sets an answer.
         Offers.Register(Plugin.Id, offer => _answer?.Invoke(offer) ?? OfferReply.Leave);
         Tests.Register("offers: a bid for your player", Mod, BidsAreAnswered);
         Tests.Register("offers: agreed terms", Mod, TermsAreAnswered);
-        Tests.BuiltIn("skip summary: money, matches and answers", Mod, SkipIsReported, fresh: true,
-            applies: QualityTests.NeedsGameInvitations);
+        Tests.BuiltIn("skip summary: money, matches and answers", Mod, SkipIsReported, fresh: true);
         Tests.Register("conditions: amounts are read", Mod, () => { AmountsAreRead(); return Enumerable.Empty<Wait>(); });
-        Tests.BuiltIn("conditions: answers follow them", Mod, () => { AnswersFollowConditions(); return Enumerable.Empty<Wait>(); },
-            applies: () => SkipIf(OtherMods.Setting("com.gri.emskin", "GameplayChanges") == "true", "the Realism Pack books travel itself"));
+        Tests.BuiltIn("conditions: answers follow them", Mod, () => { AnswersFollowConditions(); return Enumerable.Empty<Wait>(); });
         Tests.Register("conditions: mistakes ask the player", Mod, () => { MistakesAsk(); return Enumerable.Empty<Wait>(); });
         Tests.Register("messages: shown, clicked and gone", Mod, MessagesShow);
         Tests.Register("windows: a mod's own window", Mod, OwnWindow);
@@ -237,7 +234,6 @@ internal static class EventTests
             Check(Situation.DayIsHeld() && Situation.WaitingEmails == 1, $"a legal case was answered with {what}");
             Same(before, Situation.Budget(BudgetType.OPERATIONAL), $"the operating budget with {what}");
 
-            if (OtherMods.Setting("com.gri.emskin", "GameplayChanges") == "true") continue; // The Realism Pack books travel itself.
             foreach (var (key, chat) in new[] { ("FiveStarHotels", DialogSubject.five_star_hotel), ("BusinessClassFlights", DialogSubject.business_class_tickets) })
             {
                 Situation.Clear();
@@ -372,7 +368,6 @@ internal static class EventTests
                     if (Offers.Pending.Any()) break;
                 }
                 var terms = Offers.Pending.FirstOrDefault() ?? throw new TestFailed("nobody answered an offer of terms");
-                SkipIf(terms.Kind == OfferKind.Haggling && OtherMods.Setting("com.gri.emskin", "GameplayChanges") == "true", "with the Realism Pack this player wants to haggle");
                 Same(OfferKind.TermsAgreed, terms.Kind, "the kind of offer");
                 Same(20_000, terms.Wage, "the wage");
                 Check(Situation.DayIsHeld() && Offers.Pending.Any(), "agreed terms didn't hold the day up without an answer");

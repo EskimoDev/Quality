@@ -36,10 +36,9 @@ internal sealed class Mail
         DayAdvance.After(Plugin.Id, NewDay);
     }
 
-    private void Apply() => TransferNews.Days = Iamgri.IsHere ? 1 : _transfers.Value switch { News.Weekly => 7, News.Never => 0, _ => 1 };
+    private void Apply() => TransferNews.Days = _transfers.Value switch { News.Weekly => 7, News.Never => 0, _ => 1 };
 
     internal void AddPage() => ModMenu.Page(Plugin.Id, "Quality").SubPage(T("Mail"))
-        .Group(() => Iamgri.IsHere, page => page.Note(T("Contract reminders and transfer news are off while the iamgri mod is installed, because it has its own. Your choices here are kept for when it isn't.")))
         .Toggle(T("Staff contract reminders"), _staff, T("An email 6, 3 and 1 months before a staff contract ends, in both teams. The game already does this for players."))
         .Toggle(T("Fill in counter-offers"), _counterOffers, T("Start with the wage and contract length they asked for. You can still edit the offer before sending it."))
         .Toggle(T("Rating in top 20 emails"), _topPlayers, T("The EMTV rating and ADR of that year instead of points and match MVPs, and a button to the whole top 20 if Hall of fame is on."))
@@ -53,7 +52,7 @@ internal sealed class Mail
     private void NewDay()
     {
         var today = new DateTime(GlobalValues.CurrentDate.Ticks).Date;
-        if (_staff.Value && !Iamgri.IsHere) Remind(today);
+        if (_staff.Value) Remind(today);
         if (_delete.Value > 0) Emails.Delete(e => e.IsRead && e.Date.Ticks < today.AddDays(-_delete.Value).Ticks);
     }
 

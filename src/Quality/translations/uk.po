@@ -1,0 +1,4179 @@
+# Quality in Ukrainian.
+#
+# Is something wrong? Change the text between the quotes after msgstr, and leave msgid as it is.
+# Keep {0}, {1} and so on: the game puts a name or a number there. They may move to another place.
+# A text with nothing after msgstr stays English. More: https://eskimodev.github.io/Quality/correct-a-translation
+msgid ""
+msgstr ""
+"Language: uk\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+
+#. {0} = EnoughMaps, which is 10
+#: Averages.cs
+msgid "The ends are the lowest and highest of everyone with at least {0} maps."
+msgstr "Краї шкали — найнижчий і найвищий показник серед усіх, хто зіграв щонайменше {0} карт."
+
+#: Averages.cs
+msgid "The ends are the lowest and highest of everyone who played."
+msgstr "Краї шкали — найнижчий і найвищий показник серед усіх, хто грав."
+
+#. {0} = write(average)
+#: Averages.cs
+msgid "average {0}"
+msgstr "у середньому {0}"
+
+#. Name of a page in the menu, at most 22 letters
+#. Option in the menu
+#: Cheats.cs
+msgid "Cheats"
+msgstr "Чити"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Money, skill, morale and fitness changes are saved in your career and can't be undone."
+msgstr "Зміни грошей, навичок, моралі та фітнесу зберігаються у вашій кар'єрі, їх не можна скасувати."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Cheat mode"
+msgstr "Режим читів"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Keeps this page one click or key away while you play."
+msgstr "Під час гри ця сторінка завжди під рукою: один клік або одна клавіша."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Cheats key"
+msgstr "Клавіша читів"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Opens and closes this page. There is also a Cheats button at the top of the screen."
+msgstr "Відкриває та закриває цю сторінку. Угорі екрана також є кнопка «Чити»."
+
+#. Heading
+#. Column title, at most 25 letters
+#: Cheats.cs LoanWatch.cs PlayerCareer.cs PlayerStatisticsTab.cs Summary.cs TeamPage.cs WinRecord.cs
+msgid "Matches"
+msgstr "Матчі"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Main team matches"
+msgstr "Матчі основного складу"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Works for skipped and watched matches."
+msgstr "Діє для пропущених і переглянутих матчів."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Academy matches"
+msgstr "Матчі академії"
+
+#. Heading
+#: Cheats.cs
+msgid "Deals"
+msgstr "Угоди"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Academy at any age"
+msgstr "Академія в будь-якому віці"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Move or sign older players for your academy. You still need room and a deal they accept."
+msgstr "Переводьте до академії або підписуйте для неї старших гравців. Вам усе одно потрібні вільне місце й угода, на яку вони погодяться."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Offers always accepted"
+msgstr "Пропозиції завжди приймають"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Transfers, loans, contracts and the price you ask when selling. Players who have just moved or agreed to join someone else still refuse."
+msgstr "Трансфери, оренди, контракти й ціна, яку ви просите під час продажу. Гравці, які щойно перейшли або вже домовилися з іншим клубом, усе одно відмовлять."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Sponsors always sign"
+msgstr "Спонсори завжди підписують"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Your rating no longer matters. The game's limit on how many you can have stays."
+msgstr "Ваш рейтинг більше не має значення. Обмеження гри на кількість спонсорів залишається."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Free shop"
+msgstr "Безкоштовний магазин"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Basecamps, gear and everything else in the shop cost nothing."
+msgstr "Бази, спорядження та все інше в магазині нічого не коштують."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Unlock the whole shop"
+msgstr "Відкрити весь магазин"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Buy any item, whatever the level of your basecamp."
+msgstr "Купуйте будь-який предмет незалежно від рівня вашої бази."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Sponsor goals"
+msgstr "Цілі спонсорів"
+
+#. Button, at most 28 letters
+#: Cheats.cs
+msgid "Complete all"
+msgstr "Виконати всі"
+
+#. Heading
+#: Cheats.cs
+msgid "Players and staff"
+msgstr "Гравці та персонал"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "See every player's skills"
+msgstr "Бачити навички всіх гравців"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Ignores your scout's level."
+msgstr "Не враховує рівень вашого скаута."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "No injuries or illness"
+msgstr "Без травм і хвороб"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Covers the main team and the academy."
+msgstr "Діє для основного складу й академії."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Best morale"
+msgstr "Найкраща мораль"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Raises everyone's morale and keeps it there, which also prevents burnout."
+msgstr "Підвищує мораль усіх і втримує її, що також запобігає вигоранню."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Top form"
+msgstr "Найкраща форма"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Keeps every player in their best form."
+msgstr "Усі гравці завжди в найкращій формі."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Full fitness"
+msgstr "Повний фітнес"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Everyone is fit every day. Anyone injured, on holiday or at an event comes straight back."
+msgstr "Усі здорові щодня. Травмовані, відпускники й учасники заходів одразу повертаються."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Full language cohesion"
+msgstr "Повна мовна зіграність"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Players understand each other perfectly, wherever they are from."
+msgstr "Гравці чудово розуміють одне одного, хоч би звідки вони були."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Loyal players"
+msgstr "Лояльні гравці"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Nobody asks to leave, for more playing time or for a higher wage."
+msgstr "Ніхто не проситься піти, не вимагає більше ігрового часу чи вищої зарплати."
+
+#. Heading
+#: Cheats.cs
+msgid "Longer skips"
+msgstr "Довші пропуски"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Longest skip"
+msgstr "Найдовший пропуск"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs
+msgid "7 days (normal)"
+msgstr "7 днів (стандартно)"
+
+#. Choice in the options menu, at most 28 letters
+#. {0} = days
+#. {0} = v
+#: Cheats.cs ComingUp.cs Roster.cs StopSkip.cs Summary.cs Tournaments.cs
+msgid "1 day"
+msgid_plural "{0} days"
+msgstr[0] "{0} день"
+msgstr[1] "{0} дні"
+msgstr[2] "{0} днів"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Skips still stop for anything you have to answer."
+msgstr "Пропуск усе одно зупиняється, коли потрібна ваша відповідь."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Skip to date"
+msgstr "Пропустити до дати"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Year-month-day, such as 2026-08-31. Leave empty to turn off."
+msgstr "Рік-місяць-день, наприклад 2026-08-31. Залиште порожнім, щоб вимкнути."
+
+#. Heading
+#: Cheats.cs
+msgid "Set off an event"
+msgstr "Запустити подію"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Event"
+msgstr "Подія"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs
+msgid "Legal case"
+msgstr "Судова справа"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs
+msgid "Media revenue"
+msgstr "Дохід від медіа"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs
+msgid "Scout report"
+msgstr "Звіт скаута"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs
+msgid "Scout tip"
+msgstr "Порада скаута"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs
+msgid "Tournament invitation"
+msgstr "Запрошення на турнір"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Selected event"
+msgstr "Вибрана подія"
+
+#. Button, at most 28 letters
+#: Cheats.cs
+msgid "Send now"
+msgstr "Надіслати зараз"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Invitations go to the team chosen below."
+msgstr "Запрошення отримує команда, вибрана нижче."
+
+#. Heading
+#: Cheats.cs Options.cs Summary.cs
+msgid "Money"
+msgstr "Гроші"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Budget"
+msgstr "Бюджет"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Amount"
+msgstr "Сума"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Add money"
+msgstr "Додати гроші"
+
+#. Button, at most 28 letters
+#: Cheats.cs
+msgid "Add"
+msgstr "Додати"
+
+#. Heading
+#: Cheats.cs
+msgid "Change people now"
+msgstr "Змінити людей зараз"
+
+#. Option in the menu
+#: Cheats.cs HallOfFame.cs PlayerCareer.cs Plugin.cs StatisticsPage.cs
+msgid "Team"
+msgstr "Команда"
+
+#. Choice in the options menu, at most 28 letters
+#. Button, at most 28 letters
+#: Cheats.cs ContractWindow.cs Tournaments.cs
+msgid "Main team"
+msgstr "Основа"
+
+#. Choice in the options menu, at most 28 letters
+#. Button, at most 28 letters
+#: Cheats.cs ContractWindow.cs Tournaments.cs
+msgid "Academy"
+msgstr "Академія"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Who the buttons below apply to."
+msgstr "Кого стосуються кнопки нижче."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Player skills and potential"
+msgstr "Навички та потенціал гравців"
+
+#. Button, at most 28 letters
+#: Cheats.cs
+msgid "Set to maximum"
+msgstr "Підняти до максимуму"
+
+#. {0} = team, {1} = n
+#: Cheats.cs
+msgid "{0}: 1 player at maximum skill."
+msgid_plural "{0}: {1} players at maximum skill."
+msgstr[0] "{0}: {1} гравець із максимальними навичками."
+msgstr[1] "{0}: {1} гравці з максимальними навичками."
+msgstr[2] "{0}: {1} гравців із максимальними навичками."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Staff skills"
+msgstr "Навички персоналу"
+
+#. {0} = team, {1} = n
+#: Cheats.cs
+msgid "{0}: 1 staff member at maximum skill."
+msgid_plural "{0}: {1} staff at maximum skill."
+msgstr[0] "{0}: {1} співробітник із максимальними навичками."
+msgstr[1] "{0}: {1} співробітники з максимальними навичками."
+msgstr[2] "{0}: {1} співробітників із максимальними навичками."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Morale"
+msgstr "Мораль"
+
+#. {0} = team, {1} = n
+#: Cheats.cs
+msgid "{0}: 1 person at best morale."
+msgid_plural "{0}: {1} people at best morale."
+msgstr[0] "{0}: {1} людина з найкращою мораллю."
+msgstr[1] "{0}: {1} людини з найкращою мораллю."
+msgstr[2] "{0}: {1} людей із найкращою мораллю."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Injuries, holidays and events"
+msgstr "Травми, відпустки та заходи"
+
+#. Button, at most 28 letters
+#: Cheats.cs
+msgid "Bring everyone back"
+msgstr "Повернути всіх"
+
+#. {0} = team, {1} = n
+#: Cheats.cs
+msgid "{0}: 1 person brought back."
+msgid_plural "{0}: {1} people brought back."
+msgstr[0] "{0}: повернуто {1} людину."
+msgstr[1] "{0}: повернуто {1} людини."
+msgstr[2] "{0}: повернуто {1} людей."
+
+#. Heading
+#: Cheats.cs
+msgid "Ranking and invitations"
+msgstr "Рейтинг і запрошення"
+
+#. Explanation
+#: Cheats.cs
+msgid "These apply only while they are on. Turn them off and the game's own ranking returns."
+msgstr "Діє, лише поки ввімкнено. Вимкніть, і повернеться рейтинг самої гри."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Main team ranking points"
+msgstr "Очки рейтингу основного складу"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "The fewest points the main team can have."
+msgstr "Найменша кількість очок, яку може мати основний склад."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Academy ranking points"
+msgstr "Очки рейтингу академії"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "The fewest points the academy can have."
+msgstr "Найменша кількість очок, яку може мати академія."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Invite main team to everything"
+msgstr "Запрошувати основний склад усюди"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Invitations ignore the ranking."
+msgstr "Запрошення не залежать від рейтингу."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Invite academy to everything"
+msgstr "Запрошувати академію всюди"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Both teams in one tournament"
+msgstr "Обидві команди на одному турнірі"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Normally only one of them can enter. Sign the second team up with its own invitation in Mail."
+msgstr "Зазвичай участь може брати лише одна з них. Зареєструйте другу команду за її власним запрошенням у Пошті."
+
+#: Cheats.cs
+msgid "Skip to date isn't a date the mod can read. Write it like 2026-08-31."
+msgstr "Мод не може прочитати дату в «Пропустити до дати». Напишіть її так: 2026-08-31."
+
+#: Cheats.cs
+msgid "Off"
+msgstr "Вимкнено"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs Options.cs
+msgid "Transfers"
+msgstr "Трансфери"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs Options.cs
+msgid "Wages"
+msgstr "Зарплати"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs Options.cs
+msgid "Marketing"
+msgstr "Маркетинг"
+
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs Options.cs
+msgid "Operating"
+msgstr "Операційні"
+
+#: Cheats.cs
+msgid "Always win"
+msgstr "Завжди перемога"
+
+#: Cheats.cs
+msgid "Always lose"
+msgstr "Завжди поразка"
+
+#: Cheats.cs
+msgid "Normal"
+msgstr "Як зазвичай"
+
+#: Cheats.cs
+msgid "Your sponsors have no open goals."
+msgstr "Ваші спонсори не мають відкритих цілей."
+
+#. {0} = goals
+#: Cheats.cs
+msgid "Completed 1 sponsor goal."
+msgid_plural "Completed {0} sponsor goals."
+msgstr[0] "Виконано {0} ціль спонсорів."
+msgstr[1] "Виконано {0} цілі спонсорів."
+msgstr[2] "Виконано {0} цілей спонсорів."
+
+#: Cheats.cs
+msgid "A legal case has arrived."
+msgstr "Надійшла судова справа."
+
+#: Cheats.cs
+msgid "No legal case could be sent."
+msgstr "Не вдалося надіслати судову справу."
+
+#: Cheats.cs
+msgid "Media revenue has arrived."
+msgstr "Надійшов дохід від медіа."
+
+#: Cheats.cs
+msgid "No media revenue could be sent."
+msgstr "Не вдалося надіслати дохід від медіа."
+
+#: Cheats.cs
+msgid "Your scout has sent a report."
+msgstr "Ваш скаут надіслав звіт."
+
+#: Cheats.cs
+msgid "You need a scout first."
+msgstr "Спершу вам потрібен скаут."
+
+#: Cheats.cs
+msgid "Your scout has a tip for you."
+msgstr "Ваш скаут має для вас пораду."
+
+#: Cheats.cs
+msgid "Your club has no academy."
+msgstr "У вашого клубу немає академії."
+
+#: Cheats.cs
+msgid "There is no tournament left to invite you to."
+msgstr "Не залишилося турнірів, на які вас можна запросити."
+
+#. {0} = team.Name, {1} = tournament.Name
+#: Cheats.cs
+msgid "{0} is invited to {1}."
+msgstr "{0} отримує запрошення на турнір {1}."
+
+#: Cheats.cs
+msgid "The game can't handle more money than this."
+msgstr "Гра не підтримує більшої суми грошей."
+
+#. {0} = added, {1} = NameOf(_budget)
+#: Cheats.cs
+msgid "Added ${0} to {1}."
+msgstr "Додано ${0}: {1}."
+
+#: Cheats.cs
+msgid "Load a career first."
+msgstr "Спершу завантажте кар'єру."
+
+#. Option in the menu
+#. Name of a page in the menu, at most 22 letters
+#. Title of a window
+#: ComingUp.cs ContractWindow.cs
+msgid "Contracts"
+msgstr "Контракти"
+
+#. Explanation under an option
+#: ComingUp.cs
+msgid "Players and staff, in the main team and the academy."
+msgstr "Гравці та персонал основного складу й академії."
+
+#. Option in the menu
+#: ComingUp.cs
+msgid "Days ahead for contracts"
+msgstr "За скільки днів: контракти"
+
+#. Option in the menu
+#: ComingUp.cs
+msgid "Loans"
+msgstr "Оренди"
+
+#. Explanation under an option
+#: ComingUp.cs
+msgid "Players and staff you have on loan, and yours at other clubs."
+msgstr "Гравці та персонал, яких орендуєте ви, і ваші в інших клубах."
+
+#: ComingUp.cs
+msgid "Promises"
+msgstr "Обіцянки"
+
+#. Option in the menu
+#. Name of a page in the menu, at most 22 letters
+#: ComingUp.cs PlayerStatisticsTab.cs Tournaments.cs
+msgid "Tournaments"
+msgstr "Турніри"
+
+#. Explanation under an option
+#: ComingUp.cs
+msgid "Only those your main team or academy is in."
+msgstr "Лише ті, де грає ваш основний склад або академія."
+
+#. Option in the menu
+#: ComingUp.cs
+msgid "Days ahead for the rest"
+msgstr "За скільки днів: решта"
+
+#: ComingUp.cs
+msgid "overdue"
+msgstr "прострочено"
+
+#: ComingUp.cs Roster.cs
+msgid "today"
+msgstr "сьогодні"
+
+#. Explanation
+#: ComingUp.cs
+msgid "Nothing runs out or starts soon."
+msgstr "Найближчим часом нічого не закінчується й не починається."
+
+#. Button, at most 28 letters
+#. {0} = items.Count - count
+#. {0} = found.Count - MostLines
+#: ComingUp.cs StopSkip.cs
+msgid "and {0} more"
+msgstr "і ще {0}"
+
+#. Title of a window
+#. Heading
+#. Option in the menu
+#: ComingUp.cs Home.cs
+msgid "Coming up"
+msgstr "Незабаром"
+
+#. Column title, at most 24 letters
+#. Column title
+#: ComingUp.cs ContractWindow.cs
+msgid "Name"
+msgstr "Ім'я"
+
+#. Column title
+#: ComingUp.cs
+msgid "What"
+msgstr "Що"
+
+#. Column title, at most 14 letters
+#. Column title, at most 17 letters
+#: ComingUp.cs MatchReport.cs TeamPage.cs
+msgid "Date"
+msgstr "Дата"
+
+#. Column title, at most 11 letters
+#: ComingUp.cs
+msgid "Days to go"
+msgstr "Залишилось"
+
+#: ComingUp.cs
+msgid "academy staff contract ends"
+msgstr "закінчується контракт (персонал академії)"
+
+#: ComingUp.cs
+msgid "academy contract ends"
+msgstr "закінчується контракт (академія)"
+
+#: ComingUp.cs
+msgid "staff contract ends"
+msgstr "закінчується контракт (персонал)"
+
+#: ComingUp.cs
+msgid "contract ends"
+msgstr "закінчується контракт"
+
+#. {0} = Club(LoanEngine.ResolveLoanParentId(person.Contract))
+#: ComingUp.cs
+msgid "returns to {0}"
+msgstr "повертається до {0}"
+
+#. {0} = Club(person.TeamId)
+#: ComingUp.cs
+msgid "back from {0}"
+msgstr "повертається із {0}"
+
+#: ComingUp.cs
+msgid "promise runs out"
+msgstr "спливає обіцянка"
+
+#: ComingUp.cs
+msgid "starts"
+msgstr "починається"
+
+#: ComingUp.cs
+msgid "starts for the academy"
+msgstr "починається для академії"
+
+#: ComingUp.cs
+msgid "their club"
+msgstr "свого клубу"
+
+#: ContractWindow.cs
+msgid "Contracts is available on the club's pages between days, after the tutorial."
+msgstr "«Контракти» доступні на сторінках клубу між днями, після навчання."
+
+#. {0} = m
+#. {0} = MonthsLeft
+#. {0} = months
+#. Choice in the options menu, at most 28 letters
+#. {0} = v
+#: Contracts.cs ContractWindow.cs Roster.cs StopSkip.cs
+msgid "1 month"
+msgid_plural "{0} months"
+msgstr[0] "{0} місяць"
+msgstr[1] "{0} місяці"
+msgstr[2] "{0} місяців"
+
+#: ContractWindow.cs
+msgid "Same as now"
+msgstr "Як зараз"
+
+#: ContractWindow.cs
+msgid "Market value"
+msgstr "Ринкова зарплата"
+
+#: ContractWindow.cs
+msgid "Above market value"
+msgstr "Вища за ринкову"
+
+#. Option in the menu
+#: ContractWindow.cs
+msgid "Offer renewals to players and staff"
+msgstr "Запропонувати продовження гравцям і персоналу"
+
+#. Button, at most 28 letters
+#: ContractWindow.cs
+msgid "Open Contracts"
+msgstr "Відкрити «Контракти»"
+
+#: ContractWindow.cs
+msgid "Not on the payroll"
+msgstr "Не на зарплаті"
+
+#. Explanation
+#: ContractWindow.cs
+msgid "Replies arrive by email as days pass. Sending an offer has no immediate effect on morale. A refusal can pause new talks."
+msgstr "Відповіді надійдуть поштою протягом наступних днів. Надсилання пропозиції одразу на мораль не впливає. Після відмови нові переговори можуть бути на паузі."
+
+#. Option in the menu
+#: ContractWindow.cs
+msgid "Contract length"
+msgstr "Тривалість контракту"
+
+#. Option in the menu
+#: ContractWindow.cs
+msgid "Monthly wage"
+msgstr "Зарплата на місяць"
+
+#. Option in the menu
+#: ContractWindow.cs
+msgid "Percent above market"
+msgstr "Відсоток понад ринкову"
+
+#. Explanation under an option
+#: ContractWindow.cs
+msgid "Enter a whole number, such as 10."
+msgstr "Введіть ціле число, наприклад 10."
+
+#. Button, at most 28 letters
+#: ContractWindow.cs
+msgid "Send offers"
+msgstr "Надіслати пропозиції"
+
+#. Button, at most 28 letters
+#: ContractWindow.cs StatisticsPage.cs
+msgid "Everyone"
+msgstr "Усі"
+
+#. Button, at most 28 letters
+#: ContractWindow.cs
+msgid "Nobody"
+msgstr "Ніхто"
+
+#. Button, at most 28 letters
+#: ContractWindow.cs
+msgid "Within 6 months"
+msgstr "До 6 місяців"
+
+#. Button, at most 28 letters
+#: ContractWindow.cs
+msgid "Staff"
+msgstr "Штат"
+
+#. Column title, at most 11 letters
+#: ContractWindow.cs
+msgid "Group"
+msgstr "Група"
+
+#. Column title, at most 16 letters
+#: ContractWindow.cs PlayerCareer.cs StatisticsPage.cs
+msgid "Role"
+msgstr "Роль"
+
+#. Column title, at most 9 letters
+#. Option in the menu
+#: ContractWindow.cs StopSkip.cs
+msgid "Months left"
+msgstr "Місяців"
+
+#. Column title, at most 11 letters
+#: ContractWindow.cs
+msgid "Wage / mo"
+msgstr "Зарпл./міс"
+
+#. Column title, at most 11 letters
+#: ContractWindow.cs
+msgid "Market / mo"
+msgstr "Ринок/міс"
+
+#. Column title, at most 11 letters
+#: ContractWindow.cs
+msgid "Offer / mo"
+msgstr "Проп./міс"
+
+#. Column title, at most 19 letters
+#: ContractWindow.cs
+msgid "Availability"
+msgstr "Доступність"
+
+#: ContractWindow.cs
+msgid "Enter a whole percentage of 0 or more."
+msgstr "Введіть цілий відсоток, 0 або більше."
+
+#. {0} = Money(main.Now + academy.Now), {1} = Money(main.After + academy.After)
+#: ContractWindow.cs
+msgid "Monthly wages  {0} now  →  {1} after"
+msgstr "Зарплати на місяць  {0} зараз  →  {1} після"
+
+#. {0} = _selected.Count, {1} = _length, {2} = Money(main.Budget)
+#: ContractWindow.cs
+msgid "{0} selected · {1} mo · Wage budget  {2}"
+msgstr "Вибрано: {0} · {1} міс. · Бюджет зарплат  {2}"
+
+#. {0} = Money(academy.Budget)
+#: ContractWindow.cs
+msgid ", and {0} in the academy's own purse"
+msgstr ", і {0} у власному бюджеті академії"
+
+#: ContractWindow.cs
+msgid "Already over the wage budget."
+msgstr "Бюджет зарплат уже перевищено."
+
+#: ContractWindow.cs
+msgid "The selected offers go over the wage budget."
+msgstr "Вибрані пропозиції перевищують бюджет зарплат."
+
+#. {0} = tooHigh, {1} = Money(_renewals.MostPerMonth)
+#: ContractWindow.cs
+msgid "1 of them is left out. The game takes at most {0} a month, twice the wage budget."
+msgid_plural "{0} of them are left out. The game takes at most {1} a month, twice the wage budget."
+msgstr[0] "{0} пропозицію не враховано. Гра приймає щонайбільше {1} на місяць, удвічі більше за бюджет зарплат."
+msgstr[1] "{0} пропозиції не враховано. Гра приймає щонайбільше {1} на місяць, удвічі більше за бюджет зарплат."
+msgstr[2] "{0} пропозицій не враховано. Гра приймає щонайбільше {1} на місяць, удвічі більше за бюджет зарплат."
+
+#. Heading
+#. {0} = result.Sent
+#: ContractWindow.cs
+msgid "1 offer sent"
+msgid_plural "{0} offers sent"
+msgstr[0] "Надіслано {0} пропозицію"
+msgstr[1] "Надіслано {0} пропозиції"
+msgstr[2] "Надіслано {0} пропозицій"
+
+#. Explanation
+#: ContractWindow.cs
+msgid "Replies arrive in your inbox as days pass."
+msgstr "Відповіді надійдуть на пошту протягом наступних днів."
+
+#. Button, at most 28 letters
+#: ContractWindow.cs
+msgid "Back"
+msgstr "Назад"
+
+#. Heading
+#: ContractWindow.cs
+msgid "Left out"
+msgstr "Не враховано"
+
+#. Column title, at most 37 letters
+#: ContractWindow.cs
+msgid "Reason"
+msgstr "Причина"
+
+#. {0} = Job
+#: Contracts.cs
+msgid "{0} in the academy"
+msgstr "{0} академії"
+
+#: Contracts.cs
+msgid "player"
+msgstr "гравець"
+
+#: Contracts.cs
+msgid "coach"
+msgstr "тренер"
+
+#: Contracts.cs
+msgid "physiotherapist"
+msgstr "фізіотерапевт"
+
+#: Contracts.cs
+msgid "scout"
+msgstr "скаут"
+
+#: Contracts.cs
+msgid "psychologist"
+msgstr "психолог"
+
+#: Contracts.cs
+msgid "analyst"
+msgstr "аналітик"
+
+#: Contracts.cs
+msgid "PR manager"
+msgstr "PR-менеджер"
+
+#: Contracts.cs
+msgid "CFO"
+msgstr "Фін. директор"
+
+#: Contracts.cs
+msgid "lawyer"
+msgstr "юрист"
+
+#: Contracts.cs
+msgid "event manager"
+msgstr "івент-менеджер"
+
+#: Contracts.cs
+msgid "CEO"
+msgstr "Ген. директор"
+
+#: ErsHistory.cs PlayerInDepth.cs StatFilters.cs TacticResults.cs
+msgid "Whole career"
+msgstr "Уся кар'єра"
+
+#. {0} = years
+#: ErsHistory.cs
+msgid "1 year"
+msgid_plural "{0} years"
+msgstr[0] "{0} рік"
+msgstr[1] "{0} роки"
+msgstr[2] "{0} років"
+
+#. {0} = TeamOf(page).Name
+#: ErsHistory.cs
+msgid "{0}: ERS history"
+msgstr "{0}: історія ERS"
+
+#. Name of a page in the menu, at most 22 letters
+#: ErsHistory.cs HallOfFame.cs MatchReport.cs PlayerCareer.cs PlayerStatisticsTab.cs Plugin.cs StatisticsPage.cs TacticResults.cs TeamPage.cs
+msgid "Ratings"
+msgstr "Рейтинги"
+
+#. Option in the menu
+#: ErsHistory.cs
+msgid "ERS history"
+msgstr "Історія ERS"
+
+#. Explanation under an option
+#. {0} = Button
+#: ErsHistory.cs
+msgid "A page with any team's ranking over the whole career. Open it with {0} on Organization, on Statistics or on the Graph tab of the ranking on Home."
+msgstr "Сторінка з рейтингом будь-якої команди за всю кар'єру. Відкрийте її кнопкою «{0}» на сторінках «Організація» і «Статистика» або на вкладці «Графік» рейтингу на сторінці «Головна»."
+
+#. Button, at most 28 letters
+#: ErsHistory.cs TeamPage.cs
+msgid "Team Squad"
+msgstr "Склад команди"
+
+#. Explanation
+#: ErsHistory.cs
+msgid "Still reading past years."
+msgstr "Минулі роки ще зчитуються."
+
+#. Explanation
+#. {0} = team.Name
+#: ErsHistory.cs
+msgid "{0} has no ranking points yet."
+msgstr "{0}: очок рейтингу ще немає."
+
+#. Explanation
+#: ErsHistory.cs
+msgid "There is only one month of ranking history so far."
+msgstr "Поки що є лише один місяць історії рейтингу."
+
+#. Explanation
+#: ErsHistory.cs
+msgid "Still reading past years, the newest first. The graph gets longer each time another year is ready, and the best rank can still change."
+msgstr "Минулі роки ще зчитуються, починаючи з найновіших. Графік довшає з кожним готовим роком, а найкраще місце ще може змінитися."
+
+#. Below a number, keep it short
+#: ErsHistory.cs
+msgid "rank now"
+msgstr "місце зараз"
+
+#. Below a number, keep it short
+#: ErsHistory.cs
+msgid "points now"
+msgstr "очки зараз"
+
+#. Below a number, keep it short
+#. {0} = best
+#: ErsHistory.cs
+msgid "about #{0}"
+msgstr "приблизно #{0}"
+
+#. Below a number, keep it short
+#. {0} = there[0].Month
+#: ErsHistory.cs
+msgid "best rank, first in {0}"
+msgstr "найкраще місце, вперше: {0}"
+
+#. Below a number, keep it short
+#: ErsHistory.cs
+msgid "month at the best rank"
+msgid_plural "months at the best rank"
+msgstr[0] "місяць на найкращому місці"
+msgstr[1] "місяці на найкращому місці"
+msgstr[2] "місяців на найкращому місці"
+
+#. Explanation
+#: ErsHistory.cs
+msgid "Each point is the place at the end of a month. For a team ranked today, the last point shows today's rank and line-up. Earlier line-ups are the five who played most in the last tournament the team had finished by then."
+msgstr "Кожна точка — це місце на кінець місяця. Якщо команда зараз у рейтингу, остання точка показує сьогоднішні місце та склад. Давніші склади — це п'ятеро, хто найбільше грав на останньому турнірі, який команда на той час завершила."
+
+#. Explanation
+#: ErsHistory.cs
+msgid "The paler part is less exact. The game forgets a team's points after about a year, so these come from what was noted when teams entered tournaments."
+msgstr "Блідіша частина менш точна. Гра забуває очки команди приблизно через рік, тому ці дані взято із записів, зроблених під час реєстрації команд на турніри."
+
+#. {0} = At.Points
+#: ErsHistory.cs
+msgid "1 point"
+msgid_plural "{0} points"
+msgstr[0] "{0} очко"
+msgstr[1] "{0} очки"
+msgstr[2] "{0} очок"
+
+#. {0} = number
+#. {0} = top
+#: ErsHistory.cs TeamPage.cs
+msgid "about {0}"
+msgstr "приблизно {0}"
+
+#. {0} = Up
+#: ErsHistory.cs
+msgid "up {0}"
+msgstr "вище на {0}"
+
+#. {0} = -Up
+#: ErsHistory.cs
+msgid "down {0}"
+msgstr "нижче на {0}"
+
+#: ErsHistory.cs
+msgid "no change"
+msgstr "без змін"
+
+#. Name of a page in the menu, at most 22 letters
+#: Faster.cs
+msgid "Speed"
+msgstr "Швидкість"
+
+#. Explanation
+#: Faster.cs
+msgid "Makes the game itself faster."
+msgstr "Пришвидшує саму гру."
+
+#. Heading
+#: Faster.cs
+msgid "Skipping days"
+msgstr "Пропуск днів"
+
+#. Option in the menu
+#: Faster.cs
+msgid "Pause between days"
+msgstr "Пауза між днями"
+
+#. Choice in the options menu, at most 28 letters
+#: Faster.cs
+msgid "1 s (normal)"
+msgstr "1 с (стандартно)"
+
+#. Choice in the options menu, at most 28 letters
+#: Faster.cs TeamPage.cs
+msgid "None"
+msgstr "Немає"
+
+#. Choice in the options menu, at most 28 letters
+#. {0} = ms / 1000f
+#: Faster.cs
+msgid "{0} s"
+msgstr "{0} с"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "The game waits this long after every day, with nothing going on."
+msgstr "Стільки гра чекає після кожного дня, нічого при цьому не роблячи."
+
+#. Option in the menu
+#: Faster.cs
+msgid "Faster transfer market"
+msgstr "Швидший трансферний ринок"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "The other clubs' transfers take the longest. This stops the game working out the same players' strength again and again."
+msgstr "Найдовше тривають трансфери інших клубів. З цією опцією гра не обчислює силу тих самих гравців знову і знову."
+
+#. Option in the menu
+#: Faster.cs
+msgid "Fewer autosaves"
+msgstr "Менше автозбережень"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "Saves every three days on ordinary Continue. Match saves, month changes and the end of a skip still save. A crash or power cut can lose more progress."
+msgstr "Звичайне «Продовжити» зберігає раз на три дні. Після матчів, під час зміни місяця й наприкінці пропуску гра зберігає, як і раніше. Через збій або вимкнення світла можна втратити більше прогресу."
+
+#. Option in the menu
+#: Faster.cs
+msgid "One save per match"
+msgstr "Одне збереження на матч"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "Keeps the save with the result when the game saves twice for a match. Closing the game during a watched match takes you back to the last save before the match, as if it hadn't started."
+msgstr "Коли гра зберігає двічі за один матч, залишається лише збереження з результатом. Якщо закрити гру під час перегляду матчу, ви повернетеся до останнього збереження перед ним, ніби матч і не починався."
+
+#. Heading
+#: Faster.cs
+msgid "Pages"
+msgstr "Сторінки"
+
+#. Option in the menu
+#: Faster.cs
+msgid "Faster Mail and Talk"
+msgstr "Швидші Пошта й Розмова"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "The game draws the whole list again each time you open a message. This draws only the ones that changed."
+msgstr "Щоразу, коли ви відкриваєте повідомлення, гра малює весь список заново. З цією опцією вона малює лише ті повідомлення, що змінилися."
+
+#. Option in the menu
+#: Faster.cs
+msgid "Faster portraits and logos"
+msgstr "Швидші портрети й логотипи"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "Stops the game looking on disk again and again for custom pictures that aren't there."
+msgstr "Гра більше не шукає на диску знову і знову власні зображення, яких там немає."
+
+#. Option in the menu
+#: Faster.cs
+msgid "Faster trophy boards"
+msgstr "Швидші дошки трофеїв"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "A club's details and Statistics open every past season to show trophies. This remembers them after the first time."
+msgstr "Сторінка клубу та «Статистика» відкривають усі минулі сезони, щоб показати трофеї. З цією опцією вони запам'ятовуються після першого разу."
+
+#. Option in the menu
+#: Faster.cs
+msgid "Faster Scouting"
+msgstr "Швидший Скаутинг"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "For every price on the list the game ranks that player's whole team again. This ranks each team once. Prices stay the same."
+msgstr "Для кожної ціни у списку гра заново оцінює всю команду гравця. З цією опцією кожна команда оцінюється один раз. Ціни не змінюються."
+
+#. Heading
+#: Faster.cs
+msgid "Starting the game"
+msgstr "Запуск гри"
+
+#. Option in the menu
+#: Faster.cs
+msgid "Skip the intro"
+msgstr "Пропускати заставку"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "Goes straight to the main menu, without the opening video. Counts from the next start."
+msgstr "Одразу відкриває головне меню, без початкового відео. Діє з наступного запуску."
+
+#. {0} = year
+#. {0} = y
+#: HallOfFame.cs
+msgid "Top 20 of {0}"
+msgstr "Топ-20 {0} року"
+
+#. Option in the menu
+#: HallOfFame.cs
+msgid "Hall of fame"
+msgstr "Зала слави"
+
+#. Explanation under an option
+#: HallOfFame.cs
+msgid "A page below Tournaments with the best players of your career, and every year's top 20 with a card for each player."
+msgstr "Сторінка під «Турнірами» з найкращими гравцями вашої кар'єри й топ-20 кожного року з карткою для кожного гравця."
+
+#: HallOfFame.cs
+msgid "Best players"
+msgstr "Найкращі гравці"
+
+#. Explanation
+#: HallOfFame.cs
+msgid "Still reading past years, the newest first. Season ratings from the years before that don't count yet, so the order can still change."
+msgstr "Минулі роки ще зчитуються, починаючи з найновіших. Рейтинги сезонів за попередні роки ще не враховано, тому порядок може змінитися."
+
+#. Explanation
+#: HallOfFame.cs
+msgid "Still counting what everyone has won."
+msgstr "Ще рахуємо, хто що виграв."
+
+#. Explanation
+#: HallOfFame.cs
+msgid "Nobody has won anything yet. Players appear here once they win an MVP award or a tournament from tier 2 up, or reach a yearly top 20."
+msgstr "Ще ніхто нічого не виграв. Гравці з'являться тут, коли здобудуть нагороду MVP, виграють турнір не нижче тіру 2 або потраплять до топ-20 року."
+
+#. Column title
+#: HallOfFame.cs StatisticsPage.cs
+msgid "Player"
+msgstr "Гравець"
+
+#. Column title, at most 10 letters
+#. Label of a fact, at most 16 letters
+#. Choice in the options menu, at most 28 letters
+#: HallOfFame.cs Home.cs Plugin.cs
+msgid "Points"
+msgstr "Очки"
+
+#. Column title, at most 17 letters
+#: HallOfFame.cs
+msgid "Best season"
+msgstr "Найкращий сезон"
+
+#. Column title, at most 16 letters
+#. Column title, at most 10 letters
+#: HallOfFame.cs Mail.cs PlayerCareer.cs
+msgid "Top 20"
+msgstr "Топ-20"
+
+#. Column title, at most 13 letters
+#: HallOfFame.cs PlayerCareer.cs
+msgid "MVP awards"
+msgstr "Нагороди MVP"
+
+#. Column title, at most 10 letters
+#: HallOfFame.cs StatFilters.cs Tournaments.cs
+msgid "Majors"
+msgstr "Мейджори"
+
+#. Column title, at most 10 letters
+#: HallOfFame.cs PlayerStatisticsTab.cs StatFilters.cs Tournaments.cs
+msgid "Tier 1"
+msgstr "Тір 1"
+
+#. Column title, at most 10 letters
+#: HallOfFame.cs PlayerStatisticsTab.cs StatFilters.cs Tournaments.cs
+msgid "Tier 2"
+msgstr "Тір 2"
+
+#. {0} = season.All.Rating, {1} = season.Year
+#: HallOfFame.cs
+msgid "{0} in {1}"
+msgstr "{0} у {1}"
+
+#. {0} = top.Count, {1} = top.Min(h => h.Place)
+#: HallOfFame.cs
+msgid "{0}, best #{1}"
+msgstr "{0}, найкраще #{1}"
+
+#. Explanation
+#. {0} = FullSeason, which is 40
+#: HallOfFame.cs
+msgid "Click a player for their accolades. The points are Quality's own. They count places in the yearly top 20, MVP awards, titles from tier 2 up, and how far a season's EMTV rating is above 1.00. A season needs at least {0} maps for that."
+msgstr "Натисніть на гравця, щоб побачити його досягнення. Ці очки — власні очки Quality. Вони враховують місця в топ-20 року, нагороди MVP, титули не нижче тіру 2 і те, наскільки рейтинг EMTV за сезон вищий за 1.00. Для цього в сезоні потрібно щонайменше {0} карт."
+
+#. Label of a fact, at most 16 letters
+#: HallOfFame.cs PlayerCareer.cs StatisticsPage.cs
+msgid "Age"
+msgstr "Вік"
+
+#. Label of a fact, at most 16 letters
+#: HallOfFame.cs PlayerCareer.cs TeamPage.cs
+msgid "Country"
+msgstr "Країна"
+
+#. Explanation
+#: HallOfFame.cs
+msgid "retired"
+msgstr "завершив кар'єру"
+
+#. Explanation
+#: HallOfFame.cs
+msgid "free agent"
+msgstr "вільний агент"
+
+#. Button, at most 28 letters
+#: HallOfFame.cs PlayerCareer.cs
+msgid "Accolades"
+msgstr "Досягнення"
+
+#. Button, at most 28 letters
+#: HallOfFame.cs StatisticsPage.cs
+msgid "Player page"
+msgstr "Сторінка гравця"
+
+#: HallOfFame.cs PlayerStatisticsTab.cs
+msgid "MVP"
+msgstr "MVP"
+
+#. {0} = h.Place, {1} = h.Year
+#: HallOfFame.cs
+msgid "#{0} in {1}"
+msgstr "#{0} у {1}"
+
+#. Explanation
+#. {0} = tournaments, {1} = won.Count - named
+#: HallOfFame.cs
+msgid "{0} and {1} more"
+msgstr "{0} і ще {1}"
+
+#. Explanation
+#. {0} = FullSeason, which is 40
+#: HallOfFame.cs
+msgid "No season with {0} maps yet."
+msgstr "Ще немає сезону, де зіграно {0} карт."
+
+#. Explanation
+#. {0} = best.Year, {1} = best.All.Maps
+#: HallOfFame.cs
+msgid "Best season: {0}, 1 map"
+msgid_plural "Best season: {0}, {1} maps"
+msgstr[0] "Найкращий сезон: {0}, {1} карта"
+msgstr[1] "Найкращий сезон: {0}, {1} карти"
+msgstr[2] "Найкращий сезон: {0}, {1} карт"
+
+#. Below a number, keep it short
+#: HallOfFame.cs Home.cs PlayerInDepth.cs StatFilters.cs
+msgid "EMTV rating"
+msgstr "Рейтинг EMTV"
+
+#: HallOfFame.cs PlayerCareer.cs StatFilters.cs
+msgid "Kills per round"
+msgstr "Вбивств за раунд"
+
+#: HallOfFame.cs
+msgid "Survival"
+msgstr "Виживання"
+
+#: HallOfFame.cs PlayerCareer.cs StatFilters.cs
+msgid "Damage per round"
+msgstr "Шкода за раунд"
+
+#. Column title, at most 8 letters
+#: HallOfFame.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs
+msgid "KAST"
+msgstr "KAST"
+
+#. Column title, at most 7 letters
+#. Below a number, keep it short
+#. Column title, at most 8 letters
+#: HallOfFame.cs Home.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs
+msgid "K/D"
+msgstr "K/D"
+
+#. {0} = g.Key * CardsPerTab + 1, {1} = (g.Key + 1) * CardsPerTab
+#. {0} = Amount(before), {1} = Amount(after)
+#: HallOfFame.cs Summary.cs
+msgid "{0} to {1}"
+msgstr "від {0} до {1}"
+
+#. Explanation
+#. {0} = year
+#: HallOfFame.cs
+msgid "Still reading past years, the newest first. Until {0} is ready, teams, bars and fourth places can be missing."
+msgstr "Минулі роки ще зчитуються, починаючи з найновіших. Поки {0} рік не готовий, може бракувати команд, шкал і четвертих місць."
+
+#. Explanation
+#. {0} = year, {1} = averages.Ends
+#: HallOfFame.cs
+msgid "The mark on each line is the average in {0}. {1} Results are from Majors, tier 1 and tier 2."
+msgstr "Позначка на кожній лінії — середнє за {0} рік. {1} Результати — з мейджорів і турнірів тіру 1 та тіру 2."
+
+#: HallOfFame.cs
+msgid "Age that year"
+msgstr "Вік того року"
+
+#. Explanation
+#: HallOfFame.cs
+msgid "No MVP awards."
+msgstr "Нагород MVP немає."
+
+#: HallOfFame.cs
+msgid "MVP award"
+msgid_plural "MVP awards"
+msgstr[0] "нагорода MVP"
+msgstr[1] "нагороди MVP"
+msgstr[2] "нагород MVP"
+
+#: HallOfFame.cs
+msgid "1st"
+msgstr "1-ше"
+
+#: HallOfFame.cs
+msgid "2nd"
+msgstr "2-ге"
+
+#: HallOfFame.cs
+msgid "3rd-4th"
+msgstr "3тє-4те"
+
+#. Explanation
+#: HallOfFame.cs
+msgid "Still reading this year."
+msgstr "Цей рік ще зчитується."
+
+#. Explanation
+#: HallOfFame.cs
+msgid "No numbers for this year."
+msgstr "За цей рік даних немає."
+
+#. Explanation
+#. {0} = own.Maps
+#. {0} = maps
+#. {0} = n
+#: HallOfFame.cs PlayerStatisticsTab.cs StatFilters.cs
+msgid "1 map"
+msgid_plural "{0} maps"
+msgstr[0] "{0} карта"
+msgstr[1] "{0} карти"
+msgstr[2] "{0} карт"
+
+#: Home.cs
+msgid "Stage 3"
+msgstr "Етап 3"
+
+#: Home.cs
+msgid "Stage 2"
+msgstr "Етап 2"
+
+#: Home.cs
+msgid "Stage 1"
+msgstr "Етап 1"
+
+#. Button, at most 28 letters
+#: Home.cs
+msgid "Edit Home"
+msgstr "Змінити Головну"
+
+#: Home.cs
+msgid "Coming Up"
+msgstr "Незабаром"
+
+#. Option in the menu
+#: Home.cs
+msgid "Season"
+msgstr "Сезон"
+
+#: Home.cs
+msgid "Squad Ratings"
+msgstr "Рейтинги складу"
+
+#: Home.cs
+msgid "Loan Watch"
+msgstr "Стеження за орендою"
+
+#. Option in the menu
+#. Column title, at most 6 letters
+#. Heading
+#. Column title, at most 8 letters
+#: Home.cs MatchReport.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
+msgid "Maps"
+msgstr "Карти"
+
+#: Home.cs
+msgid "How Long the Money Lasts"
+msgstr "На скільки вистачить грошей"
+
+#: Home.cs
+msgid "Top Players"
+msgstr "Найкращі гравці"
+
+#: Home.cs
+msgid "Player of the Week"
+msgstr "Гравець тижня"
+
+#: Home.cs
+msgid "Next Events"
+msgstr "Наступні події"
+
+#. Option in the menu
+#: Home.cs
+msgid "Graph"
+msgstr "Графік"
+
+#. Name of a page in the menu, at most 22 letters
+#: Home.cs
+msgid "Home"
+msgstr "Головна"
+
+#. Option in the menu
+#: Home.cs
+msgid "Arrange Home yourself"
+msgstr "Упорядкувати Головну самостійно"
+
+#. Explanation under an option
+#: Home.cs
+msgid "Every part of Home gets a fixed place. You choose which panels are there, where they are and how large. Off puts Quality's panels between the game's own parts, and you switch each one on or off here."
+msgstr "Кожна частина сторінки «Головна» отримує постійне місце. Ви обираєте, які панелі там є, де вони розташовані та якого вони розміру. Якщо вимкнено, панелі Quality стоять між частинами самої гри, а кожну з них ви вмикаєте чи вимикаєте тут."
+
+#. Option in the menu
+#: Home.cs
+msgid "Panels and their places"
+msgstr "Панелі та їхні місця"
+
+#. Explanation under an option
+#: Home.cs
+msgid "Opens Home, where you drag the panels to their places. The same button is at the top of Home."
+msgstr "Відкриває сторінку «Головна», де ви перетягуєте панелі на їхні місця. Така сама кнопка є вгорі сторінки «Головна»."
+
+#. Explanation
+#: Home.cs
+msgid "Adds panels to the Home page, next to the game's own ones."
+msgstr "Додає панелі на сторінку «Головна», поруч із панелями самої гри."
+
+#: Home.cs
+msgid "Extra panels"
+msgstr "Додаткові панелі"
+
+#. Explanation under an option
+#: Home.cs
+msgid "Maps won, tournaments, playoffs and titles this year."
+msgstr "Виграні карти, турніри, плей-оф і титули цього року."
+
+#. Option in the menu
+#: Home.cs
+msgid "Squad ratings"
+msgstr "Рейтинги складу"
+
+#. Explanation under an option
+#: Home.cs
+msgid "Your five players this year, in every tournament."
+msgstr "П'ятеро ваших гравців цього року, на всіх турнірах."
+
+#. Option in the menu
+#: Home.cs
+msgid "Squad ratings instead of the squad pictures"
+msgstr "Рейтинги складу замість фото складу"
+
+#. Explanation under an option
+#: Home.cs
+msgid "Puts them at the top, in place of the game's Organization. Its lines about training, your players and the club stay, and a coloured mark beside a player means the same as the ring around the picture."
+msgstr "Розміщує їх угорі, на місці панелі «Організація» самої гри. Її рядки про тренування, ваших гравців і клуб залишаються, а кольорова позначка біля гравця означає те саме, що й кільце навколо фото."
+
+#. Explanation under an option
+#: Home.cs
+msgid "How often you win on each map this year."
+msgstr "Як часто ви виграєте на кожній карті цього року."
+
+#. Option in the menu
+#. Column title
+#: Home.cs StatisticsPage.cs
+msgid "Top players"
+msgstr "Найкращі гравці"
+
+#. Explanation under an option
+#. {0} = TopPlayers, which is 10, {1} = FullMaps, which is 20
+#: Home.cs
+msgid "The best {0} players this year. Counts only tier 1 tournaments and Majors, and players with at least {1} maps."
+msgstr "Найкращі {0} гравців цього року. Враховуються лише турніри тіру 1 і мейджори та гравці, які зіграли щонайменше {1} карт."
+
+#. Option in the menu
+#: Home.cs
+msgid "Player of the week"
+msgstr "Гравець тижня"
+
+#. Explanation under an option
+#. {0} = WeekDays, which is 7, {1} = WeekMaps, which is 5
+#. Explanation
+#: Home.cs
+msgid "The best EMTV rating of the last {0} days, from at least {1} maps. Every tournament counts, but no qualifiers or scrims."
+msgstr "Найкращий рейтинг EMTV за останні {0} днів, щонайменше за {1} карт. Враховуються всі турніри, крім кваліфікацій і скримів."
+
+#. Option in the menu
+#: Home.cs
+msgid "Next events"
+msgstr "Наступні події"
+
+#. Explanation under an option
+#. {0} = NextEvents, which is 6
+#: Home.cs
+msgid "The next {0} tournaments and the days until they start. Shows Majors, tier 1, and any that your main team or academy is in."
+msgstr "Наступні {0} турнірів і скільки днів до їхнього початку. Показує мейджори, тір 1 і всі, де грає ваш основний склад або академія."
+
+#. Option in the menu
+#. Heading
+#: Home.cs
+msgid "Your ranking"
+msgstr "Ваш рейтинг"
+
+#. Explanation under an option
+#: Home.cs
+msgid "Your place and points over time, and how far you are from the Major stages. With \"Teams around you\" off, it also lists who is just above and below you."
+msgstr "Ваше місце й очки з плином часу і скільки вам бракує до етапів мейджора. Якщо «Команди поруч із вами» вимкнено, тут також видно, хто одразу над вами та під вами."
+
+#. Choice in the options menu, at most 28 letters
+#. Column title, at most 10 letters
+#: Home.cs PlayerStatisticsTab.cs Plugin.cs
+msgid "Place"
+msgstr "Місце"
+
+#. Option in the menu
+#: Home.cs
+msgid "Teams around you"
+msgstr "Команди поруч із вами"
+
+#. Explanation under an option
+#. {0} = Around, which is 10
+#: Home.cs
+msgid "Shows the {0} teams closest to you in the ranking in the graph, with their logos."
+msgstr "Показує на графіку {0} найближчих до вас команд рейтингу з їхніми логотипами."
+
+#. Explanation under an option
+#: Home.cs
+msgid "Contracts, loans and promises that run out, and your next tournaments, soonest first. Click a row to open its page."
+msgstr "Контракти, оренди й обіцянки, що спливають, і ваші наступні турніри, найближчі вгорі. Натисніть на рядок, щоб відкрити його сторінку."
+
+#. Option in the menu
+#: Home.cs
+msgid "Loan watch"
+msgstr "Стеження за орендою"
+
+#. Explanation under an option
+#: Home.cs
+msgid "Your players on loan at other clubs and the ones you have on loan: matches, EMTV rating and change in skills since the loan began. For loans that are already running, it counts from the first day this is on. Hidden while there are none."
+msgstr "Ваші гравці в оренді в інших клубах і ті, кого орендуєте ви: матчі, рейтинг EMTV і зміна навичок від початку оренди. Для оренд, які вже тривають, відлік іде з першого дня, коли це ввімкнено. Приховано, якщо таких немає."
+
+#. Option in the menu
+#: Home.cs
+msgid "How long the money lasts"
+msgstr "На скільки вистачить грошей"
+
+#. Explanation under an option
+#: Home.cs
+msgid "For how many months each budget covers its fixed monthly costs, which are the wages of both teams. Not counted: prizes, sponsors and other income, transfer and loan fees, travel, fines, the shop, and signings or raises still to come."
+msgstr "На скільки місяців кожного бюджету вистачить на постійні щомісячні витрати, тобто на зарплати обох команд. Не враховано: призові, спонсорів та інші доходи, плату за трансфери й оренди, поїздки, штрафи, магазин, а також майбутні підписання й підвищення зарплат."
+
+#. Below a number, keep it short
+#: Home.cs StatisticsPage.cs
+msgid "maps won"
+msgstr "виграно карт"
+
+#. Below a number, keep it short
+#: Home.cs
+msgid "event"
+msgid_plural "events"
+msgstr[0] "турнір"
+msgstr[1] "турніри"
+msgstr[2] "турнірів"
+
+#. Below a number, keep it short
+#: Home.cs
+msgid "playoff"
+msgid_plural "playoffs"
+msgstr[0] "плей-оф"
+msgstr[1] "плей-оф"
+msgstr[2] "плей-оф"
+
+#. Below a number, keep it short
+#: Home.cs
+msgid "title"
+msgid_plural "titles"
+msgstr[0] "титул"
+msgstr[1] "титули"
+msgstr[2] "титулів"
+
+#. Column title, at most 7 letters
+#. Below a number, keep it short
+#. Column title, at most 8 letters
+#: Home.cs PlayerCareer.cs PlayerStatisticsTab.cs StatisticsPage.cs
+msgid "ADR"
+msgstr "ADR"
+
+#. Column title, at most 8 letters
+#. Column title, at most 10 letters
+#. Below a number, keep it short
+#: Home.cs LoanWatch.cs MatchReport.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
+msgid "Rating"
+msgstr "Рейтинг"
+
+#. Explanation
+#: Home.cs
+msgid "No maps played this year yet."
+msgstr "Цього року ще не зіграно жодної карти."
+
+#. {0} = (double)m.Won / m.Played, {1} = m.Played
+#. {0} = (double)map.Won / map.Played, {1} = map.Played
+#. {0} = m.Value.Won, {1} = m.Value.Played
+#. {0} = (double)part.Won / part.Played, {1} = part.Played
+#: Home.cs MatchReport.cs StatisticsPage.cs TacticResults.cs
+msgid "{0} of {1}"
+msgstr "{0} з {1}"
+
+#. Explanation
+#. {0} = FullMaps, which is 20
+#: Home.cs
+msgid "Nobody has played {0} maps in tier 1 tournaments and Majors this year yet."
+msgstr "Цього року ще ніхто не зіграв {0} карт на турнірах тіру 1 і мейджорах."
+
+#. {0} = FullMaps, which is 20
+#: Home.cs
+msgid "Players with at least {0} maps in tier 1 tournaments and Majors this year."
+msgstr "Гравці, які цього року зіграли щонайменше {0} карт на турнірах тіру 1 і мейджорах."
+
+#. Explanation
+#: Home.cs
+msgid "Still reading the last matches."
+msgstr "Останні матчі ще зчитуються."
+
+#. Explanation
+#. {0} = WeekMaps, which is 5, {1} = WeekDays, which is 7
+#: Home.cs
+msgid "Nobody has played {0} maps in the last {1} days."
+msgstr "За останні {1} днів ніхто не зіграв {0} карт."
+
+#. Below a number, keep it short
+#: Home.cs PlayerCareer.cs PlayerInDepth.cs StatisticsPage.cs
+msgid "maps"
+msgstr "карти"
+
+#. Explanation
+#: Home.cs
+msgid "No big tournament is scheduled for the rest of the year."
+msgstr "До кінця року великих турнірів не заплановано."
+
+#: Home.cs
+msgid "Starts"
+msgstr "Початок"
+
+#. Below a number, keep it short
+#: Home.cs
+msgid "place"
+msgstr "місце"
+
+#. Below a number, keep it short
+#: Home.cs
+msgid "points"
+msgstr "очки"
+
+#. Below a number, keep it short
+#: Home.cs
+msgid "this month"
+msgstr "цього місяця"
+
+#. Explanation
+#. {0} = ahead, {1} = table[1].Name
+#: Home.cs
+msgid "First in the world, 1 point ahead of {0} in second place."
+msgid_plural "First in the world, {0} points ahead of {1} in second place."
+msgstr[0] "Перше місце у світі, на {0} очко більше, ніж у {1} на другому місці."
+msgstr[1] "Перше місце у світі, на {0} очки більше, ніж у {1} на другому місці."
+msgstr[2] "Перше місце у світі, на {0} очок більше, ніж у {1} на другому місці."
+
+#. Explanation
+#. {0} = stage, {1} = above, {2} = below.Name
+#: Home.cs
+msgid "{0} of a Major: 1 point above {1}, the first team below the line."
+msgid_plural "{0} of a Major: {1} points above {2}, the first team below the line."
+msgstr[0] "{0} мейджора: на {1} очко більше, ніж у {2}, першої команди під межею."
+msgstr[1] "{0} мейджора: на {1} очки більше, ніж у {2}, першої команди під межею."
+msgstr[2] "{0} мейджора: на {1} очок більше, ніж у {2}, першої команди під межею."
+
+#. Explanation
+#. {0} = stage, {1} = missing, {2} = last.Name
+#: Home.cs
+msgid "{0}: 1 more point to pass {1}."
+msgid_plural "{0}: {1} more points to pass {2}."
+msgstr[0] "{0}: ще {1} очко, щоб випередити {2}."
+msgstr[1] "{0}: ще {1} очки, щоб випередити {2}."
+msgstr[2] "{0}: ще {1} очок, щоб випередити {2}."
+
+#: Home.cs
+msgid "level"
+msgstr "порівну"
+
+#. {0} = gap
+#: Home.cs
+msgid "{0} ahead"
+msgstr "на {0} більше"
+
+#. {0} = -gap
+#: Home.cs
+msgid "{0} behind"
+msgstr "на {0} менше"
+
+#. Explanation
+#: LastMatches.cs
+msgid "Still reading older matches."
+msgstr "Давніші матчі ще зчитуються."
+
+#. Explanation
+#: LastMatches.cs
+msgid "No matches yet."
+msgstr "Матчів ще немає."
+
+#. Explanation
+#: LoanWatch.cs
+msgid "Nobody is on loan, at your club or from it."
+msgstr "У вашому клубі немає орендованих гравців, і з нього нікого не віддано в оренду."
+
+#: LoanWatch.cs
+msgid "Out on loan"
+msgstr "Віддані в оренду"
+
+#: LoanWatch.cs
+msgid "On loan here"
+msgstr "Взяті в оренду"
+
+#. Explanation
+#. {0} = string.Join(", ", late.Select(l => T($"{l.Player.Nick} from {l.Note.Fr...
+#: LoanWatch.cs
+msgid "The loan had already begun, so this counts from a later day: {0}."
+msgstr "Оренда вже тривала, тому відлік іде з пізнішого дня: {0}."
+
+#. {0} = l.Player.Nick, {1} = l.Note.From
+#: LoanWatch.cs
+msgid "{0} from {1}"
+msgstr "{0} з {1}"
+
+#: LoanWatch.cs
+msgid "Skills"
+msgstr "Навик"
+
+#: LoanWatch.cs
+msgid "Ends"
+msgstr "Кінець"
+
+#. Name of a page in the menu, at most 22 letters
+#: Mail.cs
+msgid "Mail"
+msgstr "Пошта"
+
+#. Option in the menu
+#: Mail.cs
+msgid "Staff contract reminders"
+msgstr "Нагадування про контракти персоналу"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "An email 6, 3 and 1 months before a staff contract ends, in both teams. The game already does this for players."
+msgstr "Лист за 6, 3 і 1 місяць до кінця контракту когось із персоналу, в обох командах. Для гравців гра вже робить це сама."
+
+#. Option in the menu
+#: Mail.cs
+msgid "Fill in counter-offers"
+msgstr "Заповнювати зустрічні пропозиції"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "Start with the wage and contract length they asked for. You can still edit the offer before sending it."
+msgstr "Починати із зарплати й тривалості контракту, які вони попросили. Пропозицію можна змінити перед надсиланням."
+
+#. Option in the menu
+#: Mail.cs
+msgid "Rating in top 20 emails"
+msgstr "Рейтинг у листах про топ-20"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "The EMTV rating and ADR of that year instead of points and match MVPs, and a button to the whole top 20 if Hall of fame is on."
+msgstr "Рейтинг EMTV та ADR за той рік замість очок і MVP матчів, а також кнопка до всього топ-20, якщо ввімкнено опцію «Зала слави»."
+
+#. Option in the menu
+#: Mail.cs
+msgid "Watch my saved players"
+msgstr "Стежити за збереженими гравцями"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "At most one email a day when a player you starred in Scouting is put up for sale or loan, wants to leave, loses their club or has six months or less left on the contract. Leaves out what your scout can't see."
+msgstr "Щонайбільше один лист на день, коли гравець, якого ви позначили зіркою у Скаутингу, доступний для трансферу чи оренди, хоче піти, втрачає клуб або має контракт на шість місяців чи менше. Не показує того, чого не бачить ваш скаут."
+
+#. Option in the menu
+#: Mail.cs
+msgid "Transfer news"
+msgstr "Новини трансферів"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "Once a week"
+msgstr "Раз на тиждень"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs Tournaments.cs
+msgid "Never"
+msgstr "Ніколи"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "Every day"
+msgstr "Щодня"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "The game sends an email about other clubs' transfers every day. Once a week puts them all in one."
+msgstr "Гра щодня надсилає лист про трансфери інших клубів. «Раз на тиждень» збирає їх усі в один."
+
+#. Option in the menu
+#: Mail.cs
+msgid "Delete read emails"
+msgstr "Видаляти прочитані листи"
+
+#. Choice in the options menu, at most 28 letters
+#. {0} = a
+#: Mail.cs
+msgid "After 1 day"
+msgid_plural "After {0} days"
+msgstr[0] "Через {0} день"
+msgstr[1] "Через {0} дні"
+msgstr[2] "Через {0} днів"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "Only emails you have read, and never one that still needs an answer. The game itself deletes the oldest ones once you have 500."
+msgstr "Лише прочитані листи й ніколи ті, що ще чекають на відповідь. Сама гра видаляє найстаріші, коли їх стає 500."
+
+#. {0} = Emails.Link(e.Person), {1} = e.Role, {2} = e.Until
+#: Mail.cs
+msgid "{0}, {1}: until {2}"
+msgstr "{0}, {1}: до {2}"
+
+#. Email
+#. {0} = ending[0].Role, {1} = group.Key
+#: Mail.cs
+msgid "Your {0}'s contract ends in {1}"
+msgstr "Контракт закінчується через {1}: {0}"
+
+#. Email
+#. {0} = ending.Count, {1} = group.Key
+#: Mail.cs
+msgid "1 staff contract ends in {0}"
+msgid_plural "{0} staff contracts end in {1}"
+msgstr[0] "Через {1} закінчується {0} контракт персоналу"
+msgstr[1] "Через {1} закінчуються {0} контракти персоналу"
+msgstr[2] "Через {1} закінчується {0} контрактів персоналу"
+
+#. Email
+#. {0} = group.Key, {1} = string.Join("\n", lines)
+#: Mail.cs
+msgid "This contract ends in {0}:\n\n{1}\n\nIf you want to keep them, offer a new contract in time."
+msgstr "Цей контракт закінчується через {0}:\n\n{1}\n\nЯкщо хочете втримати цю людину, вчасно запропонуйте новий контракт."
+
+#. Email
+#. {0} = group.Key, {1} = string.Join("\n", lines)
+#: Mail.cs
+msgid "These contracts end in {0}:\n\n{1}\n\nIf you want to keep them, offer a new contract in time."
+msgstr "Ці контракти закінчуються через {0}:\n\n{1}\n\nЯкщо хочете втримати цих людей, вчасно запропонуйте нові контракти."
+
+#. Heading
+#. Title of a window
+#: MatchReport.cs
+msgid "Match report"
+msgstr "Звіт про матч"
+
+#. Option in the menu
+#: MatchReport.cs
+msgid "Report before a match"
+msgstr "Звіт перед матчем"
+
+#. Explanation under an option
+#: MatchReport.cs
+msgid "A button in the window before a match. It shows how both teams do on each map, their line-ups, last results and earlier meetings."
+msgstr "Кнопка у вікні перед матчем. Показує, як обидві команди грають на кожній карті, їхні склади, останні результати та попередні зустрічі."
+
+#. Option in the menu
+#: MatchReport.cs
+msgid "Open it by itself"
+msgstr "Відкривати автоматично"
+
+#. Explanation under an option
+#: MatchReport.cs
+msgid "Once for each match."
+msgstr "Один раз для кожного матчу."
+
+#. Option in the menu
+#. Heading
+#: MatchReport.cs
+msgid "Why this win chance"
+msgstr "Чому такий шанс на перемогу"
+
+#. Explanation under an option
+#: MatchReport.cs
+msgid "Starts the report with the points behind the game's percentage, such as form and map training, and how often you really win at each percentage."
+msgstr "На початку звіту — очки, з яких складається відсоток гри, як-от форма й тренування карт, і те, як часто ви справді перемагаєте за кожного відсотка."
+
+#. Button, at most 28 letters
+#: MatchReport.cs
+msgid "Report"
+msgstr "Звіт"
+
+#. Heading
+#: MatchReport.cs
+msgid "How often you really win"
+msgstr "Як часто ви справді перемагаєте"
+
+#. Explanation
+#. {0} = report.From, {1} = report.To, {2} = FewMaps, which is 5
+#: MatchReport.cs
+msgid "Maps and ratings use whole tournaments that ended or were under way from {0} to {1}, excluding qualifiers. Player ratings follow the player across teams. Grey numbers come from fewer than {2} maps."
+msgstr "Карти й рейтинги взято з цілих турнірів, які завершилися або тривали з {0} до {1}, без кваліфікацій. Рейтинг гравця переходить із ним з команди в команду. Сірі числа — менш ніж за {2} карт."
+
+#. Heading
+#: MatchReport.cs
+msgid "Line-ups"
+msgstr "Склади"
+
+#. Heading
+#: MatchReport.cs
+msgid "Last results"
+msgstr "Останні результати"
+
+#. Heading
+#: MatchReport.cs
+msgid "Earlier meetings"
+msgstr "Попередні зустрічі"
+
+#. Column title
+#: MatchReport.cs
+msgid "Better on it"
+msgstr "Сильніша команда"
+
+#: MatchReport.cs
+msgid "Too few maps"
+msgstr "Замало карт"
+
+#: MatchReport.cs
+msgid "About even"
+msgstr "Приблизно рівні"
+
+#. {0} = played, {1} = team.Team.Name
+#: MatchReport.cs
+msgid "of {0} maps won by {1}"
+msgstr "із {0} карт виграла команда {1}"
+
+#. Explanation
+#: MatchReport.cs
+msgid "Neither team has played a match yet."
+msgstr "Жодна з команд ще не зіграла жодного матчу."
+
+#. Column title, at most 10 letters
+#: MatchReport.cs
+msgid "Score"
+msgstr "Рахунок"
+
+#. Explanation
+#: MatchReport.cs
+msgid "They haven't met before."
+msgstr "Вони ще не зустрічалися."
+
+#. Column title
+#: MatchReport.cs PlayerStatisticsTab.cs TeamPage.cs
+msgid "Tournament"
+msgstr "Турнір"
+
+#. Column title, at most 32 letters
+#: MatchReport.cs
+msgid "Winner"
+msgstr "Переможець"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Ask me"
+msgstr "Запитати мене"
+
+#: Options.cs
+msgid "Decline"
+msgstr "Відхилити"
+
+#: Options.cs
+msgid "Monthly raise"
+msgstr "Підвищення на місяць"
+
+#: Options.cs
+msgid "Estimated monthly wage"
+msgstr "Очікувана зарплата на місяць"
+
+#: Options.cs
+msgid "Office upgrade cost"
+msgstr "Вартість покращення офісу"
+
+#: Options.cs
+msgid "The fine"
+msgstr "Штраф"
+
+#: Options.cs
+msgid "Accept"
+msgstr "Прийняти"
+
+#. Name of a page in the menu, at most 22 letters
+#: Options.cs ScoutWishes.cs StopSkip.cs Summary.cs
+msgid "Skip day"
+msgstr "Пропуск днів"
+
+#. Explanation
+#: Options.cs
+msgid "Answers routine prompts when you press Continue or skip. \"Ask me\" keeps the game's normal prompt."
+msgstr "Відповідає на звичайні запити, коли ви натискаєте «Продовжити» або пропускаєте дні. «Запитати мене» залишає звичайний запит гри."
+
+#. Option in the menu
+#: Options.cs
+msgid "Unallocated funds go to"
+msgstr "Нерозподілені кошти йдуть на"
+
+#. Option in the menu
+#: Options.cs
+msgid "Income and sponsor emails"
+msgstr "Листи про доходи та спонсорів"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Confirm"
+msgstr "Підтвердити"
+
+#. Option in the menu
+#: Options.cs
+msgid "Sponsor goal rewards"
+msgstr "Нагороди за цілі спонсорів"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Claim"
+msgstr "Отримати"
+
+#. Option in the menu
+#: Options.cs
+msgid "Legal cases"
+msgstr "Судові справи"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Pay the fine"
+msgstr "Сплатити штраф"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Go to court"
+msgstr "Піти до суду"
+
+#. Explanation under an option
+#: Options.cs
+msgid "The fine is half the claim. You are asked if the budget can't cover it."
+msgstr "Штраф — половина суми позову. Якщо бюджету не вистачає, вас запитають."
+
+#. Option in the menu
+#: Options.cs
+msgid "Pay only if"
+msgstr "Платити, лише якщо"
+
+#. Option in the menu
+#: Options.cs
+msgid "otherwise"
+msgstr "інакше"
+
+#. Heading
+#: Options.cs
+msgid "Travel and events"
+msgstr "Поїздки та заходи"
+
+#. Option in the menu
+#: Options.cs
+msgid "Business-class flights"
+msgstr "Рейси бізнес-класом"
+
+#. Option in the menu
+#: Options.cs
+msgid "Accept only if"
+msgstr "Прийняти, лише якщо"
+
+#. Option in the menu
+#: Options.cs
+msgid "Five-star hotels"
+msgstr "П'ятизіркові готелі"
+
+#. Option in the menu
+#: Options.cs
+msgid "Promotional events"
+msgstr "Рекламні заходи"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Promo weeks, photoshoots, streams and social media. Players miss training while away."
+msgstr "Рекламні тижні, фотосесії, стрими й соцмережі. Поки гравців немає, вони пропускають тренування."
+
+#. Heading
+#: Options.cs
+msgid "Health and time off"
+msgstr "Здоров'я та відпустки"
+
+#. Option in the menu
+#: Options.cs
+msgid "Sick or injured"
+msgstr "Хвороба або травма"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Acknowledge"
+msgstr "Взяти до відома"
+
+#. Option in the menu
+#: Options.cs
+msgid "Physio about an injury"
+msgstr "Фізіотерапевт про травму"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Let them recover"
+msgstr "Дати відновитися"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Assess first"
+msgstr "Спершу обстежити"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Keep playing"
+msgstr "Грати далі"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Let them recover starts physiotherapy."
+msgstr "«Дати відновитися» розпочинає фізіотерапію."
+
+#. Option in the menu
+#: Options.cs
+msgid "Vacation requests"
+msgstr "Запити на відпустку"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Accept confirms a week off for the player or staff member."
+msgstr "«Прийняти» підтверджує тиждень відпустки для гравця або співробітника."
+
+#: Options.cs
+msgid "Psychological help"
+msgstr "Психологічна допомога"
+
+#: Options.cs
+msgid "Arrange a session"
+msgstr "Призначити сеанс"
+
+#: Options.cs
+msgid "Decline the session"
+msgstr "Відмовитися від сеансу"
+
+#: Options.cs
+msgid "The psychologist helps the named player immediately, with no extra charge."
+msgstr "Психолог одразу допомагає цьому гравцеві, без додаткової плати."
+
+#. Heading
+#: Options.cs
+msgid "Contracts and wages"
+msgstr "Контракти та зарплати"
+
+#: Options.cs
+msgid "Renewal requests"
+msgstr "Запити на продовження"
+
+#: Options.cs
+msgid "Promise to renew"
+msgstr "Пообіцяти продовжити"
+
+#: Options.cs
+msgid "Refuse to renew"
+msgstr "Відмовити в продовженні"
+
+#: Options.cs
+msgid "Players and staff, including newcomers. You still have to negotiate and sign in time. A broken promise hurts morale."
+msgstr "Гравці та персонал, зокрема новачки. Вам усе одно треба вчасно домовитися й підписати контракт. Порушена обіцянка шкодить моралі."
+
+#. Option in the menu
+#: Options.cs
+msgid "Promise only if"
+msgstr "Обіцяти, лише якщо"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Checks payroll using the higher of current and estimated market wages. The actual wage is agreed later."
+msgstr "Перевіряє зарплатний фонд за більшою із сум: поточною чи очікуваною ринковою зарплатою. Саму зарплату узгоджують пізніше."
+
+#. Option in the menu
+#: Options.cs
+msgid "Pay raises"
+msgstr "Підвищення зарплати"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Accept changes the monthly wage straight away. You are asked if the wage budget can't cover payroll."
+msgstr "«Прийняти» одразу змінює місячну зарплату. Якщо бюджет зарплат цього не покриває, вас запитають."
+
+#. Option in the menu
+#: Options.cs
+msgid "Agreed contracts"
+msgstr "Узгоджені контракти"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Signings and renewals on your terms. You are asked if the squad or budget has no room."
+msgstr "Підписання та продовження на ваших умовах. Якщо у складі немає місця або не вистачає бюджету, вас запитають."
+
+#: Options.cs
+msgid "Transfer requests"
+msgstr "Запити на трансфер"
+
+#: Options.cs
+msgid "List for sale"
+msgstr "Виставити на трансфер"
+
+#: Options.cs
+msgid "Refuse to list"
+msgstr "Не виставляти"
+
+#: Options.cs
+msgid "List for sale puts the player on the transfer list immediately if the game allows it."
+msgstr "«Виставити на трансфер» одразу додає гравця до трансферного списку, якщо гра це дозволяє."
+
+#. Heading
+#: Options.cs
+msgid "Squad and staff"
+msgstr "Склад і персонал"
+
+#. Option in the menu
+#: Options.cs
+msgid "Scout player tips"
+msgstr "Поради скаута щодо гравців"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Accept opens the offer window, so the skip stops there."
+msgstr "«Прийняти» відкриває вікно пропозиції, тому пропуск там зупиняється."
+
+#. Option in the menu
+#: Options.cs
+msgid "Staff requests"
+msgstr "Запити персоналу"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Training, sponsors, transfer budget and equipment. Accept is a promise you still have to keep."
+msgstr "Тренування, спонсори, трансферний бюджет і обладнання. «Прийняти» — це обіцянка, яку ще треба виконати."
+
+#. Option in the menu
+#: Options.cs
+msgid "Benched players"
+msgstr "Гравці на лаві запасних"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Be patient"
+msgstr "Попросити потерпіти"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Promise to play"
+msgstr "Пообіцяти ігровий час"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Players told to be patient too often ask to leave."
+msgstr "Гравці, яких надто часто просять потерпіти, захочуть піти."
+
+#: Options.cs
+msgid "Short starting five"
+msgstr "Неповна стартова п'ятірка"
+
+#: Options.cs
+msgid "Promise to fill the line-up"
+msgstr "Пообіцяти заповнити склад"
+
+#: Options.cs
+msgid "Keep the line-up"
+msgstr "Залишити склад"
+
+#: Options.cs
+msgid "You still have to fill all five places. Quality asks if you would need to sign someone. A broken promise hurts morale."
+msgstr "Вам усе одно треба заповнити всі п'ять місць. Якщо для цього треба когось підписати, Quality запитає вас. Порушена обіцянка шкодить моралі."
+
+#: Options.cs
+msgid "Inactive starters"
+msgstr "Неактивні гравці основи"
+
+#: Options.cs
+msgid "Promise active starters"
+msgstr "Пообіцяти активну основу"
+
+#: Options.cs
+msgid "Keep the starters"
+msgstr "Залишити основу"
+
+#: Options.cs
+msgid "You still need every starter to become active or be replaced. A broken promise hurts morale."
+msgstr "Кожен гравець основи все одно має стати активним, або його треба замінити. Порушена обіцянка шкодить моралі."
+
+#: Options.cs
+msgid "Office complaints"
+msgstr "Скарги на офіс"
+
+#: Options.cs
+msgid "Promise an upgrade"
+msgstr "Пообіцяти покращення"
+
+#: Options.cs
+msgid "Keep the office"
+msgstr "Залишити офіс"
+
+#: Options.cs
+msgid "You still have to equip a higher-level office. Quality checks the cost against the shop budget. A broken promise hurts morale."
+msgstr "Вам усе одно треба встановити офіс вищого рівня. Quality звіряє вартість із бюджетом магазину. Порушена обіцянка шкодить моралі."
+
+#. Heading
+#: Options.cs
+msgid "Training"
+msgstr "Тренування"
+
+#. Option in the menu
+#: Options.cs
+msgid "Training plans"
+msgstr "Плани тренувань"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Fill empty plans"
+msgstr "Заповнювати порожні плани"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Train weakest skills"
+msgstr "Тренувати найслабші навички"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Train skills for the role"
+msgstr "Тренувати навички для ролі"
+
+#. Choice in the options menu, at most 28 letters
+#: Options.cs
+msgid "Leave to me"
+msgstr "Залишити мені"
+
+#. Explanation under an option
+#: Options.cs
+msgid "Covers both teams, for each trainer you employ. The last two keep every plan up to date, including ones you set yourself. Training for the role isn't proven to be better."
+msgstr "Діє для обох команд, для кожного вашого тренера. Останні два варіанти постійно оновлюють усі плани, зокрема й ті, які ви склали самі. Не доведено, що тренування для ролі краще."
+
+#: Options.cs
+msgid "Defer the decision"
+msgstr "Відкласти рішення"
+
+#. Explanation
+#. {0} = plans
+#: Options.cs
+msgid "Set 1 training plan"
+msgid_plural "Set {0} training plans"
+msgstr[0] "Складено {0} план тренувань"
+msgstr[1] "Складено {0} плани тренувань"
+msgstr[2] "Складено {0} планів тренувань"
+
+#. Name of a page in the menu, at most 22 letters
+#: PageKeys.cs
+msgid "Hotkeys"
+msgstr "Гарячі клавіші"
+
+#. Option in the menu
+#: PageKeys.cs
+msgid "Tab between text boxes"
+msgstr "Tab між текстовими полями"
+
+#. Explanation under an option
+#: PageKeys.cs
+msgid "While editing, Tab moves to the next box in this window and Shift+Tab to the previous one."
+msgstr "Під час введення Tab переходить до наступного поля в цьому вікні, а Shift+Tab — до попереднього."
+
+#. Option in the menu
+#: PageKeys.cs
+msgid "Page hotkeys"
+msgstr "Клавіші сторінок"
+
+#. Explanation under an option
+#: PageKeys.cs
+msgid "Jump to a page with one key. They work whenever you could click that page yourself."
+msgstr "Відкривайте сторінки однією клавішею. Працює завжди, коли ви й самі могли б натиснути на цю сторінку."
+
+#. Explanation
+#: PageKeys.cs
+msgid "Click a key to change it, then press the new one. Backspace clears it and Escape cancels."
+msgstr "Натисніть на клавішу, щоб змінити її, а потім натисніть нову. Backspace очищає, а Escape скасовує."
+
+#. {0} = twice.Key, {1} = string.Join(T(" and "), twice.Select(k => T(k.Title)))
+#: PageKeys.cs
+msgid "{0} is used for {1}. Only the first will open."
+msgstr "Клавішу {0} призначено для кількох сторінок: {1}. Відкриється лише перша."
+
+#: PageKeys.cs
+msgid "and"
+msgstr "і"
+
+#: PlayerCareer.cs
+msgid "In depth"
+msgstr "Докладно"
+
+#: PlayerCareer.cs
+msgid "Years"
+msgstr "Роки"
+
+#. {0} = player.Nick
+#: PlayerCareer.cs
+msgid "{0}: career"
+msgstr "{0}: кар'єра"
+
+#: PlayerCareer.cs
+msgid "Career"
+msgstr "Кар'єра"
+
+#. Option in the menu
+#: PlayerCareer.cs
+msgid "Player career"
+msgstr "Кар'єра гравця"
+
+#. Explanation under an option
+#: PlayerCareer.cs
+msgid "A Career button on every player's page, and Career in the menu on a right-click. It opens their rating compared with everyone else, how they do on each map, every year, last matches and accolades."
+msgstr "Кнопка «Кар'єра» на сторінці кожного гравця і пункт «Кар'єра» в меню правої кнопки миші. Відкриває його рейтинг порівняно з усіма іншими, гру на кожній карті, усі роки, останні матчі та досягнення."
+
+#. Explanation
+#: PlayerCareer.cs
+msgid "Open this page from a player's own page."
+msgstr "Відкрийте цю сторінку зі сторінки самого гравця."
+
+#. Explanation
+#: PlayerCareer.cs
+msgid "No accolades yet."
+msgstr "Досягнень ще немає."
+
+#: PlayerCareer.cs
+msgid "Nothing won yet. This page lists places in the yearly top 20, MVP awards, Majors, tier 1 and tier 2 wins, and second places in tier 2."
+msgstr "Ще нічого не виграно. На цій сторінці показано місця в топ-20 року, нагороди MVP, мейджори, перемоги в тірі 1 і тірі 2 та другі місця в тірі 2."
+
+#: PlayerCareer.cs
+msgid "Retired"
+msgstr "Завершив кар'єру"
+
+#: PlayerCareer.cs StatisticsPage.cs
+msgid "Free agent"
+msgstr "Вільний агент"
+
+#: PlayerCareer.cs
+msgid ", in-game leader"
+msgstr ", капітан (IGL)"
+
+#. {0} = first.Place
+#: PlayerCareer.cs
+msgid "Top 20, best #{0}"
+msgstr "Топ-20, найкраще #{0}"
+
+#: PlayerCareer.cs
+msgid "Top 20 of the year"
+msgstr "Топ-20 року"
+
+#: PlayerCareer.cs
+msgid "Majors won"
+msgstr "Виграні мейджори"
+
+#: PlayerCareer.cs
+msgid "Tier 1 wins"
+msgstr "Перемоги в тірі 1"
+
+#: PlayerCareer.cs
+msgid "Tier 2 wins"
+msgstr "Перемоги в тірі 2"
+
+#: PlayerCareer.cs
+msgid "Tier 2 second places"
+msgstr "Другі місця в тірі 2"
+
+#. Explanation
+#: PlayerCareer.cs
+msgid "Still reading past years, the newest first. No tournament maps so far."
+msgstr "Минулі роки ще зчитуються, починаючи з найновіших. Турнірних карт поки що немає."
+
+#. Explanation
+#: PlayerCareer.cs
+msgid "No tournament maps yet."
+msgstr "Турнірних карт ще немає."
+
+#. Below a number, keep it short
+#. {0} = year
+#: PlayerCareer.cs
+msgid "EMTV rating in {0}"
+msgstr "рейтинг EMTV, {0}"
+
+#. Below a number, keep it short
+#: PlayerCareer.cs
+msgid "in tier 1 and Majors"
+msgstr "у тірі 1 і на мейджорах"
+
+#: PlayerCareer.cs StatFilters.cs
+msgid "Deaths per round"
+msgstr "Смертей за раунд"
+
+#: PlayerCareer.cs StatFilters.cs
+msgid "Rounds with 2+ kills"
+msgstr "Раунди з 2+ вбивствами"
+
+#: PlayerCareer.cs StatFilters.cs
+msgid "Opening duels won"
+msgstr "Виграні перші дуелі"
+
+#: PlayerCareer.cs PlayerInDepth.cs StatFilters.cs
+msgid "Clutches won"
+msgstr "Виграні клатчі"
+
+#: PlayerCareer.cs StatFilters.cs
+msgid "AWP kills per round"
+msgstr "Вбивств з AWP за раунд"
+
+#. Explanation
+#. {0} = year, {1} = averages.Ends
+#: PlayerCareer.cs
+msgid "The mark on each line is the average in {0}. {1} For deaths, fewer is better."
+msgstr "Позначка на кожній лінії — середнє за {0} рік. {1} Що менше смертей, то краще."
+
+#. Explanation
+#. {0} = player.Nick, {1} = EnoughMaps, {2} = year
+#: PlayerCareer.cs
+msgid "{0} played fewer than {1} maps in {2}, so these numbers don't mean much yet."
+msgstr "{0}: менш ніж {1} карт за {2} рік, тому ці числа ще мало про що говорять."
+
+#. Explanation
+#: PlayerCareer.cs
+msgid "Still reading past years, the newest first. The table gets longer each time another year is ready."
+msgstr "Минулі роки ще зчитуються, починаючи з найновіших. Таблиця довшає з кожним готовим роком."
+
+#. {0} = s.Year, {1} = s.All.Rating, {2} = s.All.Maps
+#: PlayerCareer.cs
+msgid "{0}\n{1} in {2} maps"
+msgstr "{0}\n{1}, карт: {2}"
+
+#. Column title, at most 8 letters
+#. Column title, at most 10 letters
+#: PlayerCareer.cs PlayerStatisticsTab.cs
+msgid "Year"
+msgstr "Рік"
+
+#. Column title
+#: PlayerCareer.cs StatisticsPage.cs
+msgid "Teams"
+msgstr "Команди"
+
+#. Column title, at most 12 letters
+#: PlayerCareer.cs
+msgid "Big events"
+msgstr "Вел. турніри"
+
+#: PlayerCareer.cs
+msgid "Total"
+msgstr "Усього"
+
+#. Explanation
+#: PlayerCareer.cs
+msgid "Big events are tier 1 tournaments and Majors, with the rating in those only. Qualifiers and scrims are left out everywhere."
+msgstr "«Вел. турніри» — це турніри тіру 1 і мейджори, рейтинг указано лише за них. Кваліфікації та скрими ніде не враховано."
+
+#. {0} = LastMatches.Most, {1} = player.Nick
+#: PlayerCareer.cs
+msgid "The last {0} matches {1} played in, with their rating over the whole match. Qualifiers and scrims are left out. Tournaments have a name if they are from this year."
+msgstr "Останні {0} матчів гравця {1} з рейтингом за весь матч. Кваліфікації та скрими не враховано. Назви мають лише турніри цього року."
+
+#. {0} = honour.Place
+#: PlayerCareer.cs
+msgid "#{0} in the world"
+msgstr "#{0} у світі"
+
+#: PlayerInDepth.cs StatFilters.cs
+msgid "This year"
+msgstr "Цей рік"
+
+#. Explanation
+#. {0} = InDepth.ReadBackTo
+#: PlayerInDepth.cs
+msgid "Still reading old maps, the newest first. So far back to {0}. The numbers change each time another year is ready."
+msgstr "Старі карти ще зчитуються, починаючи з найновіших. Поки що зчитано до цієї дати: {0}. Числа змінюються з кожним готовим роком."
+
+#. Explanation
+#: PlayerInDepth.cs
+msgid "Still reading the maps of this year."
+msgstr "Карти цього року ще зчитуються."
+
+#. Explanation
+#: PlayerInDepth.cs
+msgid "No maps yet."
+msgstr "Карт ще немає."
+
+#. Explanation
+#: PlayerInDepth.cs
+msgid "No maps yet this year."
+msgstr "Цього року карт ще немає."
+
+#. Below a number, keep it short
+#: PlayerInDepth.cs
+msgid "rounds"
+msgstr "раунди"
+
+#. Below a number, keep it short
+#. {0} = Written(First(total))
+#: PlayerInDepth.cs
+msgid "first to fight, average {0}"
+msgstr "перші в бою, у середньому {0}"
+
+#. Explanation
+#. {0} = EnoughMaps
+#: PlayerInDepth.cs
+msgid "The averages are of everyone with at least {0} maps."
+msgstr "Середні значення — для всіх, хто зіграв щонайменше {0} карт."
+
+#. Explanation
+#: PlayerInDepth.cs
+msgid "The averages are of everyone who played."
+msgstr "Середні значення — для всіх, хто грав."
+
+#. Explanation
+#: PlayerInDepth.cs
+msgid "First to fight means the first kill or the first death of a round, and the first kill wins that duel."
+msgstr "«Перші в бою» — це перше вбивство або перша смерть у раунді. Перше вбивство виграє цю дуель."
+
+#. Explanation
+#: PlayerInDepth.cs
+msgid "Rounds won are the team's, with this player in it. The game keeps kills and damage for a whole map only, so there is no rating for one side, pistol rounds or clutches. Trades and the time to a kill are left out, because skipped matches don't have them or make them up."
+msgstr "Виграні раунди — командні, з цим гравцем у складі. Гра зберігає вбивства та шкоду лише за всю карту, тому немає рейтингу за одну сторону, пістолетні раунди чи клатчі. Розмінів і часу до вбивства тут немає, бо в пропущених матчах їх не буває або вони вигадані."
+
+#. Explanation
+#: PlayerInDepth.cs
+msgid "Qualifiers and scrims are left out. A map counts on the day it was played, so a tournament around New Year can make the year differ from the other tabs."
+msgstr "Кваліфікації та скрими не враховано. Карта належить до дня, коли її зіграли, тому через турнір на Новий рік дані за рік можуть відрізнятися від інших вкладок."
+
+#: PlayerInDepth.cs
+msgid "Attack rounds won"
+msgstr "Виграні раунди в атаці"
+
+#: PlayerInDepth.cs
+msgid "Defence rounds won"
+msgstr "Виграні раунди в захисті"
+
+#: PlayerInDepth.cs
+msgid "Pistol rounds won"
+msgstr "Виграні пістолетні раунди"
+
+#: PlayerInDepth.cs
+msgid "Opening duels on attack"
+msgstr "Перші дуелі в атаці"
+
+#: PlayerInDepth.cs
+msgid "Opening duels on defence"
+msgstr "Перші дуелі в захисті"
+
+#. Explanation
+#. {0} = FewRounds, which is 20
+#: PlayerInDepth.cs
+msgid "The mark on each line is the average. The ends are the lowest and highest of those with at least {0} such rounds."
+msgstr "Позначка на кожній лінії — середнє. Краї шкали — найнижчий і найвищий показник серед тих, хто має щонайменше {0} таких раундів."
+
+#. Column title
+#: PlayerInDepth.cs
+msgid "Few rounds"
+msgstr "Мало раундів"
+
+#. Column title, at most 11 letters
+#. Column title, at most 10 letters
+#: PlayerInDepth.cs TacticResults.cs
+msgid "Rounds"
+msgstr "Раунди"
+
+#. Column title, at most 11 letters
+#. Column title, at most 8 letters
+#. Column title, at most 25 letters
+#: PlayerInDepth.cs StatisticsPage.cs TacticResults.cs WinRecord.cs
+msgid "Won"
+msgstr "Виграно"
+
+#. Column title, at most 11 letters
+#. Column title, at most 10 letters
+#: PlayerInDepth.cs
+msgid "Average"
+msgstr "Середнє"
+
+#. Explanation
+#. {0} = FewRounds, which is 20
+#: PlayerInDepth.cs
+msgid "These are grey because there are fewer than {0} rounds of each, so a little luck changes them a lot."
+msgstr "Вони сірі, бо кожного виду менш ніж {0} раундів, тож трохи везіння сильно їх змінює."
+
+#. Column title
+#. Column title, at most 12 letters
+#: PlayerInDepth.cs TacticResults.cs
+msgid "Map"
+msgstr "Карта"
+
+#. Column title, at most 12 letters
+#: PlayerInDepth.cs
+msgid "Attack won"
+msgstr "Вигр. атака"
+
+#. Column title, at most 12 letters
+#: PlayerInDepth.cs
+msgid "Defence won"
+msgstr "Вигр. захист"
+
+#. Explanation
+#. {0} = FewMaps, which is 5
+#: PlayerInDepth.cs
+msgid "A map played fewer than {0} times is grey, because one good or bad day decides those numbers."
+msgstr "Карта, зіграна менш ніж {0} разів, сіра, бо ці числа визначає один вдалий або невдалий день."
+
+#. Column title
+#: PlayerInDepth.cs StatisticsPage.cs
+msgid "Clutches"
+msgstr "Клатчі"
+
+#. {0} = opponents
+#: PlayerInDepth.cs
+msgid "1 against {0}"
+msgstr "1 проти {0}"
+
+#. Explanation
+#. {0} = FewRounds, which is 20
+#: PlayerInDepth.cs
+msgid "A kind of clutch played fewer than {0} times is grey, because one round more or less changes it a lot."
+msgstr "Вид клатчу, зіграний менш ніж {0} разів, сірий, бо один раунд більше чи менше сильно його змінює."
+
+#. Option in the menu
+#: PlayerStatisticsTab.cs
+msgid "New Statistics tab"
+msgstr "Нова вкладка статистики"
+
+#. Explanation under an option
+#: PlayerStatisticsTab.cs
+msgid "On a player's page: their numbers by kind of tournament and time, compared with everyone else, with every tournament and the last matches. Turn it off to get the game's own tab back."
+msgstr "На сторінці гравця: його статистика за типом турнірів і періодом у порівнянні з усіма іншими, а також усі турніри й останні матчі. Вимкніть, щоб повернути стандартну вкладку гри."
+
+#. Explanation
+#: PlayerStatisticsTab.cs StatisticsPage.cs
+msgid "Older tournaments are still being added up, so the numbers will change."
+msgstr "Старіші турніри ще підраховуються, тому цифри зміняться."
+
+#. Explanation
+#: PlayerStatisticsTab.cs
+msgid "No maps in these tournaments. Pick more events or a longer time."
+msgstr "На цих турнірах немає карт. Виберіть більше турнірів або довший період."
+
+#. {0} = line.MapsWon, {1} = line.Stats.Maps
+#: PlayerStatisticsTab.cs
+msgid "{0} of 1 map won."
+msgid_plural "{0} of {1} maps won."
+msgstr[0] "Виграно {0} з {1} карти."
+msgstr[1] "Виграно {0} з {1} карт."
+msgstr[2] "Виграно {0} з {1} карт."
+
+#. Explanation
+#. {0} = needed
+#: PlayerStatisticsTab.cs StatisticsPage.cs
+msgid "The mark is the average of everyone who played."
+msgid_plural "The mark is the average of everyone with at least {0} maps."
+msgstr[0] "Позначка — середнє серед усіх, хто зіграв щонайменше {0} карту."
+msgstr[1] "Позначка — середнє серед усіх, хто зіграв щонайменше {0} карти."
+msgstr[2] "Позначка — середнє серед усіх, хто зіграв щонайменше {0} карт."
+
+#: PlayerStatisticsTab.cs
+msgid "Major"
+msgstr "Мейджор"
+
+#: PlayerStatisticsTab.cs Tournaments.cs
+msgid "Tier 3"
+msgstr "Тір 3"
+
+#: PlayerStatisticsTab.cs Tournaments.cs
+msgid "Tier 4"
+msgstr "Тір 4"
+
+#: PlayerStatisticsTab.cs
+msgid "Tier"
+msgstr "Тір"
+
+#: PlayerStatisticsTab.cs StatisticsPage.cs
+msgid "HS"
+msgstr "HS"
+
+#. {0} = MostMatches, which is 20
+#: PlayerStatisticsTab.cs
+msgid "The last {0} matches in these tournaments. Click one for its details."
+msgstr "Останні матчі на цих турнірах ({0}). Натисніть на матч, щоб побачити подробиці."
+
+#. Explanation
+#: PlayerStatisticsTab.cs
+msgid "The graph starts once there are two tournaments. Pick more events or a longer time."
+msgstr "Графік з'явиться, коли турнірів буде щонайменше два. Виберіть більше турнірів або довший період."
+
+#. Heading
+#: Plugin.cs StatisticsPage.cs
+msgid "Players"
+msgstr "Гравці"
+
+#. Option in the menu
+#: Plugin.cs
+msgid "Rating closer to HLTV's"
+msgstr "Рейтинг, ближчий до HLTV"
+
+#. Explanation under an option
+#: Plugin.cs
+msgid "On Squad instead of KDA, on player, match and statistics pages, and for MVPs and the yearly top 20. Morale and prices keep using the game's own rating."
+msgstr "На сторінці «Склад» замість KDA, на сторінках гравців, матчів і статистики, а також для MVP і топ-20 року. Мораль і ціни й далі використовують рейтинг самої гри."
+
+#. Heading
+#. Column title
+#: Plugin.cs TeamPage.cs
+msgid "World ranking"
+msgstr "Світовий рейтинг"
+
+#. Option in the menu
+#: Plugin.cs
+msgid "Points before a match"
+msgstr "Очки перед матчем"
+
+#. Explanation under an option
+#: Plugin.cs
+msgid "Shows what a win or a loss would do to your points and place, in the window before a match."
+msgstr "Показує у вікні перед матчем, як перемога або поразка змінить ваші очки та місце."
+
+#. Name of a page in the menu, at most 22 letters
+#: Plugin.cs
+msgid "Look"
+msgstr "Вигляд"
+
+#. Option in the menu
+#: Plugin.cs
+msgid "Style"
+msgstr "Стиль"
+
+#. Choice in the options menu, at most 28 letters
+#: Plugin.cs
+msgid "System"
+msgstr "Системний"
+
+#. Explanation under an option
+#: Plugin.cs
+msgid "EM26 looks like the game. System is plain and calm. Every mod that uses Quality's menu follows it."
+msgstr "EM26 виглядає, як сама гра. «Системний» простий і спокійний. Його дотримуються всі моди, що використовують меню Quality."
+
+#. Option in the menu
+#: Plugin.cs
+msgid "Names in the left menu"
+msgstr "Назви в лівому меню"
+
+#. Explanation under an option
+#: Plugin.cs
+msgid "A name above each group of buttons on the left, such as Team and Market. The buttons get a little lower to make room."
+msgstr "Назва над кожною групою кнопок ліворуч, наприклад «Команда» і «Ринок». Кнопки трохи зсуваються вниз, щоб звільнити місце."
+
+#: Plugin.cs
+msgid "Market"
+msgstr "Ринок"
+
+#: Plugin.cs
+msgid "Competition"
+msgstr "Змагання"
+
+#: Plugin.cs
+msgid "Facilities"
+msgstr "Об'єкти"
+
+#: Plugin.cs
+msgid "Business"
+msgstr "Бізнес"
+
+#: Plugin.cs
+msgid "If you win"
+msgstr "Якщо виграєте"
+
+#: Plugin.cs
+msgid "If you lose"
+msgstr "Якщо програєте"
+
+#. Explanation
+#: Roster.cs
+msgid "Still reading past years, so players and dates can still be missing."
+msgstr "Минулі роки ще зчитуються, тому може бракувати гравців і дат."
+
+#. Explanation
+#. {0} = team.Name
+#: Roster.cs
+msgid "Nobody is known to have played for {0} since the career began."
+msgstr "{0}: невідомо, хто грав за команду від початку кар'єри."
+
+#. Explanation
+#. {0} = team.Name
+#: Roster.cs
+msgid "Nobody is known to have played for {0} in this time."
+msgstr "{0}: невідомо, хто грав за команду в цей період."
+
+#: Roster.cs
+msgid "In the five, or not known"
+msgstr "У п'ятірці або невідомо"
+
+#: Roster.cs
+msgid "In the five"
+msgstr "У п'ятірці"
+
+#: Roster.cs
+msgid "On the bench"
+msgstr "На лаві запасних"
+
+#: Roster.cs
+msgid "Only known to the month"
+msgstr "Відомо лише з точністю до місяця"
+
+#. Button, at most 28 letters
+#. {0} = players.Count
+#: Roster.cs
+msgid "Show all {0}"
+msgstr "Показати всіх ({0})"
+
+#. Explanation
+#: Roster.cs
+msgid "A bar that fades out has a start or end that isn't known or was before the career, and a paler bar comes from the monthly line-ups, so it is only right to the month."
+msgstr "Якщо смуга згасає, її початок або кінець невідомий чи був до початку кар'єри. Блідіша смуга походить зі щомісячних складів, тому точна лише до місяця."
+
+#: Roster.cs
+msgid "From:"
+msgstr "Початок:"
+
+#. {0} = stay.Start
+#. {0} = stay.End
+#: Roster.cs
+msgid "not known, in the line-up in {0}"
+msgstr "невідомо, у складі: {0}"
+
+#: Roster.cs
+msgid "before the career"
+msgstr "ще до кар'єри"
+
+#: Roster.cs
+msgid "not known"
+msgstr "невідомо"
+
+#: Roster.cs
+msgid "To:"
+msgstr "Кінець:"
+
+#. {0} = Length(stay.Start, stay.End)
+#: Roster.cs
+msgid "at least {0}"
+msgstr "щонайменше {0}"
+
+#. {0} = five
+#: Roster.cs
+msgid "In the five: {0}"
+msgstr "У п'ятірці: {0}"
+
+#. {0} = bench
+#: Roster.cs
+msgid "On the bench: {0}"
+msgstr "На лаві запасних: {0}"
+
+#. {0} = unknown
+#: Roster.cs
+msgid "Not known: {0}"
+msgstr "Невідомо: {0}"
+
+#. {0} = club
+#: Roster.cs
+msgid "Came on loan from {0}"
+msgstr "В оренді з {0}"
+
+#. {0} = played
+#: Roster.cs
+msgid "1 map in tournaments"
+msgid_plural "{0} maps in tournaments"
+msgstr[0] "{0} карта на турнірах"
+msgstr[1] "{0} карти на турнірах"
+msgstr[2] "{0} карт на турнірах"
+
+#. Explanation
+#: Runway.cs
+msgid "In months, at today's wages. A dash means no fixed costs."
+msgstr "У місяцях, за нинішніх зарплат. Риска означає, що постійних витрат немає."
+
+#: Runway.cs
+msgid "no fixed costs"
+msgstr "немає постійних витрат"
+
+#: Runway.cs
+msgid "less than a month at today's wages"
+msgstr "менш ніж місяць за нинішніх зарплат"
+
+#. {0} = left
+#: Runway.cs
+msgid "1 month at today's wages"
+msgid_plural "{0} months at today's wages"
+msgstr[0] "{0} місяць за нинішніх зарплат"
+msgstr[1] "{0} місяці за нинішніх зарплат"
+msgstr[2] "{0} місяців за нинішніх зарплат"
+
+#: SavedPlayers.cs
+msgid "has retired"
+msgstr "кар'єру завершено"
+
+#: SavedPlayers.cs
+msgid "no longer has a club"
+msgstr "більше не має клубу"
+
+#: SavedPlayers.cs
+msgid "up for loan"
+msgstr "доступний для оренди"
+
+#: SavedPlayers.cs
+msgid "up for sale"
+msgstr "виставлений на трансфер"
+
+#: SavedPlayers.cs
+msgid "wants to leave"
+msgstr "хоче піти"
+
+#. {0} = end
+#: SavedPlayers.cs
+msgid "contract ends on {0}"
+msgstr "контракт закінчується {0}"
+
+#. Email
+#. {0} = LinkFormatter.DisplayName(changed[0].Player)
+#: SavedPlayers.cs
+msgid "News about {0}"
+msgstr "Новини про гравця {0}"
+
+#. Email
+#. {0} = changed.Count
+#: SavedPlayers.cs
+msgid "News about 1 saved player"
+msgid_plural "News about {0} saved players"
+msgstr[0] "Новини про {0} збереженого гравця"
+msgstr[1] "Новини про {0} збережених гравців"
+msgstr[2] "Новини про {0} збережених гравців"
+
+#. Email
+#. {0} = string.Join("\n", lines)
+#: SavedPlayers.cs
+msgid "This changed for a player you saved in Scouting:\n\n{0}"
+msgstr "Зміни щодо гравця, якого ви зберегли у Скаутингу:\n\n{0}"
+
+#. Email
+#. {0} = string.Join("\n", lines)
+#: SavedPlayers.cs
+msgid "This changed for players you saved in Scouting:\n\n{0}"
+msgstr "Зміни щодо гравців, яких ви зберегли у Скаутингу:\n\n{0}"
+
+#: ScoutWishes.cs
+msgid "Europe (EU)"
+msgstr "Європа (EU)"
+
+#: ScoutWishes.cs
+msgid "CIS"
+msgstr "СНД (CIS)"
+
+#: ScoutWishes.cs
+msgid "Ukraine (UA)"
+msgstr "Україна (UA)"
+
+#: ScoutWishes.cs
+msgid "North America (NA)"
+msgstr "Північна Америка (NA)"
+
+#: ScoutWishes.cs
+msgid "Brazil (BR)"
+msgstr "Бразилія (BR)"
+
+#: ScoutWishes.cs
+msgid "South America (SA)"
+msgstr "Південна Америка (SA)"
+
+#: ScoutWishes.cs
+msgid "China (CN)"
+msgstr "Китай (CN)"
+
+#: ScoutWishes.cs
+msgid "Asia (ASIA)"
+msgstr "Азія (ASIA)"
+
+#: ScoutWishes.cs
+msgid "Oceania (OCE)"
+msgstr "Океанія (OCE)"
+
+#: ScoutWishes.cs
+msgid "Middle East and North Africa (MENA)"
+msgstr "Близький Схід і Північна Африка (MENA)"
+
+#: ScoutWishes.cs
+msgid "Other"
+msgstr "Інше"
+
+#: ScoutWishes.cs
+msgid "AWPer"
+msgstr "AWPer"
+
+#: ScoutWishes.cs
+msgid "Rifler"
+msgstr "Rifler"
+
+#: ScoutWishes.cs
+msgid "In-game leader"
+msgstr "Капітан (IGL)"
+
+#: ScoutWishes.cs
+msgid "Support"
+msgstr "Support"
+
+#: ScoutWishes.cs
+msgid "Lurker"
+msgstr "Lurker"
+
+#: ScoutWishes.cs
+msgid "Sniper"
+msgstr "Sniper"
+
+#. Heading
+#: ScoutWishes.cs
+msgid "Scout reports"
+msgstr "Звіти скаута"
+
+#. Option in the menu
+#: ScoutWishes.cs
+msgid "Tell the scout what you want"
+msgstr "Сказати скауту, кого шукати"
+
+#. Explanation under an option
+#: ScoutWishes.cs
+msgid "Limits the scout's report every 14 days to the players you pick here. If nobody fits, you get the usual list and the email says so. Tips in Talk stay as they are."
+msgstr "Раз на 14 днів скаут звітуватиме лише про гравців, яких ви виберете тут. Якщо ніхто не підходить, ви отримаєте звичайний список, і в листі це буде вказано. Поради в Розмові не змінюються."
+
+#. Explanation
+#: ScoutWishes.cs
+msgid "Regions, as on the Scouting page. Leave them all off for every region."
+msgstr "Регіони, як на сторінці «Скаутинг». Щоб підходив будь-який регіон, не вмикайте жодного."
+
+#. Option in the menu
+#: ScoutWishes.cs
+msgid "Age from"
+msgstr "Вік від"
+
+#. Choice in the options menu, at most 28 letters
+#: ScoutWishes.cs
+msgid "Any"
+msgstr "Будь-який"
+
+#. Option in the menu
+#: ScoutWishes.cs
+msgid "Age to"
+msgstr "Вік до"
+
+#. Explanation
+#: ScoutWishes.cs
+msgid "Roles. One of them is enough. Leave them all off for every role."
+msgstr "Ролі. Достатньо однієї з них. Щоб підходила будь-яка роль, не вмикайте жодної."
+
+#: StatFilters.cs
+msgid "Majors and tier 1"
+msgstr "Мейджори й тір 1"
+
+#: StatFilters.cs
+msgid "All events"
+msgstr "Усі турніри"
+
+#: StatFilters.cs
+msgid "Tier 3 and 4"
+msgstr "Тір 3 і 4"
+
+#: StatFilters.cs TacticResults.cs
+msgid "Last 12 months"
+msgstr "Останні 12 місяців"
+
+#: StatFilters.cs TacticResults.cs
+msgid "Last 3 months"
+msgstr "Останні 3 місяці"
+
+#: StatFilters.cs TacticResults.cs
+msgid "Last 6 months"
+msgstr "Останні 6 місяців"
+
+#: StatFilters.cs
+msgid "LAN and online"
+msgstr "LAN і онлайн"
+
+#: StatFilters.cs
+msgid "LAN"
+msgstr "LAN"
+
+#: StatFilters.cs
+msgid "Online"
+msgstr "Онлайн"
+
+#. {0} = Automatic(maps)
+#: StatFilters.cs
+msgid "Automatic ({0})"
+msgstr "Автоматично ({0})"
+
+#: StatFilters.cs
+msgid "Headshots"
+msgstr "Хедшоти"
+
+#: StatFilters.cs
+msgid "Maps won"
+msgstr "Виграні карти"
+
+#: StatisticsPage.cs TeamPage.cs
+msgid "Overview"
+msgstr "Огляд"
+
+#. Button, at most 28 letters
+#: StatisticsPage.cs
+msgid "Compare"
+msgstr "Порівняти"
+
+#: StatisticsPage.cs
+msgid "KPR"
+msgstr "KPR"
+
+#: StatisticsPage.cs
+msgid "Opening"
+msgstr "Дуелі"
+
+#: StatisticsPage.cs
+msgid "AWP"
+msgstr "AWP"
+
+#. Option in the menu
+#: StatisticsPage.cs
+msgid "New Statistics page"
+msgstr "Нова сторінка статистики"
+
+#. Explanation under an option
+#: StatisticsPage.cs
+msgid "The best players and teams by kind of tournament and time, the leaders in each number, and two players side by side. Turn it off to get the game's own page back."
+msgstr "Найкращі гравці й команди за типом турнірів і періодом, лідери за кожним показником і порівняння двох гравців поруч. Вимкніть, щоб повернути стандартну сторінку гри."
+
+#: StatisticsPage.cs
+msgid "Events"
+msgstr "Турніри"
+
+#: StatisticsPage.cs
+msgid "Time"
+msgstr "Період"
+
+#: StatisticsPage.cs
+msgid "LAN or online"
+msgstr "LAN чи онлайн"
+
+#: StatisticsPage.cs
+msgid "At least"
+msgstr "Щонайменше"
+
+#: StatisticsPage.cs
+msgid "AWPers"
+msgstr "AWPer'и"
+
+#: StatisticsPage.cs
+msgid "Riflers"
+msgstr "Rifler'и"
+
+#: StatisticsPage.cs
+msgid "In-game leaders"
+msgstr "Капітани (IGL)"
+
+#: StatisticsPage.cs
+msgid "Any age"
+msgstr "Будь-який вік"
+
+#: StatisticsPage.cs
+msgid "21 or younger"
+msgstr "21 рік і молодші"
+
+#: StatisticsPage.cs
+msgid "18 or younger"
+msgstr "18 років і молодші"
+
+#. {0} = needed
+#: StatisticsPage.cs
+msgid "Nobody has played in these tournaments. Pick more events or a longer time."
+msgid_plural "Nobody has played {0} maps in these tournaments. Pick more events, a longer time or fewer maps."
+msgstr[0] "На цих турнірах ніхто не зіграв {0} карти. Виберіть більше турнірів, довший період або менше карт."
+msgstr[1] "На цих турнірах ніхто не зіграв {0} карт. Виберіть більше турнірів, довший період або менше карт."
+msgstr[2] "На цих турнірах ніхто не зіграв {0} карт. Виберіть більше турнірів, довший період або менше карт."
+
+#. {0} = needed
+#: StatisticsPage.cs
+msgid "No team has played in these tournaments. Pick more events or a longer time."
+msgid_plural "No team has played {0} maps in these tournaments. Pick more events, a longer time or fewer maps."
+msgstr[0] "На цих турнірах жодна команда не зіграла {0} карти. Виберіть більше турнірів, довший період або менше карт."
+msgstr[1] "На цих турнірах жодна команда не зіграла {0} карт. Виберіть більше турнірів, довший період або менше карт."
+msgstr[2] "На цих турнірах жодна команда не зіграла {0} карт. Виберіть більше турнірів, довший період або менше карт."
+
+#. Column title
+#: StatisticsPage.cs
+msgid "Top teams"
+msgstr "Найкращі команди"
+
+#. Explanation
+#. {0} = answer.Events, {1} = answer.Maps, {2} = people.Count
+#: StatisticsPage.cs
+msgid "Counted here: {0} tournaments, {1} maps, {2} players with enough maps. Qualifiers and scrims are left out."
+msgstr "Тут враховано: турнірів — {0}, карт — {1}, гравців із достатньою кількістю карт — {2}. Кваліфікації та скрими не враховано."
+
+#: StatisticsPage.cs
+msgid "Best aged 21 or younger"
+msgstr "Найкращий до 21 року"
+
+#. Column title
+#: StatisticsPage.cs
+msgid "Leaders"
+msgstr "Лідери"
+
+#: StatisticsPage.cs
+msgid "Nobody with this role and age has enough maps. Pick another role or age, more events or fewer maps."
+msgstr "Ніхто з такою роллю і такого віку не має достатньо карт. Виберіть іншу роль чи вік, більше турнірів або менше карт."
+
+#. {0} = listed.Count
+#: StatisticsPage.cs
+msgid "1 player"
+msgid_plural "{0} players"
+msgstr[0] "{0} гравець"
+msgstr[1] "{0} гравці"
+msgstr[2] "{0} гравців"
+
+#. {0} = player.Age
+#: StatisticsPage.cs
+msgid "Age {0}"
+msgstr "Вік: {0}"
+
+#: StatisticsPage.cs TacticResults.cs
+msgid "Attack"
+msgstr "Атака"
+
+#: StatisticsPage.cs TacticResults.cs
+msgid "Defence"
+msgstr "Захист"
+
+#: StatisticsPage.cs
+msgid "Pistols"
+msgstr "Пістол."
+
+#: StatisticsPage.cs
+msgid "Titles"
+msgstr "Титули"
+
+#. {0} = listed.Count
+#: StatisticsPage.cs
+msgid "1 team"
+msgid_plural "{0} teams"
+msgstr[0] "{0} команда"
+msgstr[1] "{0} команди"
+msgstr[2] "{0} команд"
+
+#. {0} = place
+#: StatisticsPage.cs
+msgid "World rank #{0}"
+msgstr "Місце у світі: {0}"
+
+#: StatisticsPage.cs
+msgid "Not ranked"
+msgstr "Поза рейтингом"
+
+#. Below a number, keep it short
+#: StatisticsPage.cs
+msgid "titles"
+msgstr "титули"
+
+#. Button, at most 28 letters
+#: StatisticsPage.cs
+msgid "Team page"
+msgstr "Сторінка команди"
+
+#. Explanation
+#: StatisticsPage.cs
+msgid "Only one player has played in these tournaments. Pick more events or a longer time."
+msgstr "На цих турнірах грав лише один гравець. Виберіть більше турнірів або довший період."
+
+#. Explanation
+#. {0} = needed
+#: StatisticsPage.cs
+msgid "Someone here hasn't played in these tournaments."
+msgid_plural "Someone here has fewer than {0} maps, so these numbers don't mean much yet."
+msgstr[0] "Хтось тут має менше ніж {0} карту, тому ці цифри ще мало про що говорять."
+msgstr[1] "Хтось тут має менше ніж {0} карти, тому ці цифри ще мало про що говорять."
+msgstr[2] "Хтось тут має менше ніж {0} карт, тому ці цифри ще мало про що говорять."
+
+#: StatisticsPage.cs
+msgid "Search for a player"
+msgstr "Пошук гравця"
+
+#. Title of a window
+#: StopSkip.cs
+msgid "Why the skip stopped"
+msgstr "Чому пропуск зупинився"
+
+#. Heading
+#: StopSkip.cs
+msgid "Stop the skip when..."
+msgstr "Зупинити пропуск, якщо..."
+
+#. Explanation
+#: StopSkip.cs
+msgid "A message says why. Each reason stops once for each person or budget, and again if it was settled and comes back. Write amounts such as 50000, 200K or 1.5M, or leave them empty for no stop."
+msgstr "Причину пояснить повідомлення. Кожна причина зупиняє один раз для кожної людини чи бюджету і ще раз, якщо все владналося, а потім повторилося. Пишіть суми так: 50000, 200K або 1.5M. Залиште поле порожнім, щоб не зупиняти."
+
+#. {0} = budget.Name
+#: StopSkip.cs
+msgid "{0} falls below"
+msgstr "{0} опуститься нижче ніж"
+
+#. {0} = _budgets.First(b => IsMistake(b.Below)).Below.Value
+#: StopSkip.cs
+msgid "\"{0}\" isn't an amount Quality can read, so the skip doesn't stop for it."
+msgstr "Quality не може прочитати суму «{0}», тому пропуск через неї не зупиниться."
+
+#. Option in the menu
+#: StopSkip.cs
+msgid "A contract is about to end"
+msgstr "Скоро закінчиться контракт"
+
+#. Explanation under an option
+#: StopSkip.cs
+msgid "Players and staff, in the main team and the academy. The CEO is left out, because the game renews that contract itself."
+msgstr "Гравці та персонал основного складу й академії. Ген. директора не враховано, бо його контракт гра продовжує сама."
+
+#: StopSkip.cs
+msgid "A promise is about to run out"
+msgstr "Скоро спливе обіцянка"
+
+#. Option in the menu
+#: StopSkip.cs
+msgid "Days left"
+msgstr "Залишилося днів"
+
+#. Option in the menu
+#: StopSkip.cs
+msgid "A player's mood falls too low"
+msgstr "Настрій гравця впаде занадто низько"
+
+#. Explanation under an option
+#: StopSkip.cs
+msgid "Players in the main team and the academy."
+msgstr "Гравці основного складу й академії."
+
+#. Option in the menu
+#: StopSkip.cs
+msgid "Below"
+msgstr "Нижче"
+
+#. Explanation under an option
+#: StopSkip.cs
+msgid "The game's own steps, from low to high."
+msgstr "Рівні самої гри, від низького до високого."
+
+#: StopSkip.cs
+msgid "Crushed"
+msgstr "Пригнічений"
+
+#: StopSkip.cs
+msgid "Burnout"
+msgstr "Вигорання"
+
+#: StopSkip.cs
+msgid "Irritated"
+msgstr "Роздратований"
+
+#: StopSkip.cs
+msgid "Depressed"
+msgstr "Депресивний"
+
+#: StopSkip.cs
+msgid "Nervous"
+msgstr "Нервовий"
+
+#: StopSkip.cs
+msgid "Focused"
+msgstr "Зосереджений"
+
+#: StopSkip.cs
+msgid "Calm"
+msgstr "Спокійний"
+
+#: StopSkip.cs
+msgid "Happy"
+msgstr "Щасливий"
+
+#: StopSkip.cs
+msgid "Motivated"
+msgstr "Мотивований"
+
+#: StopSkip.cs
+msgid "Charged"
+msgstr "Заряджений"
+
+#. {0} = (now < 0 ? "-" : ""), {1} = Math.Abs(now), {2} = limit
+#: StopSkip.cs
+msgid "{0}${1}, below ${2}"
+msgstr "{0}${1}, нижче ніж ${2}"
+
+#. {0} = ending.Role, {1} = ending.Until, {2} = ending.In
+#: StopSkip.cs
+msgid "{0}, contract ends on {1}, within {2}"
+msgstr "{0}, контракт закінчується {1}, не пізніше ніж через {2}"
+
+#. {0} = end, {1} = ComingUp.DaysLeft(left)
+#: StopSkip.cs
+msgid "your promise runs out on {0} ({1})"
+msgstr "ваша обіцянка спливає {0} ({1})"
+
+#. {0} = NameOf(mood.CurrentStatus), {1} = NameOf(_mood.Value)
+#: StopSkip.cs
+msgid "mood is {0}, below {1}"
+msgstr "настрій: {0}, нижче ніж «{1}»"
+
+#: StopSkip.cs
+msgid "Skip stopped"
+msgstr "Пропуск зупинено"
+
+#: StopSkip.cs
+msgid "Open page"
+msgstr "Відкрити сторінку"
+
+#: StopSkip.cs
+msgid "Show all"
+msgstr "Показати все"
+
+#. Title of a window
+#: Summary.cs
+msgid "Your skip"
+msgstr "Ваш пропуск"
+
+#. Heading
+#: Summary.cs
+msgid "After a skip"
+msgstr "Після пропуску"
+
+#. Option in the menu
+#: Summary.cs
+msgid "Show a summary"
+msgstr "Показувати підсумок"
+
+#. Choice in the options menu, at most 28 letters
+#: Summary.cs
+msgid "Short message"
+msgstr "Коротке повідомлення"
+
+#. Choice in the options menu, at most 28 letters
+#: Summary.cs
+msgid "Full summary"
+msgstr "Повний підсумок"
+
+#. Choice in the options menu, at most 28 letters
+#: Summary.cs
+msgid "Nothing"
+msgstr "Нічого"
+
+#. Explanation under an option
+#: Summary.cs
+msgid "The message has a button for the full summary."
+msgstr "У повідомленні є кнопка для повного підсумку."
+
+#. Option in the menu
+#: Summary.cs
+msgid "Last skip"
+msgstr "Останній пропуск"
+
+#. Button, at most 28 letters
+#: Summary.cs
+msgid "Show summary"
+msgstr "Показати підсумок"
+
+#. {0} = ending
+#: Summary.cs
+msgid "A contract is running out"
+msgid_plural "{0} contracts are running out"
+msgstr[0] "Скоро спливає {0} контракт"
+msgstr[1] "Скоро спливають {0} контракти"
+msgstr[2] "Скоро спливає {0} контрактів"
+
+#. {0} = Days(report.Days)
+#: Summary.cs
+msgid "{0} skipped"
+msgstr "Пропущено: {0}"
+
+#. {0} = report.Done.Count
+#: Summary.cs
+msgid "{0} handled for you"
+msgstr "Зроблено за вас: {0}"
+
+#. Explanation
+#. {0} = report.From, {1} = report.To, {2} = Days(report.Days)
+#: Summary.cs
+msgid "{0} to {1}, {2}."
+msgstr "З {0} до {1}, {2}."
+
+#. Explanation
+#: Summary.cs
+msgid "No change."
+msgstr "Без змін."
+
+#. {0} = DataTeams.Get(first ? match.Team1Id : match.Team2Id)?.Name, {1} = DataTeams.Get(first ? match.Team2Id : match.Team1Id)?.Name
+#: Summary.cs
+msgid "{0} against {1}"
+msgstr "{0} проти {1}"
+
+#. {0} = us, {1} = them
+#: Summary.cs
+msgid "Won {0}-{1}"
+msgstr "Перемога {0}-{1}"
+
+#. {0} = us, {1} = them
+#: Summary.cs
+msgid "Lost {0}-{1}"
+msgstr "Поразка {0}-{1}"
+
+#. Explanation
+#: Summary.cs
+msgid "None played."
+msgstr "Матчів не було."
+
+#. Heading
+#: Summary.cs
+msgid "Contracts running out"
+msgstr "Контракти, що спливають"
+
+#. {0} = e.In
+#: Summary.cs
+msgid "in {0}"
+msgstr "через {0}"
+
+#. Heading
+#: Summary.cs
+msgid "Handled for you"
+msgstr "Зроблено за вас"
+
+#. Explanation
+#. {0} = same.Key, {1} = same.Count()
+#: Summary.cs
+msgid "{0} (1 time)"
+msgid_plural "{0} ({1} times)"
+msgstr[0] "{0} ({1} раз)"
+msgstr[1] "{0} ({1} рази)"
+msgstr[2] "{0} ({1} разів)"
+
+#. Explanation
+#: Summary.cs
+msgid "Nothing needed an answer."
+msgstr "Ніщо не потребувало відповіді."
+
+#: TacticResults.cs
+msgid "Last month"
+msgstr "Останній місяць"
+
+#: TacticResults.cs
+msgid "Pistol"
+msgstr "Пістолетний"
+
+#: TacticResults.cs
+msgid "Eco"
+msgstr "Еко"
+
+#: TacticResults.cs
+msgid "Force buy"
+msgstr "Форс-бай"
+
+#: TacticResults.cs
+msgid "Semi-buy"
+msgstr "Напівзакуп"
+
+#: TacticResults.cs
+msgid "Full buy"
+msgstr "Повний закуп"
+
+#. Option in the menu
+#: TacticResults.cs
+msgid "How your tactics do"
+msgstr "Як працюють ваші тактики"
+
+#: TacticResults.cs
+msgid "Tactic results"
+msgstr "Результати тактик"
+
+#. Heading
+#: TacticResults.cs
+msgid "Tactics"
+msgstr "Тактики"
+
+#. Explanation under an option
+#: TacticResults.cs
+msgid "A page below Strategies with how often each tactic wins rounds, by map, side and what the opponent bought. Only counts matches you watched."
+msgstr "Сторінка під «Стратегіями», яка показує, як часто кожна тактика виграє раунди: за картою, стороною та закупівлею суперника. Враховує лише матчі, які ви дивилися."
+
+#. Explanation
+#: TacticResults.cs
+msgid "Still counting rounds."
+msgstr "Раунди ще рахуються."
+
+#: TacticResults.cs
+msgid "All maps"
+msgstr "Усі карти"
+
+#. Explanation
+#: TacticResults.cs
+msgid "No rounds from watched matches in this period."
+msgstr "За цей період немає раундів із переглянутих матчів."
+
+#. Explanation
+#. {0} = _skipped
+#: TacticResults.cs
+msgid "1 round from skipped matches is left out. There the game works out the round first and then notes down one of your tactics at random, so it says nothing about the tactic."
+msgid_plural "{0} rounds from skipped matches are left out. There the game works out the round first and then notes down one of your tactics at random, so it says nothing about the tactic."
+msgstr[0] "{0} раунд із пропущених матчів не враховано. У них гра спершу визначає результат раунду, а потім навмання записує одну з ваших тактик, тому про тактику це нічого не говорить."
+msgstr[1] "{0} раунди з пропущених матчів не враховано. У них гра спершу визначає результат раунду, а потім навмання записує одну з ваших тактик, тому про тактику це нічого не говорить."
+msgstr[2] "{0} раундів із пропущених матчів не враховано. У них гра спершу визначає результат раунду, а потім навмання записує одну з ваших тактик, тому про тактику це нічого не говорить."
+
+#. Explanation
+#: TacticResults.cs
+msgid "Practice matches you watched count too. The game keeps the last 30,000 rounds of all your careers together, so the oldest can be missing."
+msgstr "Тренувальні матчі, які ви дивилися, теж враховано. Гра зберігає останні 30 000 раундів усіх ваших кар'єр разом, тому найстаріших може бракувати."
+
+#. Explanation
+#: TacticResults.cs
+msgid "No rounds on this side."
+msgstr "На цій стороні раундів немає."
+
+#. Column title
+#: TacticResults.cs
+msgid "Tactic"
+msgstr "Тактика"
+
+#: TacticResults.cs
+msgid "Deleted tactic"
+msgstr "Видалена тактика"
+
+#. Explanation
+#. {0} = FewRounds, which is 20
+#: TacticResults.cs
+msgid "The last five columns are the rounds won against what the opponent bought. Numbers from fewer than {0} rounds are grey and stay at the bottom when you sort by them."
+msgstr "Останні п'ять стовпців — це раунди, виграні проти різних закупівель суперника. Числа менш ніж за {0} раундів сірі й залишаються внизу, коли ви за ними сортуєте."
+
+#: TeamPage.cs
+msgid "Roster"
+msgstr "Склад"
+
+#: TeamPage.cs
+msgid "Trophies"
+msgstr "Трофеї"
+
+#. {0} = ErsHistory.TeamOf(page).Name
+#: TeamPage.cs
+msgid "{0}: overview"
+msgstr "{0}: огляд"
+
+#. Option in the menu
+#: TeamPage.cs
+msgid "Team overview"
+msgstr "Огляд команди"
+
+#. Explanation under an option
+#: TeamPage.cs
+msgid "A page about any team, with its line-up, ranking, matches, roster over the years and trophies. Open it with Overview on Squad or beside the ERS graph on Organization and Statistics."
+msgstr "Сторінка про будь-яку команду: її п'ятірка, рейтинг, матчі, склад за роками та трофеї. Відкрийте її кнопкою «Огляд» на сторінці «Склад» або біля графіка ERS на сторінках «Організація» і «Статистика»."
+
+#. Explanation
+#: TeamPage.cs
+msgid "No trophies yet."
+msgstr "Трофеїв ще немає."
+
+#. Explanation
+#: TeamPage.cs
+msgid "Nobody is in the line-up."
+msgstr "У складі нікого немає."
+
+#. Explanation
+#: TeamPage.cs
+msgid "The game notes the ranking once a month, so the time in the top 30 is in months and not in weeks."
+msgstr "Гра записує рейтинг раз на місяць, тому час у топ-30 вказано в місяцях, а не в тижнях."
+
+#. {0} = there, {1} = months.Count
+#: TeamPage.cs
+msgid "{0} of 1 month"
+msgid_plural "{0} of {1} months"
+msgstr[0] "{0} з {1} місяця"
+msgstr[1] "{0} з {1} місяців"
+msgstr[2] "{0} з {1} місяців"
+
+#. {0} = top
+#: TeamPage.cs
+msgid "{0} so far"
+msgstr "поки що {0}"
+
+#: TeamPage.cs
+msgid "World rank"
+msgstr "Місце у світі"
+
+#. {0} = Top, which is 30
+#: TeamPage.cs
+msgid "In the top {0}"
+msgstr "У топ-{0}"
+
+#: TeamPage.cs
+msgid "Average age"
+msgstr "Середній вік"
+
+#: TeamPage.cs
+msgid "Coach"
+msgstr "Тренер"
+
+#: TeamPage.cs
+msgid "No maps this year"
+msgstr "Цього року карт немає"
+
+#. {0} = year.Rating
+#: TeamPage.cs
+msgid "Rating {0} this year"
+msgstr "Рейтинг {0} цього року"
+
+#. Explanation
+#: TeamPage.cs
+msgid "No coming matches yet. A team that goes through to the next stage of a tournament is listed again once that stage has started."
+msgstr "Майбутніх матчів ще немає. Команда, яка виходить до наступного етапу турніру, знову з'явиться у списку, коли цей етап розпочнеться."
+
+#. Column title
+#: TeamPage.cs
+msgid "Coming match"
+msgstr "Майбутній матч"
+
+#. Column title, at most 12 letters
+#: TeamPage.cs
+msgid "Format"
+msgstr "Формат"
+
+#: TeamPage.cs
+msgid "Not drawn yet"
+msgstr "Ще без жеребкування"
+
+#. {0} = (int)maps
+#: TeamPage.cs
+msgid "Best of {0}"
+msgstr "Best of {0}"
+
+#. Explanation
+#: TeamPage.cs
+msgid "Without a format, the date is the day the tournament starts."
+msgstr "Якщо формату немає, дата — це день початку турніру."
+
+#. {0} = LastMatches.Most
+#: TeamPage.cs
+msgid "The last {0} matches. Qualifiers and scrims are left out."
+msgstr "Останні {0} матчів. Кваліфікації та скрими не враховано."
+
+#. {0} = tournament.Name
+#: TeamPage.cs
+msgid "{0}, if they qualify"
+msgstr "{0}, якщо пройдуть кваліфікацію"
+
+#: TeamPage.cs
+msgid "Nothing won yet. This page lists Majors, tier 1 and tier 2 wins, and second places in tier 2."
+msgstr "Ще нічого не виграно. На цій сторінці показано мейджори, перемоги в тірі 1 і тірі 2 та другі місця в тірі 2."
+
+#. Explanation
+#. {0} = older
+#: TeamPage.cs
+msgid "The game doesn't say which tournaments 1 older win was in, so it isn't listed."
+msgid_plural "The game doesn't say which tournaments {0} older wins were in, so they aren't listed."
+msgstr[0] "Гра не вказує турнір для {0} давнішої перемоги, тому її немає у списку."
+msgstr[1] "Гра не вказує турніри для {0} давніших перемог, тому їх немає у списку."
+msgstr[2] "Гра не вказує турніри для {0} давніших перемог, тому їх немає у списку."
+
+#. Explanation
+#: Tournaments.cs
+msgid "Answers invitations when you press Continue or skip. A team can only be in one tournament at a time, so better tiers come first. If both teams are invited to the same one, the main team gets it, unless a cheat lets both in."
+msgstr "Відповідає на запрошення, коли ви натискаєте «Продовжити» або пропускаєте дні. Команда може грати лише на одному турнірі водночас, тому кращі тіри мають перевагу. Якщо на той самий турнір запрошено обидві команди, грає основний склад, якщо тільки чит не допускає обидві."
+
+#. Option in the menu
+#: Tournaments.cs
+msgid "Wait for a better tier"
+msgstr "Чекати на кращий тір"
+
+#. Explanation under an option
+#: Tournaments.cs
+msgid "Skips a tournament if a better tier you accept opens within this time and the two would clash."
+msgstr "Пропускає турнір, якщо за цей час відкриється турнір кращого тіру, який ви приймаєте, і вони перетнуться."
+
+#. Title of a window
+#: Welcome.cs
+msgid "Welcome to Quality"
+msgstr "Вітаємо у Quality"
+
+#. Option in the menu
+#: Welcome.cs
+msgid "Answer the simplest prompts for me"
+msgstr "Відповідати за мене на найпростіші запити"
+
+#. Button, at most 28 letters
+#: Welcome.cs
+msgid "Quick setup"
+msgstr "Швидке налаштування"
+
+#. Explanation
+#: Welcome.cs
+msgid "Quality can answer routine prompts for you when you press Continue or skip, and it adds ratings, statistics and new pages. It answers nothing until you choose it. You find everything under Settings, then Quality."
+msgstr "Quality може відповідати за вас на звичайні запити, коли ви натискаєте «Продовжити» або пропускаєте дні, а також додає рейтинги, статистику й нові сторінки. Мод ні на що не відповідає, доки ви самі цього не виберете. Усе це можна знайти в «Налаштуваннях», у розділі Quality."
+
+#. Explanation under an option
+#: Welcome.cs
+msgid "Sets three answers. Income and sponsor emails: Confirm. Sponsor goal rewards: Claim. Sick or injured: Acknowledge. They cost nothing, and everything else stays on \"Ask me\"."
+msgstr "Установлює три відповіді. «Листи про доходи та спонсорів»: «Підтвердити». «Нагороди за цілі спонсорів»: «Отримати». «Хвороба або травма»: «Взяти до відома». Вони нічого не коштують, а для всього іншого залишається «Запитати мене»."
+
+#. Option in the menu
+#: Welcome.cs
+msgid "Pick each answer myself"
+msgstr "Вибрати кожну відповідь самостійно"
+
+#. Button, at most 28 letters
+#: Welcome.cs
+msgid "Choose myself"
+msgstr "Вибрати самостійно"
+
+#. Explanation under an option
+#: Welcome.cs
+msgid "Opens Quality's options."
+msgstr "Відкриває опції Quality."
+
+#. Option in the menu
+#: Welcome.cs
+msgid "Leave it as it is"
+msgstr "Залишити як є"
+
+#. Button, at most 28 letters
+#: Welcome.cs
+msgid "Keep asking me"
+msgstr "Запитувати мене й далі"
+
+#. Explanation under an option
+#: Welcome.cs
+msgid "Changes nothing. You still get every prompt, and can choose answers later."
+msgstr "Нічого не змінює. Ви й далі отримуватимете всі запити й зможете вибрати відповіді пізніше."
+
+#: WinChance.cs
+msgid "Team power"
+msgstr "Сила команди"
+
+#: WinChance.cs
+msgid "Home advantage"
+msgstr "Домашня перевага"
+
+#: WinChance.cs
+msgid "Form"
+msgstr "Форма"
+
+#: WinChance.cs
+msgid "Language cohesion"
+msgstr "Мовна зіграність"
+
+#: WinChance.cs
+msgid "Recent results"
+msgstr "Останні результати"
+
+#: WinChance.cs
+msgid "Prestige"
+msgstr "Престиж"
+
+#: WinChance.cs
+msgid "A cheat or another mod changes this match, so the game's own numbers wouldn't explain it."
+msgstr "Чит або інший мод змінює цей матч, тому числа самої гри його не пояснять."
+
+#: WinChance.cs
+msgid "The game's numbers couldn't be read. The log says why."
+msgstr "Не вдалося прочитати числа гри. Причина в лог-файлі."
+
+#. Explanation
+#. {0} = ours, {1} = _limit
+#: WinChance.cs
+msgid "The game adds up these points for each map and turns them into the percentage. Plus is good for {0}. Everything except team power and home advantage counts for at most {1} points together."
+msgstr "Гра додає ці очки для кожної карти й перетворює їх на відсоток. Плюс — на користь команди {0}. Усе, крім сили команди та домашньої переваги, разом дає щонайбільше {1} очок."
+
+#. Column title
+#: WinChance.cs
+msgid "Difference"
+msgstr "Різниця"
+
+#. Explanation
+#: WinChance.cs
+msgid "Added on each map. All maps of the pool are here, because this doesn't tell which ones will be played."
+msgstr "Додається на кожній карті. Тут усі карти пулу, бо звідси не видно, які з них зіграють."
+
+#. Column title, at most 25 letters
+#: WinChance.cs
+msgid "Map training"
+msgstr "Тренування карти"
+
+#. Column title, at most 25 letters
+#: WinChance.cs
+msgid "Favourite map"
+msgstr "Улюблена карта"
+
+#. Explanation
+#. {0} = played, {1} = Enough, which is 10, {2} = notes.ChancesFrom
+#: WinRecord.cs
+msgid "{0} of the {1} matches needed to compare the game's win chance with your results have been counted since {2}."
+msgstr "Враховано {0} з {1} матчів, потрібних, щоб порівняти розрахований грою шанс на перемогу з вашими результатами. Відлік з {2}."
+
+#. Explanation
+#. {0} = notes.ChancesFrom
+#: WinRecord.cs
+msgid "Your main team's matches since {0}. Expected is how many wins the game's chances add up to. A few matches can be far off by luck alone."
+msgstr "Матчі вашого основного складу з {0}. «Очікувано» — це скільки перемог випливає із шансів гри. Кілька матчів можуть сильно відхилятися просто через везіння."
+
+#. Column title, at most 24 letters
+#: WinRecord.cs
+msgid "Win chance"
+msgstr "Шанс на перемогу"
+
+#. Column title
+#: WinRecord.cs
+msgid "Expected"
+msgstr "Очікувано"
+
+#. {0} = step * 10, {1} = step * 10 + 10
+#: WinRecord.cs
+msgid "{0}% to {1}%"
+msgstr "{0}–{1}%"
+
+#: WinRecord.cs
+msgid "All"
+msgstr "Усі"

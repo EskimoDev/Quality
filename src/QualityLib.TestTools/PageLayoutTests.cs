@@ -15,7 +15,46 @@ internal static class PageLayoutTests
     internal static void Register()
     {
         BuiltIn("page layout: Hall of fame leaves room for Settings and Escape goes back", Mod, SideMenu);
+        BuiltIn("page layout: names above the groups on the left", Mod, Sections);
         BuiltIn("page layout: team buttons open the right team and history has a taller graph", Mod, TeamGraphs);
+    }
+
+    private static IEnumerable<Wait> Sections()
+    {
+        GamePages.Open("home");
+        yield return PageReady("home", 0.5f);
+        var buttons = MainWindows._instance._topLogo._allLeftButtons.Where(b => b != null).Select(b => b.GetComponent<RectTransform>()).ToArray();
+        var menu = buttons.First(b => b.name == "home").parent;
+        RectTransform[] Names() => menu.GetComponentsInChildren<RectTransform>().Where(r => r.name == "QualitySection").ToArray();
+        float Top(RectTransform rect) => menu.InverseTransformPoint(rect.TransformPoint(new Vector3(0f, rect.rect.yMax))).y;
+        float Bottom(RectTransform rect) => menu.InverseTransformPoint(rect.TransformPoint(new Vector3(0f, rect.rect.yMin))).y;
+
+        Set(Mod, "HallOfFame", false);
+        Set(Mod, "MenuSections", false);
+        yield return Wait.Pause(0.2f);
+        Same(0, Names().Length, "names with the option off");
+        var before = buttons.Where(b => b.gameObject.activeInHierarchy).Select(b => (b.name, Top: Mathf.Round(Top(b)), Bottom: Mathf.Round(Bottom(b)))).ToList();
+
+        foreach (var hall in new[] { false, true })
+        {
+            Set(Mod, "HallOfFame", hall);
+            Set(Mod, "MenuSections", true);
+            yield return Wait.Pause(0.2f);
+            foreach (var first in new[] { "squad", "scouting", "tournaments", "basecamp", "sponsors" })
+            {
+                var button = buttons.First(b => b.name == first);
+                Same(1, Names().Count(n => Mathf.Abs(Bottom(n) - Top(button)) < 2f), $"names right above {first}, Hall of fame {hall}");
+            }
+            var shown = buttons.Where(b => b.gameObject.activeInHierarchy).Concat(Names()).OrderByDescending(Top).ToList();
+            foreach (var (above, below) in shown.Zip(shown.Skip(1), (a, b) => (a, b)))
+                Check(Bottom(above) + 0.5f >= Top(below), $"{above.name} overlaps {below.name}, Hall of fame {hall}");
+            Check(buttons.Where(b => b.gameObject.activeInHierarchy).All(b => b.rect.height > 36f), $"the buttons got too low to click, Hall of fame {hall}");
+        }
+
+        Set(Mod, "HallOfFame", false);
+        Set(Mod, "MenuSections", false);
+        yield return Wait.Pause(0.2f);
+        Same(string.Join(", ", before), string.Join(", ", buttons.Where(b => b.gameObject.activeInHierarchy).Select(b => (b.name, Top: Mathf.Round(Top(b)), Bottom: Mathf.Round(Bottom(b))))), "the menu after turning the names off");
     }
 
     private static IEnumerable<Wait> SideMenu()
@@ -31,6 +70,7 @@ internal static class PageLayoutTests
         var parent = settings.parent;
         var spacers = Enumerable.Range(0, parent.childCount).Select(i => parent.GetChild(i))
             .Where(t => t.name.StartsWith("------spacer")).Select(t => t.GetComponent<RectTransform>()).ToArray();
+        Set(Mod, "MenuSections", false); // Those need the space themselves.
         Set(Mod, "HallOfFame", false);
         yield return Wait.Pause(0f);
         Check(!buttons.Any(b => b != null && b.name == Hall && b.gameObject.activeInHierarchy), "Hall of fame stayed visible when turned off");

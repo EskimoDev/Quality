@@ -16,10 +16,10 @@ internal static class SquadInPlaceTests
 
     internal static void Register()
     {
-        Tests.BuiltIn("home: squad ratings in place, everyone well", Mod, Well, fresh: true, applies: StatsTests.HomeApplies);
-        Tests.BuiltIn("home: squad ratings in place, a sick player", Mod, Sick, fresh: true, applies: StatsTests.HomeApplies);
-        Tests.BuiltIn("home: squad ratings in place, a click on a player", Mod, Clicked, fresh: true, applies: StatsTests.HomeApplies);
-        Tests.BuiltIn("home: squad ratings in place, a part is missing", Mod, Missing, fresh: true, applies: StatsTests.HomeApplies);
+        Tests.BuiltIn("home: squad ratings in place, everyone well", Mod, Well, fresh: true);
+        Tests.BuiltIn("home: squad ratings in place, a sick player", Mod, Sick, fresh: true);
+        Tests.BuiltIn("home: squad ratings in place, a click on a player", Mod, Clicked, fresh: true);
+        Tests.BuiltIn("home: squad ratings in place, a part is missing", Mod, Missing, fresh: true);
     }
 
     private static HomeWindow_rd2 Home => Active<HomeWindow_rd2>()[0];

@@ -89,11 +89,14 @@ internal static class TacticResultTests
 
     private static DataTeam Rival() => DataTeams.ERSTable().Snapshot().First(t => !DataTeam.IsOwnedByUser(t) && t.GetMainSquadPlayers().Count >= 5);
 
+    // It has to be a real one: Home looks up the tournament of every recent match, and stops halfway if there is none.
+    private static string Tournament => Invitations.Scheduled.First().Id;
+
     internal static void AddMatch(string id, DateTime date, params (MapType Map, bool Watched)[] maps)
     {
         var match = new DataMatch
         {
-            Id = id, TournamentId = "", Date = new(date.Ticks), Team1Id = GlobalValues.TeamId, Team2Id = Rival().Id, SeriesType = SeriesType.Bo3, Type = TypeMatch.GROUP, IsMatchOver = true,
+            Id = id, TournamentId = Tournament,Date = new(date.Ticks), Team1Id = GlobalValues.TeamId, Team2Id = Rival().Id, SeriesType = SeriesType.Bo3, Type = TypeMatch.GROUP, IsMatchOver = true,
         };
         foreach (var (type, watched) in maps)
         {
@@ -180,7 +183,7 @@ internal static class TacticResultTests
 
     private static IEnumerable<Wait> SkippedIn(TacticsUsageStats stats)
     {
-        var match = new DataMatch { Id = ByTheGame, Date = GlobalValues.CurrentDate, Team1Id = GlobalValues.TeamId, Team2Id = Rival().Id, SeriesType = SeriesType.Bo3, Type = TypeMatch.GROUP, IsMatchOver = true };
+        var match = new DataMatch { Id = ByTheGame, TournamentId = Tournament, Date = GlobalValues.CurrentDate, Team1Id = GlobalValues.TeamId, Team2Id = Rival().Id, SeriesType = SeriesType.Bo3, Type = TypeMatch.GROUP, IsMatchOver = true };
         MatchStorage.Add(match);
         MatchesEngine.Instance.GenerateSeriesMaps(match, MatchesEngine.ResolveSeries(match), 0); // Stores the maps too.
         var records = stats.records.Snapshot();

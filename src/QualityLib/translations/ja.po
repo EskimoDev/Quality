@@ -1,0 +1,1293 @@
+# QualityLib in Japanese.
+#
+# Is something wrong? Change the text between the quotes after msgstr, and leave msgid as it is.
+# Keep {0}, {1} and so on: the game puts a name or a number there. They may move to another place.
+# A text with nothing after msgstr stays English. More: https://eskimodev.github.io/Quality/correct-a-translation
+msgid ""
+msgstr ""
+"Language: ja\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: Academy.cs
+msgid "academy at any age"
+msgstr "年齢制限なしのアカデミー"
+
+#: AcademyClosingPatch.cs
+msgid "academy closing"
+msgstr "アカデミーの閉鎖"
+
+#: Autosaves.cs
+msgid "fewer autosaves"
+msgstr "オートセーブの削減"
+
+#. Title of a window
+#: Autosaves.cs
+msgid "Your progress is not saved"
+msgstr "進行状況が保存されていません"
+
+#. Explanation
+#: Autosaves.cs
+msgid "The save before closing the game failed or took too long, so your latest days are not saved. The disk may be full, or another program may be using the save. If you close the game again while this window is open, it closes without saving."
+msgstr "ゲーム終了前の保存に失敗したか、時間がかかりすぎたため、直近の数日分が保存されていません。ディスクの空き容量がないか、別のプログラムがセーブデータを使用している可能性があります。このウィンドウが開いている間にもう一度ゲームを閉じると、保存せずに終了します。"
+
+#. Option in the menu
+#: Autosaves.cs
+msgid "Save and close the game"
+msgstr "保存してゲームを終了"
+
+#. Button, at most 28 letters
+#: Autosaves.cs
+msgid "Try again"
+msgstr "再試行"
+
+#. Explanation under an option
+#: Autosaves.cs
+msgid "Tries the same save once more."
+msgstr "同じ保存をもう一度試します。"
+
+#. Option in the menu
+#: Autosaves.cs
+msgid "Go back to the career"
+msgstr "キャリアに戻る"
+
+#. Button, at most 28 letters
+#: Autosaves.cs
+msgid "Keep playing"
+msgstr "プレイを続ける"
+
+#. Explanation under an option
+#: Autosaves.cs
+msgid "The next save includes these days."
+msgstr "次回の保存にこの数日分も含まれます。"
+
+#. Option in the menu
+#: Autosaves.cs
+msgid "Close the game anyway"
+msgstr "このままゲームを終了"
+
+#. Button, at most 28 letters
+#: Autosaves.cs
+msgid "Quit without saving"
+msgstr "保存せずに終了"
+
+#. Explanation under an option
+#: Autosaves.cs
+msgid "You lose everything since the last save that worked."
+msgstr "最後に成功した保存以降の内容がすべて失われます。"
+
+#: Career.cs
+msgid "ranking points"
+msgstr "ランキングポイント"
+
+#: Career.cs
+msgid "invitations to every tournament"
+msgstr "すべての大会への招待"
+
+#. {0} = file
+#: CareerData.cs
+msgid "The backup was not restored, and nothing in this career has changed. Another program is using {0}. Close that program or wait a moment, then try again."
+msgstr "バックアップは復元されておらず、このキャリアには何の変更もありません。別のプログラムが{0}を使用しています。そのプログラムを閉じるか、少し待ってから、もう一度お試しください。"
+
+#: Chats.cs
+msgid "chats"
+msgstr "チャット"
+
+#. {0} = name
+#: Chats.cs
+msgid "Acknowledged illness reported by {0}"
+msgstr "{0}からの病気の報告を了解"
+
+#. {0} = name
+#: Chats.cs
+msgid "Acknowledged injury reported by {0}"
+msgstr "{0}からの怪我の報告を了解"
+
+#. {0} = name
+#: Chats.cs
+msgid "Physio {0}: Let them recover"
+msgstr "理学療法士 {0}: 回復させる"
+
+#. {0} = name
+#: Chats.cs
+msgid "Physio {0}: Keep playing"
+msgstr "理学療法士 {0}: プレイを続けさせる"
+
+#. {0} = name
+#: Chats.cs
+msgid "Physio {0}: Assess first"
+msgstr "理学療法士 {0}: まず診察する"
+
+#. {0} = name, {1} = NameOf(subject)
+#: Chats.cs
+msgid "Said yes to {0}: {1}"
+msgstr "{0}に「はい」と返答: {1}"
+
+#. {0} = name, {1} = NameOf(subject)
+#: Chats.cs
+msgid "Said no to {0}: {1}"
+msgstr "{0}に「いいえ」と返答: {1}"
+
+#. {0} = name, {1} = NameOf(subject)
+#: Chats.cs
+msgid "Said maybe to {0}: {1}"
+msgstr "{0}に「たぶん」と返答: {1}"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "contract renewal"
+msgstr "契約更新"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "contract renewal newcomer"
+msgstr "新加入者の契約更新"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "psychological help"
+msgstr "心理的サポート"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "mainsquad not full"
+msgstr "メインスカッドの人数不足"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "players not active"
+msgstr "活動していない選手"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "player complaints about office"
+msgstr "オフィスに関する選手の不満"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "transfer request bad streak"
+msgstr "連敗による移籍希望"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "transfer request prestige decline"
+msgstr "名声の低下による移籍希望"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "transfer request morale collapse"
+msgstr "士気の急落による移籍希望"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "transfer request ambition mismatch"
+msgstr "目標の不一致による移籍希望"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "transfer request low loyalty"
+msgstr "忠誠心の低さによる移籍希望"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "vacation"
+msgstr "休暇"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "wage demand"
+msgstr "給料の要求"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "business class tickets"
+msgstr "ビジネスクラスの航空券"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "five star hotel"
+msgstr "5つ星ホテル"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "training stopped due to event"
+msgstr "イベントによるトレーニングの中断"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "photoshoot"
+msgstr "フォトセッション"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "charity stream"
+msgstr "チャリティー配信"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "social media promotion"
+msgstr "SNSでのプロモーション"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "technical training of the team"
+msgstr "チームのテクニックトレーニング"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "psychology training of the team"
+msgstr "チームのメンタルトレーニング"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "physio training of the team"
+msgstr "チームのフィジカルトレーニング"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "sponsors needed"
+msgstr "スポンサーの獲得"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "sponsors better"
+msgstr "より良いスポンサーの獲得"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "increase the transfer budget"
+msgstr "移籍予算の増額"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "purchasing new peripherals"
+msgstr "新しい周辺機器の購入"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "bench sitting"
+msgstr "ベンチ続き"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "fire sale news"
+msgstr "投げ売りのニュース"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "form surge interest"
+msgstr "好調による関心"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "contract expiry interest"
+msgstr "契約満了間近による関心"
+
+#: ContractRenewals.cs
+msgid "Player"
+msgstr "選手"
+
+#: ContractRenewals.cs
+msgid "The offer would be $0"
+msgstr "オファー額が$0になる"
+
+#: ContractRenewals.cs
+msgid "Over the wage limit"
+msgstr "給料の上限を超過"
+
+#: ContractRenewals.cs
+msgid "Career or day changed"
+msgstr "キャリアか日付が変わった"
+
+#: ContractRenewals.cs
+msgid "Current wage changed"
+msgstr "現在の給料が変わった"
+
+#: ContractRenewals.cs
+msgid "Game declined to send"
+msgstr "ゲームが送信を拒否"
+
+#: ContractRenewals.cs
+msgid "Game error while sending"
+msgstr "送信中にゲームエラー"
+
+#: ContractRenewals.cs
+msgid "Outside your club"
+msgstr "自クラブの所属外"
+
+#: ContractRenewals.cs
+msgid "On loan"
+msgstr "レンタル中"
+
+#: ContractRenewals.cs
+msgid "Retiring"
+msgstr "引退予定"
+
+#: ContractRenewals.cs
+msgid "Already signed"
+msgstr "契約済み"
+
+#: ContractRenewals.cs
+msgid "Already in talks"
+msgstr "交渉中"
+
+#: ContractRenewals.cs
+msgid "Refusal cooldown"
+msgstr "拒否後の待機期間"
+
+#: ContractRenewals.cs
+msgid "No current contract"
+msgstr "現在の契約なし"
+
+#: ContractRenewals.cs
+msgid "Contract promise"
+msgstr "契約に関する約束あり"
+
+#: ContractRenewals.cs
+msgid "Can't be emailed"
+msgstr "メール送信不可"
+
+#: ContractRenewals.cs
+msgid "Just signed"
+msgstr "契約したばかり"
+
+#: ContractRenewals.cs
+msgid "Compatriots only"
+msgstr "同国出身者のみ"
+
+#: ContractRenewals.cs
+msgid "Recently released"
+msgstr "最近契約解除"
+
+#: ContractRenewals.cs
+msgid "Game blocks offers"
+msgstr "ゲームがオファーを制限"
+
+#: DayAdvance.cs
+msgid "the end of a day"
+msgstr "1日の終わりの処理"
+
+#: DayAdvance.cs
+msgid "the start of a day"
+msgstr "1日の始まりの処理"
+
+#: Emails.cs
+msgid "emails"
+msgstr "メール"
+
+#. Explanation
+#. {0} = claim
+#: Emails.cs
+msgid "Went to court over a claim of ${0}"
+msgstr "${0}の請求について裁判で争いました"
+
+#. Explanation
+#. {0} = claim
+#: Emails.cs
+msgid "Settled a claim of ${0} for half"
+msgstr "${0}の請求を半額で示談にしました"
+
+#. Explanation
+#. {0} = Skips.Plain(email.Subject)
+#: Emails.cs
+msgid "Confirmed: {0}"
+msgstr "確定: {0}"
+
+#. Explanation
+#. {0} = Skips.Plain(email.Subject)
+#. {0} = deal
+#: Emails.cs Offers.cs
+msgid "Declined: {0}"
+msgstr "拒否: {0}"
+
+#: Emails.cs
+msgid "transfer news once a week"
+msgstr "週1回の移籍ニュース"
+
+#. {0} = string.Join(T(" and "), mods), {1} = Plugin.Version
+#: GameCheck.cs
+msgid "{0} can't start: QualityLib {1} is too old. Update the QualityLib folder as well."
+msgstr "{0}を開始できません。QualityLib {1}が古すぎます。QualityLibフォルダも更新してください。"
+
+#: GameCheck.cs
+msgid "and"
+msgstr "と"
+
+#. {0} = version
+#: GameCheck.cs
+msgid "Game version {0} is newer than Quality."
+msgstr "ゲームのバージョン{0}はQualityより新しいものです。"
+
+#. {0} = string.Join(", ", broken.Select(T))
+#: GameCheck.cs
+msgid "Not working: {0}"
+msgstr "動作していません: {0}"
+
+#. {0} = string.Join(", ", taken.Select(T))
+#: GameCheck.cs
+msgid "Off, because another mod changes the same thing: {0}"
+msgstr "別のMODが同じ部分を変更しているためオフ: {0}"
+
+#. {0} = TestedOn, {1} = version
+#: GameCheck.cs
+msgid "Tested on game version {0}. You have {1}, and every part is still in place."
+msgstr "ゲームのバージョン{0}で動作確認済みです。お使いのバージョンは{1}で、必要な部分はすべてそろっています。"
+
+#: GameEvents.cs
+msgid "departure events for mods"
+msgstr "MOD向けの退団イベント"
+
+#: GameEvents.cs
+msgid "retirement events for mods"
+msgstr "MOD向けの引退イベント"
+
+#: GameEvents.cs
+msgid "injury events for mods"
+msgstr "MOD向けの怪我イベント"
+
+#: GameEvents.cs
+msgid "tournament events for mods"
+msgstr "MOD向けの大会イベント"
+
+#: GamePages.cs
+msgid "Home"
+msgstr "ホーム"
+
+#: GamePages.cs
+msgid "Mail"
+msgstr "メール"
+
+#: GamePages.cs
+msgid "Talk"
+msgstr "会話"
+
+#: GamePages.cs
+msgid "Squad"
+msgstr "スカッド"
+
+#: GamePages.cs
+msgid "Staff"
+msgstr "スタッフ"
+
+#: GamePages.cs
+msgid "Training"
+msgstr "トレーニング"
+
+#: GamePages.cs
+msgid "Strategies"
+msgstr "戦略"
+
+#: GamePages.cs
+msgid "Scouting"
+msgstr "スカウティング"
+
+#: GamePages.cs Money.cs
+msgid "Transfers"
+msgstr "移籍"
+
+#: GamePages.cs
+msgid "Tournaments"
+msgstr "大会"
+
+#: GamePages.cs
+msgid "Statistics"
+msgstr "統計"
+
+#: GamePages.cs
+msgid "Basecamp"
+msgstr "ベースキャンプ"
+
+#: GamePages.cs
+msgid "Shop"
+msgstr "ショップ"
+
+#: GamePages.cs
+msgid "Sponsors"
+msgstr "スポンサー"
+
+#: GamePages.cs
+msgid "Finances"
+msgstr "財務"
+
+#: GamePages.cs
+msgid "Glossary"
+msgstr "用語集"
+
+#: GamePages.cs
+msgid "Settings"
+msgstr "設定"
+
+#: GameParts.cs MenuSections.cs ModPages.cs
+msgid "pages of mods"
+msgstr "MODのページ"
+
+#: GameParts.cs
+msgid "the numbers on a player's page"
+msgstr "選手ページの数値"
+
+#. Title of a window
+#: HomeEditor.cs
+msgid "Reset Home"
+msgstr "ホームをリセット"
+
+#: HomeEditor.cs
+msgid "Which Home do you want back?"
+msgstr "どの「ホーム」に戻しますか？"
+
+#. Explanation under an option
+#: HomeEditor.cs
+msgid "The layout to start with"
+msgstr "最初に用意されているレイアウト"
+
+#. Explanation under an option
+#: HomeEditor.cs
+msgid "The game's own page"
+msgstr "ゲーム本来のページ"
+
+#: HomeEditor.cs
+msgid "Done"
+msgstr "完了"
+
+#: HomeEditor.cs
+msgid "Reset"
+msgstr "リセット"
+
+#: HomeEditor.cs
+msgid "Undo"
+msgstr "元に戻す"
+
+#: HomeEditor.cs
+msgid "One screen"
+msgstr "1画面"
+
+#: HomeEditor.cs
+msgid "Columns scroll"
+msgstr "列スクロール"
+
+#: HomeEditor.cs
+msgid "Edit Home"
+msgstr "ホームを編集"
+
+#: HomeEditor.cs
+msgid "Drag a panel to another place. The others make room."
+msgstr "パネルを別の場所にドラッグします。ほかのパネルが場所を空けます。"
+
+#: HomeEditor.cs
+msgid "Drag a panel to another place. Whatever was there takes its old place."
+msgstr "パネルを別の場所にドラッグします。そこにあったものは、ドラッグしたパネルの元の場所に移ります。"
+
+#. Explanation under an option
+#: HomeEditor.cs
+msgid "Not on Home. Drag one down to add it."
+msgstr "「ホーム」にないパネルです。下にドラッグすると追加できます。"
+
+#. a small panel on Home, as on clothes. One letter, or two at most
+#: HomeEditor.cs
+msgid "S"
+msgstr "S"
+
+#. a medium panel on Home, as on clothes. One letter, or two at most
+#: HomeEditor.cs
+msgid "M"
+msgstr "M"
+
+#. a large panel on Home, as on clothes. One letter, or two at most
+#: HomeEditor.cs
+msgid "L"
+msgstr "L"
+
+#. Explanation
+#: HomeGrid.cs HomeMatches.cs
+msgid "No matches today."
+msgstr "今日は試合がありません。"
+
+#. Below a number, keep it short
+#: HomeGrid.cs
+msgid "place"
+msgstr "順位"
+
+#. Below a number, keep it short
+#: HomeGrid.cs
+msgid "points"
+msgstr "ポイント"
+
+#. Below a number, keep it short
+#: HomeGrid.cs
+msgid "this month"
+msgstr "今月"
+
+#. Explanation
+#. {0} = next.Name
+#: HomeGrid.cs
+msgid "Level with {0}."
+msgstr "{0}と同ポイントです。"
+
+#. Explanation
+#. {0} = gap, {1} = next.Name
+#: HomeGrid.cs
+msgid "1 point ahead of {0}."
+msgid_plural "{0} points ahead of {1}."
+msgstr[0] "{1}に{0}ポイント差をつけています。"
+
+#. Explanation
+#. {0} = gap, {1} = next.Name
+#: HomeGrid.cs
+msgid "1 point behind {0}."
+msgid_plural "{0} points behind {1}."
+msgstr[0] "{1}を{0}ポイント差で追っています。"
+
+#: HomeGrid.cs
+msgid "Organization"
+msgstr "組織"
+
+#: HomeGrid.cs
+msgid "Today's Matches"
+msgstr "今日の試合"
+
+#: HomeGrid.cs
+msgid "Featured Match"
+msgstr "注目の試合"
+
+#: HomeGrid.cs
+msgid "Recent Results"
+msgstr "最近の結果"
+
+#: HomeGrid.cs
+msgid "ERS Global Ranking"
+msgstr "ERSグローバルランキング"
+
+#. Explanation
+#: HomeMatches.cs
+msgid "No other matches today."
+msgstr "今日はほかに試合がありません。"
+
+#: HomeMatches.cs
+msgid "vs"
+msgstr "vs"
+
+#. Explanation
+#: HomeMatches.cs
+msgid "No match today, and your next one isn't known yet."
+msgstr "今日は試合がなく、次の試合もまだわかっていません。"
+
+#: HomeMatches.cs
+msgid "Not drawn yet"
+msgstr "組み合わせ未定"
+
+#. Explanation
+#: HomeMatches.cs
+msgid "No results in the last days."
+msgstr "ここ数日の結果はありません。"
+
+#: HomePanels.cs
+msgid "panels on the Home page"
+msgstr "「ホーム」のパネル"
+
+#: HomePanels.cs
+msgid "Continue while Home is edited"
+msgstr "「ホーム」編集中の「続行」"
+
+#: HomePanels.cs
+msgid "Ranking"
+msgstr "ランキング"
+
+#. Explanation
+#: HomePanels.cs
+msgid "This panel could not be drawn. The log has the details."
+msgstr "このパネルを表示できませんでした。詳細はログにあります。"
+
+#: Invitations.cs
+msgid "tournament invitations"
+msgstr "大会への招待"
+
+#: Invitations.cs
+msgid "both teams in one tournament"
+msgstr "同じ大会への両チームの参加"
+
+#. Explanation
+#. {0} = tournament
+#: Invitations.cs
+msgid "Declined {0} for the academy"
+msgstr "アカデミーの{0}への参加を辞退"
+
+#. Explanation
+#. {0} = tournament
+#: Invitations.cs
+msgid "Declined {0} for the main team"
+msgstr "メインスカッドの{0}への参加を辞退"
+
+#. Explanation
+#. {0} = tournament
+#: Invitations.cs
+msgid "Signed the academy up for {0}"
+msgstr "アカデミーを{0}に登録"
+
+#. Explanation
+#. {0} = tournament
+#: Invitations.cs
+msgid "Signed the main team up for {0}"
+msgstr "メインスカッドを{0}に登録"
+
+#: LoanContractDates.cs
+msgid "exact contract dates after loans"
+msgstr "ローン後の正確な契約日"
+
+#: MatchPanels.cs
+msgid "panels before a match"
+msgstr "試合前のパネル"
+
+#: MatchSaves.cs
+msgid "One save per match"
+msgstr "保存は1試合につき1つ"
+
+#: Matches.cs
+msgid "match results"
+msgstr "試合結果"
+
+#: MenuSections.cs ModPages.cs
+msgid "the left menu highlight"
+msgstr "左メニューのハイライト"
+
+#. Explanation under an option
+#: MenuWindow.cs
+msgid "Close"
+msgstr "閉じる"
+
+#. Explanation under an option
+#: MenuWindow.cs
+msgid "Reset page"
+msgstr "ページをリセット"
+
+#: MenuWindow.cs
+msgid "On"
+msgstr "オン"
+
+#: MenuWindow.cs
+msgid "Off"
+msgstr "オフ"
+
+#. Explanation under an option
+#: MenuWindow.cs
+msgid "None"
+msgstr "なし"
+
+#: MenuWindow.cs
+msgid "Press a key"
+msgstr "キーを押してください"
+
+#. Option in the menu
+#. two rows below each other, such as "is: At least" and "this amount: 200K", after a row such as "Accept only if: Wage budget"
+#: ModMenu.cs
+msgid "is"
+msgstr "範囲"
+
+#. Choice in the options menu, at most 28 letters
+#. two rows below each other, such as "is: At least" and "this amount: 200K", after a row such as "Accept only if: Wage budget"
+#: ModMenu.cs
+msgid "At least"
+msgstr "以上"
+
+#. Choice in the options menu, at most 28 letters
+#. two rows below each other, such as "is: At least" and "this amount: 200K", after a row such as "Accept only if: Wage budget"
+#: ModMenu.cs
+msgid "At most"
+msgstr "以下"
+
+#. Option in the menu
+#. two rows below each other, such as "is: At least" and "this amount: 200K", after a row such as "Accept only if: Wage budget"
+#: ModMenu.cs
+msgid "this amount"
+msgstr "基準額"
+
+#. Explanation under an option
+#. two rows below each other, such as "is: At least" and "this amount: 200K", after a row such as "Accept only if: Wage budget"
+#: ModMenu.cs
+msgid "Such as 50000, 200K or 1.5M."
+msgstr "例: 50000、200K、1.5M。"
+
+#. {0} = condition.Amount.Value
+#: ModMenu.cs
+msgid "\"{0}\" isn't an amount Quality can read, so you will be asked every time."
+msgstr "「{0}」はQualityが読み取れる金額ではないため、毎回確認します。"
+
+#. {0} = condition.Fact.Value
+#: ModMenu.cs
+msgid "\"{0}\" isn't one of the choices, so you will be asked every time."
+msgstr "「{0}」は選択肢にないため、毎回確認します。"
+
+#. Explanation
+#: ModMenu.cs
+msgid "This part could not be drawn. The log has the details."
+msgstr "この部分を表示できませんでした。詳細はログにあります。"
+
+#: ModOrder.cs
+msgid "Mod order"
+msgstr "MODの順序"
+
+#. Explanation
+#: ModOrder.cs
+msgid "These mods can answer prompts for you or add to the menu on a person. If two of them answer the same prompt, the higher mod decides. The next mod only gets a turn if it leaves the prompt alone. A change works at once."
+msgstr "これらのMODは、確認に代わりに答えたり、人物のメニューに項目を追加したりできます。2つのMODが同じ確認に答える場合は、上にあるMODが決定します。上のMODが何もしなかったときだけ、次のMODの番になります。変更はすぐに反映されます。"
+
+#. Explanation
+#. {0} = string.Join(", ", Kinds.Where(k => k.Has(mod)).Select(k => T(k.About!)...
+#: ModOrder.cs
+msgid "Has rules for: {0}."
+msgstr "ルールの対象: {0}。"
+
+#. Option in the menu
+#. {0} = name
+#: ModOrder.cs
+msgid "Ask {0} earlier"
+msgstr "{0}の順番を早くする"
+
+#. Button, at most 28 letters
+#: ModOrder.cs
+msgid "Move up"
+msgstr "上へ移動"
+
+#. Option in the menu
+#. {0} = name
+#: ModOrder.cs
+msgid "Ask {0} later"
+msgstr "{0}の順番を遅くする"
+
+#. Button, at most 28 letters
+#: ModOrder.cs
+msgid "Move down"
+msgstr "下へ移動"
+
+#. Heading
+#: ModOrder.cs
+msgid "Handled by more than one mod"
+msgstr "複数のMODが扱う項目"
+
+#: ModOrder.cs
+msgid ", then"
+msgstr "、次に"
+
+#. Explanation
+#: ModOrder.cs
+msgid "All of them count, in this order."
+msgstr "すべてがこの順序で適用されます。"
+
+#. Heading
+#: ModOrder.cs
+msgid "Not in this list"
+msgstr "このリストにないもの"
+
+#. Explanation
+#: ModOrder.cs
+msgid "Hotkeys, and changes that don't say which mod they come from, such as match results and longer skips. The order here doesn't change those."
+msgstr "ホットキーのほか、試合結果や長いスキップなど、どのMODによるものか示されない変更です。ここでの順序は影響しません。"
+
+#: Money.cs
+msgid "unallocated money"
+msgstr "未割り当ての資金"
+
+#: Money.cs
+msgid "Wages"
+msgstr "給料"
+
+#: Money.cs
+msgid "Operating"
+msgstr "運営費"
+
+#: Money.cs
+msgid "Marketing"
+msgstr "マーケティング"
+
+#: Money.cs
+msgid "Unallocated"
+msgstr "未割り当て"
+
+#. Explanation
+#. {0} = amount, {1} = NameOf(target.Value)
+#: Money.cs
+msgid "Moved ${0} to {1}"
+msgstr "${0}を「{1}」に移動"
+
+#: Money.cs Plugin.cs
+msgid "sponsor goals"
+msgstr "スポンサー目標"
+
+#. Explanation
+#. {0} = claimed
+#: Money.cs
+msgid "Claimed a sponsor goal reward"
+msgid_plural "Claimed {0} sponsor goal rewards"
+msgstr[0] "スポンサー目標の報酬を{0}件受け取りました"
+
+#. {0} = to, {1} = of
+#: NativeUi.cs
+msgid "{0} of {1}"
+msgstr "{0} / {1}"
+
+#. Button, at most 28 letters
+#: NativeUi.cs
+msgid "Yes"
+msgstr "はい"
+
+#: Negotiations.cs
+msgid "contract counter-offers"
+msgstr "契約の逆オファー"
+
+#: Negotiations.cs
+msgid "offers always accepted"
+msgstr "オファーが必ず承諾される"
+
+#: Negotiations.cs
+msgid "sponsors always sign"
+msgstr "スポンサーが必ず契約する"
+
+#: Offers.cs
+msgid "transfers and contracts"
+msgstr "移籍と契約"
+
+#. {0} = offer.Price, {1} = name
+#: Offers.cs
+msgid "${0} for {1}"
+msgstr "{1}に${0}"
+
+#. {0} = name
+#: Offers.cs
+msgid "deal with {0}"
+msgstr "{0}との取引"
+
+#. Explanation
+#. {0} = reply.Price, {1} = deal
+#: Offers.cs
+msgid "Asked ${0}: {1}"
+msgstr "${0}を要求: {1}"
+
+#. Explanation
+#. {0} = deal
+#: Offers.cs
+msgid "Accepted: {0}"
+msgstr "承諾: {0}"
+
+#: OnlyIf.cs
+msgid "Transfer budget"
+msgstr "移籍予算"
+
+#: OnlyIf.cs
+msgid "Wage budget"
+msgstr "給料予算"
+
+#: OnlyIf.cs
+msgid "Operating budget"
+msgstr "運営予算"
+
+#: OnlyIf.cs
+msgid "Marketing budget"
+msgstr "マーケティング予算"
+
+#: OnlyIf.cs
+msgid "Always"
+msgstr "常に"
+
+#. {0} = OtherMods.NameOf(OtherModId), {1} = Translations.Of(modId).Text(_reason)
+#: OtherMods.cs
+msgid "Off while {0} is installed, because {1}. Your choices here are kept for when it isn't."
+msgstr "{0}の導入中はオフになります。理由: {1}。ここでの選択は、導入していないときのために保存されます。"
+
+#: Panel.cs
+msgid "Date"
+msgstr "日付"
+
+#: Panel.cs
+msgid "Opponent"
+msgstr "相手"
+
+#: Panel.cs
+msgid "Tournament"
+msgstr "大会"
+
+#: Panel.cs
+msgid "K-D"
+msgstr "K-D"
+
+#: Panel.cs TopPlayerEmails.cs
+msgid "ADR"
+msgstr "ADR"
+
+#: Panel.cs RatingLabels.cs
+msgid "Rating"
+msgstr "レーティング"
+
+#: Panel.cs
+msgid "Score"
+msgstr "スコア"
+
+#. Explanation
+#: Panel.cs
+msgid "The graph starts once there are two results."
+msgstr "結果が2つそろうとグラフが表示されます。"
+
+#: PanelLists.cs
+msgid "Search"
+msgstr "検索"
+
+#: PanelTimeline.cs
+msgid "Today"
+msgstr "今日"
+
+#: People.cs
+msgid "no injuries"
+msgstr "怪我なし"
+
+#: People.cs
+msgid "best morale"
+msgstr "最高の士気"
+
+#: People.cs
+msgid "loyal players"
+msgstr "忠実な選手"
+
+#: People.cs
+msgid "full language cohesion"
+msgstr "最大の言語の一体感"
+
+#: People.cs
+msgid "every player's skills"
+msgstr "全選手のスキル"
+
+#: PersonMenu.cs
+msgid "entries in the menu on a person"
+msgstr "人物のメニューの項目"
+
+#: PlayerTabs.cs
+msgid "buttons on a player's page"
+msgstr "選手ページのボタン"
+
+#: Plugin.cs
+msgid "automatic answers"
+msgstr "自動回答"
+
+#: Plugin.cs
+msgid "automatic answers after squad changes"
+msgstr "スカッド変更後の自動回答"
+
+#: Plugin.cs
+msgid "the button on the Settings page"
+msgstr "「設定」のボタン"
+
+#: Plugin.cs
+msgid "Escape in the options menu"
+msgstr "オプションメニューでのEscape"
+
+#: Plugin.cs
+msgid "longer skips"
+msgstr "長いスキップ"
+
+#: Plugin.cs
+msgid "things done each new day"
+msgstr "毎日の開始時の処理"
+
+#: Plugin.cs
+msgid "hotkeys and screen buttons"
+msgstr "ホットキーと画面のボタン"
+
+#: Plugin.cs
+msgid "match events for mods"
+msgstr "MOD向けの試合イベント"
+
+#: Plugin.cs
+msgid "signing events for mods"
+msgstr "MOD向けの契約イベント"
+
+#: Plugin.cs
+msgid "saved data for mods"
+msgstr "MOD向けの保存データ"
+
+#: Plugin.cs Speed.cs
+msgid "faster transfer market"
+msgstr "移籍市場の高速化"
+
+#: Plugin.cs
+msgid "shorter pause between days"
+msgstr "日と日の間の待ち時間の短縮"
+
+#: Plugin.cs
+msgid "skipping the intro"
+msgstr "イントロのスキップ"
+
+#: Plugin.cs Ratings.cs
+msgid "the HLTV-style rating"
+msgstr "HLTV風のレーティング"
+
+#. Title of a window
+#: ProblemReport.cs
+msgid "Problem report"
+msgstr "問題レポート"
+
+#. Explanation
+#: ProblemReport.cs
+msgid "The library behind Quality and other mods that use this menu."
+msgstr "Qualityと、このメニューを使うほかのMODを支えるライブラリです。"
+
+#. Heading
+#: ProblemReport.cs
+msgid "Problems"
+msgstr "問題"
+
+#. Option in the menu
+#: ProblemReport.cs
+msgid "Copy a problem report"
+msgstr "問題レポートをコピー"
+
+#. Button, at most 28 letters
+#: ProblemReport.cs
+msgid "Show"
+msgstr "表示"
+
+#. Explanation under an option
+#: ProblemReport.cs
+msgid "Something to paste when you report a bug. You see it first, and nothing is sent anywhere."
+msgstr "不具合を報告するときに貼り付ける内容です。先に内容を確認でき、どこにも送信されません。"
+
+#: ProblemReport.cs
+msgid "The report could not be made. The log has the details."
+msgstr "レポートを作成できませんでした。詳細はログにあります。"
+
+#. Explanation
+#: ProblemReport.cs
+msgid "This is everything in the report. Names and folders are replaced by \"...\", but read it once before you post it."
+msgstr "レポートの内容はこれがすべてです。名前とフォルダは「...」に置き換えられていますが、投稿する前に一度目を通してください。"
+
+#. Button, at most 28 letters
+#: ProblemReport.cs
+msgid "Copy"
+msgstr "コピー"
+
+#: ProblemReport.cs
+msgid "Copied. You can paste it now."
+msgstr "コピーしました。貼り付けできます。"
+
+#. {0} = card._year
+#: RatingPatches.cs
+msgid "RATING {0}"
+msgstr "レーティング {0}"
+
+#: ScoutReports.cs
+msgid "what the scout reports on"
+msgstr "スカウトのレポート対象"
+
+#: ScoutReports.cs
+msgid "Nobody I can recommend fits what you asked for, so this is my usual list."
+msgstr "ご希望の条件に合う選手の中に推薦できる人がいなかったため、いつものリストをお送りします。"
+
+#: ScoutingPrices.cs
+msgid "faster Scouting"
+msgstr "スカウティングの高速化"
+
+#: Shop.cs
+msgid "free shop"
+msgstr "ショップの無料化"
+
+#: Shop.cs
+msgid "unlocking the shop"
+msgstr "ショップの全解放"
+
+#: Skips.cs
+msgid "someone"
+msgstr "誰か"
+
+#: Speed.cs
+msgid "faster Mail and Talk"
+msgstr "「メール」と「会話」の高速化"
+
+#: Speed.cs
+msgid "faster portraits and logos"
+msgstr "ポートレートとロゴの高速化"
+
+#: Speed.cs
+msgid "faster trophy boards"
+msgstr "トロフィーボードの高速化"
+
+#: TeamButtons.cs
+msgid "buttons beside the ERS graph"
+msgstr "ERSグラフ横のボタン"
+
+#: TeamButtons.cs
+msgid "buttons on Squad"
+msgstr "「スカッド」のボタン"
+
+#: TopPlayerEmails.cs
+msgid "ratings in the email about the top 20"
+msgstr "トップ20のメールのレーティング"
+
+#: TopPlayerEmails.cs
+msgid "EMTV rating"
+msgstr "EMTV Rating"
+
+#. the order of a date. d is the day, MMMM the name of the month, MMM its short name, yyyy the year. Other letters go between '...'
+#: Translations.cs
+msgid "d MMMM yyyy"
+msgstr "yyyy'年'M'月'd'日'"
+
+#. the order of a date. d is the day, MMMM the name of the month, MMM its short name, yyyy the year. Other letters go between '...'
+#: Translations.cs
+msgid "d MMM yyyy"
+msgstr "yyyy'年'M'月'd'日'"
+
+#. the order of a date. d is the day, MMMM the name of the month, MMM its short name, yyyy the year. Other letters go between '...'
+#: Translations.cs
+msgid "d MMMM"
+msgstr "M'月'd'日'"
+
+#. the order of a date. d is the day, MMMM the name of the month, MMM its short name, yyyy the year. Other letters go between '...'
+#: Translations.cs
+msgid "d MMM"
+msgstr "M'月'd'日'"
+
+#. the order of a date. d is the day, MMMM the name of the month, MMM its short name, yyyy the year. Other letters go between '...'
+#: Translations.cs
+msgid "MMMM yyyy"
+msgstr "yyyy'年'M'月'"
+
+#. the order of a date. d is the day, MMMM the name of the month, MMM its short name, yyyy the year. Other letters go between '...'
+#: Translations.cs
+msgid "MMM yyyy"
+msgstr "yyyy'年'M'月'"
+
+#: Translations.cs
+msgid "Coach"
+msgstr "コーチ"
+
+#: Translations.cs
+msgid "Physiotherapist"
+msgstr "理学療法士"
+
+#: Translations.cs
+msgid "Scout"
+msgstr "スカウト"
+
+#: Translations.cs
+msgid "Psychologist"
+msgstr "心理学者"
+
+#: Translations.cs
+msgid "Analyst"
+msgstr "アナリスト"
+
+#: Translations.cs
+msgid "PR manager"
+msgstr "広報マネージャー"
+
+#: Translations.cs
+msgid "CFO"
+msgstr "CFO"
+
+#: Translations.cs
+msgid "Lawyer"
+msgstr "弁護士"
+
+#: Translations.cs
+msgid "Event manager"
+msgstr "イベントマネージャー"
+
+#: Translations.cs
+msgid "CEO"
+msgstr "CEO"

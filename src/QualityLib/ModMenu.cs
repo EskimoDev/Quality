@@ -85,7 +85,7 @@ public sealed class MenuPage
 
     /// <summary>Makes a window of your own a question with a few buttons: lower, and with each button beside the middle of its text.</summary>
     /// <param name="height">From 300 to 820, which is the height of any other window.</param>
-    /// <param name="close">False leaves out the Close button, so that nobody presses it by habit. The cross and Escape still close it.</param>
+    /// <param name="close">False leaves out the Close button, so that nobody presses it by habit. The cross and Escape still close it. The System style has no cross, so it always shows the button.</param>
     public MenuPage Choices(float height, bool close = true)
     {
         if (!IsWindow) throw new InvalidOperationException("Only a window can be a question.");
@@ -162,7 +162,7 @@ public sealed class MenuPage
     }
 
     /// <summary>A list to pick from that you store yourself.</summary>
-    /// <param name="quiet">Index of the choice shown in grey, usually the default, so that any other choice is highlighted. Leave it out to highlight nothing.</param>
+    /// <param name="quiet">Index of the choice shown in the usual text colour, normally the default, so that any other choice is highlighted. Leave it out to highlight nothing.</param>
     public MenuPage Choice(string label, IReadOnlyList<string> choices, Func<int> get, Action<int> set, string help = "", int quiet = -1) =>
         Add(new ChoiceRow(label, help, choices, get, set, quiet));
 

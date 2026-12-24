@@ -26,9 +26,8 @@ internal static class MatchReportTests
             ModMenu.Open(page);
         });
         Tests.Register("menu: a panel on a page", Mod, PanelOnPage);
-        Tests.BuiltIn("match report: opens with the right numbers", Mod, Report,
-            applies: () => SkipIf(OtherMods.Setting("com.gri.emskin", "GameplayChanges") == "true", "the Realism Pack's invitations hold up the day"));
-        Tests.BuiltIn("skip summary: leaves an open window alone", Mod, SummaryLeavesWindow, fresh: true, applies: QualityTests.NeedsGameInvitations);
+        Tests.BuiltIn("match report: opens with the right numbers", Mod, Report);
+        Tests.BuiltIn("skip summary: leaves an open window alone", Mod, SummaryLeavesWindow, fresh: true);
     }
 
     private static bool Shows(string text) => Active<TMP_Text>().Any(t => t.transform.IsChildOf(Overlay.Root) && t.text == text);

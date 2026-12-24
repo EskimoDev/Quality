@@ -76,6 +76,8 @@ internal static class TeamPageTests
         MainWindows._instance.GoBack();
         yield return Wait.Until(() => GamePages.Current == PageName && Title.Contains(team.Name), "the team again after going back", 5f);
 
+        Set(Mod, "StatisticsPage", false); // The game only fills its own lists without Quality's page over them.
+        yield return Wait.Pause(0.1f);
         GamePages.Open("statistic");
         yield return Wait.Until(() => Active<StatisticWindow>().Length > 0, "Statistics", 15f);
         Active<StatisticWindow>()[0].ShowTeams();

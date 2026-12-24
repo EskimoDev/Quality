@@ -34,9 +34,7 @@ internal sealed class Tournaments
     internal void AddPage()
     {
         var page = ModMenu.Page(Plugin.Id, "Quality").SubPage(T("Tournaments"))
-            .Note(T("Answers invitations when you press Continue or skip. A team can only be in one tournament at a time, so better tiers come first. If both teams are invited to the same one, the main team gets it, unless a cheat lets both in."))
-            .Group(() => Iamgri.IsHere, notes => notes
-                .Note(T("The iamgri mod's Realism Pack has invitations of its own, which these options can't answer. Reply to those on the tournament's page.")));
+            .Note(T("Answers invitations when you press Continue or skip. A team can only be in one tournament at a time, so better tiers come first. If both teams are invited to the same one, the main team gets it, unless a cheat lets both in."));
         AddTeam(T("Main team"), _main);
         AddTeam(T("Academy"), _academy);
 

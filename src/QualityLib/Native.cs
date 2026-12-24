@@ -62,6 +62,15 @@ internal static class Native
         }
     }
 
+    /// <summary>Has a part copied that a page will need later, so that the page opens sooner.</summary>
+    /// <param name="make">Puts the part into an empty place that is switched off and thrown away again. Only the model stays.</param>
+    internal static void MakeAhead(Action<RectTransform> make)
+    {
+        var place = Ui.Empty(Workshop, "Ahead");
+        try { make(place); }
+        finally { UnityEngine.Object.DestroyImmediate(place.gameObject); }
+    }
+
     /// <summary>Gives parts that couldn't be copied another chance.</summary>
     internal static void Retry() => Broken.Clear();
 

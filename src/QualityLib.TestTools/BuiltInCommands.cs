@@ -148,8 +148,7 @@ internal static class BuiltInCommands
         if (!WorldHandover.InProgress && (SceneController.Instance?.CurrentState is GameState.Managing or GameState.Simulating))
             SceneController.Instance.LoadScene(GameState.MainMenu, null);
         yield return Wait.Until(() => InMainMenu, "the main menu", 60f);
-        // The iamgri mod loads itself again here, and a career opened before it is done never finishes loading.
-        yield return Wait.Pause(OtherMods.IsLoaded("com.gri.emskin") ? 2f : 0.1f);
+        yield return Wait.Pause(0.1f);
     }
 
     // The slot is idle here. Copy, restore or edit it before the first click.
@@ -166,7 +165,7 @@ internal static class BuiltInCommands
             if (!Directory.Exists(CareerFolder("Save", slot))) Fail($"there is no career in slot {slot}");
             CheckMenu();
             Active<MainMenuInitializer>()[0].LoadSave(slot);
-            // The iamgri mod can start itself again just now and drop this. Then the main menu is still there, and it takes another click.
+            // If this gets lost, the main menu is still there, and it takes another click.
             var clicked = Time.realtimeSinceStartup;
             yield return Wait.Until(() =>
             {
@@ -179,17 +178,24 @@ internal static class BuiltInCommands
                 return InCareer;
             }, "the career to open", 60f);
             yield return Wait.Until(() => GameEvents.IsCareerOpen, "the career to be ready", 40f);
-            yield return Wait.Pause(OtherMods.IsLoaded("com.gri.emskin") ? 1.5f : 0.1f);
+            yield return Wait.Pause(0.1f);
             // The loading screen still covers everything while it fades out.
             yield return Ready(() => Active<Button>().FirstOrDefault(b => b.name == "glossary") is { } page && CanClick(page), 5f);
             Print($"{GlobalValues.DataTeam.Name}, {GlobalValues.CurrentDate.ToString("dd MMM yyyy")}");
         }
         finally { Runner.Timing($"load {(baseline == null ? "slot" : "fresh")} {Time.realtimeSinceStartup - began:F2}s retries={retries}"); }
+    }
 
-        static void CheckMenu()
-        {
-            if (!InMainMenu || GameEvents.IsCareerOpen) Fail("the game hasn't left the career");
-        }
+    internal static IEnumerable<Wait> RestoreBaseline(string slot)
+    {
+        foreach (var wait in MainMenu()) yield return wait;
+        CheckMenu();
+        CopyCareer(Kept(null), "Save", slot);
+    }
+
+    private static void CheckMenu()
+    {
+        if (!InMainMenu || GameEvents.IsCareerOpen) Fail("the game hasn't left the career");
     }
 
     private static string Kept(string? name) => name == null ? "Baseline" : $"Baseline-{name}";
@@ -349,7 +355,6 @@ internal static class BuiltInCommands
         var retries = 0;
         var finished = _daysFinished;
         var report = Skips.Last;
-        var skin = OtherMods.IsLoaded("com.gri.emskin");
         bool Started() => CalendarController.Instance.IsDayInProgress || GlobalValues.CurrentDate.Ticks != from;
         bool Settled() => InCareer && GlobalValues.CurrentDate.Ticks > from && _daysFinished != finished
             && (!skip || Skips.Last != report && Skips.Last?.To == new DateTime(GlobalValues.CurrentDate.Ticks).Date)
@@ -360,18 +365,17 @@ internal static class BuiltInCommands
             while (true)
             {
                 Press(button);
-                yield return skin ? Wait.Pause(0.5f) : Ready(Started, 0.5f);
-                if (Started() || retries >= (skin ? 4 : 1)) break;
-                // With iamgri, decide on the retry before the wait, as in 0.11.0.
+                yield return Ready(Started, 0.5f);
+                if (Started() || retries >= 1) break;
                 yield return Wait.Pause(3f);
-                if (!skin && Started()) break;
+                if (Started()) break;
                 retries++;
             }
             do
             {
                 yield return Wait.Until(() => !CalendarController.Instance.IsDayInProgress, "the day to finish", 600f);
-                yield return skin ? Wait.Pause(0.3f) : Ready(Settled, 0.3f);
-            } while (!skin && CalendarController.Instance.IsDayInProgress);
+                yield return Ready(Settled, 0.3f);
+            } while (CalendarController.Instance.IsDayInProgress);
             Print($"{new DateTime(from):dd MMM} to {GlobalValues.CurrentDate.ToString("dd MMM yyyy")}");
         }
         finally
@@ -409,7 +413,7 @@ internal static class BuiltInCommands
     }
 
     /// <summary>Sends the click through the game's own event system, so the mouse is never moved.</summary>
-    private static void Tap(float x, float y)
+    internal static void Tap(float x, float y)
     {
         var pointer = new PointerEventData(EventSystem.current) { position = new Vector2(x * Screen.width, (1 - y) * Screen.height), button = PointerEventData.InputButton.Left, clickCount = 1 };
         var hits = new Il2CppSystem.Collections.Generic.List<RaycastResult>();

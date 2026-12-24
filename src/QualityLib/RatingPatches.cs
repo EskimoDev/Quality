@@ -68,7 +68,8 @@ internal static class MapRatingPatch
 
     private static void Postfix(MapRecord __instance, ref float __result)
     {
-        if (!Ratings.OnGamePages || Keeping > 0 && !Showing) return;
+        // Without the patch below, for example when another mod has replaced those functions, our rating would end up in the averages the game keeps.
+        if (!Ratings.OnGamePages || Keeping > 0 && !Showing || !Plugin.IsAttached(typeof(StoredRatingPatch))) return;
         try { __result = (float)PlayerStats.Of(__instance).Rating; }
         catch (Exception e) { Plugin.Logger.LogError($"Could not rate a map: {e}"); }
     }
@@ -192,8 +193,9 @@ internal static class PlayerListPatch
 
     internal static float? Rating(PlayerStatContext? row) => Ratings.OnGamePages && row?.Player is { } player && Shown.TryGetValue(player.Id, out var rating) ? rating : null;
 
-    private static void Postfix(PlayersStatsView __instance)
+    private static void Postfix(PlayersStatsView __instance, bool __runOriginal)
     {
+        if (!__runOriginal) return; // Nobody sees the list now.
         Shown.Clear();
         if (!Ratings.OnGamePages) return;
         try

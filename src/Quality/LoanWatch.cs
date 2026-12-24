@@ -40,14 +40,15 @@ internal sealed class LoanWatch
     private IntPtr _career;
     private (long Day, long Contracts) _readFor;
 
-    internal LoanWatch(ConfigFile file, string section)
+    /// <param name="isWatching">Whether Home has the panel, by its own switch or in the player's layout.</param>
+    internal LoanWatch(ConfigFile file, string section, Func<bool> isWatching)
     {
         On = file.Bind(section, "LoanWatch", false, "How your players on loan at other clubs are doing, and the ones you have on loan.");
         // Home can be drawn just before the career's own data is ready.
         GameEvents.CareerOpened += () =>
         {
             (_career, _readFor) = (GlobalValues.DataTeam.Pointer, default);
-            if (On.Value) HomePanels.Refresh();
+            if (isWatching()) HomePanels.Refresh();
         };
     }
 
@@ -63,31 +64,52 @@ internal sealed class LoanWatch
         Read();
     }
 
-    internal void Draw(Panel panel)
+    internal void Draw(Panel panel, HomeSize? size)
     {
         var loans = Read();
-        Table(T("Out on loan"), loans.Where(l => l.IsAway).ToList());
-        Table(T("On loan here"), loans.Where(l => !l.IsAway).ToList());
+        if (loans.Count == 0)
+        {
+            panel.Note(T("Nobody is on loan, at your club or from it."));
+            return;
+        }
+        const float titles = 26f, row = 40f, space = 10f; // Of each table.
+        var room = Home.Room(size);
+        var (away, here) = (loans.Where(l => l.IsAway).ToList(), loans.Where(l => !l.IsAway).ToList());
+        if (size != null && (away.Count == 0 || here.Count == 0)) Table(panel, Home.Title(size, away.Count > 0 ? T("Out on loan") : T("On loan here")), loans);
+        else if (2f * (titles + space) + loans.Count * row > room) panel.Scroll(room, Both); // The titles of the second table scroll with it.
+        else Both(panel);
+        if (size != null) return;
         var late = loans.Where(l => l.Note.Late).ToList();
         if (late.Count > 0) panel.Note(T($"The loan had already begun, so this counts from a later day: {string.Join(", ", late.Select(l => T($"{l.Player.Nick} from {l.Note.From:d MMM yyyy}")))}."));
 
-        void Table(string title, List<Loan> rows)
+        void Both(Panel on)
         {
-            if (rows.Count == 0) return;
-            panel.Table(new(title) { FitText = true }, new("", 44f), new(T("Matches"), 62f, Right: true), new(T("Rating"), 58f, Right: true), new(T("Skills"), 50f, Right: true), new(T("Ends"), 116f, Right: true) { FitText = true });
-            foreach (var (player, _, club, end, note, change) in rows)
+            foreach (var (title, some) in new[] { (T("Out on loan"), away), (T("On loan here"), here) })
             {
+                if (some.Count == 0) continue;
+                Table(on, title, some);
+                on.Space();
+            }
+        }
+
+        void Table(Panel on, string title, List<Loan> some)
+        {
+            // Two tables have titles at every size, as nothing else says which is which.
+            string Name(string column) => title == "" ? "" : column;
+            var columns = new Column[] { new(title) { FitText = true }, new("", 44f), new(Name(T("Matches")), 62f, Right: true), new(Name(T("Rating")), 58f, Right: true), new(Name(T("Skills")), 50f, Right: true), new(Name(T("Ends")), 116f, Right: true) { FitText = true } };
+            on.ScrollingTable(on == panel ? room : float.MaxValue, columns, some.Count, (rows, at) =>
+            {
+                var (player, _, club, end, note, change) = some[at];
                 var few = note.Maps < MatchReport.FewMaps;
                 var rating = note.Rounds == 0 ? 0 : note.Score / note.Rounds;
                 var rounded = Math.Round(change, 1) + 0.0; // Never "-0".
-                panel.Row(new Cell[]
+                rows.Row(new Cell[]
                 {
                     player.Nick, string.IsNullOrEmpty(club) ? "" : Cell.Team(club), new($"{note.Matches}", few ? Tone.Soft : Tone.Normal),
                     note.Maps == 0 ? new("-", Tone.Soft) : few ? new(T($"{rating:0.00}"), Tone.Soft) : Cell.Rating(rating),
                     new(T($"{rounded:+0.0;-0.0;0}"), rounded > 0 ? Tone.Good : rounded < 0 ? Tone.Bad : Tone.Soft), new(T($"{end:d MMM yyyy}"), Tone.Soft),
                 }, onClick: () => GamePages.OpenPlayer(player));
-            }
-            panel.Space();
+            });
         }
     }
 

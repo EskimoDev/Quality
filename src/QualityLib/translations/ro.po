@@ -1,0 +1,1299 @@
+# QualityLib in Romanian.
+#
+# Is something wrong? Change the text between the quotes after msgstr, and leave msgid as it is.
+# Keep {0}, {1} and so on: the game puts a name or a number there. They may move to another place.
+# A text with nothing after msgstr stays English. More: https://eskimodev.github.io/Quality/correct-a-translation
+msgid ""
+msgstr ""
+"Language: ro\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0 || (n%100>0 && n%100<20)) ? 1 : 2);\n"
+
+#: Academy.cs
+msgid "academy at any age"
+msgstr "academie la orice vârstă"
+
+#: AcademyClosingPatch.cs
+msgid "academy closing"
+msgstr "închiderea academiei"
+
+#: Autosaves.cs
+msgid "fewer autosaves"
+msgstr "mai puține salvări automate"
+
+#. Title of a window
+#: Autosaves.cs
+msgid "Your progress is not saved"
+msgstr "Progresul tău nu este salvat"
+
+#. Explanation
+#: Autosaves.cs
+msgid "The save before closing the game failed or took too long, so your latest days are not saved. The disk may be full, or another program may be using the save. If you close the game again while this window is open, it closes without saving."
+msgstr "Salvarea dinaintea închiderii jocului a eșuat sau a durat prea mult, așa că ultimele tale zile nu sunt salvate. Poate că discul este plin sau un alt program folosește salvarea. Dacă închizi din nou jocul cât timp fereastra aceasta este deschisă, se închide fără să salveze."
+
+#. Option in the menu
+#: Autosaves.cs
+msgid "Save and close the game"
+msgstr "Salvează și închide jocul"
+
+#. Button, at most 28 letters
+#: Autosaves.cs
+msgid "Try again"
+msgstr "Încearcă din nou"
+
+#. Explanation under an option
+#: Autosaves.cs
+msgid "Tries the same save once more."
+msgstr "Încearcă încă o dată aceeași salvare."
+
+#. Option in the menu
+#: Autosaves.cs
+msgid "Go back to the career"
+msgstr "Revino la carieră"
+
+#. Button, at most 28 letters
+#: Autosaves.cs
+msgid "Keep playing"
+msgstr "Continuă jocul"
+
+#. Explanation under an option
+#: Autosaves.cs
+msgid "The next save includes these days."
+msgstr "Următoarea salvare include și aceste zile."
+
+#. Option in the menu
+#: Autosaves.cs
+msgid "Close the game anyway"
+msgstr "Închide jocul oricum"
+
+#. Button, at most 28 letters
+#: Autosaves.cs
+msgid "Quit without saving"
+msgstr "Ieși fără să salvezi"
+
+#. Explanation under an option
+#: Autosaves.cs
+msgid "You lose everything since the last save that worked."
+msgstr "Pierzi tot ce ai făcut de la ultima salvare reușită."
+
+#: Career.cs
+msgid "ranking points"
+msgstr "puncte în clasament"
+
+#: Career.cs
+msgid "invitations to every tournament"
+msgstr "invitații la toate turneele"
+
+#. {0} = file
+#: CareerData.cs
+msgid "The backup was not restored, and nothing in this career has changed. Another program is using {0}. Close that program or wait a moment, then try again."
+msgstr "Copia de rezervă nu a fost restaurată și nimic nu s-a schimbat în această carieră. Un alt program folosește {0}. Închide programul sau așteaptă puțin, apoi încearcă din nou."
+
+#: Chats.cs
+msgid "chats"
+msgstr "chat-uri"
+
+#. {0} = name
+#: Chats.cs
+msgid "Acknowledged illness reported by {0}"
+msgstr "Luat la cunoștință: boala raportată de {0}"
+
+#. {0} = name
+#: Chats.cs
+msgid "Acknowledged injury reported by {0}"
+msgstr "Luat la cunoștință: accidentarea raportată de {0}"
+
+#. {0} = name
+#: Chats.cs
+msgid "Physio {0}: Let them recover"
+msgstr "Fizioterapeut {0}: Lasă timp de recuperare"
+
+#. {0} = name
+#: Chats.cs
+msgid "Physio {0}: Keep playing"
+msgstr "Fizioterapeut {0}: Joacă în continuare"
+
+#. {0} = name
+#: Chats.cs
+msgid "Physio {0}: Assess first"
+msgstr "Fizioterapeut {0}: Evaluează mai întâi"
+
+#. {0} = name, {1} = NameOf(subject)
+#: Chats.cs
+msgid "Said yes to {0}: {1}"
+msgstr "Răspuns „da” pentru {0}: {1}"
+
+#. {0} = name, {1} = NameOf(subject)
+#: Chats.cs
+msgid "Said no to {0}: {1}"
+msgstr "Răspuns „nu” pentru {0}: {1}"
+
+#. {0} = name, {1} = NameOf(subject)
+#: Chats.cs
+msgid "Said maybe to {0}: {1}"
+msgstr "Răspuns „poate” pentru {0}: {1}"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "contract renewal"
+msgstr "prelungirea contractului"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "contract renewal newcomer"
+msgstr "prelungirea contractului pentru un nou-venit"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "psychological help"
+msgstr "ajutor psihologic"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "mainsquad not full"
+msgstr "lot principal incomplet"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "players not active"
+msgstr "jucători inactivi"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "player complaints about office"
+msgstr "plângerile jucătorilor despre birou"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "transfer request bad streak"
+msgstr "cerere de transfer: serie slabă"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "transfer request prestige decline"
+msgstr "cerere de transfer: scăderea prestigiului"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "transfer request morale collapse"
+msgstr "cerere de transfer: prăbușirea moralului"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "transfer request ambition mismatch"
+msgstr "cerere de transfer: ambiții diferite"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "transfer request low loyalty"
+msgstr "cerere de transfer: loialitate scăzută"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "vacation"
+msgstr "vacanță"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "wage demand"
+msgstr "cerere salarială"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "business class tickets"
+msgstr "bilete la clasa business"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "five star hotel"
+msgstr "hotel de cinci stele"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "training stopped due to event"
+msgstr "antrenament întrerupt din cauza unui eveniment"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "photoshoot"
+msgstr "ședință foto"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "charity stream"
+msgstr "stream caritabil"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "social media promotion"
+msgstr "promovare pe rețelele sociale"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "technical training of the team"
+msgstr "antrenament tehnic pentru echipă"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "psychology training of the team"
+msgstr "antrenament mental pentru echipă"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "physio training of the team"
+msgstr "antrenament fizic pentru echipă"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "sponsors needed"
+msgstr "nevoie de sponsori"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "sponsors better"
+msgstr "nevoie de sponsori mai buni"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "increase the transfer budget"
+msgstr "creșterea bugetului de transferuri"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "purchasing new peripherals"
+msgstr "cumpărarea de periferice noi"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "bench sitting"
+msgstr "statul pe bancă"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "fire sale news"
+msgstr "știri despre lichidarea lotului"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "form surge interest"
+msgstr "interes datorat formei în creștere"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "contract expiry interest"
+msgstr "interes datorat contractului pe final"
+
+#: ContractRenewals.cs
+msgid "Player"
+msgstr "Jucător"
+
+#: ContractRenewals.cs
+msgid "The offer would be $0"
+msgstr "Oferta ar fi de $0"
+
+#: ContractRenewals.cs
+msgid "Over the wage limit"
+msgstr "Peste limita salarială"
+
+#: ContractRenewals.cs
+msgid "Career or day changed"
+msgstr "Cariera sau ziua s-a schimbat"
+
+#: ContractRenewals.cs
+msgid "Current wage changed"
+msgstr "Salariul actual s-a schimbat"
+
+#: ContractRenewals.cs
+msgid "Game declined to send"
+msgstr "Jocul a refuzat trimiterea"
+
+#: ContractRenewals.cs
+msgid "Game error while sending"
+msgstr "Eroare a jocului la trimitere"
+
+#: ContractRenewals.cs
+msgid "Outside your club"
+msgstr "Din afara clubului tău"
+
+#: ContractRenewals.cs
+msgid "On loan"
+msgstr "Împrumutat"
+
+#: ContractRenewals.cs
+msgid "Retiring"
+msgstr "Se retrage"
+
+#: ContractRenewals.cs
+msgid "Already signed"
+msgstr "A semnat deja"
+
+#: ContractRenewals.cs
+msgid "Already in talks"
+msgstr "Deja în negocieri"
+
+#: ContractRenewals.cs
+msgid "Refusal cooldown"
+msgstr "Pauză după refuz"
+
+#: ContractRenewals.cs
+msgid "No current contract"
+msgstr "Fără contract actual"
+
+#: ContractRenewals.cs
+msgid "Contract promise"
+msgstr "Promisiune de contract"
+
+#: ContractRenewals.cs
+msgid "Can't be emailed"
+msgstr "Nu poate primi email-uri"
+
+#: ContractRenewals.cs
+msgid "Just signed"
+msgstr "Tocmai a semnat"
+
+#: ContractRenewals.cs
+msgid "Compatriots only"
+msgstr "Doar compatrioți"
+
+#: ContractRenewals.cs
+msgid "Recently released"
+msgstr "Contract reziliat recent"
+
+#: ContractRenewals.cs
+msgid "Game blocks offers"
+msgstr "Jocul blochează ofertele"
+
+#: DayAdvance.cs
+msgid "the end of a day"
+msgstr "sfârșitul zilei"
+
+#: DayAdvance.cs
+msgid "the start of a day"
+msgstr "începutul zilei"
+
+#: Emails.cs
+msgid "emails"
+msgstr "email-uri"
+
+#. Explanation
+#. {0} = claim
+#: Emails.cs
+msgid "Went to court over a claim of ${0}"
+msgstr "S-a mers în instanță pentru o pretenție de ${0}"
+
+#. Explanation
+#. {0} = claim
+#: Emails.cs
+msgid "Settled a claim of ${0} for half"
+msgstr "Înțelegere la jumătate pentru o pretenție de ${0}"
+
+#. Explanation
+#. {0} = Skips.Plain(email.Subject)
+#: Emails.cs
+msgid "Confirmed: {0}"
+msgstr "Confirmat: {0}"
+
+#. Explanation
+#. {0} = Skips.Plain(email.Subject)
+#. {0} = deal
+#: Emails.cs Offers.cs
+msgid "Declined: {0}"
+msgstr "Refuzat: {0}"
+
+#: Emails.cs
+msgid "transfer news once a week"
+msgstr "știri despre transferuri o dată pe săptămână"
+
+#. {0} = string.Join(T(" and "), mods), {1} = Plugin.Version
+#: GameCheck.cs
+msgid "{0} can't start: QualityLib {1} is too old. Update the QualityLib folder as well."
+msgstr "Nu se poate porni {0}: QualityLib {1} este prea vechi. Actualizează și folderul QualityLib."
+
+#: GameCheck.cs
+msgid "and"
+msgstr "și"
+
+#. {0} = version
+#: GameCheck.cs
+msgid "Game version {0} is newer than Quality."
+msgstr "Versiunea {0} a jocului este mai nouă decât Quality."
+
+#. {0} = string.Join(", ", broken.Select(T))
+#: GameCheck.cs
+msgid "Not working: {0}"
+msgstr "Nu funcționează: {0}"
+
+#. {0} = string.Join(", ", taken.Select(T))
+#: GameCheck.cs
+msgid "Off, because another mod changes the same thing: {0}"
+msgstr "Dezactivat, deoarece un alt mod schimbă același lucru: {0}"
+
+#. {0} = TestedOn, {1} = version
+#: GameCheck.cs
+msgid "Tested on game version {0}. You have {1}, and every part is still in place."
+msgstr "Testat cu versiunea {0} a jocului. Tu ai {1}, iar toate componentele sunt încă la locul lor."
+
+#: GameEvents.cs
+msgid "departure events for mods"
+msgstr "evenimente de plecare pentru mod-uri"
+
+#: GameEvents.cs
+msgid "retirement events for mods"
+msgstr "evenimente de retragere pentru mod-uri"
+
+#: GameEvents.cs
+msgid "injury events for mods"
+msgstr "evenimente de accidentare pentru mod-uri"
+
+#: GameEvents.cs
+msgid "tournament events for mods"
+msgstr "evenimente de turneu pentru mod-uri"
+
+#: GamePages.cs
+msgid "Home"
+msgstr "Acasă"
+
+#: GamePages.cs
+msgid "Mail"
+msgstr "Mail"
+
+#: GamePages.cs
+msgid "Talk"
+msgstr "Discută"
+
+#: GamePages.cs
+msgid "Squad"
+msgstr "Lot"
+
+#: GamePages.cs
+msgid "Staff"
+msgstr "Staff"
+
+#: GamePages.cs
+msgid "Training"
+msgstr "Antrenament"
+
+#: GamePages.cs
+msgid "Strategies"
+msgstr "Strategii"
+
+#: GamePages.cs
+msgid "Scouting"
+msgstr "Scouting"
+
+#: GamePages.cs Money.cs
+msgid "Transfers"
+msgstr "Transferuri"
+
+#: GamePages.cs
+msgid "Tournaments"
+msgstr "Turnee"
+
+#: GamePages.cs
+msgid "Statistics"
+msgstr "Statistici"
+
+#: GamePages.cs
+msgid "Basecamp"
+msgstr "Basecamp"
+
+#: GamePages.cs
+msgid "Shop"
+msgstr "Magazin"
+
+#: GamePages.cs
+msgid "Sponsors"
+msgstr "Sponsori"
+
+#: GamePages.cs
+msgid "Finances"
+msgstr "Finanțe"
+
+#: GamePages.cs
+msgid "Glossary"
+msgstr "Glosar"
+
+#: GamePages.cs
+msgid "Settings"
+msgstr "Setări"
+
+#: GameParts.cs MenuSections.cs ModPages.cs
+msgid "pages of mods"
+msgstr "paginile mod-urilor"
+
+#: GameParts.cs
+msgid "the numbers on a player's page"
+msgstr "cifrele de pe pagina unui jucător"
+
+#. Title of a window
+#: HomeEditor.cs
+msgid "Reset Home"
+msgstr "Resetează pagina „Acasă”"
+
+#: HomeEditor.cs
+msgid "Which Home do you want back?"
+msgstr "Ce pagină „Acasă” vrei înapoi?"
+
+#. Explanation under an option
+#: HomeEditor.cs
+msgid "The layout to start with"
+msgstr "Aranjarea de la început"
+
+#. Explanation under an option
+#: HomeEditor.cs
+msgid "The game's own page"
+msgstr "Pagina proprie a jocului"
+
+#: HomeEditor.cs
+msgid "Done"
+msgstr "Gata"
+
+#: HomeEditor.cs
+msgid "Reset"
+msgstr "Resetează"
+
+#: HomeEditor.cs
+msgid "Undo"
+msgstr "Anulează"
+
+#: HomeEditor.cs
+msgid "One screen"
+msgstr "Un ecran"
+
+#: HomeEditor.cs
+msgid "Columns scroll"
+msgstr "Cu derulare"
+
+#: HomeEditor.cs
+msgid "Edit Home"
+msgstr "Editează „Acasă”"
+
+#: HomeEditor.cs
+msgid "Drag a panel to another place. The others make room."
+msgstr "Trage un panou în alt loc. Celelalte îi fac loc."
+
+#: HomeEditor.cs
+msgid "Drag a panel to another place. Whatever was there takes its old place."
+msgstr "Trage un panou în alt loc. Ce se afla acolo îi ia locul vechi."
+
+#. Explanation under an option
+#: HomeEditor.cs
+msgid "Not on Home. Drag one down to add it."
+msgstr "Nu sunt pe pagina „Acasă”. Trage unul în jos ca să îl adaugi."
+
+#. a small panel on Home, as on clothes. One letter, or two at most
+#: HomeEditor.cs
+msgid "S"
+msgstr "S"
+
+#. a medium panel on Home, as on clothes. One letter, or two at most
+#: HomeEditor.cs
+msgid "M"
+msgstr "M"
+
+#. a large panel on Home, as on clothes. One letter, or two at most
+#: HomeEditor.cs
+msgid "L"
+msgstr "L"
+
+#. Explanation
+#: HomeGrid.cs HomeMatches.cs
+msgid "No matches today."
+msgstr "Azi nu sunt meciuri."
+
+#. Below a number, keep it short
+#: HomeGrid.cs
+msgid "place"
+msgstr "loc"
+
+#. Below a number, keep it short
+#: HomeGrid.cs
+msgid "points"
+msgstr "puncte"
+
+#. Below a number, keep it short
+#: HomeGrid.cs
+msgid "this month"
+msgstr "luna aceasta"
+
+#. Explanation
+#. {0} = next.Name
+#: HomeGrid.cs
+msgid "Level with {0}."
+msgstr "La egalitate cu {0}."
+
+#. Explanation
+#. {0} = gap, {1} = next.Name
+#: HomeGrid.cs
+msgid "1 point ahead of {0}."
+msgid_plural "{0} points ahead of {1}."
+msgstr[0] "Cu {0} punct înaintea echipei {1}."
+msgstr[1] "Cu {0} puncte înaintea echipei {1}."
+msgstr[2] "Cu {0} de puncte înaintea echipei {1}."
+
+#. Explanation
+#. {0} = gap, {1} = next.Name
+#: HomeGrid.cs
+msgid "1 point behind {0}."
+msgid_plural "{0} points behind {1}."
+msgstr[0] "Cu {0} punct în urma echipei {1}."
+msgstr[1] "Cu {0} puncte în urma echipei {1}."
+msgstr[2] "Cu {0} de puncte în urma echipei {1}."
+
+#: HomeGrid.cs
+msgid "Organization"
+msgstr "Organizație"
+
+#: HomeGrid.cs
+msgid "Today's Matches"
+msgstr "Meciurile de azi"
+
+#: HomeGrid.cs
+msgid "Featured Match"
+msgstr "Meciul zilei"
+
+#: HomeGrid.cs
+msgid "Recent Results"
+msgstr "Rezultate recente"
+
+#: HomeGrid.cs
+msgid "ERS Global Ranking"
+msgstr "Clasament global ERS"
+
+#. Explanation
+#: HomeMatches.cs
+msgid "No other matches today."
+msgstr "Azi nu sunt alte meciuri."
+
+#: HomeMatches.cs
+msgid "vs"
+msgstr "vs"
+
+#. Explanation
+#: HomeMatches.cs
+msgid "No match today, and your next one isn't known yet."
+msgstr "Azi nu ai meci, iar următorul nu se știe încă."
+
+#: HomeMatches.cs
+msgid "Not drawn yet"
+msgstr "Încă netras la sorți"
+
+#. Explanation
+#: HomeMatches.cs
+msgid "No results in the last days."
+msgstr "Niciun rezultat în ultimele zile."
+
+#: HomePanels.cs
+msgid "panels on the Home page"
+msgstr "panouri pe pagina „Acasă”"
+
+#: HomePanels.cs
+msgid "Continue while Home is edited"
+msgstr "„Continuă” în timpul editării paginii „Acasă”"
+
+#: HomePanels.cs
+msgid "Ranking"
+msgstr "Clasament"
+
+#. Explanation
+#: HomePanels.cs
+msgid "This panel could not be drawn. The log has the details."
+msgstr "Acest panou nu a putut fi afișat. Detaliile sunt în jurnal."
+
+#: Invitations.cs
+msgid "tournament invitations"
+msgstr "invitații la turnee"
+
+#: Invitations.cs
+msgid "both teams in one tournament"
+msgstr "ambele echipe la același turneu"
+
+#. Explanation
+#. {0} = tournament
+#: Invitations.cs
+msgid "Declined {0} for the academy"
+msgstr "Invitație refuzată pentru academie: {0}"
+
+#. Explanation
+#. {0} = tournament
+#: Invitations.cs
+msgid "Declined {0} for the main team"
+msgstr "Invitație refuzată pentru echipa principală: {0}"
+
+#. Explanation
+#. {0} = tournament
+#: Invitations.cs
+msgid "Signed the academy up for {0}"
+msgstr "Academia a fost înscrisă la {0}"
+
+#. Explanation
+#. {0} = tournament
+#: Invitations.cs
+msgid "Signed the main team up for {0}"
+msgstr "Echipa principală a fost înscrisă la {0}"
+
+#: LoanContractDates.cs
+msgid "exact contract dates after loans"
+msgstr "datele exacte ale contractelor după împrumuturi"
+
+#: MatchPanels.cs
+msgid "panels before a match"
+msgstr "panouri înainte de meci"
+
+#: MatchSaves.cs
+msgid "One save per match"
+msgstr "O singură salvare pe meci"
+
+#: Matches.cs
+msgid "match results"
+msgstr "rezultatele meciurilor"
+
+#: MenuSections.cs ModPages.cs
+msgid "the left menu highlight"
+msgstr "evidențierea din meniul din stânga"
+
+#. Explanation under an option
+#: MenuWindow.cs
+msgid "Close"
+msgstr "Închide"
+
+#. Explanation under an option
+#: MenuWindow.cs
+msgid "Reset page"
+msgstr "Resetează pagina"
+
+#: MenuWindow.cs
+msgid "On"
+msgstr "Pornit"
+
+#: MenuWindow.cs
+msgid "Off"
+msgstr "Oprit"
+
+#. Explanation under an option
+#: MenuWindow.cs
+msgid "None"
+msgstr "Niciuna"
+
+#: MenuWindow.cs
+msgid "Press a key"
+msgstr "Apasă o tastă"
+
+#. Option in the menu
+#. two rows below each other, such as "is: At least" and "this amount: 200K", after a row such as "Accept only if: Wage budget"
+#: ModMenu.cs
+msgid "is"
+msgstr "este"
+
+#. Choice in the options menu, at most 28 letters
+#. two rows below each other, such as "is: At least" and "this amount: 200K", after a row such as "Accept only if: Wage budget"
+#: ModMenu.cs
+msgid "At least"
+msgstr "Cel puțin"
+
+#. Choice in the options menu, at most 28 letters
+#. two rows below each other, such as "is: At least" and "this amount: 200K", after a row such as "Accept only if: Wage budget"
+#: ModMenu.cs
+msgid "At most"
+msgstr "Cel mult"
+
+#. Option in the menu
+#. two rows below each other, such as "is: At least" and "this amount: 200K", after a row such as "Accept only if: Wage budget"
+#: ModMenu.cs
+msgid "this amount"
+msgstr "această sumă"
+
+#. Explanation under an option
+#. two rows below each other, such as "is: At least" and "this amount: 200K", after a row such as "Accept only if: Wage budget"
+#: ModMenu.cs
+msgid "Such as 50000, 200K or 1.5M."
+msgstr "De exemplu 50000, 200K sau 1.5M."
+
+#. {0} = condition.Amount.Value
+#: ModMenu.cs
+msgid "\"{0}\" isn't an amount Quality can read, so you will be asked every time."
+msgstr "„{0}” nu este o sumă pe care Quality o poate citi, așa că vei primi întrebarea de fiecare dată."
+
+#. {0} = condition.Fact.Value
+#: ModMenu.cs
+msgid "\"{0}\" isn't one of the choices, so you will be asked every time."
+msgstr "„{0}” nu este una dintre opțiuni, așa că vei primi întrebarea de fiecare dată."
+
+#. Explanation
+#: ModMenu.cs
+msgid "This part could not be drawn. The log has the details."
+msgstr "Această parte nu a putut fi afișată. Detaliile sunt în jurnal."
+
+#: ModOrder.cs
+msgid "Mod order"
+msgstr "Ordinea mod-urilor"
+
+#. Explanation
+#: ModOrder.cs
+msgid "These mods can answer prompts for you or add to the menu on a person. If two of them answer the same prompt, the higher mod decides. The next mod only gets a turn if it leaves the prompt alone. A change works at once."
+msgstr "Aceste mod-uri pot răspunde la întrebări în locul tău sau pot adăuga opțiuni în meniul unei persoane. Dacă două dintre ele răspund la aceeași întrebare, decide cel aflat mai sus. Următorului îi vine rândul doar dacă primul lasă întrebarea fără răspuns. Schimbările se aplică imediat."
+
+#. Explanation
+#. {0} = string.Join(", ", Kinds.Where(k => k.Has(mod)).Select(k => T(k.About!)...
+#: ModOrder.cs
+msgid "Has rules for: {0}."
+msgstr "Are reguli pentru: {0}."
+
+#. Option in the menu
+#. {0} = name
+#: ModOrder.cs
+msgid "Ask {0} earlier"
+msgstr "Întreabă {0} mai devreme"
+
+#. Button, at most 28 letters
+#: ModOrder.cs
+msgid "Move up"
+msgstr "Mută în sus"
+
+#. Option in the menu
+#. {0} = name
+#: ModOrder.cs
+msgid "Ask {0} later"
+msgstr "Întreabă {0} mai târziu"
+
+#. Button, at most 28 letters
+#: ModOrder.cs
+msgid "Move down"
+msgstr "Mută în jos"
+
+#. Heading
+#: ModOrder.cs
+msgid "Handled by more than one mod"
+msgstr "Gestionate de mai multe mod-uri"
+
+#: ModOrder.cs
+msgid ", then"
+msgstr ", apoi"
+
+#. Explanation
+#: ModOrder.cs
+msgid "All of them count, in this order."
+msgstr "Toate contează, în această ordine."
+
+#. Heading
+#: ModOrder.cs
+msgid "Not in this list"
+msgstr "În afara acestei liste"
+
+#. Explanation
+#: ModOrder.cs
+msgid "Hotkeys, and changes that don't say which mod they come from, such as match results and longer skips. The order here doesn't change those."
+msgstr "Tastele rapide și schimbările care nu spun de la ce mod provin, cum ar fi rezultatele meciurilor și salturile mai lungi. Ordinea de aici nu le influențează."
+
+#: Money.cs
+msgid "unallocated money"
+msgstr "bani nealocați"
+
+#: Money.cs
+msgid "Wages"
+msgstr "Salarii"
+
+#: Money.cs
+msgid "Operating"
+msgstr "Operaționale"
+
+#: Money.cs
+msgid "Marketing"
+msgstr "Marketing"
+
+#: Money.cs
+msgid "Unallocated"
+msgstr "Nealocat"
+
+#. Explanation
+#. {0} = amount, {1} = NameOf(target.Value)
+#: Money.cs
+msgid "Moved ${0} to {1}"
+msgstr "S-au mutat ${0} la: {1}"
+
+#: Money.cs Plugin.cs
+msgid "sponsor goals"
+msgstr "obiective de la sponsori"
+
+#. Explanation
+#. {0} = claimed
+#: Money.cs
+msgid "Claimed a sponsor goal reward"
+msgid_plural "Claimed {0} sponsor goal rewards"
+msgstr[0] "Recompensă revendicată pentru {0} obiectiv de la sponsori"
+msgstr[1] "Recompense revendicate pentru {0} obiective de la sponsori"
+msgstr[2] "Recompense revendicate pentru {0} de obiective de la sponsori"
+
+#. {0} = to, {1} = of
+#: NativeUi.cs
+msgid "{0} of {1}"
+msgstr "{0} din {1}"
+
+#. Button, at most 28 letters
+#: NativeUi.cs
+msgid "Yes"
+msgstr "Da"
+
+#: Negotiations.cs
+msgid "contract counter-offers"
+msgstr "contraoferte pentru contracte"
+
+#: Negotiations.cs
+msgid "offers always accepted"
+msgstr "oferte acceptate mereu"
+
+#: Negotiations.cs
+msgid "sponsors always sign"
+msgstr "sponsorii semnează mereu"
+
+#: Offers.cs
+msgid "transfers and contracts"
+msgstr "transferuri și contracte"
+
+#. {0} = offer.Price, {1} = name
+#: Offers.cs
+msgid "${0} for {1}"
+msgstr "${0} pentru {1}"
+
+#. {0} = name
+#: Offers.cs
+msgid "deal with {0}"
+msgstr "înțelegere cu {0}"
+
+#. Explanation
+#. {0} = reply.Price, {1} = deal
+#: Offers.cs
+msgid "Asked ${0}: {1}"
+msgstr "S-au cerut ${0}: {1}"
+
+#. Explanation
+#. {0} = deal
+#: Offers.cs
+msgid "Accepted: {0}"
+msgstr "Acceptat: {0}"
+
+#: OnlyIf.cs
+msgid "Transfer budget"
+msgstr "Bugetul de transferuri"
+
+#: OnlyIf.cs
+msgid "Wage budget"
+msgstr "Bugetul de salarii"
+
+#: OnlyIf.cs
+msgid "Operating budget"
+msgstr "Bugetul operațional"
+
+#: OnlyIf.cs
+msgid "Marketing budget"
+msgstr "Bugetul de marketing"
+
+#: OnlyIf.cs
+msgid "Always"
+msgstr "Mereu"
+
+#. {0} = OtherMods.NameOf(OtherModId), {1} = Translations.Of(modId).Text(_reason)
+#: OtherMods.cs
+msgid "Off while {0} is installed, because {1}. Your choices here are kept for when it isn't."
+msgstr "Dezactivat cât timp {0} este instalat, deoarece {1}. Alegerile tale de aici se păstrează pentru când nu va mai fi instalat."
+
+#: Panel.cs
+msgid "Date"
+msgstr "Data"
+
+#: Panel.cs
+msgid "Opponent"
+msgstr "Adversar"
+
+#: Panel.cs
+msgid "Tournament"
+msgstr "Turneu"
+
+#: Panel.cs
+msgid "K-D"
+msgstr "K-D"
+
+#: Panel.cs TopPlayerEmails.cs
+msgid "ADR"
+msgstr "ADR"
+
+#: Panel.cs RatingLabels.cs
+msgid "Rating"
+msgstr "Rating"
+
+#: Panel.cs
+msgid "Score"
+msgstr "Scor"
+
+#. Explanation
+#: Panel.cs
+msgid "The graph starts once there are two results."
+msgstr "Graficul apare după ce există două rezultate."
+
+#: PanelLists.cs
+msgid "Search"
+msgstr "Caută"
+
+#: PanelTimeline.cs
+msgid "Today"
+msgstr "Azi"
+
+#: People.cs
+msgid "no injuries"
+msgstr "fără accidentări"
+
+#: People.cs
+msgid "best morale"
+msgstr "moral maxim"
+
+#: People.cs
+msgid "loyal players"
+msgstr "jucători loiali"
+
+#: People.cs
+msgid "full language cohesion"
+msgstr "coeziune lingvistică maximă"
+
+#: People.cs
+msgid "every player's skills"
+msgstr "abilitățile tuturor jucătorilor"
+
+#: PersonMenu.cs
+msgid "entries in the menu on a person"
+msgstr "opțiuni în meniul unei persoane"
+
+#: PlayerTabs.cs
+msgid "buttons on a player's page"
+msgstr "butoane pe pagina jucătorului"
+
+#: Plugin.cs
+msgid "automatic answers"
+msgstr "răspunsuri automate"
+
+#: Plugin.cs
+msgid "automatic answers after squad changes"
+msgstr "răspunsuri automate după schimbări în lot"
+
+#: Plugin.cs
+msgid "the button on the Settings page"
+msgstr "butonul de pe pagina „Setări”"
+
+#: Plugin.cs
+msgid "Escape in the options menu"
+msgstr "Escape în meniul de opțiuni"
+
+#: Plugin.cs
+msgid "longer skips"
+msgstr "salturi mai lungi"
+
+#: Plugin.cs
+msgid "things done each new day"
+msgstr "acțiuni la începutul fiecărei zile"
+
+#: Plugin.cs
+msgid "hotkeys and screen buttons"
+msgstr "taste rapide și butoane pe ecran"
+
+#: Plugin.cs
+msgid "match events for mods"
+msgstr "evenimente de meci pentru mod-uri"
+
+#: Plugin.cs
+msgid "signing events for mods"
+msgstr "evenimente de semnare pentru mod-uri"
+
+#: Plugin.cs
+msgid "saved data for mods"
+msgstr "date salvate pentru mod-uri"
+
+#: Plugin.cs Speed.cs
+msgid "faster transfer market"
+msgstr "piață de transferuri mai rapidă"
+
+#: Plugin.cs
+msgid "shorter pause between days"
+msgstr "pauză mai scurtă între zile"
+
+#: Plugin.cs
+msgid "skipping the intro"
+msgstr "sărirea introducerii"
+
+#: Plugin.cs Ratings.cs
+msgid "the HLTV-style rating"
+msgstr "ratingul în stil HLTV"
+
+#. Title of a window
+#: ProblemReport.cs
+msgid "Problem report"
+msgstr "Raport de probleme"
+
+#. Explanation
+#: ProblemReport.cs
+msgid "The library behind Quality and other mods that use this menu."
+msgstr "Biblioteca din spatele Quality și al altor mod-uri care folosesc acest meniu."
+
+#. Heading
+#: ProblemReport.cs
+msgid "Problems"
+msgstr "Probleme"
+
+#. Option in the menu
+#: ProblemReport.cs
+msgid "Copy a problem report"
+msgstr "Copiază un raport de probleme"
+
+#. Button, at most 28 letters
+#: ProblemReport.cs
+msgid "Show"
+msgstr "Arată"
+
+#. Explanation under an option
+#: ProblemReport.cs
+msgid "Something to paste when you report a bug. You see it first, and nothing is sent anywhere."
+msgstr "Un text pe care îl poți lipi când raportezi o eroare. Îl vezi mai întâi și nu se trimite nimic nicăieri."
+
+#: ProblemReport.cs
+msgid "The report could not be made. The log has the details."
+msgstr "Raportul nu a putut fi creat. Detaliile sunt în jurnal."
+
+#. Explanation
+#: ProblemReport.cs
+msgid "This is everything in the report. Names and folders are replaced by \"...\", but read it once before you post it."
+msgstr "Acesta este tot raportul. Numele și folderele sunt înlocuite cu „...”, dar citește-l o dată înainte să îl publici."
+
+#. Button, at most 28 letters
+#: ProblemReport.cs
+msgid "Copy"
+msgstr "Copiază"
+
+#: ProblemReport.cs
+msgid "Copied. You can paste it now."
+msgstr "Copiat. Acum îl poți lipi."
+
+#. {0} = card._year
+#: RatingPatches.cs
+msgid "RATING {0}"
+msgstr "RATING {0}"
+
+#: ScoutReports.cs
+msgid "what the scout reports on"
+msgstr "conținutul rapoartelor scouterului"
+
+#: ScoutReports.cs
+msgid "Nobody I can recommend fits what you asked for, so this is my usual list."
+msgstr "Nimeni dintre cei pe care îi pot recomanda nu corespunde cerințelor tale, așa că aceasta este lista mea obișnuită."
+
+#: ScoutingPrices.cs
+msgid "faster Scouting"
+msgstr "Scouting mai rapid"
+
+#: Shop.cs
+msgid "free shop"
+msgstr "magazin gratuit"
+
+#: Shop.cs
+msgid "unlocking the shop"
+msgstr "deblocarea magazinului"
+
+#: Skips.cs
+msgid "someone"
+msgstr "cineva"
+
+#: Speed.cs
+msgid "faster Mail and Talk"
+msgstr "„Mail” și „Discută” mai rapide"
+
+#: Speed.cs
+msgid "faster portraits and logos"
+msgstr "portrete și logouri mai rapide"
+
+#: Speed.cs
+msgid "faster trophy boards"
+msgstr "panouri cu trofee mai rapide"
+
+#: TeamButtons.cs
+msgid "buttons beside the ERS graph"
+msgstr "butoane lângă graficul ERS"
+
+#: TeamButtons.cs
+msgid "buttons on Squad"
+msgstr "butoane pe pagina „Lot”"
+
+#: TopPlayerEmails.cs
+msgid "ratings in the email about the top 20"
+msgstr "ratinguri în emailul despre top 20"
+
+#: TopPlayerEmails.cs
+msgid "EMTV rating"
+msgstr "Rating EMTV"
+
+#. the order of a date. d is the day, MMMM the name of the month, MMM its short name, yyyy the year. Other letters go between '...'
+#: Translations.cs
+msgid "d MMMM yyyy"
+msgstr "d MMMM yyyy"
+
+#. the order of a date. d is the day, MMMM the name of the month, MMM its short name, yyyy the year. Other letters go between '...'
+#: Translations.cs
+msgid "d MMM yyyy"
+msgstr "d MMM yyyy"
+
+#. the order of a date. d is the day, MMMM the name of the month, MMM its short name, yyyy the year. Other letters go between '...'
+#: Translations.cs
+msgid "d MMMM"
+msgstr "d MMMM"
+
+#. the order of a date. d is the day, MMMM the name of the month, MMM its short name, yyyy the year. Other letters go between '...'
+#: Translations.cs
+msgid "d MMM"
+msgstr "d MMM"
+
+#. the order of a date. d is the day, MMMM the name of the month, MMM its short name, yyyy the year. Other letters go between '...'
+#: Translations.cs
+msgid "MMMM yyyy"
+msgstr "MMMM yyyy"
+
+#. the order of a date. d is the day, MMMM the name of the month, MMM its short name, yyyy the year. Other letters go between '...'
+#: Translations.cs
+msgid "MMM yyyy"
+msgstr "MMM yyyy"
+
+#: Translations.cs
+msgid "Coach"
+msgstr "Antrenor"
+
+#: Translations.cs
+msgid "Physiotherapist"
+msgstr "Fizioterapeut"
+
+#: Translations.cs
+msgid "Scout"
+msgstr "Scouter"
+
+#: Translations.cs
+msgid "Psychologist"
+msgstr "Psiholog"
+
+#: Translations.cs
+msgid "Analyst"
+msgstr "Analist"
+
+#: Translations.cs
+msgid "PR manager"
+msgstr "Manager PR"
+
+#: Translations.cs
+msgid "CFO"
+msgstr "Director financiar"
+
+#: Translations.cs
+msgid "Lawyer"
+msgstr "Avocat"
+
+#: Translations.cs
+msgid "Event manager"
+msgstr "Manager evenim."
+
+#: Translations.cs
+msgid "CEO"
+msgstr "CEO"

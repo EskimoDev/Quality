@@ -16,8 +16,8 @@ internal static class LoanWatchTests
 
     internal static void Register()
     {
-        Tests.BuiltIn("home: loan watch, from start to end", Mod, WholeLoan, fresh: true, applies: StatsTests.HomeApplies);
-        Tests.BuiltIn("home: loan watch, a loan that is already running", Mod, RunningLoan, fresh: true, applies: StatsTests.HomeApplies);
+        Tests.BuiltIn("home: loan watch, from start to end", Mod, WholeLoan, fresh: true);
+        Tests.BuiltIn("home: loan watch, a loan that is already running", Mod, RunningLoan, fresh: true);
     }
 
     private static DateTime Today => new DateTime(GlobalValues.CurrentDate.Ticks).Date;
@@ -57,7 +57,7 @@ internal static class LoanWatchTests
         Training.Roles.SelectMany(role => Training.SkillsFor(role)).Distinct().ToDictionary(s => s, s => player.Attributes.GetValue(s));
 
     /// <summary>One of our players, a club to lend them to, and a club for that one to play against.</summary>
-    private static (DataPlayer Player, DataTeam Borrower, DataTeam Rival) Cast()
+    internal static (DataPlayer Player, DataTeam Borrower, DataTeam Rival) Cast()
     {
         var player = GlobalValues.DataTeam.GetAllPlayers().Snapshot().Last(p => !ContractEngine.IsOnLoan(p));
         player.PhysicalStatus.SetStatus(PhysicalStatusType.Active, PhysicalStatusChangeReason.AttendanceEnd, 0); // The career starts during an event.

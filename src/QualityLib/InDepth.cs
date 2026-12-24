@@ -124,6 +124,9 @@ public static class InDepth
     /// <summary>True while something that was last asked for is still being read. Ask after getting your numbers.</summary>
     public static bool IsReading => _failed == null && _year != 0 && _career == GameEvents.Career && (Left.Count > 0 || HasNew || _oldest > Goal);
 
+    /// <summary>True while something is still being read for the page that was drawn last.</summary>
+    internal static bool IsWanted => _asked && IsReading;
+
     /// <summary>The first day that has been read. Everything from then on is counted, unless a newer match is still being read.</summary>
     public static DateTime ReadBackTo => Left.Count > 0 && _oldest < FirstOfMonth(_newest) ? _oldest.AddMonths(1) : _oldest;
 
@@ -210,7 +213,7 @@ public static class InDepth
     internal static void Tick()
     {
         const int budget = 8, rest = 10;
-        if (!_asked || !GameEvents.IsCareerOpen || !ModPages.IsShown || Skips.IsSkipping || !IsReading) return;
+        if (!_asked || !GameEvents.IsCareerOpen || !(ModPages.IsShown || GameParts.IsShown) || Skips.IsSkipping || !IsReading) return;
         if (CalendarController.Instance is not { IsDayInProgress: false }) return;
         try
         {

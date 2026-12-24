@@ -1,3 +1,4 @@
+using System.IO;
 using System.Linq;
 using BepInEx;
 using BepInEx.Unity.IL2CPP;
@@ -8,7 +9,6 @@ namespace Quality;
 /// <summary>Stops routine prompts interrupting Continue and skip. Every option starts on "Ask me", the game's normal prompt.</summary>
 [BepInPlugin(Id, "Quality", QualityLib.Plugin.Version)]
 [BepInDependency(QualityLib.Plugin.Id, QualityLib.Plugin.ThisOrNewer)]
-[BepInDependency(Iamgri.Id, BepInDependency.DependencyFlags.SoftDependency)]
 public sealed class Plugin : BasePlugin
 {
     public const string Id = "eskimodev.quality";
@@ -17,6 +17,8 @@ public sealed class Plugin : BasePlugin
     public override void Load()
     {
         Logger = Log;
+        // Not the same as an unanswered message: 0.14.5 could be played for weeks without pressing one of its buttons.
+        var isNew = !File.Exists(Config.ConfigFilePath);
         var answered = Welcome.BindAnswered(Config); // Before any other setting.
         var options = new Options(Config);
         options.AddPage(new Welcome(answered, options).AddRow);
@@ -36,7 +38,7 @@ public sealed class Plugin : BasePlugin
 
         var history = new ErsHistory(Config);
         var team = new TeamPage(Config); // After the history, so that its button comes second.
-        new Home(Config, history).AddPage();
+        new Home(Config, history, isNew).AddPage();
         var career = new PlayerCareer(Config);
         var hall = new HallOfFame(Config, career);
         new Mail(Config, hall).AddPage();
@@ -44,15 +46,15 @@ public sealed class Plugin : BasePlugin
 
         var preview = Config.Bind("Ratings", "PointsPreview", true, "Shows what a match would do to your place in the ranking.");
         var rating = Config.Bind("Ratings", "HltvStyle", true, "Shows a rating closer to HLTV's on the game's pages.");
-        void ShowRating() => Ratings.OnGamePages = rating.Value && !Iamgri.IsHere;
-        ShowRating();
-        rating.SettingChanged += (_, _) => ShowRating();
+        Ratings.OnGamePages = rating.Value;
+        rating.SettingChanged += (_, _) => Ratings.OnGamePages = rating.Value;
         ModMenu.Page(Id, "Quality").SubPage(T("Ratings"))
             .Header(T("Players"))
-            .Toggle(T("Rating closer to HLTV's"), rating, T("On Squad instead of KDA, on player, match and statistics pages, and for MVPs and the yearly top 20. Morale and prices keep using the game's own rating."))
-            .OffNote(T("a rating"));
+            .Toggle(T("Rating closer to HLTV's"), rating, T("On Squad instead of KDA, on player, match and statistics pages, and for MVPs and the yearly top 20. Morale and prices keep using the game's own rating."));
         career.AddRow();
         hall.AddRow();
+        new StatisticsPage(Config, team).AddRow();
+        new PlayerStatisticsTab(Config).AddRow();
         ModMenu.Page(Id, "Quality").SubPage(T("Ratings"))
             .Header(T("World ranking"))
             .Toggle(T("Points before a match"), preview, T("Shows what a win or a loss would do to your points and place, in the window before a match."));
@@ -67,6 +69,11 @@ public sealed class Plugin : BasePlugin
         style.SettingChanged += (_, _) => Look.Style = style.Value;
         ModMenu.Page(Id, "Quality").SubPage(T("Look"))
             .EnumChoice(T("Style"), style, s => s == MenuStyle.System ? T("System") : $"{s}", T("EM26 looks like the game. System is plain and calm. Every mod that uses Quality's menu follows it."));
+        var sections = Config.Bind("Look", "MenuSections", true, "Shows a name above each group of buttons on the left of the game's pages.");
+        ModMenu.Page(Id, "Quality").SubPage(T("Look"))
+            .Toggle(T("Names in the left menu"), sections, T("A name above each group of buttons on the left, such as Team and Market. The buttons get a little lower to make room."));
+        MenuSections.Name(Id, () => sections.Value, ("squad", Mark("Team")), ("scouting", Mark("Market")), ("tournaments", Mark("Competition")), ("basecamp", Mark("Facilities")), ("sponsors", Mark("Business")));
+        sections.SettingChanged += (_, _) => MenuSections.Refresh();
 
         Chats.Register(Id, options.Answer);
         Offers.Register(Id, options.Answer);

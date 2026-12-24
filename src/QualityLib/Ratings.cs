@@ -24,6 +24,7 @@ public static class Ratings
     static Ratings()
     {
         // Only careers in which someone asks for ratings need this.
+        GameEvents.CareerOpened += WatchedMaps.CatchUp;
         GameEvents.MatchFinished += WatchedMaps.Add;
         DayAdvance.After(Plugin.Id, WatchedMaps.LookBack);
     }

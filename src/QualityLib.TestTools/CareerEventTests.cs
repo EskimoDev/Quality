@@ -15,7 +15,7 @@ internal static class CareerEventTests
         Tests.Register("events: leaving and retiring", Mod, PeopleLeave, fresh: true);
         Tests.Register("events: injuries", Mod, PeopleAreInjured, fresh: true);
         Tests.Register("events: nothing while loading", Mod, LoadingIsQuiet, fresh: true);
-        Tests.BuiltIn("events: finished tournaments", Mod, TournamentsFinish, fresh: true, applies: QualityTests.NeedsGameInvitations);
+        Tests.BuiltIn("events: finished tournaments", Mod, TournamentsFinish, fresh: true);
     }
 
     private static string Ids(IEnumerable<DataUser> people) => string.Join(", ", people.Select(p => p.Id));

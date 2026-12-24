@@ -14,9 +14,68 @@ msgstr ""
 msgid "academy at any age"
 msgstr "青训营不限年龄"
 
+#: AcademyClosingPatch.cs
+msgid "academy closing"
+msgstr "关闭青训营"
+
 #: Autosaves.cs
 msgid "fewer autosaves"
 msgstr "减少自动存档次数"
+
+#. Title of a window
+#: Autosaves.cs
+msgid "Your progress is not saved"
+msgstr "你的进度未保存"
+
+#. Explanation
+#: Autosaves.cs
+msgid "The save before closing the game failed or took too long, so your latest days are not saved. The disk may be full, or another program may be using the save. If you close the game again while this window is open, it closes without saving."
+msgstr "关闭游戏前的存档失败或耗时过长，因此最近几天的进度没有保存。可能是磁盘已满，或其他程序正在占用存档。如果在此窗口打开时再次关闭游戏，游戏将不存档直接关闭。"
+
+#. Option in the menu
+#: Autosaves.cs
+msgid "Save and close the game"
+msgstr "保存并关闭游戏"
+
+#. Button, at most 28 letters
+#: Autosaves.cs
+msgid "Try again"
+msgstr "重试"
+
+#. Explanation under an option
+#: Autosaves.cs
+msgid "Tries the same save once more."
+msgstr "再尝试一次同样的存档。"
+
+#. Option in the menu
+#: Autosaves.cs
+msgid "Go back to the career"
+msgstr "返回生涯"
+
+#. Button, at most 28 letters
+#: Autosaves.cs
+msgid "Keep playing"
+msgstr "继续游戏"
+
+#. Explanation under an option
+#: Autosaves.cs
+msgid "The next save includes these days."
+msgstr "下次存档会包含这几天的进度。"
+
+#. Option in the menu
+#: Autosaves.cs
+msgid "Close the game anyway"
+msgstr "仍然关闭游戏"
+
+#. Button, at most 28 letters
+#: Autosaves.cs
+msgid "Quit without saving"
+msgstr "不保存并退出"
+
+#. Explanation under an option
+#: Autosaves.cs
+msgid "You lose everything since the last save that worked."
+msgstr "上次成功存档之后的所有进度都会丢失。"
 
 #: Career.cs
 msgid "ranking points"
@@ -25,6 +84,11 @@ msgstr "排名积分"
 #: Career.cs
 msgid "invitations to every tournament"
 msgstr "所有赛事均有邀请"
+
+#. {0} = file
+#: CareerData.cs
+msgid "The backup was not restored, and nothing in this career has changed. Another program is using {0}. Close that program or wait a moment, then try again."
+msgstr "备份未恢复，本生涯没有任何改动。其他程序正在使用 {0}。请关闭该程序或稍等片刻，然后重试。"
 
 #: Chats.cs
 msgid "chats"
@@ -454,9 +518,175 @@ msgstr "术语表"
 msgid "Settings"
 msgstr "设置"
 
+#: GameParts.cs MenuSections.cs ModPages.cs
+msgid "pages of mods"
+msgstr "模组页面"
+
+#: GameParts.cs
+msgid "the numbers on a player's page"
+msgstr "选手页面上的数据"
+
+#. Title of a window
+#: HomeEditor.cs
+msgid "Reset Home"
+msgstr "重置首页"
+
+#: HomeEditor.cs
+msgid "Which Home do you want back?"
+msgstr "要恢复哪种首页？"
+
+#. Explanation under an option
+#: HomeEditor.cs
+msgid "The layout to start with"
+msgstr "初始布局"
+
+#. Explanation under an option
+#: HomeEditor.cs
+msgid "The game's own page"
+msgstr "游戏原本的页面"
+
+#: HomeEditor.cs
+msgid "Done"
+msgstr "完成"
+
+#: HomeEditor.cs
+msgid "Reset"
+msgstr "重置"
+
+#: HomeEditor.cs
+msgid "Undo"
+msgstr "撤销"
+
+#: HomeEditor.cs
+msgid "One screen"
+msgstr "单屏显示"
+
+#: HomeEditor.cs
+msgid "Columns scroll"
+msgstr "分栏滚动"
+
+#: HomeEditor.cs
+msgid "Edit Home"
+msgstr "编辑首页"
+
+#: HomeEditor.cs
+msgid "Drag a panel to another place. The others make room."
+msgstr "将面板拖到其他位置，其余面板会自动让位。"
+
+#: HomeEditor.cs
+msgid "Drag a panel to another place. Whatever was there takes its old place."
+msgstr "将面板拖到其他位置，那里原有的内容会换到它原来的位置。"
+
+#. Explanation under an option
+#: HomeEditor.cs
+msgid "Not on Home. Drag one down to add it."
+msgstr "不在“首页”上的面板。向下拖动即可添加。"
+
+#. a small panel on Home, as on clothes. One letter, or two at most
+#: HomeEditor.cs
+msgid "S"
+msgstr "小"
+
+#. a medium panel on Home, as on clothes. One letter, or two at most
+#: HomeEditor.cs
+msgid "M"
+msgstr "中"
+
+#. a large panel on Home, as on clothes. One letter, or two at most
+#: HomeEditor.cs
+msgid "L"
+msgstr "大"
+
+#. Explanation
+#: HomeGrid.cs HomeMatches.cs
+msgid "No matches today."
+msgstr "今天没有比赛。"
+
+#. Below a number, keep it short
+#: HomeGrid.cs
+msgid "place"
+msgstr "名次"
+
+#. Below a number, keep it short
+#: HomeGrid.cs
+msgid "points"
+msgstr "积分"
+
+#. Below a number, keep it short
+#: HomeGrid.cs
+msgid "this month"
+msgstr "本月"
+
+#. Explanation
+#. {0} = next.Name
+#: HomeGrid.cs
+msgid "Level with {0}."
+msgstr "与 {0} 积分相同。"
+
+#. Explanation
+#. {0} = gap, {1} = next.Name
+#: HomeGrid.cs
+msgid "1 point ahead of {0}."
+msgid_plural "{0} points ahead of {1}."
+msgstr[0] "领先 {1} 共 {0} 分。"
+
+#. Explanation
+#. {0} = gap, {1} = next.Name
+#: HomeGrid.cs
+msgid "1 point behind {0}."
+msgid_plural "{0} points behind {1}."
+msgstr[0] "落后 {1} 共 {0} 分。"
+
+#: HomeGrid.cs
+msgid "Organization"
+msgstr "组织"
+
+#: HomeGrid.cs
+msgid "Today's Matches"
+msgstr "今日比赛"
+
+#: HomeGrid.cs
+msgid "Featured Match"
+msgstr "焦点比赛"
+
+#: HomeGrid.cs
+msgid "Recent Results"
+msgstr "近期战绩"
+
+#: HomeGrid.cs
+msgid "ERS Global Ranking"
+msgstr "ERS 全球排名"
+
+#. Explanation
+#: HomeMatches.cs
+msgid "No other matches today."
+msgstr "今天没有其他比赛。"
+
+#: HomeMatches.cs
+msgid "vs"
+msgstr "对阵"
+
+#. Explanation
+#: HomeMatches.cs
+msgid "No match today, and your next one isn't known yet."
+msgstr "今天没有比赛，你的下一场比赛也尚未确定。"
+
+#: HomeMatches.cs
+msgid "Not drawn yet"
+msgstr "尚未抽签"
+
+#. Explanation
+#: HomeMatches.cs
+msgid "No results in the last days."
+msgstr "最近几天没有赛果。"
+
 #: HomePanels.cs
 msgid "panels on the Home page"
 msgstr "“首页”面板"
+
+#: HomePanels.cs
+msgid "Continue while Home is edited"
+msgstr "编辑“首页”时的“继续”按钮"
 
 #: HomePanels.cs
 msgid "Ranking"
@@ -485,7 +715,7 @@ msgstr "已替青训队拒绝 {0} 的邀请"
 #. {0} = tournament
 #: Invitations.cs
 msgid "Declined {0} for the main team"
-msgstr "已替主队拒绝 {0} 的邀请"
+msgstr "已替主力队拒绝 {0} 的邀请"
 
 #. Explanation
 #. {0} = tournament
@@ -497,15 +727,27 @@ msgstr "已为青训队报名参加 {0}"
 #. {0} = tournament
 #: Invitations.cs
 msgid "Signed the main team up for {0}"
-msgstr "已为主队报名参加 {0}"
+msgstr "已为主力队报名参加 {0}"
+
+#: LoanContractDates.cs
+msgid "exact contract dates after loans"
+msgstr "租借后的准确合同日期"
 
 #: MatchPanels.cs
 msgid "panels before a match"
 msgstr "赛前面板"
 
+#: MatchSaves.cs
+msgid "One save per match"
+msgstr "每场比赛只存档一次"
+
 #: Matches.cs
 msgid "match results"
 msgstr "比赛结果"
+
+#: MenuSections.cs ModPages.cs
+msgid "the left menu highlight"
+msgstr "左侧菜单高亮"
 
 #. Explanation under an option
 #: MenuWindow.cs
@@ -609,7 +851,7 @@ msgstr "上移"
 #. {0} = name
 #: ModOrder.cs
 msgid "Ask {0} later"
-msgstr "稍后询问 {0}"
+msgstr "延后询问 {0}"
 
 #. Button, at most 28 letters
 #: ModOrder.cs
@@ -640,14 +882,6 @@ msgstr "不在列表中"
 msgid "Hotkeys, and changes that don't say which mod they come from, such as match results and longer skips. The order here doesn't change those."
 msgstr "快捷键和未注明来源模组的改动（如比赛结果和跳过更多天数）不受此处顺序影响。"
 
-#: ModPages.cs
-msgid "pages of mods"
-msgstr "模组页面"
-
-#: ModPages.cs
-msgid "the left menu highlight"
-msgstr "左侧菜单高亮"
-
 #: Money.cs
 msgid "unallocated money"
 msgstr "未分配资金"
@@ -674,7 +908,7 @@ msgstr "未分配"
 msgid "Moved ${0} to {1}"
 msgstr "已将 ${0} 转入“{1}”"
 
-#: Money.cs
+#: Money.cs Plugin.cs
 msgid "sponsor goals"
 msgstr "赞助商目标"
 
@@ -771,6 +1005,14 @@ msgid "Tournament"
 msgstr "赛事"
 
 #: Panel.cs
+msgid "K-D"
+msgstr "K-D"
+
+#: Panel.cs TopPlayerEmails.cs
+msgid "ADR"
+msgstr "ADR"
+
+#: Panel.cs RatingLabels.cs
 msgid "Rating"
 msgstr "评分"
 
@@ -782,6 +1024,10 @@ msgstr "比分"
 #: Panel.cs
 msgid "The graph starts once there are two results."
 msgstr "有两场比赛结果后才会显示图表。"
+
+#: PanelLists.cs
+msgid "Search"
+msgstr "搜索"
 
 #: PanelTimeline.cs
 msgid "Today"
@@ -867,6 +1113,10 @@ msgstr "缩短两天之间的停顿"
 msgid "skipping the intro"
 msgstr "跳过开场动画"
 
+#: Plugin.cs Ratings.cs
+msgid "the HLTV-style rating"
+msgstr "HLTV 式评分"
+
 #. Title of a window
 #: ProblemReport.cs
 msgid "Problem report"
@@ -920,10 +1170,6 @@ msgstr "已复制，现在可以粘贴了。"
 msgid "RATING {0}"
 msgstr "{0} 年评分"
 
-#: Ratings.cs
-msgid "the HLTV-style rating"
-msgstr "HLTV 式评分"
-
 #: ScoutReports.cs
 msgid "what the scout reports on"
 msgstr "球探报告内容"
@@ -975,10 +1221,6 @@ msgstr "前 20 名选手邮件中的评分"
 #: TopPlayerEmails.cs
 msgid "EMTV rating"
 msgstr "EMTV 评分"
-
-#: TopPlayerEmails.cs
-msgid "ADR"
-msgstr "ADR"
 
 #. the order of a date. d is the day, MMMM the name of the month, MMM its short name, yyyy the year. Other letters go between '...'
 #: Translations.cs

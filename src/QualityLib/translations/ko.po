@@ -1,0 +1,1293 @@
+# QualityLib in Korean.
+#
+# Is something wrong? Change the text between the quotes after msgstr, and leave msgid as it is.
+# Keep {0}, {1} and so on: the game puts a name or a number there. They may move to another place.
+# A text with nothing after msgstr stays English. More: https://eskimodev.github.io/Quality/correct-a-translation
+msgid ""
+msgstr ""
+"Language: ko\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: Academy.cs
+msgid "academy at any age"
+msgstr "나이 제한 없는 아카데미"
+
+#: AcademyClosingPatch.cs
+msgid "academy closing"
+msgstr "아카데미 폐쇄"
+
+#: Autosaves.cs
+msgid "fewer autosaves"
+msgstr "자동 저장 줄이기"
+
+#. Title of a window
+#: Autosaves.cs
+msgid "Your progress is not saved"
+msgstr "진행 상황이 저장되지 않았습니다"
+
+#. Explanation
+#: Autosaves.cs
+msgid "The save before closing the game failed or took too long, so your latest days are not saved. The disk may be full, or another program may be using the save. If you close the game again while this window is open, it closes without saving."
+msgstr "게임 종료 전 저장이 실패했거나 너무 오래 걸려 최근 며칠이 저장되지 않았습니다. 디스크가 가득 찼거나 다른 프로그램이 저장 파일을 사용 중일 수 있습니다. 이 창이 열려 있는 동안 게임을 다시 닫으면 저장하지 않고 종료됩니다."
+
+#. Option in the menu
+#: Autosaves.cs
+msgid "Save and close the game"
+msgstr "저장하고 게임 종료"
+
+#. Button, at most 28 letters
+#: Autosaves.cs
+msgid "Try again"
+msgstr "다시 시도"
+
+#. Explanation under an option
+#: Autosaves.cs
+msgid "Tries the same save once more."
+msgstr "같은 저장을 한 번 더 시도합니다."
+
+#. Option in the menu
+#: Autosaves.cs
+msgid "Go back to the career"
+msgstr "커리어로 돌아가기"
+
+#. Button, at most 28 letters
+#: Autosaves.cs
+msgid "Keep playing"
+msgstr "계속 플레이"
+
+#. Explanation under an option
+#: Autosaves.cs
+msgid "The next save includes these days."
+msgstr "다음 저장에 이 며칠도 포함됩니다."
+
+#. Option in the menu
+#: Autosaves.cs
+msgid "Close the game anyway"
+msgstr "그래도 게임 종료"
+
+#. Button, at most 28 letters
+#: Autosaves.cs
+msgid "Quit without saving"
+msgstr "저장하지 않고 종료"
+
+#. Explanation under an option
+#: Autosaves.cs
+msgid "You lose everything since the last save that worked."
+msgstr "마지막으로 성공한 저장 이후의 모든 내용을 잃게 됩니다."
+
+#: Career.cs
+msgid "ranking points"
+msgstr "랭킹 포인트"
+
+#: Career.cs
+msgid "invitations to every tournament"
+msgstr "모든 대회 초대"
+
+#. {0} = file
+#: CareerData.cs
+msgid "The backup was not restored, and nothing in this career has changed. Another program is using {0}. Close that program or wait a moment, then try again."
+msgstr "백업이 복원되지 않았으며, 이 커리어에서 변경된 내용은 없습니다. 다른 프로그램이 사용 중인 파일: {0}. 해당 프로그램을 닫거나 잠시 기다린 후 다시 시도하세요."
+
+#: Chats.cs
+msgid "chats"
+msgstr "채팅"
+
+#. {0} = name
+#: Chats.cs
+msgid "Acknowledged illness reported by {0}"
+msgstr "{0}의 질병 보고 확인"
+
+#. {0} = name
+#: Chats.cs
+msgid "Acknowledged injury reported by {0}"
+msgstr "{0}의 부상 보고 확인"
+
+#. {0} = name
+#: Chats.cs
+msgid "Physio {0}: Let them recover"
+msgstr "물리치료사 {0}: 회복시키기"
+
+#. {0} = name
+#: Chats.cs
+msgid "Physio {0}: Keep playing"
+msgstr "물리치료사 {0}: 계속 출전"
+
+#. {0} = name
+#: Chats.cs
+msgid "Physio {0}: Assess first"
+msgstr "물리치료사 {0}: 먼저 검사"
+
+#. {0} = name, {1} = NameOf(subject)
+#: Chats.cs
+msgid "Said yes to {0}: {1}"
+msgstr "{0}의 요청 수락: {1}"
+
+#. {0} = name, {1} = NameOf(subject)
+#: Chats.cs
+msgid "Said no to {0}: {1}"
+msgstr "{0}의 요청 거절: {1}"
+
+#. {0} = name, {1} = NameOf(subject)
+#: Chats.cs
+msgid "Said maybe to {0}: {1}"
+msgstr "{0}의 요청에 확답 보류: {1}"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "contract renewal"
+msgstr "재계약"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "contract renewal newcomer"
+msgstr "신입 재계약"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "psychological help"
+msgstr "심리 상담"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "mainsquad not full"
+msgstr "주전 스쿼드 인원 부족"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "players not active"
+msgstr "활동하지 않는 선수"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "player complaints about office"
+msgstr "사무실에 대한 선수 불만"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "transfer request bad streak"
+msgstr "연패로 인한 이적 요청"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "transfer request prestige decline"
+msgstr "명성 하락으로 인한 이적 요청"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "transfer request morale collapse"
+msgstr "사기 저하로 인한 이적 요청"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "transfer request ambition mismatch"
+msgstr "목표 차이로 인한 이적 요청"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "transfer request low loyalty"
+msgstr "낮은 충성심으로 인한 이적 요청"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "vacation"
+msgstr "휴가"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "wage demand"
+msgstr "급여 인상 요구"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "business class tickets"
+msgstr "비즈니스 클래스 항공권"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "five star hotel"
+msgstr "5성급 호텔"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "training stopped due to event"
+msgstr "행사로 인한 훈련 중단"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "photoshoot"
+msgstr "화보 촬영"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "charity stream"
+msgstr "자선 스트림"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "social media promotion"
+msgstr "소셜 미디어 홍보"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "technical training of the team"
+msgstr "팀 기술 훈련"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "psychology training of the team"
+msgstr "팀 정신 훈련"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "physio training of the team"
+msgstr "팀 신체 훈련"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "sponsors needed"
+msgstr "스폰서 필요"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "sponsors better"
+msgstr "더 좋은 스폰서"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "increase the transfer budget"
+msgstr "이적 예산 증액"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "purchasing new peripherals"
+msgstr "새 주변기기 구매"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "bench sitting"
+msgstr "벤치 대기"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "fire sale news"
+msgstr "선수 급매 소식"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "form surge interest"
+msgstr "폼 상승에 따른 관심"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "contract expiry interest"
+msgstr "계약 만료에 따른 관심"
+
+#: ContractRenewals.cs
+msgid "Player"
+msgstr "선수"
+
+#: ContractRenewals.cs
+msgid "The offer would be $0"
+msgstr "제안 금액이 $0"
+
+#: ContractRenewals.cs
+msgid "Over the wage limit"
+msgstr "급여 한도 초과"
+
+#: ContractRenewals.cs
+msgid "Career or day changed"
+msgstr "커리어나 날짜 변경됨"
+
+#: ContractRenewals.cs
+msgid "Current wage changed"
+msgstr "현재 급여 변경됨"
+
+#: ContractRenewals.cs
+msgid "Game declined to send"
+msgstr "게임이 전송 거부"
+
+#: ContractRenewals.cs
+msgid "Game error while sending"
+msgstr "전송 중 게임 오류"
+
+#: ContractRenewals.cs
+msgid "Outside your club"
+msgstr "타 클럽 소속"
+
+#: ContractRenewals.cs
+msgid "On loan"
+msgstr "임대 중"
+
+#: ContractRenewals.cs
+msgid "Retiring"
+msgstr "은퇴 예정"
+
+#: ContractRenewals.cs
+msgid "Already signed"
+msgstr "이미 계약함"
+
+#: ContractRenewals.cs
+msgid "Already in talks"
+msgstr "이미 협상 중"
+
+#: ContractRenewals.cs
+msgid "Refusal cooldown"
+msgstr "거절 후 대기 중"
+
+#: ContractRenewals.cs
+msgid "No current contract"
+msgstr "현재 계약 없음"
+
+#: ContractRenewals.cs
+msgid "Contract promise"
+msgstr "계약 약속 있음"
+
+#: ContractRenewals.cs
+msgid "Can't be emailed"
+msgstr "이메일 발송 불가"
+
+#: ContractRenewals.cs
+msgid "Just signed"
+msgstr "방금 계약함"
+
+#: ContractRenewals.cs
+msgid "Compatriots only"
+msgstr "같은 국적만 가능"
+
+#: ContractRenewals.cs
+msgid "Recently released"
+msgstr "최근 방출됨"
+
+#: ContractRenewals.cs
+msgid "Game blocks offers"
+msgstr "게임이 제안 차단"
+
+#: DayAdvance.cs
+msgid "the end of a day"
+msgstr "하루의 끝"
+
+#: DayAdvance.cs
+msgid "the start of a day"
+msgstr "하루의 시작"
+
+#: Emails.cs
+msgid "emails"
+msgstr "이메일"
+
+#. Explanation
+#. {0} = claim
+#: Emails.cs
+msgid "Went to court over a claim of ${0}"
+msgstr "${0} 청구 건으로 재판 진행"
+
+#. Explanation
+#. {0} = claim
+#: Emails.cs
+msgid "Settled a claim of ${0} for half"
+msgstr "${0} 청구 건을 절반에 합의"
+
+#. Explanation
+#. {0} = Skips.Plain(email.Subject)
+#: Emails.cs
+msgid "Confirmed: {0}"
+msgstr "확인함: {0}"
+
+#. Explanation
+#. {0} = Skips.Plain(email.Subject)
+#. {0} = deal
+#: Emails.cs Offers.cs
+msgid "Declined: {0}"
+msgstr "거절함: {0}"
+
+#: Emails.cs
+msgid "transfer news once a week"
+msgstr "주 1회 이적 소식"
+
+#. {0} = string.Join(T(" and "), mods), {1} = Plugin.Version
+#: GameCheck.cs
+msgid "{0} can't start: QualityLib {1} is too old. Update the QualityLib folder as well."
+msgstr "{0} 시작 불가: QualityLib {1} 버전이 너무 오래되었습니다. QualityLib 폴더도 업데이트하세요."
+
+#: GameCheck.cs
+msgid "and"
+msgstr "및"
+
+#. {0} = version
+#: GameCheck.cs
+msgid "Game version {0} is newer than Quality."
+msgstr "게임 버전 {0}은(는) Quality보다 최신입니다."
+
+#. {0} = string.Join(", ", broken.Select(T))
+#: GameCheck.cs
+msgid "Not working: {0}"
+msgstr "작동하지 않음: {0}"
+
+#. {0} = string.Join(", ", taken.Select(T))
+#: GameCheck.cs
+msgid "Off, because another mod changes the same thing: {0}"
+msgstr "다른 모드가 같은 부분을 변경하여 꺼짐: {0}"
+
+#. {0} = TestedOn, {1} = version
+#: GameCheck.cs
+msgid "Tested on game version {0}. You have {1}, and every part is still in place."
+msgstr "게임 버전 {0}에서 테스트했습니다. 현재 버전은 {1}이며, 모든 구성 요소가 그대로 있습니다."
+
+#: GameEvents.cs
+msgid "departure events for mods"
+msgstr "모드용 이탈 이벤트"
+
+#: GameEvents.cs
+msgid "retirement events for mods"
+msgstr "모드용 은퇴 이벤트"
+
+#: GameEvents.cs
+msgid "injury events for mods"
+msgstr "모드용 부상 이벤트"
+
+#: GameEvents.cs
+msgid "tournament events for mods"
+msgstr "모드용 대회 이벤트"
+
+#: GamePages.cs
+msgid "Home"
+msgstr "홈"
+
+#: GamePages.cs
+msgid "Mail"
+msgstr "메일"
+
+#: GamePages.cs
+msgid "Talk"
+msgstr "대화"
+
+#: GamePages.cs
+msgid "Squad"
+msgstr "로스터"
+
+#: GamePages.cs
+msgid "Staff"
+msgstr "스태프"
+
+#: GamePages.cs
+msgid "Training"
+msgstr "훈련"
+
+#: GamePages.cs
+msgid "Strategies"
+msgstr "전략"
+
+#: GamePages.cs
+msgid "Scouting"
+msgstr "스카우팅"
+
+#: GamePages.cs Money.cs
+msgid "Transfers"
+msgstr "이적"
+
+#: GamePages.cs
+msgid "Tournaments"
+msgstr "대회"
+
+#: GamePages.cs
+msgid "Statistics"
+msgstr "통계"
+
+#: GamePages.cs
+msgid "Basecamp"
+msgstr "베이스캠프"
+
+#: GamePages.cs
+msgid "Shop"
+msgstr "상점"
+
+#: GamePages.cs
+msgid "Sponsors"
+msgstr "스폰서"
+
+#: GamePages.cs
+msgid "Finances"
+msgstr "재정"
+
+#: GamePages.cs
+msgid "Glossary"
+msgstr "용어집"
+
+#: GamePages.cs
+msgid "Settings"
+msgstr "설정"
+
+#: GameParts.cs MenuSections.cs ModPages.cs
+msgid "pages of mods"
+msgstr "모드 페이지"
+
+#: GameParts.cs
+msgid "the numbers on a player's page"
+msgstr "선수 페이지의 수치"
+
+#. Title of a window
+#: HomeEditor.cs
+msgid "Reset Home"
+msgstr "홈 초기화"
+
+#: HomeEditor.cs
+msgid "Which Home do you want back?"
+msgstr "어떤 '홈'으로 되돌릴까요?"
+
+#. Explanation under an option
+#: HomeEditor.cs
+msgid "The layout to start with"
+msgstr "처음에 제공되는 배치"
+
+#. Explanation under an option
+#: HomeEditor.cs
+msgid "The game's own page"
+msgstr "게임의 기존 페이지"
+
+#: HomeEditor.cs
+msgid "Done"
+msgstr "완료"
+
+#: HomeEditor.cs
+msgid "Reset"
+msgstr "초기화"
+
+#: HomeEditor.cs
+msgid "Undo"
+msgstr "실행 취소"
+
+#: HomeEditor.cs
+msgid "One screen"
+msgstr "한 화면"
+
+#: HomeEditor.cs
+msgid "Columns scroll"
+msgstr "열별 스크롤"
+
+#: HomeEditor.cs
+msgid "Edit Home"
+msgstr "홈 편집"
+
+#: HomeEditor.cs
+msgid "Drag a panel to another place. The others make room."
+msgstr "패널을 다른 자리로 끌어 놓으세요. 다른 패널들이 자리를 비켜 줍니다."
+
+#: HomeEditor.cs
+msgid "Drag a panel to another place. Whatever was there takes its old place."
+msgstr "패널을 다른 자리로 끌어 놓으세요. 그 자리에 있던 것은 끌어온 패널의 원래 자리로 옮겨집니다."
+
+#. Explanation under an option
+#: HomeEditor.cs
+msgid "Not on Home. Drag one down to add it."
+msgstr "'홈'에 없는 패널입니다. 아래로 끌어 놓으면 추가됩니다."
+
+#. a small panel on Home, as on clothes. One letter, or two at most
+#: HomeEditor.cs
+msgid "S"
+msgstr "S"
+
+#. a medium panel on Home, as on clothes. One letter, or two at most
+#: HomeEditor.cs
+msgid "M"
+msgstr "M"
+
+#. a large panel on Home, as on clothes. One letter, or two at most
+#: HomeEditor.cs
+msgid "L"
+msgstr "L"
+
+#. Explanation
+#: HomeGrid.cs HomeMatches.cs
+msgid "No matches today."
+msgstr "오늘은 경기가 없습니다."
+
+#. Below a number, keep it short
+#: HomeGrid.cs
+msgid "place"
+msgstr "순위"
+
+#. Below a number, keep it short
+#: HomeGrid.cs
+msgid "points"
+msgstr "포인트"
+
+#. Below a number, keep it short
+#: HomeGrid.cs
+msgid "this month"
+msgstr "이번 달"
+
+#. Explanation
+#. {0} = next.Name
+#: HomeGrid.cs
+msgid "Level with {0}."
+msgstr "포인트가 같은 팀: {0}"
+
+#. Explanation
+#. {0} = gap, {1} = next.Name
+#: HomeGrid.cs
+msgid "1 point ahead of {0}."
+msgid_plural "{0} points ahead of {1}."
+msgstr[0] "{1}보다 {0}포인트 앞서 있습니다."
+
+#. Explanation
+#. {0} = gap, {1} = next.Name
+#: HomeGrid.cs
+msgid "1 point behind {0}."
+msgid_plural "{0} points behind {1}."
+msgstr[0] "{1}보다 {0}포인트 뒤처져 있습니다."
+
+#: HomeGrid.cs
+msgid "Organization"
+msgstr "조직"
+
+#: HomeGrid.cs
+msgid "Today's Matches"
+msgstr "오늘의 경기"
+
+#: HomeGrid.cs
+msgid "Featured Match"
+msgstr "주목할 경기"
+
+#: HomeGrid.cs
+msgid "Recent Results"
+msgstr "최근 결과"
+
+#: HomeGrid.cs
+msgid "ERS Global Ranking"
+msgstr "ERS 글로벌 랭킹"
+
+#. Explanation
+#: HomeMatches.cs
+msgid "No other matches today."
+msgstr "오늘은 다른 경기가 없습니다."
+
+#: HomeMatches.cs
+msgid "vs"
+msgstr "vs"
+
+#. Explanation
+#: HomeMatches.cs
+msgid "No match today, and your next one isn't known yet."
+msgstr "오늘은 경기가 없으며, 다음 경기도 아직 알 수 없습니다."
+
+#: HomeMatches.cs
+msgid "Not drawn yet"
+msgstr "대진 미정"
+
+#. Explanation
+#: HomeMatches.cs
+msgid "No results in the last days."
+msgstr "최근 며칠간 결과가 없습니다."
+
+#: HomePanels.cs
+msgid "panels on the Home page"
+msgstr "홈 페이지의 패널"
+
+#: HomePanels.cs
+msgid "Continue while Home is edited"
+msgstr "'홈' 편집 중 '계속'"
+
+#: HomePanels.cs
+msgid "Ranking"
+msgstr "랭킹"
+
+#. Explanation
+#: HomePanels.cs
+msgid "This panel could not be drawn. The log has the details."
+msgstr "이 패널을 표시하지 못했습니다. 자세한 내용은 로그에 있습니다."
+
+#: Invitations.cs
+msgid "tournament invitations"
+msgstr "대회 초대"
+
+#: Invitations.cs
+msgid "both teams in one tournament"
+msgstr "한 대회에 두 팀 모두 참가"
+
+#. Explanation
+#. {0} = tournament
+#: Invitations.cs
+msgid "Declined {0} for the academy"
+msgstr "아카데미의 대회 초대 거절: {0}"
+
+#. Explanation
+#. {0} = tournament
+#: Invitations.cs
+msgid "Declined {0} for the main team"
+msgstr "주전 팀의 대회 초대 거절: {0}"
+
+#. Explanation
+#. {0} = tournament
+#: Invitations.cs
+msgid "Signed the academy up for {0}"
+msgstr "아카데미 대회 참가 등록: {0}"
+
+#. Explanation
+#. {0} = tournament
+#: Invitations.cs
+msgid "Signed the main team up for {0}"
+msgstr "주전 팀 대회 참가 등록: {0}"
+
+#: LoanContractDates.cs
+msgid "exact contract dates after loans"
+msgstr "임대 후 정확한 계약 날짜"
+
+#: MatchPanels.cs
+msgid "panels before a match"
+msgstr "경기 전 패널"
+
+#: MatchSaves.cs
+msgid "One save per match"
+msgstr "경기당 저장 하나"
+
+#: Matches.cs
+msgid "match results"
+msgstr "경기 결과"
+
+#: MenuSections.cs ModPages.cs
+msgid "the left menu highlight"
+msgstr "왼쪽 메뉴의 강조 표시"
+
+#. Explanation under an option
+#: MenuWindow.cs
+msgid "Close"
+msgstr "닫기"
+
+#. Explanation under an option
+#: MenuWindow.cs
+msgid "Reset page"
+msgstr "페이지 초기화"
+
+#: MenuWindow.cs
+msgid "On"
+msgstr "켜기"
+
+#: MenuWindow.cs
+msgid "Off"
+msgstr "끄기"
+
+#. Explanation under an option
+#: MenuWindow.cs
+msgid "None"
+msgstr "없음"
+
+#: MenuWindow.cs
+msgid "Press a key"
+msgstr "키를 누르세요"
+
+#. Option in the menu
+#. two rows below each other, such as "is: At least" and "this amount: 200K", after a row such as "Accept only if: Wage budget"
+#: ModMenu.cs
+msgid "is"
+msgstr "기준"
+
+#. Choice in the options menu, at most 28 letters
+#. two rows below each other, such as "is: At least" and "this amount: 200K", after a row such as "Accept only if: Wage budget"
+#: ModMenu.cs
+msgid "At least"
+msgstr "다음 금액 이상"
+
+#. Choice in the options menu, at most 28 letters
+#. two rows below each other, such as "is: At least" and "this amount: 200K", after a row such as "Accept only if: Wage budget"
+#: ModMenu.cs
+msgid "At most"
+msgstr "다음 금액 이하"
+
+#. Option in the menu
+#. two rows below each other, such as "is: At least" and "this amount: 200K", after a row such as "Accept only if: Wage budget"
+#: ModMenu.cs
+msgid "this amount"
+msgstr "금액"
+
+#. Explanation under an option
+#. two rows below each other, such as "is: At least" and "this amount: 200K", after a row such as "Accept only if: Wage budget"
+#: ModMenu.cs
+msgid "Such as 50000, 200K or 1.5M."
+msgstr "예: 50000, 200K, 1.5M."
+
+#. {0} = condition.Amount.Value
+#: ModMenu.cs
+msgid "\"{0}\" isn't an amount Quality can read, so you will be asked every time."
+msgstr "Quality가 '{0}'을(를) 금액으로 읽을 수 없어 매번 물어봅니다."
+
+#. {0} = condition.Fact.Value
+#: ModMenu.cs
+msgid "\"{0}\" isn't one of the choices, so you will be asked every time."
+msgstr "'{0}'은(는) 선택지에 없어 매번 물어봅니다."
+
+#. Explanation
+#: ModMenu.cs
+msgid "This part could not be drawn. The log has the details."
+msgstr "이 부분을 표시하지 못했습니다. 자세한 내용은 로그에 있습니다."
+
+#: ModOrder.cs
+msgid "Mod order"
+msgstr "모드 순서"
+
+#. Explanation
+#: ModOrder.cs
+msgid "These mods can answer prompts for you or add to the menu on a person. If two of them answer the same prompt, the higher mod decides. The next mod only gets a turn if it leaves the prompt alone. A change works at once."
+msgstr "이 모드들은 요청에 대신 답하거나 인물 메뉴에 항목을 추가할 수 있습니다. 두 모드가 같은 요청에 답하는 경우 위에 있는 모드가 결정합니다. 그 모드가 요청을 그대로 두면 다음 모드로 차례가 넘어갑니다. 변경 사항은 바로 적용됩니다."
+
+#. Explanation
+#. {0} = string.Join(", ", Kinds.Where(k => k.Has(mod)).Select(k => T(k.About!)...
+#: ModOrder.cs
+msgid "Has rules for: {0}."
+msgstr "규칙이 있는 항목: {0}."
+
+#. Option in the menu
+#. {0} = name
+#: ModOrder.cs
+msgid "Ask {0} earlier"
+msgstr "먼저 묻기: {0}"
+
+#. Button, at most 28 letters
+#: ModOrder.cs
+msgid "Move up"
+msgstr "위로 이동"
+
+#. Option in the menu
+#. {0} = name
+#: ModOrder.cs
+msgid "Ask {0} later"
+msgstr "나중에 묻기: {0}"
+
+#. Button, at most 28 letters
+#: ModOrder.cs
+msgid "Move down"
+msgstr "아래로 이동"
+
+#. Heading
+#: ModOrder.cs
+msgid "Handled by more than one mod"
+msgstr "여러 모드가 처리하는 항목"
+
+#: ModOrder.cs
+msgid ", then"
+msgstr ", 그다음"
+
+#. Explanation
+#: ModOrder.cs
+msgid "All of them count, in this order."
+msgstr "모두 이 순서대로 적용됩니다."
+
+#. Heading
+#: ModOrder.cs
+msgid "Not in this list"
+msgstr "이 목록에 없는 항목"
+
+#. Explanation
+#: ModOrder.cs
+msgid "Hotkeys, and changes that don't say which mod they come from, such as match results and longer skips. The order here doesn't change those."
+msgstr "단축키, 그리고 경기 결과나 더 긴 건너뛰기처럼 어느 모드의 것인지 알 수 없는 변경 사항입니다. 여기의 순서는 이런 항목에 영향을 주지 않습니다."
+
+#: Money.cs
+msgid "unallocated money"
+msgstr "미배정 자금"
+
+#: Money.cs
+msgid "Wages"
+msgstr "급여"
+
+#: Money.cs
+msgid "Operating"
+msgstr "운영비"
+
+#: Money.cs
+msgid "Marketing"
+msgstr "마케팅"
+
+#: Money.cs
+msgid "Unallocated"
+msgstr "미배정"
+
+#. Explanation
+#. {0} = amount, {1} = NameOf(target.Value)
+#: Money.cs
+msgid "Moved ${0} to {1}"
+msgstr "${0} 이동: {1}"
+
+#: Money.cs Plugin.cs
+msgid "sponsor goals"
+msgstr "스폰서 목표"
+
+#. Explanation
+#. {0} = claimed
+#: Money.cs
+msgid "Claimed a sponsor goal reward"
+msgid_plural "Claimed {0} sponsor goal rewards"
+msgstr[0] "스폰서 목표 보상 {0}개 수령"
+
+#. {0} = to, {1} = of
+#: NativeUi.cs
+msgid "{0} of {1}"
+msgstr "{0} / {1}"
+
+#. Button, at most 28 letters
+#: NativeUi.cs
+msgid "Yes"
+msgstr "예"
+
+#: Negotiations.cs
+msgid "contract counter-offers"
+msgstr "계약 역제안"
+
+#: Negotiations.cs
+msgid "offers always accepted"
+msgstr "제안 항상 수락"
+
+#: Negotiations.cs
+msgid "sponsors always sign"
+msgstr "스폰서 항상 계약"
+
+#: Offers.cs
+msgid "transfers and contracts"
+msgstr "이적 및 계약"
+
+#. {0} = offer.Price, {1} = name
+#: Offers.cs
+msgid "${0} for {1}"
+msgstr "{1}, ${0}"
+
+#. {0} = name
+#: Offers.cs
+msgid "deal with {0}"
+msgstr "{0} 관련 거래"
+
+#. Explanation
+#. {0} = reply.Price, {1} = deal
+#: Offers.cs
+msgid "Asked ${0}: {1}"
+msgstr "${0} 요구: {1}"
+
+#. Explanation
+#. {0} = deal
+#: Offers.cs
+msgid "Accepted: {0}"
+msgstr "수락함: {0}"
+
+#: OnlyIf.cs
+msgid "Transfer budget"
+msgstr "이적 예산"
+
+#: OnlyIf.cs
+msgid "Wage budget"
+msgstr "급여 예산"
+
+#: OnlyIf.cs
+msgid "Operating budget"
+msgstr "운영 예산"
+
+#: OnlyIf.cs
+msgid "Marketing budget"
+msgstr "마케팅 예산"
+
+#: OnlyIf.cs
+msgid "Always"
+msgstr "항상"
+
+#. {0} = OtherMods.NameOf(OtherModId), {1} = Translations.Of(modId).Text(_reason)
+#: OtherMods.cs
+msgid "Off while {0} is installed, because {1}. Your choices here are kept for when it isn't."
+msgstr "{0} 설치 중에는 꺼집니다. 이유: {1}. 여기서 고른 설정은 그 모드를 제거할 때를 위해 보관됩니다."
+
+#: Panel.cs
+msgid "Date"
+msgstr "날짜"
+
+#: Panel.cs
+msgid "Opponent"
+msgstr "상대"
+
+#: Panel.cs
+msgid "Tournament"
+msgstr "대회"
+
+#: Panel.cs
+msgid "K-D"
+msgstr "K-D"
+
+#: Panel.cs TopPlayerEmails.cs
+msgid "ADR"
+msgstr "ADR"
+
+#: Panel.cs RatingLabels.cs
+msgid "Rating"
+msgstr "레이팅"
+
+#: Panel.cs
+msgid "Score"
+msgstr "스코어"
+
+#. Explanation
+#: Panel.cs
+msgid "The graph starts once there are two results."
+msgstr "그래프는 결과가 두 개 이상일 때부터 표시됩니다."
+
+#: PanelLists.cs
+msgid "Search"
+msgstr "검색"
+
+#: PanelTimeline.cs
+msgid "Today"
+msgstr "오늘"
+
+#: People.cs
+msgid "no injuries"
+msgstr "부상 없음"
+
+#: People.cs
+msgid "best morale"
+msgstr "최고 사기"
+
+#: People.cs
+msgid "loyal players"
+msgstr "충성스러운 선수"
+
+#: People.cs
+msgid "full language cohesion"
+msgstr "완벽한 언어 결속력"
+
+#: People.cs
+msgid "every player's skills"
+msgstr "모든 선수의 능력치"
+
+#: PersonMenu.cs
+msgid "entries in the menu on a person"
+msgstr "인물 메뉴의 항목"
+
+#: PlayerTabs.cs
+msgid "buttons on a player's page"
+msgstr "선수 페이지의 버튼"
+
+#: Plugin.cs
+msgid "automatic answers"
+msgstr "자동 응답"
+
+#: Plugin.cs
+msgid "automatic answers after squad changes"
+msgstr "스쿼드 변경 후 자동 응답"
+
+#: Plugin.cs
+msgid "the button on the Settings page"
+msgstr "설정 페이지의 버튼"
+
+#: Plugin.cs
+msgid "Escape in the options menu"
+msgstr "옵션 메뉴의 Escape 키"
+
+#: Plugin.cs
+msgid "longer skips"
+msgstr "더 긴 건너뛰기"
+
+#: Plugin.cs
+msgid "things done each new day"
+msgstr "매일 새로 처리하는 작업"
+
+#: Plugin.cs
+msgid "hotkeys and screen buttons"
+msgstr "단축키와 화면 버튼"
+
+#: Plugin.cs
+msgid "match events for mods"
+msgstr "모드용 경기 이벤트"
+
+#: Plugin.cs
+msgid "signing events for mods"
+msgstr "모드용 영입 이벤트"
+
+#: Plugin.cs
+msgid "saved data for mods"
+msgstr "모드용 저장 데이터"
+
+#: Plugin.cs Speed.cs
+msgid "faster transfer market"
+msgstr "이적 시장 속도 향상"
+
+#: Plugin.cs
+msgid "shorter pause between days"
+msgstr "날짜 사이 대기 시간 단축"
+
+#: Plugin.cs
+msgid "skipping the intro"
+msgstr "인트로 건너뛰기"
+
+#: Plugin.cs Ratings.cs
+msgid "the HLTV-style rating"
+msgstr "HLTV 방식 레이팅"
+
+#. Title of a window
+#: ProblemReport.cs
+msgid "Problem report"
+msgstr "문제 보고서"
+
+#. Explanation
+#: ProblemReport.cs
+msgid "The library behind Quality and other mods that use this menu."
+msgstr "Quality와 이 메뉴를 사용하는 다른 모드들의 기반 라이브러리입니다."
+
+#. Heading
+#: ProblemReport.cs
+msgid "Problems"
+msgstr "문제"
+
+#. Option in the menu
+#: ProblemReport.cs
+msgid "Copy a problem report"
+msgstr "문제 보고서 복사"
+
+#. Button, at most 28 letters
+#: ProblemReport.cs
+msgid "Show"
+msgstr "보이기"
+
+#. Explanation under an option
+#: ProblemReport.cs
+msgid "Something to paste when you report a bug. You see it first, and nothing is sent anywhere."
+msgstr "버그를 신고할 때 붙여 넣을 내용입니다. 먼저 직접 확인할 수 있으며, 어디로도 전송되지 않습니다."
+
+#: ProblemReport.cs
+msgid "The report could not be made. The log has the details."
+msgstr "보고서를 만들지 못했습니다. 자세한 내용은 로그에 있습니다."
+
+#. Explanation
+#: ProblemReport.cs
+msgid "This is everything in the report. Names and folders are replaced by \"...\", but read it once before you post it."
+msgstr "보고서의 전체 내용입니다. 이름과 폴더는 '...'로 바뀌지만, 게시하기 전에 한 번 읽어 보세요."
+
+#. Button, at most 28 letters
+#: ProblemReport.cs
+msgid "Copy"
+msgstr "복사"
+
+#: ProblemReport.cs
+msgid "Copied. You can paste it now."
+msgstr "복사했습니다. 이제 붙여 넣을 수 있습니다."
+
+#. {0} = card._year
+#: RatingPatches.cs
+msgid "RATING {0}"
+msgstr "{0}년 레이팅"
+
+#: ScoutReports.cs
+msgid "what the scout reports on"
+msgstr "스카우트 보고서의 내용"
+
+#: ScoutReports.cs
+msgid "Nobody I can recommend fits what you asked for, so this is my usual list."
+msgstr "요청하신 조건에 맞는 선수 중 추천할 만한 선수가 없어, 평소와 같은 명단을 보내 드립니다."
+
+#: ScoutingPrices.cs
+msgid "faster Scouting"
+msgstr "스카우팅 속도 향상"
+
+#: Shop.cs
+msgid "free shop"
+msgstr "무료 상점"
+
+#: Shop.cs
+msgid "unlocking the shop"
+msgstr "상점 잠금 해제"
+
+#: Skips.cs
+msgid "someone"
+msgstr "누군가"
+
+#: Speed.cs
+msgid "faster Mail and Talk"
+msgstr "메일과 대화 속도 향상"
+
+#: Speed.cs
+msgid "faster portraits and logos"
+msgstr "초상화와 로고 속도 향상"
+
+#: Speed.cs
+msgid "faster trophy boards"
+msgstr "트로피 보드 속도 향상"
+
+#: TeamButtons.cs
+msgid "buttons beside the ERS graph"
+msgstr "ERS 그래프 옆 버튼"
+
+#: TeamButtons.cs
+msgid "buttons on Squad"
+msgstr "로스터 페이지의 버튼"
+
+#: TopPlayerEmails.cs
+msgid "ratings in the email about the top 20"
+msgstr "톱 20 이메일의 레이팅"
+
+#: TopPlayerEmails.cs
+msgid "EMTV rating"
+msgstr "EMTV 레이팅"
+
+#. the order of a date. d is the day, MMMM the name of the month, MMM its short name, yyyy the year. Other letters go between '...'
+#: Translations.cs
+msgid "d MMMM yyyy"
+msgstr "yyyy년 M월 d일"
+
+#. the order of a date. d is the day, MMMM the name of the month, MMM its short name, yyyy the year. Other letters go between '...'
+#: Translations.cs
+msgid "d MMM yyyy"
+msgstr "yyyy년 M월 d일"
+
+#. the order of a date. d is the day, MMMM the name of the month, MMM its short name, yyyy the year. Other letters go between '...'
+#: Translations.cs
+msgid "d MMMM"
+msgstr "M월 d일"
+
+#. the order of a date. d is the day, MMMM the name of the month, MMM its short name, yyyy the year. Other letters go between '...'
+#: Translations.cs
+msgid "d MMM"
+msgstr "M월 d일"
+
+#. the order of a date. d is the day, MMMM the name of the month, MMM its short name, yyyy the year. Other letters go between '...'
+#: Translations.cs
+msgid "MMMM yyyy"
+msgstr "yyyy년 M월"
+
+#. the order of a date. d is the day, MMMM the name of the month, MMM its short name, yyyy the year. Other letters go between '...'
+#: Translations.cs
+msgid "MMM yyyy"
+msgstr "yyyy년 M월"
+
+#: Translations.cs
+msgid "Coach"
+msgstr "코치"
+
+#: Translations.cs
+msgid "Physiotherapist"
+msgstr "물리치료사"
+
+#: Translations.cs
+msgid "Scout"
+msgstr "스카우트"
+
+#: Translations.cs
+msgid "Psychologist"
+msgstr "심리학자"
+
+#: Translations.cs
+msgid "Analyst"
+msgstr "분석가"
+
+#: Translations.cs
+msgid "PR manager"
+msgstr "홍보 매니저"
+
+#: Translations.cs
+msgid "CFO"
+msgstr "CFO"
+
+#: Translations.cs
+msgid "Lawyer"
+msgstr "변호사"
+
+#: Translations.cs
+msgid "Event manager"
+msgstr "이벤트 매니저"
+
+#: Translations.cs
+msgid "CEO"
+msgstr "CEO"

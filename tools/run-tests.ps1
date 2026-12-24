@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-Builds Quality, starts a test copy of the game and runs commands or automatic tests in it. The game stays minimised.
+Builds Quality, starts a test copy of the game and runs commands or automatic tests in it. The game runs on a hidden desktop, so it never covers your screen or takes your mouse.
 .EXAMPLE
 tools\run-tests.ps1 -Game "D:\EM26 test"
 .EXAMPLE
@@ -22,6 +22,8 @@ param(
     [switch]$NoBuild,
     # Leave the game running, so the next run starts straight away.
     [switch]$KeepOpen,
+    # Start the game on your own desktop instead, minimised. It covers the screen for a few seconds first.
+    [switch]$Show,
     # How many games share the tests. The extra ones live in a _workers folder in the copy, and use its game data.
     [ValidateRange(1, 8)][int]$Games = 1,
     # Extra mod folders, each with one .csproj.
@@ -35,8 +37,15 @@ $builtIn = 'QualityLib', 'Quality', 'QualityLib.TestTools'
 if (-not (Test-Path $exe)) { throw "There is no EsportsManager.exe in $Game" }
 if (Test-Path (Join-Path $Game '..\..\appmanifest_2749950.acf')) { throw 'That is the installed game. Use a separate copy, so your careers stay safe.' }
 
+
+. (Join-Path $PSScriptRoot 'hidden-desktop.ps1')
+function Start-Copy($Exe) {
+    if (-not $Show) { return Start-HiddenGame $Exe }
+    $folder = Split-Path $Exe
+    Start-Process $Exe -WorkingDirectory $folder -WindowStyle Minimized -ArgumentList '-logFile', "`"$folder\test-player.log`"" -PassThru
+}
 function Get-Copy { Get-Process EsportsManager -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $exe } }
-function Close-Copy { Get-Copy | ForEach-Object { [void]$_.CloseMainWindow(); if (-not $_.WaitForExit(20000)) { $_.Kill(); $_.WaitForExit() } } }
+function Close-Copy { Get-Copy | Stop-HiddenGame }
 
 function Assert-TestResults($Lines, $Commands) {
     # Only the "tests" command lists names. Other commands can print indented lines too.
@@ -133,7 +142,7 @@ if ($Games -gt 1) {
         if ($LASTEXITCODE -ge 8) { throw "Could not copy the mods to $folder" }
         Remove-Item "$folder\BepInEx\test-output.txt" -ErrorAction SilentlyContinue
         [IO.File]::WriteAllLines("$folder\BepInEx\test-commands.txt", [string[]]@('tests'; $Commands | ForEach-Object { "test shared $($shared.Replace(' ', '?')) $($_.Substring(4).Trim())".Trim() }))
-        $process = Start-Process "$folder\EsportsManager.exe" -WorkingDirectory $folder -WindowStyle Minimized -ArgumentList '-logFile', "`"$folder\test-player.log`"" -PassThru
+        $process = Start-Copy "$folder\EsportsManager.exe"
         $process.PriorityClass = 'BelowNormal'; $process
     }
     $clock = [Diagnostics.Stopwatch]::StartNew(); $problem = $null
@@ -143,7 +152,7 @@ if ($Games -gt 1) {
         if ($clock.Elapsed.TotalSeconds -gt $Timeout) { $problem = "Nothing finished within $Timeout seconds" }
         elseif (@($running | Where-Object HasExited).Count) { $problem = "A game closed by itself. See the logs in $workers" }
     }
-    $lines = @(& $results); $running | Where-Object { -not $_.HasExited } | ForEach-Object { [void]$_.CloseMainWindow(); if (-not $_.WaitForExit(20000)) { $_.Kill() } }
+    $lines = @(& $results); $running | Stop-HiddenGame
     $lines -match '^(PASS|SKIP) '; $lines -match '^FAIL '; $failed = @($lines -match '^FAIL ').Count
     "$(@($lines -match '^PASS ').Count) passed, $(@($lines -match '^SKIP ').Count) skipped, $failed failed in $([int]$clock.Elapsed.TotalSeconds) seconds"
     if ($problem) { throw $problem }
@@ -155,7 +164,7 @@ if ($Games -gt 1) {
 $commandFile = Join-Path $loader 'test-commands.txt'; $output = Join-Path $loader 'test-output.txt'
 Remove-Item $commandFile, $output -ErrorAction SilentlyContinue
 [IO.File]::WriteAllLines($commandFile, $Commands)
-if (-not (Get-Copy)) { Start-Process $exe -WorkingDirectory $Game -WindowStyle Minimized -ArgumentList '-logFile', "`"$Game\test-player.log`"" | Out-Null }
+if (-not (Get-Copy)) { Start-Copy $exe | Out-Null }
 
 # Print each line as it arrives, until the one that says everything is done.
 $shown = 0; $done = $null; $clock = [Diagnostics.Stopwatch]::StartNew()

@@ -54,7 +54,7 @@ public static class Hotkeys
                 if (IsTyping() || menu.CloseList()) return;
                 if (_listener == null) { menu.Close(); return; }
             }
-            else if (!IsTyping() && ModPages.GoBack()) { _escapeFrame = Time.frameCount; return; }
+            else if (!IsTyping() && (HomeEditor.Escape() || ModPages.GoBack())) { _escapeFrame = Time.frameCount; return; }
         }
         if (_listener is { } listener)
         {
@@ -75,6 +75,7 @@ public static class Hotkeys
             return;
         }
         if (Held(KeyCode.LeftControl, KeyCode.RightControl) || Held(KeyCode.LeftAlt, KeyCode.RightAlt) || Held(KeyCode.LeftShift, KeyCode.RightShift)) return;
+        if (HomeEditor.IsOpen) return; // A key could open another page in the middle of a drag.
         Registered.Each(hotkey =>
         {
             var key = hotkey.Key.Value;
@@ -134,10 +135,14 @@ internal static class FramePatch
         Ui.Safely("shop locks", ShopLockPatch.Refresh);
         Ui.Safely("the last matches", RecentMatches.Tick);
         Ui.Safely("Home panels", HomePanels.Tick);
+        Ui.Safely("the rest of a table", Panel.DrawWaiting);
+        Panel.DrawSeen();
         Ui.Safely("pages", ModPages.Tick);
+        Ui.Safely("parts of the game's pages", GameParts.Tick);
         Ui.Safely("the card of a graph", GraphCard.Tick);
         Ui.Safely("past years", Seasons.Tick);
         Ui.Safely("the maps of a career", InDepth.Tick);
+        Ui.Safely("the tournaments of a career", Statistics.Tick);
         Ui.Safely("screen buttons", ScreenButtons.Tick);
         Ui.Safely("panels before a match", MatchPanels.Tick);
         Ui.Safely("windows", NativeWindow.Tick);

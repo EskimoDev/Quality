@@ -20,6 +20,8 @@ internal static class RecentMatches
     /// <summary>Raised when everything someone asked for has been read, if it couldn't be done at once.</summary>
     internal static event Action? Read;
 
+    internal static bool IsReading => Left.Count > 0;
+
     internal static void Forget()
     {
         Known.Clear();

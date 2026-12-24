@@ -16,10 +16,10 @@ internal static class ComingUpTests
 
     internal static void Register()
     {
-        Tests.BuiltIn("home: coming up, contracts", Mod, ContractEnds, fresh: true, applies: StatsTests.HomeApplies);
-        Tests.BuiltIn("home: coming up, loans", Mod, LoansEnd, fresh: true, applies: StatsTests.HomeApplies);
-        Tests.BuiltIn("home: coming up, promises", Mod, PromisesRunOut, fresh: true, applies: StatsTests.HomeApplies);
-        Tests.BuiltIn("home: coming up, the whole list", Mod, WholeList, fresh: true, applies: StatsTests.HomeApplies);
+        Tests.BuiltIn("home: coming up, contracts", Mod, ContractEnds, fresh: true);
+        Tests.BuiltIn("home: coming up, loans", Mod, LoansEnd, fresh: true);
+        Tests.BuiltIn("home: coming up, promises", Mod, PromisesRunOut, fresh: true);
+        Tests.BuiltIn("home: coming up, the whole list", Mod, WholeList, fresh: true);
     }
 
     private static RectTransform? Find() =>

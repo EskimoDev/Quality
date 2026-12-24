@@ -66,10 +66,20 @@ public static class ModPages
 
     static ModPages()
     {
-        Seasons.Read += () => _shown?.Refresh();
-        RecentMatches.Read += () => _shown?.Refresh();
-        InDepth.Read += () => _shown?.Refresh();
+        Seasons.Read += ReadMore;
+        RecentMatches.Read += ReadMore;
+        InDepth.Read += ReadMore;
+        Statistics.Read += ReadMore;
     }
+
+    private static void ReadMore()
+    {
+        _shown?.Refresh();
+        GameParts.ReadMore();
+    }
+
+    /// <summary>True while more is being read of what a page may show.</summary>
+    internal static bool IsReading => Statistics.IsReading || Seasons.IsReading || RecentMatches.IsReading || InDepth.IsWanted;
 
     /// <summary>Adds a page. Call it when your mod loads.</summary>
     /// <param name="name">A short name for the page, such as "scouting-board". Your plugin id is put in front.</param>
@@ -126,6 +136,7 @@ public static class ModPages
     {
         foreach (var page in All)
             if (page.Side != null) page.Side.GetComponentInChildren<TMP_Text>(true).text = Translations.Of(page.ModId).Text(page.Button!);
+        Refresh(); // For the names of the groups.
     }
 
     private static void SetUp(ModPage page, MainWindows windows)
@@ -168,8 +179,9 @@ public static class ModPages
     {
         RestoreMenuHeights();
         var extras = All.Where(p => p.Side != null).ToList();
-        if (extras.Count == 0) return;
-        var layout = extras[0].Side!.transform.parent.GetComponent<VerticalLayoutGroup>();
+        if (extras.Count == 0 && !MenuSections.AreOn && _sections.Count == 0) return;
+        var home = windows._topLogo._allLeftButtons.FirstOrDefault(b => b != null && b.name == "home");
+        var layout = (extras.Count > 0 ? extras[0].Side!.transform : home?.transform)?.parent.GetComponent<VerticalLayoutGroup>();
         if (layout == null) return;
         var menu = layout.GetComponent<RectTransform>();
         try
@@ -182,19 +194,22 @@ public static class ModPages
                 if (visible) needed += page.Side.GetComponent<RectTransform>().rect.height + layout.spacing;
             }
 
+            // The layout group uses the rect heights of its children. Settings is anchored separately.
+            var spacers = MenuSections.In(menu);
+            foreach (var (space, name) in spacers.Where(s => s.Name != null))
+            {
+                MenuHeights[space] = space.sizeDelta.y;
+                needed += MenuSections.Height - space.rect.height;
+                space.sizeDelta += Vector2.up * (MenuSections.Height - space.rect.height);
+                _sections.Add(space);
+                MenuSections.Draw(space, name!);
+            }
+
             if (needed > 0f)
             {
-                // The layout group uses the rect heights of its children. Settings is anchored separately.
-                var spacers = new List<RectTransform>();
-                for (var i = 0; i < menu.childCount; i++)
-                {
-                    var child = menu.GetChild(i);
-                    if (child.gameObject.activeSelf && child.name.StartsWith("------spacer", StringComparison.Ordinal))
-                        spacers.Add(child.GetComponent<RectTransform>());
-                }
-
-                var perSpacer = needed / Math.Max(1, spacers.Count);
-                foreach (var spacer in spacers) needed -= Shorten(spacer, perSpacer, 0f);
+                var free = spacers.Where(s => s.Name == null).Select(s => s.Space).ToList();
+                var perSpacer = needed / Math.Max(1, free.Count);
+                foreach (var spacer in free) needed -= Shorten(spacer, perSpacer, 0f);
                 if (needed > 0.01f)
                 {
                     var buttons = windows._topLogo._allLeftButtons.Where(b => b != null && b.transform.parent == menu && b.gameObject.activeSelf)
@@ -224,8 +239,12 @@ public static class ModPages
         return amount;
     }
 
+    private static readonly List<RectTransform> _sections = new(); // The spaces that have a name now.
+
     private static void RestoreMenuHeights()
     {
+        foreach (var space in _sections) if (space != null) MenuSections.Clear(space);
+        _sections.Clear();
         foreach (var (rect, height) in MenuHeights)
             if (rect != null) rect.sizeDelta = new Vector2(rect.sizeDelta.x, height);
         MenuHeights.Clear();
@@ -295,29 +314,62 @@ public static class ModPages
 
         var parameters = windows._currentWindowParams;
         var pointer = parameters?.Pointer ?? IntPtr.Zero;
-        var now = (GlobalValues.CurrentDate.Date.Ticks, GameEvents.Career, GameEvents.Changes);
         var opened = page != _shown || pointer != _drawnParams;
-        if (!opened && (Skips.IsSkipping || !page.Stale && now == _drawnFor)) return;
-        (page.Player, page.Team, page.Stale, _shown, _drawnFor, _drawnParams) = (parameters?.TryCast<DataPlayer>(), parameters?.TryCast<DataTeam>(), false, page, now, pointer);
-        Ui.Font ??= windows._nameWindow.font;
-        InDepth.Pause(); // Until this page asks for it.
-        try { Fill(page, windows, keepScroll: !opened); }
+        if (!IsDue(opened, page.Stale, ref _drawnFor)) return;
+        (page.Player, page.Team, page.Stale, _shown, _drawnParams) = (parameters?.TryCast<DataPlayer>(), parameters?.TryCast<DataTeam>(), false, page, pointer);
+        try
+        {
+            windows._nameWindow.text = page.Title(page);
+            page.Content = Fill(page.Window!.GetComponent<RectTransform>(), opened ? null : page.Content, panel => page.Draw(page, panel));
+        }
         catch (Exception e) { Plugin.Logger.LogError($"{page.ModId}: the page {page.Name} failed: {e}"); }
     }
 
-    private static void Fill(ModPage page, MainWindows windows, bool keepScroll)
+    /// <summary>Whether what is on the open page has to be drawn now. If so, everything is ready for it.</summary>
+    /// <param name="opened">It wasn't on screen before, or is about someone else now.</param>
+    /// <param name="stale">Something else changed it.</param>
+    private static bool IsDue(bool opened, bool stale, ref (long Day, int Career, int Changes) drawnFor)
     {
-        const float left = 40f, top = 16f;
-        windows._nameWindow.text = page.Title(page);
-        var window = page.Window!.GetComponent<RectTransform>();
-        var scrolled = keepScroll && page.Content != null ? page.Content.anchoredPosition.y : 0f;
-        for (var i = window.childCount - 1; i >= 0; i--) UnityEngine.Object.DestroyImmediate(window.GetChild(i).gameObject);
-        var (width, height) = (window.rect.width - left * 2f, window.rect.height - top * 2f);
-        var content = page.Content = Ui.Scroll(window, left, top, width, height);
+        var now = Now;
+        if (!opened && (Skips.IsSkipping || !stale && now == drawnFor)) return false;
+        drawnFor = now;
+        GetReady();
+        return true;
+    }
+
+    /// <summary>A page is drawn again when any of this changes.</summary>
+    internal static (long Day, int Career, int Changes) Now => (GlobalValues.CurrentDate.Date.Ticks, GameEvents.Career, GameEvents.Changes);
+
+    /// <summary>Call it before drawing a page.</summary>
+    internal static void GetReady()
+    {
+        Ui.Font ??= MainWindows._instance._nameWindow.font;
+        InDepth.Pause(); // Until what is drawn asks for it.
+    }
+
+    private const float Beside = 40f, Above = 16f, Below = 20f;
+
+    /// <summary>How high a panel can be before the page scrolls.</summary>
+    internal static float RoomIn(RectTransform window) => window.rect.height - Above * 2f - Below;
+
+    /// <summary>Draws a page that scrolls, in place of what was in the window.</summary>
+    /// <param name="before">What this returned the last time, to stay where the player had scrolled to.</param>
+    internal static RectTransform Fill(RectTransform window, RectTransform? before, Action<Panel> draw)
+    {
+        var scrolled = before != null ? before.anchoredPosition.y : 0f;
+        Clear(window);
+        var (width, height) = (window.rect.width - Beside * 2f, window.rect.height - Above * 2f);
+        var content = Ui.Scroll(window, Beside, Above, width, height);
         var panel = new Panel(content, content.sizeDelta.x);
-        page.Draw(page, panel);
-        Ui.SetHeight(content, Math.Max(height, panel.Height + 20f));
+        draw(panel);
+        Ui.SetHeight(content, Math.Max(height, panel.Height + Below));
         content.anchoredPosition = new Vector2(content.anchoredPosition.x, scrolled);
+        return content;
+    }
+
+    internal static void Clear(RectTransform window)
+    {
+        for (var i = window.childCount - 1; i >= 0; i--) UnityEngine.Object.DestroyImmediate(window.GetChild(i).gameObject);
     }
 }
 

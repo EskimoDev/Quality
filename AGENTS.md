@@ -25,7 +25,7 @@ dotnet build src/Quality -c Release -p:Loader="<game folder with BepInEx, starte
 tools\run-tests.ps1 -Game "<second copy of the game>"
 ```
 
-Builds, starts that copy minimised, runs every test and exits with 1 if any failed. Add `-Games 4` to share the tests between four games at once, which takes under two minutes. Add a test for what you change to the file in `src/QualityLib.TestTools` that covers it, such as `SkipPromptTests.cs` or `MailTests.cs`, and break the code once to see it fail. A new test file has to be registered in `Plugin.cs` there.
+Builds, starts that copy on a hidden desktop, runs every test and exits with 1 if any failed. Add `-Games 4` to share the tests between four games at once, which takes under two minutes. Add a test for what you change to the file in `src/QualityLib.TestTools` that covers it, such as `SkipPromptTests.cs` or `MailTests.cs`, and break the code once to see it fail. A new test file has to be registered in `Plugin.cs` there.
 
 After changing `tools/run-tests.ps1`, also run `tools\check-run-tests.ps1`. It checks how results are read and needs no game.
 
@@ -50,7 +50,7 @@ It updates the files in `translations` and must end with "No mistakes." New text
 
 ## Version
 
-The version is in `src/Directory.Build.props` and on the badge in `README.md`. Change both together. `QualityLib.Plugin.Version` is filled in from the first one when you build.
+The version is in `src/Directory.Build.props`. The badge in `README.md` shows the newest release by itself. `QualityLib.Plugin.Version` is filled in from the first one when you build.
 
 ## Rules
 

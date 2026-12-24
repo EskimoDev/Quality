@@ -35,11 +35,20 @@ internal sealed class TeamPage
     internal void AddRow() => ModMenu.Page(Plugin.Id, "Quality").SubPage(T("Ratings"))
         .Toggle(T("Team overview"), _on, T("A page about any team, with its line-up, ranking, matches, roster over the years and trophies. Open it with Overview on Squad or beside the ERS graph on Organization and Statistics."));
 
+    /// <summary>Opens the page about a team. With the option off, the game's own.</summary>
+    internal void Open(DataTeam team)
+    {
+        if (_on.Value) _page.Open(team);
+        else GamePages.OpenTeam(team);
+    }
+
+    /// <summary>The place in the world ranking, or 0. The game gives the highest number there is to a team that isn't in it.</summary>
+    internal static int PlaceOf(DataTeam team) => DataTeams.GetERSPlace(team) is var at and < int.MaxValue ? at : 0;
+
     private void Draw(ModPage page, Panel panel)
     {
         var team = ErsHistory.TeamOf(page);
-        // The game gives the highest number there is to a team that isn't in the ranking.
-        var place = DataTeams.GetERSPlace(team) is var at and < int.MaxValue ? at : 0;
+        var place = PlaceOf(team);
         var months = MonthsOf(team, place);
         var squad = team.GetMainSquadPlayers().Snapshot();
         var honours = Honours.OfTeam(team.Id);
@@ -114,7 +123,7 @@ internal sealed class TeamPage
         }
 
         panel.Space();
-        _matches.Draw(page, panel, team.Id, TeamStatsDatabase.Get(team.Id)?.OverAll?._matchHistory, match =>
+        _matches.Draw(page.Refresh, panel, team.Id, TeamStatsDatabase.Get(team.Id)?.OverAll?._matchHistory, match =>
         {
             if (match.Team1Id != team.Id && match.Team2Id != team.Id) return null;
             var result = LastMatches.Seen(match, match.Team1Id == team.Id);

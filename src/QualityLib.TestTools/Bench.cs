@@ -14,10 +14,12 @@ internal static class Bench
     private static readonly Dictionary<string, (double Ms, int Count, double Worst)> Parts = new();
     private static readonly List<float> Frames = new();
     private static bool _on;
+    private static Harmony _harmony = null!;
 
     internal static void Register(Harmony harmony)
     {
-        TestCommands.Register("bench", "bench days <count> [frames a second]|load <times>|pages|scouting <times>|save <times>|frames <seconds>: measures the game's speed, without a frame limit unless you give one. On its own, measures frames for one second.", Run);
+        _harmony = harmony;
+        TestCommands.Register("bench", "bench days <count> [frames a second]|load <times>|pages|scouting <times>|statistics [times]|save <times>|frames <seconds>: measures the game's speed, without a frame limit unless you give one. On its own, measures frames for one second.", Run);
         TestCommands.Register("speed", "speed on|off|check: turns the library's speed-ups on or off, or on while checking every remembered answer.", a =>
         {
             Speed.Checking = a[0] == "check";
@@ -50,7 +52,7 @@ internal static class Bench
         harmony.Patch(AccessTools.Method(type, method), prefix: new HarmonyMethod(typeof(Bench), nameof(Before)) { priority = Priority.First }, finalizer: new HarmonyMethod(typeof(Bench), nameof(After)));
 
     private static void Before(out long __state) => __state = Stopwatch.GetTimestamp();
-    private static void After(long __state, System.Reflection.MethodBase __originalMethod) => Add(__originalMethod.Name, (Stopwatch.GetTimestamp() - __state) * 1000d / Stopwatch.Frequency);
+    private static void After(long __state, System.Reflection.MethodBase __originalMethod) => Add(Hooks.NameOf(__originalMethod), (Stopwatch.GetTimestamp() - __state) * 1000d / Stopwatch.Frequency);
 
     private static void Show(long __state, System.Reflection.MethodBase __originalMethod) =>
         Print($"{__originalMethod.DeclaringType?.Name}.{__originalMethod.Name} {(Stopwatch.GetTimestamp() - __state) * 1000d / Stopwatch.Frequency:0.0} ms");
@@ -125,8 +127,8 @@ internal static class Bench
         (QualitySettings.vSyncCount, Application.targetFrameRate) = (0, words.Length > 2 ? int.Parse(words[2]) : -1);
         try
         {
-            var times = words.Length > 1 ? int.Parse(words[1]) : 1;
-            var steps = words.FirstOrDefault() switch { "days" => Days(times), "load" => Loads(times), "save" => Saves(times), "pages" => Pages(), "scouting" => Scouting(times), "frames" or null => JustFrames(times), _ => throw new TestFailed("bench days, load, save, pages, scouting or frames") };
+            var times = words.Length > 1 ? int.Parse(words[1]) : words.FirstOrDefault() == "statistics" ? 5 : 1;
+            var steps = words.FirstOrDefault() switch { "days" => Days(times), "load" => Loads(times), "save" => Saves(times), "pages" => Pages(), "scouting" => Scouting(times), "statistics" => StatisticsPages(Math.Max(1, times)), "frames" or null => JustFrames(times), _ => throw new TestFailed("bench days, load, save, pages, scouting, statistics or frames") };
             foreach (var wait in steps) yield return wait;
         }
         finally
@@ -245,6 +247,122 @@ internal static class Bench
             }
         }
         finally { Speed.FasterScouting = before; }
+    }
+
+    /// <summary>What is on the open page. Quality makes new objects when it draws, so these numbers change then.</summary>
+    private static (IntPtr Page, int First, int Last) Look()
+    {
+        if (MainWindows._instance._currentWindow is not { } page || page == null) return default;
+        if (Filled() is not { } part || part == null || part.childCount == 0) return (page.Pointer, 0, 0);
+        var last = part;
+        while (last.childCount > 0) last = last.GetChild(last.childCount - 1);
+        return (page.Pointer, part.GetChild(0).GetInstanceID(), last.GetInstanceID());
+    }
+
+    /// <summary>What Quality put in the place of the game's Statistics page or Statistic tab.</summary>
+    private static Transform? Filled()
+    {
+        var page = MainWindows._instance._currentWindow;
+        if (page == null) return null;
+        var place = page.TryCast<Player>() is { } player ? player._statistic?.transform : page.transform;
+        return place == null ? null : place.Find("QualityPart");
+    }
+
+    private static UnityEngine.UI.Button InPart(string name, int at = 0)
+    {
+        var found = Filled()!.GetComponentsInChildren<UnityEngine.UI.Button>().Where(b => b.name == name && (name != "Row" || b.transform.parent.name == "Rows")).ToArray();
+        return found.Length > 0 ? found[at % found.Length] : throw new TestFailed($"Quality's page has no {name}");
+    }
+
+    /// <summary>Clicks, and follows the page until nothing has changed for a while and everything is read.</summary>
+    /// <param name="into">The time of the click itself, of the longest frame after it, and until the page was drawn. Null if it isn't measured.</param>
+    private static IEnumerable<Wait> Clicked(Action click, List<(double Call, double Frame, double Drawn)>? into = null)
+    {
+        const double quiet = 400, longest = 30_000;
+        var seen = Look();
+        Frames.Clear();
+        _on = into != null;
+        var watch = Stopwatch.StartNew();
+        click();
+        var call = watch.Elapsed.TotalMilliseconds;
+        var (changed, drawn, now) = (true, 0d, 0d);
+        while (now < longest && (changed || now - drawn < quiet || QualityLib.Statistics.IsReading))
+        {
+            yield return Wait.Pause(0f);
+            now = watch.Elapsed.TotalMilliseconds;
+            if (changed) drawn = now; // The frame that drew it is over.
+            var look = Look();
+            (changed, seen) = (look != seen, look);
+        }
+        _on = false;
+        into?.Add((call, Frames.Skip(1).DefaultIfEmpty(0f).Max(), drawn)); // The first one is the frame of the click.
+    }
+
+    private static bool _watched;
+
+    /// <summary>Opens the Statistics page and a player's Statistic tab in every way a player does, next to some of the game's own pages.</summary>
+    private static IEnumerable<Wait> StatisticsPages(int times)
+    {
+        if (!_watched)
+        {
+            _watched = true;
+            Time(_harmony, typeof(PlayersStatsView), nameof(PlayersStatsView.FillPlayerStatContexts));
+            Time(_harmony, typeof(PlayersStatsView), nameof(PlayersStatsView.Renew));
+            Time(_harmony, typeof(StatisticTeams), nameof(StatisticTeams.FillTeams));
+            Time(_harmony, typeof(StatisticTeams), nameof(StatisticTeams.Renew));
+            Time(_harmony, typeof(PlayerStatsView), nameof(PlayerStatsView.Setup));
+            Time(_harmony, typeof(RatingLabels), nameof(RatingLabels.OnPlayer));
+            Time(_harmony, typeof(GameParts), nameof(GameParts.Tick));
+        }
+        var players = DataTeams.ERSTable().Snapshot().Take(10).SelectMany(t => t.GetMainSquadPlayers().Snapshot()).ToList();
+        if (players.Count < 2) throw new TestFailed("the best teams have no players");
+        DataPlayer Someone(int at) => players[at % players.Count];
+        void Open(string name) => MainWindows._instance.SwitchWindows(name);
+        void Home() => Open("home");
+        void Tab(Func<Player, PlayerButtonTopmenu> which) => which(MainWindows._instance._player.Cast<Player>()).GetComponentInChildren<UnityEngine.UI.Button>(true).onClick.Invoke();
+        void Attributes() => Tab(p => p._attributesButton);
+        void Statistic() => Tab(p => p._statisticButton);
+        const int same = 0;
+
+        var steps = new List<(string Name, Action<int>[] Before, Action<int> Click)>
+        {
+            ("Home", new Action<int>[] { _ => Open("glossary") }, _ => Home()),
+            ("Squad", new Action<int>[] { _ => Home() }, _ => Open("squad")),
+            ("Tournaments", new Action<int>[] { _ => Home() }, _ => Open("tournaments")),
+            ("Statistics", new Action<int>[] { _ => Home() }, _ => Open("statistic")),
+            ("a player on Attributes", new Action<int>[] { _ => Home() }, _ => GamePages.OpenPlayer(Someone(same))),
+            ("their tab Statistic", new Action<int>[] { _ => Home(), _ => GamePages.OpenPlayer(Someone(same)) }, _ => Statistic()),
+            ("the tab again", new Action<int>[] { _ => Attributes() }, _ => Statistic()),
+            ("the tab, other player", new Action<int>[] { _ => Home(), i => GamePages.OpenPlayer(Someone(i + 1)) }, _ => Statistic()),
+        };
+
+        Print($"milliseconds, {times} times after a first one    the click: first, middle, worst    longest frame after it    until drawn");
+        for (var at = 0; at < steps.Count; at++)
+        {
+            var (name, before, click) = steps[at];
+            var found = new List<(double Call, double Frame, double Drawn)>();
+            for (var i = 0; i <= times; i++)
+            {
+                var round = i;
+                foreach (var step in before)
+                    foreach (var wait in Clicked(() => step(round))) yield return wait;
+                if (i <= 1) lock (Parts) Parts.Clear(); // The first time has its own causes.
+                foreach (var wait in Clicked(() => click(round), found)) yield return wait;
+            }
+            string Three(Func<(double Call, double Frame, double Drawn), double> of)
+            {
+                var again = found.Skip(1).Select(of).OrderBy(ms => ms).ToList();
+                return $"{of(found[0]),6:0.0} {again[again.Count / 2],6:0.0} {again[^1],6:0.0}";
+            }
+            Print($"{name,-24} {Three(f => f.Call)}  |  {Three(f => f.Frame)}  |  {Three(f => f.Drawn)}");
+            foreach (var (part, (ms, n, worst)) in Parts.Where(p => p.Value.Ms / times >= 0.1).OrderByDescending(p => p.Value.Ms).ToList())
+                Print($"    {ms / times,6:0.0} ms each time, worst {worst,6:0.0} ms, {n,5} calls: {part}");
+            if (name != "Statistics" || Filled() == null) continue;
+            // Only Quality's own page has these.
+            steps.Add(("a row in Players", new Action<int>[] { i => { if (i == 0) Open("statistic"); }, i => { if (i == 0) InPart("Tab Players").onClick.Invoke(); } }, i => InPart("Row", i + 1).onClick.Invoke()));
+            steps.Add(("another tab of the page", Array.Empty<Action<int>>(), i => InPart(i % 2 == 0 ? "Tab Teams" : "Tab Players").onClick.Invoke()));
+        }
+        foreach (var wait in Clicked(Home)) yield return wait;
     }
 
     private static IEnumerable<Wait> Pages()

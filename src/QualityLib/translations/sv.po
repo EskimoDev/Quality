@@ -1,0 +1,1296 @@
+# QualityLib in Swedish.
+#
+# Is something wrong? Change the text between the quotes after msgstr, and leave msgid as it is.
+# Keep {0}, {1} and so on: the game puts a name or a number there. They may move to another place.
+# A text with nothing after msgstr stays English. More: https://eskimodev.github.io/Quality/correct-a-translation
+msgid ""
+msgstr ""
+"Language: sv\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: Academy.cs
+msgid "academy at any age"
+msgstr "akademi oavsett ålder"
+
+#: AcademyClosingPatch.cs
+msgid "academy closing"
+msgstr "stängning av akademin"
+
+#: Autosaves.cs
+msgid "fewer autosaves"
+msgstr "färre autosparningar"
+
+#. Title of a window
+#: Autosaves.cs
+msgid "Your progress is not saved"
+msgstr "Dina framsteg har inte sparats"
+
+#. Explanation
+#: Autosaves.cs
+msgid "The save before closing the game failed or took too long, so your latest days are not saved. The disk may be full, or another program may be using the save. If you close the game again while this window is open, it closes without saving."
+msgstr "Det gick inte att spara innan spelet stängdes, eller så tog det för lång tid. Därför är dina senaste dagar inte sparade. Disken kan vara full, eller så kan ett annat program använda sparfilen. Om du stänger spelet igen medan det här fönstret är öppet stängs det utan att spara."
+
+#. Option in the menu
+#: Autosaves.cs
+msgid "Save and close the game"
+msgstr "Spara och stäng spelet"
+
+#. Button, at most 28 letters
+#: Autosaves.cs
+msgid "Try again"
+msgstr "Försök igen"
+
+#. Explanation under an option
+#: Autosaves.cs
+msgid "Tries the same save once more."
+msgstr "Försöker spara samma sak en gång till."
+
+#. Option in the menu
+#: Autosaves.cs
+msgid "Go back to the career"
+msgstr "Gå tillbaka till karriären"
+
+#. Button, at most 28 letters
+#: Autosaves.cs
+msgid "Keep playing"
+msgstr "Spela vidare"
+
+#. Explanation under an option
+#: Autosaves.cs
+msgid "The next save includes these days."
+msgstr "De här dagarna kommer med nästa gång spelet sparas."
+
+#. Option in the menu
+#: Autosaves.cs
+msgid "Close the game anyway"
+msgstr "Stäng spelet ändå"
+
+#. Button, at most 28 letters
+#: Autosaves.cs
+msgid "Quit without saving"
+msgstr "Avsluta utan att spara"
+
+#. Explanation under an option
+#: Autosaves.cs
+msgid "You lose everything since the last save that worked."
+msgstr "Du förlorar allt sedan den senaste gången det gick att spara."
+
+#: Career.cs
+msgid "ranking points"
+msgstr "rankingpoäng"
+
+#: Career.cs
+msgid "invitations to every tournament"
+msgstr "inbjudningar till alla turneringar"
+
+#. {0} = file
+#: CareerData.cs
+msgid "The backup was not restored, and nothing in this career has changed. Another program is using {0}. Close that program or wait a moment, then try again."
+msgstr "Säkerhetskopian har inte återställts och inget i den här karriären har ändrats. Ett annat program använder {0}. Stäng det programmet eller vänta en stund och försök sedan igen."
+
+#: Chats.cs
+msgid "chats"
+msgstr "chattar"
+
+#. {0} = name
+#: Chats.cs
+msgid "Acknowledged illness reported by {0}"
+msgstr "Noterade sjukanmälan från {0}"
+
+#. {0} = name
+#: Chats.cs
+msgid "Acknowledged injury reported by {0}"
+msgstr "Noterade skadeanmälan från {0}"
+
+#. {0} = name
+#: Chats.cs
+msgid "Physio {0}: Let them recover"
+msgstr "Fysioterapeut {0}: Låt spelaren återhämta sig"
+
+#. {0} = name
+#: Chats.cs
+msgid "Physio {0}: Keep playing"
+msgstr "Fysioterapeut {0}: Fortsätt spela"
+
+#. {0} = name
+#: Chats.cs
+msgid "Physio {0}: Assess first"
+msgstr "Fysioterapeut {0}: Undersök först"
+
+#. {0} = name, {1} = NameOf(subject)
+#: Chats.cs
+msgid "Said yes to {0}: {1}"
+msgstr "Sa ja till {0}: {1}"
+
+#. {0} = name, {1} = NameOf(subject)
+#: Chats.cs
+msgid "Said no to {0}: {1}"
+msgstr "Sa nej till {0}: {1}"
+
+#. {0} = name, {1} = NameOf(subject)
+#: Chats.cs
+msgid "Said maybe to {0}: {1}"
+msgstr "Sa kanske till {0}: {1}"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "contract renewal"
+msgstr "kontraktsförlängning"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "contract renewal newcomer"
+msgstr "kontraktsförlängning för nyförvärv"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "psychological help"
+msgstr "psykologhjälp"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "mainsquad not full"
+msgstr "huvudtruppen är inte full"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "players not active"
+msgstr "inaktiva spelare"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "player complaints about office"
+msgstr "spelarnas klagomål på kontoret"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "transfer request bad streak"
+msgstr "transferönskemål efter dålig svit"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "transfer request prestige decline"
+msgstr "transferönskemål på grund av sjunkande prestige"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "transfer request morale collapse"
+msgstr "transferönskemål på grund av kollapsad moral"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "transfer request ambition mismatch"
+msgstr "transferönskemål på grund av olika ambitioner"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "transfer request low loyalty"
+msgstr "transferönskemål på grund av låg lojalitet"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "vacation"
+msgstr "semester"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "wage demand"
+msgstr "lönekrav"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "business class tickets"
+msgstr "biljetter i business class"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "five star hotel"
+msgstr "femstjärnigt hotell"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "training stopped due to event"
+msgstr "inställd träning på grund av evenemang"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "photoshoot"
+msgstr "fotografering"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "charity stream"
+msgstr "välgörenhetsstream"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "social media promotion"
+msgstr "kampanj i sociala medier"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "technical training of the team"
+msgstr "teknisk träning för laget"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "psychology training of the team"
+msgstr "mental träning för laget"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "physio training of the team"
+msgstr "fysisk träning för laget"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "sponsors needed"
+msgstr "sponsorer behövs"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "sponsors better"
+msgstr "bättre sponsorer"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "increase the transfer budget"
+msgstr "höjd transferbudget"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "purchasing new peripherals"
+msgstr "köp av nya tillbehör"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "bench sitting"
+msgstr "för mycket tid på bänken"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "fire sale news"
+msgstr "nyheter om utförsäljning"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "form surge interest"
+msgstr "intresse efter formtopp"
+
+#. what a chat was about, as in "Said yes to Nick: five star hotel"
+#: Chats.cs
+msgid "contract expiry interest"
+msgstr "intresse när kontraktet går ut"
+
+#: ContractRenewals.cs
+msgid "Player"
+msgstr "Spelare"
+
+#: ContractRenewals.cs
+msgid "The offer would be $0"
+msgstr "Erbjudandet skulle bli $0"
+
+#: ContractRenewals.cs
+msgid "Over the wage limit"
+msgstr "Över lönetaket"
+
+#: ContractRenewals.cs
+msgid "Career or day changed"
+msgstr "Karriären eller dagen har ändrats"
+
+#: ContractRenewals.cs
+msgid "Current wage changed"
+msgstr "Nuvarande lön har ändrats"
+
+#: ContractRenewals.cs
+msgid "Game declined to send"
+msgstr "Spelet nekade utskicket"
+
+#: ContractRenewals.cs
+msgid "Game error while sending"
+msgstr "Spelfel vid utskicket"
+
+#: ContractRenewals.cs
+msgid "Outside your club"
+msgstr "Utanför din klubb"
+
+#: ContractRenewals.cs
+msgid "On loan"
+msgstr "På lån"
+
+#: ContractRenewals.cs
+msgid "Retiring"
+msgstr "Avslutar karriären"
+
+#: ContractRenewals.cs
+msgid "Already signed"
+msgstr "Har redan skrivit på"
+
+#: ContractRenewals.cs
+msgid "Already in talks"
+msgstr "Förhandlar redan"
+
+#: ContractRenewals.cs
+msgid "Refusal cooldown"
+msgstr "Karens efter nej"
+
+#: ContractRenewals.cs
+msgid "No current contract"
+msgstr "Inget kontrakt nu"
+
+#: ContractRenewals.cs
+msgid "Contract promise"
+msgstr "Kontraktslöfte"
+
+#: ContractRenewals.cs
+msgid "Can't be emailed"
+msgstr "Kan inte mejlas"
+
+#: ContractRenewals.cs
+msgid "Just signed"
+msgstr "Har just skrivit på"
+
+#: ContractRenewals.cs
+msgid "Compatriots only"
+msgstr "Bara landsmän"
+
+#: ContractRenewals.cs
+msgid "Recently released"
+msgstr "Nyligen släppt"
+
+#: ContractRenewals.cs
+msgid "Game blocks offers"
+msgstr "Spelet nekar bud"
+
+#: DayAdvance.cs
+msgid "the end of a day"
+msgstr "slutet av en dag"
+
+#: DayAdvance.cs
+msgid "the start of a day"
+msgstr "början av en dag"
+
+#: Emails.cs
+msgid "emails"
+msgstr "mejl"
+
+#. Explanation
+#. {0} = claim
+#: Emails.cs
+msgid "Went to court over a claim of ${0}"
+msgstr "Gick till domstol om ett krav på ${0}"
+
+#. Explanation
+#. {0} = claim
+#: Emails.cs
+msgid "Settled a claim of ${0} for half"
+msgstr "Gjorde upp om ett krav på ${0} för halva summan"
+
+#. Explanation
+#. {0} = Skips.Plain(email.Subject)
+#: Emails.cs
+msgid "Confirmed: {0}"
+msgstr "Bekräftat: {0}"
+
+#. Explanation
+#. {0} = Skips.Plain(email.Subject)
+#. {0} = deal
+#: Emails.cs Offers.cs
+msgid "Declined: {0}"
+msgstr "Avvisat: {0}"
+
+#: Emails.cs
+msgid "transfer news once a week"
+msgstr "transfernyheter en gång i veckan"
+
+#. {0} = string.Join(T(" and "), mods), {1} = Plugin.Version
+#: GameCheck.cs
+msgid "{0} can't start: QualityLib {1} is too old. Update the QualityLib folder as well."
+msgstr "{0} kan inte starta: QualityLib {1} är för gammal. Uppdatera även mappen QualityLib."
+
+#: GameCheck.cs
+msgid "and"
+msgstr "och"
+
+#. {0} = version
+#: GameCheck.cs
+msgid "Game version {0} is newer than Quality."
+msgstr "Spelversion {0} är nyare än Quality."
+
+#. {0} = string.Join(", ", broken.Select(T))
+#: GameCheck.cs
+msgid "Not working: {0}"
+msgstr "Fungerar inte: {0}"
+
+#. {0} = string.Join(", ", taken.Select(T))
+#: GameCheck.cs
+msgid "Off, because another mod changes the same thing: {0}"
+msgstr "Av, eftersom en annan mod ändrar samma sak: {0}"
+
+#. {0} = TestedOn, {1} = version
+#: GameCheck.cs
+msgid "Tested on game version {0}. You have {1}, and every part is still in place."
+msgstr "Testad med spelversion {0}. Du har {1}, och alla delar finns fortfarande på plats."
+
+#: GameEvents.cs
+msgid "departure events for mods"
+msgstr "händelser för moddar när någon lämnar"
+
+#: GameEvents.cs
+msgid "retirement events for mods"
+msgstr "händelser för moddar vid avslutad karriär"
+
+#: GameEvents.cs
+msgid "injury events for mods"
+msgstr "skadehändelser för moddar"
+
+#: GameEvents.cs
+msgid "tournament events for mods"
+msgstr "turneringshändelser för moddar"
+
+#: GamePages.cs
+msgid "Home"
+msgstr "Hem"
+
+#: GamePages.cs
+msgid "Mail"
+msgstr "Mejl"
+
+#: GamePages.cs
+msgid "Talk"
+msgstr "Prata"
+
+#: GamePages.cs
+msgid "Squad"
+msgstr "Trupp"
+
+#: GamePages.cs
+msgid "Staff"
+msgstr "Personal"
+
+#: GamePages.cs
+msgid "Training"
+msgstr "Träning"
+
+#: GamePages.cs
+msgid "Strategies"
+msgstr "Strategier"
+
+#: GamePages.cs
+msgid "Scouting"
+msgstr "Scouting"
+
+#: GamePages.cs Money.cs
+msgid "Transfers"
+msgstr "Transfers"
+
+#: GamePages.cs
+msgid "Tournaments"
+msgstr "Turneringar"
+
+#: GamePages.cs
+msgid "Statistics"
+msgstr "Statistik"
+
+#: GamePages.cs
+msgid "Basecamp"
+msgstr "Basläger"
+
+#: GamePages.cs
+msgid "Shop"
+msgstr "Butik"
+
+#: GamePages.cs
+msgid "Sponsors"
+msgstr "Sponsorer"
+
+#: GamePages.cs
+msgid "Finances"
+msgstr "Ekonomi"
+
+#: GamePages.cs
+msgid "Glossary"
+msgstr "Ordlista"
+
+#: GamePages.cs
+msgid "Settings"
+msgstr "Inställningar"
+
+#: GameParts.cs MenuSections.cs ModPages.cs
+msgid "pages of mods"
+msgstr "sidor från moddar"
+
+#: GameParts.cs
+msgid "the numbers on a player's page"
+msgstr "siffrorna på spelarsidan"
+
+#. Title of a window
+#: HomeEditor.cs
+msgid "Reset Home"
+msgstr "Återställ Hem"
+
+#: HomeEditor.cs
+msgid "Which Home do you want back?"
+msgstr "Vilket ”Hem” vill du ha tillbaka?"
+
+#. Explanation under an option
+#: HomeEditor.cs
+msgid "The layout to start with"
+msgstr "Layouten att börja med"
+
+#. Explanation under an option
+#: HomeEditor.cs
+msgid "The game's own page"
+msgstr "Spelets egen sida"
+
+#: HomeEditor.cs
+msgid "Done"
+msgstr "Klar"
+
+#: HomeEditor.cs
+msgid "Reset"
+msgstr "Återställ"
+
+#: HomeEditor.cs
+msgid "Undo"
+msgstr "Ångra"
+
+#: HomeEditor.cs
+msgid "One screen"
+msgstr "En skärm"
+
+#: HomeEditor.cs
+msgid "Columns scroll"
+msgstr "Rulla kolumner"
+
+#: HomeEditor.cs
+msgid "Edit Home"
+msgstr "Redigera Hem"
+
+#: HomeEditor.cs
+msgid "Drag a panel to another place. The others make room."
+msgstr "Dra en panel till en annan plats. De andra gör plats."
+
+#: HomeEditor.cs
+msgid "Drag a panel to another place. Whatever was there takes its old place."
+msgstr "Dra en panel till en annan plats. Det som låg där tar panelens gamla plats."
+
+#. Explanation under an option
+#: HomeEditor.cs
+msgid "Not on Home. Drag one down to add it."
+msgstr "Finns inte på ”Hem”. Dra ner en panel för att lägga till den."
+
+#. a small panel on Home, as on clothes. One letter, or two at most
+#: HomeEditor.cs
+msgid "S"
+msgstr "S"
+
+#. a medium panel on Home, as on clothes. One letter, or two at most
+#: HomeEditor.cs
+msgid "M"
+msgstr "M"
+
+#. a large panel on Home, as on clothes. One letter, or two at most
+#: HomeEditor.cs
+msgid "L"
+msgstr "L"
+
+#. Explanation
+#: HomeGrid.cs HomeMatches.cs
+msgid "No matches today."
+msgstr "Inga matcher i dag."
+
+#. Below a number, keep it short
+#: HomeGrid.cs
+msgid "place"
+msgstr "placering"
+
+#. Below a number, keep it short
+#: HomeGrid.cs
+msgid "points"
+msgstr "poäng"
+
+#. Below a number, keep it short
+#: HomeGrid.cs
+msgid "this month"
+msgstr "den här månaden"
+
+#. Explanation
+#. {0} = next.Name
+#: HomeGrid.cs
+msgid "Level with {0}."
+msgstr "Samma poäng som {0}."
+
+#. Explanation
+#. {0} = gap, {1} = next.Name
+#: HomeGrid.cs
+msgid "1 point ahead of {0}."
+msgid_plural "{0} points ahead of {1}."
+msgstr[0] "{0} poäng före {1}."
+msgstr[1] "{0} poäng före {1}."
+
+#. Explanation
+#. {0} = gap, {1} = next.Name
+#: HomeGrid.cs
+msgid "1 point behind {0}."
+msgid_plural "{0} points behind {1}."
+msgstr[0] "{0} poäng efter {1}."
+msgstr[1] "{0} poäng efter {1}."
+
+#: HomeGrid.cs
+msgid "Organization"
+msgstr "Organisation"
+
+#: HomeGrid.cs
+msgid "Today's Matches"
+msgstr "Dagens matcher"
+
+#: HomeGrid.cs
+msgid "Featured Match"
+msgstr "Utvald match"
+
+#: HomeGrid.cs
+msgid "Recent Results"
+msgstr "Senaste resultat"
+
+#: HomeGrid.cs
+msgid "ERS Global Ranking"
+msgstr "ERS Global Rankning"
+
+#. Explanation
+#: HomeMatches.cs
+msgid "No other matches today."
+msgstr "Inga andra matcher i dag."
+
+#: HomeMatches.cs
+msgid "vs"
+msgstr "mot"
+
+#. Explanation
+#: HomeMatches.cs
+msgid "No match today, and your next one isn't known yet."
+msgstr "Ingen match i dag, och din nästa är inte känd än."
+
+#: HomeMatches.cs
+msgid "Not drawn yet"
+msgstr "Inte lottad än"
+
+#. Explanation
+#: HomeMatches.cs
+msgid "No results in the last days."
+msgstr "Inga resultat de senaste dagarna."
+
+#: HomePanels.cs
+msgid "panels on the Home page"
+msgstr "paneler på sidan ”Hem”"
+
+#: HomePanels.cs
+msgid "Continue while Home is edited"
+msgstr "”Fortsätt” medan ”Hem” redigeras"
+
+#: HomePanels.cs
+msgid "Ranking"
+msgstr "Ranking"
+
+#. Explanation
+#: HomePanels.cs
+msgid "This panel could not be drawn. The log has the details."
+msgstr "Den här panelen kunde inte visas. Detaljerna finns i loggen."
+
+#: Invitations.cs
+msgid "tournament invitations"
+msgstr "turneringsinbjudningar"
+
+#: Invitations.cs
+msgid "both teams in one tournament"
+msgstr "båda lagen i samma turnering"
+
+#. Explanation
+#. {0} = tournament
+#: Invitations.cs
+msgid "Declined {0} for the academy"
+msgstr "Tackade nej till {0} för akademin"
+
+#. Explanation
+#. {0} = tournament
+#: Invitations.cs
+msgid "Declined {0} for the main team"
+msgstr "Tackade nej till {0} för huvudlaget"
+
+#. Explanation
+#. {0} = tournament
+#: Invitations.cs
+msgid "Signed the academy up for {0}"
+msgstr "Anmälde akademin till {0}"
+
+#. Explanation
+#. {0} = tournament
+#: Invitations.cs
+msgid "Signed the main team up for {0}"
+msgstr "Anmälde huvudlaget till {0}"
+
+#: LoanContractDates.cs
+msgid "exact contract dates after loans"
+msgstr "exakta kontraktsdatum efter lån"
+
+#: MatchPanels.cs
+msgid "panels before a match"
+msgstr "paneler före en match"
+
+#: MatchSaves.cs
+msgid "One save per match"
+msgstr "En sparning per match"
+
+#: Matches.cs
+msgid "match results"
+msgstr "matchresultat"
+
+#: MenuSections.cs ModPages.cs
+msgid "the left menu highlight"
+msgstr "markeringen i vänstermenyn"
+
+#. Explanation under an option
+#: MenuWindow.cs
+msgid "Close"
+msgstr "Stäng"
+
+#. Explanation under an option
+#: MenuWindow.cs
+msgid "Reset page"
+msgstr "Återställ sidan"
+
+#: MenuWindow.cs
+msgid "On"
+msgstr "På"
+
+#: MenuWindow.cs
+msgid "Off"
+msgstr "Av"
+
+#. Explanation under an option
+#: MenuWindow.cs
+msgid "None"
+msgstr "Ingen"
+
+#: MenuWindow.cs
+msgid "Press a key"
+msgstr "Tryck på en tangent"
+
+#. Option in the menu
+#. two rows below each other, such as "is: At least" and "this amount: 200K", after a row such as "Accept only if: Wage budget"
+#: ModMenu.cs
+msgid "is"
+msgstr "är"
+
+#. Choice in the options menu, at most 28 letters
+#. two rows below each other, such as "is: At least" and "this amount: 200K", after a row such as "Accept only if: Wage budget"
+#: ModMenu.cs
+msgid "At least"
+msgstr "Minst"
+
+#. Choice in the options menu, at most 28 letters
+#. two rows below each other, such as "is: At least" and "this amount: 200K", after a row such as "Accept only if: Wage budget"
+#: ModMenu.cs
+msgid "At most"
+msgstr "Högst"
+
+#. Option in the menu
+#. two rows below each other, such as "is: At least" and "this amount: 200K", after a row such as "Accept only if: Wage budget"
+#: ModMenu.cs
+msgid "this amount"
+msgstr "detta belopp"
+
+#. Explanation under an option
+#. two rows below each other, such as "is: At least" and "this amount: 200K", after a row such as "Accept only if: Wage budget"
+#: ModMenu.cs
+msgid "Such as 50000, 200K or 1.5M."
+msgstr "Till exempel 50000, 200K eller 1.5M."
+
+#. {0} = condition.Amount.Value
+#: ModMenu.cs
+msgid "\"{0}\" isn't an amount Quality can read, so you will be asked every time."
+msgstr "”{0}” är inte ett belopp som Quality kan läsa, så du får frågan varje gång."
+
+#. {0} = condition.Fact.Value
+#: ModMenu.cs
+msgid "\"{0}\" isn't one of the choices, so you will be asked every time."
+msgstr "”{0}” är inte ett av alternativen, så du får frågan varje gång."
+
+#. Explanation
+#: ModMenu.cs
+msgid "This part could not be drawn. The log has the details."
+msgstr "Den här delen kunde inte visas. Detaljerna finns i loggen."
+
+#: ModOrder.cs
+msgid "Mod order"
+msgstr "Moddarnas ordning"
+
+#. Explanation
+#: ModOrder.cs
+msgid "These mods can answer prompts for you or add to the menu on a person. If two of them answer the same prompt, the higher mod decides. The next mod only gets a turn if it leaves the prompt alone. A change works at once."
+msgstr "De här moddarna kan svara på frågor åt dig eller lägga till val i menyn för en person. Om två av dem svarar på samma fråga bestämmer den som står högst. Nästa mod får bara chansen om den första inte svarar. Ändringar gäller direkt."
+
+#. Explanation
+#. {0} = string.Join(", ", Kinds.Where(k => k.Has(mod)).Select(k => T(k.About!)...
+#: ModOrder.cs
+msgid "Has rules for: {0}."
+msgstr "Har regler för: {0}."
+
+#. Option in the menu
+#. {0} = name
+#: ModOrder.cs
+msgid "Ask {0} earlier"
+msgstr "Fråga {0} tidigare"
+
+#. Button, at most 28 letters
+#: ModOrder.cs
+msgid "Move up"
+msgstr "Flytta upp"
+
+#. Option in the menu
+#. {0} = name
+#: ModOrder.cs
+msgid "Ask {0} later"
+msgstr "Fråga {0} senare"
+
+#. Button, at most 28 letters
+#: ModOrder.cs
+msgid "Move down"
+msgstr "Flytta ner"
+
+#. Heading
+#: ModOrder.cs
+msgid "Handled by more than one mod"
+msgstr "Hanteras av flera moddar"
+
+#: ModOrder.cs
+msgid ", then"
+msgstr ", sedan"
+
+#. Explanation
+#: ModOrder.cs
+msgid "All of them count, in this order."
+msgstr "Alla räknas, i den här ordningen."
+
+#. Heading
+#: ModOrder.cs
+msgid "Not in this list"
+msgstr "Inte med i listan"
+
+#. Explanation
+#: ModOrder.cs
+msgid "Hotkeys, and changes that don't say which mod they come from, such as match results and longer skips. The order here doesn't change those."
+msgstr "Kortkommandon och ändringar som inte anger vilken mod de kommer från, till exempel matchresultat och möjligheten att hoppa över fler dagar. Ordningen här påverkar inte dem."
+
+#: Money.cs
+msgid "unallocated money"
+msgstr "ej fördelade pengar"
+
+#: Money.cs
+msgid "Wages"
+msgstr "Löner"
+
+#: Money.cs
+msgid "Operating"
+msgstr "Drift"
+
+#: Money.cs
+msgid "Marketing"
+msgstr "Marknadsföring"
+
+#: Money.cs
+msgid "Unallocated"
+msgstr "Ej fördelat"
+
+#. Explanation
+#. {0} = amount, {1} = NameOf(target.Value)
+#: Money.cs
+msgid "Moved ${0} to {1}"
+msgstr "Flyttade ${0} till ”{1}”"
+
+#: Money.cs Plugin.cs
+msgid "sponsor goals"
+msgstr "sponsormål"
+
+#. Explanation
+#. {0} = claimed
+#: Money.cs
+msgid "Claimed a sponsor goal reward"
+msgid_plural "Claimed {0} sponsor goal rewards"
+msgstr[0] "Hämtade {0} belöning för sponsormål"
+msgstr[1] "Hämtade {0} belöningar för sponsormål"
+
+#. {0} = to, {1} = of
+#: NativeUi.cs
+msgid "{0} of {1}"
+msgstr "{0} av {1}"
+
+#. Button, at most 28 letters
+#: NativeUi.cs
+msgid "Yes"
+msgstr "Ja"
+
+#: Negotiations.cs
+msgid "contract counter-offers"
+msgstr "motbud om kontrakt"
+
+#: Negotiations.cs
+msgid "offers always accepted"
+msgstr "erbjudanden accepteras alltid"
+
+#: Negotiations.cs
+msgid "sponsors always sign"
+msgstr "sponsorer skriver alltid på"
+
+#: Offers.cs
+msgid "transfers and contracts"
+msgstr "transfers och kontrakt"
+
+#. {0} = offer.Price, {1} = name
+#: Offers.cs
+msgid "${0} for {1}"
+msgstr "${0} för {1}"
+
+#. {0} = name
+#: Offers.cs
+msgid "deal with {0}"
+msgstr "affär med {0}"
+
+#. Explanation
+#. {0} = reply.Price, {1} = deal
+#: Offers.cs
+msgid "Asked ${0}: {1}"
+msgstr "Begärde ${0}: {1}"
+
+#. Explanation
+#. {0} = deal
+#: Offers.cs
+msgid "Accepted: {0}"
+msgstr "Accepterat: {0}"
+
+#: OnlyIf.cs
+msgid "Transfer budget"
+msgstr "Transferbudget"
+
+#: OnlyIf.cs
+msgid "Wage budget"
+msgstr "Lönebudget"
+
+#: OnlyIf.cs
+msgid "Operating budget"
+msgstr "Driftsbudget"
+
+#: OnlyIf.cs
+msgid "Marketing budget"
+msgstr "Marknadsföringsbudget"
+
+#: OnlyIf.cs
+msgid "Always"
+msgstr "Alltid"
+
+#. {0} = OtherMods.NameOf(OtherModId), {1} = Translations.Of(modId).Text(_reason)
+#: OtherMods.cs
+msgid "Off while {0} is installed, because {1}. Your choices here are kept for when it isn't."
+msgstr "Av så länge {0} är installerad. Orsak: {1}. Dina val här sparas tills den tas bort."
+
+#: Panel.cs
+msgid "Date"
+msgstr "Datum"
+
+#: Panel.cs
+msgid "Opponent"
+msgstr "Motståndare"
+
+#: Panel.cs
+msgid "Tournament"
+msgstr "Turnering"
+
+#: Panel.cs
+msgid "K-D"
+msgstr "K-D"
+
+#: Panel.cs TopPlayerEmails.cs
+msgid "ADR"
+msgstr "ADR"
+
+#: Panel.cs RatingLabels.cs
+msgid "Rating"
+msgstr "Betyg"
+
+#: Panel.cs
+msgid "Score"
+msgstr "Resultat"
+
+#. Explanation
+#: Panel.cs
+msgid "The graph starts once there are two results."
+msgstr "Diagrammet visas när det finns två resultat."
+
+#: PanelLists.cs
+msgid "Search"
+msgstr "Sök"
+
+#: PanelTimeline.cs
+msgid "Today"
+msgstr "Idag"
+
+#: People.cs
+msgid "no injuries"
+msgstr "inga skador"
+
+#: People.cs
+msgid "best morale"
+msgstr "högsta moral"
+
+#: People.cs
+msgid "loyal players"
+msgstr "lojala spelare"
+
+#: People.cs
+msgid "full language cohesion"
+msgstr "full språklig sammanhållning"
+
+#: People.cs
+msgid "every player's skills"
+msgstr "alla spelares färdigheter"
+
+#: PersonMenu.cs
+msgid "entries in the menu on a person"
+msgstr "val i menyn för en person"
+
+#: PlayerTabs.cs
+msgid "buttons on a player's page"
+msgstr "knappar på spelarsidan"
+
+#: Plugin.cs
+msgid "automatic answers"
+msgstr "automatiska svar"
+
+#: Plugin.cs
+msgid "automatic answers after squad changes"
+msgstr "automatiska svar efter ändringar i truppen"
+
+#: Plugin.cs
+msgid "the button on the Settings page"
+msgstr "knappen på sidan ”Inställningar”"
+
+#: Plugin.cs
+msgid "Escape in the options menu"
+msgstr "Escape i alternativmenyn"
+
+#: Plugin.cs
+msgid "longer skips"
+msgstr "hoppa över fler dagar"
+
+#: Plugin.cs
+msgid "things done each new day"
+msgstr "åtgärder varje ny dag"
+
+#: Plugin.cs
+msgid "hotkeys and screen buttons"
+msgstr "kortkommandon och knappar på skärmen"
+
+#: Plugin.cs
+msgid "match events for mods"
+msgstr "matchhändelser för moddar"
+
+#: Plugin.cs
+msgid "signing events for mods"
+msgstr "värvningshändelser för moddar"
+
+#: Plugin.cs
+msgid "saved data for mods"
+msgstr "sparade data för moddar"
+
+#: Plugin.cs Speed.cs
+msgid "faster transfer market"
+msgstr "snabbare transfermarknad"
+
+#: Plugin.cs
+msgid "shorter pause between days"
+msgstr "kortare paus mellan dagar"
+
+#: Plugin.cs
+msgid "skipping the intro"
+msgstr "hoppa över introt"
+
+#: Plugin.cs Ratings.cs
+msgid "the HLTV-style rating"
+msgstr "betyget i HLTV-stil"
+
+#. Title of a window
+#: ProblemReport.cs
+msgid "Problem report"
+msgstr "Problemrapport"
+
+#. Explanation
+#: ProblemReport.cs
+msgid "The library behind Quality and other mods that use this menu."
+msgstr "Biblioteket bakom Quality och andra moddar som använder den här menyn."
+
+#. Heading
+#: ProblemReport.cs
+msgid "Problems"
+msgstr "Problem"
+
+#. Option in the menu
+#: ProblemReport.cs
+msgid "Copy a problem report"
+msgstr "Kopiera en problemrapport"
+
+#. Button, at most 28 letters
+#: ProblemReport.cs
+msgid "Show"
+msgstr "Visa"
+
+#. Explanation under an option
+#: ProblemReport.cs
+msgid "Something to paste when you report a bug. You see it first, and nothing is sent anywhere."
+msgstr "Något att klistra in när du rapporterar en bugg. Du får se den först, och ingenting skickas någonstans."
+
+#: ProblemReport.cs
+msgid "The report could not be made. The log has the details."
+msgstr "Rapporten kunde inte skapas. Detaljerna finns i loggen."
+
+#. Explanation
+#: ProblemReport.cs
+msgid "This is everything in the report. Names and folders are replaced by \"...\", but read it once before you post it."
+msgstr "Det här är allt som står i rapporten. Namn och mappar ersätts med ”...”, men läs igenom den en gång innan du publicerar den."
+
+#. Button, at most 28 letters
+#: ProblemReport.cs
+msgid "Copy"
+msgstr "Kopiera"
+
+#: ProblemReport.cs
+msgid "Copied. You can paste it now."
+msgstr "Kopierat. Nu kan du klistra in rapporten."
+
+#. {0} = card._year
+#: RatingPatches.cs
+msgid "RATING {0}"
+msgstr "BETYG {0}"
+
+#: ScoutReports.cs
+msgid "what the scout reports on"
+msgstr "vad scouten rapporterar om"
+
+#: ScoutReports.cs
+msgid "Nobody I can recommend fits what you asked for, so this is my usual list."
+msgstr "Ingen som jag kan rekommendera passar in på det du bad om, så du får min vanliga lista."
+
+#: ScoutingPrices.cs
+msgid "faster Scouting"
+msgstr "snabbare ”Scouting”"
+
+#: Shop.cs
+msgid "free shop"
+msgstr "gratis butik"
+
+#: Shop.cs
+msgid "unlocking the shop"
+msgstr "upplåsning av butiken"
+
+#: Skips.cs
+msgid "someone"
+msgstr "någon"
+
+#: Speed.cs
+msgid "faster Mail and Talk"
+msgstr "snabbare ”Mejl” och ”Prata”"
+
+#: Speed.cs
+msgid "faster portraits and logos"
+msgstr "snabbare porträtt och logotyper"
+
+#: Speed.cs
+msgid "faster trophy boards"
+msgstr "snabbare trofétavlor"
+
+#: TeamButtons.cs
+msgid "buttons beside the ERS graph"
+msgstr "knappar bredvid ERS-diagrammet"
+
+#: TeamButtons.cs
+msgid "buttons on Squad"
+msgstr "knappar på sidan ”Trupp”"
+
+#: TopPlayerEmails.cs
+msgid "ratings in the email about the top 20"
+msgstr "betyg i mejlet om topp 20"
+
+#: TopPlayerEmails.cs
+msgid "EMTV rating"
+msgstr "EMTV-betyg"
+
+#. the order of a date. d is the day, MMMM the name of the month, MMM its short name, yyyy the year. Other letters go between '...'
+#: Translations.cs
+msgid "d MMMM yyyy"
+msgstr "d MMMM yyyy"
+
+#. the order of a date. d is the day, MMMM the name of the month, MMM its short name, yyyy the year. Other letters go between '...'
+#: Translations.cs
+msgid "d MMM yyyy"
+msgstr "d MMM yyyy"
+
+#. the order of a date. d is the day, MMMM the name of the month, MMM its short name, yyyy the year. Other letters go between '...'
+#: Translations.cs
+msgid "d MMMM"
+msgstr "d MMMM"
+
+#. the order of a date. d is the day, MMMM the name of the month, MMM its short name, yyyy the year. Other letters go between '...'
+#: Translations.cs
+msgid "d MMM"
+msgstr "d MMM"
+
+#. the order of a date. d is the day, MMMM the name of the month, MMM its short name, yyyy the year. Other letters go between '...'
+#: Translations.cs
+msgid "MMMM yyyy"
+msgstr "MMMM yyyy"
+
+#. the order of a date. d is the day, MMMM the name of the month, MMM its short name, yyyy the year. Other letters go between '...'
+#: Translations.cs
+msgid "MMM yyyy"
+msgstr "MMM yyyy"
+
+#: Translations.cs
+msgid "Coach"
+msgstr "Tränare"
+
+#: Translations.cs
+msgid "Physiotherapist"
+msgstr "Fysioterapeut"
+
+#: Translations.cs
+msgid "Scout"
+msgstr "Scout"
+
+#: Translations.cs
+msgid "Psychologist"
+msgstr "Psykolog"
+
+#: Translations.cs
+msgid "Analyst"
+msgstr "Analytiker"
+
+#: Translations.cs
+msgid "PR manager"
+msgstr "PR-ansvarig"
+
+#: Translations.cs
+msgid "CFO"
+msgstr "Finanschef"
+
+#: Translations.cs
+msgid "Lawyer"
+msgstr "Jurist"
+
+#: Translations.cs
+msgid "Event manager"
+msgstr "Eventansvarig"
+
+#: Translations.cs
+msgid "CEO"
+msgstr "VD"

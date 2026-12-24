@@ -17,12 +17,12 @@ internal static class SmallFixTests
     internal static void Register()
     {
         Tests.BuiltIn("charts: round numbers on the scale of a graph", Mod, Scale);
-        Tests.BuiltIn("home: the ranking and its graph share a place", Mod, RankingTabs, applies: StatsTests.HomeApplies);
+        Tests.BuiltIn("home: the ranking and its graph share a place", Mod, RankingTabs);
         Tests.BuiltIn("charts: a line from each team to its logo", Mod, Logos);
-        Tests.BuiltIn("home: teams around you, with a line to each logo", Mod, TeamsAround, applies: StatsTests.HomeApplies);
-        Tests.BuiltIn("home: one row for the wages of both teams", Mod, OneWagesRow, fresh: true, applies: StatsTests.HomeApplies);
+        Tests.BuiltIn("home: teams around you, with a line to each logo", Mod, TeamsAround);
+        Tests.BuiltIn("home: one row for the wages of both teams", Mod, OneWagesRow, fresh: true);
         Tests.BuiltIn("honours: the best top 20 place first", Mod, BestPlaceFirst);
-        Tests.BuiltIn("home: top players need 20 maps", Mod, TopPlayers, applies: StatsTests.HomeApplies);
+        Tests.BuiltIn("home: top players need 20 maps", Mod, TopPlayers);
         Tests.BuiltIn("contracts: without the CEO", Mod, NoCeo, fresh: true);
     }
 
@@ -256,7 +256,7 @@ internal static class SmallFixTests
                     honours.Add(new CareerHonour { TournamentId = $"test-major-{ago}-{i}", TournamentName = $"Major {ago}-{i}", LogoKey = "", Year = year - ago, Tier = TournamentType.Major, Place = 1 });
             (stats._careerHonours, engine._topHistory, engine._frozenYear, engine._emailsSent) = (honours, history, year, 20);
             kept.First = year;
-            kept.Years = new() { [year] = new() { Players = { ["nobody"] = "" }, LineUps = new(), Fourths = new() } };
+            kept.Years = new() { [year] = new() { Players = { ["nobody"] = "||" }, LineUps = new(), Fourths = new() } };
 
             foreach (var wait in PlayerCareerTests.OpenCareer(player, "Accolades")) yield return wait;
             var rows = PlayerCareerTests.Rows().Select(r => $"{r[^2]} {r[^1]}").ToArray();
@@ -277,6 +277,9 @@ internal static class SmallFixTests
         {
             (stats._careerHonours, engine._topHistory, engine._frozenYear, engine._emailsSent) = before;
             (kept.First, kept.Years) = years;
+            // The hall of fame has counted the made-up honours. Turning it off and on makes it count again.
+            Set(Mod, "HallOfFame", false);
+            Set(Mod, "HallOfFame", true);
             GamePages.Open("home");
         }
     }
@@ -285,12 +288,7 @@ internal static class SmallFixTests
     private static IEnumerable<Wait> TopPlayers()
     {
         const string title = "Top Players";
-        for (var day = 0; day < 14 && Running() == null; day++)
-        {
-            Situation.Clear();
-            foreach (var wait in QualityTests.AdvanceWithoutPause(skip: false)) yield return wait;
-        }
-        SkipIf(Running() == null, "no tournament was played within two weeks");
+        foreach (var wait in UntilOneRuns()) yield return wait;
         var tournament = Running()!;
         var squad = GlobalValues.DataTeam.GetMainSquadPlayers().Snapshot();
         var (enough, almost) = (squad[0], squad[1]);
@@ -329,29 +327,46 @@ internal static class SmallFixTests
             HomePanels.Refresh();
         }
 
-        static DateTime Today() => new(GlobalValues.CurrentDate.Ticks);
-        // The numbers of a finished tournament are remembered, so those wouldn't change.
-        static DataTournament? Running() => Ratings.Tournaments(new(Today().Year, 1, 1), Today()).FirstOrDefault(t => t.State == TournamentState.InProgress);
-        static Dictionary<string, PlayerStats> Big() => Ratings.InTournaments(new(Today().Year, 1, 1), Today(), Seasons.IsBig);
         static int Maps(DataPlayer player) => Big().GetValueOrDefault(player.Id).Maps;
         static string[] Names() => Texts(HomePanel(title));
 
-        void Fill(params (DataPlayer Player, int Maps, int KillsPerMap)[] all)
+        void Fill(params (DataPlayer Player, int Maps, int KillsPerMap)[] all) => GiveMaps(tournament, all);
+    }
+
+    private static DateTime Today() => new(GlobalValues.CurrentDate.Ticks);
+
+    /// <summary>A tournament that is being played. The numbers of a finished one are remembered, so those wouldn't change.</summary>
+    internal static DataTournament? Running() => Ratings.Tournaments(new(Today().Year, 1, 1), Today()).FirstOrDefault(t => t.State == TournamentState.InProgress);
+
+    /// <summary>What everyone did this year in the tournaments that count for Top players.</summary>
+    internal static Dictionary<string, PlayerStats> Big() => Ratings.InTournaments(new(Today().Year, 1, 1), Today(), Seasons.IsBig);
+
+    internal static IEnumerable<Wait> UntilOneRuns()
+    {
+        for (var day = 0; day < 14 && Running() == null; day++)
         {
-            const int rounds = 20;
-            var made = new Il2CppSystem.Collections.Generic.Dictionary<string, TournamentStats>();
-            foreach (var (player, maps, kills) in all)
-            {
-                if (maps == 0) continue;
-                var map = new MapOverviewStats(MapType.Dust);
-                map.OverallStats.IncrementStat(ResultType.Win, maps);
-                map._statsBySide[Side.CT].IncrementStat(ResultType.Win, maps * rounds);
-                var total = new GameStats { Kills = maps * kills };
-                total._mapStatistics[MapType.Dust] = map;
-                made[player.Id] = new TournamentStats { Stats = total, TeamId = player.TeamId };
-            }
-            tournament.PlayersStats = made;
+            Situation.Clear();
+            foreach (var wait in QualityTests.AdvanceWithoutPause(skip: false)) yield return wait;
         }
+        SkipIf(Running() == null, "no tournament was played within two weeks");
+    }
+
+    /// <summary>Makes these the only players of a tournament, each with this many maps and kills.</summary>
+    internal static void GiveMaps(DataTournament tournament, params (DataPlayer Player, int Maps, int KillsPerMap)[] all)
+    {
+        const int rounds = 20;
+        var made = new Il2CppSystem.Collections.Generic.Dictionary<string, TournamentStats>();
+        foreach (var (player, maps, kills) in all)
+        {
+            if (maps == 0) continue;
+            var map = new MapOverviewStats(MapType.Dust);
+            map.OverallStats.IncrementStat(ResultType.Win, maps);
+            map._statsBySide[Side.CT].IncrementStat(ResultType.Win, maps * rounds);
+            var total = new GameStats { Kills = maps * kills };
+            total._mapStatistics[MapType.Dust] = map;
+            made[player.Id] = new TournamentStats { Stats = total, TeamId = player.TeamId };
+        }
+        tournament.PlayersStats = made;
     }
 
     private static IEnumerable<Wait> NoCeo()

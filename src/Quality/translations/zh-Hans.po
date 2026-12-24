@@ -56,16 +56,15 @@ msgid "Opens and closes this page. There is also a Cheats button at the top of t
 msgstr "打开或关闭本页。屏幕顶部也有“作弊”按钮。"
 
 #. Heading
-#. Column title, at most 6 letters
 #. Column title, at most 25 letters
-#: Cheats.cs LoanWatch.cs PlayerCareer.cs Summary.cs TeamPage.cs WinRecord.cs
+#: Cheats.cs LoanWatch.cs PlayerCareer.cs PlayerStatisticsTab.cs Summary.cs TeamPage.cs WinRecord.cs
 msgid "Matches"
 msgstr "比赛"
 
 #. Option in the menu
 #: Cheats.cs
 msgid "Main team matches"
-msgstr "主队比赛"
+msgstr "主力队比赛"
 
 #. Explanation under an option
 #: Cheats.cs
@@ -102,11 +101,6 @@ msgstr "报价总会被接受"
 msgid "Transfers, loans, contracts and the price you ask when selling. Players who have just moved or agreed to join someone else still refuse."
 msgstr "适用于转会、租借、合同和出售时的要价。刚转会或已同意加盟其他俱乐部的选手仍会拒绝。"
 
-#. Explanation
-#: Cheats.cs
-msgid "With the iamgri mod's Realism Pack, players still refuse a wage far below what they expect."
-msgstr "启用 iamgri 模组的 Realism Pack 后，如果开出的工资远低于选手预期，选手仍会拒绝。"
-
 #. Option in the menu
 #: Cheats.cs
 msgid "Sponsors always sign"
@@ -136,11 +130,6 @@ msgstr "解锁整个商店"
 #: Cheats.cs
 msgid "Buy any item, whatever the level of your basecamp."
 msgstr "无论基地等级如何，都能购买任意商品。"
-
-#. Explanation
-#: Cheats.cs
-msgid "The iamgri mod's own shop page keeps items locked, so \"Unlock the whole shop\" does nothing there."
-msgstr "iamgri 模组自带的商店页面仍会锁定商品，“解锁整个商店”在那里无效。"
 
 #. Option in the menu
 #: Cheats.cs
@@ -175,7 +164,7 @@ msgstr "不会受伤或生病"
 #. Explanation under an option
 #: Cheats.cs
 msgid "Covers the main team and the academy."
-msgstr "对主队和青训队均有效。"
+msgstr "对主力队和青训队均有效。"
 
 #. Option in the menu
 #: Cheats.cs
@@ -346,7 +335,7 @@ msgid "Change people now"
 msgstr "立即调整选手和员工"
 
 #. Option in the menu
-#: Cheats.cs HallOfFame.cs PlayerCareer.cs
+#: Cheats.cs HallOfFame.cs PlayerCareer.cs Plugin.cs StatisticsPage.cs
 msgid "Team"
 msgstr "战队"
 
@@ -354,7 +343,7 @@ msgstr "战队"
 #. Button, at most 28 letters
 #: Cheats.cs ContractWindow.cs Tournaments.cs
 msgid "Main team"
-msgstr "主队"
+msgstr "主力队"
 
 #. Choice in the options menu, at most 28 letters
 #. Button, at most 28 letters
@@ -434,12 +423,12 @@ msgstr "以下选项仅在开启时生效。关闭后将恢复游戏原有的排
 #. Option in the menu
 #: Cheats.cs
 msgid "Main team ranking points"
-msgstr "主队排名积分"
+msgstr "主力队排名积分"
 
 #. Explanation under an option
 #: Cheats.cs
 msgid "The fewest points the main team can have."
-msgstr "主队的最低积分。"
+msgstr "主力队的最低积分。"
 
 #. Option in the menu
 #: Cheats.cs
@@ -454,7 +443,7 @@ msgstr "青训队的最低积分。"
 #. Option in the menu
 #: Cheats.cs
 msgid "Invite main team to everything"
-msgstr "所有赛事都邀请主队"
+msgstr "所有赛事都邀请主力队"
 
 #. Explanation under an option
 #: Cheats.cs
@@ -590,7 +579,7 @@ msgstr "合同工作"
 #. Explanation under an option
 #: ComingUp.cs
 msgid "Players and staff, in the main team and the academy."
-msgstr "主队和青训队的选手及员工。"
+msgstr "主力队和青训队的选手及员工。"
 
 #. Option in the menu
 #: ComingUp.cs
@@ -613,14 +602,14 @@ msgstr "承诺"
 
 #. Option in the menu
 #. Name of a page in the menu, at most 22 letters
-#: ComingUp.cs Tournaments.cs
+#: ComingUp.cs PlayerStatisticsTab.cs Tournaments.cs
 msgid "Tournaments"
 msgstr "赛事"
 
 #. Explanation under an option
 #: ComingUp.cs
 msgid "Only those your main team or academy is in."
-msgstr "仅显示主队或青训队参与的事项。"
+msgstr "仅显示主力队或青训队参与的事项。"
 
 #. Option in the menu
 #: ComingUp.cs
@@ -641,13 +630,14 @@ msgid "Nothing runs out or starts soon."
 msgstr "近期没有到期或开始的事项。"
 
 #. Button, at most 28 letters
-#. {0} = items.Count - MostRows
+#. {0} = items.Count - count
 #. {0} = found.Count - MostLines
 #: ComingUp.cs StopSkip.cs
 msgid "and {0} more"
 msgstr "另有 {0} 项"
 
 #. Title of a window
+#. Heading
 #. Option in the menu
 #: ComingUp.cs Home.cs
 msgid "Coming up"
@@ -788,7 +778,7 @@ msgid "Send offers"
 msgstr "发送报价"
 
 #. Button, at most 28 letters
-#: ContractWindow.cs
+#: ContractWindow.cs StatisticsPage.cs
 msgid "Everyone"
 msgstr "全选"
 
@@ -813,7 +803,7 @@ msgid "Group"
 msgstr "分组"
 
 #. Column title, at most 16 letters
-#: ContractWindow.cs PlayerCareer.cs
+#: ContractWindow.cs PlayerCareer.cs StatisticsPage.cs
 msgid "Role"
 msgstr "角色"
 
@@ -952,7 +942,7 @@ msgstr "活动经理"
 msgid "CEO"
 msgstr "首席执行官"
 
-#: ErsHistory.cs PlayerInDepth.cs TacticResults.cs
+#: ErsHistory.cs PlayerInDepth.cs StatFilters.cs TacticResults.cs
 msgid "Whole career"
 msgstr "整个生涯"
 
@@ -968,7 +958,7 @@ msgid "{0}: ERS history"
 msgstr "{0}：ERS 历史"
 
 #. Name of a page in the menu, at most 22 letters
-#: ErsHistory.cs HallOfFame.cs MatchReport.cs PlayerCareer.cs Plugin.cs TacticResults.cs TeamPage.cs
+#: ErsHistory.cs HallOfFame.cs MatchReport.cs PlayerCareer.cs PlayerStatisticsTab.cs Plugin.cs StatisticsPage.cs TacticResults.cs TeamPage.cs
 msgid "Ratings"
 msgstr "评分"
 
@@ -980,8 +970,8 @@ msgstr "ERS 历史"
 #. Explanation under an option
 #. {0} = Button
 #: ErsHistory.cs
-msgid "A page with any team's ranking over the whole career. Open it with {0} on Organization, on Statistics or under Your ranking on Home."
-msgstr "查看任意战队整个生涯的排名变化。在“组织”或“统计”页，或在“首页”的“你的排名”下，点击“{0}”即可打开。"
+msgid "A page with any team's ranking over the whole career. Open it with {0} on Organization, on Statistics or on the Graph tab of the ranking on Home."
+msgstr "查看任意战队整个生涯的排名变化。在“组织”或“统计”页，或在“首页”排名的“图表”选项卡中，点击“{0}”即可打开。"
 
 #. Button, at most 28 letters
 #: ErsHistory.cs TeamPage.cs
@@ -1134,6 +1124,16 @@ msgstr "减少自动存档次数"
 msgid "Saves every three days on ordinary Continue. Match saves, month changes and the end of a skip still save. A crash or power cut can lose more progress."
 msgstr "平时用“继续”推进日期时，每三天存档一次。比赛、跨月和跳过结束时仍会照常存档。游戏崩溃或断电时可能丢失更多进度。"
 
+#. Option in the menu
+#: Faster.cs
+msgid "One save per match"
+msgstr "每场比赛只存档一次"
+
+#. Explanation under an option
+#: Faster.cs
+msgid "Keeps the save with the result when the game saves twice for a match. Closing the game during a watched match takes you back to the last save before the match, as if it hadn't started."
+msgstr "游戏为一场比赛存档两次时，只保留包含赛果的那次。观看比赛途中关闭游戏，会回到赛前的最后一次存档，就像比赛从未开始一样。"
+
 #. Heading
 #: Faster.cs
 msgid "Pages"
@@ -1198,7 +1198,7 @@ msgstr "跳过开场视频，直接进入主菜单。下次启动时生效。"
 #. {0} = y
 #: HallOfFame.cs
 msgid "Top 20 of {0}"
-msgstr "{0} 年前 20 名"
+msgstr "{0} 年度前 20 名"
 
 #. Option in the menu
 #: HallOfFame.cs
@@ -1230,7 +1230,7 @@ msgid "Nobody has won anything yet. Players appear here once they win an MVP awa
 msgstr "暂无选手获奖。获得 MVP、赢得 2 级或更高级别赛事冠军，或进入年度前 20 名的选手会出现在这里。"
 
 #. Column title
-#: HallOfFame.cs
+#: HallOfFame.cs StatisticsPage.cs
 msgid "Player"
 msgstr "选手"
 
@@ -1258,17 +1258,17 @@ msgid "MVP awards"
 msgstr "MVP次数"
 
 #. Column title, at most 10 letters
-#: HallOfFame.cs Tournaments.cs
+#: HallOfFame.cs StatFilters.cs Tournaments.cs
 msgid "Majors"
 msgstr "Major"
 
 #. Column title, at most 10 letters
-#: HallOfFame.cs Tournaments.cs
+#: HallOfFame.cs PlayerStatisticsTab.cs StatFilters.cs Tournaments.cs
 msgid "Tier 1"
 msgstr "1 级"
 
 #. Column title, at most 10 letters
-#: HallOfFame.cs Tournaments.cs
+#: HallOfFame.cs PlayerStatisticsTab.cs StatFilters.cs Tournaments.cs
 msgid "Tier 2"
 msgstr "2 级"
 
@@ -1289,7 +1289,7 @@ msgid "Click a player for their accolades. The points are Quality's own. They co
 msgstr "点击选手查看个人荣誉。积分由 Quality 计算，计入年度前 20 名的名次、MVP 奖项、2 级及以上赛事冠军，以及赛季 EMTV 评分超出 1.00 的部分。该赛季至少要打满 {0} 张地图，评分才计入积分。"
 
 #. Label of a fact, at most 16 letters
-#: HallOfFame.cs PlayerCareer.cs
+#: HallOfFame.cs PlayerCareer.cs StatisticsPage.cs
 msgid "Age"
 msgstr "年龄"
 
@@ -1314,11 +1314,11 @@ msgid "Accolades"
 msgstr "个人荣誉"
 
 #. Button, at most 28 letters
-#: HallOfFame.cs
+#: HallOfFame.cs StatisticsPage.cs
 msgid "Player page"
 msgstr "选手页面"
 
-#: HallOfFame.cs
+#: HallOfFame.cs PlayerStatisticsTab.cs
 msgid "MVP"
 msgstr "MVP"
 
@@ -1347,11 +1347,11 @@ msgid_plural "Best season: {0}, {1} maps"
 msgstr[0] "最佳赛季：{0} 年，{1} 张地图"
 
 #. Below a number, keep it short
-#: HallOfFame.cs Home.cs PlayerInDepth.cs
+#: HallOfFame.cs Home.cs PlayerInDepth.cs StatFilters.cs
 msgid "EMTV rating"
 msgstr "EMTV 评分"
 
-#: HallOfFame.cs PlayerCareer.cs
+#: HallOfFame.cs PlayerCareer.cs StatFilters.cs
 msgid "Kills per round"
 msgstr "每回合击杀"
 
@@ -1359,19 +1359,19 @@ msgstr "每回合击杀"
 msgid "Survival"
 msgstr "存活率"
 
-#: HallOfFame.cs PlayerCareer.cs
+#: HallOfFame.cs PlayerCareer.cs StatFilters.cs
 msgid "Damage per round"
 msgstr "每回合伤害"
 
 #. Column title, at most 8 letters
-#: HallOfFame.cs PlayerCareer.cs
+#: HallOfFame.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs
 msgid "KAST"
 msgstr "KAST"
 
 #. Column title, at most 7 letters
 #. Below a number, keep it short
 #. Column title, at most 8 letters
-#: HallOfFame.cs Home.cs PlayerCareer.cs
+#: HallOfFame.cs Home.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs
 msgid "K/D"
 msgstr "K/D"
 
@@ -1431,7 +1431,9 @@ msgstr "该年暂无数据。"
 
 #. Explanation
 #. {0} = own.Maps
-#: HallOfFame.cs
+#. {0} = maps
+#. {0} = n
+#: HallOfFame.cs PlayerStatisticsTab.cs StatFilters.cs
 msgid "1 map"
 msgid_plural "{0} maps"
 msgstr[0] "{0} 张地图"
@@ -1447,6 +1449,11 @@ msgstr "第 2 阶段"
 #: Home.cs
 msgid "Stage 1"
 msgstr "第 1 阶段"
+
+#. Button, at most 28 letters
+#: Home.cs
+msgid "Edit Home"
+msgstr "编辑首页"
 
 #: Home.cs
 msgid "Coming Up"
@@ -1469,7 +1476,7 @@ msgstr "租借追踪"
 #. Column title, at most 6 letters
 #. Heading
 #. Column title, at most 8 letters
-#: Home.cs MatchReport.cs PlayerCareer.cs PlayerInDepth.cs
+#: Home.cs MatchReport.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
 msgid "Maps"
 msgstr "地图"
 
@@ -1499,14 +1506,30 @@ msgstr "图表"
 msgid "Home"
 msgstr "首页"
 
+#. Option in the menu
+#: Home.cs
+msgid "Arrange Home yourself"
+msgstr "自行布置首页"
+
+#. Explanation under an option
+#: Home.cs
+msgid "Every part of Home gets a fixed place. You choose which panels are there, where they are and how large. Off puts Quality's panels between the game's own parts, and you switch each one on or off here."
+msgstr "“首页”的每个部分都有固定位置。你可以选择显示哪些面板、放在哪里以及多大。关闭后，Quality 的面板会穿插在游戏原有的各部分之间，你可以在此处逐个开启或关闭。"
+
+#. Option in the menu
+#: Home.cs
+msgid "Panels and their places"
+msgstr "面板及其位置"
+
+#. Explanation under an option
+#: Home.cs
+msgid "Opens Home, where you drag the panels to their places. The same button is at the top of Home."
+msgstr "打开“首页”，你可以在那里将面板拖到相应位置。“首页”顶部也有同样的按钮。"
+
 #. Explanation
 #: Home.cs
 msgid "Adds panels to the Home page, next to the game's own ones."
 msgstr "在“首页”原有面板旁添加新面板。"
-
-#: Home.cs
-msgid "a Home page"
-msgstr "首页"
 
 #: Home.cs
 msgid "Extra panels"
@@ -1543,7 +1566,8 @@ msgid "How often you win on each map this year."
 msgstr "今年各张地图的胜率。"
 
 #. Option in the menu
-#: Home.cs
+#. Column title
+#: Home.cs StatisticsPage.cs
 msgid "Top players"
 msgstr "顶尖选手"
 
@@ -1574,21 +1598,22 @@ msgstr "近期赛事"
 #. {0} = NextEvents, which is 6
 #: Home.cs
 msgid "The next {0} tournaments and the days until they start. Shows Majors, tier 1, and any that your main team or academy is in."
-msgstr "接下来 {0} 项赛事及距开赛的天数。显示 Major、1 级赛事以及主队或青训队参加的所有赛事。"
+msgstr "接下来 {0} 项赛事及距开赛的天数。显示 Major、1 级赛事以及主力队或青训队参加的所有赛事。"
 
 #. Option in the menu
+#. Heading
 #: Home.cs
 msgid "Your ranking"
 msgstr "你的排名"
 
 #. Explanation under an option
 #: Home.cs
-msgid "Your place and points over time, who is just above and below you, and how far you are from the Major stages."
-msgstr "查看名次和积分变化、排名紧邻你的战队，以及你与 Major 各阶段入围线的分差。"
+msgid "Your place and points over time, and how far you are from the Major stages. With \"Teams around you\" off, it also lists who is just above and below you."
+msgstr "查看名次和积分变化，以及你与 Major 各阶段入围线的分差。关闭“排名相近的战队”后，这里还会列出排名紧邻你的战队。"
 
 #. Choice in the options menu, at most 28 letters
 #. Column title, at most 10 letters
-#: Home.cs Plugin.cs
+#: Home.cs PlayerStatisticsTab.cs Plugin.cs
 msgid "Place"
 msgstr "名次"
 
@@ -1629,7 +1654,7 @@ msgid "For how many months each budget covers its fixed monthly costs, which are
 msgstr "各项预算还能支付几个月的固定开支，即两队的工资。不计奖金、赞助及其他收入，也不计转会费、租借费、差旅费、罚款、商店消费以及今后的签约和加薪。"
 
 #. Below a number, keep it short
-#: Home.cs
+#: Home.cs StatisticsPage.cs
 msgid "maps won"
 msgstr "获胜地图数"
 
@@ -1654,14 +1679,14 @@ msgstr[0] "冠军"
 #. Column title, at most 7 letters
 #. Below a number, keep it short
 #. Column title, at most 8 letters
-#: Home.cs PlayerCareer.cs
+#: Home.cs PlayerCareer.cs PlayerStatisticsTab.cs StatisticsPage.cs
 msgid "ADR"
 msgstr "ADR"
 
 #. Column title, at most 8 letters
-#. Column title, at most 6 letters
 #. Column title, at most 10 letters
-#: Home.cs LoanWatch.cs MatchReport.cs PlayerCareer.cs PlayerInDepth.cs
+#. Below a number, keep it short
+#: Home.cs LoanWatch.cs MatchReport.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
 msgid "Rating"
 msgstr "评分"
 
@@ -1672,8 +1697,9 @@ msgstr "今年还没打过任何地图。"
 
 #. {0} = (double)m.Won / m.Played, {1} = m.Played
 #. {0} = (double)map.Won / map.Played, {1} = map.Played
+#. {0} = m.Value.Won, {1} = m.Value.Played
 #. {0} = (double)part.Won / part.Played, {1} = part.Played
-#: Home.cs MatchReport.cs TacticResults.cs
+#: Home.cs MatchReport.cs StatisticsPage.cs TacticResults.cs
 msgid "{0} of {1}"
 msgstr "{1} 项中的 {0} 项"
 
@@ -1682,6 +1708,11 @@ msgstr "{1} 项中的 {0} 项"
 #: Home.cs
 msgid "Nobody has played {0} maps in tier 1 tournaments and Majors this year yet."
 msgstr "今年还没有选手在 1 级赛事和 Major 中打满 {0} 张地图。"
+
+#. {0} = FullMaps, which is 20
+#: Home.cs
+msgid "Players with at least {0} maps in tier 1 tournaments and Majors this year."
+msgstr "今年在 1 级赛事和 Major 中至少打过 {0} 张地图的选手。"
 
 #. Explanation
 #: Home.cs
@@ -1695,7 +1726,7 @@ msgid "Nobody has played {0} maps in the last {1} days."
 msgstr "过去 {1} 天内没有选手打满 {0} 张地图。"
 
 #. Below a number, keep it short
-#: Home.cs PlayerCareer.cs PlayerInDepth.cs
+#: Home.cs PlayerCareer.cs PlayerInDepth.cs StatisticsPage.cs
 msgid "maps"
 msgstr "地图数"
 
@@ -1704,7 +1735,6 @@ msgstr "地图数"
 msgid "No big tournament is scheduled for the rest of the year."
 msgstr "今年余下时间暂无大型赛事安排。"
 
-#. Column title, at most 8 letters
 #: Home.cs
 msgid "Starts"
 msgstr "开赛"
@@ -1760,12 +1790,6 @@ msgid "{0} behind"
 msgstr "落后 {0}"
 
 #. Explanation
-#. {0} = what
-#: Iamgri.cs
-msgid "Off while the iamgri mod is installed, because it has {0} of its own. Your choices here are kept for when it isn't."
-msgstr "iamgri 模组自带“{0}”，安装期间此项关闭。卸载后会恢复你在这里的选择。"
-
-#. Explanation
 #: LastMatches.cs
 msgid "Still reading older matches."
 msgstr "正在读取更早的比赛。"
@@ -1775,12 +1799,15 @@ msgstr "正在读取更早的比赛。"
 msgid "No matches yet."
 msgstr "暂无比赛。"
 
-#. Column title
+#. Explanation
+#: LoanWatch.cs
+msgid "Nobody is on loan, at your club or from it."
+msgstr "你的俱乐部目前没有租入或租出的选手。"
+
 #: LoanWatch.cs
 msgid "Out on loan"
 msgstr "租出"
 
-#. Column title
 #: LoanWatch.cs
 msgid "On loan here"
 msgstr "租入"
@@ -1789,19 +1816,17 @@ msgstr "租入"
 #. {0} = string.Join(", ", late.Select(l => T($"{l.Player.Nick} from {l.Note.Fr...
 #: LoanWatch.cs
 msgid "The loan had already begun, so this counts from a later day: {0}."
-msgstr "以下租借已提前开始，统计从所列日期算起：{0}。"
+msgstr "以下租借在开始统计前就已生效，因此从所列日期算起：{0}。"
 
 #. {0} = l.Player.Nick, {1} = l.Note.From
 #: LoanWatch.cs
 msgid "{0} from {1}"
 msgstr "{0} 自 {1} 起"
 
-#. Column title, at most 5 letters
 #: LoanWatch.cs
 msgid "Skills"
 msgstr "技能"
 
-#. Column title, at most 12 letters
 #: LoanWatch.cs
 msgid "Ends"
 msgstr "结束日期"
@@ -1811,11 +1836,6 @@ msgstr "结束日期"
 msgid "Mail"
 msgstr "邮件"
 
-#. Explanation
-#: Mail.cs
-msgid "Contract reminders and transfer news are off while the iamgri mod is installed, because it has its own. Your choices here are kept for when it isn't."
-msgstr "iamgri 模组自带合同提醒和转会消息，安装期间这两项关闭。卸载后会恢复你在这里的选择。"
-
 #. Option in the menu
 #: Mail.cs
 msgid "Staff contract reminders"
@@ -1824,7 +1844,7 @@ msgstr "员工合同提醒"
 #. Explanation under an option
 #: Mail.cs
 msgid "An email 6, 3 and 1 months before a staff contract ends, in both teams. The game already does this for players."
-msgstr "主队和青训队的员工合同到期前 6、3 和 1 个月，你都会收到邮件提醒。游戏已为选手提供此功能。"
+msgstr "主力队和青训队的员工合同到期前 6、3 和 1 个月，你都会收到邮件提醒。游戏已为选手提供此功能。"
 
 #. Option in the menu
 #: Mail.cs
@@ -2030,7 +2050,7 @@ msgid "They haven't met before."
 msgstr "两队此前从未交手。"
 
 #. Column title
-#: MatchReport.cs TeamPage.cs
+#: MatchReport.cs PlayerStatisticsTab.cs TeamPage.cs
 msgid "Tournament"
 msgstr "赛事"
 
@@ -2077,11 +2097,6 @@ msgstr "跳过一天"
 #: Options.cs
 msgid "Answers routine prompts when you press Continue or skip. \"Ask me\" keeps the game's normal prompt."
 msgstr "点击“继续”或跳过时，自动回应常规提示。选择“询问我”可保留游戏原有的提示。"
-
-#. Explanation
-#: Options.cs
-msgid "The iamgri mod can share out sponsor income itself. With its Realism Pack it also books flights and hotels, and scouts send no tips. Those options then have nothing to answer."
-msgstr "iamgri 模组可以自行分配赞助收入。启用其 Realism Pack 后，它还会预订机票和酒店，球探也不再发来推荐。届时相应选项就没有需要回应的提示了。"
 
 #. Option in the menu
 #: Options.cs
@@ -2524,7 +2539,7 @@ msgstr "暂无获奖记录。这里列出年度前 20 名的名次、MVP 奖项�
 msgid "Retired"
 msgstr "已退役"
 
-#: PlayerCareer.cs
+#: PlayerCareer.cs StatisticsPage.cs
 msgid "Free agent"
 msgstr "自由球员"
 
@@ -2578,23 +2593,23 @@ msgstr "{0} 年 EMTV 评分"
 msgid "in tier 1 and Majors"
 msgstr "仅计 1 级赛事和 Major"
 
-#: PlayerCareer.cs
+#: PlayerCareer.cs StatFilters.cs
 msgid "Deaths per round"
 msgstr "每回合死亡"
 
-#: PlayerCareer.cs
+#: PlayerCareer.cs StatFilters.cs
 msgid "Rounds with 2+ kills"
 msgstr "单回合 2 杀及以上的回合数"
 
-#: PlayerCareer.cs
+#: PlayerCareer.cs StatFilters.cs
 msgid "Opening duels won"
 msgstr "首杀对决获胜"
 
-#: PlayerCareer.cs PlayerInDepth.cs
+#: PlayerCareer.cs PlayerInDepth.cs StatFilters.cs
 msgid "Clutches won"
 msgstr "残局获胜"
 
-#: PlayerCareer.cs
+#: PlayerCareer.cs StatFilters.cs
 msgid "AWP kills per round"
 msgstr "每回合 AWP 击杀"
 
@@ -2622,12 +2637,12 @@ msgstr "{0} 年\n{2} 张地图，评分 {1}"
 
 #. Column title, at most 8 letters
 #. Column title, at most 10 letters
-#: PlayerCareer.cs
+#: PlayerCareer.cs PlayerStatisticsTab.cs
 msgid "Year"
 msgstr "年份"
 
 #. Column title
-#: PlayerCareer.cs
+#: PlayerCareer.cs StatisticsPage.cs
 msgid "Teams"
 msgstr "战队"
 
@@ -2655,7 +2670,7 @@ msgstr "{1} 参加的最近 {0} 场比赛及每场的整场评分。不含预选
 msgid "#{0} in the world"
 msgstr "世界第 {0} 名"
 
-#: PlayerInDepth.cs
+#: PlayerInDepth.cs StatFilters.cs
 msgid "This year"
 msgstr "今年"
 
@@ -2757,7 +2772,7 @@ msgstr "回合数"
 #. Column title, at most 11 letters
 #. Column title, at most 8 letters
 #. Column title, at most 25 letters
-#: PlayerInDepth.cs TacticResults.cs WinRecord.cs
+#: PlayerInDepth.cs StatisticsPage.cs TacticResults.cs WinRecord.cs
 msgid "Won"
 msgstr "胜"
 
@@ -2796,7 +2811,7 @@ msgid "A map played fewer than {0} times is grey, because one good or bad day de
 msgstr "打过不足 {0} 次的地图显示为灰色，因为一天的发挥好坏就足以左右这些数据。"
 
 #. Column title
-#: PlayerInDepth.cs
+#: PlayerInDepth.cs StatisticsPage.cs
 msgid "Clutches"
 msgstr "残局"
 
@@ -2811,8 +2826,71 @@ msgstr "1 对 {0}"
 msgid "A kind of clutch played fewer than {0} times is grey, because one round more or less changes it a lot."
 msgstr "某类残局出现不足 {0} 次时显示为灰色，因为多赢或少赢一个回合都会大幅影响结果。"
 
+#. Option in the menu
+#: PlayerStatisticsTab.cs
+msgid "New Statistics tab"
+msgstr "新版统计选项卡"
+
+#. Explanation under an option
+#: PlayerStatisticsTab.cs
+msgid "On a player's page: their numbers by kind of tournament and time, compared with everyone else, with every tournament and the last matches. Turn it off to get the game's own tab back."
+msgstr "在选手页面上：按赛事类型和时间查看该选手的数据，并与其他所有选手对比，还会列出每项赛事和最近的比赛。关闭后恢复游戏原有的选项卡。"
+
+#. Explanation
+#: PlayerStatisticsTab.cs StatisticsPage.cs
+msgid "Older tournaments are still being added up, so the numbers will change."
+msgstr "较早的赛事仍在统计中，因此数据还会变化。"
+
+#. Explanation
+#: PlayerStatisticsTab.cs
+msgid "No maps in these tournaments. Pick more events or a longer time."
+msgstr "这些赛事中没有地图记录。请选择更多赛事或更长的时间。"
+
+#. {0} = line.MapsWon, {1} = line.Stats.Maps
+#: PlayerStatisticsTab.cs
+msgid "{0} of 1 map won."
+msgid_plural "{0} of {1} maps won."
+msgstr[0] "{1} 张地图中赢下 {0} 张。"
+
+#. Explanation
+#. {0} = needed
+#: PlayerStatisticsTab.cs StatisticsPage.cs
+msgid "The mark is the average of everyone who played."
+msgid_plural "The mark is the average of everyone with at least {0} maps."
+msgstr[0] "标记表示所有至少打过 {0} 张地图的选手的平均值。"
+
+#: PlayerStatisticsTab.cs
+msgid "Major"
+msgstr "Major"
+
+#: PlayerStatisticsTab.cs Tournaments.cs
+msgid "Tier 3"
+msgstr "3 级"
+
+#: PlayerStatisticsTab.cs Tournaments.cs
+msgid "Tier 4"
+msgstr "4 级"
+
+#: PlayerStatisticsTab.cs
+msgid "Tier"
+msgstr "级别"
+
+#: PlayerStatisticsTab.cs StatisticsPage.cs
+msgid "HS"
+msgstr "爆头率"
+
+#. {0} = MostMatches, which is 20
+#: PlayerStatisticsTab.cs
+msgid "The last {0} matches in these tournaments. Click one for its details."
+msgstr "这些赛事中最近的 {0} 场比赛。点击任意一场可查看详情。"
+
+#. Explanation
+#: PlayerStatisticsTab.cs
+msgid "The graph starts once there are two tournaments. Pick more events or a longer time."
+msgstr "至少有两项赛事才会显示图表。请选择更多赛事或更长的时间。"
+
 #. Heading
-#: Plugin.cs
+#: Plugin.cs StatisticsPage.cs
 msgid "Players"
 msgstr "选手"
 
@@ -2825,10 +2903,6 @@ msgstr "更接近 HLTV 的评分"
 #: Plugin.cs
 msgid "On Squad instead of KDA, on player, match and statistics pages, and for MVPs and the yearly top 20. Morale and prices keep using the game's own rating."
 msgstr "在“阵容”页替代 KDA，也用于选手页、比赛页和“统计”页，以及 MVP 和年度前 20 名评选。士气和价格仍按游戏原有评分计算。"
-
-#: Plugin.cs
-msgid "a rating"
-msgstr "评分"
 
 #. Heading
 #. Column title
@@ -2865,6 +2939,32 @@ msgstr "系统"
 #: Plugin.cs
 msgid "EM26 looks like the game. System is plain and calm. Every mod that uses Quality's menu follows it."
 msgstr "“EM26”沿用游戏外观，“系统”简洁素雅。所有使用 Quality 菜单的模组都会采用所选风格。"
+
+#. Option in the menu
+#: Plugin.cs
+msgid "Names in the left menu"
+msgstr "左侧菜单分组名称"
+
+#. Explanation under an option
+#: Plugin.cs
+msgid "A name above each group of buttons on the left, such as Team and Market. The buttons get a little lower to make room."
+msgstr "在左侧每组按钮上方显示名称，例如“战队”和“市场”。按钮会略微下移以腾出空间。"
+
+#: Plugin.cs
+msgid "Market"
+msgstr "市场"
+
+#: Plugin.cs
+msgid "Competition"
+msgstr "竞赛"
+
+#: Plugin.cs
+msgid "Facilities"
+msgstr "设施"
+
+#: Plugin.cs
+msgid "Business"
+msgstr "经营"
 
 #: Plugin.cs
 msgid "If you win"
@@ -2970,6 +3070,11 @@ msgstr "从 {0} 租借加盟"
 msgid "1 map in tournaments"
 msgid_plural "{0} maps in tournaments"
 msgstr[0] "赛事中出战 {0} 张地图"
+
+#. Explanation
+#: Runway.cs
+msgid "In months, at today's wages. A dash means no fixed costs."
+msgstr "以月为单位，按当前工资计算。横线表示无固定开支。"
 
 #: Runway.cs
 msgid "no fixed costs"
@@ -3143,6 +3248,230 @@ msgstr "最高年龄"
 msgid "Roles. One of them is enough. Leave them all off for every role."
 msgstr "符合任一所选角色即可。全部关闭表示不限角色。"
 
+#: StatFilters.cs
+msgid "Majors and tier 1"
+msgstr "Major 和 1 级"
+
+#: StatFilters.cs
+msgid "All events"
+msgstr "所有赛事"
+
+#: StatFilters.cs
+msgid "Tier 3 and 4"
+msgstr "3 级和 4 级"
+
+#: StatFilters.cs TacticResults.cs
+msgid "Last 12 months"
+msgstr "过去 12 个月"
+
+#: StatFilters.cs TacticResults.cs
+msgid "Last 3 months"
+msgstr "过去 3 个月"
+
+#: StatFilters.cs TacticResults.cs
+msgid "Last 6 months"
+msgstr "过去 6 个月"
+
+#: StatFilters.cs
+msgid "LAN and online"
+msgstr "线下和线上"
+
+#: StatFilters.cs
+msgid "LAN"
+msgstr "线下赛"
+
+#: StatFilters.cs
+msgid "Online"
+msgstr "线上赛"
+
+#. {0} = Automatic(maps)
+#: StatFilters.cs
+msgid "Automatic ({0})"
+msgstr "自动（{0}）"
+
+#: StatFilters.cs
+msgid "Headshots"
+msgstr "爆头率"
+
+#: StatFilters.cs
+msgid "Maps won"
+msgstr "地图胜率"
+
+#: StatisticsPage.cs TeamPage.cs
+msgid "Overview"
+msgstr "概览"
+
+#. Button, at most 28 letters
+#: StatisticsPage.cs
+msgid "Compare"
+msgstr "对比"
+
+#: StatisticsPage.cs
+msgid "KPR"
+msgstr "KPR"
+
+#: StatisticsPage.cs
+msgid "Opening"
+msgstr "首杀胜率"
+
+#: StatisticsPage.cs
+msgid "AWP"
+msgstr "AWP"
+
+#. Option in the menu
+#: StatisticsPage.cs
+msgid "New Statistics page"
+msgstr "新版统计页面"
+
+#. Explanation under an option
+#: StatisticsPage.cs
+msgid "The best players and teams by kind of tournament and time, the leaders in each number, and two players side by side. Turn it off to get the game's own page back."
+msgstr "按赛事类型和时间查看最佳选手和战队、各项数据的最佳选手，以及两名选手的并排对比。关闭后恢复游戏原有的页面。"
+
+#: StatisticsPage.cs
+msgid "Events"
+msgstr "赛事"
+
+#: StatisticsPage.cs
+msgid "Time"
+msgstr "时间"
+
+#: StatisticsPage.cs
+msgid "LAN or online"
+msgstr "线下或线上"
+
+#: StatisticsPage.cs
+msgid "At least"
+msgstr "至少"
+
+#: StatisticsPage.cs
+msgid "AWPers"
+msgstr "AWPer"
+
+#: StatisticsPage.cs
+msgid "Riflers"
+msgstr "Rifler"
+
+#: StatisticsPage.cs
+msgid "In-game leaders"
+msgstr "指挥"
+
+#: StatisticsPage.cs
+msgid "Any age"
+msgstr "不限年龄"
+
+#: StatisticsPage.cs
+msgid "21 or younger"
+msgstr "21 岁及以下"
+
+#: StatisticsPage.cs
+msgid "18 or younger"
+msgstr "18 岁及以下"
+
+#. {0} = needed
+#: StatisticsPage.cs
+msgid "Nobody has played in these tournaments. Pick more events or a longer time."
+msgid_plural "Nobody has played {0} maps in these tournaments. Pick more events, a longer time or fewer maps."
+msgstr[0] "没有选手在这些赛事中打满 {0} 张地图。请选择更多赛事、更长的时间或更少的地图数。"
+
+#. {0} = needed
+#: StatisticsPage.cs
+msgid "No team has played in these tournaments. Pick more events or a longer time."
+msgid_plural "No team has played {0} maps in these tournaments. Pick more events, a longer time or fewer maps."
+msgstr[0] "没有战队在这些赛事中打满 {0} 张地图。请选择更多赛事、更长的时间或更少的地图数。"
+
+#. Column title
+#: StatisticsPage.cs
+msgid "Top teams"
+msgstr "顶尖战队"
+
+#. Explanation
+#. {0} = answer.Events, {1} = answer.Maps, {2} = people.Count
+#: StatisticsPage.cs
+msgid "Counted here: {0} tournaments, {1} maps, {2} players with enough maps. Qualifiers and scrims are left out."
+msgstr "此处统计：{0} 项赛事、{1} 张地图、{2} 名地图数达标的选手。不含预选赛和练习赛。"
+
+#: StatisticsPage.cs
+msgid "Best aged 21 or younger"
+msgstr "21 岁及以下最佳"
+
+#. Column title
+#: StatisticsPage.cs
+msgid "Leaders"
+msgstr "各项最佳"
+
+#: StatisticsPage.cs
+msgid "Nobody with this role and age has enough maps. Pick another role or age, more events or fewer maps."
+msgstr "没有符合该角色和年龄且地图数达标的选手。请选择其他角色或年龄、更多赛事或更少的地图数。"
+
+#. {0} = listed.Count
+#: StatisticsPage.cs
+msgid "1 player"
+msgid_plural "{0} players"
+msgstr[0] "{0} 名选手"
+
+#. {0} = player.Age
+#: StatisticsPage.cs
+msgid "Age {0}"
+msgstr "{0} 岁"
+
+#: StatisticsPage.cs TacticResults.cs
+msgid "Attack"
+msgstr "进攻"
+
+#: StatisticsPage.cs TacticResults.cs
+msgid "Defence"
+msgstr "防守"
+
+#: StatisticsPage.cs
+msgid "Pistols"
+msgstr "手枪局"
+
+#: StatisticsPage.cs
+msgid "Titles"
+msgstr "冠军"
+
+#. {0} = listed.Count
+#: StatisticsPage.cs
+msgid "1 team"
+msgid_plural "{0} teams"
+msgstr[0] "{0} 支战队"
+
+#. {0} = place
+#: StatisticsPage.cs
+msgid "World rank #{0}"
+msgstr "世界排名 #{0}"
+
+#: StatisticsPage.cs
+msgid "Not ranked"
+msgstr "无排名"
+
+#. Below a number, keep it short
+#: StatisticsPage.cs
+msgid "titles"
+msgstr "冠军"
+
+#. Button, at most 28 letters
+#: StatisticsPage.cs
+msgid "Team page"
+msgstr "战队页面"
+
+#. Explanation
+#: StatisticsPage.cs
+msgid "Only one player has played in these tournaments. Pick more events or a longer time."
+msgstr "这些赛事中只有一名选手上过场。请选择更多赛事或更长的时间。"
+
+#. Explanation
+#. {0} = needed
+#: StatisticsPage.cs
+msgid "Someone here hasn't played in these tournaments."
+msgid_plural "Someone here has fewer than {0} maps, so these numbers don't mean much yet."
+msgstr[0] "这里有选手的地图数不足 {0} 张，因此这些数据的参考意义还不大。"
+
+#: StatisticsPage.cs
+msgid "Search for a player"
+msgstr "搜索选手"
+
 #. Title of a window
 #: StopSkip.cs
 msgid "Why the skip stopped"
@@ -3176,7 +3505,7 @@ msgstr "合同即将到期"
 #. Explanation under an option
 #: StopSkip.cs
 msgid "Players and staff, in the main team and the academy. The CEO is left out, because the game renews that contract itself."
-msgstr "包括主队和青训队的选手和员工。首席执行官的合同由游戏自动续签，不在此列。"
+msgstr "包括主力队和青训队的选手和员工。首席执行官的合同由游戏自动续签，不在此列。"
 
 #: StopSkip.cs
 msgid "A promise is about to run out"
@@ -3195,7 +3524,7 @@ msgstr "选手情绪过低"
 #. Explanation under an option
 #: StopSkip.cs
 msgid "Players in the main team and the academy."
-msgstr "包括主队和青训队的选手。"
+msgstr "包括主力队和青训队的选手。"
 
 #. Option in the menu
 #: StopSkip.cs
@@ -3399,28 +3728,8 @@ msgid "Nothing needed an answer."
 msgstr "没有需要回复的事项。"
 
 #: TacticResults.cs
-msgid "Attack"
-msgstr "进攻"
-
-#: TacticResults.cs
-msgid "Defence"
-msgstr "防守"
-
-#: TacticResults.cs
 msgid "Last month"
 msgstr "过去一月"
-
-#: TacticResults.cs
-msgid "Last 3 months"
-msgstr "过去 3 个月"
-
-#: TacticResults.cs
-msgid "Last 6 months"
-msgstr "过去 6 个月"
-
-#: TacticResults.cs
-msgid "Last 12 months"
-msgstr "过去 12 个月"
 
 #: TacticResults.cs
 msgid "Pistol"
@@ -3519,10 +3828,6 @@ msgstr "冠军奖杯"
 #: TeamPage.cs
 msgid "{0}: overview"
 msgstr "{0}：概览"
-
-#: TeamPage.cs
-msgid "Overview"
-msgstr "概览"
 
 #. Option in the menu
 #: TeamPage.cs
@@ -3636,23 +3941,10 @@ msgid "The game doesn't say which tournaments 1 older win was in, so it isn't li
 msgid_plural "The game doesn't say which tournaments {0} older wins were in, so they aren't listed."
 msgstr[0] "有 {0} 次早期夺冠未列出，因为游戏没有记录对应的赛事。"
 
-#: Tournaments.cs
-msgid "Tier 3"
-msgstr "3 级"
-
-#: Tournaments.cs
-msgid "Tier 4"
-msgstr "4 级"
-
 #. Explanation
 #: Tournaments.cs
 msgid "Answers invitations when you press Continue or skip. A team can only be in one tournament at a time, so better tiers come first. If both teams are invited to the same one, the main team gets it, unless a cheat lets both in."
-msgstr "点击“继续”或跳过时自动回复邀请。每队同一时间只能参加一项赛事，因此优先选择级别更高的赛事。两队受邀参加同一赛事时，优先让主队参赛，除非已开启允许两队同时参赛的作弊选项。"
-
-#. Explanation
-#: Tournaments.cs
-msgid "The iamgri mod's Realism Pack has invitations of its own, which these options can't answer. Reply to those on the tournament's page."
-msgstr "iamgri 模组的 Realism Pack 有自己的邀请，这些选项无法代为回复。请在相应的赛事页面回复。"
+msgstr "点击“继续”或跳过时自动回复邀请。每队同一时间只能参加一项赛事，因此优先选择级别更高的赛事。两队受邀参加同一赛事时，优先让主力队参赛，除非已开启允许两队同时参赛的作弊选项。"
 
 #. Option in the menu
 #: Tournaments.cs
@@ -3677,7 +3969,7 @@ msgstr "替我回应最简单的提示"
 #. Button, at most 28 letters
 #: Welcome.cs
 msgid "Quick setup"
-msgstr "快速设置"
+msgstr "快速配置"
 
 #. Explanation
 #: Welcome.cs
@@ -3787,7 +4079,7 @@ msgstr "自 {2} 起已统计 {0} 场比赛。需满 {1} 场才能对比游戏预
 #. {0} = notes.ChancesFrom
 #: WinRecord.cs
 msgid "Your main team's matches since {0}. Expected is how many wins the game's chances add up to. A few matches can be far off by luck alone."
-msgstr "主队自 {0} 以来的比赛。“预期胜场”是游戏给出的各场获胜概率之和。场次较少时，仅凭运气就可能产生很大偏差。"
+msgstr "主力队自 {0} 以来的比赛。“预期胜场”是游戏给出的各场获胜概率之和。场次较少时，仅凭运气就可能产生很大偏差。"
 
 #. Column title, at most 24 letters
 #: WinRecord.cs

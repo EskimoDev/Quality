@@ -219,7 +219,8 @@ public static class Tests
     {
         ModMenu.Close();
         foreach (var config in configs)
-            foreach (var entry in config.Values()) entry.BoxedValue = entry.DefaultValue;
+            // Most tests look for panels in the page's own columns. Those about an arranged Home turn it on.
+            foreach (var entry in config.Values()) entry.BoxedValue = entry.Definition is { Section: "Home", Key: "Arranged" } ? false : entry.DefaultValue;
     }
 
     internal static ConfigFile ConfigOf(string modId) =>

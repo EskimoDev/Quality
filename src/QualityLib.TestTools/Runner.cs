@@ -52,6 +52,7 @@ internal static class Runner
             File.WriteAllText(Output, "");
             (_busy, _ok, _failed, _started) = (true, 0, 0, Time.realtimeSinceStartup);
             WelcomeTests.Skip();
+            AudioListener.volume = 0f; // Until the game closes. The sound settings stay as they are.
             (QualitySettings.vSyncCount,Application.targetFrameRate) = (0, 240); // Much of the game moves on one step per frame.
         }
 
