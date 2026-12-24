@@ -9,18 +9,23 @@ Which parts of QualityLib your mod can rely on, and which can still change.
 
 ## The promise
 
-| Version change | What it means for your mod |
-|---|---|
-| Last number, 0.11.3 to 0.11.4 | Fixes and additions. A mod you already built keeps working, unless it uses something that is [only there for Quality](#only-there-for-quality) |
-| Middle number, 0.11 to 0.12 | The same for everything [stable](#stable). Anything that [may still change](#may-still-change) can be different or gone |
-| First number, 0 to 1 | Old names can be removed, but only ones that were already marked as old in an earlier middle number |
+Quality and QualityLib always have the same version number, such as 0.15.0.
+
+| What goes up | When | If you play | If you make a mod |
+|---|---|---|---|
+| The last number, such as from 0.15.0 to 0.15.1 | Fixes and small additions | Your options are kept, and other mods that use QualityLib keep working | A mod you already built keeps working, unless it uses something that is [only there for Quality](#only-there-for-quality) |
+| The middle number, such as from 0.15.1 to 0.16.0 | New features | Your options are kept. Another mod may need an update of its own | The same for everything [stable](#stable). Anything that [may still change](#may-still-change) can be different or gone |
+
+**"-beta"** is only in the names of the downloads and the title of a release, such as `Quality-0.15.0-beta.zip`. It means that this version is still being tested by everyone who plays with it. All public versions so far are betas. In the game, in the log and in your mod's dependency the number is just 0.15.0.
+
+For modders, this also holds:
 
 - **When something stable is renamed**, the old name stays and does the same as the new one. Your mod keeps working, and the next time you build it a warning tells you the new name.
-- **When something stable gets an extra argument**, the old form stays too, so you don't have to rebuild. `Panel.Graph` still has its form from 0.11.2 this way.
+- **When something stable gets an extra argument**, the old form stays too, so you don't have to rebuild.
 - **Lists of choices can grow**, such as `OfferKind` or `MenuStyle`. Leave a value you don't know alone. The existing ones keep their meaning.
 - **Things only move up on this page**, from "may still change" to "stable".
 
-`Plugin.ThisOrNewer` accepts every newer version, also one with a new first or middle number. If you use something that may still change, test your mod again when the middle number goes up.
+`Plugin.ThisOrNewer` accepts the version you build with and every newer one. If you use something that may still change, test your mod again when the middle number goes up.
 
 Not covered: the game's own types, such as `DataTeam`, what a game update breaks, and how things look. [The test tools](test-tools) need the QualityLib of the same version.
 
@@ -68,21 +73,22 @@ Not covered: the game's own types, such as `DataTeam`, what a game update breaks
 - `Ratings.InTournaments`
 - `TeamStats`: everything
 - `Rankings`: `History` and `Preview`, with `RankingMonth` and `Outlook`
-- `HomePanels`, `HomeColumn` and `MatchPanels`: everything except `HomePanels.AddInsteadOfOrganization`, `HomePanels.AddRankingTab`, `HomePanels.Arrange`, `HomePanels.Edit`, `HomePanels.CanEdit` and what has a `HomeSize`
+- `HomePanels`, `HomeColumn` and `MatchPanels`: everything except `HomePanels.AddInsteadOfOrganization`, `HomePanels.AddRankingTab`, `HomePanels.Arrange`, `HomePanels.DrawFinal`, `HomePanels.Edit`, `HomePanels.CanEdit` and what has a `HomeSize`
 - `Panel`: `Table`, `Row`, `Numbers`, `Bars`, `Graph`, `Note`, `Button` and `Space`
-- `Column`, `Tone` and `Cell`: everything except `Cell.Number`, `Cell.Flag`, `Cell.TournamentLogo`, `Cell.Honour` and `Cell.Portrait`
+- `Column`, `Tone` and `Cell`: everything except `Cell.Number`, `Cell.Below`, `Cell.Ink`, `Cell.Flag`, `Cell.TournamentLogo`, `Cell.Honour` and `Cell.Portrait`
 
 ## May still change
 
 These are new, or Quality doesn't use them itself, so they are less proven. You can use them, but expect to adjust your mod.
 
 - **Pages of your own:** `ModPages` and `ModPage`
-- **[The game's own parts](native):** `NativeUi`, `PageButtons` and `ButtonColor`, with `NativePart`, `NativeButton`, `NativeText`, `NativeControl`, `NativeTable`, `NativePages`, `NativeScroll` and `NativeWindow`
+- **[The game's own parts](native):** `NativeUi`, `PageButtons` and `ButtonColor`, with `NativePart`, `NativeButton`, `NativeText`, `NativeControl`, `NativeTable`, `TableOptions`, `NativePages`, `NativeScroll` and `NativeWindow`
 - **Past seasons:** `Seasons`, `PlayerSeason`, `Rankings.LongHistory`, `Rankings.LineUps` and `RankingMonth.IsExact`
 - **The last days:** `Ratings.InLastDays`
 - **Maps, sides and clutches:** `InDepth`, `PlayerDepth` and `Tally`
 - **Accolades:** `Honours`, `Honour`, `HonourKind` and `Placing`
-- **Buttons on the game's pages:** `TeamButtons`, `PlayerTabs`, and `TopPlayerEmails` except `ShowRating`
+- **Buttons on the game's pages:** `TeamButtons`, `PlayerTabs`, and `TopPlayerEmails` except `Draw` and `ShowRating`
+- **[Cards in your own emails](stats#a-card-in-an-email):** `EmailCards` and `EmailCard`
 - **[Entries in the menu on a person](menu#the-menu-on-a-player-or-staff-member):** `PersonMenu.Add`
 - **Newer events:** `GameEvents.Left`, `Retired`, `Injured` and `TournamentFinished`, with `Departure`
 - **[Calls on a later day](events#do-something-on-a-later-day)** `Later` and `LaterCall`
@@ -91,7 +97,7 @@ These are new, or Quality doesn't use them itself, so they are less proven. You 
 - **[Waiting for a free page](menu#hotkeys-and-screen-buttons):** `GamePages.WhenFree`
 - **Panels in the menu, and newer parts of a window:** `MenuPage.Panel`, `WindowAction`, `StatusWithTone` and `Choices`
 - **[The scout's report](career#overriding-the-games-decisions):** `ScoutReports.LeftOut`
-- **Newer parts of a panel:** `SortedTable`, `Sorting`, `Cell.Number`, `BarChart`, `Rows`, `CheckRow`, `Buttons`, `Graph` with `GraphPoint`, `StatBars` with `StatBar`, `Timeline` with `TimelineRow`, `TimelineBar` and `TimelineLegend`, `Profile`, `Trophies`, `Photos`, `Faces`, `Tabs`, `Results` with `MatchResult`, `Dropdown`, `Dropdowns`, `Card`, `Columns`, `Scroll`, `ScrollingTable`, `LongTable` with `LongRow`, `Tiles`, `Versus` with `VersusBar`, `Box`, `Cell.Flag`, `Cell.TournamentLogo` and `Cell.Honour`
+- **Newer parts of a panel:** `SortedTable`, `Sorting`, `Cell.Number`, `BarChart`, `Rows`, `CheckRow`, `Buttons`, `Graph` with `GraphPoint`, `StatBars` and `StatLines` with `StatBar`, `Timeline` with `TimelineRow`, `TimelineBar` and `TimelineLegend`, `Profile`, `Trophies`, `Photos`, `Faces`, `Tabs`, `Results` with `MatchResult`, `Dropdown`, `Dropdowns`, `Card`, `Columns`, `Scroll`, `ScrollingTable`, `LongTable` with `LongRow`, `Tiles`, `Versus` with `VersusBar`, `Box`, `DrawIn`, `Cell.Flag`, `Cell.TournamentLogo`, `Cell.Honour`, `Cell.Below` and `Cell.Ink`
 - **[Your own part in a game page](stats#in-place-of-a-part-of-the-games-pages):** `GameParts`, `GamePart` and `FilledPart`, and `GamePages.OpenPlayerStatistics`
 - **[Players and teams by time, tier and LAN](stats#players-and-teams-by-time-tier-and-lan):** `Statistics`, `StatsQuestion`, `StatsAnswer`, `PlayerLine`, `TeamLine`, `PlayerEvent`, `EventTiers` and `EventPlace`
 - **[Names in the menu on the left](stats#names-in-the-menu-on-the-left):** `MenuSections`
@@ -105,11 +111,12 @@ These are new, or Quality doesn't use them itself, so they are less proven. You 
 
 Quality uses only what is public, so a few things are public just for that. They can change in any version. Leave them alone in your own mod.
 
-- **Switches Quality sets from its own pages:** everything in `Speed`, `Ratings.OnGamePages`, `Negotiations.FillCounterOffers`, `TransferNews`, `TopPlayerEmails.ShowRating`, `Hotkeys.TabBetweenFields`, and changing `Look.Style`. There is one of each for the whole game, so two mods would undo each other's choice
+- **Switches Quality sets from its own pages:** everything in `Speed`, `Ratings.OnGamePages`, `Negotiations.FillCounterOffers`, `TransferNews`, `TopPlayerEmails.Draw` with `TopPlayerCard`, `TopPlayerEmails.ShowRating`, `Hotkeys.TabBetweenFields`, and changing `Look.Style`. There is one of each for the whole game, so two mods would undo each other's choice
 - **The Contracts window:** `ContractRenewals` and everything in it
 - **Organization on Home:** `HomePanels.AddInsteadOfOrganization` and `Cell.Portrait`. Only one panel can be in that place
 - **Tabs beside the ranking on Home:** `HomePanels.AddRankingTab`
 - **Home that players arrange:** `HomePanels.Arrange`, `HomePanels.Edit` and `HomePanels.CanEdit`. Only one mod can turn it on, and the form of a saved layout may still change
-- **Small helpers:** `GamePages.Current`, `GamePages.IsCovered`, `GamePages.Refresh`, `Invitations.BothTeamsMayEnter`, `Money.NameOf`, `OnlyIf.IsSet` and `OnlyIf.Holds`
+- **The MVP below a final on Home:** `HomePanels.DrawFinal` with `HomeFinal`. Only one mod can draw it
+- **Small helpers:** `Panel.Picture` (use [`NativeUi.Picture`](native#pictures-and-player-cards) in your own mod), `GamePages.Current`, `GamePages.IsCovered`, `GamePages.Refresh`, `Invitations.BothTeamsMayEnter`, `Money.NameOf`, `OnlyIf.IsSet` and `OnlyIf.Holds`
 
 `CareerFile` and `Plugin.Load` are public only because C# and the loader need them to be.

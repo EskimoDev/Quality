@@ -152,7 +152,7 @@ state
 | `bid <fee>`, `wage <wage> <months>`, `sign`, `target` | Sign one player step by step, over several days |
 | `deals` | List open offers, agreed moves and the newest emails |
 | `sponsors <count>`, `injuries`, `sadden`, `scouted`, `shop` | Put the game in that situation and count what happens |
-| `bench`, `bench days 28`, `bench load 2`, `bench save 3`, `bench pages`, `bench scouting 10`, `bench statistics`, `bench frames 30` | Measure the game's speed. `bench` alone measures frames for one second. `bench scouting` opens Scouting that many times with its speed-up off, then on. `bench statistics` opens the Statistics page and a player's Statistics tab in every way, next to some of the game's own pages, and shows what each click costs. Add a number after the days to limit frames a second |
+| `bench`, `bench days 28`, `bench load 2`, `bench save 3`, `bench pages`, `bench scouting 10`, `bench statistics`, `bench frames 30` | Measure the game's speed. `bench` alone measures frames for one second. `bench scouting` opens Scouting and changes its sort order that many times with its speed-up off, then on, and counts how often one change draws the rows. `bench statistics` opens the Statistics page and a player's Statistics tab in every way, next to some of the game's own pages, and shows what each click costs. Add a number after the days to limit frames a second |
 | `speed on`, `speed off`, `speed check`, `checked` | Turn the speed-ups on or off, or check every remembered answer |
 | `play 2026-06-01` | Skip to a date the way a player would. Matches get an instant result, and it stops at anything the mods leave open |
 | `timing SquadWindow.Renew` | From then on, show how long each call of a game function takes. Takes several names |
@@ -164,6 +164,10 @@ state
 | `nextmatch`, `watch`, `live <speed>` | Show today's match, watch it, and follow the score. For `watch`, open the match first with `press continue` |
 | `watchall [speed]` | Watch the whole match by itself. More than 4 times the normal speed makes the results unreliable |
 | `stats [days]`, `top`, `mvps` | Averages of every map, the best players of the year, and the MVPs with the game's rating and with ours |
+| `mvpemail <major\|tier1\|tier2\|small> [end]` | Send and open the email about the MVP of the newest finished tournament of this size. With `end` it scrolls to the end. If no such tournament has ended this year, the newest one of tier 1 is drawn as one, and the output says so |
+| `mvphome <major\|tier1\|tier2\|small> [small]` | Show Home with the newest final of this size and its MVP, or a tier 1 final in its place as above. A second `small` shows the smallest panel, as in `mvphome major small`. This changes your layout of Home, and the final goes away when the game fills Home again |
+| `top20email <place> [trophies] [MVP awards]` | Open the email about this place in the newest yearly top 20. Without one yet, the game makes this year's early, so don't save afterwards. With numbers, the player's wins are replaced with that many made-up ones until you load the career again, such as `top20email 1 8 2` for a picture |
+| `hall <year or best> [place]` | Open the Hall of fame on the best players or a year's top 20, with the player in that place chosen, such as `hall 2028 7` for a picture |
 | `together` | Enter both teams in one tournament, or show how they are doing |
 | `message <text>`, `menuclose` | Show a message in the corner, or close the options menu |
 | `promises`, `promises clear` | List or forget promises made to staff and players |

@@ -34,7 +34,6 @@ PlayerStats map = PlayerStats.Of(mapRecord);
 
 - The rating weighs kills, deaths, damage, KAST, multi-kills, opening kills and clutches much like HLTV's 2.0 rating. HLTV doesn't publish its formula, so it is close but not the same.
 - Skipped and watched maps are compared with their own averages, because the game plays them out differently.
-- `ClutchesPlayed` and `SniperKills` are 0 in past years that were read by version 0.11.3 or older. If they are 0 for everyone, leave them out.
 - `Ratings.InLastDays(7)` has what everyone did in the matches of today and the seven days before it, by player id. It is `null` while they are still being read, a little in every frame. Say so on your panel. Home and a [page of your own](#a-page-of-your-own) are drawn again once they are there.
 - `Ratings.OnGamePages` puts these ratings on the game's own pages and in its MVP picks. The averages the game saves stay as they are. The titles there then say EMTV instead of IR or Impact Rating. Quality sets it from its Ratings page, so [leave it alone](stable#only-there-for-quality).
 - Squad uses the same year as the Home panel. All cards share the tournament list and each player's total is worked out once. A new day, match, signing, change to watched maps or change of career clears the totals.
@@ -84,6 +83,7 @@ foreach (var season in Seasons.Of(player.Id)) // Newest first
 - `season.All` and `season.Big` are `PlayerStats`. Big tournaments are tier 1 and Majors, as in `Seasons.IsBig(tournament)`. `season.Teams` has the ids of the teams they played for.
 - `Seasons.Of(player.Id, year)` gives one season, or `null` if they played no tournament that year or it hasn't been read yet.
 - `Seasons.In(year)` has the seasons of everyone who played that year, by player id, to compare someone with. It is empty until that year has been read.
+- `Seasons.Revision(year)` lets you cache comparisons for a finished year. It changes when the totals are replaced and returns `null` until the year has been read or while it is the current year.
 - Past years are read from disk one at a time, a little in every frame, after something first asks for them. Until `Seasons.AllRead` is true, `Seasons.Years` and the lists can be missing some, so ask again later. The summaries are kept with the career, so this happens once.
 - `Seasons.KnownTournamentName(tournamentId, teamId)` gives the name of an old tournament without opening its year. It is empty if the name isn't known.
 - `Seasons.IsReading` is true while something you asked for is still on its way. Check it after getting your numbers and say so on your page. A [page of your own](#a-page-of-your-own) is drawn again each time another year is there.
@@ -204,7 +204,26 @@ An email you send never holds up the day, and stays readable without your mod. `
 
 To answer the game's own emails, see [Prompts and days](prompts#emails). For short news, a [message on screen](menu#messages-on-screen) is less in the way.
 
-`TopPlayerEmails.AddButton` puts a button below the medal in the game's emails about the yearly top 20:
+### A card in an email
+
+`EmailCards` puts a panel of your own below the letter:
+
+```csharp
+// When your mod loads:
+EmailCards.Register(Id, "camp", (panel, card) => panel.Numbers((card.Data, "days at the camp")));
+
+// Later:
+EmailCards.Send(Id, "camp", "12", "Training camp", $"{Emails.Link(player)} is back from the camp.");
+```
+
+- The text after the name is your card's data. It is kept with the career until the email is gone. Use JSON for more than one value, and keep it small.
+- The name is saved with each email, so never change it.
+- Without your mod, or if your drawing fails, only the letter shows. So write one that says enough.
+- `card.Frame` is the colour of the line around the card. Call `EmailCards.Refresh()` after an option behind it changes. If you draw nothing, there is no card.
+
+### Emails about the yearly top 20
+
+`TopPlayerEmails.AddButton` puts a button in the game's emails about the yearly top 20. It is below the medal on the game's card, and at the bottom of Quality's larger one:
 
 ```csharp
 TopPlayerEmails.AddButton(Id, "My list", year => OpenYear(year), () => enabled.Value);
@@ -212,7 +231,7 @@ TopPlayerEmails.AddButton(Id, "My list", year => OpenYear(year), () => enabled.V
 
 Your action gets the year the email is about. Call `TopPlayerEmails.Refresh()` after an option behind it changes.
 
-`TopPlayerEmails.ShowRating` and `TransferNews.Days` belong to Quality's Mail page, so [leave them alone](stable#only-there-for-quality).
+`TopPlayerEmails.Draw`, `TopPlayerEmails.ShowRating` and `TransferNews.Days` belong to Quality's Mail page, so [leave them alone](stable#only-there-for-quality).
 
 ## A page of your own
 
@@ -240,6 +259,8 @@ Board.Open(team);    // For one team, which is then page.Team
 - `icon` is the name of a white PNG inside your DLL. In your `.csproj`: `<EmbeddedResource Include="icon.png" LogicalName="icon.png" />`.
 - It is drawn when it opens, and again after each day, match and signing, and when another past year has been read. Call `Board.Refresh()` when something else changes it.
 - Call `ModPages.Refresh()` after an option behind `isShown` changes, so the button comes or goes.
+- For a page laid out like the game's own, set `Board.Canvas = new Vector2(1617, 980)`. It then starts in the top left corner without a margin and doesn't scroll. In a smaller window everything gets smaller.
+- For something that takes long, such as counting a thousand players, set `Board.Work`. It runs once a frame while the page is open. Stop after a few milliseconds, and return `true` if there is more. Call `Board.Refresh()` when the result is there.
 - [`Profile`, `Trophies`, `Tabs`, `Results`, `Dropdown` and `Card`](menu#parts-for-a-page) are made for pages like this.
 
 `PlayerTabs.Add` puts a button beside Statistics on every player's page, for a page about that player:

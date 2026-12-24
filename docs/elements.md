@@ -104,7 +104,7 @@ For less than a window:
 - **`NativeUi.Ask`** is for a question before something that can't be undone. It has Cancel and Yes.
 - **`ModMenu.Window` with [`Choices`](menu#a-question-with-a-few-buttons)** is for a question with more than two answers, or with a text for each.
 - **[`KeyEvents.Add`](events#add-a-line-to-key-events-on-home)** puts a line on Home that stays for some days.
-- **[`Emails.Send`](stats#emails)** is for something the player may want to read again later.
+- **[`Emails.Send`](stats#emails)** is for something the player may want to read again later. [`EmailCards`](stats#a-card-in-an-email) adds a card of your own to it.
 
 ## Which button?
 
@@ -115,7 +115,7 @@ For less than a window:
 | Beside the ERS graph of a team, and on Squad if you like | [`TeamButtons.Add`](stats#world-ranking). Your action gets the team |
 | Beside Statistics on a player's page | [`PlayerTabs.Add`](stats#a-page-of-your-own). Your action gets the player |
 | In the list of pages on the left | `button` of [`ModPages.Add`](stats#a-page-of-your-own) |
-| In the emails about the yearly top 20 | [`TopPlayerEmails.AddButton`](stats#emails). Your action gets the year |
+| In the emails about the yearly top 20 | [`TopPlayerEmails.AddButton`](stats#emails-about-the-yearly-top-20). Your action gets the year |
 | Inside a panel | `Button` or `Buttons` of the [panel](menu#tables-and-bars) |
 | In a row of the options menu | `Button` of the [page](menu) |
 

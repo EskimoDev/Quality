@@ -92,7 +92,9 @@ Almost every part has its own option under **Settings → Quality**. Nothing is 
 
 **There's more:**
 
-- **Player pages and a Hall of fame:** their seasons, awards and biggest titles, and the best players of your career.
+- **Player pages and a Hall of fame:** their seasons, awards and biggest titles, the best players of your career and every year's top 20.
+- **Larger emails about the yearly top 20:** each player's whole season, with trophies, results and rankings.
+- **Warnings in time:** a player who comes back from loan to a full squad, a staff contract that ends, or a retirement announced before you sign someone.
 - **Ratings closer to HLTV's:** 1.00 is average, and deaths count.
 - **Your ranking as a graph:** the last year on Home, next to the ten teams around you.
 - **Less waiting:** 28 days took 38 seconds instead of 61 in a long career. [More about speed](https://eskimodev.github.io/Quality/players#speed)

@@ -193,7 +193,7 @@ panel.StatBars(new StatBar[]
 
 ![Numbers with a mark at the average, in three columns](assets/player-page.png)
 
-After the label come the number, the average, and the numbers at the left and right end. The last text is how the number is written. A mark shows the average, and the colour says whether the number is clearly better or worse. With `columns: 3` each number gets a box of its own, and `Compared` adds a small text below it, such as "average 0.68": `new StatBar("Kills per round", 0.81, 0.68, 0.45, 0.95, "0.81") { Compared = "average 0.68" }`. With one column that text isn't shown.
+After the label come the number, the average, and the numbers at the left and right end. The last text is how the number is written. A mark shows the average, and the colour says whether the number is clearly better or worse. With `columns: 3` each number gets a box of its own, and `Compared` adds a small text below it, such as "average 0.68": `new StatBar("Kills per round", 0.81, 0.68, 0.45, 0.95, "0.81") { Compared = "average 0.68" }`. With one column that text isn't shown. `thick: true` makes the words larger and the lines thicker, in one column. `StatLines` puts the label, the bar and the number on one line each, for a narrow part of a page.
 
 ### Bars over time
 
@@ -228,8 +228,6 @@ panel.Results(new[] { new MatchResult(date, rival.Id, 2, 1, "Tournament") { Rati
 panel.Dropdown(new[] { "2028", "2027" }, year, at => { year = at; page.Refresh(); });
 panel.Card((2f, left => left.Note("Twice as wide")), (1f, right => right.StatBars(bars)));
 ```
-
-![Cards with a profile, numbers and bars beside each other](assets/hall-of-fame.png)
 
 - `Profile` is the top of a page about one player or team: a large picture, a name and a few facts.
 - `Trophies` shows what someone won on one line, each with a picture and how often. About six fit. Give it `onClick` to do something when one is clicked.

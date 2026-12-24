@@ -64,6 +64,10 @@ Bulk renewals use the same first offer as `ContractOfferPopup.CreateOffer`. Its 
 
 `MemberContract.NewContract` saves whole months and overwrites the old end date when a loan starts. For a new loan from your club or academy, QualityLib keeps the old end date and the loan's start day with the career through `CareerData`. `LoanEngine.ProcessLoanReturn` handles both scheduled and early returns. After it restores the parent contract, QualityLib puts back the days that were left, keeping the game's date if those days would give less than a month. Returns, sales, releases and retirements clear the note. An extension or a loan of a loan uses the game's dates because it replaces the loan and its parent details.
 
+An open bid doesn't keep a player's contract from ending. On the day of the club's answer, `OfferLifecycle.TryCancelSellerlessTransferOffer` then closes the bid and returns true, and the answer is left out. `ClosedOffers` notes your own bids there and sends an email after the day, if the player is still a free agent. Nothing that calls the function handles its errors. The day loop only logs them.
+
+`CheckRetirementAnnouncements` sets `WillRetire`, and nothing clears it. The offer windows never look at it, and there is no message for free agents or most players of other clubs. Everyone also gets a `RetirementLeaveDate`, but for a player under contract `TickContractedEarlyRetirements` only keeps to it with `IsEarlyRetirement`. The others retire when their contract ends, also a new one with you, so QualityLib shows the day for early retirements only. The line on the player's page is `_nowStaffText`, which `ShowNowStaff` empties and hides for everyone who isn't staff now.
+
 ## Fixed monthly costs
 
 Wages are the only cost the game books every month. On the 1st, `UserEventEngine.CheckEvents` takes the `Salary` of everyone in the main team and staff, the CEO included, from the club's `WageBudget`. That is the list `GetFirstTeamPayroll` gives, but its code is compiled into `CheckEvents`, so a hook on it doesn't see payday. The academy follows, as described under [Offers](#offers).
@@ -92,12 +96,14 @@ A portrait (`HomeTeamMember`) gets a red or yellow ring from its player's line, 
 - **Today** is `GlobalValues.TodayMatches`. The game only makes rows for the ones that aren't over. Quality keeps those that are and shows their score. Names come from the game's `Abbreviate`, and stages from `EmailsDatabase.GetMatchTypeName`.
 - **The featured match** is the main team's first match that isn't over, or else the one with the most ERS points of both teams together. The academy doesn't count for this. Without one, Quality looks for the club's next match in the brackets, because the game only makes a match on its day.
 - **The results** are `recentMatchesList`, which the game has already filled with the last days and draws from the end. So nothing goes through the matches of the whole career.
+- **The MVP** belongs to the last final or grand final in that list whose tournament is over and has an MVP (`HomeMvp.ResolveBannerMvpId`). `SetupMatches` gives that match to `HomeMvp.Setup` and moves it to the end of the list, so while `newsMvp` is on, it is the first result. Quality draws the player in its row through `HomePanels.DrawFinal`. The numbers are the game's total for the tournament (`PlayersStats`), read once for each final. The game's own page keeps its news, because the final's row is in another part there, and `SetupMatches` works out how many results fit from the height of the news.
 
 The camera sign is only there if `MatchWatch.CanWatch` says so, and calls `MatchWatch.Start`.
 
 A list that is higher than its place scrolls. `ImageLoader.Init` loads a picture at once, also where nobody can see it, so rows and lines of matches are only drawn when the player scrolls to them. `Panel.DrawSeen` checks that in every frame.
 
 On an arranged Home, **Loan watch** looks at the loans each day if the layout has its panel, whatever its own switch says.
+
 ## An arranged Home
 
 When a mod calls `HomePanels.Arrange`, a layer (`HomeGrid`) lies over the three columns of `HomeWindow_rd2`. It has two pages of three columns with four places each. A place is 520 by 200, and its position comes from the page's own columns. The next task and the tournaments above stay as they are.
@@ -113,6 +119,14 @@ When a mod calls `HomePanels.Arrange`, a layer (`HomeGrid`) lies over the three 
 Until the player has changed something, the layout is worked out each time and not saved: the one to start with, and on the second page the other panels that are on. The first change saves what is there then, so **Loan watch** is there without loans too.
 
 When Home isn't arranged, in the tutorial, or if a part can't be found, every part goes back to its old parent, order, anchors and size. `Renew` then runs once more, so the game fills its own page. The columns are found once for each page object, before anything moves, because the parts in them lead there.
+
+### Another shape of screen
+
+The game's canvas scales with the screen, and sizes on it are for a screen 1920 wide. `LineDrawer` works out the scale as the smaller of the width and the height, each divided by the one in `CanvasScaler.referenceResolution`. So another resolution of the same shape changes nothing in the units of the canvas. On a wider or narrower shape, the canvas has more units across or down, and the columns can move.
+
+- **`PageSize`** compares the size of the open page in every frame. When it has changed and then stayed the same for a frame, the page is drawn again. This covers Home, mod pages and parts of the game's pages.
+- **An arranged Home** puts the game's parts back for a moment, because its columns can only be measured with them in place. Then it arranges the page again. The page shown and how far the columns are scrolled stay.
+- **The edit mode** goes on, and undo still works. A drag ends as soon as the size changes, and the panel goes back.
 
 ### The edit mode
 
@@ -230,8 +244,12 @@ The button itself doesn't check the squad or the money. `TickDueTransfers` check
 
 - `TickPlayerContractExpiries` and `TickStaffContractExpiries` end a contract on its `EndDate`. A player's contract waits while the club plays a tournament, and one with an agreed deal waits for that. A CEO gets five more years instead.
 - A loan is a `MemberContract` of type `LOAN`. `LoanParentTeamId` is the club that lent the person, but it stays filled in after the loan, so check the type first. `LoanEngine.ResolveLoanParentId` also covers loans without it. The return is a new contract and can wait for a tournament too. **Loan watch** tells one loan from the next by the `Id` of the contract's `CurrentOffer`, which is saved with the career.
+- `LoanEngine.ProcessLoanReturn` looks at the `FullSquad` of the club that lent the player. With ten there it ends the contract, without a fee or a try at the academy. The game's only warning is in its letter one month before. `ContractEngine.CheckEvents` brings in the day's transfers first and then ends contracts and loans, so **Loan return warnings** counts an arrival on the same day, but not a seat that another loan frees on that day. `AiMarketRules.CommittedSquadSize` counts arrivals and returning players without looking at their dates, so Quality counts them itself.
 - `CheckPromises` breaks a promise on its `FinishDate`, so the day before is the last one to keep it.
+- `DataTeam.RemoveUser` deletes the talks and promises of anyone who leaves the main team, also for the academy. The only way there by hand is `PlayerSquadCard.ClickAddToAcademy`, so QualityLib asks in that click and leaves `MovePlayerToAcademy` alone.
 - `DataSponsor` has no end date. `NextDateAvailable` is when a sponsor that refused can be asked again.
+
+`CheckContractExpiryNotifications` and `CheckLoanReturnNotifications` write if today plus 6, 3 or 1 months is exactly the end date. `AddMonths` stops at the last day of a shorter month, so from 30 June six months are 30 December, and no day leads to the 31st. `MissedNotices` looks on the last day of each month for ends that are missed this way, and sends the letter with the game's texts from `EmailTexts`. It hooks nothing. The game's functions can't be called for such a player, because they compare the same dates again.
 
 ### Who was where
 
@@ -273,9 +291,11 @@ A year goes into that file once its tournaments are over, or in February at the 
 
 The game adds up players by tournament only, so `Ratings.InLastDays` goes through the maps of each match (`MapOverallRecord._playerStats`). It reads each match once, for at most 10 milliseconds when asked and 4 in each frame after that. Matches and maps are in a file for each month, and opening one holds up a frame.
 
-The game's totals don't say which maps were watched, so QualityLib keeps what each watched map adds to a rating. `CloseWatchedMatch` saves the career before mods hear of the result. Today's matches are therefore looked through again when a career opens, and one that is missing is added.
+The game's totals don't say which maps were watched, so QualityLib keeps what each watched map adds to a rating. `CloseWatchedMatch` saves the career before mods hear of the result. Today's matches are therefore looked through again when a career opens, and one that is missing is added. If looking back finds a watched map, `Seasons` adds up this year again, and forgets the finished years since then, so that they are read again when a page asks.
 
 `InDepth` goes through the same maps for **In depth** on the career page, from now back in time. `MapRecord.AddRoundStats` adds each round to the player's map. It keeps rounds won by side (`_statsBySide`) and by purchase (`_roundPerformanceByType`), the first kill and first death by side (`EntryStats`) and clutches by the number of opponents. Kills, damage and KAST are for the whole map, and `RoundPerformance.Kills` is never filled in, so there can't be a rating for a side or for pistol rounds. In a skipped match the time to a kill is a random number and no kill is a trade. It opens one month at a time with ten frames in between, works for at most 8 milliseconds a frame, and stops when the page draws something else.
+
+What was read or added up stays in memory while the career is open, so memory grows over a season. Most of it is this year's tournaments in `Statistics`. Finished years stay too, because their file is written as a whole. When the career is closed, or a backup takes its place, `GameEvents` lets go of the library's part. The lists on Quality's Statistics page stay until the next career opens.
 
 `DataTournaments.ActiveTournaments` only has tournaments that end this year. A tournament starts on its `DateStart`, which the game works out from `DateEnd` and its stages. Season totals count a whole tournament in its end year. Older Quality totals that could count a New Year tournament twice are read again, one year at a time.
 
@@ -295,7 +315,13 @@ A `DataMatch` is made on the day it is played. Later matches are pairs in `Stage
 
 For past results the team page looks up the tournament ID in `SeasonArchive.Now.Finishes`, the game's trophy board cache and the team's career honours. These lookups leave the old tournament files closed.
 
-The card in an email about the top 20 is `EmailPlayerOfYearAwardView`. `Init` runs at every click on such an email, but fills the card only if it is another one than `_shownKey`. Quality writes its numbers after `Init`, and clears `_shownKey` before it when the game's own numbers have to come back.
+The card in an email about the top 20 is `EmailPlayerOfYearAwardView`. `Init` runs at every click on such an email, but fills the card only if it is another one than `_shownKey`. `TopPlayerEmails` puts its own card in the same place after `Init` and moves the game's away, out of the layout but still filled in. Quality's card takes the medal, the matches and the caster's line from there. The caster loads a moment later, so `TopPlayerEmails.Tick` looks for them each frame while such an email is open, and draws the card again once. If the email doesn't grow with the card, the card scrolls inside the game's space. If drawing fails, the error is logged once and the game's card stays.
+
+One `EmailView` shows every email, and `Init` runs for each, also with null when none is chosen. `EmailCards` draws a mod's card there, next to `_contentBlock`, which the game turns off in an email without `Content`. The game's save only has the letter. The card's data is in QualityLib's file for the career, under the email's date and subject, as emails have no id. Data of deleted emails goes when the next card is sent. `EmailCardHost` holds this card and the one about the top 20.
+
+The email about an MVP is made after the day in which the tournament ended. It reads the player's matches there once and keeps the numbers, so opening it later reads no old matches.
+
+The game mixes see-through colours in linear light, so a little white over a dark ground comes out much brighter than in a drawing program. The MVP cards therefore use solid colours or finished pictures where the background is known, and very low alphas elsewhere. `ImageLoader.loadedDefault` tells that a player has no photo. The silhouette the game shows then is see-through, so the cards draw it several times over itself.
 
 `StyledDropdown` styles itself and shares one list between all fields, so a page can add one with `AddComponent`. Setting `value` calls whoever listens, so listen only after that.
 
@@ -305,11 +331,15 @@ The card in an email about the top 20 is `EmailPlayerOfYearAwardView`. `Init` ru
 
 Nearly all the other time is `ContractEngine.NextDay`, the other clubs' transfers. It asks for `DataPlayer.CalculatePower` and `RatingEngine.ComputeRating` millions of times for the same players. While that step runs, on its thread only, the answers are kept. They are forgotten when anyone's club, contract or skills change, and when the step ends. Both functions are hooked natively, because Harmony creates an object for every call.
 
+On 1 January `PlayerOfYearEngine.FreezeTop` makes the yearly top 20 in one call. `DefaultYearData` asks `MapRecord.GetImpactRating` once for each player on each map of the year, and `ComputeScores` turns the average into -30 to 80 points. So our rating of every map counts there, and none can be left out. `PlayerStats.RatingOf` only looks up what the rating needs. It avoids going through the game's dictionaries, which makes several objects for each entry: it asks for the usual numbers of kills, and lets `GameStats.GetSuccessfulClutches` add up the clutches.
+
 The game seeds its dice for each day, so the same career always plays out the same way. The test `speed: a week ends the same` relies on that: it compares every player and club after a week with and without the change, and works out every remembered answer again.
 
 `MemberScouting.Renew` fills the Scouting list on every opening, search, filter and sort. It calls `PlayerScouting.BeginPass`, which empties the page's own `_priceCache`, so that cache only helps within one pass. Then `GetDisplayPriceCached` asks `GetEffectiveMarketRate` for each player. That works out `TransferCost` twice, and `GetPlayerRankOnTeam` lists and sorts the whole club with its academy again for each of its players.
 
 A price depends on the date, contract, age, roles, skills, results, titles, a wish to leave, the price list, the club's budget and ranking points, and the rank in the club. Many of those are fields the game writes directly, so no hook can say when one changes. `Speed.FasterScouting` therefore remembers ranks and ratings for one pass only, and `TransferCost` only within one price. A pass is a single call in one frame. The next one starts empty, and nothing is remembered while a day passes. Only calls from `GetDisplayPriceCached` get a remembered answer. The rows on screen and deals always ask the game.
+
+After a change, `Renew` calls `Pagination.SetTotalItems`, which goes to the first page and raises `OnChangePage`. That calls `Refresh`, which fills every row, and `Renew` then calls `Refresh` itself. `ScoutingRows` leaves out the first of the two. Nothing in between reads the rows. In the tutorial `Renew` only shows a few chosen players and has no `Refresh` of its own, so the one left out is made up for at the end. `MemberScouting` is generic, and the game has one copy of its code for players and staff, so the hooks are native.
 
 What `GameParts` has drawn on Statistics or a player's page stays there when the player leaves, and is only shown again if nothing it depends on has changed. Each time Statistics opens, the game fills and sorts its own two lists of all teams and players (`FillTeams`, `FillPlayerStatContexts` and `Renew`). While a mod's page covers them, `CoveredLists` leaves that out. When the game's page comes back, it calls `Init` of both once, or the game does so itself as the page opens. On a player's page, `PlayerStatsView.Setup` fills `TournamentHistoryListView` by opening every year the player has played in. In a career of seven years that took three seconds for each player. `CoveredHistory` leaves that list and the list of matches out while a part covers them, and has the game fill them when its own tab comes back.
 

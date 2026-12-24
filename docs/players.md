@@ -27,7 +27,7 @@ Every automatic answer starts on "Ask me", which keeps the game's normal prompt,
 
 | Option | Choices |
 |---|---|
-| Unallocated funds | Transfers, Wages, Marketing, Operating |
+| Unallocated funds go to | Transfers, Wages, Marketing, Operating |
 | Income and sponsor emails | Confirm |
 | Sponsor goal rewards | Claim |
 | Legal cases | Pay the fine (half the claim), Go to court |
@@ -78,6 +78,7 @@ Every automatic answer starts on "Ask me", which keeps the game's normal prompt,
 | A contract is about to end | 1 to 24 months before. Covers players and staff in both teams, but not the CEO, whose contract the game renews itself |
 | A promise is about to run out | 1 to 60 days before |
 | A player's mood falls too low | One of the game's ten steps, from Crushed to Charged. Stops for players in both teams who are below it |
+| No seat for a player back from loan | Nothing. Stops up to 14 days before the loan ends if the squad will be full |
 
 - A message says why. Its button opens the player, the staff member or Finances. If there are several reasons, it opens a list you can click.
 - Each reason stops once for each person or budget, and each promise once. It stops again only if it was settled and came back, such as a budget that went up and fell again.
@@ -105,7 +106,13 @@ The totals show what you pay now and what you'd pay if every selected offer went
 - Closing your academy uses all five of its budgets first. Your club's operating budget covers any shortfall, and any money left goes to your club's unallocated budget.
 - Your main team's tournament MVP counts toward the sponsor goal even if they are benched or away when the tournament ends.
 - New loans from your club or academy keep the exact number of days left on the parent contract, with the game's minimum of one month on return.
+- The game releases a player who comes back from loan to a full squad, for nothing. **Loan return warnings** on the Mail page tells you up to 14 days before, for the main team and the academy. You still have to free the seat yourself.
+- The offer windows and the player's page say if a player of another club, or without one, has announced retirement. The day is there too if they leave before their contract ends. You can still make the offer.
+- Moving a player to the academy deletes your promises to them. You are now asked first, with what you promised and until when.
+- The emails 6, 3 and 1 months before a player's contract or loan ends also come for ends late in a month, such as 31 December. The game leaves some or all of those out.
+- If a player's contract ends before their club answers your offer, an email says that the offer is closed and the player is a free agent. The game closes the offer without a word.
 - **One save per match** on the Speed page cuts repeat saves for watched matches and automatic results that stop a skip. It starts off.
+- Scouting draws its rows once after a search, filter or sort, not twice. This is part of **Faster Scouting** on the Speed page.
 
 ## Tournaments
 
@@ -191,7 +198,7 @@ These make the game itself faster.
 | Faster Mail and Talk | Opening a message draws only what changed, not the whole list again. On from the start |
 | Faster portraits and logos | Remembers where there is no custom picture for a person, club or tournament. On from the start |
 | Faster trophy boards | A club's details open quickly in a long career. The first time still takes a few seconds. On from the start |
-| Faster Scouting | Opening or filtering Scouting ranks each team once, not again for each of its players. Prices stay the same. On from the start |
+| Faster Scouting | Opening or filtering Scouting ranks each team once, not again for each of its players. After a search, filter or sort, the rows are drawn once and not twice. Prices stay the same. On from the start |
 | Skip the intro | Goes straight to the main menu when the game starts. Off from the start |
 
 ![The Speed page](assets/menu-speed.png)
@@ -233,7 +240,7 @@ If you update from an older version, the panels you had on that aren't in the ne
 | Organization, with the key events | M |
 | Featured match | S |
 | Today's matches, below any invitations to a practice match. On a day without matches, the invitations or the next tournaments | S, M, L |
-| Recent results. M also has the game's news about the MVP of a final | S, M |
+| Recent results. After a final, the MVP of the tournament is right below it, with their EMTV rating, K/D and maps there. Click the final to open the match, or the MVP to open the player. A Major, tier 1 and tier 2 each have a look of their own, which is lower at S. Lower tiers have one line of text | S, M |
 | ERS Global Ranking. S has only your own place, and the others have a second tab with a graph | S, M, L |
 | Squad ratings, with the numbers of Season below | M |
 | Season | S |
@@ -246,6 +253,8 @@ If you update from an older version, the panels you had on that aren't in the ne
 | How long the money lasts | S |
 
 Panels of other mods are in the bar too.
+
+**Another window size:** if you press Alt+Enter or the screen gets another shape while you play, Home is drawn again to fit.
 
 ### The game's own page
 
@@ -279,16 +288,18 @@ The ranking graph there has no lines about the stages of a Major, the teams just
 | Your ranking | Two tabs beside the title of the game's ERS Global Ranking. **Ranking** is the game's own list, and **Graph** takes its place while it is open. Home starts on Ranking and remembers which of the two you used last. Graph has your place or points over the last year, and how far you are from the stages of a Major. With **Teams around you** off, it also lists who is just above and below you. In first place it says how far ahead of second you are |
 | Teams around you | Adds the 10 teams closest to you to that graph. A thin line leads from the end of each line to the team's logo |
 | Coming up | What runs out or starts soon, with the days to go: contracts of players and staff in both teams, loans to and from your club, promises, and tournaments your teams are in. Shows six and opens the rest in a window. Click a row to open its page. You choose what to show and how many days ahead, from the start 180 for contracts and 60 for the rest. "Overdue" means the game is holding a contract or loan past its date, usually until a tournament is over. The CEO is left out, because the game renews that contract itself, and so are sponsors, because their contracts have no end date. Off from the start |
-| Loan watch | Your players on loan at other clubs and the ones you have on loan, with the club, matches played and EMTV rating there, the change in all trainable skills added up, and the day the loan ends. Worked out once a day, without qualifiers and scrims. Numbers from fewer than five maps are grey. The game doesn't keep what the skills were, so a loan that is already running counts from the first day the panel is on. Click a row to open the player. Hidden while there are no loans, but on an arranged Home it keeps its place and says so. Off from the start |
 | How long the money lasts | For how many months each budget covers its fixed monthly costs, in red under three months. Those costs are the wages at today's level, for everyone under contract. Wages is one line for both teams. If the academy has money of its own, that pays the academy's wages first, as in the game. The transfer, operating and marketing budgets have no fixed costs in the game. Income isn't counted, and neither are transfer and loan fees, travel, fines, the shop, or signings and raises still to come. On the game's own page, click a row to open Finances. Off from the start |
+| Loan watch | Your players on loan at other clubs and the ones you have on loan, with the club, matches played and EMTV rating there, the change in all trainable skills added up, and the day the loan ends. That day is red and says "no seat" if your player comes back within 14 days to a full squad. Worked out once a day, without qualifiers and scrims. Numbers from fewer than five maps are grey. The game doesn't keep what the skills were, so a loan that is already running counts from the first day the panel is on. Click a row to open the player. Hidden while there are no loans, but on an arranged Home it keeps its place and says so. Off from the start |
 
 ## Mail
 
 | Option | What it does |
 |---|---|
 | Staff contract reminders | An email 6, 3 and 1 months before a staff contract ends. The game already does this for players. On from the start |
+| Loan return warnings | An email when one of your players comes back from loan within 14 days and the squad will be full. Counts today's squad, agreed arrivals and loans that end by then, but not agreed sales. Once for each loan, and again only if a seat was free in between. On from the start |
 | Fill in counter-offers | Open a contract reply with the wage and length the player or staff member asked for. On from the start. You can edit the terms and you still press Send |
-| Rating in top 20 emails | The emails in January about the best players of the year show the EMTV rating and ADR of that year instead of points and match MVPs. **Top 20** below the medal opens the whole list, if **Hall of fame** under Ratings is on. On from the start. In a long career the game's own numbers can stay for a few seconds, until that year has been read |
+| Detailed top 20 emails | The emails in January about the best players of the year get a larger card, with a design of its own for each of the first three. It adds the EMTV rating, a trophy for each win (red for a Major, gold for tier 1 and silver for tier 2), the names of the MVP awards, the team's results, earlier top 20 places and the player's best rankings that year. Those compare only players with at least ten maps at Majors and tier 1 that year. They go down to 20th place, but the best three always show. Someone with fewer such maps has none. A click on the twenty marks opens the whole list with this player chosen, if **Hall of fame** under Ratings is on. On from the start. Off shows the game's own card. In a long career some of it can take a few seconds to appear, until that year has been read |
+| MVP emails | An email about the MVP when a tournament ends, with a card: EMTV rating, K/D, ADR, KAST, earlier MVP awards, and every match and map they played there. A team whose name is too long for its place has its short name there, with the full one in a tooltip. Click a result to open that match, or the player or a team to open their page. **Tournaments I play in** covers your main team and academy in any tier, and the two choices after it include those too. Starts as **Majors, tier 1 and mine**. **Never** only stops new emails, and older ones keep their card. Tournaments that ended before you had this get no email |
 | Watch my saved players | One email when something changes for players you starred in Scouting: put up for sale or loan, wants to leave, no club any more, or six months or less left on the contract. At most one a day for all of them, and each change is told once. What is already so at the first look after you star a player or turn this on isn't news. That look is on the next new day. Sale, loan and wanting to leave are left out while your scout can't see them. The end of a loan doesn't count. Off until you turn it on |
 | Transfer news | The game sends an email about other clubs' transfers every day. You can have one a week, or none. Starts as every day |
 | Delete read emails | After 7 to 90 days. Only emails you have read, and never one that still needs an answer. Off until you turn it on |
@@ -299,17 +310,16 @@ The ranking graph there has no lines about the stages of a Major, the teams just
 
 - **Rating closer to HLTV's:** the game's own rating hardly counts deaths. This one weighs kills, deaths, damage, KAST, multi-kills, opening kills and clutches much like HLTV does, and 1.00 is average. It shows on the player, match, tournament and statistics pages, and picks MVPs and the yearly top 20. Morale and prices keep using the game's own rating, so turning this off leaves no trace in your career, apart from prizes already given.
 - **Player career:** a page with everything a player has done. Click **Career** beside Statistics on any player's page, or right-click a player and choose **Career**. At the top are their photo, team, country, age and role, and what they won. Below that are five tabs:
-  - **Rating:** their EMTV rating, where 1.00 is average, and a box each for kills, deaths, damage, KAST, multi-kills, opening duels, clutches and AWP kills. It uses the last year they played in. The mark on each line is the average of everyone with at least ten maps that year. Green is clearly better than that, and red is worse. There is nothing about trading and utility, because the game doesn't record them for skipped matches. Clutches and AWP kills are missing for past years that an older version of Quality has read.
-  - **In depth:** their EMTV rating on each map, and rounds won on attack and defence, in pistol rounds and in clutches. It also shows how often they had the first kill or first death of a round, and how often it was the kill. Pick this year or the whole career. Everything is compared with the average of everyone with at least ten maps. Numbers from fewer than five maps or 20 rounds are grey, because they don't mean much yet. Rounds won are the team's, with the player in it. There is no rating for one side, pistol rounds or clutches, because the game keeps kills and damage for a whole map only. Qualifiers and scrims are left out, and a map counts on the day it was played. The first time, the page reads old maps month by month and says so. It only reads while this tab is open, and starts again after you load the career.
+  - **Rating:** their EMTV rating, where 1.00 is average, and a box each for kills, deaths, damage, KAST, multi-kills, opening duels, clutches and AWP kills. It uses the last year they played in. The mark on each line is the average of everyone with at least ten maps that year. Green is clearly better than that, and red is worse. There is nothing about trading and utility, because the game doesn't record them for skipped matches.  - **In depth:** their EMTV rating on each map, and rounds won on attack and defence, in pistol rounds and in clutches. It also shows how often they had the first kill or first death of a round, and how often it was the kill. Pick this year or the whole career. Everything is compared with the average of everyone with at least ten maps. Numbers from fewer than five maps or 20 rounds are grey, because they don't mean much yet. Rounds won are the team's, with the player in it. There is no rating for one side, pistol rounds or clutches, because the game keeps kills and damage for a whole map only. Qualifiers and scrims are left out, and a map counts on the day it was played. The first time, the page reads old maps month by month and says so. It only reads while this tab is open, and starts again after you load the career.
   - **Years:** a graph and a table with every year. All maps from a tournament count in the year it ends. In a long career the table fills in year by year the first time, and says so while it is still reading.
   - **Matches:** the last ten, with the score and their rating. Qualifiers and scrims are left out. A match from a past year has no tournament name, because looking that up takes too long.
   - **Accolades:** places in the yearly top 20, then MVP awards, Majors, tier 1 wins, tier 2 wins and second places in tier 2. The best top 20 place comes first, and everything else goes by year with the newest first. A click on the trophies at the top of the page opens it too. A top 20 place shows once its email is there.
-- **Hall of fame:** a page below Tournaments with the 30 best players of your career. The first three have a card with their photo, what they won and their best season. Their best top 20 places come first. Click a player to open their accolades. The list at the top of the page switches to the top 20 of any year.
-  - **Best players:** the order comes from points of Quality's own, as the game has no such list. A yearly top 20 gives 100 points for first place down to 20 for places 11 to 20. An MVP award gives 40 in a Major, 25 in tier 1 and 8 in tier 2. A title gives 30, 12 and 3. A season with at least 40 maps adds 2 points for every 0.01 its EMTV rating is above 1.00.
-  - **Top 20 of a year:** a card for each player, five at a time, with their photo, age and team that year, MVP awards, and where their team finished first to fourth in Majors, tier 1 and tier 2. The lines show the EMTV rating, kills per round, survived rounds, damage per round, KAST and K/D, with a mark at the average of that year. A place shows once its email is there.
-  - In a long career, teams, bars and fourth places fill in year by year the first time, and the page says so while it is still reading.
+- **Hall of fame:** a page below Tournaments with the 30 best players of your career. The first three have a card, and the others are in a table below. Click a player to see them on the right: how often they won what, their places in the yearly top 20, every title and MVP award, and their best season compared with that year's average. **More info** opens their page, and a click on the trophies opens their accolades. The years at the top switch to the top 20 of that year. More than five years are in a list behind them.
+  - **Best players:** the order comes from points of Quality's own, as the game has no such list. A yearly top 20 gives 100 points for first place down to 20 for places 11 to 20. An MVP award gives 40 in a Major, 25 in tier 1 and 8 in tier 2. A title gives 30, 12 and 3. A season with at least 40 maps adds 2 points for every 0.01 its EMTV rating is above 1.00. Point at **Points** or at the line below the table to read this in the game.
+  - **Top 20 of a year:** the EMTV rating, K/D, maps, MVP awards and titles of all twenty that year. Titles are Majors, tier 1 and tier 2 together, and a small red trophy means that a Major is among them. The second column compares with the year before: up or down, **new** for someone who was never in a top 20, and **back** for someone who was, but not last year. On the right are the age and team that year, and where the team finished first to fourth in Majors, tier 1 and tier 2. The lines show the EMTV rating, kills per round, survived rounds, damage per round, KAST and K/D, with a mark at the average of that year. A place shows once its email is there.
+  - In a long career, teams, numbers and fourth places fill in year by year the first time, and the page says so while it is still reading.
 - **New Statistics page:** takes the place of the game's Statistics page. Open it with **Statistics** in the list on the left, as before.
-  - **To filter**, use the lists at the top. **Events** is the kind of tournament: Majors and tier 1, all events, or one tier. **Time** goes from the last 3 months to the whole career, or to one past year. **LAN or online** is where it was played, and **At least** is how many maps someone needs. It starts with Majors and tier 1 in the last 12 months. **Automatic** asks for a quarter of the most maps anyone has, but at least 3 and at most 30. Your choices stay until you open a career again.
+  - **To filter**, use the lists at the top. **Events** is the kind of tournament: Majors and tier 1, all events, or one tier. **Time** goes from the last 3 months to the whole career, or to one past year. **LAN or online** is where it was played, and **At least** is how many maps someone needs. It starts with Majors and tier 1 in the last 12 months. **Automatic** asks for a quarter of the most maps anyone has, but at least 3 and at most 30. Your choices stay until you open a career again, also over New Year.
   - **To get the game's own page back**, open **Settings**, **Quality**, **Ratings** and turn **New Statistics page** off. Its ERS graph is then there again, with the **Whole career** and **Overview** buttons beside it.
   - Qualifiers and scrims are left out. Years before the last one are added up the first time you ask for them, and the page says so. After that they are kept with your career. In the first two weeks with the mod this can happen again. A logo beside a player is the last team they played for in these tournaments.
   - **Overview:** the ten best players and teams by EMTV rating, and who leads in kills, damage, KAST, headshots, opening duels, clutches and AWP kills, and among those aged 21 or younger. Click a player to open their Statistics tab, a team to see it under Teams, or a leader to see the whole list in that order. Headshots need 50 kills, and opening duels and clutches 20 tries.
@@ -351,7 +361,7 @@ The ranking graph there has no lines about the stages of a Major, the teams just
 
 **Hall of fame:**
 
-![A card for each of the three best players](assets/hall-of-fame.png)
+![Cards for the three best players, a table with the others, and the chosen player on the right](assets/hall-of-fame.png)
 
 **ERS history**, with the mouse over June 2028:
 

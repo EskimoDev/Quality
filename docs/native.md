@@ -59,7 +59,10 @@ In the examples below, `box` is the room you get from `Panel.Box`. Names such as
 | [`Bubble`](#a-bubble) | A small box in front of the page, with a panel in it | The width you give it |
 | [`Graph`](#a-graph) | A curve over bars | 540 x 250 |
 | [`Stars`, `Meter`](#stars-and-meters) | A rating, and a share | 62 x 16, and 208 x 20 |
-| [`Photo`, `Logo`, `Flag`](#pictures-and-player-cards) | Pictures | 60 x 60 |
+| [`Box`](#words-and-boxes) | A flat colour behind other parts | The size you give it |
+| `Fade` | A colour that is solid on one side and gone on the other | The size you give it |
+| `Arrow` | A small triangle up or down, in the colour of a `Tone` | 10 x 8 |
+| [`Photo`, `Logo`, `Flag`, `Picture`](#pictures-and-player-cards) | Pictures | 60 x 60 |
 | [`PlayerCard`](#pictures-and-player-cards) | As on Squad | 274 x 416 |
 
 Anything the player sets has a `Value` you can read and change. `Stars` and `Meter` have one too. `PageNumbers` has `Page` and `Pages` instead. Changing any of them from code doesn't call your action.
@@ -128,10 +131,13 @@ void Fill(int page)
 
 ![A page with a search box, a table and page numbers](assets/native-page.png)
 
-- Columns, cells and sorting work as in [a table the player can sort](menu#a-table-the-player-can-sort). Leave out the `Sorting` for a fixed order. Columns to the right are centred, as in the game. `FitText` does nothing here.
+- Columns, cells and sorting work as in [a table the player can sort](menu#a-table-the-player-can-sort). Leave out the `Sorting` for a fixed order. Columns to the right are centred, as in the game.
 - A click on a title sorts only the rows that are in the table now. With page numbers, sort `found` yourself first.
-- `marked: true` lights a row up the way the game marks the chosen one.
-- The titles are 40 high and each row 42. `table.Height` is what it takes now. Twenty rows need 880.
+- `marked: true` lights a row up the way the game marks the chosen one. If a click chooses a row, set `table.Marked` to its number instead, counted from 0. That only moves the light, and nothing is drawn again.
+- `new Cell(player.Nick) { Below = fullName }` adds the game's small second line. `Ink` gives a text a colour of your own.
+- For a table in a fixed order, give `new TableOptions { SortedBy = 1, RowHeight = 40f, FramedRows = 17 }` instead of a `Sorting`. `SortedBy` puts the game's line below that title. `FramedRows` puts the game's box with its corners behind that many rows, also while there are fewer.
+- `table.Title(1)` is a title, for a `Tooltip` or a picture beside it. `table.Rows` are the rows, to put things of your own in.
+- The titles are 40 high and each row 42, unless you set `RowHeight`. `table.Height` is what it takes now. Twenty rows need 880.
 - A row takes about a millisecond, so show up to 20 at a time and put `PageNumbers` below. `Clear()` empties the table for the next page.
 - `PageNumbers` counts from 1. If the number of pages changes, set `Pages`. With fewer pages than before, the last one opens.
 - If something above the table changes, fill only the table again.
@@ -164,7 +170,9 @@ NativeUi.Meter(frame.Rect, 0.85f).Place(16, 60);
 
 - `Text` wraps at the width you give it. Without one it stays on one line up to 1000 wide.
 - Both have a `Text` you can change. Neither makes more room by itself.
-- `Panel` is only the box. Put parts in its `Rect`, below the title, which is about 40 high. It is not the [panel](menu#tables-and-bars) that draws tables for you.
+- `Panel` is only the box. Put parts in its `Rect`, below the title, which is about 40 high. It is not the [panel](menu#tables-and-bars) that draws tables for you. To draw one of those inside, use `Panel.DrawIn` with a part you have given a width. It returns the height it needs.
+- `Fade` is a `Box` that gets clear towards the right, or towards the left with `solidLeft: false`. `Arrow` says that something went up or down: `NativeUi.Arrow(box, up: true, Tone.Good).Place(0, 8)`.
+- `Clickable` lets the player click a part that isn't a button: `NativeUi.Text(box, "More").Clickable(ShowMore)`.
 
 ## A bubble
 
@@ -217,6 +225,7 @@ NativeUi.PlayerCard(box, player, left: ($"Age {player.Age}", ButtonColor.Cyan)).
 ```
 
 - With `open: true`, a click on a photo or logo opens that page.
+- `Picture` shows the picture of a cell, such as `Cell.TournamentLogo(key)` or `Cell.Honour(honour)`, or one from inside your mod: `NativeUi.Picture(box, typeof(Plugin).Assembly, "cup.png")`. Embed it with a `LogicalName`, as for the [icon of a page](stats#a-page-of-your-own). It is loaded once.
 - `PlayerCard` has a photo, flag, role, name and stars, and room for two badges of yours: `left` and `right`. A click on the photo opens the player's page, unless you give it an `onClick`.
 - A copied card has no buttons to change the squad.
 - Cards take a moment to make. For a whole line-up, `Photos` of a [panel](menu#parts-for-a-page) is quicker.
