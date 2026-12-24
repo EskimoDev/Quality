@@ -32,6 +32,20 @@ public sealed class ModPage
     /// <summary>The team this page was opened for, or null.</summary>
     public DataTeam? Team { get; internal set; }
 
+    /// <summary>
+    /// Draws the page on an area of this size instead of one that scrolls, from the top left corner of the window and without a margin. The
+    /// game's own pages have about 1617 by 980. If the window has less room, everything gets smaller.
+    /// </summary>
+    public Vector2? Canvas { get; set; }
+
+    /// <summary>
+    /// Work that goes on while the page is open, such as counting something long. Runs once a frame, so stop after a few milliseconds and
+    /// return true if there is more. After false it rests until the page is drawn again.
+    /// </summary>
+    public Func<bool>? Work { get; set; }
+
+    internal bool IsWorking;
+
     /// <summary>Opens the page, as a click on the left would.</summary>
     public void Open()
     {
@@ -59,8 +73,9 @@ public static class ModPages
 {
     internal static readonly List<ModPage> All = new();
     private static ModPage? _shown;
+    private static readonly PageSize Size = new(); // Of the open one.
     private static IntPtr _drawnParams;
-    private static (long Day, int Career, int Changes) _drawnFor;
+    private static (long Day, int Career, int Changes, int Watched) _drawnFor;
     private static readonly Dictionary<RectTransform, float> MenuHeights = new();
     private static RectTransform? _highlighted;
 
@@ -315,12 +330,21 @@ public static class ModPages
         var parameters = windows._currentWindowParams;
         var pointer = parameters?.Pointer ?? IntPtr.Zero;
         var opened = page != _shown || pointer != _drawnParams;
-        if (!IsDue(opened, page.Stale, ref _drawnFor)) return;
+        if (page.Window != null && Size.HasChanged(page.Window.GetComponent<RectTransform>(), opened)) page.Stale = true;
+        if (!IsDue(opened, page.Stale, ref _drawnFor))
+        {
+            if (!page.IsWorking || Skips.IsSkipping) return;
+            page.IsWorking = false; // Also if it throws.
+            Ui.Safely($"the work of the page {page.Name}", () => page.IsWorking = page.Work!());
+            return;
+        }
+        page.IsWorking = page.Work != null;
         (page.Player, page.Team, page.Stale, _shown, _drawnParams) = (parameters?.TryCast<DataPlayer>(), parameters?.TryCast<DataTeam>(), false, page, pointer);
         try
         {
             windows._nameWindow.text = page.Title(page);
-            page.Content = Fill(page.Window!.GetComponent<RectTransform>(), opened ? null : page.Content, panel => page.Draw(page, panel));
+            var window = page.Window!.GetComponent<RectTransform>();
+            page.Content = page.Canvas is { } size ? Fill(window, size, panel => page.Draw(page, panel)) : Fill(window, opened ? null : page.Content, panel => page.Draw(page, panel));
         }
         catch (Exception e) { Plugin.Logger.LogError($"{page.ModId}: the page {page.Name} failed: {e}"); }
     }
@@ -328,7 +352,7 @@ public static class ModPages
     /// <summary>Whether what is on the open page has to be drawn now. If so, everything is ready for it.</summary>
     /// <param name="opened">It wasn't on screen before, or is about someone else now.</param>
     /// <param name="stale">Something else changed it.</param>
-    private static bool IsDue(bool opened, bool stale, ref (long Day, int Career, int Changes) drawnFor)
+    private static bool IsDue(bool opened, bool stale, ref (long Day, int Career, int Changes, int Watched) drawnFor)
     {
         var now = Now;
         if (!opened && (Skips.IsSkipping || !stale && now == drawnFor)) return false;
@@ -338,7 +362,7 @@ public static class ModPages
     }
 
     /// <summary>A page is drawn again when any of this changes.</summary>
-    internal static (long Day, int Career, int Changes) Now => (GlobalValues.CurrentDate.Date.Ticks, GameEvents.Career, GameEvents.Changes);
+    internal static (long Day, int Career, int Changes, int Watched) Now => (GlobalValues.CurrentDate.Date.Ticks, GameEvents.Career, GameEvents.Changes, WatchedMaps.Version);
 
     /// <summary>Call it before drawing a page.</summary>
     internal static void GetReady()
@@ -364,6 +388,18 @@ public static class ModPages
         draw(panel);
         Ui.SetHeight(content, Math.Max(height, panel.Height + Below));
         content.anchoredPosition = new Vector2(content.anchoredPosition.x, scrolled);
+        return content;
+    }
+
+    /// <summary>Draws a page with a fixed size, in place of what was in the window.</summary>
+    private static RectTransform Fill(RectTransform window, Vector2 size, Action<Panel> draw)
+    {
+        Clear(window);
+        var content = Ui.Empty(window, "Content");
+        Ui.Place(content, 0f, 0f, size.x, size.y);
+        var scale = Mathf.Min(1f, window.rect.width / size.x, window.rect.height / size.y);
+        content.localScale = new Vector3(scale, scale, 1f);
+        draw(new Panel(content, size.x));
         return content;
     }
 

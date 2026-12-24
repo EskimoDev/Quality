@@ -95,7 +95,7 @@ internal static class PageLayoutTests
             Check(Mathf.Abs((spacerHeights[i] - spacers[i].rect.height) - (spacerHeights[0] - spacers[0].rect.height)) < 0.01f, "the spacers shrank by different amounts");
 
         Check(GamePages.Open(Hall), "Hall of fame could not be clicked");
-        yield return Wait.Until(() => GamePages.Current == Hall && Active<RectTransform>().Any(r => r.name == "Dropdown" && r.GetComponent<StyledDropdown>() != null), "the Hall of fame page", 10f);
+        yield return Wait.Until(() => GamePages.Current == Hall && HallOfFameTests.Parts("Tab Best players").Length == 1, "the Hall of fame page", 10f);
         CheckHighlight(hall.GetComponent<RectTransform>());
         yield return Wait.Pause(0f);
         var beforeEscape = $"Quality menu open: {ModMenu.IsOpen}, popup active: {GamePages.IsCovered()}, shared list open: {StyledDropdown.IsListOpen}, back entries: {MainWindows._instance._historyBack.Count}";

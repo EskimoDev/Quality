@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using QualityLib;
 
 namespace Quality;
@@ -11,9 +12,11 @@ internal sealed class StatFilters
     private static readonly EventTiers[] Kinds = { EventTiers.Big, EventTiers.All, EventTiers.Major, EventTiers.Tier1, EventTiers.Tier2, EventTiers.Tier3 | EventTiers.Tier4 };
     private static readonly int[] Months = { 12, 0, 3, 6 }; // 0 is this year.
     private static readonly int[] Least = { 0, 10, 20, 50, 1 }; // 0 is automatic.
+    private static readonly int WholeCareer = Months.Length;
 
     private readonly EventTiers _start;
-    private int _kind, _time, _place, _least;
+    private int _kind, _place, _least;
+    private int _time; // A place in Months, WholeCareer or a past year. Not the place in the list, as that gets another year at New Year.
 
     /// <param name="start">The kind of tournaments it starts with.</param>
     internal StatFilters(EventTiers start)
@@ -25,8 +28,9 @@ internal sealed class StatFilters
 
     private void Reset() => (_kind, _time, _place, _least) = (Array.IndexOf(Kinds, _start), 0, 0, 0);
 
-    /// <summary>The past years of this career, newest first.</summary>
-    private static List<int> PastYears => Enumerable.Range(Statistics.FirstYear, Math.Max(0, Seasons.ThisYear - Statistics.FirstYear)).Reverse().ToList();
+    /// <summary>What <see cref="_time"/> can be, in the order of the list. The past years of this career come newest first.</summary>
+    private static List<int> Times => Enumerable.Range(0, Months.Length)
+        .Concat(Enumerable.Range(Statistics.FirstYear, Math.Max(0, Seasons.ThisYear - Statistics.FirstYear)).Reverse()).Append(WholeCareer).ToList();
 
     /// <summary>What the filters ask for now.</summary>
     internal StatsQuestion Question
@@ -34,11 +38,10 @@ internal sealed class StatFilters
         get
         {
             var today = new DateTime(GlobalValues.CurrentDate.Ticks).Date;
-            var years = PastYears;
             var (from, to) = (new DateTime(today.Year, 1, 1), today);
             if (_time < Months.Length) { if (Months[_time] is > 0 and var months) from = today.AddMonths(-months); }
-            else if (_time - Months.Length is var at && at < years.Count) (from, to) = (new(years[at], 1, 1), new(years[at], 12, 31));
-            else from = new(Statistics.FirstYear, 1, 1);
+            else if (_time == WholeCareer) from = new(Statistics.FirstYear, 1, 1);
+            else (from, to) = (new(_time, 1, 1), new(_time, 12, 31));
             return new(from, to) { Tiers = Kinds[_kind], Place = (EventPlace)_place };
         }
     }
@@ -47,8 +50,11 @@ internal sealed class StatFilters
     internal (string Label, IReadOnlyList<string> Choices, int Current, Action<int> Pick) Events(string label = "") =>
         (label, new[] { T("Majors and tier 1"), T("All events"), T("Majors"), T("Tier 1"), T("Tier 2"), T("Tier 3 and 4") }, _kind, at => _kind = at);
 
-    internal (string Label, IReadOnlyList<string> Choices, int Current, Action<int> Pick) Time(string label = "") =>
-        (label, new[] { T("Last 12 months"), T("This year"), T("Last 3 months"), T("Last 6 months") }.Concat(PastYears.Select(y => $"{y}")).Append(T("Whole career")).ToList(), _time, at => _time = at);
+    internal (string Label, IReadOnlyList<string> Choices, int Current, Action<int> Pick) Time(string label = "")
+    {
+        var (times, months) = (Times, new[] { T("Last 12 months"), T("This year"), T("Last 3 months"), T("Last 6 months") });
+        return (label, times.Select(t => t < months.Length ? months[t] : t == WholeCareer ? T("Whole career") : $"{t}").ToList(), times.IndexOf(_time), at => _time = times[at]);
+    }
 
     internal (string Label, IReadOnlyList<string> Choices, int Current, Action<int> Pick) Places(string label = "") =>
         (label, new[] { T("LAN and online"), T("LAN"), T("Online") }, _place, at => _place = at);
@@ -91,8 +97,8 @@ internal sealed record StatNumber(string Label, Func<PlayerLine, double?> Of, Fu
 /// <summary>Everyone with enough maps, to compare one player with them.</summary>
 internal sealed class StatCrowd
 {
-    private const int MostKept = 4; // One for the page and one for a player's tab, each with another one to compare with.
-    private static readonly List<(StatsAnswer Answer, int Needed, StatCrowd Crowd)> Kept = new();
+    // By how many maps someone needs. They go together with the answer, or this would keep those of earlier days and closed careers.
+    private static readonly ConditionalWeakTable<StatsAnswer, Dictionary<int, StatCrowd>> Kept = new();
 
     private readonly List<PlayerLine> _everyone;
     private readonly PlayerLine _total;
@@ -101,11 +107,8 @@ internal sealed class StatCrowd
     /// <summary>The same one for as long as the numbers are the same, as this goes through everyone.</summary>
     internal static StatCrowd Of(StatsAnswer answer, int needed)
     {
-        if (Kept.FirstOrDefault(k => ReferenceEquals(k.Answer, answer) && k.Needed == needed).Crowd is { } known) return known;
-        if (Kept.Count >= MostKept) Kept.RemoveAt(0);
-        var crowd = new StatCrowd(answer, needed);
-        Kept.Add((answer, needed, crowd));
-        return crowd;
+        var crowds = Kept.GetOrCreateValue(answer);
+        return crowds.TryGetValue(needed, out var known) ? known : crowds[needed] = new StatCrowd(answer, needed);
     }
 
     private StatCrowd(StatsAnswer answer, int needed)

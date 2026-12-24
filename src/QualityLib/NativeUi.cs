@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
@@ -149,16 +150,28 @@ public static class NativeUi
     /// </summary>
     public static T Tooltip<T>(this T part, string text) where T : NativePart
     {
-        // The mouse only notices things that can be clicked or say that they catch it.
-        if (!part.Rect.GetComponentsInChildren<Graphic>(true).Any(g => g.raycastTarget))
-        {
-            var catcher = part.Rect.GetComponent<Graphic>();
-            if (catcher == null) (catcher = part.Rect.gameObject.AddComponent<Image>()).color = Color.clear;
-            catcher.raycastTarget = true;
-        }
+        CatchMouse(part);
         var tip = part.Rect.GetComponent<StatusTooltip>() ?? part.Rect.gameObject.AddComponent<StatusTooltip>();
         tip.SetStatus(text);
         return part;
+    }
+
+    /// <summary>Lets the player click a part that isn't a button, such as a text or a picture.</summary>
+    public static T Clickable<T>(this T part, Action onClick) where T : NativePart
+    {
+        CatchMouse(part);
+        var button = part.Rect.GetComponent<Button>() ?? part.Rect.gameObject.AddComponent<Button>();
+        button.onClick.AddListener((UnityAction)(() => Ui.Safely("a click", onClick)));
+        return part;
+    }
+
+    /// <summary>The mouse only notices things that can be clicked or say that they catch it.</summary>
+    private static void CatchMouse(NativePart part)
+    {
+        if (part.Rect.GetComponentsInChildren<Graphic>(true).Any(g => g.raycastTarget)) return;
+        var catcher = part.Rect.GetComponent<Graphic>();
+        if (catcher == null) (catcher = part.Rect.gameObject.AddComponent<Image>()).color = Color.clear;
+        catcher.raycastTarget = true;
     }
 
     /// <summary>A button. Without a width in <see cref="Place{T}"/> it is as wide as its caption needs.</summary>
@@ -454,6 +467,32 @@ public static class NativeUi
         return new(rect, native, caption);
     }
 
+    /// <summary>A flat background for a custom row or a picture.</summary>
+    public static NativePart Box(Transform into, Color color)
+    {
+        var rect = Ui.Box(into, "Background", color);
+        rect.GetComponent<Image>().raycastTarget = false;
+        return new(rect, false);
+    }
+
+    /// <summary>A background that is solid on one side and gone on the other, for example to lead from a picture to the words beside it.</summary>
+    /// <param name="solidLeft">Which side is solid.</param>
+    public static NativePart Fade(Transform into, Color color, bool solidLeft = true)
+    {
+        var rect = Ui.Empty(into, "Fade");
+        Ui.Layer(rect, "Colour", Look.FadeRight, color).localScale = new Vector3(solidLeft ? 1f : -1f, 1f, 1f);
+        return new(rect, false);
+    }
+
+    /// <summary>A small triangle, for example beside a number that went up or down.</summary>
+    public static NativePart Arrow(Transform into, bool up, Tone tone = Tone.Normal)
+    {
+        var rect = Ui.Empty(into, up ? "Arrow up" : "Arrow down");
+        Native.Size(rect, 10f, 8f);
+        Ui.Layer(rect, "Colour", Look.Arrow, QualityLib.Panel.Color(tone)).localScale = new Vector3(1f, up ? 1f : -1f, 1f);
+        return new(rect, false);
+    }
+
     /// <summary>The dark box the game puts graphs and lists in, with a title strip if you give it a title.</summary>
     public static NativePart Panel(Transform into, string? title = null)
     {
@@ -508,6 +547,13 @@ public static class NativeUi
     {
         Ready();
         return new NativeTable(into, width, columns, sorting);
+    }
+
+    /// <summary>The same in a fixed order, with settings of its own.</summary>
+    public static NativeTable Table(Transform into, float width, Column[] columns, TableOptions options)
+    {
+        Ready();
+        return new NativeTable(into, width, columns, null, options);
     }
 
     /// <summary>Opens an empty window like the game's own, with a title and a cross. Put your parts in its <see cref="NativeWindow.Content"/>.</summary>
@@ -691,12 +737,38 @@ public static class NativeUi
     /// <param name="country">As in <c>player.Country</c>.</param>
     public static NativePart Flag(Transform into, string country) => Picture(into, ImageLoaderType.FLAG, country, null);
 
+    /// <summary>The picture of a cell in any size, such as a badge from <see cref="Cell.Honour"/> or <see cref="Cell.TournamentLogo"/>.</summary>
+    public static NativePart Picture(Transform into, Cell cell)
+    {
+        var image = NewPicture(into);
+        if (cell.HasPicture) QualityLib.Panel.Show(image, cell);
+        else image.enabled = false;
+        return new(image.rectTransform, true);
+    }
+
+    private static readonly Dictionary<(Assembly, string), Sprite?> Embedded = new();
+
+    /// <summary>A picture from inside your mod's DLL. It is loaded once, when it is first needed. Without it, nothing is shown.</summary>
+    /// <param name="from">Your mod, as in <c>typeof(Plugin).Assembly</c>.</param>
+    /// <param name="name">Its <c>LogicalName</c> in your project file.</param>
+    public static NativePart Picture(Transform into, Assembly from, string name)
+    {
+        if (!Embedded.TryGetValue((from, name), out var sprite)) Embedded[(from, name)] = sprite = Pictures.Load(from, name);
+        return Picture(into, new Cell("") { Sprite = sprite });
+    }
+
     private static NativePart Picture(Transform into, ImageLoaderType kind, string id, Action? onClick)
+    {
+        var image = NewPicture(into);
+        Show(image, kind, id, onClick);
+        return new(image.rectTransform, true);
+    }
+
+    private static Image NewPicture(Transform into)
     {
         var rect = Ui.Empty(into, "Picture");
         Native.Size(rect, 60f, 60f);
-        Show(rect.gameObject.AddComponent<Image>(), kind, id, onClick);
-        return new(rect, true);
+        return rect.gameObject.AddComponent<Image>();
     }
 
     private static void Show(Image image, ImageLoaderType kind, string id, Action? onClick)

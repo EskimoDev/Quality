@@ -68,6 +68,8 @@ public sealed class Plugin : BasePlugin
         GraphCardTests.Register();
         PlayerCareerTests.Register();
         HallOfFameTests.Register();
+        TopPlayerEmailTests.Register();
+        MvpEmailTests.Register();
         TeamPageTests.Register();
         RosterTests.Register();
         RosterBenchTests.Register();
@@ -82,6 +84,7 @@ public sealed class Plugin : BasePlugin
         NextVersionTests.Register();
         NativeTests.Register();
         AcademyClosingTests.Register();
+        AcademyPromiseTests.Register();
         ScoutReportTests.Register();
         TacticResultTests.Register();
         PlayerInDepthTests.Register();
@@ -89,12 +92,17 @@ public sealed class Plugin : BasePlugin
         PlayerSearchTests.Register();
         LoanWatchTests.Register();
         LoanContractDateTests.Register();
+        LoanSeatTests.Register();
+        RetiringNoticeTests.Register();
+        MissedNoticeTests.Register();
+        ClosedOfferTests.Register();
         TournamentMvpGoalTests.Register();
         OpenHomeTests.Register();
         SquadInPlaceTests.Register();
         RunwayTests.Register();
         PersonMenuTests.Register();
         ScoutingSpeedTests.Register();
+        ScoutingOnceTests.Register();
         TranslationTests.Register();
         SmallFixTests.Register();
         WelcomeTests.Register();
@@ -109,6 +117,10 @@ public sealed class Plugin : BasePlugin
         HomeListTests.Register();
         HomeEditorTests.Register();
         HomeCarryOverTests.Register();
+        HomeResizeTests.Register();
+        StatisticsReviewTests.Register();
+        YearAwardTests.Register();
+        MemoryTests.Register();
         Bench.Register(new Harmony(Id + ".bench"));
         new Harmony(Id).CreateClassProcessor(typeof(Runner)).Patch();
         Logger.LogInfo("Ready.");

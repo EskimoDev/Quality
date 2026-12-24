@@ -18,6 +18,20 @@ msgstr "academie la orice vârstă"
 msgid "academy closing"
 msgstr "închiderea academiei"
 
+#: AcademyPromises.cs
+msgid "Move to the academy?"
+msgstr "Mutare la academie?"
+
+#. {0} = LinkFormatter.DisplayName(player)
+#: AcademyPromises.cs
+msgid "Moving {0} to the academy cancels what you promised:"
+msgstr "Mutarea la academie ({0}) anulează ce ai promis:"
+
+#. {0} = what, {1} = new DateTime(promise.FinishDate.Ticks)
+#: AcademyPromises.cs
+msgid "{0} (until {1})"
+msgstr "{0} (până la {1})"
+
 #: Autosaves.cs
 msgid "fewer autosaves"
 msgstr "mai puține salvări automate"
@@ -284,6 +298,22 @@ msgstr "interes datorat formei în creștere"
 msgid "contract expiry interest"
 msgstr "interes datorat contractului pe final"
 
+#: ClosedOffers.cs
+msgid "emails about offers that close without an answer"
+msgstr "email-urile despre ofertele care se închid fără răspuns"
+
+#. Email
+#. {0} = LinkFormatter.DisplayName(player)
+#: ClosedOffers.cs
+msgid "Your offer for {0} is closed"
+msgstr "Oferta ta pentru {0} s-a închis"
+
+#. Email
+#. {0} = Emails.Link(player)
+#: ClosedOffers.cs
+msgid "The contract of {0} ended before the club answered your offer. The offer is closed, and the player is a free agent now."
+msgstr "{0}: contractul s-a încheiat înainte ca clubul să răspundă la oferta ta. Oferta s-a închis, iar jucătorul a devenit jucător liber."
+
 #: ContractRenewals.cs
 msgid "Player"
 msgstr "Jucător"
@@ -371,6 +401,10 @@ msgstr "sfârșitul zilei"
 #: DayAdvance.cs
 msgid "the start of a day"
 msgstr "începutul zilei"
+
+#: EmailCards.cs
+msgid "cards in emails"
+msgstr "cardurile din email-uri"
 
 #: Emails.cs
 msgid "emails"
@@ -1104,6 +1138,10 @@ msgid "signing events for mods"
 msgstr "evenimente de semnare pentru mod-uri"
 
 #: Plugin.cs
+msgid "the question about promises before a move to the academy"
+msgstr "întrebarea despre promisiuni înainte de mutarea la academie"
+
+#: Plugin.cs
 msgid "saved data for mods"
 msgstr "date salvate pentru mod-uri"
 
@@ -1176,6 +1214,19 @@ msgstr "Copiat. Acum îl poți lipi."
 msgid "RATING {0}"
 msgstr "RATING {0}"
 
+#: RetiringNotice.cs
+msgid "the line about players who retire"
+msgstr "linia despre jucătorii care se retrag"
+
+#. {0} = day
+#: RetiringNotice.cs
+msgid "Has announced retirement, retires on {0}"
+msgstr "Și-a anunțat retragerea, se retrage pe {0}"
+
+#: RetiringNotice.cs
+msgid "Has announced retirement"
+msgstr "Și-a anunțat retragerea"
+
 #: ScoutReports.cs
 msgid "what the scout reports on"
 msgstr "conținutul rapoartelor scouterului"
@@ -1184,7 +1235,7 @@ msgstr "conținutul rapoartelor scouterului"
 msgid "Nobody I can recommend fits what you asked for, so this is my usual list."
 msgstr "Nimeni dintre cei pe care îi pot recomanda nu corespunde cerințelor tale, așa că aceasta este lista mea obișnuită."
 
-#: ScoutingPrices.cs
+#: ScoutingPrices.cs ScoutingRows.cs
 msgid "faster Scouting"
 msgstr "Scouting mai rapid"
 

@@ -16,11 +16,15 @@ internal sealed class Mail
     private readonly ConfigEntry<News> _transfers;
     private readonly ConfigEntry<int> _delete;
     private readonly SavedPlayers _saved;
+    private readonly LoanSeats _seats;
+    private readonly TopPlayerCards _cards;
+    private readonly MvpEmails _mvps;
 
     internal Mail(ConfigFile file, HallOfFame hall)
     {
         const string s = "Mail";
         _saved = new(file, s);
+        _seats = new(file, s);
         _staff = file.Bind(s, "StaffContractReminders", true, "Sends an email 6, 3 and 1 months before a staff contract ends.");
         _counterOffers = file.Bind(s, "FillCounterOffers", true, "Fills in the terms a player or staff member asked for.");
         _counterOffers.SettingChanged += (_, _) => Negotiations.FillCounterOffers = _counterOffers.Value;
@@ -29,19 +33,27 @@ internal sealed class Mail
         _delete = file.Bind(s, "DeleteReadAfter", 0, "Deletes emails you have read after this many days. 0 keeps them.");
         _transfers.SettingChanged += (_, _) => Apply();
         Apply();
-        _topPlayers = file.Bind(s, "TopPlayerRating", true, "Shows the EMTV rating and ADR in the emails about the yearly top 20, and a button that opens that top 20.");
-        TopPlayerEmails.AddButton(Plugin.Id, T("Top 20"), hall.Open, () => _topPlayers.Value && hall.IsOn);
-        _topPlayers.SettingChanged += (_, _) => TopPlayerEmails.ShowRating = _topPlayers.Value;
-        TopPlayerEmails.ShowRating = _topPlayers.Value;
+        _topPlayers = file.Bind(s, "TopPlayerRating", true, "Shows a larger card with the player's whole season in the emails about the yearly top 20.");
+        _cards = new(hall);
+        _topPlayers.SettingChanged += (_, _) => ShowCards();
+        ShowCards();
+        _mvps = new(file, s);
         DayAdvance.After(Plugin.Id, NewDay);
     }
+
+    private void ShowCards() => TopPlayerEmails.Draw = _topPlayers.Value ? _cards.Draw : null;
 
     private void Apply() => TransferNews.Days = _transfers.Value switch { News.Weekly => 7, News.Never => 0, _ => 1 };
 
     internal void AddPage() => ModMenu.Page(Plugin.Id, "Quality").SubPage(T("Mail"))
         .Toggle(T("Staff contract reminders"), _staff, T("An email 6, 3 and 1 months before a staff contract ends, in both teams. The game already does this for players."))
+        .Toggle(T("Loan return warnings"), _seats.On, T($"An email when one of your players comes back from loan within {LoanSeats.Days} days and the squad will be full. The game would release them for nothing."))
         .Toggle(T("Fill in counter-offers"), _counterOffers, T("Start with the wage and contract length they asked for. You can still edit the offer before sending it."))
-        .Toggle(T("Rating in top 20 emails"), _topPlayers, T("The EMTV rating and ADR of that year instead of points and match MVPs, and a button to the whole top 20 if Hall of fame is on."))
+        .Toggle(T("Detailed top 20 emails"), _topPlayers, T("The emails about the yearly top 20 show the player's whole season: EMTV rating, trophies, MVP awards, results and rankings. A click on the twenty marks opens that top 20 if Hall of fame is on. Off shows the game's own card."))
+        .EnumChoice(T("MVP emails"), _mvps.For, v => v switch
+        {
+            MvpEmails.Which.Never => T("Never"), MvpEmails.Which.Mine => T("Tournaments I play in"), MvpEmails.Which.All => T("All from tier 2 up"), _ => T("Majors, tier 1 and mine"),
+        }, T("An email about the MVP when a tournament ends, with every map they played there. Mine are those your main team or academy takes part in, in any tier."))
         .Toggle(T("Watch my saved players"), _saved.On, T("At most one email a day when a player you starred in Scouting is put up for sale or loan, wants to leave, loses their club or has six months or less left on the contract. Leaves out what your scout can't see."))
         .EnumChoice(T("Transfer news"), _transfers, v => v switch { News.Weekly => T("Once a week"), News.Never => T("Never"), _ => T("Every day") },
             T("The game sends an email about other clubs' transfers every day. Once a week puts them all in one."))

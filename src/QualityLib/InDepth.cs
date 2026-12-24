@@ -111,7 +111,7 @@ public static class InDepth
         // Enough for the matches of one day, so a page that was complete stays so.
         try { ReadOn(budget: 10); }
         catch (Exception e) { Fail(e); throw; }
-        if (!wholeCareer) return _thisYear;
+        if (!wholeCareer || _before.Count == 0) return _thisYear; // In the first year they are the same, so there is no need for a copy.
         if (_both == null)
         {
             _both = new();

@@ -61,9 +61,10 @@ internal static class WatchedMaps
         // Each month costs a noticeable moment, and older ones hardly change what is shown now.
         if (kept.LookedBackTo <= today.AddYears(-1)) return;
 
-        var from = kept.LookedBackTo.AddMonths(-1);
+        var (from, before) = (kept.LookedBackTo.AddMonths(-1), Version);
         AddMissing(from, kept.LookedBackTo);
         kept.LookedBackTo = from;
+        if (Version != before) Seasons.ReadAgain(from.Year);
     }
 
     /// <summary>

@@ -84,13 +84,14 @@ public static class Speed
     }
     private static bool _fasterTrophies;
 
-    /// <summary>Ranks each team once while Scouting fills its list, instead of again for each of its players. Prices stay the same.</summary>
+    /// <summary>Ranks each team once while Scouting fills its list, instead of again for each of its players, and draws the rows once. Prices stay the same.</summary>
     public static bool FasterScouting
     {
         get => _fasterScouting;
         set
         {
             if (value) ScoutingPrices.Attach();
+            if (value) ScoutingRows.Attach();
             _fasterScouting = value;
         }
     }

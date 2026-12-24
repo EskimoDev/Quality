@@ -18,6 +18,20 @@ msgstr "akademi oavsett ålder"
 msgid "academy closing"
 msgstr "stängning av akademin"
 
+#: AcademyPromises.cs
+msgid "Move to the academy?"
+msgstr "Flytta till akademin?"
+
+#. {0} = LinkFormatter.DisplayName(player)
+#: AcademyPromises.cs
+msgid "Moving {0} to the academy cancels what you promised:"
+msgstr "Om du flyttar {0} till akademin upphävs det du har lovat:"
+
+#. {0} = what, {1} = new DateTime(promise.FinishDate.Ticks)
+#: AcademyPromises.cs
+msgid "{0} (until {1})"
+msgstr "{0} (till {1})"
+
 #: Autosaves.cs
 msgid "fewer autosaves"
 msgstr "färre autosparningar"
@@ -284,6 +298,22 @@ msgstr "intresse efter formtopp"
 msgid "contract expiry interest"
 msgstr "intresse när kontraktet går ut"
 
+#: ClosedOffers.cs
+msgid "emails about offers that close without an answer"
+msgstr "mejl om bud som förfaller utan svar"
+
+#. Email
+#. {0} = LinkFormatter.DisplayName(player)
+#: ClosedOffers.cs
+msgid "Your offer for {0} is closed"
+msgstr "Ditt bud på {0} har förfallit"
+
+#. Email
+#. {0} = Emails.Link(player)
+#: ClosedOffers.cs
+msgid "The contract of {0} ended before the club answered your offer. The offer is closed, and the player is a free agent now."
+msgstr "Kontraktet för {0} gick ut innan klubben svarade på ditt bud. Budet har förfallit och spelaren är nu klubblös."
+
 #: ContractRenewals.cs
 msgid "Player"
 msgstr "Spelare"
@@ -371,6 +401,10 @@ msgstr "slutet av en dag"
 #: DayAdvance.cs
 msgid "the start of a day"
 msgstr "början av en dag"
+
+#: EmailCards.cs
+msgid "cards in emails"
+msgstr "kort i mejl"
 
 #: Emails.cs
 msgid "emails"
@@ -1101,6 +1135,10 @@ msgid "signing events for mods"
 msgstr "värvningshändelser för moddar"
 
 #: Plugin.cs
+msgid "the question about promises before a move to the academy"
+msgstr "frågan om löften före en flytt till akademin"
+
+#: Plugin.cs
 msgid "saved data for mods"
 msgstr "sparade data för moddar"
 
@@ -1173,6 +1211,19 @@ msgstr "Kopierat. Nu kan du klistra in rapporten."
 msgid "RATING {0}"
 msgstr "BETYG {0}"
 
+#: RetiringNotice.cs
+msgid "the line about players who retire"
+msgstr "raden om spelare som avslutar karriären"
+
+#. {0} = day
+#: RetiringNotice.cs
+msgid "Has announced retirement, retires on {0}"
+msgstr "Har meddelat sitt karriärslut, slutar den {0}"
+
+#: RetiringNotice.cs
+msgid "Has announced retirement"
+msgstr "Har meddelat sitt karriärslut"
+
 #: ScoutReports.cs
 msgid "what the scout reports on"
 msgstr "vad scouten rapporterar om"
@@ -1181,7 +1232,7 @@ msgstr "vad scouten rapporterar om"
 msgid "Nobody I can recommend fits what you asked for, so this is my usual list."
 msgstr "Ingen som jag kan rekommendera passar in på det du bad om, så du får min vanliga lista."
 
-#: ScoutingPrices.cs
+#: ScoutingPrices.cs ScoutingRows.cs
 msgid "faster Scouting"
 msgstr "snabbare ”Scouting”"
 

@@ -14,13 +14,14 @@ internal static class LoanContractDateTests
         Tests.BuiltIn("native: loans keep the game's date outside the fix", QualityLib.Plugin.Id, () => WithCleanCareer(GameDates), fresh: true);
     }
 
-    private static IEnumerable<Wait> WithCleanCareer(Func<IEnumerable<Wait>> run)
+    internal static IEnumerable<Wait> WithCleanCareer(Func<IEnumerable<Wait>> run)
     {
         // Even a failed assertion must leave the test slot as it was before any of the deals.
         var test = new Steps(run);
         while (!test.Advance()) yield return Wait.Pause(0f);
         foreach (var wait in Fresh(null)) yield return wait;
         if (test.Failure is { } failure) throw new TestFailed(failure);
+        if (test.Skipped is { } reason) throw new TestSkipped(reason);
     }
 
     private static DateTime LoanDay()

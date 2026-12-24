@@ -224,7 +224,7 @@ internal static class Bench
         Print(FrameTimes());
     }
 
-    /// <summary>Opens Scouting again and again, with its speed-up off and on.</summary>
+    /// <summary>Opens Scouting and changes its order again and again, with its speed-up off and on.</summary>
     private static IEnumerable<Wait> Scouting(int times)
     {
         var before = Speed.FasterScouting;
@@ -244,6 +244,17 @@ internal static class Bench
                     yield return Wait.Pause(0.6f);
                 }
                 Print($"scouting, faster {(on ? "on" : "off")}: average {opened.Average():0.0} ms, fastest {opened.Min():0.0} ms, slowest {opened.Max():0.0} ms, {times} times");
+
+                var headers = BuiltInCommands.Active<PlayerScouting>()[0]._sortHeaders;
+                var (sorted, draws) = (new List<double>(), 0);
+                for (var i = 0; i < times; i++)
+                {
+                    var watch = Stopwatch.StartNew();
+                    draws = ScoutingOnceTests.Drawn(() => ScoutingOnceTests.ChangeOrder(headers));
+                    sorted.Add(watch.Elapsed.TotalMilliseconds);
+                    yield return Wait.Pause(0.1f);
+                }
+                Print($"one change of the sort order, faster {(on ? "on" : "off")}: {draws} calls to MemberScouting.Refresh, average {sorted.Average():0.0} ms, fastest {sorted.Min():0.0} ms, slowest {sorted.Max():0.0} ms, {times} times");
             }
         }
         finally { Speed.FasterScouting = before; }

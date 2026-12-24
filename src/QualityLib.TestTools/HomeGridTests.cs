@@ -78,7 +78,7 @@ internal static class HomeGridTests
     // What is seen.
 
     /// <summary>A box in the units of the page, whatever the resolution. The y goes down.</summary>
-    private static Rect On(RectTransform rect)
+    internal static Rect On(RectTransform rect)
     {
         var page = Home.transform;
         var low = page.InverseTransformPoint(rect.TransformPoint(new Vector3(rect.rect.xMin, rect.rect.yMin)));
@@ -93,7 +93,7 @@ internal static class HomeGridTests
     private static RectTransform Panel(string title) =>
         Named("QualityPanel").FirstOrDefault(r => Title(r) == title) ?? throw new TestFailed($"{title} isn't on Home");
 
-    private static void Near(float expected, float actual, string what) => Check(Mathf.Abs(expected - actual) <= 2f, $"{what} should be about {expected:0.0} but is {actual:0.0}");
+    internal static void Near(float expected, float actual, string what) => Check(Mathf.Abs(expected - actual) <= 2f, $"{what} should be about {expected:0.0} but is {actual:0.0}");
 
     /// <summary>The middle of the game's three columns, and where the first place starts. Taken from the page as the game has it.</summary>
     internal static (float[] Middles, float Top) Columns()
@@ -122,7 +122,7 @@ internal static class HomeGridTests
         Check(inner.xMin >= outer.xMin - 2f && inner.xMax <= outer.xMax + 2f && inner.yMin >= outer.yMin - 2f, $"{part.name} at {inner} isn't in {id} at {outer}");
     }
 
-    private static void AllInPlace((float[] Middles, float Top) columns)
+    internal static void AllInPlace((float[] Middles, float Top) columns)
     {
         IsAt(columns, "game.organization", 0, 0, 2);
         IsAt(columns, "game.featured", 1, 0, 1);

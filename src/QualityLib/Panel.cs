@@ -23,6 +23,12 @@ public readonly record struct Cell(string Text, Tone Tone = Tone.Normal)
     /// <summary>What a <see cref="Panel.SortedTable"/> sorts this cell by, for a text such as "$1,200". Plain numbers in a column to the right don't need it.</summary>
     public double? Number { get; init; }
 
+    /// <summary>A smaller second line, such as the full name under a nick. Only in a <see cref="NativeTable"/>.</summary>
+    public string? Below { get; init; }
+
+    /// <summary>A colour of your own for the text, in place of the one from <see cref="Tone"/>. Only in a <see cref="NativeTable"/>.</summary>
+    public Color? Ink { get; init; }
+
     public static implicit operator Cell(string text) => new(text);
     public static Cell Team(string id) => new("") { Id = id, Picture = ImageLoaderType.TEAM };
     public static Cell Player(string id) => new("") { Id = id, Picture = ImageLoaderType.PLAYER };
@@ -119,7 +125,8 @@ public sealed class Sorting
 /// <summary>Draws tables, numbers and graphs from top to bottom, in the game's look. You get one to fill whenever it has to be drawn.</summary>
 public sealed partial class Panel
 {
-    private const float RowHeight = 40f, TitleHeight = 26f, Gap = 10f;
+    internal const float RowHeight = 40f;
+    private const float TitleHeight = 26f, Gap = 10f;
 
     private readonly RectTransform _box;
     private readonly float _width;
@@ -390,6 +397,24 @@ public sealed partial class Panel
         return this;
     }
 
+    /// <summary>A row with room for more below it. What is drawn there can reach up behind the row, and is cut off at the edges.</summary>
+    /// <param name="height">With the row.</param>
+    /// <param name="draw">Gets all of the room, and the row at the top of it.</param>
+    internal Panel TallRow(Cell[] cells, bool own, Action onClick, float height, Action<RectTransform, RectTransform> draw)
+    {
+        var box = RowBox(own, null, () => cells);
+        box.name = "TallRow";
+        Ui.SetHeight(box, height);
+        box.gameObject.AddComponent<RectMask2D>();
+        new Panel(box, _width) { _columns = _columns }.Row(cells, onClick: onClick);
+        var row = box.GetChild(box.childCount - 1).GetComponent<RectTransform>();
+        row.GetComponent<Image>().color = UnityEngine.Color.clear;
+        draw(box, row);
+        row.SetAsLastSibling();
+        Advance(height);
+        return this;
+    }
+
     /// <summary>
     /// Many rows of a table that starts above what the player sees, such as in a <see cref="Scroll"/>. The first ones are there at once, and the
     /// rest come a few in every frame. The room for all of them is there from the start. In a <see cref="SortedTable"/> all come at once.
@@ -497,7 +522,7 @@ public sealed partial class Panel
         Advance(height);
     }
 
-    private static void FitText(TMP_Text text, float size)
+    internal static void FitText(TMP_Text text, float size)
     {
         text.fontSizeMin = size - 4f;
         text.fontSizeMax = size;
@@ -506,7 +531,7 @@ public sealed partial class Panel
 
     /// <summary>A logo, flag, badge or photo in a square.</summary>
     /// <param name="whole">Shows all of a player's photo. Otherwise only the face, as nothing else is readable in a row.</param>
-    internal static void Picture(Transform parent, Cell cell, float x, float y, float side, bool whole = false)
+    public static void Picture(Transform parent, Cell cell, float x, float y, float side, bool whole = false)
     {
         var picture = Ui.Empty(parent, "Picture");
         Ui.Place(picture, x, y, side, side);
@@ -520,9 +545,15 @@ public sealed partial class Panel
         }
         var image = picture.gameObject.AddComponent<Image>();
         // The game's menu on a right-click needs a picture that catches the mouse. A left click still goes to the row.
-        (image.preserveAspect, image.raycastTarget) = (true, cell.IsPortrait && HomePanels.IsInPlace);
+        Show(image, cell);
+        image.raycastTarget = cell.IsPortrait && HomePanels.IsInPlace;
+    }
+
+    internal static void Show(Image image, Cell cell)
+    {
+        (image.preserveAspect, image.raycastTarget) = (true, false);
         if (cell.Sprite != null) { image.sprite = cell.Sprite; return; }
-        var loader = picture.gameObject.AddComponent<ImageLoader>();
+        var loader = image.gameObject.AddComponent<ImageLoader>();
         if (cell.IsLogoKey) loader.InitTournamentByLogoKey(cell.Id);
         else loader.Init(cell.Id, cell.Picture, false);
     }
@@ -728,35 +759,79 @@ public sealed partial class Panel
 
     /// <summary>Numbers with a thin line that has a mark at the average, to compare someone with the rest. Green is better than most, red is worse.</summary>
     /// <param name="columns">With more than one, each number gets a box of its own. About three fit on a page.</param>
-    public Panel StatBars(IEnumerable<StatBar> bars, int columns = 1)
+    public Panel StatBars(IEnumerable<StatBar> bars, int columns = 1) => DrawStatBars(bars, columns, false);
+
+    /// <summary>The same in one column.</summary>
+    /// <param name="thick">Larger words and thicker lines, for where there is room.</param>
+    public Panel StatBars(IEnumerable<StatBar> bars, bool thick) => DrawStatBars(bars, 1, thick);
+
+    private Panel DrawStatBars(IEnumerable<StatBar> bars, int columns, bool thick)
     {
-        const float thin = 5f, pad = 14f;
+        const float pad = 14f;
+        var (thin, mark, above) = thick ? (10f, 3f, 4f) : (5f, 2f, 3f);
         var all = bars.ToList();
         var boxed = columns > 1;
-        var (width, height, gap) = boxed ? ((_width - Gap * (columns - 1)) / columns, 88f, Gap) : (_width, 34f, 8f);
+        var (width, height, gap) = boxed ? ((_width - Gap * (columns - 1)) / columns, 88f, Gap) : thick ? (_width, 42f, 3f) : (_width, 34f, 8f);
         for (var i = 0; i < all.Count; i++)
         {
             var (bar, at) = (all[i], i % columns);
             var box = boxed ? Ui.Layer(_box, "Bar", Look.Box(6), Look.Tile) : Ui.Empty(_box, "Bar");
             Ui.Place(box, at * (width + gap), Height, width, height);
             var (left, inner) = boxed ? (pad, width - pad * 2f) : (0f, width);
-            var label = Ui.Text(box, bar.Label, boxed ? 15f : 14f, Look.Soft);
-            label.textWrappingMode = TextWrappingModes.NoWrap;
-            label.overflowMode = TextOverflowModes.Ellipsis;
-            Ui.Shrink(label);
-            Ui.Place(label.rectTransform, left, boxed ? 14f : 0f, inner * 0.72f, 24f);
-            var value = Ui.Text(box, bar.Text, boxed ? 26f : 16f, Color(bar.Tone), TextAlignmentOptions.MidlineRight);
+            var label = Ui.Text(box, bar.Label, thick ? 16f : boxed ? 15f : 14f, Look.Soft);
+            if (boxed)
+            {
+                label.textWrappingMode = TextWrappingModes.NoWrap;
+                label.overflowMode = TextOverflowModes.Ellipsis;
+                Ui.Shrink(label);
+            }
+            else label.textWrappingMode = TextWrappingModes.Normal;
+            var value = Ui.Text(box, bar.Text, boxed ? 26f : thick ? 19f : 16f, Color(bar.Tone), TextAlignmentOptions.MidlineRight);
             value.fontStyle = FontStyles.Bold;
-            Ui.Place(value.rectTransform, left + inner * 0.6f, boxed ? 10f : 0f, inner * 0.4f, boxed ? 32f : 24f);
+            var valueWidth = boxed ? inner * 0.4f : Mathf.Ceil(value.GetPreferredValues(bar.Text).x) + 6f;
+            var labelWidth = boxed ? inner * 0.72f : inner - valueWidth;
+            var line = boxed ? 24f : Mathf.Max(24f, Mathf.Ceil(label.GetPreferredValues(bar.Label, labelWidth, 0f).y));
+            Ui.Place(label.rectTransform, left, boxed ? 14f : 0f, labelWidth, line);
+            Ui.Place(value.rectTransform, left + inner - valueWidth, boxed ? 10f : 0f, valueWidth, boxed ? 32f : line);
+            if (!boxed) Ui.SetHeight(box, height + line - 24f);
 
             var track = Ui.Layer(box, "Track", null!, Look.Rule);
-            Ui.Place(track, left, boxed ? 50f : 26f, inner, thin);
+            Ui.Place(track, left, boxed ? 50f : line + (thick ? 4f : 2f), inner, thin);
             Ui.Place(Ui.Layer(track, "Full", null!, bar.Tone == Tone.Normal ? Look.Amber : Color(bar.Tone)), 0f, 0f, inner * (float)bar.Share(bar.Value), thin);
-            Ui.Place(Ui.Layer(track, "Average", null!, Look.Text), (inner - 2f) * (float)bar.Share(bar.Average), -3f, 2f, thin + 6f);
+            Ui.Place(Ui.Layer(track, "Average", null!, Look.Text), (inner - mark) * (float)bar.Share(bar.Average), -above, mark, thin + 2f * above);
             if (boxed && bar.Compared != "") Ui.Place(Ui.Text(box, bar.Compared, 13f, Look.Soft).rectTransform, left, 61f, inner, 18f);
-            if (at == columns - 1 || i == all.Count - 1) Advance(height, gap);
+            if (at == columns - 1 || i == all.Count - 1) Advance(height + line - 24f, gap);
         }
         _trailingGap += 4f;
+        return this;
+    }
+
+    /// <summary>The same numbers with the name, the line and the number beside each other, for a box about 500 wide.</summary>
+    /// <param name="height">Of each row.</param>
+    public Panel StatLines(IEnumerable<StatBar> bars, float height = 39f)
+    {
+        const float name = 170f, number = 70f, thin = 4f, mark = 2f, above = 4f;
+        var inner = _width - name - number;
+        foreach (var bar in bars)
+        {
+            var row = Ui.Empty(_box, "Bar");
+            Ui.Place(row, 0f, Height, _width, height);
+            var label = Ui.Text(row, bar.Label, 16f, Look.Soft);
+            var value = Ui.Text(row, bar.Text, 16f, Look.Text, TextAlignmentOptions.MidlineRight);
+            value.fontStyle = FontStyles.Bold;
+            foreach (var text in new[] { label, value })
+            {
+                (text.textWrappingMode, text.overflowMode) = (TextWrappingModes.NoWrap, TextOverflowModes.Ellipsis);
+                FitText(text, 16f);
+            }
+            Ui.Place(label.rectTransform, 0f, 0f, name - 8f, height);
+            Ui.Place(value.rectTransform, name + inner + 8f, 0f, number - 8f, height);
+            var track = Ui.Layer(row, "Track", null!, Look.Rule with { a = 0.25f });
+            Ui.Place(track, name, (height - thin) / 2f, inner, thin);
+            Ui.Place(Ui.Layer(track, "Full", null!, bar.Tone == Tone.Normal ? Look.Amber : Color(bar.Tone)), 0f, 0f, inner * (float)bar.Share(bar.Value), thin);
+            Ui.Place(Ui.Layer(track, "Average", null!, Look.Text), (inner - mark) * (float)bar.Share(bar.Average), -above, mark, thin + 2f * above);
+            Advance(height);
+        }
         return this;
     }
 
@@ -1013,6 +1088,25 @@ public sealed partial class Panel
         Advance(height, Gap);
         draw(box);
         return this;
+    }
+
+    /// <summary>A custom row that returns its height once it has measured the text at the available width.</summary>
+    public Panel Box(Func<RectTransform, float> draw)
+    {
+        var box = Ui.Empty(_box, "Box");
+        Ui.Place(box, 0f, Height, _width, 0f);
+        var height = draw(box);
+        Ui.SetHeight(box, height);
+        Advance(height, Gap);
+        return this;
+    }
+
+    /// <summary>Draws a panel in a box of known width and returns the height its contents need.</summary>
+    public static float DrawIn(RectTransform box, Action<Panel> draw)
+    {
+        var panel = new Panel(box, box.rect.width);
+        draw(panel);
+        return panel.ContentHeight;
     }
 
     /// <summary>Leaves some space.</summary>

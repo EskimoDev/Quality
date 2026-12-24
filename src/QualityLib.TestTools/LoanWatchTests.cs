@@ -29,7 +29,7 @@ internal static class LoanWatchTests
         ? panel.GetComponentsInChildren<RectTransform>().FirstOrDefault(r => r.name == "Row" && r.GetComponentsInChildren<TMP_Text>()[0].text == nick) : null;
 
     /// <summary>Matches, rating, change in skills and last day, or null if the player isn't on the panel.</summary>
-    private static string? Shown(string nick) => RowOf(nick) is { } row ? string.Join(" | ", row.GetComponentsInChildren<TMP_Text>().Skip(1).Select(t => t.text)) : null;
+    internal static string? Shown(string nick) => RowOf(nick) is { } row ? string.Join(" | ", row.GetComponentsInChildren<TMP_Text>().Skip(1).Select(t => t.text)) : null;
 
     private static string Expected(DataPlayer player, DataTeam team, DateTime from, Dictionary<AttributeType, float> before)
     {

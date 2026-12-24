@@ -54,7 +54,7 @@ public static class GameParts
 
         // What is drawn stays when the player goes elsewhere, and is only made again if any of this has changed.
         internal FilledPart? Part;
-        internal (IntPtr Player, (long Day, int Career, int Changes) Now, int Watched, string Language) DrawnFor;
+        internal (IntPtr Player, (long Day, int Career, int Changes, int Watched) Now, string Language) DrawnFor;
         internal Vector2 Size;
         internal bool Stale, Unfinished; // Unfinished if more was still being read.
     }
@@ -66,6 +66,7 @@ public static class GameParts
     private static readonly Dictionary<GamePart, Place> Places = new();
     private static (GamePart Part, IntPtr Player)? _open;
     private static FilledPart? _shown;
+    private static readonly PageSize Size = new(); // Of the open one.
     private static bool _changed; // An option may have, so ask again whether Statistics will be covered. The game wants to know before it opens.
 
     /// <summary>
@@ -132,7 +133,8 @@ public static class GameParts
         var opened = _open != now;
         if (!Places.TryGetValue(open.Part, out var place) || place.Window != open.Window)
             Places[open.Part] = place = new() { Window = open.Window, Tab = open.Window.GetComponent<PlayerStatsView>() };
-        var drawnFor = (now.Item2, ModPages.Now, WatchedMaps.Version, Translations.Language);
+        if (Size.HasChanged(open.Window, opened)) place.Stale = true;
+        var drawnFor = (now.Item2, ModPages.Now, Translations.Language);
         var changed = place.Stale || drawnFor != place.DrawnFor;
         if (!opened && (Skips.IsSkipping || !changed)) return;
 

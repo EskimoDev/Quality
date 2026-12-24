@@ -17,7 +17,7 @@ internal sealed class StopSkip
     private sealed record Reason(string Key, string Name, string Why, Action Open);
 
     private readonly List<(Fact<int> Budget, ConfigEntry<string> Below)> _budgets;
-    private readonly ConfigEntry<bool> _contracts, _promises, _moods;
+    private readonly ConfigEntry<bool> _contracts, _promises, _moods, _loanSeats;
     private readonly ConfigEntry<int> _contractMonths, _promiseDays;
     private readonly ConfigEntry<MentalStatusType> _mood;
     private readonly MenuPage _window = ModMenu.Window(Plugin.Id, Mark("Why the skip stopped"));
@@ -32,6 +32,7 @@ internal sealed class StopSkip
         _promiseDays = file.Bind(s, "StopPromiseDays", 7, "How many days before a promise runs out to stop.");
         _moods = file.Bind(s, "StopForMood", false, "Stops a skip when a player's mood falls too low.");
         _mood = file.Bind(s, "StopMoodBelow", MentalStatusType.Nervous, "Stops when a player's mood is below this step.");
+        _loanSeats = file.Bind(s, "StopForLoanSeats", false, "Stops a skip when a player comes back from loan soon and the squad will be full.");
         DayAdvance.Before(Plugin.Id, Check);
     }
 
@@ -50,7 +51,8 @@ internal sealed class StopSkip
             .Toggle(T("A player's mood falls too low"), _moods, T("Players in the main team and the academy."))
             .Group(() => _moods.Value, rows => rows
                 .Choice(T("   Below"), Moods.Select(NameOf).ToArray(), () => Math.Max(0, Array.IndexOf(Moods, _mood.Value)), i => _mood.Value = Moods[i], T("The game's own steps, from low to high."))
-                .Resets(_mood));
+                .Resets(_mood))
+            .Toggle(T("No seat for a player back from loan"), _loanSeats, T($"Players of the main team and the academy whose loan ends within {LoanSeats.Days} days while the squad will be full."));
     }
 
     private static string NameOf(MentalStatusType mood) => mood switch
@@ -66,7 +68,7 @@ internal sealed class StopSkip
     /// <summary>Also runs before Continue, which it never stops, so that something settled in between is noticed.</summary>
     private void Check(DayAdvancing day)
     {
-        if (!_contracts.Value && !_promises.Value && !_moods.Value && _budgets.All(b => string.IsNullOrWhiteSpace(b.Below.Value))) return;
+        if (!_contracts.Value && !_promises.Value && !_moods.Value && !_loanSeats.Value && _budgets.All(b => string.IsNullOrWhiteSpace(b.Below.Value))) return;
         var reasons = Find().ToList();
         var told = Notes.Kept.Value.Told;
         told.RemoveAll(key => reasons.All(r => r.Key != key));
@@ -109,6 +111,10 @@ internal sealed class StopSkip
             foreach (var player in GlobalValues.DataTeam.GetAllPlayersAndAcademy().Snapshot())
                 if (player.MentalStatus is { } mood && mood.CurrentStatus < _mood.Value)
                     yield return new($"mood {player.Id}", LinkFormatter.DisplayName(player), T($"mood is {NameOf(mood.CurrentStatus)}, below {NameOf(_mood.Value)}"), () => ComingUp.OpenPerson(player));
+
+        if (_loanSeats.Value)
+            foreach (var loan in LoanSeats.Missing())
+                yield return new(loan.Key, LinkFormatter.DisplayName(loan.Player), T($"no seat after the loan, which ends on {loan.End:d MMMM yyyy}"), () => ComingUp.OpenPerson(loan.Player));
     }
 
     private void Tell(List<Reason> found)

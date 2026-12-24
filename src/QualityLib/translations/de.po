@@ -18,6 +18,20 @@ msgstr "Akademie ohne Altersgrenze"
 msgid "academy closing"
 msgstr "Schließung der Akademie"
 
+#: AcademyPromises.cs
+msgid "Move to the academy?"
+msgstr "In die Akademie schicken?"
+
+#. {0} = LinkFormatter.DisplayName(player)
+#: AcademyPromises.cs
+msgid "Moving {0} to the academy cancels what you promised:"
+msgstr "Wenn du {0} in die Akademie schickst, wird hinfällig, was du versprochen hast:"
+
+#. {0} = what, {1} = new DateTime(promise.FinishDate.Ticks)
+#: AcademyPromises.cs
+msgid "{0} (until {1})"
+msgstr "{0} (bis {1})"
+
 #: Autosaves.cs
 msgid "fewer autosaves"
 msgstr "Seltener automatisch speichern"
@@ -284,6 +298,22 @@ msgstr "Interesse wegen Formhoch"
 msgid "contract expiry interest"
 msgstr "Interesse wegen auslaufenden Vertrags"
 
+#: ClosedOffers.cs
+msgid "emails about offers that close without an answer"
+msgstr "die E-Mails über Angebote, die ohne Antwort geschlossen werden"
+
+#. Email
+#. {0} = LinkFormatter.DisplayName(player)
+#: ClosedOffers.cs
+msgid "Your offer for {0} is closed"
+msgstr "Dein Angebot für {0} ist geschlossen"
+
+#. Email
+#. {0} = Emails.Link(player)
+#: ClosedOffers.cs
+msgid "The contract of {0} ended before the club answered your offer. The offer is closed, and the player is a free agent now."
+msgstr "Der Vertrag von {0} ist ausgelaufen, bevor der Verein auf dein Angebot geantwortet hat. Das Angebot ist geschlossen und der Spieler ist jetzt vereinslos."
+
 #: ContractRenewals.cs
 msgid "Player"
 msgstr "Spieler"
@@ -371,6 +401,10 @@ msgstr "Tagesende"
 #: DayAdvance.cs
 msgid "the start of a day"
 msgstr "Tagesbeginn"
+
+#: EmailCards.cs
+msgid "cards in emails"
+msgstr "die Infokarten in E-Mails"
 
 #: Emails.cs
 msgid "emails"
@@ -1101,6 +1135,10 @@ msgid "signing events for mods"
 msgstr "Ereignisse bei Vertragsabschluss für Mods"
 
 #: Plugin.cs
+msgid "the question about promises before a move to the academy"
+msgstr "die Frage zu Versprechen vor einem Wechsel in die Akademie"
+
+#: Plugin.cs
 msgid "saved data for mods"
 msgstr "Gespeicherte Daten für Mods"
 
@@ -1173,6 +1211,19 @@ msgstr "Kopiert. Du kannst den Bericht jetzt einfügen."
 msgid "RATING {0}"
 msgstr "BEWERTUNG {0}"
 
+#: RetiringNotice.cs
+msgid "the line about players who retire"
+msgstr "die Zeile über Spieler, die ihre Karriere beenden"
+
+#. {0} = day
+#: RetiringNotice.cs
+msgid "Has announced retirement, retires on {0}"
+msgstr "Hat Karriereende angekündigt, hört am {0} auf"
+
+#: RetiringNotice.cs
+msgid "Has announced retirement"
+msgstr "Hat Karriereende angekündigt"
+
 #: ScoutReports.cs
 msgid "what the scout reports on"
 msgstr "Inhalt der Scout-Berichte"
@@ -1181,7 +1232,7 @@ msgstr "Inhalt der Scout-Berichte"
 msgid "Nobody I can recommend fits what you asked for, so this is my usual list."
 msgstr "Unter den Spielern, die deine Kriterien erfüllen, kann ich niemanden empfehlen. Hier ist deshalb meine übliche Liste."
 
-#: ScoutingPrices.cs
+#: ScoutingPrices.cs ScoutingRows.cs
 msgid "faster Scouting"
 msgstr "„Scouting“ beschleunigen"
 

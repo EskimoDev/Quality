@@ -18,6 +18,20 @@ msgstr "akademija brez starostne omejitve"
 msgid "academy closing"
 msgstr "zaprtje akademije"
 
+#: AcademyPromises.cs
+msgid "Move to the academy?"
+msgstr "Premik v akademijo?"
+
+#. {0} = LinkFormatter.DisplayName(player)
+#: AcademyPromises.cs
+msgid "Moving {0} to the academy cancels what you promised:"
+msgstr "Premik v akademijo ({0}) prekliče tvoje obljube:"
+
+#. {0} = what, {1} = new DateTime(promise.FinishDate.Ticks)
+#: AcademyPromises.cs
+msgid "{0} (until {1})"
+msgstr "{0} (do {1})"
+
 #: Autosaves.cs
 msgid "fewer autosaves"
 msgstr "manj samodejnega shranjevanja"
@@ -284,6 +298,22 @@ msgstr "zanimanje zaradi odlične forme"
 msgid "contract expiry interest"
 msgstr "zanimanje zaradi izteka pogodbe"
 
+#: ClosedOffers.cs
+msgid "emails about offers that close without an answer"
+msgstr "e-sporočila o ponudbah, ki se zaprejo brez odgovora"
+
+#. Email
+#. {0} = LinkFormatter.DisplayName(player)
+#: ClosedOffers.cs
+msgid "Your offer for {0} is closed"
+msgstr "Tvoja ponudba je zaprta: {0}"
+
+#. Email
+#. {0} = Emails.Link(player)
+#: ClosedOffers.cs
+msgid "The contract of {0} ended before the club answered your offer. The offer is closed, and the player is a free agent now."
+msgstr "{0}: pogodba se je iztekla, preden je klub odgovoril na tvojo ponudbo. Ponudba je zaprta, igralec pa je zdaj prost."
+
 #: ContractRenewals.cs
 msgid "Player"
 msgstr "Igralec"
@@ -371,6 +401,10 @@ msgstr "konec dneva"
 #: DayAdvance.cs
 msgid "the start of a day"
 msgstr "začetek dneva"
+
+#: EmailCards.cs
+msgid "cards in emails"
+msgstr "kartice v e-sporočilih"
 
 #: Emails.cs
 msgid "emails"
@@ -1107,6 +1141,10 @@ msgid "signing events for mods"
 msgstr "dogodki ob podpisih za mode"
 
 #: Plugin.cs
+msgid "the question about promises before a move to the academy"
+msgstr "vprašanje o obljubah pred premikom v akademijo"
+
+#: Plugin.cs
 msgid "saved data for mods"
 msgstr "shranjeni podatki za mode"
 
@@ -1179,6 +1217,19 @@ msgstr "Kopirano. Zdaj lahko prilepiš."
 msgid "RATING {0}"
 msgstr "OCENA {0}"
 
+#: RetiringNotice.cs
+msgid "the line about players who retire"
+msgstr "vrstica o igralcih, ki se upokojijo"
+
+#. {0} = day
+#: RetiringNotice.cs
+msgid "Has announced retirement, retires on {0}"
+msgstr "Napovedana upokojitev, upokoji se {0}"
+
+#: RetiringNotice.cs
+msgid "Has announced retirement"
+msgstr "Napovedana upokojitev"
+
 #: ScoutReports.cs
 msgid "what the scout reports on"
 msgstr "vsebina skavtskih poročil"
@@ -1187,7 +1238,7 @@ msgstr "vsebina skavtskih poročil"
 msgid "Nobody I can recommend fits what you asked for, so this is my usual list."
 msgstr "Nihče, ki bi ga lahko priporočil, ne ustreza tvojim željam, zato je tukaj moj običajni seznam."
 
-#: ScoutingPrices.cs
+#: ScoutingPrices.cs ScoutingRows.cs
 msgid "faster Scouting"
 msgstr "hitrejši »Skavting«"
 

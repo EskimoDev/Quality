@@ -28,12 +28,13 @@ internal static class HomeGrid
     internal sealed class Page
     {
         internal readonly HomeWindow_rd2 Home;
-        internal readonly RectTransform Left, Middle, Right, List;
+        internal readonly RectTransform Rect, Left, Middle, Right, List;
         internal readonly RectTransform? Title;
 
         internal Page(HomeWindow_rd2 home)
         {
             Home = home;
+            Rect = home.GetComponent<RectTransform>();
             Left = home.orgRt.parent.GetComponent<RectTransform>();
             Middle = home.todayMatchesHolder.parent.GetComponent<RectTransform>();
             List = home.ranksScrollRect.GetComponent<RectTransform>();
@@ -56,6 +57,7 @@ internal static class HomeGrid
         internal HomeLayout Layout = HomeLayout.Parse("");
         internal GameObject? OrganizationTitle;
         internal Image? Frame;
+        internal (int Width, int Height) Size; // Of the page, when the two below were measured.
         internal float Bottom; // Of the ranking, above the lower edge of its column.
         internal readonly float[] Offsets = new float[HomeLayout.Columns]; // From the middle of a column to that of its boxes.
         internal readonly float[] Lefts = new float[HomeLayout.Columns];
@@ -309,6 +311,8 @@ internal static class HomeGrid
     /// <returns>Whether the grid is on.</returns>
     internal static bool Settle(Page page)
     {
+        var isResized = page.Size != PageSize.Of(page.Rect);
+        if (isResized) page.HasFailed = false; // There may be room now.
         if (!IsWanted(page))
         {
             if (page.Layer != null) Leave(page);
@@ -321,6 +325,7 @@ internal static class HomeGrid
                 if (!page.Home.gameObject.activeInHierarchy) return false; // Nothing can be measured. The game fills the page when it opens.
                 Enter(page);
             }
+            else if (isResized && page.Home.gameObject.activeInHierarchy && !Skips.IsSkipping) EnterAgain(page); // Nothing is drawn during a skip, so the panels would be gone until its end.
             Measure(page);
             // The game asks this one whether to light it, a frame from now, and switches it on itself when it needs it.
             page.Home.featuredMatch.gameObject.SetActive(false);
@@ -349,8 +354,19 @@ internal static class HomeGrid
         Leave(page);
     }
 
+    /// <summary>For another shape of screen. The columns can only be measured with the game's parts in them. The player stays on the same page and as far down.</summary>
+    private static void EnterAgain(Page page)
+    {
+        var (shown, scrolled) = (_shown, page.Lists.Select(list => list!.content.anchoredPosition).ToList());
+        TakeApart(page);
+        Enter(page);
+        _shown = shown;
+        for (var i = 0; i < scrolled.Count; i++) page.Lists[i]!.content.anchoredPosition = scrolled[i];
+    }
+
     private static void Enter(Page page)
     {
+        page.Size = PageSize.Of(page.Rect);
         var home = page.Home;
         if (page.Title == null) throw new InvalidOperationException("the title of the ranking isn't there");
         HomePanels.Clear(page);
@@ -479,6 +495,12 @@ internal static class HomeGrid
     private static void Leave(Page page)
     {
         HomeEditor.Close(); // It can have one of the parts in its hand.
+        TakeApart(page);
+        if (GamePages.Current == "home" && page.Home.gameObject.activeInHierarchy && GlobalValues.DataTeam != null) Ui.Safely("filling Home again", page.Home.Renew);
+    }
+
+    private static void TakeApart(Page page)
+    {
         HomePanels.Clear(page);
         // In the order they had, so that each one finds its old place.
         foreach (var (rect, back) in page.Moved) if (rect != null) Ui.Safely("a part of Home", back);
@@ -496,7 +518,6 @@ internal static class HomeGrid
         Array.Clear(page.Lists, 0, page.Lists.Length);
         Array.Clear(page.Sheets, 0, page.Sheets.Length);
         Array.Clear(page.IsDrawn, 0, page.IsDrawn.Length);
-        if (GamePages.Current == "home" && page.Home.gameObject.activeInHierarchy && GlobalValues.DataTeam != null) Ui.Safely("filling Home again", page.Home.Renew);
     }
 
     private static void PutBack(Part part)
@@ -517,7 +538,7 @@ internal static class HomeGrid
         {
             var (home, layout) = (page.Home, Layout);
             var state = HashCode.Combine(layout.ToString(), HomeMatches.State(), HasToday(), home.skrimsHolder.gameObject.activeSelf, home.upcomingTourneysHolder.gameObject.activeSelf);
-            foreach (var left in page.Lefts) state = HashCode.Combine(state, Mathf.RoundToInt(left)); // Another resolution.
+            foreach (var left in page.Lefts) state = HashCode.Combine(state, Mathf.RoundToInt(left)); // The panels are placed by these.
             foreach (var spot in layout.Spots) if (EntryOf(spot.Id) is { State: not null } entry) state = HashCode.Combine(state, HomePanels.StateOf(entry));
             return state;
         }

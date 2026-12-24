@@ -186,10 +186,19 @@ internal static class HomeMatches
             return;
         }
         var room = HomePanels.Room(size);
-        if (size != HomeSize.Small && News() is { } news)
+        var (final, below) = ((HomeFinal?)null, 0f);
+        if (News() is { } news)
         {
-            panel.Box(MvpHeight, box => Mvp(box, news, results[0]));
-            room -= MvpHeight + MvpGap;
+            if (HomePanels.FinalDrawing is { } drawing)
+            {
+                final = Final(results[0], size);
+                if (final != null) Ui.Safely("the MVP on Home", () => below = drawing.Height(final));
+            }
+            else if (size != HomeSize.Small)
+            {
+                panel.Box(MvpHeight, box => Mvp(box, news, results[0]));
+                room -= MvpHeight + MvpGap;
+            }
         }
         panel.ScrollingTable(room, new Column[] { new("", 44f), new(""), new("", 44f), new("", 54f), new("", 44f) }, results.Count, (rows, at) =>
         {
@@ -197,18 +206,36 @@ internal static class HomeMatches
             var own = IsClubs(match);
             var (logo, name, stage) = About(match);
             var soft = own ? stage : $"<color=#{ColorUtility.ToHtmlStringRGBA(Look.Soft)}>{stage}</color>";
-            rows.Row(new[] { logo, $"<b>{name}</b>  {soft}", TeamCell(match.Team1Id), Score(match), TeamCell(match.Team2Id) }, own, () => ShowDetails(match));
-        });
+            var cells = new[] { logo, $"<b>{name}</b>  {soft}", TeamCell(match.Team1Id), Score(match), TeamCell(match.Team2Id) };
+            if (at == 0 && below > 0f) rows.TallRow(cells, own, () => ShowDetails(match), Panel.RowHeight + below, (box, row) => DrawFinal(box, row, final!, below));
+            else rows.Row(cells, own, () => ShowDetails(match));
+        }, "", at => at * Panel.RowHeight + (at > 0 ? below : 0f));
     }
 
-    /// <summary>The game's news about the MVP of a final in the last days, or null if it has none.</summary>
+    /// <summary>The mod's drawing, and the two halves to click in front of it.</summary>
+    private static void DrawFinal(RectTransform box, RectTransform row, HomeFinal final, float below)
+    {
+        const float light = 0.015f; // Fainter than elsewhere, as it lies over a dark picture.
+        final.Row = row;
+        Ui.Safely("the MVP on Home", () => HomePanels.FinalDrawing!.Value.Draw(box, final));
+        var mvp = Ui.Box(box, "MVP", Color.clear);
+        Ui.Place(mvp, 0f, Panel.RowHeight, box.sizeDelta.x, below);
+        OnClick(mvp, () => GamePages.OpenPlayer(final.Player), light);
+        Ui.Hover(row, light);
+    }
+
+    /// <summary>The game's news about the MVP of a final in the last days, or null if it has none. The game moves that final to the top of the results.</summary>
     private static HomeMvp? News() => Page?.newsMvp is { } news && news != null && news.gameObject.activeSelf ? news : null;
+
+    private static DataPlayer? MvpOf(DataMatch final) => HomeMvp.ResolveBannerMvpId(final) is { Length: > 0 } id ? DataPlayers.Get(id) : null;
+
+    private static HomeFinal? Final(DataMatch match, HomeSize size) => MvpOf(match) is { } player ? new(match, DataTournaments.Get(match.TournamentId), player, size) : null;
 
     /// <summary>The same words and player as in the game's news, in less room.</summary>
     private static void Mvp(RectTransform into, HomeMvp news, DataMatch final)
     {
         const float photo = 84f, left = photo + 24f;
-        var player = HomeMvp.ResolveBannerMvpId(final) is { Length: > 0 } id ? DataPlayers.Get(id) : null;
+        var player = MvpOf(final);
         var box = Tile(into, "MVP", () => { if (player != null) GamePages.OpenPlayer(player); });
         var width = into.sizeDelta.x;
         Ui.Place(box, 0f, 0f, width, MvpHeight);
@@ -285,10 +312,10 @@ internal static class HomeMatches
         return box;
     }
 
-    private static void OnClick(RectTransform box, Action run)
+    private static void OnClick(RectTransform box, Action run, float light = 0.07f)
     {
         box.gameObject.AddComponent<Button>().onClick.AddListener((UnityAction)(() => Ui.Safely("a match on Home", run)));
-        Ui.Hover(box);
+        Ui.Hover(box, light);
     }
 
     private static TextMeshProUGUI Write(RectTransform box, string what, float size, Color color, TextAlignmentOptions align = TextAlignmentOptions.Left)

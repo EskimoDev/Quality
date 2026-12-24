@@ -18,6 +18,20 @@ msgstr "青训营不限年龄"
 msgid "academy closing"
 msgstr "关闭青训营"
 
+#: AcademyPromises.cs
+msgid "Move to the academy?"
+msgstr "移至青训营？"
+
+#. {0} = LinkFormatter.DisplayName(player)
+#: AcademyPromises.cs
+msgid "Moving {0} to the academy cancels what you promised:"
+msgstr "将 {0} 移至青训营会取消你作出的以下承诺："
+
+#. {0} = what, {1} = new DateTime(promise.FinishDate.Ticks)
+#: AcademyPromises.cs
+msgid "{0} (until {1})"
+msgstr "{0}（至{1}）"
+
 #: Autosaves.cs
 msgid "fewer autosaves"
 msgstr "减少自动存档次数"
@@ -284,6 +298,22 @@ msgstr "选手状态大幅提升引来关注"
 msgid "contract expiry interest"
 msgstr "选手合同即将到期引来关注"
 
+#: ClosedOffers.cs
+msgid "emails about offers that close without an answer"
+msgstr "关于报价未获答复就关闭的邮件"
+
+#. Email
+#. {0} = LinkFormatter.DisplayName(player)
+#: ClosedOffers.cs
+msgid "Your offer for {0} is closed"
+msgstr "你对 {0} 的报价已关闭"
+
+#. Email
+#. {0} = Emails.Link(player)
+#: ClosedOffers.cs
+msgid "The contract of {0} ended before the club answered your offer. The offer is closed, and the player is a free agent now."
+msgstr "{0} 的合同在俱乐部答复你的报价之前已到期。报价已关闭，该选手现在是自由球员。"
+
 #: ContractRenewals.cs
 msgid "Player"
 msgstr "选手"
@@ -371,6 +401,10 @@ msgstr "一天结束时"
 #: DayAdvance.cs
 msgid "the start of a day"
 msgstr "一天开始时"
+
+#: EmailCards.cs
+msgid "cards in emails"
+msgstr "邮件中的卡片"
 
 #: Emails.cs
 msgid "emails"
@@ -1098,6 +1132,10 @@ msgid "signing events for mods"
 msgstr "供模组使用的签约事件"
 
 #: Plugin.cs
+msgid "the question about promises before a move to the academy"
+msgstr "移至青训营前关于承诺的询问"
+
+#: Plugin.cs
 msgid "saved data for mods"
 msgstr "模组存档数据"
 
@@ -1170,6 +1208,19 @@ msgstr "已复制，现在可以粘贴了。"
 msgid "RATING {0}"
 msgstr "{0} 年评分"
 
+#: RetiringNotice.cs
+msgid "the line about players who retire"
+msgstr "关于选手退役的提示行"
+
+#. {0} = day
+#: RetiringNotice.cs
+msgid "Has announced retirement, retires on {0}"
+msgstr "已宣布退役，将于 {0} 退役"
+
+#: RetiringNotice.cs
+msgid "Has announced retirement"
+msgstr "已宣布退役"
+
 #: ScoutReports.cs
 msgid "what the scout reports on"
 msgstr "球探报告内容"
@@ -1178,7 +1229,7 @@ msgstr "球探报告内容"
 msgid "Nobody I can recommend fits what you asked for, so this is my usual list."
 msgstr "符合你要求的人里没有我能推荐的，所以这次还是按惯例列了份名单。"
 
-#: ScoutingPrices.cs
+#: ScoutingPrices.cs ScoutingRows.cs
 msgid "faster Scouting"
 msgstr "加快“球探”页加载"
 

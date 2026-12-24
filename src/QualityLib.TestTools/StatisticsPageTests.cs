@@ -34,12 +34,12 @@ internal static class StatisticsPageTests
     internal static string[] Texts(Component of) => of.GetComponentsInChildren<TMP_Text>().Select(t => t.text).Where(t => t != "").ToArray();
 
     /// <summary>The long list, without the table beside it: place, nick, maps, won, K/D, kills per round and more, with the rating at the end.</summary>
-    private static string[][] Rows() => Parts("Row").Where(r => r.parent.name == "Rows").Select(r => Texts(r)).ToArray();
+    internal static string[][] Rows() => Parts("Row").Where(r => r.parent.name == "Rows").Select(r => Texts(r)).ToArray();
 
     private static string Two(double value) => value.ToString("0.00", Translations.Culture);
     private static double KillsPerRound(PlayerStats stats) => (double)stats.Kills / stats.Rounds;
 
-    private static IEnumerable<Wait> Drawn()
+    internal static IEnumerable<Wait> Drawn()
     {
         yield return Wait.Pause(0.3f);
         yield return Wait.Until(() => Parts("Dropdown").Length >= 4 && !Statistics.IsReading, "the page with everything read", 30f);

@@ -24,6 +24,87 @@ msgstr "Konce čiar sú najnižšia a najvyššia hodnota spomedzi všetkých, k
 msgid "average {0}"
 msgstr "priemer {0}"
 
+#. Below a number, keep it short
+#: Averages.cs Home.cs MvpCard.cs PlayerInDepth.cs StatFilters.cs TopPlayerCards.cs
+msgid "EMTV rating"
+msgstr "Rating EMTV"
+
+#: Averages.cs PlayerCareer.cs StatFilters.cs
+msgid "Kills per round"
+msgstr "Zabitia za kolo"
+
+#: Averages.cs
+msgid "Survival"
+msgstr "Prežitie"
+
+#: Averages.cs PlayerCareer.cs StatFilters.cs
+msgid "Damage per round"
+msgstr "Poškodenie za kolo"
+
+#. Column title, at most 8 letters
+#: Averages.cs MvpCard.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs
+msgid "KAST"
+msgstr "KAST"
+
+#. Column title, at most 7 letters
+#. Below a number, keep it short
+#. Column title, at most 8 letters
+#: Averages.cs HallOfFame.cs Home.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs TopPlayerCards.cs
+msgid "K/D"
+msgstr "K/D"
+
+#: Averages.cs PlayerCareer.cs StatFilters.cs
+msgid "Rounds with 2+ kills"
+msgstr "Kolá s 2+ zabitiami"
+
+#. {0} = _top.Count
+#: Averages.cs
+msgid "Among 1 top player"
+msgid_plural "Among {0} top players"
+msgstr[0] "Z {0} top hráča"
+msgstr[1] "Z {0} top hráčov"
+msgstr[2] "Z {0} top hráčov"
+
+#. {0} = EnoughMaps, which is 10
+#: Averages.cs
+msgid "Everyone with at least {0} maps at Majors and tier 1 that year. The numbers are from all events, unless Majors and tier 1 are named."
+msgstr "Všetci, ktorí mali v danom roku aspoň {0} máp na Majoroch a Tier 1. Čísla sú zo všetkých podujatí, pokiaľ nie sú uvedené Majory a Tier 1."
+
+#: Averages.cs
+msgid "Assists per round"
+msgstr "Asistencie za kolo"
+
+#: Averages.cs
+msgid "Opening kills per round"
+msgstr "Prvé zabitia za kolo"
+
+#: Averages.cs PlayerCareer.cs PlayerInDepth.cs StatFilters.cs
+msgid "Clutches won"
+msgstr "Vyhrané clutche"
+
+#: Averages.cs
+msgid "EMTV rating at Majors and tier 1"
+msgstr "Rating EMTV na Majoroch a Tier 1"
+
+#: Averages.cs
+msgid "K/D at Majors and tier 1"
+msgstr "K/D na Majoroch a Tier 1"
+
+#. {0} = year - player.BirthDate.Year
+#. {0} = age
+#. {0} = player.Age
+#: CardParts.cs HallPlayer.cs StatisticsPage.cs
+msgid "Age {0}"
+msgstr "Vek: {0}"
+
+#. {0} = count
+#: CardParts.cs
+msgid "1 trophy"
+msgid_plural "{0} trophies"
+msgstr[0] "{0} trofej"
+msgstr[1] "{0} trofeje"
+msgstr[2] "{0} trofejí"
+
 #. Name of a page in the menu, at most 22 letters
 #. Option in the menu
 #: Cheats.cs
@@ -337,7 +418,7 @@ msgid "Change people now"
 msgstr "Okamžité zmeny ľudí"
 
 #. Option in the menu
-#: Cheats.cs HallOfFame.cs PlayerCareer.cs Plugin.cs StatisticsPage.cs
+#: Cheats.cs PlayerCareer.cs Plugin.cs StatisticsPage.cs
 msgid "Team"
 msgstr "Tím"
 
@@ -643,8 +724,11 @@ msgstr "Čoskoro sa nič nekončí ani nezačína."
 
 #. Button, at most 28 letters
 #. {0} = items.Count - count
+#. {0} = places.Count - most
+#. {0} = more
 #. {0} = found.Count - MostLines
-#: ComingUp.cs StopSkip.cs
+#. {0} = left
+#: ComingUp.cs HallPlayer.cs MvpCard.cs StopSkip.cs TopPlayerCards.cs
 msgid "and {0} more"
 msgstr "a ďalšie: {0}"
 
@@ -668,7 +752,7 @@ msgstr "Čo"
 
 #. Column title, at most 14 letters
 #. Column title, at most 17 letters
-#: ComingUp.cs MatchReport.cs TeamPage.cs
+#: ComingUp.cs MatchReport.cs TeamPage.cs TopPlayerCards.cs
 msgid "Date"
 msgstr "Dátum"
 
@@ -999,7 +1083,7 @@ msgid "Team Squad"
 msgstr "Súpiska tímu"
 
 #. Explanation
-#: ErsHistory.cs
+#: ErsHistory.cs HallOfFame.cs
 msgid "Still reading past years."
 msgstr "Minulé roky sa ešte načítavajú."
 
@@ -1060,7 +1144,8 @@ msgid "The paler part is less exact. The game forgets a team's points after abou
 msgstr "Bledšia časť je menej presná. Hra body tímu asi po roku zabudne, preto tieto pochádzajú z údajov zaznamenaných pri vstupe tímov do turnajov."
 
 #. {0} = At.Points
-#: ErsHistory.cs
+#. {0} = points
+#: ErsHistory.cs HallPlayer.cs TopPlayerCards.cs
 msgid "1 point"
 msgid_plural "{0} points"
 msgstr[0] "{0} bod"
@@ -1219,8 +1304,8 @@ msgid "Goes straight to the main menu, without the opening video. Counts from th
 msgstr "Prejde rovno do hlavného menu bez úvodného videa. Platí od ďalšieho spustenia."
 
 #. {0} = year
-#. {0} = y
-#: HallOfFame.cs
+#. {0} = d.Year
+#: HallOfFame.cs TopPlayerCards.cs
 msgid "Top 20 of {0}"
 msgstr "Top 20 roka {0}"
 
@@ -1231,242 +1316,256 @@ msgstr "Sieň slávy"
 
 #. Explanation under an option
 #: HallOfFame.cs
-msgid "A page below Tournaments with the best players of your career, and every year's top 20 with a card for each player."
-msgstr "Stránka pod časťou „Turnaje“ s najlepšími hráčmi tvojej kariéry a s top 20 každého roka vrátane karty pre každého hráča."
+msgid "A page below Tournaments with the best players of your career, and every year's top 20. Click a player to see what they won."
+msgstr "Stránka pod položkou „Turnaje“ s najlepšími hráčmi tvojej kariéry a top 20 každého roka. Kliknutím na hráča zobrazíš, čo vyhral."
+
+#: HallOfFame.cs
+msgid "new"
+msgstr "nové"
+
+#: HallOfFame.cs
+msgid "back"
+msgstr "opäť"
+
+#: HallOfFame.cs HallPlayer.cs
+msgid "1st"
+msgstr "1."
+
+#: HallOfFame.cs HallPlayer.cs
+msgid "2nd"
+msgstr "2."
+
+#: HallOfFame.cs HallPlayer.cs
+msgid "3rd-4th"
+msgstr "3.-4."
+
+#: HallOfFame.cs
+msgid "Still counting what everyone has won."
+msgstr "Ešte sa počíta, čo kto vyhral."
+
+#: HallOfFame.cs
+msgid "Nobody has won anything yet. Players appear here once they win an MVP award or a tournament from tier 2 up, or reach a yearly top 20."
+msgstr "Zatiaľ nikto nič nevyhral. Hráči sa tu objavia, keď získajú ocenenie MVP, vyhrajú turnaj úrovne Tier 2 alebo vyššej, alebo sa dostanú do top 20 roka."
 
 #: HallOfFame.cs
 msgid "Best players"
 msgstr "Najlepší hráči"
 
-#. Explanation
-#: HallOfFame.cs
-msgid "Still reading past years, the newest first. Season ratings from the years before that don't count yet, so the order can still change."
-msgstr "Minulé roky sa ešte načítavajú, od najnovších. Hodnotenia sezón zo skorších rokov sa zatiaľ nepočítajú, takže poradie sa ešte môže zmeniť."
+#. {0} = _entries.Count
+#. {0} = listed.Count
+#: HallOfFame.cs StatisticsPage.cs
+msgid "1 player"
+msgid_plural "{0} players"
+msgstr[0] "{0} hráč"
+msgstr[1] "{0} hráči"
+msgstr[2] "{0} hráčov"
 
-#. Explanation
-#: HallOfFame.cs
-msgid "Still counting what everyone has won."
-msgstr "Ešte sa počíta, čo kto vyhral."
+#. Column title, at most 10 letters
+#: HallOfFame.cs HallPlayer.cs PlayerCareer.cs
+msgid "Top 20"
+msgstr "Top 20"
 
-#. Explanation
 #: HallOfFame.cs
-msgid "Nobody has won anything yet. Players appear here once they win an MVP award or a tournament from tier 2 up, or reach a yearly top 20."
-msgstr "Zatiaľ nikto nič nevyhral. Hráči sa tu objavia, keď získajú ocenenie MVP, vyhrajú turnaj úrovne Tier 2 alebo vyššej, alebo sa dostanú do top 20 roka."
+msgid "Older"
+msgstr "Staršie"
 
-#. Column title
+#. Below a number, keep it short
+#: HallOfFame.cs Home.cs
+msgid "points"
+msgstr "body"
+
+#: HallOfFame.cs
+msgid "rating"
+msgstr "rating"
+
 #: HallOfFame.cs StatisticsPage.cs
 msgid "Player"
 msgstr "Hráč"
 
-#. Column title, at most 10 letters
-#. Label of a fact, at most 16 letters
 #. Choice in the options menu, at most 28 letters
+#. Column title, at most 10 letters
 #: HallOfFame.cs Home.cs Plugin.cs
 msgid "Points"
 msgstr "Body"
 
-#. Column title, at most 17 letters
-#: HallOfFame.cs
+#: HallOfFame.cs HallPlayer.cs
 msgid "Best season"
 msgstr "Najlepšia sezóna"
 
-#. Column title, at most 16 letters
-#. Column title, at most 10 letters
-#: HallOfFame.cs Mail.cs PlayerCareer.cs
-msgid "Top 20"
-msgstr "Top 20"
-
-#. Column title, at most 13 letters
-#: HallOfFame.cs PlayerCareer.cs
-msgid "MVP awards"
-msgstr "Ocenenia MVP"
-
-#. Column title, at most 10 letters
-#: HallOfFame.cs StatFilters.cs Tournaments.cs
-msgid "Majors"
-msgstr "Majory"
-
-#. Column title, at most 10 letters
-#: HallOfFame.cs PlayerStatisticsTab.cs StatFilters.cs Tournaments.cs
-msgid "Tier 1"
-msgstr "Tier 1"
-
-#. Column title, at most 10 letters
-#: HallOfFame.cs PlayerStatisticsTab.cs StatFilters.cs Tournaments.cs
-msgid "Tier 2"
-msgstr "Tier 2"
-
-#. {0} = season.All.Rating, {1} = season.Year
 #: HallOfFame.cs
-msgid "{0} in {1}"
-msgstr "{0} v roku {1}"
+msgid "Best place"
+msgstr "Top miesto"
 
-#. {0} = top.Count, {1} = top.Min(h => h.Place)
-#: HallOfFame.cs
-msgid "{0}, best #{1}"
-msgstr "{0}, najlepšie #{1}"
-
-#. Explanation
-#. {0} = FullSeason, which is 40
-#: HallOfFame.cs
-msgid "Click a player for their accolades. The points are Quality's own. They count places in the yearly top 20, MVP awards, titles from tier 2 up, and how far a season's EMTV rating is above 1.00. A season needs at least {0} maps for that."
-msgstr "Kliknutím na hráča zobrazíš jeho úspechy. Body sú vlastné body modu Quality. Počítajú sa umiestnenia v top 20 roka, ocenenia MVP, tituly od Tier 2 vyššie a to, o koľko je hodnotenie EMTV za sezónu nad 1.00. Na to treba v sezóne aspoň {0} máp."
-
-#. Label of a fact, at most 16 letters
-#: HallOfFame.cs PlayerCareer.cs StatisticsPage.cs
-msgid "Age"
-msgstr "Vek"
-
-#. Label of a fact, at most 16 letters
-#: HallOfFame.cs PlayerCareer.cs TeamPage.cs
-msgid "Country"
-msgstr "Krajina"
-
-#. Explanation
-#: HallOfFame.cs
-msgid "retired"
-msgstr "na dôchodku"
-
-#. Explanation
-#: HallOfFame.cs
-msgid "free agent"
-msgstr "voľný hráč"
-
-#. Button, at most 28 letters
-#: HallOfFame.cs PlayerCareer.cs
-msgid "Accolades"
-msgstr "Úspechy"
-
-#. Button, at most 28 letters
-#: HallOfFame.cs StatisticsPage.cs
-msgid "Player page"
-msgstr "Stránka hráča"
-
-#: HallOfFame.cs PlayerStatisticsTab.cs
+#: HallOfFame.cs HallPlayer.cs MvpCard.cs MvpHome.cs PlayerStatisticsTab.cs
 msgid "MVP"
 msgstr "MVP"
 
-#. {0} = h.Place, {1} = h.Year
-#: HallOfFame.cs
-msgid "#{0} in {1}"
-msgstr "#{0} v roku {1}"
+#: HallOfFame.cs HallPlayer.cs StatFilters.cs Tournaments.cs
+msgid "Majors"
+msgstr "Majory"
 
-#. Explanation
-#. {0} = tournaments, {1} = won.Count - named
-#: HallOfFame.cs
-msgid "{0} and {1} more"
-msgstr "{0} a ďalšie: {1}"
+#: HallOfFame.cs HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs Tournaments.cs
+msgid "Tier 1"
+msgstr "Tier 1"
 
-#. Explanation
+#: HallOfFame.cs
+msgid "Best place in a yearly Top 20"
+msgstr "Najlepšie miesto v ročnom Top 20"
+
+#. Column title, at most 8 letters
+#. Column title, at most 10 letters
+#. Below a number, keep it short
+#: HallOfFame.cs Home.cs LoanWatch.cs MatchReport.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
+msgid "Rating"
+msgstr "Hodnotenie"
+
+#. Option in the menu
+#. Column title, at most 6 letters
+#. Heading
+#. Column title, at most 8 letters
+#: HallOfFame.cs Home.cs MatchReport.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
+msgid "Maps"
+msgstr "Mapy"
+
+#: HallOfFame.cs StatisticsPage.cs
+msgid "Titles"
+msgstr "Tituly"
+
+#. {0} = year - 1
+#: HallOfFame.cs
+msgid "vs {0}"
+msgstr "vs {0}"
+
 #. {0} = FullSeason, which is 40
 #: HallOfFame.cs
-msgid "No season with {0} maps yet."
-msgstr "Zatiaľ žiadna sezóna aspoň s {0} mapami."
+msgid "The points are Quality's own. They count places in the yearly top 20, MVP awards, titles from tier 2 up, and how far a season's EMTV rating is above 1.00. A season needs at least {0} maps for that."
+msgstr "Body udeľuje Quality. Počítajú sa miesta v ročnom top 20, ocenenia MVP, tituly od Tier 2 vyššie a to, o koľko hodnotenie EMTV za sezónu prevyšuje 1.00. Sezóna na to potrebuje aspoň {0} máp."
 
-#. Explanation
-#. {0} = best.Year, {1} = best.All.Maps
-#: HallOfFame.cs
-msgid "Best season: {0}, 1 map"
-msgid_plural "Best season: {0}, {1} maps"
-msgstr[0] "Najlepšia sezóna: {0}, {1} mapa"
-msgstr[1] "Najlepšia sezóna: {0}, {1} mapy"
-msgstr[2] "Najlepšia sezóna: {0}, {1} máp"
-
-#. Below a number, keep it short
-#: HallOfFame.cs Home.cs PlayerInDepth.cs StatFilters.cs
-msgid "EMTV rating"
-msgstr "Rating EMTV"
-
-#: HallOfFame.cs PlayerCareer.cs StatFilters.cs
-msgid "Kills per round"
-msgstr "Zabitia za kolo"
-
-#: HallOfFame.cs
-msgid "Survival"
-msgstr "Prežitie"
-
-#: HallOfFame.cs PlayerCareer.cs StatFilters.cs
-msgid "Damage per round"
-msgstr "Poškodenie za kolo"
-
-#. Column title, at most 8 letters
-#: HallOfFame.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs
-msgid "KAST"
-msgstr "KAST"
-
-#. Column title, at most 7 letters
-#. Below a number, keep it short
-#. Column title, at most 8 letters
-#: HallOfFame.cs Home.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs
-msgid "K/D"
-msgstr "K/D"
-
-#. {0} = g.Key * CardsPerTab + 1, {1} = (g.Key + 1) * CardsPerTab
-#. {0} = Amount(before), {1} = Amount(after)
-#: HallOfFame.cs Summary.cs
-msgid "{0} to {1}"
-msgstr "od {0} do {1}"
-
-#. Explanation
 #. {0} = year
 #: HallOfFame.cs
 msgid "Still reading past years, the newest first. Until {0} is ready, teams, bars and fourth places can be missing."
 msgstr "Minulé roky sa ešte načítavajú, od najnovších. Kým nebude načítaný rok {0}, môžu chýbať tímy, pruhy a štvrté miesta."
 
-#. Explanation
-#. {0} = year, {1} = averages.Ends
 #: HallOfFame.cs
-msgid "The mark on each line is the average in {0}. {1} Results are from Majors, tier 1 and tier 2."
-msgstr "Značka na každej čiare je priemer v roku {0}. {1} Výsledky sú z Majorov a turnajov Tier 1 a Tier 2."
+msgid "Still reading past years, the newest first. Season ratings from the years before that don't count yet, so the order can still change."
+msgstr "Minulé roky sa ešte načítavajú, od najnovších. Hodnotenia sezón zo skorších rokov sa zatiaľ nepočítajú, takže poradie sa ešte môže zmeniť."
 
 #: HallOfFame.cs
-msgid "Age that year"
-msgstr "Vek v danom roku"
-
-#. Explanation
-#: HallOfFame.cs
-msgid "No MVP awards."
-msgstr "Žiadne ocenenia MVP."
+msgid "The points are Quality's own."
+msgstr "Body udeľuje Quality."
 
 #: HallOfFame.cs
-msgid "MVP award"
-msgid_plural "MVP awards"
-msgstr[0] "ocenenie MVP"
-msgstr[1] "ocenenia MVP"
-msgstr[2] "ocenení MVP"
+msgid "Titles and results are from Majors, tier 1 and tier 2."
+msgstr "Tituly a výsledky sú z Majorov, Tier 1 a Tier 2."
 
-#: HallOfFame.cs
-msgid "1st"
-msgstr "1."
+#: HallPlayer.cs
+msgid "retired"
+msgstr "na dôchodku"
 
-#: HallOfFame.cs
-msgid "2nd"
-msgstr "2."
+#: HallPlayer.cs
+msgid "free agent"
+msgstr "voľný hráč"
 
-#: HallOfFame.cs
-msgid "3rd-4th"
-msgstr "3.-4."
+#. {0} = entry.Name, {1} = age
+#: HallPlayer.cs
+msgid "{0}, age {1}"
+msgstr "{0}, vek {1}"
 
-#. Explanation
-#: HallOfFame.cs
+#. Button, at most 28 letters
+#: HallPlayer.cs
+msgid "More info"
+msgstr "Viac informácií"
+
+#. {0} = old, {1} = entry.Year - 1
+#: HallPlayer.cs
+msgid "#{0} in {1}"
+msgstr "#{0} v roku {1}"
+
+#: HallPlayer.cs PlayerCareer.cs
+msgid "Accolades"
+msgstr "Úspechy"
+
+#: HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs Tournaments.cs
+msgid "Tier 2"
+msgstr "Tier 2"
+
+#: HallPlayer.cs TopPlayerCards.cs
+msgid "Top 20 places"
+msgstr "Miesta v top 20"
+
+#. {0} = year
+#: HallPlayer.cs
+msgid "Results of {0}"
+msgstr "Výsledky roka {0}"
+
+#: HallPlayer.cs
+msgid "Honours"
+msgstr "Úspechy"
+
+#. Column title
+#: HallPlayer.cs MatchReport.cs PlayerStatisticsTab.cs TeamPage.cs TopPlayerCards.cs
+msgid "Tournament"
+msgstr "Turnaj"
+
+#. Column title, at most 8 letters
+#. Column title, at most 10 letters
+#: HallPlayer.cs PlayerCareer.cs PlayerStatisticsTab.cs
+msgid "Year"
+msgstr "Rok"
+
+#. Choice in the options menu, at most 28 letters
+#. Column title, at most 10 letters
+#: HallPlayer.cs Home.cs PlayerStatisticsTab.cs Plugin.cs
+msgid "Place"
+msgstr "Miesto"
+
+#: HallPlayer.cs
+msgid "No titles yet."
+msgstr "Zatiaľ bez titulu."
+
+#: HallPlayer.cs TopPlayerCards.cs
 msgid "Still reading this year."
 msgstr "Tento rok sa ešte načítava."
 
-#. Explanation
-#: HallOfFame.cs
-msgid "No numbers for this year."
-msgstr "Žiadne údaje za tento rok."
+#: HallPlayer.cs
+msgid "No place in the first four."
+msgstr "Bez umiestnenia v prvej štvorke."
 
-#. Explanation
-#. {0} = own.Maps
+#. {0} = year
+#: HallPlayer.cs
+msgid "Season {0}"
+msgstr "Sezóna {0}"
+
+#. {0} = season.Year
+#: HallPlayer.cs
+msgid "Best season: {0}"
+msgstr "Top sezóna: {0}"
+
+#. {0} = season.All.Maps
 #. {0} = maps
 #. {0} = n
-#: HallOfFame.cs PlayerStatisticsTab.cs StatFilters.cs
+#. {0} = award.Maps
+#: HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs TopPlayerCards.cs
 msgid "1 map"
 msgid_plural "{0} maps"
 msgstr[0] "{0} mapa"
 msgstr[1] "{0} mapy"
 msgstr[2] "{0} máp"
+
+#. {0} = HallOfFame.FullSeason
+#: HallPlayer.cs
+msgid "No season with {0} maps yet."
+msgstr "Zatiaľ žiadna sezóna aspoň s {0} mapami."
+
+#: HallPlayer.cs
+msgid "No numbers for this year."
+msgstr "Žiadne údaje za tento rok."
+
+#. {0} = season.Year
+#. {0} = d.Year
+#: HallPlayer.cs TopPlayerCards.cs
+msgid "{0} average"
+msgstr "Priemer {0}"
 
 #: Home.cs
 msgid "Stage 3"
@@ -1501,14 +1600,6 @@ msgstr "Hodnotenia súpisky"
 #: Home.cs
 msgid "Loan Watch"
 msgstr "Prehľad hosťovaní"
-
-#. Option in the menu
-#. Column title, at most 6 letters
-#. Heading
-#. Column title, at most 8 letters
-#: Home.cs MatchReport.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
-msgid "Maps"
-msgstr "Mapy"
 
 #: Home.cs
 msgid "How Long the Money Lasts"
@@ -1641,12 +1732,6 @@ msgstr "Tvoje umiestnenie"
 msgid "Your place and points over time, and how far you are from the Major stages. With \"Teams around you\" off, it also lists who is just above and below you."
 msgstr "Tvoje miesto a body v čase a ako ďaleko máš k fázam Majoru. Keď je možnosť „Tímy okolo teba“ vypnutá, ukáže aj to, kto je tesne nad tebou a pod tebou."
 
-#. Choice in the options menu, at most 28 letters
-#. Column title, at most 10 letters
-#: Home.cs PlayerStatisticsTab.cs Plugin.cs
-msgid "Place"
-msgstr "Miesto"
-
 #. Option in the menu
 #: Home.cs
 msgid "Teams around you"
@@ -1715,16 +1800,9 @@ msgstr[2] "titulov"
 #. Column title, at most 7 letters
 #. Below a number, keep it short
 #. Column title, at most 8 letters
-#: Home.cs PlayerCareer.cs PlayerStatisticsTab.cs StatisticsPage.cs
+#: Home.cs MvpCard.cs PlayerCareer.cs PlayerStatisticsTab.cs StatisticsPage.cs
 msgid "ADR"
 msgstr "ADR"
-
-#. Column title, at most 8 letters
-#. Column title, at most 10 letters
-#. Below a number, keep it short
-#: Home.cs LoanWatch.cs MatchReport.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
-msgid "Rating"
-msgstr "Hodnotenie"
 
 #. Explanation
 #: Home.cs
@@ -1782,11 +1860,6 @@ msgstr "miesto"
 
 #. Below a number, keep it short
 #: Home.cs
-msgid "points"
-msgstr "body"
-
-#. Below a number, keep it short
-#: Home.cs
 msgid "this month"
 msgstr "tento mesiac"
 
@@ -1841,6 +1914,18 @@ msgstr "Staršie zápasy sa ešte načítavajú."
 msgid "No matches yet."
 msgstr "Zatiaľ žiadne zápasy."
 
+#. Email
+#. {0} = LinkFormatter.DisplayName(loan.Player)
+#: LoanSeats.cs
+msgid "No seat for {0}"
+msgstr "Žiadne miesto na súpiske: {0}"
+
+#. Email
+#. {0} = Emails.Link(loan.Player), {1} = loan.End, {2} = loan.Team.Name
+#: LoanSeats.cs
+msgid "The loan of {0} ends on {1}, and the squad of {2} has no free seat for that day so far. Players you have agreed to sell aren't counted.\n\nIf no seat is free when the player comes back, the contract ends and the player leaves for nothing."
+msgstr "{0}: hosťovanie sa končí {1} a súpiska tímu {2} zatiaľ nemá na tento deň voľné miesto. Hráči, ktorých predaj je už dohodnutý, sa nepočítajú.\n\nAk pri návrate hráča nebude voľné žiadne miesto, zmluva sa skončí a hráč odíde zadarmo."
+
 #. Explanation
 #: LoanWatch.cs
 msgid "Nobody is on loan, at your club or from it."
@@ -1873,6 +1958,11 @@ msgstr "Skill"
 msgid "Ends"
 msgstr "Koniec"
 
+#. {0} = end
+#: LoanWatch.cs
+msgid "no seat, {0}"
+msgstr "žiadne miesto, {0}"
+
 #. Name of a page in the menu, at most 22 letters
 #: Mail.cs
 msgid "Mail"
@@ -1890,6 +1980,17 @@ msgstr "Email 6, 3 a 1 mesiac pred koncom zmluvy člena personálu, v oboch tím
 
 #. Option in the menu
 #: Mail.cs
+msgid "Loan return warnings"
+msgstr "Upozornenia na návrat z hosťovania"
+
+#. Explanation under an option
+#. {0} = LoanSeats.Days
+#: Mail.cs
+msgid "An email when one of your players comes back from loan within {0} days and the squad will be full. The game would release them for nothing."
+msgstr "Email, keď sa niektorý z tvojich hráčov do {0} dní vráti z hosťovania a súpiska bude plná. Hra by takého hráča pustila zadarmo."
+
+#. Option in the menu
+#: Mail.cs
 msgid "Fill in counter-offers"
 msgstr "Predvyplniť protiponuky"
 
@@ -1900,13 +2001,43 @@ msgstr "Začne s platom a dĺžkou zmluvy, ktoré požadovali. Pred odoslaním m
 
 #. Option in the menu
 #: Mail.cs
-msgid "Rating in top 20 emails"
-msgstr "Hodnotenie v emailoch o top 20"
+msgid "Detailed top 20 emails"
+msgstr "Podrobné emaily o top 20"
 
 #. Explanation under an option
 #: Mail.cs
-msgid "The EMTV rating and ADR of that year instead of points and match MVPs, and a button to the whole top 20 if Hall of fame is on."
-msgstr "Hodnotenie EMTV a ADR za daný rok namiesto bodov a zápasových MVP a tlačidlo na celé top 20, ak je zapnutá „Sieň slávy“."
+msgid "The emails about the yearly top 20 show the player's whole season: EMTV rating, trophies, MVP awards, results and rankings. A click on the twenty marks opens that top 20 if Hall of fame is on. Off shows the game's own card."
+msgstr "Emaily o ročnom top 20 ukazujú celú sezónu hráča: hodnotenie EMTV, trofeje, ocenenia MVP, výsledky a umiestnenia. Kliknutím na dvadsať značiek otvoríš dané top 20, ak je zapnutá „Sieň slávy“. Po vypnutí sa zobrazí karta samotnej hry."
+
+#. Option in the menu
+#: Mail.cs
+msgid "MVP emails"
+msgstr "Emaily o MVP"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs Tournaments.cs
+msgid "Never"
+msgstr "Nikdy"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "Tournaments I play in"
+msgstr "Turnaje, na ktorých hrám"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "All from tier 2 up"
+msgstr "Všetky od Tier 2 vyššie"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "Majors, tier 1 and mine"
+msgstr "Majory, Tier 1 a moje"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "An email about the MVP when a tournament ends, with every map they played there. Mine are those your main team or academy takes part in, in any tier."
+msgstr "Email o MVP po skončení turnaja s každou mapou, ktorú tam tento hráč odohral. „Moje“ sú tie, na ktorých sa zúčastňuje tvoj hlavný tím alebo akadémia, bez ohľadu na tier."
 
 #. Option in the menu
 #: Mail.cs
@@ -1927,11 +2058,6 @@ msgstr "Správy o prestupoch"
 #: Mail.cs
 msgid "Once a week"
 msgstr "Raz za týždeň"
-
-#. Choice in the options menu, at most 28 letters
-#: Mail.cs Tournaments.cs
-msgid "Never"
-msgstr "Nikdy"
 
 #. Choice in the options menu, at most 28 letters
 #: Mail.cs
@@ -2086,7 +2212,7 @@ msgid "Neither team has played a match yet."
 msgstr "Ani jeden tím ešte neodohral zápas."
 
 #. Column title, at most 10 letters
-#: MatchReport.cs
+#: MatchReport.cs TopPlayerCards.cs
 msgid "Score"
 msgstr "Skóre"
 
@@ -2095,15 +2221,124 @@ msgstr "Skóre"
 msgid "They haven't met before."
 msgstr "Ešte proti sebe nehrali."
 
-#. Column title
-#: MatchReport.cs PlayerStatisticsTab.cs TeamPage.cs
-msgid "Tournament"
-msgstr "Turnaj"
-
 #. Column title, at most 32 letters
 #: MatchReport.cs
 msgid "Winner"
 msgstr "Víťaz"
+
+#: MvpCard.cs
+msgid "M"
+msgstr "M"
+
+#. {0} = number
+#: MvpCard.cs
+msgid "T{0}"
+msgstr "T{0}"
+
+#: MvpCard.cs
+msgid "First MVP award"
+msgstr "Prvé ocenenie MVP"
+
+#. {0} = run.Earlier + 1
+#. {0} = count
+#: MvpCard.cs TopPlayerCards.cs
+msgid "1 MVP award"
+msgid_plural "{0} MVP awards"
+msgstr[0] "{0} ocenenie MVP"
+msgstr[1] "{0} ocenenia MVP"
+msgstr[2] "{0} ocenení MVP"
+
+#. {0} = names
+#: MvpCard.cs
+msgid "Before: {0}"
+msgstr "Predtým: {0}"
+
+#: MvpCard.cs
+msgid "Road to the title"
+msgstr "Cesta k titulu"
+
+#: MvpCard.cs
+msgid "Road through the tournament"
+msgstr "Cesta turnajom"
+
+#: MvpCard.cs
+msgid "MVP of the map or match"
+msgstr "MVP mapy alebo zápasu"
+
+#. {0} = run.Matches.Count
+#: MvpCard.cs
+msgid "1 match"
+msgid_plural "{0} matches"
+msgstr[0] "{0} zápas"
+msgstr[1] "{0} zápasy"
+msgstr[2] "{0} zápasov"
+
+#. {0} = run.Kills
+#: MvpCard.cs
+msgid "1 kill"
+msgid_plural "{0} kills"
+msgstr[0] "{0} zabitie"
+msgstr[1] "{0} zabitia"
+msgstr[2] "{0} zabití"
+
+#. {0} = run.Deaths
+#: MvpCard.cs
+msgid "1 death"
+msgid_plural "{0} deaths"
+msgstr[0] "{0} smrť"
+msgstr[1] "{0} smrti"
+msgstr[2] "{0} smrtí"
+
+#. Column title
+#. Column title, at most 12 letters
+#: MvpCard.cs PlayerInDepth.cs TacticResults.cs
+msgid "Map"
+msgstr "Mapa"
+
+#. Column title, at most 11 letters
+#. Column title, at most 10 letters
+#: MvpCard.cs PlayerInDepth.cs TacticResults.cs
+msgid "Rounds"
+msgstr "Kolá"
+
+#: MvpCard.cs
+msgid "Kills–deaths"
+msgstr "Zabitia–smrti"
+
+#: MvpCard.cs
+msgid "Best map"
+msgstr "Top mapa"
+
+#. {0} = who, {1} = club, {2} = run.Name
+#: MvpEmails.cs
+msgid "{0} ({1}) is the MVP of {2}."
+msgstr "{0} ({1}) je MVP turnaja {2}."
+
+#. {0} = who, {1} = club, {2} = run.Name, {3} = run.Rating, {4} = run.KillsToDeaths, {5} = run.Maps
+#: MvpEmails.cs
+msgid "{0} ({1}) is the MVP of {2}, with an EMTV rating of {3} and a K/D of {4} on 1 map."
+msgid_plural "{0} ({1}) is the MVP of {2}, with an EMTV rating of {3} and a K/D of {4} over {5} maps."
+msgstr[0] "{0} ({1}) je MVP turnaja {2}, s hodnotením EMTV {3} a K/D {4} na {5} mape."
+msgstr[1] "{0} ({1}) je MVP turnaja {2}, s hodnotením EMTV {3} a K/D {4} na {5} mapách."
+msgstr[2] "{0} ({1}) je MVP turnaja {2}, s hodnotením EMTV {3} a K/D {4} na {5} mapách."
+
+#: MvpEmails.cs
+msgid "It is their first MVP award."
+msgstr "Je to hráčovo prvé ocenenie MVP."
+
+#. {0} = awards
+#: MvpEmails.cs
+msgid "They now have 1 MVP award."
+msgid_plural "They now have {0} MVP awards."
+msgstr[0] "Teraz má {0} ocenenie MVP."
+msgstr[1] "Teraz má {0} ocenenia MVP."
+msgstr[2] "Teraz má {0} ocenení MVP."
+
+#. Email
+#. {0} = run.Name, {1} = run.Nick
+#: MvpEmails.cs
+msgid "MVP of {0}: {1}"
+msgstr "MVP turnaja {0}: {1}"
 
 #. Choice in the options menu, at most 28 letters
 #: Options.cs
@@ -2591,6 +2826,14 @@ msgstr "Na dôchodku"
 msgid "Free agent"
 msgstr "Voľný hráč"
 
+#: PlayerCareer.cs StatisticsPage.cs
+msgid "Age"
+msgstr "Vek"
+
+#: PlayerCareer.cs TeamPage.cs
+msgid "Country"
+msgstr "Krajina"
+
 #: PlayerCareer.cs
 msgid ", in-game leader"
 msgstr ", IGL"
@@ -2603,6 +2846,10 @@ msgstr "Top 20, najlepšie #{0}"
 #: PlayerCareer.cs
 msgid "Top 20 of the year"
 msgstr "Top 20 roka"
+
+#: PlayerCareer.cs
+msgid "MVP awards"
+msgstr "Ocenenia MVP"
 
 #: PlayerCareer.cs
 msgid "Majors won"
@@ -2646,16 +2893,8 @@ msgid "Deaths per round"
 msgstr "Smrti za kolo"
 
 #: PlayerCareer.cs StatFilters.cs
-msgid "Rounds with 2+ kills"
-msgstr "Kolá s 2+ zabitiami"
-
-#: PlayerCareer.cs StatFilters.cs
 msgid "Opening duels won"
 msgstr "Vyhrané úvodné súboje"
-
-#: PlayerCareer.cs PlayerInDepth.cs StatFilters.cs
-msgid "Clutches won"
-msgstr "Vyhrané clutche"
 
 #: PlayerCareer.cs StatFilters.cs
 msgid "AWP kills per round"
@@ -2682,12 +2921,6 @@ msgstr "Minulé roky sa ešte načítavajú, od najnovších. Tabuľka sa predĺ
 #: PlayerCareer.cs
 msgid "{0}\n{1} in {2} maps"
 msgstr "{0}\n{1}, mapy: {2}"
-
-#. Column title, at most 8 letters
-#. Column title, at most 10 letters
-#: PlayerCareer.cs PlayerStatisticsTab.cs
-msgid "Year"
-msgstr "Rok"
 
 #. Column title
 #: PlayerCareer.cs StatisticsPage.cs
@@ -2812,12 +3045,6 @@ msgid "Few rounds"
 msgstr "Málo kôl"
 
 #. Column title, at most 11 letters
-#. Column title, at most 10 letters
-#: PlayerInDepth.cs TacticResults.cs
-msgid "Rounds"
-msgstr "Kolá"
-
-#. Column title, at most 11 letters
 #. Column title, at most 8 letters
 #. Column title, at most 25 letters
 #: PlayerInDepth.cs StatisticsPage.cs TacticResults.cs WinRecord.cs
@@ -2835,12 +3062,6 @@ msgstr "Priemer"
 #: PlayerInDepth.cs
 msgid "These are grey because there are fewer than {0} rounds of each, so a little luck changes them a lot."
 msgstr "Sú sivé, pretože z každého typu je menej ako {0} kôl, takže aj trocha šťastia ich výrazne zmení."
-
-#. Column title
-#. Column title, at most 12 letters
-#: PlayerInDepth.cs TacticResults.cs
-msgid "Map"
-msgstr "Mapa"
 
 #. Column title, at most 12 letters
 #: PlayerInDepth.cs
@@ -3466,18 +3687,10 @@ msgstr "Lídri"
 msgid "Nobody with this role and age has enough maps. Pick another role or age, more events or fewer maps."
 msgstr "Nikto s touto rolou a v tomto veku nemá dosť máp. Vyber inú rolu alebo vek, viac turnajov alebo menej máp."
 
-#. {0} = listed.Count
+#. Button, at most 28 letters
 #: StatisticsPage.cs
-msgid "1 player"
-msgid_plural "{0} players"
-msgstr[0] "{0} hráč"
-msgstr[1] "{0} hráči"
-msgstr[2] "{0} hráčov"
-
-#. {0} = player.Age
-#: StatisticsPage.cs
-msgid "Age {0}"
-msgstr "Vek: {0}"
+msgid "Player page"
+msgstr "Stránka hráča"
 
 #: StatisticsPage.cs TacticResults.cs
 msgid "Attack"
@@ -3490,10 +3703,6 @@ msgstr "Obrana"
 #: StatisticsPage.cs
 msgid "Pistols"
 msgstr "Pištole"
-
-#: StatisticsPage.cs
-msgid "Titles"
-msgstr "Tituly"
 
 #. {0} = listed.Count
 #: StatisticsPage.cs
@@ -3604,6 +3813,17 @@ msgstr "Pod"
 msgid "The game's own steps, from low to high."
 msgstr "Vlastné stupne hry, od najnižšieho po najvyšší."
 
+#. Option in the menu
+#: StopSkip.cs
+msgid "No seat for a player back from loan"
+msgstr "Žiadne miesto pre hráča po návrate z hosťovania"
+
+#. Explanation under an option
+#. {0} = LoanSeats.Days
+#: StopSkip.cs
+msgid "Players of the main team and the academy whose loan ends within {0} days while the squad will be full."
+msgstr "Hráči hlavného tímu a akadémie, ktorým sa hosťovanie končí do {0} dní, pričom súpiska bude plná."
+
 #: StopSkip.cs
 msgid "Crushed"
 msgstr "Zdrvený"
@@ -3663,6 +3883,11 @@ msgstr "tvoj sľub vyprší {0} ({1})"
 #: StopSkip.cs
 msgid "mood is {0}, below {1}"
 msgstr "nálada: {0}, pod stupňom „{1}“"
+
+#. {0} = loan.End
+#: StopSkip.cs
+msgid "no seat after the loan, which ends on {0}"
+msgstr "žiadne miesto po hosťovaní, ktoré sa končí {0}"
 
 #: StopSkip.cs
 msgid "Skip stopped"
@@ -3744,6 +3969,11 @@ msgstr "Vybavené za teba: {0}"
 #: Summary.cs
 msgid "{0} to {1}, {2}."
 msgstr "{0} – {1}, {2}."
+
+#. {0} = Amount(before), {1} = Amount(after)
+#: Summary.cs
+msgid "{0} to {1}"
+msgstr "od {0} do {1}"
 
 #. Explanation
 #: Summary.cs
@@ -4018,6 +4248,71 @@ msgid_plural "The game doesn't say which tournaments {0} older wins were in, so 
 msgstr[0] "Hra neuvádza, na ktorom turnaji bola {0} staršia výhra, preto tu nie je."
 msgstr[1] "Hra neuvádza, na ktorých turnajoch boli {0} staršie výhry, preto tu nie sú."
 msgstr[2] "Hra neuvádza, na ktorých turnajoch bolo {0} starších výhier, preto tu nie sú."
+
+#. {0} = d.Year
+#: TopPlayerCards.cs
+msgid "Player of the year · {0}"
+msgstr "Hráč roka · {0}"
+
+#. {0} = d.Year
+#: TopPlayerCards.cs
+msgid "Runner-up · {0}"
+msgstr "Druhé miesto · {0}"
+
+#. {0} = d.Year
+#: TopPlayerCards.cs
+msgid "Third place · {0}"
+msgstr "Tretie miesto · {0}"
+
+#. {0} = d.Year
+#: TopPlayerCards.cs
+msgid "EMTV Top 20 · {0}"
+msgstr "Top 20 EMTV · {0}"
+
+#. {0} = award.MatchMvps
+#: TopPlayerCards.cs
+msgid "1 match MVP"
+msgid_plural "{0} match MVPs"
+msgstr[0] "{0} MVP zápasu"
+msgstr[1] "{0} MVP zápasov"
+msgstr[2] "{0} MVP zápasov"
+
+#: TopPlayerCards.cs
+msgid "Match MVPs"
+msgstr "Zápasové MVP"
+
+#: TopPlayerCards.cs
+msgid "No MVP awards"
+msgstr "Bez ocenenia MVP"
+
+#: TopPlayerCards.cs
+msgid "3rd"
+msgstr "3."
+
+#: TopPlayerCards.cs
+msgid "Team finishes"
+msgstr "Umiestnenia tímu"
+
+#: TopPlayerCards.cs
+msgid "Majors, tier 1 and tier 2"
+msgstr "Majory, Tier 1 a Tier 2"
+
+#: TopPlayerCards.cs
+msgid "Season statistics"
+msgstr "Štatistiky sezóny"
+
+#. {0} = d.Year
+#: TopPlayerCards.cs
+msgid "Best rankings in {0}"
+msgstr "Top umiestnenia {0}"
+
+#: TopPlayerCards.cs
+msgid "Opponent"
+msgstr "Súper"
+
+#: TopPlayerCards.cs
+msgid "Kills and deaths"
+msgstr "Zabitia a smrti"
 
 #. Explanation
 #: Tournaments.cs

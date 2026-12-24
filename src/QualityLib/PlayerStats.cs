@@ -62,34 +62,42 @@ public readonly record struct PlayerStats
     };
 
     /// <summary>One player on one map.</summary>
-    public static PlayerStats Of(MapRecord map)
+    public static PlayerStats Of(MapRecord map) => ForRating(map) with
     {
-        var stats = new PlayerStats
-        {
-            Maps = 1, Rounds = map.RoundCount, Kills = map.Kills, Deaths = map.Deaths, Assists = map.Assists, Damage = map.Damage, KastRounds = map.KASTCount,
-            OpeningKills = map.EntryStats?.Kills ?? 0, OpeningDeaths = map.EntryStats?.Deaths ?? 0,
-            MultiKillRounds = MultiKills(map._multiKillCounts), ClutchesWon = Clutches(map._clutchStatsByType),
-            ClutchesPlayed = Clutches(map._clutchStatsByType, all: true), SniperKills = AwpKills(map.WeaponStats),
-        };
-        return stats.Rated(map.CountsAsLiveSim);
-    }
+        Maps = 1, OpeningDeaths = map.EntryStats?.Deaths ?? 0, ClutchesPlayed = ClutchAttempts(map._clutchStatsByType), SniperKills = AwpKills(map.WeaponStats),
+    };
 
     /// <summary>One of the game's own totals for a player, such as their career or their part in a tournament.</summary>
-    public static PlayerStats Of(GameStats total, string playerId)
+    public static PlayerStats Of(GameStats total, string playerId) => ForRating(total, playerId) with
+    {
+        Maps = total.MapPlayed, OpeningDeaths = total.EntryStats?.Deaths ?? 0, ClutchesPlayed = ClutchAttempts(total._clutchStatsByType), SniperKills = AwpKills(total.WeaponStats),
+    };
+
+    /// <summary>The same rating as from <see cref="Of(MapRecord)"/>, without looking up what it doesn't use.</summary>
+    internal static double RatingOf(MapRecord map) => ForRating(map).Rating;
+
+    /// <summary>The same rating as from <see cref="Of(GameStats, string)"/>, without looking up what it doesn't use.</summary>
+    internal static double RatingOf(GameStats total, string playerId) => ForRating(total, playerId).Rating;
+
+    // Only what Rated needs. The yearly awards ask for every player on every map of a year.
+    private static PlayerStats ForRating(MapRecord map) => new PlayerStats
+    {
+        Rounds = map.RoundCount, Kills = map.Kills, Deaths = map.Deaths, Assists = map.Assists, Damage = map.Damage, KastRounds = map.KASTCount,
+        OpeningKills = map.EntryStats?.Kills ?? 0, MultiKillRounds = MultiKills(map._multiKillCounts), ClutchesWon = WonClutches(map._clutchStatsByType),
+    }.Rated(map.CountsAsLiveSim);
+
+    private static PlayerStats ForRating(GameStats total, string playerId)
     {
         var stats = new PlayerStats
         {
-            Maps = total.MapPlayed, Rounds = total.RoundsPlayed, Kills = total.Kills, Deaths = total.Deaths, Assists = total.Assists, Damage = total.Damage,
-            KastRounds = total.KASTCount, OpeningKills = total.EntryStats?.Kills ?? 0, OpeningDeaths = total.EntryStats?.Deaths ?? 0,
-            MultiKillRounds = MultiKills(total._multiKillCounts), ClutchesWon = Clutches(total._clutchStatsByType),
-            ClutchesPlayed = Clutches(total._clutchStatsByType, all: true), SniperKills = AwpKills(total.WeaponStats),
-        };
-        stats = stats.Rated(watched: false);
+            Rounds = total.RoundsPlayed, Kills = total.Kills, Deaths = total.Deaths, Assists = total.Assists, Damage = total.Damage, KastRounds = total.KASTCount,
+            OpeningKills = total.EntryStats?.Kills ?? 0, MultiKillRounds = MultiKills(total._multiKillCounts), ClutchesWon = WonClutches(total._clutchStatsByType),
+        }.Rated(watched: false);
         return stats with { Score = stats.Score + WatchedMaps.Change(total, playerId) };
     }
 
     /// <summary>How much a watched map's rating times rounds differs from what it would be if the map had been skipped.</summary>
-    internal static double WatchedChange(MapRecord map) => Of(map) is var stats ? stats.Score - stats.Rated(watched: false).Score : 0;
+    internal static double WatchedChange(MapRecord map) => ForRating(map) is var stats ? stats.Score - stats.Rated(watched: false).Score : 0;
 
     internal string Pack() => Maps == 0 ? "" : string.Join(",", new[] { Maps, Rounds, Kills, Deaths, Assists, Damage, KastRounds, OpeningKills, OpeningDeaths, MultiKillRounds, ClutchesWon }.Select(n => n.ToString(CultureInfo.InvariantCulture)))
         + FormattableString.Invariant($",{Score:0.#},{ClutchesPlayed},{SniperKills}"); // The last two came later, so they go after the rest.
@@ -108,15 +116,36 @@ public readonly record struct PlayerStats
 
     private static int MultiKills(Il2CppSystem.Collections.Generic.Dictionary<int, int>? rounds)
     {
-        var count = 0;
-        if (rounds != null) foreach (var kills in rounds) if (kills.Key >= 2) count += kills.Value;
+        if (rounds == null) return 0;
+        // Going through one of the game's dictionaries makes several objects for each entry, so ask for the usual numbers of kills first.
+        var (count, left) = (0, rounds.Count);
+        for (var kills = 1; left > 0 && kills <= 5; kills++)
+        {
+            if (!rounds.ContainsKey(kills)) continue;
+            left--;
+            if (kills >= 2) count += rounds[kills];
+        }
+        if (left == 0) return count;
+        count = 0;
+        foreach (var kills in rounds) if (kills.Key >= 2) count += kills.Value;
         return count;
     }
 
-    private static int Clutches(Il2CppSystem.Collections.Generic.Dictionary<int, ClutchStats>? kinds, bool all = false)
+    // The game can add up the clutches of a total in one call. This empty total borrows the list of any record for that.
+    [ThreadStatic] private static GameStats? _adder;
+
+    private static int WonClutches(Il2CppSystem.Collections.Generic.Dictionary<int, ClutchStats>? kinds)
+    {
+        if (kinds == null) return 0;
+        var adder = _adder ??= new GameStats();
+        adder._clutchStatsByType = kinds;
+        return adder.GetSuccessfulClutches();
+    }
+
+    private static int ClutchAttempts(Il2CppSystem.Collections.Generic.Dictionary<int, ClutchStats>? kinds)
     {
         var count = 0;
-        if (kinds != null) foreach (var kind in kinds) count += all ? kind.Value.Attempts : kind.Value.Successes;
+        if (kinds != null) foreach (var kind in kinds) count += kind.Value.Attempts;
         return count;
     }
 
@@ -128,7 +157,7 @@ public readonly record struct PlayerStats
     private static readonly Average Skipped = new(0.59, 0.59, 0.125, 76, 0.667, 0.10, 0.123, 0.005);
     private static readonly Average Watched = new(0.69, 0.69, 0.29, 75.5, 0.715, 0.10, 0.165, 0.01);
 
-    private PlayerStats Rated(bool watched)
+    internal PlayerStats Rated(bool watched)
     {
         var usual = watched ? Watched : Skipped;
         // Per round, times rounds. Each part is how far the player is above or below the average.

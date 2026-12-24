@@ -24,6 +24,85 @@ msgstr "A vonal két vége az összes pályára lépő játékos legalacsonyabb 
 msgid "average {0}"
 msgstr "átlag: {0}"
 
+#. Below a number, keep it short
+#: Averages.cs Home.cs MvpCard.cs PlayerInDepth.cs StatFilters.cs TopPlayerCards.cs
+msgid "EMTV rating"
+msgstr "EMTV-értékelés"
+
+#: Averages.cs PlayerCareer.cs StatFilters.cs
+msgid "Kills per round"
+msgstr "Ölések körönként"
+
+#: Averages.cs
+msgid "Survival"
+msgstr "Túlélés"
+
+#: Averages.cs PlayerCareer.cs StatFilters.cs
+msgid "Damage per round"
+msgstr "Sebzés körönként"
+
+#. Column title, at most 8 letters
+#: Averages.cs MvpCard.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs
+msgid "KAST"
+msgstr "KAST"
+
+#. Column title, at most 7 letters
+#. Below a number, keep it short
+#. Column title, at most 8 letters
+#: Averages.cs HallOfFame.cs Home.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs TopPlayerCards.cs
+msgid "K/D"
+msgstr "K/D"
+
+#: Averages.cs PlayerCareer.cs StatFilters.cs
+msgid "Rounds with 2+ kills"
+msgstr "Körök 2+ öléssel"
+
+#. {0} = _top.Count
+#: Averages.cs
+msgid "Among 1 top player"
+msgid_plural "Among {0} top players"
+msgstr[0] "{0} topjátékos között"
+msgstr[1] "{0} topjátékos között"
+
+#. {0} = EnoughMaps, which is 10
+#: Averages.cs
+msgid "Everyone with at least {0} maps at Majors and tier 1 that year. The numbers are from all events, unless Majors and tier 1 are named."
+msgstr "Mindenki, aki abban az évben legalább {0} pályát játszott Majorokon és 1. szinten. A számok az összes tornáról származnak, kivéve, ahol a Majorok és az 1. szint van feltüntetve."
+
+#: Averages.cs
+msgid "Assists per round"
+msgstr "Asszisztok körönként"
+
+#: Averages.cs
+msgid "Opening kills per round"
+msgstr "Nyitó ölések körönként"
+
+#: Averages.cs PlayerCareer.cs PlayerInDepth.cs StatFilters.cs
+msgid "Clutches won"
+msgstr "Nyert clutchok"
+
+#: Averages.cs
+msgid "EMTV rating at Majors and tier 1"
+msgstr "EMTV-értékelés: Majorok és 1. szint"
+
+#: Averages.cs
+msgid "K/D at Majors and tier 1"
+msgstr "K/D: Majorok és 1. szint"
+
+#. {0} = year - player.BirthDate.Year
+#. {0} = age
+#. {0} = player.Age
+#: CardParts.cs HallPlayer.cs StatisticsPage.cs
+msgid "Age {0}"
+msgstr "{0} éves"
+
+#. {0} = count
+#: CardParts.cs
+msgid "1 trophy"
+msgid_plural "{0} trophies"
+msgstr[0] "{0} trófea"
+msgstr[1] "{0} trófea"
+
 #. Name of a page in the menu, at most 22 letters
 #. Option in the menu
 #: Cheats.cs
@@ -336,7 +415,7 @@ msgid "Change people now"
 msgstr "Játékosok és stáb módosítása most"
 
 #. Option in the menu
-#: Cheats.cs HallOfFame.cs PlayerCareer.cs Plugin.cs StatisticsPage.cs
+#: Cheats.cs PlayerCareer.cs Plugin.cs StatisticsPage.cs
 msgid "Team"
 msgstr "Csapat"
 
@@ -637,8 +716,11 @@ msgstr "Semmi sem jár le vagy kezdődik hamarosan."
 
 #. Button, at most 28 letters
 #. {0} = items.Count - count
+#. {0} = places.Count - most
+#. {0} = more
 #. {0} = found.Count - MostLines
-#: ComingUp.cs StopSkip.cs
+#. {0} = left
+#: ComingUp.cs HallPlayer.cs MvpCard.cs StopSkip.cs TopPlayerCards.cs
 msgid "and {0} more"
 msgstr "és még {0}"
 
@@ -662,7 +744,7 @@ msgstr "Mi történik"
 
 #. Column title, at most 14 letters
 #. Column title, at most 17 letters
-#: ComingUp.cs MatchReport.cs TeamPage.cs
+#: ComingUp.cs MatchReport.cs TeamPage.cs TopPlayerCards.cs
 msgid "Date"
 msgstr "Dátum"
 
@@ -989,7 +1071,7 @@ msgid "Team Squad"
 msgstr "Csapatkeret"
 
 #. Explanation
-#: ErsHistory.cs
+#: ErsHistory.cs HallOfFame.cs
 msgid "Still reading past years."
 msgstr "A korábbi évek betöltése még tart."
 
@@ -1049,7 +1131,8 @@ msgid "The paler part is less exact. The game forgets a team's points after abou
 msgstr "A halványabb rész kevésbé pontos. A játék nagyjából egy év után elfelejti a csapatok pontjait, ezért ezek a tornákra való nevezéskor feljegyzett adatokból származnak."
 
 #. {0} = At.Points
-#: ErsHistory.cs
+#. {0} = points
+#: ErsHistory.cs HallPlayer.cs TopPlayerCards.cs
 msgid "1 point"
 msgid_plural "{0} points"
 msgstr[0] "{0} pont"
@@ -1207,8 +1290,8 @@ msgid "Goes straight to the main menu, without the opening video. Counts from th
 msgstr "Egyből a főmenü jön, a nyitóvideó nélkül. A következő indítástól érvényes."
 
 #. {0} = year
-#. {0} = y
-#: HallOfFame.cs
+#. {0} = d.Year
+#: HallOfFame.cs TopPlayerCards.cs
 msgid "Top 20 of {0}"
 msgstr "{0} legjobb 20 játékosa"
 
@@ -1219,239 +1302,254 @@ msgstr "Dicsőségcsarnok"
 
 #. Explanation under an option
 #: HallOfFame.cs
-msgid "A page below Tournaments with the best players of your career, and every year's top 20 with a card for each player."
-msgstr "Egy oldal a „Tornák” alatt a karriered legjobb játékosaival és minden év top 20-as listájával, játékosonként egy kártyával."
+msgid "A page below Tournaments with the best players of your career, and every year's top 20. Click a player to see what they won."
+msgstr "Egy oldal a „Tornák” alatt a karriered legjobb játékosaival és minden év top 20-as listájával. Kattints egy játékosra, hogy lásd, mit nyert."
+
+#: HallOfFame.cs
+msgid "new"
+msgstr "új"
+
+#: HallOfFame.cs
+msgid "back"
+msgstr "újra"
+
+#: HallOfFame.cs HallPlayer.cs
+msgid "1st"
+msgstr "1."
+
+#: HallOfFame.cs HallPlayer.cs
+msgid "2nd"
+msgstr "2."
+
+#: HallOfFame.cs HallPlayer.cs
+msgid "3rd-4th"
+msgstr "3-4."
+
+#: HallOfFame.cs
+msgid "Still counting what everyone has won."
+msgstr "Még tart az összes megnyert díj összeszámolása."
+
+#: HallOfFame.cs
+msgid "Nobody has won anything yet. Players appear here once they win an MVP award or a tournament from tier 2 up, or reach a yearly top 20."
+msgstr "Még senki sem nyert semmit. A játékosok akkor jelennek meg itt, ha MVP-díjat vagy legalább 2. szintű tornát nyernek, vagy bekerülnek egy év top 20-as listájára."
 
 #: HallOfFame.cs
 msgid "Best players"
 msgstr "Legjobb játékosok"
 
-#. Explanation
-#: HallOfFame.cs
-msgid "Still reading past years, the newest first. Season ratings from the years before that don't count yet, so the order can still change."
-msgstr "A korábbi évek betöltése még tart, a legújabbakkal kezdve. Az ezeknél régebbi szezonok értékelései még nem számítanak, ezért a sorrend változhat."
+#. {0} = _entries.Count
+#. {0} = listed.Count
+#: HallOfFame.cs StatisticsPage.cs
+msgid "1 player"
+msgid_plural "{0} players"
+msgstr[0] "{0} játékos"
+msgstr[1] "{0} játékos"
 
-#. Explanation
-#: HallOfFame.cs
-msgid "Still counting what everyone has won."
-msgstr "Még tart az összes megnyert díj összeszámolása."
+#. Column title, at most 10 letters
+#: HallOfFame.cs HallPlayer.cs PlayerCareer.cs
+msgid "Top 20"
+msgstr "Top 20"
 
-#. Explanation
 #: HallOfFame.cs
-msgid "Nobody has won anything yet. Players appear here once they win an MVP award or a tournament from tier 2 up, or reach a yearly top 20."
-msgstr "Még senki sem nyert semmit. A játékosok akkor jelennek meg itt, ha MVP-díjat vagy legalább 2. szintű tornát nyernek, vagy bekerülnek egy év top 20-as listájára."
+msgid "Older"
+msgstr "Régebbi"
 
-#. Column title
+#. Below a number, keep it short
+#: HallOfFame.cs Home.cs
+msgid "points"
+msgstr "pont"
+
+#: HallOfFame.cs
+msgid "rating"
+msgstr "értékelés"
+
 #: HallOfFame.cs StatisticsPage.cs
 msgid "Player"
 msgstr "Játékos"
 
-#. Column title, at most 10 letters
-#. Label of a fact, at most 16 letters
 #. Choice in the options menu, at most 28 letters
+#. Column title, at most 10 letters
 #: HallOfFame.cs Home.cs Plugin.cs
 msgid "Points"
 msgstr "Pontok"
 
-#. Column title, at most 17 letters
-#: HallOfFame.cs
+#: HallOfFame.cs HallPlayer.cs
 msgid "Best season"
 msgstr "Legjobb szezon"
 
-#. Column title, at most 16 letters
-#. Column title, at most 10 letters
-#: HallOfFame.cs Mail.cs PlayerCareer.cs
-msgid "Top 20"
-msgstr "Top 20"
-
-#. Column title, at most 13 letters
-#: HallOfFame.cs PlayerCareer.cs
-msgid "MVP awards"
-msgstr "MVP-díjak"
-
-#. Column title, at most 10 letters
-#: HallOfFame.cs StatFilters.cs Tournaments.cs
-msgid "Majors"
-msgstr "Majorok"
-
-#. Column title, at most 10 letters
-#: HallOfFame.cs PlayerStatisticsTab.cs StatFilters.cs Tournaments.cs
-msgid "Tier 1"
-msgstr "1. szint"
-
-#. Column title, at most 10 letters
-#: HallOfFame.cs PlayerStatisticsTab.cs StatFilters.cs Tournaments.cs
-msgid "Tier 2"
-msgstr "2. szint"
-
-#. {0} = season.All.Rating, {1} = season.Year
 #: HallOfFame.cs
-msgid "{0} in {1}"
-msgstr "{0} ({1})"
+msgid "Best place"
+msgstr "Legjobb hely"
 
-#. {0} = top.Count, {1} = top.Min(h => h.Place)
-#: HallOfFame.cs
-msgid "{0}, best #{1}"
-msgstr "{0}, legjobb: #{1}"
-
-#. Explanation
-#. {0} = FullSeason, which is 40
-#: HallOfFame.cs
-msgid "Click a player for their accolades. The points are Quality's own. They count places in the yearly top 20, MVP awards, titles from tier 2 up, and how far a season's EMTV rating is above 1.00. A season needs at least {0} maps for that."
-msgstr "Kattints egy játékosra az elismeréseihez. A pontokat a Quality számolja. Beleszámítanak az éves top 20-as helyezések, az MVP-díjak, a legalább 2. szintű tornagyőzelmek és az, hogy a szezon EMTV-értékelése mennyivel van 1.00 felett. Ez utóbbihoz legalább {0} pálya kell a szezonban."
-
-#. Label of a fact, at most 16 letters
-#: HallOfFame.cs PlayerCareer.cs StatisticsPage.cs
-msgid "Age"
-msgstr "Kor"
-
-#. Label of a fact, at most 16 letters
-#: HallOfFame.cs PlayerCareer.cs TeamPage.cs
-msgid "Country"
-msgstr "Ország"
-
-#. Explanation
-#: HallOfFame.cs
-msgid "retired"
-msgstr "visszavonult"
-
-#. Explanation
-#: HallOfFame.cs
-msgid "free agent"
-msgstr "szabadügynök"
-
-#. Button, at most 28 letters
-#: HallOfFame.cs PlayerCareer.cs
-msgid "Accolades"
-msgstr "Elismerések"
-
-#. Button, at most 28 letters
-#: HallOfFame.cs StatisticsPage.cs
-msgid "Player page"
-msgstr "Játékosoldal"
-
-#: HallOfFame.cs PlayerStatisticsTab.cs
+#: HallOfFame.cs HallPlayer.cs MvpCard.cs MvpHome.cs PlayerStatisticsTab.cs
 msgid "MVP"
 msgstr "MVP"
 
-#. {0} = h.Place, {1} = h.Year
-#: HallOfFame.cs
-msgid "#{0} in {1}"
-msgstr "#{0} ({1})"
+#: HallOfFame.cs HallPlayer.cs StatFilters.cs Tournaments.cs
+msgid "Majors"
+msgstr "Majorok"
 
-#. Explanation
-#. {0} = tournaments, {1} = won.Count - named
-#: HallOfFame.cs
-msgid "{0} and {1} more"
-msgstr "{0} és még {1}"
+#: HallOfFame.cs HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs Tournaments.cs
+msgid "Tier 1"
+msgstr "1. szint"
 
-#. Explanation
+#: HallOfFame.cs
+msgid "Best place in a yearly Top 20"
+msgstr "Legjobb helyezés éves top 20-ban"
+
+#. Column title, at most 8 letters
+#. Column title, at most 10 letters
+#. Below a number, keep it short
+#: HallOfFame.cs Home.cs LoanWatch.cs MatchReport.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
+msgid "Rating"
+msgstr "Értékelés"
+
+#. Option in the menu
+#. Column title, at most 6 letters
+#. Heading
+#. Column title, at most 8 letters
+#: HallOfFame.cs Home.cs MatchReport.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
+msgid "Maps"
+msgstr "Pályák"
+
+#: HallOfFame.cs StatisticsPage.cs
+msgid "Titles"
+msgstr "Trófeák"
+
+#. {0} = year - 1
+#: HallOfFame.cs
+msgid "vs {0}"
+msgstr "vs {0}"
+
 #. {0} = FullSeason, which is 40
 #: HallOfFame.cs
-msgid "No season with {0} maps yet."
-msgstr "Még nincs szezonja {0} pályával."
+msgid "The points are Quality's own. They count places in the yearly top 20, MVP awards, titles from tier 2 up, and how far a season's EMTV rating is above 1.00. A season needs at least {0} maps for that."
+msgstr "A pontok a Quality saját pontjai. Beleszámítanak az éves top 20-ban elért helyezések, az MVP-díjak, a 2. szinttől felfelé szerzett trófeák, valamint az, hogy egy szezon EMTV-értékelése mennyivel van 1.00 felett. Ez utóbbihoz legalább {0} pálya kell a szezonban."
 
-#. Explanation
-#. {0} = best.Year, {1} = best.All.Maps
-#: HallOfFame.cs
-msgid "Best season: {0}, 1 map"
-msgid_plural "Best season: {0}, {1} maps"
-msgstr[0] "Legjobb szezon: {0}, {1} pálya"
-msgstr[1] "Legjobb szezon: {0}, {1} pálya"
-
-#. Below a number, keep it short
-#: HallOfFame.cs Home.cs PlayerInDepth.cs StatFilters.cs
-msgid "EMTV rating"
-msgstr "EMTV-értékelés"
-
-#: HallOfFame.cs PlayerCareer.cs StatFilters.cs
-msgid "Kills per round"
-msgstr "Ölések körönként"
-
-#: HallOfFame.cs
-msgid "Survival"
-msgstr "Túlélés"
-
-#: HallOfFame.cs PlayerCareer.cs StatFilters.cs
-msgid "Damage per round"
-msgstr "Sebzés körönként"
-
-#. Column title, at most 8 letters
-#: HallOfFame.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs
-msgid "KAST"
-msgstr "KAST"
-
-#. Column title, at most 7 letters
-#. Below a number, keep it short
-#. Column title, at most 8 letters
-#: HallOfFame.cs Home.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs
-msgid "K/D"
-msgstr "K/D"
-
-#. {0} = g.Key * CardsPerTab + 1, {1} = (g.Key + 1) * CardsPerTab
-#. {0} = Amount(before), {1} = Amount(after)
-#: HallOfFame.cs Summary.cs
-msgid "{0} to {1}"
-msgstr "{0} – {1}"
-
-#. Explanation
 #. {0} = year
 #: HallOfFame.cs
 msgid "Still reading past years, the newest first. Until {0} is ready, teams, bars and fourth places can be missing."
 msgstr "A korábbi évek betöltése még tart, a legújabbakkal kezdve. Amíg ez az év nincs kész: {0}, hiányozhatnak csapatok, sávok és negyedik helyek."
 
-#. Explanation
-#. {0} = year, {1} = averages.Ends
 #: HallOfFame.cs
-msgid "The mark on each line is the average in {0}. {1} Results are from Majors, tier 1 and tier 2."
-msgstr "A vonalakon a jel az átlagot mutatja ({0}). {1} Az eredmények Majorokról, valamint 1. és 2. szintű tornákról származnak."
+msgid "Still reading past years, the newest first. Season ratings from the years before that don't count yet, so the order can still change."
+msgstr "A korábbi évek betöltése még tart, a legújabbakkal kezdve. Az ezeknél régebbi szezonok értékelései még nem számítanak, ezért a sorrend változhat."
 
 #: HallOfFame.cs
-msgid "Age that year"
-msgstr "Kora abban az évben"
-
-#. Explanation
-#: HallOfFame.cs
-msgid "No MVP awards."
-msgstr "Nincs MVP-díj."
+msgid "The points are Quality's own."
+msgstr "A pontok a Quality saját pontjai."
 
 #: HallOfFame.cs
-msgid "MVP award"
-msgid_plural "MVP awards"
-msgstr[0] "MVP-díj"
-msgstr[1] "MVP-díj"
+msgid "Titles and results are from Majors, tier 1 and tier 2."
+msgstr "A trófeák és az eredmények a Majorokról, az 1. és a 2. szintről származnak."
 
-#: HallOfFame.cs
-msgid "1st"
-msgstr "1."
+#: HallPlayer.cs
+msgid "retired"
+msgstr "visszavonult"
 
-#: HallOfFame.cs
-msgid "2nd"
-msgstr "2."
+#: HallPlayer.cs
+msgid "free agent"
+msgstr "szabadügynök"
 
-#: HallOfFame.cs
-msgid "3rd-4th"
-msgstr "3-4."
+#. {0} = entry.Name, {1} = age
+#: HallPlayer.cs
+msgid "{0}, age {1}"
+msgstr "{0}, {1} éves"
 
-#. Explanation
-#: HallOfFame.cs
+#. Button, at most 28 letters
+#: HallPlayer.cs
+msgid "More info"
+msgstr "További információ"
+
+#. {0} = old, {1} = entry.Year - 1
+#: HallPlayer.cs
+msgid "#{0} in {1}"
+msgstr "#{0} ({1})"
+
+#: HallPlayer.cs PlayerCareer.cs
+msgid "Accolades"
+msgstr "Elismerések"
+
+#: HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs Tournaments.cs
+msgid "Tier 2"
+msgstr "2. szint"
+
+#: HallPlayer.cs TopPlayerCards.cs
+msgid "Top 20 places"
+msgstr "Top 20-as helyek"
+
+#. {0} = year
+#: HallPlayer.cs
+msgid "Results of {0}"
+msgstr "{0} eredményei"
+
+#: HallPlayer.cs
+msgid "Honours"
+msgstr "Elismerések"
+
+#. Column title
+#: HallPlayer.cs MatchReport.cs PlayerStatisticsTab.cs TeamPage.cs TopPlayerCards.cs
+msgid "Tournament"
+msgstr "Torna"
+
+#. Column title, at most 8 letters
+#. Column title, at most 10 letters
+#: HallPlayer.cs PlayerCareer.cs PlayerStatisticsTab.cs
+msgid "Year"
+msgstr "Év"
+
+#. Choice in the options menu, at most 28 letters
+#. Column title, at most 10 letters
+#: HallPlayer.cs Home.cs PlayerStatisticsTab.cs Plugin.cs
+msgid "Place"
+msgstr "Helyezés"
+
+#: HallPlayer.cs
+msgid "No titles yet."
+msgstr "Még nincs trófea."
+
+#: HallPlayer.cs TopPlayerCards.cs
 msgid "Still reading this year."
 msgstr "Ennek az évnek a betöltése még tart."
 
-#. Explanation
-#: HallOfFame.cs
-msgid "No numbers for this year."
-msgstr "Ehhez az évhez nincs adat."
+#: HallPlayer.cs
+msgid "No place in the first four."
+msgstr "Nincs helyezés az első négyben."
 
-#. Explanation
-#. {0} = own.Maps
+#. {0} = year
+#: HallPlayer.cs
+msgid "Season {0}"
+msgstr "Szezon: {0}"
+
+#. {0} = season.Year
+#: HallPlayer.cs
+msgid "Best season: {0}"
+msgstr "Legjobb szezon: {0}"
+
+#. {0} = season.All.Maps
 #. {0} = maps
 #. {0} = n
-#: HallOfFame.cs PlayerStatisticsTab.cs StatFilters.cs
+#. {0} = award.Maps
+#: HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs TopPlayerCards.cs
 msgid "1 map"
 msgid_plural "{0} maps"
 msgstr[0] "{0} pálya"
 msgstr[1] "{0} pálya"
+
+#. {0} = HallOfFame.FullSeason
+#: HallPlayer.cs
+msgid "No season with {0} maps yet."
+msgstr "Még nincs szezonja {0} pályával."
+
+#: HallPlayer.cs
+msgid "No numbers for this year."
+msgstr "Ehhez az évhez nincs adat."
+
+#. {0} = season.Year
+#. {0} = d.Year
+#: HallPlayer.cs TopPlayerCards.cs
+msgid "{0} average"
+msgstr "{0} átlaga"
 
 #: Home.cs
 msgid "Stage 3"
@@ -1486,14 +1584,6 @@ msgstr "A keret értékelései"
 #: Home.cs
 msgid "Loan Watch"
 msgstr "Kölcsönfigyelő"
-
-#. Option in the menu
-#. Column title, at most 6 letters
-#. Heading
-#. Column title, at most 8 letters
-#: Home.cs MatchReport.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
-msgid "Maps"
-msgstr "Pályák"
 
 #: Home.cs
 msgid "How Long the Money Lasts"
@@ -1626,12 +1716,6 @@ msgstr "Helyezésed"
 msgid "Your place and points over time, and how far you are from the Major stages. With \"Teams around you\" off, it also lists who is just above and below you."
 msgstr "A helyezésed és a pontjaid alakulása, és hogy milyen messze vagy a Major szakaszaitól. Ha a „Csapatok körülötted” ki van kapcsolva, a közvetlenül feletted és alattad álló csapatokat is felsorolja."
 
-#. Choice in the options menu, at most 28 letters
-#. Column title, at most 10 letters
-#: Home.cs PlayerStatisticsTab.cs Plugin.cs
-msgid "Place"
-msgstr "Helyezés"
-
 #. Option in the menu
 #: Home.cs
 msgid "Teams around you"
@@ -1697,16 +1781,9 @@ msgstr[1] "cím"
 #. Column title, at most 7 letters
 #. Below a number, keep it short
 #. Column title, at most 8 letters
-#: Home.cs PlayerCareer.cs PlayerStatisticsTab.cs StatisticsPage.cs
+#: Home.cs MvpCard.cs PlayerCareer.cs PlayerStatisticsTab.cs StatisticsPage.cs
 msgid "ADR"
 msgstr "ADR"
-
-#. Column title, at most 8 letters
-#. Column title, at most 10 letters
-#. Below a number, keep it short
-#: Home.cs LoanWatch.cs MatchReport.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
-msgid "Rating"
-msgstr "Értékelés"
 
 #. Explanation
 #: Home.cs
@@ -1764,11 +1841,6 @@ msgstr "helyezés"
 
 #. Below a number, keep it short
 #: Home.cs
-msgid "points"
-msgstr "pont"
-
-#. Below a number, keep it short
-#: Home.cs
 msgid "this month"
 msgstr "ebben a hónapban"
 
@@ -1820,6 +1892,18 @@ msgstr "A régebbi mérkőzések betöltése még tart."
 msgid "No matches yet."
 msgstr "Még nincs mérkőzés."
 
+#. Email
+#. {0} = LinkFormatter.DisplayName(loan.Player)
+#: LoanSeats.cs
+msgid "No seat for {0}"
+msgstr "Nincs hely a keretben: {0}"
+
+#. Email
+#. {0} = Emails.Link(loan.Player), {1} = loan.End, {2} = loan.Team.Name
+#: LoanSeats.cs
+msgid "The loan of {0} ends on {1}, and the squad of {2} has no free seat for that day so far. Players you have agreed to sell aren't counted.\n\nIf no seat is free when the player comes back, the contract ends and the player leaves for nothing."
+msgstr "{0} kölcsöne ekkor jár le: {1}, és aznapra egyelőre nincs szabad hely a keretben ({2}). Nem számítanak bele azok a játékosok, akiknek az eladásában már megállapodtál.\n\nHa a játékos visszatérésekor nincs szabad hely, a szerződése megszűnik, és ingyen távozik."
+
 #. Explanation
 #: LoanWatch.cs
 msgid "Nobody is on loan, at your club or from it."
@@ -1852,6 +1936,11 @@ msgstr "Skill"
 msgid "Ends"
 msgstr "Lejár"
 
+#. {0} = end
+#: LoanWatch.cs
+msgid "no seat, {0}"
+msgstr "nincs hely, {0}"
+
 #. Name of a page in the menu, at most 22 letters
 #: Mail.cs
 msgid "Mail"
@@ -1869,6 +1958,17 @@ msgstr "Levél 6, 3 és 1 hónappal egy stábszerződés lejárta előtt, mindk�
 
 #. Option in the menu
 #: Mail.cs
+msgid "Loan return warnings"
+msgstr "Figyelmeztetések a kölcsönből visszatérőkről"
+
+#. Explanation under an option
+#. {0} = LoanSeats.Days
+#: Mail.cs
+msgid "An email when one of your players comes back from loan within {0} days and the squad will be full. The game would release them for nothing."
+msgstr "Levél, ha egy játékosod {0} napon belül visszatér kölcsönből, és a keret tele lesz. A játék ingyen elengedné."
+
+#. Option in the menu
+#: Mail.cs
 msgid "Fill in counter-offers"
 msgstr "Ellenajánlatok kitöltése"
 
@@ -1879,13 +1979,43 @@ msgstr "Az általuk kért fizetéssel és szerződéshosszal indul. Küldés el�
 
 #. Option in the menu
 #: Mail.cs
-msgid "Rating in top 20 emails"
-msgstr "Értékelés a top 20-as levelekben"
+msgid "Detailed top 20 emails"
+msgstr "Részletes top 20-as levelek"
 
 #. Explanation under an option
 #: Mail.cs
-msgid "The EMTV rating and ADR of that year instead of points and match MVPs, and a button to the whole top 20 if Hall of fame is on."
-msgstr "Az adott év EMTV-értékelése és ADR-je a pontok és a mérkőzés-MVP-k helyett, valamint egy gomb a teljes top 20-hoz, ha a „Dicsőségcsarnok” be van kapcsolva."
+msgid "The emails about the yearly top 20 show the player's whole season: EMTV rating, trophies, MVP awards, results and rankings. A click on the twenty marks opens that top 20 if Hall of fame is on. Off shows the game's own card."
+msgstr "Az éves top 20-ról szóló levelek a játékos teljes szezonját mutatják: EMTV-értékelés, trófeák, MVP-díjak, eredmények és ranglisták. A húsz jelölésre kattintva megnyílik az adott top 20, ha a „Dicsőségcsarnok” be van kapcsolva. Ha ez a beállítás ki van kapcsolva, a játék saját kártyája látható."
+
+#. Option in the menu
+#: Mail.cs
+msgid "MVP emails"
+msgstr "MVP-levelek"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs Tournaments.cs
+msgid "Never"
+msgstr "Soha"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "Tournaments I play in"
+msgstr "Tornák, amelyeken játszom"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "All from tier 2 up"
+msgstr "Minden a 2. szinttől felfelé"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "Majors, tier 1 and mine"
+msgstr "Majorok, 1. szint, sajátok"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "An email about the MVP when a tournament ends, with every map they played there. Mine are those your main team or academy takes part in, in any tier."
+msgstr "Levél az MVP-ről, amikor egy torna véget ér, az összes ott játszott pályájával. A „sajátok” azok a tornák, amelyeken az alapkereted vagy az akadémiád részt vesz, bármelyik szinten."
 
 #. Option in the menu
 #: Mail.cs
@@ -1906,11 +2036,6 @@ msgstr "Átigazolási hírek"
 #: Mail.cs
 msgid "Once a week"
 msgstr "Hetente egyszer"
-
-#. Choice in the options menu, at most 28 letters
-#: Mail.cs Tournaments.cs
-msgid "Never"
-msgstr "Soha"
 
 #. Choice in the options menu, at most 28 letters
 #: Mail.cs
@@ -2063,7 +2188,7 @@ msgid "Neither team has played a match yet."
 msgstr "Még egyik csapat sem játszott mérkőzést."
 
 #. Column title, at most 10 letters
-#: MatchReport.cs
+#: MatchReport.cs TopPlayerCards.cs
 msgid "Score"
 msgstr "Eredmény"
 
@@ -2072,15 +2197,118 @@ msgstr "Eredmény"
 msgid "They haven't met before."
 msgstr "Még nem találkoztak egymással."
 
-#. Column title
-#: MatchReport.cs PlayerStatisticsTab.cs TeamPage.cs
-msgid "Tournament"
-msgstr "Torna"
-
 #. Column title, at most 32 letters
 #: MatchReport.cs
 msgid "Winner"
 msgstr "Győztes"
+
+#: MvpCard.cs
+msgid "M"
+msgstr "M"
+
+#. {0} = number
+#: MvpCard.cs
+msgid "T{0}"
+msgstr "{0}. sz."
+
+#: MvpCard.cs
+msgid "First MVP award"
+msgstr "Első MVP-díj"
+
+#. {0} = run.Earlier + 1
+#. {0} = count
+#: MvpCard.cs TopPlayerCards.cs
+msgid "1 MVP award"
+msgid_plural "{0} MVP awards"
+msgstr[0] "{0} MVP-díj"
+msgstr[1] "{0} MVP-díj"
+
+#. {0} = names
+#: MvpCard.cs
+msgid "Before: {0}"
+msgstr "Korábban: {0}"
+
+#: MvpCard.cs
+msgid "Road to the title"
+msgstr "Út a trófeáig"
+
+#: MvpCard.cs
+msgid "Road through the tournament"
+msgstr "A tornán megtett út"
+
+#: MvpCard.cs
+msgid "MVP of the map or match"
+msgstr "Pálya vagy mérkőzés MVP-je"
+
+#. {0} = run.Matches.Count
+#: MvpCard.cs
+msgid "1 match"
+msgid_plural "{0} matches"
+msgstr[0] "{0} meccs"
+msgstr[1] "{0} meccs"
+
+#. {0} = run.Kills
+#: MvpCard.cs
+msgid "1 kill"
+msgid_plural "{0} kills"
+msgstr[0] "{0} ölés"
+msgstr[1] "{0} ölés"
+
+#. {0} = run.Deaths
+#: MvpCard.cs
+msgid "1 death"
+msgid_plural "{0} deaths"
+msgstr[0] "{0} halál"
+msgstr[1] "{0} halál"
+
+#. Column title
+#. Column title, at most 12 letters
+#: MvpCard.cs PlayerInDepth.cs TacticResults.cs
+msgid "Map"
+msgstr "Pálya"
+
+#. Column title, at most 11 letters
+#. Column title, at most 10 letters
+#: MvpCard.cs PlayerInDepth.cs TacticResults.cs
+msgid "Rounds"
+msgstr "Körök"
+
+#: MvpCard.cs
+msgid "Kills–deaths"
+msgstr "Ölések–halálok"
+
+#: MvpCard.cs
+msgid "Best map"
+msgstr "Legjobb pálya"
+
+#. {0} = who, {1} = club, {2} = run.Name
+#: MvpEmails.cs
+msgid "{0} ({1}) is the MVP of {2}."
+msgstr "{2} MVP-je: {0} ({1})"
+
+#. {0} = who, {1} = club, {2} = run.Name, {3} = run.Rating, {4} = run.KillsToDeaths, {5} = run.Maps
+#: MvpEmails.cs
+msgid "{0} ({1}) is the MVP of {2}, with an EMTV rating of {3} and a K/D of {4} on 1 map."
+msgid_plural "{0} ({1}) is the MVP of {2}, with an EMTV rating of {3} and a K/D of {4} over {5} maps."
+msgstr[0] "{2} MVP-je {0} ({1}), akinek {5} pályán {3} az EMTV-értékelése és {4} a K/D-je."
+msgstr[1] "{2} MVP-je {0} ({1}), akinek {5} pályán {3} az EMTV-értékelése és {4} a K/D-je."
+
+#: MvpEmails.cs
+msgid "It is their first MVP award."
+msgstr "Ez az első MVP-díja."
+
+#. {0} = awards
+#: MvpEmails.cs
+msgid "They now have 1 MVP award."
+msgid_plural "They now have {0} MVP awards."
+msgstr[0] "Most már {0} MVP-díja van."
+msgstr[1] "Most már {0} MVP-díja van."
+
+#. Email
+#. {0} = run.Name, {1} = run.Nick
+#: MvpEmails.cs
+msgid "MVP of {0}: {1}"
+msgstr "{0} MVP-je: {1}"
 
 #. Choice in the options menu, at most 28 letters
 #: Options.cs
@@ -2567,6 +2795,14 @@ msgstr "Visszavonult"
 msgid "Free agent"
 msgstr "Szabadügynök"
 
+#: PlayerCareer.cs StatisticsPage.cs
+msgid "Age"
+msgstr "Kor"
+
+#: PlayerCareer.cs TeamPage.cs
+msgid "Country"
+msgstr "Ország"
+
 #: PlayerCareer.cs
 msgid ", in-game leader"
 msgstr ", IGL"
@@ -2579,6 +2815,10 @@ msgstr "Top 20, legjobb: #{0}"
 #: PlayerCareer.cs
 msgid "Top 20 of the year"
 msgstr "Az év top 20-as listája"
+
+#: PlayerCareer.cs
+msgid "MVP awards"
+msgstr "MVP-díjak"
 
 #: PlayerCareer.cs
 msgid "Majors won"
@@ -2622,16 +2862,8 @@ msgid "Deaths per round"
 msgstr "Halálok körönként"
 
 #: PlayerCareer.cs StatFilters.cs
-msgid "Rounds with 2+ kills"
-msgstr "Körök 2+ öléssel"
-
-#: PlayerCareer.cs StatFilters.cs
 msgid "Opening duels won"
 msgstr "Nyert nyitópárbajok"
-
-#: PlayerCareer.cs PlayerInDepth.cs StatFilters.cs
-msgid "Clutches won"
-msgstr "Nyert clutchok"
 
 #: PlayerCareer.cs StatFilters.cs
 msgid "AWP kills per round"
@@ -2658,12 +2890,6 @@ msgstr "A korábbi évek betöltése még tart, a legújabbakkal kezdve. A tábl
 #: PlayerCareer.cs
 msgid "{0}\n{1} in {2} maps"
 msgstr "{0}\n{1}, {2} pálya"
-
-#. Column title, at most 8 letters
-#. Column title, at most 10 letters
-#: PlayerCareer.cs PlayerStatisticsTab.cs
-msgid "Year"
-msgstr "Év"
 
 #. Column title
 #: PlayerCareer.cs StatisticsPage.cs
@@ -2788,12 +3014,6 @@ msgid "Few rounds"
 msgstr "Kevés kör"
 
 #. Column title, at most 11 letters
-#. Column title, at most 10 letters
-#: PlayerInDepth.cs TacticResults.cs
-msgid "Rounds"
-msgstr "Körök"
-
-#. Column title, at most 11 letters
 #. Column title, at most 8 letters
 #. Column title, at most 25 letters
 #: PlayerInDepth.cs StatisticsPage.cs TacticResults.cs WinRecord.cs
@@ -2811,12 +3031,6 @@ msgstr "Átlag"
 #: PlayerInDepth.cs
 msgid "These are grey because there are fewer than {0} rounds of each, so a little luck changes them a lot."
 msgstr "Ezek szürkék, mert mindegyikből kevesebb mint {0} kör van, így egy kis szerencse is sokat változtat rajtuk."
-
-#. Column title
-#. Column title, at most 12 letters
-#: PlayerInDepth.cs TacticResults.cs
-msgid "Map"
-msgstr "Pálya"
 
 #. Column title, at most 12 letters
 #: PlayerInDepth.cs
@@ -3435,17 +3649,10 @@ msgstr "Legjobbak"
 msgid "Nobody with this role and age has enough maps. Pick another role or age, more events or fewer maps."
 msgstr "Ezzel a szereppel és életkorral senkinek sincs elég pályája. Válassz másik szerepet vagy életkort, több tornát vagy kevesebb pályát."
 
-#. {0} = listed.Count
+#. Button, at most 28 letters
 #: StatisticsPage.cs
-msgid "1 player"
-msgid_plural "{0} players"
-msgstr[0] "{0} játékos"
-msgstr[1] "{0} játékos"
-
-#. {0} = player.Age
-#: StatisticsPage.cs
-msgid "Age {0}"
-msgstr "{0} éves"
+msgid "Player page"
+msgstr "Játékosoldal"
 
 #: StatisticsPage.cs TacticResults.cs
 msgid "Attack"
@@ -3458,10 +3665,6 @@ msgstr "Védekezés"
 #: StatisticsPage.cs
 msgid "Pistols"
 msgstr "Pisztoly"
-
-#: StatisticsPage.cs
-msgid "Titles"
-msgstr "Trófeák"
 
 #. {0} = listed.Count
 #: StatisticsPage.cs
@@ -3570,6 +3773,17 @@ msgstr "Ez alatt"
 msgid "The game's own steps, from low to high."
 msgstr "A játék saját fokozatai, az alacsonytól a magasig."
 
+#. Option in the menu
+#: StopSkip.cs
+msgid "No seat for a player back from loan"
+msgstr "Nincs hely a kölcsönből visszatérő játékosnak"
+
+#. Explanation under an option
+#. {0} = LoanSeats.Days
+#: StopSkip.cs
+msgid "Players of the main team and the academy whose loan ends within {0} days while the squad will be full."
+msgstr "Az alapkeret és az akadémia azon játékosai, akiknek a kölcsöne {0} napon belül lejár, miközben a keret tele lesz."
+
 #: StopSkip.cs
 msgid "Crushed"
 msgstr "Összetört"
@@ -3629,6 +3843,11 @@ msgstr "az ígéreted lejár: {0} ({1})"
 #: StopSkip.cs
 msgid "mood is {0}, below {1}"
 msgstr "hangulat: „{0}”, „{1}” alatt"
+
+#. {0} = loan.End
+#: StopSkip.cs
+msgid "no seat after the loan, which ends on {0}"
+msgstr "nincs hely a kölcsön után, amelynek vége: {0}"
 
 #: StopSkip.cs
 msgid "Skip stopped"
@@ -3709,6 +3928,11 @@ msgstr "{0} dolog elintézve helyetted"
 #: Summary.cs
 msgid "{0} to {1}, {2}."
 msgstr "{0} – {1}, {2}."
+
+#. {0} = Amount(before), {1} = Amount(after)
+#: Summary.cs
+msgid "{0} to {1}"
+msgstr "{0} – {1}"
 
 #. Explanation
 #: Summary.cs
@@ -3979,6 +4203,70 @@ msgid "The game doesn't say which tournaments 1 older win was in, so it isn't li
 msgid_plural "The game doesn't say which tournaments {0} older wins were in, so they aren't listed."
 msgstr[0] "A játékból nem derül ki, melyik tornán született {0} régebbi győzelem, ezért az nem szerepel a listán."
 msgstr[1] "A játékból nem derül ki, mely tornákon született {0} régebbi győzelem, ezért azok nem szerepelnek a listán."
+
+#. {0} = d.Year
+#: TopPlayerCards.cs
+msgid "Player of the year · {0}"
+msgstr "Az év játékosa · {0}"
+
+#. {0} = d.Year
+#: TopPlayerCards.cs
+msgid "Runner-up · {0}"
+msgstr "Második hely · {0}"
+
+#. {0} = d.Year
+#: TopPlayerCards.cs
+msgid "Third place · {0}"
+msgstr "Harmadik hely · {0}"
+
+#. {0} = d.Year
+#: TopPlayerCards.cs
+msgid "EMTV Top 20 · {0}"
+msgstr "EMTV Top 20 · {0}"
+
+#. {0} = award.MatchMvps
+#: TopPlayerCards.cs
+msgid "1 match MVP"
+msgid_plural "{0} match MVPs"
+msgstr[0] "{0} mérkőzés-MVP"
+msgstr[1] "{0} mérkőzés-MVP"
+
+#: TopPlayerCards.cs
+msgid "Match MVPs"
+msgstr "Mérkőzés-MVP-k"
+
+#: TopPlayerCards.cs
+msgid "No MVP awards"
+msgstr "Nincs MVP-díj"
+
+#: TopPlayerCards.cs
+msgid "3rd"
+msgstr "3."
+
+#: TopPlayerCards.cs
+msgid "Team finishes"
+msgstr "Csapathelyezések"
+
+#: TopPlayerCards.cs
+msgid "Majors, tier 1 and tier 2"
+msgstr "Majorok, 1. szint és 2. szint"
+
+#: TopPlayerCards.cs
+msgid "Season statistics"
+msgstr "Szezonstatisztika"
+
+#. {0} = d.Year
+#: TopPlayerCards.cs
+msgid "Best rankings in {0}"
+msgstr "{0} legjobb helyezései"
+
+#: TopPlayerCards.cs
+msgid "Opponent"
+msgstr "Ellenfél"
+
+#: TopPlayerCards.cs
+msgid "Kills and deaths"
+msgstr "Ölések és halálok"
 
 #. Explanation
 #: Tournaments.cs

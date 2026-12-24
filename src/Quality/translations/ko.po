@@ -24,6 +24,83 @@ msgstr "양 끝은 출전한 모든 선수 중 최저치와 최고치입니다."
 msgid "average {0}"
 msgstr "평균 {0}"
 
+#. Below a number, keep it short
+#: Averages.cs Home.cs MvpCard.cs PlayerInDepth.cs StatFilters.cs TopPlayerCards.cs
+msgid "EMTV rating"
+msgstr "EMTV 레이팅"
+
+#: Averages.cs PlayerCareer.cs StatFilters.cs
+msgid "Kills per round"
+msgstr "라운드당 킬"
+
+#: Averages.cs
+msgid "Survival"
+msgstr "생존"
+
+#: Averages.cs PlayerCareer.cs StatFilters.cs
+msgid "Damage per round"
+msgstr "라운드당 피해량"
+
+#. Column title, at most 8 letters
+#: Averages.cs MvpCard.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs
+msgid "KAST"
+msgstr "KAST"
+
+#. Column title, at most 7 letters
+#. Below a number, keep it short
+#. Column title, at most 8 letters
+#: Averages.cs HallOfFame.cs Home.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs TopPlayerCards.cs
+msgid "K/D"
+msgstr "K/D"
+
+#: Averages.cs PlayerCareer.cs StatFilters.cs
+msgid "Rounds with 2+ kills"
+msgstr "2킬 이상 라운드"
+
+#. {0} = _top.Count
+#: Averages.cs
+msgid "Among 1 top player"
+msgid_plural "Among {0} top players"
+msgstr[0] "톱 선수 {0}명 중"
+
+#. {0} = EnoughMaps, which is 10
+#: Averages.cs
+msgid "Everyone with at least {0} maps at Majors and tier 1 that year. The numbers are from all events, unless Majors and tier 1 are named."
+msgstr "그해 메이저와 1티어에서 맵을 {0}개 이상 플레이한 모든 선수가 대상입니다. 메이저와 1티어라고 명시되지 않은 수치는 모든 대회 기준입니다."
+
+#: Averages.cs
+msgid "Assists per round"
+msgstr "라운드당 어시스트"
+
+#: Averages.cs
+msgid "Opening kills per round"
+msgstr "라운드당 오프닝 킬"
+
+#: Averages.cs PlayerCareer.cs PlayerInDepth.cs StatFilters.cs
+msgid "Clutches won"
+msgstr "클러치 승리"
+
+#: Averages.cs
+msgid "EMTV rating at Majors and tier 1"
+msgstr "메이저·1티어 EMTV 레이팅"
+
+#: Averages.cs
+msgid "K/D at Majors and tier 1"
+msgstr "메이저·1티어 K/D"
+
+#. {0} = year - player.BirthDate.Year
+#. {0} = age
+#. {0} = player.Age
+#: CardParts.cs HallPlayer.cs StatisticsPage.cs
+msgid "Age {0}"
+msgstr "{0}세"
+
+#. {0} = count
+#: CardParts.cs
+msgid "1 trophy"
+msgid_plural "{0} trophies"
+msgstr[0] "트로피 {0}개"
+
 #. Name of a page in the menu, at most 22 letters
 #. Option in the menu
 #: Cheats.cs
@@ -335,7 +412,7 @@ msgid "Change people now"
 msgstr "선수 및 스태프 바로 변경"
 
 #. Option in the menu
-#: Cheats.cs HallOfFame.cs PlayerCareer.cs Plugin.cs StatisticsPage.cs
+#: Cheats.cs PlayerCareer.cs Plugin.cs StatisticsPage.cs
 msgid "Team"
 msgstr "팀"
 
@@ -631,8 +708,11 @@ msgstr "곧 만료되거나 시작되는 항목이 없습니다."
 
 #. Button, at most 28 letters
 #. {0} = items.Count - count
+#. {0} = places.Count - most
+#. {0} = more
 #. {0} = found.Count - MostLines
-#: ComingUp.cs StopSkip.cs
+#. {0} = left
+#: ComingUp.cs HallPlayer.cs MvpCard.cs StopSkip.cs TopPlayerCards.cs
 msgid "and {0} more"
 msgstr "외 {0}개"
 
@@ -656,7 +736,7 @@ msgstr "내용"
 
 #. Column title, at most 14 letters
 #. Column title, at most 17 letters
-#: ComingUp.cs MatchReport.cs TeamPage.cs
+#: ComingUp.cs MatchReport.cs TeamPage.cs TopPlayerCards.cs
 msgid "Date"
 msgstr "날짜"
 
@@ -979,7 +1059,7 @@ msgid "Team Squad"
 msgstr "팀 스쿼드"
 
 #. Explanation
-#: ErsHistory.cs
+#: ErsHistory.cs HallOfFame.cs
 msgid "Still reading past years."
 msgstr "지난 연도의 기록을 아직 불러오는 중입니다."
 
@@ -1038,7 +1118,8 @@ msgid "The paler part is less exact. The game forgets a team's points after abou
 msgstr "옅은 부분은 정확도가 낮습니다. 게임은 약 1년이 지나면 팀의 포인트를 지우므로, 이 부분은 팀이 대회에 참가할 때 기록된 값을 사용합니다."
 
 #. {0} = At.Points
-#: ErsHistory.cs
+#. {0} = points
+#: ErsHistory.cs HallPlayer.cs TopPlayerCards.cs
 msgid "1 point"
 msgid_plural "{0} points"
 msgstr[0] "{0}포인트"
@@ -1195,8 +1276,8 @@ msgid "Goes straight to the main menu, without the opening video. Counts from th
 msgstr "오프닝 영상 없이 바로 메인 메뉴로 이동합니다. 다음 실행부터 적용됩니다."
 
 #. {0} = year
-#. {0} = y
-#: HallOfFame.cs
+#. {0} = d.Year
+#: HallOfFame.cs TopPlayerCards.cs
 msgid "Top 20 of {0}"
 msgstr "{0}년 톱 20"
 
@@ -1207,236 +1288,252 @@ msgstr "명예의 전당"
 
 #. Explanation under an option
 #: HallOfFame.cs
-msgid "A page below Tournaments with the best players of your career, and every year's top 20 with a card for each player."
-msgstr "커리어 최고의 선수들과 매년 톱 20을 선수별 카드와 함께 보여 주는 페이지입니다. '대회' 아래에 있습니다."
+msgid "A page below Tournaments with the best players of your career, and every year's top 20. Click a player to see what they won."
+msgstr "'대회' 아래에 있는 페이지로, 커리어 최고의 선수들과 매년의 톱 20을 보여 줍니다. 선수를 클릭하면 수상 경력을 볼 수 있습니다."
+
+#: HallOfFame.cs
+msgid "new"
+msgstr "신규"
+
+#: HallOfFame.cs
+msgid "back"
+msgstr "복귀"
+
+#: HallOfFame.cs HallPlayer.cs
+msgid "1st"
+msgstr "1위"
+
+#: HallOfFame.cs HallPlayer.cs
+msgid "2nd"
+msgstr "2위"
+
+#: HallOfFame.cs HallPlayer.cs
+msgid "3rd-4th"
+msgstr "3-4위"
+
+#: HallOfFame.cs
+msgid "Still counting what everyone has won."
+msgstr "모두의 수상 기록을 아직 집계하는 중입니다."
+
+#: HallOfFame.cs
+msgid "Nobody has won anything yet. Players appear here once they win an MVP award or a tournament from tier 2 up, or reach a yearly top 20."
+msgstr "아직 수상한 선수가 없습니다. MVP를 수상하거나, 2티어 이상 대회에서 우승하거나, 연간 톱 20에 들면 여기에 표시됩니다."
 
 #: HallOfFame.cs
 msgid "Best players"
 msgstr "최고의 선수"
 
-#. Explanation
-#: HallOfFame.cs
-msgid "Still reading past years, the newest first. Season ratings from the years before that don't count yet, so the order can still change."
-msgstr "지난 연도의 기록을 최신순으로 아직 불러오는 중입니다. 그 이전 연도의 시즌 레이팅은 아직 반영되지 않아 순서가 바뀔 수 있습니다."
+#. {0} = _entries.Count
+#. {0} = listed.Count
+#: HallOfFame.cs StatisticsPage.cs
+msgid "1 player"
+msgid_plural "{0} players"
+msgstr[0] "선수 {0}명"
 
-#. Explanation
-#: HallOfFame.cs
-msgid "Still counting what everyone has won."
-msgstr "모두의 수상 기록을 아직 집계하는 중입니다."
+#. Column title, at most 10 letters
+#: HallOfFame.cs HallPlayer.cs PlayerCareer.cs
+msgid "Top 20"
+msgstr "톱 20"
 
-#. Explanation
 #: HallOfFame.cs
-msgid "Nobody has won anything yet. Players appear here once they win an MVP award or a tournament from tier 2 up, or reach a yearly top 20."
-msgstr "아직 수상한 선수가 없습니다. MVP를 수상하거나, 2티어 이상 대회에서 우승하거나, 연간 톱 20에 들면 여기에 표시됩니다."
+msgid "Older"
+msgstr "이전 연도"
 
-#. Column title
+#. Below a number, keep it short
+#: HallOfFame.cs Home.cs
+msgid "points"
+msgstr "포인트"
+
+#: HallOfFame.cs
+msgid "rating"
+msgstr "레이팅"
+
 #: HallOfFame.cs StatisticsPage.cs
 msgid "Player"
 msgstr "선수"
 
-#. Column title, at most 10 letters
-#. Label of a fact, at most 16 letters
 #. Choice in the options menu, at most 28 letters
+#. Column title, at most 10 letters
 #: HallOfFame.cs Home.cs Plugin.cs
 msgid "Points"
 msgstr "포인트"
 
-#. Column title, at most 17 letters
-#: HallOfFame.cs
+#: HallOfFame.cs HallPlayer.cs
 msgid "Best season"
 msgstr "최고 시즌"
 
-#. Column title, at most 16 letters
-#. Column title, at most 10 letters
-#: HallOfFame.cs Mail.cs PlayerCareer.cs
-msgid "Top 20"
-msgstr "톱 20"
-
-#. Column title, at most 13 letters
-#: HallOfFame.cs PlayerCareer.cs
-msgid "MVP awards"
-msgstr "MVP 수상"
-
-#. Column title, at most 10 letters
-#: HallOfFame.cs StatFilters.cs Tournaments.cs
-msgid "Majors"
-msgstr "메이저"
-
-#. Column title, at most 10 letters
-#: HallOfFame.cs PlayerStatisticsTab.cs StatFilters.cs Tournaments.cs
-msgid "Tier 1"
-msgstr "1티어"
-
-#. Column title, at most 10 letters
-#: HallOfFame.cs PlayerStatisticsTab.cs StatFilters.cs Tournaments.cs
-msgid "Tier 2"
-msgstr "2티어"
-
-#. {0} = season.All.Rating, {1} = season.Year
 #: HallOfFame.cs
-msgid "{0} in {1}"
-msgstr "{0} ({1}년)"
+msgid "Best place"
+msgstr "최고 순위"
 
-#. {0} = top.Count, {1} = top.Min(h => h.Place)
-#: HallOfFame.cs
-msgid "{0}, best #{1}"
-msgstr "{0}회, 최고 {1}위"
-
-#. Explanation
-#. {0} = FullSeason, which is 40
-#: HallOfFame.cs
-msgid "Click a player for their accolades. The points are Quality's own. They count places in the yearly top 20, MVP awards, titles from tier 2 up, and how far a season's EMTV rating is above 1.00. A season needs at least {0} maps for that."
-msgstr "선수를 클릭하면 수상 경력을 볼 수 있습니다. 포인트는 Quality의 자체 기준입니다. 연간 톱 20 순위, MVP 수상, 2티어 이상 대회 우승, 그리고 시즌 EMTV 레이팅이 1.00을 얼마나 넘는지를 반영합니다. 레이팅은 한 시즌에 맵을 {0}개 이상 플레이해야 반영됩니다."
-
-#. Label of a fact, at most 16 letters
-#: HallOfFame.cs PlayerCareer.cs StatisticsPage.cs
-msgid "Age"
-msgstr "나이"
-
-#. Label of a fact, at most 16 letters
-#: HallOfFame.cs PlayerCareer.cs TeamPage.cs
-msgid "Country"
-msgstr "국가"
-
-#. Explanation
-#: HallOfFame.cs
-msgid "retired"
-msgstr "은퇴"
-
-#. Explanation
-#: HallOfFame.cs
-msgid "free agent"
-msgstr "자유계약 선수"
-
-#. Button, at most 28 letters
-#: HallOfFame.cs PlayerCareer.cs
-msgid "Accolades"
-msgstr "수상 경력"
-
-#. Button, at most 28 letters
-#: HallOfFame.cs StatisticsPage.cs
-msgid "Player page"
-msgstr "선수 페이지"
-
-#: HallOfFame.cs PlayerStatisticsTab.cs
+#: HallOfFame.cs HallPlayer.cs MvpCard.cs MvpHome.cs PlayerStatisticsTab.cs
 msgid "MVP"
 msgstr "MVP"
 
-#. {0} = h.Place, {1} = h.Year
-#: HallOfFame.cs
-msgid "#{0} in {1}"
-msgstr "{1}년 {0}위"
+#: HallOfFame.cs HallPlayer.cs StatFilters.cs Tournaments.cs
+msgid "Majors"
+msgstr "메이저"
 
-#. Explanation
-#. {0} = tournaments, {1} = won.Count - named
-#: HallOfFame.cs
-msgid "{0} and {1} more"
-msgstr "{0} 외 {1}개"
+#: HallOfFame.cs HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs Tournaments.cs
+msgid "Tier 1"
+msgstr "1티어"
 
-#. Explanation
+#: HallOfFame.cs
+msgid "Best place in a yearly Top 20"
+msgstr "연간 톱 20 최고 순위"
+
+#. Column title, at most 8 letters
+#. Column title, at most 10 letters
+#. Below a number, keep it short
+#: HallOfFame.cs Home.cs LoanWatch.cs MatchReport.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
+msgid "Rating"
+msgstr "레이팅"
+
+#. Option in the menu
+#. Column title, at most 6 letters
+#. Heading
+#. Column title, at most 8 letters
+#: HallOfFame.cs Home.cs MatchReport.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
+msgid "Maps"
+msgstr "맵"
+
+#: HallOfFame.cs StatisticsPage.cs
+msgid "Titles"
+msgstr "우승"
+
+#. {0} = year - 1
+#: HallOfFame.cs
+msgid "vs {0}"
+msgstr "{0} 대비"
+
 #. {0} = FullSeason, which is 40
 #: HallOfFame.cs
-msgid "No season with {0} maps yet."
-msgstr "맵을 {0}개 이상 플레이한 시즌이 아직 없습니다."
+msgid "The points are Quality's own. They count places in the yearly top 20, MVP awards, titles from tier 2 up, and how far a season's EMTV rating is above 1.00. A season needs at least {0} maps for that."
+msgstr "포인트는 Quality 자체 기준입니다. 연간 톱 20 순위, MVP 수상, 2티어 이상 우승, 그리고 시즌 EMTV 레이팅이 1.00을 얼마나 넘는지를 반영합니다. 레이팅이 반영되려면 한 시즌에 맵을 {0}개 이상 플레이해야 합니다."
 
-#. Explanation
-#. {0} = best.Year, {1} = best.All.Maps
-#: HallOfFame.cs
-msgid "Best season: {0}, 1 map"
-msgid_plural "Best season: {0}, {1} maps"
-msgstr[0] "최고 시즌: {0}년, 맵 {1}개"
-
-#. Below a number, keep it short
-#: HallOfFame.cs Home.cs PlayerInDepth.cs StatFilters.cs
-msgid "EMTV rating"
-msgstr "EMTV 레이팅"
-
-#: HallOfFame.cs PlayerCareer.cs StatFilters.cs
-msgid "Kills per round"
-msgstr "라운드당 킬"
-
-#: HallOfFame.cs
-msgid "Survival"
-msgstr "생존"
-
-#: HallOfFame.cs PlayerCareer.cs StatFilters.cs
-msgid "Damage per round"
-msgstr "라운드당 피해량"
-
-#. Column title, at most 8 letters
-#: HallOfFame.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs
-msgid "KAST"
-msgstr "KAST"
-
-#. Column title, at most 7 letters
-#. Below a number, keep it short
-#. Column title, at most 8 letters
-#: HallOfFame.cs Home.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs
-msgid "K/D"
-msgstr "K/D"
-
-#. {0} = g.Key * CardsPerTab + 1, {1} = (g.Key + 1) * CardsPerTab
-#. {0} = Amount(before), {1} = Amount(after)
-#: HallOfFame.cs Summary.cs
-msgid "{0} to {1}"
-msgstr "{0} ~ {1}"
-
-#. Explanation
 #. {0} = year
 #: HallOfFame.cs
 msgid "Still reading past years, the newest first. Until {0} is ready, teams, bars and fourth places can be missing."
 msgstr "지난 연도의 기록을 최신순으로 아직 불러오는 중입니다. {0}년이 준비될 때까지 팀, 막대, 4위 기록이 빠져 있을 수 있습니다."
 
-#. Explanation
-#. {0} = year, {1} = averages.Ends
 #: HallOfFame.cs
-msgid "The mark on each line is the average in {0}. {1} Results are from Majors, tier 1 and tier 2."
-msgstr "각 선의 표시는 {0}년 평균입니다. {1} 결과는 메이저, 1티어, 2티어 대회 기준입니다."
+msgid "Still reading past years, the newest first. Season ratings from the years before that don't count yet, so the order can still change."
+msgstr "지난 연도의 기록을 최신순으로 아직 불러오는 중입니다. 그 이전 연도의 시즌 레이팅은 아직 반영되지 않아 순서가 바뀔 수 있습니다."
 
 #: HallOfFame.cs
-msgid "Age that year"
-msgstr "당시 나이"
-
-#. Explanation
-#: HallOfFame.cs
-msgid "No MVP awards."
-msgstr "MVP 수상 없음."
+msgid "The points are Quality's own."
+msgstr "Quality 자체 포인트"
 
 #: HallOfFame.cs
-msgid "MVP award"
-msgid_plural "MVP awards"
-msgstr[0] "MVP 수상"
+msgid "Titles and results are from Majors, tier 1 and tier 2."
+msgstr "우승과 결과는 메이저, 1티어, 2티어 기준입니다."
 
-#: HallOfFame.cs
-msgid "1st"
-msgstr "1위"
+#: HallPlayer.cs
+msgid "retired"
+msgstr "은퇴"
 
-#: HallOfFame.cs
-msgid "2nd"
-msgstr "2위"
+#: HallPlayer.cs
+msgid "free agent"
+msgstr "자유계약 선수"
 
-#: HallOfFame.cs
-msgid "3rd-4th"
-msgstr "3-4위"
+#. {0} = entry.Name, {1} = age
+#: HallPlayer.cs
+msgid "{0}, age {1}"
+msgstr "{0}, {1}세"
 
-#. Explanation
-#: HallOfFame.cs
+#. Button, at most 28 letters
+#: HallPlayer.cs
+msgid "More info"
+msgstr "추가 정보"
+
+#. {0} = old, {1} = entry.Year - 1
+#: HallPlayer.cs
+msgid "#{0} in {1}"
+msgstr "{1}년 {0}위"
+
+#: HallPlayer.cs PlayerCareer.cs
+msgid "Accolades"
+msgstr "수상 경력"
+
+#: HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs Tournaments.cs
+msgid "Tier 2"
+msgstr "2티어"
+
+#: HallPlayer.cs TopPlayerCards.cs
+msgid "Top 20 places"
+msgstr "톱 20 순위"
+
+#. {0} = year
+#: HallPlayer.cs
+msgid "Results of {0}"
+msgstr "{0}년 결과"
+
+#: HallPlayer.cs
+msgid "Honours"
+msgstr "수상 경력"
+
+#. Column title
+#: HallPlayer.cs MatchReport.cs PlayerStatisticsTab.cs TeamPage.cs TopPlayerCards.cs
+msgid "Tournament"
+msgstr "대회"
+
+#. Column title, at most 8 letters
+#. Column title, at most 10 letters
+#: HallPlayer.cs PlayerCareer.cs PlayerStatisticsTab.cs
+msgid "Year"
+msgstr "연도"
+
+#. Choice in the options menu, at most 28 letters
+#. Column title, at most 10 letters
+#: HallPlayer.cs Home.cs PlayerStatisticsTab.cs Plugin.cs
+msgid "Place"
+msgstr "순위"
+
+#: HallPlayer.cs
+msgid "No titles yet."
+msgstr "아직 우승 없음"
+
+#: HallPlayer.cs TopPlayerCards.cs
 msgid "Still reading this year."
 msgstr "이 연도의 기록을 아직 불러오는 중입니다."
 
-#. Explanation
-#: HallOfFame.cs
-msgid "No numbers for this year."
-msgstr "이 연도의 데이터가 없습니다."
+#: HallPlayer.cs
+msgid "No place in the first four."
+msgstr "4위 이내 성적이 없습니다."
 
-#. Explanation
-#. {0} = own.Maps
+#. {0} = year
+#: HallPlayer.cs
+msgid "Season {0}"
+msgstr "{0} 시즌"
+
+#. {0} = season.Year
+#: HallPlayer.cs
+msgid "Best season: {0}"
+msgstr "최고 시즌 {0}"
+
+#. {0} = season.All.Maps
 #. {0} = maps
 #. {0} = n
-#: HallOfFame.cs PlayerStatisticsTab.cs StatFilters.cs
+#. {0} = award.Maps
+#: HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs TopPlayerCards.cs
 msgid "1 map"
 msgid_plural "{0} maps"
 msgstr[0] "맵 {0}개"
+
+#. {0} = HallOfFame.FullSeason
+#: HallPlayer.cs
+msgid "No season with {0} maps yet."
+msgstr "맵을 {0}개 이상 플레이한 시즌이 아직 없습니다."
+
+#: HallPlayer.cs
+msgid "No numbers for this year."
+msgstr "이 연도의 데이터가 없습니다."
+
+#. {0} = season.Year
+#. {0} = d.Year
+#: HallPlayer.cs TopPlayerCards.cs
+msgid "{0} average"
+msgstr "{0}년 평균"
 
 #: Home.cs
 msgid "Stage 3"
@@ -1471,14 +1568,6 @@ msgstr "스쿼드 레이팅"
 #: Home.cs
 msgid "Loan Watch"
 msgstr "임대 현황"
-
-#. Option in the menu
-#. Column title, at most 6 letters
-#. Heading
-#. Column title, at most 8 letters
-#: Home.cs MatchReport.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
-msgid "Maps"
-msgstr "맵"
 
 #: Home.cs
 msgid "How Long the Money Lasts"
@@ -1611,12 +1700,6 @@ msgstr "내 랭킹"
 msgid "Your place and points over time, and how far you are from the Major stages. With \"Teams around you\" off, it also lists who is just above and below you."
 msgstr "시간에 따른 순위와 포인트, 메이저 각 스테이지까지의 격차를 보여 줍니다. '주변 팀'이 꺼져 있으면 바로 위아래 팀도 표시합니다."
 
-#. Choice in the options menu, at most 28 letters
-#. Column title, at most 10 letters
-#: Home.cs PlayerStatisticsTab.cs Plugin.cs
-msgid "Place"
-msgstr "순위"
-
 #. Option in the menu
 #: Home.cs
 msgid "Teams around you"
@@ -1679,16 +1762,9 @@ msgstr[0] "우승"
 #. Column title, at most 7 letters
 #. Below a number, keep it short
 #. Column title, at most 8 letters
-#: Home.cs PlayerCareer.cs PlayerStatisticsTab.cs StatisticsPage.cs
+#: Home.cs MvpCard.cs PlayerCareer.cs PlayerStatisticsTab.cs StatisticsPage.cs
 msgid "ADR"
 msgstr "ADR"
-
-#. Column title, at most 8 letters
-#. Column title, at most 10 letters
-#. Below a number, keep it short
-#: Home.cs LoanWatch.cs MatchReport.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
-msgid "Rating"
-msgstr "레이팅"
 
 #. Explanation
 #: Home.cs
@@ -1746,11 +1822,6 @@ msgstr "순위"
 
 #. Below a number, keep it short
 #: Home.cs
-msgid "points"
-msgstr "포인트"
-
-#. Below a number, keep it short
-#: Home.cs
 msgid "this month"
 msgstr "이번 달"
 
@@ -1799,6 +1870,18 @@ msgstr "이전 경기를 아직 불러오는 중입니다."
 msgid "No matches yet."
 msgstr "경기가 아직 없습니다."
 
+#. Email
+#. {0} = LinkFormatter.DisplayName(loan.Player)
+#: LoanSeats.cs
+msgid "No seat for {0}"
+msgstr "{0} 선수의 자리가 없습니다"
+
+#. Email
+#. {0} = Emails.Link(loan.Player), {1} = loan.End, {2} = loan.Team.Name
+#: LoanSeats.cs
+msgid "The loan of {0} ends on {1}, and the squad of {2} has no free seat for that day so far. Players you have agreed to sell aren't counted.\n\nIf no seat is free when the player comes back, the contract ends and the player leaves for nothing."
+msgstr "{0} 선수의 임대는 {1}에 끝나지만, 현재로서는 그날 {2} 로스터에 빈자리가 없습니다. 판매하기로 합의한 선수는 계산에 넣지 않았습니다.\n\n선수가 복귀할 때 빈자리가 없으면 계약이 종료되고 선수는 이적료 없이 떠납니다."
+
 #. Explanation
 #: LoanWatch.cs
 msgid "Nobody is on loan, at your club or from it."
@@ -1831,6 +1914,11 @@ msgstr "능력"
 msgid "Ends"
 msgstr "종료"
 
+#. {0} = end
+#: LoanWatch.cs
+msgid "no seat, {0}"
+msgstr "자리 없음, {0}"
+
 #. Name of a page in the menu, at most 22 letters
 #: Mail.cs
 msgid "Mail"
@@ -1848,6 +1936,17 @@ msgstr "두 팀 모두 스태프 계약이 끝나기 6개월, 3개월, 1개월 �
 
 #. Option in the menu
 #: Mail.cs
+msgid "Loan return warnings"
+msgstr "임대 복귀 경고"
+
+#. Explanation under an option
+#. {0} = LoanSeats.Days
+#: Mail.cs
+msgid "An email when one of your players comes back from loan within {0} days and the squad will be full. The game would release them for nothing."
+msgstr "내 선수가 {0}일 이내에 임대에서 복귀하는데 그때 로스터가 가득 차 있을 경우 이메일을 받습니다. 그대로 두면 게임이 그 선수를 이적료 없이 방출합니다."
+
+#. Option in the menu
+#: Mail.cs
 msgid "Fill in counter-offers"
 msgstr "역제안 자동 입력"
 
@@ -1858,13 +1957,43 @@ msgstr "상대가 요구한 급여와 계약 기간을 미리 입력합니다. �
 
 #. Option in the menu
 #: Mail.cs
-msgid "Rating in top 20 emails"
-msgstr "톱 20 이메일에 레이팅 표시"
+msgid "Detailed top 20 emails"
+msgstr "상세한 톱 20 이메일"
 
 #. Explanation under an option
 #: Mail.cs
-msgid "The EMTV rating and ADR of that year instead of points and match MVPs, and a button to the whole top 20 if Hall of fame is on."
-msgstr "포인트와 경기 MVP 대신 그해의 EMTV 레이팅과 ADR을 표시합니다. '명예의 전당'이 켜져 있으면 톱 20 전체를 보는 버튼도 추가됩니다."
+msgid "The emails about the yearly top 20 show the player's whole season: EMTV rating, trophies, MVP awards, results and rankings. A click on the twenty marks opens that top 20 if Hall of fame is on. Off shows the game's own card."
+msgstr "연간 톱 20 이메일에 선수의 시즌 전체를 보여 줍니다: EMTV 레이팅, 트로피, MVP 수상, 결과, 랭킹. '명예의 전당'이 켜져 있으면 20개의 표시를 클릭해 해당 톱 20을 열 수 있습니다. 이 옵션을 끄면 게임의 기존 카드를 표시합니다."
+
+#. Option in the menu
+#: Mail.cs
+msgid "MVP emails"
+msgstr "MVP 이메일"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs Tournaments.cs
+msgid "Never"
+msgstr "안 함"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "Tournaments I play in"
+msgstr "내가 출전하는 대회"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "All from tier 2 up"
+msgstr "2티어 이상 모두"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "Majors, tier 1 and mine"
+msgstr "메이저, 1티어, 내 대회"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "An email about the MVP when a tournament ends, with every map they played there. Mine are those your main team or academy takes part in, in any tier."
+msgstr "대회가 끝나면 MVP에 관한 이메일을 받습니다. MVP가 그 대회에서 플레이한 모든 맵도 보여 줍니다. '내 대회'는 티어와 관계없이 주전 팀이나 아카데미가 출전하는 대회입니다."
 
 #. Option in the menu
 #: Mail.cs
@@ -1885,11 +2014,6 @@ msgstr "이적 소식"
 #: Mail.cs
 msgid "Once a week"
 msgstr "주 1회"
-
-#. Choice in the options menu, at most 28 letters
-#: Mail.cs Tournaments.cs
-msgid "Never"
-msgstr "안 함"
 
 #. Choice in the options menu, at most 28 letters
 #: Mail.cs
@@ -2040,7 +2164,7 @@ msgid "Neither team has played a match yet."
 msgstr "두 팀 모두 아직 치른 경기가 없습니다."
 
 #. Column title, at most 10 letters
-#: MatchReport.cs
+#: MatchReport.cs TopPlayerCards.cs
 msgid "Score"
 msgstr "스코어"
 
@@ -2049,15 +2173,112 @@ msgstr "스코어"
 msgid "They haven't met before."
 msgstr "아직 맞붙은 적이 없습니다."
 
-#. Column title
-#: MatchReport.cs PlayerStatisticsTab.cs TeamPage.cs
-msgid "Tournament"
-msgstr "대회"
-
 #. Column title, at most 32 letters
 #: MatchReport.cs
 msgid "Winner"
 msgstr "승리 팀"
+
+#: MvpCard.cs
+msgid "M"
+msgstr "M"
+
+#. {0} = number
+#: MvpCard.cs
+msgid "T{0}"
+msgstr "{0}티어"
+
+#: MvpCard.cs
+msgid "First MVP award"
+msgstr "첫 MVP 수상"
+
+#. {0} = run.Earlier + 1
+#. {0} = count
+#: MvpCard.cs TopPlayerCards.cs
+msgid "1 MVP award"
+msgid_plural "{0} MVP awards"
+msgstr[0] "MVP 수상 {0}회"
+
+#. {0} = names
+#: MvpCard.cs
+msgid "Before: {0}"
+msgstr "이전: {0}"
+
+#: MvpCard.cs
+msgid "Road to the title"
+msgstr "우승까지의 여정"
+
+#: MvpCard.cs
+msgid "Road through the tournament"
+msgstr "대회 여정"
+
+#: MvpCard.cs
+msgid "MVP of the map or match"
+msgstr "맵 또는 경기 MVP"
+
+#. {0} = run.Matches.Count
+#: MvpCard.cs
+msgid "1 match"
+msgid_plural "{0} matches"
+msgstr[0] "{0}경기"
+
+#. {0} = run.Kills
+#: MvpCard.cs
+msgid "1 kill"
+msgid_plural "{0} kills"
+msgstr[0] "{0}킬"
+
+#. {0} = run.Deaths
+#: MvpCard.cs
+msgid "1 death"
+msgid_plural "{0} deaths"
+msgstr[0] "{0}데스"
+
+#. Column title
+#. Column title, at most 12 letters
+#: MvpCard.cs PlayerInDepth.cs TacticResults.cs
+msgid "Map"
+msgstr "맵"
+
+#. Column title, at most 11 letters
+#. Column title, at most 10 letters
+#: MvpCard.cs PlayerInDepth.cs TacticResults.cs
+msgid "Rounds"
+msgstr "라운드"
+
+#: MvpCard.cs
+msgid "Kills–deaths"
+msgstr "킬–데스"
+
+#: MvpCard.cs
+msgid "Best map"
+msgstr "최고의 맵"
+
+#. {0} = who, {1} = club, {2} = run.Name
+#: MvpEmails.cs
+msgid "{0} ({1}) is the MVP of {2}."
+msgstr "{2} MVP: {0} ({1})"
+
+#. {0} = who, {1} = club, {2} = run.Name, {3} = run.Rating, {4} = run.KillsToDeaths, {5} = run.Maps
+#: MvpEmails.cs
+msgid "{0} ({1}) is the MVP of {2}, with an EMTV rating of {3} and a K/D of {4} on 1 map."
+msgid_plural "{0} ({1}) is the MVP of {2}, with an EMTV rating of {3} and a K/D of {4} over {5} maps."
+msgstr[0] "{2}의 MVP는 {0} ({1})입니다. 맵 {5}개에서 기록한 EMTV 레이팅은 {3}, K/D는 {4}입니다."
+
+#: MvpEmails.cs
+msgid "It is their first MVP award."
+msgstr "첫 MVP 수상입니다."
+
+#. {0} = awards
+#: MvpEmails.cs
+msgid "They now have 1 MVP award."
+msgid_plural "They now have {0} MVP awards."
+msgstr[0] "이제 MVP 수상 {0}회."
+
+#. Email
+#. {0} = run.Name, {1} = run.Nick
+#: MvpEmails.cs
+msgid "MVP of {0}: {1}"
+msgstr "{0} MVP: {1}"
 
 #. Choice in the options menu, at most 28 letters
 #: Options.cs
@@ -2543,6 +2764,14 @@ msgstr "은퇴"
 msgid "Free agent"
 msgstr "자유계약 선수"
 
+#: PlayerCareer.cs StatisticsPage.cs
+msgid "Age"
+msgstr "나이"
+
+#: PlayerCareer.cs TeamPage.cs
+msgid "Country"
+msgstr "국가"
+
 #: PlayerCareer.cs
 msgid ", in-game leader"
 msgstr ", IGL"
@@ -2555,6 +2784,10 @@ msgstr "톱 20, 최고 {0}위"
 #: PlayerCareer.cs
 msgid "Top 20 of the year"
 msgstr "올해의 톱 20"
+
+#: PlayerCareer.cs
+msgid "MVP awards"
+msgstr "MVP 수상"
 
 #: PlayerCareer.cs
 msgid "Majors won"
@@ -2598,16 +2831,8 @@ msgid "Deaths per round"
 msgstr "라운드당 데스"
 
 #: PlayerCareer.cs StatFilters.cs
-msgid "Rounds with 2+ kills"
-msgstr "2킬 이상 라운드"
-
-#: PlayerCareer.cs StatFilters.cs
 msgid "Opening duels won"
 msgstr "첫 교전 승리"
-
-#: PlayerCareer.cs PlayerInDepth.cs StatFilters.cs
-msgid "Clutches won"
-msgstr "클러치 승리"
 
 #: PlayerCareer.cs StatFilters.cs
 msgid "AWP kills per round"
@@ -2634,12 +2859,6 @@ msgstr "지난 연도의 기록을 최신순으로 아직 불러오는 중입니
 #: PlayerCareer.cs
 msgid "{0}\n{1} in {2} maps"
 msgstr "{0}년\n{1}, 맵 {2}개"
-
-#. Column title, at most 8 letters
-#. Column title, at most 10 letters
-#: PlayerCareer.cs PlayerStatisticsTab.cs
-msgid "Year"
-msgstr "연도"
 
 #. Column title
 #: PlayerCareer.cs StatisticsPage.cs
@@ -2764,12 +2983,6 @@ msgid "Few rounds"
 msgstr "적은 라운드"
 
 #. Column title, at most 11 letters
-#. Column title, at most 10 letters
-#: PlayerInDepth.cs TacticResults.cs
-msgid "Rounds"
-msgstr "라운드"
-
-#. Column title, at most 11 letters
 #. Column title, at most 8 letters
 #. Column title, at most 25 letters
 #: PlayerInDepth.cs StatisticsPage.cs TacticResults.cs WinRecord.cs
@@ -2787,12 +3000,6 @@ msgstr "평균"
 #: PlayerInDepth.cs
 msgid "These are grey because there are fewer than {0} rounds of each, so a little luck changes them a lot."
 msgstr "각 항목의 라운드가 {0}회 미만이라 작은 운에도 크게 바뀌므로 회색으로 표시됩니다."
-
-#. Column title
-#. Column title, at most 12 letters
-#: PlayerInDepth.cs TacticResults.cs
-msgid "Map"
-msgstr "맵"
 
 #. Column title, at most 12 letters
 #: PlayerInDepth.cs
@@ -3404,16 +3611,10 @@ msgstr "부문별 1위"
 msgid "Nobody with this role and age has enough maps. Pick another role or age, more events or fewer maps."
 msgstr "이 역할과 나이에 해당하는 선수 중 맵 수가 충분한 선수가 없습니다. 다른 역할이나 나이를 선택하거나, 대회를 늘리거나, 맵 수를 줄이세요."
 
-#. {0} = listed.Count
+#. Button, at most 28 letters
 #: StatisticsPage.cs
-msgid "1 player"
-msgid_plural "{0} players"
-msgstr[0] "선수 {0}명"
-
-#. {0} = player.Age
-#: StatisticsPage.cs
-msgid "Age {0}"
-msgstr "{0}세"
+msgid "Player page"
+msgstr "선수 페이지"
 
 #: StatisticsPage.cs TacticResults.cs
 msgid "Attack"
@@ -3426,10 +3627,6 @@ msgstr "수비"
 #: StatisticsPage.cs
 msgid "Pistols"
 msgstr "권총"
-
-#: StatisticsPage.cs
-msgid "Titles"
-msgstr "우승"
 
 #. {0} = listed.Count
 #: StatisticsPage.cs
@@ -3536,6 +3733,17 @@ msgstr "다음 단계 미만"
 msgid "The game's own steps, from low to high."
 msgstr "게임에서 쓰는 단계이며, 낮은 것부터 높은 순서입니다."
 
+#. Option in the menu
+#: StopSkip.cs
+msgid "No seat for a player back from loan"
+msgstr "임대 복귀 선수의 자리 없음"
+
+#. Explanation under an option
+#. {0} = LoanSeats.Days
+#: StopSkip.cs
+msgid "Players of the main team and the academy whose loan ends within {0} days while the squad will be full."
+msgstr "{0}일 이내에 임대가 끝나는데 그때 로스터가 가득 차 있을 주전 팀과 아카데미 선수입니다."
+
 #: StopSkip.cs
 msgid "Crushed"
 msgstr "좌절"
@@ -3595,6 +3803,11 @@ msgstr "약속 만료일 {0} ({1})"
 #: StopSkip.cs
 msgid "mood is {0}, below {1}"
 msgstr "기분: {0}, {1} 미만"
+
+#. {0} = loan.End
+#: StopSkip.cs
+msgid "no seat after the loan, which ends on {0}"
+msgstr "{0} 임대 종료 후 자리 없음"
 
 #: StopSkip.cs
 msgid "Skip stopped"
@@ -3674,6 +3887,11 @@ msgstr "자동 처리 {0}건"
 #: Summary.cs
 msgid "{0} to {1}, {2}."
 msgstr "{0} ~ {1}, {2}."
+
+#. {0} = Amount(before), {1} = Amount(after)
+#: Summary.cs
+msgid "{0} to {1}"
+msgstr "{0} ~ {1}"
 
 #. Explanation
 #: Summary.cs
@@ -3940,6 +4158,69 @@ msgstr "아직 수상 기록이 없습니다. 이 페이지에는 메이저, 1�
 msgid "The game doesn't say which tournaments 1 older win was in, so it isn't listed."
 msgid_plural "The game doesn't say which tournaments {0} older wins were in, so they aren't listed."
 msgstr[0] "이전 우승 {0}회는 어느 대회였는지 게임에 나오지 않아 표시되지 않습니다."
+
+#. {0} = d.Year
+#: TopPlayerCards.cs
+msgid "Player of the year · {0}"
+msgstr "올해의 선수 · {0}"
+
+#. {0} = d.Year
+#: TopPlayerCards.cs
+msgid "Runner-up · {0}"
+msgstr "2위 · {0}"
+
+#. {0} = d.Year
+#: TopPlayerCards.cs
+msgid "Third place · {0}"
+msgstr "3위 · {0}"
+
+#. {0} = d.Year
+#: TopPlayerCards.cs
+msgid "EMTV Top 20 · {0}"
+msgstr "EMTV 톱 20 · {0}"
+
+#. {0} = award.MatchMvps
+#: TopPlayerCards.cs
+msgid "1 match MVP"
+msgid_plural "{0} match MVPs"
+msgstr[0] "경기 MVP {0}회"
+
+#: TopPlayerCards.cs
+msgid "Match MVPs"
+msgstr "경기 MVP"
+
+#: TopPlayerCards.cs
+msgid "No MVP awards"
+msgstr "MVP 수상 없음"
+
+#: TopPlayerCards.cs
+msgid "3rd"
+msgstr "3위"
+
+#: TopPlayerCards.cs
+msgid "Team finishes"
+msgstr "팀 최종 순위"
+
+#: TopPlayerCards.cs
+msgid "Majors, tier 1 and tier 2"
+msgstr "메이저, 1티어, 2티어"
+
+#: TopPlayerCards.cs
+msgid "Season statistics"
+msgstr "시즌 통계"
+
+#. {0} = d.Year
+#: TopPlayerCards.cs
+msgid "Best rankings in {0}"
+msgstr "{0}년 최고 순위"
+
+#: TopPlayerCards.cs
+msgid "Opponent"
+msgstr "상대"
+
+#: TopPlayerCards.cs
+msgid "Kills and deaths"
+msgstr "킬과 데스"
 
 #. Explanation
 #: Tournaments.cs

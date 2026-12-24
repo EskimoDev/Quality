@@ -18,6 +18,20 @@ msgstr "academie zonder leeftijdsgrens"
 msgid "academy closing"
 msgstr "het sluiten van de academie"
 
+#: AcademyPromises.cs
+msgid "Move to the academy?"
+msgstr "Naar de academie sturen?"
+
+#. {0} = LinkFormatter.DisplayName(player)
+#: AcademyPromises.cs
+msgid "Moving {0} to the academy cancels what you promised:"
+msgstr "Als {0} naar de academie gaat, vervalt wat je hebt beloofd:"
+
+#. {0} = what, {1} = new DateTime(promise.FinishDate.Ticks)
+#: AcademyPromises.cs
+msgid "{0} (until {1})"
+msgstr "{0} (tot {1})"
+
 #: Autosaves.cs
 msgid "fewer autosaves"
 msgstr "minder vaak automatisch opslaan"
@@ -284,6 +298,22 @@ msgstr "interesse door topvorm"
 msgid "contract expiry interest"
 msgstr "interesse door aflopend contract"
 
+#: ClosedOffers.cs
+msgid "emails about offers that close without an answer"
+msgstr "e-mails over biedingen die zonder antwoord vervallen"
+
+#. Email
+#. {0} = LinkFormatter.DisplayName(player)
+#: ClosedOffers.cs
+msgid "Your offer for {0} is closed"
+msgstr "Je bod op {0} is vervallen"
+
+#. Email
+#. {0} = Emails.Link(player)
+#: ClosedOffers.cs
+msgid "The contract of {0} ended before the club answered your offer. The offer is closed, and the player is a free agent now."
+msgstr "Het contract van {0} liep af voordat de club op je bod antwoordde. Het bod is vervallen en de speler is nu clubloos."
+
 #: ContractRenewals.cs
 msgid "Player"
 msgstr "Speler"
@@ -371,6 +401,10 @@ msgstr "het einde van een dag"
 #: DayAdvance.cs
 msgid "the start of a day"
 msgstr "het begin van een dag"
+
+#: EmailCards.cs
+msgid "cards in emails"
+msgstr "kaarten in e-mails"
 
 #: Emails.cs
 msgid "emails"
@@ -1101,6 +1135,10 @@ msgid "signing events for mods"
 msgstr "gebeurtenissen voor mods bij contracten"
 
 #: Plugin.cs
+msgid "the question about promises before a move to the academy"
+msgstr "de vraag over beloftes vóór een overstap naar de academie"
+
+#: Plugin.cs
 msgid "saved data for mods"
 msgstr "opgeslagen gegevens voor mods"
 
@@ -1173,6 +1211,19 @@ msgstr "Gekopieerd. Je kunt het nu plakken."
 msgid "RATING {0}"
 msgstr "RATING {0}"
 
+#: RetiringNotice.cs
+msgid "the line about players who retire"
+msgstr "de regel over spelers die stoppen"
+
+#. {0} = day
+#: RetiringNotice.cs
+msgid "Has announced retirement, retires on {0}"
+msgstr "Heeft afscheid aangekondigd, stopt op {0}"
+
+#: RetiringNotice.cs
+msgid "Has announced retirement"
+msgstr "Heeft afscheid aangekondigd"
+
 #: ScoutReports.cs
 msgid "what the scout reports on"
 msgstr "wat de scout rapporteert"
@@ -1181,7 +1232,7 @@ msgstr "wat de scout rapporteert"
 msgid "Nobody I can recommend fits what you asked for, so this is my usual list."
 msgstr "Ik kan niemand aanbevelen die aan je wensen voldoet, dus dit is mijn gebruikelijke lijst."
 
-#: ScoutingPrices.cs
+#: ScoutingPrices.cs ScoutingRows.cs
 msgid "faster Scouting"
 msgstr "snellere “Scouting”"
 

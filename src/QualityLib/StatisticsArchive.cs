@@ -162,6 +162,8 @@ internal sealed class StatisticsArchive : CareerFile
         return string.Join(",", fields);
     }
 
-    // Kept as changed until the next career is opened, in case a save fails. The bytes are kept too, so that only the first save has to make them.
+    // Kept as changed until the career is closed, in case a save fails. The bytes are kept too, so that only the first save has to make them.
     private protected override byte[]? Bytes => _changed && _career == GameEvents.Career ? _bytes ??= JsonSerializer.SerializeToUtf8Bytes(_value, Format) : null;
+
+    private protected override void Close() => (_value, _bytes, _career, _changed) = (null, null, -1, false);
 }

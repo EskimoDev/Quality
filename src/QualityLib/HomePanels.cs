@@ -109,6 +109,17 @@ public static class HomePanels
         (Arranged, CarryOver) = (new(modId, isOn, read, save, start, turnOff), keepShown);
     }
 
+    internal static (Func<HomeFinal, float> Height, Action<RectTransform, HomeFinal> Draw)? FinalDrawing { get; private set; }
+
+    /// <summary>
+    /// Draws the MVP of a tournament below its final, in the final's own place in the recent results of an arranged Home. A click on the
+    /// final opens the match, and one below it the player. Without this, the game's news about the MVP is above the results. Only one mod
+    /// can do this.
+    /// </summary>
+    /// <param name="height">How much room you need below the final's row, or 0 to leave the row as it is.</param>
+    /// <param name="draw">Gets the place with the row in it, which is <see cref="HomeFinal.RowHeight"/> higher than that. Its size is in <c>sizeDelta</c>.</param>
+    public static void DrawFinal(Func<HomeFinal, float> height, Action<RectTransform, HomeFinal> draw) => FinalDrawing = (height, draw);
+
     /// <summary>True while an arranged Home is on screen and isn't being edited yet, for a button that calls <see cref="Edit"/>.</summary>
     public static bool CanEdit => GamePages.Current == "home" && HomeGrid.Layer != null && !HomeEditor.IsOpen;
 
@@ -167,11 +178,17 @@ public static class HomePanels
     private static Image? _frame;
 
     private static bool _late;
+    private static readonly PageSize Size = new();
 
     static HomePanels() => RecentMatches.Read += () => (_drawnFor, _late) = (default, true);
 
     internal static void Tick()
     {
+        if (_home != null && GamePages.Current == "home")
+        {
+            if (Size.HasChanged(HomeGrid.Of(_home).Rect)) _late = true;
+            if (Size.IsChanging && HomeEditor.IsOpen) HomeEditor.Cancel(); // The places are no longer where the player sees them.
+        }
         HomeGrid.Tick();
         HomeEditor.Tick();
         if (!_late || Skips.IsSkipping || HomeEditor.IsDragging) return;
@@ -200,6 +217,7 @@ public static class HomePanels
         var state = Skips.IsSkipping ? 0 : arranged ? HomeGrid.State(page) : All.Where(e => e.State != null && IsShown(e)).Aggregate(0, (sum, e) => HashCode.Combine(sum, StateOf(e)));
         if (!Skips.IsSkipping && !arranged && All.Any(IsInstead)) state = HashCode.Combine(state, OrganizationState(page.Home));
         if (!Skips.IsSkipping) state = HashCode.Combine(state, RankingTabs.FindIndex(t => Asked(t, t.IsShown) && Asked(t, t.IsOpen)));
+        state = HashCode.Combine(state, PageSize.Of(page.Rect)); // The tabs of the ranking and the graph are drawn for one size.
         return (page.Home.Pointer, GlobalValues.CurrentDate.Date.Ticks, GameEvents.Career, GameEvents.Changes, arranged, state);
     }
 

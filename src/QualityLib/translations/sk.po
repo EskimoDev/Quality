@@ -18,6 +18,20 @@ msgstr "akadémia bez vekového limitu"
 msgid "academy closing"
 msgstr "zatvorenie akadémie"
 
+#: AcademyPromises.cs
+msgid "Move to the academy?"
+msgstr "Presunúť do akadémie?"
+
+#. {0} = LinkFormatter.DisplayName(player)
+#: AcademyPromises.cs
+msgid "Moving {0} to the academy cancels what you promised:"
+msgstr "Presun do akadémie ({0}) zruší tvoje sľuby:"
+
+#. {0} = what, {1} = new DateTime(promise.FinishDate.Ticks)
+#: AcademyPromises.cs
+msgid "{0} (until {1})"
+msgstr "{0} (do {1})"
+
 #: Autosaves.cs
 msgid "fewer autosaves"
 msgstr "menej automatických uložení"
@@ -284,6 +298,22 @@ msgstr "záujem pre skvelú formu"
 msgid "contract expiry interest"
 msgstr "záujem pre končiacu zmluvu"
 
+#: ClosedOffers.cs
+msgid "emails about offers that close without an answer"
+msgstr "emaily o ponukách, ktoré sa uzavrú bez odpovede"
+
+#. Email
+#. {0} = LinkFormatter.DisplayName(player)
+#: ClosedOffers.cs
+msgid "Your offer for {0} is closed"
+msgstr "Tvoja ponuka je uzavretá: {0}"
+
+#. Email
+#. {0} = Emails.Link(player)
+#: ClosedOffers.cs
+msgid "The contract of {0} ended before the club answered your offer. The offer is closed, and the player is a free agent now."
+msgstr "{0}: zmluva sa skončila skôr, ako klub odpovedal na tvoju ponuku. Ponuka je uzavretá a z hráča je teraz voľný hráč."
+
 #: ContractRenewals.cs
 msgid "Player"
 msgstr "Hráč"
@@ -371,6 +401,10 @@ msgstr "koniec dňa"
 #: DayAdvance.cs
 msgid "the start of a day"
 msgstr "začiatok dňa"
+
+#: EmailCards.cs
+msgid "cards in emails"
+msgstr "karty v emailoch"
 
 #: Emails.cs
 msgid "emails"
@@ -1104,6 +1138,10 @@ msgid "signing events for mods"
 msgstr "udalosti o podpisoch pre mody"
 
 #: Plugin.cs
+msgid "the question about promises before a move to the academy"
+msgstr "otázka o sľuboch pred presunom do akadémie"
+
+#: Plugin.cs
 msgid "saved data for mods"
 msgstr "uložené dáta pre mody"
 
@@ -1176,6 +1214,19 @@ msgstr "Skopírované. Teraz ho môžeš vložiť."
 msgid "RATING {0}"
 msgstr "HODNOTENIE {0}"
 
+#: RetiringNotice.cs
+msgid "the line about players who retire"
+msgstr "riadok o hráčoch, ktorí odchádzajú na dôchodok"
+
+#. {0} = day
+#: RetiringNotice.cs
+msgid "Has announced retirement, retires on {0}"
+msgstr "Oznámený odchod na dôchodok, odchádza {0}"
+
+#: RetiringNotice.cs
+msgid "Has announced retirement"
+msgstr "Oznámený odchod na dôchodok"
+
 #: ScoutReports.cs
 msgid "what the scout reports on"
 msgstr "obsah skautských správ"
@@ -1184,7 +1235,7 @@ msgstr "obsah skautských správ"
 msgid "Nobody I can recommend fits what you asked for, so this is my usual list."
 msgstr "Nikto, koho môžem odporučiť, nespĺňa tvoje požiadavky, preto posielam svoj obvyklý zoznam."
 
-#: ScoutingPrices.cs
+#: ScoutingPrices.cs ScoutingRows.cs
 msgid "faster Scouting"
 msgstr "rýchlejší Skauting"
 

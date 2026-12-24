@@ -20,6 +20,12 @@ internal sealed class Notes
     public Dictionary<string, LoanNote> Loans { get; set; } = new();
     public DateTime LoansSeen { get; set; }
 
+    /// <summary>The loans an email has said there is no seat for, until there is one.</summary>
+    public List<string> LoanSeats { get; set; } = new();
+
+    /// <summary>The tournaments that have ended and get an email about their MVP once the day is over.</summary>
+    public List<string> MvpsDue { get; set; } = new();
+
     /// <summary>How matches went at each win chance, by step of 10 percent from 0 to 9, and the first day that counts.</summary>
     public Dictionary<int, ChanceNote> Chances { get; set; } = new();
     public DateTime ChancesFrom { get; set; }

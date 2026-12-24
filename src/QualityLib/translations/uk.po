@@ -18,6 +18,20 @@ msgstr "академія в будь-якому віці"
 msgid "academy closing"
 msgstr "закриття академії"
 
+#: AcademyPromises.cs
+msgid "Move to the academy?"
+msgstr "Перевести до академії?"
+
+#. {0} = LinkFormatter.DisplayName(player)
+#: AcademyPromises.cs
+msgid "Moving {0} to the academy cancels what you promised:"
+msgstr "Якщо перевести гравця ({0}) до академії, буде скасовано ваші обіцянки:"
+
+#. {0} = what, {1} = new DateTime(promise.FinishDate.Ticks)
+#: AcademyPromises.cs
+msgid "{0} (until {1})"
+msgstr "{0} (до {1})"
+
 #: Autosaves.cs
 msgid "fewer autosaves"
 msgstr "менше автозбережень"
@@ -284,6 +298,22 @@ msgstr "інтерес до гравця на піку форми"
 msgid "contract expiry interest"
 msgstr "інтерес до гравця, чий контракт спливає"
 
+#: ClosedOffers.cs
+msgid "emails about offers that close without an answer"
+msgstr "листи про пропозиції, закриті без відповіді"
+
+#. Email
+#. {0} = LinkFormatter.DisplayName(player)
+#: ClosedOffers.cs
+msgid "Your offer for {0} is closed"
+msgstr "Вашу пропозицію закрито: {0}"
+
+#. Email
+#. {0} = Emails.Link(player)
+#: ClosedOffers.cs
+msgid "The contract of {0} ended before the club answered your offer. The offer is closed, and the player is a free agent now."
+msgstr "Контракт гравця ({0}) закінчився, перш ніж клуб відповів на вашу пропозицію. Пропозицію закрито, і тепер гравець — вільний агент."
+
 #: ContractRenewals.cs
 msgid "Player"
 msgstr "Гравець"
@@ -371,6 +401,10 @@ msgstr "кінець дня"
 #: DayAdvance.cs
 msgid "the start of a day"
 msgstr "початок дня"
+
+#: EmailCards.cs
+msgid "cards in emails"
+msgstr "картки в листах"
 
 #: Emails.cs
 msgid "emails"
@@ -1104,6 +1138,10 @@ msgid "signing events for mods"
 msgstr "події для модів: підписання"
 
 #: Plugin.cs
+msgid "the question about promises before a move to the academy"
+msgstr "запитання про обіцянки перед переведенням до академії"
+
+#: Plugin.cs
 msgid "saved data for mods"
 msgstr "збережені дані модів"
 
@@ -1176,6 +1214,19 @@ msgstr "Скопійовано. Тепер можна вставити."
 msgid "RATING {0}"
 msgstr "РЕЙТИНГ {0}"
 
+#: RetiringNotice.cs
+msgid "the line about players who retire"
+msgstr "рядок про гравців, які завершують кар'єру"
+
+#. {0} = day
+#: RetiringNotice.cs
+msgid "Has announced retirement, retires on {0}"
+msgstr "Оголошено кінець кар'єри, дата завершення: {0}"
+
+#: RetiringNotice.cs
+msgid "Has announced retirement"
+msgstr "Оголошено кінець кар'єри"
+
 #: ScoutReports.cs
 msgid "what the scout reports on"
 msgstr "про кого звітує скаут"
@@ -1184,7 +1235,7 @@ msgstr "про кого звітує скаут"
 msgid "Nobody I can recommend fits what you asked for, so this is my usual list."
 msgstr "Ніхто з тих, кого я можу порекомендувати, не відповідає вашому запиту, тож ось мій звичайний список."
 
-#: ScoutingPrices.cs
+#: ScoutingPrices.cs ScoutingRows.cs
 msgid "faster Scouting"
 msgstr "швидший Скаутинг"
 

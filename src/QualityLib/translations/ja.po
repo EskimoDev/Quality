@@ -18,6 +18,20 @@ msgstr "年齢制限なしのアカデミー"
 msgid "academy closing"
 msgstr "アカデミーの閉鎖"
 
+#: AcademyPromises.cs
+msgid "Move to the academy?"
+msgstr "アカデミーへ移しますか?"
+
+#. {0} = LinkFormatter.DisplayName(player)
+#: AcademyPromises.cs
+msgid "Moving {0} to the academy cancels what you promised:"
+msgstr "{0}をアカデミーへ移すと、次の約束が取り消されます:"
+
+#. {0} = what, {1} = new DateTime(promise.FinishDate.Ticks)
+#: AcademyPromises.cs
+msgid "{0} (until {1})"
+msgstr "{0} ({1}まで)"
+
 #: Autosaves.cs
 msgid "fewer autosaves"
 msgstr "オートセーブの削減"
@@ -284,6 +298,22 @@ msgstr "好調による関心"
 msgid "contract expiry interest"
 msgstr "契約満了間近による関心"
 
+#: ClosedOffers.cs
+msgid "emails about offers that close without an answer"
+msgstr "回答がないまま終了するオファーに関するメール"
+
+#. Email
+#. {0} = LinkFormatter.DisplayName(player)
+#: ClosedOffers.cs
+msgid "Your offer for {0} is closed"
+msgstr "{0}へのオファーは終了しました"
+
+#. Email
+#. {0} = Emails.Link(player)
+#: ClosedOffers.cs
+msgid "The contract of {0} ended before the club answered your offer. The offer is closed, and the player is a free agent now."
+msgstr "クラブがオファーに回答する前に、{0}の契約が満了しました。オファーは終了し、この選手は現在フリーエージェントです。"
+
 #: ContractRenewals.cs
 msgid "Player"
 msgstr "選手"
@@ -371,6 +401,10 @@ msgstr "1日の終わりの処理"
 #: DayAdvance.cs
 msgid "the start of a day"
 msgstr "1日の始まりの処理"
+
+#: EmailCards.cs
+msgid "cards in emails"
+msgstr "メール内のカード"
 
 #: Emails.cs
 msgid "emails"
@@ -1098,6 +1132,10 @@ msgid "signing events for mods"
 msgstr "MOD向けの契約イベント"
 
 #: Plugin.cs
+msgid "the question about promises before a move to the academy"
+msgstr "アカデミーへ移す前の約束に関する確認"
+
+#: Plugin.cs
 msgid "saved data for mods"
 msgstr "MOD向けの保存データ"
 
@@ -1170,6 +1208,19 @@ msgstr "コピーしました。貼り付けできます。"
 msgid "RATING {0}"
 msgstr "レーティング {0}"
 
+#: RetiringNotice.cs
+msgid "the line about players who retire"
+msgstr "引退する選手に関する行"
+
+#. {0} = day
+#: RetiringNotice.cs
+msgid "Has announced retirement, retires on {0}"
+msgstr "引退を表明済み、{0}に引退"
+
+#: RetiringNotice.cs
+msgid "Has announced retirement"
+msgstr "引退を表明済み"
+
 #: ScoutReports.cs
 msgid "what the scout reports on"
 msgstr "スカウトのレポート対象"
@@ -1178,7 +1229,7 @@ msgstr "スカウトのレポート対象"
 msgid "Nobody I can recommend fits what you asked for, so this is my usual list."
 msgstr "ご希望の条件に合う選手の中に推薦できる人がいなかったため、いつものリストをお送りします。"
 
-#: ScoutingPrices.cs
+#: ScoutingPrices.cs ScoutingRows.cs
 msgid "faster Scouting"
 msgstr "スカウティングの高速化"
 

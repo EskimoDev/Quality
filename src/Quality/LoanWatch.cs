@@ -55,7 +55,7 @@ internal sealed class LoanWatch
     internal bool HasLoans => Read().Count > 0;
 
     /// <summary>Another number once the look at the end of a day has changed something, as Home can be drawn earlier on that day.</summary>
-    internal int State() => Read().Aggregate(0, (sum, l) => HashCode.Combine(sum, l.Player.Id, l.End, l.Note.Matches, l.Note.Score, l.Change));
+    internal int State() => Read().Aggregate(LoanSeats.Missing().Aggregate(0, (sum, l) => HashCode.Combine(sum, l.Key)), (sum, l) => HashCode.Combine(sum, l.Player.Id, l.End, l.Note.Matches, l.Note.Score, l.Change));
 
     /// <summary>Looks at every loan once the day is done, also on days when nobody opens Home.</summary>
     internal void Look()
@@ -74,6 +74,7 @@ internal sealed class LoanWatch
         }
         const float titles = 26f, row = 40f, space = 10f; // Of each table.
         var room = Home.Room(size);
+        var noSeat = LoanSeats.Missing().Select(l => l.Player.Id).ToHashSet();
         var (away, here) = (loans.Where(l => l.IsAway).ToList(), loans.Where(l => !l.IsAway).ToList());
         if (size != null && (away.Count == 0 || here.Count == 0)) Table(panel, Home.Title(size, away.Count > 0 ? T("Out on loan") : T("On loan here")), loans);
         else if (2f * (titles + space) + loans.Count * row > room) panel.Scroll(room, Both); // The titles of the second table scroll with it.
@@ -96,7 +97,7 @@ internal sealed class LoanWatch
         {
             // Two tables have titles at every size, as nothing else says which is which.
             string Name(string column) => title == "" ? "" : column;
-            var columns = new Column[] { new(title) { FitText = true }, new("", 44f), new(Name(T("Matches")), 62f, Right: true), new(Name(T("Rating")), 58f, Right: true), new(Name(T("Skills")), 50f, Right: true), new(Name(T("Ends")), 116f, Right: true) { FitText = true } };
+            var columns = new Column[] { new(title) { FitText = true }, new("", 44f), new(Name(T("Matches")), 62f, Right: true), new(Name(T("Rating")), 58f, Right: true), new(Name(T("Skills")), 50f, Right: true), new(Name(T("Ends")), noSeat.Count > 0 ? 146f : 116f, Right: true) { FitText = true } };
             on.ScrollingTable(on == panel ? room : float.MaxValue, columns, some.Count, (rows, at) =>
             {
                 var (player, _, club, end, note, change) = some[at];
@@ -107,7 +108,8 @@ internal sealed class LoanWatch
                 {
                     player.Nick, string.IsNullOrEmpty(club) ? "" : Cell.Team(club), new($"{note.Matches}", few ? Tone.Soft : Tone.Normal),
                     note.Maps == 0 ? new("-", Tone.Soft) : few ? new(T($"{rating:0.00}"), Tone.Soft) : Cell.Rating(rating),
-                    new(T($"{rounded:+0.0;-0.0;0}"), rounded > 0 ? Tone.Good : rounded < 0 ? Tone.Bad : Tone.Soft), new(T($"{end:d MMM yyyy}"), Tone.Soft),
+                    new(T($"{rounded:+0.0;-0.0;0}"), rounded > 0 ? Tone.Good : rounded < 0 ? Tone.Bad : Tone.Soft),
+                    noSeat.Contains(player.Id) ? new(T($"no seat, {end:d MMM yyyy}"), Tone.Bad) : new(T($"{end:d MMM yyyy}"), Tone.Soft),
                 }, onClick: () => GamePages.OpenPlayer(player));
             });
         }
@@ -180,7 +182,7 @@ internal sealed class LoanWatch
         note.LastMatch = history[history.Count - 1];
     }
 
-    private static string DealOf(DataPlayer player) => player.Contract.CurrentOffer?.Id ?? $"{DateOf(player.Contract.StartDate):yyyy-MM-dd}";
+    internal static string DealOf(DataPlayer player) => player.Contract.CurrentOffer?.Id ?? $"{DateOf(player.Contract.StartDate):yyyy-MM-dd}";
 
-    private static DateTime DateOf(Il2CppSystem.DateTime date) => new DateTime(date.Ticks).Date;
+    internal static DateTime DateOf(Il2CppSystem.DateTime date) => new DateTime(date.Ticks).Date;
 }

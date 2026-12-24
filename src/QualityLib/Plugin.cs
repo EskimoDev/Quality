@@ -57,10 +57,14 @@ public sealed partial class Plugin : BasePlugin
         Patch(typeof(DayBegunPatch), Mark("things done each new day"));
         GameEvents.CareerOpened += Later.FindQueue;
         DayAdvance.After(Id, Later.RunDue);
+        DayAdvance.After(Id, MissedNotices.NewDay);
         Patch(typeof(FramePatch), Mark("hotkeys and screen buttons"));
         Patch(typeof(MatchFinishedPatch), Mark("match events for mods"));
         Patch(typeof(SignedPatch), Mark("signing events for mods"));
         LoanContractDates.Attach();
+        RetiringNotice.Attach();
+        Patch(typeof(AcademyPromises), Mark("the question about promises before a move to the academy"));
+        ClosedOffers.Attach();
         Patch(typeof(SaveStartedPatch), Mark("saved data for mods"));
         Patch(typeof(SaveWrittenPatch), Mark("saved data for mods"));
         Patch(typeof(BackupPatch), Mark("saved data for mods"));

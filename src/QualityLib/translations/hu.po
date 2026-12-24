@@ -18,6 +18,20 @@ msgstr "akadémia bármilyen életkorban"
 msgid "academy closing"
 msgstr "az akadémia bezárása"
 
+#: AcademyPromises.cs
+msgid "Move to the academy?"
+msgstr "Küldés az akadémiára?"
+
+#. {0} = LinkFormatter.DisplayName(player)
+#: AcademyPromises.cs
+msgid "Moving {0} to the academy cancels what you promised:"
+msgstr "Ha {0} az akadémiára kerül, érvényét veszti, amit ígértél:"
+
+#. {0} = what, {1} = new DateTime(promise.FinishDate.Ticks)
+#: AcademyPromises.cs
+msgid "{0} (until {1})"
+msgstr "{0} ({1}-ig)"
+
 #: Autosaves.cs
 msgid "fewer autosaves"
 msgstr "ritkább automatikus mentés"
@@ -284,6 +298,22 @@ msgstr "érdeklődés a jó forma miatt"
 msgid "contract expiry interest"
 msgstr "érdeklődés a lejáró szerződés miatt"
 
+#: ClosedOffers.cs
+msgid "emails about offers that close without an answer"
+msgstr "levelek a válasz nélkül lezáruló ajánlatokról"
+
+#. Email
+#. {0} = LinkFormatter.DisplayName(player)
+#: ClosedOffers.cs
+msgid "Your offer for {0} is closed"
+msgstr "Lezárult az ajánlatod: {0}"
+
+#. Email
+#. {0} = Emails.Link(player)
+#: ClosedOffers.cs
+msgid "The contract of {0} ended before the club answered your offer. The offer is closed, and the player is a free agent now."
+msgstr "{0} szerződése lejárt, mielőtt a klub válaszolt volna az ajánlatodra. Az ajánlat lezárult, és a játékos most már szabadügynök."
+
 #: ContractRenewals.cs
 msgid "Player"
 msgstr "Játékos"
@@ -371,6 +401,10 @@ msgstr "a nap vége"
 #: DayAdvance.cs
 msgid "the start of a day"
 msgstr "a nap kezdete"
+
+#: EmailCards.cs
+msgid "cards in emails"
+msgstr "kártyák a levelekben"
 
 #: Emails.cs
 msgid "emails"
@@ -1101,6 +1135,10 @@ msgid "signing events for mods"
 msgstr "igazolási események modoknak"
 
 #: Plugin.cs
+msgid "the question about promises before a move to the academy"
+msgstr "az ígéretekre vonatkozó kérdés az akadémiára küldés előtt"
+
+#: Plugin.cs
 msgid "saved data for mods"
 msgstr "mentett adatok modoknak"
 
@@ -1173,6 +1211,19 @@ msgstr "Másolva. Most már beillesztheted."
 msgid "RATING {0}"
 msgstr "ÉRTÉKELÉS {0}"
 
+#: RetiringNotice.cs
+msgid "the line about players who retire"
+msgstr "a visszavonuló játékosokról szóló sor"
+
+#. {0} = day
+#: RetiringNotice.cs
+msgid "Has announced retirement, retires on {0}"
+msgstr "Bejelentette visszavonulását, ekkor vonul vissza: {0}"
+
+#: RetiringNotice.cs
+msgid "Has announced retirement"
+msgstr "Bejelentette visszavonulását"
+
 #: ScoutReports.cs
 msgid "what the scout reports on"
 msgstr "miről szóljon a felderítő jelentése"
@@ -1181,7 +1232,7 @@ msgstr "miről szóljon a felderítő jelentése"
 msgid "Nobody I can recommend fits what you asked for, so this is my usual list."
 msgstr "Akit ajánlani tudnék, azok közül senki sem felel meg a kérésének, ezért a szokásos listámat küldöm."
 
-#: ScoutingPrices.cs
+#: ScoutingPrices.cs ScoutingRows.cs
 msgid "faster Scouting"
 msgstr "gyorsabb „Felderítés”"
 

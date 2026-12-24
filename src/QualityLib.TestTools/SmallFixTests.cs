@@ -263,23 +263,21 @@ internal static class SmallFixTests
             Same($"#1 in the world {year - 4}, #2 in the world {year - 1}, #2 in the world {year - 3}, #5 in the world {year}, #8 in the world {year - 2}", string.Join(", ", rows.Take(5)), "top 20 places on the player's page");
             Check(rows[5].EndsWith($" {year}") && rows[^1].EndsWith($" {year - 1}"), "the titles no longer have the newest first");
 
-            Set(Mod, "HallOfFame", false);
-            Set(Mod, "HallOfFame", true);
+            HallOfFameTests.CountAgain();
             foreach (var wait in HallOfFameTests.OpenHall()) yield return wait;
-            var field = HallOfFameTests.Parts("Dropdown").Single().GetComponent<StyledDropdown>();
-            if (field.value != 0) field.SelectOption(0);
-            RectTransform? Card() => HallOfFameTests.Parts("Card").FirstOrDefault(c => HallOfFameTests.Texts(c).Any(t => t.StartsWith("#") && t.EndsWith($" {player.Nick}")));
-            yield return Wait.Until(() => Card() != null, "the player's card in the hall of fame", 20f);
-            var texts = HallOfFameTests.Texts(Card());
-            Check(texts.Contains($"Top 20: #1 in {year - 4}, #2 in {year - 1}, #2 in {year - 3}, #5 in {year} and 1 more"), $"the card says {string.Join(" | ", texts)}");
+            foreach (var wait in HallOfFameTests.OpenTab("Best players")) yield return wait;
+            var card = HallOfFameTests.Parts("HallCard").FirstOrDefault(c => HallOfFameTests.Texts(c).Contains(player.Nick)) ?? throw new TestFailed("the player has no card in the hall of fame");
+            card.GetComponent<UnityEngine.UI.Button>().onClick.Invoke();
+            // There the places go by year, the newest four from left to right.
+            var texts = HallOfFameTests.Texts(HallOfFameTests.Right).Select(t => System.Text.RegularExpressions.Regex.Replace(t, "<[^>]+>", "")).ToArray();
+            Check(texts.Contains($"#2 {year - 3}   #8 {year - 2}   #2 {year - 1}   #5 {year}   and 1 more"), $"the right part says {string.Join(" | ", texts)}");
         }
         finally
         {
             (stats._careerHonours, engine._topHistory, engine._frozenYear, engine._emailsSent) = before;
             (kept.First, kept.Years) = years;
             // The hall of fame has counted the made-up honours. Turning it off and on makes it count again.
-            Set(Mod, "HallOfFame", false);
-            Set(Mod, "HallOfFame", true);
+            HallOfFameTests.CountAgain();
             GamePages.Open("home");
         }
     }

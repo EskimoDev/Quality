@@ -35,6 +35,8 @@ public sealed class CareerData<T> : CareerFile where T : class, new()
 
     // Data nobody has looked at since the career was opened can't have changed, so the file is left as it is.
     private protected override byte[]? Bytes => _value != null && _career == GameEvents.Career ? JsonSerializer.SerializeToUtf8Bytes(_value, Format) : null;
+
+    private protected override void Close() => (_value, _career) = (null, -1);
 }
 
 /// <summary>What every <see cref="CareerData{T}"/> has in common.</summary>
@@ -55,6 +57,15 @@ public abstract class CareerFile
     }
 
     private protected abstract byte[]? Bytes { get; }
+
+    /// <summary>Lets go of the data. It is read from the file again when a career needs it.</summary>
+    private protected abstract void Close();
+
+    /// <summary>Call it once <see cref="GameEvents.Career"/> has changed. From then on nothing of the career before is saved, so nothing is lost here.</summary>
+    internal static void CloseAll()
+    {
+        foreach (var file in All) file.Close();
+    }
 
     internal string FilePath => Path.Combine(BackupStorage.GetSlotPath(SlotController.CurrentSlot), Folder, _modId + ".json");
 

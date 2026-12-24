@@ -24,6 +24,87 @@ msgstr "Krajevi crte najniža su i najviša vrijednost među svima koji su igral
 msgid "average {0}"
 msgstr "prosjek {0}"
 
+#. Below a number, keep it short
+#: Averages.cs Home.cs MvpCard.cs PlayerInDepth.cs StatFilters.cs TopPlayerCards.cs
+msgid "EMTV rating"
+msgstr "EMTV ocjena"
+
+#: Averages.cs PlayerCareer.cs StatFilters.cs
+msgid "Kills per round"
+msgstr "Ubojstva po rundi"
+
+#: Averages.cs
+msgid "Survival"
+msgstr "Preživljavanje"
+
+#: Averages.cs PlayerCareer.cs StatFilters.cs
+msgid "Damage per round"
+msgstr "Šteta po rundi"
+
+#. Column title, at most 8 letters
+#: Averages.cs MvpCard.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs
+msgid "KAST"
+msgstr "KAST"
+
+#. Column title, at most 7 letters
+#. Below a number, keep it short
+#. Column title, at most 8 letters
+#: Averages.cs HallOfFame.cs Home.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs TopPlayerCards.cs
+msgid "K/D"
+msgstr "K/D"
+
+#: Averages.cs PlayerCareer.cs StatFilters.cs
+msgid "Rounds with 2+ kills"
+msgstr "Runde s 2+ ubojstva"
+
+#. {0} = _top.Count
+#: Averages.cs
+msgid "Among 1 top player"
+msgid_plural "Among {0} top players"
+msgstr[0] "Od {0} najboljeg igrača"
+msgstr[1] "Od {0} najbolja igrača"
+msgstr[2] "Od {0} najboljih igrača"
+
+#. {0} = EnoughMaps, which is 10
+#: Averages.cs
+msgid "Everyone with at least {0} maps at Majors and tier 1 that year. The numbers are from all events, unless Majors and tier 1 are named."
+msgstr "Svi s najmanje {0} mapa na Majorima i razini 1 te godine. Brojke su sa svih natjecanja, osim ako su navedeni Majori i razina 1."
+
+#: Averages.cs
+msgid "Assists per round"
+msgstr "Asistencije po rundi"
+
+#: Averages.cs
+msgid "Opening kills per round"
+msgstr "Prva ubojstva po rundi"
+
+#: Averages.cs PlayerCareer.cs PlayerInDepth.cs StatFilters.cs
+msgid "Clutches won"
+msgstr "Dobiveni clutchevi"
+
+#: Averages.cs
+msgid "EMTV rating at Majors and tier 1"
+msgstr "EMTV ocjena na Majorima i razini 1"
+
+#: Averages.cs
+msgid "K/D at Majors and tier 1"
+msgstr "K/D na Majorima i razini 1"
+
+#. {0} = year - player.BirthDate.Year
+#. {0} = age
+#. {0} = player.Age
+#: CardParts.cs HallPlayer.cs StatisticsPage.cs
+msgid "Age {0}"
+msgstr "Dob: {0}"
+
+#. {0} = count
+#: CardParts.cs
+msgid "1 trophy"
+msgid_plural "{0} trophies"
+msgstr[0] "{0} trofej"
+msgstr[1] "{0} trofeja"
+msgstr[2] "{0} trofeja"
+
 #. Name of a page in the menu, at most 22 letters
 #. Option in the menu
 #: Cheats.cs
@@ -337,7 +418,7 @@ msgid "Change people now"
 msgstr "Promijeni ljude odmah"
 
 #. Option in the menu
-#: Cheats.cs HallOfFame.cs PlayerCareer.cs Plugin.cs StatisticsPage.cs
+#: Cheats.cs PlayerCareer.cs Plugin.cs StatisticsPage.cs
 msgid "Team"
 msgstr "Momčad"
 
@@ -643,8 +724,11 @@ msgstr "Uskoro ništa ne istječe i ne počinje."
 
 #. Button, at most 28 letters
 #. {0} = items.Count - count
+#. {0} = places.Count - most
+#. {0} = more
 #. {0} = found.Count - MostLines
-#: ComingUp.cs StopSkip.cs
+#. {0} = left
+#: ComingUp.cs HallPlayer.cs MvpCard.cs StopSkip.cs TopPlayerCards.cs
 msgid "and {0} more"
 msgstr "i još {0}"
 
@@ -668,7 +752,7 @@ msgstr "Što"
 
 #. Column title, at most 14 letters
 #. Column title, at most 17 letters
-#: ComingUp.cs MatchReport.cs TeamPage.cs
+#: ComingUp.cs MatchReport.cs TeamPage.cs TopPlayerCards.cs
 msgid "Date"
 msgstr "Datum"
 
@@ -999,7 +1083,7 @@ msgid "Team Squad"
 msgstr "Sastav momčadi"
 
 #. Explanation
-#: ErsHistory.cs
+#: ErsHistory.cs HallOfFame.cs
 msgid "Still reading past years."
 msgstr "Prošle se godine još učitavaju."
 
@@ -1060,7 +1144,8 @@ msgid "The paler part is less exact. The game forgets a team's points after abou
 msgstr "Bljeđi je dio manje točan. Igra zaboravlja bodove momčadi nakon otprilike godinu dana, pa su ovi preuzeti iz podataka zabilježenih pri prijavi momčadi na turnire."
 
 #. {0} = At.Points
-#: ErsHistory.cs
+#. {0} = points
+#: ErsHistory.cs HallPlayer.cs TopPlayerCards.cs
 msgid "1 point"
 msgid_plural "{0} points"
 msgstr[0] "{0} bod"
@@ -1219,8 +1304,8 @@ msgid "Goes straight to the main menu, without the opening video. Counts from th
 msgstr "Otvara odmah glavni izbornik, bez uvodnog videa. Vrijedi od sljedećeg pokretanja."
 
 #. {0} = year
-#. {0} = y
-#: HallOfFame.cs
+#. {0} = d.Year
+#: HallOfFame.cs TopPlayerCards.cs
 msgid "Top 20 of {0}"
 msgstr "Top 20 za {0}. godinu"
 
@@ -1231,242 +1316,256 @@ msgstr "Kuća slavnih"
 
 #. Explanation under an option
 #: HallOfFame.cs
-msgid "A page below Tournaments with the best players of your career, and every year's top 20 with a card for each player."
-msgstr "Stranica ispod stavke „Turniri” s najboljim igračima tvoje karijere i top 20 svake godine, s karticom za svakog igrača."
+msgid "A page below Tournaments with the best players of your career, and every year's top 20. Click a player to see what they won."
+msgstr "Stranica ispod stranice „Turniri” s najboljim igračima tvoje karijere i top 20 svake godine. Klikni na igrača da vidiš što je osvojio."
+
+#: HallOfFame.cs
+msgid "new"
+msgstr "novo"
+
+#: HallOfFame.cs
+msgid "back"
+msgstr "opet"
+
+#: HallOfFame.cs HallPlayer.cs
+msgid "1st"
+msgstr "1."
+
+#: HallOfFame.cs HallPlayer.cs
+msgid "2nd"
+msgstr "2."
+
+#: HallOfFame.cs HallPlayer.cs
+msgid "3rd-4th"
+msgstr "3.-4."
+
+#: HallOfFame.cs
+msgid "Still counting what everyone has won."
+msgstr "Još se zbraja što je tko osvojio."
+
+#: HallOfFame.cs
+msgid "Nobody has won anything yet. Players appear here once they win an MVP award or a tournament from tier 2 up, or reach a yearly top 20."
+msgstr "Još nitko ništa nije osvojio. Igrači se ovdje pojavljuju kad osvoje MVP titulu ili turnir razine 2 ili bolje, ili uđu u godišnji top 20."
 
 #: HallOfFame.cs
 msgid "Best players"
 msgstr "Najbolji igrači"
 
-#. Explanation
-#: HallOfFame.cs
-msgid "Still reading past years, the newest first. Season ratings from the years before that don't count yet, so the order can still change."
-msgstr "Prošle se godine još učitavaju, počevši od najnovije. Ocjene sezona iz ranijih godina još se ne računaju, pa se poredak može promijeniti."
+#. {0} = _entries.Count
+#. {0} = listed.Count
+#: HallOfFame.cs StatisticsPage.cs
+msgid "1 player"
+msgid_plural "{0} players"
+msgstr[0] "{0} igrač"
+msgstr[1] "{0} igrača"
+msgstr[2] "{0} igrača"
 
-#. Explanation
-#: HallOfFame.cs
-msgid "Still counting what everyone has won."
-msgstr "Još se zbraja što je tko osvojio."
+#. Column title, at most 10 letters
+#: HallOfFame.cs HallPlayer.cs PlayerCareer.cs
+msgid "Top 20"
+msgstr "Top 20"
 
-#. Explanation
 #: HallOfFame.cs
-msgid "Nobody has won anything yet. Players appear here once they win an MVP award or a tournament from tier 2 up, or reach a yearly top 20."
-msgstr "Još nitko ništa nije osvojio. Igrači se ovdje pojavljuju kad osvoje MVP titulu ili turnir razine 2 ili bolje, ili uđu u godišnji top 20."
+msgid "Older"
+msgstr "Starije"
 
-#. Column title
+#. Below a number, keep it short
+#: HallOfFame.cs Home.cs
+msgid "points"
+msgstr "bodova"
+
+#: HallOfFame.cs
+msgid "rating"
+msgstr "ocjena"
+
 #: HallOfFame.cs StatisticsPage.cs
 msgid "Player"
 msgstr "Igrač"
 
-#. Column title, at most 10 letters
-#. Label of a fact, at most 16 letters
 #. Choice in the options menu, at most 28 letters
+#. Column title, at most 10 letters
 #: HallOfFame.cs Home.cs Plugin.cs
 msgid "Points"
 msgstr "Bodovi"
 
-#. Column title, at most 17 letters
-#: HallOfFame.cs
+#: HallOfFame.cs HallPlayer.cs
 msgid "Best season"
 msgstr "Najbolja sezona"
 
-#. Column title, at most 16 letters
-#. Column title, at most 10 letters
-#: HallOfFame.cs Mail.cs PlayerCareer.cs
-msgid "Top 20"
-msgstr "Top 20"
-
-#. Column title, at most 13 letters
-#: HallOfFame.cs PlayerCareer.cs
-msgid "MVP awards"
-msgstr "MVP titule"
-
-#. Column title, at most 10 letters
-#: HallOfFame.cs StatFilters.cs Tournaments.cs
-msgid "Majors"
-msgstr "Majori"
-
-#. Column title, at most 10 letters
-#: HallOfFame.cs PlayerStatisticsTab.cs StatFilters.cs Tournaments.cs
-msgid "Tier 1"
-msgstr "Razina 1"
-
-#. Column title, at most 10 letters
-#: HallOfFame.cs PlayerStatisticsTab.cs StatFilters.cs Tournaments.cs
-msgid "Tier 2"
-msgstr "Razina 2"
-
-#. {0} = season.All.Rating, {1} = season.Year
 #: HallOfFame.cs
-msgid "{0} in {1}"
-msgstr "{0} u {1}."
+msgid "Best place"
+msgstr "Najbolje mjesto"
 
-#. {0} = top.Count, {1} = top.Min(h => h.Place)
-#: HallOfFame.cs
-msgid "{0}, best #{1}"
-msgstr "{0}×, najbolje #{1}"
-
-#. Explanation
-#. {0} = FullSeason, which is 40
-#: HallOfFame.cs
-msgid "Click a player for their accolades. The points are Quality's own. They count places in the yearly top 20, MVP awards, titles from tier 2 up, and how far a season's EMTV rating is above 1.00. A season needs at least {0} maps for that."
-msgstr "Klikni igrača za njegova priznanja. Bodove dodjeljuje sam Quality. Računaju se mjesta u godišnjem top 20, MVP titule, osvojeni turniri razine 2 ili bolje i koliko je EMTV ocjena sezone iznad 1.00. Za to sezona mora imati najmanje {0} mapa."
-
-#. Label of a fact, at most 16 letters
-#: HallOfFame.cs PlayerCareer.cs StatisticsPage.cs
-msgid "Age"
-msgstr "Dob"
-
-#. Label of a fact, at most 16 letters
-#: HallOfFame.cs PlayerCareer.cs TeamPage.cs
-msgid "Country"
-msgstr "Zemlja"
-
-#. Explanation
-#: HallOfFame.cs
-msgid "retired"
-msgstr "u mirovini"
-
-#. Explanation
-#: HallOfFame.cs
-msgid "free agent"
-msgstr "slobodan igrač"
-
-#. Button, at most 28 letters
-#: HallOfFame.cs PlayerCareer.cs
-msgid "Accolades"
-msgstr "Priznanja"
-
-#. Button, at most 28 letters
-#: HallOfFame.cs StatisticsPage.cs
-msgid "Player page"
-msgstr "Stranica igrača"
-
-#: HallOfFame.cs PlayerStatisticsTab.cs
+#: HallOfFame.cs HallPlayer.cs MvpCard.cs MvpHome.cs PlayerStatisticsTab.cs
 msgid "MVP"
 msgstr "MVP"
 
-#. {0} = h.Place, {1} = h.Year
-#: HallOfFame.cs
-msgid "#{0} in {1}"
-msgstr "#{0} u {1}."
+#: HallOfFame.cs HallPlayer.cs StatFilters.cs Tournaments.cs
+msgid "Majors"
+msgstr "Majori"
 
-#. Explanation
-#. {0} = tournaments, {1} = won.Count - named
-#: HallOfFame.cs
-msgid "{0} and {1} more"
-msgstr "{0} i još {1}"
+#: HallOfFame.cs HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs Tournaments.cs
+msgid "Tier 1"
+msgstr "Razina 1"
 
-#. Explanation
+#: HallOfFame.cs
+msgid "Best place in a yearly Top 20"
+msgstr "Najbolje mjesto u godišnjem Top 20"
+
+#. Column title, at most 8 letters
+#. Column title, at most 10 letters
+#. Below a number, keep it short
+#: HallOfFame.cs Home.cs LoanWatch.cs MatchReport.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
+msgid "Rating"
+msgstr "Ocjena"
+
+#. Option in the menu
+#. Column title, at most 6 letters
+#. Heading
+#. Column title, at most 8 letters
+#: HallOfFame.cs Home.cs MatchReport.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
+msgid "Maps"
+msgstr "Mape"
+
+#: HallOfFame.cs StatisticsPage.cs
+msgid "Titles"
+msgstr "Naslovi"
+
+#. {0} = year - 1
+#: HallOfFame.cs
+msgid "vs {0}"
+msgstr "vs {0}."
+
 #. {0} = FullSeason, which is 40
 #: HallOfFame.cs
-msgid "No season with {0} maps yet."
-msgstr "Još nema sezone s {0} mapa."
+msgid "The points are Quality's own. They count places in the yearly top 20, MVP awards, titles from tier 2 up, and how far a season's EMTV rating is above 1.00. A season needs at least {0} maps for that."
+msgstr "Bodove dodjeljuje Quality. Računaju se mjesta u godišnjem top 20, MVP titule, naslovi od razine 2 naviše i koliko je EMTV ocjena sezone iznad 1.00. Za to sezona mora imati najmanje {0} mapa."
 
-#. Explanation
-#. {0} = best.Year, {1} = best.All.Maps
-#: HallOfFame.cs
-msgid "Best season: {0}, 1 map"
-msgid_plural "Best season: {0}, {1} maps"
-msgstr[0] "Najbolja sezona: {0}., {1} mapa"
-msgstr[1] "Najbolja sezona: {0}., {1} mape"
-msgstr[2] "Najbolja sezona: {0}., {1} mapa"
-
-#. Below a number, keep it short
-#: HallOfFame.cs Home.cs PlayerInDepth.cs StatFilters.cs
-msgid "EMTV rating"
-msgstr "EMTV ocjena"
-
-#: HallOfFame.cs PlayerCareer.cs StatFilters.cs
-msgid "Kills per round"
-msgstr "Ubojstva po rundi"
-
-#: HallOfFame.cs
-msgid "Survival"
-msgstr "Preživljavanje"
-
-#: HallOfFame.cs PlayerCareer.cs StatFilters.cs
-msgid "Damage per round"
-msgstr "Šteta po rundi"
-
-#. Column title, at most 8 letters
-#: HallOfFame.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs
-msgid "KAST"
-msgstr "KAST"
-
-#. Column title, at most 7 letters
-#. Below a number, keep it short
-#. Column title, at most 8 letters
-#: HallOfFame.cs Home.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs
-msgid "K/D"
-msgstr "K/D"
-
-#. {0} = g.Key * CardsPerTab + 1, {1} = (g.Key + 1) * CardsPerTab
-#. {0} = Amount(before), {1} = Amount(after)
-#: HallOfFame.cs Summary.cs
-msgid "{0} to {1}"
-msgstr "{0} do {1}"
-
-#. Explanation
 #. {0} = year
 #: HallOfFame.cs
 msgid "Still reading past years, the newest first. Until {0} is ready, teams, bars and fourth places can be missing."
 msgstr "Prošle se godine još učitavaju, počevši od najnovije. Dok {0}. ne bude spremna, mogu nedostajati momčadi, trake i četvrta mjesta."
 
-#. Explanation
-#. {0} = year, {1} = averages.Ends
 #: HallOfFame.cs
-msgid "The mark on each line is the average in {0}. {1} Results are from Majors, tier 1 and tier 2."
-msgstr "Oznaka na svakoj crti prosjek je za {0}. godinu. {1} Rezultati su s Majora te turnira razine 1 i razine 2."
+msgid "Still reading past years, the newest first. Season ratings from the years before that don't count yet, so the order can still change."
+msgstr "Prošle se godine još učitavaju, počevši od najnovije. Ocjene sezona iz ranijih godina još se ne računaju, pa se poredak može promijeniti."
 
 #: HallOfFame.cs
-msgid "Age that year"
-msgstr "Dob te godine"
-
-#. Explanation
-#: HallOfFame.cs
-msgid "No MVP awards."
-msgstr "Nema MVP titula."
+msgid "The points are Quality's own."
+msgstr "Bodove dodjeljuje Quality."
 
 #: HallOfFame.cs
-msgid "MVP award"
-msgid_plural "MVP awards"
-msgstr[0] "MVP titula"
-msgstr[1] "MVP titule"
-msgstr[2] "MVP titula"
+msgid "Titles and results are from Majors, tier 1 and tier 2."
+msgstr "Naslovi i rezultati su s Majora, razine 1 i razine 2."
 
-#: HallOfFame.cs
-msgid "1st"
-msgstr "1."
+#: HallPlayer.cs
+msgid "retired"
+msgstr "u mirovini"
 
-#: HallOfFame.cs
-msgid "2nd"
-msgstr "2."
+#: HallPlayer.cs
+msgid "free agent"
+msgstr "slobodan igrač"
 
-#: HallOfFame.cs
-msgid "3rd-4th"
-msgstr "3.-4."
+#. {0} = entry.Name, {1} = age
+#: HallPlayer.cs
+msgid "{0}, age {1}"
+msgstr "{0}, dob {1}"
 
-#. Explanation
-#: HallOfFame.cs
+#. Button, at most 28 letters
+#: HallPlayer.cs
+msgid "More info"
+msgstr "Više informacija"
+
+#. {0} = old, {1} = entry.Year - 1
+#: HallPlayer.cs
+msgid "#{0} in {1}"
+msgstr "#{0} u {1}."
+
+#: HallPlayer.cs PlayerCareer.cs
+msgid "Accolades"
+msgstr "Priznanja"
+
+#: HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs Tournaments.cs
+msgid "Tier 2"
+msgstr "Razina 2"
+
+#: HallPlayer.cs TopPlayerCards.cs
+msgid "Top 20 places"
+msgstr "Mjesta u top 20"
+
+#. {0} = year
+#: HallPlayer.cs
+msgid "Results of {0}"
+msgstr "Rezultati {0}."
+
+#: HallPlayer.cs
+msgid "Honours"
+msgstr "Priznanja"
+
+#. Column title
+#: HallPlayer.cs MatchReport.cs PlayerStatisticsTab.cs TeamPage.cs TopPlayerCards.cs
+msgid "Tournament"
+msgstr "Turnir"
+
+#. Column title, at most 8 letters
+#. Column title, at most 10 letters
+#: HallPlayer.cs PlayerCareer.cs PlayerStatisticsTab.cs
+msgid "Year"
+msgstr "Godina"
+
+#. Choice in the options menu, at most 28 letters
+#. Column title, at most 10 letters
+#: HallPlayer.cs Home.cs PlayerStatisticsTab.cs Plugin.cs
+msgid "Place"
+msgstr "Mjesto"
+
+#: HallPlayer.cs
+msgid "No titles yet."
+msgstr "Još nema naslova."
+
+#: HallPlayer.cs TopPlayerCards.cs
 msgid "Still reading this year."
 msgstr "Ova se godina još učitava."
 
-#. Explanation
-#: HallOfFame.cs
-msgid "No numbers for this year."
-msgstr "Nema podataka za ovu godinu."
+#: HallPlayer.cs
+msgid "No place in the first four."
+msgstr "Bez plasmana među prva četiri."
 
-#. Explanation
-#. {0} = own.Maps
+#. {0} = year
+#: HallPlayer.cs
+msgid "Season {0}"
+msgstr "Sezona {0}."
+
+#. {0} = season.Year
+#: HallPlayer.cs
+msgid "Best season: {0}"
+msgstr "Najbolja sezona: {0}"
+
+#. {0} = season.All.Maps
 #. {0} = maps
 #. {0} = n
-#: HallOfFame.cs PlayerStatisticsTab.cs StatFilters.cs
+#. {0} = award.Maps
+#: HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs TopPlayerCards.cs
 msgid "1 map"
 msgid_plural "{0} maps"
 msgstr[0] "{0} mapa"
 msgstr[1] "{0} mape"
 msgstr[2] "{0} mapa"
+
+#. {0} = HallOfFame.FullSeason
+#: HallPlayer.cs
+msgid "No season with {0} maps yet."
+msgstr "Još nema sezone s {0} mapa."
+
+#: HallPlayer.cs
+msgid "No numbers for this year."
+msgstr "Nema podataka za ovu godinu."
+
+#. {0} = season.Year
+#. {0} = d.Year
+#: HallPlayer.cs TopPlayerCards.cs
+msgid "{0} average"
+msgstr "Prosjek {0}."
 
 #: Home.cs
 msgid "Stage 3"
@@ -1501,14 +1600,6 @@ msgstr "Ocjene sastava"
 #: Home.cs
 msgid "Loan Watch"
 msgstr "Praćenje posudbi"
-
-#. Option in the menu
-#. Column title, at most 6 letters
-#. Heading
-#. Column title, at most 8 letters
-#: Home.cs MatchReport.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
-msgid "Maps"
-msgstr "Mape"
 
 #: Home.cs
 msgid "How Long the Money Lasts"
@@ -1641,12 +1732,6 @@ msgstr "Tvoj plasman"
 msgid "Your place and points over time, and how far you are from the Major stages. With \"Teams around you\" off, it also lists who is just above and below you."
 msgstr "Tvoje mjesto i bodovi kroz vrijeme i koliko ti nedostaje do faza Majora. Kad je „Momčadi oko tebe” isključeno, prikazuje i tko je odmah iznad i ispod tebe."
 
-#. Choice in the options menu, at most 28 letters
-#. Column title, at most 10 letters
-#: Home.cs PlayerStatisticsTab.cs Plugin.cs
-msgid "Place"
-msgstr "Mjesto"
-
 #. Option in the menu
 #: Home.cs
 msgid "Teams around you"
@@ -1715,16 +1800,9 @@ msgstr[2] "titula"
 #. Column title, at most 7 letters
 #. Below a number, keep it short
 #. Column title, at most 8 letters
-#: Home.cs PlayerCareer.cs PlayerStatisticsTab.cs StatisticsPage.cs
+#: Home.cs MvpCard.cs PlayerCareer.cs PlayerStatisticsTab.cs StatisticsPage.cs
 msgid "ADR"
 msgstr "ADR"
-
-#. Column title, at most 8 letters
-#. Column title, at most 10 letters
-#. Below a number, keep it short
-#: Home.cs LoanWatch.cs MatchReport.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
-msgid "Rating"
-msgstr "Ocjena"
 
 #. Explanation
 #: Home.cs
@@ -1782,11 +1860,6 @@ msgstr "mjesto"
 
 #. Below a number, keep it short
 #: Home.cs
-msgid "points"
-msgstr "bodova"
-
-#. Below a number, keep it short
-#: Home.cs
 msgid "this month"
 msgstr "ovaj mjesec"
 
@@ -1841,6 +1914,18 @@ msgstr "Starije se utakmice još učitavaju."
 msgid "No matches yet."
 msgstr "Još nema utakmica."
 
+#. Email
+#. {0} = LinkFormatter.DisplayName(loan.Player)
+#: LoanSeats.cs
+msgid "No seat for {0}"
+msgstr "Nema mjesta u sastavu: {0}"
+
+#. Email
+#. {0} = Emails.Link(loan.Player), {1} = loan.End, {2} = loan.Team.Name
+#: LoanSeats.cs
+msgid "The loan of {0} ends on {1}, and the squad of {2} has no free seat for that day so far. Players you have agreed to sell aren't counted.\n\nIf no seat is free when the player comes back, the contract ends and the player leaves for nothing."
+msgstr "{0}: posudba završava {1}, a sastav momčadi {2} zasad nema slobodnog mjesta za taj dan. Igrači čija je prodaja već dogovorena ne računaju se.\n\nAko pri povratku igrača nema slobodnog mjesta, ugovor završava i igrač odlazi besplatno."
+
 #. Explanation
 #: LoanWatch.cs
 msgid "Nobody is on loan, at your club or from it."
@@ -1873,6 +1958,11 @@ msgstr "Vješ."
 msgid "Ends"
 msgstr "Istječe"
 
+#. {0} = end
+#: LoanWatch.cs
+msgid "no seat, {0}"
+msgstr "nema mjesta, {0}"
+
 #. Name of a page in the menu, at most 22 letters
 #: Mail.cs
 msgid "Mail"
@@ -1890,6 +1980,17 @@ msgstr "E-poruka 6, 3 i 1 mjesec prije isteka ugovora člana osoblja, u obje mom
 
 #. Option in the menu
 #: Mail.cs
+msgid "Loan return warnings"
+msgstr "Upozorenja o povratku s posudbe"
+
+#. Explanation under an option
+#. {0} = LoanSeats.Days
+#: Mail.cs
+msgid "An email when one of your players comes back from loan within {0} days and the squad will be full. The game would release them for nothing."
+msgstr "E-poruka kad se neki od tvojih igrača vraća s posudbe u roku od {0} dana, a sastav će biti pun. Igra bi tog igrača pustila besplatno."
+
+#. Option in the menu
+#: Mail.cs
 msgid "Fill in counter-offers"
 msgstr "Ispuni protuponude"
 
@@ -1900,13 +2001,43 @@ msgstr "Počni s plaćom i trajanjem ugovora koje traže. Ponudu i dalje možeš
 
 #. Option in the menu
 #: Mail.cs
-msgid "Rating in top 20 emails"
-msgstr "Ocjena u e-porukama o top 20"
+msgid "Detailed top 20 emails"
+msgstr "Detaljne e-poruke o top 20"
 
 #. Explanation under an option
 #: Mail.cs
-msgid "The EMTV rating and ADR of that year instead of points and match MVPs, and a button to the whole top 20 if Hall of fame is on."
-msgstr "EMTV ocjena i ADR te godine umjesto bodova i MVP titula utakmica, uz gumb za cijeli top 20 ako je uključena „Kuća slavnih”."
+msgid "The emails about the yearly top 20 show the player's whole season: EMTV rating, trophies, MVP awards, results and rankings. A click on the twenty marks opens that top 20 if Hall of fame is on. Off shows the game's own card."
+msgstr "E-poruke o godišnjem top 20 prikazuju cijelu sezonu igrača: EMTV ocjenu, trofeje, MVP titule, rezultate i plasmane. Klik na dvadeset oznaka otvara taj top 20 ako je uključena „Kuća slavnih”. Kad je ovo isključeno, prikazuje se kartica same igre."
+
+#. Option in the menu
+#: Mail.cs
+msgid "MVP emails"
+msgstr "E-poruke o MVP-u"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs Tournaments.cs
+msgid "Never"
+msgstr "Nikad"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "Tournaments I play in"
+msgstr "Turniri na kojima igram"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "All from tier 2 up"
+msgstr "Svi od razine 2 naviše"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "Majors, tier 1 and mine"
+msgstr "Majori, razina 1 i moji"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "An email about the MVP when a tournament ends, with every map they played there. Mine are those your main team or academy takes part in, in any tier."
+msgstr "E-poruka o MVP-u kad turnir završi, sa svim mapama tog igrača na turniru. „Moji” su oni na kojima sudjeluje tvoj glavni sastav ili akademija, na bilo kojoj razini."
 
 #. Option in the menu
 #: Mail.cs
@@ -1927,11 +2058,6 @@ msgstr "Vijesti o transferima"
 #: Mail.cs
 msgid "Once a week"
 msgstr "Jednom tjedno"
-
-#. Choice in the options menu, at most 28 letters
-#: Mail.cs Tournaments.cs
-msgid "Never"
-msgstr "Nikad"
 
 #. Choice in the options menu, at most 28 letters
 #: Mail.cs
@@ -2086,7 +2212,7 @@ msgid "Neither team has played a match yet."
 msgstr "Nijedna momčad još nije odigrala utakmicu."
 
 #. Column title, at most 10 letters
-#: MatchReport.cs
+#: MatchReport.cs TopPlayerCards.cs
 msgid "Score"
 msgstr "Rezultat"
 
@@ -2095,15 +2221,124 @@ msgstr "Rezultat"
 msgid "They haven't met before."
 msgstr "Još se nisu susrele."
 
-#. Column title
-#: MatchReport.cs PlayerStatisticsTab.cs TeamPage.cs
-msgid "Tournament"
-msgstr "Turnir"
-
 #. Column title, at most 32 letters
 #: MatchReport.cs
 msgid "Winner"
 msgstr "Pobjednik"
+
+#: MvpCard.cs
+msgid "M"
+msgstr "M"
+
+#. {0} = number
+#: MvpCard.cs
+msgid "T{0}"
+msgstr "R{0}"
+
+#: MvpCard.cs
+msgid "First MVP award"
+msgstr "Prva MVP titula"
+
+#. {0} = run.Earlier + 1
+#. {0} = count
+#: MvpCard.cs TopPlayerCards.cs
+msgid "1 MVP award"
+msgid_plural "{0} MVP awards"
+msgstr[0] "{0} MVP titula"
+msgstr[1] "{0} MVP titule"
+msgstr[2] "{0} MVP titula"
+
+#. {0} = names
+#: MvpCard.cs
+msgid "Before: {0}"
+msgstr "Prije: {0}"
+
+#: MvpCard.cs
+msgid "Road to the title"
+msgstr "Put do naslova"
+
+#: MvpCard.cs
+msgid "Road through the tournament"
+msgstr "Put kroz turnir"
+
+#: MvpCard.cs
+msgid "MVP of the map or match"
+msgstr "MVP mape ili utakmice"
+
+#. {0} = run.Matches.Count
+#: MvpCard.cs
+msgid "1 match"
+msgid_plural "{0} matches"
+msgstr[0] "{0} meč"
+msgstr[1] "{0} meča"
+msgstr[2] "{0} mečeva"
+
+#. {0} = run.Kills
+#: MvpCard.cs
+msgid "1 kill"
+msgid_plural "{0} kills"
+msgstr[0] "Ubojstva {0}"
+msgstr[1] "Ubojstva {0}"
+msgstr[2] "Ubojstva {0}"
+
+#. {0} = run.Deaths
+#: MvpCard.cs
+msgid "1 death"
+msgid_plural "{0} deaths"
+msgstr[0] "{0} smrt"
+msgstr[1] "{0} smrti"
+msgstr[2] "{0} smrti"
+
+#. Column title
+#. Column title, at most 12 letters
+#: MvpCard.cs PlayerInDepth.cs TacticResults.cs
+msgid "Map"
+msgstr "Mapa"
+
+#. Column title, at most 11 letters
+#. Column title, at most 10 letters
+#: MvpCard.cs PlayerInDepth.cs TacticResults.cs
+msgid "Rounds"
+msgstr "Runde"
+
+#: MvpCard.cs
+msgid "Kills–deaths"
+msgstr "Ubojstva–smrti"
+
+#: MvpCard.cs
+msgid "Best map"
+msgstr "Najbolja mapa"
+
+#. {0} = who, {1} = club, {2} = run.Name
+#: MvpEmails.cs
+msgid "{0} ({1}) is the MVP of {2}."
+msgstr "{0} ({1}) je MVP turnira {2}."
+
+#. {0} = who, {1} = club, {2} = run.Name, {3} = run.Rating, {4} = run.KillsToDeaths, {5} = run.Maps
+#: MvpEmails.cs
+msgid "{0} ({1}) is the MVP of {2}, with an EMTV rating of {3} and a K/D of {4} on 1 map."
+msgid_plural "{0} ({1}) is the MVP of {2}, with an EMTV rating of {3} and a K/D of {4} over {5} maps."
+msgstr[0] "{0} ({1}) je MVP turnira {2}, uz EMTV ocjenu {3} i K/D {4} na {5} mapi."
+msgstr[1] "{0} ({1}) je MVP turnira {2}, uz EMTV ocjenu {3} i K/D {4} na {5} mape."
+msgstr[2] "{0} ({1}) je MVP turnira {2}, uz EMTV ocjenu {3} i K/D {4} na {5} mapa."
+
+#: MvpEmails.cs
+msgid "It is their first MVP award."
+msgstr "To je prva MVP titula igrača."
+
+#. {0} = awards
+#: MvpEmails.cs
+msgid "They now have 1 MVP award."
+msgid_plural "They now have {0} MVP awards."
+msgstr[0] "Sada ima {0} MVP titulu."
+msgstr[1] "Sada ima {0} MVP titule."
+msgstr[2] "Sada ima {0} MVP titula."
+
+#. Email
+#. {0} = run.Name, {1} = run.Nick
+#: MvpEmails.cs
+msgid "MVP of {0}: {1}"
+msgstr "MVP turnira {0}: {1}"
 
 #. Choice in the options menu, at most 28 letters
 #: Options.cs
@@ -2591,6 +2826,14 @@ msgstr "U mirovini"
 msgid "Free agent"
 msgstr "Slobodan igrač"
 
+#: PlayerCareer.cs StatisticsPage.cs
+msgid "Age"
+msgstr "Dob"
+
+#: PlayerCareer.cs TeamPage.cs
+msgid "Country"
+msgstr "Zemlja"
+
 #: PlayerCareer.cs
 msgid ", in-game leader"
 msgstr ", IGL"
@@ -2603,6 +2846,10 @@ msgstr "Top 20, najbolje #{0}"
 #: PlayerCareer.cs
 msgid "Top 20 of the year"
 msgstr "Top 20 godine"
+
+#: PlayerCareer.cs
+msgid "MVP awards"
+msgstr "MVP titule"
 
 #: PlayerCareer.cs
 msgid "Majors won"
@@ -2646,16 +2893,8 @@ msgid "Deaths per round"
 msgstr "Smrti po rundi"
 
 #: PlayerCareer.cs StatFilters.cs
-msgid "Rounds with 2+ kills"
-msgstr "Runde s 2+ ubojstva"
-
-#: PlayerCareer.cs StatFilters.cs
 msgid "Opening duels won"
 msgstr "Dobiveni uvodni dvoboji"
-
-#: PlayerCareer.cs PlayerInDepth.cs StatFilters.cs
-msgid "Clutches won"
-msgstr "Dobiveni clutchevi"
 
 #: PlayerCareer.cs StatFilters.cs
 msgid "AWP kills per round"
@@ -2682,12 +2921,6 @@ msgstr "Prošle se godine još učitavaju, počevši od najnovije. Tablica se pr
 #: PlayerCareer.cs
 msgid "{0}\n{1} in {2} maps"
 msgstr "{0}.\n{1}, mapa: {2}"
-
-#. Column title, at most 8 letters
-#. Column title, at most 10 letters
-#: PlayerCareer.cs PlayerStatisticsTab.cs
-msgid "Year"
-msgstr "Godina"
 
 #. Column title
 #: PlayerCareer.cs StatisticsPage.cs
@@ -2812,12 +3045,6 @@ msgid "Few rounds"
 msgstr "Malo rundi"
 
 #. Column title, at most 11 letters
-#. Column title, at most 10 letters
-#: PlayerInDepth.cs TacticResults.cs
-msgid "Rounds"
-msgstr "Runde"
-
-#. Column title, at most 11 letters
 #. Column title, at most 8 letters
 #. Column title, at most 25 letters
 #: PlayerInDepth.cs StatisticsPage.cs TacticResults.cs WinRecord.cs
@@ -2835,12 +3062,6 @@ msgstr "Prosjek"
 #: PlayerInDepth.cs
 msgid "These are grey because there are fewer than {0} rounds of each, so a little luck changes them a lot."
 msgstr "Ovo je sivo jer svake vrste ima manje od {0} rundi, pa i malo sreće mnogo mijenja."
-
-#. Column title
-#. Column title, at most 12 letters
-#: PlayerInDepth.cs TacticResults.cs
-msgid "Map"
-msgstr "Mapa"
 
 #. Column title, at most 12 letters
 #: PlayerInDepth.cs
@@ -3466,18 +3687,10 @@ msgstr "Vodeći"
 msgid "Nobody with this role and age has enough maps. Pick another role or age, more events or fewer maps."
 msgstr "Nitko s ovom ulogom i u ovoj dobi nema dovoljno mapa. Odaberi drugu ulogu ili dob, više turnira ili manje mapa."
 
-#. {0} = listed.Count
+#. Button, at most 28 letters
 #: StatisticsPage.cs
-msgid "1 player"
-msgid_plural "{0} players"
-msgstr[0] "{0} igrač"
-msgstr[1] "{0} igrača"
-msgstr[2] "{0} igrača"
-
-#. {0} = player.Age
-#: StatisticsPage.cs
-msgid "Age {0}"
-msgstr "Dob: {0}"
+msgid "Player page"
+msgstr "Stranica igrača"
 
 #: StatisticsPage.cs TacticResults.cs
 msgid "Attack"
@@ -3490,10 +3703,6 @@ msgstr "Obrana"
 #: StatisticsPage.cs
 msgid "Pistols"
 msgstr "Pištolj"
-
-#: StatisticsPage.cs
-msgid "Titles"
-msgstr "Naslovi"
 
 #. {0} = listed.Count
 #: StatisticsPage.cs
@@ -3604,6 +3813,17 @@ msgstr "Ispod"
 msgid "The game's own steps, from low to high."
 msgstr "Stupnjevi same igre, od niskog do visokog."
 
+#. Option in the menu
+#: StopSkip.cs
+msgid "No seat for a player back from loan"
+msgstr "Nema mjesta za igrača koji se vraća s posudbe"
+
+#. Explanation under an option
+#. {0} = LoanSeats.Days
+#: StopSkip.cs
+msgid "Players of the main team and the academy whose loan ends within {0} days while the squad will be full."
+msgstr "Igrači glavnog sastava i akademije kojima posudba završava u roku od {0} dana, a sastav će biti pun."
+
 #: StopSkip.cs
 msgid "Crushed"
 msgstr "Slomljen"
@@ -3663,6 +3883,11 @@ msgstr "tvoje obećanje istječe {0} ({1})"
 #: StopSkip.cs
 msgid "mood is {0}, below {1}"
 msgstr "raspoloženje: {0}, ispod: {1}"
+
+#. {0} = loan.End
+#: StopSkip.cs
+msgid "no seat after the loan, which ends on {0}"
+msgstr "nema mjesta nakon posudbe, koja završava {0}"
 
 #: StopSkip.cs
 msgid "Skip stopped"
@@ -3744,6 +3969,11 @@ msgstr "Obavljeno umjesto tebe: {0}"
 #: Summary.cs
 msgid "{0} to {1}, {2}."
 msgstr "{0} do {1}, {2}."
+
+#. {0} = Amount(before), {1} = Amount(after)
+#: Summary.cs
+msgid "{0} to {1}"
+msgstr "{0} do {1}"
 
 #. Explanation
 #: Summary.cs
@@ -4018,6 +4248,71 @@ msgid_plural "The game doesn't say which tournaments {0} older wins were in, so 
 msgstr[0] "Igra ne navodi na kojem je turniru ostvarena {0} starija pobjeda, pa nije na popisu."
 msgstr[1] "Igra ne navodi na kojim su turnirima ostvarene {0} starije pobjede, pa nisu na popisu."
 msgstr[2] "Igra ne navodi na kojim je turnirima ostvareno {0} starijih pobjeda, pa nisu na popisu."
+
+#. {0} = d.Year
+#: TopPlayerCards.cs
+msgid "Player of the year · {0}"
+msgstr "Igrač godine · {0}."
+
+#. {0} = d.Year
+#: TopPlayerCards.cs
+msgid "Runner-up · {0}"
+msgstr "Drugo mjesto · {0}."
+
+#. {0} = d.Year
+#: TopPlayerCards.cs
+msgid "Third place · {0}"
+msgstr "Treće mjesto · {0}."
+
+#. {0} = d.Year
+#: TopPlayerCards.cs
+msgid "EMTV Top 20 · {0}"
+msgstr "EMTV Top 20 · {0}."
+
+#. {0} = award.MatchMvps
+#: TopPlayerCards.cs
+msgid "1 match MVP"
+msgid_plural "{0} match MVPs"
+msgstr[0] "{0} MVP meča"
+msgstr[1] "{0} MVP-a meča"
+msgstr[2] "{0} MVP-ova meča"
+
+#: TopPlayerCards.cs
+msgid "Match MVPs"
+msgstr "MVP-ovi mečeva"
+
+#: TopPlayerCards.cs
+msgid "No MVP awards"
+msgstr "Nema MVP titula"
+
+#: TopPlayerCards.cs
+msgid "3rd"
+msgstr "3."
+
+#: TopPlayerCards.cs
+msgid "Team finishes"
+msgstr "Plasmani momčadi"
+
+#: TopPlayerCards.cs
+msgid "Majors, tier 1 and tier 2"
+msgstr "Majori, razina 1 i razina 2"
+
+#: TopPlayerCards.cs
+msgid "Season statistics"
+msgstr "Statistika sezone"
+
+#. {0} = d.Year
+#: TopPlayerCards.cs
+msgid "Best rankings in {0}"
+msgstr "Najbolji plasmani {0}."
+
+#: TopPlayerCards.cs
+msgid "Opponent"
+msgstr "Protivnik"
+
+#: TopPlayerCards.cs
+msgid "Kills and deaths"
+msgstr "Ubojstva i smrti"
 
 #. Explanation
 #: Tournaments.cs

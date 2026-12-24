@@ -369,7 +369,7 @@ internal static class Ui
     }
 
     /// <summary>A soft light under the mouse.</summary>
-    internal static void Hover(RectTransform rect)
+    internal static void Hover(RectTransform rect, float strength = 0.07f)
     {
         var light = Layer(rect, "Hover", Look.IsGame ? Look.FadeRight : Look.Rounded(8), Color.white);
         light.SetAsFirstSibling();
@@ -377,8 +377,8 @@ internal static class Ui
         button.targetGraphic = light.GetComponent<Image>();
         var colors = button.colors;
         colors.normalColor = colors.selectedColor = new Color(1f, 1f, 1f, 0f);
-        colors.highlightedColor = new Color(1f, 1f, 1f, 0.07f);
-        colors.pressedColor = new Color(1f, 1f, 1f, 0.14f);
+        colors.highlightedColor = new Color(1f, 1f, 1f, strength);
+        colors.pressedColor = new Color(1f, 1f, 1f, 2f * strength);
         // Start transparent. Otherwise the first transition fades out a solid white rectangle.
         button.targetGraphic.canvasRenderer.SetColor(colors.normalColor);
         button.colors = colors;

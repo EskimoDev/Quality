@@ -24,10 +24,10 @@ internal static class HomeMatchesTests
         Tests.BuiltIn("home: arranging is off with its options", Mod, Off, fresh: true);
     }
 
-    private static HomeWindow_rd2 Page => Active<HomeWindow_rd2>()[0];
+    internal static HomeWindow_rd2 Page => Active<HomeWindow_rd2>()[0];
 
     /// <summary>Draws into the open Home, looks at it, and takes it away again.</summary>
-    private static T Drawn<T>(Action<Panel> draw, Func<RectTransform, float, T> look)
+    internal static T Drawn<T>(Action<Panel> draw, Func<RectTransform, float, T> look)
     {
         var box = Ui.Empty(Page.transform, "HomeMatchesTest");
         try
@@ -39,11 +39,11 @@ internal static class HomeMatchesTests
         finally { UnityEngine.Object.DestroyImmediate(box.gameObject); }
     }
 
-    private static RectTransform[] Parts(RectTransform box, string name) => box.GetComponentsInChildren<RectTransform>(true).Where(r => r.name == name).ToArray();
+    internal static RectTransform[] Parts(RectTransform box, string name) => box.GetComponentsInChildren<RectTransform>(true).Where(r => r.name == name).ToArray();
 
-    private static string Teams(Component box) => string.Join(" - ", box.GetComponentsInChildren<ImageLoader>(true).Where(l => l._type == ImageLoaderType.TEAM).Select(l => l._link));
+    internal static string Teams(Component box) => string.Join(" - ", box.GetComponentsInChildren<ImageLoader>(true).Where(l => l._type == ImageLoaderType.TEAM).Select(l => l._link));
     private static string Teams(string matchId) => MatchStorage.Get(matchId) is { } match ? Teams(match) : throw new TestFailed($"the game has no match {matchId}");
-    private static string Teams(DataMatch match) => $"{match.Team1Id} - {match.Team2Id}";
+    internal static string Teams(DataMatch match) => $"{match.Team1Id} - {match.Team2Id}";
 
     private static string[] Rows(Il2CppSystem.Collections.Generic.List<HomeMatchObj> rows) =>
         rows.Snapshot().Where(r => r.gameObject.activeSelf).Select(r => Teams(r.matchId)).ToArray();

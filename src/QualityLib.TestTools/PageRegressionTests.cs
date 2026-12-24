@@ -36,8 +36,19 @@ internal static class PageRegressionTests
         var rect = Ui.Empty(squad!.transform, "Test dropdown");
         Ui.Place(rect, 250f, 100f, 150f, 30f);
         var pointer = new PointerEventData(EventSystem.current);
+        // The page has a dropdown only with more years than fit beside each other.
+        var engine = PlayerOfYearEngine.Instance;
+        var history = engine._topHistory;
+        var years = new Il2CppSystem.Collections.Generic.Dictionary<int, Il2CppSystem.Collections.Generic.List<string>>();
+        for (var ago = 1; ago <= 6; ago++)
+        {
+            var top = new Il2CppSystem.Collections.Generic.List<string>();
+            top.Add(GlobalValues.DataTeam.GetMainSquadPlayers().Snapshot()[0].Id);
+            years[Seasons.ThisYear - 10 - ago] = top;
+        }
         try
         {
+            engine._topHistory = years;
             var field = rect.gameObject.AddComponent<StyledDropdown>();
             field.options.Add(new TMP_Dropdown.OptionData("One"));
             field.OnPointerClick(pointer);
@@ -62,6 +73,7 @@ internal static class PageRegressionTests
         {
             StyledDropdown.CloseList();
             Ui.Remove(rect);
+            engine._topHistory = history;
         }
 
         static StyledDropdown? HallDropdown() => Active<TacticWindow>().FirstOrDefault(p => p.name == hall)?.GetComponentInChildren<StyledDropdown>();

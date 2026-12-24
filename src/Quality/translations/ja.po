@@ -24,6 +24,83 @@ msgstr "両端は、プレイした全選手の最低値と最高値です。"
 msgid "average {0}"
 msgstr "平均 {0}"
 
+#. Below a number, keep it short
+#: Averages.cs Home.cs MvpCard.cs PlayerInDepth.cs StatFilters.cs TopPlayerCards.cs
+msgid "EMTV rating"
+msgstr "EMTV Rating"
+
+#: Averages.cs PlayerCareer.cs StatFilters.cs
+msgid "Kills per round"
+msgstr "ラウンドごとのキル"
+
+#: Averages.cs
+msgid "Survival"
+msgstr "生存"
+
+#: Averages.cs PlayerCareer.cs StatFilters.cs
+msgid "Damage per round"
+msgstr "ラウンドごとのダメージ"
+
+#. Column title, at most 8 letters
+#: Averages.cs MvpCard.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs
+msgid "KAST"
+msgstr "KAST"
+
+#. Column title, at most 7 letters
+#. Below a number, keep it short
+#. Column title, at most 8 letters
+#: Averages.cs HallOfFame.cs Home.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs TopPlayerCards.cs
+msgid "K/D"
+msgstr "K/D"
+
+#: Averages.cs PlayerCareer.cs StatFilters.cs
+msgid "Rounds with 2+ kills"
+msgstr "2キル以上のラウンド"
+
+#. {0} = _top.Count
+#: Averages.cs
+msgid "Among 1 top player"
+msgid_plural "Among {0} top players"
+msgstr[0] "トップ選手{0}人中"
+
+#. {0} = EnoughMaps, which is 10
+#: Averages.cs
+msgid "Everyone with at least {0} maps at Majors and tier 1 that year. The numbers are from all events, unless Majors and tier 1 are named."
+msgstr "その年にメジャーとティア1で{0}マップ以上プレイした全選手が対象です。「メジャー」「ティア1」と書かれていない限り、数値は全大会のものです。"
+
+#: Averages.cs
+msgid "Assists per round"
+msgstr "ラウンドごとのアシスト"
+
+#: Averages.cs
+msgid "Opening kills per round"
+msgstr "ラウンドごとのファーストキル"
+
+#: Averages.cs PlayerCareer.cs PlayerInDepth.cs StatFilters.cs
+msgid "Clutches won"
+msgstr "クラッチ勝利"
+
+#: Averages.cs
+msgid "EMTV rating at Majors and tier 1"
+msgstr "メジャーとティア1のEMTVレーティング"
+
+#: Averages.cs
+msgid "K/D at Majors and tier 1"
+msgstr "メジャーとティア1のK/D"
+
+#. {0} = year - player.BirthDate.Year
+#. {0} = age
+#. {0} = player.Age
+#: CardParts.cs HallPlayer.cs StatisticsPage.cs
+msgid "Age {0}"
+msgstr "{0}歳"
+
+#. {0} = count
+#: CardParts.cs
+msgid "1 trophy"
+msgid_plural "{0} trophies"
+msgstr[0] "トロフィー{0}個"
+
 #. Name of a page in the menu, at most 22 letters
 #. Option in the menu
 #: Cheats.cs
@@ -335,7 +412,7 @@ msgid "Change people now"
 msgstr "今すぐ人物を変更"
 
 #. Option in the menu
-#: Cheats.cs HallOfFame.cs PlayerCareer.cs Plugin.cs StatisticsPage.cs
+#: Cheats.cs PlayerCareer.cs Plugin.cs StatisticsPage.cs
 msgid "Team"
 msgstr "チーム"
 
@@ -631,8 +708,11 @@ msgstr "まもなく終了または開始するものはありません。"
 
 #. Button, at most 28 letters
 #. {0} = items.Count - count
+#. {0} = places.Count - most
+#. {0} = more
 #. {0} = found.Count - MostLines
-#: ComingUp.cs StopSkip.cs
+#. {0} = left
+#: ComingUp.cs HallPlayer.cs MvpCard.cs StopSkip.cs TopPlayerCards.cs
 msgid "and {0} more"
 msgstr "ほか{0}件"
 
@@ -656,7 +736,7 @@ msgstr "内容"
 
 #. Column title, at most 14 letters
 #. Column title, at most 17 letters
-#: ComingUp.cs MatchReport.cs TeamPage.cs
+#: ComingUp.cs MatchReport.cs TeamPage.cs TopPlayerCards.cs
 msgid "Date"
 msgstr "日付"
 
@@ -979,7 +1059,7 @@ msgid "Team Squad"
 msgstr "チームスカッド"
 
 #. Explanation
-#: ErsHistory.cs
+#: ErsHistory.cs HallOfFame.cs
 msgid "Still reading past years."
 msgstr "過去の年を読み込み中です。"
 
@@ -1038,7 +1118,8 @@ msgid "The paler part is less exact. The game forgets a team's points after abou
 msgstr "色の薄い部分は正確さが下がります。チームのポイントは約1年でゲームから消えるため、大会参加時に記録された値を使っています。"
 
 #. {0} = At.Points
-#: ErsHistory.cs
+#. {0} = points
+#: ErsHistory.cs HallPlayer.cs TopPlayerCards.cs
 msgid "1 point"
 msgid_plural "{0} points"
 msgstr[0] "{0}ポイント"
@@ -1195,8 +1276,8 @@ msgid "Goes straight to the main menu, without the opening video. Counts from th
 msgstr "オープニング映像なしで、直接メインメニューに進みます。次回の起動から有効です。"
 
 #. {0} = year
-#. {0} = y
-#: HallOfFame.cs
+#. {0} = d.Year
+#: HallOfFame.cs TopPlayerCards.cs
 msgid "Top 20 of {0}"
 msgstr "{0}年のトップ20"
 
@@ -1207,236 +1288,252 @@ msgstr "殿堂"
 
 #. Explanation under an option
 #: HallOfFame.cs
-msgid "A page below Tournaments with the best players of your career, and every year's top 20 with a card for each player."
-msgstr "「大会」の下に追加されるページです。キャリアの最優秀選手たちと毎年のトップ20を、選手ごとのカード付きで表示します。"
+msgid "A page below Tournaments with the best players of your career, and every year's top 20. Click a player to see what they won."
+msgstr "「大会」の下にあるページで、キャリア全体の最優秀選手と、毎年のトップ20を表示します。選手をクリックすると、その選手の受賞歴を確認できます。"
+
+#: HallOfFame.cs
+msgid "new"
+msgstr "新規"
+
+#: HallOfFame.cs
+msgid "back"
+msgstr "復帰"
+
+#: HallOfFame.cs HallPlayer.cs
+msgid "1st"
+msgstr "1位"
+
+#: HallOfFame.cs HallPlayer.cs
+msgid "2nd"
+msgstr "2位"
+
+#: HallOfFame.cs HallPlayer.cs
+msgid "3rd-4th"
+msgstr "3-4位"
+
+#: HallOfFame.cs
+msgid "Still counting what everyone has won."
+msgstr "全員の獲得タイトルを集計中です。"
+
+#: HallOfFame.cs
+msgid "Nobody has won anything yet. Players appear here once they win an MVP award or a tournament from tier 2 up, or reach a yearly top 20."
+msgstr "まだ誰も何も獲得していません。MVPを受賞するか、ティア2以上の大会で優勝するか、年間トップ20に入った選手がここに表示されます。"
 
 #: HallOfFame.cs
 msgid "Best players"
 msgstr "最優秀選手"
 
-#. Explanation
-#: HallOfFame.cs
-msgid "Still reading past years, the newest first. Season ratings from the years before that don't count yet, so the order can still change."
-msgstr "過去の年を新しい順に読み込み中です。それより前の年のシーズンレーティングはまだ含まれていないため、順位は変わる可能性があります。"
+#. {0} = _entries.Count
+#. {0} = listed.Count
+#: HallOfFame.cs StatisticsPage.cs
+msgid "1 player"
+msgid_plural "{0} players"
+msgstr[0] "{0}人"
 
-#. Explanation
-#: HallOfFame.cs
-msgid "Still counting what everyone has won."
-msgstr "全員の獲得タイトルを集計中です。"
+#. Column title, at most 10 letters
+#: HallOfFame.cs HallPlayer.cs PlayerCareer.cs
+msgid "Top 20"
+msgstr "トップ20"
 
-#. Explanation
 #: HallOfFame.cs
-msgid "Nobody has won anything yet. Players appear here once they win an MVP award or a tournament from tier 2 up, or reach a yearly top 20."
-msgstr "まだ誰も何も獲得していません。MVPを受賞するか、ティア2以上の大会で優勝するか、年間トップ20に入った選手がここに表示されます。"
+msgid "Older"
+msgstr "以前の年"
 
-#. Column title
+#. Below a number, keep it short
+#: HallOfFame.cs Home.cs
+msgid "points"
+msgstr "ポイント"
+
+#: HallOfFame.cs
+msgid "rating"
+msgstr "レーティング"
+
 #: HallOfFame.cs StatisticsPage.cs
 msgid "Player"
 msgstr "選手"
 
-#. Column title, at most 10 letters
-#. Label of a fact, at most 16 letters
 #. Choice in the options menu, at most 28 letters
+#. Column title, at most 10 letters
 #: HallOfFame.cs Home.cs Plugin.cs
 msgid "Points"
 msgstr "ポイント"
 
-#. Column title, at most 17 letters
-#: HallOfFame.cs
+#: HallOfFame.cs HallPlayer.cs
 msgid "Best season"
 msgstr "ベストシーズン"
 
-#. Column title, at most 16 letters
-#. Column title, at most 10 letters
-#: HallOfFame.cs Mail.cs PlayerCareer.cs
-msgid "Top 20"
-msgstr "トップ20"
-
-#. Column title, at most 13 letters
-#: HallOfFame.cs PlayerCareer.cs
-msgid "MVP awards"
-msgstr "MVP受賞"
-
-#. Column title, at most 10 letters
-#: HallOfFame.cs StatFilters.cs Tournaments.cs
-msgid "Majors"
-msgstr "メジャー"
-
-#. Column title, at most 10 letters
-#: HallOfFame.cs PlayerStatisticsTab.cs StatFilters.cs Tournaments.cs
-msgid "Tier 1"
-msgstr "ティア1"
-
-#. Column title, at most 10 letters
-#: HallOfFame.cs PlayerStatisticsTab.cs StatFilters.cs Tournaments.cs
-msgid "Tier 2"
-msgstr "ティア2"
-
-#. {0} = season.All.Rating, {1} = season.Year
 #: HallOfFame.cs
-msgid "{0} in {1}"
-msgstr "{0}（{1}年）"
+msgid "Best place"
+msgstr "最高順位"
 
-#. {0} = top.Count, {1} = top.Min(h => h.Place)
-#: HallOfFame.cs
-msgid "{0}, best #{1}"
-msgstr "{0}回、最高{1}位"
-
-#. Explanation
-#. {0} = FullSeason, which is 40
-#: HallOfFame.cs
-msgid "Click a player for their accolades. The points are Quality's own. They count places in the yearly top 20, MVP awards, titles from tier 2 up, and how far a season's EMTV rating is above 1.00. A season needs at least {0} maps for that."
-msgstr "選手をクリックすると、受賞歴が表示されます。ポイントはQuality独自のもので、年間トップ20の順位、MVP受賞、ティア2以上のタイトル、シーズンのEMTVレーティングが1.00をどれだけ上回るかで決まります。レーティングの分は、シーズンに{0}マップ以上プレイした場合に加算されます。"
-
-#. Label of a fact, at most 16 letters
-#: HallOfFame.cs PlayerCareer.cs StatisticsPage.cs
-msgid "Age"
-msgstr "年齢"
-
-#. Label of a fact, at most 16 letters
-#: HallOfFame.cs PlayerCareer.cs TeamPage.cs
-msgid "Country"
-msgstr "国"
-
-#. Explanation
-#: HallOfFame.cs
-msgid "retired"
-msgstr "引退"
-
-#. Explanation
-#: HallOfFame.cs
-msgid "free agent"
-msgstr "フリーエージェント"
-
-#. Button, at most 28 letters
-#: HallOfFame.cs PlayerCareer.cs
-msgid "Accolades"
-msgstr "受賞歴"
-
-#. Button, at most 28 letters
-#: HallOfFame.cs StatisticsPage.cs
-msgid "Player page"
-msgstr "選手ページ"
-
-#: HallOfFame.cs PlayerStatisticsTab.cs
+#: HallOfFame.cs HallPlayer.cs MvpCard.cs MvpHome.cs PlayerStatisticsTab.cs
 msgid "MVP"
 msgstr "MVP"
 
-#. {0} = h.Place, {1} = h.Year
-#: HallOfFame.cs
-msgid "#{0} in {1}"
-msgstr "{1}年 {0}位"
+#: HallOfFame.cs HallPlayer.cs StatFilters.cs Tournaments.cs
+msgid "Majors"
+msgstr "メジャー"
 
-#. Explanation
-#. {0} = tournaments, {1} = won.Count - named
-#: HallOfFame.cs
-msgid "{0} and {1} more"
-msgstr "{0}、ほか{1}件"
+#: HallOfFame.cs HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs Tournaments.cs
+msgid "Tier 1"
+msgstr "ティア1"
 
-#. Explanation
+#: HallOfFame.cs
+msgid "Best place in a yearly Top 20"
+msgstr "年間トップ20での最高順位"
+
+#. Column title, at most 8 letters
+#. Column title, at most 10 letters
+#. Below a number, keep it short
+#: HallOfFame.cs Home.cs LoanWatch.cs MatchReport.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
+msgid "Rating"
+msgstr "レーティング"
+
+#. Option in the menu
+#. Column title, at most 6 letters
+#. Heading
+#. Column title, at most 8 letters
+#: HallOfFame.cs Home.cs MatchReport.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
+msgid "Maps"
+msgstr "マップ"
+
+#: HallOfFame.cs StatisticsPage.cs
+msgid "Titles"
+msgstr "優勝"
+
+#. {0} = year - 1
+#: HallOfFame.cs
+msgid "vs {0}"
+msgstr "{0}年比"
+
 #. {0} = FullSeason, which is 40
 #: HallOfFame.cs
-msgid "No season with {0} maps yet."
-msgstr "{0}マップ以上プレイしたシーズンはまだありません。"
+msgid "The points are Quality's own. They count places in the yearly top 20, MVP awards, titles from tier 2 up, and how far a season's EMTV rating is above 1.00. A season needs at least {0} maps for that."
+msgstr "ポイントはQuality独自のものです。年間トップ20の順位、MVP受賞、ティア2以上の優勝、シーズンのEMTVレーティングが1.00をどれだけ上回ったかを集計します。レーティングの集計には、1シーズンに{0}マップ以上のプレイが必要です。"
 
-#. Explanation
-#. {0} = best.Year, {1} = best.All.Maps
-#: HallOfFame.cs
-msgid "Best season: {0}, 1 map"
-msgid_plural "Best season: {0}, {1} maps"
-msgstr[0] "ベストシーズン: {0}年、{1}マップ"
-
-#. Below a number, keep it short
-#: HallOfFame.cs Home.cs PlayerInDepth.cs StatFilters.cs
-msgid "EMTV rating"
-msgstr "EMTV Rating"
-
-#: HallOfFame.cs PlayerCareer.cs StatFilters.cs
-msgid "Kills per round"
-msgstr "ラウンドごとのキル"
-
-#: HallOfFame.cs
-msgid "Survival"
-msgstr "生存"
-
-#: HallOfFame.cs PlayerCareer.cs StatFilters.cs
-msgid "Damage per round"
-msgstr "ラウンドごとのダメージ"
-
-#. Column title, at most 8 letters
-#: HallOfFame.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs
-msgid "KAST"
-msgstr "KAST"
-
-#. Column title, at most 7 letters
-#. Below a number, keep it short
-#. Column title, at most 8 letters
-#: HallOfFame.cs Home.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs
-msgid "K/D"
-msgstr "K/D"
-
-#. {0} = g.Key * CardsPerTab + 1, {1} = (g.Key + 1) * CardsPerTab
-#. {0} = Amount(before), {1} = Amount(after)
-#: HallOfFame.cs Summary.cs
-msgid "{0} to {1}"
-msgstr "{0}から{1}"
-
-#. Explanation
 #. {0} = year
 #: HallOfFame.cs
 msgid "Still reading past years, the newest first. Until {0} is ready, teams, bars and fourth places can be missing."
 msgstr "過去の年を新しい順に読み込み中です。{0}年の準備ができるまでは、チーム、バー、4位の結果が表示されないことがあります。"
 
-#. Explanation
-#. {0} = year, {1} = averages.Ends
 #: HallOfFame.cs
-msgid "The mark on each line is the average in {0}. {1} Results are from Majors, tier 1 and tier 2."
-msgstr "各線の印は{0}年の平均です。{1}結果はメジャー、ティア1、ティア2のものです。"
+msgid "Still reading past years, the newest first. Season ratings from the years before that don't count yet, so the order can still change."
+msgstr "過去の年を新しい順に読み込み中です。それより前の年のシーズンレーティングはまだ含まれていないため、順位は変わる可能性があります。"
 
 #: HallOfFame.cs
-msgid "Age that year"
-msgstr "その年の年齢"
-
-#. Explanation
-#: HallOfFame.cs
-msgid "No MVP awards."
-msgstr "MVP受賞はありません。"
+msgid "The points are Quality's own."
+msgstr "ポイントはQuality独自です。"
 
 #: HallOfFame.cs
-msgid "MVP award"
-msgid_plural "MVP awards"
-msgstr[0] "MVP受賞"
+msgid "Titles and results are from Majors, tier 1 and tier 2."
+msgstr "優勝と結果は、メジャー、ティア1、ティア2のものです。"
 
-#: HallOfFame.cs
-msgid "1st"
-msgstr "1位"
+#: HallPlayer.cs
+msgid "retired"
+msgstr "引退"
 
-#: HallOfFame.cs
-msgid "2nd"
-msgstr "2位"
+#: HallPlayer.cs
+msgid "free agent"
+msgstr "フリーエージェント"
 
-#: HallOfFame.cs
-msgid "3rd-4th"
-msgstr "3-4位"
+#. {0} = entry.Name, {1} = age
+#: HallPlayer.cs
+msgid "{0}, age {1}"
+msgstr "{0}、{1}歳"
 
-#. Explanation
-#: HallOfFame.cs
+#. Button, at most 28 letters
+#: HallPlayer.cs
+msgid "More info"
+msgstr "詳細情報"
+
+#. {0} = old, {1} = entry.Year - 1
+#: HallPlayer.cs
+msgid "#{0} in {1}"
+msgstr "{1}年 {0}位"
+
+#: HallPlayer.cs PlayerCareer.cs
+msgid "Accolades"
+msgstr "受賞歴"
+
+#: HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs Tournaments.cs
+msgid "Tier 2"
+msgstr "ティア2"
+
+#: HallPlayer.cs TopPlayerCards.cs
+msgid "Top 20 places"
+msgstr "トップ20の順位"
+
+#. {0} = year
+#: HallPlayer.cs
+msgid "Results of {0}"
+msgstr "{0}年の結果"
+
+#: HallPlayer.cs
+msgid "Honours"
+msgstr "受賞歴"
+
+#. Column title
+#: HallPlayer.cs MatchReport.cs PlayerStatisticsTab.cs TeamPage.cs TopPlayerCards.cs
+msgid "Tournament"
+msgstr "大会"
+
+#. Column title, at most 8 letters
+#. Column title, at most 10 letters
+#: HallPlayer.cs PlayerCareer.cs PlayerStatisticsTab.cs
+msgid "Year"
+msgstr "年"
+
+#. Choice in the options menu, at most 28 letters
+#. Column title, at most 10 letters
+#: HallPlayer.cs Home.cs PlayerStatisticsTab.cs Plugin.cs
+msgid "Place"
+msgstr "順位"
+
+#: HallPlayer.cs
+msgid "No titles yet."
+msgstr "優勝はまだなし"
+
+#: HallPlayer.cs TopPlayerCards.cs
 msgid "Still reading this year."
 msgstr "この年を読み込み中です。"
 
-#. Explanation
-#: HallOfFame.cs
-msgid "No numbers for this year."
-msgstr "この年のデータはありません。"
+#: HallPlayer.cs
+msgid "No place in the first four."
+msgstr "4位以内の結果はありません。"
 
-#. Explanation
-#. {0} = own.Maps
+#. {0} = year
+#: HallPlayer.cs
+msgid "Season {0}"
+msgstr "{0}年シーズン"
+
+#. {0} = season.Year
+#: HallPlayer.cs
+msgid "Best season: {0}"
+msgstr "ベストシーズン: {0}"
+
+#. {0} = season.All.Maps
 #. {0} = maps
 #. {0} = n
-#: HallOfFame.cs PlayerStatisticsTab.cs StatFilters.cs
+#. {0} = award.Maps
+#: HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs TopPlayerCards.cs
 msgid "1 map"
 msgid_plural "{0} maps"
 msgstr[0] "{0}マップ"
+
+#. {0} = HallOfFame.FullSeason
+#: HallPlayer.cs
+msgid "No season with {0} maps yet."
+msgstr "{0}マップ以上プレイしたシーズンはまだありません。"
+
+#: HallPlayer.cs
+msgid "No numbers for this year."
+msgstr "この年のデータはありません。"
+
+#. {0} = season.Year
+#. {0} = d.Year
+#: HallPlayer.cs TopPlayerCards.cs
+msgid "{0} average"
+msgstr "{0}年平均"
 
 #: Home.cs
 msgid "Stage 3"
@@ -1471,14 +1568,6 @@ msgstr "スカッドのレーティング"
 #: Home.cs
 msgid "Loan Watch"
 msgstr "レンタル状況"
-
-#. Option in the menu
-#. Column title, at most 6 letters
-#. Heading
-#. Column title, at most 8 letters
-#: Home.cs MatchReport.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
-msgid "Maps"
-msgstr "マップ"
 
 #: Home.cs
 msgid "How Long the Money Lasts"
@@ -1611,12 +1700,6 @@ msgstr "自チームのランキング"
 msgid "Your place and points over time, and how far you are from the Major stages. With \"Teams around you\" off, it also lists who is just above and below you."
 msgstr "順位とポイントの推移、メジャーの各ステージまでの差を表示します。「順位の近いチーム」がオフのときは、すぐ上とすぐ下のチームも表示します。"
 
-#. Choice in the options menu, at most 28 letters
-#. Column title, at most 10 letters
-#: Home.cs PlayerStatisticsTab.cs Plugin.cs
-msgid "Place"
-msgstr "順位"
-
 #. Option in the menu
 #: Home.cs
 msgid "Teams around you"
@@ -1679,16 +1762,9 @@ msgstr[0] "タイトル"
 #. Column title, at most 7 letters
 #. Below a number, keep it short
 #. Column title, at most 8 letters
-#: Home.cs PlayerCareer.cs PlayerStatisticsTab.cs StatisticsPage.cs
+#: Home.cs MvpCard.cs PlayerCareer.cs PlayerStatisticsTab.cs StatisticsPage.cs
 msgid "ADR"
 msgstr "ADR"
-
-#. Column title, at most 8 letters
-#. Column title, at most 10 letters
-#. Below a number, keep it short
-#: Home.cs LoanWatch.cs MatchReport.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
-msgid "Rating"
-msgstr "レーティング"
 
 #. Explanation
 #: Home.cs
@@ -1746,11 +1822,6 @@ msgstr "順位"
 
 #. Below a number, keep it short
 #: Home.cs
-msgid "points"
-msgstr "ポイント"
-
-#. Below a number, keep it short
-#: Home.cs
 msgid "this month"
 msgstr "今月"
 
@@ -1799,6 +1870,18 @@ msgstr "以前の試合を読み込み中です。"
 msgid "No matches yet."
 msgstr "まだ試合がありません。"
 
+#. Email
+#. {0} = LinkFormatter.DisplayName(loan.Player)
+#: LoanSeats.cs
+msgid "No seat for {0}"
+msgstr "{0}の空き枠がありません"
+
+#. Email
+#. {0} = Emails.Link(loan.Player), {1} = loan.End, {2} = loan.Team.Name
+#: LoanSeats.cs
+msgid "The loan of {0} ends on {1}, and the squad of {2} has no free seat for that day so far. Players you have agreed to sell aren't counted.\n\nIf no seat is free when the player comes back, the contract ends and the player leaves for nothing."
+msgstr "{0}のレンタルは{1}に終了しますが、その日の{2}のスカッドには、今のところ空き枠がありません。売却に合意済みの選手は計算に入れていません。\n\n選手が戻る時点で空き枠がなければ、契約は終了し、選手は移籍金なしで退団します。"
+
 #. Explanation
 #: LoanWatch.cs
 msgid "Nobody is on loan, at your club or from it."
@@ -1831,6 +1914,11 @@ msgstr "能力"
 msgid "Ends"
 msgstr "終了"
 
+#. {0} = end
+#: LoanWatch.cs
+msgid "no seat, {0}"
+msgstr "枠なし、{0}"
+
 #. Name of a page in the menu, at most 22 letters
 #: Mail.cs
 msgid "Mail"
@@ -1848,6 +1936,17 @@ msgstr "両チームのスタッフの契約満了の6か月前、3か月前、1
 
 #. Option in the menu
 #: Mail.cs
+msgid "Loan return warnings"
+msgstr "レンタル復帰の警告"
+
+#. Explanation under an option
+#. {0} = LoanSeats.Days
+#: Mail.cs
+msgid "An email when one of your players comes back from loan within {0} days and the squad will be full. The game would release them for nothing."
+msgstr "自チームの選手が{0}日以内にレンタルから復帰し、その時点でスカッドが満員になる場合にメールが届きます。そのままでは、ゲームがその選手を移籍金なしで放出します。"
+
+#. Option in the menu
+#: Mail.cs
 msgid "Fill in counter-offers"
 msgstr "逆オファーを自動入力"
 
@@ -1858,13 +1957,43 @@ msgstr "相手が希望する給料と契約期間を最初から入力します
 
 #. Option in the menu
 #: Mail.cs
-msgid "Rating in top 20 emails"
-msgstr "トップ20のメールにレーティングを表示"
+msgid "Detailed top 20 emails"
+msgstr "トップ20の詳細メール"
 
 #. Explanation under an option
 #: Mail.cs
-msgid "The EMTV rating and ADR of that year instead of points and match MVPs, and a button to the whole top 20 if Hall of fame is on."
-msgstr "ポイントと試合MVPの代わりに、その年のEMTVレーティングとADRを表示します。「殿堂」がオンの場合は、トップ20全体を開くボタンも付きます。"
+msgid "The emails about the yearly top 20 show the player's whole season: EMTV rating, trophies, MVP awards, results and rankings. A click on the twenty marks opens that top 20 if Hall of fame is on. Off shows the game's own card."
+msgstr "年間トップ20のメールに、選手のシーズン全体 (EMTVレーティング、トロフィー、MVP受賞、結果、ランキング) を表示します。「殿堂」がオンの場合は、20個のマークをクリックするとそのトップ20が開きます。この設定をオフにすると、ゲーム本来のカードを表示します。"
+
+#. Option in the menu
+#: Mail.cs
+msgid "MVP emails"
+msgstr "MVPのメール"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs Tournaments.cs
+msgid "Never"
+msgstr "なし"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "Tournaments I play in"
+msgstr "自チームの出場大会"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "All from tier 2 up"
+msgstr "ティア2以上すべて"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "Majors, tier 1 and mine"
+msgstr "メジャー、ティア1、自チーム"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "An email about the MVP when a tournament ends, with every map they played there. Mine are those your main team or academy takes part in, in any tier."
+msgstr "大会が終わると、MVPについてのメールが届きます。MVPがその大会でプレイした全マップも載っています。「自チーム」は、メインスカッドまたはアカデミーが出場する大会のことで、ティアは問いません。"
 
 #. Option in the menu
 #: Mail.cs
@@ -1885,11 +2014,6 @@ msgstr "移籍ニュース"
 #: Mail.cs
 msgid "Once a week"
 msgstr "週1回"
-
-#. Choice in the options menu, at most 28 letters
-#: Mail.cs Tournaments.cs
-msgid "Never"
-msgstr "なし"
 
 #. Choice in the options menu, at most 28 letters
 #: Mail.cs
@@ -2040,7 +2164,7 @@ msgid "Neither team has played a match yet."
 msgstr "どちらのチームもまだ試合をしていません。"
 
 #. Column title, at most 10 letters
-#: MatchReport.cs
+#: MatchReport.cs TopPlayerCards.cs
 msgid "Score"
 msgstr "スコア"
 
@@ -2049,15 +2173,112 @@ msgstr "スコア"
 msgid "They haven't met before."
 msgstr "過去の対戦はありません。"
 
-#. Column title
-#: MatchReport.cs PlayerStatisticsTab.cs TeamPage.cs
-msgid "Tournament"
-msgstr "大会"
-
 #. Column title, at most 32 letters
 #: MatchReport.cs
 msgid "Winner"
 msgstr "勝者"
+
+#: MvpCard.cs
+msgid "M"
+msgstr "M"
+
+#. {0} = number
+#: MvpCard.cs
+msgid "T{0}"
+msgstr "T{0}"
+
+#: MvpCard.cs
+msgid "First MVP award"
+msgstr "初のMVP受賞"
+
+#. {0} = run.Earlier + 1
+#. {0} = count
+#: MvpCard.cs TopPlayerCards.cs
+msgid "1 MVP award"
+msgid_plural "{0} MVP awards"
+msgstr[0] "MVP受賞{0}回"
+
+#. {0} = names
+#: MvpCard.cs
+msgid "Before: {0}"
+msgstr "以前: {0}"
+
+#: MvpCard.cs
+msgid "Road to the title"
+msgstr "優勝への道のり"
+
+#: MvpCard.cs
+msgid "Road through the tournament"
+msgstr "大会での道のり"
+
+#: MvpCard.cs
+msgid "MVP of the map or match"
+msgstr "マップまたは試合のMVP"
+
+#. {0} = run.Matches.Count
+#: MvpCard.cs
+msgid "1 match"
+msgid_plural "{0} matches"
+msgstr[0] "{0}試合"
+
+#. {0} = run.Kills
+#: MvpCard.cs
+msgid "1 kill"
+msgid_plural "{0} kills"
+msgstr[0] "{0}キル"
+
+#. {0} = run.Deaths
+#: MvpCard.cs
+msgid "1 death"
+msgid_plural "{0} deaths"
+msgstr[0] "{0}デス"
+
+#. Column title
+#. Column title, at most 12 letters
+#: MvpCard.cs PlayerInDepth.cs TacticResults.cs
+msgid "Map"
+msgstr "マップ"
+
+#. Column title, at most 11 letters
+#. Column title, at most 10 letters
+#: MvpCard.cs PlayerInDepth.cs TacticResults.cs
+msgid "Rounds"
+msgstr "ラウンド"
+
+#: MvpCard.cs
+msgid "Kills–deaths"
+msgstr "キル–デス"
+
+#: MvpCard.cs
+msgid "Best map"
+msgstr "ベストマップ"
+
+#. {0} = who, {1} = club, {2} = run.Name
+#: MvpEmails.cs
+msgid "{0} ({1}) is the MVP of {2}."
+msgstr "{2}のMVP: {0} ({1})"
+
+#. {0} = who, {1} = club, {2} = run.Name, {3} = run.Rating, {4} = run.KillsToDeaths, {5} = run.Maps
+#: MvpEmails.cs
+msgid "{0} ({1}) is the MVP of {2}, with an EMTV rating of {3} and a K/D of {4} on 1 map."
+msgid_plural "{0} ({1}) is the MVP of {2}, with an EMTV rating of {3} and a K/D of {4} over {5} maps."
+msgstr[0] "{2}のMVPは{0} ({1})です。{5}マップでEMTVレーティング{3}、K/D {4}を記録しました。"
+
+#: MvpEmails.cs
+msgid "It is their first MVP award."
+msgstr "初めてのMVP受賞です。"
+
+#. {0} = awards
+#: MvpEmails.cs
+msgid "They now have 1 MVP award."
+msgid_plural "They now have {0} MVP awards."
+msgstr[0] "MVP受賞はこれで{0}回です。"
+
+#. Email
+#. {0} = run.Name, {1} = run.Nick
+#: MvpEmails.cs
+msgid "MVP of {0}: {1}"
+msgstr "{0}のMVP: {1}"
 
 #. Choice in the options menu, at most 28 letters
 #: Options.cs
@@ -2543,6 +2764,14 @@ msgstr "引退"
 msgid "Free agent"
 msgstr "フリーエージェント"
 
+#: PlayerCareer.cs StatisticsPage.cs
+msgid "Age"
+msgstr "年齢"
+
+#: PlayerCareer.cs TeamPage.cs
+msgid "Country"
+msgstr "国"
+
 #: PlayerCareer.cs
 msgid ", in-game leader"
 msgstr "、IGL"
@@ -2555,6 +2784,10 @@ msgstr "トップ20、最高{0}位"
 #: PlayerCareer.cs
 msgid "Top 20 of the year"
 msgstr "年間トップ20"
+
+#: PlayerCareer.cs
+msgid "MVP awards"
+msgstr "MVP受賞"
 
 #: PlayerCareer.cs
 msgid "Majors won"
@@ -2598,16 +2831,8 @@ msgid "Deaths per round"
 msgstr "ラウンドごとのデス"
 
 #: PlayerCareer.cs StatFilters.cs
-msgid "Rounds with 2+ kills"
-msgstr "2キル以上のラウンド"
-
-#: PlayerCareer.cs StatFilters.cs
 msgid "Opening duels won"
 msgstr "オープニングデュエル勝利"
-
-#: PlayerCareer.cs PlayerInDepth.cs StatFilters.cs
-msgid "Clutches won"
-msgstr "クラッチ勝利"
 
 #: PlayerCareer.cs StatFilters.cs
 msgid "AWP kills per round"
@@ -2634,12 +2859,6 @@ msgstr "過去の年を新しい順に読み込み中です。1年分の準備�
 #: PlayerCareer.cs
 msgid "{0}\n{1} in {2} maps"
 msgstr "{0}年\n{1}（{2}マップ）"
-
-#. Column title, at most 8 letters
-#. Column title, at most 10 letters
-#: PlayerCareer.cs PlayerStatisticsTab.cs
-msgid "Year"
-msgstr "年"
 
 #. Column title
 #: PlayerCareer.cs StatisticsPage.cs
@@ -2764,12 +2983,6 @@ msgid "Few rounds"
 msgstr "ラウンド数不足"
 
 #. Column title, at most 11 letters
-#. Column title, at most 10 letters
-#: PlayerInDepth.cs TacticResults.cs
-msgid "Rounds"
-msgstr "ラウンド"
-
-#. Column title, at most 11 letters
 #. Column title, at most 8 letters
 #. Column title, at most 25 letters
 #: PlayerInDepth.cs StatisticsPage.cs TacticResults.cs WinRecord.cs
@@ -2787,12 +3000,6 @@ msgstr "平均"
 #: PlayerInDepth.cs
 msgid "These are grey because there are fewer than {0} rounds of each, so a little luck changes them a lot."
 msgstr "それぞれ{0}ラウンド未満で、わずかな運でも大きく変わるため、灰色で表示しています。"
-
-#. Column title
-#. Column title, at most 12 letters
-#: PlayerInDepth.cs TacticResults.cs
-msgid "Map"
-msgstr "マップ"
 
 #. Column title, at most 12 letters
 #: PlayerInDepth.cs
@@ -3404,16 +3611,10 @@ msgstr "各項目の1位"
 msgid "Nobody with this role and age has enough maps. Pick another role or age, more events or fewer maps."
 msgstr "この役割と年齢で、マップ数が足りている選手はいません。別の役割や年齢を選ぶか、大会を増やすか、マップ数を減らしてください。"
 
-#. {0} = listed.Count
+#. Button, at most 28 letters
 #: StatisticsPage.cs
-msgid "1 player"
-msgid_plural "{0} players"
-msgstr[0] "{0}人"
-
-#. {0} = player.Age
-#: StatisticsPage.cs
-msgid "Age {0}"
-msgstr "{0}歳"
+msgid "Player page"
+msgstr "選手ページ"
 
 #: StatisticsPage.cs TacticResults.cs
 msgid "Attack"
@@ -3426,10 +3627,6 @@ msgstr "防衛"
 #: StatisticsPage.cs
 msgid "Pistols"
 msgstr "ピストル"
-
-#: StatisticsPage.cs
-msgid "Titles"
-msgstr "優勝"
 
 #. {0} = listed.Count
 #: StatisticsPage.cs
@@ -3536,6 +3733,17 @@ msgstr "次の段階を下回る"
 msgid "The game's own steps, from low to high."
 msgstr "ゲーム本来の段階を、低い順に並べています。"
 
+#. Option in the menu
+#: StopSkip.cs
+msgid "No seat for a player back from loan"
+msgstr "レンタルから復帰する選手の枠なし"
+
+#. Explanation under an option
+#. {0} = LoanSeats.Days
+#: StopSkip.cs
+msgid "Players of the main team and the academy whose loan ends within {0} days while the squad will be full."
+msgstr "メインスカッドとアカデミーの選手のうち、{0}日以内にレンタルが終了し、その時点でスカッドが満員になる選手が対象です。"
+
 #: StopSkip.cs
 msgid "Crushed"
 msgstr "絶望"
@@ -3595,6 +3803,11 @@ msgstr "約束の期限は{0}です（{1}）"
 #: StopSkip.cs
 msgid "mood is {0}, below {1}"
 msgstr "気分は「{0}」で、「{1}」を下回っています"
+
+#. {0} = loan.End
+#: StopSkip.cs
+msgid "no seat after the loan, which ends on {0}"
+msgstr "{0}のレンタル終了後、枠なし"
 
 #: StopSkip.cs
 msgid "Skip stopped"
@@ -3674,6 +3887,11 @@ msgstr "{0}件に自動で対応しました"
 #: Summary.cs
 msgid "{0} to {1}, {2}."
 msgstr "{0}～{1}、{2}間。"
+
+#. {0} = Amount(before), {1} = Amount(after)
+#: Summary.cs
+msgid "{0} to {1}"
+msgstr "{0}から{1}"
 
 #. Explanation
 #: Summary.cs
@@ -3940,6 +4158,69 @@ msgstr "まだ何も獲得していません。このページには、メジャ
 msgid "The game doesn't say which tournaments 1 older win was in, so it isn't listed."
 msgid_plural "The game doesn't say which tournaments {0} older wins were in, so they aren't listed."
 msgstr[0] "過去の優勝のうち{0}件は、どの大会のものかゲームに記録がないため、表示していません。"
+
+#. {0} = d.Year
+#: TopPlayerCards.cs
+msgid "Player of the year · {0}"
+msgstr "年間最優秀選手 · {0}"
+
+#. {0} = d.Year
+#: TopPlayerCards.cs
+msgid "Runner-up · {0}"
+msgstr "2位 · {0}"
+
+#. {0} = d.Year
+#: TopPlayerCards.cs
+msgid "Third place · {0}"
+msgstr "3位 · {0}"
+
+#. {0} = d.Year
+#: TopPlayerCards.cs
+msgid "EMTV Top 20 · {0}"
+msgstr "EMTVトップ20 · {0}"
+
+#. {0} = award.MatchMvps
+#: TopPlayerCards.cs
+msgid "1 match MVP"
+msgid_plural "{0} match MVPs"
+msgstr[0] "試合MVP{0}回"
+
+#: TopPlayerCards.cs
+msgid "Match MVPs"
+msgstr "試合MVP"
+
+#: TopPlayerCards.cs
+msgid "No MVP awards"
+msgstr "MVP受賞なし"
+
+#: TopPlayerCards.cs
+msgid "3rd"
+msgstr "3位"
+
+#: TopPlayerCards.cs
+msgid "Team finishes"
+msgstr "チームの最終順位"
+
+#: TopPlayerCards.cs
+msgid "Majors, tier 1 and tier 2"
+msgstr "メジャー、ティア1、ティア2"
+
+#: TopPlayerCards.cs
+msgid "Season statistics"
+msgstr "シーズン統計"
+
+#. {0} = d.Year
+#: TopPlayerCards.cs
+msgid "Best rankings in {0}"
+msgstr "{0}年の最高順位"
+
+#: TopPlayerCards.cs
+msgid "Opponent"
+msgstr "相手"
+
+#: TopPlayerCards.cs
+msgid "Kills and deaths"
+msgstr "キルとデス"
 
 #. Explanation
 #: Tournaments.cs

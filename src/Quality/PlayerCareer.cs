@@ -102,7 +102,7 @@ internal sealed class PlayerCareer
         panel.Numbers((Cell.Rating(own.Rating), T($"EMTV rating in {year}")),
             (season.Big.Maps == 0 ? new("-", Tone.Soft) : Cell.Rating(season.Big.Rating), T("in tier 1 and Majors")), ($"{own.Maps}", T("maps")));
 
-        var averages = new Averages(year);
+        var averages = Averages.ForYear(year);
         panel.Space().StatBars(Shown(
             Compare(T("Rating"), s => s.Rating, Two),
             Compare(T("Kills per round"), s => s.KillsPerRound, Two),

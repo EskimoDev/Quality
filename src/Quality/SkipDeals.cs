@@ -91,7 +91,7 @@ internal static class SkipDeals
     private static List<DataUser> Members(DataTeam team) =>
         (team.Id == GlobalValues.TeamId ? UserEventEngine.GetFirstTeamPayroll(team) : team.GetAllMembers()).Snapshot();
 
-    private static IEnumerable<ContractOffer> Booked(DataTeam team) => DataOffers.ContractTransfers.Snapshot()
+    internal static IEnumerable<ContractOffer> Booked(DataTeam team) => DataOffers.ContractTransfers.Snapshot()
         .Where(b => b._isActiveNegolations && DataTeam.IsOwnedByUser(b.TeamInput) && MemberContract.ResolveDestinationTeamId(b) == team.Id);
 
     private static long AddedWage(ContractOffer booked, List<DataUser> members) =>

@@ -111,10 +111,13 @@ public sealed partial class Panel
     /// <param name="room">How high it can be, with its titles.</param>
     /// <param name="draw">Gets the number of the row, counted from 0, and draws exactly one <see cref="Row"/> on the panel it gets.</param>
     /// <param name="note">A text below the last row, which scrolls with the rows.</param>
-    public Panel ScrollingTable(float room, Column[] columns, int count, Action<Panel, int> draw, string note = "")
+    public Panel ScrollingTable(float room, Column[] columns, int count, Action<Panel, int> draw, string note = "") => ScrollingTable(room, columns, count, draw, note, i => i * RowHeight);
+
+    /// <param name="top">Where a row starts, for a table with a <see cref="TallRow"/>. The number after the last row gives the height of all.</param>
+    internal Panel ScrollingTable(float room, Column[] columns, int count, Action<Panel, int> draw, string note, Func<int, float> top)
     {
         var titles = columns.All(c => c.Title == "") ? 0f : TitleHeight;
-        if (titles + count * RowHeight + (note == "" ? 0f : HeightOf(note)) <= room)
+        if (titles + top(count) + (note == "" ? 0f : HeightOf(note)) <= room)
         {
             Table(columns);
             for (var i = 0; i < count; i++) draw(this, i);
@@ -127,10 +130,10 @@ public sealed partial class Panel
         Table(columns.Append(new Column("", _width - width)).ToArray()); // The rows are narrower, and the titles have to be above them.
         var rows = new Panel(content, width, Update);
         rows.Start(columns);
-        var below = new Panel(content, width) { ContentHeight = count * RowHeight };
+        var below = new Panel(content, width) { ContentHeight = top(count) };
         if (note != "") below.Note(note);
         Ui.SetHeight(content, below.ContentHeight);
-        DrawWhenSeen(content, view, count, i => i * RowHeight, i => draw(rows, i));
+        DrawWhenSeen(content, view, count, top, i => draw(rows, i));
         Advance(view, Gap);
         return this;
     }

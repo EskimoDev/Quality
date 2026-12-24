@@ -70,6 +70,9 @@ public static class Seasons
 
     private static (SeasonArchive.Year? Kept, Dictionary<string, PlayerSeason> Players) _past = (null, new());
 
+    /// <summary>Identifies a finished year's totals for caching. Null while reading or for the changing current year.</summary>
+    public static int? Revision(int year) => year < ThisYear ? SeasonArchive.Now.Years.GetValueOrDefault(year)?.Revision : null;
+
     /// <summary>The seasons of everyone who played in a year, by player id, to compare someone with. Empty until that year has been read.</summary>
     public static IReadOnlyDictionary<string, PlayerSeason> In(int year)
     {
@@ -79,9 +82,11 @@ public static class Seasons
         return _past.Players;
     }
 
-    private static (long Day, int Career, int Changes) _currentFor;
+    private static (long Day, int Career, int Changes, int Watched) _currentFor;
     private static Dictionary<string, PlayerSeason> _current = new();
     private static List<SeasonArchive.Fourth> _currentFourths = new();
+
+    internal static void Forget() => (_past, _currentFor, _current, _currentFourths) = ((null, new()), default, new(), new());
 
     internal static IEnumerable<DataTournament> CurrentTournaments()
     {
@@ -93,7 +98,7 @@ public static class Seasons
 
     private static Dictionary<string, PlayerSeason> Current()
     {
-        var now = (GlobalValues.CurrentDate.Date.Ticks, GameEvents.Career, GameEvents.Changes);
+        var now = ModPages.Now;
         if (now != _currentFor)
         {
             var (players, fourths) = (new Sums(), new List<SeasonArchive.Fourth>());
@@ -170,6 +175,14 @@ public static class Seasons
     {
         if (_wantedIn == GameEvents.Career) return;
         (_wantedIn, _wanted, _from, _lineUpsWanted, _fourthsWanted, _failed, _reading, _late) = (GameEvents.Career, false, int.MaxValue, false, false, false, null, default);
+    }
+
+    /// <summary>Watched maps were found that change ratings since this year, so those years are read again when a page asks for them.</summary>
+    internal static void ReadAgain(int from)
+    {
+        _reading = null; // It can have added up a part of its year already.
+        SeasonArchive.Now.ForgetYears(from);
+        SeasonArchive.Changed();
     }
 
     /// <summary>The next year to read, or null if there is nothing left. Before the first year is known, it is found by reading one too many.</summary>
@@ -263,6 +276,8 @@ internal sealed class SeasonArchive : CareerFile
 {
     public sealed class Year
     {
+        private static int _next;
+        internal readonly int Revision = ++_next;
         // Short on purpose, as there are about 900 players and 300 teams a year.
         public List<string> Teams = new();
         public Dictionary<string, string> Players = new();
@@ -320,9 +335,14 @@ internal sealed class SeasonArchive : CareerFile
         /// <summary>After an older save is put back, years can still have to happen, and they won't go the same way.</summary>
         internal void Forget(int from)
         {
-            foreach (var year in Years.Keys.Where(y => y >= from).ToList()) Years.Remove(year);
+            ForgetYears(from);
             foreach (var id in Finishes.Where(f => f.Value.End.Year >= from).Select(f => f.Key).ToList()) Finishes.Remove(id);
             if (First >= from) First = 0;
+        }
+
+        internal void ForgetYears(int from)
+        {
+            foreach (var year in Years.Keys.Where(y => y >= from).ToList()) Years.Remove(year);
         }
 
         internal Year Add(int year, Dictionary<string, PlayerSeason> players, Dictionary<string, string> points)
@@ -372,8 +392,10 @@ internal sealed class SeasonArchive : CareerFile
 
     internal static void Changed() => Career._changed = true;
 
-    // Kept as changed until the next career is opened, in case a save fails.
+    // Kept as changed until the career is closed, in case a save fails.
     private protected override byte[]? Bytes => _changed && _career == GameEvents.Career ? JsonSerializer.SerializeToUtf8Bytes(_value, Format) : null;
+
+    private protected override void Close() => (_value, _career, _changed) = (null, -1, false);
 }
 
 /// <summary>

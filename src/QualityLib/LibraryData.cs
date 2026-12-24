@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 namespace QualityLib;
 
 /// <summary>What the library itself keeps with each career.</summary>
@@ -7,6 +9,7 @@ internal static class LibraryData
     {
         public WatchedMaps.Kept WatchedMaps = new();
         public TransferNews.Kept TransferNews = new();
+        public Dictionary<string, EmailCards.Kept> EmailCards = new();
     }
 
     private static readonly CareerData<Kept> Career = new(Plugin.Id);

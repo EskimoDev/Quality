@@ -54,7 +54,7 @@ internal static class StopSkipTests
     private static RectTransform? Message() => Overlay.Root.GetComponentsInChildren<RectTransform>()
         .FirstOrDefault(r => r.name == "Message" && r.GetComponentInChildren<TMP_Text>().text.StartsWith("Skip stopped"));
 
-    private static string? Text() => Message()?.GetComponentInChildren<TMP_Text>().text;
+    internal static string? Text() => Message()?.GetComponentInChildren<TMP_Text>().text;
 
     private static void ClearPrompts()
     {

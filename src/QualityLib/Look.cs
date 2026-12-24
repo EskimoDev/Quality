@@ -103,6 +103,9 @@ public static class Look
     /// <summary>Gone at both sides, solid in the middle.</summary>
     internal static Sprite FadeOut => Shape("fades", 64, 0, (x, _, size) => 1f - Math.Abs(x / size * 2f - 1f));
 
+    /// <summary>A triangle that points up.</summary>
+    internal static Sprite Arrow => Shape("arrow", 32, 0, (x, y, size) => Mathf.Clamp01((size - y) / 2f - Math.Abs(x - size / 2f) + 0.5f));
+
     /// <summary>A line with soft edges, so that it stays smooth at an angle.</summary>
     internal static Sprite SoftLine => Shape("line", 16, 0, (_, y, size) => Mathf.Clamp01(1.6f - Math.Abs(y / size * 2f - 1f) * 1.6f));
 

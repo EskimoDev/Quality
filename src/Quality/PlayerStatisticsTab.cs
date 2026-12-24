@@ -97,7 +97,7 @@ internal sealed class PlayerStatisticsTab
         return new[] { StatNumber.KillsToDeaths, own, StatNumber.OpeningDuels, StatNumber.Clutches, StatNumber.MultiKills };
     }
 
-    private static string TierName(TournamentType tier) => Statistics.TierOf(tier) switch
+    internal static string TierName(TournamentType tier) => Statistics.TierOf(tier) switch
     {
         EventTiers.Major => T("Major"), EventTiers.Tier1 => T("Tier 1"), EventTiers.Tier2 => T("Tier 2"), EventTiers.Tier3 => T("Tier 3"), _ => T("Tier 4"),
     };

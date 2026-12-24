@@ -136,7 +136,7 @@ internal sealed class ComingUp
     private static (IntPtr Club, long Day, long Contracts) _awayFor;
     private static List<DataUser> _away = new();
 
-    private static IEnumerable<DataUser> Away() => LentOut().Where(p => !Contracts.HasSigned(p));
+    internal static IEnumerable<DataUser> Away() => LentOut().Where(p => !Contracts.HasSigned(p));
 
     /// <summary>The club's own people who are on loan at another one.</summary>
     internal static IEnumerable<DataUser> LentOut()

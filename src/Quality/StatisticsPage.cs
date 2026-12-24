@@ -65,7 +65,13 @@ internal sealed class StatisticsPage
         GameParts.Fill(Plugin.Id, GamePart.Statistics, () => _on.Value, Draw);
         _on.SettingChanged += (_, _) => GameParts.Refresh();
         GameEvents.CareerOpened += Reset;
-        GameEvents.Signed += _ => (_playerRows, _teamRows) = (null, null); // Someone else may be marked as the club's own.
+        // Someone else may be marked as the club's own.
+        GameEvents.Signed += _ => (_playerRows, _teamRows) = (null, null);
+        GameEvents.Left += _ =>
+        {
+            _playerRows = null;
+            Refresh(); // Unlike a signing, this doesn't draw the page again by itself.
+        };
     }
 
     internal void AddRow() => ModMenu.Page(Plugin.Id, "Quality").SubPage(T("Ratings"))

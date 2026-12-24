@@ -37,7 +37,7 @@ public static class Ratings
         foreach (var tournament in Tournaments(from, to))
         {
             if (counts?.Invoke(tournament) == false) continue;
-            foreach (var (id, stats) in Of(tournament)) players[id] = players.GetValueOrDefault(id) + stats;
+            foreach (var (id, stats) in Tournament.Of(tournament)) players[id] = players.GetValueOrDefault(id) + stats;
         }
         return players;
     }
@@ -60,19 +60,26 @@ public static class Ratings
         return sum;
     }
 
-    // Finished tournaments don't change any more, and adding one up takes a few milliseconds.
-    private static readonly Dictionary<string, Dictionary<string, PlayerStats>> Finished = new();
-    private static (int Career, int Watched) _finishedFor;
-
-    private static Dictionary<string, PlayerStats> Of(DataTournament tournament)
+    /// <summary>What everyone did in one tournament. A class of its own, so that forgetting it doesn't start what only careers with ratings need.</summary>
+    internal static class Tournament
     {
-        if (_finishedFor != (GameEvents.Career, WatchedMaps.Version)) { Finished.Clear(); _finishedFor = (GameEvents.Career, WatchedMaps.Version); }
-        if (Finished.TryGetValue(tournament.Id, out var players)) return players;
-        players = new();
-        foreach (var player in tournament.PlayersStats)
-            if (player.Value?.Stats is { } total) players[player.Key] = PlayerStats.Of(total, player.Key);
-        if (tournament.State == TournamentState.Finished) Finished[tournament.Id] = players;
-        return players;
+        // Finished tournaments don't change any more, and adding one up takes a few milliseconds. Those of past years are hardly asked for again.
+        private static readonly Dictionary<string, Dictionary<string, PlayerStats>> Finished = new();
+        private static (int Career, int Watched, int Year) _finishedFor;
+
+        internal static Dictionary<string, PlayerStats> Of(DataTournament tournament)
+        {
+            var now = (GameEvents.Career, WatchedMaps.Version, Seasons.ThisYear);
+            if (_finishedFor != now) { Finished.Clear(); _finishedFor = now; }
+            if (Finished.TryGetValue(tournament.Id, out var players)) return players;
+            players = new();
+            foreach (var player in tournament.PlayersStats)
+                if (player.Value?.Stats is { } total) players[player.Key] = PlayerStats.Of(total, player.Key);
+            if (tournament.State == TournamentState.Finished) Finished[tournament.Id] = players;
+            return players;
+        }
+
+        internal static void Forget() => Finished.Clear();
     }
 
     // The game files tournaments under the day they end, and none takes longer than this.

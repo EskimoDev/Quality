@@ -15,6 +15,13 @@ internal static class SquadSeasonPatch
     private static List<DataTournament> _tournaments = new();
     internal static readonly Dictionary<string, PlayerStats> Players = new();
 
+    /// <summary>The list also keeps the game's own tournaments of a whole year in memory.</summary>
+    internal static void Forget()
+    {
+        (_season, _tournaments) = (default, new());
+        Players.Clear();
+    }
+
     private static void Prefix(PlayerSquadCard __instance, DataPlayer player)
     {
         if (!Ratings.OnGamePages || player == null || !Plugin.IsAttached(typeof(SquadRatingPatch))) return;
@@ -66,11 +73,15 @@ internal static class MapRatingPatch
     [ThreadStatic] internal static int Keeping;
     [ThreadStatic] internal static bool Showing;
 
+    /// <summary>For tests: how many times our rating of a map was worked out here.</summary>
+    internal static int Rated;
+
     private static void Postfix(MapRecord __instance, ref float __result)
     {
         // Without the patch below, for example when another mod has replaced those functions, our rating would end up in the averages the game keeps.
         if (!Ratings.OnGamePages || Keeping > 0 && !Showing || !Plugin.IsAttached(typeof(StoredRatingPatch))) return;
-        try { __result = (float)PlayerStats.Of(__instance).Rating; }
+        Rated++;
+        try { __result = (float)PlayerStats.RatingOf(__instance); }
         catch (Exception e) { Plugin.Logger.LogError($"Could not rate a map: {e}"); }
     }
 }
@@ -112,7 +123,7 @@ internal static class RatingSwap
             foreach (var (id, total) in totals)
             {
                 if (total is not { MapPlayed: > 0, CurrentImpactRating: { } average }) continue;
-                var (rating, before) = ((float)PlayerStats.Of(total, id).Rating, average.Value);
+                var (rating, before) = ((float)PlayerStats.RatingOf(total, id), average.Value);
                 average.Value = rating;
                 back.Add(() => average.Value = before);
                 if (total.ImpactRatingHistory?.History is not { Count: > 0 } months) continue;

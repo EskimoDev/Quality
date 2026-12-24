@@ -358,21 +358,21 @@ internal static class NativeTests
         Heard.Clear();
     }
 
-    private static Vector2 Middle(RectTransform rect, float across)
+    internal static Vector2 Middle(RectTransform rect, float across)
     {
         var canvas = rect.GetComponentInParent<Canvas>().rootCanvas;
         var camera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
         return RectTransformUtility.WorldToScreenPoint(camera, rect.TransformPoint(new Vector2(Mathf.Lerp(rect.rect.xMin, rect.rect.xMax, across), rect.rect.center.y)));
     }
 
-    private static PointerEventData Hover(RectTransform rect)
+    internal static PointerEventData Hover(RectTransform rect)
     {
         var pointer = new PointerEventData(EventSystem.current) { position = Middle(rect, 0.5f) };
         ExecuteEvents.ExecuteHierarchy(Hit(pointer.position), pointer, ExecuteEvents.pointerEnterHandler);
         return pointer;
     }
 
-    private static GameObject? Hit(Vector2 point)
+    internal static GameObject? Hit(Vector2 point)
     {
         var hits = new Il2CppSystem.Collections.Generic.List<RaycastResult>();
         EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current) { position = point }, hits);
@@ -380,9 +380,10 @@ internal static class NativeTests
     }
 
     /// <summary>A click with everything a real one goes through: it only counts if nothing lies on top.</summary>
-    private static void Press(RectTransform rect, float across = 0.5f)
+    /// <param name="on">A part of it to put the mouse on. Without one that is its middle.</param>
+    internal static void Press(RectTransform rect, float across = 0.5f, RectTransform? on = null)
     {
-        var point = Middle(rect, across);
+        var point = Middle(on ?? rect, across);
         var hit = Hit(point);
         Check(hit != null && hit.transform.IsChildOf(rect), $"a click on {rect.name} lands on {(hit == null ? "nothing" : PathOf(hit.transform))}");
         var pointer = new PointerEventData(EventSystem.current) { position = point, pressPosition = point, button = PointerEventData.InputButton.Left, clickCount = 1 };

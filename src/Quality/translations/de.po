@@ -24,6 +24,85 @@ msgstr "Die Endpunkte zeigen den niedrigsten und höchsten Wert aller eingesetzt
 msgid "average {0}"
 msgstr "Ø {0}"
 
+#. Below a number, keep it short
+#: Averages.cs Home.cs MvpCard.cs PlayerInDepth.cs StatFilters.cs TopPlayerCards.cs
+msgid "EMTV rating"
+msgstr "EMTV-Rating"
+
+#: Averages.cs PlayerCareer.cs StatFilters.cs
+msgid "Kills per round"
+msgstr "Kills pro Runde"
+
+#: Averages.cs
+msgid "Survival"
+msgstr "Überlebensrate"
+
+#: Averages.cs PlayerCareer.cs StatFilters.cs
+msgid "Damage per round"
+msgstr "Schaden pro Runde"
+
+#. Column title, at most 8 letters
+#: Averages.cs MvpCard.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs
+msgid "KAST"
+msgstr "KAST"
+
+#. Column title, at most 7 letters
+#. Below a number, keep it short
+#. Column title, at most 8 letters
+#: Averages.cs HallOfFame.cs Home.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs TopPlayerCards.cs
+msgid "K/D"
+msgstr "K/D"
+
+#: Averages.cs PlayerCareer.cs StatFilters.cs
+msgid "Rounds with 2+ kills"
+msgstr "Runden mit 2+ Kills"
+
+#. {0} = _top.Count
+#: Averages.cs
+msgid "Among 1 top player"
+msgid_plural "Among {0} top players"
+msgstr[0] "Unter {0} Topspieler"
+msgstr[1] "Unter {0} Topspielern"
+
+#. {0} = EnoughMaps, which is 10
+#: Averages.cs
+msgid "Everyone with at least {0} maps at Majors and tier 1 that year. The numbers are from all events, unless Majors and tier 1 are named."
+msgstr "Alle mit mindestens {0} Karten bei Majors und Tier 1 in diesem Jahr. Die Zahlen stammen aus allen Turnieren, außer wenn Majors und Tier 1 genannt sind."
+
+#: Averages.cs
+msgid "Assists per round"
+msgstr "Assists pro Runde"
+
+#: Averages.cs
+msgid "Opening kills per round"
+msgstr "Opening-Kills pro Runde"
+
+#: Averages.cs PlayerCareer.cs PlayerInDepth.cs StatFilters.cs
+msgid "Clutches won"
+msgstr "Gewonnene Clutches"
+
+#: Averages.cs
+msgid "EMTV rating at Majors and tier 1"
+msgstr "EMTV-Rating bei Majors und Tier 1"
+
+#: Averages.cs
+msgid "K/D at Majors and tier 1"
+msgstr "K/D bei Majors und Tier 1"
+
+#. {0} = year - player.BirthDate.Year
+#. {0} = age
+#. {0} = player.Age
+#: CardParts.cs HallPlayer.cs StatisticsPage.cs
+msgid "Age {0}"
+msgstr "Alter: {0}"
+
+#. {0} = count
+#: CardParts.cs
+msgid "1 trophy"
+msgid_plural "{0} trophies"
+msgstr[0] "{0} Trophäe"
+msgstr[1] "{0} Trophäen"
+
 #. Name of a page in the menu, at most 22 letters
 #. Option in the menu
 #: Cheats.cs
@@ -336,7 +415,7 @@ msgid "Change people now"
 msgstr "Personal und Spieler sofort anpassen"
 
 #. Option in the menu
-#: Cheats.cs HallOfFame.cs PlayerCareer.cs Plugin.cs StatisticsPage.cs
+#: Cheats.cs PlayerCareer.cs Plugin.cs StatisticsPage.cs
 msgid "Team"
 msgstr "Team"
 
@@ -637,8 +716,11 @@ msgstr "Demnächst läuft nichts aus und es beginnt auch nichts."
 
 #. Button, at most 28 letters
 #. {0} = items.Count - count
+#. {0} = places.Count - most
+#. {0} = more
 #. {0} = found.Count - MostLines
-#: ComingUp.cs StopSkip.cs
+#. {0} = left
+#: ComingUp.cs HallPlayer.cs MvpCard.cs StopSkip.cs TopPlayerCards.cs
 msgid "and {0} more"
 msgstr "und {0} weitere"
 
@@ -662,7 +744,7 @@ msgstr "Vorgang"
 
 #. Column title, at most 14 letters
 #. Column title, at most 17 letters
-#: ComingUp.cs MatchReport.cs TeamPage.cs
+#: ComingUp.cs MatchReport.cs TeamPage.cs TopPlayerCards.cs
 msgid "Date"
 msgstr "Datum"
 
@@ -989,7 +1071,7 @@ msgid "Team Squad"
 msgstr "Teamkader"
 
 #. Explanation
-#: ErsHistory.cs
+#: ErsHistory.cs HallOfFame.cs
 msgid "Still reading past years."
 msgstr "Frühere Jahre werden noch geladen."
 
@@ -1049,7 +1131,8 @@ msgid "The paler part is less exact. The game forgets a team's points after abou
 msgstr "Der blassere Teil ist ungenauer. Das Spiel vergisst die Punkte eines Teams nach etwa einem Jahr. Ältere Werte stammen daher aus den Aufzeichnungen bei der Turnieranmeldung."
 
 #. {0} = At.Points
-#: ErsHistory.cs
+#. {0} = points
+#: ErsHistory.cs HallPlayer.cs TopPlayerCards.cs
 msgid "1 point"
 msgid_plural "{0} points"
 msgstr[0] "{0} Punkt"
@@ -1207,8 +1290,8 @@ msgid "Goes straight to the main menu, without the opening video. Counts from th
 msgstr "Öffnet direkt das Hauptmenü ohne Introvideo. Gilt ab dem nächsten Start."
 
 #. {0} = year
-#. {0} = y
-#: HallOfFame.cs
+#. {0} = d.Year
+#: HallOfFame.cs TopPlayerCards.cs
 msgid "Top 20 of {0}"
 msgstr "Top 20 des Jahres {0}"
 
@@ -1219,239 +1302,254 @@ msgstr "Ruhmeshalle"
 
 #. Explanation under an option
 #: HallOfFame.cs
-msgid "A page below Tournaments with the best players of your career, and every year's top 20 with a card for each player."
-msgstr "Eine Seite unter „Turniere“ mit den besten Spielern deiner Karriere und den Top 20 jedes Jahres samt einer Karte für jeden Spieler."
+msgid "A page below Tournaments with the best players of your career, and every year's top 20. Click a player to see what they won."
+msgstr "Eine Seite unter „Turniere“ mit den besten Spielern deiner Karriere und den Top 20 jedes Jahres. Klicke auf einen Spieler, um die Erfolge zu sehen."
+
+#: HallOfFame.cs
+msgid "new"
+msgstr "neu"
+
+#: HallOfFame.cs
+msgid "back"
+msgstr "zurück"
+
+#: HallOfFame.cs HallPlayer.cs
+msgid "1st"
+msgstr "1."
+
+#: HallOfFame.cs HallPlayer.cs
+msgid "2nd"
+msgstr "2."
+
+#: HallOfFame.cs HallPlayer.cs
+msgid "3rd-4th"
+msgstr "3.-4."
+
+#: HallOfFame.cs
+msgid "Still counting what everyone has won."
+msgstr "Die Erfolge aller Spieler werden noch gezählt."
+
+#: HallOfFame.cs
+msgid "Nobody has won anything yet. Players appear here once they win an MVP award or a tournament from tier 2 up, or reach a yearly top 20."
+msgstr "Noch hat niemand etwas gewonnen. Hier erscheinen Spieler, sobald sie eine MVP-Auszeichnung oder ein Turnier ab Tier 2 gewinnen oder es in die Top 20 eines Jahres schaffen."
 
 #: HallOfFame.cs
 msgid "Best players"
 msgstr "Beste Spieler"
 
-#. Explanation
-#: HallOfFame.cs
-msgid "Still reading past years, the newest first. Season ratings from the years before that don't count yet, so the order can still change."
-msgstr "Frühere Jahre werden noch geladen, die neuesten zuerst. Die Saisonbewertungen der noch fehlenden Jahre zählen bisher nicht mit. Die Reihenfolge kann sich also noch ändern."
+#. {0} = _entries.Count
+#. {0} = listed.Count
+#: HallOfFame.cs StatisticsPage.cs
+msgid "1 player"
+msgid_plural "{0} players"
+msgstr[0] "{0} Spieler"
+msgstr[1] "{0} Spieler"
 
-#. Explanation
-#: HallOfFame.cs
-msgid "Still counting what everyone has won."
-msgstr "Die Erfolge aller Spieler werden noch gezählt."
+#. Column title, at most 10 letters
+#: HallOfFame.cs HallPlayer.cs PlayerCareer.cs
+msgid "Top 20"
+msgstr "Top 20"
 
-#. Explanation
 #: HallOfFame.cs
-msgid "Nobody has won anything yet. Players appear here once they win an MVP award or a tournament from tier 2 up, or reach a yearly top 20."
-msgstr "Noch hat niemand etwas gewonnen. Hier erscheinen Spieler, sobald sie eine MVP-Auszeichnung oder ein Turnier ab Tier 2 gewinnen oder es in die Top 20 eines Jahres schaffen."
+msgid "Older"
+msgstr "Ältere"
 
-#. Column title
+#. Below a number, keep it short
+#: HallOfFame.cs Home.cs
+msgid "points"
+msgstr "Punkte"
+
+#: HallOfFame.cs
+msgid "rating"
+msgstr "Bewertung"
+
 #: HallOfFame.cs StatisticsPage.cs
 msgid "Player"
 msgstr "Spieler"
 
-#. Column title, at most 10 letters
-#. Label of a fact, at most 16 letters
 #. Choice in the options menu, at most 28 letters
+#. Column title, at most 10 letters
 #: HallOfFame.cs Home.cs Plugin.cs
 msgid "Points"
 msgstr "Punkte"
 
-#. Column title, at most 17 letters
-#: HallOfFame.cs
+#: HallOfFame.cs HallPlayer.cs
 msgid "Best season"
 msgstr "Beste Saison"
 
-#. Column title, at most 16 letters
-#. Column title, at most 10 letters
-#: HallOfFame.cs Mail.cs PlayerCareer.cs
-msgid "Top 20"
-msgstr "Top 20"
-
-#. Column title, at most 13 letters
-#: HallOfFame.cs PlayerCareer.cs
-msgid "MVP awards"
-msgstr "MVP-Preise"
-
-#. Column title, at most 10 letters
-#: HallOfFame.cs StatFilters.cs Tournaments.cs
-msgid "Majors"
-msgstr "Majors"
-
-#. Column title, at most 10 letters
-#: HallOfFame.cs PlayerStatisticsTab.cs StatFilters.cs Tournaments.cs
-msgid "Tier 1"
-msgstr "Tier 1"
-
-#. Column title, at most 10 letters
-#: HallOfFame.cs PlayerStatisticsTab.cs StatFilters.cs Tournaments.cs
-msgid "Tier 2"
-msgstr "Tier 2"
-
-#. {0} = season.All.Rating, {1} = season.Year
 #: HallOfFame.cs
-msgid "{0} in {1}"
-msgstr "{0} im Jahr {1}"
+msgid "Best place"
+msgstr "Bester Platz"
 
-#. {0} = top.Count, {1} = top.Min(h => h.Place)
-#: HallOfFame.cs
-msgid "{0}, best #{1}"
-msgstr "{0} Mal, bester Platz: {1}"
-
-#. Explanation
-#. {0} = FullSeason, which is 40
-#: HallOfFame.cs
-msgid "Click a player for their accolades. The points are Quality's own. They count places in the yearly top 20, MVP awards, titles from tier 2 up, and how far a season's EMTV rating is above 1.00. A season needs at least {0} maps for that."
-msgstr "Klicke auf einen Spieler, um seine Erfolge zu sehen. Quality vergibt eigene Punkte für Platzierungen in den jährlichen Top 20, MVP-Auszeichnungen, Titel ab Tier 2 und den Anteil der EMTV-Saisonbewertung über 1.00. Für Letzteres sind mindestens {0} gespielte Karten in der Saison nötig."
-
-#. Label of a fact, at most 16 letters
-#: HallOfFame.cs PlayerCareer.cs StatisticsPage.cs
-msgid "Age"
-msgstr "Alter"
-
-#. Label of a fact, at most 16 letters
-#: HallOfFame.cs PlayerCareer.cs TeamPage.cs
-msgid "Country"
-msgstr "Land"
-
-#. Explanation
-#: HallOfFame.cs
-msgid "retired"
-msgstr "Karriereende"
-
-#. Explanation
-#: HallOfFame.cs
-msgid "free agent"
-msgstr "Vereinslos"
-
-#. Button, at most 28 letters
-#: HallOfFame.cs PlayerCareer.cs
-msgid "Accolades"
-msgstr "Erfolge"
-
-#. Button, at most 28 letters
-#: HallOfFame.cs StatisticsPage.cs
-msgid "Player page"
-msgstr "Spielerprofil"
-
-#: HallOfFame.cs PlayerStatisticsTab.cs
+#: HallOfFame.cs HallPlayer.cs MvpCard.cs MvpHome.cs PlayerStatisticsTab.cs
 msgid "MVP"
 msgstr "MVP"
 
-#. {0} = h.Place, {1} = h.Year
-#: HallOfFame.cs
-msgid "#{0} in {1}"
-msgstr "Platz {0} im Jahr {1}"
+#: HallOfFame.cs HallPlayer.cs StatFilters.cs Tournaments.cs
+msgid "Majors"
+msgstr "Majors"
 
-#. Explanation
-#. {0} = tournaments, {1} = won.Count - named
-#: HallOfFame.cs
-msgid "{0} and {1} more"
-msgstr "{0} und {1} weitere"
+#: HallOfFame.cs HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs Tournaments.cs
+msgid "Tier 1"
+msgstr "Tier 1"
 
-#. Explanation
+#: HallOfFame.cs
+msgid "Best place in a yearly Top 20"
+msgstr "Bester Platz in Top 20 des Jahres"
+
+#. Column title, at most 8 letters
+#. Column title, at most 10 letters
+#. Below a number, keep it short
+#: HallOfFame.cs Home.cs LoanWatch.cs MatchReport.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
+msgid "Rating"
+msgstr "Bewertung"
+
+#. Option in the menu
+#. Column title, at most 6 letters
+#. Heading
+#. Column title, at most 8 letters
+#: HallOfFame.cs Home.cs MatchReport.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
+msgid "Maps"
+msgstr "Karten"
+
+#: HallOfFame.cs StatisticsPage.cs
+msgid "Titles"
+msgstr "Titel"
+
+#. {0} = year - 1
+#: HallOfFame.cs
+msgid "vs {0}"
+msgstr "vs {0}"
+
 #. {0} = FullSeason, which is 40
 #: HallOfFame.cs
-msgid "No season with {0} maps yet."
-msgstr "Noch keine Saison mit {0} gespielten Karten."
+msgid "The points are Quality's own. They count places in the yearly top 20, MVP awards, titles from tier 2 up, and how far a season's EMTV rating is above 1.00. A season needs at least {0} maps for that."
+msgstr "Die Punkte stammen von Quality selbst. Sie berücksichtigen Plätze in den Top 20 des Jahres, MVP-Preise, Titel ab Tier 2 aufwärts und wie weit das EMTV-Rating einer Saison über 1.00 liegt. Für Letzteres braucht eine Saison mindestens {0} Karten."
 
-#. Explanation
-#. {0} = best.Year, {1} = best.All.Maps
-#: HallOfFame.cs
-msgid "Best season: {0}, 1 map"
-msgid_plural "Best season: {0}, {1} maps"
-msgstr[0] "Beste Saison: {0}, {1} Karte"
-msgstr[1] "Beste Saison: {0}, {1} Karten"
-
-#. Below a number, keep it short
-#: HallOfFame.cs Home.cs PlayerInDepth.cs StatFilters.cs
-msgid "EMTV rating"
-msgstr "EMTV-Rating"
-
-#: HallOfFame.cs PlayerCareer.cs StatFilters.cs
-msgid "Kills per round"
-msgstr "Kills pro Runde"
-
-#: HallOfFame.cs
-msgid "Survival"
-msgstr "Überlebensrate"
-
-#: HallOfFame.cs PlayerCareer.cs StatFilters.cs
-msgid "Damage per round"
-msgstr "Schaden pro Runde"
-
-#. Column title, at most 8 letters
-#: HallOfFame.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs
-msgid "KAST"
-msgstr "KAST"
-
-#. Column title, at most 7 letters
-#. Below a number, keep it short
-#. Column title, at most 8 letters
-#: HallOfFame.cs Home.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs
-msgid "K/D"
-msgstr "K/D"
-
-#. {0} = g.Key * CardsPerTab + 1, {1} = (g.Key + 1) * CardsPerTab
-#. {0} = Amount(before), {1} = Amount(after)
-#: HallOfFame.cs Summary.cs
-msgid "{0} to {1}"
-msgstr "{0} bis {1}"
-
-#. Explanation
 #. {0} = year
 #: HallOfFame.cs
 msgid "Still reading past years, the newest first. Until {0} is ready, teams, bars and fourth places can be missing."
 msgstr "Frühere Jahre werden noch geladen, die neuesten zuerst. Bis {0} vollständig geladen ist, können Teams, Balken und vierte Plätze fehlen."
 
-#. Explanation
-#. {0} = year, {1} = averages.Ends
 #: HallOfFame.cs
-msgid "The mark on each line is the average in {0}. {1} Results are from Majors, tier 1 and tier 2."
-msgstr "Die Markierung auf jeder Linie zeigt den Durchschnitt im Jahr {0}. {1} Die Ergebnisse stammen aus Majors und Turnieren der Kategorien Tier 1 und Tier 2."
+msgid "Still reading past years, the newest first. Season ratings from the years before that don't count yet, so the order can still change."
+msgstr "Frühere Jahre werden noch geladen, die neuesten zuerst. Die Saisonbewertungen der noch fehlenden Jahre zählen bisher nicht mit. Die Reihenfolge kann sich also noch ändern."
 
 #: HallOfFame.cs
-msgid "Age that year"
-msgstr "Alter in diesem Jahr"
-
-#. Explanation
-#: HallOfFame.cs
-msgid "No MVP awards."
-msgstr "Keine MVP-Auszeichnungen."
+msgid "The points are Quality's own."
+msgstr "Die Punkte stammen von Quality."
 
 #: HallOfFame.cs
-msgid "MVP award"
-msgid_plural "MVP awards"
-msgstr[0] "MVP-Auszeichnung"
-msgstr[1] "MVP-Auszeichnungen"
+msgid "Titles and results are from Majors, tier 1 and tier 2."
+msgstr "Titel und Ergebnisse stammen aus Majors, Tier 1 und Tier 2."
 
-#: HallOfFame.cs
-msgid "1st"
-msgstr "1."
+#: HallPlayer.cs
+msgid "retired"
+msgstr "Karriereende"
 
-#: HallOfFame.cs
-msgid "2nd"
-msgstr "2."
+#: HallPlayer.cs
+msgid "free agent"
+msgstr "Vereinslos"
 
-#: HallOfFame.cs
-msgid "3rd-4th"
-msgstr "3.-4."
+#. {0} = entry.Name, {1} = age
+#: HallPlayer.cs
+msgid "{0}, age {1}"
+msgstr "{0}, {1} Jahre"
 
-#. Explanation
-#: HallOfFame.cs
+#. Button, at most 28 letters
+#: HallPlayer.cs
+msgid "More info"
+msgstr "Mehr Infos"
+
+#. {0} = old, {1} = entry.Year - 1
+#: HallPlayer.cs
+msgid "#{0} in {1}"
+msgstr "Platz {0} im Jahr {1}"
+
+#: HallPlayer.cs PlayerCareer.cs
+msgid "Accolades"
+msgstr "Erfolge"
+
+#: HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs Tournaments.cs
+msgid "Tier 2"
+msgstr "Tier 2"
+
+#: HallPlayer.cs TopPlayerCards.cs
+msgid "Top 20 places"
+msgstr "Top-20-Plätze"
+
+#. {0} = year
+#: HallPlayer.cs
+msgid "Results of {0}"
+msgstr "Ergebnisse {0}"
+
+#: HallPlayer.cs
+msgid "Honours"
+msgstr "Erfolge"
+
+#. Column title
+#: HallPlayer.cs MatchReport.cs PlayerStatisticsTab.cs TeamPage.cs TopPlayerCards.cs
+msgid "Tournament"
+msgstr "Turnier"
+
+#. Column title, at most 8 letters
+#. Column title, at most 10 letters
+#: HallPlayer.cs PlayerCareer.cs PlayerStatisticsTab.cs
+msgid "Year"
+msgstr "Jahr"
+
+#. Choice in the options menu, at most 28 letters
+#. Column title, at most 10 letters
+#: HallPlayer.cs Home.cs PlayerStatisticsTab.cs Plugin.cs
+msgid "Place"
+msgstr "Platz"
+
+#: HallPlayer.cs
+msgid "No titles yet."
+msgstr "Noch keine Titel."
+
+#: HallPlayer.cs TopPlayerCards.cs
 msgid "Still reading this year."
 msgstr "Dieses Jahr wird noch geladen."
 
-#. Explanation
-#: HallOfFame.cs
-msgid "No numbers for this year."
-msgstr "Keine Daten für dieses Jahr."
+#: HallPlayer.cs
+msgid "No place in the first four."
+msgstr "Kein Platz unter den Top 4."
 
-#. Explanation
-#. {0} = own.Maps
+#. {0} = year
+#: HallPlayer.cs
+msgid "Season {0}"
+msgstr "Saison {0}"
+
+#. {0} = season.Year
+#: HallPlayer.cs
+msgid "Best season: {0}"
+msgstr "Beste Saison: {0}"
+
+#. {0} = season.All.Maps
 #. {0} = maps
 #. {0} = n
-#: HallOfFame.cs PlayerStatisticsTab.cs StatFilters.cs
+#. {0} = award.Maps
+#: HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs TopPlayerCards.cs
 msgid "1 map"
 msgid_plural "{0} maps"
 msgstr[0] "{0} Karte"
 msgstr[1] "{0} Karten"
+
+#. {0} = HallOfFame.FullSeason
+#: HallPlayer.cs
+msgid "No season with {0} maps yet."
+msgstr "Noch keine Saison mit {0} gespielten Karten."
+
+#: HallPlayer.cs
+msgid "No numbers for this year."
+msgstr "Keine Daten für dieses Jahr."
+
+#. {0} = season.Year
+#. {0} = d.Year
+#: HallPlayer.cs TopPlayerCards.cs
+msgid "{0} average"
+msgstr "Schnitt {0}"
 
 #: Home.cs
 msgid "Stage 3"
@@ -1486,14 +1584,6 @@ msgstr "Kaderbewertungen"
 #: Home.cs
 msgid "Loan Watch"
 msgstr "Leihübersicht"
-
-#. Option in the menu
-#. Column title, at most 6 letters
-#. Heading
-#. Column title, at most 8 letters
-#: Home.cs MatchReport.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
-msgid "Maps"
-msgstr "Karten"
 
 #: Home.cs
 msgid "How Long the Money Lasts"
@@ -1626,12 +1716,6 @@ msgstr "Dein Rang"
 msgid "Your place and points over time, and how far you are from the Major stages. With \"Teams around you\" off, it also lists who is just above and below you."
 msgstr "Die Entwicklung von Platz und Punkten und dein Abstand zu den einzelnen Major-Phasen. Ist „Teams in deiner Nähe“ aus, siehst du hier auch, wer direkt vor und hinter dir liegt."
 
-#. Choice in the options menu, at most 28 letters
-#. Column title, at most 10 letters
-#: Home.cs PlayerStatisticsTab.cs Plugin.cs
-msgid "Place"
-msgstr "Platz"
-
 #. Option in the menu
 #: Home.cs
 msgid "Teams around you"
@@ -1697,16 +1781,9 @@ msgstr[1] "Titel"
 #. Column title, at most 7 letters
 #. Below a number, keep it short
 #. Column title, at most 8 letters
-#: Home.cs PlayerCareer.cs PlayerStatisticsTab.cs StatisticsPage.cs
+#: Home.cs MvpCard.cs PlayerCareer.cs PlayerStatisticsTab.cs StatisticsPage.cs
 msgid "ADR"
 msgstr "ADR"
-
-#. Column title, at most 8 letters
-#. Column title, at most 10 letters
-#. Below a number, keep it short
-#: Home.cs LoanWatch.cs MatchReport.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
-msgid "Rating"
-msgstr "Bewertung"
 
 #. Explanation
 #: Home.cs
@@ -1764,11 +1841,6 @@ msgstr "Platz"
 
 #. Below a number, keep it short
 #: Home.cs
-msgid "points"
-msgstr "Punkte"
-
-#. Below a number, keep it short
-#: Home.cs
 msgid "this month"
 msgstr "Diesen Monat"
 
@@ -1820,6 +1892,18 @@ msgstr "Ältere Spiele werden noch geladen."
 msgid "No matches yet."
 msgstr "Noch keine Spiele."
 
+#. Email
+#. {0} = LinkFormatter.DisplayName(loan.Player)
+#: LoanSeats.cs
+msgid "No seat for {0}"
+msgstr "Kein Kaderplatz für {0}"
+
+#. Email
+#. {0} = Emails.Link(loan.Player), {1} = loan.End, {2} = loan.Team.Name
+#: LoanSeats.cs
+msgid "The loan of {0} ends on {1}, and the squad of {2} has no free seat for that day so far. Players you have agreed to sell aren't counted.\n\nIf no seat is free when the player comes back, the contract ends and the player leaves for nothing."
+msgstr "Die Leihe von {0} endet am {1}, und im Kader von {2} ist für diesen Tag bisher kein Platz frei. Spieler, deren Verkauf du zugestimmt hast, werden nicht mitgezählt.\n\nIst bei der Rückkehr des Spielers kein Platz frei, endet der Vertrag und der Spieler geht ablösefrei."
+
 #. Explanation
 #: LoanWatch.cs
 msgid "Nobody is on loan, at your club or from it."
@@ -1852,6 +1936,11 @@ msgstr "Fäh."
 msgid "Ends"
 msgstr "Ende"
 
+#. {0} = end
+#: LoanWatch.cs
+msgid "no seat, {0}"
+msgstr "kein Platz, {0}"
+
 #. Name of a page in the menu, at most 22 letters
 #: Mail.cs
 msgid "Mail"
@@ -1869,6 +1958,17 @@ msgstr "Bei beiden Teams erhältst du 6, 3 und 1 Monat vor Ablauf eines Personal
 
 #. Option in the menu
 #: Mail.cs
+msgid "Loan return warnings"
+msgstr "Warnungen zur Leihrückkehr"
+
+#. Explanation under an option
+#. {0} = LoanSeats.Days
+#: Mail.cs
+msgid "An email when one of your players comes back from loan within {0} days and the squad will be full. The game would release them for nothing."
+msgstr "Eine E-Mail, wenn einer deiner Spieler innerhalb von {0} Tagen aus der Leihe zurückkehrt und der Kader voll sein wird. Das Spiel würde den Spieler ablösefrei gehen lassen."
+
+#. Option in the menu
+#: Mail.cs
 msgid "Fill in counter-offers"
 msgstr "Gegenangebote ausfüllen"
 
@@ -1879,13 +1979,43 @@ msgstr "Trägt das gewünschte Gehalt und die geforderte Vertragslaufzeit ein. V
 
 #. Option in the menu
 #: Mail.cs
-msgid "Rating in top 20 emails"
-msgstr "Bewertung in Top-20-E-Mails"
+msgid "Detailed top 20 emails"
+msgstr "Ausführliche Top-20-E-Mails"
 
 #. Explanation under an option
 #: Mail.cs
-msgid "The EMTV rating and ADR of that year instead of points and match MVPs, and a button to the whole top 20 if Hall of fame is on."
-msgstr "Zeigt die EMTV-Bewertung und den ADR-Wert des Jahres anstelle von Punkten und Match-MVPs. Ist „Ruhmeshalle“ aktiv, führt eine Schaltfläche zu den gesamten Top 20."
+msgid "The emails about the yearly top 20 show the player's whole season: EMTV rating, trophies, MVP awards, results and rankings. A click on the twenty marks opens that top 20 if Hall of fame is on. Off shows the game's own card."
+msgstr "Die E-Mails über die Top 20 des Jahres zeigen die ganze Saison des Spielers: EMTV-Rating, Trophäen, MVP-Preise, Ergebnisse und Ranglistenplätze. Ein Klick auf die zwanzig Markierungen öffnet diese Top 20, wenn „Ruhmeshalle“ aktiv ist. Ist die Option aus, erscheint die spieleigene Infokarte."
+
+#. Option in the menu
+#: Mail.cs
+msgid "MVP emails"
+msgstr "MVP-E-Mails"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs Tournaments.cs
+msgid "Never"
+msgstr "Nie"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "Tournaments I play in"
+msgstr "Turniere, die ich spiele"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "All from tier 2 up"
+msgstr "Alle ab Tier 2 aufwärts"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "Majors, tier 1 and mine"
+msgstr "Majors, Tier 1 und meine"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "An email about the MVP when a tournament ends, with every map they played there. Mine are those your main team or academy takes part in, in any tier."
+msgstr "Eine E-Mail über den MVP, wenn ein Turnier endet, mit allen Karten, die der MVP dort gespielt hat. „Meine“ sind Turniere, an denen dein Hauptteam oder deine Akademie teilnimmt, egal in welchem Tier."
 
 #. Option in the menu
 #: Mail.cs
@@ -1906,11 +2036,6 @@ msgstr "Transfermeldungen"
 #: Mail.cs
 msgid "Once a week"
 msgstr "Einmal pro Woche"
-
-#. Choice in the options menu, at most 28 letters
-#: Mail.cs Tournaments.cs
-msgid "Never"
-msgstr "Nie"
 
 #. Choice in the options menu, at most 28 letters
 #: Mail.cs
@@ -2063,7 +2188,7 @@ msgid "Neither team has played a match yet."
 msgstr "Beide Teams haben noch kein Spiel bestritten."
 
 #. Column title, at most 10 letters
-#: MatchReport.cs
+#: MatchReport.cs TopPlayerCards.cs
 msgid "Score"
 msgstr "Ergebnis"
 
@@ -2072,15 +2197,118 @@ msgstr "Ergebnis"
 msgid "They haven't met before."
 msgstr "Die Teams sind noch nie aufeinandergetroffen."
 
-#. Column title
-#: MatchReport.cs PlayerStatisticsTab.cs TeamPage.cs
-msgid "Tournament"
-msgstr "Turnier"
-
 #. Column title, at most 32 letters
 #: MatchReport.cs
 msgid "Winner"
 msgstr "Sieger"
+
+#: MvpCard.cs
+msgid "M"
+msgstr "M"
+
+#. {0} = number
+#: MvpCard.cs
+msgid "T{0}"
+msgstr "T{0}"
+
+#: MvpCard.cs
+msgid "First MVP award"
+msgstr "Erster MVP-Preis"
+
+#. {0} = run.Earlier + 1
+#. {0} = count
+#: MvpCard.cs TopPlayerCards.cs
+msgid "1 MVP award"
+msgid_plural "{0} MVP awards"
+msgstr[0] "{0} MVP-Preis"
+msgstr[1] "{0} MVP-Preise"
+
+#. {0} = names
+#: MvpCard.cs
+msgid "Before: {0}"
+msgstr "Zuvor: {0}"
+
+#: MvpCard.cs
+msgid "Road to the title"
+msgstr "Weg zum Titel"
+
+#: MvpCard.cs
+msgid "Road through the tournament"
+msgstr "Weg durchs Turnier"
+
+#: MvpCard.cs
+msgid "MVP of the map or match"
+msgstr "Karten- oder Match-MVP"
+
+#. {0} = run.Matches.Count
+#: MvpCard.cs
+msgid "1 match"
+msgid_plural "{0} matches"
+msgstr[0] "{0} Spiel"
+msgstr[1] "{0} Spiele"
+
+#. {0} = run.Kills
+#: MvpCard.cs
+msgid "1 kill"
+msgid_plural "{0} kills"
+msgstr[0] "{0} Kill"
+msgstr[1] "{0} Kills"
+
+#. {0} = run.Deaths
+#: MvpCard.cs
+msgid "1 death"
+msgid_plural "{0} deaths"
+msgstr[0] "{0} Tod"
+msgstr[1] "{0} Tode"
+
+#. Column title
+#. Column title, at most 12 letters
+#: MvpCard.cs PlayerInDepth.cs TacticResults.cs
+msgid "Map"
+msgstr "Karte"
+
+#. Column title, at most 11 letters
+#. Column title, at most 10 letters
+#: MvpCard.cs PlayerInDepth.cs TacticResults.cs
+msgid "Rounds"
+msgstr "Runden"
+
+#: MvpCard.cs
+msgid "Kills–deaths"
+msgstr "Kills–Tode"
+
+#: MvpCard.cs
+msgid "Best map"
+msgstr "Beste Karte"
+
+#. {0} = who, {1} = club, {2} = run.Name
+#: MvpEmails.cs
+msgid "{0} ({1}) is the MVP of {2}."
+msgstr "{0} ({1}) ist MVP von {2}."
+
+#. {0} = who, {1} = club, {2} = run.Name, {3} = run.Rating, {4} = run.KillsToDeaths, {5} = run.Maps
+#: MvpEmails.cs
+msgid "{0} ({1}) is the MVP of {2}, with an EMTV rating of {3} and a K/D of {4} on 1 map."
+msgid_plural "{0} ({1}) is the MVP of {2}, with an EMTV rating of {3} and a K/D of {4} over {5} maps."
+msgstr[0] "{0} ({1}) ist MVP von {2}, mit einem EMTV-Rating von {3} und einer K/D von {4} auf {5} Karte."
+msgstr[1] "{0} ({1}) ist MVP von {2}, mit einem EMTV-Rating von {3} und einer K/D von {4} auf {5} Karten."
+
+#: MvpEmails.cs
+msgid "It is their first MVP award."
+msgstr "Es ist der erste MVP-Preis."
+
+#. {0} = awards
+#: MvpEmails.cs
+msgid "They now have 1 MVP award."
+msgid_plural "They now have {0} MVP awards."
+msgstr[0] "Jetzt ist es {0} MVP-Preis."
+msgstr[1] "Jetzt sind es {0} MVP-Preise."
+
+#. Email
+#. {0} = run.Name, {1} = run.Nick
+#: MvpEmails.cs
+msgid "MVP of {0}: {1}"
+msgstr "MVP von {0}: {1}"
 
 #. Choice in the options menu, at most 28 letters
 #: Options.cs
@@ -2567,6 +2795,14 @@ msgstr "Karriereende"
 msgid "Free agent"
 msgstr "Vereinslos"
 
+#: PlayerCareer.cs StatisticsPage.cs
+msgid "Age"
+msgstr "Alter"
+
+#: PlayerCareer.cs TeamPage.cs
+msgid "Country"
+msgstr "Land"
+
 #: PlayerCareer.cs
 msgid ", in-game leader"
 msgstr ", IGL"
@@ -2579,6 +2815,10 @@ msgstr "Top 20, bester Platz: {0}"
 #: PlayerCareer.cs
 msgid "Top 20 of the year"
 msgstr "Top 20 des Jahres"
+
+#: PlayerCareer.cs
+msgid "MVP awards"
+msgstr "MVP-Preise"
 
 #: PlayerCareer.cs
 msgid "Majors won"
@@ -2622,16 +2862,8 @@ msgid "Deaths per round"
 msgstr "Tode pro Runde"
 
 #: PlayerCareer.cs StatFilters.cs
-msgid "Rounds with 2+ kills"
-msgstr "Runden mit 2+ Kills"
-
-#: PlayerCareer.cs StatFilters.cs
 msgid "Opening duels won"
 msgstr "Gewonnene Eröffnungsduelle"
-
-#: PlayerCareer.cs PlayerInDepth.cs StatFilters.cs
-msgid "Clutches won"
-msgstr "Gewonnene Clutches"
 
 #: PlayerCareer.cs StatFilters.cs
 msgid "AWP kills per round"
@@ -2658,12 +2890,6 @@ msgstr "Frühere Jahre werden noch geladen, die neuesten zuerst. Mit jedem gelad
 #: PlayerCareer.cs
 msgid "{0}\n{1} in {2} maps"
 msgstr "{0}\n{1} auf {2} Karten"
-
-#. Column title, at most 8 letters
-#. Column title, at most 10 letters
-#: PlayerCareer.cs PlayerStatisticsTab.cs
-msgid "Year"
-msgstr "Jahr"
 
 #. Column title
 #: PlayerCareer.cs StatisticsPage.cs
@@ -2788,12 +3014,6 @@ msgid "Few rounds"
 msgstr "Wenige Runden"
 
 #. Column title, at most 11 letters
-#. Column title, at most 10 letters
-#: PlayerInDepth.cs TacticResults.cs
-msgid "Rounds"
-msgstr "Runden"
-
-#. Column title, at most 11 letters
 #. Column title, at most 8 letters
 #. Column title, at most 25 letters
 #: PlayerInDepth.cs StatisticsPage.cs TacticResults.cs WinRecord.cs
@@ -2811,12 +3031,6 @@ msgstr "Mittelwert"
 #: PlayerInDepth.cs
 msgid "These are grey because there are fewer than {0} rounds of each, so a little luck changes them a lot."
 msgstr "Die Werte sind grau, weil sie jeweils auf weniger als {0} Runden beruhen. Schon ein wenig Glück macht dann viel aus."
-
-#. Column title
-#. Column title, at most 12 letters
-#: PlayerInDepth.cs TacticResults.cs
-msgid "Map"
-msgstr "Karte"
 
 #. Column title, at most 12 letters
 #: PlayerInDepth.cs
@@ -3435,17 +3649,10 @@ msgstr "Spitzenreiter"
 msgid "Nobody with this role and age has enough maps. Pick another role or age, more events or fewer maps."
 msgstr "Niemand mit dieser Rolle und diesem Alter hat genügend Karten. Wähle eine andere Rolle oder ein anderes Alter, mehr Turniere oder weniger Karten."
 
-#. {0} = listed.Count
+#. Button, at most 28 letters
 #: StatisticsPage.cs
-msgid "1 player"
-msgid_plural "{0} players"
-msgstr[0] "{0} Spieler"
-msgstr[1] "{0} Spieler"
-
-#. {0} = player.Age
-#: StatisticsPage.cs
-msgid "Age {0}"
-msgstr "Alter: {0}"
+msgid "Player page"
+msgstr "Spielerprofil"
 
 #: StatisticsPage.cs TacticResults.cs
 msgid "Attack"
@@ -3458,10 +3665,6 @@ msgstr "Verteidigung"
 #: StatisticsPage.cs
 msgid "Pistols"
 msgstr "Pistolen"
-
-#: StatisticsPage.cs
-msgid "Titles"
-msgstr "Titel"
 
 #. {0} = listed.Count
 #: StatisticsPage.cs
@@ -3570,6 +3773,17 @@ msgstr "Unter"
 msgid "The game's own steps, from low to high."
 msgstr "Die Stufen des Spiels, von niedrig bis hoch."
 
+#. Option in the menu
+#: StopSkip.cs
+msgid "No seat for a player back from loan"
+msgstr "Kein Kaderplatz für Spieler nach der Leihe"
+
+#. Explanation under an option
+#. {0} = LoanSeats.Days
+#: StopSkip.cs
+msgid "Players of the main team and the academy whose loan ends within {0} days while the squad will be full."
+msgstr "Spieler des Hauptteams und der Akademie, deren Leihe innerhalb von {0} Tagen endet, während der Kader voll sein wird."
+
 #: StopSkip.cs
 msgid "Crushed"
 msgstr "Am Boden"
@@ -3629,6 +3843,11 @@ msgstr "Dein Versprechen läuft am {0} aus ({1})"
 #: StopSkip.cs
 msgid "mood is {0}, below {1}"
 msgstr "Stimmung „{0}“ liegt unter „{1}“"
+
+#. {0} = loan.End
+#: StopSkip.cs
+msgid "no seat after the loan, which ends on {0}"
+msgstr "kein Kaderplatz nach der Leihe, die am {0} endet"
 
 #: StopSkip.cs
 msgid "Skip stopped"
@@ -3709,6 +3928,11 @@ msgstr "Für dich erledigt: {0}"
 #: Summary.cs
 msgid "{0} to {1}, {2}."
 msgstr "{0} bis {1}, {2}."
+
+#. {0} = Amount(before), {1} = Amount(after)
+#: Summary.cs
+msgid "{0} to {1}"
+msgstr "{0} bis {1}"
 
 #. Explanation
 #: Summary.cs
@@ -3979,6 +4203,70 @@ msgid "The game doesn't say which tournaments 1 older win was in, so it isn't li
 msgid_plural "The game doesn't say which tournaments {0} older wins were in, so they aren't listed."
 msgstr[0] "{0} früherer Sieg ist nicht aufgeführt, weil im Spiel die Turnierangabe fehlt."
 msgstr[1] "{0} frühere Siege sind nicht aufgeführt, weil im Spiel die Turnierangaben fehlen."
+
+#. {0} = d.Year
+#: TopPlayerCards.cs
+msgid "Player of the year · {0}"
+msgstr "Spieler des Jahres · {0}"
+
+#. {0} = d.Year
+#: TopPlayerCards.cs
+msgid "Runner-up · {0}"
+msgstr "Zweiter Platz · {0}"
+
+#. {0} = d.Year
+#: TopPlayerCards.cs
+msgid "Third place · {0}"
+msgstr "Dritter Platz · {0}"
+
+#. {0} = d.Year
+#: TopPlayerCards.cs
+msgid "EMTV Top 20 · {0}"
+msgstr "EMTV Top 20 · {0}"
+
+#. {0} = award.MatchMvps
+#: TopPlayerCards.cs
+msgid "1 match MVP"
+msgid_plural "{0} match MVPs"
+msgstr[0] "{0} Match-MVP"
+msgstr[1] "{0} Match-MVPs"
+
+#: TopPlayerCards.cs
+msgid "Match MVPs"
+msgstr "Match-MVPs"
+
+#: TopPlayerCards.cs
+msgid "No MVP awards"
+msgstr "Keine MVP-Preise"
+
+#: TopPlayerCards.cs
+msgid "3rd"
+msgstr "3."
+
+#: TopPlayerCards.cs
+msgid "Team finishes"
+msgstr "Plätze des Teams"
+
+#: TopPlayerCards.cs
+msgid "Majors, tier 1 and tier 2"
+msgstr "Majors, Tier 1 und Tier 2"
+
+#: TopPlayerCards.cs
+msgid "Season statistics"
+msgstr "Saisonstatistik"
+
+#. {0} = d.Year
+#: TopPlayerCards.cs
+msgid "Best rankings in {0}"
+msgstr "Beste Plätze {0}"
+
+#: TopPlayerCards.cs
+msgid "Opponent"
+msgstr "Gegner"
+
+#: TopPlayerCards.cs
+msgid "Kills and deaths"
+msgstr "Kills und Tode"
 
 #. Explanation
 #: Tournaments.cs

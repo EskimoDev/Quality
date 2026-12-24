@@ -24,6 +24,87 @@ msgstr "Capetele arată cea mai mică și cea mai mare valoare dintre toți cei 
 msgid "average {0}"
 msgstr "media {0}"
 
+#. Below a number, keep it short
+#: Averages.cs Home.cs MvpCard.cs PlayerInDepth.cs StatFilters.cs TopPlayerCards.cs
+msgid "EMTV rating"
+msgstr "Rating EMTV"
+
+#: Averages.cs PlayerCareer.cs StatFilters.cs
+msgid "Kills per round"
+msgstr "Eliminări pe rundă"
+
+#: Averages.cs
+msgid "Survival"
+msgstr "Supraviețuire"
+
+#: Averages.cs PlayerCareer.cs StatFilters.cs
+msgid "Damage per round"
+msgstr "Daune pe rundă"
+
+#. Column title, at most 8 letters
+#: Averages.cs MvpCard.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs
+msgid "KAST"
+msgstr "KAST"
+
+#. Column title, at most 7 letters
+#. Below a number, keep it short
+#. Column title, at most 8 letters
+#: Averages.cs HallOfFame.cs Home.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs TopPlayerCards.cs
+msgid "K/D"
+msgstr "K/D"
+
+#: Averages.cs PlayerCareer.cs StatFilters.cs
+msgid "Rounds with 2+ kills"
+msgstr "Runde cu 2+ eliminări"
+
+#. {0} = _top.Count
+#: Averages.cs
+msgid "Among 1 top player"
+msgid_plural "Among {0} top players"
+msgstr[0] "Din top {0} jucător"
+msgstr[1] "Din top {0} jucători"
+msgstr[2] "Din top {0} de jucători"
+
+#. {0} = EnoughMaps, which is 10
+#: Averages.cs
+msgid "Everyone with at least {0} maps at Majors and tier 1 that year. The numbers are from all events, unless Majors and tier 1 are named."
+msgstr "Toți cei cu cel puțin {0} hărți la Majoruri și Tier 1 în acel an. Cifrele sunt din toate evenimentele, dacă nu sunt menționate Majorurile și Tier 1."
+
+#: Averages.cs
+msgid "Assists per round"
+msgstr "Assist-uri pe rundă"
+
+#: Averages.cs
+msgid "Opening kills per round"
+msgstr "Primele kill-uri pe rundă"
+
+#: Averages.cs PlayerCareer.cs PlayerInDepth.cs StatFilters.cs
+msgid "Clutches won"
+msgstr "Clutch-uri câștigate"
+
+#: Averages.cs
+msgid "EMTV rating at Majors and tier 1"
+msgstr "Rating EMTV la Majoruri și Tier 1"
+
+#: Averages.cs
+msgid "K/D at Majors and tier 1"
+msgstr "K/D la Majoruri și Tier 1"
+
+#. {0} = year - player.BirthDate.Year
+#. {0} = age
+#. {0} = player.Age
+#: CardParts.cs HallPlayer.cs StatisticsPage.cs
+msgid "Age {0}"
+msgstr "Vârstă: {0}"
+
+#. {0} = count
+#: CardParts.cs
+msgid "1 trophy"
+msgid_plural "{0} trophies"
+msgstr[0] "{0} trofeu"
+msgstr[1] "{0} trofee"
+msgstr[2] "{0} de trofee"
+
 #. Name of a page in the menu, at most 22 letters
 #. Option in the menu
 #: Cheats.cs
@@ -337,7 +418,7 @@ msgid "Change people now"
 msgstr "Modifică persoanele acum"
 
 #. Option in the menu
-#: Cheats.cs HallOfFame.cs PlayerCareer.cs Plugin.cs StatisticsPage.cs
+#: Cheats.cs PlayerCareer.cs Plugin.cs StatisticsPage.cs
 msgid "Team"
 msgstr "Echipă"
 
@@ -643,8 +724,11 @@ msgstr "Nimic nu expiră și nu începe în curând."
 
 #. Button, at most 28 letters
 #. {0} = items.Count - count
+#. {0} = places.Count - most
+#. {0} = more
 #. {0} = found.Count - MostLines
-#: ComingUp.cs StopSkip.cs
+#. {0} = left
+#: ComingUp.cs HallPlayer.cs MvpCard.cs StopSkip.cs TopPlayerCards.cs
 msgid "and {0} more"
 msgstr "și încă {0}"
 
@@ -668,7 +752,7 @@ msgstr "Ce"
 
 #. Column title, at most 14 letters
 #. Column title, at most 17 letters
-#: ComingUp.cs MatchReport.cs TeamPage.cs
+#: ComingUp.cs MatchReport.cs TeamPage.cs TopPlayerCards.cs
 msgid "Date"
 msgstr "Data"
 
@@ -999,7 +1083,7 @@ msgid "Team Squad"
 msgstr "Lotul echipei"
 
 #. Explanation
-#: ErsHistory.cs
+#: ErsHistory.cs HallOfFame.cs
 msgid "Still reading past years."
 msgstr "Se citesc încă anii trecuți."
 
@@ -1060,7 +1144,8 @@ msgid "The paler part is less exact. The game forgets a team's points after abou
 msgstr "Partea mai palidă este mai puțin exactă. Jocul uită punctele unei echipe după aproximativ un an, așa că acestea provin din ce s-a notat când echipele s-au înscris la turnee."
 
 #. {0} = At.Points
-#: ErsHistory.cs
+#. {0} = points
+#: ErsHistory.cs HallPlayer.cs TopPlayerCards.cs
 msgid "1 point"
 msgid_plural "{0} points"
 msgstr[0] "{0} punct"
@@ -1219,8 +1304,8 @@ msgid "Goes straight to the main menu, without the opening video. Counts from th
 msgstr "Trece direct la meniul principal, fără videoclipul de început. Se aplică de la următoarea pornire."
 
 #. {0} = year
-#. {0} = y
-#: HallOfFame.cs
+#. {0} = d.Year
+#: HallOfFame.cs TopPlayerCards.cs
 msgid "Top 20 of {0}"
 msgstr "Top 20 în {0}"
 
@@ -1231,242 +1316,256 @@ msgstr "Sala faimei"
 
 #. Explanation under an option
 #: HallOfFame.cs
-msgid "A page below Tournaments with the best players of your career, and every year's top 20 with a card for each player."
-msgstr "O pagină sub „Turnee” cu cei mai buni jucători din cariera ta și top 20 al fiecărui an, cu un card pentru fiecare jucător."
+msgid "A page below Tournaments with the best players of your career, and every year's top 20. Click a player to see what they won."
+msgstr "O pagină sub „Turnee” cu cei mai buni jucători din cariera ta și cu top 20 din fiecare an. Apasă pe un jucător ca să vezi ce a câștigat."
+
+#: HallOfFame.cs
+msgid "new"
+msgstr "nou"
+
+#: HallOfFame.cs
+msgid "back"
+msgstr "revine"
+
+#: HallOfFame.cs HallPlayer.cs
+msgid "1st"
+msgstr "Locul 1"
+
+#: HallOfFame.cs HallPlayer.cs
+msgid "2nd"
+msgstr "Locul 2"
+
+#: HallOfFame.cs HallPlayer.cs
+msgid "3rd-4th"
+msgstr "Locurile 3-4"
+
+#: HallOfFame.cs
+msgid "Still counting what everyone has won."
+msgstr "Se numără încă ce a câștigat fiecare."
+
+#: HallOfFame.cs
+msgid "Nobody has won anything yet. Players appear here once they win an MVP award or a tournament from tier 2 up, or reach a yearly top 20."
+msgstr "Nimeni nu a câștigat încă nimic. Jucătorii apar aici după ce câștigă un premiu MVP sau un turneu de la Tier 2 în sus ori intră în top 20 al unui an."
 
 #: HallOfFame.cs
 msgid "Best players"
 msgstr "Cei mai buni jucători"
 
-#. Explanation
-#: HallOfFame.cs
-msgid "Still reading past years, the newest first. Season ratings from the years before that don't count yet, so the order can still change."
-msgstr "Se citesc încă anii trecuți, începând cu cei mai recenți. Ratingurile de sezon din anii mai vechi nu contează încă, așa că ordinea se mai poate schimba."
+#. {0} = _entries.Count
+#. {0} = listed.Count
+#: HallOfFame.cs StatisticsPage.cs
+msgid "1 player"
+msgid_plural "{0} players"
+msgstr[0] "{0} jucător"
+msgstr[1] "{0} jucători"
+msgstr[2] "{0} de jucători"
 
-#. Explanation
-#: HallOfFame.cs
-msgid "Still counting what everyone has won."
-msgstr "Se numără încă ce a câștigat fiecare."
+#. Column title, at most 10 letters
+#: HallOfFame.cs HallPlayer.cs PlayerCareer.cs
+msgid "Top 20"
+msgstr "Top 20"
 
-#. Explanation
 #: HallOfFame.cs
-msgid "Nobody has won anything yet. Players appear here once they win an MVP award or a tournament from tier 2 up, or reach a yearly top 20."
-msgstr "Nimeni nu a câștigat încă nimic. Jucătorii apar aici după ce câștigă un premiu MVP sau un turneu de la Tier 2 în sus ori intră în top 20 al unui an."
+msgid "Older"
+msgstr "Mai vechi"
 
-#. Column title
+#. Below a number, keep it short
+#: HallOfFame.cs Home.cs
+msgid "points"
+msgstr "puncte"
+
+#: HallOfFame.cs
+msgid "rating"
+msgstr "rating"
+
 #: HallOfFame.cs StatisticsPage.cs
 msgid "Player"
 msgstr "Jucător"
 
-#. Column title, at most 10 letters
-#. Label of a fact, at most 16 letters
 #. Choice in the options menu, at most 28 letters
+#. Column title, at most 10 letters
 #: HallOfFame.cs Home.cs Plugin.cs
 msgid "Points"
 msgstr "Puncte"
 
-#. Column title, at most 17 letters
-#: HallOfFame.cs
+#: HallOfFame.cs HallPlayer.cs
 msgid "Best season"
 msgstr "Cel mai bun sezon"
 
-#. Column title, at most 16 letters
-#. Column title, at most 10 letters
-#: HallOfFame.cs Mail.cs PlayerCareer.cs
-msgid "Top 20"
-msgstr "Top 20"
-
-#. Column title, at most 13 letters
-#: HallOfFame.cs PlayerCareer.cs
-msgid "MVP awards"
-msgstr "Premii MVP"
-
-#. Column title, at most 10 letters
-#: HallOfFame.cs StatFilters.cs Tournaments.cs
-msgid "Majors"
-msgstr "Majoruri"
-
-#. Column title, at most 10 letters
-#: HallOfFame.cs PlayerStatisticsTab.cs StatFilters.cs Tournaments.cs
-msgid "Tier 1"
-msgstr "Tier 1"
-
-#. Column title, at most 10 letters
-#: HallOfFame.cs PlayerStatisticsTab.cs StatFilters.cs Tournaments.cs
-msgid "Tier 2"
-msgstr "Tier 2"
-
-#. {0} = season.All.Rating, {1} = season.Year
 #: HallOfFame.cs
-msgid "{0} in {1}"
-msgstr "{0} în {1}"
+msgid "Best place"
+msgstr "Cel mai bun loc"
 
-#. {0} = top.Count, {1} = top.Min(h => h.Place)
-#: HallOfFame.cs
-msgid "{0}, best #{1}"
-msgstr "{0}, cel mai bun: #{1}"
-
-#. Explanation
-#. {0} = FullSeason, which is 40
-#: HallOfFame.cs
-msgid "Click a player for their accolades. The points are Quality's own. They count places in the yearly top 20, MVP awards, titles from tier 2 up, and how far a season's EMTV rating is above 1.00. A season needs at least {0} maps for that."
-msgstr "Dă clic pe un jucător pentru a-i vedea distincțiile. Punctele sunt calculate de Quality. Contează locurile în top 20 anual, premiile MVP, titlurile de la Tier 2 în sus și cât de mult trece de 1.00 ratingul EMTV al unui sezon. Pentru rating, un sezon trebuie să aibă cel puțin {0} de hărți."
-
-#. Label of a fact, at most 16 letters
-#: HallOfFame.cs PlayerCareer.cs StatisticsPage.cs
-msgid "Age"
-msgstr "Vârstă"
-
-#. Label of a fact, at most 16 letters
-#: HallOfFame.cs PlayerCareer.cs TeamPage.cs
-msgid "Country"
-msgstr "Țară"
-
-#. Explanation
-#: HallOfFame.cs
-msgid "retired"
-msgstr "retras"
-
-#. Explanation
-#: HallOfFame.cs
-msgid "free agent"
-msgstr "jucător liber"
-
-#. Button, at most 28 letters
-#: HallOfFame.cs PlayerCareer.cs
-msgid "Accolades"
-msgstr "Distincții"
-
-#. Button, at most 28 letters
-#: HallOfFame.cs StatisticsPage.cs
-msgid "Player page"
-msgstr "Pagina jucătorului"
-
-#: HallOfFame.cs PlayerStatisticsTab.cs
+#: HallOfFame.cs HallPlayer.cs MvpCard.cs MvpHome.cs PlayerStatisticsTab.cs
 msgid "MVP"
 msgstr "MVP"
 
-#. {0} = h.Place, {1} = h.Year
-#: HallOfFame.cs
-msgid "#{0} in {1}"
-msgstr "#{0} în {1}"
+#: HallOfFame.cs HallPlayer.cs StatFilters.cs Tournaments.cs
+msgid "Majors"
+msgstr "Majoruri"
 
-#. Explanation
-#. {0} = tournaments, {1} = won.Count - named
-#: HallOfFame.cs
-msgid "{0} and {1} more"
-msgstr "{0} și încă {1}"
+#: HallOfFame.cs HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs Tournaments.cs
+msgid "Tier 1"
+msgstr "Tier 1"
 
-#. Explanation
+#: HallOfFame.cs
+msgid "Best place in a yearly Top 20"
+msgstr "Cel mai bun loc în Top 20 anual"
+
+#. Column title, at most 8 letters
+#. Column title, at most 10 letters
+#. Below a number, keep it short
+#: HallOfFame.cs Home.cs LoanWatch.cs MatchReport.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
+msgid "Rating"
+msgstr "Rating"
+
+#. Option in the menu
+#. Column title, at most 6 letters
+#. Heading
+#. Column title, at most 8 letters
+#: HallOfFame.cs Home.cs MatchReport.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
+msgid "Maps"
+msgstr "Hărți"
+
+#: HallOfFame.cs StatisticsPage.cs
+msgid "Titles"
+msgstr "Titluri"
+
+#. {0} = year - 1
+#: HallOfFame.cs
+msgid "vs {0}"
+msgstr "vs {0}"
+
 #. {0} = FullSeason, which is 40
 #: HallOfFame.cs
-msgid "No season with {0} maps yet."
-msgstr "Încă niciun sezon cu {0} de hărți."
+msgid "The points are Quality's own. They count places in the yearly top 20, MVP awards, titles from tier 2 up, and how far a season's EMTV rating is above 1.00. A season needs at least {0} maps for that."
+msgstr "Punctele sunt acordate de Quality. Contează locurile în top 20 anual, premiile MVP, titlurile de la Tier 2 în sus și cu cât depășește 1.00 ratingul EMTV dintr-un sezon. Pentru asta, un sezon trebuie să aibă cel puțin {0} de hărți."
 
-#. Explanation
-#. {0} = best.Year, {1} = best.All.Maps
-#: HallOfFame.cs
-msgid "Best season: {0}, 1 map"
-msgid_plural "Best season: {0}, {1} maps"
-msgstr[0] "Cel mai bun sezon: {0}, {1} hartă"
-msgstr[1] "Cel mai bun sezon: {0}, {1} hărți"
-msgstr[2] "Cel mai bun sezon: {0}, {1} de hărți"
-
-#. Below a number, keep it short
-#: HallOfFame.cs Home.cs PlayerInDepth.cs StatFilters.cs
-msgid "EMTV rating"
-msgstr "Rating EMTV"
-
-#: HallOfFame.cs PlayerCareer.cs StatFilters.cs
-msgid "Kills per round"
-msgstr "Eliminări pe rundă"
-
-#: HallOfFame.cs
-msgid "Survival"
-msgstr "Supraviețuire"
-
-#: HallOfFame.cs PlayerCareer.cs StatFilters.cs
-msgid "Damage per round"
-msgstr "Daune pe rundă"
-
-#. Column title, at most 8 letters
-#: HallOfFame.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs
-msgid "KAST"
-msgstr "KAST"
-
-#. Column title, at most 7 letters
-#. Below a number, keep it short
-#. Column title, at most 8 letters
-#: HallOfFame.cs Home.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs
-msgid "K/D"
-msgstr "K/D"
-
-#. {0} = g.Key * CardsPerTab + 1, {1} = (g.Key + 1) * CardsPerTab
-#. {0} = Amount(before), {1} = Amount(after)
-#: HallOfFame.cs Summary.cs
-msgid "{0} to {1}"
-msgstr "de la {0} la {1}"
-
-#. Explanation
 #. {0} = year
 #: HallOfFame.cs
 msgid "Still reading past years, the newest first. Until {0} is ready, teams, bars and fourth places can be missing."
 msgstr "Se citesc încă anii trecuți, începând cu cei mai recenți. Până când {0} este gata, pot lipsi echipe, bare și clasări pe locul 4."
 
-#. Explanation
-#. {0} = year, {1} = averages.Ends
 #: HallOfFame.cs
-msgid "The mark on each line is the average in {0}. {1} Results are from Majors, tier 1 and tier 2."
-msgstr "Marcajul de pe fiecare linie este media din {0}. {1} Rezultatele sunt de la Majoruri, Tier 1 și Tier 2."
+msgid "Still reading past years, the newest first. Season ratings from the years before that don't count yet, so the order can still change."
+msgstr "Se citesc încă anii trecuți, începând cu cei mai recenți. Ratingurile de sezon din anii mai vechi nu contează încă, așa că ordinea se mai poate schimba."
 
 #: HallOfFame.cs
-msgid "Age that year"
-msgstr "Vârsta în acel an"
-
-#. Explanation
-#: HallOfFame.cs
-msgid "No MVP awards."
-msgstr "Niciun premiu MVP."
+msgid "The points are Quality's own."
+msgstr "Punctele sunt acordate de Quality."
 
 #: HallOfFame.cs
-msgid "MVP award"
-msgid_plural "MVP awards"
-msgstr[0] "premiu MVP"
-msgstr[1] "premii MVP"
-msgstr[2] "premii MVP"
+msgid "Titles and results are from Majors, tier 1 and tier 2."
+msgstr "Titlurile și rezultatele sunt de la Majoruri, Tier 1 și Tier 2."
 
-#: HallOfFame.cs
-msgid "1st"
-msgstr "Locul 1"
+#: HallPlayer.cs
+msgid "retired"
+msgstr "retras"
 
-#: HallOfFame.cs
-msgid "2nd"
-msgstr "Locul 2"
+#: HallPlayer.cs
+msgid "free agent"
+msgstr "jucător liber"
 
-#: HallOfFame.cs
-msgid "3rd-4th"
-msgstr "Locurile 3-4"
+#. {0} = entry.Name, {1} = age
+#: HallPlayer.cs
+msgid "{0}, age {1}"
+msgstr "{0}, vârsta {1}"
 
-#. Explanation
-#: HallOfFame.cs
+#. Button, at most 28 letters
+#: HallPlayer.cs
+msgid "More info"
+msgstr "Mai multe informații"
+
+#. {0} = old, {1} = entry.Year - 1
+#: HallPlayer.cs
+msgid "#{0} in {1}"
+msgstr "#{0} în {1}"
+
+#: HallPlayer.cs PlayerCareer.cs
+msgid "Accolades"
+msgstr "Distincții"
+
+#: HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs Tournaments.cs
+msgid "Tier 2"
+msgstr "Tier 2"
+
+#: HallPlayer.cs TopPlayerCards.cs
+msgid "Top 20 places"
+msgstr "Locuri în top 20"
+
+#. {0} = year
+#: HallPlayer.cs
+msgid "Results of {0}"
+msgstr "Rezultate în {0}"
+
+#: HallPlayer.cs
+msgid "Honours"
+msgstr "Distincții"
+
+#. Column title
+#: HallPlayer.cs MatchReport.cs PlayerStatisticsTab.cs TeamPage.cs TopPlayerCards.cs
+msgid "Tournament"
+msgstr "Turneu"
+
+#. Column title, at most 8 letters
+#. Column title, at most 10 letters
+#: HallPlayer.cs PlayerCareer.cs PlayerStatisticsTab.cs
+msgid "Year"
+msgstr "An"
+
+#. Choice in the options menu, at most 28 letters
+#. Column title, at most 10 letters
+#: HallPlayer.cs Home.cs PlayerStatisticsTab.cs Plugin.cs
+msgid "Place"
+msgstr "Loc"
+
+#: HallPlayer.cs
+msgid "No titles yet."
+msgstr "Încă niciun titlu."
+
+#: HallPlayer.cs TopPlayerCards.cs
 msgid "Still reading this year."
 msgstr "Se citește încă acest an."
 
-#. Explanation
-#: HallOfFame.cs
-msgid "No numbers for this year."
-msgstr "Nu există date pentru acest an."
+#: HallPlayer.cs
+msgid "No place in the first four."
+msgstr "Niciun loc în primele patru."
 
-#. Explanation
-#. {0} = own.Maps
+#. {0} = year
+#: HallPlayer.cs
+msgid "Season {0}"
+msgstr "Sezonul {0}"
+
+#. {0} = season.Year
+#: HallPlayer.cs
+msgid "Best season: {0}"
+msgstr "Sezonul de vârf: {0}"
+
+#. {0} = season.All.Maps
 #. {0} = maps
 #. {0} = n
-#: HallOfFame.cs PlayerStatisticsTab.cs StatFilters.cs
+#. {0} = award.Maps
+#: HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs TopPlayerCards.cs
 msgid "1 map"
 msgid_plural "{0} maps"
 msgstr[0] "{0} hartă"
 msgstr[1] "{0} hărți"
 msgstr[2] "{0} de hărți"
+
+#. {0} = HallOfFame.FullSeason
+#: HallPlayer.cs
+msgid "No season with {0} maps yet."
+msgstr "Încă niciun sezon cu {0} de hărți."
+
+#: HallPlayer.cs
+msgid "No numbers for this year."
+msgstr "Nu există date pentru acest an."
+
+#. {0} = season.Year
+#. {0} = d.Year
+#: HallPlayer.cs TopPlayerCards.cs
+msgid "{0} average"
+msgstr "Media din {0}"
 
 #: Home.cs
 msgid "Stage 3"
@@ -1501,14 +1600,6 @@ msgstr "Ratingurile lotului"
 #: Home.cs
 msgid "Loan Watch"
 msgstr "Urmărirea împrumuturilor"
-
-#. Option in the menu
-#. Column title, at most 6 letters
-#. Heading
-#. Column title, at most 8 letters
-#: Home.cs MatchReport.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
-msgid "Maps"
-msgstr "Hărți"
 
 #: Home.cs
 msgid "How Long the Money Lasts"
@@ -1641,12 +1732,6 @@ msgstr "Clasamentul tău"
 msgid "Your place and points over time, and how far you are from the Major stages. With \"Teams around you\" off, it also lists who is just above and below you."
 msgstr "Locul și punctele tale în timp și cât mai ai până la fazele Majorului. Când „Echipele din jurul tău” este oprit, arată și cine este imediat deasupra și dedesubtul tău."
 
-#. Choice in the options menu, at most 28 letters
-#. Column title, at most 10 letters
-#: Home.cs PlayerStatisticsTab.cs Plugin.cs
-msgid "Place"
-msgstr "Loc"
-
 #. Option in the menu
 #: Home.cs
 msgid "Teams around you"
@@ -1715,16 +1800,9 @@ msgstr[2] "titluri"
 #. Column title, at most 7 letters
 #. Below a number, keep it short
 #. Column title, at most 8 letters
-#: Home.cs PlayerCareer.cs PlayerStatisticsTab.cs StatisticsPage.cs
+#: Home.cs MvpCard.cs PlayerCareer.cs PlayerStatisticsTab.cs StatisticsPage.cs
 msgid "ADR"
 msgstr "ADR"
-
-#. Column title, at most 8 letters
-#. Column title, at most 10 letters
-#. Below a number, keep it short
-#: Home.cs LoanWatch.cs MatchReport.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
-msgid "Rating"
-msgstr "Rating"
 
 #. Explanation
 #: Home.cs
@@ -1782,11 +1860,6 @@ msgstr "loc"
 
 #. Below a number, keep it short
 #: Home.cs
-msgid "points"
-msgstr "puncte"
-
-#. Below a number, keep it short
-#: Home.cs
 msgid "this month"
 msgstr "luna aceasta"
 
@@ -1841,6 +1914,18 @@ msgstr "Se citesc încă meciurile mai vechi."
 msgid "No matches yet."
 msgstr "Încă niciun meci."
 
+#. Email
+#. {0} = LinkFormatter.DisplayName(loan.Player)
+#: LoanSeats.cs
+msgid "No seat for {0}"
+msgstr "Niciun loc liber pentru {0}"
+
+#. Email
+#. {0} = Emails.Link(loan.Player), {1} = loan.End, {2} = loan.Team.Name
+#: LoanSeats.cs
+msgid "The loan of {0} ends on {1}, and the squad of {2} has no free seat for that day so far. Players you have agreed to sell aren't counted.\n\nIf no seat is free when the player comes back, the contract ends and the player leaves for nothing."
+msgstr "{0}: împrumutul se încheie pe {1}, iar în lotul echipei {2} nu există deocamdată niciun loc liber pentru acea zi. Jucătorii pe care ai acceptat să-i vinzi nu sunt luați în calcul.\n\nDacă nu există niciun loc liber la întoarcerea jucătorului, contractul se încheie, iar jucătorul pleacă gratis."
+
 #. Explanation
 #: LoanWatch.cs
 msgid "Nobody is on loan, at your club or from it."
@@ -1873,6 +1958,11 @@ msgstr "Abil."
 msgid "Ends"
 msgstr "Se încheie"
 
+#. {0} = end
+#: LoanWatch.cs
+msgid "no seat, {0}"
+msgstr "niciun loc, {0}"
+
 #. Name of a page in the menu, at most 22 letters
 #: Mail.cs
 msgid "Mail"
@@ -1890,6 +1980,17 @@ msgstr "Un email cu 6 luni, 3 luni și 1 lună înainte de încheierea unui cont
 
 #. Option in the menu
 #: Mail.cs
+msgid "Loan return warnings"
+msgstr "Avertizări la întoarcerea din împrumut"
+
+#. Explanation under an option
+#. {0} = LoanSeats.Days
+#: Mail.cs
+msgid "An email when one of your players comes back from loan within {0} days and the squad will be full. The game would release them for nothing."
+msgstr "Un email când unul dintre jucătorii tăi se întoarce din împrumut în următoarele zile (cel mult {0}), iar lotul va fi complet. Jocul ar lăsa jucătorul să plece gratis."
+
+#. Option in the menu
+#: Mail.cs
 msgid "Fill in counter-offers"
 msgstr "Completează contraofertele"
 
@@ -1900,13 +2001,43 @@ msgstr "Pornește de la salariul și durata contractului pe care le-au cerut. Po
 
 #. Option in the menu
 #: Mail.cs
-msgid "Rating in top 20 emails"
-msgstr "Rating în email-urile despre top 20"
+msgid "Detailed top 20 emails"
+msgstr "Email-uri detaliate despre top 20"
 
 #. Explanation under an option
 #: Mail.cs
-msgid "The EMTV rating and ADR of that year instead of points and match MVPs, and a button to the whole top 20 if Hall of fame is on."
-msgstr "Ratingul EMTV și ADR din acel an în loc de puncte și MVP-uri de meci, plus un buton către tot top 20 dacă „Sala faimei” este pornită."
+msgid "The emails about the yearly top 20 show the player's whole season: EMTV rating, trophies, MVP awards, results and rankings. A click on the twenty marks opens that top 20 if Hall of fame is on. Off shows the game's own card."
+msgstr "Email-urile despre top 20 anual arată întregul sezon al jucătorului: rating EMTV, trofee, premii MVP, rezultate și clasări. Un clic pe cele douăzeci de marcaje deschide acel top 20 dacă „Sala faimei” este pornită. Când opțiunea este oprită, apare cardul jocului."
+
+#. Option in the menu
+#: Mail.cs
+msgid "MVP emails"
+msgstr "Email-uri despre MVP"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs Tournaments.cs
+msgid "Never"
+msgstr "Niciodată"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "Tournaments I play in"
+msgstr "Turneele în care joc"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "All from tier 2 up"
+msgstr "Toate de la Tier 2 în sus"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "Majors, tier 1 and mine"
+msgstr "Majoruri, Tier 1 și ale mele"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "An email about the MVP when a tournament ends, with every map they played there. Mine are those your main team or academy takes part in, in any tier."
+msgstr "Un email despre MVP când se încheie un turneu, cu fiecare hartă pe care a jucat-o acolo. „Ale mele” sunt cele la care participă echipa ta principală sau academia, indiferent de tier."
 
 #. Option in the menu
 #: Mail.cs
@@ -1927,11 +2058,6 @@ msgstr "Știri despre transferuri"
 #: Mail.cs
 msgid "Once a week"
 msgstr "O dată pe săptămână"
-
-#. Choice in the options menu, at most 28 letters
-#: Mail.cs Tournaments.cs
-msgid "Never"
-msgstr "Niciodată"
 
 #. Choice in the options menu, at most 28 letters
 #: Mail.cs
@@ -2086,7 +2212,7 @@ msgid "Neither team has played a match yet."
 msgstr "Niciuna dintre echipe nu a jucat încă vreun meci."
 
 #. Column title, at most 10 letters
-#: MatchReport.cs
+#: MatchReport.cs TopPlayerCards.cs
 msgid "Score"
 msgstr "Scor"
 
@@ -2095,15 +2221,124 @@ msgstr "Scor"
 msgid "They haven't met before."
 msgstr "Nu s-au mai întâlnit până acum."
 
-#. Column title
-#: MatchReport.cs PlayerStatisticsTab.cs TeamPage.cs
-msgid "Tournament"
-msgstr "Turneu"
-
 #. Column title, at most 32 letters
 #: MatchReport.cs
 msgid "Winner"
 msgstr "Câștigător"
+
+#: MvpCard.cs
+msgid "M"
+msgstr "M"
+
+#. {0} = number
+#: MvpCard.cs
+msgid "T{0}"
+msgstr "T{0}"
+
+#: MvpCard.cs
+msgid "First MVP award"
+msgstr "Primul premiu MVP"
+
+#. {0} = run.Earlier + 1
+#. {0} = count
+#: MvpCard.cs TopPlayerCards.cs
+msgid "1 MVP award"
+msgid_plural "{0} MVP awards"
+msgstr[0] "{0} premiu MVP"
+msgstr[1] "{0} premii MVP"
+msgstr[2] "Premii MVP: {0}"
+
+#. {0} = names
+#: MvpCard.cs
+msgid "Before: {0}"
+msgstr "Înainte: {0}"
+
+#: MvpCard.cs
+msgid "Road to the title"
+msgstr "Drumul spre titlu"
+
+#: MvpCard.cs
+msgid "Road through the tournament"
+msgstr "Drumul prin turneu"
+
+#: MvpCard.cs
+msgid "MVP of the map or match"
+msgstr "MVP pe hartă sau în meci"
+
+#. {0} = run.Matches.Count
+#: MvpCard.cs
+msgid "1 match"
+msgid_plural "{0} matches"
+msgstr[0] "{0} meci"
+msgstr[1] "{0} meciuri"
+msgstr[2] "Meciuri: {0}"
+
+#. {0} = run.Kills
+#: MvpCard.cs
+msgid "1 kill"
+msgid_plural "{0} kills"
+msgstr[0] "{0} kill"
+msgstr[1] "Kill-uri {0}"
+msgstr[2] "Kill-uri {0}"
+
+#. {0} = run.Deaths
+#: MvpCard.cs
+msgid "1 death"
+msgid_plural "{0} deaths"
+msgstr[0] "{0} moarte"
+msgstr[1] "{0} morți"
+msgstr[2] "{0} de morți"
+
+#. Column title
+#. Column title, at most 12 letters
+#: MvpCard.cs PlayerInDepth.cs TacticResults.cs
+msgid "Map"
+msgstr "Hartă"
+
+#. Column title, at most 11 letters
+#. Column title, at most 10 letters
+#: MvpCard.cs PlayerInDepth.cs TacticResults.cs
+msgid "Rounds"
+msgstr "Runde"
+
+#: MvpCard.cs
+msgid "Kills–deaths"
+msgstr "Kill-uri–morți"
+
+#: MvpCard.cs
+msgid "Best map"
+msgstr "Harta de top"
+
+#. {0} = who, {1} = club, {2} = run.Name
+#: MvpEmails.cs
+msgid "{0} ({1}) is the MVP of {2}."
+msgstr "{0} ({1}) este MVP la {2}."
+
+#. {0} = who, {1} = club, {2} = run.Name, {3} = run.Rating, {4} = run.KillsToDeaths, {5} = run.Maps
+#: MvpEmails.cs
+msgid "{0} ({1}) is the MVP of {2}, with an EMTV rating of {3} and a K/D of {4} on 1 map."
+msgid_plural "{0} ({1}) is the MVP of {2}, with an EMTV rating of {3} and a K/D of {4} over {5} maps."
+msgstr[0] "{0} ({1}) este MVP la {2}, cu un rating EMTV de {3} și un K/D de {4} pe {5} hartă."
+msgstr[1] "{0} ({1}) este MVP la {2}, cu un rating EMTV de {3} și un K/D de {4} pe {5} hărți."
+msgstr[2] "{0} ({1}) este MVP la {2}, cu un rating EMTV de {3} și un K/D de {4} pe {5} de hărți."
+
+#: MvpEmails.cs
+msgid "It is their first MVP award."
+msgstr "Este primul său premiu MVP."
+
+#. {0} = awards
+#: MvpEmails.cs
+msgid "They now have 1 MVP award."
+msgid_plural "They now have {0} MVP awards."
+msgstr[0] "Acum are {0} premiu MVP."
+msgstr[1] "Acum are {0} premii MVP."
+msgstr[2] "Acum are {0} de premii MVP."
+
+#. Email
+#. {0} = run.Name, {1} = run.Nick
+#: MvpEmails.cs
+msgid "MVP of {0}: {1}"
+msgstr "MVP la {0}: {1}"
 
 #. Choice in the options menu, at most 28 letters
 #: Options.cs
@@ -2591,6 +2826,14 @@ msgstr "Retras"
 msgid "Free agent"
 msgstr "Jucător liber"
 
+#: PlayerCareer.cs StatisticsPage.cs
+msgid "Age"
+msgstr "Vârstă"
+
+#: PlayerCareer.cs TeamPage.cs
+msgid "Country"
+msgstr "Țară"
+
 #: PlayerCareer.cs
 msgid ", in-game leader"
 msgstr ", IGL"
@@ -2603,6 +2846,10 @@ msgstr "Top 20, cel mai bun: #{0}"
 #: PlayerCareer.cs
 msgid "Top 20 of the year"
 msgstr "Top 20 al anului"
+
+#: PlayerCareer.cs
+msgid "MVP awards"
+msgstr "Premii MVP"
 
 #: PlayerCareer.cs
 msgid "Majors won"
@@ -2646,16 +2893,8 @@ msgid "Deaths per round"
 msgstr "Morți pe rundă"
 
 #: PlayerCareer.cs StatFilters.cs
-msgid "Rounds with 2+ kills"
-msgstr "Runde cu 2+ eliminări"
-
-#: PlayerCareer.cs StatFilters.cs
 msgid "Opening duels won"
 msgstr "Dueluri de deschidere câștigate"
-
-#: PlayerCareer.cs PlayerInDepth.cs StatFilters.cs
-msgid "Clutches won"
-msgstr "Clutch-uri câștigate"
 
 #: PlayerCareer.cs StatFilters.cs
 msgid "AWP kills per round"
@@ -2682,12 +2921,6 @@ msgstr "Se citesc încă anii trecuți, începând cu cei mai recenți. Tabelul 
 #: PlayerCareer.cs
 msgid "{0}\n{1} in {2} maps"
 msgstr "{0}\n{1}, hărți: {2}"
-
-#. Column title, at most 8 letters
-#. Column title, at most 10 letters
-#: PlayerCareer.cs PlayerStatisticsTab.cs
-msgid "Year"
-msgstr "An"
 
 #. Column title
 #: PlayerCareer.cs StatisticsPage.cs
@@ -2812,12 +3045,6 @@ msgid "Few rounds"
 msgstr "Puține runde"
 
 #. Column title, at most 11 letters
-#. Column title, at most 10 letters
-#: PlayerInDepth.cs TacticResults.cs
-msgid "Rounds"
-msgstr "Runde"
-
-#. Column title, at most 11 letters
 #. Column title, at most 8 letters
 #. Column title, at most 25 letters
 #: PlayerInDepth.cs StatisticsPage.cs TacticResults.cs WinRecord.cs
@@ -2835,12 +3062,6 @@ msgstr "Media"
 #: PlayerInDepth.cs
 msgid "These are grey because there are fewer than {0} rounds of each, so a little luck changes them a lot."
 msgstr "Acestea sunt gri deoarece sunt mai puțin de {0} de runde din fiecare, așa că puțin noroc le schimbă mult."
-
-#. Column title
-#. Column title, at most 12 letters
-#: PlayerInDepth.cs TacticResults.cs
-msgid "Map"
-msgstr "Hartă"
 
 #. Column title, at most 12 letters
 #: PlayerInDepth.cs
@@ -3466,18 +3687,10 @@ msgstr "Lideri"
 msgid "Nobody with this role and age has enough maps. Pick another role or age, more events or fewer maps."
 msgstr "Nimeni cu acest rol și această vârstă nu are destule hărți. Alege alt rol sau altă vârstă, mai multe turnee sau mai puține hărți."
 
-#. {0} = listed.Count
+#. Button, at most 28 letters
 #: StatisticsPage.cs
-msgid "1 player"
-msgid_plural "{0} players"
-msgstr[0] "{0} jucător"
-msgstr[1] "{0} jucători"
-msgstr[2] "{0} de jucători"
-
-#. {0} = player.Age
-#: StatisticsPage.cs
-msgid "Age {0}"
-msgstr "Vârstă: {0}"
+msgid "Player page"
+msgstr "Pagina jucătorului"
 
 #: StatisticsPage.cs TacticResults.cs
 msgid "Attack"
@@ -3490,10 +3703,6 @@ msgstr "Apărare"
 #: StatisticsPage.cs
 msgid "Pistols"
 msgstr "Pistoale"
-
-#: StatisticsPage.cs
-msgid "Titles"
-msgstr "Titluri"
 
 #. {0} = listed.Count
 #: StatisticsPage.cs
@@ -3604,6 +3813,17 @@ msgstr "Sub"
 msgid "The game's own steps, from low to high."
 msgstr "Treptele jocului, de la cea mai mică la cea mai mare."
 
+#. Option in the menu
+#: StopSkip.cs
+msgid "No seat for a player back from loan"
+msgstr "Niciun loc pentru un jucător întors din împrumut"
+
+#. Explanation under an option
+#. {0} = LoanSeats.Days
+#: StopSkip.cs
+msgid "Players of the main team and the academy whose loan ends within {0} days while the squad will be full."
+msgstr "Jucătorii echipei principale și ai academiei al căror împrumut se încheie în următoarele zile (cel mult {0}), când lotul va fi complet."
+
 #: StopSkip.cs
 msgid "Crushed"
 msgstr "Zdrobit"
@@ -3663,6 +3883,11 @@ msgstr "promisiunea ta expiră pe {0} ({1})"
 #: StopSkip.cs
 msgid "mood is {0}, below {1}"
 msgstr "moral: {0}, sub {1}"
+
+#. {0} = loan.End
+#: StopSkip.cs
+msgid "no seat after the loan, which ends on {0}"
+msgstr "niciun loc după împrumut, care se încheie pe {0}"
 
 #: StopSkip.cs
 msgid "Skip stopped"
@@ -3744,6 +3969,11 @@ msgstr "Rezolvate pentru tine: {0}"
 #: Summary.cs
 msgid "{0} to {1}, {2}."
 msgstr "{0} – {1}, {2}."
+
+#. {0} = Amount(before), {1} = Amount(after)
+#: Summary.cs
+msgid "{0} to {1}"
+msgstr "de la {0} la {1}"
 
 #. Explanation
 #: Summary.cs
@@ -4018,6 +4248,71 @@ msgid_plural "The game doesn't say which tournaments {0} older wins were in, so 
 msgstr[0] "Jocul nu spune la ce turneu a fost {0} victorie mai veche, așa că nu apare în listă."
 msgstr[1] "Jocul nu spune la ce turnee au fost {0} victorii mai vechi, așa că nu apar în listă."
 msgstr[2] "Jocul nu spune la ce turnee au fost {0} de victorii mai vechi, așa că nu apar în listă."
+
+#. {0} = d.Year
+#: TopPlayerCards.cs
+msgid "Player of the year · {0}"
+msgstr "Jucătorul anului · {0}"
+
+#. {0} = d.Year
+#: TopPlayerCards.cs
+msgid "Runner-up · {0}"
+msgstr "Locul 2 · {0}"
+
+#. {0} = d.Year
+#: TopPlayerCards.cs
+msgid "Third place · {0}"
+msgstr "Locul 3 · {0}"
+
+#. {0} = d.Year
+#: TopPlayerCards.cs
+msgid "EMTV Top 20 · {0}"
+msgstr "Top 20 EMTV · {0}"
+
+#. {0} = award.MatchMvps
+#: TopPlayerCards.cs
+msgid "1 match MVP"
+msgid_plural "{0} match MVPs"
+msgstr[0] "{0} MVP de meci"
+msgstr[1] "MVP de meci: {0}"
+msgstr[2] "MVP de meci: {0}"
+
+#: TopPlayerCards.cs
+msgid "Match MVPs"
+msgstr "MVP-uri de meci"
+
+#: TopPlayerCards.cs
+msgid "No MVP awards"
+msgstr "Niciun premiu MVP"
+
+#: TopPlayerCards.cs
+msgid "3rd"
+msgstr "Locul 3"
+
+#: TopPlayerCards.cs
+msgid "Team finishes"
+msgstr "Locurile echipei"
+
+#: TopPlayerCards.cs
+msgid "Majors, tier 1 and tier 2"
+msgstr "Majoruri, Tier 1 și Tier 2"
+
+#: TopPlayerCards.cs
+msgid "Season statistics"
+msgstr "Statistici de sezon"
+
+#. {0} = d.Year
+#: TopPlayerCards.cs
+msgid "Best rankings in {0}"
+msgstr "Clasări de top în {0}"
+
+#: TopPlayerCards.cs
+msgid "Opponent"
+msgstr "Adversar"
+
+#: TopPlayerCards.cs
+msgid "Kills and deaths"
+msgstr "Kill-uri și morți"
 
 #. Explanation
 #: Tournaments.cs

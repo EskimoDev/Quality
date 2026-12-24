@@ -24,6 +24,83 @@ msgstr "两端分别为所有上场选手中的最低值和最高值。"
 msgid "average {0}"
 msgstr "平均 {0}"
 
+#. Below a number, keep it short
+#: Averages.cs Home.cs MvpCard.cs PlayerInDepth.cs StatFilters.cs TopPlayerCards.cs
+msgid "EMTV rating"
+msgstr "EMTV 评分"
+
+#: Averages.cs PlayerCareer.cs StatFilters.cs
+msgid "Kills per round"
+msgstr "每回合击杀"
+
+#: Averages.cs
+msgid "Survival"
+msgstr "存活率"
+
+#: Averages.cs PlayerCareer.cs StatFilters.cs
+msgid "Damage per round"
+msgstr "每回合伤害"
+
+#. Column title, at most 8 letters
+#: Averages.cs MvpCard.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs
+msgid "KAST"
+msgstr "KAST"
+
+#. Column title, at most 7 letters
+#. Below a number, keep it short
+#. Column title, at most 8 letters
+#: Averages.cs HallOfFame.cs Home.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs TopPlayerCards.cs
+msgid "K/D"
+msgstr "K/D"
+
+#: Averages.cs PlayerCareer.cs StatFilters.cs
+msgid "Rounds with 2+ kills"
+msgstr "单回合 2 杀及以上的回合数"
+
+#. {0} = _top.Count
+#: Averages.cs
+msgid "Among 1 top player"
+msgid_plural "Among {0} top players"
+msgstr[0] "{0} 名顶尖选手中"
+
+#. {0} = EnoughMaps, which is 10
+#: Averages.cs
+msgid "Everyone with at least {0} maps at Majors and tier 1 that year. The numbers are from all events, unless Majors and tier 1 are named."
+msgstr "当年在 Major 和 1 级赛事中至少打过 {0} 张地图的所有选手。除非标明 Major 和 1 级赛事，否则数据来自所有赛事。"
+
+#: Averages.cs
+msgid "Assists per round"
+msgstr "每回合助攻"
+
+#: Averages.cs
+msgid "Opening kills per round"
+msgstr "每回合首杀"
+
+#: Averages.cs PlayerCareer.cs PlayerInDepth.cs StatFilters.cs
+msgid "Clutches won"
+msgstr "残局获胜"
+
+#: Averages.cs
+msgid "EMTV rating at Majors and tier 1"
+msgstr "Major/1 级 EMTV 评分"
+
+#: Averages.cs
+msgid "K/D at Majors and tier 1"
+msgstr "Major/1 级 K/D"
+
+#. {0} = year - player.BirthDate.Year
+#. {0} = age
+#. {0} = player.Age
+#: CardParts.cs HallPlayer.cs StatisticsPage.cs
+msgid "Age {0}"
+msgstr "{0} 岁"
+
+#. {0} = count
+#: CardParts.cs
+msgid "1 trophy"
+msgid_plural "{0} trophies"
+msgstr[0] "{0}座冠军奖杯"
+
 #. Name of a page in the menu, at most 22 letters
 #. Option in the menu
 #: Cheats.cs
@@ -335,7 +412,7 @@ msgid "Change people now"
 msgstr "立即调整选手和员工"
 
 #. Option in the menu
-#: Cheats.cs HallOfFame.cs PlayerCareer.cs Plugin.cs StatisticsPage.cs
+#: Cheats.cs PlayerCareer.cs Plugin.cs StatisticsPage.cs
 msgid "Team"
 msgstr "战队"
 
@@ -631,8 +708,11 @@ msgstr "近期没有到期或开始的事项。"
 
 #. Button, at most 28 letters
 #. {0} = items.Count - count
+#. {0} = places.Count - most
+#. {0} = more
 #. {0} = found.Count - MostLines
-#: ComingUp.cs StopSkip.cs
+#. {0} = left
+#: ComingUp.cs HallPlayer.cs MvpCard.cs StopSkip.cs TopPlayerCards.cs
 msgid "and {0} more"
 msgstr "另有 {0} 项"
 
@@ -656,7 +736,7 @@ msgstr "事项"
 
 #. Column title, at most 14 letters
 #. Column title, at most 17 letters
-#: ComingUp.cs MatchReport.cs TeamPage.cs
+#: ComingUp.cs MatchReport.cs TeamPage.cs TopPlayerCards.cs
 msgid "Date"
 msgstr "日期"
 
@@ -979,7 +1059,7 @@ msgid "Team Squad"
 msgstr "战队阵容"
 
 #. Explanation
-#: ErsHistory.cs
+#: ErsHistory.cs HallOfFame.cs
 msgid "Still reading past years."
 msgstr "正在读取往年数据。"
 
@@ -1038,7 +1118,8 @@ msgid "The paler part is less exact. The game forgets a team's points after abou
 msgstr "浅色部分为估算值。游戏只保留约一年的战队积分，较早的数据取自各队报名参赛时的记录。"
 
 #. {0} = At.Points
-#: ErsHistory.cs
+#. {0} = points
+#: ErsHistory.cs HallPlayer.cs TopPlayerCards.cs
 msgid "1 point"
 msgid_plural "{0} points"
 msgstr[0] "{0} 分"
@@ -1195,8 +1276,8 @@ msgid "Goes straight to the main menu, without the opening video. Counts from th
 msgstr "跳过开场视频，直接进入主菜单。下次启动时生效。"
 
 #. {0} = year
-#. {0} = y
-#: HallOfFame.cs
+#. {0} = d.Year
+#: HallOfFame.cs TopPlayerCards.cs
 msgid "Top 20 of {0}"
 msgstr "{0} 年度前 20 名"
 
@@ -1207,236 +1288,252 @@ msgstr "名人堂"
 
 #. Explanation under an option
 #: HallOfFame.cs
-msgid "A page below Tournaments with the best players of your career, and every year's top 20 with a card for each player."
-msgstr "在“赛事”下方新增页面，列出整个生涯的最佳选手和历年前 20 名，每位上榜选手都有个人卡片。"
+msgid "A page below Tournaments with the best players of your career, and every year's top 20. Click a player to see what they won."
+msgstr "“赛事”下方的页面，展示你生涯中的最佳选手和每年的前 20 名。点击选手可查看其赢得的荣誉。"
+
+#: HallOfFame.cs
+msgid "new"
+msgstr "新上榜"
+
+#: HallOfFame.cs
+msgid "back"
+msgstr "回归"
+
+#: HallOfFame.cs HallPlayer.cs
+msgid "1st"
+msgstr "第1名"
+
+#: HallOfFame.cs HallPlayer.cs
+msgid "2nd"
+msgstr "第2名"
+
+#: HallOfFame.cs HallPlayer.cs
+msgid "3rd-4th"
+msgstr "第3-4名"
+
+#: HallOfFame.cs
+msgid "Still counting what everyone has won."
+msgstr "正在统计所有选手获得的荣誉。"
+
+#: HallOfFame.cs
+msgid "Nobody has won anything yet. Players appear here once they win an MVP award or a tournament from tier 2 up, or reach a yearly top 20."
+msgstr "暂无选手获奖。获得 MVP、赢得 2 级或更高级别赛事冠军，或进入年度前 20 名的选手会出现在这里。"
 
 #: HallOfFame.cs
 msgid "Best players"
 msgstr "最佳选手"
 
-#. Explanation
-#: HallOfFame.cs
-msgid "Still reading past years, the newest first. Season ratings from the years before that don't count yet, so the order can still change."
-msgstr "正在从近到远读取往年数据。尚未读取的赛季评分暂不计入，排名仍可能变化。"
+#. {0} = _entries.Count
+#. {0} = listed.Count
+#: HallOfFame.cs StatisticsPage.cs
+msgid "1 player"
+msgid_plural "{0} players"
+msgstr[0] "{0} 名选手"
 
-#. Explanation
-#: HallOfFame.cs
-msgid "Still counting what everyone has won."
-msgstr "正在统计所有选手获得的荣誉。"
+#. Column title, at most 10 letters
+#: HallOfFame.cs HallPlayer.cs PlayerCareer.cs
+msgid "Top 20"
+msgstr "前20名"
 
-#. Explanation
 #: HallOfFame.cs
-msgid "Nobody has won anything yet. Players appear here once they win an MVP award or a tournament from tier 2 up, or reach a yearly top 20."
-msgstr "暂无选手获奖。获得 MVP、赢得 2 级或更高级别赛事冠军，或进入年度前 20 名的选手会出现在这里。"
+msgid "Older"
+msgstr "更早"
 
-#. Column title
+#. Below a number, keep it short
+#: HallOfFame.cs Home.cs
+msgid "points"
+msgstr "积分"
+
+#: HallOfFame.cs
+msgid "rating"
+msgstr "评分"
+
 #: HallOfFame.cs StatisticsPage.cs
 msgid "Player"
 msgstr "选手"
 
-#. Column title, at most 10 letters
-#. Label of a fact, at most 16 letters
 #. Choice in the options menu, at most 28 letters
+#. Column title, at most 10 letters
 #: HallOfFame.cs Home.cs Plugin.cs
 msgid "Points"
 msgstr "积分"
 
-#. Column title, at most 17 letters
-#: HallOfFame.cs
+#: HallOfFame.cs HallPlayer.cs
 msgid "Best season"
 msgstr "最佳赛季"
 
-#. Column title, at most 16 letters
-#. Column title, at most 10 letters
-#: HallOfFame.cs Mail.cs PlayerCareer.cs
-msgid "Top 20"
-msgstr "前20名"
-
-#. Column title, at most 13 letters
-#: HallOfFame.cs PlayerCareer.cs
-msgid "MVP awards"
-msgstr "MVP次数"
-
-#. Column title, at most 10 letters
-#: HallOfFame.cs StatFilters.cs Tournaments.cs
-msgid "Majors"
-msgstr "Major"
-
-#. Column title, at most 10 letters
-#: HallOfFame.cs PlayerStatisticsTab.cs StatFilters.cs Tournaments.cs
-msgid "Tier 1"
-msgstr "1 级"
-
-#. Column title, at most 10 letters
-#: HallOfFame.cs PlayerStatisticsTab.cs StatFilters.cs Tournaments.cs
-msgid "Tier 2"
-msgstr "2 级"
-
-#. {0} = season.All.Rating, {1} = season.Year
 #: HallOfFame.cs
-msgid "{0} in {1}"
-msgstr "{1} 年 {0}"
+msgid "Best place"
+msgstr "最高名次"
 
-#. {0} = top.Count, {1} = top.Min(h => h.Place)
-#: HallOfFame.cs
-msgid "{0}, best #{1}"
-msgstr "{0} 次，最高第 {1} 名"
-
-#. Explanation
-#. {0} = FullSeason, which is 40
-#: HallOfFame.cs
-msgid "Click a player for their accolades. The points are Quality's own. They count places in the yearly top 20, MVP awards, titles from tier 2 up, and how far a season's EMTV rating is above 1.00. A season needs at least {0} maps for that."
-msgstr "点击选手查看个人荣誉。积分由 Quality 计算，计入年度前 20 名的名次、MVP 奖项、2 级及以上赛事冠军，以及赛季 EMTV 评分超出 1.00 的部分。该赛季至少要打满 {0} 张地图，评分才计入积分。"
-
-#. Label of a fact, at most 16 letters
-#: HallOfFame.cs PlayerCareer.cs StatisticsPage.cs
-msgid "Age"
-msgstr "年龄"
-
-#. Label of a fact, at most 16 letters
-#: HallOfFame.cs PlayerCareer.cs TeamPage.cs
-msgid "Country"
-msgstr "国家"
-
-#. Explanation
-#: HallOfFame.cs
-msgid "retired"
-msgstr "已退役"
-
-#. Explanation
-#: HallOfFame.cs
-msgid "free agent"
-msgstr "自由球员"
-
-#. Button, at most 28 letters
-#: HallOfFame.cs PlayerCareer.cs
-msgid "Accolades"
-msgstr "个人荣誉"
-
-#. Button, at most 28 letters
-#: HallOfFame.cs StatisticsPage.cs
-msgid "Player page"
-msgstr "选手页面"
-
-#: HallOfFame.cs PlayerStatisticsTab.cs
+#: HallOfFame.cs HallPlayer.cs MvpCard.cs MvpHome.cs PlayerStatisticsTab.cs
 msgid "MVP"
 msgstr "MVP"
 
-#. {0} = h.Place, {1} = h.Year
-#: HallOfFame.cs
-msgid "#{0} in {1}"
-msgstr "{1} 年第 {0} 名"
+#: HallOfFame.cs HallPlayer.cs StatFilters.cs Tournaments.cs
+msgid "Majors"
+msgstr "Major"
 
-#. Explanation
-#. {0} = tournaments, {1} = won.Count - named
-#: HallOfFame.cs
-msgid "{0} and {1} more"
-msgstr "{0}，另有 {1} 项"
+#: HallOfFame.cs HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs Tournaments.cs
+msgid "Tier 1"
+msgstr "1 级"
 
-#. Explanation
+#: HallOfFame.cs
+msgid "Best place in a yearly Top 20"
+msgstr "年度前 20 名中的最高名次"
+
+#. Column title, at most 8 letters
+#. Column title, at most 10 letters
+#. Below a number, keep it short
+#: HallOfFame.cs Home.cs LoanWatch.cs MatchReport.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
+msgid "Rating"
+msgstr "评分"
+
+#. Option in the menu
+#. Column title, at most 6 letters
+#. Heading
+#. Column title, at most 8 letters
+#: HallOfFame.cs Home.cs MatchReport.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
+msgid "Maps"
+msgstr "地图"
+
+#: HallOfFame.cs StatisticsPage.cs
+msgid "Titles"
+msgstr "冠军"
+
+#. {0} = year - 1
+#: HallOfFame.cs
+msgid "vs {0}"
+msgstr "较{0}年"
+
 #. {0} = FullSeason, which is 40
 #: HallOfFame.cs
-msgid "No season with {0} maps yet."
-msgstr "尚无打满 {0} 张地图的赛季。"
+msgid "The points are Quality's own. They count places in the yearly top 20, MVP awards, titles from tier 2 up, and how far a season's EMTV rating is above 1.00. A season needs at least {0} maps for that."
+msgstr "积分由 Quality 自行计算，计入年度前 20 名的名次、MVP 奖项、2 级及以上赛事的冠军，以及赛季 EMTV 评分高出 1.00 的幅度。最后一项要求该赛季至少打过 {0} 张地图。"
 
-#. Explanation
-#. {0} = best.Year, {1} = best.All.Maps
-#: HallOfFame.cs
-msgid "Best season: {0}, 1 map"
-msgid_plural "Best season: {0}, {1} maps"
-msgstr[0] "最佳赛季：{0} 年，{1} 张地图"
-
-#. Below a number, keep it short
-#: HallOfFame.cs Home.cs PlayerInDepth.cs StatFilters.cs
-msgid "EMTV rating"
-msgstr "EMTV 评分"
-
-#: HallOfFame.cs PlayerCareer.cs StatFilters.cs
-msgid "Kills per round"
-msgstr "每回合击杀"
-
-#: HallOfFame.cs
-msgid "Survival"
-msgstr "存活率"
-
-#: HallOfFame.cs PlayerCareer.cs StatFilters.cs
-msgid "Damage per round"
-msgstr "每回合伤害"
-
-#. Column title, at most 8 letters
-#: HallOfFame.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs
-msgid "KAST"
-msgstr "KAST"
-
-#. Column title, at most 7 letters
-#. Below a number, keep it short
-#. Column title, at most 8 letters
-#: HallOfFame.cs Home.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs
-msgid "K/D"
-msgstr "K/D"
-
-#. {0} = g.Key * CardsPerTab + 1, {1} = (g.Key + 1) * CardsPerTab
-#. {0} = Amount(before), {1} = Amount(after)
-#: HallOfFame.cs Summary.cs
-msgid "{0} to {1}"
-msgstr "{0} 至 {1}"
-
-#. Explanation
 #. {0} = year
 #: HallOfFame.cs
 msgid "Still reading past years, the newest first. Until {0} is ready, teams, bars and fourth places can be missing."
 msgstr "正在从近到远读取往年数据。{0} 年的数据读完前，可能会缺少部分战队、条形图和第四名记录。"
 
-#. Explanation
-#. {0} = year, {1} = averages.Ends
 #: HallOfFame.cs
-msgid "The mark on each line is the average in {0}. {1} Results are from Majors, tier 1 and tier 2."
-msgstr "每条线上的标记表示 {0} 年的平均值。{1} 仅统计 Major、1 级和 2 级赛事的成绩。"
+msgid "Still reading past years, the newest first. Season ratings from the years before that don't count yet, so the order can still change."
+msgstr "正在从近到远读取往年数据。尚未读取的赛季评分暂不计入，排名仍可能变化。"
 
 #: HallOfFame.cs
-msgid "Age that year"
-msgstr "当年年龄"
-
-#. Explanation
-#: HallOfFame.cs
-msgid "No MVP awards."
-msgstr "未获得 MVP。"
+msgid "The points are Quality's own."
+msgstr "积分由 Quality 自行计算。"
 
 #: HallOfFame.cs
-msgid "MVP award"
-msgid_plural "MVP awards"
-msgstr[0] "MVP 奖项"
+msgid "Titles and results are from Majors, tier 1 and tier 2."
+msgstr "冠军和成绩来自 Major、1 级和 2 级赛事。"
 
-#: HallOfFame.cs
-msgid "1st"
-msgstr "第1名"
+#: HallPlayer.cs
+msgid "retired"
+msgstr "已退役"
 
-#: HallOfFame.cs
-msgid "2nd"
-msgstr "第2名"
+#: HallPlayer.cs
+msgid "free agent"
+msgstr "自由球员"
 
-#: HallOfFame.cs
-msgid "3rd-4th"
-msgstr "第3-4名"
+#. {0} = entry.Name, {1} = age
+#: HallPlayer.cs
+msgid "{0}, age {1}"
+msgstr "{0}，{1}岁"
 
-#. Explanation
-#: HallOfFame.cs
+#. Button, at most 28 letters
+#: HallPlayer.cs
+msgid "More info"
+msgstr "更多信息"
+
+#. {0} = old, {1} = entry.Year - 1
+#: HallPlayer.cs
+msgid "#{0} in {1}"
+msgstr "{1} 年第 {0} 名"
+
+#: HallPlayer.cs PlayerCareer.cs
+msgid "Accolades"
+msgstr "个人荣誉"
+
+#: HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs Tournaments.cs
+msgid "Tier 2"
+msgstr "2 级"
+
+#: HallPlayer.cs TopPlayerCards.cs
+msgid "Top 20 places"
+msgstr "年度前20名排名"
+
+#. {0} = year
+#: HallPlayer.cs
+msgid "Results of {0}"
+msgstr "{0} 年成绩"
+
+#: HallPlayer.cs
+msgid "Honours"
+msgstr "个人荣誉"
+
+#. Column title
+#: HallPlayer.cs MatchReport.cs PlayerStatisticsTab.cs TeamPage.cs TopPlayerCards.cs
+msgid "Tournament"
+msgstr "赛事"
+
+#. Column title, at most 8 letters
+#. Column title, at most 10 letters
+#: HallPlayer.cs PlayerCareer.cs PlayerStatisticsTab.cs
+msgid "Year"
+msgstr "年份"
+
+#. Choice in the options menu, at most 28 letters
+#. Column title, at most 10 letters
+#: HallPlayer.cs Home.cs PlayerStatisticsTab.cs Plugin.cs
+msgid "Place"
+msgstr "名次"
+
+#: HallPlayer.cs
+msgid "No titles yet."
+msgstr "暂无冠军。"
+
+#: HallPlayer.cs TopPlayerCards.cs
 msgid "Still reading this year."
 msgstr "正在读取该年数据。"
 
-#. Explanation
-#: HallOfFame.cs
-msgid "No numbers for this year."
-msgstr "该年暂无数据。"
+#: HallPlayer.cs
+msgid "No place in the first four."
+msgstr "未进入前四名。"
 
-#. Explanation
-#. {0} = own.Maps
+#. {0} = year
+#: HallPlayer.cs
+msgid "Season {0}"
+msgstr "{0} 赛季"
+
+#. {0} = season.Year
+#: HallPlayer.cs
+msgid "Best season: {0}"
+msgstr "最佳赛季：{0} 年"
+
+#. {0} = season.All.Maps
 #. {0} = maps
 #. {0} = n
-#: HallOfFame.cs PlayerStatisticsTab.cs StatFilters.cs
+#. {0} = award.Maps
+#: HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs TopPlayerCards.cs
 msgid "1 map"
 msgid_plural "{0} maps"
 msgstr[0] "{0} 张地图"
+
+#. {0} = HallOfFame.FullSeason
+#: HallPlayer.cs
+msgid "No season with {0} maps yet."
+msgstr "尚无打满 {0} 张地图的赛季。"
+
+#: HallPlayer.cs
+msgid "No numbers for this year."
+msgstr "该年暂无数据。"
+
+#. {0} = season.Year
+#. {0} = d.Year
+#: HallPlayer.cs TopPlayerCards.cs
+msgid "{0} average"
+msgstr "{0} 年平均"
 
 #: Home.cs
 msgid "Stage 3"
@@ -1471,14 +1568,6 @@ msgstr "阵容评分"
 #: Home.cs
 msgid "Loan Watch"
 msgstr "租借追踪"
-
-#. Option in the menu
-#. Column title, at most 6 letters
-#. Heading
-#. Column title, at most 8 letters
-#: Home.cs MatchReport.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
-msgid "Maps"
-msgstr "地图"
 
 #: Home.cs
 msgid "How Long the Money Lasts"
@@ -1611,12 +1700,6 @@ msgstr "你的排名"
 msgid "Your place and points over time, and how far you are from the Major stages. With \"Teams around you\" off, it also lists who is just above and below you."
 msgstr "查看名次和积分变化，以及你与 Major 各阶段入围线的分差。关闭“排名相近的战队”后，这里还会列出排名紧邻你的战队。"
 
-#. Choice in the options menu, at most 28 letters
-#. Column title, at most 10 letters
-#: Home.cs PlayerStatisticsTab.cs Plugin.cs
-msgid "Place"
-msgstr "名次"
-
 #. Option in the menu
 #: Home.cs
 msgid "Teams around you"
@@ -1679,16 +1762,9 @@ msgstr[0] "冠军"
 #. Column title, at most 7 letters
 #. Below a number, keep it short
 #. Column title, at most 8 letters
-#: Home.cs PlayerCareer.cs PlayerStatisticsTab.cs StatisticsPage.cs
+#: Home.cs MvpCard.cs PlayerCareer.cs PlayerStatisticsTab.cs StatisticsPage.cs
 msgid "ADR"
 msgstr "ADR"
-
-#. Column title, at most 8 letters
-#. Column title, at most 10 letters
-#. Below a number, keep it short
-#: Home.cs LoanWatch.cs MatchReport.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
-msgid "Rating"
-msgstr "评分"
 
 #. Explanation
 #: Home.cs
@@ -1746,11 +1822,6 @@ msgstr "名次"
 
 #. Below a number, keep it short
 #: Home.cs
-msgid "points"
-msgstr "积分"
-
-#. Below a number, keep it short
-#: Home.cs
 msgid "this month"
 msgstr "本月"
 
@@ -1799,6 +1870,18 @@ msgstr "正在读取更早的比赛。"
 msgid "No matches yet."
 msgstr "暂无比赛。"
 
+#. Email
+#. {0} = LinkFormatter.DisplayName(loan.Player)
+#: LoanSeats.cs
+msgid "No seat for {0}"
+msgstr "阵容中没有 {0} 的名额"
+
+#. Email
+#. {0} = Emails.Link(loan.Player), {1} = loan.End, {2} = loan.Team.Name
+#: LoanSeats.cs
+msgid "The loan of {0} ends on {1}, and the squad of {2} has no free seat for that day so far. Players you have agreed to sell aren't counted.\n\nIf no seat is free when the player comes back, the contract ends and the player leaves for nothing."
+msgstr "{0} 的租借将于 {1} 结束，而 {2} 的阵容目前在当天没有空余名额。你已同意出售的选手不计算在内。\n\n如果选手归队时没有空余名额，合同将终止，选手会免费离队。"
+
 #. Explanation
 #: LoanWatch.cs
 msgid "Nobody is on loan, at your club or from it."
@@ -1831,6 +1914,11 @@ msgstr "技能"
 msgid "Ends"
 msgstr "结束日期"
 
+#. {0} = end
+#: LoanWatch.cs
+msgid "no seat, {0}"
+msgstr "无名额，{0}"
+
 #. Name of a page in the menu, at most 22 letters
 #: Mail.cs
 msgid "Mail"
@@ -1848,6 +1936,17 @@ msgstr "主力队和青训队的员工合同到期前 6、3 和 1 个月，你�
 
 #. Option in the menu
 #: Mail.cs
+msgid "Loan return warnings"
+msgstr "租借归队警告"
+
+#. Explanation under an option
+#. {0} = LoanSeats.Days
+#: Mail.cs
+msgid "An email when one of your players comes back from loan within {0} days and the squad will be full. The game would release them for nothing."
+msgstr "如果你的选手将在 {0} 天内租借归队，而届时阵容已满，你会收到邮件。游戏会将这样的选手免费放走。"
+
+#. Option in the menu
+#: Mail.cs
 msgid "Fill in counter-offers"
 msgstr "自动填写还价"
 
@@ -1858,13 +1957,43 @@ msgstr "预先填入对方要求的工资和合同期限。发送前仍可修改
 
 #. Option in the menu
 #: Mail.cs
-msgid "Rating in top 20 emails"
-msgstr "前 20 名邮件显示评分"
+msgid "Detailed top 20 emails"
+msgstr "详细的前 20 名邮件"
 
 #. Explanation under an option
 #: Mail.cs
-msgid "The EMTV rating and ADR of that year instead of points and match MVPs, and a button to the whole top 20 if Hall of fame is on."
-msgstr "将积分和比赛 MVP 次数替换为当年的 EMTV 评分和 ADR。开启“名人堂”后，还会显示查看前 20 名完整榜单的按钮。"
+msgid "The emails about the yearly top 20 show the player's whole season: EMTV rating, trophies, MVP awards, results and rankings. A click on the twenty marks opens that top 20 if Hall of fame is on. Off shows the game's own card."
+msgstr "年度前 20 名邮件会显示选手的整个赛季：EMTV 评分、冠军奖杯、MVP 奖项、成绩和排名。开启“名人堂”后，点击二十个标记中的任意一个即可打开该年度的前 20 名。关闭此项则显示游戏自带的卡片。"
+
+#. Option in the menu
+#: Mail.cs
+msgid "MVP emails"
+msgstr "MVP 邮件"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs Tournaments.cs
+msgid "Never"
+msgstr "从不"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "Tournaments I play in"
+msgstr "我参加的赛事"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "All from tier 2 up"
+msgstr "2 级及以上的所有赛事"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "Majors, tier 1 and mine"
+msgstr "Major、1 级和我的赛事"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "An email about the MVP when a tournament ends, with every map they played there. Mine are those your main team or academy takes part in, in any tier."
+msgstr "赛事结束时发送一封关于 MVP 的邮件，列出其在该赛事中打过的每张地图。“我的赛事”指你的主力队或青训队参加的赛事，不限级别。"
 
 #. Option in the menu
 #: Mail.cs
@@ -1885,11 +2014,6 @@ msgstr "转会消息"
 #: Mail.cs
 msgid "Once a week"
 msgstr "每周一次"
-
-#. Choice in the options menu, at most 28 letters
-#: Mail.cs Tournaments.cs
-msgid "Never"
-msgstr "从不"
 
 #. Choice in the options menu, at most 28 letters
 #: Mail.cs
@@ -2040,7 +2164,7 @@ msgid "Neither team has played a match yet."
 msgstr "两队都还没打过比赛。"
 
 #. Column title, at most 10 letters
-#: MatchReport.cs
+#: MatchReport.cs TopPlayerCards.cs
 msgid "Score"
 msgstr "比分"
 
@@ -2049,15 +2173,112 @@ msgstr "比分"
 msgid "They haven't met before."
 msgstr "两队此前从未交手。"
 
-#. Column title
-#: MatchReport.cs PlayerStatisticsTab.cs TeamPage.cs
-msgid "Tournament"
-msgstr "赛事"
-
 #. Column title, at most 32 letters
 #: MatchReport.cs
 msgid "Winner"
 msgstr "胜方"
+
+#: MvpCard.cs
+msgid "M"
+msgstr "M"
+
+#. {0} = number
+#: MvpCard.cs
+msgid "T{0}"
+msgstr "{0}级"
+
+#: MvpCard.cs
+msgid "First MVP award"
+msgstr "首个 MVP 奖项"
+
+#. {0} = run.Earlier + 1
+#. {0} = count
+#: MvpCard.cs TopPlayerCards.cs
+msgid "1 MVP award"
+msgid_plural "{0} MVP awards"
+msgstr[0] "{0}次MVP"
+
+#. {0} = names
+#: MvpCard.cs
+msgid "Before: {0}"
+msgstr "此前：{0}"
+
+#: MvpCard.cs
+msgid "Road to the title"
+msgstr "夺冠之路"
+
+#: MvpCard.cs
+msgid "Road through the tournament"
+msgstr "赛事征程"
+
+#: MvpCard.cs
+msgid "MVP of the map or match"
+msgstr "地图或比赛 MVP"
+
+#. {0} = run.Matches.Count
+#: MvpCard.cs
+msgid "1 match"
+msgid_plural "{0} matches"
+msgstr[0] "{0}场比赛"
+
+#. {0} = run.Kills
+#: MvpCard.cs
+msgid "1 kill"
+msgid_plural "{0} kills"
+msgstr[0] "{0} 击杀"
+
+#. {0} = run.Deaths
+#: MvpCard.cs
+msgid "1 death"
+msgid_plural "{0} deaths"
+msgstr[0] "{0} 死亡"
+
+#. Column title
+#. Column title, at most 12 letters
+#: MvpCard.cs PlayerInDepth.cs TacticResults.cs
+msgid "Map"
+msgstr "地图"
+
+#. Column title, at most 11 letters
+#. Column title, at most 10 letters
+#: MvpCard.cs PlayerInDepth.cs TacticResults.cs
+msgid "Rounds"
+msgstr "回合数"
+
+#: MvpCard.cs
+msgid "Kills–deaths"
+msgstr "击杀–死亡"
+
+#: MvpCard.cs
+msgid "Best map"
+msgstr "最佳地图"
+
+#. {0} = who, {1} = club, {2} = run.Name
+#: MvpEmails.cs
+msgid "{0} ({1}) is the MVP of {2}."
+msgstr "{2} MVP：{0}（{1}）"
+
+#. {0} = who, {1} = club, {2} = run.Name, {3} = run.Rating, {4} = run.KillsToDeaths, {5} = run.Maps
+#: MvpEmails.cs
+msgid "{0} ({1}) is the MVP of {2}, with an EMTV rating of {3} and a K/D of {4} on 1 map."
+msgid_plural "{0} ({1}) is the MVP of {2}, with an EMTV rating of {3} and a K/D of {4} over {5} maps."
+msgstr[0] "{2} 的 MVP 是 {0}（{1}），在 {5} 张地图中的 EMTV 评分为 {3}，K/D 为 {4}。"
+
+#: MvpEmails.cs
+msgid "It is their first MVP award."
+msgstr "这是其首个 MVP 奖项。"
+
+#. {0} = awards
+#: MvpEmails.cs
+msgid "They now have 1 MVP award."
+msgid_plural "They now have {0} MVP awards."
+msgstr[0] "现共获得 {0} 次 MVP。"
+
+#. Email
+#. {0} = run.Name, {1} = run.Nick
+#: MvpEmails.cs
+msgid "MVP of {0}: {1}"
+msgstr "{0} 的 MVP：{1}"
 
 #. Choice in the options menu, at most 28 letters
 #: Options.cs
@@ -2543,6 +2764,14 @@ msgstr "已退役"
 msgid "Free agent"
 msgstr "自由球员"
 
+#: PlayerCareer.cs StatisticsPage.cs
+msgid "Age"
+msgstr "年龄"
+
+#: PlayerCareer.cs TeamPage.cs
+msgid "Country"
+msgstr "国家"
+
 #: PlayerCareer.cs
 msgid ", in-game leader"
 msgstr "，兼任指挥"
@@ -2555,6 +2784,10 @@ msgstr "前 20 名，最高第 {0} 名"
 #: PlayerCareer.cs
 msgid "Top 20 of the year"
 msgstr "年度前 20 名"
+
+#: PlayerCareer.cs
+msgid "MVP awards"
+msgstr "MVP次数"
 
 #: PlayerCareer.cs
 msgid "Majors won"
@@ -2598,16 +2831,8 @@ msgid "Deaths per round"
 msgstr "每回合死亡"
 
 #: PlayerCareer.cs StatFilters.cs
-msgid "Rounds with 2+ kills"
-msgstr "单回合 2 杀及以上的回合数"
-
-#: PlayerCareer.cs StatFilters.cs
 msgid "Opening duels won"
 msgstr "首杀对决获胜"
-
-#: PlayerCareer.cs PlayerInDepth.cs StatFilters.cs
-msgid "Clutches won"
-msgstr "残局获胜"
 
 #: PlayerCareer.cs StatFilters.cs
 msgid "AWP kills per round"
@@ -2634,12 +2859,6 @@ msgstr "正在从近到远读取往年数据。每读完一年，表格就会增
 #: PlayerCareer.cs
 msgid "{0}\n{1} in {2} maps"
 msgstr "{0} 年\n{2} 张地图，评分 {1}"
-
-#. Column title, at most 8 letters
-#. Column title, at most 10 letters
-#: PlayerCareer.cs PlayerStatisticsTab.cs
-msgid "Year"
-msgstr "年份"
 
 #. Column title
 #: PlayerCareer.cs StatisticsPage.cs
@@ -2764,12 +2983,6 @@ msgid "Few rounds"
 msgstr "回合数较少"
 
 #. Column title, at most 11 letters
-#. Column title, at most 10 letters
-#: PlayerInDepth.cs TacticResults.cs
-msgid "Rounds"
-msgstr "回合数"
-
-#. Column title, at most 11 letters
 #. Column title, at most 8 letters
 #. Column title, at most 25 letters
 #: PlayerInDepth.cs StatisticsPage.cs TacticResults.cs WinRecord.cs
@@ -2787,12 +3000,6 @@ msgstr "平均"
 #: PlayerInDepth.cs
 msgid "These are grey because there are fewer than {0} rounds of each, so a little luck changes them a lot."
 msgstr "这些项目各自都不足 {0} 个回合，运气稍有变化就会大幅影响结果，因此显示为灰色。"
-
-#. Column title
-#. Column title, at most 12 letters
-#: PlayerInDepth.cs TacticResults.cs
-msgid "Map"
-msgstr "地图"
 
 #. Column title, at most 12 letters
 #: PlayerInDepth.cs
@@ -3404,16 +3611,10 @@ msgstr "各项最佳"
 msgid "Nobody with this role and age has enough maps. Pick another role or age, more events or fewer maps."
 msgstr "没有符合该角色和年龄且地图数达标的选手。请选择其他角色或年龄、更多赛事或更少的地图数。"
 
-#. {0} = listed.Count
+#. Button, at most 28 letters
 #: StatisticsPage.cs
-msgid "1 player"
-msgid_plural "{0} players"
-msgstr[0] "{0} 名选手"
-
-#. {0} = player.Age
-#: StatisticsPage.cs
-msgid "Age {0}"
-msgstr "{0} 岁"
+msgid "Player page"
+msgstr "选手页面"
 
 #: StatisticsPage.cs TacticResults.cs
 msgid "Attack"
@@ -3426,10 +3627,6 @@ msgstr "防守"
 #: StatisticsPage.cs
 msgid "Pistols"
 msgstr "手枪局"
-
-#: StatisticsPage.cs
-msgid "Titles"
-msgstr "冠军"
 
 #. {0} = listed.Count
 #: StatisticsPage.cs
@@ -3536,6 +3733,17 @@ msgstr "低于"
 msgid "The game's own steps, from low to high."
 msgstr "游戏中的情绪等级，从低到高排列。"
 
+#. Option in the menu
+#: StopSkip.cs
+msgid "No seat for a player back from loan"
+msgstr "租借归队的选手没有名额"
+
+#. Explanation under an option
+#. {0} = LoanSeats.Days
+#: StopSkip.cs
+msgid "Players of the main team and the academy whose loan ends within {0} days while the squad will be full."
+msgstr "主力队和青训队中，租借将在 {0} 天内结束而届时阵容已满的选手。"
+
 #: StopSkip.cs
 msgid "Crushed"
 msgstr "崩溃"
@@ -3595,6 +3803,11 @@ msgstr "你的承诺将于 {0} 到期（{1}）"
 #: StopSkip.cs
 msgid "mood is {0}, below {1}"
 msgstr "当前情绪为“{0}”，低于“{1}”"
+
+#. {0} = loan.End
+#: StopSkip.cs
+msgid "no seat after the loan, which ends on {0}"
+msgstr "租借于 {0} 结束后没有名额"
 
 #: StopSkip.cs
 msgid "Skip stopped"
@@ -3674,6 +3887,11 @@ msgstr "已替你处理 {0} 项"
 #: Summary.cs
 msgid "{0} to {1}, {2}."
 msgstr "{0} 至 {1}，共 {2}。"
+
+#. {0} = Amount(before), {1} = Amount(after)
+#: Summary.cs
+msgid "{0} to {1}"
+msgstr "{0} 至 {1}"
 
 #. Explanation
 #: Summary.cs
@@ -3940,6 +4158,69 @@ msgstr "暂无获奖记录。这里列出 Major、1 级和 2 级赛事冠军，�
 msgid "The game doesn't say which tournaments 1 older win was in, so it isn't listed."
 msgid_plural "The game doesn't say which tournaments {0} older wins were in, so they aren't listed."
 msgstr[0] "有 {0} 次早期夺冠未列出，因为游戏没有记录对应的赛事。"
+
+#. {0} = d.Year
+#: TopPlayerCards.cs
+msgid "Player of the year · {0}"
+msgstr "年度最佳选手 · {0}"
+
+#. {0} = d.Year
+#: TopPlayerCards.cs
+msgid "Runner-up · {0}"
+msgstr "第2名 · {0}"
+
+#. {0} = d.Year
+#: TopPlayerCards.cs
+msgid "Third place · {0}"
+msgstr "第3名 · {0}"
+
+#. {0} = d.Year
+#: TopPlayerCards.cs
+msgid "EMTV Top 20 · {0}"
+msgstr "EMTV前20·{0}"
+
+#. {0} = award.MatchMvps
+#: TopPlayerCards.cs
+msgid "1 match MVP"
+msgid_plural "{0} match MVPs"
+msgstr[0] "{0}场MVP"
+
+#: TopPlayerCards.cs
+msgid "Match MVPs"
+msgstr "比赛 MVP"
+
+#: TopPlayerCards.cs
+msgid "No MVP awards"
+msgstr "未获得 MVP"
+
+#: TopPlayerCards.cs
+msgid "3rd"
+msgstr "第3名"
+
+#: TopPlayerCards.cs
+msgid "Team finishes"
+msgstr "战队名次"
+
+#: TopPlayerCards.cs
+msgid "Majors, tier 1 and tier 2"
+msgstr "Major、1 级和 2 级"
+
+#: TopPlayerCards.cs
+msgid "Season statistics"
+msgstr "赛季数据"
+
+#. {0} = d.Year
+#: TopPlayerCards.cs
+msgid "Best rankings in {0}"
+msgstr "{0} 年最佳排名"
+
+#: TopPlayerCards.cs
+msgid "Opponent"
+msgstr "对手"
+
+#: TopPlayerCards.cs
+msgid "Kills and deaths"
+msgstr "击杀和死亡"
 
 #. Explanation
 #: Tournaments.cs

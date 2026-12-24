@@ -71,13 +71,16 @@ public static class Emails
     /// <param name="from">Who sends it. Get one from the game's EmailAuthorFactory, or leave it out for the club's board.</param>
     public static DataEmail Send(string subject, string body, EmailAuthor? from = null)
     {
-        var email = new DataEmail(from ?? EmailAuthorFactory.CreateBoardOfDirectorsAuthor(GlobalValues.DataTeam), true, null)
-        {
-            Subject = subject, Greetings = "", BodyBeforeContent = body, BodyAfterContent = "", Closing = "", IsActive = false, IsRead = false,
-        };
+        var email = Write(subject, body, from);
         DataEmails.Add(email);
         return email;
     }
+
+    internal static DataEmail Write(string subject, string body, EmailAuthor? from) =>
+        new(from ?? EmailAuthorFactory.CreateBoardOfDirectorsAuthor(GlobalValues.DataTeam), true, null)
+        {
+            Subject = subject, Greetings = "", BodyBeforeContent = body, BodyAfterContent = "", Closing = "", IsActive = false, IsRead = false,
+        };
 
     /// <summary>A name the player can click in an email.</summary>
     public static string Link(DataUser person) => LinkFormatter.Format(person, default);

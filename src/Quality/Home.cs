@@ -68,6 +68,7 @@ internal sealed class Home
             HomePanels.Add(Plugin.Id, id, title, column, sizes, () => IsShown(option), draw, order: order);
         HomeSize[] small = { HomeSize.Small }, medium = { HomeSize.Medium }, both = { HomeSize.Small, HomeSize.Medium };
         HomePanels.Arrange(Plugin.Id, () => IsArranged, () => _layout.Value, layout => _layout.Value = layout, StartLayout, turnOff: () => _arranged.Value = false);
+        MvpHome.Register();
         PageButtons.Add(Plugin.Id, "home", T("Edit Home"), HomePanels.Edit, () => HomePanels.CanEdit, ButtonColor.Cyan);
         HomePanels.Add(Plugin.Id, "coming", T("Coming Up"), HomeColumn.Middle, both, () => IsShown(_coming.On), _coming.Draw, _coming.State, -1);
         Add("season", T("Season"), HomeColumn.Left, small, _season, DrawSeason, 0);

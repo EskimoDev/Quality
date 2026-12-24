@@ -380,7 +380,30 @@ internal static class Shots
         return found.Count <= most ? found : found.Take(most).Append($"and {found.Count - most} more like these").ToList();
     }
 
-    private static bool Fits(TMP_Text text)
+    /// <summary>Whether every letter is drawn. TextMeshPro can leave out a whole line that is higher than its box, and the text is still in the object.</summary>
+    internal static bool IsWhole(TMP_Text text)
+    {
+        text.ForceMeshUpdate(true, false);
+        var info = text.textInfo;
+        var seen = 0;
+        for (var i = 0; i < info.characterCount; i++) if (info.characterInfo[i].isVisible) seen++;
+        return seen >= Regex.Replace(text.text, @"<[^>]+>|\s", "").Length;
+    }
+
+    /// <summary>Whether a word goes on in the next line. After a hyphen it may.</summary>
+    internal static bool BreaksWord(TMP_Text text)
+    {
+        text.ForceMeshUpdate(true, false);
+        var info = text.textInfo;
+        for (var i = 1; i < info.characterCount; i++)
+        {
+            var (last, next) = (info.characterInfo[i - 1], info.characterInfo[i]);
+            if (last.isVisible && next.isVisible && last.lineNumber != next.lineNumber && last.character is not ('-' or '–')) return true;
+        }
+        return false;
+    }
+
+    internal static bool Fits(TMP_Text text)
     {
         // A text box scrolls. Text that sizes itself only gets so small.
         if (text.enableAutoSizing && !string.IsNullOrWhiteSpace(text.text)) return text.overflowMode != TextOverflowModes.Ellipsis || !text.isTextTruncated;

@@ -112,10 +112,9 @@ public static class GameEvents
             TeamButtons.Clear();
             PlayerTabs.Forget();
             TopPlayerEmails.Forget();
-            RecentMatches.Forget();
-            InDepth.Forget();
+            EmailCards.Forget();
             Statistics.Forget();
-            PlayerSearch.Forget();
+            ForgetNumbers();
             return;
         }
 
@@ -130,12 +129,26 @@ public static class GameEvents
                 Waiting.Clear();
                 Skips.Forget();
                 GamePages.Forget();
+                EmailCards.Forget();
+                ForgetNumbers(); // Going back to a backup never passes the main menu. Statistics does this itself, as it has to know whether a career was open.
                 Raise(CareerOpened, handler => handler());
                 return;
             }
         }
         // Anything a handler adds waits for the next frame.
         for (var left = Waiting.Count; left > 0 && Waiting.TryDequeue(out var send); left--) send();
+    }
+
+    /// <summary>Lets go of what was worked out or read for a career that is closed. Nobody asks for it again, and it is several megabytes.</summary>
+    private static void ForgetNumbers()
+    {
+        RecentMatches.Forget();
+        InDepth.Forget();
+        PlayerSearch.Forget();
+        Seasons.Forget();
+        Ratings.Tournament.Forget();
+        SquadSeasonPatch.Forget();
+        CareerFile.CloseAll();
     }
 
     internal static void Finished(DataMatch match)

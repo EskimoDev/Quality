@@ -14,7 +14,7 @@ internal static class HomeEditorTests
 {
     private const string Mod = "eskimodev.quality";
     private const string Organization = "game.organization", Today = "game.today", Results = "game.results", Ranking = "game.ranking";
-    private const float Slid = 0.4f; // Longer than the panels take to their places.
+    internal const float Slid = 0.4f; // Longer than the panels take to their places.
 
     private static string Card => IdOf(First);
 
@@ -43,7 +43,7 @@ internal static class HomeEditorTests
     /// <summary>Opens the edit mode on the start layout, with one panel of the tests' own beside the game's.</summary>
     private static IEnumerable<Wait> Edited(Func<(float[] Middles, float Top), IEnumerable<Wait>> run) => Arranged(() => Open(run));
 
-    private static IEnumerable<Wait> Open(Func<(float[] Middles, float Top), IEnumerable<Wait>> run)
+    internal static IEnumerable<Wait> Open(Func<(float[] Middles, float Top), IEnumerable<Wait>> run)
     {
         Set(Mod, "RankingGraphOpen", false); // So the game's own list has to be there.
         (_drawn, _clicked) = (0, 0);
@@ -88,7 +88,7 @@ internal static class HomeEditorTests
     private static Vector2 At(float x, float y) => OnScreen(HomeGrid.Layer!.TransformPoint(new Vector3(x, -y)));
 
     /// <summary>Where to press a panel that starts at a place, and where to let go so that it starts there.</summary>
-    private static Vector2 In(int column, int place) => At(HomeGrid.PlaceOf(column, place, 1).x + 150f, place * 200f + 80f);
+    internal static Vector2 In(int column, int place) => At(HomeGrid.PlaceOf(column, place, 1).x + 150f, place * 200f + 80f);
 
     private static Vector2 Bar => At(300f, -60f);
 
@@ -96,7 +96,7 @@ internal static class HomeEditorTests
 
     private static RectTransform CardOf(string id) => Named($"Card {id}").FirstOrDefault() ?? throw new TestFailed($"there is no card for {id}");
 
-    private static void Drag(Vector2 from, Vector2 to, bool letGo = true)
+    internal static void Drag(Vector2 from, Vector2 to, bool letGo = true)
     {
         HomeEditor.Press(from);
         HomeEditor.Move((from + to) / 2f);
@@ -106,7 +106,7 @@ internal static class HomeEditorTests
     }
 
     /// <summary>A real click, which goes to whatever is in front.</summary>
-    private static void TapOn(RectTransform rect)
+    internal static void TapOn(RectTransform rect)
     {
         var at = MiddleOf(rect);
         Tap(at.x / Screen.width, 1f - at.y / Screen.height);
