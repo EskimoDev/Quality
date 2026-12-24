@@ -1,6 +1,6 @@
 ---
 title: Events and saved data
-nav_order: 7
+nav_order: 5.5
 ---
 
 # Events and saved data
@@ -75,7 +75,7 @@ Saved.Value.Wins++;
 
 - **Each career has its own.** A career without any starts with a new `Notes`.
 - **It is written when the game saves**, next to that save. Quit without saving and your changes are gone too, just like the career's.
-- **The game's backups include it.** Going back to one brings your data back with it.
+- **The game's backups include it.** Going back to one brings your data back with it. While another program holds your file, the backup isn't restored and the player is told why.
 - **It can't break a save.** The game writes the career first, and your data goes in a file of its own: `Mods/my.mod.id.json` in the career's folder.
 - **Keep ids, not game objects.** The data is stored as JSON, so save `player.Id` rather than the player.
 - **Make one per mod**, when your mod loads. Ids that differ only in capital letters count as the same id. `Value` throws in the main menu, because no career is open there.

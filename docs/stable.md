@@ -68,7 +68,7 @@ Not covered: the game's own types, such as `DataTeam`, what a game update breaks
 - `Ratings.InTournaments`
 - `TeamStats`: everything
 - `Rankings`: `History` and `Preview`, with `RankingMonth` and `Outlook`
-- `HomePanels`, `HomeColumn` and `MatchPanels`: everything except `HomePanels.AddInsteadOfOrganization` and `HomePanels.AddRankingTab`
+- `HomePanels`, `HomeColumn` and `MatchPanels`: everything except `HomePanels.AddInsteadOfOrganization`, `HomePanels.AddRankingTab`, `HomePanels.Arrange`, `HomePanels.Edit`, `HomePanels.CanEdit` and what has a `HomeSize`
 - `Panel`: `Table`, `Row`, `Numbers`, `Bars`, `Graph`, `Note`, `Button` and `Space`
 - `Column`, `Tone` and `Cell`: everything except `Cell.Number`, `Cell.Flag`, `Cell.TournamentLogo`, `Cell.Honour` and `Cell.Portrait`
 
@@ -87,10 +87,14 @@ These are new, or Quality doesn't use them itself, so they are less proven. You 
 - **Newer events:** `GameEvents.Left`, `Retired`, `Injured` and `TournamentFinished`, with `Departure`
 - **[Calls on a later day](events#do-something-on-a-later-day)** `Later` and `LaterCall`
 - **[Key events on Home](events#add-a-line-to-key-events-on-home)** `KeyEvents.Add`
+- **[Sizes on Home](stats#sizes-on-a-home-that-players-arrange):** `HomePanels.Add` with sizes, `HomePanels.Room` and `HomeSize`
 - **[Waiting for a free page](menu#hotkeys-and-screen-buttons):** `GamePages.WhenFree`
-- **Newer parts of the menu:** `MenuPage.Panel`, `MenuPage.WindowAction`, `MenuPage.Choices` and `MenuPage.StatusWithTone`
-- **[The scout's report](career):** `ScoutReports.LeftOut`
-- **Newer parts of a panel:** `SortedTable`, `Sorting`, `Cell.Number`, `BarChart`, `CheckRow`, `Buttons`, `Graph` with `GraphPoint`, `StatBars` with `StatBar`, `Timeline` with `TimelineRow`, `TimelineBar` and `TimelineLegend`, `Profile`, `Trophies`, `Photos`, `Faces`, `Tabs`, `Results` with `MatchResult`, `Dropdown`, `Card`, `Box`, `Cell.Flag`, `Cell.TournamentLogo` and `Cell.Honour`
+- **Panels in the menu, and newer parts of a window:** `MenuPage.Panel`, `WindowAction`, `StatusWithTone` and `Choices`
+- **[The scout's report](career#overriding-the-games-decisions):** `ScoutReports.LeftOut`
+- **Newer parts of a panel:** `SortedTable`, `Sorting`, `Cell.Number`, `BarChart`, `Rows`, `CheckRow`, `Buttons`, `Graph` with `GraphPoint`, `StatBars` with `StatBar`, `Timeline` with `TimelineRow`, `TimelineBar` and `TimelineLegend`, `Profile`, `Trophies`, `Photos`, `Faces`, `Tabs`, `Results` with `MatchResult`, `Dropdown`, `Dropdowns`, `Card`, `Columns`, `Scroll`, `ScrollingTable`, `LongTable` with `LongRow`, `Tiles`, `Versus` with `VersusBar`, `Box`, `Cell.Flag`, `Cell.TournamentLogo` and `Cell.Honour`
+- **[Your own part in a game page](stats#in-place-of-a-part-of-the-games-pages):** `GameParts`, `GamePart` and `FilledPart`, and `GamePages.OpenPlayerStatistics`
+- **[Players and teams by time, tier and LAN](stats#players-and-teams-by-time-tier-and-lan):** `Statistics`, `StatsQuestion`, `StatsAnswer`, `PlayerLine`, `TeamLine`, `PlayerEvent`, `EventTiers` and `EventPlace`
+- **[Names in the menu on the left](stats#names-in-the-menu-on-the-left):** `MenuSections`
 - **Training for the role:** `Training.Fill` with `forRole`
 - **[Finding players](career#find-players-the-fair-way)** `PlayerSearch`, `PlayerQuestion`, `PlayersFound`, `FoundPlayer`, `PlayerRoles` and `PlayerOrder`
 - **[Other languages](translations):** `Translations` and `Phrase`
@@ -105,6 +109,7 @@ Quality uses only what is public, so a few things are public just for that. They
 - **The Contracts window:** `ContractRenewals` and everything in it
 - **Organization on Home:** `HomePanels.AddInsteadOfOrganization` and `Cell.Portrait`. Only one panel can be in that place
 - **Tabs beside the ranking on Home:** `HomePanels.AddRankingTab`
+- **Home that players arrange:** `HomePanels.Arrange`, `HomePanels.Edit` and `HomePanels.CanEdit`. Only one mod can turn it on, and the form of a saved layout may still change
 - **Small helpers:** `GamePages.Current`, `GamePages.IsCovered`, `GamePages.Refresh`, `Invitations.BothTeamsMayEnter`, `Money.NameOf`, `OnlyIf.IsSet` and `OnlyIf.Holds`
 
 `CareerFile` and `Plugin.Load` are public only because C# and the loader need them to be.

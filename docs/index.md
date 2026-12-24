@@ -5,11 +5,48 @@ nav_order: 1
 
 # Quality
 
-A mod for Esports Manager 2026 that stops routine prompts interrupting Continue and skip-day. It comes with **QualityLib**, a library other mods can use for an options menu, automatic answers and more.
+An all-in-one quality-of-life mod for Esports Manager 2026, in the game's own look. It adds ratings, statistics and new pages, answers routine prompts if you want it to, and makes the game faster. It comes with **QualityLib**, a library other mods can use for an options menu, pages, tables, automatic answers and more.
 
-- **Playing with it?** Read [Options for players](players).
-- **Making a mod?** Start with [Your first mod](getting-started).
-- **Updating a mod?** See [What stays stable](stable) in QualityLib.
-- **A coding agent?** Read [For coding agents](agents) first.
+![Quality's options](assets/menu-skip-day.png)
+
+## You play with it
+
+1. Install it. The [readme](https://github.com/EskimoDev/Quality#install) has the steps.
+2. Start the game and open **Settings**, then **Quality**.
+3. Read what you want to know more about:
+
+- [Options for players](players): every option, page and cheat, and [how to report a problem](players#reporting-a-problem).
+- [Correct a translation](correct-a-translation): fix a word in your language.
+
+## You make a mod
+
+1. [Your first mod](getting-started): what you need, and a template that works.
+2. [Which part do I need?](elements): from what you want to do to the right part.
+3. Copy the example from the page it sends you to.
+
+**What the player sees**
+
+- [Options menu](menu): options, windows, messages and hotkeys, and the tables and graphs you can put in them.
+- [Ratings, rankings and panels](stats): the game's numbers, panels on Home, emails, and pages of your own.
+- [The game's own parts](native): copies of the game's buttons, tables and windows that you place yourself.
+- [Other languages](translations): your texts in the player's language.
+
+**What your mod does**
+
+- [Prompts and days](prompts): answer chats, invitations, offers and emails, and act before or after a day.
+- [Events and saved data](events): know what happened, and keep data with each career.
+- [Changing the career](career): money, skills, match results, training, and finding players.
+
+**Before you share it**
+
+- [Test tools](test-tools): try your mod in a second copy of the game.
+- [What stays stable](stable): what you can rely on in the next version.
+
+**If you want to know more**
+
+- [How it works](how-it-works): the inside of the game, for changing QualityLib or repairing it after an update.
+- [For coding agents](agents): the rules, and where to find things.
+
+## Good to know
 
 Built against game version 1.1.4.8. Licensed under [MIT](https://github.com/EskimoDev/Quality/blob/main/LICENSE), so you can use it in your own mods as long as you keep the copyright notice. This is an unofficial fan project, not affiliated with the game's developer.

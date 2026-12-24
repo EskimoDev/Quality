@@ -43,13 +43,17 @@ A watched match is a real simulation in `SimMod.dll`. Every bullet, grenade and 
 
 In a skipped match the tactic has no effect. `MatchAIGenerator` works out the round, and then `QuickMatchTacticsRecorder.Record` picks a random tactic from a strategy for that side and purchase. It leaves `opponentTacticId` empty. The page therefore counts a round only if its map was watched (`MapRecord.CountsAsLiveSim`) or it names the opponent's tactic. The second check is for a map you leave early, which the game can mark as skipped as a whole.
 
+## Tournament MVP sponsor goals
+
+`DataTournament.Finish` chooses the winner's MVP before `EntityStats.SetPlace` records the placement and calls `TournamentMVPQuest.OnStatsUpdated`. The goal checks the current starting five. QualityLib adds a step after that callback if the game added none, the tournament fits the goal, and the MVP played for your main team and is still in its `FullSquad`, the list the MVP news uses. The academy has its own list. The step goes through `Quest.Current`, so completion and claiming use the game's own code.
+
 ## Offers
 
 `OfferResponseEngine` answers the player in three places: a club about a bid, a person about a contract, and a club about the player's asking price. Talks keep a running score in `ContractOffer.Points`, where 5 is a yes and -5 a no. An offer that meets the other side's own latest quote is always taken, so QualityLib makes the offer its own quote and switches off the outright refusals while that one answer is worked out. When selling, a price far above market value is refused before the talks, and a club that agrees still backs out if it can't pay, so both are adjusted for that answer too.
 
 `TransferOfferPopup.InitByOffer` uses a positive `CounterOffer` for the fee. In a contract reply that figure is a wage, but `ContractOfferPopup.InitByOffer` passes the old salary to `SetupWindow`. QualityLib changes the arguments there. It also uses an outstanding wage or length demand, or raises a short term to the minimum the player checks when answering. The loan term is fixed. The first contract after a transfer still starts with a blank wage.
 
-Bulk renewals use the same first offer as `ContractOfferPopup.CreateOffer`. Its full-time length is 3–60 months and the wage limit is twice the main wage budget. `ValidateInputs` turns down a wage over that limit with a warning and doesn't lower it, so the bulk window leaves that person out too. The game's window would send an offer of $0, and the bulk window doesn't. Academy players stay in the academy. The market column uses the base `ComputeWage` used by `ScoutAdvisor`, before its term adjustment and scout estimate. On payday `UserEventEngine.PayAcademyWages` takes the academy's wages from `DataFinances.Academy`, and `FinancesEventEngine.CoverAcademyWageDebt` then takes whatever is missing there from the club's `WageBudget`. So the two only have separate budgets while the academy's purse has money.
+Bulk renewals use the same first offer as `ContractOfferPopup.CreateOffer`. Its full-time length is 3 to 60 months and the wage limit is twice the main wage budget. `ValidateInputs` turns down a wage over that limit with a warning and doesn't lower it, so the bulk window leaves that person out too. The game's window would send an offer of $0, and the bulk window doesn't. Academy players stay in the academy. The market column uses the base `ComputeWage` used by `ScoutAdvisor`, before its term adjustment and scout estimate. On payday `UserEventEngine.PayAcademyWages` takes the academy's wages from `DataFinances.Academy`, and `FinancesEventEngine.CoverAcademyWageDebt` then takes whatever is missing there from the club's `WageBudget`. So the two only have separate budgets while the academy's purse has money.
 
 `GlobalValues.CurrentDate` is also a clock: it moves on by minutes while a career is open. Compare days with `CurrentDate.Date`.
 
@@ -57,6 +61,8 @@ Bulk renewals use the same first offer as `ContractOfferPopup.CreateOffer`. Its 
 
 `CreateContractOffer` puts each offer in `DataOffers.ContractOffers` and writes an outgoing email carrying the offer's ID. The offer goes in first, and `EmailAuthorFactory.Create` throws if the player or their team has no `Nick`. The bulk window leaves those people out. If the email still fails, it takes the offer out again and doesn't count it as sent. `CreateContractOffer` leaves morale alone when it sends. `TickDueContractOfferReplies` checks each offer's own reply date and can answer several in one day. `OfferResponseEngine` can add a refusal to `DataOffers.BanPlayers`. It stops the game's next offer until that ban expires.
 `ContractOfferPopup.CreateOffer` starts a fresh offer for personal terms and carries over only the agreed transfer fee. It carries the last counter-offer forward only within the personal talks.
+
+`MemberContract.NewContract` saves whole months and overwrites the old end date when a loan starts. For a new loan from your club or academy, QualityLib keeps the old end date and the loan's start day with the career through `CareerData`. `LoanEngine.ProcessLoanReturn` handles both scheduled and early returns. After it restores the parent contract, QualityLib puts back the days that were left, keeping the game's date if those days would give less than a month. Returns, sales, releases and retirements clear the note. An extension or a loan of a loan uses the game's dates because it replaces the loan and its parent details.
 
 ## Fixed monthly costs
 
@@ -78,6 +84,55 @@ They are also checked at the end of each day, after the `DayAdvance.After` handl
 A portrait (`HomeTeamMember`) gets a red or yellow ring from its player's line, and a white one without.
 
 **Squad ratings instead of the squad pictures** hides `orgRt` and its title, and puts copies of the line objects around the table. It doesn't move them, because `SetupOrg` fails on a line that is already gone. The words and colours of the lines are part of what decides whether the panels are drawn again, so they follow when the game fills Home on the same day. If a part isn't where it should be, the game's own view stays and the log says so once.
+
+## Matches on an arranged Home
+
+`HomeMatches` draws the middle of Home again for fixed places. It shows the matches that `HomeWindow_rd2.SetupMatches` shows:
+
+- **Today** is `GlobalValues.TodayMatches`. The game only makes rows for the ones that aren't over. Quality keeps those that are and shows their score. Names come from the game's `Abbreviate`, and stages from `EmailsDatabase.GetMatchTypeName`.
+- **The featured match** is the main team's first match that isn't over, or else the one with the most ERS points of both teams together. The academy doesn't count for this. Without one, Quality looks for the club's next match in the brackets, because the game only makes a match on its day.
+- **The results** are `recentMatchesList`, which the game has already filled with the last days and draws from the end. So nothing goes through the matches of the whole career.
+
+The camera sign is only there if `MatchWatch.CanWatch` says so, and calls `MatchWatch.Start`.
+
+A list that is higher than its place scrolls. `ImageLoader.Init` loads a picture at once, also where nobody can see it, so rows and lines of matches are only drawn when the player scrolls to them. `Panel.DrawSeen` checks that in every frame.
+
+On an arranged Home, **Loan watch** looks at the loans each day if the layout has its panel, whatever its own switch says.
+## An arranged Home
+
+When a mod calls `HomePanels.Arrange`, a layer (`HomeGrid`) lies over the three columns of `HomeWindow_rd2`. It has two pages of three columns with four places each. A place is 520 by 200, and its position comes from the page's own columns. The next task and the tournaments above stay as they are.
+
+- **The columns** turn invisible with a `CanvasGroup`, but stay switched on. `SetupMatches` works out the number of recent results from the middle one, and uses all of its parts without a check.
+- **The game's own parts** are never destroyed. `orgRt` with the key events, the ranking, the practice matches and the upcoming tournaments move into their places. One that isn't on Home waits on an invisible shelf.
+- **After every `Renew`**, also while days are skipped, the parts are put in order again, as the game has changed their heights and switched some on. The panels are only drawn again when something they show has changed.
+- **The lights** behind the featured match go out. One frame after `SetupMatches`, `SetFeaturedLights` checks whether `featuredMatch` is switched on, and turns them off itself if it isn't.
+- **The second page** is drawn when it is first shown.
+- **Columns that scroll** are the other way to arrange Home. A saved layout then starts with the word `scroll`. Each column is a `ScrollRect` of its own, there is only one page, and a panel is drawn once its column is scrolled to within a place of it.
+- **The mouse wheel:** Unity gives it to the list under the mouse, also when that list is at its end. The lists on an arranged Home therefore have a `scrollSensitivity` of 0, and `HomeGrid.Turn` decides. A list that can still move that way comes first, then its column. With fixed places the page turns, but only with a new turn of the wheel. The game's own lists get their speed back when Home isn't arranged.
+
+Until the player has changed something, the layout is worked out each time and not saved: the one to start with, and on the second page the other panels that are on. The first change saves what is there then, so **Loan watch** is there without loans too.
+
+When Home isn't arranged, in the tutorial, or if a part can't be found, every part goes back to its old parent, order, anchors and size. `Renew` then runs once more, so the game fills its own page. The columns are found once for each page object, before anything moves, because the parts in them lead there.
+
+### The edit mode
+
+`HomePanels.Edit` opens it (`HomeEditor`). It is one object beside the layer, and closing destroys that object.
+
+- **Clicks** land on a clear layer over the places, so the panels don't get them. Quality reads the mouse itself in every frame, and turns it into the units of the layer.
+- **While a panel is dragged**, only what is already drawn moves. When the place under it changes, `HomeLayout.Drop` works out the new layout, always from the one before the drag. The setting is only written when you let go.
+- **The page turns during a drag** with the wheel, at the top or bottom edge and over a dot, all through `HomeEditor.TurnPage`. From the press on, only the edit mode reads the wheel. After a turn, the edge does nothing until the mouse has left it, and calling the drag off shows the page it began on.
+- **After a change**, only a panel that is new or has another size is drawn. **Today's matches** is drawn again too when the featured match comes or goes, because it leaves that one out while it has its own panel.
+- **One screen or columns that scroll** is part of the layout, so undo covers it. After a switch the edit mode is built again, as its outlines are drawn for one of the two.
+- **In columns that scroll**, all panels are drawn while Home is edited. The outlines are in a box for each column, which cuts them off and follows the column in every frame. Points on the screen are turned into places with `HomeGrid.ScrollOf`.
+- **The cards** are copies, so the game's own parts stay on their shelf until the panel is let go on Home.
+- **Continue and skip** both call `CalendarController.ClickContinue`. Quality stops it while Home is edited.
+- **If Home is filled again** and its panels are drawn anew, a drag is called off and the edit mode goes on with the new ones. Another page, a day that starts or an error closes it. A panel in the hand goes back to its place first.
+
+## Closing the academy
+
+`CloseOwnAcademyRefusal` and `CloseOwnAcademy` both read the club's operating budget after checking for deals. Just for those reads, QualityLib returns the total of all five academy budgets plus any positive club operating money. The game's deal checks and the cost shown in its confirmation still apply.
+
+The game books the full fee to the academy. Before `SweepAcademyPurseIntoClub`, QualityLib uses `TransferAcademyFunds` to cover a deficit from the club's operating budget. The game sweeps a surplus to the club's unallocated money as usual. QualityLib clears offsetting academy balances when the total is zero, which the game would skip.
 
 ## Academy age
 
@@ -103,7 +158,7 @@ Hotkeys are read from DOTween's `Update`. Several game windows check Escape in t
 
 ## Copying the game's interface
 
-[`NativeUi`](native) looks up a part on one of the game's pages, open or not, and copies it into a holder that is switched off, so nothing in it wakes up. There it takes out every script that isn't Unity's own, except the few that do the work, such as `StyledDropdown` and `DiagramWithGradLine`. Clicks get a new event, because a copied one still calls the original. The cleaned copy is kept, and later parts are made from it, also in the main menu.
+[`NativeUi`](native) looks up a part on one of the game's pages, open or not, and copies it into a holder that is switched off, so nothing in it wakes up. There it takes out every script that isn't Unity's own, except the few that do the work, such as `StyledDropdown` and `DiagramWithGradLine`. Clicks get a new event, because a copied one still calls the original. The cleaned copy is kept, and later parts are made from it, also in the main menu. The first copy takes the longest, so `GameParts` has the ones for Statistics made ahead, one in a frame, once Home has been open for a second.
 
 The sources are fields where possible, such as `SettingsWindow._musicSlider`, `StatisticTeams._rows` and `PopupCreator._notification`. If one is gone after an update, only that part is drawn instead.
 
@@ -182,6 +237,7 @@ The button itself doesn't check the squad or the money. `TickDueTransfers` check
 
 - `MemberContract.History` gets an entry when someone changes clubs, not for a renewal. `Departures` gets one when they leave without a new club. `TransferDate` is the day it happened in both, and `TeamOutput` the club they left. The end of a loan is an entry in `History` too.
 - The contracts a career starts with aren't in `History`, and their start dates are made up.
+- A signing for the academy has `ToAcademy` set and the club in `TeamInput`. `ResolveDestinationTeamId` looks up the academy the club has now, and answers with the club itself if it has none. After an academy closes, the Roster tab goes by the team they left instead.
 - A move between a club and its academy isn't noted anywhere. The Roster tab then only has the monthly line-ups to go by.
 - The game doesn't note who was benched either. The Roster tab takes that from the same line-ups, and from `MainSquad` for the current month. In the month someone came or left, a line-up without them says nothing, because the tournament can have been before or after.
 
@@ -211,7 +267,13 @@ The game keeps old tournaments on disk and takes about half a second to open a y
 Asking for history during the first season still leaves that season to be read after New Year.
 The game keeps only one past year open at a time (`GetMaxColdChunks`), so a question that crosses New Year opens two and closes them again. `Seasons` takes everything from a year in one go, then works through its tournaments for at most 4 milliseconds a frame. Opening a year is a single call and still holds up one frame. The game keeps no old line-ups. They come from `PlayersStats` of each tournament, which has every player's team and maps.
 
+`Statistics` keeps every tournament of a finished year in `Mods/eskimodev.qualitylib.statistics.json`, with the numbers of its players and teams, so it doesn't have to open that year again. Last year is read behind the loading screen when a career is opened from the main menu, or at the end of a day. That takes about a second, once a year. Older years are read when a page asks for them. This year is added up ahead for at most 2 milliseconds a frame, but not while a day passes. Listing its tournaments is a single call and can take longer.
+
+A year goes into that file once its tournaments are over, or in February at the latest. After installing, QualityLib looks for watched maps one month further back each day. They change ratings, so no year is kept until that has gone back a whole year, and kept years are read again if it starts over. Going back to an older save forgets the years that haven't happened yet. A file that can't be read is made again.
+
 The game adds up players by tournament only, so `Ratings.InLastDays` goes through the maps of each match (`MapOverallRecord._playerStats`). It reads each match once, for at most 10 milliseconds when asked and 4 in each frame after that. Matches and maps are in a file for each month, and opening one holds up a frame.
+
+The game's totals don't say which maps were watched, so QualityLib keeps what each watched map adds to a rating. `CloseWatchedMatch` saves the career before mods hear of the result. Today's matches are therefore looked through again when a career opens, and one that is missing is added.
 
 `InDepth` goes through the same maps for **In depth** on the career page, from now back in time. `MapRecord.AddRoundStats` adds each round to the player's map. It keeps rounds won by side (`_statsBySide`) and by purchase (`_roundPerformanceByType`), the first kill and first death by side (`EntryStats`) and clutches by the number of opponents. Kills, damage and KAST are for the whole map, and `RoundPerformance.Kills` is never filled in, so there can't be a rating for a side or for pistol rounds. In a skipped match the time to a kill is a random number and no kill is a trade. It opens one month at a time with ten frames in between, works for at most 8 milliseconds a frame, and stops when the page draws something else.
 
@@ -223,7 +285,7 @@ Mod pages use the game's back history. Escape closes an open dropdown first, the
 
 `DayScreenPresenter.ShowOutcome` opens Home after a skip of more than one day, even if Home is already open. The game still fills Home again and scrolls to the top. If the page name and its argument are the same afterwards and `_historyBack` gained one entry, QualityLib takes that entry off.
 
-A player's page keeps its objects after it closes. `Player.Init` fills it and then calls `SwapWindow`, as each click on a tab does. The Career button is a copy of the Statistic tab, made after the first of those calls. Titles, places and MVP awards are in `EntityStats._careerHonours`, and the yearly top 20 is in `PlayerOfYearEngine._topHistory`. That list is complete before the emails about it are sent, so `IsPlaceAnnounced` decides what may be shown.
+A player's page keeps its objects after it closes. `Player.Init` fills it and then calls `SwapWindow`, as each click on a tab does. The Career button is a copy of the Statistics tab, made after the first of those calls. Titles, places and MVP awards are in `EntityStats._careerHonours`, and the yearly top 20 is in `PlayerOfYearEngine._topHistory`. That list is complete before the emails about it are sent, so `IsPlaceAnnounced` decides what may be shown.
 
 `_careerHonours` has first to third places and MVP awards, but no fourth places. Those are in `TournamentStats.Place` of each player in the tournament, so they are noted while a past year is read. A year read by an older version is read once more for them.
 
@@ -249,15 +311,17 @@ The game seeds its dice for each day, so the same career always plays out the sa
 
 A price depends on the date, contract, age, roles, skills, results, titles, a wish to leave, the price list, the club's budget and ranking points, and the rank in the club. Many of those are fields the game writes directly, so no hook can say when one changes. `Speed.FasterScouting` therefore remembers ranks and ratings for one pass only, and `TransferCost` only within one price. A pass is a single call in one frame. The next one starts empty, and nothing is remembered while a day passes. Only calls from `GetDisplayPriceCached` get a remembered answer. The rows on screen and deals always ask the game.
 
-Use `bench days 28`, `bench load 2`, `bench save 3`, `bench pages`, `bench scouting 10` and `bench frames 30` from the [test tools](test-tools) to measure.
+What `GameParts` has drawn on Statistics or a player's page stays there when the player leaves, and is only shown again if nothing it depends on has changed. Each time Statistics opens, the game fills and sorts its own two lists of all teams and players (`FillTeams`, `FillPlayerStatContexts` and `Renew`). While a mod's page covers them, `CoveredLists` leaves that out. When the game's page comes back, it calls `Init` of both once, or the game does so itself as the page opens. On a player's page, `PlayerStatsView.Setup` fills `TournamentHistoryListView` by opening every year the player has played in. In a career of seven years that took three seconds for each player. `CoveredHistory` leaves that list and the list of matches out while a part covers them, and has the game fill them when its own tab comes back.
 
-Changes that only cheats need, and those for `Left`, `Retired`, `Injured` and `TournamentFinished`, are attached the first time a mod subscribes to their event, not at startup.
+Use `bench days 28`, `bench load 2`, `bench save 3`, `bench pages`, `bench scouting 10`, `bench statistics` and `bench frames 30` from the [test tools](test-tools) to measure.
+
+Changes that only cheats or the `Injured` and `TournamentFinished` events need are attached on first use. The loan fix uses `Left` and `Retired` from startup.
 
 ## Saving
 
 `SlotController.AutoSave` builds a list of files and `SaveWriter` writes them on a thread of its own. If one file fails, the whole save fails, so QualityLib never adds to that list. It copies each mod's data in `SaveWriter.Enqueue` and writes it at the end of `SaveWriter.Run`, if the game's own files were written. Never patch `SaveWriter.Write`: the loader swallows an error in a patched function, and the game needs that error to tell the player and to save the same matches again next time.
 
-`BackupStorage` copies every file in the career's folder and puts them all back, so files next to the save are included. `SlotController.GetCurrentSlotPath` is a storage key, not a folder. Use `BackupStorage.GetSlotPath`.
+`BackupStorage` copies every file in the career's folder and puts them all back, so files next to the save are included. It stops at the first file it can't replace, with the career half restored. So before `SlotController.Restore` begins, QualityLib checks whether another program holds a mod's file. If so, nothing is restored and a message says which file it is. `SlotController.GetCurrentSlotPath` is a storage key, not a folder. Use `BackupStorage.GetSlotPath`.
 
 ## Where events come from
 
@@ -276,8 +340,8 @@ Changes that only cheats need, and those for `Left`, `Retired`, `Injured` and `T
 |---|---|
 | `CalendarController.AutoSaveMeasured` from `NextDay.MoveNext` | Saves after Continue. With the option on, keep the 1st, 4th, 7th and every third day after that, and keep every month change. |
 | `CalendarController.AutoSaveMeasured` from `NextDayLoop.MoveNext` | Saves when a skip stops. Always keep it. |
-| `PopupStartDebugMatch.StartSimulation` | Saves the match flags after starting the watched scene. Keep this recovery point. |
-| `MatchesEngine.EndMatch` | Saves a completed result, including quick results and forfeits. Keep the result and its changes to the career. |
+| `PopupStartDebugMatch.StartSimulation` | Saves the match flags after asking to open the watched scene. **One save per match** can leave this out. |
+| `MatchesEngine.EndMatch` | Saves a completed result, including quick results and forfeits. **One save per match** can leave this out when the same skip step saves the result again. |
 | `MatchesEngine.CloseWatchedMatch` | Saves after recording a watched result and any maps the game finishes for you. Keep it. |
 | `HomeSkrimInvite.StartMatch` | Saves when starting a practice match. Keep this recovery point too. |
 | `BackToMainMenuBtn.OnClick` | Saves before leaving the career. Always keep it. |
@@ -289,7 +353,13 @@ QualityLib skips the measured save only in the single-day coroutine. Direct save
 
 Back to Main Menu calls `AutoSave` before it starts changing scenes. That save includes any omitted days. QualityLib lets the button and the scene change run as usual.
 
-On quit, QualityLib gives an omitted save up to 10 seconds. It checks the day and the writer between frames, reuses a save that covers the omission, or calls `AutoSave` once the career and writer are idle. Then the game's own quit handlers take over, including cloud sync. If the save fails or runs out of time, QualityLib logs it and hands quit back to the game.
+On quit, QualityLib gives an omitted save up to 10 seconds. It checks the day and the writer between frames, reuses a save that covers the omission, or calls `AutoSave` once the career and writer are idle. Then the game's own quit handlers take over, including cloud sync. If the save fails or runs out of time, QualityLib logs it, keeps the game open and asks: try again, keep playing or quit without saving. Closing the game again while the question is open also quits without saving, and so does a question that can't be shown, so the game can always be closed.
+
+## One save per match
+
+`Speed.OneSavePerMatch` starts off. A quick result saves once in `EndMatch`. A watched match first saves its starting flags in `StartSimulation`, then saves when the game closes the match. `EndMatch` records your result and `CloseWatchedMatch` saves the watched-result path. The option skips the starting save for a new match of your club or academy. A scrim starts with `HomeSkrimInvite.StartMatch` and can return through the training branch without a result save, so its starting save stays.
+
+When `CheckForEvents` ends a match inside `NextDayLoop.MoveNext`, `EndMatch` saves and the same step calls `AutoSaveMeasured`. The option keeps this second save, including on a month change before the backup. A separate Continue after the match follows the usual day save rules. The option keeps saves while the last write is running or a save failure is awaiting a successful retry. If you quit during a match whose starting save was omitted, the game's quit handlers use the save from before the match, even if **Fewer autosaves** had also skipped a day.
 
 ## Things that are easy to get wrong
 

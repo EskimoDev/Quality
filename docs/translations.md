@@ -1,6 +1,6 @@
 ---
 title: Other languages
-nav_order: 4.7
+nav_order: 7
 ---
 
 # Other languages

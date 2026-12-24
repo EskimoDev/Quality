@@ -13,6 +13,8 @@ Every automatic answer starts on "Ask me", which keeps the game's normal prompt,
 
 **The first start:** the first time you open a career with Quality, a message on Home says what it does and gives you three choices. It comes back each time you load a career until you press one of the three. It doesn't come in the tutorial, or if you update from an older version. The **Quick setup** button at the top of **Skip day** opens it again.
 
+![The message on the first start](assets/welcome.png)
+
 - **Quick setup** sets **Income and sponsor emails** to Confirm, **Sponsor goal rewards** to Claim and **Sick or injured** to Acknowledge. Those answers cost nothing and decide nothing. Everything else stays on "Ask me".
 - **Choose myself** opens Quality's options.
 - **Keep asking me** changes nothing, and neither does closing the message.
@@ -20,6 +22,8 @@ Every automatic answer starts on "Ask me", which keeps the game's normal prompt,
 **Languages:** the menu, pages and emails follow the language you picked in the game. The translations were made by a machine, so [corrections are welcome](correct-a-translation).
 
 ## Skip day
+
+![The Skip day page](assets/menu-skip-day.png)
 
 | Option | Choices |
 |---|---|
@@ -82,7 +86,11 @@ Every automatic answer starts on "Ask me", which keeps the game's normal prompt,
 
 **After a skip** a short message says how much money came in and how much was handled for you. It goes away when you press Continue or open another page, and **Last skip** on the Skip day page brings the summary back. **Show summary** lists the budgets that changed, every match result and answer, and contracts that came down to 6, 3 or 1 months. You can have the full summary open by itself, or show nothing. If a Quality window such as the match report is already open, you get the short message instead. If you skipped from Home, the game's back button opens the page before it on the first click.
 
+![The full summary after a skip](assets/skip-summary.png)
+
 ## Contracts
+
+![The Contracts window](assets/contracts.png)
 
 Open **Contracts** at the top of Squad or Staff, or from Quality's menu. The window lists your players and staff in order of when their contracts end. Tick people individually or use one of the shortcuts. Grey rows give the reason someone is unavailable. The CEO isn't in the list, because the game renews that contract itself. You can also right-click one of your own people and choose **Contracts**, which opens the window with that person ticked.
 
@@ -92,9 +100,18 @@ The totals show what you pay now and what you'd pay if every selected offer went
 
 **Send offers** starts the game's normal talks and lists anyone it left out. You start with nobody ticked, and closing the window sends nothing. Replies can arrive together or on different days. Sending an offer has no immediate effect on morale. A refusal can put new talks on hold for a while.
 
+## Faults of the game that are fixed
+
+- Closing your academy uses all five of its budgets first. Your club's operating budget covers any shortfall, and any money left goes to your club's unallocated budget.
+- Your main team's tournament MVP counts toward the sponsor goal even if they are benched or away when the tournament ends.
+- New loans from your club or academy keep the exact number of days left on the parent contract, with the game's minimum of one month on return.
+- **One save per match** on the Speed page cuts repeat saves for watched matches and automatic results that stop a skip. It starts off.
+
 ## Tournaments
 
 The main team and the academy each have Ask me, Decline or Accept for Majors and tiers 1 to 4.
+
+![The Tournaments page](assets/menu-tournaments.png)
 
 - A team can only be in one tournament at a time, so better tiers come first. A team that is only signed up switches if a better tier it accepts opens.
 - **Wait for a better tier** declines a tournament if a better accepted tier opens within that many days and the two would clash. It starts at 14 days. Choose up to 30, or 0 to never wait.
@@ -106,6 +123,8 @@ The main team and the academy each have Ask me, Decline or Accept for Majors and
 Off until you turn them on. Each one works only while cheats are on, and turning it off brings back the game's own rules. Anything that already happened stays in your career.
 
 **Cheat mode** keeps the cheats close while you play. It adds a Cheats button to the top of the screen, and F8 opens and closes the page. You can change the key.
+
+![The Cheats page with cheats turned on](assets/menu-cheats.png)
 
 | Cheat | What it does |
 |---|---|
@@ -157,7 +176,7 @@ Turn on **Page hotkeys** to jump to a page of the game with one key. Click a key
 
 ![The Hotkeys page](assets/menu-hotkeys.png)
 
-The other pages start without a key. If two pages share a key, only the first in the list opens. Hotkeys do nothing while you type, or while a window covers the page list.
+The other pages start without a key. If two pages share a key, only the first in the list opens. Hotkeys do nothing while you type or edit Home, or while a window covers the page list.
 
 ## Speed
 
@@ -167,7 +186,8 @@ These make the game itself faster.
 |---|---|
 | Pause between days | The game waits a full second after every day, with nothing going on. Quality starts at 0.2 seconds |
 | Faster transfer market | Stops the game working out the same players' strength again and again while other clubs do their transfers. On from the start |
-| Fewer autosaves | Off from the start. Saves every three days on ordinary Continue. Match saves, month changes and the end of a skip still save. Back to Main Menu saves as usual. Closing the game gives an omitted save up to 10 seconds before normal quit resumes. A crash or power cut can lose more progress |
+| Fewer autosaves | Off from the start. Saves every three days on ordinary Continue. Match saves, month changes and the end of a skip still save. Back to Main Menu saves as usual. Closing the game gives an omitted save up to 10 seconds. If that save fails, you can try again, keep playing or quit without saving. A crash or power cut can lose more progress |
+| One save per match | Off from the start. Keeps the result save when the game saves twice for a match. Closing the game during a watched match takes you back to the last save before it started |
 | Faster Mail and Talk | Opening a message draws only what changed, not the whole list again. On from the start |
 | Faster portraits and logos | Remembers where there is no custom picture for a person, club or tournament. On from the start |
 | Faster trophy boards | A club's details open quickly in a long career. The first time still takes a few seconds. On from the start |
@@ -176,11 +196,76 @@ These make the game itself faster.
 
 ![The Speed page](assets/menu-speed.png)
 
-In a long career, skipping 28 days went from 61 to 38 seconds with the default settings, at 60 frames a second. Other careers and computers will differ.
+In a long career, skipping 28 days went from 61 to 38 seconds with the default settings, at 60 frames a second. A click in Talk took 50 ms instead of 132 in a test career. Other careers and computers will differ.
 
 ## Home
 
-Adds panels to the Home page, next to the game's own ones. They are on from the start unless the table says otherwise. Each has its own switch, and **Extra panels** turns them all off.
+You arrange Home yourself: which panels are there, where they are and how large. The game's own parts are panels too. The next task and the tournaments at the top stay where they are.
+
+![The arranged Home you start with](assets/home-arranged.png)
+
+**To edit Home**, press **Edit Home** at the top of the page, or in the options menu under **Home**.
+
+- **Move a panel** by dragging it to another place. Whatever was there takes its old place. A cyan frame shows where it will land.
+- **Add a panel** by dragging its card down from the bar at the top. If there are more cards than fit, the mouse wheel moves them sideways.
+- **Take a panel off** with the minus at its corner, or drag it onto the bar.
+- **Change the size** with S, M and L beside the title.
+- **One screen** or **Columns scroll** at the top says what happens when there is more than fits, see below.
+- **Undo** takes back one change at a time. **Reset** goes back to the layout you started with, which is on one screen, or to the game's own page.
+- **Done** or Escape ends it, and so does opening another page. Every change is saved at once.
+
+![Top Players on its way to another place, and the panels that aren't on Home in the bar at the top](assets/home-editor.png)
+
+While you edit, Continue, the skip button and page hotkeys do nothing, and neither do clicks on the panels.
+
+**Sizes:** Home has three columns, and four places of each fit on the screen. S takes one place, M two and L four. A larger panel shows more rows at once, and long lists scroll. At S they have no titles above the columns, except Loan watch with loans in both directions.
+
+**Columns scroll:** each column is as long as its panels and scrolls on its own, with the mouse wheel or the bar beside it. If the mouse is over a panel with a list, the list moves first. A panel you drop goes between the others, or below the last one on the empty outline. To scroll while you drag, use the mouse wheel or hold the panel near the top or bottom edge. There is no second page, and Home always opens with the columns at the top.
+
+**One screen:** nothing scrolls but the lists in the panels, and what doesn't fit goes on a second page. If you switch from columns that scroll and there is no room on either page, a panel goes back to the bar.
+
+**The second page** has as many places again. Turn the page with the dots on the right or the mouse wheel. The dots are there once something is on it, and always while you edit. To move a panel there, turn the mouse wheel while you drag it, or hold it at the bottom edge for half a second. The top edge leads back to the first page. Holding it over the other dot works too. Home always opens on the first page.
+
+If you update from an older version, the panels you had on that aren't in the new layout start on the second page. They stay there when you change something else.
+
+| Panel | Sizes |
+|---|---|
+| Organization, with the key events | M |
+| Featured match | S |
+| Today's matches, below any invitations to a practice match. On a day without matches, the invitations or the next tournaments | S, M, L |
+| Recent results. M also has the game's news about the MVP of a final | S, M |
+| ERS Global Ranking. S has only your own place, and the others have a second tab with a graph | S, M, L |
+| Squad ratings, with the numbers of Season below | M |
+| Season | S |
+| Maps | S, M |
+| Top players | S, M |
+| Player of the week | S |
+| Next events | S, M |
+| Coming up | S, M |
+| Loan watch | S, M |
+| How long the money lasts | S |
+
+Panels of other mods are in the bar too.
+
+### The game's own page
+
+To get it back, choose **Reset** and then **The game's own page**, or turn off **Arrange Home yourself** in the options menu. Your layout is kept for when you turn it on again.
+
+Quality's panels are then between the game's own parts. Each has its own switch, and is on from the start unless the table below says otherwise. **Extra panels** turns them all off, and the arranged Home with them.
+
+![The game's own Home, with Season and Squad Ratings below Organization](assets/home.png)
+
+### What the panels show
+
+On an arranged Home, a list that is longer than its panel scrolls with the mouse wheel or its scroll bar, and the titles of its columns stay at the top. A panel stays there whatever its switch says. These lists have a length of their own there:
+
+| List | On an arranged Home |
+|---|---|
+| Top players | The best 20. With fewer than ten, a line below them says who counts |
+| Recent results, Next events | Up to 20 |
+| Today's matches, Coming up, Loan watch, Maps | All of them |
+
+The ranking graph there has no lines about the stages of a Major, the teams just above and below you, or your lead in first place.
 
 | Panel | What it shows |
 |---|---|
@@ -194,8 +279,8 @@ Adds panels to the Home page, next to the game's own ones. They are on from the 
 | Your ranking | Two tabs beside the title of the game's ERS Global Ranking. **Ranking** is the game's own list, and **Graph** takes its place while it is open. Home starts on Ranking and remembers which of the two you used last. Graph has your place or points over the last year, and how far you are from the stages of a Major. With **Teams around you** off, it also lists who is just above and below you. In first place it says how far ahead of second you are |
 | Teams around you | Adds the 10 teams closest to you to that graph. A thin line leads from the end of each line to the team's logo |
 | Coming up | What runs out or starts soon, with the days to go: contracts of players and staff in both teams, loans to and from your club, promises, and tournaments your teams are in. Shows six and opens the rest in a window. Click a row to open its page. You choose what to show and how many days ahead, from the start 180 for contracts and 60 for the rest. "Overdue" means the game is holding a contract or loan past its date, usually until a tournament is over. The CEO is left out, because the game renews that contract itself, and so are sponsors, because their contracts have no end date. Off from the start |
-| Loan watch | Your players on loan at other clubs and the ones you have on loan, with the club, matches played and EMTV rating there, the change in all trainable skills added up, and the day the loan ends. Worked out once a day, without qualifiers and scrims. Numbers from fewer than five maps are grey. The game doesn't keep what the skills were, so a loan that is already running counts from the first day the panel is on. Click a row to open the player. Hidden while there are no loans. Off from the start |
-| How long the money lasts | For how many months each budget covers its fixed monthly costs, in red under three months. Those costs are the wages at today's level, for everyone under contract. Wages is one line for both teams. If the academy has money of its own, that pays the academy's wages first, as in the game. The transfer, operating and marketing budgets have no fixed costs in the game. Income isn't counted, and neither are transfer and loan fees, travel, fines, the shop, or signings and raises still to come. Click a row to open Finances. Off from the start |
+| Loan watch | Your players on loan at other clubs and the ones you have on loan, with the club, matches played and EMTV rating there, the change in all trainable skills added up, and the day the loan ends. Worked out once a day, without qualifiers and scrims. Numbers from fewer than five maps are grey. The game doesn't keep what the skills were, so a loan that is already running counts from the first day the panel is on. Click a row to open the player. Hidden while there are no loans, but on an arranged Home it keeps its place and says so. Off from the start |
+| How long the money lasts | For how many months each budget covers its fixed monthly costs, in red under three months. Those costs are the wages at today's level, for everyone under contract. Wages is one line for both teams. If the academy has money of its own, that pays the academy's wages first, as in the game. The transfer, operating and marketing budgets have no fixed costs in the game. Income isn't counted, and neither are transfer and loan fees, travel, fines, the shop, or signings and raises still to come. On the game's own page, click a row to open Finances. Off from the start |
 
 ## Mail
 
@@ -210,10 +295,10 @@ Adds panels to the Home page, next to the game's own ones. They are on from the 
 
 ## Ratings
 
-**Player career**, **Hall of fame**, **ERS history** and **Team overview** are on from the start. With **Rating closer to HLTV's** on, Squad shows each player's rating this year in place of KDA. A dash means they have no maps yet. Click the figure to see the other numbers. Turn the option off and reopen Squad to see the game's usual choice.
+**Rating closer to HLTV's**, **Player career**, **Hall of fame**, **New Statistics page**, **New Statistics tab**, **Points before a match**, **ERS history** and **Team overview** are on from the start. With **Rating closer to HLTV's** on, Squad shows each player's rating this year in place of KDA. A dash means they have no maps yet. Click the figure to see the other numbers. Turn the option off and reopen Squad to see the game's usual choice.
 
 - **Rating closer to HLTV's:** the game's own rating hardly counts deaths. This one weighs kills, deaths, damage, KAST, multi-kills, opening kills and clutches much like HLTV does, and 1.00 is average. It shows on the player, match, tournament and statistics pages, and picks MVPs and the yearly top 20. Morale and prices keep using the game's own rating, so turning this off leaves no trace in your career, apart from prizes already given.
-- **Player career:** a page with everything a player has done. Click **Career** beside Statistic on any player's page, or right-click a player and choose **Career**. At the top are their photo, team, country, age and role, and what they won. Below that are five tabs:
+- **Player career:** a page with everything a player has done. Click **Career** beside Statistics on any player's page, or right-click a player and choose **Career**. At the top are their photo, team, country, age and role, and what they won. Below that are five tabs:
   - **Rating:** their EMTV rating, where 1.00 is average, and a box each for kills, deaths, damage, KAST, multi-kills, opening duels, clutches and AWP kills. It uses the last year they played in. The mark on each line is the average of everyone with at least ten maps that year. Green is clearly better than that, and red is worse. There is nothing about trading and utility, because the game doesn't record them for skipped matches. Clutches and AWP kills are missing for past years that an older version of Quality has read.
   - **In depth:** their EMTV rating on each map, and rounds won on attack and defence, in pistol rounds and in clutches. It also shows how often they had the first kill or first death of a round, and how often it was the kill. Pick this year or the whole career. Everything is compared with the average of everyone with at least ten maps. Numbers from fewer than five maps or 20 rounds are grey, because they don't mean much yet. Rounds won are the team's, with the player in it. There is no rating for one side, pistol rounds or clutches, because the game keeps kills and damage for a whole map only. Qualifiers and scrims are left out, and a map counts on the day it was played. The first time, the page reads old maps month by month and says so. It only reads while this tab is open, and starts again after you load the career.
   - **Years:** a graph and a table with every year. All maps from a tournament count in the year it ends. In a long career the table fills in year by year the first time, and says so while it is still reading.
@@ -223,9 +308,29 @@ Adds panels to the Home page, next to the game's own ones. They are on from the 
   - **Best players:** the order comes from points of Quality's own, as the game has no such list. A yearly top 20 gives 100 points for first place down to 20 for places 11 to 20. An MVP award gives 40 in a Major, 25 in tier 1 and 8 in tier 2. A title gives 30, 12 and 3. A season with at least 40 maps adds 2 points for every 0.01 its EMTV rating is above 1.00.
   - **Top 20 of a year:** a card for each player, five at a time, with their photo, age and team that year, MVP awards, and where their team finished first to fourth in Majors, tier 1 and tier 2. The lines show the EMTV rating, kills per round, survived rounds, damage per round, KAST and K/D, with a mark at the average of that year. A place shows once its email is there.
   - In a long career, teams, bars and fourth places fill in year by year the first time, and the page says so while it is still reading.
+- **New Statistics page:** takes the place of the game's Statistics page. Open it with **Statistics** in the list on the left, as before.
+  - **To filter**, use the lists at the top. **Events** is the kind of tournament: Majors and tier 1, all events, or one tier. **Time** goes from the last 3 months to the whole career, or to one past year. **LAN or online** is where it was played, and **At least** is how many maps someone needs. It starts with Majors and tier 1 in the last 12 months. **Automatic** asks for a quarter of the most maps anyone has, but at least 3 and at most 30. Your choices stay until you open a career again.
+  - **To get the game's own page back**, open **Settings**, **Quality**, **Ratings** and turn **New Statistics page** off. Its ERS graph is then there again, with the **Whole career** and **Overview** buttons beside it.
+  - Qualifiers and scrims are left out. Years before the last one are added up the first time you ask for them, and the page says so. After that they are kept with your career. In the first two weeks with the mod this can happen again. A logo beside a player is the last team they played for in these tournaments.
+  - **Overview:** the ten best players and teams by EMTV rating, and who leads in kills, damage, KAST, headshots, opening duels, clutches and AWP kills, and among those aged 21 or younger. Click a player to open their Statistics tab, a team to see it under Teams, or a leader to see the whole list in that order. Headshots need 50 kills, and opening duels and clutches 20 tries.
+  - **Players:** everyone with enough maps, with a search and two more filters, **Role** and **Age**. Click a column title to sort. KPR is kills per round, ADR is damage per round, HS is the share of kills that were headshots, and Opening and Clutches are the share won. Click a player to see them beside the list, compared with the average of everyone with enough maps.
+  - **Teams:** the same for teams, with rounds won on attack, on defence and in pistol rounds, titles, and how often they win on each map. The rating is the average of the players. Teams that no longer exist are left out.
+  - **Compare:** two players side by side. It starts with your best player and the best of all others. Type a name to pick someone else, also someone with too few maps.
+
+  ![The Players tab of the new Statistics page](assets/statistics-players.png)
+
+- **New Statistics tab:** takes the place of the game's **Statistics** tab on a player's page. Open any player and click **Statistics**.
+  - **To filter**, use the two lists at the top, for the time and the kind of tournament. It starts with all events in the last 12 months. The dial, the bars and the lists all follow that choice, and it stays for the next player until you open a career again.
+  - **To get the game's own tab back**, open **Settings**, **Quality**, **Ratings** and turn **New Statistics tab** off. The page and the tab each have their own option.
+  - The bars show K/D, headshots, opening duels, clutches and rounds with two or more kills. AWPers have AWP kills in place of headshots. The mark on each bar is the average of everyone with enough maps. A bar is left out if the player had too few tries.
+  - Below the bars are three tabs. **Tournaments** has each one with the place, MVP award and numbers. Click one to open it. **Matches** has the last 20. Click one for the game's match details. **Rating** has a graph with a point for each tournament, and a table by year if there is more than one.
+  - Qualifiers and scrims are left out, and older years are added up the first time you ask for them.
+
+  ![The new Statistics tab on a player's page](assets/player-statistics.png)
+
 - **Points before a match:** the window before a match shows what a win or a loss would do to your points and place. It is the same estimate the game shows afterwards.
-- **ERS history:** a page with any team's world ranking over your whole career, where the game's own graph stops after a year. Click **Whole career** by the ERS graph on Organization or Statistics, or on the Graph tab of the ranking on Home. At the top are the rank and points now, the best rank and the months spent there. Once there is more to show, tabs above the graph switch between the last 1, 2, 3 or 5 years and the whole career. Point at the graph for a card with the date, the rank and points with how much they changed, and photos of the line-up. The game notes the ranking once a month. The last point shows today's rank and line-up if the team is ranked. The paler part of the line is less exact, because the game forgets points after about a year and older ones come from tournament entries. Past line-ups are the five who played most in the last tournament the team had finished. In a long career the page fills in year by year the first time, and says so while it is still reading.
-- **Team overview:** a page about any team. Click **Overview** on the **Details** row on Squad or beside the ERS graph on Organization and Statistics. **Team Squad** on either Quality team page opens that team's Squad. At the top of the overview are the country, rank, months in the top 30, average age of the line-up and coach, then what the team has won, and the line-up with photos. Click a photo to open that player. The game only notes the ranking once a month, so there are no weeks. Below that are four tabs:
+- **ERS history:** a page with any team's world ranking over your whole career, where the game's own graph stops after a year. Click **Whole career** by the ERS graph on Organization or the game's own Statistics page. With **Arrange Home yourself** off, it is also on the Graph tab of the ranking on Home. At the top are the rank and points now, the best rank and the months spent there. Once there is more to show, tabs above the graph switch between the last 1, 2, 3 or 5 years and the whole career. Point at the graph for a card with the date, the rank and points with how much they changed, and photos of the line-up. The game notes the ranking once a month. The last point shows today's rank and line-up if the team is ranked. The paler part of the line is less exact, because the game forgets points after about a year and older ones come from tournament entries. Past line-ups are the five who played most in the last tournament the team had finished. In a long career the page fills in year by year the first time, and says so while it is still reading.
+- **Team overview:** a page about any team. Click **Overview** on the **Details** row on Squad or beside the ERS graph on Organization and the game's own Statistics page, or **Team page** on the new one. **Team Squad** on either Quality team page opens that team's Squad. At the top of the overview are the country, rank, months in the top 30, average age of the line-up and coach, then what the team has won, and the line-up with photos. Click a photo to open that player. The game only notes the ranking once a month, so there are no weeks. Below that are four tabs:
   - **World ranking:** the same graph as in ERS history. Both pages show a short message until there are two months to draw.
   - **Matches:** coming matches, and the last ten with the score. Click one to open the other team. An opponent appears once the bracket reaches that round and the pairing is settled. A tournament that hasn't started shows the day it starts. Past results show tournament names already in the archive or trophy records. Qualifiers and scrims are left out of the results.
   - **Roster:** who played for the team and when, with a bar for each stay, so someone who came back has two. Current players come first, then the others by how long ago they left. Point at a bar for the dates, how long it was and, where the seasons say so, the maps in tournaments. Click a player to open their page. Pick the last 1, 2, 3 or 5 years or the whole career, as in ERS history. The page starts with 20 players, and **Show all** adds the rest. A bar that fades out has a start or end that isn't known or was before your career. A paler bar comes from the monthly line-ups, so it is only right to the month. That mostly happens at clubs with an academy, because the game doesn't note when someone moves between the two. A thin line is time on the bench: months in which the player wasn't one of the five who played most in the last tournament the team finished. Today's line-up decides for the current month. Months without a finished tournament keep the full bar, unless they are one or two between months on the bench. For someone who was benched, pointing at the bar also shows the time in the five, on the bench and not known. The line below the bars says what each look means. In a long career the page fills in year by year the first time, and says so while it is still reading.
@@ -236,7 +341,37 @@ Adds panels to the Home page, next to the game's own ones. They are on from the 
   - It counts from the first day you open the career with this version, also while the option is off, and says which day that was. Older matches aren't added. Qualifiers count. Scrims, walkovers and matches that a cheat for match results decides don't. If another mod changes how the game works out odds or results, nothing is counted while it is installed.
 - **How your tactics do:** a page below Strategies, under **Tactic results**, with how often each of your tactics wins rounds, in total and against each kind of purchase by the opponent. Pick a period, a map and a side, and click a column title to sort. Numbers from fewer than 20 rounds are grey and stay at the bottom when you sort by them. Only maps you watched count, practice matches included. In a skipped match the game works out the round first and then notes down one of your tactics at random, so the page leaves those rounds out and says how many. The game keeps the last 30,000 rounds of all your careers together, and the page shows those of the open career. Opening months from long ago can take a moment. Off until you turn it on.
 
+### Pictures of these pages
+
+**Player career**, on the tabs Rating and In depth:
+
+![A player's trophies, and each number compared with the average](assets/player-page.png)
+
+![The same player on each map, on attack and on defence](assets/player-in-depth.png)
+
+**Hall of fame:**
+
+![A card for each of the three best players](assets/hall-of-fame.png)
+
+**ERS history**, with the mouse over June 2028:
+
+![A team's ranking over a whole career, with the line-up of one month](assets/ranking-history.png)
+
+**Team overview**, on the tab Roster:
+
+![A bar for each player's time in the team](assets/team-roster.png)
+
+**Points before a match**, with the **Report** button below:
+
+![The window before a match, with the points after a win and a loss](assets/match-preview.png)
+
+**Why this win chance**, at the top of the report:
+
+![The points behind the win chance, and what each map adds](assets/match-report.png)
+
 ## Look
+
+**Names in the left menu** puts a name above each group of buttons on the left, such as Team and Market. It is on from the start.
 
 **EM26** uses the game's own windows, buttons, lists and tick boxes. **System** is plain and calm. Pages, windows, messages and buttons of every mod that uses Quality's menu follow it.
 
@@ -252,6 +387,16 @@ This page is last in the list, and only there if two or more mods can answer pro
 - A new mod starts at the bottom. If you remove a mod and install it again later, it gets its old place back.
 - **Reset page** goes back to the order in which the mods were loaded.
 - Hotkeys, and some changes to the game such as match results and longer skips, don't follow this order.
+
+## Installing and removing
+
+The [readme](https://github.com/EskimoDev/Quality#install) has the steps. This is what else to know:
+
+- The installer finds the game through Steam. If it can't, click **Change** and choose `EsportsManager.exe` in the game folder.
+- It never touches your careers, other mods or their settings. If there is a different or older mod loader, it asks before it replaces it.
+- Each installer has one version of Quality in it. To update, download the newest installer. Your options are kept.
+- ModKit opens a console window next to the game. That's normal.
+- If you remove Quality, anything cheats changed stays in your career.
 
 ## Reporting a problem
 

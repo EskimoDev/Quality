@@ -14,12 +14,13 @@ Read this before changing the repository or writing a mod with QualityLib. [`AGE
 3. **Keep the game's files out too.** No DLLs, interop files, extracted assets or class listings.
 4. **Leave the player in charge.** Automatic answers start on "Ask me", and cheats start off.
 5. **Rules only decide.** They must not change anything.
-6. **Don't take over the screen.** The test tools work while the game is minimised.
+6. **Don't take over the screen.** `run-tests.ps1` starts the game on a hidden desktop, and the test tools work there.
 
 ## Finding things
 
 | You want to | Look at |
 |---|---|
+| Pick the right part for something the player sees | [Which part do I need?](elements) |
 | Add options | [Options menu](menu) |
 | Answer or stop on prompts | [Prompts and days](prompts) |
 | Set up money, squads or ranking | [Changing the career](career) |
@@ -30,6 +31,19 @@ Read this before changing the repository or writing a mod with QualityLib. [`AGE
 | Use the game's own buttons, tables and windows | [The game's own parts](native) |
 | Show texts in the player's language | [Other languages](translations) |
 | Copy a working mod | [`src/ExampleMod`](https://github.com/EskimoDev/Quality/tree/main/src/ExampleMod) |
+
+## Build
+
+You need the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) and a game folder with [EM26 ModKit](https://www.nexusmods.com/esportsmanager2026/mods/66) that has been started once.
+
+```
+git clone https://github.com/EskimoDev/Quality
+cd Quality
+dotnet build src/Quality -c Release -p:Loader="<game folder>"
+tools\package.ps1
+```
+
+The build line makes Quality and QualityLib. The last line puts the zip and the installer in `dist`.
 
 ## Testing a change
 

@@ -54,7 +54,7 @@ These events are asked each time the game is about to decide something. Return t
 | `Shop.Unlocked` | `true` | Every item in the shop can be bought |
 | `DayAdvance.KeepSkipping` | `true` or `false` | Carries on past 7 days, or stops here. `null` leaves the game's limit |
 
-Set `Negotiations.FillCounterOffers` to `true` to fill in the terms asked for when a contract reply opens. This never sends an offer.
+`Negotiations.FillCounterOffers` belongs to Quality's Mail page, so [leave it alone](stable#only-there-for-quality).
 
 ```csharp
 // The academy always wins, and one skip can last a month.
@@ -88,8 +88,8 @@ var answer = PlayerSearch.Find(new()
     SortBy = PlayerOrder.Rating,
     Descending = true,
 });
-foreach (var player in answer.Players.Take(5)) Logger.LogInfo($"{player.Player.Nick}, {player.Age}, ${player.Price}");
-if (answer.LeftOut > 0) Logger.LogInfo($"Your scout can't tell the price of {answer.LeftOut} more.");
+foreach (var player in answer.Players.Take(5)) Log.LogInfo($"{player.Player.Nick}, {player.Age}, ${player.Price}");
+if (answer.LeftOut > 0) Log.LogInfo($"Your scout can't tell the price of {answer.LeftOut} more.");
 ```
 
 There are also `AgeFrom`, `PriceFrom`, `MonthsFrom`, `WageFrom`, `WageTo`, `TeamId` and `FreeAgentsOnly`. Anything you leave out sets no limit. Your own players are in the answer too, as on the page. Players who have retired aren't.

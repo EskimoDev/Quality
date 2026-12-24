@@ -1,9 +1,19 @@
 ---
 title: Ratings, rankings and panels
-nav_order: 7.5
+nav_order: 4.3
 ---
 
 # Ratings, rankings and panels
+
+The first half of this page is about numbers: [ratings](#player-ratings), [any period and kind of tournament](#players-and-teams-by-time-tier-and-lan), [past seasons](#past-seasons), [maps and sides](#maps-sides-and-clutches), [accolades](#accolades) and the [ranking](#world-ranking). The second half is about places to show them: [Home and the window before a match](#panels-on-home-and-before-a-match), [emails](#emails), [a page of your own](#a-page-of-your-own) and [the game's Statistics pages](#in-place-of-a-part-of-the-games-pages).
+
+| You want numbers for | Use |
+|---|---|
+| Any period, by tier and LAN, for players or teams | [`Statistics.In`](#players-and-teams-by-time-tier-and-lan) |
+| Tournaments you pick with a condition of your own | [`Ratings.InTournaments`](#player-ratings) |
+| The last few days | [`Ratings.InLastDays`](#player-ratings) |
+| Whole years, also for a small panel on Home | [`Seasons`](#past-seasons) |
+| A player on each map and side | [`InDepth`](#maps-sides-and-clutches) |
 
 ## Player ratings
 
@@ -26,10 +36,43 @@ PlayerStats map = PlayerStats.Of(mapRecord);
 - Skipped and watched maps are compared with their own averages, because the game plays them out differently.
 - `ClutchesPlayed` and `SniperKills` are 0 in past years that were read by version 0.11.3 or older. If they are 0 for everyone, leave them out.
 - `Ratings.InLastDays(7)` has what everyone did in the matches of today and the seven days before it, by player id. It is `null` while they are still being read, a little in every frame. Say so on your panel. Home and a [page of your own](#a-page-of-your-own) are drawn again once they are there.
-- `Ratings.OnGamePages` puts these ratings on the game's own pages and in its MVP picks. The averages the game saves stay as they are.
+- `Ratings.OnGamePages` puts these ratings on the game's own pages and in its MVP picks. The averages the game saves stay as they are. The titles there then say EMTV instead of IR or Impact Rating. Quality sets it from its Ratings page, so [leave it alone](stable#only-there-for-quality).
 - Squad uses the same year as the Home panel. All cards share the tournament list and each player's total is worked out once. A new day, match, signing, change to watched maps or change of career clears the totals.
 
 `TeamStats.InTournaments(teamId, from, to)` has a team's tournaments, playoffs, titles, and wins on each map. Like the game's own tournament statistics, this and the ratings above leave out qualifiers.
+
+## Players and teams by time, tier and LAN
+
+`Statistics` answers a question such as "who was best in big LAN tournaments in the last six months?". It is made for a page with filters. Quality's own Statistics page uses it.
+
+```csharp
+var today = new DateTime(GlobalValues.CurrentDate.Ticks);
+var question = new StatsQuestion(today.AddMonths(-6), today) { Tiers = EventTiers.Big, Place = EventPlace.Lan };
+
+var answer = Statistics.In(question);
+if (Statistics.IsReading) panel.Note("Older tournaments are still being added up.");
+
+panel.Table(new("", 44f), new("Player"), new("Maps", 80f, Right: true), new("Rating", 80f, Right: true));
+foreach (var (id, line) in answer.Players.Where(p => p.Value.Stats.Maps >= 10).OrderByDescending(p => p.Value.Stats.Rating).Take(10))
+    panel.Row(new Cell[] { Cell.Player(id), DataPlayers.Get(id)?.Nick ?? "", $"{line.Stats.Maps}", Cell.Rating(line.Stats.Rating) });
+
+foreach (var played in Statistics.EventsOf(player.Id, question)) // One player's tournaments, newest first
+    panel.Note($"{played.Name}: {played.Line.Stats.Rating:0.00}");
+```
+
+- **The question:** without `Tiers` every tier counts, and without `Place` LAN and online both do. `Big` is Majors and tier 1. Add tiers up for others, such as `EventTiers.Tier1 | EventTiers.Tier2`.
+- **A tournament counts whole.** It is in the answer if it ended in the period, or was being played at the end of it. For single days, use `Ratings.InLastDays`. Qualifiers and scrims are never in it.
+- **The answer** has `Players` and `Teams` by id, and how many `Events` and `Maps` were counted.
+- **`PlayerLine`** has the player's `Stats`, which are `PlayerStats`, and `MapsWon`, `Headshots`, `MapMvps`, `Events` and `TeamId`, the last team they played for. `MapWinShare` and `HeadshotShare` go from 0 to 1. Add lines up with `+`, the older one first.
+- **`TeamLine`** has `Events` and `Titles`. `Maps` is a [`Tally`](#maps-sides-and-clutches) of maps played and won, and `ByMap` has one for each map. `Attack`, `Defence` and `Pistols` are the same for rounds. `Players` is everything its players did, so its `Rating` is their average.
+- **`PlayerEvent`** also has the tier, the end, `IsLan`, `IsMvp` and `Place`, which is 0 while it isn't known.
+- **Ask for enough maps**, as the example does. After one good map, a player would be on top.
+- **Past years are read once**, a little in every frame, and then [kept next to the save](how-it-works#speed). Opening a year that isn't kept yet holds the game up for about half a second. Your questions aren't read during a skip. Check `Statistics.IsReading` after you asked, not before.
+- **Your page is drawn again** when there is more, if it is a [page of your own](#a-page-of-your-own) or [a part of a game page](#in-place-of-a-part-of-the-games-pages). A panel on Home isn't, so use `Seasons` there.
+- `Statistics.FirstYear` is the first year a filter can offer, and `Statistics.TierOf(tournament.Tier)` turns the game's tier into one of these.
+- If the tournaments can't be read, it throws until a career is opened again.
+
+To build the filters, see [Filters on one line](menu#filters-on-one-line). For the list, see [Long tables](menu#long-tables).
 
 ## Past seasons
 
@@ -42,6 +85,7 @@ foreach (var season in Seasons.Of(player.Id)) // Newest first
 - `Seasons.Of(player.Id, year)` gives one season, or `null` if they played no tournament that year or it hasn't been read yet.
 - `Seasons.In(year)` has the seasons of everyone who played that year, by player id, to compare someone with. It is empty until that year has been read.
 - Past years are read from disk one at a time, a little in every frame, after something first asks for them. Until `Seasons.AllRead` is true, `Seasons.Years` and the lists can be missing some, so ask again later. The summaries are kept with the career, so this happens once.
+- `Seasons.KnownTournamentName(tournamentId, teamId)` gives the name of an old tournament without opening its year. It is empty if the name isn't known.
 - `Seasons.IsReading` is true while something you asked for is still on its way. Check it after getting your numbers and say so on your page. A [page of your own](#a-page-of-your-own) is drawn again each time another year is there.
 
 ## Maps, sides and clutches
@@ -53,7 +97,7 @@ if (InDepth.Of(wholeCareer: false).TryGetValue(player.Id, out var depth))
 if (InDepth.IsReading) panel.Note("Still reading.");
 ```
 
-- `InDepth.Of` has everyone's `PlayerDepth` for this year or the whole career, by player id, as far as it has been read. Use it on a [page of your own](#a-page-of-your-own): it only reads while the page that asked is open, and draws the page again when a year is complete.
+- `InDepth.Of` has everyone's `PlayerDepth` for this year or the whole career, by player id, as far as it has been read. Use it on a [page of your own](#a-page-of-your-own): it only reads while such a page or [your part of a game page](#in-place-of-a-part-of-the-games-pages) is open, and draws the page again when a year is complete.
 - `Pistols`, `Rounds(side)`, `OpeningDuels(side)` and `Clutches(opponents)` are a `Tally`: how often it was played and won. `Share` is `null` if it never was.
 - `InDepth.ReadBackTo` is the first day that has been read. Nothing is kept after the career is closed.
 
@@ -87,10 +131,12 @@ The game makes up the months before a career's first day, `GlobalValues.StartGam
 `TeamButtons.Add` puts a small button beside the game's ERS graph, on every team's page and on Statistics:
 
 ```csharp
-TeamButtons.Add(Id, "My page", team => Board.Open(team), () => enabled.Value);
+TeamButtons.Add(Id, "My page", team => Board.Open(team), () => enabled.Value, onSquad: true);
 ```
 
-With `onSquad: true` at the end, the button is also beside Details on Squad. Call `TeamButtons.Refresh()` after an option behind it changes.
+Your action gets the team on screen. With `onSquad: true` the button is also beside Details on Squad, for your own team and others. Leave it out to have the button only beside the graph. Keep the caption short. Call `TeamButtons.Refresh()` after an option behind it changes.
+
+Quality's New Statistics page has no ERS graph. The button is only on Statistics if the player turned that page off.
 
 ## Panels on Home and before a match
 
@@ -103,18 +149,49 @@ HomePanels.Add(Id, "Free agents", HomeColumn.Middle, () => enabled.Value, panel 
 });
 ```
 
-- A panel can also have `Numbers`, `Bars`, a `Graph`, a `Note`, a `Button` and a `Space`, and a [`SortedTable`](menu#a-table-the-player-can-sort) or a [`BarChart`](menu#graphs-and-bar-charts). [Pages of the options menu](menu#tables-and-bars) can hold panels too.
-- A cell is a text, `Cell.Player(id)`, `Cell.Team(id)`, `Cell.Flag(country)`, `Cell.TournamentLogo(logoKey)`, `Cell.Honour(honour)` or `Cell.Rating(value)`. `new Cell("+12", Tone.Good)` gives a text a colour. Leave one column without a width, and it gets the space that is left.
+![Home with Quality's panels Squad Ratings and Top Players, and the ranking graph](assets/home-arranged.png)
+
+- [Tables and bars](menu#tables-and-bars) explains everything a panel can hold, with columns and cells. A panel on Home is 480 wide, so use at most five narrow columns. `Timeline`, `Profile`, `Photos`, `Results` and `Card` are too wide.
+- Use a panel for something the player wants to see every day. Put the rest on a [page of your own](#a-page-of-your-own) and open it with a `Button`.
+- Let the player turn it off. `isShown` is the fourth argument.
 - Panels are drawn for each new day, match and signing. Call `HomePanels.Refresh()` when something else changes yours, such as an option.
 - If a panel can change without you noticing, such as after an answer in Talk, pass a function after `draw` that returns a number for what it shows. It is asked each time Home opens. While Home stays open, it is also asked at the end of each day and after a change of a budget or your squads. Another number draws the panels again.
-- `HomePanels.AddRankingTab` adds a tab beside the game's own ranking on Home. Your panel takes the whole place of the ranking while the tab is open. `draw` also gets the height that is left over, for a graph that uses all the room.
 - `MatchPanels.Add` puts a panel between the two logos in the window before a match. There is room for about five rows. For more, add a `Button` that opens a [window](menu#a-window-of-your-own).
 - Panels with a lower `order` come first.
 - If a panel throws, the error is logged and the others are still drawn.
 
+### Sizes on a Home that players arrange
+
+With **Arrange Home yourself**, every panel has a fixed place in one of three sizes. Give your panel an id and the sizes it can have, and it fits itself to its place:
+
+```csharp
+HomePanels.Add(Id, "agents", "Free agents", HomeColumn.Middle, new[] { HomeSize.Small, HomeSize.Medium }, () => enabled.Value, (panel, size) =>
+{
+    panel.Table(new("", 44f), new(""), new("", 80f, Right: true));
+    foreach (var (player, stats) in found.Take(size == HomeSize.Small ? 3 : 8))
+        panel.Row(new Cell[] { Cell.Player(player.Id), player.Nick, Cell.Rating(stats.Rating) }, onClick: () => GamePages.OpenPlayer(player));
+});
+```
+
+| Size | Room for the content | Rows without titles |
+|---|---|---|
+| `Small` | 125 | 3 |
+| `Medium` | 325 | 8 |
+| `Large` | 725 | 18 |
+
+- The content must not be higher than `HomePanels.Room(size)`. A row is 40 high, the titles of a table 26 and `Numbers` 66. For a longer list, [`ScrollingTable`](menu#parts-beside-each-other) scrolls inside that room.
+- `size` is null where Home isn't arranged. Then there is no limit.
+- The id is saved in the player's layout, so never change it.
+- On an arranged Home the layout says which panels are there, and `isShown` isn't asked. Draw a note if there is nothing to show.
+- A panel added without sizes can be Medium or Large, and scrolls if it is higher.
+- `HomePanels.Arrange` turns the whole thing on, and `HomePanels.Edit` opens the edit mode. Quality calls both, and only one mod can arrange Home. They [may still change](stable#only-there-for-quality).
+- In the edit mode a panel that isn't on Home is a small picture, drawn in its smallest size. So `draw` can run for a panel the player doesn't have on Home. It must not change anything.
+
 ```csharp
 MatchPanels.Add(Id, () => enabled.Value, (match, panel) => panel.Note($"{match.Team1.Name} against {match.Team2.Name}"));
 ```
+
+![The window before a match, with a small table and a button between the logos](assets/match-preview.png)
 
 ## Emails
 
@@ -123,7 +200,9 @@ Emails.Send("Training camp", $"{Emails.Link(player)} is back from the camp.");
 Emails.Delete(email => email.IsRead && email.Subject == "Training camp");
 ```
 
-An email you send never holds up the day, and stays readable without your mod. `Emails.Delete` leaves out emails that still wait for an answer.
+An email you send never holds up the day, and stays readable without your mod. `Emails.Delete` leaves out emails that still wait for an answer, and returns how many it deleted. `Emails.Link` makes a name the player can click, for a person or a team.
+
+To answer the game's own emails, see [Prompts and days](prompts#emails). For short news, a [message on screen](menu#messages-on-screen) is less in the way.
 
 `TopPlayerEmails.AddButton` puts a button below the medal in the game's emails about the yearly top 20:
 
@@ -131,9 +210,9 @@ An email you send never holds up the day, and stays readable without your mod. `
 TopPlayerEmails.AddButton(Id, "My list", year => OpenYear(year), () => enabled.Value);
 ```
 
-Call `TopPlayerEmails.Refresh()` after an option behind it changes. `TopPlayerEmails.ShowRating` shows the rating and damage per round there instead of points and match MVPs. Quality sets it from its Mail page.
+Your action gets the year the email is about. Call `TopPlayerEmails.Refresh()` after an option behind it changes.
 
-`TransferNews.Days` is how many days of other clubs' transfers go in one email: 1 as in the game, 7 for once a week, 0 for none. Quality sets it from its Mail page.
+`TopPlayerEmails.ShowRating` and `TransferNews.Days` belong to Quality's Mail page, so [leave them alone](stable#only-there-for-quality).
 
 ## A page of your own
 
@@ -152,17 +231,68 @@ Board.Open(player);  // For one player, who is then page.Player
 Board.Open(team);    // For one team, which is then page.Team
 ```
 
-- The page has the game's title and back button, and scrolls by itself. Fill it like a panel, or with [the game's own parts](native).
+![A page made with Numbers, Tabs, Graph, Note and Buttons](assets/ranking-history.png)
+
+- The page has the game's title and back button, and scrolls by itself. Fill it like [any panel](menu#tables-and-bars), or with [the game's own parts](native).
+- Use a page when there is a lot to show or the player comes back to it. For something they look at once, a [window](elements#which-window) is enough.
+- `Open` does nothing in the main menu, because these pages are only there in a career.
 - `button` adds a button to the page list on the left, below the page named in `after`. The names are in `GamePages.Names`. Leave `button` out for a page you only open from somewhere else, such as a row on Home.
 - `icon` is the name of a white PNG inside your DLL. In your `.csproj`: `<EmbeddedResource Include="icon.png" LogicalName="icon.png" />`.
 - It is drawn when it opens, and again after each day, match and signing, and when another past year has been read. Call `Board.Refresh()` when something else changes it.
 - Call `ModPages.Refresh()` after an option behind `isShown` changes, so the button comes or goes.
 - [`Profile`, `Trophies`, `Tabs`, `Results`, `Dropdown` and `Card`](menu#parts-for-a-page) are made for pages like this.
 
-`PlayerTabs.Add` puts a button beside Statistic on every player's page, for a page about that player:
+`PlayerTabs.Add` puts a button beside Statistics on every player's page, for a page about that player:
 
 ```csharp
 PlayerTabs.Add(Id, "Scouting", player => Board.Open(player), () => enabled.Value);
 ```
 
 Call `PlayerTabs.Refresh()` after an option behind it changes.
+
+## In place of a part of the game's pages
+
+`GameParts.Fill` puts your panel where the game's Statistics page, or the Statistics tab of a player's page, was. Use it only to replace what is there. Another part often fits better:
+
+- For something new, make a [page of your own](#a-page-of-your-own).
+- For one more tab on a player's page, use `PlayerTabs.Add`.
+- For Home or the window before a match, use [`HomePanels` or `MatchPanels`](#panels-on-home-and-before-a-match).
+
+```csharp
+GameParts.Fill(Id, GamePart.PlayerStatistics, () => enabled.Value, (part, panel) =>
+{
+    var stats = Seasons.Of(part.Player!.Id, Seasons.ThisYear)?.All ?? default;
+    part.ShowOverview(stats);
+    panel.Space(290f).Numbers((Cell.Rating(stats.Rating), "rating this year")); // Below the dial
+});
+```
+
+![The Statistics tab of a player, with the game's dial and Quality's filters, bars and table](assets/player-statistics.png)
+
+- `GamePart.Statistics` is the whole Statistics page, and scrolls like a page of your own. `GamePart.PlayerStatistics` is the Statistics tab of a player's page. It is 913 by 945 and doesn't scroll, so use [`Scroll`](menu#parts-beside-each-other) for a long list. The player is `part.Player`. These two are the only parts you can fill.
+- **Quality fills both itself**, and both are on from the start. If several mods fill the same part, the first one that wants to be shown is, in the order they called `Fill`. So your part may only show once the player turns off New Statistics page or New Statistics tab on Quality's Ratings page. Say so beside your option.
+- The page keeps its button on the left, its title and the back button. The game's own comes back if `isShown` says false or your code throws.
+- `part.Height` is how high your panel can be. On Statistics that is what fits without scrolling.
+- The game's round dial stays in the top left corner of the player's tab, 456 by 282. Leave that corner empty. `ShowOverview` shows your numbers in it: kills, deaths, damage, KAST and the rating. Call it each time you draw, or the game's own numbers come back. On Statistics it does nothing.
+- It is drawn when the page or tab opens for the first time, for another player, and whenever a [page of your own](#a-page-of-your-own) would be drawn again. If none of that happened, what you drew is still there when the player comes back, and your code doesn't run. So call `part.Refresh()` when something else changes it. That draws only this part again. Call `GameParts.Refresh()` after an option behind `isShown` changes.
+- `GamePages.OpenPlayerStatistics(player)` opens a player's page on that tab.
+- In the System style your panel is drawn plain, like everywhere. The dial stays the game's own.
+
+## Names in the menu on the left
+
+```csharp
+MenuSections.Name(Id, () => enabled.Value, ("squad", "Team"), ("scouting", "Market"));
+```
+
+![The menu on the left with five names above its groups](assets/menu-sections.png)
+
+This puts a name above each group of buttons on the left of the game's pages.
+
+**Most mods should leave it alone.** There is one set of names for the whole game, and the last mod that calls it wins. Quality names the groups itself, unless the player turned off **Names in the left menu** on its Look page. Use this only if your mod is about that menu. For a button of your own there, use `button` of [`ModPages.Add`](#a-page-of-your-own).
+
+- Give one page of each group, by its name in `GamePages.Names`, and the name above it. A wrong page name throws at once. A group you leave out keeps its space without a name.
+- You can't make new groups or move buttons to another one.
+- The names are shown in capitals. They are looked up in your mod's [translations](translations), and a long one ends in "...".
+- The buttons get a little lower to make room.
+- Call `MenuSections.Refresh()` after an option behind it changes.
+- It works in both styles.

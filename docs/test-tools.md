@@ -5,7 +5,7 @@ nav_order: 8
 
 # Test tools
 
-`QualityLib.TestTools` runs commands and automatic tests inside the game, without a mouse or keyboard, even while the game is minimised.
+`QualityLib.TestTools` runs commands and automatic tests inside the game, without a mouse or keyboard, and without a window on your screen.
 
 {: .warning }
 Install it only in a **second copy** of the game. It gives that copy its own saves in `TestSaves`, and turns off the game's cloud sync there. It does that before any other mod loads, and closes the game if it can't. Removing it from the copy makes that copy use your real saves again.
@@ -27,11 +27,11 @@ A mod can work out the save folder in its own way. When you test together with s
 tools\run-tests.ps1 -Game "D:\EM26 test"
 ```
 
-This builds and installs Quality, QualityLib and the test tools in the copy, starts it minimised, runs every test and prints the results. It ends with exit code 1 if anything failed.
+This builds and installs Quality, QualityLib and the test tools in the copy, starts it on a hidden Windows desktop, runs every test and prints the results. The game never covers your screen or takes your mouse, and the test tools mute it. To have it on your own desktop, minimised, add `-Show`. It ends with exit code 1 if anything failed.
 
 ```
 PASS skip day: legal cases, 0.0s
-SKIP skip day: flights, 0.0s: the Realism Pack books travel itself
+SKIP example: monthly stop in another career, 0.0s: the example mod isn't installed
 FAIL cheats: free shop, 0.1s: the bill should be 0 but is 120
 ```
 
@@ -152,7 +152,7 @@ state
 | `bid <fee>`, `wage <wage> <months>`, `sign`, `target` | Sign one player step by step, over several days |
 | `deals` | List open offers, agreed moves and the newest emails |
 | `sponsors <count>`, `injuries`, `sadden`, `scouted`, `shop` | Put the game in that situation and count what happens |
-| `bench`, `bench days 28`, `bench load 2`, `bench save 3`, `bench pages`, `bench scouting 10`, `bench frames 30` | Measure the game's speed. `bench` alone measures frames for one second. `bench scouting` opens Scouting that many times with its speed-up off, then on. Add a number after the days to limit frames a second |
+| `bench`, `bench days 28`, `bench load 2`, `bench save 3`, `bench pages`, `bench scouting 10`, `bench statistics`, `bench frames 30` | Measure the game's speed. `bench` alone measures frames for one second. `bench scouting` opens Scouting that many times with its speed-up off, then on. `bench statistics` opens the Statistics page and a player's Statistics tab in every way, next to some of the game's own pages, and shows what each click costs. Add a number after the days to limit frames a second |
 | `speed on`, `speed off`, `speed check`, `checked` | Turn the speed-ups on or off, or check every remembered answer |
 | `play 2026-06-01` | Skip to a date the way a player would. Matches get an instant result, and it stops at anything the mods leave open |
 | `timing SquadWindow.Renew` | From then on, show how long each call of a game function takes. Takes several names |
@@ -185,7 +185,7 @@ state
 
 ## Pictures of every page
 
-`shots` opens one page after another, waits until nothing moves, and saves numbered pictures in `BepInEx/shots`. It works while the game is minimised. Open a career first.
+`shots` opens one page after another, waits until nothing moves, and saves numbered pictures in `BepInEx/shots`. It works on the hidden desktop and while the game is minimised. Open a career first.
 
 ```
 shots

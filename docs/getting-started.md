@@ -59,3 +59,9 @@ public class Plugin : BasePlugin
 - Errors in your code are caught and logged to `BepInEx/LogOutput.log`, so they don't reach the game. Rules are logged under your mod's id, events under the name of your class, and menu rows under their label.
 
 Test in a [second copy of the game](test-tools), not the one you play.
+
+## What next
+
+- [Which part do I need?](elements) goes from what you want to show to an example.
+- [Prompts and days](prompts) and [Events and saved data](events) are for what your mod does by itself.
+- [What stays stable](stable) says which parts can still change.

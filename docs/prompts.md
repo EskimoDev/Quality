@@ -142,7 +142,7 @@ Chats.Register(Id, chat => holidays.Value && !Theirs.IsActive && chat.Subject ==
 ```
 
 - `IsActive` is true while the other mod is running. Check it wherever the feature does its work, because QualityLib can't switch your code off for you.
-- `OffWhile` shows "Off while Their mod is installed, because it answers holiday requests of its own." The player's setting isn't changed.
+- `OffWhile` shows "Off while Their mod is installed, because it answers holiday requests of its own. Your choices here are kept for when it isn't." The player's setting isn't changed.
 - `OffWhile` is a [group](menu#rows-that-come-and-go), so it can't go inside another one.
 - Only one of the two mods should step aside. If both do, nobody does the work.
 
