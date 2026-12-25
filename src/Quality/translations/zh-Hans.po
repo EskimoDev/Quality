@@ -10,6 +10,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#. Email
+#: Articles.cs CareerEmails.cs
+msgid "Dear Manager,"
+msgstr "尊敬的经理，"
+
 #. {0} = EnoughMaps, which is 10
 #: Averages.cs
 msgid "The ends are the lowest and highest of everyone with at least {0} maps."
@@ -91,7 +96,7 @@ msgstr "Major/1 级 K/D"
 #. {0} = year - player.BirthDate.Year
 #. {0} = age
 #. {0} = player.Age
-#: CardParts.cs CareerCard.cs HallPlayer.cs StatisticsPage.cs
+#: CardParts.cs CareerCard.cs HallPlayer.cs NewsCard.cs StatisticsPage.cs
 msgid "Age {0}"
 msgstr "{0} 岁"
 
@@ -107,9 +112,10 @@ msgstr[0] "{0}座冠军奖杯"
 #. {0} = items.Count - count
 #. {0} = places.Count - most
 #. {0} = more
+#. {0} = bench.Count - most
 #. {0} = found.Count - MostLines
 #. {0} = left
-#: CareerCard.cs ComingUp.cs HallPlayer.cs MvpCard.cs StopSkip.cs TopPlayerCards.cs
+#: CareerCard.cs ComingUp.cs HallPlayer.cs MvpCard.cs NewsCard.cs StopSkip.cs TopPlayerCards.cs
 msgid "and {0} more"
 msgstr "另有 {0} 项"
 
@@ -259,7 +265,8 @@ msgstr "自 {0} 起"
 
 #. {0} = stay.To
 #. {0} = p.To
-#: CareerCard.cs
+#. {0} = end
+#: CareerCard.cs NewsCard.cs
 msgid "until {0}"
 msgstr "至 {0}"
 
@@ -473,10 +480,6 @@ msgstr "今后将担任教练。"
 #: CareerEmails.cs
 msgid "They carry on as an analyst."
 msgstr "今后将担任分析师。"
-
-#: CareerEmails.cs
-msgid "Dear Manager,"
-msgstr "尊敬的经理，"
 
 #. Name of a page in the menu, at most 22 letters
 #. Option in the menu
@@ -923,7 +926,8 @@ msgstr "通常只能有一支队伍参赛。请在“邮件”中用另一队收
 msgid "Skip to date isn't a date the mod can read. Write it like 2026-08-31."
 msgstr "模组无法识别“跳至日期”中的日期。请按 2026-08-31 的格式填写。"
 
-#: Cheats.cs TrainingPlayers.cs
+#. Choice in the options menu, at most 28 letters
+#: Cheats.cs Mail.cs TrainingPlayers.cs
 msgid "Off"
 msgstr "关闭"
 
@@ -1172,7 +1176,7 @@ msgstr[0] "{0} 个月"
 msgid "Same as now"
 msgstr "维持现状"
 
-#: ContractWindow.cs
+#: ContractWindow.cs NewsCard.cs
 msgid "Market value"
 msgstr "市场价格"
 
@@ -2336,6 +2340,58 @@ msgstr "在选手的最后一天发送一封关于其整个生涯的邮件。“
 
 #. Option in the menu
 #: Mail.cs
+msgid "News as articles"
+msgstr ""
+
+#. Explanation under an option
+#: Mail.cs
+msgid "Shows news about transfers, benchings and contracts as an article with pictures. Off: the game's plain text."
+msgstr ""
+
+#. Option in the menu
+#: Mail.cs
+msgid "News about clubs in the"
+msgstr ""
+
+#. Choice in the options menu, at most 28 letters
+#. {0} = top
+#: Mail.cs
+msgid "Top {0}"
+msgstr ""
+
+#. Explanation under an option
+#: Mail.cs
+msgid "Only news about clubs up to this world rank: benchings, contracts, retirements, transfers, farewells and rumours. News about your own club always comes, and so does every email that needs an answer."
+msgstr ""
+
+#. Option in the menu
+#: Mail.cs
+msgid "Also clubs near yours"
+msgstr ""
+
+#. Choice in the options menu, at most 28 letters
+#. {0} = ranks
+#: Mail.cs
+msgid "Within {0} ranks"
+msgstr ""
+
+#. Explanation under an option
+#: Mail.cs
+msgid "Also news about clubs this close to your main team in the world ranking, above or below."
+msgstr ""
+
+#. Option in the menu
+#: Mail.cs
+msgid "Farewell articles"
+msgstr ""
+
+#. Explanation under an option
+#: Mail.cs
+msgid "An article when one of your players is released or leaves because the contract ran out. The game itself sends nothing then. With News as articles on, also for players of the other clubs you get news about."
+msgstr ""
+
+#. Option in the menu
+#: Mail.cs
 msgid "Watch my saved players"
 msgstr "关注已收藏的选手"
 
@@ -2601,6 +2657,593 @@ msgstr[0] "现共获得 {0} 次 MVP。"
 #: MvpEmails.cs
 msgid "MVP of {0}: {1}"
 msgstr "{0} 的 MVP：{1}"
+
+#. {0} = s.Year
+#: NewsCard.cs
+msgid "EMTV rating {0}"
+msgstr ""
+
+#: NewsCard.cs
+msgid "Trophy since joining"
+msgid_plural "Trophies since joining"
+msgstr[0] ""
+
+#. {0} = season.Year
+#: NewsCard.cs
+msgid "Maps {0}"
+msgstr ""
+
+#: NewsCard.cs
+msgid "Follow"
+msgstr ""
+
+#. {0} = post.Likes / 1000.0
+#: NewsCard.cs
+msgid "{0}K"
+msgstr ""
+
+#: NewsCard.cs
+msgid "Reply"
+msgstr ""
+
+#: NewsCard.cs
+msgid "Copy link"
+msgstr ""
+
+#. {0} = post.Replies
+#: NewsCard.cs
+msgid "Read 1 reply"
+msgid_plural "Read {0} replies"
+msgstr[0] ""
+
+#. {0} = news.Club!.Name
+#: NewsCard.cs
+msgid "Time at {0}"
+msgstr ""
+
+#: NewsCard.cs TrainingPlayers.cs
+msgid "Today"
+msgstr "今天"
+
+#: NewsCard.cs
+msgid "Joined"
+msgstr ""
+
+#: NewsCard.cs
+msgid "Contract ends"
+msgstr ""
+
+#: NewsCard.cs
+msgid "On the transfer list"
+msgstr ""
+
+#: NewsCard.cs
+msgid "Linked with"
+msgstr ""
+
+#. {0} = first, {1} = club.Name, {2} = second
+#: NewsCard.cs
+msgid "World rank #{0}. {1} are #{2}."
+msgstr ""
+
+#. {0} = first
+#. {0} = rank
+#. {0} = place
+#: NewsCard.cs StatisticsPage.cs
+msgid "World rank #{0}"
+msgstr "世界排名 #{0}"
+
+#. {0} = club.Name
+#: NewsCard.cs
+msgid "Contract with {0}"
+msgstr ""
+
+#. {0} = news.Date.Year
+#: NewsCard.cs
+msgid "Maps in {0}"
+msgstr ""
+
+#: NewsCard.cs
+msgid "Welcome"
+msgstr ""
+
+#: NewsCard.cs
+msgid "Thank you"
+msgstr ""
+
+#: NewsCard.cs
+msgid "Majors won since joining"
+msgstr ""
+
+#: NewsCard.cs
+msgid "Tier 1 trophies won since joining"
+msgstr ""
+
+#: NewsCard.cs
+msgid "Tier 2 trophies won since joining"
+msgstr ""
+
+#: NewsCard.cs
+msgid "MVP awards won since joining"
+msgstr ""
+
+#: NewsCard.cs NewsTexts.cs
+msgid "On loan"
+msgstr ""
+
+#: NewsCard.cs
+msgid "New"
+msgstr ""
+
+#: NewsCard.cs TeamPage.cs TrainingMaps.cs TrainingPage.cs
+msgid "Coach"
+msgstr "教练"
+
+#: NewsCard.cs Roster.cs
+msgid "On the bench"
+msgstr "替补"
+
+#. {0} = news.Player!.Nick
+#: NewsCard.cs
+msgid "Without {0}"
+msgstr ""
+
+#. {0} = end
+#: NewsCard.cs
+msgid "Until {0}"
+msgstr ""
+
+#: NewsTexts.cs
+msgid "Transfer market"
+msgstr ""
+
+#. {0} = end
+#: NewsTexts.cs
+msgid "The contract runs until {0}."
+msgstr ""
+
+#. {0} = nick, {1} = joined
+#: NewsTexts.cs
+msgid "{0} joined on {1}."
+msgstr ""
+
+#. {0} = club, {1} = trophies
+#: NewsTexts.cs
+msgid "{0} have won 1 trophy since then."
+msgid_plural "{0} have won {1} trophies since then."
+msgstr[0] ""
+
+#. {0} = club, {1} = first, {2} = other, {3} = second
+#: NewsTexts.cs
+msgid "{0} are number {1} in the world, {2} number {3}."
+msgstr ""
+
+#: NewsTexts.cs
+msgid "Farewell"
+msgstr ""
+
+#. {0} = club, {1} = nick
+#: NewsTexts.cs
+msgid "{0} release {1}"
+msgstr ""
+
+#. {0} = nick, {1} = club
+#: NewsTexts.cs
+msgid "{0} leaves {1}"
+msgstr ""
+
+#: NewsTexts.cs
+msgid "The contract has run out."
+msgstr ""
+
+#. {0} = team, {1} = who
+#: NewsTexts.cs
+msgid "{0} have released {1}."
+msgstr ""
+
+#. {0} = who, {1} = team
+#: NewsTexts.cs
+msgid "{0} no longer plays for {1}, as the contract has run out."
+msgstr ""
+
+#: NewsTexts.cs
+msgid "You leave us today."
+msgstr ""
+
+#. {0} = newcomer
+#: NewsTexts.cs
+msgid "This follows the signing of {0}."
+msgstr ""
+
+#. {0} = newcomer
+#: NewsTexts.cs
+msgid "This follows the signing of {0}, who plays the same role and goes straight into the starting five."
+msgstr ""
+
+#. {0} = newcomer
+#: NewsTexts.cs
+msgid "This follows the signing of {0}, who goes straight into the starting five."
+msgstr ""
+
+#: NewsTexts.cs
+msgid "Benched and listed"
+msgstr ""
+
+#. {0} = club, {1} = nick, {2} = ByRole(news.Player)
+#: NewsTexts.cs
+msgid "{0} bench {1} and put {2} up for sale"
+msgstr ""
+
+#. {0} = news.Newcomer!.Nick
+#: NewsTexts.cs
+msgid "New signing {0} is in the starting five."
+msgstr ""
+
+#. {0} = who, {1} = team, {2} = ByRole(news.Player)
+#: NewsTexts.cs
+msgid "{0} is on the bench at {1} and can leave. The club has put {2} on the transfer list."
+msgstr ""
+
+#: NewsTexts.cs
+msgid "You are now on the bench and available for transfer."
+msgstr ""
+
+#: NewsTexts.cs
+msgid "Contract not renewed"
+msgstr ""
+
+#. {0} = nick, {1} = club
+#: NewsTexts.cs
+msgid "{0} will not sign a new contract with {1}"
+msgstr ""
+
+#. {0} = until
+#: NewsTexts.cs
+msgid "The current deal still runs until {0}."
+msgstr ""
+
+#. {0} = who, {1} = team
+#: NewsTexts.cs
+msgid "{0} has decided against a new contract with {1}."
+msgstr ""
+
+#. {0} = club, {1} = lost, {2} = series
+#: NewsTexts.cs
+msgid "Results are one reason: {0} lost {1} of their last {2} series."
+msgstr ""
+
+#. {0} = nick, {1} = now.Rating
+#: NewsTexts.cs
+msgid "{0} has an EMTV rating of {1} this year."
+msgstr ""
+
+#. {0} = nick, {1} = now.Rating, {2} = before.Rating, {3} = before.Year
+#: NewsTexts.cs
+msgid "{0} has an EMTV rating of {1} this year, after {2} in {3}."
+msgstr ""
+
+#: NewsTexts.cs
+msgid "Rumour"
+msgstr ""
+
+#. {0} = nick, {1} = club
+#: NewsTexts.cs
+msgid "{0} could leave {1} on loan"
+msgstr ""
+
+#. {0} = nick, {1} = club
+#: NewsTexts.cs
+msgid "{0} could leave {1}"
+msgstr ""
+
+#. {0} = nick, {1} = club
+#: NewsTexts.cs
+msgid "A rumour, not a deal: {0} is a player of {1}."
+msgstr ""
+
+#. {0} = team, {1} = who
+#: NewsTexts.cs
+msgid "{0} have put {1} on the transfer list for a loan."
+msgstr ""
+
+#. {0} = team, {1} = who
+#: NewsTexts.cs
+msgid "{0} have put {1} on the transfer list."
+msgstr ""
+
+#. {0} = nick
+#: NewsTexts.cs
+msgid "{0} wants to leave."
+msgstr ""
+
+#. {0} = other, {1} = nick, {2} = club
+#: NewsTexts.cs
+msgid "{0} said to be watching {1} of {2}"
+msgstr ""
+
+#. {0} = rival, {1} = who, {2} = team
+#: NewsTexts.cs
+msgid "{0} are said to be keeping an eye on {1} of {2}."
+msgstr ""
+
+#: NewsTexts.cs
+msgid "Retirement"
+msgstr ""
+
+#. {0} = nick, {1} = club
+#: NewsTexts.cs
+msgid "{0} of {1} will retire"
+msgstr ""
+
+#. {0} = last
+#: NewsTexts.cs
+msgid "The last day is {0}."
+msgstr ""
+
+#. {0} = who, {1} = team
+#: NewsTexts.cs
+msgid "{0} of {1} will retire as a player."
+msgstr ""
+
+#. {0} = nick
+#: NewsTexts.cs
+msgid "{0} plans to carry on as a coach."
+msgstr ""
+
+#. {0} = nick
+#: NewsTexts.cs
+msgid "{0} plans to carry on as an analyst."
+msgstr ""
+
+#: NewsTexts.cs
+msgid "You have decided to retire as a player."
+msgstr ""
+
+#: NewsTexts.cs
+msgid "another club"
+msgstr ""
+
+#: NewsTexts.cs
+msgid "Loan agreed"
+msgstr ""
+
+#: NewsTexts.cs
+msgid "Transfer agreed"
+msgstr ""
+
+#. {0} = nick, {1} = to
+#: NewsTexts.cs
+msgid "{0} goes on loan to {1}"
+msgstr ""
+
+#. {0} = nick, {1} = club, {2} = to
+#: NewsTexts.cs
+msgid "{0} leaves {1} for {2}"
+msgstr ""
+
+#. {0} = team, {1} = who, {2} = rival ?? to
+#: NewsTexts.cs
+msgid "{0} loan {1} to {2}."
+msgstr ""
+
+#. {0} = team, {1} = rival ?? to, {2} = who
+#: NewsTexts.cs
+msgid "{0} and {1} have agreed on the transfer of {2}."
+msgstr ""
+
+#. {0} = to
+#: NewsTexts.cs
+msgid "You are going on loan to {0}."
+msgstr ""
+
+#. {0} = to
+#: NewsTexts.cs
+msgid "You are moving to {0}."
+msgstr ""
+
+#. {0} = price
+#: NewsTexts.cs
+msgid "The fee is ${0}."
+msgstr ""
+
+#. {0} = nick
+#: NewsTexts.cs
+msgid "{0} arrives on a free transfer."
+msgstr ""
+
+#: NewsTexts.cs
+msgid "Signed"
+msgstr ""
+
+#. {0} = club, {1} = nick
+#: NewsTexts.cs
+msgid "{0} take {1} on loan"
+msgstr ""
+
+#. {0} = club, {1} = nick, {2} = other
+#: NewsTexts.cs
+msgid "{0} take {1} on loan from {2}"
+msgstr ""
+
+#. {0} = club, {1} = nick
+#: NewsTexts.cs
+msgid "{0} sign {1}"
+msgstr ""
+
+#. {0} = club, {1} = nick, {2} = other
+#: NewsTexts.cs
+msgid "{0} sign {1} from {2}"
+msgstr ""
+
+#. {0} = who, {1} = team
+#: NewsTexts.cs
+msgid "{0} is on loan at {1}."
+msgstr ""
+
+#. {0} = who, {1} = team, {2} = rival
+#: NewsTexts.cs
+msgid "{0} is on loan at {1} from {2}."
+msgstr ""
+
+#. {0} = team, {1} = who
+#: NewsTexts.cs
+msgid "{0} have signed {1}."
+msgstr ""
+
+#. {0} = team, {1} = who, {2} = rival
+#: NewsTexts.cs
+msgid "{0} have signed {1} from {2}."
+msgstr ""
+
+#. {0} = nick
+#: NewsTexts.cs
+msgid "{0} goes straight into the starting five."
+msgstr ""
+
+#. {0} = club, {1} = nick
+#: NewsTexts.cs
+msgid "Welcome to {0}, {1}!"
+msgstr ""
+
+#: NewsTexts.cs
+msgid "You join us on loan."
+msgstr ""
+
+#. {0} = other
+#: NewsTexts.cs
+msgid "You join us on loan from {0}."
+msgstr ""
+
+#. {0} = other
+#: NewsTexts.cs
+msgid "You join us from {0}."
+msgstr ""
+
+#: NewsTexts.cs
+msgid "You join us on a free transfer."
+msgstr ""
+
+#: NewsTexts.cs
+msgid "You go straight into our starting five."
+msgstr ""
+
+#. {0} = over
+#: NewsTexts.cs
+msgid "Your contract runs until {0}."
+msgstr ""
+
+#. {0} = news.Player!.Nick
+#: NewsTexts.cs
+msgid "Dear {0}, thank you for everything!"
+msgstr ""
+
+#. {0} = joined
+#: NewsTexts.cs
+msgid "You joined us in {0}."
+msgstr ""
+
+#. {0} = won
+#: NewsTexts.cs
+msgid "We have won 1 trophy since then."
+msgid_plural "We have won {0} trophies since then."
+msgstr[0] ""
+
+#. {0} = played, {1} = news.Date.Year
+#: NewsTexts.cs
+msgid "You have played 1 map in {0}."
+msgid_plural "You have played {0} maps in {1}."
+msgstr[0] ""
+
+#: NewsTexts.cs
+msgid "All the best for what comes next!"
+msgstr ""
+
+#. {0} = (news.Other ?? news.Club!).Name
+#. {0} = news.Club!.Name
+#: NewsTexts.cs
+msgid "{0} today"
+msgstr ""
+
+#. {0} = news.Club!.Name, {1} = news.Player!.Nick
+#: NewsTexts.cs
+msgid "{0} without {1}"
+msgstr ""
+
+#. {0} = news.Club!.Name
+#: NewsTexts.cs
+msgid "{0} after the move"
+msgstr ""
+
+#: NewsTexts.cs ScoutWishes.cs TrainingPage.cs
+msgid "AWPer"
+msgstr "AWPer"
+
+#: NewsTexts.cs ScoutWishes.cs TrainingPage.cs
+msgid "Support"
+msgstr "Support"
+
+#: NewsTexts.cs ScoutWishes.cs TrainingPage.cs
+msgid "Lurker"
+msgstr "Lurker"
+
+#: NewsTexts.cs ScoutWishes.cs TrainingPage.cs
+msgid "Rifler"
+msgstr "Rifler"
+
+#: NewsTexts.cs TrainingPage.cs
+msgid "IGL"
+msgstr "IGL"
+
+#: NewsTexts.cs
+msgid "the AWPer"
+msgstr ""
+
+#: NewsTexts.cs
+msgid "the support player"
+msgstr ""
+
+#: NewsTexts.cs
+msgid "the lurker"
+msgstr ""
+
+#: NewsTexts.cs
+msgid "the rifler"
+msgstr ""
+
+#: NewsTexts.cs
+msgid "the player"
+msgstr ""
+
+#: NewsTexts.cs TrainingPage.cs
+msgid "an AWPer"
+msgstr "AWPer"
+
+#: NewsTexts.cs TrainingPage.cs
+msgid "a support player"
+msgstr "Support"
+
+#: NewsTexts.cs TrainingPage.cs
+msgid "a lurker"
+msgstr "Lurker"
+
+#: NewsTexts.cs TrainingPage.cs
+msgid "a rifler"
+msgstr "Rifler"
+
+#. {0} = nick, {1} = role
+#: NewsTexts.cs
+msgid "{0} plays as {1}."
+msgstr ""
+
+#. {0} = nick, {1} = age
+#: NewsTexts.cs
+msgid "{0} is {1} years old."
+msgstr ""
+
+#. {0} = nick, {1} = age, {2} = role
+#: NewsTexts.cs
+msgid "{0} is {1} years old and plays as {2}."
+msgstr ""
 
 #. Choice in the options menu, at most 28 letters
 #: Options.cs
@@ -3490,10 +4133,6 @@ msgid "In the five"
 msgstr "首发"
 
 #: Roster.cs
-msgid "On the bench"
-msgstr "替补"
-
-#: Roster.cs
 msgid "Only known to the month"
 msgstr "仅精确到月"
 
@@ -3674,25 +4313,9 @@ msgstr "中东和北非（MENA）"
 msgid "Other"
 msgstr "其他"
 
-#: ScoutWishes.cs TrainingPage.cs
-msgid "AWPer"
-msgstr "AWPer"
-
-#: ScoutWishes.cs TrainingPage.cs
-msgid "Rifler"
-msgstr "Rifler"
-
 #: ScoutWishes.cs
 msgid "In-game leader"
 msgstr "指挥"
-
-#: ScoutWishes.cs TrainingPage.cs
-msgid "Support"
-msgstr "Support"
-
-#: ScoutWishes.cs TrainingPage.cs
-msgid "Lurker"
-msgstr "Lurker"
 
 #: ScoutWishes.cs
 msgid "Sniper"
@@ -3908,11 +4531,6 @@ msgstr "手枪局"
 msgid "1 team"
 msgid_plural "{0} teams"
 msgstr[0] "{0} 支战队"
-
-#. {0} = place
-#: StatisticsPage.cs
-msgid "World rank #{0}"
-msgstr "世界排名 #{0}"
 
 #: StatisticsPage.cs
 msgid "Not ranked"
@@ -4366,10 +4984,6 @@ msgstr "位列前 {0} 名"
 #: TeamPage.cs
 msgid "Average age"
 msgstr "平均年龄"
-
-#: TeamPage.cs TrainingMaps.cs TrainingPage.cs
-msgid "Coach"
-msgstr "教练"
 
 #: TeamPage.cs
 msgid "No maps this year"
@@ -5103,10 +5717,6 @@ msgid "How the Training page shows what a month brings. Exact numbers also give 
 msgstr "训练页面如何显示一个月的训练效果。精确数值还会透露选手还能成长多少，而游戏对此是保密的。"
 
 #: TrainingPage.cs
-msgid "IGL"
-msgstr "IGL"
-
-#: TrainingPage.cs
 msgid "Entry"
 msgstr "Entry"
 
@@ -5123,28 +5733,12 @@ msgid "an IGL"
 msgstr "IGL"
 
 #: TrainingPage.cs
-msgid "an AWPer"
-msgstr "AWPer"
-
-#: TrainingPage.cs
 msgid "an entry player"
 msgstr "Entry"
 
 #: TrainingPage.cs
-msgid "a lurker"
-msgstr "Lurker"
-
-#: TrainingPage.cs
-msgid "a support player"
-msgstr "Support"
-
-#: TrainingPage.cs
 msgid "a second AWPer"
 msgstr "第二 AWPer"
-
-#: TrainingPage.cs
-msgid "a rifler"
-msgstr "Rifler"
 
 #: TrainingPage.cs
 msgid "this player"
@@ -5715,10 +6309,6 @@ msgstr "技能"
 #: TrainingPlayers.cs
 msgid "Then"
 msgstr "当时"
-
-#: TrainingPlayers.cs
-msgid "Today"
-msgstr "今天"
 
 #: TrainingPlayers.cs
 msgid "Change"

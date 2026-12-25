@@ -220,6 +220,7 @@ EmailCards.Send(Id, "camp", "12", "Training camp", $"{Emails.Link(player)} is ba
 - The name is saved with each email, so never change it.
 - Without your mod, or if your drawing fails, only the letter shows. So write one that says enough.
 - `card.Frame` is the colour of the line around the card. Call `EmailCards.Refresh()` after an option behind it changes. If you draw nothing, there is no card.
+- `EmailCards.Attach` puts a card in an email that is already there, such as one of the game's. Set `card.HidesLetter` while you draw to show the card in place of the letter. `NativeUi.Sender` draws the sender's picture.
 
 ### Emails about the yearly top 20
 

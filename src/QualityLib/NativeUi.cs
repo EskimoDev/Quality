@@ -741,6 +741,9 @@ public static partial class NativeUi
     /// <param name="country">As in <c>player.Country</c>.</param>
     public static NativePart Flag(Transform into, string country) => Picture(into, ImageLoaderType.FLAG, country, null);
 
+    /// <summary>The picture of whoever sent an email, such as a news site's logo.</summary>
+    public static NativePart Sender(Transform into, DataEmail email) => Picture(into, email.Author.ImageType, email.Author.ImageId, null);
+
     /// <summary>The picture of a cell in any size, such as a badge from <see cref="Cell.Honour"/> or <see cref="Cell.TournamentLogo"/>.</summary>
     public static NativePart Picture(Transform into, Cell cell)
     {

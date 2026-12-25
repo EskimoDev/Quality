@@ -34,6 +34,14 @@ internal sealed class Notes
     public int BigNames { get; set; }
     public DateTime BigNamesMonth { get; set; }
 
+    /// <summary>The articles about players who have left the club, until they are sent once the day is over.</summary>
+    public List<NewsArticle> FarewellsDue { get; set; } = new();
+
+    /// <summary>What has happened at other clubs today, what was already told about whom, and the day of each article about them in the last week.</summary>
+    public List<NewsStory> NewsDue { get; set; } = new();
+    public List<NewsTold> NewsTold { get; set; } = new();
+    public List<DateTime> NewsSent { get; set; } = new();
+
     /// <summary>How matches went at each win chance, by step of 10 percent from 0 to 9, and the first day that counts.</summary>
     public Dictionary<int, ChanceNote> Chances { get; set; } = new();
     public DateTime ChancesFrom { get; set; }

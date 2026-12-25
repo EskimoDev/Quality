@@ -88,9 +88,9 @@ These are new, or Quality doesn't use them itself, so they are less proven. You 
 - **Maps, sides and clutches:** `InDepth`, `PlayerDepth` and `Tally`
 - **Accolades:** `Honours`, `Honour`, `HonourKind` and `Placing`
 - **Buttons on the game's pages:** `TeamButtons`, `PlayerTabs`, and `TopPlayerEmails` except `Draw` and `ShowRating`
-- **[Cards in your own emails](stats#a-card-in-an-email):** `EmailCards` and `EmailCard`
+- **[Cards in emails](stats#a-card-in-an-email):** `EmailCards` and `EmailCard`. Newest are `EmailCards.Attach`, `EmailCard.HidesLetter` and `NativeUi.Sender`
 - **[Entries in the menu on a person](menu#the-menu-on-a-player-or-staff-member):** `PersonMenu.Add`
-- **Newer events:** `GameEvents.Left`, `Retired`, `Injured` and `TournamentFinished`, with `Departure`
+- **Newer events:** `GameEvents.Left`, `Listed`, `Retired`, `Injured` and `TournamentFinished`, with `Departure`
 - **[Calls on a later day](events#do-something-on-a-later-day)** `Later` and `LaterCall`
 - **[Key events on Home](events#add-a-line-to-key-events-on-home)** `KeyEvents.Add`
 - **[Sizes on Home](stats#sizes-on-a-home-that-players-arrange):** `HomePanels.Add` with sizes, `HomePanels.Room` and `HomeSize`
@@ -116,6 +116,7 @@ These are new, or Quality doesn't use them itself, so they are less proven. You 
 Quality uses only what is public, so a few things are public just for that. They can change in any version. Leave them alone in your own mod.
 
 - **Switches Quality sets from its own pages:** everything in `Speed`, `Ratings.OnGamePages`, `Negotiations.FillCounterOffers`, `TransferNews`, `TopPlayerEmails.Draw` with `TopPlayerCard`, `TopPlayerEmails.ShowRating`, `Hotkeys.TabBetweenFields`, and changing `Look.Style`. There is one of each for the whole game, so two mods would undo each other's choice
+- **News as articles:** `NewsEmails.Read` and `Hold` with `NewsEmail` and `NewsKind`, and `TransferNews.Keep`. Only one mod can read them or choose which arrive
 - **The Contracts window:** `ContractRenewals` and everything in it
 - **Organization on Home:** `HomePanels.AddInsteadOfOrganization` and `Cell.Portrait`. Only one panel can be in that place
 - **Tabs beside the ranking on Home:** `HomePanels.AddRankingTab`

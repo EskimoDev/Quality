@@ -114,6 +114,40 @@ public static class TransferNews
     }
     private static int _days = 1;
 
+    /// <summary>
+    /// Which deals the game's email may have. Asked on the day they are agreed, away from the main thread, so only read from the game. Without any
+    /// left there is no email. Null keeps them all.
+    /// </summary>
+    public static Func<ContractOffer, bool>? Keep
+    {
+        get => _keep;
+        set
+        {
+            if (value != null) Plugin.Need(Mark("transfer news about chosen clubs"), typeof(TransferNewsPatch));
+            _keep = value;
+        }
+    }
+    private static Func<ContractOffer, bool>? _keep;
+
+    // While the game is given the shorter list.
+    [ThreadStatic] private static bool _isCut;
+
+    /// <summary>Has the game send its email with only the deals to keep. True if it is done with, false if there is nothing to leave out.</summary>
+    internal static bool Cut(Il2CppSystem.Collections.Generic.List<ContractOffer> offers)
+    {
+        if (_sending || _isCut || _keep is not { } keep || !GameEvents.IsCareerOpen) return false;
+        var all = offers.Snapshot();
+        // The game goes on to use its own list, so that one stays as it is.
+        var kept = new Il2CppSystem.Collections.Generic.List<ContractOffer>();
+        foreach (var offer in all) if (offer == null || keep(offer)) kept.Add(offer);
+        if (kept.Count == all.Count) return false;
+        if (kept.Count == 0) return true;
+        _isCut = true;
+        try { Ui.Safely("the shorter transfer news", () => TransferEmailComposer.CreateDailyTransferNewsEmail(kept)); }
+        finally { _isCut = false; }
+        return true;
+    }
+
     public sealed class Kept
     {
         public DateTime Since;
@@ -163,10 +197,10 @@ internal static class TransferNewsPatch
 {
     private static bool Prefix(Il2CppSystem.Collections.Generic.List<ContractOffer>? offers)
     {
-        try { return offers == null || !TransferNews.Take(offers); }
+        try { return offers == null || !TransferNews.Cut(offers) && !TransferNews.Take(offers); }
         catch (Exception e)
         {
-            Plugin.Logger.LogError($"Could not keep the transfer news for later: {e}");
+            Plugin.Logger.LogError($"Could not shorten the transfer news or keep it for later: {e}");
             return true;
         }
     }

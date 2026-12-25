@@ -63,6 +63,12 @@ internal sealed class EmailCardHost
         return true;
     }
 
+    /// <summary>Gives the card another place among the parts of the email.</summary>
+    internal void MoveTo(int at)
+    {
+        if (_host != null) _host.SetSiblingIndex(at);
+    }
+
     /// <summary>For every frame. True if the card has to be drawn again.</summary>
     internal bool HasChanged()
     {

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.RegularExpressions;
 using QualityLib;
 using TMPro;
 using UnityEngine;
@@ -53,7 +54,8 @@ internal static class CardParts
     /// <param name="bottom">Where it stands.</param>
     /// <param name="scale">How much the whole card is scaled.</param>
     /// <param name="open">Opens the player's page on a click.</param>
-    internal static void DrawPhoto(Transform stage, DataPlayer player, float centre, float bottom, float height, float scale, bool open = true)
+    /// <param name="nobody">The colour of the silhouette for a player without a photo. The game's own if you leave it out.</param>
+    internal static void DrawPhoto(Transform stage, DataPlayer player, float centre, float bottom, float height, float scale, bool open = true, Color? nobody = null)
     {
         var photo = NativeUi.Photo(stage, player, open);
         var sprite = photo.Rect.GetComponent<Image>().sprite;
@@ -65,8 +67,9 @@ internal static class CardParts
         var width = height * size.x / size.y;
         photo.Place(centre - width / 2f, bottom - height, width, height);
         // The game's silhouette for a player without a photo is see-through. Over itself a few times it is solid.
-        if (photo.Rect.GetComponent<ImageLoader>().loadedDefault)
-            for (var i = 0; i < 3; i++) Icon(photo.Rect, sprite, 0f, 0f, width, height);
+        if (!photo.Rect.GetComponent<ImageLoader>().loadedDefault) return;
+        if (nobody is { } color) photo.Rect.GetComponent<Image>().color = color;
+        for (var i = 0; i < 3; i++) Icon(photo.Rect, sprite, 0f, 0f, width, height).color = nobody ?? Color.white;
     }
 
     /// <summary>A player in front of the art of one of the first three places. What goes over the edge is cut off.</summary>
@@ -331,12 +334,12 @@ internal static class CardParts
         button.colors = colors;
     }
 
-    /// <summary>Makes words that may wrap smaller until they fit the height and none of them breaks, down to 13. Returns their height.</summary>
-    internal static float Shrink(NativeText part, float width, float height)
+    /// <summary>Makes words that may wrap smaller until they fit the height and none of them breaks. Returns their height.</summary>
+    internal static float Shrink(NativeText part, float width, float height, float least = Least)
     {
         var (words, each) = (Tmp(part), part.Text.Split(' '));
-        while (words.fontSize > Least && (HeightOf(part, width) > height || each.Any(word => words.GetPreferredValues(word, 10000f, 0f).x + 1f > width)))
-            words.fontSize = Mathf.Max(Least, words.fontSize - 1f);
+        while (words.fontSize > least && (HeightOf(part, width) > height || each.Any(word => words.GetPreferredValues(word, 10000f, 0f).x + 1f > width)))
+            words.fontSize = Mathf.Max(least, words.fontSize - 1f);
         return HeightOf(part, width);
     }
 
@@ -353,5 +356,18 @@ internal static class CardParts
     {
         Tmp(part).fontStyle |= FontStyles.Underline;
         part.Clickable(open);
+    }
+
+    /// <summary>Lets the player click the names from <see cref="Emails.Link(DataUser)"/> in a text, as in a letter.</summary>
+    internal static void OpenLinks(NativeText part)
+    {
+        var links = Regex.Matches(part.Text, "<link=\"([^\"]+)\"");
+        if (links.Count == 0) return;
+        part.Clickable(() =>
+        {
+            var canvas = Tmp(part).canvas.rootCanvas;
+            var at = TMP_TextUtilities.FindIntersectingLink(Tmp(part), Input.mousePosition, canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera);
+            if (at >= 0 && at < links.Count) LinkHelper.HandleLink(links[at].Groups[1].Value);
+        });
     }
 }

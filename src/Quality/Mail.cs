@@ -20,6 +20,7 @@ internal sealed class Mail
     private readonly TopPlayerCards _cards;
     private readonly MvpEmails _mvps;
     private readonly CareerEmails _careers;
+    private readonly Articles _articles;
 
     internal Mail(ConfigFile file, HallOfFame hall)
     {
@@ -40,6 +41,7 @@ internal sealed class Mail
         ShowCards();
         _mvps = new(file, s);
         _careers = new(file, s);
+        _articles = new(file, s);
         DayAdvance.After(Plugin.Id, NewDay);
     }
 
@@ -60,6 +62,11 @@ internal sealed class Mail
         {
             CareerEmails.Which.Never => T("Never"), CareerEmails.Which.Mine => T("My club, now or before"), _ => T("Mine, saved and big names"),
         }, T("An email on a player's last day about their whole career. Mine are all who ever played for your club or academy. Big names have won a Major, two MVP awards from tier 1 up or a lot of other titles, or were in a yearly top 10. At most three of them a month."))
+        .Toggle(T("News as articles"), _articles.On, T("Shows news about transfers, benchings and contracts as an article with pictures. Off: the game's plain text."))
+        .Group(() => _articles.On.Value, page => page
+            .Choice(T("News about clubs in the"), _articles.World.Top, top => T($"Top {top}"), T("Only news about clubs up to this world rank: benchings, contracts, retirements, transfers, farewells and rumours. News about your own club always comes, and so does every email that needs an answer."))
+            .Choice(T("Also clubs near yours"), _articles.World.Near, ranks => ranks == 0 ? T("Off") : T($"Within {ranks} ranks"), T("Also news about clubs this close to your main team in the world ranking, above or below.")))
+        .Toggle(T("Farewell articles"), _articles.Farewells, T("An article when one of your players is released or leaves because the contract ran out. The game itself sends nothing then. With News as articles on, also for players of the other clubs you get news about."))
         .Toggle(T("Watch my saved players"), _saved.On, T("At most one email a day when a player you starred in Scouting is put up for sale or loan, wants to leave, loses their club or has six months or less left on the contract. Leaves out what your scout can't see."))
         .EnumChoice(T("Transfer news"), _transfers, v => v switch { News.Weekly => T("Once a week"), News.Never => T("Never"), _ => T("Every day") },
             T("The game sends an email about other clubs' transfers every day. Once a week puts them all in one."))

@@ -59,6 +59,14 @@ public static class GameEvents
     }
     private static Action<Departure>? _left;
 
+    /// <summary>A club, also the player's own, has put someone on the transfer list. DataOffers.IsPricelistLoanListing says whether it is for a loan.</summary>
+    public static event Action<DataUser>? Listed
+    {
+        add { Plugin.Need(Mark("transfer list events for mods"), typeof(ListedPatch)); _listed += value; }
+        remove => _listed -= value;
+    }
+    private static Action<DataUser>? _listed;
+
     /// <summary>A player has retired, at any club or without one. If they were at a club, Left is raised too.</summary>
     public static event Action<DataPlayer>? Retired
     {
@@ -178,6 +186,11 @@ public static class GameEvents
         });
     }
 
+    internal static void HasListed(DataUser person)
+    {
+        if (IsCareerOpen && _listed != null) Waiting.Enqueue(() => Raise(_listed, handler => handler(person)));
+    }
+
     internal static void HasRetired(DataPlayer player)
     {
         if (IsCareerOpen && _retired != null) Waiting.Enqueue(() => Raise(_retired, handler => handler(player)));
@@ -191,6 +204,12 @@ public static class GameEvents
     internal static void HasFinished(DataTournament tournament)
     {
         if (IsCareerOpen && _tournamentFinished != null) Waiting.Enqueue(() => Raise(_tournamentFinished, handler => handler(tournament)));
+    }
+
+    /// <summary>Runs something on the main thread in the next frame, unless the career is closed by then. Can be called from any thread.</summary>
+    internal static void NextFrame(string what, Action run)
+    {
+        if (IsCareerOpen) Waiting.Enqueue(() => Ui.Safely(what, run));
     }
 
     private static void Raise<T>(T? handlers, Action<T> call) where T : Delegate
@@ -240,6 +259,16 @@ internal static class SignedPatch
 internal static class LeftPatch
 {
     private static void Postfix(MemberContract __instance, string? teamOutputId, DepartureReason reason) => GameEvents.HasLeft(__instance, teamOutputId, reason);
+}
+
+/// <summary>Every listing goes through here, whoever makes it. The answer is false for someone who may not be listed or already is.</summary>
+[HarmonyPatch(typeof(MarketBook), nameof(MarketBook.List))]
+internal static class ListedPatch
+{
+    private static void Postfix(DataUser? man, bool __result)
+    {
+        if (__result && man != null) GameEvents.HasListed(man);
+    }
 }
 
 /// <summary>

@@ -123,6 +123,17 @@ internal static class Careers
     /// <summary>Whether they were ever at the user's club or its academy, also on loan.</summary>
     internal static bool WasMine(DataPlayer player) => PeriodsAt(GlobalValues.TeamId, StaysOf(player, Home.Today.Date)).Count > 0;
 
+    /// <summary>Since when a player who is or was just now at the user's club or academy had been there. Null if nothing in the game says so.</summary>
+    internal static DateTime? JoinedMine(DataPlayer player)
+    {
+        if (PeriodsAt(GlobalValues.TeamId, StaysOf(player, Home.Today.Date)).LastOrDefault()?.From is { } day) return day;
+        // No move on record brought them. The game's own day is right then, unless they have moved since, such as up from the academy.
+        return Roster.Parts(player, Start, Home.Today.Date).Any(p => !string.IsNullOrEmpty(p.Begin)) ? null : JoinDateOf(player);
+    }
+
+    /// <summary>The day the game keeps for the current club, and still has right after they left. Null if it has none, or only the day the career began.</summary>
+    internal static DateTime? JoinDateOf(DataPlayer player) => LoanWatch.DateOf(player.JoinDate) is { Year: > 1 } day && day.Date != Start.Date ? day : null;
+
     private static List<CareerStay> StaysOf(DataPlayer player, DateTime lastDay)
     {
         var stays = new List<CareerStay>();

@@ -76,6 +76,8 @@ public sealed class Plugin : BasePlugin
         TopPlayerEmailTests.Register();
         MvpEmailTests.Register();
         CareerEmailTests.Register();
+        NewsEmailTests.Register();
+        NewsScopeTests.Register();
         TeamPageTests.Register();
         RosterTests.Register();
         RosterBenchTests.Register();
