@@ -110,7 +110,7 @@ foreach (var honour in Honours.Of(player.Id))
 
 - They come in this order, newest first within each: `Top20`, `Mvp`, `Major`, `Tier1`, `Tier2` and `Tier2Second`. An MVP award in a tournament they also won counts as both.
 - The game keeps them in memory, so no past year has to be read. A top 20 place is left out until its email is there.
-- `Cell.Honour` is the game's badge for a top 20 place or an MVP award, and the tournament's logo for a title.
+- `Cell.Honour` is the game's badge for a top 20 place or an MVP award, and the tournament's logo for a title. From the fourth place on, the medal gets the place on it, a frame after it is drawn.
 - `honour.Tier` is how big the tournament was, also for an MVP award.
 - `Honours.OfTeam(team.Id)` has what a team has won, from `Major` on. In a career begun on an old version of the game, older wins can be missing.
 - `Honours.Top20(year)` has the places and player ids of a yearly top 20, and `Honours.Top20Years` the years that have one. Both leave out places whose email isn't there yet.

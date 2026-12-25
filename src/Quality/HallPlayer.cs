@@ -145,7 +145,7 @@ internal static class HallPlayer
             NativePart picture;
             if (kind is HonourKind.Top20 or HonourKind.Mvp)
             {
-                var best = entry.Won.Where(h => h.Kind == kind).OrderBy(h => h.Place).FirstOrDefault() ?? new Honour(kind, 0, 20, "", "");
+                var best = entry.Won.Where(h => h.Kind == kind).OrderBy(h => h.Place).FirstOrDefault() ?? new Honour(kind, 0, 0, "", ""); // Place 0 is the plain medal without a number.
                 picture = NativeUi.Picture(panel.Rect, Cell.Honour(best));
                 picture.PlaceInMiddle(centre - 36f, 12f, 44f, 46f);
             }

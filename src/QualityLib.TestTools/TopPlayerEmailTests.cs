@@ -107,8 +107,14 @@ internal static class TopPlayerEmailTests
     {
         var medal = card.GetComponentsInChildren<Image>().FirstOrDefault(i => i.sprite != null && i.sprite == View()._medal.sprite)
             ?? throw new TestFailed($"the card of #{place} has no medal");
+        CheckNumber(medal, place > 3 ? $"{place}" : "", $"#{place}");
+    }
+
+    /// <summary>The number on a medal, or "" for none, with all of its digits inside the picture.</summary>
+    internal static void CheckNumber(Image medal, string expected, string place)
+    {
         var numbers = medal.GetComponentsInChildren<TMP_Text>().ToList();
-        Same(place > 3 ? $"{place}" : "", string.Join(", ", numbers.Select(t => t.text)), $"the number on the medal of #{place}");
+        Same(expected, string.Join(", ", numbers.Select(t => t.text)), $"the number on the medal of {place}");
         foreach (var text in numbers)
         {
             text.ForceMeshUpdate(false, false);
@@ -119,9 +125,9 @@ internal static class TopPlayerEmailTests
                 if (!letter.isVisible) continue;
                 seen++;
                 foreach (var corner in new[] { letter.bottomLeft, letter.topRight })
-                    Check(medal.rectTransform.rect.Contains((Vector2)medal.rectTransform.InverseTransformPoint(text.rectTransform.TransformPoint(corner))), $"the number of #{place} goes over the medal");
+                    Check(medal.rectTransform.rect.Contains((Vector2)medal.rectTransform.InverseTransformPoint(text.rectTransform.TransformPoint(corner))), $"the number of {place} goes over the medal");
             }
-            Same(text.text.Length, seen, $"digits to see on the medal of #{place}");
+            Same(text.text.Length, seen, $"digits to see on the medal of {place}");
         }
     }
 

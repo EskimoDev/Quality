@@ -137,6 +137,7 @@ internal static class FramePatch
         Ui.Safely("Home panels", HomePanels.Tick);
         Ui.Safely("the rest of a table", Panel.DrawWaiting);
         Panel.DrawSeen();
+        Ui.Safely("the numbers on medals", Honours.DrawNumbers); // After what draws pictures.
         Ui.Safely("pages", ModPages.Tick);
         Ui.Safely("parts of the game's pages", GameParts.Tick);
         MailWindow.Tick();

@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace QualityLib;
 
@@ -111,11 +113,70 @@ public static class Honours
         return found.OrderBy(h => h.Kind).ThenByDescending(h => h.Year).ToList();
     }
 
+    /// <summary>The game's model of one badge in the strip on the player's page. Null if it isn't there.</summary>
+    private static PlayerHonourIconView? GameItem =>
+        MainWindows._instance != null && MainWindows._instance._player?.TryCast<Player>()?._overview?.TryCast<PlayerOverview>() is { _honours: { } strip }
+        && strip._itemPrefab is { } item && item != null ? item : null;
+
+    private static readonly List<(Image Medal, int Place)> Unnumbered = new();
+
+    /// <summary>Puts the place on a plain medal in the next frame, when the picture has the size it keeps.</summary>
+    internal static void Number(Image medal, int place) => Unnumbered.Add((medal, place));
+
+    internal static void DrawNumbers()
+    {
+        if (Unnumbered.Count == 0) return;
+        var waiting = Unnumbered.ToArray();
+        Unnumbered.Clear(); // For good if one fails.
+        foreach (var (medal, place) in waiting)
+            if (medal != null) Ui.Safely("the number on a medal", () => DrawNumber(medal, place));
+    }
+
+    // Only the look comes from the game's label. Its sizes can't be used before the game has shown its own strip.
+    private static void DrawNumber(Image medal, int place)
+    {
+        const float wide = 0.6f; // How much of the medal's width two digits take.
+        const float down = 0.58f; // Where the middle of the disc is from the top, below the ribbon.
+        var label = GameItem?._numberText;
+        if (label == null) { Missing("the game's label for it isn't there"); return; }
+        // The medal keeps its shape in its box, and one of another shape shrinks towards the pivot.
+        var (box, shape, pivot) = (medal.rectTransform.rect, medal.sprite.rect.width / medal.sprite.rect.height, medal.rectTransform.pivot);
+        var width = Mathf.Min(box.width, box.height * shape);
+        var size = new Vector2(width, width / shape);
+        if (!(width > 0f)) { Missing("the medal has no size"); return; }
+
+        var text = UnityEngine.Object.Instantiate(label.gameObject, medal.transform).GetComponent<TMP_Text>();
+        var rect = text.rectTransform;
+        rect.name = "Rank number";
+        rect.anchorMin = rect.anchorMax = pivot; // So it is placed from where the medal's own points are counted.
+        rect.pivot = new Vector2(0.5f, 0.5f);
+        rect.sizeDelta = new Vector2(width, width);
+        rect.localRotation = Quaternion.identity;
+        rect.localScale = Vector3.one;
+        rect.anchoredPosition = box.position + Vector2.Scale(box.size - size, pivot) + new Vector2(size.x / 2f, size.y * (1f - down));
+        text.gameObject.SetActive(true);
+        (text.enableAutoSizing, text.textWrappingMode, text.overflowMode) = (false, TextWrappingModes.NoWrap, TextOverflowModes.Overflow);
+        (text.alignment, text.margin, text.raycastTarget) = (TextAlignmentOptions.Midline, Vector4.zero, false);
+        text.fontSize = 20f;
+        var two = text.GetPreferredValues("00").x; // So that every place has letters of one size.
+        if (!(two > 0f)) { UnityEngine.Object.Destroy(text.gameObject); Missing("its letters have no size"); return; }
+        text.fontSize *= wide * width / two;
+        text.text = $"{place}";
+        text.color *= medal.color; // A faded medal has a faded number.
+    }
+
+    private static bool _missing;
+
+    private static void Missing(string why)
+    {
+        if (!_missing) Plugin.Logger.LogWarning($"A medal is without its number, as {why}.");
+        _missing = true;
+    }
+
     /// <summary>The game's own badge for a top 20 place or an MVP award, from the strip on the player's page. Null if it isn't there.</summary>
     internal static Sprite? Badge(HonourKind kind, int place)
     {
-        if (MainWindows._instance == null || MainWindows._instance._player?.TryCast<Player>()?._overview?.TryCast<PlayerOverview>() is not { } overview) return null;
-        if (overview._honours == null || overview._honours._itemPrefab is not { } badges || badges == null) return null;
+        if (GameItem is not { } badges) return null;
         return kind switch
         {
             HonourKind.Mvp => badges._mvpSprite,

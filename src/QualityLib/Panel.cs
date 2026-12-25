@@ -19,6 +19,8 @@ public readonly record struct Cell(string Text, Tone Tone = Tone.Normal)
     internal Sprite? Sprite { get; init; }
     internal bool IsPortrait { get; init; }
     internal bool HasPicture => Id != null || Sprite != null;
+    /// <summary>The top 20 place to write on the plain medal, or 0.</summary>
+    internal int Medal { get; init; }
 
     /// <summary>What a <see cref="Panel.SortedTable"/> sorts this cell by, for a text such as "$1,200". Plain numbers in a column to the right don't need it.</summary>
     public double? Number { get; init; }
@@ -47,7 +49,7 @@ public readonly record struct Cell(string Text, Tone Tone = Tone.Normal)
 
     /// <summary>The game's badge for a top 20 place or an MVP award, or the tournament's logo for a title.</summary>
     public static Cell Honour(Honour honour) =>
-        Honours.Badge(honour.Kind, honour.Place) is { } badge ? new("") { Sprite = badge }
+        Honours.Badge(honour.Kind, honour.Place) is { } badge ? new("") { Sprite = badge, Medal = honour.Kind == HonourKind.Top20 && honour.Place > 3 ? honour.Place : 0 }
         : honour.LogoKey != "" ? TournamentLogo(honour.LogoKey)
         : new(honour.Kind == HonourKind.Top20 ? $"#{honour.Place}" : "");
 
@@ -552,7 +554,12 @@ public sealed partial class Panel
     internal static void Show(Image image, Cell cell)
     {
         (image.preserveAspect, image.raycastTarget) = (true, false);
-        if (cell.Sprite != null) { image.sprite = cell.Sprite; return; }
+        if (cell.Sprite != null)
+        {
+            image.sprite = cell.Sprite;
+            if (cell.Medal > 0) Honours.Number(image, cell.Medal);
+            return;
+        }
         var loader = image.gameObject.AddComponent<ImageLoader>();
         if (cell.IsLogoKey) loader.InitTournamentByLogoKey(cell.Id);
         else loader.Init(cell.Id, cell.Picture, false);

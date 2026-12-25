@@ -330,6 +330,23 @@ internal static class HallOfFameTests
         yield return Wait.Until(IsReady, "the hall of fame again", 10f);
         IsChosen(nick, 25);
 
+        // The best place of each on their medal: 18th and 4th in both years, the first, and one who was never there, with a faded medal.
+        foreach (var (index, number) in new[] { (17, "18"), (3, "4"), (0, ""), (22, "") })
+            foreach (var wait in Medal(index, number)) yield return wait;
+
+        IEnumerable<Wait> Medal(int index, string number)
+        {
+            var who = players[index].Nick;
+            if (!Rows.Concat(Parts("HallCard")).Any(r => Plain(r).Contains(who))) TurnTo(Rows.Any(r => Plain(r).FirstOrDefault() == "4") ? 2 : 1);
+            yield return Wait.Pause(0f);
+            Click(Rows.Concat(Parts("HallCard")).FirstOrDefault(r => Plain(r).Contains(who)), who);
+            yield return Wait.Pause(0.2f);
+            // The first picture of the strip is the top 20's.
+            var strip = Parts("HallTrophies", Right).Single();
+            var medal = strip.GetComponentsInChildren<Image>().Where(i => i.name == "Picture" && i.sprite != null).OrderBy(i => i.transform.position.x).First();
+            TopPlayerEmailTests.CheckNumber(medal, number, who);
+        }
+
         void CheckSame(int place)
         {
             var part = place <= 3 ? CardOf(place)! : RowOf(place)!;

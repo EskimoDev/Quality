@@ -21,6 +21,7 @@ internal static class PlayerCareerTests
         Tests.BuiltIn("player career: last matches", Mod, LastMatches);
         Tests.BuiltIn("player career: accolades in order", Mod, Accolades);
         Tests.Register("charts: a mark at the average", Mod, Marks);
+        TestCommands.Register("accolades", "accolades <place> [<place>...]: gives the first of your main squad these top 20 places in past years and opens the Accolades of their career, so don't save afterwards.", ShowAccolades);
     }
 
     private static Transform? Page => Active<RectTransform>().FirstOrDefault(r => r.name == PageName);
@@ -207,17 +208,25 @@ internal static class PlayerCareerTests
             foreach (var id in new[] { "one", "two", player.Id }) top.Add(id);
             var history = new Il2CppSystem.Collections.Generic.Dictionary<int, Il2CppSystem.Collections.Generic.List<string>>();
             history[year] = top;
+            history[year - 1] = TopWith(player.Id, 18);
             (stats._careerHonours, engine._topHistory, engine._frozenYear, engine._emailsSent) = (honours, history, year, 17); // 20 to 4 are known.
 
             foreach (var wait in OpenCareer(player, "Accolades")) yield return wait;
             var titles = new[] { "Big cup", "A Major", "Big cup", "Older big cup", "Small cup", "Old second" };
-            Same(string.Join(", ", titles), Shown(), "accolades before the email about third place");
-            Same(5, Parts("Trophy").Length, "groups in the trophy row");
+            Same(string.Join(", ", titles.Prepend("#18 in the world")), Shown(), "accolades before the email about third place");
+            Same(6, Parts("Trophy").Length, "groups in the trophy row");
+            yield return Wait.Pause(0.1f); // The numbers come a frame after their medals.
+            CheckPicture(Row("#18 in the world"), "18", "#18 in the table");
+            CheckPicture(Parts("Trophy").Single(t => Texts(t).Contains("Top 20, best #18")), "18", "#18 in the trophy row");
 
             engine._emailsSent = 18;
             foreach (var wait in Pick("Accolades")) yield return wait;
-            Same(string.Join(", ", titles.Prepend("#3 in the world")), Shown(), "accolades after it");
+            Same(string.Join(", ", titles.Prepend("#18 in the world").Prepend("#3 in the world")), Shown(), "accolades after it");
             Same(6, Parts("Trophy").Length, "groups in the trophy row after it");
+            yield return Wait.Pause(0.1f);
+            CheckPicture(Row("#3 in the world"), "", "#3 in the table");
+            CheckPicture(Row("#18 in the world"), "18", "#18 in the table after drawing it again");
+            CheckPicture(Parts("Trophy").Single(t => Texts(t).Contains("Top 20, best #3")), "", "#3 in the trophy row");
         }
         finally
         {
@@ -227,6 +236,59 @@ internal static class PlayerCareerTests
 
         // The last two texts of a row are what it is and the year.
         static string Shown() => string.Join(", ", Rows().Select(r => r[^2]));
+        static RectTransform Row(string what) => Parts("Row").Single(r => Texts(r).Contains(what));
+    }
+
+    /// <summary>The number on the medal in a row or box with one picture, or "" for none. It is large enough to read and inside the disc.</summary>
+    internal static void CheckPicture(RectTransform box, string expected, string what)
+    {
+        var medal = box.GetComponentsInChildren<Image>().SingleOrDefault(i => i.name == "Picture" && i.sprite != null) ?? throw new TestFailed($"{what} has no medal");
+        TopPlayerEmailTests.CheckNumber(medal, expected, what);
+        // The medal keeps its shape, so it can be narrower than its box.
+        var rect = medal.rectTransform.rect;
+        var width = Mathf.Min(rect.width, rect.height * medal.sprite.rect.width / medal.sprite.rect.height);
+        var middle = rect.xMin + (rect.width - width) * medal.rectTransform.pivot.x + width / 2f;
+        foreach (var text in medal.GetComponentsInChildren<TMP_Text>())
+        {
+            Check(!text.raycastTarget, $"the number of {what} catches the mouse");
+            for (var i = 0; i < text.textInfo.characterCount; i++)
+            {
+                var letter = text.textInfo.characterInfo[i];
+                float X(Vector3 corner) => medal.rectTransform.InverseTransformPoint(text.rectTransform.TransformPoint(corner)).x;
+                float Y(Vector3 corner) => medal.rectTransform.InverseTransformPoint(text.rectTransform.TransformPoint(corner)).y;
+                Check(Mathf.Abs(X(letter.bottomLeft) - middle) <= width * 0.4f && Mathf.Abs(X(letter.topRight) - middle) <= width * 0.4f, $"the number of {what} goes over the disc");
+                Check(Y(letter.topRight) - Y(letter.bottomLeft) >= 6f, $"the number of {what} is too small to read");
+            }
+        }
+    }
+
+    /// <summary>A made-up top 20 with this player in one place.</summary>
+    private static Il2CppSystem.Collections.Generic.List<string> TopWith(string id, int place)
+    {
+        var top = new Il2CppSystem.Collections.Generic.List<string>();
+        for (var at = 1; at <= 20; at++) top.Add(at == place ? id : $"nobody {at}");
+        return top;
+    }
+
+    /// <summary>The first of the main squad gets these places in past years, newest first. Test careers are thrown away.</summary>
+    private static IEnumerable<Wait> ShowAccolades(string[] a)
+    {
+        var places = a.Select(n => int.TryParse(n, out var place) && place is >= 1 and <= 20 ? place : throw new TestFailed("give places from 1 to 20")).ToArray();
+        if (places.Length == 0) throw new TestFailed("give places from 1 to 20");
+        var player = GlobalValues.DataTeam.GetMainSquadPlayers().Snapshot().First();
+        var engine = PlayerOfYearEngine.Instance;
+        engine._topHistory ??= new();
+        for (var i = 0; i < places.Length; i++) engine._topHistory[Seasons.ThisYear - 1 - i] = TopWith(player.Id, places[i]);
+        engine._emailsSent = 20; // So every place is known.
+        foreach (var wait in OpenCareer(player, "Accolades")) yield return wait;
+        yield return Wait.Pause(0.1f); // The numbers come a frame after their medals.
+        for (var i = 0; i < places.Length; i++)
+        {
+            var (place, year) = (places[i], $"{Seasons.ThisYear - 1 - i}");
+            var row = Parts("Row").SingleOrDefault(r => Texts(r).Contains($"#{place} in the world") && Texts(r).Contains(year))
+                ?? throw new TestFailed($"#{place} of {year} isn't in the table");
+            CheckPicture(row, place > 3 ? $"{place}" : "", $"#{place} of {year}");
+        }
     }
 
     private static IEnumerable<Wait> Marks()
