@@ -32,7 +32,7 @@ ModPages.Add(Id, "training-camp", _ => "Training camp", (_, panel) => panel.Box(
 ```
 
 - `Place(x, y, width, height)` moves a part, counted from the top left corner of what it is in. Leave out the size to keep the game's own. Without `Place`, a part is in the top left corner. Sizes are for a screen 1920 wide, and the game scales them.
-- `Tooltip("...")` shows a text while the mouse is over any part.
+- `Tooltip("...")` shows a text while the mouse is over any part, in a small [box](#a-bubble) above it, or below it where there is no room. The game's own parts keep the game's tooltips.
 - Every part has `Visible`, `Enabled` and `Remove()`, and `Rect` for anything else you want to do with it. `Exists` is false once its page was drawn again or closed, so check it if you keep a part in a field.
 - Make parts when your page is drawn, not in `Load`. The game's fonts aren't there yet, and you get an error that says so.
 - A box doesn't grow. Give it the height of everything you put in it.
@@ -318,6 +318,6 @@ Sizes and actions stay the same. This is different:
 ## Good to know
 
 - The first copy of each part takes a few milliseconds, and the next ones much less than one. Tables, graphs and player cards take the longest.
-- Tooltips don't show in the options menu, because the menu lies above them. Use the `help` text there.
+- In the options menu, use the `help` text rather than a tooltip.
 - An error in one of your actions is logged and doesn't reach the game.
 - [`PlayerFinder.cs`](https://github.com/EskimoDev/Quality/blob/main/src/ExampleMod/PlayerFinder.cs) in the example mod is a whole page made this way.

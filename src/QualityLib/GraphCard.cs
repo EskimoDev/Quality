@@ -65,8 +65,7 @@ internal static class GraphCard
         if (_card is { Exists: true }) _card.Visible = false;
     }
 
-    // The game parks some pages outside the view instead of closing them.
-    private static bool IsOpen(Watched graph) => graph.Area.gameObject.activeInHierarchy && graph.Area.GetComponentInParent<Windows>() is not { IsShown: false };
+    private static bool IsOpen(Watched graph) => Tooltips.IsOpen(graph.Area);
 
     private static void Show(Watched graph, int at)
     {

@@ -136,22 +136,43 @@ internal static class NativeTests
         Press(Parts["button Red"].Rect);
         Said();
 
-        // The game's own tooltip, with our words.
+        // The cornered box, in place of the game's tooltip.
         var pointer = Hover(Parts["window button"].Rect);
         yield return Wait.Pause(0.2f);
-        var tip = TooltipController.Instance;
-        Check(tip.tooltipRect.gameObject.activeInHierarchy && tip.tooltipText.text == "Opens a window of your own.", $"the tooltip shows \"{tip.tooltipText.text}\"");
+        CheckTooltip("Opens a window of your own.", style == MenuStyle.EM26);
         ExecuteEvents.ExecuteHierarchy(Parts["window button"].Rect.gameObject, pointer, ExecuteEvents.pointerExitHandler);
         yield return Wait.Pause(0.2f);
-        Check(!tip.tooltipRect.gameObject.activeInHierarchy, "the tooltip stayed");
+        Check(Tooltips.Shown == null, "the tooltip stayed");
 
-        // Nothing on a meter or photo catches the mouse, so the tooltip has to see to that. It lies where the real mouse is, so this comes last.
+        // Nothing on a meter or photo catches the mouse, so the tooltip has to see to that.
         Parts["low meter"].Tooltip("Low");
         yield return Wait.Pause(0.1f);
         Hover(Parts["low meter"].Rect);
         yield return Wait.Pause(0.2f);
-        Same("Low", tip.tooltipText.text, "the tooltip of a meter");
-        tip.Hide();
+        CheckTooltip("Low", style == MenuStyle.EM26);
+        // It goes with its part, also if the mouse never left.
+        Parts["low meter"].Visible = false;
+        yield return Wait.Pause(0.1f);
+        Check(Tooltips.Shown == null, "the tooltip stayed without its part");
+    }
+
+    /// <summary>The box is there with the text, inside the screen and out of the mouse's way.</summary>
+    internal static void CheckTooltip(string text, bool native = true)
+    {
+        var box = Tooltips.Shown ?? throw new TestFailed($"there is no tooltip \"{text}\"");
+        Check(box.Exists && box.Rect.gameObject.activeInHierarchy, "the tooltip is hidden");
+        Same(native, box.IsNative, "the tooltip being the game's box");
+        var texts = box.Rect.GetComponentsInChildren<TMP_Text>().Select(t => t.text).ToList();
+        Check(texts.Contains(text), $"the tooltip shows \"{string.Join(" | ", texts)}\" and not \"{text}\"");
+        Check(!box.Rect.GetComponent<CanvasGroup>().blocksRaycasts, "the tooltip catches the mouse");
+        var screen = box.Rect.parent.GetComponent<RectTransform>();
+        foreach (var corner in new[] { box.Rect.rect.min, box.Rect.rect.max })
+        {
+            var at = (Vector2)screen.InverseTransformPoint(box.Rect.TransformPoint(corner));
+            Check(at.x >= screen.rect.xMin - 1f && at.x <= screen.rect.xMax + 1f && at.y >= screen.rect.yMin - 1f && at.y <= screen.rect.yMax + 1f, $"the tooltip leaves the screen at {at}");
+        }
+        var game = TooltipController.Instance;
+        Check(game == null || !game.tooltipRect.gameObject.activeInHierarchy, "the game's tooltip shows too");
     }
 
     private static IEnumerable<Wait> Windows(MenuStyle style)

@@ -140,6 +140,7 @@ internal static class FramePatch
         Ui.Safely("pages", ModPages.Tick);
         Ui.Safely("parts of the game's pages", GameParts.Tick);
         Ui.Safely("the card of a graph", GraphCard.Tick);
+        Ui.Safely("a tooltip", Tooltips.Tick);
         Ui.Safely("past years", Seasons.Tick);
         Ui.Safely("the top 20 email", TopPlayerEmails.Tick);
         Ui.Safely("the card in an email", EmailCards.Tick);

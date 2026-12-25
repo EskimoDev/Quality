@@ -173,7 +173,7 @@ internal sealed class TopPlayerCards
     /// <summary>It stands on the bottom edge of the stage.</summary>
     private static void DrawPhoto(Transform stage, Details d, float centre, float height) => CardParts.DrawPhoto(stage, d.Player, centre, d.Theme.Height, height, d.Scale);
 
-    private static void DrawMedal(Transform stage, Details d, float x, float y, float width) => CardParts.DrawMedal(stage, d.Card.View._medal, x, y, width);
+    private static void DrawMedal(Transform stage, Details d, float x, float y, float width) => CardParts.DrawMedal(stage, d.Card.View._medal, d.Card.View._rankNumber, x, y, width);
 
     private static NativeText Title(Transform stage, string text, Details d, float size, float x, float y, float width, float height, TextAlignmentOptions align = TextAlignmentOptions.MidlineLeft) =>
         Write(stage, text.ToUpperInvariant(), size, d.Theme.Ink, x, y, width, height, align, bold: true, spacing: 8f);

@@ -84,10 +84,39 @@ internal static class CardParts
     }
 
     /// <param name="medal">The one on the game's own card.</param>
-    internal static void DrawMedal(Transform stage, Image? medal, float x, float y, float width)
+    /// <param name="number">The place on top of it, which the game only shows where the medal has no picture of its own for it.</param>
+    internal static void DrawMedal(Transform stage, Image? medal, TMP_Text? number, float x, float y, float width)
     {
         if (medal == null || medal.sprite == null) return;
-        Icon(stage, medal.sprite, x, y, width, width * 1.105f).color = medal.color;
+        var icon = Icon(stage, medal.sprite, x, y, width, width * 1.105f);
+        icon.color = medal.color;
+        if (number == null || !number.gameObject.activeSelf) return;
+        // A copy of the game's own label, where it is on the game's medal and as large beside it.
+        var (theirs, ours) = (Drawn(medal), Drawn(icon));
+        var (from, on) = (number.rectTransform, medal.rectTransform);
+        var scale = ours.width / theirs.width;
+        var centre = (Vector2)on.InverseTransformPoint(from.TransformPoint(from.rect.center));
+        var copy = UnityEngine.Object.Instantiate(number.gameObject, icon.transform).GetComponent<RectTransform>();
+        copy.name = "Rank number";
+        copy.anchorMin = copy.anchorMax = icon.rectTransform.pivot; // So it is placed from where the medal's own points are counted.
+        copy.pivot = new Vector2(0.5f, 0.5f);
+        copy.sizeDelta = from.rect.size;
+        copy.localRotation = Quaternion.identity;
+        copy.localScale = Vector3.one * (scale * from.lossyScale.x / on.lossyScale.x);
+        copy.anchoredPosition = ours.position + (centre - theirs.position) * scale;
+        copy.GetComponent<TMP_Text>().raycastTarget = false;
+
+        // Where the picture is in its box. One of another shape shrinks towards the pivot.
+        static Rect Drawn(Image image)
+        {
+            var (box, size) = (image.rectTransform.rect, image.rectTransform.rect.size);
+            if (image.preserveAspect)
+            {
+                var shape = image.sprite.rect.width / image.sprite.rect.height;
+                size = new Vector2(Mathf.Min(size.x, size.y * shape), Mathf.Min(size.y, size.x / shape));
+            }
+            return new Rect(box.position + Vector2.Scale(box.size - size, image.rectTransform.pivot), size);
+        }
     }
 
     internal static Image Icon(Transform into, Sprite sprite, float x, float y, float width, float height)

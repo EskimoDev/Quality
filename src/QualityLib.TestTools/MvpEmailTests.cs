@@ -277,11 +277,10 @@ internal static class MvpEmailTests
 
             var pointer = NativeTests.Hover(name);
             yield return Wait.Pause(0.2f);
-            var tip = TooltipController.Instance;
-            Check(tip.tooltipRect.gameObject.activeInHierarchy && tip.tooltipText.text == full, $"the tooltip shows \"{tip.tooltipText.text}\"");
+            NativeTests.CheckTooltip(full);
             ExecuteEvents.ExecuteHierarchy(name.gameObject, pointer, ExecuteEvents.pointerExitHandler);
             yield return Wait.Pause(0.2f);
-            Check(!tip.tooltipRect.gameObject.activeInHierarchy, "the tooltip stayed");
+            Check(Tooltips.Shown == null, "the tooltip stayed");
 
             NativeTests.Press(name);
             yield return Wait.Until(() => Active<SquadWindow>().Any(w => w._team?.Id == team.Id && w.IsShown), "the team's page after a click on its name", 10f);

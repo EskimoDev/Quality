@@ -178,7 +178,7 @@ The sources are fields where possible, such as `SettingsWindow._musicSlider`, `S
 
 `MainWindows` doesn't close the last three pages, but parks them 100,000 to the right. So a page can be active while the player looks at another one. What is on a page moves away with it. The buttons in the bar at the top belong to no page, so `ScreenButtons` looks at `_currentWindow` at the end of every frame.
 
-The game's question and message windows are used directly, through `PopupCreator.ShowConfirmation` and `ShowInfoPopup`. Its tooltips come from a `StatusTooltip` on the part.
+The game's question and message windows are used directly, through `PopupCreator.ShowConfirmation` and `ShowInfoPopup`. A tooltip of ours is kept in a `StatusTooltip` on the part. Its `OnPointerEnter` and `OnPointerExit` are patched for our parts only, to show the text in a bubble and not in the game's `TooltipController`.
 
 ## The menu on a person
 

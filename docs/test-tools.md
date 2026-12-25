@@ -182,7 +182,7 @@ state
 | `shots [em26, system or both] [filter]` | Save a [picture of every page](#pictures-of-every-page) |
 | `language <code>` | Show the game in [another language](translations#try-it), such as `language ru`, until it closes |
 | `tree <object> [depth]` | List what is inside something on screen, with sizes |
-| `point <object>` | Put the mouse over something, such as to show its tooltip |
+| `point <object or tooltip>` | Put the mouse over something, named by the object or by the text of its tooltip, such as to show it |
 | `gallery`, `gallerywindow`, `gallerycost` | Open a page or a window with every one of [the game's own parts](native), or say how long each takes to make |
 | `pagebuttons on` or `off` | Show two extra buttons on Squad |
 | `census <type> [text]` | List every loaded interface part of a type, such as `Button` or `StyledDropdown`, also on pages that aren't open |

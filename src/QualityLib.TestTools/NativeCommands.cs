@@ -56,9 +56,11 @@ internal static class NativeCommands
         TestCommands.Register("census", "census <type> [text]: lists every loaded interface part of this type, such as Button, TMP_Dropdown or ToggleWithValue, grouped by how it looks.", a => Census(a[0], string.Join(' ', a.Skip(1))));
         TestCommands.Register("gallery", "Opens a page with a copy of each of the game's interface parts.", _ => Gallery());
         TestCommands.Register("gallerywindow", "Opens a window with the game's parts in it.", _ => OpenWindow());
-        TestCommands.Register("point", "point <object>: puts the mouse over something, as far as it knows, such as to show its tooltip.", a =>
+        TestCommands.Register("point", "point <object or tooltip>: puts the mouse over something, as far as it knows, such as to show its tooltip.", a =>
         {
-            var target = BuiltInCommands.Active<RectTransform>().FirstOrDefault(r => r.name == string.Join(' ', a));
+            var wanted = string.Join(' ', a);
+            var target = BuiltInCommands.Active<RectTransform>().FirstOrDefault(r => r.name == wanted)
+                ?? BuiltInCommands.Active<StatusTooltip>().FirstOrDefault(t => t._statusText == wanted)?.GetComponent<RectTransform>();
             if (target == null) Fail("there is no such object on screen");
             ExecuteEvents.ExecuteHierarchy(target!.gameObject, new PointerEventData(EventSystem.current), ExecuteEvents.pointerEnterHandler);
         });

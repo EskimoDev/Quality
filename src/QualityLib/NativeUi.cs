@@ -145,14 +145,15 @@ public static partial class NativeUi
     }
 
     /// <summary>
-    /// Shows a text in the game's own tooltip while the mouse is over the part. Not in the options menu, which lies above everything of the
-    /// game's, also its tooltips.
+    /// Shows a text in a small box like <see cref="Bubble"/> while the mouse is over the part. It is as wide as the text needs, and long texts
+    /// wrap.
     /// </summary>
     public static T Tooltip<T>(this T part, string text) where T : NativePart
     {
         CatchMouse(part);
         var tip = part.Rect.GetComponent<StatusTooltip>() ?? part.Rect.gameObject.AddComponent<StatusTooltip>();
         tip.SetStatus(text);
+        Tooltips.Take(tip);
         return part;
     }
 
@@ -516,6 +517,9 @@ public static partial class NativeUi
         return new(rect, native);
     }
 
+    /// <summary>Around what is in a bubble.</summary>
+    internal const float BubblePad = 14f;
+
     /// <summary>
     /// A small box in front of the page with a panel in it, for when a line of text isn't enough: photos, a table, a few numbers. It has
     /// the look of the game's boxes, and is as high as what you put in. Place it yourself, and show or hide it with
@@ -524,7 +528,7 @@ public static partial class NativeUi
     public static NativePart Bubble(Transform into, float width, Action<Panel> draw)
     {
         Ready();
-        const float pad = 14f;
+        const float pad = BubblePad;
         // The box the game puts graphs and lists in. Its tooltip is made for one line of text: the glow in it gets blurry when it is larger.
         var rect = Ui.Empty(into, "Bubble");
         var box = Panel(rect);

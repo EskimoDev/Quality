@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using static QualityLib.TestTools.BuiltInCommands;
 using static QualityLib.TestTools.Tests;
@@ -66,7 +67,8 @@ internal static class TopPlayerEmailTests
 
     private static IEnumerable<Wait> Cards(PlayerOfYearEngine engine)
     {
-        var emails = new[] { 1, 2, 3, 4 }.Select(place => (Place: place, Email: Send(place))).ToList();
+        // The last place too, for a number with two digits.
+        var emails = new[] { 1, 2, 3, 4, engine._topIds.Count }.Distinct().Select(place => (Place: place, Email: Send(place))).ToList();
         foreach (var wait in Inbox()) yield return wait;
         var titles = new[] { "PLAYER OF THE YEAR", "RUNNER-UP", "THIRD PLACE", "EMTV TOP 20" };
         foreach (var (place, email) in emails)
@@ -75,8 +77,9 @@ internal static class TopPlayerEmailTests
             yield return Wait.Pause(1f); // Also for the check whether the email grew with the card.
             var (id, card) = (engine._topIds[place - 1], Card());
             var (score, texts) = (engine._frozenScores[id], Texts(card));
-            Has($"{titles[place - 1]} · {engine._frozenYear}");
+            Has($"{titles[Math.Min(place, titles.Length) - 1]} · {engine._frozenYear}");
             Has($"#{place}");
+            CheckMedal(card, place);
             Has(DataPlayers.Get(id).Nick);
             Has($"{score.KD:0.00}");
             Has(score.Maps == 1 ? "1 map" : $"{score.Maps} maps");
@@ -96,6 +99,29 @@ internal static class TopPlayerEmailTests
             Check(!Inside(View()._rootLayout.GetComponent<RectTransform>(), card), $"the game's own card is still there for #{place}");
 
             void Has(string text) => Check(texts.Contains(text), $"the card of #{place} has no \"{text}\": {string.Join(" | ", texts)}");
+        }
+    }
+
+    /// <summary>From the fourth place on the medal carries the number, inside it. The first three have a picture of their own.</summary>
+    private static void CheckMedal(RectTransform card, int place)
+    {
+        var medal = card.GetComponentsInChildren<Image>().FirstOrDefault(i => i.sprite != null && i.sprite == View()._medal.sprite)
+            ?? throw new TestFailed($"the card of #{place} has no medal");
+        var numbers = medal.GetComponentsInChildren<TMP_Text>().ToList();
+        Same(place > 3 ? $"{place}" : "", string.Join(", ", numbers.Select(t => t.text)), $"the number on the medal of #{place}");
+        foreach (var text in numbers)
+        {
+            text.ForceMeshUpdate(false, false);
+            var seen = 0;
+            for (var i = 0; i < text.textInfo.characterCount; i++)
+            {
+                var letter = text.textInfo.characterInfo[i];
+                if (!letter.isVisible) continue;
+                seen++;
+                foreach (var corner in new[] { letter.bottomLeft, letter.topRight })
+                    Check(medal.rectTransform.rect.Contains((Vector2)medal.rectTransform.InverseTransformPoint(text.rectTransform.TransformPoint(corner))), $"the number of #{place} goes over the medal");
+            }
+            Same(text.text.Length, seen, $"digits to see on the medal of #{place}");
         }
     }
 
@@ -345,7 +371,16 @@ internal static class TopPlayerEmailTests
         foreach (var wait in Inbox()) yield return wait;
         foreach (var wait in Click(email)) yield return wait;
         var tips = Card().GetComponentsInChildren<StatusTooltip>(true).Select(t => t._statusText ?? "").ToList();
-        Check(tips.Contains($"#5 {DataPlayers.Get(engine._topIds[4]).Nick}"), $"the fifth place isn't among {string.Join(" | ", tips)}");
+        var fifth = $"#5 {DataPlayers.Get(engine._topIds[4]).Nick}";
+        Check(tips.Contains(fifth), $"the fifth place isn't among {string.Join(" | ", tips)}");
+        var mark = Card().GetComponentsInChildren<StatusTooltip>().First(t => t._statusText == fifth).gameObject;
+        var pointer = new PointerEventData(EventSystem.current);
+        ExecuteEvents.Execute(mark, pointer, ExecuteEvents.pointerEnterHandler);
+        yield return Wait.Pause(0.2f);
+        NativeTests.CheckTooltip(fifth);
+        ExecuteEvents.Execute(mark, pointer, ExecuteEvents.pointerExitHandler);
+        yield return Wait.Pause(0.2f);
+        Check(Tooltips.Shown == null, "the tooltip of the mark stayed");
         for (var place = 1; place <= 3; place++)
         {
             var nick = DataPlayers.Get(engine._topIds[place - 1]).Nick;
