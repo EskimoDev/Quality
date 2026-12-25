@@ -130,7 +130,7 @@ state
 | `load <slot>`, `menu` | Open a career, or go back to the main menu without saving |
 | `baseline <slot> [name]` | Keep this career as the clean one, or as an extra one under a name |
 | `save` | Save the career |
-| `autosave-quit arm`, `autosave-quit verify` | Prepare an omitted Continue save, close the test game's window, then verify the career and mod data after restarting. Use `autosave-quit quit` in place of `arm` to ask Unity to quit from the command |
+| `autosave-quit arm`, `autosave-quit verify` | Prepare an omitted Continue save, close the test game's window, then verify the career and mod data after restarting. Use `autosave-quit quit` in place of `arm` to ask Unity to quit from the command, or `autosave-quit match` to quit during a watched match |
 | `until <yyyy-mm-dd>` | Skip a long time to get an older career. The club's matches get an instant result, contracts are extended and prompts are ignored |
 | `wait <seconds>` | Only needed for things no command waits for |
 | `hooks`, `hooks <text>` | List game functions that more than one mod changes, or everything changed with that text in its name |
@@ -148,6 +148,9 @@ state
 | `sale` | Sell a player for far more than the buyer has, and follow the deal until the player moves |
 | `condition`, `condition spoil` | Show the team's form, morale, fitness and cohesion, after ruining them if you ask |
 | `training`, `training clear`, `training fill`, `training weakest` | List training plans, after clearing or filling them |
+| `training overview`, `training players [player]`, `training maps` | Open that tab of Quality's Training page, with this player |
+| `training example` | Give the club an ordinary team to look at there: a bench of two, an academy, skills from 8 to 18, an empty slot, a skill at 20, a player without a plan, one who is injured, and a physiotherapist on vacation. It changes the open career, but doesn't save it |
+| `trainingfacts`, `trainingfacts plans [days]` | Show each skill of the main five with its weight for the role and what a month brings, now and in a plan, what to expect of each map, and how long the automatic training takes before a day with everything on. With `plans`, measure what different plans do to some players' ratings over 180 days or that many, and put everything back |
 | `unrest` | Give your players every reason to complain, and count who does |
 | `bid <fee>`, `wage <wage> <months>`, `sign`, `target` | Sign one player step by step, over several days |
 | `deals` | List open offers, agreed moves and the newest emails |
@@ -165,6 +168,7 @@ state
 | `watchall [speed]` | Watch the whole match by itself. More than 4 times the normal speed makes the results unreliable |
 | `stats [days]`, `top`, `mvps` | Averages of every map, the best players of the year, and the MVPs with the game's rating and with ours |
 | `mvpemail <major\|tier1\|tier2\|small> [end]` | Send and open the email about the MVP of the newest finished tournament of this size. With `end` it scrolls to the end. If no such tournament has ended this year, the newest one of tier 1 is drawn as one, and the output says so |
+| `careeremail <best\|club\|normal\|short\|full\|legend>` | Retire a fitting player and open the email about their career: the one with the most honours, one of your own, one with a few titles, or one with at most two seasons and no title. Don't save afterwards. `full` and `legend` show careers made by hand and retire nobody: one with as much as fits on the card, and a great one of nine seasons. `careeremail count` says how many players of 29 and older are big names |
 | `mvphome <major\|tier1\|tier2\|small> [small]` | Show Home with the newest final of this size and its MVP, or a tier 1 final in its place as above. A second `small` shows the smallest panel, as in `mvphome major small`. This changes your layout of Home, and the final goes away when the game fills Home again |
 | `top20email <place> [trophies] [MVP awards]` | Open the email about this place in the newest yearly top 20. Without one yet, the game makes this year's early, so don't save afterwards. With numbers, the player's wins are replaced with that many made-up ones until you load the career again, such as `top20email 1 8 2` for a picture |
 | `hall <year or best> [place]` | Open the Hall of fame on the best players or a year's top 20, with the player in that place chosen, such as `hall 2028 7` for a picture |

@@ -92,8 +92,10 @@ Almost every part has its own option under **Settings → Quality**. Nothing is 
 
 **There's more:**
 
+- **A new Training page:** what to change in a player's plan and why, all 19 skills of a player at once, and what practice does to each map. Each trainer and the maps can also be automatic. Quality changes no plan by itself until you turn that on.
 - **Player pages and a Hall of fame:** their seasons, awards and biggest titles, the best players of your career and every year's top 20.
 - **Larger emails about the yearly top 20:** each player's whole season, with trophies, results and rankings.
+- **An email when a player retires:** a look back at their seasons, clubs, trophies and awards. It comes for anyone who ever played for your club, players you starred in Scouting and a few big names.
 - **Warnings in time:** a player who comes back from loan to a full squad, a staff contract that ends, or a retirement announced before you sign someone.
 - **Ratings closer to HLTV's:** 1.00 is average, and deaths count.
 - **Your ranking as a graph:** the last year on Home, next to the ten teams around you.
@@ -108,13 +110,15 @@ Almost every part has its own option under **Settings → Quality**. Nothing is 
 > [!NOTE]
 > Quality is in public beta. Back up any career you care about.
 
+**Use Quality or the [iamgri mod](https://www.nexusmods.com/esportsmanager2026/mods/86), not both.** They do many of the same things, and using them together isn't supported.
+
 1. Close the game.
 2. Download **Quality-Installer** from the [newest release](https://github.com/EskimoDev/Quality/releases) and open it.
 3. Click **Install**, then start the game through Steam. The first start can take a minute or more.
 
 The first time you open a career, a short message offers a quick setup. To update, download the newest installer and open it. It can also remove Quality.
 
-The installer finds the game, and downloads the mod loader [EM26 ModKit](https://www.nexusmods.com/esportsmanager2026/mods/66) from its author if you don't have it. Windows may warn you about an unknown publisher, because the installer isn't signed. [Its source is here](installer).
+The installer finds the game, and downloads the mod loader [EM26 ModKit](https://www.nexusmods.com/esportsmanager2026/mods/66) from its author if you don't have it. If the iamgri mod is in the game folder, it warns you before it changes anything. Windows may warn you about an unknown publisher, because the installer isn't signed. [Its source is here](installer).
 
 <details>
 <summary><b>Install by hand</b></summary>
@@ -148,7 +152,7 @@ Match days, transfer bids, counteroffers and players who suggest a transfer stil
 <details>
 <summary><b>Does it work with other mods?</b></summary>
 
-Using Quality together with the [iamgri mod](https://www.nexusmods.com/esportsmanager2026/mods/86) isn't supported. The two do many of the same things in their own way, so pick the one you like best. If two mods built on QualityLib answer the same prompt, you choose which goes first.
+For the iamgri mod, see [Install](#install). If two mods built on QualityLib answer the same prompt, you choose which goes first.
 
 </details>
 

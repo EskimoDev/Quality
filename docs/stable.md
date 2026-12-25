@@ -82,7 +82,7 @@ Not covered: the game's own types, such as `DataTeam`, what a game update breaks
 These are new, or Quality doesn't use them itself, so they are less proven. You can use them, but expect to adjust your mod.
 
 - **Pages of your own:** `ModPages` and `ModPage`
-- **[The game's own parts](native):** `NativeUi`, `PageButtons` and `ButtonColor`, with `NativePart`, `NativeButton`, `NativeText`, `NativeControl`, `NativeTable`, `TableOptions`, `NativePages`, `NativeScroll` and `NativeWindow`
+- **[The game's own parts](native):** `NativeUi`, `PageButtons` and `ButtonColor`, with `NativePart`, `NativeButton`, `NativeText`, `NativeControl`, `NativeTable`, `TableOptions`, `NativePages`, `NativeScroll` and `NativeWindow`. Newest are `NativeUi.Tick`, `Face`, `Portrait`, `SkillMark`, `Lock` and `MapPicture`, `NativeTable.EmptyRow`, `TableOptions.TitleHeight` and `ButtonColor.Grey`
 - **Past seasons:** `Seasons`, `PlayerSeason`, `Rankings.LongHistory`, `Rankings.LineUps` and `RankingMonth.IsExact`
 - **The last days:** `Ratings.InLastDays`
 - **Maps, sides and clutches:** `InDepth`, `PlayerDepth` and `Tally`
@@ -98,12 +98,16 @@ These are new, or Quality doesn't use them itself, so they are less proven. You 
 - **Panels in the menu, and newer parts of a window:** `MenuPage.Panel`, `WindowAction`, `StatusWithTone` and `Choices`
 - **[The scout's report](career#overriding-the-games-decisions):** `ScoutReports.LeftOut`
 - **Newer parts of a panel:** `SortedTable`, `Sorting`, `Cell.Number`, `BarChart`, `Rows`, `CheckRow`, `Buttons`, `Graph` with `GraphPoint`, `StatBars` and `StatLines` with `StatBar`, `Timeline` with `TimelineRow`, `TimelineBar` and `TimelineLegend`, `Profile`, `Trophies`, `Photos`, `Faces`, `Tabs`, `Results` with `MatchResult`, `Dropdown`, `Dropdowns`, `Card`, `Columns`, `Scroll`, `ScrollingTable`, `LongTable` with `LongRow`, `Tiles`, `Versus` with `VersusBar`, `Box`, `DrawIn`, `Cell.Flag`, `Cell.TournamentLogo`, `Cell.Honour`, `Cell.Below` and `Cell.Ink`
-- **[Your own part in a game page](stats#in-place-of-a-part-of-the-games-pages):** `GameParts`, `GamePart` and `FilledPart`, and `GamePages.OpenPlayerStatistics`
+- **[Your own part in a game page](stats#in-place-of-a-part-of-the-games-pages):** `GameParts`, `GamePart` with `Training` and `FilledPart` with `AskedFor`, and `GamePages.OpenPlayerStatistics`
+- **The search for a new member of staff:** `GamePages.FindStaff`
 - **[Players and teams by time, tier and LAN](stats#players-and-teams-by-time-tier-and-lan):** `Statistics`, `StatsQuestion`, `StatsAnswer`, `PlayerLine`, `TeamLine`, `PlayerEvent`, `EventTiers` and `EventPlace`
 - **[Names in the menu on the left](stats#names-in-the-menu-on-the-left):** `MenuSections`
 - **Training for the role:** `Training.Fill` with `forRole`
+- **[What training brings](career#what-training-brings):** `Training.Forecast` with `SkillForecast`, `TrainerFor`, `WeightFor`, `WeightWithoutRole`, `UsesAwp`, `IsFullyGrown`, `AbsenceOf` with `Absence` and `AbsenceReason`, and `Fill` for one trainer
+- **[Map practice](career#map-practice):** `MapPractice` and `PracticeGain`
 - **[Finding players](career#find-players-the-fair-way)** `PlayerSearch`, `PlayerQuestion`, `PlayersFound`, `FoundPlayer`, `PlayerRoles` and `PlayerOrder`
 - **[Other languages](translations):** `Translations` and `Phrase`
+- **[More for Reset page to put back](menu#rows-that-come-and-go):** `MenuPage.OnReset`
 - **Stepping aside for another mod:** `Conflict` and `MenuPage.OffWhile`
 - **Small parts the guides don't cover:** `Training.PlanSize`, `Training.Roles`, `OnlyIf.IsReadable`, `MenuPage.ModId`, `MenuPage.Title`, and `PlayerStats.Of` for one of the game's totals
 

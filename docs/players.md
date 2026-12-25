@@ -5,11 +5,11 @@ nav_order: 2
 
 # Options for players
 
-Open **Settings**, then **Quality**. Mods are listed on the left, and Quality has ten pages: Skip day, Tournaments, Cheats, Hotkeys, Speed, Home, Mail, Contracts, Ratings and Look.
+Open **Settings**, then **Quality**. Mods are listed on the left, and Quality has eleven pages: Skip day, Tournaments, Cheats, Hotkeys, Speed, Home, Mail, Contracts, Ratings, Training and Look.
 
 Press Escape to close the menu or a window, including the skip summary. If a list is open, Escape closes just the list. While typing or choosing a key, it cancels the edit.
 
-Every automatic answer starts on "Ask me", which keeps the game's normal prompt, and training plans start on "Leave to me". Answers are only given when you press Continue or skip, so you can still deal with a waiting prompt yourself first.
+Every automatic answer starts on "Ask me", which keeps the game's normal prompt, and automatic training starts off. Answers are only given when you press Continue or skip, so you can still deal with a waiting prompt yourself first.
 
 **The first start:** the first time you open a career with Quality, a message on Home says what it does and gives you three choices. It comes back each time you load a career until you press one of the three. It doesn't come in the tutorial, or if you update from an older version. The **Quick setup** button at the top of **Skip day** opens it again.
 
@@ -47,11 +47,9 @@ Every automatic answer starts on "Ask me", which keeps the game's normal prompt,
 | Short starting five | Promise to fill the line-up, Keep the line-up |
 | Inactive starters | Promise active starters, Keep the starters |
 | Office complaints | Promise an upgrade, Keep the office |
-| Training plans | Leave to me, Fill empty plans, Train weakest skills, Train skills for the role |
 
 - Declining a scout or travel offer has the game's usual morale effect. Declined travel is still booked at the standard price.
-- Training plans cover both teams, for every coach, psychologist and physiotherapist you employ. Each player trains their three weakest skills, like the Auto button on the game's Training page, but only AWPers train the AWP. **Train weakest skills** also changes plans you set yourself.
-- **Train skills for the role** picks the skills that add most to a player's rating in their role and still have room to grow, and also changes plans you set yourself. It isn't proven to be better than training the weakest skills.
+- **Training plans** moved to the [Training page](#training). What you chose here before was taken over for your coach, psychologist and physiotherapist. The Skip day page only says how many of them are on.
 - If a budget can't cover a fine or upgrade, you get the normal prompt.
 - If a budget reaches $2,147,483,647, the rest stays unallocated.
 - Players who are told to be patient too often ask to leave.
@@ -194,7 +192,7 @@ These make the game itself faster.
 | Pause between days | The game waits a full second after every day, with nothing going on. Quality starts at 0.2 seconds |
 | Faster transfer market | Stops the game working out the same players' strength again and again while other clubs do their transfers. On from the start |
 | Fewer autosaves | Off from the start. Saves every three days on ordinary Continue. Match saves, month changes and the end of a skip still save. Back to Main Menu saves as usual. Closing the game gives an omitted save up to 10 seconds. If that save fails, you can try again, keep playing or quit without saving. A crash or power cut can lose more progress |
-| One save per match | Off from the start. Keeps the result save when the game saves twice for a match. Closing the game during a watched match takes you back to the last save before it started |
+| One save per match | Off from the start. Keeps the result save when the game saves twice for a match. Closing the game during a watched match takes you back to before it started. The days before the match are kept, also with **Fewer autosaves** on |
 | Faster Mail and Talk | Opening a message draws only what changed, not the whole list again. On from the start |
 | Faster portraits and logos | Remembers where there is no custom picture for a person, club or tournament. On from the start |
 | Faster trophy boards | A club's details open quickly in a long career. The first time still takes a few seconds. On from the start |
@@ -300,6 +298,7 @@ The ranking graph there has no lines about the stages of a Major, the teams just
 | Fill in counter-offers | Open a contract reply with the wage and length the player or staff member asked for. On from the start. You can edit the terms and you still press Send |
 | Detailed top 20 emails | The emails in January about the best players of the year get a larger card, with a design of its own for each of the first three. It adds the EMTV rating, a trophy for each win (red for a Major, gold for tier 1 and silver for tier 2), the names of the MVP awards, the team's results, earlier top 20 places and the player's best rankings that year. Those compare only players with at least ten maps at Majors and tier 1 that year. They go down to 20th place, but the best three always show. Someone with fewer such maps has none. A click on the twenty marks opens the whole list with this player chosen, if **Hall of fame** under Ratings is on. On from the start. Off shows the game's own card. In a long career some of it can take a few seconds to appear, until that year has been read |
 | MVP emails | An email about the MVP when a tournament ends, with a card: EMTV rating, K/D, ADR, KAST, earlier MVP awards, and every match and map they played there. A team whose name is too long for its place has its short name there, with the full one in a tooltip. Click a result to open that match, or the player or a team to open their page. **Tournaments I play in** covers your main team and academy in any tier, and the two choices after it include those too. Starts as **Majors, tier 1 and mine**. **Never** only stops new emails, and older ones keep their card. Tournaments that ended before you had this get no email |
+| Career retrospectives | An email on a player's last day about their whole career: seasons, maps, trophies, MVP awards, their time at your club, and whether they stay on as a coach or analyst. On its card each season is a step, higher for a better EMTV rating (one with fewer than 40 maps stays below the best season), with the trophies won that year on top and the clubs below. Point at a trophy for the tournament's name, or click the player or a club to open their page. **My club, now or before** covers your main team and academy, also on loan or if the academy has closed. Starts as **Mine, saved and big names**. Saved players are those you starred in Scouting. A big name has won a Major, two MVP awards from tier 1 up or a lot of other titles, or was in the top 10 of a year. At most three big names a month get an email, the biggest first if several stop on one day. Each player gets one email, ever. It can come a few days late if old years have to be read first. In a long career that can hold up the game for a moment at a time, once per year. If a year still can't be read, the email says so. A career from before your save isn't known, so the email says since when it counts. **Never** only stops new emails. Players who retired before you had this get none |
 | Watch my saved players | One email when something changes for players you starred in Scouting: put up for sale or loan, wants to leave, no club any more, or six months or less left on the contract. At most one a day for all of them, and each change is told once. What is already so at the first look after you star a player or turn this on isn't news. That look is on the next new day. Sale, loan and wanting to leave are left out while your scout can't see them. The end of a loan doesn't count. Off until you turn it on |
 | Transfer news | The game sends an email about other clubs' transfers every day. You can have one a week, or none. Starts as every day |
 | Delete read emails | After 7 to 90 days. Only emails you have read, and never one that still needs an answer. Off until you turn it on |
@@ -379,6 +378,41 @@ The ranking graph there has no lines about the stages of a Major, the teams just
 
 ![The points behind the win chance, and what each map adds](assets/match-report.png)
 
+## Training
+
+| Option | What it does |
+|---|---|
+| New Training page | Takes the place of the game's Training page. On from the start. In the tutorial you always get the game's own |
+| Training forecast | Shows what a month brings in **Words**, such as fast, slow or declines, or in **Exact numbers**. Exact numbers also give away how much a player can still grow, which the game keeps secret. Starts on Words |
+
+Nothing trains automatically until you tick it. If you turn the new page off, what you ticked keeps running, so untick it first or use **Reset page** on the options page Training. That switches off the trainers in every career, and the maps in the one that is open.
+
+**Overview** has everything that needs a decision:
+
+- **Recommendations** say what to change in a plan and why. Click a row to see the reason at the right. **Apply** takes over one, **Apply all** takes over all of them, and **Undo** brings the plans from before back. A plan that has changed since then stays as it is. The cross leaves one out until something changes.
+- **Automatic training** has a tick box and a rule for each trainer and for the maps. It runs before each day that passes, with Continue and with a skip. It covers the main team and the academy. What you choose for the trainers counts in every career. For the maps, each career has its own.
+  - **Fill empty plans** fills empty places, also in your own plans, with the weakest skills. The skills you chose stay. Only AWPers train the AWP.
+  - **Weakest skills** and **Best for the role** keep every plan up to date, also those you made yourself. Best for the role isn't proven to be better.
+  - While a trainer is away, their plans wait.
+- **The maps** in one row, with practice, picks and bans.
+
+**Players** has all skills of one player side by side. A tick is saved at once, and each trainer has room for three.
+
+- **Goal** changes what is recommended, not the plan: Best for role, All-round, Long career or Hold.
+- **Lock** keeps automatic training and Apply all away from this player.
+- **What training brought** is counted from the first day you play with this version.
+
+**Maps** has every map with its level, and what happens to it in a month with and without practice. Click a row to see that map at the right, where its **Pick** and **Ban** are.
+
+- **Auto** and its rule are the same as on Overview. The game practises up to three maps a day.
+  - **Selected maps:** tick as many as you like. Each day the three lowest of them are practised, and the others wait. One that isn't in the pool only has a turn if fewer than three of the pool are ticked.
+  - **For my picks:** your picks first, then the lowest maps. A pick that is 10 or more above your average rests.
+  - **Lowest maps:** the game's own choice. It is also what you get if no map is ticked.
+  - Without Auto the maps you tick stay, and a fourth takes the place of the first.
+- **In a match** a map counts by how far it is above or below your average. 5 below is the worst and 10 above the best, and more changes nothing. The percentages are measured against an equal team. They are not a number the game shows.
+- A banned map isn't practised unless there is nothing else. You can have three picks and three bans, and one more takes the place of the oldest. Your 1st pick is only shown here, not changed.
+- You need five players in the main team to change anything about the maps, as in the game.
+
 ## Look
 
 **Names in the left menu** puts a name above each group of buttons on the left, such as Team and Market. It is on from the start.
@@ -400,10 +434,12 @@ This page is last in the list, and only there if two or more mods can answer pro
 
 ## Installing and removing
 
+**Use Quality or the [iamgri mod](https://www.nexusmods.com/esportsmanager2026/mods/86), not both.** They do many of the same things, and using them together isn't supported.
+
 The [readme](https://github.com/EskimoDev/Quality#install) has the steps. This is what else to know:
 
 - The installer finds the game through Steam. If it can't, click **Change** and choose `EsportsManager.exe` in the game folder.
-- It never touches your careers, other mods or their settings. If there is a different or older mod loader, it asks before it replaces it.
+- It never touches your careers, other mods or their settings. If there is a different or older mod loader, it asks before it replaces it. If the iamgri mod is in the game folder, it warns you before it changes anything.
 - Each installer has one version of Quality in it. To update, download the newest installer. Your options are kept.
 - ModKit opens a console window next to the game. That's normal.
 - If you remove Quality, anything cheats changed stays in your career.
@@ -416,10 +452,6 @@ Open **QualityLib** near the bottom of the list on the left and click **Show** b
 - Your Windows user name, computer name and Steam id, the names of your clubs and managers, and folders outside the game's own are replaced by "...". If your name is an ordinary word, that word is gone everywhere in the text.
 - Read it once before you post it. A name written as part of a longer word can't be recognised, and neither can names Quality doesn't know, such as your name on Steam.
 - An error from the last few seconds may not be in the log yet. Open the report again to see it.
-
-## With the iamgri mod
-
-Using Quality together with the [iamgri mod](https://www.nexusmods.com/esportsmanager2026/mods/86) isn't supported. The two do many of the same things in their own way, so pick the one you like best.
 
 ## What still stops a skip
 

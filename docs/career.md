@@ -113,6 +113,39 @@ Training.Fill(replace: false, forRole: true); // The same, with the skills that 
 
 `GetMyStaffByRole` gives `null` if you don't employ one. `Training.PlanFor(player, trainer)` reads a plan, and `Training.SkillsFor(role)` lists what each kind of trainer can work on.
 
+To fill the plans of one trainer, say whom to leave out and, if you like, which skills to pick. Nothing happens while that trainer is away.
+
+```csharp
+Training.Fill(coach, replace: false, leaveOut: p => p.Age > 30); // Also fills the open places of a plan with one or two skills
+Training.Fill(coach, replace: true, choose: (p, now) => MyThreeSkills(p));
+```
+
+### What training brings
+
+```csharp
+var rifle = Training.Forecast(player, AttributeType.Rifle); // With the plan the player has now
+var better = Training.Forecast(player, AttributeType.Rifle, new[] { AttributeType.Rifle });
+if (better.PerMonth > rifle.PerMonth) { }
+```
+
+The gain is the game's own number. The loss is what decay takes on average: the game draws other skills every week, so a single week can differ. A forecast doesn't know about holidays or injuries to come.
+
+- `Training.WeightFor(player, skill)` says how much a skill counts for the player's role, from 0 to 1, and `WeightWithoutRole(skill)` how much it counts without one.
+- `Training.AbsenceOf(person)` says why a player or trainer can't train today, and until when if the game knows. It is `null` if they can.
+- `Training.IsFullyGrown(player)` is something the game never shows, so think twice before you do.
+
+## Map practice
+
+`MapPractice` reads and changes what your main team practises. Every map has a level from 0 to 100, and up to three are practised a day.
+
+```csharp
+var lowest = MapPractice.Pool.Where(map => !MapPractice.IsBan(map)).OrderBy(MapPractice.LevelOf).Take(MapPractice.MostMaps);
+if (MapPractice.CanChange) MapPractice.Choose(lowest); // From the next day on
+MapPractice.ChooseAuto(); // The game picks again
+```
+
+`ChangePerDay(map, practised)` and `LevelAfter(map, days, practised)` look ahead, `Gain` says who adds how much, and `WorthInMatch(map)` turns a level into percentage points for a match against an equal team. That last one is measured, not a number the game has. `TogglePick` and `ToggleBan` work as on the game's page: with `MostPicks` or `MostBans` in the list, one more takes the place of the oldest.
+
 ## Setting off events
 
 `Trigger` sends the game's own events straight away: `LegalCase()`, `MediaRevenue()`, `ScoutReport()`, `ScoutTip()`, `Invitation(team)` and `SponsorGoalsMet()`. The first four return `false` if the club can't have that event, for example a scout report without a scout. `Invitation` picks the next tournament, or takes one as a second argument. It returns the tournament, or `null` if there is none left. `SponsorGoalsMet` returns how many goals it completed.

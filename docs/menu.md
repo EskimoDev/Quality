@@ -63,7 +63,7 @@ page.Toggle("Advanced", advanced)
     .Group(() => advanced.Value, p => p.Slider("Detail", detail, 1, 10));
 ```
 
-**Reset page** puts back every setting you gave to a row. If a row changes a setting in code of its own, name it with `.Resets(setting)`.
+**Reset page** puts back every setting you gave to a row. If a row changes a setting in code of its own, name it with `.Resets(setting)`. For something you don't keep in a setting, such as data of the open career, use `.OnReset(() => ...)`.
 
 A group can't be placed inside another group. Put both conditions in one instead.
 

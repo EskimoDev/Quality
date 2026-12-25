@@ -43,7 +43,7 @@ In the examples below, `box` is the room you get from `Panel.Box`. Names such as
 
 | Part | What it is | Usual size |
 |---|---|---|
-| [`Button`](#buttons-and-badges) | In seven colours | As wide as its caption, 44 high |
+| [`Button`](#buttons-and-badges) | In eight colours | As wide as its caption, 44 high |
 | [`Badge`](#buttons-and-badges) | A short word in a coloured frame | At least 76 x 27 |
 | [`Toggle`](#things-to-set) | A tick box with words | 300 x 40 |
 | [`Slider`](#things-to-set) | A number to drag | 188 x 20 |
@@ -64,6 +64,12 @@ In the examples below, `box` is the room you get from `Panel.Box`. Names such as
 | `Arrow` | A small triangle up or down, in the colour of a `Tone` | 10 x 8 |
 | [`Photo`, `Logo`, `Flag`, `Picture`](#pictures-and-player-cards) | Pictures | 60 x 60 |
 | [`PlayerCard`](#pictures-and-player-cards) | As on Squad | 274 x 416 |
+| [`Tick`](#rows-with-parts-of-your-own) | A tick box without words | 24 x 24 |
+| [`Face`](#rows-with-parts-of-your-own) | Someone's face, with the game's menu on a right-click | The side you give it |
+| `Portrait` | The whole photo of a player or member of staff, with the same menu | 60 x 60 |
+| [`SkillMark`](#rows-with-parts-of-your-own) | The teal mark behind a skill in a training plan | 236 x 38 |
+| `Lock` | The game's small lock | 14 x 16 |
+| `MapPicture` | A map from the map practice with its name on it, in colour or grey. Give the size when you make it. Another shape cuts the picture off, and below 100 high only the name is on it | 171 x 152 |
 
 Anything the player sets has a `Value` you can read and change. `Stars` and `Meter` have one too. `PageNumbers` has `Page` and `Pages` instead. Changing any of them from code doesn't call your action.
 
@@ -79,7 +85,7 @@ NativeUi.Badge(box, "Free agent", ButtonColor.Yellow).Place(0, 60);
 ```
 
 - A button is as wide as its first caption. If you make the caption longer later, give it a width with `Place`.
-- The colours are `Green`, `Cyan`, `Red`, `Yellow`, `Orange`, `Purple` and `Blue`. The game uses green for the main action and red for the one that can't be undone.
+- The colours are `Green`, `Cyan`, `Red`, `Yellow`, `Orange`, `Purple`, `Blue` and `Grey`. The game uses green for the main action and red for the one that can't be undone. Grey is for buttons that matter less, such as one in every row of a list.
 - A badge only shows something. You can change its `Text`, but it doesn't grow.
 - For a few buttons on one line, `Buttons` of a [panel](menu#tables-and-bars) is less work.
 
@@ -137,11 +143,32 @@ void Fill(int page)
 - `new Cell(player.Nick) { Below = fullName }` adds the game's small second line. `Ink` gives a text a colour of your own.
 - For a table in a fixed order, give `new TableOptions { SortedBy = 1, RowHeight = 40f, FramedRows = 17 }` instead of a `Sorting`. `SortedBy` puts the game's line below that title. `FramedRows` puts the game's box with its corners behind that many rows, also while there are fewer.
 - `table.Title(1)` is a title, for a `Tooltip` or a picture beside it. `table.Rows` are the rows, to put things of your own in.
-- The titles are 40 high and each row 42, unless you set `RowHeight`. `table.Height` is what it takes now. Twenty rows need 880.
+- The titles are 40 high and each row 42, unless you set `TitleHeight` and `RowHeight`. `table.Height` is what it takes now. Twenty rows need 880.
 - A row takes about a millisecond, so show up to 20 at a time and put `PageNumbers` below. `Clear()` empties the table for the next page.
 - `PageNumbers` counts from 1. If the number of pages changes, set `Pages`. With fewer pages than before, the last one opens.
 - If something above the table changes, fill only the table again.
 - For a short table that never changes on its own, use `Table` of a [panel](menu#tables-and-bars). For a long one that takes the full width, [`LongTable`](menu#long-tables) is less work and sorts all rows for you.
+
+### Rows with parts of your own
+
+`EmptyRow` adds a row without words and returns it, for buttons, tick boxes and pictures. It needs a table in a fixed order.
+
+```csharp
+var table = NativeUi.Table(box, 500f, new Column[] { new("Player"), new("Invited", 100f, Right: true) }, new TableOptions { RowHeight = 48f });
+foreach (var player in found)
+{
+    var row = table.EmptyRow(() => Choose(player));
+    NativeUi.Face(row, player, 42f, 300f).Place(10, 5);
+    NativeUi.Text(row, player.Nick).Place(62, 12);
+    NativeUi.Tick(row, invited.Contains(player.Id), on => Invite(player, on)).Place(428, 12);
+}
+```
+
+- The first column starts 10 from the left.
+- A click on a button or tick box in the row doesn't count as a click on the row.
+- The last number of `Face` is how far to the right the right-click works, here also over the name. A left click still goes to the row.
+- An empty `Tick` has a thin edge. With `framed: true` it keeps the edge while it is ticked, for a box that stands alone.
+- `SkillMark` belongs behind the words, so add it first.
 
 ## A place that scrolls
 

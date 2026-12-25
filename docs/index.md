@@ -11,6 +11,8 @@ An all-in-one quality-of-life mod for Esports Manager 2026, in the game's own lo
 
 ## You play with it
 
+**Use Quality or the [iamgri mod](https://www.nexusmods.com/esportsmanager2026/mods/86), not both.** They do many of the same things, and using them together isn't supported.
+
 1. Install it. The [readme](https://github.com/EskimoDev/Quality#install) has the steps.
 2. Start the game and open **Settings**, then **Quality**.
 3. Read what you want to know more about:

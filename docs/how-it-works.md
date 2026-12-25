@@ -172,7 +172,7 @@ Hotkeys are read from DOTween's `Update`. Several game windows check Escape in t
 
 ## Copying the game's interface
 
-[`NativeUi`](native) looks up a part on one of the game's pages, open or not, and copies it into a holder that is switched off, so nothing in it wakes up. There it takes out every script that isn't Unity's own, except the few that do the work, such as `StyledDropdown` and `DiagramWithGradLine`. Clicks get a new event, because a copied one still calls the original. The cleaned copy is kept, and later parts are made from it, also in the main menu. The first copy takes the longest, so `GameParts` has the ones for Statistics made ahead, one in a frame, once Home has been open for a second.
+[`NativeUi`](native) looks up a part on one of the game's pages, open or not, and copies it into a holder that is switched off, so nothing in it wakes up. There it takes out every script that isn't Unity's own, except the few that do the work, such as `StyledDropdown` and `DiagramWithGradLine`. Clicks get a new event, because a copied one still calls the original. The cleaned copy is kept, and later parts are made from it, also in the main menu. The first copy takes the longest, so `GameParts` has the ones for Statistics and Training made ahead, one in a frame, once Home has been open for a second.
 
 The sources are fields where possible, such as `SettingsWindow._musicSlider`, `StatisticTeams._rows` and `PopupCreator._notification`. If one is gone after an update, only that part is drawn instead.
 
@@ -215,6 +215,17 @@ In the open conversation, `TalkContent.Renew` still calls `TalkChatRow.Init` for
 `CollectReportCandidates` lists free agents and players with at most 14 days left on their contract, rated from 3 below to 5 above `DataTeam.Rating`. That number follows the club's place in the ranking (`TeamRatingDrift`). Players on loan, with a transfer agreed or who have just moved don't count, nor do foreigners in a career with compatriots only. A strong club can therefore have nobody on the list, and then gets no report. The game shuffles the list and takes as many as the scout's Evaluation. `ScoutReports.LeftOut` takes players off the list before that and never adds any, so the report can't name anyone the game wouldn't have named by itself. `SendScoutReportEmail` writes the email straight after, and QualityLib adds a line to it if nobody was left.
 
 `NationalityBarrier.GetRegion` gives the region that the Scouting page filters by. Scout tips in Talk come from `ScoutChatFeed`, which gets its players from the other clubs' weekly transfer checks.
+
+## Map practice
+
+`MapTrainingEngine.NextDay` changes the level of every map once a day, from 0 to 100. A practised map gains 2.5, plus up to 1.2 for the coach's Tactic and up to 1.2 for the analyst's Insight. Someone who is away adds nothing. Every map loses (level / 50)^1.3, practised or not, so a high level needs more practice to stay.
+
+`DataTeam` holds at most three maps to practise. While that list is empty, `IsAutoMode` is true and the game takes the three lowest of the pool each day, bans last. So **Lowest maps** hands over an empty list. For the other two rules Quality picks the maps itself, and hands over three before each day through `DayAdvance.Before`. The maps ticked for **Selected maps** are kept with the career, in `Mods/eskimodev.quality.json`, and so are Auto and the rule. The settings `MapsAuto` and `MapsRule` only count in a career where the player hasn't touched them. If they counted everywhere, a click in one career would replace maps ticked by hand in another.
+
+- `SetTrainingMaps` raises no event, so the Training page draws itself again after a click.
+- `TogglePermaPick` and `TogglePermaBan` do nothing for maps outside the pool. With three in the list, the oldest goes. A ban also takes the map out of the practice and the picks.
+- `MapTrainingMonthAgo` is a copy of all levels that is up to 30 days old. `MapTrainingMonthCounter` has its age, and the Maps tab shows its date.
+- In a match a map counts by its distance to `GetOwnMapAverage`, from 5 below to 10 above. What a level is worth there, 0.14 percentage points, and the 3.5 of the first pick are measured, against an equal team.
 
 ## Skipping
 
@@ -321,6 +332,10 @@ One `EmailView` shows every email, and `Init` runs for each, also with null when
 
 The email about an MVP is made after the day in which the tournament ended. It reads the player's matches there once and keeps the numbers, so opening it later reads no old matches.
 
+The email about a career starts with `Retired`, which also comes for players the game retires without a word. By then `TeamId` is empty, so the last club is the newest entry in `Departures`. The seasons and the totals beside them are both from `Seasons`, without qualifiers. The headshots, the maps won, the club of each title and the maps and seasons for the user's club are from `Statistics`, and are left out unless it has the same number of maps for every season. The best map is the game's own count in `EntityStats`, which includes qualifiers. The game keeps no kills by map there, so the best map goes by maps won. `CloseOwnAcademy` keeps the team but takes away its link to the club. Only `IsDisbanded` is left, and the game sets that for no other team, so such a team counts as the user's.
+
+If a year is missing, the email waits up to three days. No old years are read during a skip, so the days count from its end. After that it goes out, and the letter and the card say that years are missing. `Statistics` is only asked once `Seasons` has every year, and only from the player's first season on, as opening a year holds up a frame. A top 20 place is often announced after the email, so the card looks it up each time it is drawn. Loading can make a retired player active again (`HealRetiredOnRoster`), so the ids of everyone who had an email are kept with the career, in `Mods/eskimodev.quality.json`.
+
 The game mixes see-through colours in linear light, so a little white over a dark ground comes out much brighter than in a drawing program. The MVP cards therefore use solid colours or finished pictures where the background is known, and very low alphas elsewhere. `ImageLoader.loadedDefault` tells that a player has no photo. The silhouette the game shows then is see-through, so the cards draw it several times over itself.
 
 `StyledDropdown` styles itself and shares one list between all fields, so a page can add one with `AddComponent`. Setting `value` calls whoever listens, so listen only after that.
@@ -341,7 +356,7 @@ A price depends on the date, contract, age, roles, skills, results, titles, a wi
 
 After a change, `Renew` calls `Pagination.SetTotalItems`, which goes to the first page and raises `OnChangePage`. That calls `Refresh`, which fills every row, and `Renew` then calls `Refresh` itself. `ScoutingRows` leaves out the first of the two. Nothing in between reads the rows. In the tutorial `Renew` only shows a few chosen players and has no `Refresh` of its own, so the one left out is made up for at the end. `MemberScouting` is generic, and the game has one copy of its code for players and staff, so the hooks are native.
 
-What `GameParts` has drawn on Statistics or a player's page stays there when the player leaves, and is only shown again if nothing it depends on has changed. Each time Statistics opens, the game fills and sorts its own two lists of all teams and players (`FillTeams`, `FillPlayerStatContexts` and `Renew`). While a mod's page covers them, `CoveredLists` leaves that out. When the game's page comes back, it calls `Init` of both once, or the game does so itself as the page opens. On a player's page, `PlayerStatsView.Setup` fills `TournamentHistoryListView` by opening every year the player has played in. In a career of seven years that took three seconds for each player. `CoveredHistory` leaves that list and the list of matches out while a part covers them, and has the game fill them when its own tab comes back.
+What `GameParts` has drawn on Statistics or a player's page stays there when the player leaves, and is only shown again if nothing it depends on has changed. Training is drawn each time it opens, because roles, picks and bans can change on other pages without a sign. Each time Statistics opens, the game fills and sorts its own two lists of all teams and players (`FillTeams`, `FillPlayerStatContexts` and `Renew`). While a mod's page covers them, `CoveredLists` leaves that out. When the game's page comes back, it calls `Init` of both once, or the game does so itself as the page opens. On a player's page, `PlayerStatsView.Setup` fills `TournamentHistoryListView` by opening every year the player has played in. In a career of seven years that took three seconds for each player. `CoveredHistory` leaves that list and the list of matches out while a part covers them, and has the game fill them when its own tab comes back.
 
 Use `bench days 28`, `bench load 2`, `bench save 3`, `bench pages`, `bench scouting 10`, `bench statistics` and `bench frames 30` from the [test tools](test-tools) to measure.
 
@@ -368,7 +383,7 @@ Changes that only cheats or the `Injured` and `TournamentFinished` events need a
 
 | Caller | Save and decision |
 |---|---|
-| `CalendarController.AutoSaveMeasured` from `NextDay.MoveNext` | Saves after Continue. With the option on, keep the 1st, 4th, 7th and every third day after that, and keep every month change. |
+| `CalendarController.AutoSaveMeasured` from `NextDay.MoveNext` | Saves after Continue. With the option on, keep the 1st, 4th, 7th and every third day after that, and keep every month change. With **One save per match** also on, keep a day with a match you can watch too. The game creates the day's matches before this save. |
 | `CalendarController.AutoSaveMeasured` from `NextDayLoop.MoveNext` | Saves when a skip stops. Always keep it. |
 | `PopupStartDebugMatch.StartSimulation` | Saves the match flags after asking to open the watched scene. **One save per match** can leave this out. |
 | `MatchesEngine.EndMatch` | Saves a completed result, including quick results and forfeits. **One save per match** can leave this out when the same skip step saves the result again. |
@@ -389,7 +404,7 @@ On quit, QualityLib gives an omitted save up to 10 seconds. It checks the day an
 
 `Speed.OneSavePerMatch` starts off. A quick result saves once in `EndMatch`. A watched match first saves its starting flags in `StartSimulation`, then saves when the game closes the match. `EndMatch` records your result and `CloseWatchedMatch` saves the watched-result path. The option skips the starting save for a new match of your club or academy. A scrim starts with `HomeSkrimInvite.StartMatch` and can return through the training branch without a result save, so its starting save stays.
 
-When `CheckForEvents` ends a match inside `NextDayLoop.MoveNext`, `EndMatch` saves and the same step calls `AutoSaveMeasured`. The option keeps this second save, including on a month change before the backup. A separate Continue after the match follows the usual day save rules. The option keeps saves while the last write is running or a save failure is awaiting a successful retry. If you quit during a match whose starting save was omitted, the game's quit handlers use the save from before the match, even if **Fewer autosaves** had also skipped a day.
+When `CheckForEvents` ends a match inside `NextDayLoop.MoveNext`, `EndMatch` saves and the same step calls `AutoSaveMeasured`. The option keeps this second save, including on a month change before the backup. A separate Continue after the match follows the usual day save rules. The option keeps saves while the last write is running or a save failure is awaiting a successful retry. If you quit during a match whose starting save was omitted, the game's quit handlers use the save from before the match. The starting save stays while **Fewer autosaves** still owes a skipped day, so quitting never loses the days before the match.
 
 ## Things that are easy to get wrong
 
