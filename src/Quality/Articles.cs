@@ -24,7 +24,7 @@ internal sealed class Articles
     internal Articles(ConfigFile file, string section)
     {
         On = file.Bind(section, "NewsAsArticles", true, "Shows the game's news about transfers, benchings and contracts as an article with pictures.");
-        Farewells = file.Bind(section, "FarewellArticles", true, "Sends an article when a player of the club is released or leaves because the contract ran out.");
+        Farewells = file.Bind(section, "FarewellArticles", false, "Sends an article when a player of the club is released or leaves because the contract ran out.");
         On.SettingChanged += (_, _) => EmailCards.Refresh();
         EmailCards.Register(Plugin.Id, Card, (panel, card) =>
         {

@@ -584,6 +584,7 @@ internal static class NewsEmailTests
 
     private static IEnumerable<Wait> FarewellOnce()
     {
+        Set(Mod, "FarewellArticles", true);
         // Someone who joined during the career, so the moves say when.
         var (player, slot) = (Bench(Club()).OrderBy(p => p.Age).First(), SlotController.CurrentSlot);
         var (id, joined) = (player.Id, Day(GlobalValues.CurrentDate).AddDays(-400));
@@ -629,6 +630,7 @@ internal static class NewsEmailTests
 
     private static IEnumerable<Wait> FarewellExpired()
     {
+        Set(Mod, "FarewellArticles", true);
         // Someone without a move on record, so only the game's own day says when they joined.
         var (player, joined) = (Mine(), Day(GlobalValues.CurrentDate).AddDays(-500));
         player.Contract.History.Clear();
@@ -647,6 +649,7 @@ internal static class NewsEmailTests
 
     private static IEnumerable<Wait> FarewellAcademy()
     {
+        Set(Mod, "FarewellArticles", true);
         var player = InAcademy();
         var academy = player.TeamId;
         Situation.Clear();
@@ -664,6 +667,7 @@ internal static class NewsEmailTests
 
     private static IEnumerable<Wait> NoFarewell()
     {
+        Set(Mod, "FarewellArticles", true);
         var retired = Mine();
         retired.WillRetire = true;
         ContractEngine.Instance.EndContract(retired, false, DepartureReason.ContractExpired);
@@ -690,20 +694,21 @@ internal static class NewsEmailTests
     {
         using var settings = new Tests.Settings(); // Puts them back at the end.
         Set(Mod, "NewsTop", 100);
+        Set(Mod, "FarewellArticles", true);
         var kind = a.FirstOrDefault() ?? "";
         DataEmail? email = null;
         if (kind.StartsWith("ai"))
         {
             var player = NewsScopeTests.Happen(kind);
             foreach (var wait in EndDay()) yield return wait;
-            email = NewsScopeTests.About(player).FirstOrDefault().Email ?? throw new TestFailed("no email came. Is \"Farewell articles\" on?");
+            email = NewsScopeTests.About(player).FirstOrDefault().Email ?? throw new TestFailed("no email came. Is \"News as articles\" on?");
         }
         else if (kind == "farewell")
         {
             var player = Mine();
             Release(player);
             foreach (var wait in EndDay()) yield return wait;
-            email = Farewells(player).FirstOrDefault().Email ?? throw new TestFailed("no email came. Is \"Farewell articles\" on?");
+            email = Farewells(player).FirstOrDefault().Email ?? throw new TestFailed("no email came");
         }
         else
         {

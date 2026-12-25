@@ -179,6 +179,10 @@ internal static class OptionTable
         Add("ME", "Detailed top 20 emails", ordinary, Switch("TopPlayerRating"), Set(0, 0, 0, 1));
         Add("MF", "MVP emails", ordinary, Pick("MvpEmails", "Never", "Tournaments I play in", "Majors, tier 1 and mine", "All from tier 2 up"), Set(0, 0, 0, 3));
         Add("MG", "Career retrospectives", ordinary, Pick("CareerEmails", "Never", "My club, now or before", "Mine, saved and big names"), Set(0, 0, 0, 2));
+        Add("MJ", "News as articles", ordinary, Switch("NewsAsArticles"), Set(0, 0, 0, 1));
+        Add("MK", "   News about clubs in the", ordinary, Listed("NewsTop", top => T($"Top {top}")), OnlyMax(10), "News as articles");
+        Add("ML", "   Also clubs near yours", ordinary, Listed("NewsNear", ranks => ranks == 0 ? T("Off") : T($"Within {ranks} ranks")), OnlyMax(10), "News as articles");
+        Add("MM", "Farewell articles", ordinary, Switch("FarewellArticles"), Set(0, 0, 0, 1));
         Add("MD", "Watch my saved players", ordinary, Switch("WatchSavedPlayers"), Set(0, 0, 0, 1));
         Add("MH", "Transfer news", ordinary, Pick("TransferNews", "Every day", "Once a week", "Never"), Set(0, 0, 0, 1));
         Add("MI", "Delete read emails", money, Number("DeleteReadAfter", 0, 90, n => n == 0 ? T("Never") : n is 7 or 14 or 30 or 60 or 90 ? T(n, "After 1 day", $"After {n} days") : null), Always(0), keeps: true);
@@ -252,6 +256,13 @@ internal static class OptionTable
 
         Kind Number(string key, int min, int max, Func<long, string?> say) =>
             new(file[section, key], v => (int)v, n => (int)n, n => n >= min && n <= max ? say(n) : null);
+
+        // Only the numbers in the setting's own list, which is what the menu offers.
+        Kind Listed(string key, Func<long, string?> say)
+        {
+            var entry = file[section, key];
+            return new(entry, v => (int)v, n => (int)n, n => n is >= 0 and <= int.MaxValue && entry.Description.AcceptableValues.IsValid((int)n) ? say(n) : null);
+        }
 
         Kind Money(string key, bool canBeEmpty = false)
         {

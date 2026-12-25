@@ -246,6 +246,7 @@ internal static class NewsScopeTests
     private static IEnumerable<Wait> OptionOff()
     {
         Choose(10, 0);
+        Set(Mod, "FarewellArticles", true);
         Set(Mod, "NewsAsArticles", false);
         var clubs = Others(2);
         Check(Arrives(clubs[0], 11), "the game's news about place 11 doesn't arrive with the option off");
@@ -269,6 +270,7 @@ internal static class NewsScopeTests
     private static IEnumerable<Wait> Article(string kind)
     {
         Choose(100, 0);
+        if (kind == "aifarewell") Set(Mod, "FarewellArticles", true);
         var player = Happen(kind);
         var club = player.TeamId;
         yield return Wait.Pause(0.2f);
@@ -294,6 +296,7 @@ internal static class NewsScopeTests
     private static IEnumerable<Wait> Edge()
     {
         Choose(10, 10);
+        Set(Mod, "FarewellArticles", true);
         var clubs = Others(4);
         GlobalValues.DataTeam.PrevRank = 40;
         foreach (var kind in new[] { "farewell", "rumour" })
@@ -353,6 +356,7 @@ internal static class NewsScopeTests
     private static IEnumerable<Wait> StillTrue()
     {
         Choose(10, 0);
+        Set(Mod, "FarewellArticles", true);
         var clubs = Others(4);
         foreach (var (club, i) in clubs.Select((c, i) => (c, i))) Place(club, i + 1);
         var (unlisted, released, sold) = (Free(clubs[0]).First(), Free(clubs[1]).First(), Free(clubs[2]).First());
@@ -412,6 +416,7 @@ internal static class NewsScopeTests
     private static IEnumerable<Wait> Limit()
     {
         Choose(100, 0);
+        Set(Mod, "FarewellArticles", true);
         var clubs = Others(13);
         foreach (var (club, i) in clubs.Select((c, i) => (c, i))) Place(club, 13 - i); // So the most important come last.
         var (listed, released) = (clubs.Take(2).Select(c => Free(c).First()).ToList(), clubs.Skip(2).Select(c => Free(c).First()).ToList());
@@ -435,6 +440,7 @@ internal static class NewsScopeTests
     private static IEnumerable<Wait> Loaded()
     {
         Choose(10, 0);
+        Set(Mod, "FarewellArticles", true);
         var (clubs, slot) = (Others(2), SlotController.CurrentSlot);
         var two = clubs[1].Id;
         Place(clubs[0], 1);

@@ -19,7 +19,7 @@ internal static class ModesTests
     private const string Damaged = "This code is damaged", Newer = "This code needs a newer Quality";
 
     /// <summary>The columns of the table in Quality.OptionTable, and how many options each mode changes for a new player.</summary>
-    private static readonly (string Name, int? Column, int Changes)[] Modes = { ("Off", 0, 27), ("Minimal", 1, 13), ("Skip-day", 2, 18), ("Recommended", null, 0), ("Max", 3, 26) };
+    private static readonly (string Name, int? Column, int Changes)[] Modes = { ("Off", 0, 28), ("Minimal", 1, 14), ("Skip-day", 2, 19), ("Recommended", null, 0), ("Max", 3, 27) };
 
     // Never changed by a mode and never an option in a code. A new option belongs here or in Quality.OptionTable. The Home layout has a part of its own in a code.
     private static readonly string[] LeftAlone = new[]
@@ -53,6 +53,7 @@ internal static class ModesTests
         Test("modes: the note about new panels", PanelNote);
         Test("share code: there and back", RoundTrip);
         Test("share code: money and cheats wait for a tick", Unticked);
+        Test("share code: the news options", NewsOptions);
         Test("share code: a newer list of options", NewerList);
         Test("share code: bad codes change nothing", BadCodes);
         Test("share code: every panel is known", EveryPanel);
@@ -216,7 +217,7 @@ internal static class ModesTests
             Check(Page.Rows.OfType<ButtonRow>().Single(r => r.Label == name).Help.EndsWith($" {changes} options change."), $"{name} doesn't say that {changes} options change");
 
         // Not on their defaults, so that a mode which touches them is noticed.
-        foreach (var (key, value) in new[] { ("Training:Forecast", "Numbers"), ("Main team tournaments:WaitDays", "5"), ("LegalCasesAmount", "50K"), ("LongestSkip", "30"), ("ScoutAgeFrom", "18"), ("Page hotkeys:Home", "F12"), ("RankingGraph", "Points") })
+        foreach (var (key, value) in new[] { ("Training:Forecast", "Numbers"), ("Main team tournaments:WaitDays", "5"), ("LegalCasesAmount", "50K"), ("LongestSkip", "30"), ("ScoutAgeFrom", "18"), ("Page hotkeys:Home", "F12"), ("RankingGraph", "Points"), ("NewsTop", "50"), ("NewsNear", "0") })
             Set(Mod, key, value);
 
         foreach (var (name, column, _) in new[] { 0, 1, 2, 4, 3 }.Select(i => Modes[i])) // Recommended last, when there is something to put back.
@@ -238,9 +239,9 @@ internal static class ModesTests
 
         // A few by hand, so that a mistake in the table is noticed too.
         Choose("Skip-day");
-        foreach (var (key, value) in new[] { ("IncomeEmails", "Confirm"), ("PsychologicalHelp", "Agree"), ("PauseBetweenDays", "0"), ("MvpEmails", "Never") }) Same(value, ValueOf(key), key);
+        foreach (var (key, value) in new[] { ("IncomeEmails", "Confirm"), ("PsychologicalHelp", "Agree"), ("PauseBetweenDays", "0"), ("MvpEmails", "Never"), ("NewsAsArticles", "false"), ("FarewellArticles", "false") }) Same(value, ValueOf(key), key);
         Choose("Max");
-        foreach (var (key, value) in new[] { ("MvpEmails", "All"), ("TransferNews", "Weekly"), ("CoachAuto", "true"), ("CoachRule", "FillEmpty"), ("OpenMatchReport", "true"), ("FewerAutosaves", "false"), ("OneSavePerMatch", "false"), ("Forecast", "Numbers") }) Same(value, ValueOf(key), key);
+        foreach (var (key, value) in new[] { ("MvpEmails", "All"), ("NewsAsArticles", "true"), ("NewsTop", "10"), ("NewsNear", "10"), ("FarewellArticles", "true"), ("TransferNews", "Weekly"), ("CoachAuto", "true"), ("CoachRule", "FillEmpty"), ("OpenMatchReport", "true"), ("FewerAutosaves", "false"), ("OneSavePerMatch", "false"), ("Forecast", "Numbers") }) Same(value, ValueOf(key), key);
     }
 
     private static string ValueOf(string key) => ConfigOf(Mod).Single(s => s.Key.Key == key).Value.GetSerializedValue();
@@ -343,7 +344,7 @@ internal static class ModesTests
 
     private static void KeptAnswers()
     {
-        foreach (var (name, changes) in new[] { ("Skip-day", 14), ("Max", 22) }) // Four fewer than without answers of one's own.
+        foreach (var (name, changes) in new[] { ("Skip-day", 15), ("Max", 23) }) // Four fewer than without answers of one's own.
         {
             var chosen = ChooseAnswers().ToDictionary(o => o, o => o.Now);
             ModMenu.Open(Page);
@@ -476,6 +477,14 @@ internal static class ModesTests
         foreach (var (key, value) in new[] { ("LegalCases", "PayFine"), ("LegalCasesIf", "The fine"), ("LegalCasesAmount", "50000"), ("FiveStarHotels", "Accept") }) Same(value, ValueOf(key), $"{key} after a tick beside Legal cases");
     }
 
+    private static void NewsOptions()
+    {
+        Paste(Code("MJ0MK20ML0MM1"));
+        foreach (var text in new[] { "News as articles: News about clubs in the", "Top 20", "News as articles: Also clubs near yours", "Within 10 ranks" }) Check(Shown().Contains(text), $"the window doesn't say \"{text}\"");
+        Click("Apply");
+        foreach (var (key, value) in new[] { ("NewsAsArticles", "false"), ("NewsTop", "20"), ("NewsNear", "0"), ("FarewellArticles", "true") }) Same(value, ValueOf(key), key);
+    }
+
     private static void NewerList()
     {
         Paste(Code("SB1ZY7ZZ12", list: 2));
@@ -499,7 +508,7 @@ internal static class ModesTests
             ("newer format", Code("SB1", format: 2), Newer), ("format 0", Code("SB1", format: 0), Damaged), ("list 0", Code("SB1", list: 0), Damaged),
             ("unknown letters", Code("ZZ1"), Damaged), ("unknown letters twice", Code("ZZ1ZZ1", list: 2), Damaged), ("an option twice", Code("SB1SB1"), Damaged),
             ("a good option first", Code("SB1PA1001"), Damaged), ("out of range", Code("SB2"), Damaged), ("a choice this option doesn't have", Code("SO1"), Damaged),
-            ("days that aren't in the list", Code("MI8"), Damaged), ("too much money", Code("SN2000000001"), Damaged), ("negative", Code("PA-1"), Damaged),
+            ("days that aren't in the list", Code("MI8"), Damaged), ("a world rank that isn't in the list", Code("MK11"), Damaged), ("a distance that isn't in the list", Code("ML1"), Damaged), ("too much money", Code("SN2000000001"), Damaged), ("negative", Code("PA-1"), Damaged),
             ("overflow", Code("PA4294967296"), Damaged), ("more digits than any number", Code("PA99999999999999999999"), Damaged), ("a zero in front", Code("SB01"), Damaged),
             ("no value", Code("SB"), Damaged), ("one letter", Code("S1"), Damaged), ("three letters", Code("SBA1"), Damaged), ("digits first", Code("1SB1"), Damaged),
             ("an option that is never shared", Code("KB1"), Damaged), ("Arabic digits", Code("SB\u0661"), Damaged), ("wide letters", Code("\uFF33\uFF221"), Damaged),

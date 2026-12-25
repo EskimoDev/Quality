@@ -504,7 +504,8 @@ msgid "Cheats"
 msgstr "Hileler"
 
 #. Explanation under an option
-#: Cheats.cs
+#. Explanation
+#: Cheats.cs Modes.cs
 msgid "Money, skill, morale and fitness changes are saved in your career and can't be undone."
 msgstr "Para, beceri, moral ve fitness değişiklikleri kariyerinize kaydedilir ve geri alınamaz."
 
@@ -700,14 +701,15 @@ msgid "Longest skip"
 msgstr "En uzun atlama"
 
 #. Choice in the options menu, at most 28 letters
-#: Cheats.cs
+#: Cheats.cs OptionTable.cs
 msgid "7 days (normal)"
 msgstr "7 gün (normal)"
 
 #. Choice in the options menu, at most 28 letters
 #. {0} = days
 #. {0} = v
-#: Cheats.cs ComingUp.cs Roster.cs StopSkip.cs Summary.cs Tournaments.cs
+#. {0} = n
+#: Cheats.cs ComingUp.cs OptionTable.cs Roster.cs StopSkip.cs Summary.cs Tournaments.cs
 msgid "1 day"
 msgid_plural "{0} days"
 msgstr[0] "{0} gün"
@@ -948,7 +950,7 @@ msgid "Skip to date isn't a date the mod can read. Write it like 2026-08-31."
 msgstr "“Tarihe atla” alanında modun okuyabileceği bir tarih yok. 2026-08-31 biçiminde yazın."
 
 #. Choice in the options menu, at most 28 letters
-#: Cheats.cs Mail.cs TrainingPlayers.cs
+#: Cheats.cs Mail.cs Modes.cs OptionTable.cs TrainingPlayers.cs
 msgid "Off"
 msgstr "Kapalı"
 
@@ -1186,10 +1188,11 @@ msgstr "“Sözleşmeler”, öğreticiden sonra, günler arasında kulüp sayfa
 
 #. {0} = m
 #. {0} = MonthsLeft
+#. {0} = n
 #. {0} = months
 #. Choice in the options menu, at most 28 letters
 #. {0} = v
-#: Contracts.cs ContractWindow.cs Roster.cs StopSkip.cs
+#: Contracts.cs ContractWindow.cs OptionTable.cs Roster.cs StopSkip.cs
 msgid "1 month"
 msgid_plural "{0} months"
 msgstr[0] "{0} ay"
@@ -1216,6 +1219,16 @@ msgstr "Oyunculara ve personele yenileme teklif et"
 #: ContractWindow.cs
 msgid "Open Contracts"
 msgstr "Sözleşmeleri aç"
+
+#. Option in the menu
+#: ContractWindow.cs
+msgid "Contracts button"
+msgstr ""
+
+#. Explanation under an option
+#: ContractWindow.cs
+msgid "On Squad and Staff, and in the menu on a right-click on your own people. The window also opens from here."
+msgstr ""
 
 #: ContractWindow.cs
 msgid "Not on the payroll"
@@ -1564,18 +1577,19 @@ msgid "Pause between days"
 msgstr "Günler arasındaki duraklama"
 
 #. Choice in the options menu, at most 28 letters
-#: Faster.cs
+#: Faster.cs OptionTable.cs
 msgid "1 s (normal)"
 msgstr "1 sn (normal)"
 
 #. Choice in the options menu, at most 28 letters
-#: Faster.cs TeamPage.cs
+#: Faster.cs OptionTable.cs TeamPage.cs
 msgid "None"
 msgstr "Yok"
 
 #. Choice in the options menu, at most 28 letters
 #. {0} = ms / 1000f
-#: Faster.cs
+#. {0} = n / 1000f
+#: Faster.cs OptionTable.cs
 msgid "{0} s"
 msgstr "{0} sn"
 
@@ -1673,6 +1687,21 @@ msgstr "Giriş videosunu atla"
 #: Faster.cs
 msgid "Goes straight to the main menu, without the opening video. Counts from the next start."
 msgstr "Açılış videosu olmadan doğrudan ana menüye geçer. Bir sonraki başlatmadan itibaren geçerlidir."
+
+#. Heading
+#: Faster.cs
+msgid "Faults of the game"
+msgstr ""
+
+#. Option in the menu
+#: Faster.cs
+msgid "Fixes for the game"
+msgstr ""
+
+#. Explanation under an option
+#: Faster.cs
+msgid "Puts right the money when an academy closes, the sponsor goal for a tournament MVP, contract dates after a loan, and notices the game leaves out."
+msgstr ""
 
 #. {0} = year
 #. {0} = d.Year
@@ -2329,7 +2358,7 @@ msgid "MVP emails"
 msgstr "MVP e-postaları"
 
 #. Choice in the options menu, at most 28 letters
-#: Mail.cs Tournaments.cs
+#: Mail.cs OptionTable.cs Tournaments.cs
 msgid "Never"
 msgstr "Asla"
 
@@ -2390,7 +2419,7 @@ msgstr ""
 
 #. Choice in the options menu, at most 28 letters
 #. {0} = top
-#: Mail.cs
+#: Mail.cs OptionTable.cs
 msgid "Top {0}"
 msgstr ""
 
@@ -2406,7 +2435,7 @@ msgstr ""
 
 #. Choice in the options menu, at most 28 letters
 #. {0} = ranks
-#: Mail.cs
+#: Mail.cs OptionTable.cs
 msgid "Within {0} ranks"
 msgstr ""
 
@@ -2462,7 +2491,8 @@ msgstr "Okunan e-postaları sil"
 
 #. Choice in the options menu, at most 28 letters
 #. {0} = a
-#: Mail.cs
+#. {0} = n
+#: Mail.cs OptionTable.cs
 msgid "After 1 day"
 msgid_plural "After {0} days"
 msgstr[0] "{0} gün sonra"
@@ -2609,6 +2639,443 @@ msgstr "Daha önce karşılaşmadılar."
 #: MatchReport.cs
 msgid "Winner"
 msgstr "Kazanan"
+
+#: Modes.cs
+msgid "The game almost as it comes. This menu stays."
+msgstr ""
+
+#: Modes.cs
+msgid "Minimal"
+msgstr ""
+
+#: Modes.cs
+msgid "Faster pages, fixes and warnings."
+msgstr ""
+
+#: Modes.cs
+msgid "Skip-day"
+msgstr ""
+
+#: Modes.cs
+msgid "Minimal, and free answers are given for you. Answers you chose stay."
+msgstr ""
+
+#: Modes.cs
+msgid "Recommended"
+msgstr ""
+
+#: Modes.cs
+msgid "How Quality starts. Nothing is answered for you."
+msgstr ""
+
+#: Modes.cs
+msgid "Max"
+msgstr ""
+
+#: Modes.cs
+msgid "Everything on, but no cheats or paid answers. Answers you chose stay."
+msgstr ""
+
+#. Name of a page in the menu, at most 22 letters
+#. Heading
+#: Modes.cs
+msgid "Modes"
+msgstr ""
+
+#: Modes.cs
+msgid "You see every change before it happens."
+msgstr ""
+
+#: Modes.cs
+msgid "In use"
+msgstr ""
+
+#. Button, at most 28 letters
+#: Modes.cs
+msgid "Choose"
+msgstr ""
+
+#. Explanation under an option
+#. {0} = count
+#: Modes.cs
+msgid "1 option changes."
+msgid_plural "{0} options change."
+msgstr[0] ""
+msgstr[1] ""
+
+#. Explanation
+#: Modes.cs
+msgid "Custom: your options match none of these."
+msgstr ""
+
+#. Option in the menu
+#: Modes.cs
+msgid "Take back the last mode or code"
+msgstr ""
+
+#. Button, at most 28 letters
+#: Modes.cs TrainingOverview.cs
+msgid "Undo"
+msgstr "Geri al"
+
+#. Explanation under an option
+#: Modes.cs
+msgid "Only the automatic maps of one career are left. Open that career, then press Undo."
+msgstr ""
+
+#. Explanation under an option
+#. {0} = before.Count
+#: Modes.cs
+msgid "Puts 1 option back to what it was."
+msgid_plural "Puts {0} options back to what they were."
+msgstr[0] ""
+msgstr[1] ""
+
+#. Heading
+#: Modes.cs
+msgid "Share with friends"
+msgstr ""
+
+#. Option in the menu
+#: Modes.cs
+msgid "Make a code from my options"
+msgstr ""
+
+#. Button, at most 28 letters
+#: Modes.cs
+msgid "Create a code"
+msgstr ""
+
+#. Option in the menu
+#: Modes.cs
+msgid "Use a code from a friend"
+msgstr ""
+
+#. Button, at most 28 letters
+#: Modes.cs
+msgid "Paste a code"
+msgstr ""
+
+#. Title of a window
+#. {0} = T(mode.Name)
+#: Modes.cs
+msgid "Change to {0}"
+msgstr ""
+
+#. Explanation
+#. {0} = count
+#: Modes.cs
+msgid "1 option changes. Everything else stays as it is, also the keys you chose and your Home layout."
+msgid_plural "{0} options change. Everything else stays as it is, also the keys you chose and your Home layout."
+msgstr[0] ""
+msgstr[1] ""
+
+#. Heading
+#. Name of a page in the menu, at most 22 letters
+#: Modes.cs Options.cs TrainingPage.cs
+msgid "Training"
+msgstr "Antrenman"
+
+#: Modes.cs
+msgid "Automatic maps in this career"
+msgstr ""
+
+#: Modes.cs
+msgid "On"
+msgstr ""
+
+#: Modes.cs
+msgid "You can undo this on the Modes page."
+msgstr ""
+
+#. Button, at most 28 letters
+#: Modes.cs TrainingOverview.cs TrainingPlayers.cs
+msgid "Apply"
+msgstr "Uygula"
+
+#: Modes.cs
+msgid "Cancel"
+msgstr ""
+
+#. Column title, at most 14 letters
+#: Modes.cs
+msgid "Page"
+msgstr ""
+
+#. Column title
+#: Modes.cs
+msgid "Option"
+msgstr ""
+
+#. Column title, at most 28 letters
+#. Column title, at most 27 letters
+#: Modes.cs TrainingOverview.cs TrainingPage.cs
+msgid "Now"
+msgstr "Şimdi"
+
+#. Explanation
+#: Modes.cs
+msgid "Skip the intro counts from the next start of the game."
+msgstr ""
+
+#. Explanation
+#: Modes.cs
+msgid "You arrange Home yourself, so new panels wait in the bar of Edit Home."
+msgstr ""
+
+#. Title of a window
+#: Modes.cs
+msgid "Share your options"
+msgstr ""
+
+#. Explanation
+#: Modes.cs
+msgid "Send this code to a friend. They see every change before anything happens."
+msgstr ""
+
+#. Option in the menu
+#: Modes.cs
+msgid "Add answers that cost money, sign, sell or delete"
+msgstr ""
+
+#. Option in the menu
+#: Modes.cs
+msgid "Add cheats"
+msgstr ""
+
+#. Explanation
+#: Modes.cs
+msgid "Your Home layout can't be added while \"Arrange Home yourself\" is off."
+msgstr ""
+
+#. Explanation
+#: Modes.cs
+msgid "Open a career first to add your Home layout."
+msgstr ""
+
+#. Option in the menu
+#: Modes.cs
+msgid "Add your Home layout"
+msgstr ""
+
+#. Heading
+#: Modes.cs
+msgid "In the code"
+msgstr ""
+
+#. {0} = page.Count()
+#. {0} = home.Count
+#: Modes.cs
+msgid "1 option"
+msgid_plural "{0} options"
+msgstr[0] ""
+msgstr[1] ""
+
+#: Modes.cs
+msgid "Home layout"
+msgstr ""
+
+#. Explanation
+#: Modes.cs
+msgid "Only options that you changed. The rest is as Quality starts."
+msgstr ""
+
+#. Heading
+#: Modes.cs
+msgid "Not in the code"
+msgstr ""
+
+#. Explanation
+#: Modes.cs
+msgid "Your name, your club and your careers. Saved players and scout wishes. Page hotkeys, Style and the budgets that stop a skip. Options of other mods."
+msgstr ""
+
+#: Modes.cs
+msgid "Copied. You can paste it now."
+msgstr ""
+
+#. Button, at most 28 letters
+#: Modes.cs
+msgid "Copy"
+msgstr ""
+
+#: Modes.cs
+msgid "You have none."
+msgstr ""
+
+#. {0} = names.Count, {1} = string.Join(", ", names)
+#: Modes.cs
+msgid "You have {0}: {1}. Your friend has to tick them too."
+msgstr ""
+
+#: Modes.cs
+msgid "Which panels you have, where they are and how large."
+msgstr ""
+
+#. {0} = names
+#: Modes.cs
+msgid "Which panels you have, where they are and how large. Left out, because they are from other mods: {0}."
+msgstr ""
+
+#. {0} = home.Spots.Count
+#: Modes.cs
+msgid "1 panel"
+msgid_plural "{0} panels"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Title of a window
+#: Modes.cs
+msgid "This code needs a newer Quality"
+msgstr ""
+
+#. Explanation
+#. {0} = QualityLib.Plugin.Version
+#: Modes.cs
+msgid "Your friend has a newer version than you. You have {0}. Nothing was changed."
+msgstr ""
+
+#. Option in the menu
+#: Modes.cs
+msgid "Update Quality, then paste the code again"
+msgstr ""
+
+#. Button, at most 28 letters
+#: Modes.cs
+msgid "Paste again"
+msgstr ""
+
+#. Explanation under an option
+#: Modes.cs
+msgid "Your options are kept when you update."
+msgstr ""
+
+#. Title of a window
+#: Modes.cs
+msgid "This code is damaged"
+msgstr ""
+
+#. Explanation
+#: Modes.cs
+msgid "A letter is missing or wrong. Often only part of the code was copied. Nothing was changed."
+msgstr ""
+
+#. Option in the menu
+#: Modes.cs
+msgid "Copy the whole code and try again"
+msgstr ""
+
+#. Explanation under an option
+#: Modes.cs
+msgid "It starts with QUALITY."
+msgstr ""
+
+#. Title of a window
+#: Modes.cs
+msgid "Code from a friend"
+msgstr ""
+
+#. Explanation
+#. {0} = code.Unknown
+#: Modes.cs
+msgid "1 option is newer than your Quality and was left out."
+msgid_plural "{0} options are newer than your Quality and were left out."
+msgstr[0] ""
+msgstr[1] ""
+
+#. Heading
+#: Modes.cs
+msgid "No option changes by itself"
+msgstr ""
+
+#. Heading
+#. {0} = ordinary.Count
+#: Modes.cs
+msgid "1 option changes"
+msgid_plural "{0} options change"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Column title
+#. Column title, at most 27 letters
+#: Modes.cs
+msgid "From the code"
+msgstr ""
+
+#. Heading
+#: Modes.cs
+msgid "Only if you tick them: these spend money, sign, sell or delete"
+msgstr ""
+
+#. Heading
+#: Modes.cs
+msgid "Only if you tick them: cheats"
+msgstr ""
+
+#. Explanation
+#: Modes.cs
+msgid "The others only work while Cheats is on."
+msgstr ""
+
+#. Heading
+#: Modes.cs
+msgid "Only if you tick it: their Home"
+msgstr ""
+
+#. Explanation
+#: Modes.cs
+msgid "Without the tick, your Home stays as it is."
+msgstr ""
+
+#: Modes.cs
+msgid "Use their Home options"
+msgstr ""
+
+#. Explanation
+#: Modes.cs
+msgid "Open a career first to use their Home layout."
+msgstr ""
+
+#: Modes.cs
+msgid "Nothing changes until you press Apply. You can undo it on the Modes page."
+msgstr ""
+
+#. Explanation
+#: Modes.cs
+msgid "Replaces your own arrangement of Home and switches on the panels it needs. Without the tick, your Home stays as it is."
+msgstr ""
+
+#. Explanation
+#. {0} = kept
+#: Modes.cs
+msgid "From other mods, these stay on Home, in a free place if theirs is taken: {0}."
+msgstr ""
+
+#. Explanation
+#. {0} = gone
+#: Modes.cs
+msgid "From other mods, there is no room for these: {0}. They wait in the bar of Edit Home."
+msgstr ""
+
+#. Explanation
+#. {0} = theirs.Unknown
+#: Modes.cs
+msgid "1 panel is newer than your Quality and was left out."
+msgid_plural "{0} panels are newer than your Quality and were left out."
+msgstr[0] ""
+msgstr[1] ""
+
+#: Modes.cs
+msgid "Use their Home layout"
+msgstr ""
+
+#: Modes.cs
+msgid "Columns scroll"
+msgstr ""
+
+#: Modes.cs
+msgid "One screen"
+msgstr ""
 
 #: MvpCard.cs
 msgid "M"
@@ -3291,6 +3758,16 @@ msgstr ""
 msgid "{0} is {1} years old and plays as {2}."
 msgstr ""
 
+#. {0} = budgets[i]
+#. {0} = budget.Name
+#: OptionTable.cs StopSkip.cs
+msgid "{0} falls below"
+msgstr "{0} şunun altına düşerse"
+
+#: OptionTable.cs
+msgid "Rule"
+msgstr ""
+
 #. Choice in the options menu, at most 28 letters
 #: Options.cs
 msgid "Ask me"
@@ -3640,12 +4117,6 @@ msgstr "Ofisi koru"
 #: Options.cs
 msgid "You still have to equip a higher-level office. Quality checks the cost against the shop budget. A broken promise hurts morale."
 msgstr "Yine de daha yüksek seviyeli bir ofis kurmanız gerekir. Quality, maliyeti mağaza bütçesiyle karşılaştırır. Tutulmayan vaat morali düşürür."
-
-#. Heading
-#. Name of a page in the menu, at most 22 letters
-#: Options.cs TrainingPage.cs
-msgid "Training"
-msgstr "Antrenman"
 
 #. {0} = TrainingAuto.Trainers.Count(t => t.On.Value), {1} = TrainingAuto.Trainers.Count
 #: Options.cs
@@ -4632,11 +5103,6 @@ msgstr "Şu durumda atlamayı durdur..."
 msgid "A message says why. Each reason stops once for each person or budget, and again if it was settled and comes back. Write amounts such as 50000, 200K or 1.5M, or leave them empty for no stop."
 msgstr "Nedeni bir mesajda belirtilir. Her neden, her kişi veya bütçe için bir kez durdurur; çözülüp yeniden ortaya çıkarsa tekrar durdurur. Tutarları 50000, 200K veya 1.5M gibi yazın ya da durmaması için boş bırakın."
 
-#. {0} = budget.Name
-#: StopSkip.cs
-msgid "{0} falls below"
-msgstr "{0} şunun altına düşerse"
-
 #. {0} = _budgets.First(b => IsMistake(b.Below)).Below.Value
 #: StopSkip.cs
 msgid "\"{0}\" isn't an amount Quality can read, so the skip doesn't stop for it."
@@ -5618,10 +6084,6 @@ msgid "Recommendation"
 msgstr "Öneri"
 
 #: TrainingOverview.cs TrainingPage.cs
-msgid "Now"
-msgstr "Şimdi"
-
-#: TrainingOverview.cs TrainingPage.cs
 msgid "After"
 msgstr "Sonra"
 
@@ -5644,10 +6106,6 @@ msgid "1 skill"
 msgid_plural "{0} skills"
 msgstr[0] "{0} beceri"
 msgstr[1] "{0} beceri"
-
-#: TrainingOverview.cs TrainingPlayers.cs
-msgid "Apply"
-msgstr "Uygula"
 
 #: TrainingOverview.cs
 msgid "Auto applies the coach's from tomorrow"
@@ -5673,10 +6131,6 @@ msgstr "Uygula: {0} öneri"
 #: TrainingOverview.cs
 msgid "Players you have locked keep their plans."
 msgstr "Kilitlediğiniz oyuncular planlarını korur."
-
-#: TrainingOverview.cs
-msgid "Undo"
-msgstr "Geri al"
 
 #. {0} = day, {1} = plans
 #: TrainingOverview.cs

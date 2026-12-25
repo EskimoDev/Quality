@@ -64,6 +64,7 @@ internal static class NativeCommands
             if (target == null) Fail("there is no such object on screen");
             ExecuteEvents.ExecuteHierarchy(target!.gameObject, new PointerEventData(EventSystem.current), ExecuteEvents.pointerEnterHandler);
         });
+        TestCommands.Register("tips", "Lists the tooltips of what is on screen, for point.", _ => { foreach (var t in BuiltInCommands.Active<StatusTooltip>().Select(t => $"[{t.name}] {t._statusText}").Distinct()) TestCommands.Print(t); });
         TestCommands.Register("gallerycost", "Says how long each of those parts takes to make.", _ => Cost());
         PageButtons.Add(Plugin.Id, "squad", "Page button", () => Heard.Add("page button"), () => ShowButtons && MainWindows._instance._currentWindow.TryCast<SquadWindow>()?._team?.Id == GlobalValues.TeamId);
         PageButtons.Add(Plugin.Id, "squad", "On the page", () => Heard.Add("button on the page"), () => ShowButtons, ButtonColor.Cyan, new Vector2(1200f, 20f));

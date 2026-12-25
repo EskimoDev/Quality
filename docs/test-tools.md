@@ -185,6 +185,7 @@ state
 | `language <code>` | Show the game in [another language](translations#try-it), such as `language ru`, until it closes |
 | `tree <object> [depth]` | List what is inside something on screen, with sizes |
 | `point <object or tooltip>` | Put the mouse over something, named by the object or by the text of its tooltip, such as to show it |
+| `tips` | List the tooltips of everything on screen, to use with `point` |
 | `gallery`, `gallerywindow`, `gallerycost` | Open a page or a window with every one of [the game's own parts](native), or say how long each takes to make |
 | `pagebuttons on` or `off` | Show two extra buttons on Squad |
 | `census <type> [text]` | List every loaded interface part of a type, such as `Button` or `StyledDropdown`, also on pages that aren't open |
