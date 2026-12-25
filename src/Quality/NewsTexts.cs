@@ -124,12 +124,12 @@ internal sealed record NewsTexts(string Kind, string Headline, string? Lead, Lis
     private static string? AboutThem(NewsArticle news)
     {
         var (nick, person) = (news.Player!.Nick, news.Player);
-        var role = person.Role == PlayerMainRole.AWPer ? T("an AWPer") : person.Second switch
+        var role = person.Role == PlayerMainRole.AWPer ? T("as an AWPer") : person.Second switch
         {
-            PlayerSecondaryRole.Support => T("a support player"), PlayerSecondaryRole.Lurker => T("a lurker"), _ => person.Role == PlayerMainRole.Rifler ? T("a rifler") : null,
+            PlayerSecondaryRole.Support => T("as a support player"), PlayerSecondaryRole.Lurker => T("as a lurker"), _ => person.Role == PlayerMainRole.Rifler ? T("as a rifler") : null,
         };
-        if (news.Age is not { } age) return role == null ? null : T($"{nick} plays as {role}.");
-        return role == null ? T($"{nick} is {age} years old.") : T($"{nick} is {age} years old and plays as {role}.");
+        if (news.Age is not { } age) return role == null ? null : T($"{nick} plays {role}.");
+        return role == null ? T($"{nick} is {age} years old.") : T($"{nick} is {age} years old and plays {role}.");
     }
 
     private static string LinkOf(NewsPerson person) => DataPlayers.Get(person.Id) is { } player ? Emails.Link(player) : person.Nick;
