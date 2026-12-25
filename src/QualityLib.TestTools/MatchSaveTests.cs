@@ -27,13 +27,13 @@ internal static class MatchSaveTests
             () => WithinStep(Skip(one: true, fewer: true, failFirst: true), "the match after a failed save test", 55f), fresh: true);
     }
 
-    private static void Options(bool one, bool fewer)
+    internal static void Options(bool one, bool fewer)
     {
         Set(Mod, "Speed:OneSavePerMatch", one);
         Set(Mod, "Speed:FewerAutosaves", fewer);
     }
 
-    private static DataMatch ScheduledMatch()
+    internal static DataMatch ScheduledMatch()
     {
         var rival = DataTeams.ERSTable().Snapshot().First(t => !DataTeam.IsOwnedByUser(t) && !MatchesEngine.CannotFieldFive(t));
         var tournament = new DataTournament
@@ -55,34 +55,43 @@ internal static class MatchSaveTests
     private static (bool Over, int First, int Second, int Maps) Result(DataMatch match) =>
         (match.IsMatchOver, match.Team1Score, match.Team2Score, match.MapStatsIds.Count);
 
+    internal static IEnumerable<Wait> StartWatched(DataMatch match)
+    {
+        GlobalValues.CurrentMatch = match;
+        MatchesEngine.PrepareSquadsForMatch(match);
+        PopupCreator.Instance._debugMatch.StartSimulation();
+        yield return Wait.Until(() => !WorldHandover.InProgress && SceneController.Instance?.CurrentState == GameState.Simulating,
+            "the watched match scene", 12f);
+        yield return WriterIdle();
+    }
+
+    /// <summary>Returns before the first map. The managing scene's MatchesEngine.Start settles the abandoned match itself.</summary>
+    internal static IEnumerable<Wait> LeaveWatched()
+    {
+        SceneController.Instance.LoadScene(GameState.Managing, null);
+        yield return Wait.Until(() => InCareer && !WorldHandover.InProgress && GlobalValues.CurrentMatch == null, "the abandoned match result", 12f);
+        yield return WriterIdle();
+        foreach (var result in Active<WinLossPopup>()) result.gameObject.SetActive(false);
+    }
+
     private static IEnumerable<Wait> Watched(bool one, bool fewer)
     {
         Options(one, fewer);
         var match = ScheduledMatch();
         var id = match.Id;
         var slot = SlotController.CurrentSlot;
-        var popup = PopupCreator.Instance._debugMatch;
         GlobalValues.CurrentMatch = null;
         SaveNow();
 
         var before = Writes();
-        GlobalValues.CurrentMatch = match;
-        MatchesEngine.PrepareSquadsForMatch(match);
-        popup.StartSimulation();
-        yield return Wait.Until(() => !WorldHandover.InProgress && SceneController.Instance?.CurrentState == GameState.Simulating,
-            "the watched match scene", 12f);
-        yield return WriterIdle();
+        foreach (var wait in StartWatched(match)) yield return wait;
         var atStart = Writes() - before;
         // Read the disk state a quit here would reopen. Loading a career while the game is in the match would finish it.
         var startedOnDisk = SlotController.LoadSlot(slot).GlobalValuesData.CurrentMatch?.Id;
 
-        // Return before the first map. The managing scene's MatchesEngine.Start settles the abandoned match itself.
-        SceneController.Instance.LoadScene(GameState.Managing, null);
-        yield return Wait.Until(() => InCareer && !WorldHandover.InProgress && GlobalValues.CurrentMatch == null, "the abandoned match result", 12f);
-        yield return WriterIdle();
+        foreach (var wait in LeaveWatched()) yield return wait;
         var total = Writes() - before;
         var played = Result(match);
-        foreach (var result in Active<WinLossPopup>()) result.gameObject.SetActive(false);
         foreach (var wait in Load(slot)) yield return wait;
         var saved = MatchStorage.Get(id) is { } stored ? Result(stored) : default;
         yield return WriterIdle();

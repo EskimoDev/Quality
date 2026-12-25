@@ -75,6 +75,15 @@ public static class Look
         return Mathf.Clamp01(radius - Mathf.Sqrt(dx * dx + dy * dy) + 0.5f);
     });
 
+    /// <summary>A thin line around an empty tick box.</summary>
+    internal static Sprite TickEdge => Shape("tick", 16, 5, (x, y, size) =>
+    {
+        const float radius = 3f;
+        var (dx, dy) = (Math.Max(radius - x, x - (size - radius)), Math.Max(radius - y, y - (size - radius)));
+        var inside = radius - new Vector2(Math.Max(dx, 0f), Math.Max(dy, 0f)).magnitude - Math.Min(Math.Max(dx, dy), 0f); // How far from the outside.
+        return Mathf.Clamp01(inside + 0.5f) * Mathf.Clamp01(1.5f - inside);
+    });
+
     // Fallbacks for when the game's own images aren't available.
     internal static Sprite PanelFrame => Picture("frame", 32, 14, (x, y, size) =>
     {
@@ -96,6 +105,11 @@ public static class Look
         var left = Mathf.Clamp01(1f - distance / Light);
         return C(0x00FF60, left * left * 0.35f);
     });
+
+    /// <summary>The same frame in grey, for buttons that matter less. Nothing lights up around it.</summary>
+    /// <remarks>Its rim lies 8 units inside, where the rim of the game's own is.</remarks>
+    internal static Sprite GreyButton => Picture("grey", 64, 13, (x, y, size) =>
+        (Math.Min(Math.Min(x, size - x), Math.Min(y, size - y)) - 8f) switch { < 0f => Color.clear, < 2f => C(0x8E949E), _ => C(0x2A2F39) });
 
     /// <summary>Solid on the left, gone on the right.</summary>
     internal static Sprite FadeRight => Shape("fade", 64, 0, (x, _, size) => 1f - x / size);

@@ -151,11 +151,14 @@ internal sealed class HallOfFame
         var honours = Honours.Of(id);
         var points = honours.Sum(h => PointsFor(h));
         if (points == 0 || DataPlayers.Get(id) is not { } player) return null;
-        var seasons = years.Select(year => Seasons.Of(id, year)).OfType<PlayerSeason>().Where(s => s.All.Maps >= FullSeason).ToList();
-        return new(id, player.Nick, points + seasons.Sum(s => Math.Max(0, s.All.Rating - 1) * 200), honours, seasons.OrderByDescending(s => s.All.Rating).FirstOrDefault());
+        var seasons = FullSeasons(years.Select(year => Seasons.Of(id, year)).OfType<PlayerSeason>());
+        return new(id, player.Nick, points + seasons.Sum(s => Math.Max(0, s.All.Rating - 1) * 200), honours, seasons.FirstOrDefault());
     }
 
-    private static int PointsFor(Honour honour) => (honour.Kind, honour.Tier) switch
+    /// <summary>Those with enough maps to be compared, the best first.</summary>
+    internal static List<PlayerSeason> FullSeasons(IEnumerable<PlayerSeason> seasons) => seasons.Where(s => s.All.Maps >= FullSeason).OrderByDescending(s => s.All.Rating).ToList();
+
+    internal static int PointsFor(Honour honour) => (honour.Kind, honour.Tier) switch
     {
         (HonourKind.Top20, _) => honour.Place switch { 1 => 100, 2 => 80, 3 => 65, <= 5 => 50, <= 10 => 35, _ => 20 },
         (HonourKind.Mvp, TournamentType.Major) => 40,

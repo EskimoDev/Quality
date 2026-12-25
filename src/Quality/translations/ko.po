@@ -25,7 +25,7 @@ msgid "average {0}"
 msgstr "평균 {0}"
 
 #. Below a number, keep it short
-#: Averages.cs Home.cs MvpCard.cs PlayerInDepth.cs StatFilters.cs TopPlayerCards.cs
+#: Averages.cs CareerCard.cs Home.cs MvpCard.cs PlayerInDepth.cs StatFilters.cs TopPlayerCards.cs
 msgid "EMTV rating"
 msgstr "EMTV 레이팅"
 
@@ -49,7 +49,7 @@ msgstr "KAST"
 #. Column title, at most 7 letters
 #. Below a number, keep it short
 #. Column title, at most 8 letters
-#: Averages.cs HallOfFame.cs Home.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs TopPlayerCards.cs
+#: Averages.cs CareerCard.cs HallOfFame.cs Home.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs TopPlayerCards.cs
 msgid "K/D"
 msgstr "K/D"
 
@@ -76,7 +76,7 @@ msgstr "라운드당 어시스트"
 msgid "Opening kills per round"
 msgstr "라운드당 오프닝 킬"
 
-#: Averages.cs PlayerCareer.cs PlayerInDepth.cs StatFilters.cs
+#: Averages.cs CareerCard.cs PlayerCareer.cs PlayerInDepth.cs StatFilters.cs
 msgid "Clutches won"
 msgstr "클러치 승리"
 
@@ -91,15 +91,392 @@ msgstr "메이저·1티어 K/D"
 #. {0} = year - player.BirthDate.Year
 #. {0} = age
 #. {0} = player.Age
-#: CardParts.cs HallPlayer.cs StatisticsPage.cs
+#: CardParts.cs CareerCard.cs HallPlayer.cs StatisticsPage.cs
 msgid "Age {0}"
 msgstr "{0}세"
 
 #. {0} = count
-#: CardParts.cs
+#. {0} = titles
+#: CardParts.cs CareerCard.cs CareerEmails.cs
 msgid "1 trophy"
 msgid_plural "{0} trophies"
 msgstr[0] "트로피 {0}개"
+
+#. {0} = names.Count - shown
+#. Button, at most 28 letters
+#. {0} = items.Count - count
+#. {0} = places.Count - most
+#. {0} = more
+#. {0} = found.Count - MostLines
+#. {0} = left
+#: CareerCard.cs ComingUp.cs HallPlayer.cs MvpCard.cs StopSkip.cs TopPlayerCards.cs
+msgid "and {0} more"
+msgstr "외 {0}개"
+
+#. {0} = career.Majors
+#. {0} = count
+#: CareerCard.cs CareerEmails.cs
+msgid "1 Major"
+msgid_plural "{0} Majors"
+msgstr[0] "메이저 {0}회"
+
+#. {0} = career.MvpAwards
+#. {0} = awards.Count
+#. {0} = awards
+#. {0} = run.Earlier + 1
+#. {0} = count
+#: CareerCard.cs CareerEmails.cs MvpCard.cs TopPlayerCards.cs
+msgid "1 MVP award"
+msgid_plural "{0} MVP awards"
+msgstr[0] "MVP 수상 {0}회"
+
+#. {0} = top20
+#. {0} = top20.Count
+#: CareerCard.cs
+msgid "1 top 20 place"
+msgid_plural "{0} top 20 places"
+msgstr[0] "톱 20 진입 {0}회"
+
+#. {0} = seasons
+#: CareerCard.cs CareerEmails.cs
+msgid "1 season"
+msgid_plural "{0} seasons"
+msgstr[0] "{0}시즌"
+
+#. {0} = numbers.Maps
+#. {0} = season.Maps ?? 0
+#. {0} = best.Maps
+#. {0} = maps
+#. {0} = season.All.Maps
+#. {0} = n
+#. {0} = award.Maps
+#: CareerCard.cs CareerEmails.cs HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs TopPlayerCards.cs
+msgid "1 map"
+msgid_plural "{0} maps"
+msgstr[0] "맵 {0}개"
+
+#. {0} = numbers.Kills
+#. {0} = run.Kills
+#: CareerCard.cs MvpCard.cs
+msgid "1 kill"
+msgid_plural "{0} kills"
+msgstr[0] "{0}킬"
+
+#. {0} = career.LastDay
+#: CareerCard.cs
+msgid "Last day: {0}"
+msgstr "마지막 날: {0}"
+
+#. {0} = first
+#: CareerCard.cs
+msgid "Since {0}"
+msgstr "{0}년부터"
+
+#: CareerCard.cs
+msgid "Next: coach"
+msgstr "이후: 코치"
+
+#: CareerCard.cs
+msgid "Next: analyst"
+msgstr "이후: 분석가"
+
+#: CareerCard.cs
+msgid "Last club"
+msgstr "마지막 클럽"
+
+#: CareerCard.cs HallOfFame.cs HallPlayer.cs
+msgid "Best season"
+msgstr "최고 시즌"
+
+#. {0} = count
+#: CareerCard.cs
+msgid "Only 1 map, too few to be the best season."
+msgid_plural "Only {0} maps, too few to be the best season."
+msgstr[0] "맵 {0}개뿐이라 최고 시즌으로 보기에는 너무 적습니다."
+
+#. {0} = seasons
+#: CareerCard.cs
+msgid "1 season on record"
+msgid_plural "{0} seasons on record"
+msgstr[0] "기록된 시즌 {0}개"
+
+#. {0} = clubs
+#: CareerCard.cs
+msgid "1 club"
+msgid_plural "{0} clubs"
+msgstr[0] "클럽 {0}곳"
+
+#. {0} = loans
+#: CareerCard.cs
+msgid "a loan"
+msgid_plural "{0} loans"
+msgstr[0] "임대 {0}회"
+
+#. {0} = text, {1} = lent
+#. {0} = string.Join(", ", facts.SkipLast(1)), {1} = facts[^1]
+#. {0} = string.Join(", ", names.Take(names.Count - 1)), {1} = names[^1]
+#: CareerCard.cs CareerEmails.cs TrainingPage.cs
+msgid "{0} and {1}"
+msgstr "{0} 및 {1}"
+
+#: CareerCard.cs
+msgid "Some years are missing."
+msgstr "일부 연도가 빠져 있습니다."
+
+#: CareerCard.cs
+msgid "MVP award"
+msgstr "MVP 수상"
+
+#: CareerCard.cs
+msgid "Top 20 place"
+msgstr "톱 20 진입"
+
+#: CareerCard.cs
+msgid "Higher step: better EMTV rating."
+msgstr "높은 계단일수록 높은 EMTV 레이팅."
+
+#. {0} = career.Since
+#: CareerCard.cs
+msgid "On record since {0}."
+msgstr "{0}부터 기록됨."
+
+#. {0} = loan.To
+#: CareerCard.cs
+msgid "Loan until {0}"
+msgstr "{0}까지 임대"
+
+#: CareerCard.cs
+msgid "Loan"
+msgstr "임대"
+
+#. {0} = career.Since ?? start.Year
+#. {0} = career.Since ?? p.To.Year
+#. {0} = day
+#. {0} = start!.Value.Day
+#: CareerCard.cs TrainingMaps.cs TrainingPlayers.cs
+msgid "since {0}"
+msgstr "{0}부터"
+
+#. {0} = stay.To
+#. {0} = p.To
+#: CareerCard.cs
+msgid "until {0}"
+msgstr "{0}까지"
+
+#. {0} = joined
+#: CareerCard.cs
+msgid "from {0}"
+msgstr "{0}부터"
+
+#: CareerCard.cs PlayerCareer.cs StatisticsPage.cs
+msgid "Free agent"
+msgstr "자유계약 선수"
+
+#: CareerCard.cs TeamPage.cs
+msgid "Trophies"
+msgstr "트로피"
+
+#: CareerCard.cs HallOfFame.cs HallPlayer.cs StatFilters.cs Tournaments.cs
+msgid "Majors"
+msgstr "메이저"
+
+#: CareerCard.cs PlayerCareer.cs
+msgid "MVP awards"
+msgstr "MVP 수상"
+
+#. Option in the menu
+#. Column title, at most 6 letters
+#. Heading
+#. Column title, at most 8 letters
+#: CareerCard.cs HallOfFame.cs Home.cs MatchReport.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs TrainingOverview.cs TrainingPage.cs TrainingPlayers.cs
+msgid "Maps"
+msgstr "맵"
+
+#. {0} = seasons, {1} = team.Name
+#: CareerCard.cs
+msgid "1 season for {0}"
+msgid_plural "{0} seasons for {1}"
+msgstr[0] "{1}에서 {0}시즌"
+
+#. {0} = large, {1} = total
+#. {0} = (double)m.Won / m.Played, {1} = m.Played
+#. {0} = (double)map.Won / map.Played, {1} = map.Played
+#. {0} = m.Value.Won, {1} = m.Value.Played
+#. {0} = (double)part.Won / part.Played, {1} = part.Played
+#. {0} = _open + 1, {1} = pages
+#. {0} = plan.Count, {1} = Training.PlanSize
+#: CareerCard.cs Home.cs MatchReport.cs StatisticsPage.cs TacticResults.cs TrainingPlayers.cs
+msgid "{0} of {1}"
+msgstr "{0} / {1}"
+
+#: CareerCard.cs
+msgid "Title"
+msgstr "우승"
+
+#: CareerCard.cs HallPlayer.cs
+msgid "Honours"
+msgstr "수상 경력"
+
+#. {0} = count
+#: CareerCard.cs
+msgid "{0} tier 1"
+msgstr "1티어 {0}회"
+
+#. {0} = count
+#: CareerCard.cs
+msgid "{0} tier 2"
+msgstr "2티어 {0}회"
+
+#: CareerCard.cs HallOfFame.cs HallPlayer.cs
+msgid "2nd"
+msgstr "2위"
+
+#: CareerCard.cs TopPlayerCards.cs
+msgid "3rd"
+msgstr "3위"
+
+#. {0} = tier, {1} = club
+#: CareerCard.cs
+msgid "{0}, won with {1} in the best season"
+msgstr "{0}, 최고 시즌에 {1}에서 우승"
+
+#. {0} = tier, {1} = club
+#: CareerCard.cs
+msgid "{0}, won with {1}"
+msgstr "{0}, {1}에서 우승"
+
+#: CareerCard.cs HallOfFame.cs HallPlayer.cs MvpCard.cs MvpHome.cs PlayerStatisticsTab.cs
+msgid "MVP"
+msgstr "MVP"
+
+#. Column title, at most 10 letters
+#: CareerCard.cs HallOfFame.cs HallPlayer.cs PlayerCareer.cs
+msgid "Top 20"
+msgstr "톱 20"
+
+#. {0} = career.Since
+#: CareerCard.cs
+msgid "In numbers since {0}"
+msgstr "숫자로 보는 {0} 이후"
+
+#: CareerCard.cs
+msgid "The career in numbers"
+msgstr "숫자로 보는 커리어"
+
+#: CareerCard.cs
+msgid "Kills"
+msgstr "킬"
+
+#: CareerCard.cs StatFilters.cs
+msgid "Maps won"
+msgstr "맵 승리"
+
+#. {0} = Bold(won), {1} = numbers.Maps, {2} = Averages.Percent((double)won / numbers.Maps)
+#: CareerCard.cs
+msgid "{0} of {1}, {2}"
+msgstr "{1} 중 {0}, {2}"
+
+#: CareerCard.cs StatFilters.cs
+msgid "Headshots"
+msgstr "헤드샷"
+
+#. {0} = Bold(heads), {1} = numbers.Kills, {2} = Averages.Percent((double)heads / numbers.Kills)
+#: CareerCard.cs
+msgid "{0} of {1} kills, {2}"
+msgstr "{1}킬 중 {0}, {2}"
+
+#: CareerCard.cs MvpCard.cs
+msgid "Best map"
+msgstr "최고의 맵"
+
+#. {0} = name, {1} = share, {2} = maps
+#: CareerCard.cs
+msgid "{0} {1} won, {2}"
+msgstr "{0} 승률 {1}, {2}"
+
+#: CareerCard.cs
+msgid "Counts qualifiers too, unlike the other numbers here."
+msgstr "이곳의 다른 숫자와 달리 예선도 포함합니다."
+
+#: CareerCard.cs
+msgid "Biggest transfer"
+msgstr "최대 이적"
+
+#. {0} = price, {1} = seller.Name, {2} = year
+#: CareerCard.cs
+msgid "{0} from {1}, {2}"
+msgstr "{0}, {1}에서, {2}년"
+
+#. Email
+#. {0} = career.Nick
+#: CareerEmails.cs
+msgid "The career of {0}"
+msgstr "{0} 선수의 커리어"
+
+#. Email
+#. {0} = career.Nick, {1} = first, {2} = last
+#: CareerEmails.cs
+msgid "The career of {0}, {1} – {2}"
+msgstr "{0} 선수의 커리어, {1} – {2}"
+
+#. {0} = who, {1} = Emails.Link(last)
+#: CareerEmails.cs
+msgid "{0} (last club {1})"
+msgstr "{0} (마지막 클럽: {1})"
+
+#. {0} = who, {1} = age
+#: CareerEmails.cs
+msgid "{0} has retired at the age of {1}."
+msgstr "{0} 선수가 {1}세에 은퇴했습니다."
+
+#. {0} = who
+#: CareerEmails.cs
+msgid "{0} has retired."
+msgstr "{0} 선수가 은퇴했습니다."
+
+#. {0} = titles
+#: CareerEmails.cs
+msgid "1 Major title"
+msgid_plural "{0} Major titles"
+msgstr[0] "메이저 우승 {0}회"
+
+#. {0} = career.Since, {1} = list
+#: CareerEmails.cs
+msgid "Since {0}: {1}."
+msgstr "{0}부터: {1}."
+
+#. {0} = career.Since, {1} = list
+#: CareerEmails.cs
+msgid "On record since {0}: {1}."
+msgstr "{0}부터의 기록: {1}."
+
+#. {0} = own, {1} = club
+#: CareerEmails.cs
+msgid "They played this map for {0}."
+msgid_plural "They played all {0} maps for {1}."
+msgstr[0] "맵 {0}개를 모두 {1}에서 플레이했습니다."
+
+#. {0} = own, {1} = club
+#: CareerEmails.cs
+msgid "1 of those maps was for {0}."
+msgid_plural "{0} of those maps were for {1}."
+msgstr[0] "그중 맵 {0}개는 {1}에서 플레이했습니다."
+
+#: CareerEmails.cs
+msgid "Some years of this career could not be read, so they are missing here."
+msgstr "이 커리어의 일부 연도는 읽을 수 없어 여기에 빠져 있습니다."
+
+#: CareerEmails.cs
+msgid "They carry on as a coach."
+msgstr "앞으로 코치로 활동합니다."
+
+#: CareerEmails.cs
+msgid "They carry on as an analyst."
+msgstr "앞으로 분석가로 활동합니다."
+
+#: CareerEmails.cs
+msgid "Dear Manager,"
+msgstr "친애하는 매니저님,"
 
 #. Name of a page in the menu, at most 22 letters
 #. Option in the menu
@@ -418,13 +795,13 @@ msgstr "팀"
 
 #. Choice in the options menu, at most 28 letters
 #. Button, at most 28 letters
-#: Cheats.cs ContractWindow.cs Tournaments.cs
+#: Cheats.cs ContractWindow.cs Tournaments.cs TrainingOverview.cs
 msgid "Main team"
 msgstr "주전 팀"
 
 #. Choice in the options menu, at most 28 letters
 #. Button, at most 28 letters
-#: Cheats.cs ContractWindow.cs Tournaments.cs
+#: Cheats.cs ContractWindow.cs Tournaments.cs TrainingPlayers.cs
 msgid "Academy"
 msgstr "아카데미"
 
@@ -546,7 +923,7 @@ msgstr "원래는 두 팀 중 한 팀만 참가할 수 있습니다. 두 번째 
 msgid "Skip to date isn't a date the mod can read. Write it like 2026-08-31."
 msgstr "'날짜 지정 건너뛰기'에 입력한 날짜를 모드가 읽을 수 없습니다. 2026-08-31처럼 입력하세요."
 
-#: Cheats.cs
+#: Cheats.cs TrainingPlayers.cs
 msgid "Off"
 msgstr "끄기"
 
@@ -697,7 +1074,7 @@ msgstr "나머지 표시 기간 (일)"
 msgid "overdue"
 msgstr "기한 지남"
 
-#: ComingUp.cs Roster.cs
+#: ComingUp.cs Roster.cs TrainingMaps.cs TrainingOverview.cs
 msgid "today"
 msgstr "오늘"
 
@@ -705,16 +1082,6 @@ msgstr "오늘"
 #: ComingUp.cs
 msgid "Nothing runs out or starts soon."
 msgstr "곧 만료되거나 시작되는 항목이 없습니다."
-
-#. Button, at most 28 letters
-#. {0} = items.Count - count
-#. {0} = places.Count - most
-#. {0} = more
-#. {0} = found.Count - MostLines
-#. {0} = left
-#: ComingUp.cs HallPlayer.cs MvpCard.cs StopSkip.cs TopPlayerCards.cs
-msgid "and {0} more"
-msgstr "외 {0}개"
 
 #. Title of a window
 #. Heading
@@ -1304,10 +1671,6 @@ msgid "1st"
 msgstr "1위"
 
 #: HallOfFame.cs HallPlayer.cs
-msgid "2nd"
-msgstr "2위"
-
-#: HallOfFame.cs HallPlayer.cs
 msgid "3rd-4th"
 msgstr "3-4위"
 
@@ -1325,15 +1688,11 @@ msgstr "최고의 선수"
 
 #. {0} = _entries.Count
 #. {0} = listed.Count
-#: HallOfFame.cs StatisticsPage.cs
+#. {0} = count
+#: HallOfFame.cs StatisticsPage.cs TrainingPlayers.cs
 msgid "1 player"
 msgid_plural "{0} players"
 msgstr[0] "선수 {0}명"
-
-#. Column title, at most 10 letters
-#: HallOfFame.cs HallPlayer.cs PlayerCareer.cs
-msgid "Top 20"
-msgstr "톱 20"
 
 #: HallOfFame.cs
 msgid "Older"
@@ -1348,7 +1707,7 @@ msgstr "포인트"
 msgid "rating"
 msgstr "레이팅"
 
-#: HallOfFame.cs StatisticsPage.cs
+#: HallOfFame.cs StatisticsPage.cs TrainingOverview.cs
 msgid "Player"
 msgstr "선수"
 
@@ -1358,21 +1717,9 @@ msgstr "선수"
 msgid "Points"
 msgstr "포인트"
 
-#: HallOfFame.cs HallPlayer.cs
-msgid "Best season"
-msgstr "최고 시즌"
-
 #: HallOfFame.cs
 msgid "Best place"
 msgstr "최고 순위"
-
-#: HallOfFame.cs HallPlayer.cs MvpCard.cs MvpHome.cs PlayerStatisticsTab.cs
-msgid "MVP"
-msgstr "MVP"
-
-#: HallOfFame.cs HallPlayer.cs StatFilters.cs Tournaments.cs
-msgid "Majors"
-msgstr "메이저"
 
 #: HallOfFame.cs HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs Tournaments.cs
 msgid "Tier 1"
@@ -1388,14 +1735,6 @@ msgstr "연간 톱 20 최고 순위"
 #: HallOfFame.cs Home.cs LoanWatch.cs MatchReport.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
 msgid "Rating"
 msgstr "레이팅"
-
-#. Option in the menu
-#. Column title, at most 6 letters
-#. Heading
-#. Column title, at most 8 letters
-#: HallOfFame.cs Home.cs MatchReport.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
-msgid "Maps"
-msgstr "맵"
 
 #: HallOfFame.cs StatisticsPage.cs
 msgid "Titles"
@@ -1437,12 +1776,13 @@ msgid "free agent"
 msgstr "자유계약 선수"
 
 #. {0} = entry.Name, {1} = age
-#: HallPlayer.cs
+#. {0} = FullName(person), {1} = person.Age
+#: HallPlayer.cs TrainingPage.cs
 msgid "{0}, age {1}"
 msgstr "{0}, {1}세"
 
 #. Button, at most 28 letters
-#: HallPlayer.cs
+#: HallPlayer.cs TrainingOverview.cs TrainingPlayers.cs
 msgid "More info"
 msgstr "추가 정보"
 
@@ -1467,10 +1807,6 @@ msgstr "톱 20 순위"
 #: HallPlayer.cs
 msgid "Results of {0}"
 msgstr "{0}년 결과"
-
-#: HallPlayer.cs
-msgid "Honours"
-msgstr "수상 경력"
 
 #. Column title
 #: HallPlayer.cs MatchReport.cs PlayerStatisticsTab.cs TeamPage.cs TopPlayerCards.cs
@@ -1510,15 +1846,6 @@ msgstr "{0} 시즌"
 #: HallPlayer.cs
 msgid "Best season: {0}"
 msgstr "최고 시즌 {0}"
-
-#. {0} = season.All.Maps
-#. {0} = maps
-#. {0} = n
-#. {0} = award.Maps
-#: HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs TopPlayerCards.cs
-msgid "1 map"
-msgid_plural "{0} maps"
-msgstr[0] "맵 {0}개"
 
 #. {0} = HallOfFame.FullSeason
 #: HallPlayer.cs
@@ -1771,14 +2098,6 @@ msgstr "ADR"
 msgid "No maps played this year yet."
 msgstr "올해 플레이한 맵이 아직 없습니다."
 
-#. {0} = (double)m.Won / m.Played, {1} = m.Played
-#. {0} = (double)map.Won / map.Played, {1} = map.Played
-#. {0} = m.Value.Won, {1} = m.Value.Played
-#. {0} = (double)part.Won / part.Played, {1} = part.Played
-#: Home.cs MatchReport.cs StatisticsPage.cs TacticResults.cs
-msgid "{0} of {1}"
-msgstr "{0} / {1}"
-
 #. Explanation
 #. {0} = FullMaps, which is 20
 #: Home.cs
@@ -1906,7 +2225,7 @@ msgstr "임대가 이미 시작된 상태여서 더 늦은 날짜부터 집계�
 msgid "{0} from {1}"
 msgstr "{0} ({1}부터)"
 
-#: LoanWatch.cs
+#: LoanWatch.cs TrainingPlayers.cs
 msgid "Skills"
 msgstr "능력"
 
@@ -1994,6 +2313,26 @@ msgstr "메이저, 1티어, 내 대회"
 #: Mail.cs
 msgid "An email about the MVP when a tournament ends, with every map they played there. Mine are those your main team or academy takes part in, in any tier."
 msgstr "대회가 끝나면 MVP에 관한 이메일을 받습니다. MVP가 그 대회에서 플레이한 모든 맵도 보여 줍니다. '내 대회'는 티어와 관계없이 주전 팀이나 아카데미가 출전하는 대회입니다."
+
+#. Option in the menu
+#: Mail.cs
+msgid "Career retrospectives"
+msgstr "커리어 회고"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "My club, now or before"
+msgstr "내 클럽, 현재 또는 과거"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "Mine, saved and big names"
+msgstr "내 선수, 저장됨, 유명 선수"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "An email on a player's last day about their whole career. Mine are all who ever played for your club or academy. Big names have won a Major, two MVP awards from tier 1 up or a lot of other titles, or were in a yearly top 10. At most three of them a month."
+msgstr "선수의 마지막 날에 전체 커리어에 관한 이메일을 받습니다. '내 선수'는 내 클럽이나 아카데미에서 뛴 적이 있는 모든 선수입니다. '유명 선수'는 메이저 우승, 1티어 이상 MVP 수상 2회, 그 밖의 많은 우승 또는 연간 톱 10 진입 경력이 있는 선수이며, 이들의 이메일은 한 달에 최대 3통입니다."
 
 #. Option in the menu
 #: Mail.cs
@@ -2191,13 +2530,6 @@ msgstr "{0}티어"
 msgid "First MVP award"
 msgstr "첫 MVP 수상"
 
-#. {0} = run.Earlier + 1
-#. {0} = count
-#: MvpCard.cs TopPlayerCards.cs
-msgid "1 MVP award"
-msgid_plural "{0} MVP awards"
-msgstr[0] "MVP 수상 {0}회"
-
 #. {0} = names
 #: MvpCard.cs
 msgid "Before: {0}"
@@ -2221,12 +2553,6 @@ msgid "1 match"
 msgid_plural "{0} matches"
 msgstr[0] "{0}경기"
 
-#. {0} = run.Kills
-#: MvpCard.cs
-msgid "1 kill"
-msgid_plural "{0} kills"
-msgstr[0] "{0}킬"
-
 #. {0} = run.Deaths
 #: MvpCard.cs
 msgid "1 death"
@@ -2235,7 +2561,7 @@ msgstr[0] "{0}데스"
 
 #. Column title
 #. Column title, at most 12 letters
-#: MvpCard.cs PlayerInDepth.cs TacticResults.cs
+#: MvpCard.cs PlayerInDepth.cs TacticResults.cs TrainingMaps.cs
 msgid "Map"
 msgstr "맵"
 
@@ -2248,10 +2574,6 @@ msgstr "라운드"
 #: MvpCard.cs
 msgid "Kills–deaths"
 msgstr "킬–데스"
-
-#: MvpCard.cs
-msgid "Best map"
-msgstr "최고의 맵"
 
 #. {0} = who, {1} = club, {2} = run.Name
 #: MvpEmails.cs
@@ -2631,50 +2953,19 @@ msgid "You still have to equip a higher-level office. Quality checks the cost ag
 msgstr "더 높은 등급의 사무실을 적용하는 일은 직접 해야 합니다. Quality가 비용을 상점 예산과 비교합니다. 약속을 어기면 사기가 떨어집니다."
 
 #. Heading
-#: Options.cs
+#. Name of a page in the menu, at most 22 letters
+#: Options.cs TrainingPage.cs
 msgid "Training"
 msgstr "훈련"
 
-#. Option in the menu
+#. {0} = TrainingAuto.Trainers.Count(t => t.On.Value), {1} = TrainingAuto.Trainers.Count
 #: Options.cs
-msgid "Training plans"
-msgstr "훈련 계획"
-
-#. Choice in the options menu, at most 28 letters
-#: Options.cs
-msgid "Fill empty plans"
-msgstr "빈 계획 채우기"
-
-#. Choice in the options menu, at most 28 letters
-#: Options.cs
-msgid "Train weakest skills"
-msgstr "가장 약한 능력치 훈련"
-
-#. Choice in the options menu, at most 28 letters
-#: Options.cs
-msgid "Train skills for the role"
-msgstr "역할에 맞는 능력치 훈련"
-
-#. Choice in the options menu, at most 28 letters
-#: Options.cs
-msgid "Leave to me"
-msgstr "직접 관리"
-
-#. Explanation under an option
-#: Options.cs
-msgid "Covers both teams, for each trainer you employ. The last two keep every plan up to date, including ones you set yourself. Training for the role isn't proven to be better."
-msgstr "고용한 트레이너별로 두 팀 모두에 적용됩니다. 마지막 두 선택지는 직접 설정한 것을 포함해 모든 계획을 최신 상태로 유지합니다. 역할에 맞춘 훈련이 더 낫다고 입증된 것은 아닙니다."
+msgid "Training plans: now on the Training page, under Automatic training. {0} of {1} trainers on."
+msgstr "훈련 계획: 이제 훈련 페이지의 '자동 훈련'에 있습니다. 트레이너 {1}명 중 {0}명 켜짐."
 
 #: Options.cs
 msgid "Defer the decision"
 msgstr "결정 미루기"
-
-#. Explanation
-#. {0} = plans
-#: Options.cs
-msgid "Set 1 training plan"
-msgid_plural "Set {0} training plans"
-msgstr[0] "훈련 계획 {0}개 설정됨"
 
 #. Name of a page in the menu, at most 22 letters
 #: PageKeys.cs
@@ -2761,10 +3052,6 @@ msgid "Retired"
 msgstr "은퇴"
 
 #: PlayerCareer.cs StatisticsPage.cs
-msgid "Free agent"
-msgstr "자유계약 선수"
-
-#: PlayerCareer.cs StatisticsPage.cs
 msgid "Age"
 msgstr "나이"
 
@@ -2784,10 +3071,6 @@ msgstr "톱 20, 최고 {0}위"
 #: PlayerCareer.cs
 msgid "Top 20 of the year"
 msgstr "올해의 톱 20"
-
-#: PlayerCareer.cs
-msgid "MVP awards"
-msgstr "MVP 수상"
 
 #: PlayerCareer.cs
 msgid "Majors won"
@@ -3097,7 +3380,7 @@ msgid "The graph starts once there are two tournaments. Pick more events or a lo
 msgstr "그래프는 대회가 두 개 이상일 때부터 표시됩니다. 대회를 더 많이 선택하거나 기간을 늘리세요."
 
 #. Heading
-#: Plugin.cs StatisticsPage.cs
+#: Plugin.cs StatisticsPage.cs TrainingOverview.cs TrainingPage.cs
 msgid "Players"
 msgstr "선수"
 
@@ -3391,11 +3674,11 @@ msgstr "중동 및 북아프리카 (MENA)"
 msgid "Other"
 msgstr "기타"
 
-#: ScoutWishes.cs
+#: ScoutWishes.cs TrainingPage.cs
 msgid "AWPer"
 msgstr "AWPer"
 
-#: ScoutWishes.cs
+#: ScoutWishes.cs TrainingPage.cs
 msgid "Rifler"
 msgstr "Rifler"
 
@@ -3403,11 +3686,11 @@ msgstr "Rifler"
 msgid "In-game leader"
 msgstr "IGL"
 
-#: ScoutWishes.cs
+#: ScoutWishes.cs TrainingPage.cs
 msgid "Support"
 msgstr "Support"
 
-#: ScoutWishes.cs
+#: ScoutWishes.cs TrainingPage.cs
 msgid "Lurker"
 msgstr "Lurker"
 
@@ -3496,15 +3779,7 @@ msgstr "온라인"
 msgid "Automatic ({0})"
 msgstr "자동 ({0})"
 
-#: StatFilters.cs
-msgid "Headshots"
-msgstr "헤드샷"
-
-#: StatFilters.cs
-msgid "Maps won"
-msgstr "맵 승리"
-
-#: StatisticsPage.cs TeamPage.cs
+#: StatisticsPage.cs TeamPage.cs TrainingPage.cs
 msgid "Overview"
 msgstr "개요"
 
@@ -3945,7 +4220,7 @@ msgstr[0] "{0} ({1}회)"
 msgid "Nothing needed an answer."
 msgstr "답변이 필요한 일이 없었습니다."
 
-#: TacticResults.cs
+#: TacticResults.cs TrainingMaps.cs
 msgid "Last month"
 msgstr "최근 1개월"
 
@@ -4038,10 +4313,6 @@ msgstr "마지막 다섯 열은 상대의 구매 유형별 라운드 승리입�
 msgid "Roster"
 msgstr "로스터"
 
-#: TeamPage.cs
-msgid "Trophies"
-msgstr "트로피"
-
 #. {0} = ErsHistory.TeamOf(page).Name
 #: TeamPage.cs
 msgid "{0}: overview"
@@ -4096,7 +4367,7 @@ msgstr "톱 {0} 유지 기간"
 msgid "Average age"
 msgstr "평균 나이"
 
-#: TeamPage.cs
+#: TeamPage.cs TrainingMaps.cs TrainingPage.cs
 msgid "Coach"
 msgstr "코치"
 
@@ -4194,10 +4465,6 @@ msgid "No MVP awards"
 msgstr "MVP 수상 없음"
 
 #: TopPlayerCards.cs
-msgid "3rd"
-msgstr "3위"
-
-#: TopPlayerCards.cs
 msgid "Team finishes"
 msgstr "팀 최종 순위"
 
@@ -4236,6 +4503,1226 @@ msgstr "더 높은 티어 기다리기"
 #: Tournaments.cs
 msgid "Skips a tournament if a better tier you accept opens within this time and the two would clash."
 msgstr "수락하도록 설정한 더 높은 티어의 대회가 이 기간 안에 열리고 두 대회의 일정이 겹치면, 낮은 티어의 대회를 건너뜁니다."
+
+#: TrainingAdvice.cs
+msgid "You have no trainers, so everyone trains alone at half speed."
+msgstr "트레이너가 없어 모두 절반 속도로 혼자 훈련합니다."
+
+#: TrainingAdvice.cs
+msgid "All your trainers are away, so their plans rest."
+msgstr "트레이너가 모두 부재 중이라 해당 계획은 휴식 중입니다."
+
+#: TrainingAdvice.cs
+msgid "Auto takes care of the plans. Nothing to do today."
+msgstr "'자동'이 계획을 관리합니다. 오늘 할 일은 없습니다."
+
+#: TrainingAdvice.cs
+msgid "You have put away every recommendation."
+msgstr "모든 추천을 숨겼습니다."
+
+#: TrainingAdvice.cs
+msgid "Every plan is right as it is."
+msgstr "모든 계획이 지금 그대로 좋습니다."
+
+#: TrainingAdvice.cs
+msgid "Every plan is right. Nothing to do today."
+msgstr "모든 계획이 적절합니다. 오늘 할 일은 없습니다."
+
+#: TrainingAdvice.cs
+msgid "fast"
+msgstr "빠름"
+
+#: TrainingAdvice.cs
+msgid "steady"
+msgstr "꾸준함"
+
+#: TrainingAdvice.cs
+msgid "slow"
+msgstr "느림"
+
+#: TrainingAdvice.cs TrainingPage.cs
+msgid "holds"
+msgstr "유지"
+
+#: TrainingAdvice.cs
+msgid "declines"
+msgstr "하락"
+
+#: TrainingAdvice.cs
+msgid "declines fast"
+msgstr "빠른 하락"
+
+#. Explanation
+#. {0} = plans
+#: TrainingAuto.cs
+msgid "Set 1 training plan"
+msgid_plural "Set {0} training plans"
+msgstr[0] "훈련 계획 {0}개 설정됨"
+
+#. {0} = _ticked.Count, {1} = today
+#: TrainingMaps.cs
+msgid "1 map selected, {0} practised today"
+msgid_plural "{0} maps selected, {1} practised today"
+msgstr[0] "맵 {0}개 선택, 오늘 {1}개 연습"
+
+#. {0} = today
+#: TrainingMaps.cs
+msgid "1 map practised today"
+msgid_plural "{0} maps practised today"
+msgstr[0] "오늘 맵 {0}개 연습"
+
+#: TrainingMaps.cs
+msgid "In a match: win chance against an equal team, compared with a map at your average. Practice also goes on while the team is away."
+msgstr "경기에서: 대등한 팀을 상대할 때의 승리 확률을 레벨이 내 평균인 맵과 비교한 값입니다. 팀이 부재 중일 때도 연습은 계속됩니다."
+
+#: TrainingMaps.cs
+msgid "Practise"
+msgstr "연습"
+
+#: TrainingMaps.cs
+msgid "Level"
+msgstr "레벨"
+
+#: TrainingMaps.cs
+msgid "In a month"
+msgstr "한 달 후"
+
+#: TrainingMaps.cs
+msgid "left alone"
+msgstr "연습 안 함"
+
+#: TrainingMaps.cs TrainingOverview.cs
+msgid "practised"
+msgstr "연습함"
+
+#: TrainingMaps.cs
+msgid "In a match"
+msgstr "경기에서"
+
+#: TrainingMaps.cs
+msgid "Not in the pool"
+msgstr "맵 풀에 없음"
+
+#: TrainingMaps.cs TrainingOverview.cs
+msgid "waits"
+msgstr "대기"
+
+#: TrainingMaps.cs TrainingOverview.cs
+msgid "rests"
+msgstr "휴식"
+
+#. Option in the menu
+#: TrainingMaps.cs TrainingOverview.cs
+msgid "Ban"
+msgstr "밴"
+
+#. Option in the menu
+#: TrainingMaps.cs TrainingOverview.cs
+msgid "1st pick"
+msgstr "1순위 픽"
+
+#. Option in the menu
+#: TrainingMaps.cs TrainingOverview.cs
+msgid "Pick"
+msgstr "픽"
+
+#. {0} = days
+#. {0} = some
+#: TrainingMaps.cs
+msgid "after 1 day"
+msgid_plural "after {0} days"
+msgstr[0] "{0}일 후"
+
+#: TrainingMaps.cs
+msgid "not played"
+msgstr "플레이 안 함"
+
+#: TrainingMaps.cs
+msgid "What a day of practice brings"
+msgstr "하루 연습의 효과"
+
+#: TrainingMaps.cs
+msgid "Analyst"
+msgstr "분석가"
+
+#: TrainingMaps.cs
+msgid "Each practised map, before its loss"
+msgstr "연습한 맵마다, 감소 반영 전"
+
+#: TrainingMaps.cs TrainingOverview.cs TrainingPage.cs
+msgid "nobody"
+msgstr "없음"
+
+#: TrainingMaps.cs
+msgid "What counts in a match"
+msgstr "경기에 영향을 주는 것"
+
+#: TrainingMaps.cs
+msgid "Not the level, but its distance to your own average."
+msgstr "레벨 자체가 아니라 내 평균과의 차이입니다."
+
+#. {0} = MapPractice.MostBelow, {1} = InColour(-MapPractice.MostBelow * MapPractice.WorthOfLevel)
+#: TrainingMaps.cs
+msgid "{0} below or worse: {1}"
+msgstr "{0} 이상 낮음: {1}"
+
+#. {0} = MapPractice.MostAbove, {1} = InColour(MapPractice.MostAbove * MapPractice.WorthOfLevel)
+#: TrainingMaps.cs
+msgid "{0} above or better: {1}"
+msgstr "{0} 이상 높음: {1}"
+
+#. {0} = level
+#: TrainingMaps.cs
+msgid "level {0}"
+msgstr "레벨 {0}"
+
+#: TrainingMaps.cs
+msgid "In the map pool"
+msgstr "맵 풀에 있음"
+
+#: TrainingMaps.cs
+msgid "Not in the map pool"
+msgstr "맵 풀에 없음"
+
+#: TrainingMaps.cs
+msgid "Banned, so it isn't practised"
+msgstr "밴해서 연습하지 않음"
+
+#: TrainingMaps.cs
+msgid "Practised today by Auto"
+msgstr "오늘 '자동'으로 연습"
+
+#: TrainingMaps.cs
+msgid "Practised every day"
+msgstr "매일 연습"
+
+#: TrainingMaps.cs
+msgid "Selected, but waits today"
+msgstr "선택했지만 오늘은 대기"
+
+#: TrainingMaps.cs
+msgid "Rests, far enough above your average"
+msgstr "휴식, 내 평균보다 충분히 높음"
+
+#: TrainingMaps.cs
+msgid "Not practised"
+msgstr "연습 안 함"
+
+#: TrainingMaps.cs
+msgid "At your average"
+msgstr "내 평균 수준"
+
+#. {0} = -apart
+#: TrainingMaps.cs
+msgid "1 below your average"
+msgid_plural "{0} below your average"
+msgstr[0] "내 평균보다 {0} 낮음"
+
+#. {0} = apart
+#: TrainingMaps.cs
+msgid "1 above your average"
+msgid_plural "{0} above your average"
+msgstr[0] "내 평균보다 {0} 높음"
+
+#: TrainingMaps.cs
+msgid "With and without practice"
+msgstr "연습할 때와 안 할 때"
+
+#: TrainingMaps.cs
+msgid "Left alone"
+msgstr "연습 안 함"
+
+#: TrainingMaps.cs
+msgid "Practised"
+msgstr "연습함"
+
+#: TrainingMaps.cs
+msgid "Change a day"
+msgstr "하루 변화"
+
+#: TrainingMaps.cs
+msgid "Level in a week"
+msgstr "일주일 후 레벨"
+
+#: TrainingMaps.cs
+msgid "Level in a month"
+msgstr "한 달 후 레벨"
+
+#: TrainingMaps.cs
+msgid "Counts in a match"
+msgstr "경기에서의 효과"
+
+#: TrainingMaps.cs
+msgid "Counts in full"
+msgstr "최대 효과"
+
+#. {0} = full
+#: TrainingMaps.cs
+msgid "Counts in full, from level {0}"
+msgstr "레벨 {0}부터 최대 효과"
+
+#: TrainingMaps.cs
+msgid "already"
+msgstr "이미 도달"
+
+#: TrainingMaps.cs
+msgid "never"
+msgstr "도달 안 함"
+
+#: TrainingMaps.cs
+msgid "What Auto does today"
+msgstr "'자동'이 오늘 하는 일"
+
+#: TrainingMaps.cs
+msgid "What is practised today"
+msgstr "오늘 연습하는 맵"
+
+#: TrainingMaps.cs
+msgid "Your main team needs five players before maps can be practised."
+msgstr "맵을 연습하려면 주전 팀에 선수 5명이 필요합니다."
+
+#: TrainingMaps.cs
+msgid "practised every day until you change it"
+msgstr "변경할 때까지 매일 연습"
+
+#: TrainingMaps.cs
+msgid "You can tick up to three maps."
+msgstr "맵을 3개까지 체크할 수 있습니다."
+
+#: TrainingMaps.cs
+msgid "A fourth tick takes the place of the first."
+msgstr "네 번째 체크는 첫 번째 체크를 대신합니다."
+
+#: TrainingMaps.cs
+msgid "your only selected map"
+msgstr "선택한 유일한 맵"
+
+#: TrainingMaps.cs
+msgid "not in the pool, but a place is free"
+msgstr "맵 풀에 없지만 자리가 비어 있음"
+
+#. {0} = inPool
+#: TrainingMaps.cs
+msgid "your only selected map in the pool"
+msgid_plural "lowest of your {0} selected maps in the pool"
+msgstr[0] "맵 풀 내 선택한 맵 {0}개 중 최저"
+
+#: TrainingMaps.cs
+msgid "waits until it is among the three lowest"
+msgid_plural "wait until they are among the three lowest"
+msgstr[0] "가장 낮은 맵 3개에 들 때까지 대기"
+
+#: TrainingMaps.cs
+msgid "waits, as the lowest maps in the pool go first"
+msgid_plural "wait, as the lowest maps in the pool go first"
+msgstr[0] "맵 풀에서 가장 낮은 맵이 먼저라 대기"
+
+#: TrainingMaps.cs
+msgid "your 1st pick"
+msgstr "내 1순위 픽"
+
+#: TrainingMaps.cs
+msgid "your pick"
+msgstr "내 픽"
+
+#: TrainingMaps.cs
+msgid "lowest of the other maps"
+msgstr "나머지 맵 중 가장 낮음"
+
+#: TrainingMaps.cs
+msgid "second lowest of the other maps"
+msgstr "나머지 맵 중 두 번째로 낮음"
+
+#: TrainingMaps.cs
+msgid "third lowest of the other maps"
+msgstr "나머지 맵 중 세 번째로 낮음"
+
+#: TrainingMaps.cs
+msgid "rests, as more practice adds nothing in a match"
+msgid_plural "rest, as more practice adds nothing in a match"
+msgstr[0] "더 연습해도 경기에서 효과가 늘지 않아 휴식"
+
+#: TrainingMaps.cs
+msgid "You have no picks yet, so the lowest maps have their turn."
+msgstr "아직 픽이 없어 가장 낮은 맵 차례입니다."
+
+#: TrainingMaps.cs
+msgid "lowest map in the pool"
+msgstr "맵 풀에서 가장 낮은 맵"
+
+#: TrainingMaps.cs
+msgid "Chosen again every day, banned maps last."
+msgstr "매일 다시 고르며, 밴한 맵은 마지막입니다."
+
+#: TrainingMaps.cs
+msgid "second lowest"
+msgstr "두 번째로 낮음"
+
+#: TrainingMaps.cs
+msgid "third lowest"
+msgstr "세 번째로 낮음"
+
+#. {0} = come
+#: TrainingMaps.cs
+msgid "{0} since today"
+msgstr "{0}, 오늘부터"
+
+#. {0} = come, {1} = leave
+#: TrainingMaps.cs
+msgid "{0} for {1} since today"
+msgstr "오늘부터 {1} 대신 {0}"
+
+#. {0} = freePicks
+#: TrainingMaps.cs
+msgid "1 pick"
+msgid_plural "{0} picks"
+msgstr[0] "픽 {0}개"
+
+#. {0} = freeBans
+#: TrainingMaps.cs
+msgid "1 ban"
+msgid_plural "{0} bans"
+msgstr[0] "밴 {0}개"
+
+#: TrainingMaps.cs
+msgid "Your picks and bans"
+msgstr "내 픽과 밴"
+
+#: TrainingMaps.cs
+msgid "all picks and bans are used"
+msgstr "픽과 밴을 모두 사용함"
+
+#. {0} = picks, {1} = bans
+#: TrainingMaps.cs
+msgid "{0} and {1} still free"
+msgstr "{0}, {1} 남음"
+
+#: TrainingMaps.cs
+msgid "None yet. Click a map in the table to pick or ban it."
+msgstr "아직 없습니다. 표에서 맵을 클릭해 픽하거나 밴하세요."
+
+#: TrainingMaps.cs
+msgid "Choice"
+msgstr "픽/밴"
+
+#. {0} = bonus
+#: TrainingMaps.cs
+msgid "{0} as 1st pick"
+msgstr "1순위 픽이면 {0}"
+
+#: TrainingMaps.cs
+msgid "practice only"
+msgstr "연습만"
+
+#. {0} = first.Value
+#: TrainingMaps.cs
+msgid "1st pick and practice, {0}"
+msgstr "1순위 픽과 연습, {0}"
+
+#. {0} = count
+#: TrainingOverview.cs
+msgid "1 recommendation"
+msgid_plural "{0} recommendations"
+msgstr[0] "추천 {0}개"
+
+#: TrainingOverview.cs
+msgid "Recommendation"
+msgstr "추천"
+
+#: TrainingOverview.cs TrainingPage.cs
+msgid "Now"
+msgstr "현재"
+
+#: TrainingOverview.cs TrainingPage.cs
+msgid "After"
+msgstr "변경 후"
+
+#. {0} = RoleOf(player)
+#: TrainingOverview.cs
+msgid "Academy, {0}"
+msgstr "아카데미, {0}"
+
+#: TrainingOverview.cs
+msgid "Leaves it out until something changes."
+msgstr "변화가 있을 때까지 표시하지 않습니다."
+
+#: TrainingOverview.cs
+msgid "nothing to do"
+msgstr "할 일 없음"
+
+#. {0} = advice.About.Count
+#: TrainingOverview.cs
+msgid "1 skill"
+msgid_plural "{0} skills"
+msgstr[0] "능력치 {0}개"
+
+#: TrainingOverview.cs TrainingPlayers.cs
+msgid "Apply"
+msgstr "적용"
+
+#: TrainingOverview.cs
+msgid "Auto applies the coach's from tomorrow"
+msgstr "내일부터 '자동'이 코치의 추천을 적용"
+
+#: TrainingOverview.cs
+msgid "Auto applies the psychologist's from tomorrow"
+msgstr "내일부터 '자동'이 심리학자의 추천을 적용"
+
+#: TrainingOverview.cs
+msgid "Auto applies the physiotherapist's from tomorrow"
+msgstr "내일부터 '자동'이 물리치료사의 추천을 적용"
+
+#: TrainingOverview.cs
+msgid "Auto applies those of the ticked trainers from tomorrow"
+msgstr "내일부터 '자동'이 체크된 트레이너의 추천을 적용"
+
+#. {0} = unlocked
+#: TrainingOverview.cs
+msgid "Apply all {0}"
+msgstr "{0}개 모두 적용"
+
+#: TrainingOverview.cs
+msgid "Players you have locked keep their plans."
+msgstr "잠근 선수의 계획은 그대로 유지됩니다."
+
+#: TrainingOverview.cs
+msgid "Undo"
+msgstr "실행 취소"
+
+#. {0} = day, {1} = plans
+#: TrainingOverview.cs
+msgid "Last applied on {0}: 1 plan"
+msgid_plural "Last applied on {0}: {1} plans"
+msgstr[0] "마지막 적용 {0}: 계획 {1}개"
+
+#: TrainingOverview.cs
+msgid "Change in a month without days off, after decay"
+msgstr "쉬는 날이 없을 때 한 달간의 변화, 감소 반영 후"
+
+#. {0} = KindOf(job)
+#: TrainingOverview.cs
+msgid "{0} plans"
+msgstr "{0} 계획"
+
+#. {0} = NameOf(TrainingAdvice.GoalOf(someone))
+#: TrainingOverview.cs
+msgid "Goal: {0}"
+msgstr "목표: {0}"
+
+#: TrainingOverview.cs
+msgid "All skills"
+msgstr "모든 능력치"
+
+#: TrainingOverview.cs
+msgid "Why"
+msgstr "이유"
+
+#: TrainingOverview.cs TrainingPlayers.cs
+msgid "Automatic training"
+msgstr "자동 훈련"
+
+#. {0} = on, {1} = TrainingAuto.Trainers.Count + 1
+#: TrainingOverview.cs
+msgid "runs on every day that passes, {0} of {1} on"
+msgstr "하루가 지날 때마다 실행, {1}개 중 {0}개 켜짐"
+
+#: TrainingOverview.cs TrainingPage.cs
+msgid "Auto"
+msgstr "자동"
+
+#: TrainingOverview.cs
+msgid "How"
+msgstr "방식"
+
+#: TrainingOverview.cs
+msgid "Last change"
+msgstr "마지막 변경"
+
+#. {0} = KindOf(auto.Role)
+#: TrainingOverview.cs
+msgid "{0}, all players"
+msgstr "{0}, 모든 선수"
+
+#: TrainingOverview.cs TrainingPlayers.cs
+msgid "Search"
+msgstr "검색"
+
+#: TrainingOverview.cs
+msgid "Map practice"
+msgstr "맵 연습"
+
+#: TrainingOverview.cs
+msgid "Locked, left alone by automatic training"
+msgstr "잠김, 자동 훈련에서 제외"
+
+#: TrainingOverview.cs
+msgid "banned"
+msgstr "밴"
+
+#: TrainingOverview.cs
+msgid "A day"
+msgstr "하루"
+
+#. Column title, at most 24 letters
+#: TrainingOverview.cs WinRecord.cs
+msgid "Win chance"
+msgstr "승리 확률"
+
+#: TrainingOverview.cs
+msgid "not in the pool"
+msgstr "맵 풀에 없음"
+
+#. Option in the menu
+#: TrainingPage.cs
+msgid "New Training page"
+msgstr "새 훈련 페이지"
+
+#. Explanation under an option
+#: TrainingPage.cs
+msgid "Recommends plans and says why, keeps them up to date by itself if you want, and shows all skills of a player side by side. Turn it off to get the game's own page back."
+msgstr "계획을 추천하고 이유를 알려 주며, 원하면 계획을 자동으로 최신 상태로 유지하고, 선수의 모든 능력치를 나란히 보여 줍니다. 끄면 게임의 원래 페이지로 돌아갑니다."
+
+#. Option in the menu
+#: TrainingPage.cs
+msgid "Training forecast"
+msgstr "훈련 예측"
+
+#. Choice in the options menu, at most 28 letters
+#: TrainingPage.cs
+msgid "Words"
+msgstr "말로 표시"
+
+#. Choice in the options menu, at most 28 letters
+#: TrainingPage.cs
+msgid "Exact numbers"
+msgstr "정확한 수치"
+
+#. Explanation under an option
+#: TrainingPage.cs
+msgid "How the Training page shows what a month brings. Exact numbers also give away how much a player can still grow, which the game keeps secret."
+msgstr "훈련 페이지에서 한 달의 성과를 표시하는 방식입니다. 정확한 수치를 쓰면 게임이 비밀로 하는 선수의 남은 성장 여지도 드러납니다."
+
+#: TrainingPage.cs
+msgid "IGL"
+msgstr "IGL"
+
+#: TrainingPage.cs
+msgid "Entry"
+msgstr "엔트리"
+
+#: TrainingPage.cs
+msgid "Second AWPer"
+msgstr "두 번째 AWPer"
+
+#: TrainingPage.cs
+msgid "No role yet"
+msgstr "아직 역할 없음"
+
+#: TrainingPage.cs
+msgid "an IGL"
+msgstr "IGL"
+
+#: TrainingPage.cs
+msgid "an AWPer"
+msgstr "AWPer"
+
+#: TrainingPage.cs
+msgid "an entry player"
+msgstr "엔트리"
+
+#: TrainingPage.cs
+msgid "a lurker"
+msgstr "Lurker"
+
+#: TrainingPage.cs
+msgid "a support player"
+msgstr "Support"
+
+#: TrainingPage.cs
+msgid "a second AWPer"
+msgstr "두 번째 AWPer"
+
+#: TrainingPage.cs
+msgid "a rifler"
+msgstr "Rifler"
+
+#: TrainingPage.cs
+msgid "this player"
+msgstr "이 선수"
+
+#: TrainingPage.cs
+msgid "Psychologist"
+msgstr "심리학자"
+
+#: TrainingPage.cs
+msgid "Physiotherapist"
+msgstr "물리치료사"
+
+#: TrainingPage.cs
+msgid "Technical"
+msgstr "기술"
+
+#: TrainingPage.cs
+msgid "Mental"
+msgstr "정신"
+
+#: TrainingPage.cs
+msgid "Physical"
+msgstr "신체"
+
+#: TrainingPage.cs
+msgid "technical"
+msgstr "기술"
+
+#: TrainingPage.cs
+msgid "mental"
+msgstr "정신"
+
+#: TrainingPage.cs
+msgid "physical"
+msgstr "신체"
+
+#: TrainingPage.cs
+msgid "All-round"
+msgstr "올라운드"
+
+#: TrainingPage.cs
+msgid "Long career"
+msgstr "긴 커리어"
+
+#: TrainingPage.cs
+msgid "Hold"
+msgstr "유지"
+
+#: TrainingPage.cs
+msgid "Best for role"
+msgstr "역할에 최적"
+
+#: TrainingPage.cs
+msgid "Weakest skills"
+msgstr "가장 약한 능력치"
+
+#: TrainingPage.cs
+msgid "Best for the role"
+msgstr "역할에 최적"
+
+#: TrainingPage.cs
+msgid "Fill empty plans"
+msgstr "빈 계획 채우기"
+
+#: TrainingPage.cs
+msgid "Always the three weakest skills, also in your own plans."
+msgstr "항상 가장 약한 능력치 3개로 맞춥니다. 직접 설정한 계획도 포함됩니다."
+
+#: TrainingPage.cs
+msgid "Always what is best for the role or the goal, also in your own plans."
+msgstr "항상 역할이나 목표에 가장 좋은 것으로 맞춥니다. 직접 설정한 계획도 포함됩니다."
+
+#: TrainingPage.cs
+msgid "Fills empty places, also in your own plans. The skills you chose stay."
+msgstr "빈자리를 채웁니다. 직접 설정한 계획도 포함됩니다. 직접 고른 능력치는 그대로 남습니다."
+
+#: TrainingPage.cs
+msgid "For my picks"
+msgstr "내 픽 위주"
+
+#: TrainingPage.cs
+msgid "Lowest maps"
+msgstr "가장 낮은 맵"
+
+#: TrainingPage.cs
+msgid "Selected maps"
+msgstr "선택한 맵"
+
+#. {0} = until
+#: TrainingPage.cs
+msgid "Injured until {0}"
+msgstr "{0}까지 부상"
+
+#. {0} = until
+#: TrainingPage.cs
+msgid "Ill until {0}"
+msgstr "{0}까지 질병"
+
+#. {0} = until
+#: TrainingPage.cs
+msgid "On vacation until {0}"
+msgstr "{0}까지 휴가"
+
+#. {0} = until
+#: TrainingPage.cs
+msgid "At an event until {0}"
+msgstr "{0}까지 행사"
+
+#: TrainingPage.cs
+msgid "Injured"
+msgstr "부상"
+
+#: TrainingPage.cs
+msgid "Ill"
+msgstr "질병"
+
+#: TrainingPage.cs
+msgid "On vacation"
+msgstr "휴가 중"
+
+#: TrainingPage.cs
+msgid "At an event"
+msgstr "행사 참가 중"
+
+#: TrainingPage.cs
+msgid "Morale too low"
+msgstr "사기 너무 낮음"
+
+#. {0} = lead, {1} = kind
+#: TrainingPage.cs
+msgid "{0}: {1} plans rest."
+msgstr "{0}: {1} 계획 휴식."
+
+#. {0} = lead, {1} = kind, {2} = days
+#: TrainingPage.cs
+msgid "{0}: {1} plans rest for 1 day."
+msgid_plural "{0}: {1} plans rest for {2} days."
+msgstr[0] "{0}: {1} 계획 {2}일 휴식."
+
+#. {0} = lead
+#. {0} = About(absence)
+#: TrainingPage.cs TrainingPlayers.cs
+msgid "{0}: every plan rests."
+msgstr "{0}: 모든 계획 휴식."
+
+#. {0} = lead, {1} = days
+#: TrainingPage.cs
+msgid "{0}: every plan rests for 1 day."
+msgid_plural "{0}: every plan rests for {1} days."
+msgstr[0] "{0}: 모든 계획 {1}일 휴식."
+
+#. {0} = what, {1} = come
+#: TrainingPage.cs
+msgid "No {0} plan yet: {1} fits best."
+msgid_plural "No {0} plan yet: {1} fit best."
+msgstr[0] "아직 {0} 계획 없음. 최적: {1}."
+
+#. {0} = what, {1} = come
+#: TrainingPage.cs
+msgid "Empty {0} slot: {1} fits best."
+msgid_plural "Empty {0} slots: {1} fit best."
+msgstr[0] "{0} 계획에 빈자리. 최적: {1}."
+
+#: TrainingPage.cs
+msgid "The plan is from before the new role."
+msgstr "새 역할을 맡기 전의 계획입니다."
+
+#. {0} = come, {1} = leave
+#: TrainingPage.cs
+msgid "New role, old plan: {0} instead of {1}."
+msgstr "새 역할, 이전 계획: {1} 대신 {0}."
+
+#. {0} = spared
+#: TrainingPage.cs
+msgid "{0} declines more slowly then."
+msgid_plural "{0} decline more slowly then."
+msgstr[0] "그러면 {0} 하락이 더 느려집니다."
+
+#. {0} = come, {1} = spared
+#: TrainingPage.cs
+msgid "{0}: {1} declines more slowly then."
+msgid_plural "{0}: {1} decline more slowly then."
+msgstr[0] "{0}: 그러면 {1} 하락이 더 느려집니다."
+
+#. {0} = full
+#: TrainingPage.cs
+msgid "{0} is full at 20."
+msgid_plural "{0} are full at 20."
+msgstr[0] "{0} 최대치 20 도달."
+
+#. {0} = come, {1} = full
+#: TrainingPage.cs
+msgid "{0}: {1} is full at 20."
+msgid_plural "{0}: {1} are full at 20."
+msgstr[0] "{0}: {1} 최대치 20 도달."
+
+#. {0} = name
+#: TrainingPage.cs
+msgid "It fits the goal {0} better."
+msgid_plural "They fit the goal {0} better."
+msgstr[0] "'{0}' 목표에 더 맞습니다."
+
+#. {0} = come, {1} = name, {2} = leave
+#: TrainingPage.cs
+msgid "{0} fits the goal {1} better than {2}."
+msgid_plural "{0} fit the goal {1} better than {2}."
+msgstr[0] "'{1}' 목표에는 {2}보다 {0} 쪽이 더 맞습니다."
+
+#. {0} = forRole
+#: TrainingPage.cs
+msgid "It counts most for {0}."
+msgstr "{0}에게 가장 중요합니다."
+
+#. {0} = come, {1} = leave, {2} = forRole
+#: TrainingPage.cs
+msgid "{0} instead of {1}: it counts most for {2}."
+msgstr "{1} 대신 {0}: {2}에게 가장 중요합니다."
+
+#. {0} = forRole
+#: TrainingPage.cs
+msgid "It counts more for {0}."
+msgid_plural "They count more for {0}."
+msgstr[0] "{0}에게 더 중요합니다."
+
+#. {0} = come, {1} = forRole, {2} = leave
+#: TrainingPage.cs
+msgid "{0} counts more for {1} than {2}."
+msgid_plural "{0} count more for {1} than {2}."
+msgstr[0] "{1}에게 더 중요: {2}보다 {0}."
+
+#. {0} = productivity
+#: TrainingPage.cs
+msgid "{0} speeds up all training."
+msgstr "{0}: 모든 훈련이 빨라집니다."
+
+#. {0} = come, {1} = leave, {2} = productivity
+#: TrainingPage.cs
+msgid "{0} instead of {1}: {2} speeds up all training."
+msgstr "{1} 대신 {0}: {2} 덕분에 모든 훈련이 빨라집니다."
+
+#: TrainingPage.cs
+msgid "Better over the next half year."
+msgstr "앞으로 반년 동안 더 낫습니다."
+
+#. {0} = come, {1} = leave
+#: TrainingPage.cs
+msgid "{0} instead of {1}: better over the next half year."
+msgstr "{1} 대신 {0}: 앞으로 반년 동안 더 낫습니다."
+
+#. {0} = until
+#: TrainingPage.cs
+msgid "away until {0}"
+msgstr "{0}까지 부재"
+
+#: TrainingPage.cs TrainingPlayers.cs
+msgid "away"
+msgstr "부재"
+
+#: TrainingPage.cs
+msgid "from tomorrow"
+msgstr "내일부터"
+
+#. {0} = day, {1} = note.Count
+#: TrainingPage.cs
+msgid "{0}, 1 map"
+msgid_plural "{0}, {1} maps"
+msgstr[0] "{0}, 맵 {1}개"
+
+#. {0} = day, {1} = note.Count
+#: TrainingPage.cs
+msgid "{0}, 1 plan"
+msgid_plural "{0}, {1} plans"
+msgstr[0] "{0}, 계획 {1}개"
+
+#. {0} = 0.2
+#: TrainingPage.cs
+msgid "Fast: {0} or more in a month"
+msgstr "빠름: 한 달에 {0} 이상"
+
+#. {0} = 0.1
+#: TrainingPage.cs
+msgid "Steady: from {0} in a month"
+msgstr "꾸준함: 한 달에 {0}부터"
+
+#. {0} = 0.02
+#: TrainingPage.cs
+msgid "Slow: from {0} in a month"
+msgstr "느림: 한 달에 {0}부터"
+
+#: TrainingPage.cs
+msgid "Holds: hardly any change in a month"
+msgstr "유지: 한 달간 거의 변화 없음"
+
+#: TrainingPage.cs
+msgid "Declines: it loses more in a month than it gains"
+msgstr "하락: 한 달간 증가보다 감소가 많음"
+
+#. {0} = -0.025
+#: TrainingPage.cs
+msgid "Declines fast: {0} or worse in a month"
+msgstr "빠른 하락: 한 달에 {0} 이하"
+
+#: TrainingPage.cs TrainingPlayers.cs
+msgid "Value"
+msgstr "수치"
+
+#: TrainingPage.cs TrainingPlayers.cs
+msgid "For the role"
+msgstr "역할 중요도"
+
+#: TrainingPage.cs
+msgid "in"
+msgstr "추가"
+
+#: TrainingPage.cs
+msgid "out"
+msgstr "제외"
+
+#: TrainingPage.cs
+msgid "protected"
+msgstr "보호됨"
+
+#. {0} = more
+#: TrainingPage.cs
+msgid "and 1 more skill"
+msgid_plural "and {0} more skills"
+msgstr[0] "외 능력치 {0}개"
+
+#: TrainingPage.cs
+msgid "your main team needs five players before maps can be practised"
+msgstr "맵을 연습하려면 주전 팀에 선수 5명이 필요합니다"
+
+#. {0} = gain
+#: TrainingPage.cs
+msgid "tick up to three maps to practise; a practised map gains {0} a day before its loss"
+msgstr "연습할 맵을 3개까지 체크. 연습한 맵은 하루에 {0} 상승(감소 반영 전)"
+
+#: TrainingPage.cs
+msgid "tick up to three maps to practise"
+msgstr "연습할 맵을 3개까지 체크"
+
+#. {0} = gain
+#: TrainingPage.cs
+msgid "your picks first, then the lowest maps; a practised map gains {0} a day before its loss"
+msgstr "내 픽 먼저, 그다음 가장 낮은 맵. 연습한 맵은 하루에 {0} 상승(감소 반영 전)"
+
+#: TrainingPage.cs
+msgid "your picks first, then the lowest maps"
+msgstr "내 픽 먼저, 그다음 가장 낮은 맵"
+
+#. {0} = gain
+#: TrainingPage.cs
+msgid "the three lowest maps are practised each day; a practised map gains {0} a day before its loss"
+msgstr "가장 낮은 맵 3개를 매일 연습. 연습한 맵은 하루에 {0} 상승(감소 반영 전)"
+
+#: TrainingPage.cs
+msgid "the three lowest maps are practised each day"
+msgstr "가장 낮은 맵 3개를 매일 연습"
+
+#. {0} = gain
+#: TrainingPage.cs
+msgid "tick any maps, the three lowest in the pool are practised each day; a practised map gains {0} a day before its loss"
+msgstr "원하는 맵을 모두 체크, 그중 맵 풀에서 가장 낮은 3개를 매일 연습. 연습한 맵은 하루에 {0} 상승(감소 반영 전)"
+
+#: TrainingPage.cs
+msgid "tick any maps, the three lowest in the pool are practised each day"
+msgstr "원하는 맵을 모두 체크, 그중 맵 풀에서 가장 낮은 3개를 매일 연습"
+
+#. {0} = MapPractice.Average
+#: TrainingPage.cs
+msgid "<b><color=#ffffff>|</color></b> your average, {0}%"
+msgstr "<b><color=#ffffff>|</color></b> 내 평균, {0}%"
+
+#: TrainingPlayers.cs
+msgid "You have no players yet."
+msgstr "아직 선수가 없습니다."
+
+#: TrainingPlayers.cs
+msgid "Starters"
+msgstr "선발"
+
+#: TrainingPlayers.cs
+msgid "Bench"
+msgstr "후보"
+
+#: TrainingPlayers.cs
+msgid "Tips"
+msgstr "추천"
+
+#: TrainingPlayers.cs
+msgid "injured"
+msgstr "부상"
+
+#: TrainingPlayers.cs
+msgid "ill"
+msgstr "질병"
+
+#: TrainingPlayers.cs
+msgid "low morale"
+msgstr "사기 낮음"
+
+#: TrainingPlayers.cs
+msgid "growing"
+msgstr "성장 중"
+
+#: TrainingPlayers.cs
+msgid "declining"
+msgstr "하락 중"
+
+#: TrainingPlayers.cs
+msgid "holding"
+msgstr "유지"
+
+#: TrainingPlayers.cs
+msgid "Change in a month without days off, after decay. Ticks count from tomorrow."
+msgstr "쉬는 날이 없을 때 한 달간의 변화, 감소 반영 후입니다. 체크는 내일부터 적용됩니다."
+
+#: TrainingPlayers.cs
+msgid "A month"
+msgstr "한 달"
+
+#: TrainingPlayers.cs
+msgid "If ticked"
+msgstr "체크 시"
+
+#: TrainingPlayers.cs
+msgid "nobody, trains alone at half speed"
+msgstr "없음, 절반 속도로 혼자 훈련"
+
+#. {0} = FullName(trainer), {1} = until
+#: TrainingPlayers.cs
+msgid "{0}, away until {1}"
+msgstr "{0}, {1}까지 부재"
+
+#. {0} = FullName(trainer)
+#: TrainingPlayers.cs
+msgid "{0}, away"
+msgstr "{0}, 부재"
+
+#. {0} = Training.PlanSize, {1} = Training.PlanSize
+#: TrainingPlayers.cs
+msgid "{0} of {1}, untick one first"
+msgstr "{0}/{1}, 먼저 하나를 해제하세요"
+
+#. {0} = MoodOf(player)
+#: TrainingPlayers.cs
+msgid "Active, {0}"
+msgstr "훈련 중, {0}"
+
+#: TrainingPlayers.cs
+msgid "crushed"
+msgstr "크게 낙담"
+
+#: TrainingPlayers.cs
+msgid "burnt out"
+msgstr "번아웃"
+
+#: TrainingPlayers.cs
+msgid "irritated"
+msgstr "짜증"
+
+#: TrainingPlayers.cs
+msgid "depressed"
+msgstr "우울"
+
+#: TrainingPlayers.cs
+msgid "nervous"
+msgstr "긴장"
+
+#: TrainingPlayers.cs
+msgid "focused"
+msgstr "집중"
+
+#: TrainingPlayers.cs
+msgid "happy"
+msgstr "행복"
+
+#: TrainingPlayers.cs
+msgid "motivated"
+msgstr "의욕적"
+
+#: TrainingPlayers.cs
+msgid "charged"
+msgstr "활력 넘침"
+
+#: TrainingPlayers.cs
+msgid "calm"
+msgstr "평온"
+
+#: TrainingPlayers.cs
+msgid "Starting five"
+msgstr "선발 5인"
+
+#: TrainingPlayers.cs
+msgid "Fully grown"
+msgstr "성장 완료"
+
+#: TrainingPlayers.cs
+msgid "A little room to grow"
+msgstr "성장 여지 조금 있음"
+
+#: TrainingPlayers.cs
+msgid "Much room to grow"
+msgstr "성장 여지 많음"
+
+#: TrainingPlayers.cs
+msgid "Goal"
+msgstr "목표"
+
+#: TrainingPlayers.cs
+msgid "Lock: automatic training leaves this player alone"
+msgstr "잠금: 자동 훈련이 이 선수를 변경하지 않음"
+
+#: TrainingPlayers.cs
+msgid "The skills that count for a player without a role."
+msgstr "역할이 없는 선수에게 중요한 능력치입니다."
+
+#: TrainingPlayers.cs
+msgid "Endurance and Productivity first, and then the role."
+msgstr "지구력과 생산성이 먼저, 그다음이 역할입니다."
+
+#: TrainingPlayers.cs
+msgid "Loses as little as possible of what counts for the role."
+msgstr "역할에 중요한 것을 최대한 적게 잃습니다."
+
+#: TrainingPlayers.cs
+msgid "The skills whose training adds most to the rating in this role."
+msgstr "훈련하면 이 역할의 레이팅이 가장 많이 오르는 능력치입니다."
+
+#: TrainingPlayers.cs
+msgid "Suggested plan"
+msgstr "추천 계획"
+
+#. {0} = all.Count
+#: TrainingPlayers.cs
+msgid "1 change"
+msgid_plural "{0} changes"
+msgstr[0] "변경 {0}개"
+
+#. {0} = InSentence(next.Trainer!.Value)
+#: TrainingPlayers.cs
+msgid "Show the {0} plan"
+msgstr "{0} 계획 보기"
+
+#. {0} = others[0]
+#: TrainingPlayers.cs
+msgid "{0} plan is right as it is."
+msgstr "{0} 계획은 지금 그대로 좋습니다."
+
+#. {0} = others[0], {1} = others[1]
+#: TrainingPlayers.cs
+msgid "{0} and {1} plans are right as they are."
+msgstr "{0} 계획과 {1} 계획은 지금 그대로 좋습니다."
+
+#: TrainingPlayers.cs
+msgid "What training brought"
+msgstr "훈련의 성과"
+
+#: TrainingPlayers.cs
+msgid "Recorded from today. The first changes show up in a few days."
+msgstr "오늘부터 기록합니다. 첫 변화는 며칠 후에 나타납니다."
+
+#: TrainingPlayers.cs
+msgid "Skill"
+msgstr "능력치"
+
+#: TrainingPlayers.cs
+msgid "Then"
+msgstr "당시"
+
+#: TrainingPlayers.cs
+msgid "Today"
+msgstr "오늘"
+
+#: TrainingPlayers.cs
+msgid "Change"
+msgstr "변화"
 
 #. Title of a window
 #: Welcome.cs
@@ -4361,11 +5848,6 @@ msgstr "게임의 승리 확률과 실제 결과를 비교하려면 {1}경기가
 #: WinRecord.cs
 msgid "Your main team's matches since {0}. Expected is how many wins the game's chances add up to. A few matches can be far off by luck alone."
 msgstr "{0} 이후 주전 팀의 경기입니다. '예상 승리'는 게임의 승리 확률을 모두 더한 승리 횟수입니다. 경기 수가 적으면 운만으로도 크게 달라질 수 있습니다."
-
-#. Column title, at most 24 letters
-#: WinRecord.cs
-msgid "Win chance"
-msgstr "승리 확률"
 
 #. Column title
 #: WinRecord.cs

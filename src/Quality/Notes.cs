@@ -26,6 +26,14 @@ internal sealed class Notes
     /// <summary>The tournaments that have ended and get an email about their MVP once the day is over.</summary>
     public List<string> MvpsDue { get; set; } = new();
 
+    /// <summary>The players who have retired and get an email about their career, and the ids of those who had one.</summary>
+    public List<CareerDue> CareersDue { get; set; } = new();
+    public List<string> CareersSent { get; set; } = new();
+
+    /// <summary>How many emails the last month with one had about big names, and that month.</summary>
+    public int BigNames { get; set; }
+    public DateTime BigNamesMonth { get; set; }
+
     /// <summary>How matches went at each win chance, by step of 10 percent from 0 to 9, and the first day that counts.</summary>
     public Dictionary<int, ChanceNote> Chances { get; set; } = new();
     public DateTime ChancesFrom { get; set; }
@@ -33,4 +41,7 @@ internal sealed class Notes
     /// <summary>The match the game last showed a win chance for, until it is counted, and that chance in percent.</summary>
     public string ShownMatch { get; set; } = "";
     public double ShownChance { get; set; }
+
+    /// <summary>Locks, goals, maps and the weekly record of the Training page.</summary>
+    public TrainingNotes Training { get; set; } = new();
 }

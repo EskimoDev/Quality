@@ -113,8 +113,11 @@ internal static class CheatCommands
             Print($"form {string.Join(" ", players.Select(p => p.Form))}, morale {string.Join(" ", players.Select(p => p.MentalStatus.CurrentStatus).Distinct())}, fitness {team.GetTeamPhysicalState():P0}, "
                 + $"cohesion {Cohesion():P0}, points for form {MatchOddsCalculator.FormPoints(team):0.00}, for cohesion {MatchOddsCalculator.CohesionPoints(team):0.00}");
         });
-        TestCommands.Register("training", "training [clear|fill|weakest]: lists training plans, after clearing or filling them.", a =>
+        TestCommands.Register("training", "training [clear|fill|weakest]: lists training plans, after clearing or filling them. training <overview|players|maps> [player]: opens that tab of Quality's Training page. "
+            + "training example: gives the club an ordinary team to look at there. Nothing is saved.", a =>
         {
+            if (a.FirstOrDefault() is "overview" or "players" or "maps") return TrainingTabsTests.Show(a[0], string.Join(' ', a[1..]));
+            if (a.FirstOrDefault() == "example") TrainingTabsTests.Example();
             if (a.FirstOrDefault() == "clear") DataTrainings.Trainings.Clear();
             if (a.FirstOrDefault() is "fill" or "weakest") Print($"changed {Training.Fill(a[0] == "weakest")} plans");
             foreach (var role in Training.Roles)
@@ -124,6 +127,7 @@ internal static class CheatCommands
                 foreach (var player in GlobalValues.DataTeam.GetAllPlayersAndAcademy().Snapshot())
                     Print($"{role}, {player.Nick}: {string.Join(", ", Training.PlanFor(player, trainer).Select(s => $"{s} {player.Attributes.GetValue(s):0.0}"))}");
             }
+            return Enumerable.Empty<Wait>();
         });
         TestCommands.Register("scouted", "Counts other clubs' players the scout can't show in full.", _ =>
         {

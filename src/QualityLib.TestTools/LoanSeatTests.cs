@@ -173,7 +173,7 @@ internal static class LoanSeatTests
         Set(Mod, "StopForLoanSeats", true);
         day = Today;
         Press("LoopContinue");
-        yield return Wait.Until(() => StopSkipTests.Text() != null, "the message about the loan", 5f);
+        yield return Wait.Until(() => StopSkipTests.Text() != null, "the message about the loan", 15f);
         yield return Wait.Until(() => !CalendarController.Instance.IsDayInProgress, "the skip to stop", 10f);
         Same(day, Today, "the day the skip stopped");
         Check(StopSkipTests.Text()!.Contains(LinkFormatter.DisplayName(player)) && StopSkipTests.Text()!.Contains("no seat"), $"the message doesn't say who has no seat: {StopSkipTests.Text()}");

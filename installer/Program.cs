@@ -10,7 +10,8 @@ internal static class Program
     private const string Help = @"Quality-Installer.exe                 opens the window
   --game <folder>                     the game folder, if it isn't the one Steam uses
   --status                            says what is installed
-  --install [--replace-loader]        installs or updates Quality, and EM26 ModKit if it's missing
+  --install [--replace-loader] [--beside-iamgri]
+                                      installs or updates Quality, and EM26 ModKit if it's missing
   --uninstall [--delete-options] [--remove-modkit]";
 
     [STAThread]
@@ -39,10 +40,11 @@ internal static class Program
                 Console.WriteLine($"Quality: {game.Quality ?? "none"}");
                 Console.WriteLine($"QualityLib: {game.Library ?? "none"}");
                 Console.WriteLine($"Loader: {game.Loader} {game.ModKitVersion}".TrimEnd());
+                if (game.HasIamgri) Console.WriteLine("iamgri mod: found, not supported together with Quality");
                 return 0;
             }
             var setup = new Setup(game, _ => { });
-            if (Has("--install")) setup.Install(Has("--replace-loader"));
+            if (Has("--install")) setup.Install(Has("--replace-loader"), Has("--beside-iamgri"));
             else setup.Uninstall(Has("--delete-options"), Has("--remove-modkit"));
             foreach (var line in setup.Done) Console.WriteLine(line);
             return 0;

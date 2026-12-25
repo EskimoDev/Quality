@@ -57,8 +57,10 @@ internal sealed class Setup
         string.Join(", ", files.Take(4).Select(Path.GetFileNameWithoutExtension)) + (files.Count > 4 ? $" and {files.Count - 4} more" : "");
 
     /// <param name="replaceLoader">Whether the player agreed to put ModKit over an older or different mod loader.</param>
-    public void Install(bool replaceLoader) => Run(changes =>
+    /// <param name="besideIamgri">Whether the player agreed to have Quality and the iamgri mod together.</param>
+    public void Install(bool replaceLoader, bool besideIamgri) => Run(changes =>
     {
+        if (_game.HasIamgri && !besideIamgri) throw new Problem("The iamgri mod is in the game folder. Using it together with Quality isn't supported, because they do many of the same things. Remove that mod first, or add --beside-iamgri to go on anyway.");
         var (loader, before) = (_game.Loader, _game.Quality);
         if (loader == Loader.ModKit) Say($"EM26 ModKit {_game.ModKitVersion} was already there and stays as it is.");
         else if (loader == Loader.Other && !replaceLoader) throw new Problem($"There is another mod loader in the game folder. Quality needs EM26 ModKit {ModKit.Version}, which has to replace it.");
@@ -112,7 +114,7 @@ internal sealed class Setup
             if (_game.Quality == null && _game.Library == null && !removeModKit) throw new Problem("Quality isn't installed in this folder.");
             if (removeModKit && KeepsModKit is { } reason) throw new Problem("EM26 ModKit can't be removed. " + reason);
 
-            var users = OtherMods.Where(_game.UsesLibrary).ToList();
+            var users = OtherMods.Where(mod => !Game.IsIamgri(mod) && _game.UsesLibrary(mod)).ToList(); // The iamgri mod's files are never opened.
             var ours = Ours.Where(file => users.Count == 0 || !file.StartsWith(Game.LibraryFolder + "/", StringComparison.OrdinalIgnoreCase)).ToList();
             var had = _game.Quality;
             foreach (var file in ours) changes.Remove(_game.At(file));

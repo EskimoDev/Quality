@@ -25,7 +25,7 @@ msgid "average {0}"
 msgstr "平均 {0}"
 
 #. Below a number, keep it short
-#: Averages.cs Home.cs MvpCard.cs PlayerInDepth.cs StatFilters.cs TopPlayerCards.cs
+#: Averages.cs CareerCard.cs Home.cs MvpCard.cs PlayerInDepth.cs StatFilters.cs TopPlayerCards.cs
 msgid "EMTV rating"
 msgstr "EMTV 评分"
 
@@ -49,7 +49,7 @@ msgstr "KAST"
 #. Column title, at most 7 letters
 #. Below a number, keep it short
 #. Column title, at most 8 letters
-#: Averages.cs HallOfFame.cs Home.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs TopPlayerCards.cs
+#: Averages.cs CareerCard.cs HallOfFame.cs Home.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs TopPlayerCards.cs
 msgid "K/D"
 msgstr "K/D"
 
@@ -76,7 +76,7 @@ msgstr "每回合助攻"
 msgid "Opening kills per round"
 msgstr "每回合首杀"
 
-#: Averages.cs PlayerCareer.cs PlayerInDepth.cs StatFilters.cs
+#: Averages.cs CareerCard.cs PlayerCareer.cs PlayerInDepth.cs StatFilters.cs
 msgid "Clutches won"
 msgstr "残局获胜"
 
@@ -91,15 +91,392 @@ msgstr "Major/1 级 K/D"
 #. {0} = year - player.BirthDate.Year
 #. {0} = age
 #. {0} = player.Age
-#: CardParts.cs HallPlayer.cs StatisticsPage.cs
+#: CardParts.cs CareerCard.cs HallPlayer.cs StatisticsPage.cs
 msgid "Age {0}"
 msgstr "{0} 岁"
 
 #. {0} = count
-#: CardParts.cs
+#. {0} = titles
+#: CardParts.cs CareerCard.cs CareerEmails.cs
 msgid "1 trophy"
 msgid_plural "{0} trophies"
 msgstr[0] "{0}座冠军奖杯"
+
+#. {0} = names.Count - shown
+#. Button, at most 28 letters
+#. {0} = items.Count - count
+#. {0} = places.Count - most
+#. {0} = more
+#. {0} = found.Count - MostLines
+#. {0} = left
+#: CareerCard.cs ComingUp.cs HallPlayer.cs MvpCard.cs StopSkip.cs TopPlayerCards.cs
+msgid "and {0} more"
+msgstr "另有 {0} 项"
+
+#. {0} = career.Majors
+#. {0} = count
+#: CareerCard.cs CareerEmails.cs
+msgid "1 Major"
+msgid_plural "{0} Majors"
+msgstr[0] "{0} 个 Major"
+
+#. {0} = career.MvpAwards
+#. {0} = awards.Count
+#. {0} = awards
+#. {0} = run.Earlier + 1
+#. {0} = count
+#: CareerCard.cs CareerEmails.cs MvpCard.cs TopPlayerCards.cs
+msgid "1 MVP award"
+msgid_plural "{0} MVP awards"
+msgstr[0] "{0}次MVP"
+
+#. {0} = top20
+#. {0} = top20.Count
+#: CareerCard.cs
+msgid "1 top 20 place"
+msgid_plural "{0} top 20 places"
+msgstr[0] "年度前 20 名 {0} 次"
+
+#. {0} = seasons
+#: CareerCard.cs CareerEmails.cs
+msgid "1 season"
+msgid_plural "{0} seasons"
+msgstr[0] "{0} 个赛季"
+
+#. {0} = numbers.Maps
+#. {0} = season.Maps ?? 0
+#. {0} = best.Maps
+#. {0} = maps
+#. {0} = season.All.Maps
+#. {0} = n
+#. {0} = award.Maps
+#: CareerCard.cs CareerEmails.cs HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs TopPlayerCards.cs
+msgid "1 map"
+msgid_plural "{0} maps"
+msgstr[0] "{0} 张地图"
+
+#. {0} = numbers.Kills
+#. {0} = run.Kills
+#: CareerCard.cs MvpCard.cs
+msgid "1 kill"
+msgid_plural "{0} kills"
+msgstr[0] "{0} 击杀"
+
+#. {0} = career.LastDay
+#: CareerCard.cs
+msgid "Last day: {0}"
+msgstr "最后一天：{0}"
+
+#. {0} = first
+#: CareerCard.cs
+msgid "Since {0}"
+msgstr "自 {0} 年起"
+
+#: CareerCard.cs
+msgid "Next: coach"
+msgstr "今后：教练"
+
+#: CareerCard.cs
+msgid "Next: analyst"
+msgstr "今后：分析师"
+
+#: CareerCard.cs
+msgid "Last club"
+msgstr "最后俱乐部"
+
+#: CareerCard.cs HallOfFame.cs HallPlayer.cs
+msgid "Best season"
+msgstr "最佳赛季"
+
+#. {0} = count
+#: CareerCard.cs
+msgid "Only 1 map, too few to be the best season."
+msgid_plural "Only {0} maps, too few to be the best season."
+msgstr[0] "仅 {0} 张地图，太少，不能算作最佳赛季。"
+
+#. {0} = seasons
+#: CareerCard.cs
+msgid "1 season on record"
+msgid_plural "{0} seasons on record"
+msgstr[0] "有记录的赛季：{0}"
+
+#. {0} = clubs
+#: CareerCard.cs
+msgid "1 club"
+msgid_plural "{0} clubs"
+msgstr[0] "{0} 家俱乐部"
+
+#. {0} = loans
+#: CareerCard.cs
+msgid "a loan"
+msgid_plural "{0} loans"
+msgstr[0] "{0} 次租借"
+
+#. {0} = text, {1} = lent
+#. {0} = string.Join(", ", facts.SkipLast(1)), {1} = facts[^1]
+#. {0} = string.Join(", ", names.Take(names.Count - 1)), {1} = names[^1]
+#: CareerCard.cs CareerEmails.cs TrainingPage.cs
+msgid "{0} and {1}"
+msgstr "{0}和{1}"
+
+#: CareerCard.cs
+msgid "Some years are missing."
+msgstr "部分年份缺失。"
+
+#: CareerCard.cs
+msgid "MVP award"
+msgstr "MVP 奖项"
+
+#: CareerCard.cs
+msgid "Top 20 place"
+msgstr "年度前 20 名"
+
+#: CareerCard.cs
+msgid "Higher step: better EMTV rating."
+msgstr "台阶越高，EMTV 评分越好。"
+
+#. {0} = career.Since
+#: CareerCard.cs
+msgid "On record since {0}."
+msgstr "记录始于 {0}。"
+
+#. {0} = loan.To
+#: CareerCard.cs
+msgid "Loan until {0}"
+msgstr "租借至 {0}"
+
+#: CareerCard.cs
+msgid "Loan"
+msgstr "租借"
+
+#. {0} = career.Since ?? start.Year
+#. {0} = career.Since ?? p.To.Year
+#. {0} = day
+#. {0} = start!.Value.Day
+#: CareerCard.cs TrainingMaps.cs TrainingPlayers.cs
+msgid "since {0}"
+msgstr "自 {0} 起"
+
+#. {0} = stay.To
+#. {0} = p.To
+#: CareerCard.cs
+msgid "until {0}"
+msgstr "至 {0}"
+
+#. {0} = joined
+#: CareerCard.cs
+msgid "from {0}"
+msgstr "自 {0} 起"
+
+#: CareerCard.cs PlayerCareer.cs StatisticsPage.cs
+msgid "Free agent"
+msgstr "自由球员"
+
+#: CareerCard.cs TeamPage.cs
+msgid "Trophies"
+msgstr "冠军奖杯"
+
+#: CareerCard.cs HallOfFame.cs HallPlayer.cs StatFilters.cs Tournaments.cs
+msgid "Majors"
+msgstr "Major"
+
+#: CareerCard.cs PlayerCareer.cs
+msgid "MVP awards"
+msgstr "MVP次数"
+
+#. Option in the menu
+#. Column title, at most 6 letters
+#. Heading
+#. Column title, at most 8 letters
+#: CareerCard.cs HallOfFame.cs Home.cs MatchReport.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs TrainingOverview.cs TrainingPage.cs TrainingPlayers.cs
+msgid "Maps"
+msgstr "地图"
+
+#. {0} = seasons, {1} = team.Name
+#: CareerCard.cs
+msgid "1 season for {0}"
+msgid_plural "{0} seasons for {1}"
+msgstr[0] "{1}：{0} 个赛季"
+
+#. {0} = large, {1} = total
+#. {0} = (double)m.Won / m.Played, {1} = m.Played
+#. {0} = (double)map.Won / map.Played, {1} = map.Played
+#. {0} = m.Value.Won, {1} = m.Value.Played
+#. {0} = (double)part.Won / part.Played, {1} = part.Played
+#. {0} = _open + 1, {1} = pages
+#. {0} = plan.Count, {1} = Training.PlanSize
+#: CareerCard.cs Home.cs MatchReport.cs StatisticsPage.cs TacticResults.cs TrainingPlayers.cs
+msgid "{0} of {1}"
+msgstr "{1} 项中的 {0} 项"
+
+#: CareerCard.cs
+msgid "Title"
+msgstr "冠军"
+
+#: CareerCard.cs HallPlayer.cs
+msgid "Honours"
+msgstr "个人荣誉"
+
+#. {0} = count
+#: CareerCard.cs
+msgid "{0} tier 1"
+msgstr "1 级：{0} 个"
+
+#. {0} = count
+#: CareerCard.cs
+msgid "{0} tier 2"
+msgstr "2 级：{0} 个"
+
+#: CareerCard.cs HallOfFame.cs HallPlayer.cs
+msgid "2nd"
+msgstr "第2名"
+
+#: CareerCard.cs TopPlayerCards.cs
+msgid "3rd"
+msgstr "第3名"
+
+#. {0} = tier, {1} = club
+#: CareerCard.cs
+msgid "{0}, won with {1} in the best season"
+msgstr "{0}，最佳赛季随 {1} 夺冠"
+
+#. {0} = tier, {1} = club
+#: CareerCard.cs
+msgid "{0}, won with {1}"
+msgstr "{0}，随 {1} 夺冠"
+
+#: CareerCard.cs HallOfFame.cs HallPlayer.cs MvpCard.cs MvpHome.cs PlayerStatisticsTab.cs
+msgid "MVP"
+msgstr "MVP"
+
+#. Column title, at most 10 letters
+#: CareerCard.cs HallOfFame.cs HallPlayer.cs PlayerCareer.cs
+msgid "Top 20"
+msgstr "前20名"
+
+#. {0} = career.Since
+#: CareerCard.cs
+msgid "In numbers since {0}"
+msgstr "自 {0} 起的数据"
+
+#: CareerCard.cs
+msgid "The career in numbers"
+msgstr "生涯数据"
+
+#: CareerCard.cs
+msgid "Kills"
+msgstr "击杀"
+
+#: CareerCard.cs StatFilters.cs
+msgid "Maps won"
+msgstr "地图胜率"
+
+#. {0} = Bold(won), {1} = numbers.Maps, {2} = Averages.Percent((double)won / numbers.Maps)
+#: CareerCard.cs
+msgid "{0} of {1}, {2}"
+msgstr "{0}/{1}，{2}"
+
+#: CareerCard.cs StatFilters.cs
+msgid "Headshots"
+msgstr "爆头率"
+
+#. {0} = Bold(heads), {1} = numbers.Kills, {2} = Averages.Percent((double)heads / numbers.Kills)
+#: CareerCard.cs
+msgid "{0} of {1} kills, {2}"
+msgstr "{1} 击杀中 {0}，{2}"
+
+#: CareerCard.cs MvpCard.cs
+msgid "Best map"
+msgstr "最佳地图"
+
+#. {0} = name, {1} = share, {2} = maps
+#: CareerCard.cs
+msgid "{0} {1} won, {2}"
+msgstr "{0} 胜率 {1}，{2}"
+
+#: CareerCard.cs
+msgid "Counts qualifiers too, unlike the other numbers here."
+msgstr "与这里的其他数字不同，也计入预选赛。"
+
+#: CareerCard.cs
+msgid "Biggest transfer"
+msgstr "最大转会"
+
+#. {0} = price, {1} = seller.Name, {2} = year
+#: CareerCard.cs
+msgid "{0} from {1}, {2}"
+msgstr "{0}，来自 {1}，{2}"
+
+#. Email
+#. {0} = career.Nick
+#: CareerEmails.cs
+msgid "The career of {0}"
+msgstr "{0} 的生涯"
+
+#. Email
+#. {0} = career.Nick, {1} = first, {2} = last
+#: CareerEmails.cs
+msgid "The career of {0}, {1} – {2}"
+msgstr "{0} 的生涯，{1} – {2}"
+
+#. {0} = who, {1} = Emails.Link(last)
+#: CareerEmails.cs
+msgid "{0} (last club {1})"
+msgstr "{0}（最后效力的俱乐部：{1}）"
+
+#. {0} = who, {1} = age
+#: CareerEmails.cs
+msgid "{0} has retired at the age of {1}."
+msgstr "{0} 已在 {1} 岁时退役。"
+
+#. {0} = who
+#: CareerEmails.cs
+msgid "{0} has retired."
+msgstr "{0} 已退役。"
+
+#. {0} = titles
+#: CareerEmails.cs
+msgid "1 Major title"
+msgid_plural "{0} Major titles"
+msgstr[0] "{0} 个 Major 冠军"
+
+#. {0} = career.Since, {1} = list
+#: CareerEmails.cs
+msgid "Since {0}: {1}."
+msgstr "自 {0} 起：{1}。"
+
+#. {0} = career.Since, {1} = list
+#: CareerEmails.cs
+msgid "On record since {0}: {1}."
+msgstr "自 {0} 起有记录：{1}。"
+
+#. {0} = own, {1} = club
+#: CareerEmails.cs
+msgid "They played this map for {0}."
+msgid_plural "They played all {0} maps for {1}."
+msgstr[0] "{0} 张地图全部代表 {1} 出战。"
+
+#. {0} = own, {1} = club
+#: CareerEmails.cs
+msgid "1 of those maps was for {0}."
+msgid_plural "{0} of those maps were for {1}."
+msgstr[0] "其中 {0} 张地图代表 {1} 出战。"
+
+#: CareerEmails.cs
+msgid "Some years of this career could not be read, so they are missing here."
+msgstr "这段生涯的部分年份无法读取，因此这里缺失。"
+
+#: CareerEmails.cs
+msgid "They carry on as a coach."
+msgstr "今后将担任教练。"
+
+#: CareerEmails.cs
+msgid "They carry on as an analyst."
+msgstr "今后将担任分析师。"
+
+#: CareerEmails.cs
+msgid "Dear Manager,"
+msgstr "尊敬的经理，"
 
 #. Name of a page in the menu, at most 22 letters
 #. Option in the menu
@@ -418,13 +795,13 @@ msgstr "战队"
 
 #. Choice in the options menu, at most 28 letters
 #. Button, at most 28 letters
-#: Cheats.cs ContractWindow.cs Tournaments.cs
+#: Cheats.cs ContractWindow.cs Tournaments.cs TrainingOverview.cs
 msgid "Main team"
 msgstr "主力队"
 
 #. Choice in the options menu, at most 28 letters
 #. Button, at most 28 letters
-#: Cheats.cs ContractWindow.cs Tournaments.cs
+#: Cheats.cs ContractWindow.cs Tournaments.cs TrainingPlayers.cs
 msgid "Academy"
 msgstr "青训营"
 
@@ -546,7 +923,7 @@ msgstr "通常只能有一支队伍参赛。请在“邮件”中用另一队收
 msgid "Skip to date isn't a date the mod can read. Write it like 2026-08-31."
 msgstr "模组无法识别“跳至日期”中的日期。请按 2026-08-31 的格式填写。"
 
-#: Cheats.cs
+#: Cheats.cs TrainingPlayers.cs
 msgid "Off"
 msgstr "关闭"
 
@@ -697,7 +1074,7 @@ msgstr "其他事项提前显示天数"
 msgid "overdue"
 msgstr "已逾期"
 
-#: ComingUp.cs Roster.cs
+#: ComingUp.cs Roster.cs TrainingMaps.cs TrainingOverview.cs
 msgid "today"
 msgstr "今天"
 
@@ -705,16 +1082,6 @@ msgstr "今天"
 #: ComingUp.cs
 msgid "Nothing runs out or starts soon."
 msgstr "近期没有到期或开始的事项。"
-
-#. Button, at most 28 letters
-#. {0} = items.Count - count
-#. {0} = places.Count - most
-#. {0} = more
-#. {0} = found.Count - MostLines
-#. {0} = left
-#: ComingUp.cs HallPlayer.cs MvpCard.cs StopSkip.cs TopPlayerCards.cs
-msgid "and {0} more"
-msgstr "另有 {0} 项"
 
 #. Title of a window
 #. Heading
@@ -1304,10 +1671,6 @@ msgid "1st"
 msgstr "第1名"
 
 #: HallOfFame.cs HallPlayer.cs
-msgid "2nd"
-msgstr "第2名"
-
-#: HallOfFame.cs HallPlayer.cs
 msgid "3rd-4th"
 msgstr "第3-4名"
 
@@ -1325,15 +1688,11 @@ msgstr "最佳选手"
 
 #. {0} = _entries.Count
 #. {0} = listed.Count
-#: HallOfFame.cs StatisticsPage.cs
+#. {0} = count
+#: HallOfFame.cs StatisticsPage.cs TrainingPlayers.cs
 msgid "1 player"
 msgid_plural "{0} players"
 msgstr[0] "{0} 名选手"
-
-#. Column title, at most 10 letters
-#: HallOfFame.cs HallPlayer.cs PlayerCareer.cs
-msgid "Top 20"
-msgstr "前20名"
 
 #: HallOfFame.cs
 msgid "Older"
@@ -1348,7 +1707,7 @@ msgstr "积分"
 msgid "rating"
 msgstr "评分"
 
-#: HallOfFame.cs StatisticsPage.cs
+#: HallOfFame.cs StatisticsPage.cs TrainingOverview.cs
 msgid "Player"
 msgstr "选手"
 
@@ -1358,21 +1717,9 @@ msgstr "选手"
 msgid "Points"
 msgstr "积分"
 
-#: HallOfFame.cs HallPlayer.cs
-msgid "Best season"
-msgstr "最佳赛季"
-
 #: HallOfFame.cs
 msgid "Best place"
 msgstr "最高名次"
-
-#: HallOfFame.cs HallPlayer.cs MvpCard.cs MvpHome.cs PlayerStatisticsTab.cs
-msgid "MVP"
-msgstr "MVP"
-
-#: HallOfFame.cs HallPlayer.cs StatFilters.cs Tournaments.cs
-msgid "Majors"
-msgstr "Major"
 
 #: HallOfFame.cs HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs Tournaments.cs
 msgid "Tier 1"
@@ -1388,14 +1735,6 @@ msgstr "年度前 20 名中的最高名次"
 #: HallOfFame.cs Home.cs LoanWatch.cs MatchReport.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
 msgid "Rating"
 msgstr "评分"
-
-#. Option in the menu
-#. Column title, at most 6 letters
-#. Heading
-#. Column title, at most 8 letters
-#: HallOfFame.cs Home.cs MatchReport.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
-msgid "Maps"
-msgstr "地图"
 
 #: HallOfFame.cs StatisticsPage.cs
 msgid "Titles"
@@ -1437,12 +1776,13 @@ msgid "free agent"
 msgstr "自由球员"
 
 #. {0} = entry.Name, {1} = age
-#: HallPlayer.cs
+#. {0} = FullName(person), {1} = person.Age
+#: HallPlayer.cs TrainingPage.cs
 msgid "{0}, age {1}"
 msgstr "{0}，{1}岁"
 
 #. Button, at most 28 letters
-#: HallPlayer.cs
+#: HallPlayer.cs TrainingOverview.cs TrainingPlayers.cs
 msgid "More info"
 msgstr "更多信息"
 
@@ -1467,10 +1807,6 @@ msgstr "年度前20名排名"
 #: HallPlayer.cs
 msgid "Results of {0}"
 msgstr "{0} 年成绩"
-
-#: HallPlayer.cs
-msgid "Honours"
-msgstr "个人荣誉"
 
 #. Column title
 #: HallPlayer.cs MatchReport.cs PlayerStatisticsTab.cs TeamPage.cs TopPlayerCards.cs
@@ -1510,15 +1846,6 @@ msgstr "{0} 赛季"
 #: HallPlayer.cs
 msgid "Best season: {0}"
 msgstr "最佳赛季：{0} 年"
-
-#. {0} = season.All.Maps
-#. {0} = maps
-#. {0} = n
-#. {0} = award.Maps
-#: HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs TopPlayerCards.cs
-msgid "1 map"
-msgid_plural "{0} maps"
-msgstr[0] "{0} 张地图"
 
 #. {0} = HallOfFame.FullSeason
 #: HallPlayer.cs
@@ -1771,14 +2098,6 @@ msgstr "ADR"
 msgid "No maps played this year yet."
 msgstr "今年还没打过任何地图。"
 
-#. {0} = (double)m.Won / m.Played, {1} = m.Played
-#. {0} = (double)map.Won / map.Played, {1} = map.Played
-#. {0} = m.Value.Won, {1} = m.Value.Played
-#. {0} = (double)part.Won / part.Played, {1} = part.Played
-#: Home.cs MatchReport.cs StatisticsPage.cs TacticResults.cs
-msgid "{0} of {1}"
-msgstr "{1} 项中的 {0} 项"
-
 #. Explanation
 #. {0} = FullMaps, which is 20
 #: Home.cs
@@ -1906,7 +2225,7 @@ msgstr "以下租借在开始统计前就已生效，因此从所列日期算起
 msgid "{0} from {1}"
 msgstr "{0} 自 {1} 起"
 
-#: LoanWatch.cs
+#: LoanWatch.cs TrainingPlayers.cs
 msgid "Skills"
 msgstr "技能"
 
@@ -1994,6 +2313,26 @@ msgstr "Major、1 级和我的赛事"
 #: Mail.cs
 msgid "An email about the MVP when a tournament ends, with every map they played there. Mine are those your main team or academy takes part in, in any tier."
 msgstr "赛事结束时发送一封关于 MVP 的邮件，列出其在该赛事中打过的每张地图。“我的赛事”指你的主力队或青训队参加的赛事，不限级别。"
+
+#. Option in the menu
+#: Mail.cs
+msgid "Career retrospectives"
+msgstr "生涯回顾"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "My club, now or before"
+msgstr "我的俱乐部，现在或曾经"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "Mine, saved and big names"
+msgstr "我的、已保存的和知名选手"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "An email on a player's last day about their whole career. Mine are all who ever played for your club or academy. Big names have won a Major, two MVP awards from tier 1 up or a lot of other titles, or were in a yearly top 10. At most three of them a month."
+msgstr "在选手的最后一天发送一封关于其整个生涯的邮件。“我的”指所有曾为你的俱乐部或青训营效力的选手。“知名选手”指赢得过 Major、两次 1 级及以上赛事的 MVP 或大量其他冠军，或进入过年度前 10 名的选手，这类邮件每月最多三封。"
 
 #. Option in the menu
 #: Mail.cs
@@ -2191,13 +2530,6 @@ msgstr "{0}级"
 msgid "First MVP award"
 msgstr "首个 MVP 奖项"
 
-#. {0} = run.Earlier + 1
-#. {0} = count
-#: MvpCard.cs TopPlayerCards.cs
-msgid "1 MVP award"
-msgid_plural "{0} MVP awards"
-msgstr[0] "{0}次MVP"
-
 #. {0} = names
 #: MvpCard.cs
 msgid "Before: {0}"
@@ -2221,12 +2553,6 @@ msgid "1 match"
 msgid_plural "{0} matches"
 msgstr[0] "{0}场比赛"
 
-#. {0} = run.Kills
-#: MvpCard.cs
-msgid "1 kill"
-msgid_plural "{0} kills"
-msgstr[0] "{0} 击杀"
-
 #. {0} = run.Deaths
 #: MvpCard.cs
 msgid "1 death"
@@ -2235,7 +2561,7 @@ msgstr[0] "{0} 死亡"
 
 #. Column title
 #. Column title, at most 12 letters
-#: MvpCard.cs PlayerInDepth.cs TacticResults.cs
+#: MvpCard.cs PlayerInDepth.cs TacticResults.cs TrainingMaps.cs
 msgid "Map"
 msgstr "地图"
 
@@ -2248,10 +2574,6 @@ msgstr "回合数"
 #: MvpCard.cs
 msgid "Kills–deaths"
 msgstr "击杀–死亡"
-
-#: MvpCard.cs
-msgid "Best map"
-msgstr "最佳地图"
 
 #. {0} = who, {1} = club, {2} = run.Name
 #: MvpEmails.cs
@@ -2631,50 +2953,19 @@ msgid "You still have to equip a higher-level office. Quality checks the cost ag
 msgstr "你仍需配备更高级的办公室。Quality 会核对商店预算是否足够。失信会降低士气。"
 
 #. Heading
-#: Options.cs
+#. Name of a page in the menu, at most 22 letters
+#: Options.cs TrainingPage.cs
 msgid "Training"
 msgstr "训练"
 
-#. Option in the menu
+#. {0} = TrainingAuto.Trainers.Count(t => t.On.Value), {1} = TrainingAuto.Trainers.Count
 #: Options.cs
-msgid "Training plans"
-msgstr "训练计划"
-
-#. Choice in the options menu, at most 28 letters
-#: Options.cs
-msgid "Fill empty plans"
-msgstr "补全空白计划"
-
-#. Choice in the options menu, at most 28 letters
-#: Options.cs
-msgid "Train weakest skills"
-msgstr "训练最弱的技能"
-
-#. Choice in the options menu, at most 28 letters
-#: Options.cs
-msgid "Train skills for the role"
-msgstr "训练角色所需技能"
-
-#. Choice in the options menu, at most 28 letters
-#: Options.cs
-msgid "Leave to me"
-msgstr "由我安排"
-
-#. Explanation under an option
-#: Options.cs
-msgid "Covers both teams, for each trainer you employ. The last two keep every plan up to date, including ones you set yourself. Training for the role isn't proven to be better."
-msgstr "适用于两队的每位在职教练。后两种训练方式会持续更新所有计划，包括你亲自制定的计划。尚无证据表明按角色训练效果更好。"
+msgid "Training plans: now on the Training page, under Automatic training. {0} of {1} trainers on."
+msgstr "训练计划：现位于“训练”页面的“自动训练”下。已开启 {0}/{1} 名教练组成员。"
 
 #: Options.cs
 msgid "Defer the decision"
 msgstr "推迟决定"
-
-#. Explanation
-#. {0} = plans
-#: Options.cs
-msgid "Set 1 training plan"
-msgid_plural "Set {0} training plans"
-msgstr[0] "已制定 {0} 份训练计划"
 
 #. Name of a page in the menu, at most 22 letters
 #: PageKeys.cs
@@ -2761,10 +3052,6 @@ msgid "Retired"
 msgstr "已退役"
 
 #: PlayerCareer.cs StatisticsPage.cs
-msgid "Free agent"
-msgstr "自由球员"
-
-#: PlayerCareer.cs StatisticsPage.cs
 msgid "Age"
 msgstr "年龄"
 
@@ -2784,10 +3071,6 @@ msgstr "前 20 名，最高第 {0} 名"
 #: PlayerCareer.cs
 msgid "Top 20 of the year"
 msgstr "年度前 20 名"
-
-#: PlayerCareer.cs
-msgid "MVP awards"
-msgstr "MVP次数"
 
 #: PlayerCareer.cs
 msgid "Majors won"
@@ -3097,7 +3380,7 @@ msgid "The graph starts once there are two tournaments. Pick more events or a lo
 msgstr "至少有两项赛事才会显示图表。请选择更多赛事或更长的时间。"
 
 #. Heading
-#: Plugin.cs StatisticsPage.cs
+#: Plugin.cs StatisticsPage.cs TrainingOverview.cs TrainingPage.cs
 msgid "Players"
 msgstr "选手"
 
@@ -3391,11 +3674,11 @@ msgstr "中东和北非（MENA）"
 msgid "Other"
 msgstr "其他"
 
-#: ScoutWishes.cs
+#: ScoutWishes.cs TrainingPage.cs
 msgid "AWPer"
 msgstr "AWPer"
 
-#: ScoutWishes.cs
+#: ScoutWishes.cs TrainingPage.cs
 msgid "Rifler"
 msgstr "Rifler"
 
@@ -3403,11 +3686,11 @@ msgstr "Rifler"
 msgid "In-game leader"
 msgstr "指挥"
 
-#: ScoutWishes.cs
+#: ScoutWishes.cs TrainingPage.cs
 msgid "Support"
 msgstr "Support"
 
-#: ScoutWishes.cs
+#: ScoutWishes.cs TrainingPage.cs
 msgid "Lurker"
 msgstr "Lurker"
 
@@ -3496,15 +3779,7 @@ msgstr "线上赛"
 msgid "Automatic ({0})"
 msgstr "自动（{0}）"
 
-#: StatFilters.cs
-msgid "Headshots"
-msgstr "爆头率"
-
-#: StatFilters.cs
-msgid "Maps won"
-msgstr "地图胜率"
-
-#: StatisticsPage.cs TeamPage.cs
+#: StatisticsPage.cs TeamPage.cs TrainingPage.cs
 msgid "Overview"
 msgstr "概览"
 
@@ -3945,7 +4220,7 @@ msgstr[0] "{0}（{1} 次）"
 msgid "Nothing needed an answer."
 msgstr "没有需要回复的事项。"
 
-#: TacticResults.cs
+#: TacticResults.cs TrainingMaps.cs
 msgid "Last month"
 msgstr "过去一月"
 
@@ -4038,10 +4313,6 @@ msgstr "最后五列按对手的购买类型列出获胜回合。样本不足 {0
 msgid "Roster"
 msgstr "阵容"
 
-#: TeamPage.cs
-msgid "Trophies"
-msgstr "冠军奖杯"
-
 #. {0} = ErsHistory.TeamOf(page).Name
 #: TeamPage.cs
 msgid "{0}: overview"
@@ -4096,7 +4367,7 @@ msgstr "位列前 {0} 名"
 msgid "Average age"
 msgstr "平均年龄"
 
-#: TeamPage.cs
+#: TeamPage.cs TrainingMaps.cs TrainingPage.cs
 msgid "Coach"
 msgstr "教练"
 
@@ -4194,10 +4465,6 @@ msgid "No MVP awards"
 msgstr "未获得 MVP"
 
 #: TopPlayerCards.cs
-msgid "3rd"
-msgstr "第3名"
-
-#: TopPlayerCards.cs
 msgid "Team finishes"
 msgstr "战队名次"
 
@@ -4236,6 +4503,1226 @@ msgstr "等待更高级别的赛事"
 #: Tournaments.cs
 msgid "Skips a tournament if a better tier you accept opens within this time and the two would clash."
 msgstr "若在这段时间内有你愿意参加的更高级别赛事开放报名，且两项赛事时间冲突，则跳过当前赛事。"
+
+#: TrainingAdvice.cs
+msgid "You have no trainers, so everyone trains alone at half speed."
+msgstr "你没有教练组成员，因此所有人都以一半速度独自训练。"
+
+#: TrainingAdvice.cs
+msgid "All your trainers are away, so their plans rest."
+msgstr "你的教练组成员全部不在，因此他们的计划暂停。"
+
+#: TrainingAdvice.cs
+msgid "Auto takes care of the plans. Nothing to do today."
+msgstr "“自动”会处理这些计划。今天无事可做。"
+
+#: TrainingAdvice.cs
+msgid "You have put away every recommendation."
+msgstr "你已隐藏所有建议。"
+
+#: TrainingAdvice.cs
+msgid "Every plan is right as it is."
+msgstr "所有计划都无需改动。"
+
+#: TrainingAdvice.cs
+msgid "Every plan is right. Nothing to do today."
+msgstr "所有计划都合适。今天无事可做。"
+
+#: TrainingAdvice.cs
+msgid "fast"
+msgstr "快"
+
+#: TrainingAdvice.cs
+msgid "steady"
+msgstr "稳步"
+
+#: TrainingAdvice.cs
+msgid "slow"
+msgstr "慢"
+
+#: TrainingAdvice.cs TrainingPage.cs
+msgid "holds"
+msgstr "保持"
+
+#: TrainingAdvice.cs
+msgid "declines"
+msgstr "下降"
+
+#: TrainingAdvice.cs
+msgid "declines fast"
+msgstr "快速下降"
+
+#. Explanation
+#. {0} = plans
+#: TrainingAuto.cs
+msgid "Set 1 training plan"
+msgid_plural "Set {0} training plans"
+msgstr[0] "已制定 {0} 份训练计划"
+
+#. {0} = _ticked.Count, {1} = today
+#: TrainingMaps.cs
+msgid "1 map selected, {0} practised today"
+msgid_plural "{0} maps selected, {1} practised today"
+msgstr[0] "已勾选 {0} 张地图，今天练习 {1} 张"
+
+#. {0} = today
+#: TrainingMaps.cs
+msgid "1 map practised today"
+msgid_plural "{0} maps practised today"
+msgstr[0] "今天练习 {0} 张地图"
+
+#: TrainingMaps.cs
+msgid "In a match: win chance against an equal team, compared with a map at your average. Practice also goes on while the team is away."
+msgstr "比赛中：对阵实力相当的队伍时的获胜概率，与处于你平均水平的地图相比。队伍不在时练习也会继续。"
+
+#: TrainingMaps.cs
+msgid "Practise"
+msgstr "练习"
+
+#: TrainingMaps.cs
+msgid "Level"
+msgstr "水平"
+
+#: TrainingMaps.cs
+msgid "In a month"
+msgstr "一个月后"
+
+#: TrainingMaps.cs
+msgid "left alone"
+msgstr "不练习"
+
+#: TrainingMaps.cs TrainingOverview.cs
+msgid "practised"
+msgstr "练习"
+
+#: TrainingMaps.cs
+msgid "In a match"
+msgstr "比赛中"
+
+#: TrainingMaps.cs
+msgid "Not in the pool"
+msgstr "不在图池内"
+
+#: TrainingMaps.cs TrainingOverview.cs
+msgid "waits"
+msgstr "等待"
+
+#: TrainingMaps.cs TrainingOverview.cs
+msgid "rests"
+msgstr "暂停"
+
+#. Option in the menu
+#: TrainingMaps.cs TrainingOverview.cs
+msgid "Ban"
+msgstr "禁用"
+
+#. Option in the menu
+#: TrainingMaps.cs TrainingOverview.cs
+msgid "1st pick"
+msgstr "第一选择"
+
+#. Option in the menu
+#: TrainingMaps.cs TrainingOverview.cs
+msgid "Pick"
+msgstr "选择"
+
+#. {0} = days
+#. {0} = some
+#: TrainingMaps.cs
+msgid "after 1 day"
+msgid_plural "after {0} days"
+msgstr[0] "{0} 天后"
+
+#: TrainingMaps.cs
+msgid "not played"
+msgstr "未打过"
+
+#: TrainingMaps.cs
+msgid "What a day of practice brings"
+msgstr "一天练习的效果"
+
+#: TrainingMaps.cs
+msgid "Analyst"
+msgstr "分析师"
+
+#: TrainingMaps.cs
+msgid "Each practised map, before its loss"
+msgstr "每张练习的地图，未扣除衰减"
+
+#: TrainingMaps.cs TrainingOverview.cs TrainingPage.cs
+msgid "nobody"
+msgstr "无人"
+
+#: TrainingMaps.cs
+msgid "What counts in a match"
+msgstr "比赛中起作用的因素"
+
+#: TrainingMaps.cs
+msgid "Not the level, but its distance to your own average."
+msgstr "不是水平本身，而是与你自己平均水平的差距。"
+
+#. {0} = MapPractice.MostBelow, {1} = InColour(-MapPractice.MostBelow * MapPractice.WorthOfLevel)
+#: TrainingMaps.cs
+msgid "{0} below or worse: {1}"
+msgstr "低 {0} 或更多：{1}"
+
+#. {0} = MapPractice.MostAbove, {1} = InColour(MapPractice.MostAbove * MapPractice.WorthOfLevel)
+#: TrainingMaps.cs
+msgid "{0} above or better: {1}"
+msgstr "高 {0} 或更多：{1}"
+
+#. {0} = level
+#: TrainingMaps.cs
+msgid "level {0}"
+msgstr "水平 {0}"
+
+#: TrainingMaps.cs
+msgid "In the map pool"
+msgstr "在图池内"
+
+#: TrainingMaps.cs
+msgid "Not in the map pool"
+msgstr "不在图池内"
+
+#: TrainingMaps.cs
+msgid "Banned, so it isn't practised"
+msgstr "已禁用，因此不练习"
+
+#: TrainingMaps.cs
+msgid "Practised today by Auto"
+msgstr "今天由“自动”安排练习"
+
+#: TrainingMaps.cs
+msgid "Practised every day"
+msgstr "每天练习"
+
+#: TrainingMaps.cs
+msgid "Selected, but waits today"
+msgstr "已勾选，但今天等待"
+
+#: TrainingMaps.cs
+msgid "Rests, far enough above your average"
+msgstr "暂停，已足够高于你的平均水平"
+
+#: TrainingMaps.cs
+msgid "Not practised"
+msgstr "不练习"
+
+#: TrainingMaps.cs
+msgid "At your average"
+msgstr "处于你的平均水平"
+
+#. {0} = -apart
+#: TrainingMaps.cs
+msgid "1 below your average"
+msgid_plural "{0} below your average"
+msgstr[0] "比你的平均水平低 {0}"
+
+#. {0} = apart
+#: TrainingMaps.cs
+msgid "1 above your average"
+msgid_plural "{0} above your average"
+msgstr[0] "比你的平均水平高 {0}"
+
+#: TrainingMaps.cs
+msgid "With and without practice"
+msgstr "练习与不练习"
+
+#: TrainingMaps.cs
+msgid "Left alone"
+msgstr "不练习"
+
+#: TrainingMaps.cs
+msgid "Practised"
+msgstr "练习"
+
+#: TrainingMaps.cs
+msgid "Change a day"
+msgstr "每天变化"
+
+#: TrainingMaps.cs
+msgid "Level in a week"
+msgstr "一周后的水平"
+
+#: TrainingMaps.cs
+msgid "Level in a month"
+msgstr "一个月后的水平"
+
+#: TrainingMaps.cs
+msgid "Counts in a match"
+msgstr "比赛中的效果"
+
+#: TrainingMaps.cs
+msgid "Counts in full"
+msgstr "完全生效"
+
+#. {0} = full
+#: TrainingMaps.cs
+msgid "Counts in full, from level {0}"
+msgstr "水平达到 {0} 起完全生效"
+
+#: TrainingMaps.cs
+msgid "already"
+msgstr "已达到"
+
+#: TrainingMaps.cs
+msgid "never"
+msgstr "无法达到"
+
+#: TrainingMaps.cs
+msgid "What Auto does today"
+msgstr "“自动”今天的安排"
+
+#: TrainingMaps.cs
+msgid "What is practised today"
+msgstr "今天练习的地图"
+
+#: TrainingMaps.cs
+msgid "Your main team needs five players before maps can be practised."
+msgstr "你的主力队需要有五名选手才能练习地图。"
+
+#: TrainingMaps.cs
+msgid "practised every day until you change it"
+msgstr "每天练习，直到你更改"
+
+#: TrainingMaps.cs
+msgid "You can tick up to three maps."
+msgstr "最多可勾选三张地图。"
+
+#: TrainingMaps.cs
+msgid "A fourth tick takes the place of the first."
+msgstr "勾选第四张会取代第一张。"
+
+#: TrainingMaps.cs
+msgid "your only selected map"
+msgstr "你唯一勾选的地图"
+
+#: TrainingMaps.cs
+msgid "not in the pool, but a place is free"
+msgstr "不在图池内，但有空位"
+
+#. {0} = inPool
+#: TrainingMaps.cs
+msgid "your only selected map in the pool"
+msgid_plural "lowest of your {0} selected maps in the pool"
+msgstr[0] "图池内已勾选的 {0} 张地图中水平最低"
+
+#: TrainingMaps.cs
+msgid "waits until it is among the three lowest"
+msgid_plural "wait until they are among the three lowest"
+msgstr[0] "等待，直到进入水平最低的三张之列"
+
+#: TrainingMaps.cs
+msgid "waits, as the lowest maps in the pool go first"
+msgid_plural "wait, as the lowest maps in the pool go first"
+msgstr[0] "等待，因为图池内水平最低的地图优先"
+
+#: TrainingMaps.cs
+msgid "your 1st pick"
+msgstr "你的第一选择"
+
+#: TrainingMaps.cs
+msgid "your pick"
+msgstr "你的选择"
+
+#: TrainingMaps.cs
+msgid "lowest of the other maps"
+msgstr "其他地图中水平最低"
+
+#: TrainingMaps.cs
+msgid "second lowest of the other maps"
+msgstr "其他地图中水平第二低"
+
+#: TrainingMaps.cs
+msgid "third lowest of the other maps"
+msgstr "其他地图中水平第三低"
+
+#: TrainingMaps.cs
+msgid "rests, as more practice adds nothing in a match"
+msgid_plural "rest, as more practice adds nothing in a match"
+msgstr[0] "暂停，因为再练习对比赛也没有更多帮助"
+
+#: TrainingMaps.cs
+msgid "You have no picks yet, so the lowest maps have their turn."
+msgstr "你还没有“选择”的地图，因此轮到水平最低的地图。"
+
+#: TrainingMaps.cs
+msgid "lowest map in the pool"
+msgstr "图池内水平最低的地图"
+
+#: TrainingMaps.cs
+msgid "Chosen again every day, banned maps last."
+msgstr "每天重新选定，禁用的地图排在最后。"
+
+#: TrainingMaps.cs
+msgid "second lowest"
+msgstr "水平第二低"
+
+#: TrainingMaps.cs
+msgid "third lowest"
+msgstr "水平第三低"
+
+#. {0} = come
+#: TrainingMaps.cs
+msgid "{0} since today"
+msgstr "{0}，今天起"
+
+#. {0} = come, {1} = leave
+#: TrainingMaps.cs
+msgid "{0} for {1} since today"
+msgstr "{0} 取代 {1}，今天起"
+
+#. {0} = freePicks
+#: TrainingMaps.cs
+msgid "1 pick"
+msgid_plural "{0} picks"
+msgstr[0] "{0} 个选择"
+
+#. {0} = freeBans
+#: TrainingMaps.cs
+msgid "1 ban"
+msgid_plural "{0} bans"
+msgstr[0] "{0} 个禁用"
+
+#: TrainingMaps.cs
+msgid "Your picks and bans"
+msgstr "你的选择和禁用"
+
+#: TrainingMaps.cs
+msgid "all picks and bans are used"
+msgstr "选择和禁用均已用完"
+
+#. {0} = picks, {1} = bans
+#: TrainingMaps.cs
+msgid "{0} and {1} still free"
+msgstr "还剩 {0}和 {1}"
+
+#: TrainingMaps.cs
+msgid "None yet. Click a map in the table to pick or ban it."
+msgstr "暂无。点击表格中的地图即可选择或禁用。"
+
+#: TrainingMaps.cs
+msgid "Choice"
+msgstr "选择/禁用"
+
+#. {0} = bonus
+#: TrainingMaps.cs
+msgid "{0} as 1st pick"
+msgstr "作为第一选择 {0}"
+
+#: TrainingMaps.cs
+msgid "practice only"
+msgstr "仅练习"
+
+#. {0} = first.Value
+#: TrainingMaps.cs
+msgid "1st pick and practice, {0}"
+msgstr "第一选择加练习，{0}"
+
+#. {0} = count
+#: TrainingOverview.cs
+msgid "1 recommendation"
+msgid_plural "{0} recommendations"
+msgstr[0] "{0} 条建议"
+
+#: TrainingOverview.cs
+msgid "Recommendation"
+msgstr "建议"
+
+#: TrainingOverview.cs TrainingPage.cs
+msgid "Now"
+msgstr "当前"
+
+#: TrainingOverview.cs TrainingPage.cs
+msgid "After"
+msgstr "之后"
+
+#. {0} = RoleOf(player)
+#: TrainingOverview.cs
+msgid "Academy, {0}"
+msgstr "青训营，{0}"
+
+#: TrainingOverview.cs
+msgid "Leaves it out until something changes."
+msgstr "在情况变化前不再显示。"
+
+#: TrainingOverview.cs
+msgid "nothing to do"
+msgstr "无事可做"
+
+#. {0} = advice.About.Count
+#: TrainingOverview.cs
+msgid "1 skill"
+msgid_plural "{0} skills"
+msgstr[0] "{0} 项技能"
+
+#: TrainingOverview.cs TrainingPlayers.cs
+msgid "Apply"
+msgstr "应用"
+
+#: TrainingOverview.cs
+msgid "Auto applies the coach's from tomorrow"
+msgstr "“自动”将从明天起应用教练的建议"
+
+#: TrainingOverview.cs
+msgid "Auto applies the psychologist's from tomorrow"
+msgstr "“自动”将从明天起应用心理学家的建议"
+
+#: TrainingOverview.cs
+msgid "Auto applies the physiotherapist's from tomorrow"
+msgstr "“自动”将从明天起应用理疗师的建议"
+
+#: TrainingOverview.cs
+msgid "Auto applies those of the ticked trainers from tomorrow"
+msgstr "“自动”将从明天起应用已勾选教练组成员的建议"
+
+#. {0} = unlocked
+#: TrainingOverview.cs
+msgid "Apply all {0}"
+msgstr "全部应用（{0}）"
+
+#: TrainingOverview.cs
+msgid "Players you have locked keep their plans."
+msgstr "你锁定的选手会保留原计划。"
+
+#: TrainingOverview.cs
+msgid "Undo"
+msgstr "撤销"
+
+#. {0} = day, {1} = plans
+#: TrainingOverview.cs
+msgid "Last applied on {0}: 1 plan"
+msgid_plural "Last applied on {0}: {1} plans"
+msgstr[0] "上次应用于 {0}：{1} 份计划"
+
+#: TrainingOverview.cs
+msgid "Change in a month without days off, after decay"
+msgstr "无休息日时一个月的变化，已扣除衰减"
+
+#. {0} = KindOf(job)
+#: TrainingOverview.cs
+msgid "{0} plans"
+msgstr "{0}计划"
+
+#. {0} = NameOf(TrainingAdvice.GoalOf(someone))
+#: TrainingOverview.cs
+msgid "Goal: {0}"
+msgstr "目标：{0}"
+
+#: TrainingOverview.cs
+msgid "All skills"
+msgstr "全部技能"
+
+#: TrainingOverview.cs
+msgid "Why"
+msgstr "原因"
+
+#: TrainingOverview.cs TrainingPlayers.cs
+msgid "Automatic training"
+msgstr "自动训练"
+
+#. {0} = on, {1} = TrainingAuto.Trainers.Count + 1
+#: TrainingOverview.cs
+msgid "runs on every day that passes, {0} of {1} on"
+msgstr "每过一天运行一次，已开启 {0}/{1}"
+
+#: TrainingOverview.cs TrainingPage.cs
+msgid "Auto"
+msgstr "自动"
+
+#: TrainingOverview.cs
+msgid "How"
+msgstr "方式"
+
+#: TrainingOverview.cs
+msgid "Last change"
+msgstr "上次更改"
+
+#. {0} = KindOf(auto.Role)
+#: TrainingOverview.cs
+msgid "{0}, all players"
+msgstr "{0}，全部选手"
+
+#: TrainingOverview.cs TrainingPlayers.cs
+msgid "Search"
+msgstr "搜索"
+
+#: TrainingOverview.cs
+msgid "Map practice"
+msgstr "地图练习"
+
+#: TrainingOverview.cs
+msgid "Locked, left alone by automatic training"
+msgstr "已锁定，自动训练不会改动"
+
+#: TrainingOverview.cs
+msgid "banned"
+msgstr "已禁用"
+
+#: TrainingOverview.cs
+msgid "A day"
+msgstr "每天"
+
+#. Column title, at most 24 letters
+#: TrainingOverview.cs WinRecord.cs
+msgid "Win chance"
+msgstr "获胜概率"
+
+#: TrainingOverview.cs
+msgid "not in the pool"
+msgstr "不在图池内"
+
+#. Option in the menu
+#: TrainingPage.cs
+msgid "New Training page"
+msgstr "新版训练页面"
+
+#. Explanation under an option
+#: TrainingPage.cs
+msgid "Recommends plans and says why, keeps them up to date by itself if you want, and shows all skills of a player side by side. Turn it off to get the game's own page back."
+msgstr "为计划提供建议并说明原因，可按你的意愿自动保持计划更新，并将选手的所有技能并排显示。关闭后恢复游戏自带的页面。"
+
+#. Option in the menu
+#: TrainingPage.cs
+msgid "Training forecast"
+msgstr "训练预测"
+
+#. Choice in the options menu, at most 28 letters
+#: TrainingPage.cs
+msgid "Words"
+msgstr "文字"
+
+#. Choice in the options menu, at most 28 letters
+#: TrainingPage.cs
+msgid "Exact numbers"
+msgstr "精确数值"
+
+#. Explanation under an option
+#: TrainingPage.cs
+msgid "How the Training page shows what a month brings. Exact numbers also give away how much a player can still grow, which the game keeps secret."
+msgstr "训练页面如何显示一个月的训练效果。精确数值还会透露选手还能成长多少，而游戏对此是保密的。"
+
+#: TrainingPage.cs
+msgid "IGL"
+msgstr "IGL"
+
+#: TrainingPage.cs
+msgid "Entry"
+msgstr "Entry"
+
+#: TrainingPage.cs
+msgid "Second AWPer"
+msgstr "第二 AWPer"
+
+#: TrainingPage.cs
+msgid "No role yet"
+msgstr "暂无角色"
+
+#: TrainingPage.cs
+msgid "an IGL"
+msgstr "IGL"
+
+#: TrainingPage.cs
+msgid "an AWPer"
+msgstr "AWPer"
+
+#: TrainingPage.cs
+msgid "an entry player"
+msgstr "Entry"
+
+#: TrainingPage.cs
+msgid "a lurker"
+msgstr "Lurker"
+
+#: TrainingPage.cs
+msgid "a support player"
+msgstr "Support"
+
+#: TrainingPage.cs
+msgid "a second AWPer"
+msgstr "第二 AWPer"
+
+#: TrainingPage.cs
+msgid "a rifler"
+msgstr "Rifler"
+
+#: TrainingPage.cs
+msgid "this player"
+msgstr "该选手"
+
+#: TrainingPage.cs
+msgid "Psychologist"
+msgstr "心理学家"
+
+#: TrainingPage.cs
+msgid "Physiotherapist"
+msgstr "理疗师"
+
+#: TrainingPage.cs
+msgid "Technical"
+msgstr "技术"
+
+#: TrainingPage.cs
+msgid "Mental"
+msgstr "心理"
+
+#: TrainingPage.cs
+msgid "Physical"
+msgstr "体能"
+
+#: TrainingPage.cs
+msgid "technical"
+msgstr "技术"
+
+#: TrainingPage.cs
+msgid "mental"
+msgstr "心理"
+
+#: TrainingPage.cs
+msgid "physical"
+msgstr "体能"
+
+#: TrainingPage.cs
+msgid "All-round"
+msgstr "全面"
+
+#: TrainingPage.cs
+msgid "Long career"
+msgstr "长久生涯"
+
+#: TrainingPage.cs
+msgid "Hold"
+msgstr "保持"
+
+#: TrainingPage.cs
+msgid "Best for role"
+msgstr "最适合角色"
+
+#: TrainingPage.cs
+msgid "Weakest skills"
+msgstr "最弱的技能"
+
+#: TrainingPage.cs
+msgid "Best for the role"
+msgstr "最适合角色"
+
+#: TrainingPage.cs
+msgid "Fill empty plans"
+msgstr "补全空白计划"
+
+#: TrainingPage.cs
+msgid "Always the three weakest skills, also in your own plans."
+msgstr "始终训练最弱的三项技能，你自己的计划也不例外。"
+
+#: TrainingPage.cs
+msgid "Always what is best for the role or the goal, also in your own plans."
+msgstr "始终训练最适合角色或目标的技能，你自己的计划也不例外。"
+
+#: TrainingPage.cs
+msgid "Fills empty places, also in your own plans. The skills you chose stay."
+msgstr "补全空位，你自己的计划也不例外。你选定的技能会保留。"
+
+#: TrainingPage.cs
+msgid "For my picks"
+msgstr "按我的选择"
+
+#: TrainingPage.cs
+msgid "Lowest maps"
+msgstr "水平最低的地图"
+
+#: TrainingPage.cs
+msgid "Selected maps"
+msgstr "勾选的地图"
+
+#. {0} = until
+#: TrainingPage.cs
+msgid "Injured until {0}"
+msgstr "受伤至 {0}"
+
+#. {0} = until
+#: TrainingPage.cs
+msgid "Ill until {0}"
+msgstr "生病至 {0}"
+
+#. {0} = until
+#: TrainingPage.cs
+msgid "On vacation until {0}"
+msgstr "休假至 {0}"
+
+#. {0} = until
+#: TrainingPage.cs
+msgid "At an event until {0}"
+msgstr "参加活动至 {0}"
+
+#: TrainingPage.cs
+msgid "Injured"
+msgstr "受伤"
+
+#: TrainingPage.cs
+msgid "Ill"
+msgstr "生病"
+
+#: TrainingPage.cs
+msgid "On vacation"
+msgstr "休假中"
+
+#: TrainingPage.cs
+msgid "At an event"
+msgstr "参加活动"
+
+#: TrainingPage.cs
+msgid "Morale too low"
+msgstr "士气过低"
+
+#. {0} = lead, {1} = kind
+#: TrainingPage.cs
+msgid "{0}: {1} plans rest."
+msgstr "{0}：{1}计划暂停。"
+
+#. {0} = lead, {1} = kind, {2} = days
+#: TrainingPage.cs
+msgid "{0}: {1} plans rest for 1 day."
+msgid_plural "{0}: {1} plans rest for {2} days."
+msgstr[0] "{0}：{1}计划暂停 {2} 天。"
+
+#. {0} = lead
+#. {0} = About(absence)
+#: TrainingPage.cs TrainingPlayers.cs
+msgid "{0}: every plan rests."
+msgstr "{0}：所有计划暂停。"
+
+#. {0} = lead, {1} = days
+#: TrainingPage.cs
+msgid "{0}: every plan rests for 1 day."
+msgid_plural "{0}: every plan rests for {1} days."
+msgstr[0] "{0}：所有计划暂停 {1} 天。"
+
+#. {0} = what, {1} = come
+#: TrainingPage.cs
+msgid "No {0} plan yet: {1} fits best."
+msgid_plural "No {0} plan yet: {1} fit best."
+msgstr[0] "暂无{0}计划：{1}最合适。"
+
+#. {0} = what, {1} = come
+#: TrainingPage.cs
+msgid "Empty {0} slot: {1} fits best."
+msgid_plural "Empty {0} slots: {1} fit best."
+msgstr[0] "{0}计划有空位：{1}最合适。"
+
+#: TrainingPage.cs
+msgid "The plan is from before the new role."
+msgstr "该计划制定于更换角色之前。"
+
+#. {0} = come, {1} = leave
+#: TrainingPage.cs
+msgid "New role, old plan: {0} instead of {1}."
+msgstr "新角色，旧计划：用{0}代替{1}。"
+
+#. {0} = spared
+#: TrainingPage.cs
+msgid "{0} declines more slowly then."
+msgid_plural "{0} decline more slowly then."
+msgstr[0] "这样{0}会下降得更慢。"
+
+#. {0} = come, {1} = spared
+#: TrainingPage.cs
+msgid "{0}: {1} declines more slowly then."
+msgid_plural "{0}: {1} decline more slowly then."
+msgstr[0] "{0}：这样{1}会下降得更慢。"
+
+#. {0} = full
+#: TrainingPage.cs
+msgid "{0} is full at 20."
+msgid_plural "{0} are full at 20."
+msgstr[0] "{0}已达上限 20。"
+
+#. {0} = come, {1} = full
+#: TrainingPage.cs
+msgid "{0}: {1} is full at 20."
+msgid_plural "{0}: {1} are full at 20."
+msgstr[0] "{0}：{1}已达上限 20。"
+
+#. {0} = name
+#: TrainingPage.cs
+msgid "It fits the goal {0} better."
+msgid_plural "They fit the goal {0} better."
+msgstr[0] "更符合“{0}”目标。"
+
+#. {0} = come, {1} = name, {2} = leave
+#: TrainingPage.cs
+msgid "{0} fits the goal {1} better than {2}."
+msgid_plural "{0} fit the goal {1} better than {2}."
+msgstr[0] "{0}比{2}更符合“{1}”目标。"
+
+#. {0} = forRole
+#: TrainingPage.cs
+msgid "It counts most for {0}."
+msgstr "对 {0} 最重要。"
+
+#. {0} = come, {1} = leave, {2} = forRole
+#: TrainingPage.cs
+msgid "{0} instead of {1}: it counts most for {2}."
+msgstr "用{0}代替{1}：对 {2} 最重要。"
+
+#. {0} = forRole
+#: TrainingPage.cs
+msgid "It counts more for {0}."
+msgid_plural "They count more for {0}."
+msgstr[0] "对 {0} 更重要。"
+
+#. {0} = come, {1} = forRole, {2} = leave
+#: TrainingPage.cs
+msgid "{0} counts more for {1} than {2}."
+msgid_plural "{0} count more for {1} than {2}."
+msgstr[0] "对 {1} 来说，{0}比{2}更重要。"
+
+#. {0} = productivity
+#: TrainingPage.cs
+msgid "{0} speeds up all training."
+msgstr "{0}能加快所有训练。"
+
+#. {0} = come, {1} = leave, {2} = productivity
+#: TrainingPage.cs
+msgid "{0} instead of {1}: {2} speeds up all training."
+msgstr "用{0}代替{1}：{2}能加快所有训练。"
+
+#: TrainingPage.cs
+msgid "Better over the next half year."
+msgstr "未来半年内效果更好。"
+
+#. {0} = come, {1} = leave
+#: TrainingPage.cs
+msgid "{0} instead of {1}: better over the next half year."
+msgstr "用{0}代替{1}：未来半年内效果更好。"
+
+#. {0} = until
+#: TrainingPage.cs
+msgid "away until {0}"
+msgstr "{0} 前不在"
+
+#: TrainingPage.cs TrainingPlayers.cs
+msgid "away"
+msgstr "不在"
+
+#: TrainingPage.cs
+msgid "from tomorrow"
+msgstr "从明天起"
+
+#. {0} = day, {1} = note.Count
+#: TrainingPage.cs
+msgid "{0}, 1 map"
+msgid_plural "{0}, {1} maps"
+msgstr[0] "{0}，{1} 张图"
+
+#. {0} = day, {1} = note.Count
+#: TrainingPage.cs
+msgid "{0}, 1 plan"
+msgid_plural "{0}, {1} plans"
+msgstr[0] "{0}，{1} 份计划"
+
+#. {0} = 0.2
+#: TrainingPage.cs
+msgid "Fast: {0} or more in a month"
+msgstr "快：一个月 {0} 或以上"
+
+#. {0} = 0.1
+#: TrainingPage.cs
+msgid "Steady: from {0} in a month"
+msgstr "稳步：一个月 {0} 起"
+
+#. {0} = 0.02
+#: TrainingPage.cs
+msgid "Slow: from {0} in a month"
+msgstr "慢：一个月 {0} 起"
+
+#: TrainingPage.cs
+msgid "Holds: hardly any change in a month"
+msgstr "保持：一个月内几乎没有变化"
+
+#: TrainingPage.cs
+msgid "Declines: it loses more in a month than it gains"
+msgstr "下降：一个月内减少的比增加的多"
+
+#. {0} = -0.025
+#: TrainingPage.cs
+msgid "Declines fast: {0} or worse in a month"
+msgstr "快速下降：一个月 {0} 或更低"
+
+#: TrainingPage.cs TrainingPlayers.cs
+msgid "Value"
+msgstr "数值"
+
+#: TrainingPage.cs TrainingPlayers.cs
+msgid "For the role"
+msgstr "角色重要度"
+
+#: TrainingPage.cs
+msgid "in"
+msgstr "加入"
+
+#: TrainingPage.cs
+msgid "out"
+msgstr "移出"
+
+#: TrainingPage.cs
+msgid "protected"
+msgstr "受保护"
+
+#. {0} = more
+#: TrainingPage.cs
+msgid "and 1 more skill"
+msgid_plural "and {0} more skills"
+msgstr[0] "及另外 {0} 项技能"
+
+#: TrainingPage.cs
+msgid "your main team needs five players before maps can be practised"
+msgstr "你的主力队需要有五名选手才能练习地图"
+
+#. {0} = gain
+#: TrainingPage.cs
+msgid "tick up to three maps to practise; a practised map gains {0} a day before its loss"
+msgstr "最多勾选三张地图进行练习；练习的地图每天提升 {0}，未扣除衰减"
+
+#: TrainingPage.cs
+msgid "tick up to three maps to practise"
+msgstr "最多勾选三张地图进行练习"
+
+#. {0} = gain
+#: TrainingPage.cs
+msgid "your picks first, then the lowest maps; a practised map gains {0} a day before its loss"
+msgstr "先练习你的选择，然后是水平最低的地图；练习的地图每天提升 {0}，未扣除衰减"
+
+#: TrainingPage.cs
+msgid "your picks first, then the lowest maps"
+msgstr "先练习你的选择，然后是水平最低的地图"
+
+#. {0} = gain
+#: TrainingPage.cs
+msgid "the three lowest maps are practised each day; a practised map gains {0} a day before its loss"
+msgstr "每天练习水平最低的三张地图；练习的地图每天提升 {0}，未扣除衰减"
+
+#: TrainingPage.cs
+msgid "the three lowest maps are practised each day"
+msgstr "每天练习水平最低的三张地图"
+
+#. {0} = gain
+#: TrainingPage.cs
+msgid "tick any maps, the three lowest in the pool are practised each day; a practised map gains {0} a day before its loss"
+msgstr "可勾选任意地图，每天练习其中图池内水平最低的三张；练习的地图每天提升 {0}，未扣除衰减"
+
+#: TrainingPage.cs
+msgid "tick any maps, the three lowest in the pool are practised each day"
+msgstr "可勾选任意地图，每天练习其中图池内水平最低的三张"
+
+#. {0} = MapPractice.Average
+#: TrainingPage.cs
+msgid "<b><color=#ffffff>|</color></b> your average, {0}%"
+msgstr "<b><color=#ffffff>|</color></b> 你的平均水平，{0}%"
+
+#: TrainingPlayers.cs
+msgid "You have no players yet."
+msgstr "你还没有选手。"
+
+#: TrainingPlayers.cs
+msgid "Starters"
+msgstr "首发"
+
+#: TrainingPlayers.cs
+msgid "Bench"
+msgstr "替补"
+
+#: TrainingPlayers.cs
+msgid "Tips"
+msgstr "建议"
+
+#: TrainingPlayers.cs
+msgid "injured"
+msgstr "受伤"
+
+#: TrainingPlayers.cs
+msgid "ill"
+msgstr "生病"
+
+#: TrainingPlayers.cs
+msgid "low morale"
+msgstr "士气低"
+
+#: TrainingPlayers.cs
+msgid "growing"
+msgstr "成长中"
+
+#: TrainingPlayers.cs
+msgid "declining"
+msgstr "下降中"
+
+#: TrainingPlayers.cs
+msgid "holding"
+msgstr "保持"
+
+#: TrainingPlayers.cs
+msgid "Change in a month without days off, after decay. Ticks count from tomorrow."
+msgstr "无休息日时一个月的变化，已扣除衰减。勾选从明天起生效。"
+
+#: TrainingPlayers.cs
+msgid "A month"
+msgstr "一个月"
+
+#: TrainingPlayers.cs
+msgid "If ticked"
+msgstr "勾选后"
+
+#: TrainingPlayers.cs
+msgid "nobody, trains alone at half speed"
+msgstr "无人，以一半速度独自训练"
+
+#. {0} = FullName(trainer), {1} = until
+#: TrainingPlayers.cs
+msgid "{0}, away until {1}"
+msgstr "{0}，{1} 前不在"
+
+#. {0} = FullName(trainer)
+#: TrainingPlayers.cs
+msgid "{0}, away"
+msgstr "{0}，不在"
+
+#. {0} = Training.PlanSize, {1} = Training.PlanSize
+#: TrainingPlayers.cs
+msgid "{0} of {1}, untick one first"
+msgstr "已勾选 {0}/{1}，请先取消一个"
+
+#. {0} = MoodOf(player)
+#: TrainingPlayers.cs
+msgid "Active, {0}"
+msgstr "训练中，{0}"
+
+#: TrainingPlayers.cs
+msgid "crushed"
+msgstr "崩溃"
+
+#: TrainingPlayers.cs
+msgid "burnt out"
+msgstr "倦怠"
+
+#: TrainingPlayers.cs
+msgid "irritated"
+msgstr "烦躁"
+
+#: TrainingPlayers.cs
+msgid "depressed"
+msgstr "沮丧"
+
+#: TrainingPlayers.cs
+msgid "nervous"
+msgstr "紧张"
+
+#: TrainingPlayers.cs
+msgid "focused"
+msgstr "专注"
+
+#: TrainingPlayers.cs
+msgid "happy"
+msgstr "开心"
+
+#: TrainingPlayers.cs
+msgid "motivated"
+msgstr "有干劲"
+
+#: TrainingPlayers.cs
+msgid "charged"
+msgstr "活力充沛"
+
+#: TrainingPlayers.cs
+msgid "calm"
+msgstr "平静"
+
+#: TrainingPlayers.cs
+msgid "Starting five"
+msgstr "首发五人"
+
+#: TrainingPlayers.cs
+msgid "Fully grown"
+msgstr "已完全成长"
+
+#: TrainingPlayers.cs
+msgid "A little room to grow"
+msgstr "还有少许成长空间"
+
+#: TrainingPlayers.cs
+msgid "Much room to grow"
+msgstr "成长空间很大"
+
+#: TrainingPlayers.cs
+msgid "Goal"
+msgstr "目标"
+
+#: TrainingPlayers.cs
+msgid "Lock: automatic training leaves this player alone"
+msgstr "锁定：自动训练不会改动该选手"
+
+#: TrainingPlayers.cs
+msgid "The skills that count for a player without a role."
+msgstr "对没有角色的选手重要的技能。"
+
+#: TrainingPlayers.cs
+msgid "Endurance and Productivity first, and then the role."
+msgstr "先是耐力和效率，然后是角色。"
+
+#: TrainingPlayers.cs
+msgid "Loses as little as possible of what counts for the role."
+msgstr "尽可能少损失对角色重要的技能。"
+
+#: TrainingPlayers.cs
+msgid "The skills whose training adds most to the rating in this role."
+msgstr "训练后对该角色评分提升最大的技能。"
+
+#: TrainingPlayers.cs
+msgid "Suggested plan"
+msgstr "建议的计划"
+
+#. {0} = all.Count
+#: TrainingPlayers.cs
+msgid "1 change"
+msgid_plural "{0} changes"
+msgstr[0] "{0} 处更改"
+
+#. {0} = InSentence(next.Trainer!.Value)
+#: TrainingPlayers.cs
+msgid "Show the {0} plan"
+msgstr "显示{0}计划"
+
+#. {0} = others[0]
+#: TrainingPlayers.cs
+msgid "{0} plan is right as it is."
+msgstr "{0}计划无需改动。"
+
+#. {0} = others[0], {1} = others[1]
+#: TrainingPlayers.cs
+msgid "{0} and {1} plans are right as they are."
+msgstr "{0}和{1}计划无需改动。"
+
+#: TrainingPlayers.cs
+msgid "What training brought"
+msgstr "训练带来的变化"
+
+#: TrainingPlayers.cs
+msgid "Recorded from today. The first changes show up in a few days."
+msgstr "从今天开始记录。几天后会出现首批变化。"
+
+#: TrainingPlayers.cs
+msgid "Skill"
+msgstr "技能"
+
+#: TrainingPlayers.cs
+msgid "Then"
+msgstr "当时"
+
+#: TrainingPlayers.cs
+msgid "Today"
+msgstr "今天"
+
+#: TrainingPlayers.cs
+msgid "Change"
+msgstr "变化"
 
 #. Title of a window
 #: Welcome.cs
@@ -4361,11 +5848,6 @@ msgstr "自 {2} 起已统计 {0} 场比赛。需满 {1} 场才能对比游戏预
 #: WinRecord.cs
 msgid "Your main team's matches since {0}. Expected is how many wins the game's chances add up to. A few matches can be far off by luck alone."
 msgstr "主力队自 {0} 以来的比赛。“预期胜场”是游戏给出的各场获胜概率之和。场次较少时，仅凭运气就可能产生很大偏差。"
-
-#. Column title, at most 24 letters
-#: WinRecord.cs
-msgid "Win chance"
-msgstr "获胜概率"
 
 #. Column title
 #: WinRecord.cs

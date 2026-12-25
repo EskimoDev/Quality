@@ -25,7 +25,7 @@ msgid "average {0}"
 msgstr "media {0}"
 
 #. Below a number, keep it short
-#: Averages.cs Home.cs MvpCard.cs PlayerInDepth.cs StatFilters.cs TopPlayerCards.cs
+#: Averages.cs CareerCard.cs Home.cs MvpCard.cs PlayerInDepth.cs StatFilters.cs TopPlayerCards.cs
 msgid "EMTV rating"
 msgstr "Rating EMTV"
 
@@ -49,7 +49,7 @@ msgstr "KAST"
 #. Column title, at most 7 letters
 #. Below a number, keep it short
 #. Column title, at most 8 letters
-#: Averages.cs HallOfFame.cs Home.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs TopPlayerCards.cs
+#: Averages.cs CareerCard.cs HallOfFame.cs Home.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs TopPlayerCards.cs
 msgid "K/D"
 msgstr "K/D"
 
@@ -78,7 +78,7 @@ msgstr "Assist-uri pe rundă"
 msgid "Opening kills per round"
 msgstr "Primele kill-uri pe rundă"
 
-#: Averages.cs PlayerCareer.cs PlayerInDepth.cs StatFilters.cs
+#: Averages.cs CareerCard.cs PlayerCareer.cs PlayerInDepth.cs StatFilters.cs
 msgid "Clutches won"
 msgstr "Clutch-uri câștigate"
 
@@ -93,17 +93,422 @@ msgstr "K/D la Majoruri și Tier 1"
 #. {0} = year - player.BirthDate.Year
 #. {0} = age
 #. {0} = player.Age
-#: CardParts.cs HallPlayer.cs StatisticsPage.cs
+#: CardParts.cs CareerCard.cs HallPlayer.cs StatisticsPage.cs
 msgid "Age {0}"
 msgstr "Vârstă: {0}"
 
 #. {0} = count
-#: CardParts.cs
+#. {0} = titles
+#: CardParts.cs CareerCard.cs CareerEmails.cs
 msgid "1 trophy"
 msgid_plural "{0} trophies"
 msgstr[0] "{0} trofeu"
 msgstr[1] "{0} trofee"
 msgstr[2] "{0} de trofee"
+
+#. {0} = names.Count - shown
+#. Button, at most 28 letters
+#. {0} = items.Count - count
+#. {0} = places.Count - most
+#. {0} = more
+#. {0} = found.Count - MostLines
+#. {0} = left
+#: CareerCard.cs ComingUp.cs HallPlayer.cs MvpCard.cs StopSkip.cs TopPlayerCards.cs
+msgid "and {0} more"
+msgstr "și încă {0}"
+
+#. {0} = career.Majors
+#. {0} = count
+#: CareerCard.cs CareerEmails.cs
+msgid "1 Major"
+msgid_plural "{0} Majors"
+msgstr[0] "{0} Major"
+msgstr[1] "{0} Majoruri"
+msgstr[2] "Major: {0}"
+
+#. {0} = career.MvpAwards
+#. {0} = awards.Count
+#. {0} = awards
+#. {0} = run.Earlier + 1
+#. {0} = count
+#: CareerCard.cs CareerEmails.cs MvpCard.cs TopPlayerCards.cs
+msgid "1 MVP award"
+msgid_plural "{0} MVP awards"
+msgstr[0] "{0} premiu MVP"
+msgstr[1] "{0} premii MVP"
+msgstr[2] "Premii MVP: {0}"
+
+#. {0} = top20
+#. {0} = top20.Count
+#: CareerCard.cs
+msgid "1 top 20 place"
+msgid_plural "{0} top 20 places"
+msgstr[0] "{0} loc top 20"
+msgstr[1] "{0} locuri top 20"
+msgstr[2] "Locuri top 20: {0}"
+
+#. {0} = seasons
+#: CareerCard.cs CareerEmails.cs
+msgid "1 season"
+msgid_plural "{0} seasons"
+msgstr[0] "{0} sezon"
+msgstr[1] "{0} sezoane"
+msgstr[2] "Sezoane: {0}"
+
+#. {0} = numbers.Maps
+#. {0} = season.Maps ?? 0
+#. {0} = best.Maps
+#. {0} = maps
+#. {0} = season.All.Maps
+#. {0} = n
+#. {0} = award.Maps
+#: CareerCard.cs CareerEmails.cs HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs TopPlayerCards.cs
+msgid "1 map"
+msgid_plural "{0} maps"
+msgstr[0] "{0} hartă"
+msgstr[1] "{0} hărți"
+msgstr[2] "{0} de hărți"
+
+#. {0} = numbers.Kills
+#. {0} = run.Kills
+#: CareerCard.cs MvpCard.cs
+msgid "1 kill"
+msgid_plural "{0} kills"
+msgstr[0] "{0} kill"
+msgstr[1] "Kill-uri {0}"
+msgstr[2] "Kill-uri {0}"
+
+#. {0} = career.LastDay
+#: CareerCard.cs
+msgid "Last day: {0}"
+msgstr "Ultima zi: {0}"
+
+#. {0} = first
+#: CareerCard.cs
+msgid "Since {0}"
+msgstr "Din {0}"
+
+#: CareerCard.cs
+msgid "Next: coach"
+msgstr "Apoi: antrenor"
+
+#: CareerCard.cs
+msgid "Next: analyst"
+msgstr "Apoi: analist"
+
+#: CareerCard.cs
+msgid "Last club"
+msgstr "Ultimul club"
+
+#: CareerCard.cs HallOfFame.cs HallPlayer.cs
+msgid "Best season"
+msgstr "Cel mai bun sezon"
+
+#. {0} = count
+#: CareerCard.cs
+msgid "Only 1 map, too few to be the best season."
+msgid_plural "Only {0} maps, too few to be the best season."
+msgstr[0] "Doar {0} hartă, prea puțin pentru cel mai bun sezon."
+msgstr[1] "Doar {0} hărți, prea puține pentru cel mai bun sezon."
+msgstr[2] "Doar {0} de hărți, prea puține pentru cel mai bun sezon."
+
+#. {0} = seasons
+#: CareerCard.cs
+msgid "1 season on record"
+msgid_plural "{0} seasons on record"
+msgstr[0] "{0} sezon cunoscut"
+msgstr[1] "{0} sezoane cunoscute"
+msgstr[2] "Sezoane cunoscute: {0}"
+
+#. {0} = clubs
+#: CareerCard.cs
+msgid "1 club"
+msgid_plural "{0} clubs"
+msgstr[0] "{0} club"
+msgstr[1] "{0} cluburi"
+msgstr[2] "Cluburi: {0}"
+
+#. {0} = loans
+#: CareerCard.cs
+msgid "a loan"
+msgid_plural "{0} loans"
+msgstr[0] "{0} împrumut"
+msgstr[1] "{0} împrum."
+msgstr[2] "{0} împrum."
+
+#. {0} = text, {1} = lent
+#. {0} = string.Join(", ", facts.SkipLast(1)), {1} = facts[^1]
+#. {0} = string.Join(", ", names.Take(names.Count - 1)), {1} = names[^1]
+#: CareerCard.cs CareerEmails.cs TrainingPage.cs
+msgid "{0} and {1}"
+msgstr "{0} și {1}"
+
+#: CareerCard.cs
+msgid "Some years are missing."
+msgstr "Lipsesc unii ani."
+
+#: CareerCard.cs
+msgid "MVP award"
+msgstr "premiu MVP"
+
+#: CareerCard.cs
+msgid "Top 20 place"
+msgstr "Loc în top 20"
+
+#: CareerCard.cs
+msgid "Higher step: better EMTV rating."
+msgstr "Treaptă mai sus: rating EMTV mai bun."
+
+#. {0} = career.Since
+#: CareerCard.cs
+msgid "On record since {0}."
+msgstr "Date cunoscute din {0}."
+
+#. {0} = loan.To
+#: CareerCard.cs
+msgid "Loan until {0}"
+msgstr "Împrumut până: {0}"
+
+#: CareerCard.cs
+msgid "Loan"
+msgstr "Împrumut"
+
+#. {0} = career.Since ?? start.Year
+#. {0} = career.Since ?? p.To.Year
+#. {0} = day
+#. {0} = start!.Value.Day
+#: CareerCard.cs TrainingMaps.cs TrainingPlayers.cs
+msgid "since {0}"
+msgstr "din {0}"
+
+#. {0} = stay.To
+#. {0} = p.To
+#: CareerCard.cs
+msgid "until {0}"
+msgstr "până în {0}"
+
+#. {0} = joined
+#: CareerCard.cs
+msgid "from {0}"
+msgstr "din {0}"
+
+#: CareerCard.cs PlayerCareer.cs StatisticsPage.cs
+msgid "Free agent"
+msgstr "Jucător liber"
+
+#: CareerCard.cs TeamPage.cs
+msgid "Trophies"
+msgstr "Trofee"
+
+#: CareerCard.cs HallOfFame.cs HallPlayer.cs StatFilters.cs Tournaments.cs
+msgid "Majors"
+msgstr "Majoruri"
+
+#: CareerCard.cs PlayerCareer.cs
+msgid "MVP awards"
+msgstr "Premii MVP"
+
+#. Option in the menu
+#. Column title, at most 6 letters
+#. Heading
+#. Column title, at most 8 letters
+#: CareerCard.cs HallOfFame.cs Home.cs MatchReport.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs TrainingOverview.cs TrainingPage.cs TrainingPlayers.cs
+msgid "Maps"
+msgstr "Hărți"
+
+#. {0} = seasons, {1} = team.Name
+#: CareerCard.cs
+msgid "1 season for {0}"
+msgid_plural "{0} seasons for {1}"
+msgstr[0] "{0} sezon la {1}"
+msgstr[1] "{0} sezoane la {1}"
+msgstr[2] "Sezoane la {1}: {0}"
+
+#. {0} = large, {1} = total
+#. {0} = (double)m.Won / m.Played, {1} = m.Played
+#. {0} = (double)map.Won / map.Played, {1} = map.Played
+#. {0} = m.Value.Won, {1} = m.Value.Played
+#. {0} = (double)part.Won / part.Played, {1} = part.Played
+#. {0} = _open + 1, {1} = pages
+#. {0} = plan.Count, {1} = Training.PlanSize
+#: CareerCard.cs Home.cs MatchReport.cs StatisticsPage.cs TacticResults.cs TrainingPlayers.cs
+msgid "{0} of {1}"
+msgstr "{0} din {1}"
+
+#: CareerCard.cs
+msgid "Title"
+msgstr "Titlu"
+
+#: CareerCard.cs HallPlayer.cs
+msgid "Honours"
+msgstr "Distincții"
+
+#. {0} = count
+#: CareerCard.cs
+msgid "{0} tier 1"
+msgstr "{0} Tier 1"
+
+#. {0} = count
+#: CareerCard.cs
+msgid "{0} tier 2"
+msgstr "{0} Tier 2"
+
+#: CareerCard.cs HallOfFame.cs HallPlayer.cs
+msgid "2nd"
+msgstr "Locul 2"
+
+#: CareerCard.cs TopPlayerCards.cs
+msgid "3rd"
+msgstr "Locul 3"
+
+#. {0} = tier, {1} = club
+#: CareerCard.cs
+msgid "{0}, won with {1} in the best season"
+msgstr "{0}, câștigat cu {1} în cel mai bun sezon"
+
+#. {0} = tier, {1} = club
+#: CareerCard.cs
+msgid "{0}, won with {1}"
+msgstr "{0}, câștigat cu {1}"
+
+#: CareerCard.cs HallOfFame.cs HallPlayer.cs MvpCard.cs MvpHome.cs PlayerStatisticsTab.cs
+msgid "MVP"
+msgstr "MVP"
+
+#. Column title, at most 10 letters
+#: CareerCard.cs HallOfFame.cs HallPlayer.cs PlayerCareer.cs
+msgid "Top 20"
+msgstr "Top 20"
+
+#. {0} = career.Since
+#: CareerCard.cs
+msgid "In numbers since {0}"
+msgstr "În cifre din {0}"
+
+#: CareerCard.cs
+msgid "The career in numbers"
+msgstr "Cariera în cifre"
+
+#: CareerCard.cs
+msgid "Kills"
+msgstr "Kill-uri"
+
+#: CareerCard.cs StatFilters.cs
+msgid "Maps won"
+msgstr "Hărți câștigate"
+
+#. {0} = Bold(won), {1} = numbers.Maps, {2} = Averages.Percent((double)won / numbers.Maps)
+#: CareerCard.cs
+msgid "{0} of {1}, {2}"
+msgstr "{0} din {1}, {2}"
+
+#: CareerCard.cs StatFilters.cs
+msgid "Headshots"
+msgstr "Headshot-uri"
+
+#. {0} = Bold(heads), {1} = numbers.Kills, {2} = Averages.Percent((double)heads / numbers.Kills)
+#: CareerCard.cs
+msgid "{0} of {1} kills, {2}"
+msgstr "{0}/{1} kill-uri, {2}"
+
+#: CareerCard.cs MvpCard.cs
+msgid "Best map"
+msgstr "Harta de top"
+
+#. {0} = name, {1} = share, {2} = maps
+#: CareerCard.cs
+msgid "{0} {1} won, {2}"
+msgstr "{0} {1} vict., {2}"
+
+#: CareerCard.cs
+msgid "Counts qualifiers too, unlike the other numbers here."
+msgstr "Include și calificările, spre deosebire de celelalte cifre de aici."
+
+#: CareerCard.cs
+msgid "Biggest transfer"
+msgstr "Cel mai mare transfer"
+
+#. {0} = price, {1} = seller.Name, {2} = year
+#: CareerCard.cs
+msgid "{0} from {1}, {2}"
+msgstr "{0} de la {1}, {2}"
+
+#. Email
+#. {0} = career.Nick
+#: CareerEmails.cs
+msgid "The career of {0}"
+msgstr "Cariera: {0}"
+
+#. Email
+#. {0} = career.Nick, {1} = first, {2} = last
+#: CareerEmails.cs
+msgid "The career of {0}, {1} – {2}"
+msgstr "Cariera: {0}, {1} – {2}"
+
+#. {0} = who, {1} = Emails.Link(last)
+#: CareerEmails.cs
+msgid "{0} (last club {1})"
+msgstr "{0} (ultimul club: {1})"
+
+#. {0} = who, {1} = age
+#: CareerEmails.cs
+msgid "{0} has retired at the age of {1}."
+msgstr "{0} s-a retras din activitate. Vârsta la retragere: {1}."
+
+#. {0} = who
+#: CareerEmails.cs
+msgid "{0} has retired."
+msgstr "{0} s-a retras din activitate."
+
+#. {0} = titles
+#: CareerEmails.cs
+msgid "1 Major title"
+msgid_plural "{0} Major titles"
+msgstr[0] "{0} titlu Major"
+msgstr[1] "{0} titluri Major"
+msgstr[2] "Titluri Major: {0}"
+
+#. {0} = career.Since, {1} = list
+#: CareerEmails.cs
+msgid "Since {0}: {1}."
+msgstr "{1}, din {0}."
+
+#. {0} = career.Since, {1} = list
+#: CareerEmails.cs
+msgid "On record since {0}: {1}."
+msgstr "{1}, date cunoscute din {0}."
+
+#. {0} = own, {1} = club
+#: CareerEmails.cs
+msgid "They played this map for {0}."
+msgid_plural "They played all {0} maps for {1}."
+msgstr[0] "A jucat {0} singură hartă, pentru {1}."
+msgstr[1] "A jucat toate cele {0} hărți pentru {1}."
+msgstr[2] "A jucat toate cele {0} de hărți pentru {1}."
+
+#. {0} = own, {1} = club
+#: CareerEmails.cs
+msgid "1 of those maps was for {0}."
+msgid_plural "{0} of those maps were for {1}."
+msgstr[0] "{0} dintre aceste hărți a fost jucată pentru {1}."
+msgstr[1] "{0} dintre aceste hărți au fost jucate pentru {1}."
+msgstr[2] "{0} dintre aceste hărți au fost jucate pentru {1}."
+
+#: CareerEmails.cs
+msgid "Some years of this career could not be read, so they are missing here."
+msgstr "Unii ani din această carieră nu au putut fi citiți, așa că lipsesc aici."
+
+#: CareerEmails.cs
+msgid "They carry on as a coach."
+msgstr "Își continuă cariera în antrenorat."
+
+#: CareerEmails.cs
+msgid "They carry on as an analyst."
+msgstr "Își continuă cariera în analiza de joc."
+
+#: CareerEmails.cs
+msgid "Dear Manager,"
+msgstr "Dragă manager,"
 
 #. Name of a page in the menu, at most 22 letters
 #. Option in the menu
@@ -424,13 +829,13 @@ msgstr "Echipă"
 
 #. Choice in the options menu, at most 28 letters
 #. Button, at most 28 letters
-#: Cheats.cs ContractWindow.cs Tournaments.cs
+#: Cheats.cs ContractWindow.cs Tournaments.cs TrainingOverview.cs
 msgid "Main team"
 msgstr "Principală"
 
 #. Choice in the options menu, at most 28 letters
 #. Button, at most 28 letters
-#: Cheats.cs ContractWindow.cs Tournaments.cs
+#: Cheats.cs ContractWindow.cs Tournaments.cs TrainingPlayers.cs
 msgid "Academy"
 msgstr "Academie"
 
@@ -560,7 +965,7 @@ msgstr "În mod normal, doar una dintre ele poate participa. Înscrie a doua ech
 msgid "Skip to date isn't a date the mod can read. Write it like 2026-08-31."
 msgstr "„Sari până la data” nu conține o dată pe care mod-ul o poate citi. Scrie-o ca 2026-08-31."
 
-#: Cheats.cs
+#: Cheats.cs TrainingPlayers.cs
 msgid "Off"
 msgstr "Oprit"
 
@@ -713,7 +1118,7 @@ msgstr "Zile în avans pentru rest"
 msgid "overdue"
 msgstr "termen depășit"
 
-#: ComingUp.cs Roster.cs
+#: ComingUp.cs Roster.cs TrainingMaps.cs TrainingOverview.cs
 msgid "today"
 msgstr "azi"
 
@@ -721,16 +1126,6 @@ msgstr "azi"
 #: ComingUp.cs
 msgid "Nothing runs out or starts soon."
 msgstr "Nimic nu expiră și nu începe în curând."
-
-#. Button, at most 28 letters
-#. {0} = items.Count - count
-#. {0} = places.Count - most
-#. {0} = more
-#. {0} = found.Count - MostLines
-#. {0} = left
-#: ComingUp.cs HallPlayer.cs MvpCard.cs StopSkip.cs TopPlayerCards.cs
-msgid "and {0} more"
-msgstr "și încă {0}"
 
 #. Title of a window
 #. Heading
@@ -1332,10 +1727,6 @@ msgid "1st"
 msgstr "Locul 1"
 
 #: HallOfFame.cs HallPlayer.cs
-msgid "2nd"
-msgstr "Locul 2"
-
-#: HallOfFame.cs HallPlayer.cs
 msgid "3rd-4th"
 msgstr "Locurile 3-4"
 
@@ -1353,17 +1744,13 @@ msgstr "Cei mai buni jucători"
 
 #. {0} = _entries.Count
 #. {0} = listed.Count
-#: HallOfFame.cs StatisticsPage.cs
+#. {0} = count
+#: HallOfFame.cs StatisticsPage.cs TrainingPlayers.cs
 msgid "1 player"
 msgid_plural "{0} players"
 msgstr[0] "{0} jucător"
 msgstr[1] "{0} jucători"
 msgstr[2] "{0} de jucători"
-
-#. Column title, at most 10 letters
-#: HallOfFame.cs HallPlayer.cs PlayerCareer.cs
-msgid "Top 20"
-msgstr "Top 20"
 
 #: HallOfFame.cs
 msgid "Older"
@@ -1378,7 +1765,7 @@ msgstr "puncte"
 msgid "rating"
 msgstr "rating"
 
-#: HallOfFame.cs StatisticsPage.cs
+#: HallOfFame.cs StatisticsPage.cs TrainingOverview.cs
 msgid "Player"
 msgstr "Jucător"
 
@@ -1388,21 +1775,9 @@ msgstr "Jucător"
 msgid "Points"
 msgstr "Puncte"
 
-#: HallOfFame.cs HallPlayer.cs
-msgid "Best season"
-msgstr "Cel mai bun sezon"
-
 #: HallOfFame.cs
 msgid "Best place"
 msgstr "Cel mai bun loc"
-
-#: HallOfFame.cs HallPlayer.cs MvpCard.cs MvpHome.cs PlayerStatisticsTab.cs
-msgid "MVP"
-msgstr "MVP"
-
-#: HallOfFame.cs HallPlayer.cs StatFilters.cs Tournaments.cs
-msgid "Majors"
-msgstr "Majoruri"
 
 #: HallOfFame.cs HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs Tournaments.cs
 msgid "Tier 1"
@@ -1418,14 +1793,6 @@ msgstr "Cel mai bun loc în Top 20 anual"
 #: HallOfFame.cs Home.cs LoanWatch.cs MatchReport.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
 msgid "Rating"
 msgstr "Rating"
-
-#. Option in the menu
-#. Column title, at most 6 letters
-#. Heading
-#. Column title, at most 8 letters
-#: HallOfFame.cs Home.cs MatchReport.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
-msgid "Maps"
-msgstr "Hărți"
 
 #: HallOfFame.cs StatisticsPage.cs
 msgid "Titles"
@@ -1467,12 +1834,13 @@ msgid "free agent"
 msgstr "jucător liber"
 
 #. {0} = entry.Name, {1} = age
-#: HallPlayer.cs
+#. {0} = FullName(person), {1} = person.Age
+#: HallPlayer.cs TrainingPage.cs
 msgid "{0}, age {1}"
 msgstr "{0}, vârsta {1}"
 
 #. Button, at most 28 letters
-#: HallPlayer.cs
+#: HallPlayer.cs TrainingOverview.cs TrainingPlayers.cs
 msgid "More info"
 msgstr "Mai multe informații"
 
@@ -1497,10 +1865,6 @@ msgstr "Locuri în top 20"
 #: HallPlayer.cs
 msgid "Results of {0}"
 msgstr "Rezultate în {0}"
-
-#: HallPlayer.cs
-msgid "Honours"
-msgstr "Distincții"
 
 #. Column title
 #: HallPlayer.cs MatchReport.cs PlayerStatisticsTab.cs TeamPage.cs TopPlayerCards.cs
@@ -1540,17 +1904,6 @@ msgstr "Sezonul {0}"
 #: HallPlayer.cs
 msgid "Best season: {0}"
 msgstr "Sezonul de vârf: {0}"
-
-#. {0} = season.All.Maps
-#. {0} = maps
-#. {0} = n
-#. {0} = award.Maps
-#: HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs TopPlayerCards.cs
-msgid "1 map"
-msgid_plural "{0} maps"
-msgstr[0] "{0} hartă"
-msgstr[1] "{0} hărți"
-msgstr[2] "{0} de hărți"
 
 #. {0} = HallOfFame.FullSeason
 #: HallPlayer.cs
@@ -1809,14 +2162,6 @@ msgstr "ADR"
 msgid "No maps played this year yet."
 msgstr "Nicio hartă jucată anul acesta încă."
 
-#. {0} = (double)m.Won / m.Played, {1} = m.Played
-#. {0} = (double)map.Won / map.Played, {1} = map.Played
-#. {0} = m.Value.Won, {1} = m.Value.Played
-#. {0} = (double)part.Won / part.Played, {1} = part.Played
-#: Home.cs MatchReport.cs StatisticsPage.cs TacticResults.cs
-msgid "{0} of {1}"
-msgstr "{0} din {1}"
-
 #. Explanation
 #. {0} = FullMaps, which is 20
 #: Home.cs
@@ -1950,7 +2295,7 @@ msgstr "Împrumutul începuse deja, așa că se numără de la o dată ulterioar
 msgid "{0} from {1}"
 msgstr "{0} din {1}"
 
-#: LoanWatch.cs
+#: LoanWatch.cs TrainingPlayers.cs
 msgid "Skills"
 msgstr "Abil."
 
@@ -2038,6 +2383,26 @@ msgstr "Majoruri, Tier 1 și ale mele"
 #: Mail.cs
 msgid "An email about the MVP when a tournament ends, with every map they played there. Mine are those your main team or academy takes part in, in any tier."
 msgstr "Un email despre MVP când se încheie un turneu, cu fiecare hartă pe care a jucat-o acolo. „Ale mele” sunt cele la care participă echipa ta principală sau academia, indiferent de tier."
+
+#. Option in the menu
+#: Mail.cs
+msgid "Career retrospectives"
+msgstr "Retrospective de carieră"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "My club, now or before"
+msgstr "Clubul meu, acum sau înainte"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "Mine, saved and big names"
+msgstr "Ai mei, salvați și nume mari"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "An email on a player's last day about their whole career. Mine are all who ever played for your club or academy. Big names have won a Major, two MVP awards from tier 1 up or a lot of other titles, or were in a yearly top 10. At most three of them a month."
+msgstr "Un email în ultima zi a unui jucător, despre toată cariera sa. „Ai mei” sunt toți cei care au jucat vreodată pentru clubul sau academia ta. „Nume mari” sunt cei care au câștigat un Major, două premii MVP de la Tier 1 în sus sau multe alte titluri ori au fost într-un top 10 al anului. Cel mult trei dintre ei pe lună."
 
 #. Option in the menu
 #: Mail.cs
@@ -2239,15 +2604,6 @@ msgstr "T{0}"
 msgid "First MVP award"
 msgstr "Primul premiu MVP"
 
-#. {0} = run.Earlier + 1
-#. {0} = count
-#: MvpCard.cs TopPlayerCards.cs
-msgid "1 MVP award"
-msgid_plural "{0} MVP awards"
-msgstr[0] "{0} premiu MVP"
-msgstr[1] "{0} premii MVP"
-msgstr[2] "Premii MVP: {0}"
-
 #. {0} = names
 #: MvpCard.cs
 msgid "Before: {0}"
@@ -2273,14 +2629,6 @@ msgstr[0] "{0} meci"
 msgstr[1] "{0} meciuri"
 msgstr[2] "Meciuri: {0}"
 
-#. {0} = run.Kills
-#: MvpCard.cs
-msgid "1 kill"
-msgid_plural "{0} kills"
-msgstr[0] "{0} kill"
-msgstr[1] "Kill-uri {0}"
-msgstr[2] "Kill-uri {0}"
-
 #. {0} = run.Deaths
 #: MvpCard.cs
 msgid "1 death"
@@ -2291,7 +2639,7 @@ msgstr[2] "{0} de morți"
 
 #. Column title
 #. Column title, at most 12 letters
-#: MvpCard.cs PlayerInDepth.cs TacticResults.cs
+#: MvpCard.cs PlayerInDepth.cs TacticResults.cs TrainingMaps.cs
 msgid "Map"
 msgstr "Hartă"
 
@@ -2304,10 +2652,6 @@ msgstr "Runde"
 #: MvpCard.cs
 msgid "Kills–deaths"
 msgstr "Kill-uri–morți"
-
-#: MvpCard.cs
-msgid "Best map"
-msgstr "Harta de top"
 
 #. {0} = who, {1} = club, {2} = run.Name
 #: MvpEmails.cs
@@ -2691,52 +3035,19 @@ msgid "You still have to equip a higher-level office. Quality checks the cost ag
 msgstr "Trebuie totuși să echipezi un birou de nivel superior. Quality compară costul cu bugetul pentru magazin. O promisiune încălcată scade moralul."
 
 #. Heading
-#: Options.cs
+#. Name of a page in the menu, at most 22 letters
+#: Options.cs TrainingPage.cs
 msgid "Training"
 msgstr "Antrenament"
 
-#. Option in the menu
+#. {0} = TrainingAuto.Trainers.Count(t => t.On.Value), {1} = TrainingAuto.Trainers.Count
 #: Options.cs
-msgid "Training plans"
-msgstr "Planuri de antrenament"
-
-#. Choice in the options menu, at most 28 letters
-#: Options.cs
-msgid "Fill empty plans"
-msgstr "Completează planurile goale"
-
-#. Choice in the options menu, at most 28 letters
-#: Options.cs
-msgid "Train weakest skills"
-msgstr "Cele mai slabe abilități"
-
-#. Choice in the options menu, at most 28 letters
-#: Options.cs
-msgid "Train skills for the role"
-msgstr "Abilitățile pentru rol"
-
-#. Choice in the options menu, at most 28 letters
-#: Options.cs
-msgid "Leave to me"
-msgstr "Lasă în seama mea"
-
-#. Explanation under an option
-#: Options.cs
-msgid "Covers both teams, for each trainer you employ. The last two keep every plan up to date, including ones you set yourself. Training for the role isn't proven to be better."
-msgstr "Se aplică ambelor echipe, pentru fiecare antrenor pe care îl ai. Ultimele două țin toate planurile la zi, inclusiv pe cele făcute de tine. Nu este dovedit că antrenamentul pentru rol e mai bun."
+msgid "Training plans: now on the Training page, under Automatic training. {0} of {1} trainers on."
+msgstr "Planuri de antrenament: acum pe pagina Antrenament, la „Antrenament automat”. Antrenori activi: {0} din {1}."
 
 #: Options.cs
 msgid "Defer the decision"
 msgstr "Amână decizia"
-
-#. Explanation
-#. {0} = plans
-#: Options.cs
-msgid "Set 1 training plan"
-msgid_plural "Set {0} training plans"
-msgstr[0] "{0} plan de antrenament stabilit"
-msgstr[1] "{0} planuri de antrenament stabilite"
-msgstr[2] "{0} de planuri de antrenament stabilite"
 
 #. Name of a page in the menu, at most 22 letters
 #: PageKeys.cs
@@ -2823,10 +3134,6 @@ msgid "Retired"
 msgstr "Retras"
 
 #: PlayerCareer.cs StatisticsPage.cs
-msgid "Free agent"
-msgstr "Jucător liber"
-
-#: PlayerCareer.cs StatisticsPage.cs
 msgid "Age"
 msgstr "Vârstă"
 
@@ -2846,10 +3153,6 @@ msgstr "Top 20, cel mai bun: #{0}"
 #: PlayerCareer.cs
 msgid "Top 20 of the year"
 msgstr "Top 20 al anului"
-
-#: PlayerCareer.cs
-msgid "MVP awards"
-msgstr "Premii MVP"
 
 #: PlayerCareer.cs
 msgid "Majors won"
@@ -3163,7 +3466,7 @@ msgid "The graph starts once there are two tournaments. Pick more events or a lo
 msgstr "Graficul apare de la două turnee în sus. Alege mai multe turnee sau o perioadă mai lungă."
 
 #. Heading
-#: Plugin.cs StatisticsPage.cs
+#: Plugin.cs StatisticsPage.cs TrainingOverview.cs TrainingPage.cs
 msgid "Players"
 msgstr "Jucători"
 
@@ -3463,11 +3766,11 @@ msgstr "Orientul Mijlociu și Africa de Nord (MENA)"
 msgid "Other"
 msgstr "Altele"
 
-#: ScoutWishes.cs
+#: ScoutWishes.cs TrainingPage.cs
 msgid "AWPer"
 msgstr "AWPer"
 
-#: ScoutWishes.cs
+#: ScoutWishes.cs TrainingPage.cs
 msgid "Rifler"
 msgstr "Rifler"
 
@@ -3475,11 +3778,11 @@ msgstr "Rifler"
 msgid "In-game leader"
 msgstr "IGL"
 
-#: ScoutWishes.cs
+#: ScoutWishes.cs TrainingPage.cs
 msgid "Support"
 msgstr "Support"
 
-#: ScoutWishes.cs
+#: ScoutWishes.cs TrainingPage.cs
 msgid "Lurker"
 msgstr "Lurker"
 
@@ -3568,15 +3871,7 @@ msgstr "Online"
 msgid "Automatic ({0})"
 msgstr "Automat ({0})"
 
-#: StatFilters.cs
-msgid "Headshots"
-msgstr "Headshot-uri"
-
-#: StatFilters.cs
-msgid "Maps won"
-msgstr "Hărți câștigate"
-
-#: StatisticsPage.cs TeamPage.cs
+#: StatisticsPage.cs TeamPage.cs TrainingPage.cs
 msgid "Overview"
 msgstr "Prezentare"
 
@@ -4029,7 +4324,7 @@ msgstr[2] "{0} ({1} de ori)"
 msgid "Nothing needed an answer."
 msgstr "Nimic nu a avut nevoie de răspuns."
 
-#: TacticResults.cs
+#: TacticResults.cs TrainingMaps.cs
 msgid "Last month"
 msgstr "Ultima lună"
 
@@ -4124,10 +4419,6 @@ msgstr "Ultimele cinci coloane arată rundele câștigate în funcție de ce a c
 msgid "Roster"
 msgstr "Lot"
 
-#: TeamPage.cs
-msgid "Trophies"
-msgstr "Trofee"
-
 #. {0} = ErsHistory.TeamOf(page).Name
 #: TeamPage.cs
 msgid "{0}: overview"
@@ -4184,7 +4475,7 @@ msgstr "În top {0}"
 msgid "Average age"
 msgstr "Vârsta medie"
 
-#: TeamPage.cs
+#: TeamPage.cs TrainingMaps.cs TrainingPage.cs
 msgid "Coach"
 msgstr "Antrenor"
 
@@ -4286,10 +4577,6 @@ msgid "No MVP awards"
 msgstr "Niciun premiu MVP"
 
 #: TopPlayerCards.cs
-msgid "3rd"
-msgstr "Locul 3"
-
-#: TopPlayerCards.cs
 msgid "Team finishes"
 msgstr "Locurile echipei"
 
@@ -4328,6 +4615,1288 @@ msgstr "Așteaptă un tier mai bun"
 #: Tournaments.cs
 msgid "Skips a tournament if a better tier you accept opens within this time and the two would clash."
 msgstr "Sare peste un turneu dacă în acest interval se deschide unul de un tier mai bun pe care îl accepți și cele două s-ar suprapune."
+
+#: TrainingAdvice.cs
+msgid "You have no trainers, so everyone trains alone at half speed."
+msgstr "Nu ai antrenori, așa că toți se antrenează singuri, la jumătate de viteză."
+
+#: TrainingAdvice.cs
+msgid "All your trainers are away, so their plans rest."
+msgstr "Toți antrenorii tăi lipsesc, așa că planurile lor sunt în pauză."
+
+#: TrainingAdvice.cs
+msgid "Auto takes care of the plans. Nothing to do today."
+msgstr "Auto se ocupă de planuri. Nimic de făcut azi."
+
+#: TrainingAdvice.cs
+msgid "You have put away every recommendation."
+msgstr "Ai dat deoparte toate recomandările."
+
+#: TrainingAdvice.cs
+msgid "Every plan is right as it is."
+msgstr "Toate planurile sunt bune așa."
+
+#: TrainingAdvice.cs
+msgid "Every plan is right. Nothing to do today."
+msgstr "Toate planurile sunt bune. Nimic de făcut azi."
+
+#: TrainingAdvice.cs
+msgid "fast"
+msgstr "rapid"
+
+#: TrainingAdvice.cs
+msgid "steady"
+msgstr "constant"
+
+#: TrainingAdvice.cs
+msgid "slow"
+msgstr "lent"
+
+#: TrainingAdvice.cs TrainingPage.cs
+msgid "holds"
+msgstr "stabil"
+
+#: TrainingAdvice.cs
+msgid "declines"
+msgstr "în scădere"
+
+#: TrainingAdvice.cs
+msgid "declines fast"
+msgstr "scădere rapidă"
+
+#. Explanation
+#. {0} = plans
+#: TrainingAuto.cs
+msgid "Set 1 training plan"
+msgid_plural "Set {0} training plans"
+msgstr[0] "{0} plan de antrenament stabilit"
+msgstr[1] "{0} planuri de antrenament stabilite"
+msgstr[2] "{0} de planuri de antrenament stabilite"
+
+#. {0} = _ticked.Count, {1} = today
+#: TrainingMaps.cs
+msgid "1 map selected, {0} practised today"
+msgid_plural "{0} maps selected, {1} practised today"
+msgstr[0] "{0} hartă selectată, {1} în antrenament azi"
+msgstr[1] "{0} hărți selectate, {1} în antrenament azi"
+msgstr[2] "{0} de hărți selectate, {1} în antrenament azi"
+
+#. {0} = today
+#: TrainingMaps.cs
+msgid "1 map practised today"
+msgid_plural "{0} maps practised today"
+msgstr[0] "{0} hartă antrenată azi"
+msgstr[1] "{0} hărți antrenate azi"
+msgstr[2] "{0} de hărți antrenate azi"
+
+#: TrainingMaps.cs
+msgid "In a match: win chance against an equal team, compared with a map at your average. Practice also goes on while the team is away."
+msgstr "Într-un meci: șansa de victorie contra unei echipe egale, față de o hartă la nivelul mediei tale. Antrenamentul continuă și când echipa e plecată."
+
+#: TrainingMaps.cs
+msgid "Practise"
+msgstr "Antrenează"
+
+#: TrainingMaps.cs
+msgid "Level"
+msgstr "Nivel"
+
+#: TrainingMaps.cs
+msgid "In a month"
+msgstr "Într-o lună"
+
+#: TrainingMaps.cs
+msgid "left alone"
+msgstr "neantrenată"
+
+#: TrainingMaps.cs TrainingOverview.cs
+msgid "practised"
+msgstr "antrenată"
+
+#: TrainingMaps.cs
+msgid "In a match"
+msgstr "Într-un meci"
+
+#: TrainingMaps.cs
+msgid "Not in the pool"
+msgstr "Nu e în map pool"
+
+#: TrainingMaps.cs TrainingOverview.cs
+msgid "waits"
+msgstr "așteaptă"
+
+#: TrainingMaps.cs TrainingOverview.cs
+msgid "rests"
+msgstr "în pauză"
+
+#. Option in the menu
+#: TrainingMaps.cs TrainingOverview.cs
+msgid "Ban"
+msgstr "Ban"
+
+#. Option in the menu
+#: TrainingMaps.cs TrainingOverview.cs
+msgid "1st pick"
+msgstr "Alegerea 1"
+
+#. Option in the menu
+#: TrainingMaps.cs TrainingOverview.cs
+msgid "Pick"
+msgstr "Alegere"
+
+#. {0} = days
+#. {0} = some
+#: TrainingMaps.cs
+msgid "after 1 day"
+msgid_plural "after {0} days"
+msgstr[0] "după {0} zi"
+msgstr[1] "după {0} zile"
+msgstr[2] "după {0} de zile"
+
+#: TrainingMaps.cs
+msgid "not played"
+msgstr "nejucată"
+
+#: TrainingMaps.cs
+msgid "What a day of practice brings"
+msgstr "Ce aduce o zi de antrenament"
+
+#: TrainingMaps.cs
+msgid "Analyst"
+msgstr "Analist"
+
+#: TrainingMaps.cs
+msgid "Each practised map, before its loss"
+msgstr "Fiecare hartă antrenată, înainte de pierdere"
+
+#: TrainingMaps.cs TrainingOverview.cs TrainingPage.cs
+msgid "nobody"
+msgstr "nimeni"
+
+#: TrainingMaps.cs
+msgid "What counts in a match"
+msgstr "Ce contează într-un meci"
+
+#: TrainingMaps.cs
+msgid "Not the level, but its distance to your own average."
+msgstr "Nu nivelul, ci distanța față de propria ta medie."
+
+#. {0} = MapPractice.MostBelow, {1} = InColour(-MapPractice.MostBelow * MapPractice.WorthOfLevel)
+#: TrainingMaps.cs
+msgid "{0} below or worse: {1}"
+msgstr "{0} sub sau mai rău: {1}"
+
+#. {0} = MapPractice.MostAbove, {1} = InColour(MapPractice.MostAbove * MapPractice.WorthOfLevel)
+#: TrainingMaps.cs
+msgid "{0} above or better: {1}"
+msgstr "{0} peste sau mai bine: {1}"
+
+#. {0} = level
+#: TrainingMaps.cs
+msgid "level {0}"
+msgstr "nivel {0}"
+
+#: TrainingMaps.cs
+msgid "In the map pool"
+msgstr "În map pool"
+
+#: TrainingMaps.cs
+msgid "Not in the map pool"
+msgstr "Nu e în map pool"
+
+#: TrainingMaps.cs
+msgid "Banned, so it isn't practised"
+msgstr "Banată, deci nu e antrenată"
+
+#: TrainingMaps.cs
+msgid "Practised today by Auto"
+msgstr "Antrenată azi de Auto"
+
+#: TrainingMaps.cs
+msgid "Practised every day"
+msgstr "Antrenată în fiecare zi"
+
+#: TrainingMaps.cs
+msgid "Selected, but waits today"
+msgstr "Selectată, dar azi așteaptă"
+
+#: TrainingMaps.cs
+msgid "Rests, far enough above your average"
+msgstr "În pauză, destul de mult peste media ta"
+
+#: TrainingMaps.cs
+msgid "Not practised"
+msgstr "Neantrenată"
+
+#: TrainingMaps.cs
+msgid "At your average"
+msgstr "La media ta"
+
+#. {0} = -apart
+#: TrainingMaps.cs
+msgid "1 below your average"
+msgid_plural "{0} below your average"
+msgstr[0] "{0} sub media ta"
+msgstr[1] "{0} sub media ta"
+msgstr[2] "{0} sub media ta"
+
+#. {0} = apart
+#: TrainingMaps.cs
+msgid "1 above your average"
+msgid_plural "{0} above your average"
+msgstr[0] "{0} peste media ta"
+msgstr[1] "{0} peste media ta"
+msgstr[2] "{0} peste media ta"
+
+#: TrainingMaps.cs
+msgid "With and without practice"
+msgstr "Cu și fără antrenament"
+
+#: TrainingMaps.cs
+msgid "Left alone"
+msgstr "Neantrenată"
+
+#: TrainingMaps.cs
+msgid "Practised"
+msgstr "Antrenată"
+
+#: TrainingMaps.cs
+msgid "Change a day"
+msgstr "Schimbare pe zi"
+
+#: TrainingMaps.cs
+msgid "Level in a week"
+msgstr "Nivel în 7 zile"
+
+#: TrainingMaps.cs
+msgid "Level in a month"
+msgstr "Nivel într-o lună"
+
+#: TrainingMaps.cs
+msgid "Counts in a match"
+msgstr "Contează într-un meci"
+
+#: TrainingMaps.cs
+msgid "Counts in full"
+msgstr "Contează integral"
+
+#. {0} = full
+#: TrainingMaps.cs
+msgid "Counts in full, from level {0}"
+msgstr "Contează integral, de la nivel {0}"
+
+#: TrainingMaps.cs
+msgid "already"
+msgstr "deja"
+
+#: TrainingMaps.cs
+msgid "never"
+msgstr "niciodată"
+
+#: TrainingMaps.cs
+msgid "What Auto does today"
+msgstr "Ce face Auto azi"
+
+#: TrainingMaps.cs
+msgid "What is practised today"
+msgstr "Ce se antrenează azi"
+
+#: TrainingMaps.cs
+msgid "Your main team needs five players before maps can be practised."
+msgstr "Echipa ta principală are nevoie de cinci jucători pentru a putea antrena hărți."
+
+#: TrainingMaps.cs
+msgid "practised every day until you change it"
+msgstr "antrenată în fiecare zi până schimbi tu"
+
+#: TrainingMaps.cs
+msgid "You can tick up to three maps."
+msgstr "Poți bifa până la trei hărți."
+
+#: TrainingMaps.cs
+msgid "A fourth tick takes the place of the first."
+msgstr "A patra bifă îi ia locul primei."
+
+#: TrainingMaps.cs
+msgid "your only selected map"
+msgstr "singura ta hartă selectată"
+
+#: TrainingMaps.cs
+msgid "not in the pool, but a place is free"
+msgstr "nu e în map pool, dar e un loc liber"
+
+#. {0} = inPool
+#: TrainingMaps.cs
+msgid "your only selected map in the pool"
+msgid_plural "lowest of your {0} selected maps in the pool"
+msgstr[0] "doar {0} hartă selectată în map pool"
+msgstr[1] "nivel minim din {0} selectate în pool"
+msgstr[2] "nivel minim din {0} selectate în pool"
+
+#: TrainingMaps.cs
+msgid "waits until it is among the three lowest"
+msgid_plural "wait until they are among the three lowest"
+msgstr[0] "așteaptă până ajunge între cele mai slabe trei"
+msgstr[1] "așteaptă până ajung între cele mai slabe trei"
+msgstr[2] "așteaptă până ajung între cele mai slabe trei"
+
+#: TrainingMaps.cs
+msgid "waits, as the lowest maps in the pool go first"
+msgid_plural "wait, as the lowest maps in the pool go first"
+msgstr[0] "așteaptă, fiindcă cele mai slabe hărți din map pool au prioritate"
+msgstr[1] "așteaptă, fiindcă cele mai slabe hărți din map pool au prioritate"
+msgstr[2] "așteaptă, fiindcă cele mai slabe hărți din map pool au prioritate"
+
+#: TrainingMaps.cs
+msgid "your 1st pick"
+msgstr "prima ta alegere"
+
+#: TrainingMaps.cs
+msgid "your pick"
+msgstr "alegerea ta"
+
+#: TrainingMaps.cs
+msgid "lowest of the other maps"
+msgstr "cea mai slabă din celelalte"
+
+#: TrainingMaps.cs
+msgid "second lowest of the other maps"
+msgstr "a doua cea mai slabă din celelalte"
+
+#: TrainingMaps.cs
+msgid "third lowest of the other maps"
+msgstr "a treia cea mai slabă din celelalte"
+
+#: TrainingMaps.cs
+msgid "rests, as more practice adds nothing in a match"
+msgid_plural "rest, as more practice adds nothing in a match"
+msgstr[0] "în pauză, fiindcă mai mult antrenament nu aduce nimic într-un meci"
+msgstr[1] "în pauză, fiindcă mai mult antrenament nu aduce nimic într-un meci"
+msgstr[2] "în pauză, fiindcă mai mult antrenament nu aduce nimic într-un meci"
+
+#: TrainingMaps.cs
+msgid "You have no picks yet, so the lowest maps have their turn."
+msgstr "Nu ai încă alegeri, așa că e rândul celor mai slabe hărți."
+
+#: TrainingMaps.cs
+msgid "lowest map in the pool"
+msgstr "cea mai slabă din map pool"
+
+#: TrainingMaps.cs
+msgid "Chosen again every day, banned maps last."
+msgstr "Stabilite din nou în fiecare zi, hărțile banate la urmă."
+
+#: TrainingMaps.cs
+msgid "second lowest"
+msgstr "a doua din coadă"
+
+#: TrainingMaps.cs
+msgid "third lowest"
+msgstr "a treia din coadă"
+
+#. {0} = come
+#: TrainingMaps.cs
+msgid "{0} since today"
+msgstr "De azi: {0}"
+
+#. {0} = come, {1} = leave
+#: TrainingMaps.cs
+msgid "{0} for {1} since today"
+msgstr "De azi: {0} în loc de {1}"
+
+#. {0} = freePicks
+#: TrainingMaps.cs
+msgid "1 pick"
+msgid_plural "{0} picks"
+msgstr[0] "{0} alegere"
+msgstr[1] "{0} alegeri"
+msgstr[2] "alegeri: {0}"
+
+#. {0} = freeBans
+#: TrainingMaps.cs
+msgid "1 ban"
+msgid_plural "{0} bans"
+msgstr[0] "{0} ban"
+msgstr[1] "{0} banuri"
+msgstr[2] "banuri: {0}"
+
+#: TrainingMaps.cs
+msgid "Your picks and bans"
+msgstr "Alegeri și banuri"
+
+#: TrainingMaps.cs
+msgid "all picks and bans are used"
+msgstr "fără alegeri sau banuri libere"
+
+#. {0} = picks, {1} = bans
+#: TrainingMaps.cs
+msgid "{0} and {1} still free"
+msgstr "{0} și {1} încă libere"
+
+#: TrainingMaps.cs
+msgid "None yet. Click a map in the table to pick or ban it."
+msgstr "Încă nimic. Dă clic pe o hartă din tabel pentru alegere sau ban."
+
+#: TrainingMaps.cs
+msgid "Choice"
+msgstr "Decizie"
+
+#. {0} = bonus
+#: TrainingMaps.cs
+msgid "{0} as 1st pick"
+msgstr "{0} prima alegere"
+
+#: TrainingMaps.cs
+msgid "practice only"
+msgstr "doar antrenament"
+
+#. {0} = first.Value
+#: TrainingMaps.cs
+msgid "1st pick and practice, {0}"
+msgstr "Prima alegere+antrenament, {0}"
+
+#. {0} = count
+#: TrainingOverview.cs
+msgid "1 recommendation"
+msgid_plural "{0} recommendations"
+msgstr[0] "{0} recomandare"
+msgstr[1] "{0} recomandări"
+msgstr[2] "{0} de recomandări"
+
+#: TrainingOverview.cs
+msgid "Recommendation"
+msgstr "Recomandare"
+
+#: TrainingOverview.cs TrainingPage.cs
+msgid "Now"
+msgstr "Acum"
+
+#: TrainingOverview.cs TrainingPage.cs
+msgid "After"
+msgstr "După"
+
+#. {0} = RoleOf(player)
+#: TrainingOverview.cs
+msgid "Academy, {0}"
+msgstr "Academie, {0}"
+
+#: TrainingOverview.cs
+msgid "Leaves it out until something changes."
+msgstr "O lasă deoparte până se schimbă ceva."
+
+#: TrainingOverview.cs
+msgid "nothing to do"
+msgstr "nimic de făcut"
+
+#. {0} = advice.About.Count
+#: TrainingOverview.cs
+msgid "1 skill"
+msgid_plural "{0} skills"
+msgstr[0] "{0} abil."
+msgstr[1] "{0} abil."
+msgstr[2] "{0} abil."
+
+#: TrainingOverview.cs TrainingPlayers.cs
+msgid "Apply"
+msgstr "Aplică"
+
+#: TrainingOverview.cs
+msgid "Auto applies the coach's from tomorrow"
+msgstr "De mâine, Auto aplică recomandările antrenorului"
+
+#: TrainingOverview.cs
+msgid "Auto applies the psychologist's from tomorrow"
+msgstr "De mâine, Auto aplică recomandările psihologului"
+
+#: TrainingOverview.cs
+msgid "Auto applies the physiotherapist's from tomorrow"
+msgstr "De mâine, Auto aplică recomandările fizioterapeutului"
+
+#: TrainingOverview.cs
+msgid "Auto applies those of the ticked trainers from tomorrow"
+msgstr "De mâine, Auto aplică recomandările antrenorilor bifați"
+
+#. {0} = unlocked
+#: TrainingOverview.cs
+msgid "Apply all {0}"
+msgstr "Aplică toate: {0}"
+
+#: TrainingOverview.cs
+msgid "Players you have locked keep their plans."
+msgstr "Jucătorii blocați de tine își păstrează planurile."
+
+#: TrainingOverview.cs
+msgid "Undo"
+msgstr "Anulează"
+
+#. {0} = day, {1} = plans
+#: TrainingOverview.cs
+msgid "Last applied on {0}: 1 plan"
+msgid_plural "Last applied on {0}: {1} plans"
+msgstr[0] "Ultima dată {0}: {1} plan"
+msgstr[1] "Ultima dată {0}: {1} planuri"
+msgstr[2] "Ultima dată {0}: {1} de planuri"
+
+#: TrainingOverview.cs
+msgid "Change in a month without days off, after decay"
+msgstr "Schimbare într-o lună fără zile libere, după pierdere"
+
+#. {0} = KindOf(job)
+#: TrainingOverview.cs
+msgid "{0} plans"
+msgstr "Planuri {0}"
+
+#. {0} = NameOf(TrainingAdvice.GoalOf(someone))
+#: TrainingOverview.cs
+msgid "Goal: {0}"
+msgstr "Obiectiv: {0}"
+
+#: TrainingOverview.cs
+msgid "All skills"
+msgstr "Toate abil."
+
+#: TrainingOverview.cs
+msgid "Why"
+msgstr "De ce"
+
+#: TrainingOverview.cs TrainingPlayers.cs
+msgid "Automatic training"
+msgstr "Antrenament automat"
+
+#. {0} = on, {1} = TrainingAuto.Trainers.Count + 1
+#: TrainingOverview.cs
+msgid "runs on every day that passes, {0} of {1} on"
+msgstr "rulează în fiecare zi care trece, active: {0} din {1}"
+
+#: TrainingOverview.cs TrainingPage.cs
+msgid "Auto"
+msgstr "Auto"
+
+#: TrainingOverview.cs
+msgid "How"
+msgstr "Cum"
+
+#: TrainingOverview.cs
+msgid "Last change"
+msgstr "Modificat"
+
+#. {0} = KindOf(auto.Role)
+#: TrainingOverview.cs
+msgid "{0}, all players"
+msgstr "{0}, toți jucătorii"
+
+#: TrainingOverview.cs TrainingPlayers.cs
+msgid "Search"
+msgstr "Caută"
+
+#: TrainingOverview.cs
+msgid "Map practice"
+msgstr "Antrenament hărți"
+
+#: TrainingOverview.cs
+msgid "Locked, left alone by automatic training"
+msgstr "Blocat, antrenamentul automat nu intervine"
+
+#: TrainingOverview.cs
+msgid "banned"
+msgstr "banată"
+
+#: TrainingOverview.cs
+msgid "A day"
+msgstr "Pe zi"
+
+#. Column title, at most 24 letters
+#: TrainingOverview.cs WinRecord.cs
+msgid "Win chance"
+msgstr "Șansă de victorie"
+
+#: TrainingOverview.cs
+msgid "not in the pool"
+msgstr "nu e în map pool"
+
+#. Option in the menu
+#: TrainingPage.cs
+msgid "New Training page"
+msgstr "Noua pagină Antrenament"
+
+#. Explanation under an option
+#: TrainingPage.cs
+msgid "Recommends plans and says why, keeps them up to date by itself if you want, and shows all skills of a player side by side. Turn it off to get the game's own page back."
+msgstr "Recomandă planuri și spune de ce, le ține singură la zi dacă vrei și arată toate abilitățile unui jucător una lângă alta. Dezactiveaz-o ca să revii la pagina jocului."
+
+#. Option in the menu
+#: TrainingPage.cs
+msgid "Training forecast"
+msgstr "Prognoza antrenamentului"
+
+#. Choice in the options menu, at most 28 letters
+#: TrainingPage.cs
+msgid "Words"
+msgstr "Cuvinte"
+
+#. Choice in the options menu, at most 28 letters
+#: TrainingPage.cs
+msgid "Exact numbers"
+msgstr "Cifre exacte"
+
+#. Explanation under an option
+#: TrainingPage.cs
+msgid "How the Training page shows what a month brings. Exact numbers also give away how much a player can still grow, which the game keeps secret."
+msgstr "Cum arată pagina Antrenament ce aduce o lună. Cifrele exacte dezvăluie și cât mai poate crește un jucător, lucru pe care jocul îl ține secret."
+
+#: TrainingPage.cs
+msgid "IGL"
+msgstr "IGL"
+
+#: TrainingPage.cs
+msgid "Entry"
+msgstr "Entry"
+
+#: TrainingPage.cs
+msgid "Second AWPer"
+msgstr "Al doilea AWPer"
+
+#: TrainingPage.cs
+msgid "No role yet"
+msgstr "Încă fără rol"
+
+#: TrainingPage.cs
+msgid "an IGL"
+msgstr "IGL"
+
+#: TrainingPage.cs
+msgid "an AWPer"
+msgstr "AWPer"
+
+#: TrainingPage.cs
+msgid "an entry player"
+msgstr "entry"
+
+#: TrainingPage.cs
+msgid "a lurker"
+msgstr "lurker"
+
+#: TrainingPage.cs
+msgid "a support player"
+msgstr "support"
+
+#: TrainingPage.cs
+msgid "a second AWPer"
+msgstr "al doilea AWPer"
+
+#: TrainingPage.cs
+msgid "a rifler"
+msgstr "rifler"
+
+#: TrainingPage.cs
+msgid "this player"
+msgstr "acest jucător"
+
+#: TrainingPage.cs
+msgid "Psychologist"
+msgstr "Psiholog"
+
+#: TrainingPage.cs
+msgid "Physiotherapist"
+msgstr "Fizioterapeut"
+
+#: TrainingPage.cs
+msgid "Technical"
+msgstr "Tehnice"
+
+#: TrainingPage.cs
+msgid "Mental"
+msgstr "Mentale"
+
+#: TrainingPage.cs
+msgid "Physical"
+msgstr "Fizice"
+
+#: TrainingPage.cs
+msgid "technical"
+msgstr "tehnic"
+
+#: TrainingPage.cs
+msgid "mental"
+msgstr "mental"
+
+#: TrainingPage.cs
+msgid "physical"
+msgstr "fizic"
+
+#: TrainingPage.cs
+msgid "All-round"
+msgstr "Complet"
+
+#: TrainingPage.cs
+msgid "Long career"
+msgstr "Carieră lungă"
+
+#: TrainingPage.cs
+msgid "Hold"
+msgstr "Menținere"
+
+#: TrainingPage.cs
+msgid "Best for role"
+msgstr "Ideal pentru rol"
+
+#: TrainingPage.cs
+msgid "Weakest skills"
+msgstr "Cele mai slabe"
+
+#: TrainingPage.cs
+msgid "Best for the role"
+msgstr "Ideal pentru rol"
+
+#: TrainingPage.cs
+msgid "Fill empty plans"
+msgstr "Doar goale"
+
+#: TrainingPage.cs
+msgid "Always the three weakest skills, also in your own plans."
+msgstr "Mereu cele mai slabe trei abilități, și în planurile făcute de tine."
+
+#: TrainingPage.cs
+msgid "Always what is best for the role or the goal, also in your own plans."
+msgstr "Mereu ce e mai bun pentru rol sau obiectiv, și în planurile făcute de tine."
+
+#: TrainingPage.cs
+msgid "Fills empty places, also in your own plans. The skills you chose stay."
+msgstr "Completează locurile goale, și în planurile făcute de tine. Abilitățile alese de tine rămân."
+
+#: TrainingPage.cs
+msgid "For my picks"
+msgstr "Alegerile mele"
+
+#: TrainingPage.cs
+msgid "Lowest maps"
+msgstr "Cele mai slabe"
+
+#: TrainingPage.cs
+msgid "Selected maps"
+msgstr "Hărți selectate"
+
+#. {0} = until
+#: TrainingPage.cs
+msgid "Injured until {0}"
+msgstr "Accident. până pe {0}"
+
+#. {0} = until
+#: TrainingPage.cs
+msgid "Ill until {0}"
+msgstr "Boală până pe {0}"
+
+#. {0} = until
+#: TrainingPage.cs
+msgid "On vacation until {0}"
+msgstr "În vacanță până pe {0}"
+
+#. {0} = until
+#: TrainingPage.cs
+msgid "At an event until {0}"
+msgstr "La eveniment până pe {0}"
+
+#: TrainingPage.cs
+msgid "Injured"
+msgstr "Accidentare"
+
+#: TrainingPage.cs
+msgid "Ill"
+msgstr "Boală"
+
+#: TrainingPage.cs
+msgid "On vacation"
+msgstr "În vacanță"
+
+#: TrainingPage.cs
+msgid "At an event"
+msgstr "La eveniment"
+
+#: TrainingPage.cs
+msgid "Morale too low"
+msgstr "Moral prea scăzut"
+
+#. {0} = lead, {1} = kind
+#: TrainingPage.cs
+msgid "{0}: {1} plans rest."
+msgstr "{0}: plan {1} în pauză."
+
+#. {0} = lead, {1} = kind, {2} = days
+#: TrainingPage.cs
+msgid "{0}: {1} plans rest for 1 day."
+msgid_plural "{0}: {1} plans rest for {2} days."
+msgstr[0] "{0}: plan {1}, pauză {2} zi."
+msgstr[1] "{0}: plan {1}, pauză {2} zile."
+msgstr[2] "{0}: plan {1}, pauză {2} de zile."
+
+#. {0} = lead
+#. {0} = About(absence)
+#: TrainingPage.cs TrainingPlayers.cs
+msgid "{0}: every plan rests."
+msgstr "{0}: orice plan în pauză."
+
+#. {0} = lead, {1} = days
+#: TrainingPage.cs
+msgid "{0}: every plan rests for 1 day."
+msgid_plural "{0}: every plan rests for {1} days."
+msgstr[0] "{0}: orice plan, pauză {1} zi."
+msgstr[1] "{0}: orice plan, pauză {1} zile."
+msgstr[2] "{0}: orice plan, pauză {1} de zile."
+
+#. {0} = what, {1} = come
+#: TrainingPage.cs
+msgid "No {0} plan yet: {1} fits best."
+msgid_plural "No {0} plan yet: {1} fit best."
+msgstr[0] "Încă fără plan {0}, ideal: {1}."
+msgstr[1] "Încă fără plan {0}, ideal: {1}."
+msgstr[2] "Încă fără plan {0}, ideal: {1}."
+
+#. {0} = what, {1} = come
+#: TrainingPage.cs
+msgid "Empty {0} slot: {1} fits best."
+msgid_plural "Empty {0} slots: {1} fit best."
+msgstr[0] "Plan {0} incomplet, ideal: {1}."
+msgstr[1] "Plan {0} incomplet, ideal: {1}."
+msgstr[2] "Plan {0} incomplet, ideal: {1}."
+
+#: TrainingPage.cs
+msgid "The plan is from before the new role."
+msgstr "Planul e dinainte de noul rol."
+
+#. {0} = come, {1} = leave
+#: TrainingPage.cs
+msgid "New role, old plan: {0} instead of {1}."
+msgstr "Rol nou, plan vechi: {0} în loc de {1}."
+
+#. {0} = spared
+#: TrainingPage.cs
+msgid "{0} declines more slowly then."
+msgid_plural "{0} decline more slowly then."
+msgstr[0] "{0} scade mai lent astfel."
+msgstr[1] "{0} scad mai lent astfel."
+msgstr[2] "{0} scad mai lent astfel."
+
+#. {0} = come, {1} = spared
+#: TrainingPage.cs
+msgid "{0}: {1} declines more slowly then."
+msgid_plural "{0}: {1} decline more slowly then."
+msgstr[0] "{0}: {1} scade mai lent astfel."
+msgstr[1] "{0}: {1} scad mai lent astfel."
+msgstr[2] "{0}: {1} scad mai lent astfel."
+
+#. {0} = full
+#: TrainingPage.cs
+msgid "{0} is full at 20."
+msgid_plural "{0} are full at 20."
+msgstr[0] "{0} la maxim (20)."
+msgstr[1] "{0} la maxim (20)."
+msgstr[2] "{0} la maxim (20)."
+
+#. {0} = come, {1} = full
+#: TrainingPage.cs
+msgid "{0}: {1} is full at 20."
+msgid_plural "{0}: {1} are full at 20."
+msgstr[0] "{0}: {1} la maxim (20)."
+msgstr[1] "{0}: {1} la maxim (20)."
+msgstr[2] "{0}: {1} la maxim (20)."
+
+#. {0} = name
+#: TrainingPage.cs
+msgid "It fits the goal {0} better."
+msgid_plural "They fit the goal {0} better."
+msgstr[0] "Ajută mai mult obiectivul {0}."
+msgstr[1] "Ajută mai mult obiectivul {0}."
+msgstr[2] "Ajută mai mult obiectivul {0}."
+
+#. {0} = come, {1} = name, {2} = leave
+#: TrainingPage.cs
+msgid "{0} fits the goal {1} better than {2}."
+msgid_plural "{0} fit the goal {1} better than {2}."
+msgstr[0] "{0} ajută mai mult obiectivul {1} decât {2}."
+msgstr[1] "{0} ajută mai mult obiectivul {1} decât {2}."
+msgstr[2] "{0} ajută mai mult obiectivul {1} decât {2}."
+
+#. {0} = forRole
+#: TrainingPage.cs
+msgid "It counts most for {0}."
+msgstr "Cea mai importantă la {0}."
+
+#. {0} = come, {1} = leave, {2} = forRole
+#: TrainingPage.cs
+msgid "{0} instead of {1}: it counts most for {2}."
+msgstr "{0} în loc de {1}: contează cel mai mult la {2}."
+
+#. {0} = forRole
+#: TrainingPage.cs
+msgid "It counts more for {0}."
+msgid_plural "They count more for {0}."
+msgstr[0] "Contează mai mult la {0}."
+msgstr[1] "Contează mai mult la {0}."
+msgstr[2] "Contează mai mult la {0}."
+
+#. {0} = come, {1} = forRole, {2} = leave
+#: TrainingPage.cs
+msgid "{0} counts more for {1} than {2}."
+msgid_plural "{0} count more for {1} than {2}."
+msgstr[0] "La {1}, {0} contează peste {2}."
+msgstr[1] "La {1}, {0} contează peste {2}."
+msgstr[2] "La {1}, {0} contează peste {2}."
+
+#. {0} = productivity
+#: TrainingPage.cs
+msgid "{0} speeds up all training."
+msgstr "{0} grăbește tot antrenamentul."
+
+#. {0} = come, {1} = leave, {2} = productivity
+#: TrainingPage.cs
+msgid "{0} instead of {1}: {2} speeds up all training."
+msgstr "{0} în loc de {1}: {2} grăbește tot antrenamentul."
+
+#: TrainingPage.cs
+msgid "Better over the next half year."
+msgstr "Mai bun în următoarele șase luni."
+
+#. {0} = come, {1} = leave
+#: TrainingPage.cs
+msgid "{0} instead of {1}: better over the next half year."
+msgstr "{0} în loc de {1}: mai bun în următoarele șase luni."
+
+#. {0} = until
+#: TrainingPage.cs
+msgid "away until {0}"
+msgstr "lipsă până pe {0}"
+
+#: TrainingPage.cs TrainingPlayers.cs
+msgid "away"
+msgstr "lipsește"
+
+#: TrainingPage.cs
+msgid "from tomorrow"
+msgstr "de mâine"
+
+#. {0} = day, {1} = note.Count
+#: TrainingPage.cs
+msgid "{0}, 1 map"
+msgid_plural "{0}, {1} maps"
+msgstr[0] "{0}, {1} hartă"
+msgstr[1] "{0}, {1} hărți"
+msgstr[2] "{0}, {1} hărți"
+
+#. {0} = day, {1} = note.Count
+#: TrainingPage.cs
+msgid "{0}, 1 plan"
+msgid_plural "{0}, {1} plans"
+msgstr[0] "{0}, {1} plan"
+msgstr[1] "{0}, {1} pl."
+msgstr[2] "{0}, {1} pl."
+
+#. {0} = 0.2
+#: TrainingPage.cs
+msgid "Fast: {0} or more in a month"
+msgstr "Rapid: {0} sau mai mult pe lună"
+
+#. {0} = 0.1
+#: TrainingPage.cs
+msgid "Steady: from {0} in a month"
+msgstr "Constant: de la {0} pe lună"
+
+#. {0} = 0.02
+#: TrainingPage.cs
+msgid "Slow: from {0} in a month"
+msgstr "Lent: de la {0} pe lună"
+
+#: TrainingPage.cs
+msgid "Holds: hardly any change in a month"
+msgstr "Stabil: aproape nicio schimbare într-o lună"
+
+#: TrainingPage.cs
+msgid "Declines: it loses more in a month than it gains"
+msgstr "În scădere: pierde într-o lună mai mult decât câștigă"
+
+#. {0} = -0.025
+#: TrainingPage.cs
+msgid "Declines fast: {0} or worse in a month"
+msgstr "Scădere rapidă: {0} sau mai rău într-o lună"
+
+#: TrainingPage.cs TrainingPlayers.cs
+msgid "Value"
+msgstr "Valoare"
+
+#: TrainingPage.cs TrainingPlayers.cs
+msgid "For the role"
+msgstr "Pentru rol"
+
+#: TrainingPage.cs
+msgid "in"
+msgstr "intră"
+
+#: TrainingPage.cs
+msgid "out"
+msgstr "iese"
+
+#: TrainingPage.cs
+msgid "protected"
+msgstr "protejată"
+
+#. {0} = more
+#: TrainingPage.cs
+msgid "and 1 more skill"
+msgid_plural "and {0} more skills"
+msgstr[0] "și încă {0} abilitate"
+msgstr[1] "și încă {0} abilități"
+msgstr[2] "și încă {0} abil."
+
+#: TrainingPage.cs
+msgid "your main team needs five players before maps can be practised"
+msgstr "echipa ta principală are nevoie de cinci jucători pentru a putea antrena hărți"
+
+#. {0} = gain
+#: TrainingPage.cs
+msgid "tick up to three maps to practise; a practised map gains {0} a day before its loss"
+msgstr "bifează până la trei hărți de antrenat; o hartă antrenată câștigă {0} pe zi înainte de pierdere"
+
+#: TrainingPage.cs
+msgid "tick up to three maps to practise"
+msgstr "bifează până la trei hărți de antrenat"
+
+#. {0} = gain
+#: TrainingPage.cs
+msgid "your picks first, then the lowest maps; a practised map gains {0} a day before its loss"
+msgstr "întâi alegerile tale, apoi cele mai slabe hărți; o hartă antrenată câștigă {0} pe zi înainte de pierdere"
+
+#: TrainingPage.cs
+msgid "your picks first, then the lowest maps"
+msgstr "întâi alegerile tale, apoi cele mai slabe hărți"
+
+#. {0} = gain
+#: TrainingPage.cs
+msgid "the three lowest maps are practised each day; a practised map gains {0} a day before its loss"
+msgstr "cele mai slabe trei hărți sunt antrenate în fiecare zi; o hartă antrenată câștigă {0} pe zi înainte de pierdere"
+
+#: TrainingPage.cs
+msgid "the three lowest maps are practised each day"
+msgstr "cele mai slabe trei hărți sunt antrenate în fiecare zi"
+
+#. {0} = gain
+#: TrainingPage.cs
+msgid "tick any maps, the three lowest in the pool are practised each day; a practised map gains {0} a day before its loss"
+msgstr "bifează orice hărți, cele mai slabe trei din map pool sunt antrenate în fiecare zi; o hartă antrenată câștigă {0} pe zi înainte de pierdere"
+
+#: TrainingPage.cs
+msgid "tick any maps, the three lowest in the pool are practised each day"
+msgstr "bifează orice hărți, cele mai slabe trei din map pool sunt antrenate în fiecare zi"
+
+#. {0} = MapPractice.Average
+#: TrainingPage.cs
+msgid "<b><color=#ffffff>|</color></b> your average, {0}%"
+msgstr "<b><color=#ffffff>|</color></b> media ta, {0}%"
+
+#: TrainingPlayers.cs
+msgid "You have no players yet."
+msgstr "Încă nu ai jucători."
+
+#: TrainingPlayers.cs
+msgid "Starters"
+msgstr "Titulari"
+
+#: TrainingPlayers.cs
+msgid "Bench"
+msgstr "Rezerve"
+
+#: TrainingPlayers.cs
+msgid "Tips"
+msgstr "Rec."
+
+#: TrainingPlayers.cs
+msgid "injured"
+msgstr "accidentare"
+
+#: TrainingPlayers.cs
+msgid "ill"
+msgstr "boală"
+
+#: TrainingPlayers.cs
+msgid "low morale"
+msgstr "moral scăzut"
+
+#: TrainingPlayers.cs
+msgid "growing"
+msgstr "în creștere"
+
+#: TrainingPlayers.cs
+msgid "declining"
+msgstr "în scădere"
+
+#: TrainingPlayers.cs
+msgid "holding"
+msgstr "stabil"
+
+#: TrainingPlayers.cs
+msgid "Change in a month without days off, after decay. Ticks count from tomorrow."
+msgstr "Schimbare într-o lună fără zile libere, după pierdere. Bifele contează de mâine."
+
+#: TrainingPlayers.cs
+msgid "A month"
+msgstr "Pe lună"
+
+#: TrainingPlayers.cs
+msgid "If ticked"
+msgstr "Dacă bifezi"
+
+#: TrainingPlayers.cs
+msgid "nobody, trains alone at half speed"
+msgstr "nimeni, antrenament solo, viteză 50%"
+
+#. {0} = FullName(trainer), {1} = until
+#: TrainingPlayers.cs
+msgid "{0}, away until {1}"
+msgstr "{0}, lipsă până pe {1}"
+
+#. {0} = FullName(trainer)
+#: TrainingPlayers.cs
+msgid "{0}, away"
+msgstr "{0}, lipsește"
+
+#. {0} = Training.PlanSize, {1} = Training.PlanSize
+#: TrainingPlayers.cs
+msgid "{0} of {1}, untick one first"
+msgstr "{0}/{1}, debifează întâi una"
+
+#. {0} = MoodOf(player)
+#: TrainingPlayers.cs
+msgid "Active, {0}"
+msgstr "Activ, {0}"
+
+#: TrainingPlayers.cs
+msgid "crushed"
+msgstr "la pământ"
+
+#: TrainingPlayers.cs
+msgid "burnt out"
+msgstr "cu burnout"
+
+#: TrainingPlayers.cs
+msgid "irritated"
+msgstr "cu iritare"
+
+#: TrainingPlayers.cs
+msgid "depressed"
+msgstr "în depresie"
+
+#: TrainingPlayers.cs
+msgid "nervous"
+msgstr "cu emoții"
+
+#: TrainingPlayers.cs
+msgid "focused"
+msgstr "cu focus"
+
+#: TrainingPlayers.cs
+msgid "happy"
+msgstr "cu voie bună"
+
+#: TrainingPlayers.cs
+msgid "motivated"
+msgstr "cu motivație"
+
+#: TrainingPlayers.cs
+msgid "charged"
+msgstr "cu energie"
+
+#: TrainingPlayers.cs
+msgid "calm"
+msgstr "cu calm"
+
+#: TrainingPlayers.cs
+msgid "Starting five"
+msgstr "Formația de start"
+
+#: TrainingPlayers.cs
+msgid "Fully grown"
+msgstr "Potențial atins"
+
+#: TrainingPlayers.cs
+msgid "A little room to grow"
+msgstr "Mai poate crește puțin"
+
+#: TrainingPlayers.cs
+msgid "Much room to grow"
+msgstr "Mai poate crește mult"
+
+#: TrainingPlayers.cs
+msgid "Goal"
+msgstr "Obiectiv"
+
+#: TrainingPlayers.cs
+msgid "Lock: automatic training leaves this player alone"
+msgstr "Blochează: antrenamentul automat nu se atinge de acest jucător"
+
+#: TrainingPlayers.cs
+msgid "The skills that count for a player without a role."
+msgstr "Abilitățile care contează pentru un jucător fără rol."
+
+#: TrainingPlayers.cs
+msgid "Endurance and Productivity first, and then the role."
+msgstr "Întâi Anduranță și Productivitate, apoi rolul."
+
+#: TrainingPlayers.cs
+msgid "Loses as little as possible of what counts for the role."
+msgstr "Pierde cât mai puțin din ce contează pentru rol."
+
+#: TrainingPlayers.cs
+msgid "The skills whose training adds most to the rating in this role."
+msgstr "Abilitățile al căror antrenament crește cel mai mult ratingul în acest rol."
+
+#: TrainingPlayers.cs
+msgid "Suggested plan"
+msgstr "Plan sugerat"
+
+#. {0} = all.Count
+#: TrainingPlayers.cs
+msgid "1 change"
+msgid_plural "{0} changes"
+msgstr[0] "{0} schimbare"
+msgstr[1] "{0} schimbări"
+msgstr[2] "{0} schimb."
+
+#. {0} = InSentence(next.Trainer!.Value)
+#: TrainingPlayers.cs
+msgid "Show the {0} plan"
+msgstr "Arată planul {0}"
+
+#. {0} = others[0]
+#: TrainingPlayers.cs
+msgid "{0} plan is right as it is."
+msgstr "Planul {0} e bun așa cum e."
+
+#. {0} = others[0], {1} = others[1]
+#: TrainingPlayers.cs
+msgid "{0} and {1} plans are right as they are."
+msgstr "Planurile {0} și {1} sunt bune așa cum sunt."
+
+#: TrainingPlayers.cs
+msgid "What training brought"
+msgstr "Ce a adus antrenamentul"
+
+#: TrainingPlayers.cs
+msgid "Recorded from today. The first changes show up in a few days."
+msgstr "Înregistrat de azi. Primele schimbări apar în câteva zile."
+
+#: TrainingPlayers.cs
+msgid "Skill"
+msgstr "Abilitate"
+
+#: TrainingPlayers.cs
+msgid "Then"
+msgstr "Atunci"
+
+#: TrainingPlayers.cs
+msgid "Today"
+msgstr "Azi"
+
+#: TrainingPlayers.cs
+msgid "Change"
+msgstr "Schimbare"
 
 #. Title of a window
 #: Welcome.cs
@@ -4453,11 +6022,6 @@ msgstr "Meciuri numărate începând cu {2}: {0} din cele {1} necesare pentru a 
 #: WinRecord.cs
 msgid "Your main team's matches since {0}. Expected is how many wins the game's chances add up to. A few matches can be far off by luck alone."
 msgstr "Meciurile echipei tale principale începând cu {0}. „Așteptate” arată câte victorii rezultă din adunarea șanselor calculate de joc. La puține meciuri, diferența poate fi mare doar din noroc."
-
-#. Column title, at most 24 letters
-#: WinRecord.cs
-msgid "Win chance"
-msgstr "Șansă de victorie"
 
 #. Column title
 #: WinRecord.cs

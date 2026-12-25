@@ -30,7 +30,7 @@ internal static class AutosaveTests
         Tests.BuiltIn("autosaves: manual save and skip", Mod, ManualAndSkip, opens: true);
         Tests.BuiltIn("autosaves: match result", Mod, MatchResult, opens: true);
         Tests.BuiltIn("autosaves: a save that fails", Mod, FailedSave, fresh: true);
-        TestCommands.Register("autosave-quit", "autosave-quit arm|quit|verify: prepare a skipped save, close with Unity if requested, or check it after restart.", Quit);
+        TestCommands.Register("autosave-quit", "autosave-quit arm|quit|match|verify: prepare a skipped save, close with Unity if requested, also during a match, or check it after restart.", Quit);
     }
 
     private static void Written(bool __runOriginal)
@@ -39,7 +39,7 @@ internal static class AutosaveTests
     }
     internal static int Writes() => Volatile.Read(ref _writes);
     internal static Wait WriterIdle() => Wait.Until(() => SaveWriter._writer?.IsAlive != true, "the save writer to finish", StepTimeout);
-    private static DateTime Today() => new DateTime(GlobalValues.CurrentDate.Ticks).Date;
+    internal static DateTime Today() => new DateTime(GlobalValues.CurrentDate.Ticks).Date;
     internal static long SavedDay(string slot) => new DateTime(SlotController.LoadSlot(slot).GlobalValuesData.CurrentDate.Ticks).Date.Ticks;
 
     internal static IEnumerable<Wait> WithinStep(IEnumerable<Wait> steps, string what, float limit = StepTimeout)
@@ -116,7 +116,7 @@ internal static class AutosaveTests
         GlobalValues.CurrentDate = new(Today().AddHours(8).Ticks);
     }
 
-    private static IEnumerable<Wait> Continue()
+    internal static IEnumerable<Wait> Continue()
     {
         var next = Today().AddDays(1);
         Situation.Clear();
@@ -265,15 +265,18 @@ internal static class AutosaveTests
         {
             case "arm":
             case "quit":
-                Set(Mod, Setting, true); // Any other change of a setting would undo Speed.FewerAutosaves.
+            case "match":
+                MatchSaveTests.Options(one: args[0] == "match", fewer: true); // Any other change of a setting would undo Speed.FewerAutosaves.
                 foreach (var wait in OmitOne()) yield return wait;
                 var slot = SlotController.CurrentSlot;
                 var day = Today().Ticks;
                 Check(SavedDay(slot) < day, "the game already saved the test day");
                 Data.Value.Day = day;
+                if (args[0] == "match")
+                    foreach (var wait in MatchSaveTests.StartWatched(MatchSaveTests.ScheduledMatch())) yield return wait;
                 File.WriteAllLines(marker, new[] { slot, day.ToString() });
                 TestCommands.Print("The Continue save was skipped. Close the game now, then run autosave-quit verify after restarting.");
-                if (args[0] == "quit") Application.Quit();
+                if (args[0] != "arm") Application.Quit();
                 break;
             case "verify":
                 var expected = File.ReadAllLines(marker);
@@ -285,7 +288,7 @@ internal static class AutosaveTests
                 File.Delete(marker);
                 break;
             default:
-                TestCommands.Fail("use autosave-quit arm, quit or verify");
+                TestCommands.Fail("use autosave-quit arm, quit, match or verify");
                 break;
         }
     }

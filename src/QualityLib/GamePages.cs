@@ -155,6 +155,14 @@ public static class GamePages
     /// <summary>Opens a staff member's page, as a click on their picture does.</summary>
     public static void OpenStaff(DataStaff staff) => Click(ImageLoaderType.STAFF, staff.Id);
 
+    /// <summary>Opens the search for staff of this kind, as the button on the game's Training page does while nobody does that job.</summary>
+    public static void FindStaff(StaffRole role)
+    {
+        if (!IsOpen || ModMenu.IsOpen || MainWindows._instance._training == null || MainWindows._instance._training.TryCast<TrainingWindow>()?._searchStaff is not { } button || button == null) return;
+        button.Setup(role);
+        button.GoToSearch();
+    }
+
     /// <summary>Opens a team's Squad page, as a click on its logo does.</summary>
     public static void OpenTeam(DataTeam team) => Click(ImageLoaderType.TEAM, team.Id);
 

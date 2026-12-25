@@ -14,6 +14,11 @@ public enum GamePart
     Statistics,
     /// <summary>The Statistic tab of a player's page. It doesn't scroll. The game's round dial stays in the top left corner, 456 by 282.</summary>
     PlayerStatistics,
+    /// <summary>
+    /// The whole Training page. It is an area of 1617 by 980 from the top left corner, without a margin, and doesn't scroll. If the window has
+    /// less room, everything gets smaller. It is drawn each time it opens, because roles, picks and bans change on other pages.
+    /// </summary>
+    Training,
 }
 
 /// <summary>A part of a game page while a mod fills it.</summary>
@@ -29,6 +34,12 @@ public sealed class FilledPart
 
     /// <summary>How high the part is. On a page that scrolls, that is what fits without scrolling.</summary>
     public float Height { get; internal set; }
+
+    /// <summary>
+    /// Set while <see cref="GamePart.Training"/> is drawn because the game has asked for another tab of its page since the last time: the job of
+    /// the trainer, or Analyst for the maps. Otherwise null.
+    /// </summary>
+    public StaffRole? AskedFor { get; internal set; }
 
     /// <summary>Draws the part again on the next frame, for example after the player picked something on it.</summary>
     public void Refresh() => GameParts.Refresh(Part);
@@ -57,6 +68,10 @@ public static class GameParts
         internal (IntPtr Player, (long Day, int Career, int Changes, int Watched) Now, string Language) DrawnFor;
         internal Vector2 Size;
         internal bool Stale, Unfinished; // Unfinished if more was still being read.
+
+        internal TrainingWindow? Training;
+        internal StaffRole GameTab; // The one the game's Training page is on.
+        internal StaffRole? AskedFor;
     }
 
     /// <summary>What everything of ours on a page is in.</summary>
@@ -72,7 +87,8 @@ public static class GameParts
     /// <summary>
     /// Fills a part of a game page. Call it when your mod loads. It is drawn when the page or tab opens for the first time, for another player,
     /// after each day, match and signing, and when more has been read of what it shows. If none of that happened since, it is still there when the
-    /// player comes back. If it shows anything else that can change, call <see cref="FilledPart.Refresh"/> then.
+    /// player comes back. Only <see cref="GamePart.Training"/> is drawn each time it opens. If it shows anything else that can change, call
+    /// <see cref="FilledPart.Refresh"/> then.
     /// </summary>
     /// <param name="isShown">Return false to leave the game's own there. Call <see cref="Refresh"/> after an option behind it changes. If several mods fill the same part, the first one that says true does.</param>
     /// <param name="draw">Fills the part. If it throws, the game's own comes back.</param>
@@ -115,7 +131,8 @@ public static class GameParts
     internal static void Tick()
     {
         if (All.Count == 0) return;
-        var shown = GamePages.IsOpen ? Open() : null;
+        // While a career closes or loads, its pages can still be there for some frames, but the club is gone. Nothing can be drawn then.
+        var shown = GamePages.IsOpen && GlobalValues.DataTeam != null ? Open() : null;
         if (_changed && GamePages.IsOpen)
         {
             _changed = false;
@@ -132,7 +149,12 @@ public static class GameParts
         var now = (open.Part, open.Player?.Pointer ?? IntPtr.Zero);
         var opened = _open != now;
         if (!Places.TryGetValue(open.Part, out var place) || place.Window != open.Window)
+        {
             Places[open.Part] = place = new() { Window = open.Window, Tab = open.Window.GetComponent<PlayerStatsView>() };
+            if (open.Part == GamePart.Training && open.Window.GetComponent<TrainingWindow>() is { } training) (place.Training, place.GameTab) = (training, training._trainingType);
+        }
+        // The buttons for the game's tabs are hidden, so if this changes, something else has sent the player there.
+        if (place.Training != null && place.Training._trainingType is var tab && tab != place.GameTab) (place.GameTab, place.AskedFor, place.Stale) = (tab, tab, true);
         if (Size.HasChanged(open.Window, opened)) place.Stale = true;
         var drawnFor = (now.Item2, ModPages.Now, Translations.Language);
         var changed = place.Stale || drawnFor != place.DrawnFor;
@@ -140,11 +162,12 @@ public static class GameParts
 
         var part = Wanted(open.Part);
         Cover(open.Part, part != null);
-        var isKept = !changed && !place.Unfinished && part != null && place.Part == part && place.Root != null && place.Size == open.Window.rect.size;
+        // Roles, picks and bans are changed on other pages, so Training is drawn whenever it opens.
+        var isKept = open.Part != GamePart.Training && !changed && !place.Unfinished && part != null && place.Part == part && place.Root != null && place.Size == open.Window.rect.size;
         (_open, _shown) = (now, part);
         (place.Stale, place.DrawnFor) = (false, drawnFor);
         if (part == null) { Restore(place); return; }
-        part.Player = open.Player;
+        (part.Player, part.AskedFor, place.AskedFor) = (open.Player, place.AskedFor, null);
         if (isKept) { Hide(place, open.Window); return; } // The game can have added something.
         try
         {
@@ -166,6 +189,8 @@ public static class GameParts
     {
         into => NativeUi.TakeDropdown(into), into => NativeUi.TakeTab(into), into => NativeUi.TakeSearchBox(into), into => NativeUi.TakePageNumbers(into),
         NativeTable.Highlight, into => NativeUi.Tint(into.gameObject.AddComponent<Image>(), ButtonColor.Cyan),
+        into => NativeUi.Tint(into.gameObject.AddComponent<Image>(), ButtonColor.Grey), into => NativeUi.Tick(into, true, _ => { }), into => NativeUi.SkillMark(into),
+        into => NativeUi.Heading(into, ""), into => NativeUi.Panel(into), into => NativeUi.Lock(into),
     };
     private static int _copied;
     private static float _idleFrom;
@@ -195,6 +220,7 @@ public static class GameParts
         var current = windows._currentWindow;
         if (current == null) return null;
         if (current == windows._statistic) return (GamePart.Statistics, current.GetComponent<RectTransform>(), null);
+        if (current == windows._training) return (GamePart.Training, current.GetComponent<RectTransform>(), null);
         if (current != windows._player || current.TryCast<Player>() is not { } page) return null;
         if (page._player is not { } player || page._statistic == null || page._currentWindow != page._statistic) return null;
         return (GamePart.PlayerStatistics, page._statistic.GetComponent<RectTransform>(), player);
@@ -220,6 +246,12 @@ public static class GameParts
             part.Height = ModPages.RoomIn(root);
             place.Content = ModPages.Fill(root, keepScroll ? place.Content : null, panel => part.Draw(part, panel));
         }
+        else if (part.Part == GamePart.Training)
+        {
+            LayOut(root, window);
+            part.Height = FullPage.y;
+            place.Content = ModPages.Fill(root, FullPage, panel => part.Draw(part, panel));
+        }
         else
         {
             ModPages.Clear(root);
@@ -227,6 +259,27 @@ public static class GameParts
             part.Draw(part, new Panel(root, root.rect.width));
         }
         if (!place.HasOverview) RestoreOverview(place);
+    }
+
+    private static readonly Vector2 FullPage = new(1617f, 980f);
+
+    /// <summary>
+    /// Gives the part the place that a page of a mod's own has, wherever the game's window begins. Both are measured where they rest, as a
+    /// page can still be on its way in or be parked far to the side.
+    /// </summary>
+    private static void LayOut(RectTransform root, RectTransform window)
+    {
+        if (MainWindows._instance._home is not { } home || home.GetComponent<RectTransform>() is not { } model || window.parent == null || model.parent != window.parent
+            || window.parent.TryCast<RectTransform>() is not { } parent) return; // It fills the window.
+        var (page, own) = (AtRest(model, parent.rect), AtRest(window, parent.rect));
+        Ui.Place(root, page.xMin - own.xMin, own.yMax - page.yMax, page.width, page.height);
+
+        static Rect AtRest(RectTransform rect, Rect room)
+        {
+            var size = Vector2.Scale(rect.anchorMax - rect.anchorMin, room.size) + rect.sizeDelta;
+            var pivot = room.min + Vector2.Scale(room.size, rect.anchorMin + Vector2.Scale(rect.anchorMax - rect.anchorMin, rect.pivot)) + new Vector2(0f, rect.anchoredPosition.y);
+            return new Rect(pivot - Vector2.Scale(rect.pivot, size), size);
+        }
     }
 
     /// <summary>Makes the game's own invisible. It stays switched on, as the game does that itself for its tabs, and other parts are copied from there.</summary>
@@ -257,7 +310,7 @@ public static class GameParts
     private static void Cover(GamePart part, bool covered)
     {
         if (part == GamePart.Statistics) CoveredLists.Covered = covered;
-        else CoveredHistory.Covered = covered;
+        if (part == GamePart.PlayerStatistics) CoveredHistory.Covered = covered;
     }
 
     private static void RestoreOverview(Place place)

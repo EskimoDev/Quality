@@ -19,6 +19,7 @@ internal sealed class Mail
     private readonly LoanSeats _seats;
     private readonly TopPlayerCards _cards;
     private readonly MvpEmails _mvps;
+    private readonly CareerEmails _careers;
 
     internal Mail(ConfigFile file, HallOfFame hall)
     {
@@ -38,6 +39,7 @@ internal sealed class Mail
         _topPlayers.SettingChanged += (_, _) => ShowCards();
         ShowCards();
         _mvps = new(file, s);
+        _careers = new(file, s);
         DayAdvance.After(Plugin.Id, NewDay);
     }
 
@@ -54,6 +56,10 @@ internal sealed class Mail
         {
             MvpEmails.Which.Never => T("Never"), MvpEmails.Which.Mine => T("Tournaments I play in"), MvpEmails.Which.All => T("All from tier 2 up"), _ => T("Majors, tier 1 and mine"),
         }, T("An email about the MVP when a tournament ends, with every map they played there. Mine are those your main team or academy takes part in, in any tier."))
+        .EnumChoice(T("Career retrospectives"), _careers.For, v => v switch
+        {
+            CareerEmails.Which.Never => T("Never"), CareerEmails.Which.Mine => T("My club, now or before"), _ => T("Mine, saved and big names"),
+        }, T("An email on a player's last day about their whole career. Mine are all who ever played for your club or academy. Big names have won a Major, two MVP awards from tier 1 up or a lot of other titles, or were in a yearly top 10. At most three of them a month."))
         .Toggle(T("Watch my saved players"), _saved.On, T("At most one email a day when a player you starred in Scouting is put up for sale or loan, wants to leave, loses their club or has six months or less left on the contract. Leaves out what your scout can't see."))
         .EnumChoice(T("Transfer news"), _transfers, v => v switch { News.Weekly => T("Once a week"), News.Never => T("Never"), _ => T("Every day") },
             T("The game sends an email about other clubs' transfers every day. Once a week puts them all in one."))

@@ -19,25 +19,28 @@ public sealed record TableOptions
 
     /// <summary>Puts the game's box with its corners behind the rows, as high as this many of them, also while there are fewer.</summary>
     public int FramedRows { get; init; }
+
+    /// <summary>How high the strip with the titles is.</summary>
+    public float TitleHeight { get; init; } = 40f;
 }
 
 /// <summary>A table made with <see cref="NativeUi.Table(Transform, float, Column[], Sorting)"/>.</summary>
 public sealed class NativeTable : NativePart
 {
-    private const float TitleHeight = 40f, Side = 10f;
+    private const float Side = 10f;
 
     private readonly Column[] _columns;
     private readonly Panel.SortedRows? _sorted;
     private readonly List<RectTransform> _rows = new();
     private readonly NativePart?[] _titles;
-    private readonly float _width, _rowHeight;
+    private readonly float _width, _rowHeight, TitleHeight;
     private int? _marked;
 
     internal NativeTable(Transform into, float width, Column[] columns, Sorting? sorting, TableOptions? options = null) : base(Ui.Empty(into, "Table"), true)
     {
         if (sorting != null && (sorting.Column < 0 || sorting.Column >= columns.Length)) throw new ArgumentException($"The table has {columns.Length} columns, so it can't be sorted by column {sorting.Column}.", nameof(sorting));
         options ??= new();
-        (_width, _rowHeight) = (width, options.RowHeight);
+        (_width, _rowHeight, TitleHeight) = (width, options.RowHeight, options.TitleHeight);
         _columns = Panel.Spread(columns, width);
         _titles = new NativePart?[columns.Length];
         if (sorting != null) _sorted = new(sorting, _columns, Stripe);
@@ -122,18 +125,7 @@ public sealed class NativeTable : NativePart
     public NativeTable Row(Cell[] cells, bool marked = false, Action? onClick = null)
     {
         if (cells.Length != _columns.Length) throw new ArgumentException($"The table has {_columns.Length} columns, but the row has {cells.Length} cells.", nameof(cells));
-        var row = Native.Take("TableRow", Rect, Model, Prepare) ?? Drawn();
-        Ui.Place(row, 0f, Height, _width, _rowHeight);
-        var fill = row.GetComponent<Image>();
-        fill.color = Stripe(_rows.Count);
-        var light = row.Find("Highlight").GetComponent<RectTransform>();
-        Ui.Fill(light, 0f);
-        light.gameObject.SetActive(marked);
-        if (marked) _marked = _rows.Count;
-        var button = row.GetComponent<Button>();
-        if (onClick != null) button.onClick.AddListener((UnityAction)(() => Ui.Safely("a row", onClick)));
-        else button.enabled = false;
-
+        var (row, fill) = NewRow(marked, onClick);
         var first = Native.Inside(row, "Words").GetComponent<TMP_Text>();
         var texts = new Queue<TMP_Text>(new[] { first });
         var x = Side;
@@ -169,6 +161,37 @@ public sealed class NativeTable : NativePart
         _rows.Add(row);
         Fit();
         return this;
+    }
+
+    /// <summary>
+    /// Adds a row without words and returns it, for parts of your own such as buttons and tick boxes. Only in a table with a fixed order. The
+    /// first column starts 10 from the left.
+    /// </summary>
+    /// <param name="onClick">Runs when the player clicks the row, but not one of your buttons in it.</param>
+    public RectTransform EmptyRow(Action? onClick = null)
+    {
+        if (_sorted != null) throw new InvalidOperationException("A table the player can sort needs cells in every row.");
+        var (row, _) = NewRow(false, onClick);
+        Native.Inside(row, "Words").gameObject.SetActive(false);
+        _rows.Add(row);
+        Fit();
+        return row;
+    }
+
+    private (RectTransform Row, Image Fill) NewRow(bool marked, Action? onClick)
+    {
+        var row = Native.Take("TableRow", Rect, Model, Prepare) ?? Drawn();
+        Ui.Place(row, 0f, Height, _width, _rowHeight);
+        var fill = row.GetComponent<Image>();
+        fill.color = Stripe(_rows.Count);
+        var light = row.Find("Highlight").GetComponent<RectTransform>();
+        Ui.Fill(light, 0f);
+        light.gameObject.SetActive(marked);
+        if (marked) _marked = _rows.Count;
+        var button = row.GetComponent<Button>();
+        if (onClick != null) button.onClick.AddListener((UnityAction)(() => Ui.Safely("a row", onClick)));
+        else button.enabled = false;
+        return (row, fill);
     }
 
     /// <summary>Takes every row out, for example to show the next page.</summary>

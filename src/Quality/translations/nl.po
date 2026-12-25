@@ -25,7 +25,7 @@ msgid "average {0}"
 msgstr "gemiddeld {0}"
 
 #. Below a number, keep it short
-#: Averages.cs Home.cs MvpCard.cs PlayerInDepth.cs StatFilters.cs TopPlayerCards.cs
+#: Averages.cs CareerCard.cs Home.cs MvpCard.cs PlayerInDepth.cs StatFilters.cs TopPlayerCards.cs
 msgid "EMTV rating"
 msgstr "EMTV-rating"
 
@@ -49,7 +49,7 @@ msgstr "KAST"
 #. Column title, at most 7 letters
 #. Below a number, keep it short
 #. Column title, at most 8 letters
-#: Averages.cs HallOfFame.cs Home.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs TopPlayerCards.cs
+#: Averages.cs CareerCard.cs HallOfFame.cs Home.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs TopPlayerCards.cs
 msgid "K/D"
 msgstr "K/D"
 
@@ -77,7 +77,7 @@ msgstr "Assists per ronde"
 msgid "Opening kills per round"
 msgstr "Openingskills per ronde"
 
-#: Averages.cs PlayerCareer.cs PlayerInDepth.cs StatFilters.cs
+#: Averages.cs CareerCard.cs PlayerCareer.cs PlayerInDepth.cs StatFilters.cs
 msgid "Clutches won"
 msgstr "Gewonnen clutches"
 
@@ -92,16 +92,407 @@ msgstr "K/D op Majors en niveau 1"
 #. {0} = year - player.BirthDate.Year
 #. {0} = age
 #. {0} = player.Age
-#: CardParts.cs HallPlayer.cs StatisticsPage.cs
+#: CardParts.cs CareerCard.cs HallPlayer.cs StatisticsPage.cs
 msgid "Age {0}"
 msgstr "{0} jaar"
 
 #. {0} = count
-#: CardParts.cs
+#. {0} = titles
+#: CardParts.cs CareerCard.cs CareerEmails.cs
 msgid "1 trophy"
 msgid_plural "{0} trophies"
 msgstr[0] "{0} prijs"
 msgstr[1] "{0} prijzen"
+
+#. {0} = names.Count - shown
+#. Button, at most 28 letters
+#. {0} = items.Count - count
+#. {0} = places.Count - most
+#. {0} = more
+#. {0} = found.Count - MostLines
+#. {0} = left
+#: CareerCard.cs ComingUp.cs HallPlayer.cs MvpCard.cs StopSkip.cs TopPlayerCards.cs
+msgid "and {0} more"
+msgstr "en nog {0}"
+
+#. {0} = career.Majors
+#. {0} = count
+#: CareerCard.cs CareerEmails.cs
+msgid "1 Major"
+msgid_plural "{0} Majors"
+msgstr[0] "{0} Major"
+msgstr[1] "{0} Majors"
+
+#. {0} = career.MvpAwards
+#. {0} = awards.Count
+#. {0} = awards
+#. {0} = run.Earlier + 1
+#. {0} = count
+#: CareerCard.cs CareerEmails.cs MvpCard.cs TopPlayerCards.cs
+msgid "1 MVP award"
+msgid_plural "{0} MVP awards"
+msgstr[0] "{0} MVP-prijs"
+msgstr[1] "{0} MVP-prijzen"
+
+#. {0} = top20
+#. {0} = top20.Count
+#: CareerCard.cs
+msgid "1 top 20 place"
+msgid_plural "{0} top 20 places"
+msgstr[0] "{0} top 20-plaats"
+msgstr[1] "{0} top 20-plaatsen"
+
+#. {0} = seasons
+#: CareerCard.cs CareerEmails.cs
+msgid "1 season"
+msgid_plural "{0} seasons"
+msgstr[0] "{0} seizoen"
+msgstr[1] "{0} seizoenen"
+
+#. {0} = numbers.Maps
+#. {0} = season.Maps ?? 0
+#. {0} = best.Maps
+#. {0} = maps
+#. {0} = season.All.Maps
+#. {0} = n
+#. {0} = award.Maps
+#: CareerCard.cs CareerEmails.cs HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs TopPlayerCards.cs
+msgid "1 map"
+msgid_plural "{0} maps"
+msgstr[0] "{0} map"
+msgstr[1] "{0} maps"
+
+#. {0} = numbers.Kills
+#. {0} = run.Kills
+#: CareerCard.cs MvpCard.cs
+msgid "1 kill"
+msgid_plural "{0} kills"
+msgstr[0] "{0} kill"
+msgstr[1] "{0} kills"
+
+#. {0} = career.LastDay
+#: CareerCard.cs
+msgid "Last day: {0}"
+msgstr "Laatste dag: {0}"
+
+#. {0} = first
+#: CareerCard.cs
+msgid "Since {0}"
+msgstr "Sinds {0}"
+
+#: CareerCard.cs
+msgid "Next: coach"
+msgstr "Hierna: coach"
+
+#: CareerCard.cs
+msgid "Next: analyst"
+msgstr "Hierna: analist"
+
+#: CareerCard.cs
+msgid "Last club"
+msgstr "Laatste club"
+
+#: CareerCard.cs HallOfFame.cs HallPlayer.cs
+msgid "Best season"
+msgstr "Beste seizoen"
+
+#. {0} = count
+#: CareerCard.cs
+msgid "Only 1 map, too few to be the best season."
+msgid_plural "Only {0} maps, too few to be the best season."
+msgstr[0] "Maar {0} map, te weinig voor het beste seizoen."
+msgstr[1] "Maar {0} maps, te weinig voor het beste seizoen."
+
+#. {0} = seasons
+#: CareerCard.cs
+msgid "1 season on record"
+msgid_plural "{0} seasons on record"
+msgstr[0] "{0} seizoen bekend"
+msgstr[1] "{0} seizoenen bekend"
+
+#. {0} = clubs
+#: CareerCard.cs
+msgid "1 club"
+msgid_plural "{0} clubs"
+msgstr[0] "{0} club"
+msgstr[1] "{0} clubs"
+
+#. {0} = loans
+#: CareerCard.cs
+msgid "a loan"
+msgid_plural "{0} loans"
+msgstr[0] "{0}x gehuurd"
+msgstr[1] "{0}x gehuurd"
+
+#. {0} = text, {1} = lent
+#. {0} = string.Join(", ", facts.SkipLast(1)), {1} = facts[^1]
+#. {0} = string.Join(", ", names.Take(names.Count - 1)), {1} = names[^1]
+#: CareerCard.cs CareerEmails.cs TrainingPage.cs
+msgid "{0} and {1}"
+msgstr "{0} en {1}"
+
+#: CareerCard.cs
+msgid "Some years are missing."
+msgstr "Er ontbreken enkele jaren."
+
+#: CareerCard.cs
+msgid "MVP award"
+msgstr "MVP-prijs"
+
+#: CareerCard.cs
+msgid "Top 20 place"
+msgstr "Top 20-plaats"
+
+#: CareerCard.cs
+msgid "Higher step: better EMTV rating."
+msgstr "Hogere trede: betere EMTV-rating."
+
+#. {0} = career.Since
+#: CareerCard.cs
+msgid "On record since {0}."
+msgstr "Gegevens sinds {0}."
+
+#. {0} = loan.To
+#: CareerCard.cs
+msgid "Loan until {0}"
+msgstr "Huur tot {0}"
+
+#: CareerCard.cs
+msgid "Loan"
+msgstr "Huur"
+
+#. {0} = career.Since ?? start.Year
+#. {0} = career.Since ?? p.To.Year
+#. {0} = day
+#. {0} = start!.Value.Day
+#: CareerCard.cs TrainingMaps.cs TrainingPlayers.cs
+msgid "since {0}"
+msgstr "sinds {0}"
+
+#. {0} = stay.To
+#. {0} = p.To
+#: CareerCard.cs
+msgid "until {0}"
+msgstr "tot {0}"
+
+#. {0} = joined
+#: CareerCard.cs
+msgid "from {0}"
+msgstr "vanaf {0}"
+
+#: CareerCard.cs PlayerCareer.cs StatisticsPage.cs
+msgid "Free agent"
+msgstr "Clubloos"
+
+#: CareerCard.cs TeamPage.cs
+msgid "Trophies"
+msgstr "Prijzen"
+
+#: CareerCard.cs HallOfFame.cs HallPlayer.cs StatFilters.cs Tournaments.cs
+msgid "Majors"
+msgstr "Majors"
+
+#: CareerCard.cs PlayerCareer.cs
+msgid "MVP awards"
+msgstr "MVP-prijzen"
+
+#. Option in the menu
+#. Column title, at most 6 letters
+#. Heading
+#. Column title, at most 8 letters
+#: CareerCard.cs HallOfFame.cs Home.cs MatchReport.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs TrainingOverview.cs TrainingPage.cs TrainingPlayers.cs
+msgid "Maps"
+msgstr "Maps"
+
+#. {0} = seasons, {1} = team.Name
+#: CareerCard.cs
+msgid "1 season for {0}"
+msgid_plural "{0} seasons for {1}"
+msgstr[0] "{1}: {0} seizoen"
+msgstr[1] "{1}: {0} seizoenen"
+
+#. {0} = large, {1} = total
+#. {0} = (double)m.Won / m.Played, {1} = m.Played
+#. {0} = (double)map.Won / map.Played, {1} = map.Played
+#. {0} = m.Value.Won, {1} = m.Value.Played
+#. {0} = (double)part.Won / part.Played, {1} = part.Played
+#. {0} = _open + 1, {1} = pages
+#. {0} = plan.Count, {1} = Training.PlanSize
+#: CareerCard.cs Home.cs MatchReport.cs StatisticsPage.cs TacticResults.cs TrainingPlayers.cs
+msgid "{0} of {1}"
+msgstr "{0} van {1}"
+
+#: CareerCard.cs
+msgid "Title"
+msgstr "Titel"
+
+#: CareerCard.cs HallPlayer.cs
+msgid "Honours"
+msgstr "Onderscheidingen"
+
+#. {0} = count
+#: CareerCard.cs
+msgid "{0} tier 1"
+msgstr "{0} niveau 1"
+
+#. {0} = count
+#: CareerCard.cs
+msgid "{0} tier 2"
+msgstr "{0} niveau 2"
+
+#: CareerCard.cs HallOfFame.cs HallPlayer.cs
+msgid "2nd"
+msgstr "2e"
+
+#: CareerCard.cs TopPlayerCards.cs
+msgid "3rd"
+msgstr "3e"
+
+#. {0} = tier, {1} = club
+#: CareerCard.cs
+msgid "{0}, won with {1} in the best season"
+msgstr "{0}, gewonnen met {1} in het beste seizoen"
+
+#. {0} = tier, {1} = club
+#: CareerCard.cs
+msgid "{0}, won with {1}"
+msgstr "{0}, winst met {1}"
+
+#: CareerCard.cs HallOfFame.cs HallPlayer.cs MvpCard.cs MvpHome.cs PlayerStatisticsTab.cs
+msgid "MVP"
+msgstr "MVP"
+
+#. Column title, at most 10 letters
+#: CareerCard.cs HallOfFame.cs HallPlayer.cs PlayerCareer.cs
+msgid "Top 20"
+msgstr "Top 20"
+
+#. {0} = career.Since
+#: CareerCard.cs
+msgid "In numbers since {0}"
+msgstr "In cijfers sinds {0}"
+
+#: CareerCard.cs
+msgid "The career in numbers"
+msgstr "De carrière in cijfers"
+
+#: CareerCard.cs
+msgid "Kills"
+msgstr "Kills"
+
+#: CareerCard.cs StatFilters.cs
+msgid "Maps won"
+msgstr "Gewonnen maps"
+
+#. {0} = Bold(won), {1} = numbers.Maps, {2} = Averages.Percent((double)won / numbers.Maps)
+#: CareerCard.cs
+msgid "{0} of {1}, {2}"
+msgstr "{0} van {1}, {2}"
+
+#: CareerCard.cs StatFilters.cs
+msgid "Headshots"
+msgstr "Headshots"
+
+#. {0} = Bold(heads), {1} = numbers.Kills, {2} = Averages.Percent((double)heads / numbers.Kills)
+#: CareerCard.cs
+msgid "{0} of {1} kills, {2}"
+msgstr "{0} van {1} kills, {2}"
+
+#: CareerCard.cs MvpCard.cs
+msgid "Best map"
+msgstr "Beste map"
+
+#. {0} = name, {1} = share, {2} = maps
+#: CareerCard.cs
+msgid "{0} {1} won, {2}"
+msgstr "{0} {1} winst, {2}"
+
+#: CareerCard.cs
+msgid "Counts qualifiers too, unlike the other numbers here."
+msgstr "Telt ook kwalificaties mee, in tegenstelling tot de andere cijfers hier."
+
+#: CareerCard.cs
+msgid "Biggest transfer"
+msgstr "Grootste transfer"
+
+#. {0} = price, {1} = seller.Name, {2} = year
+#: CareerCard.cs
+msgid "{0} from {1}, {2}"
+msgstr "{0} van {1}, {2}"
+
+#. Email
+#. {0} = career.Nick
+#: CareerEmails.cs
+msgid "The career of {0}"
+msgstr "De carrière van {0}"
+
+#. Email
+#. {0} = career.Nick, {1} = first, {2} = last
+#: CareerEmails.cs
+msgid "The career of {0}, {1} – {2}"
+msgstr "De carrière van {0}, {1} – {2}"
+
+#. {0} = who, {1} = Emails.Link(last)
+#: CareerEmails.cs
+msgid "{0} (last club {1})"
+msgstr "{0} (laatste club: {1})"
+
+#. {0} = who, {1} = age
+#: CareerEmails.cs
+msgid "{0} has retired at the age of {1}."
+msgstr "{0} is op {1}-jarige leeftijd gestopt met spelen."
+
+#. {0} = who
+#: CareerEmails.cs
+msgid "{0} has retired."
+msgstr "{0} is gestopt met spelen."
+
+#. {0} = titles
+#: CareerEmails.cs
+msgid "1 Major title"
+msgid_plural "{0} Major titles"
+msgstr[0] "{0} Major-titel"
+msgstr[1] "{0} Major-titels"
+
+#. {0} = career.Since, {1} = list
+#: CareerEmails.cs
+msgid "Since {0}: {1}."
+msgstr "Sinds {0}: {1}."
+
+#. {0} = career.Since, {1} = list
+#: CareerEmails.cs
+msgid "On record since {0}: {1}."
+msgstr "Gegevens sinds {0}: {1}."
+
+#. {0} = own, {1} = club
+#: CareerEmails.cs
+msgid "They played this map for {0}."
+msgid_plural "They played all {0} maps for {1}."
+msgstr[0] "Deze {0} map werd voor {1} gespeeld."
+msgstr[1] "Alle {0} maps werden voor {1} gespeeld."
+
+#. {0} = own, {1} = club
+#: CareerEmails.cs
+msgid "1 of those maps was for {0}."
+msgid_plural "{0} of those maps were for {1}."
+msgstr[0] "{0} van die maps was voor {1}."
+msgstr[1] "{0} van die maps waren voor {1}."
+
+#: CareerEmails.cs
+msgid "Some years of this career could not be read, so they are missing here."
+msgstr "Enkele jaren van deze carrière konden niet worden gelezen en ontbreken hier daarom."
+
+#: CareerEmails.cs
+msgid "They carry on as a coach."
+msgstr "Nu volgt een loopbaan als coach."
+
+#: CareerEmails.cs
+msgid "They carry on as an analyst."
+msgstr "Nu volgt een loopbaan als analist."
+
+#: CareerEmails.cs
+msgid "Dear Manager,"
+msgstr "Beste manager,"
 
 #. Name of a page in the menu, at most 22 letters
 #. Option in the menu
@@ -421,13 +812,13 @@ msgstr "Team"
 
 #. Choice in the options menu, at most 28 letters
 #. Button, at most 28 letters
-#: Cheats.cs ContractWindow.cs Tournaments.cs
+#: Cheats.cs ContractWindow.cs Tournaments.cs TrainingOverview.cs
 msgid "Main team"
 msgstr "Hoofdteam"
 
 #. Choice in the options menu, at most 28 letters
 #. Button, at most 28 letters
-#: Cheats.cs ContractWindow.cs Tournaments.cs
+#: Cheats.cs ContractWindow.cs Tournaments.cs TrainingPlayers.cs
 msgid "Academy"
 msgstr "Academie"
 
@@ -553,7 +944,7 @@ msgstr "Normaal kan maar één van de twee meedoen. Schrijf het tweede team in m
 msgid "Skip to date isn't a date the mod can read. Write it like 2026-08-31."
 msgstr "“Overslaan tot datum” bevat geen datum die de mod kan lezen. Schrijf die als 2026-08-31."
 
-#: Cheats.cs
+#: Cheats.cs TrainingPlayers.cs
 msgid "Off"
 msgstr "Uit"
 
@@ -705,7 +1096,7 @@ msgstr "Dagen vooruit voor de rest"
 msgid "overdue"
 msgstr "te laat"
 
-#: ComingUp.cs Roster.cs
+#: ComingUp.cs Roster.cs TrainingMaps.cs TrainingOverview.cs
 msgid "today"
 msgstr "vandaag"
 
@@ -713,16 +1104,6 @@ msgstr "vandaag"
 #: ComingUp.cs
 msgid "Nothing runs out or starts soon."
 msgstr "Er loopt binnenkort niets af en er begint niets."
-
-#. Button, at most 28 letters
-#. {0} = items.Count - count
-#. {0} = places.Count - most
-#. {0} = more
-#. {0} = found.Count - MostLines
-#. {0} = left
-#: ComingUp.cs HallPlayer.cs MvpCard.cs StopSkip.cs TopPlayerCards.cs
-msgid "and {0} more"
-msgstr "en nog {0}"
 
 #. Title of a window
 #. Heading
@@ -1318,10 +1699,6 @@ msgid "1st"
 msgstr "1e"
 
 #: HallOfFame.cs HallPlayer.cs
-msgid "2nd"
-msgstr "2e"
-
-#: HallOfFame.cs HallPlayer.cs
 msgid "3rd-4th"
 msgstr "3e-4e"
 
@@ -1339,16 +1716,12 @@ msgstr "Beste spelers"
 
 #. {0} = _entries.Count
 #. {0} = listed.Count
-#: HallOfFame.cs StatisticsPage.cs
+#. {0} = count
+#: HallOfFame.cs StatisticsPage.cs TrainingPlayers.cs
 msgid "1 player"
 msgid_plural "{0} players"
 msgstr[0] "{0} speler"
 msgstr[1] "{0} spelers"
-
-#. Column title, at most 10 letters
-#: HallOfFame.cs HallPlayer.cs PlayerCareer.cs
-msgid "Top 20"
-msgstr "Top 20"
 
 #: HallOfFame.cs
 msgid "Older"
@@ -1363,7 +1736,7 @@ msgstr "punten"
 msgid "rating"
 msgstr "rating"
 
-#: HallOfFame.cs StatisticsPage.cs
+#: HallOfFame.cs StatisticsPage.cs TrainingOverview.cs
 msgid "Player"
 msgstr "Speler"
 
@@ -1373,21 +1746,9 @@ msgstr "Speler"
 msgid "Points"
 msgstr "Punten"
 
-#: HallOfFame.cs HallPlayer.cs
-msgid "Best season"
-msgstr "Beste seizoen"
-
 #: HallOfFame.cs
 msgid "Best place"
 msgstr "Beste plaats"
-
-#: HallOfFame.cs HallPlayer.cs MvpCard.cs MvpHome.cs PlayerStatisticsTab.cs
-msgid "MVP"
-msgstr "MVP"
-
-#: HallOfFame.cs HallPlayer.cs StatFilters.cs Tournaments.cs
-msgid "Majors"
-msgstr "Majors"
 
 #: HallOfFame.cs HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs Tournaments.cs
 msgid "Tier 1"
@@ -1403,14 +1764,6 @@ msgstr "Beste plaats in jaarlijkse top 20"
 #: HallOfFame.cs Home.cs LoanWatch.cs MatchReport.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
 msgid "Rating"
 msgstr "Rating"
-
-#. Option in the menu
-#. Column title, at most 6 letters
-#. Heading
-#. Column title, at most 8 letters
-#: HallOfFame.cs Home.cs MatchReport.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
-msgid "Maps"
-msgstr "Maps"
 
 #: HallOfFame.cs StatisticsPage.cs
 msgid "Titles"
@@ -1452,12 +1805,13 @@ msgid "free agent"
 msgstr "clubloos"
 
 #. {0} = entry.Name, {1} = age
-#: HallPlayer.cs
+#. {0} = FullName(person), {1} = person.Age
+#: HallPlayer.cs TrainingPage.cs
 msgid "{0}, age {1}"
 msgstr "{0}, {1} jaar"
 
 #. Button, at most 28 letters
-#: HallPlayer.cs
+#: HallPlayer.cs TrainingOverview.cs TrainingPlayers.cs
 msgid "More info"
 msgstr "Meer info"
 
@@ -1482,10 +1836,6 @@ msgstr "Top 20-plaatsen"
 #: HallPlayer.cs
 msgid "Results of {0}"
 msgstr "Resultaten van {0}"
-
-#: HallPlayer.cs
-msgid "Honours"
-msgstr "Onderscheidingen"
 
 #. Column title
 #: HallPlayer.cs MatchReport.cs PlayerStatisticsTab.cs TeamPage.cs TopPlayerCards.cs
@@ -1525,16 +1875,6 @@ msgstr "Seizoen {0}"
 #: HallPlayer.cs
 msgid "Best season: {0}"
 msgstr "Beste seizoen: {0}"
-
-#. {0} = season.All.Maps
-#. {0} = maps
-#. {0} = n
-#. {0} = award.Maps
-#: HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs TopPlayerCards.cs
-msgid "1 map"
-msgid_plural "{0} maps"
-msgstr[0] "{0} map"
-msgstr[1] "{0} maps"
 
 #. {0} = HallOfFame.FullSeason
 #: HallPlayer.cs
@@ -1790,14 +2130,6 @@ msgstr "ADR"
 msgid "No maps played this year yet."
 msgstr "Dit jaar nog geen maps gespeeld."
 
-#. {0} = (double)m.Won / m.Played, {1} = m.Played
-#. {0} = (double)map.Won / map.Played, {1} = map.Played
-#. {0} = m.Value.Won, {1} = m.Value.Played
-#. {0} = (double)part.Won / part.Played, {1} = part.Played
-#: Home.cs MatchReport.cs StatisticsPage.cs TacticResults.cs
-msgid "{0} of {1}"
-msgstr "{0} van {1}"
-
 #. Explanation
 #. {0} = FullMaps, which is 20
 #: Home.cs
@@ -1928,7 +2260,7 @@ msgstr "De huur was al begonnen, dus dit telt vanaf een latere dag: {0}."
 msgid "{0} from {1}"
 msgstr "{0} vanaf {1}"
 
-#: LoanWatch.cs
+#: LoanWatch.cs TrainingPlayers.cs
 msgid "Skills"
 msgstr "Vaard"
 
@@ -2016,6 +2348,26 @@ msgstr "Majors, niveau 1 en de mijne"
 #: Mail.cs
 msgid "An email about the MVP when a tournament ends, with every map they played there. Mine are those your main team or academy takes part in, in any tier."
 msgstr "Een e-mail over de MVP wanneer een toernooi eindigt, met elke map die de MVP daar heeft gespeeld. “De mijne” zijn de toernooien waaraan je hoofdteam of academie meedoet, op elk niveau."
+
+#. Option in the menu
+#: Mail.cs
+msgid "Career retrospectives"
+msgstr "Terugblikken op carrières"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "My club, now or before"
+msgstr "Mijn club, nu of vroeger"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "Mine, saved and big names"
+msgstr "De mijne, bewaard en sterren"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "An email on a player's last day about their whole career. Mine are all who ever played for your club or academy. Big names have won a Major, two MVP awards from tier 1 up or a lot of other titles, or were in a yearly top 10. At most three of them a month."
+msgstr "Een e-mail op de laatste dag van een speler over de hele carrière. “De mijne” zijn allen die ooit voor je club of academie hebben gespeeld. “Sterren” hebben een Major, twee MVP-prijzen vanaf niveau 1 of veel andere titels gewonnen, of stonden in de top 10 van een jaar. Van hen hooguit drie per maand."
 
 #. Option in the menu
 #: Mail.cs
@@ -2215,14 +2567,6 @@ msgstr "N{0}"
 msgid "First MVP award"
 msgstr "Eerste MVP-prijs"
 
-#. {0} = run.Earlier + 1
-#. {0} = count
-#: MvpCard.cs TopPlayerCards.cs
-msgid "1 MVP award"
-msgid_plural "{0} MVP awards"
-msgstr[0] "{0} MVP-prijs"
-msgstr[1] "{0} MVP-prijzen"
-
 #. {0} = names
 #: MvpCard.cs
 msgid "Before: {0}"
@@ -2247,13 +2591,6 @@ msgid_plural "{0} matches"
 msgstr[0] "{0} wedst."
 msgstr[1] "{0} wedst."
 
-#. {0} = run.Kills
-#: MvpCard.cs
-msgid "1 kill"
-msgid_plural "{0} kills"
-msgstr[0] "{0} kill"
-msgstr[1] "{0} kills"
-
 #. {0} = run.Deaths
 #: MvpCard.cs
 msgid "1 death"
@@ -2263,7 +2600,7 @@ msgstr[1] "{0} deaths"
 
 #. Column title
 #. Column title, at most 12 letters
-#: MvpCard.cs PlayerInDepth.cs TacticResults.cs
+#: MvpCard.cs PlayerInDepth.cs TacticResults.cs TrainingMaps.cs
 msgid "Map"
 msgstr "Map"
 
@@ -2276,10 +2613,6 @@ msgstr "Rondes"
 #: MvpCard.cs
 msgid "Kills–deaths"
 msgstr "Kills–deaths"
-
-#: MvpCard.cs
-msgid "Best map"
-msgstr "Beste map"
 
 #. {0} = who, {1} = club, {2} = run.Name
 #: MvpEmails.cs
@@ -2661,51 +2994,19 @@ msgid "You still have to equip a higher-level office. Quality checks the cost ag
 msgstr "Je moet nog steeds een kantoor van een hoger niveau inrichten. Quality toetst de kosten aan het winkelbudget. Een gebroken belofte schaadt de moraal."
 
 #. Heading
-#: Options.cs
+#. Name of a page in the menu, at most 22 letters
+#: Options.cs TrainingPage.cs
 msgid "Training"
 msgstr "Training"
 
-#. Option in the menu
+#. {0} = TrainingAuto.Trainers.Count(t => t.On.Value), {1} = TrainingAuto.Trainers.Count
 #: Options.cs
-msgid "Training plans"
-msgstr "Trainingsschema's"
-
-#. Choice in the options menu, at most 28 letters
-#: Options.cs
-msgid "Fill empty plans"
-msgstr "Lege schema's vullen"
-
-#. Choice in the options menu, at most 28 letters
-#: Options.cs
-msgid "Train weakest skills"
-msgstr "Zwakste vaardigheden trainen"
-
-#. Choice in the options menu, at most 28 letters
-#: Options.cs
-msgid "Train skills for the role"
-msgstr "Rolvaardigheden trainen"
-
-#. Choice in the options menu, at most 28 letters
-#: Options.cs
-msgid "Leave to me"
-msgstr "Aan mij overlaten"
-
-#. Explanation under an option
-#: Options.cs
-msgid "Covers both teams, for each trainer you employ. The last two keep every plan up to date, including ones you set yourself. Training for the role isn't proven to be better."
-msgstr "Geldt voor beide teams, voor elke trainer die je in dienst hebt. De laatste twee houden elk schema actueel, ook schema's die je zelf hebt ingesteld. Dat training voor de rol beter is, is niet bewezen."
+msgid "Training plans: now on the Training page, under Automatic training. {0} of {1} trainers on."
+msgstr "Trainingsschema's: nu op de pagina Training, onder Automatische training. {0} van {1} trainers aan."
 
 #: Options.cs
 msgid "Defer the decision"
 msgstr "Beslissing uitstellen"
-
-#. Explanation
-#. {0} = plans
-#: Options.cs
-msgid "Set 1 training plan"
-msgid_plural "Set {0} training plans"
-msgstr[0] "{0} trainingsschema ingesteld"
-msgstr[1] "{0} trainingsschema's ingesteld"
 
 #. Name of a page in the menu, at most 22 letters
 #: PageKeys.cs
@@ -2792,10 +3093,6 @@ msgid "Retired"
 msgstr "Gestopt"
 
 #: PlayerCareer.cs StatisticsPage.cs
-msgid "Free agent"
-msgstr "Clubloos"
-
-#: PlayerCareer.cs StatisticsPage.cs
 msgid "Age"
 msgstr "Leeftijd"
 
@@ -2815,10 +3112,6 @@ msgstr "Top 20, beste #{0}"
 #: PlayerCareer.cs
 msgid "Top 20 of the year"
 msgstr "Top 20 van het jaar"
-
-#: PlayerCareer.cs
-msgid "MVP awards"
-msgstr "MVP-prijzen"
 
 #: PlayerCareer.cs
 msgid "Majors won"
@@ -3130,7 +3423,7 @@ msgid "The graph starts once there are two tournaments. Pick more events or a lo
 msgstr "De grafiek begint zodra er twee toernooien zijn. Kies meer events of een langere periode."
 
 #. Heading
-#: Plugin.cs StatisticsPage.cs
+#: Plugin.cs StatisticsPage.cs TrainingOverview.cs TrainingPage.cs
 msgid "Players"
 msgstr "Spelers"
 
@@ -3427,11 +3720,11 @@ msgstr "Midden-Oosten en Noord-Afrika (MENA)"
 msgid "Other"
 msgstr "Overig"
 
-#: ScoutWishes.cs
+#: ScoutWishes.cs TrainingPage.cs
 msgid "AWPer"
 msgstr "AWPer"
 
-#: ScoutWishes.cs
+#: ScoutWishes.cs TrainingPage.cs
 msgid "Rifler"
 msgstr "Rifler"
 
@@ -3439,11 +3732,11 @@ msgstr "Rifler"
 msgid "In-game leader"
 msgstr "IGL"
 
-#: ScoutWishes.cs
+#: ScoutWishes.cs TrainingPage.cs
 msgid "Support"
 msgstr "Support"
 
-#: ScoutWishes.cs
+#: ScoutWishes.cs TrainingPage.cs
 msgid "Lurker"
 msgstr "Lurker"
 
@@ -3532,15 +3825,7 @@ msgstr "Online"
 msgid "Automatic ({0})"
 msgstr "Automatisch ({0})"
 
-#: StatFilters.cs
-msgid "Headshots"
-msgstr "Headshots"
-
-#: StatFilters.cs
-msgid "Maps won"
-msgstr "Gewonnen maps"
-
-#: StatisticsPage.cs TeamPage.cs
+#: StatisticsPage.cs TeamPage.cs TrainingPage.cs
 msgid "Overview"
 msgstr "Overzicht"
 
@@ -3987,7 +4272,7 @@ msgstr[1] "{0} ({1} keer)"
 msgid "Nothing needed an answer."
 msgstr "Er was nergens een antwoord nodig."
 
-#: TacticResults.cs
+#: TacticResults.cs TrainingMaps.cs
 msgid "Last month"
 msgstr "Laatste maand"
 
@@ -4081,10 +4366,6 @@ msgstr "De laatste vijf kolommen zijn de gewonnen rondes per buytype van de tege
 msgid "Roster"
 msgstr "Selectie"
 
-#: TeamPage.cs
-msgid "Trophies"
-msgstr "Prijzen"
-
 #. {0} = ErsHistory.TeamOf(page).Name
 #: TeamPage.cs
 msgid "{0}: overview"
@@ -4140,7 +4421,7 @@ msgstr "In de top {0}"
 msgid "Average age"
 msgstr "Gemiddelde leeftijd"
 
-#: TeamPage.cs
+#: TeamPage.cs TrainingMaps.cs TrainingPage.cs
 msgid "Coach"
 msgstr "Coach"
 
@@ -4240,10 +4521,6 @@ msgid "No MVP awards"
 msgstr "Geen MVP-prijzen"
 
 #: TopPlayerCards.cs
-msgid "3rd"
-msgstr "3e"
-
-#: TopPlayerCards.cs
 msgid "Team finishes"
 msgstr "Teamresultaten"
 
@@ -4282,6 +4559,1257 @@ msgstr "Wachten op een beter niveau"
 #: Tournaments.cs
 msgid "Skips a tournament if a better tier you accept opens within this time and the two would clash."
 msgstr "Slaat een toernooi over als binnen deze tijd de inschrijving opent voor een beter niveau dat je accepteert en de twee zouden overlappen."
+
+#: TrainingAdvice.cs
+msgid "You have no trainers, so everyone trains alone at half speed."
+msgstr "Je hebt geen trainers, dus iedereen traint alleen op halve snelheid."
+
+#: TrainingAdvice.cs
+msgid "All your trainers are away, so their plans rest."
+msgstr "Al je trainers zijn afwezig, dus hun schema's rusten."
+
+#: TrainingAdvice.cs
+msgid "Auto takes care of the plans. Nothing to do today."
+msgstr "Auto zorgt voor de schema's. Vandaag niets te doen."
+
+#: TrainingAdvice.cs
+msgid "You have put away every recommendation."
+msgstr "Je hebt alle aanbevelingen verborgen."
+
+#: TrainingAdvice.cs
+msgid "Every plan is right as it is."
+msgstr "Elk schema is goed zoals het is."
+
+#: TrainingAdvice.cs
+msgid "Every plan is right. Nothing to do today."
+msgstr "Elk schema is goed. Vandaag niets te doen."
+
+#: TrainingAdvice.cs
+msgid "fast"
+msgstr "snel"
+
+#: TrainingAdvice.cs
+msgid "steady"
+msgstr "gestaag"
+
+#: TrainingAdvice.cs
+msgid "slow"
+msgstr "langzaam"
+
+#: TrainingAdvice.cs TrainingPage.cs
+msgid "holds"
+msgstr "stabiel"
+
+#: TrainingAdvice.cs
+msgid "declines"
+msgstr "daalt"
+
+#: TrainingAdvice.cs
+msgid "declines fast"
+msgstr "daalt snel"
+
+#. Explanation
+#. {0} = plans
+#: TrainingAuto.cs
+msgid "Set 1 training plan"
+msgid_plural "Set {0} training plans"
+msgstr[0] "{0} trainingsschema ingesteld"
+msgstr[1] "{0} trainingsschema's ingesteld"
+
+#. {0} = _ticked.Count, {1} = today
+#: TrainingMaps.cs
+msgid "1 map selected, {0} practised today"
+msgid_plural "{0} maps selected, {1} practised today"
+msgstr[0] "{0} map geselecteerd, {1} vandaag getraind"
+msgstr[1] "{0} maps geselecteerd, {1} vandaag getraind"
+
+#. {0} = today
+#: TrainingMaps.cs
+msgid "1 map practised today"
+msgid_plural "{0} maps practised today"
+msgstr[0] "Vandaag {0} map getraind"
+msgstr[1] "Vandaag {0} maps getraind"
+
+#: TrainingMaps.cs
+msgid "In a match: win chance against an equal team, compared with a map at your average. Practice also goes on while the team is away."
+msgstr "In wedstrijd: winkans tegen een even sterk team, vergeleken met een map op je gemiddelde. De training gaat ook door als het team weg is."
+
+#: TrainingMaps.cs
+msgid "Practise"
+msgstr "Trainen"
+
+#: TrainingMaps.cs
+msgid "Level"
+msgstr "Niveau"
+
+#: TrainingMaps.cs
+msgid "In a month"
+msgstr "Na 1 maand"
+
+#: TrainingMaps.cs
+msgid "left alone"
+msgstr "zonder training"
+
+#: TrainingMaps.cs TrainingOverview.cs
+msgid "practised"
+msgstr "getraind"
+
+#: TrainingMaps.cs
+msgid "In a match"
+msgstr "In wedstrijd"
+
+#: TrainingMaps.cs
+msgid "Not in the pool"
+msgstr "Niet in de pool"
+
+#: TrainingMaps.cs TrainingOverview.cs
+msgid "waits"
+msgstr "wacht"
+
+#: TrainingMaps.cs TrainingOverview.cs
+msgid "rests"
+msgstr "rust"
+
+#. Option in the menu
+#: TrainingMaps.cs TrainingOverview.cs
+msgid "Ban"
+msgstr "Ban"
+
+#. Option in the menu
+#: TrainingMaps.cs TrainingOverview.cs
+msgid "1st pick"
+msgstr "1e pick"
+
+#. Option in the menu
+#: TrainingMaps.cs TrainingOverview.cs
+msgid "Pick"
+msgstr "Pick"
+
+#. {0} = days
+#. {0} = some
+#: TrainingMaps.cs
+msgid "after 1 day"
+msgid_plural "after {0} days"
+msgstr[0] "na {0} dag"
+msgstr[1] "na {0} dagen"
+
+#: TrainingMaps.cs
+msgid "not played"
+msgstr "niet gespeeld"
+
+#: TrainingMaps.cs
+msgid "What a day of practice brings"
+msgstr "Wat een dag training oplevert"
+
+#: TrainingMaps.cs
+msgid "Analyst"
+msgstr "Analist"
+
+#: TrainingMaps.cs
+msgid "Each practised map, before its loss"
+msgstr "Elke getrainde map, vóór het verlies"
+
+#: TrainingMaps.cs TrainingOverview.cs TrainingPage.cs
+msgid "nobody"
+msgstr "niemand"
+
+#: TrainingMaps.cs
+msgid "What counts in a match"
+msgstr "Wat telt in een wedstrijd"
+
+#: TrainingMaps.cs
+msgid "Not the level, but its distance to your own average."
+msgstr "Niet het niveau, maar de afstand tot je eigen gemiddelde."
+
+#. {0} = MapPractice.MostBelow, {1} = InColour(-MapPractice.MostBelow * MapPractice.WorthOfLevel)
+#: TrainingMaps.cs
+msgid "{0} below or worse: {1}"
+msgstr "{0} of meer eronder: {1}"
+
+#. {0} = MapPractice.MostAbove, {1} = InColour(MapPractice.MostAbove * MapPractice.WorthOfLevel)
+#: TrainingMaps.cs
+msgid "{0} above or better: {1}"
+msgstr "{0} of meer erboven: {1}"
+
+#. {0} = level
+#: TrainingMaps.cs
+msgid "level {0}"
+msgstr "niveau {0}"
+
+#: TrainingMaps.cs
+msgid "In the map pool"
+msgstr "In de mappool"
+
+#: TrainingMaps.cs
+msgid "Not in the map pool"
+msgstr "Niet in de mappool"
+
+#: TrainingMaps.cs
+msgid "Banned, so it isn't practised"
+msgstr "Geband, dus niet getraind"
+
+#: TrainingMaps.cs
+msgid "Practised today by Auto"
+msgstr "Vandaag door Auto getraind"
+
+#: TrainingMaps.cs
+msgid "Practised every day"
+msgstr "Elke dag getraind"
+
+#: TrainingMaps.cs
+msgid "Selected, but waits today"
+msgstr "Geselecteerd, wacht vandaag"
+
+#: TrainingMaps.cs
+msgid "Rests, far enough above your average"
+msgstr "Rust, ver genoeg boven je gemiddelde"
+
+#: TrainingMaps.cs
+msgid "Not practised"
+msgstr "Niet getraind"
+
+#: TrainingMaps.cs
+msgid "At your average"
+msgstr "Op je gemiddelde"
+
+#. {0} = -apart
+#: TrainingMaps.cs
+msgid "1 below your average"
+msgid_plural "{0} below your average"
+msgstr[0] "{0} onder je gemiddelde"
+msgstr[1] "{0} onder je gemiddelde"
+
+#. {0} = apart
+#: TrainingMaps.cs
+msgid "1 above your average"
+msgid_plural "{0} above your average"
+msgstr[0] "{0} boven je gemiddelde"
+msgstr[1] "{0} boven je gemiddelde"
+
+#: TrainingMaps.cs
+msgid "With and without practice"
+msgstr "Met en zonder training"
+
+#: TrainingMaps.cs
+msgid "Left alone"
+msgstr "Zonder training"
+
+#: TrainingMaps.cs
+msgid "Practised"
+msgstr "Met training"
+
+#: TrainingMaps.cs
+msgid "Change a day"
+msgstr "Verschil per dag"
+
+#: TrainingMaps.cs
+msgid "Level in a week"
+msgstr "Niveau over een week"
+
+#: TrainingMaps.cs
+msgid "Level in a month"
+msgstr "Niveau over een maand"
+
+#: TrainingMaps.cs
+msgid "Counts in a match"
+msgstr "Telt in wedstrijd"
+
+#: TrainingMaps.cs
+msgid "Counts in full"
+msgstr "Telt volledig"
+
+#. {0} = full
+#: TrainingMaps.cs
+msgid "Counts in full, from level {0}"
+msgstr "Telt volledig, vanaf niveau {0}"
+
+#: TrainingMaps.cs
+msgid "already"
+msgstr "nu al"
+
+#: TrainingMaps.cs
+msgid "never"
+msgstr "nooit"
+
+#: TrainingMaps.cs
+msgid "What Auto does today"
+msgstr "Wat Auto vandaag doet"
+
+#: TrainingMaps.cs
+msgid "What is practised today"
+msgstr "Wat vandaag wordt getraind"
+
+#: TrainingMaps.cs
+msgid "Your main team needs five players before maps can be practised."
+msgstr "Je hoofdteam heeft vijf spelers nodig voordat maps getraind kunnen worden."
+
+#: TrainingMaps.cs
+msgid "practised every day until you change it"
+msgstr "elke dag getraind tot je het wijzigt"
+
+#: TrainingMaps.cs
+msgid "You can tick up to three maps."
+msgstr "Je kunt tot drie maps aanvinken."
+
+#: TrainingMaps.cs
+msgid "A fourth tick takes the place of the first."
+msgstr "Een vierde vinkje vervangt het eerste."
+
+#: TrainingMaps.cs
+msgid "your only selected map"
+msgstr "je enige geselecteerde map"
+
+#: TrainingMaps.cs
+msgid "not in the pool, but a place is free"
+msgstr "niet in de pool, maar er is een plek vrij"
+
+#. {0} = inPool
+#: TrainingMaps.cs
+msgid "your only selected map in the pool"
+msgid_plural "lowest of your {0} selected maps in the pool"
+msgstr[0] "je {0} geselecteerde map in de pool"
+msgstr[1] "laagste van {0} gekozen maps in de pool"
+
+#: TrainingMaps.cs
+msgid "waits until it is among the three lowest"
+msgid_plural "wait until they are among the three lowest"
+msgstr[0] "wacht tot deze bij de laagste drie hoort"
+msgstr[1] "wachten tot ze bij de laagste drie horen"
+
+#: TrainingMaps.cs
+msgid "waits, as the lowest maps in the pool go first"
+msgid_plural "wait, as the lowest maps in the pool go first"
+msgstr[0] "wacht, want de laagste maps in de pool gaan voor"
+msgstr[1] "wachten, want de laagste maps in de pool gaan voor"
+
+#: TrainingMaps.cs
+msgid "your 1st pick"
+msgstr "je 1e pick"
+
+#: TrainingMaps.cs
+msgid "your pick"
+msgstr "je pick"
+
+#: TrainingMaps.cs
+msgid "lowest of the other maps"
+msgstr "laagste van de andere maps"
+
+#: TrainingMaps.cs
+msgid "second lowest of the other maps"
+msgstr "op 1 na laagste van de andere maps"
+
+#: TrainingMaps.cs
+msgid "third lowest of the other maps"
+msgstr "op 2 na laagste van de andere maps"
+
+#: TrainingMaps.cs
+msgid "rests, as more practice adds nothing in a match"
+msgid_plural "rest, as more practice adds nothing in a match"
+msgstr[0] "rust, want meer training levert in een wedstrijd niets op"
+msgstr[1] "rusten, want meer training levert in een wedstrijd niets op"
+
+#: TrainingMaps.cs
+msgid "You have no picks yet, so the lowest maps have their turn."
+msgstr "Je hebt nog geen picks, dus de laagste maps zijn aan de beurt."
+
+#: TrainingMaps.cs
+msgid "lowest map in the pool"
+msgstr "laagste map in de pool"
+
+#: TrainingMaps.cs
+msgid "Chosen again every day, banned maps last."
+msgstr "Elke dag opnieuw gekozen, gebande maps als laatste."
+
+#: TrainingMaps.cs
+msgid "second lowest"
+msgstr "op 1 na laagste"
+
+#: TrainingMaps.cs
+msgid "third lowest"
+msgstr "op 2 na laagste"
+
+#. {0} = come
+#: TrainingMaps.cs
+msgid "{0} since today"
+msgstr "{0} sinds vandaag"
+
+#. {0} = come, {1} = leave
+#: TrainingMaps.cs
+msgid "{0} for {1} since today"
+msgstr "{0} voor {1} sinds vandaag"
+
+#. {0} = freePicks
+#: TrainingMaps.cs
+msgid "1 pick"
+msgid_plural "{0} picks"
+msgstr[0] "{0} pick"
+msgstr[1] "{0} picks"
+
+#. {0} = freeBans
+#: TrainingMaps.cs
+msgid "1 ban"
+msgid_plural "{0} bans"
+msgstr[0] "{0} ban"
+msgstr[1] "{0} bans"
+
+#: TrainingMaps.cs
+msgid "Your picks and bans"
+msgstr "Je picks en bans"
+
+#: TrainingMaps.cs
+msgid "all picks and bans are used"
+msgstr "alle picks en bans zijn gebruikt"
+
+#. {0} = picks, {1} = bans
+#: TrainingMaps.cs
+msgid "{0} and {1} still free"
+msgstr "{0} en {1} nog vrij"
+
+#: TrainingMaps.cs
+msgid "None yet. Click a map in the table to pick or ban it."
+msgstr "Nog geen. Klik op een map in de tabel om die te picken of te bannen."
+
+#: TrainingMaps.cs
+msgid "Choice"
+msgstr "Keuze"
+
+#. {0} = bonus
+#: TrainingMaps.cs
+msgid "{0} as 1st pick"
+msgstr "{0} als 1e pick"
+
+#: TrainingMaps.cs
+msgid "practice only"
+msgstr "alleen training"
+
+#. {0} = first.Value
+#: TrainingMaps.cs
+msgid "1st pick and practice, {0}"
+msgstr "1e pick en training, {0}"
+
+#. {0} = count
+#: TrainingOverview.cs
+msgid "1 recommendation"
+msgid_plural "{0} recommendations"
+msgstr[0] "{0} aanbeveling"
+msgstr[1] "{0} aanbevelingen"
+
+#: TrainingOverview.cs
+msgid "Recommendation"
+msgstr "Aanbeveling"
+
+#: TrainingOverview.cs TrainingPage.cs
+msgid "Now"
+msgstr "Nu"
+
+#: TrainingOverview.cs TrainingPage.cs
+msgid "After"
+msgstr "Daarna"
+
+#. {0} = RoleOf(player)
+#: TrainingOverview.cs
+msgid "Academy, {0}"
+msgstr "Academie, {0}"
+
+#: TrainingOverview.cs
+msgid "Leaves it out until something changes."
+msgstr "Verbergt deze tot er iets verandert."
+
+#: TrainingOverview.cs
+msgid "nothing to do"
+msgstr "niets te doen"
+
+#. {0} = advice.About.Count
+#: TrainingOverview.cs
+msgid "1 skill"
+msgid_plural "{0} skills"
+msgstr[0] "{0} vaard."
+msgstr[1] "{0} vaard."
+
+#: TrainingOverview.cs TrainingPlayers.cs
+msgid "Apply"
+msgstr "Toepassen"
+
+#: TrainingOverview.cs
+msgid "Auto applies the coach's from tomorrow"
+msgstr "Auto past die van de coach vanaf morgen toe"
+
+#: TrainingOverview.cs
+msgid "Auto applies the psychologist's from tomorrow"
+msgstr "Auto past die van de psycholoog vanaf morgen toe"
+
+#: TrainingOverview.cs
+msgid "Auto applies the physiotherapist's from tomorrow"
+msgstr "Auto past die van de fysiotherapeut vanaf morgen toe"
+
+#: TrainingOverview.cs
+msgid "Auto applies those of the ticked trainers from tomorrow"
+msgstr "Auto past die van de aangevinkte trainers vanaf morgen toe"
+
+#. {0} = unlocked
+#: TrainingOverview.cs
+msgid "Apply all {0}"
+msgstr "Pas alle {0} toe"
+
+#: TrainingOverview.cs
+msgid "Players you have locked keep their plans."
+msgstr "Spelers die je hebt vergrendeld, houden hun schema's."
+
+#: TrainingOverview.cs
+msgid "Undo"
+msgstr "Terugdraaien"
+
+#. {0} = day, {1} = plans
+#: TrainingOverview.cs
+msgid "Last applied on {0}: 1 plan"
+msgid_plural "Last applied on {0}: {1} plans"
+msgstr[0] "Laatst op {0}: {1} schema"
+msgstr[1] "Laatst op {0}: {1} schema's"
+
+#: TrainingOverview.cs
+msgid "Change in a month without days off, after decay"
+msgstr "Verschil in een maand zonder vrije dagen, na verval"
+
+#. {0} = KindOf(job)
+#: TrainingOverview.cs
+msgid "{0} plans"
+msgstr "Schema's: {0}"
+
+#. {0} = NameOf(TrainingAdvice.GoalOf(someone))
+#: TrainingOverview.cs
+msgid "Goal: {0}"
+msgstr "Doel: {0}"
+
+#: TrainingOverview.cs
+msgid "All skills"
+msgstr "Alle vaard."
+
+#: TrainingOverview.cs
+msgid "Why"
+msgstr "Waarom"
+
+#: TrainingOverview.cs TrainingPlayers.cs
+msgid "Automatic training"
+msgstr "Automatische training"
+
+#. {0} = on, {1} = TrainingAuto.Trainers.Count + 1
+#: TrainingOverview.cs
+msgid "runs on every day that passes, {0} of {1} on"
+msgstr "draait op elke dag die voorbijgaat, {0} van {1} aan"
+
+#: TrainingOverview.cs TrainingPage.cs
+msgid "Auto"
+msgstr "Auto"
+
+#: TrainingOverview.cs
+msgid "How"
+msgstr "Hoe"
+
+#: TrainingOverview.cs
+msgid "Last change"
+msgstr "Gewijzigd"
+
+#. {0} = KindOf(auto.Role)
+#: TrainingOverview.cs
+msgid "{0}, all players"
+msgstr "{0}, alle spelers"
+
+#: TrainingOverview.cs TrainingPlayers.cs
+msgid "Search"
+msgstr "Zoeken"
+
+#: TrainingOverview.cs
+msgid "Map practice"
+msgstr "Map-training"
+
+#: TrainingOverview.cs
+msgid "Locked, left alone by automatic training"
+msgstr "Vergrendeld, auto-training slaat speler over"
+
+#: TrainingOverview.cs
+msgid "banned"
+msgstr "geband"
+
+#: TrainingOverview.cs
+msgid "A day"
+msgstr "Per dag"
+
+#. Column title, at most 24 letters
+#: TrainingOverview.cs WinRecord.cs
+msgid "Win chance"
+msgstr "Winkans"
+
+#: TrainingOverview.cs
+msgid "not in the pool"
+msgstr "niet in de pool"
+
+#. Option in the menu
+#: TrainingPage.cs
+msgid "New Training page"
+msgstr "Nieuwe pagina Training"
+
+#. Explanation under an option
+#: TrainingPage.cs
+msgid "Recommends plans and says why, keeps them up to date by itself if you want, and shows all skills of a player side by side. Turn it off to get the game's own page back."
+msgstr "Beveelt schema's aan en zegt waarom, houdt ze desgewenst zelf actueel en toont alle vaardigheden van een speler naast elkaar. Zet dit uit om de eigen pagina van het spel terug te krijgen."
+
+#. Option in the menu
+#: TrainingPage.cs
+msgid "Training forecast"
+msgstr "Trainingsprognose"
+
+#. Choice in the options menu, at most 28 letters
+#: TrainingPage.cs
+msgid "Words"
+msgstr "In woorden"
+
+#. Choice in the options menu, at most 28 letters
+#: TrainingPage.cs
+msgid "Exact numbers"
+msgstr "Exacte cijfers"
+
+#. Explanation under an option
+#: TrainingPage.cs
+msgid "How the Training page shows what a month brings. Exact numbers also give away how much a player can still grow, which the game keeps secret."
+msgstr "Hoe de pagina Training toont wat een maand oplevert. Exacte cijfers verraden ook hoeveel een speler nog kan groeien, wat het spel geheimhoudt."
+
+#: TrainingPage.cs
+msgid "IGL"
+msgstr "IGL"
+
+#: TrainingPage.cs
+msgid "Entry"
+msgstr "Entry"
+
+#: TrainingPage.cs
+msgid "Second AWPer"
+msgstr "Tweede AWPer"
+
+#: TrainingPage.cs
+msgid "No role yet"
+msgstr "Nog geen rol"
+
+#: TrainingPage.cs
+msgid "an IGL"
+msgstr "een IGL"
+
+#: TrainingPage.cs
+msgid "an AWPer"
+msgstr "een AWPer"
+
+#: TrainingPage.cs
+msgid "an entry player"
+msgstr "een entry"
+
+#: TrainingPage.cs
+msgid "a lurker"
+msgstr "een lurker"
+
+#: TrainingPage.cs
+msgid "a support player"
+msgstr "een support"
+
+#: TrainingPage.cs
+msgid "a second AWPer"
+msgstr "een tweede AWPer"
+
+#: TrainingPage.cs
+msgid "a rifler"
+msgstr "een rifler"
+
+#: TrainingPage.cs
+msgid "this player"
+msgstr "deze speler"
+
+#: TrainingPage.cs
+msgid "Psychologist"
+msgstr "Psycholoog"
+
+#: TrainingPage.cs
+msgid "Physiotherapist"
+msgstr "Fysiotherapeut"
+
+#: TrainingPage.cs
+msgid "Technical"
+msgstr "Technisch"
+
+#: TrainingPage.cs
+msgid "Mental"
+msgstr "Mentaal"
+
+#: TrainingPage.cs
+msgid "Physical"
+msgstr "Fysiek"
+
+#: TrainingPage.cs
+msgid "technical"
+msgstr "technische"
+
+#: TrainingPage.cs
+msgid "mental"
+msgstr "mentale"
+
+#: TrainingPage.cs
+msgid "physical"
+msgstr "fysieke"
+
+#: TrainingPage.cs
+msgid "All-round"
+msgstr "Allround"
+
+#: TrainingPage.cs
+msgid "Long career"
+msgstr "Lange carrière"
+
+#: TrainingPage.cs
+msgid "Hold"
+msgstr "Behouden"
+
+#: TrainingPage.cs
+msgid "Best for role"
+msgstr "Beste voor rol"
+
+#: TrainingPage.cs
+msgid "Weakest skills"
+msgstr "Zwakste punten"
+
+#: TrainingPage.cs
+msgid "Best for the role"
+msgstr "Beste voor de rol"
+
+#: TrainingPage.cs
+msgid "Fill empty plans"
+msgstr "Lege vullen"
+
+#: TrainingPage.cs
+msgid "Always the three weakest skills, also in your own plans."
+msgstr "Altijd de drie zwakste vaardigheden, ook in je eigen schema's."
+
+#: TrainingPage.cs
+msgid "Always what is best for the role or the goal, also in your own plans."
+msgstr "Altijd wat het beste is voor de rol of het doel, ook in je eigen schema's."
+
+#: TrainingPage.cs
+msgid "Fills empty places, also in your own plans. The skills you chose stay."
+msgstr "Vult lege plekken, ook in je eigen schema's. De vaardigheden die je hebt gekozen, blijven."
+
+#: TrainingPage.cs
+msgid "For my picks"
+msgstr "Voor mijn picks"
+
+#: TrainingPage.cs
+msgid "Lowest maps"
+msgstr "Laagste maps"
+
+#: TrainingPage.cs
+msgid "Selected maps"
+msgstr "Geselecteerde maps"
+
+#. {0} = until
+#: TrainingPage.cs
+msgid "Injured until {0}"
+msgstr "Geblesseerd tot {0}"
+
+#. {0} = until
+#: TrainingPage.cs
+msgid "Ill until {0}"
+msgstr "Ziek tot {0}"
+
+#. {0} = until
+#: TrainingPage.cs
+msgid "On vacation until {0}"
+msgstr "Op vakantie tot {0}"
+
+#. {0} = until
+#: TrainingPage.cs
+msgid "At an event until {0}"
+msgstr "Op evenement tot {0}"
+
+#: TrainingPage.cs
+msgid "Injured"
+msgstr "Geblesseerd"
+
+#: TrainingPage.cs
+msgid "Ill"
+msgstr "Ziek"
+
+#: TrainingPage.cs
+msgid "On vacation"
+msgstr "Op vakantie"
+
+#: TrainingPage.cs
+msgid "At an event"
+msgstr "Op evenement"
+
+#: TrainingPage.cs
+msgid "Morale too low"
+msgstr "Moraal te laag"
+
+#. {0} = lead, {1} = kind
+#: TrainingPage.cs
+msgid "{0}: {1} plans rest."
+msgstr "{0}: {1} training rust."
+
+#. {0} = lead, {1} = kind, {2} = days
+#: TrainingPage.cs
+msgid "{0}: {1} plans rest for 1 day."
+msgid_plural "{0}: {1} plans rest for {2} days."
+msgstr[0] "{0}: {1} training rust {2} dag."
+msgstr[1] "{0}: {1} training rust {2} dagen."
+
+#. {0} = lead
+#. {0} = About(absence)
+#: TrainingPage.cs TrainingPlayers.cs
+msgid "{0}: every plan rests."
+msgstr "{0}: alle schema's rusten."
+
+#. {0} = lead, {1} = days
+#: TrainingPage.cs
+msgid "{0}: every plan rests for 1 day."
+msgid_plural "{0}: every plan rests for {1} days."
+msgstr[0] "{0}: alle schema's rusten {1} dag."
+msgstr[1] "{0}: alle schema's rusten {1} dagen."
+
+#. {0} = what, {1} = come
+#: TrainingPage.cs
+msgid "No {0} plan yet: {1} fits best."
+msgid_plural "No {0} plan yet: {1} fit best."
+msgstr[0] "Nog geen {0} training, beste: {1}."
+msgstr[1] "Nog geen {0} training, beste: {1}."
+
+#. {0} = what, {1} = come
+#: TrainingPage.cs
+msgid "Empty {0} slot: {1} fits best."
+msgid_plural "Empty {0} slots: {1} fit best."
+msgstr[0] "Lege {0} plek, beste: {1}."
+msgstr[1] "Lege {0} plekken, beste: {1}."
+
+#: TrainingPage.cs
+msgid "The plan is from before the new role."
+msgstr "Het schema is van vóór de nieuwe rol."
+
+#. {0} = come, {1} = leave
+#: TrainingPage.cs
+msgid "New role, old plan: {0} instead of {1}."
+msgstr "Nieuwe rol, oud schema: {0} in plaats van {1}."
+
+#. {0} = spared
+#: TrainingPage.cs
+msgid "{0} declines more slowly then."
+msgid_plural "{0} decline more slowly then."
+msgstr[0] "{0} daalt dan langzamer."
+msgstr[1] "{0} dalen dan langzamer."
+
+#. {0} = come, {1} = spared
+#: TrainingPage.cs
+msgid "{0}: {1} declines more slowly then."
+msgid_plural "{0}: {1} decline more slowly then."
+msgstr[0] "{0}: {1} daalt dan langzamer."
+msgstr[1] "{0}: {1} dalen dan langzamer."
+
+#. {0} = full
+#: TrainingPage.cs
+msgid "{0} is full at 20."
+msgid_plural "{0} are full at 20."
+msgstr[0] "{0} is met 20 vol."
+msgstr[1] "{0} zijn met 20 vol."
+
+#. {0} = come, {1} = full
+#: TrainingPage.cs
+msgid "{0}: {1} is full at 20."
+msgid_plural "{0}: {1} are full at 20."
+msgstr[0] "{0}: {1} is met 20 vol."
+msgstr[1] "{0}: {1} zijn met 20 vol."
+
+#. {0} = name
+#: TrainingPage.cs
+msgid "It fits the goal {0} better."
+msgid_plural "They fit the goal {0} better."
+msgstr[0] "Past beter bij het doel {0}."
+msgstr[1] "Passen beter bij het doel {0}."
+
+#. {0} = come, {1} = name, {2} = leave
+#: TrainingPage.cs
+msgid "{0} fits the goal {1} better than {2}."
+msgid_plural "{0} fit the goal {1} better than {2}."
+msgstr[0] "{0} past beter bij het doel {1} dan {2}."
+msgstr[1] "{0} passen beter bij het doel {1} dan {2}."
+
+#. {0} = forRole
+#: TrainingPage.cs
+msgid "It counts most for {0}."
+msgstr "Telt het meest voor {0}."
+
+#. {0} = come, {1} = leave, {2} = forRole
+#: TrainingPage.cs
+msgid "{0} instead of {1}: it counts most for {2}."
+msgstr "{0} in plaats van {1}: telt het meest voor {2}."
+
+#. {0} = forRole
+#: TrainingPage.cs
+msgid "It counts more for {0}."
+msgid_plural "They count more for {0}."
+msgstr[0] "Telt meer voor {0}."
+msgstr[1] "Tellen meer voor {0}."
+
+#. {0} = come, {1} = forRole, {2} = leave
+#: TrainingPage.cs
+msgid "{0} counts more for {1} than {2}."
+msgid_plural "{0} count more for {1} than {2}."
+msgstr[0] "{0} telt meer voor {1} dan {2}."
+msgstr[1] "{0} tellen meer voor {1} dan {2}."
+
+#. {0} = productivity
+#: TrainingPage.cs
+msgid "{0} speeds up all training."
+msgstr "{0} versnelt alle training."
+
+#. {0} = come, {1} = leave, {2} = productivity
+#: TrainingPage.cs
+msgid "{0} instead of {1}: {2} speeds up all training."
+msgstr "{0} in plaats van {1}: {2} versnelt alle training."
+
+#: TrainingPage.cs
+msgid "Better over the next half year."
+msgstr "Beter over het komende halfjaar."
+
+#. {0} = come, {1} = leave
+#: TrainingPage.cs
+msgid "{0} instead of {1}: better over the next half year."
+msgstr "{0} in plaats van {1}: beter over het komende halfjaar."
+
+#. {0} = until
+#: TrainingPage.cs
+msgid "away until {0}"
+msgstr "afwezig tot {0}"
+
+#: TrainingPage.cs TrainingPlayers.cs
+msgid "away"
+msgstr "afwezig"
+
+#: TrainingPage.cs
+msgid "from tomorrow"
+msgstr "vanaf morgen"
+
+#. {0} = day, {1} = note.Count
+#: TrainingPage.cs
+msgid "{0}, 1 map"
+msgid_plural "{0}, {1} maps"
+msgstr[0] "{0}, {1} map"
+msgstr[1] "{0}, {1} maps"
+
+#. {0} = day, {1} = note.Count
+#: TrainingPage.cs
+msgid "{0}, 1 plan"
+msgid_plural "{0}, {1} plans"
+msgstr[0] "{0}, {1} sch."
+msgstr[1] "{0}, {1} sch."
+
+#. {0} = 0.2
+#: TrainingPage.cs
+msgid "Fast: {0} or more in a month"
+msgstr "Snel: {0} of meer per maand"
+
+#. {0} = 0.1
+#: TrainingPage.cs
+msgid "Steady: from {0} in a month"
+msgstr "Gestaag: vanaf {0} per maand"
+
+#. {0} = 0.02
+#: TrainingPage.cs
+msgid "Slow: from {0} in a month"
+msgstr "Langzaam: vanaf {0} per maand"
+
+#: TrainingPage.cs
+msgid "Holds: hardly any change in a month"
+msgstr "Stabiel: nauwelijks verschil in een maand"
+
+#: TrainingPage.cs
+msgid "Declines: it loses more in a month than it gains"
+msgstr "Daalt: verliest in een maand meer dan erbij komt"
+
+#. {0} = -0.025
+#: TrainingPage.cs
+msgid "Declines fast: {0} or worse in a month"
+msgstr "Daalt snel: {0} of slechter in een maand"
+
+#: TrainingPage.cs TrainingPlayers.cs
+msgid "Value"
+msgstr "Waarde"
+
+#: TrainingPage.cs TrainingPlayers.cs
+msgid "For the role"
+msgstr "Voor de rol"
+
+#: TrainingPage.cs
+msgid "in"
+msgstr "erin"
+
+#: TrainingPage.cs
+msgid "out"
+msgstr "eruit"
+
+#: TrainingPage.cs
+msgid "protected"
+msgstr "beschermd"
+
+#. {0} = more
+#: TrainingPage.cs
+msgid "and 1 more skill"
+msgid_plural "and {0} more skills"
+msgstr[0] "en nog {0}"
+msgstr[1] "en nog {0}"
+
+#: TrainingPage.cs
+msgid "your main team needs five players before maps can be practised"
+msgstr "je hoofdteam heeft vijf spelers nodig voordat maps getraind kunnen worden"
+
+#. {0} = gain
+#: TrainingPage.cs
+msgid "tick up to three maps to practise; a practised map gains {0} a day before its loss"
+msgstr "vink tot drie maps aan om te trainen; een getrainde map wint {0} per dag vóór het verlies"
+
+#: TrainingPage.cs
+msgid "tick up to three maps to practise"
+msgstr "vink tot drie maps aan om te trainen"
+
+#. {0} = gain
+#: TrainingPage.cs
+msgid "your picks first, then the lowest maps; a practised map gains {0} a day before its loss"
+msgstr "eerst je picks, dan de laagste maps; een getrainde map wint {0} per dag vóór het verlies"
+
+#: TrainingPage.cs
+msgid "your picks first, then the lowest maps"
+msgstr "eerst je picks, dan de laagste maps"
+
+#. {0} = gain
+#: TrainingPage.cs
+msgid "the three lowest maps are practised each day; a practised map gains {0} a day before its loss"
+msgstr "de drie laagste maps worden elke dag getraind; een getrainde map wint {0} per dag vóór het verlies"
+
+#: TrainingPage.cs
+msgid "the three lowest maps are practised each day"
+msgstr "de drie laagste maps worden elke dag getraind"
+
+#. {0} = gain
+#: TrainingPage.cs
+msgid "tick any maps, the three lowest in the pool are practised each day; a practised map gains {0} a day before its loss"
+msgstr "vink maps naar keuze aan, de drie laagste in de pool worden elke dag getraind; een getrainde map wint {0} per dag vóór het verlies"
+
+#: TrainingPage.cs
+msgid "tick any maps, the three lowest in the pool are practised each day"
+msgstr "vink maps naar keuze aan, de drie laagste in de pool worden elke dag getraind"
+
+#. {0} = MapPractice.Average
+#: TrainingPage.cs
+msgid "<b><color=#ffffff>|</color></b> your average, {0}%"
+msgstr "<b><color=#ffffff>|</color></b> je gemiddelde, {0}%"
+
+#: TrainingPlayers.cs
+msgid "You have no players yet."
+msgstr "Je hebt nog geen spelers."
+
+#: TrainingPlayers.cs
+msgid "Starters"
+msgstr "Basisspelers"
+
+#: TrainingPlayers.cs
+msgid "Bench"
+msgstr "Bank"
+
+#: TrainingPlayers.cs
+msgid "Tips"
+msgstr "Tips"
+
+#: TrainingPlayers.cs
+msgid "injured"
+msgstr "geblesseerd"
+
+#: TrainingPlayers.cs
+msgid "ill"
+msgstr "ziek"
+
+#: TrainingPlayers.cs
+msgid "low morale"
+msgstr "lage moraal"
+
+#: TrainingPlayers.cs
+msgid "growing"
+msgstr "groeit"
+
+#: TrainingPlayers.cs
+msgid "declining"
+msgstr "daalt"
+
+#: TrainingPlayers.cs
+msgid "holding"
+msgstr "stabiel"
+
+#: TrainingPlayers.cs
+msgid "Change in a month without days off, after decay. Ticks count from tomorrow."
+msgstr "Verschil in een maand zonder vrije dagen, na verval. Vinkjes tellen vanaf morgen."
+
+#: TrainingPlayers.cs
+msgid "A month"
+msgstr "Per maand"
+
+#: TrainingPlayers.cs
+msgid "If ticked"
+msgstr "Met vinkje"
+
+#: TrainingPlayers.cs
+msgid "nobody, trains alone at half speed"
+msgstr "niemand, traint alleen, halve snelheid"
+
+#. {0} = FullName(trainer), {1} = until
+#: TrainingPlayers.cs
+msgid "{0}, away until {1}"
+msgstr "{0}, afwezig tot {1}"
+
+#. {0} = FullName(trainer)
+#: TrainingPlayers.cs
+msgid "{0}, away"
+msgstr "{0}, afwezig"
+
+#. {0} = Training.PlanSize, {1} = Training.PlanSize
+#: TrainingPlayers.cs
+msgid "{0} of {1}, untick one first"
+msgstr "{0}/{1}, vink er eerst een uit"
+
+#. {0} = MoodOf(player)
+#: TrainingPlayers.cs
+msgid "Active, {0}"
+msgstr "Actief, {0}"
+
+#: TrainingPlayers.cs
+msgid "crushed"
+msgstr "gebroken"
+
+#: TrainingPlayers.cs
+msgid "burnt out"
+msgstr "opgebrand"
+
+#: TrainingPlayers.cs
+msgid "irritated"
+msgstr "geïrriteerd"
+
+#: TrainingPlayers.cs
+msgid "depressed"
+msgstr "neerslachtig"
+
+#: TrainingPlayers.cs
+msgid "nervous"
+msgstr "nerveus"
+
+#: TrainingPlayers.cs
+msgid "focused"
+msgstr "gefocust"
+
+#: TrainingPlayers.cs
+msgid "happy"
+msgstr "blij"
+
+#: TrainingPlayers.cs
+msgid "motivated"
+msgstr "gemotiveerd"
+
+#: TrainingPlayers.cs
+msgid "charged"
+msgstr "opgeladen"
+
+#: TrainingPlayers.cs
+msgid "calm"
+msgstr "kalm"
+
+#: TrainingPlayers.cs
+msgid "Starting five"
+msgstr "Basisvijf"
+
+#: TrainingPlayers.cs
+msgid "Fully grown"
+msgstr "Volgroeid"
+
+#: TrainingPlayers.cs
+msgid "A little room to grow"
+msgstr "Nog wat groeiruimte"
+
+#: TrainingPlayers.cs
+msgid "Much room to grow"
+msgstr "Veel groeiruimte"
+
+#: TrainingPlayers.cs
+msgid "Goal"
+msgstr "Doel"
+
+#: TrainingPlayers.cs
+msgid "Lock: automatic training leaves this player alone"
+msgstr "Vergrendelen: automatische training laat deze speler met rust"
+
+#: TrainingPlayers.cs
+msgid "The skills that count for a player without a role."
+msgstr "De vaardigheden die tellen voor een speler zonder rol."
+
+#: TrainingPlayers.cs
+msgid "Endurance and Productivity first, and then the role."
+msgstr "Eerst Uithoudingsvermogen en Productiviteit, dan de rol."
+
+#: TrainingPlayers.cs
+msgid "Loses as little as possible of what counts for the role."
+msgstr "Verliest zo min mogelijk van wat telt voor de rol."
+
+#: TrainingPlayers.cs
+msgid "The skills whose training adds most to the rating in this role."
+msgstr "De vaardigheden waarvan de training het meest toevoegt aan de rating in deze rol."
+
+#: TrainingPlayers.cs
+msgid "Suggested plan"
+msgstr "Voorgesteld schema"
+
+#. {0} = all.Count
+#: TrainingPlayers.cs
+msgid "1 change"
+msgid_plural "{0} changes"
+msgstr[0] "{0} gewijzigd"
+msgstr[1] "{0} gewijzigd"
+
+#. {0} = InSentence(next.Trainer!.Value)
+#: TrainingPlayers.cs
+msgid "Show the {0} plan"
+msgstr "Toon het {0} schema"
+
+#. {0} = others[0]
+#: TrainingPlayers.cs
+msgid "{0} plan is right as it is."
+msgstr "Het {0} schema is goed zo."
+
+#. {0} = others[0], {1} = others[1]
+#: TrainingPlayers.cs
+msgid "{0} and {1} plans are right as they are."
+msgstr "Het {0} en het {1} schema zijn goed zoals ze zijn."
+
+#: TrainingPlayers.cs
+msgid "What training brought"
+msgstr "Wat training opleverde"
+
+#: TrainingPlayers.cs
+msgid "Recorded from today. The first changes show up in a few days."
+msgstr "Bijgehouden vanaf vandaag. De eerste verschillen zijn over een paar dagen te zien."
+
+#: TrainingPlayers.cs
+msgid "Skill"
+msgstr "Vaardigheid"
+
+#: TrainingPlayers.cs
+msgid "Then"
+msgstr "Toen"
+
+#: TrainingPlayers.cs
+msgid "Today"
+msgstr "Vandaag"
+
+#: TrainingPlayers.cs
+msgid "Change"
+msgstr "Verschil"
 
 #. Title of a window
 #: Welcome.cs
@@ -4407,11 +5935,6 @@ msgstr "Sinds {2} zijn {0} van de {1} wedstrijden geteld die nodig zijn om de wi
 #: WinRecord.cs
 msgid "Your main team's matches since {0}. Expected is how many wins the game's chances add up to. A few matches can be far off by luck alone."
 msgstr "De wedstrijden van je hoofdteam sinds {0}. “Verwacht” is het aantal zeges waar de kansen van het spel samen op uitkomen. Bij weinig wedstrijden kan alleen geluk al een groot verschil maken."
-
-#. Column title, at most 24 letters
-#: WinRecord.cs
-msgid "Win chance"
-msgstr "Winkans"
 
 #. Column title
 #: WinRecord.cs

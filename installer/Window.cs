@@ -117,10 +117,12 @@ internal sealed class Window : Form
 
     private async Task Install()
     {
-        var replace = _game!.Loader == Loader.Other;
+        var beside = _game!.HasIamgri;
+        if (beside && MessageBox.Show(this, "The iamgri mod is in the game folder. Using it together with Quality isn't supported, because they do many of the same things. Quality doesn't touch the other mod.\n\nTo use only Quality, click Cancel, remove the iamgri mod and install again.\nTo use only the iamgri mod, click Cancel. If Quality is already installed, uninstall it.\n\nClick OK to go on with both anyway.", Text, MessageBoxButtons.OKCancel, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.OK) return;
+        var replace = _game.Loader == Loader.Other;
         if (replace && MessageBox.Show(this, $"There is a different or older mod loader in the game folder. Quality needs EM26 ModKit {ModKit.Version}, which has to replace it.\n\nYour other mods and their settings stay, but a mod made for the old loader may need an update. Replace the loader?", Text, MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
         var isNew = _game.Loader != Loader.ModKit;
-        await Work(setup => setup.Install(replace), "Start the game through Steam. Your options are under Settings, then Quality."
+        await Work(setup => setup.Install(replace, beside), "Start the game through Steam. Your options are under Settings, then Quality."
             + (isNew ? " The first start can take a minute or more, and ModKit opens a console window next to the game. That's normal." : ""));
     }
 

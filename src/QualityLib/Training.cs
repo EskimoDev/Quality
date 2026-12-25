@@ -5,7 +5,7 @@ using System.Linq;
 namespace QualityLib;
 
 /// <summary>Individual training plans: up to three skills that a coach, psychologist or physiotherapist works on with a player.</summary>
-public static class Training
+public static partial class Training
 {
     /// <summary>The most skills one plan can have.</summary>
     public const int PlanSize = 3;
@@ -72,7 +72,7 @@ public static class Training
     private static IEnumerable<AttributeType> ForRole(DataPlayer player, IEnumerable<AttributeType> skills)
     {
         float Room(AttributeType skill) => Attributes.MaxValue - player.Attributes.GetValue(skill);
-        var usesAwp = player.MainRole == PlayerMainRole.AWPer || (player.SecondaryRole & PlayerSecondaryRole.Sniper) != 0;
+        var usesAwp = UsesAwp(player);
         return skills.Where(s => s != AttributeType.Awp || usesAwp)
             .OrderBy(s => Room(s) < 1)
             .ThenByDescending(s => RatingEngine.GetAttributeWeight(player, s) * Room(s))

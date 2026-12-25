@@ -173,6 +173,7 @@ internal sealed class MenuWindow
     private void Reset()
     {
         foreach (var setting in _page.Settings) setting.BoxedValue = setting.DefaultValue;
+        if (_page.Reset != null) Ui.Safely(_page.Title, _page.Reset);
         Changed();
         Show(_page);
     }

@@ -28,7 +28,6 @@ internal sealed class Options
     private readonly OnlyIf<int> _raisesIf;
     private readonly ConfigEntry<RequestChoice> _renewals, _psychology, _shortSquad, _inactive, _office, _transferRequests;
     private readonly OnlyIf<int> _renewalsIf, _officeIf;
-    private readonly ConfigEntry<TrainingChoice> _training;
     private readonly OnlyIf<ChatQuestion> _flightsIf, _hotelsIf;
     private readonly OnlyIf<LawsuitCase> _fineIf;
     private readonly ConfigEntry<OfferChoice> _flightsElse, _hotelsElse;
@@ -61,7 +60,6 @@ internal sealed class Options
         _legal = file.Bind(Section, "LegalCases", LegalChoice.AskMe, "What to do with a legal case.");
         _income = file.Bind(Section, "IncomeEmails", ConfirmChoice.AskMe, "Confirm monthly media revenue and sponsor emails.");
         _sponsorGoals = file.Bind(Section, "SponsorGoalRewards", ConfirmChoice.AskMe, "Claim rewards for completed sponsor goals.");
-        _training = file.Bind(Section, "TrainingPlans", TrainingChoice.Off, "Fills in training plans for players in both teams. WeakestSkills and RoleSkills also change plans you made yourself.");
 
         _flightsIf = new(file, Section, "BusinessClassFlights", Facts.Budgets<ChatQuestion>());
         _hotelsIf = new(file, Section, "FiveStarHotels", Facts.Budgets<ChatQuestion>());
@@ -142,8 +140,8 @@ internal sealed class Options
             T("You still have to equip a higher-level office. Quality checks the cost against the shop budget. A broken promise hurts morale."), DialogSubject.player_complaints_about_office);
         menu.OnlyIf(T("   Promise only if"), _officeIf, () => _office.Value == RequestChoice.Agree)
             .Header(T("Training"))
-            .EnumChoice(T("Training plans"), _training, v => v switch { TrainingChoice.FillEmpty => T("Fill empty plans"), TrainingChoice.WeakestSkills => T("Train weakest skills"), TrainingChoice.RoleSkills => T("Train skills for the role"), _ => T("Leave to me") },
-                T("Covers both teams, for each trainer you employ. The last two keep every plan up to date, including ones you set yourself. Training for the role isn't proven to be better."));
+            // The choice that was here now belongs to each trainer.
+            .Note(() => T($"Training plans: now on the Training page, under Automatic training. {TrainingAuto.Trainers.Count(t => t.On.Value)} of {TrainingAuto.Trainers.Count} trainers on."));
     }
 
     /// <summary>
@@ -183,14 +181,6 @@ internal sealed class Options
 
         void Add(MenuPage rows, string[] labels, RequestChoice[] choices) => rows
             .Choice(label, labels, () => System.Math.Max(0, System.Array.IndexOf(choices, setting.Value)), i => setting.Value = choices[i], help, quiet: 0);
-    }
-
-    /// <summary>Runs before each day is worked out, so the plans count for that day.</summary>
-    internal void FillTraining()
-    {
-        if (_training.Value == TrainingChoice.Off) return;
-        var plans = Training.Fill(replace: _training.Value != TrainingChoice.FillEmpty, forRole: _training.Value == TrainingChoice.RoleSkills);
-        if (plans > 0) Skips.Note(Plugin.Id, T(plans, "Set 1 training plan", $"Set {plans} training plans"));
     }
 
     internal BudgetType? FundsTarget => _funds.Value switch

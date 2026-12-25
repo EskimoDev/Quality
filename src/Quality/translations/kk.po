@@ -25,7 +25,7 @@ msgid "average {0}"
 msgstr "орташа {0}"
 
 #. Below a number, keep it short
-#: Averages.cs Home.cs MvpCard.cs PlayerInDepth.cs StatFilters.cs TopPlayerCards.cs
+#: Averages.cs CareerCard.cs Home.cs MvpCard.cs PlayerInDepth.cs StatFilters.cs TopPlayerCards.cs
 msgid "EMTV rating"
 msgstr "EMTV рейтингі"
 
@@ -49,7 +49,7 @@ msgstr "KAST"
 #. Column title, at most 7 letters
 #. Below a number, keep it short
 #. Column title, at most 8 letters
-#: Averages.cs HallOfFame.cs Home.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs TopPlayerCards.cs
+#: Averages.cs CareerCard.cs HallOfFame.cs Home.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs TopPlayerCards.cs
 msgid "K/D"
 msgstr "K/D"
 
@@ -77,7 +77,7 @@ msgstr "Раунд сайынғы ассист"
 msgid "Opening kills per round"
 msgstr "Раунд сайынғы алғашқы килл"
 
-#: Averages.cs PlayerCareer.cs PlayerInDepth.cs StatFilters.cs
+#: Averages.cs CareerCard.cs PlayerCareer.cs PlayerInDepth.cs StatFilters.cs
 msgid "Clutches won"
 msgstr "Жеңген клатчтар"
 
@@ -92,16 +92,407 @@ msgstr "Major мен 1-деңгейдегі K/D"
 #. {0} = year - player.BirthDate.Year
 #. {0} = age
 #. {0} = player.Age
-#: CardParts.cs HallPlayer.cs StatisticsPage.cs
+#: CardParts.cs CareerCard.cs HallPlayer.cs StatisticsPage.cs
 msgid "Age {0}"
 msgstr "Жасы: {0}"
 
 #. {0} = count
-#: CardParts.cs
+#. {0} = titles
+#: CardParts.cs CareerCard.cs CareerEmails.cs
 msgid "1 trophy"
 msgid_plural "{0} trophies"
 msgstr[0] "{0} кубок"
 msgstr[1] "{0} кубок"
+
+#. {0} = names.Count - shown
+#. Button, at most 28 letters
+#. {0} = items.Count - count
+#. {0} = places.Count - most
+#. {0} = more
+#. {0} = found.Count - MostLines
+#. {0} = left
+#: CareerCard.cs ComingUp.cs HallPlayer.cs MvpCard.cs StopSkip.cs TopPlayerCards.cs
+msgid "and {0} more"
+msgstr "және тағы {0}"
+
+#. {0} = career.Majors
+#. {0} = count
+#: CareerCard.cs CareerEmails.cs
+msgid "1 Major"
+msgid_plural "{0} Majors"
+msgstr[0] "{0} Major"
+msgstr[1] "{0} Major"
+
+#. {0} = career.MvpAwards
+#. {0} = awards.Count
+#. {0} = awards
+#. {0} = run.Earlier + 1
+#. {0} = count
+#: CareerCard.cs CareerEmails.cs MvpCard.cs TopPlayerCards.cs
+msgid "1 MVP award"
+msgid_plural "{0} MVP awards"
+msgstr[0] "{0} MVP марапаты"
+msgstr[1] "{0} MVP марапаты"
+
+#. {0} = top20
+#. {0} = top20.Count
+#: CareerCard.cs
+msgid "1 top 20 place"
+msgid_plural "{0} top 20 places"
+msgstr[0] "{0} рет топ-20"
+msgstr[1] "{0} рет топ-20"
+
+#. {0} = seasons
+#: CareerCard.cs CareerEmails.cs
+msgid "1 season"
+msgid_plural "{0} seasons"
+msgstr[0] "{0} маусым"
+msgstr[1] "{0} маусым"
+
+#. {0} = numbers.Maps
+#. {0} = season.Maps ?? 0
+#. {0} = best.Maps
+#. {0} = maps
+#. {0} = season.All.Maps
+#. {0} = n
+#. {0} = award.Maps
+#: CareerCard.cs CareerEmails.cs HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs TopPlayerCards.cs
+msgid "1 map"
+msgid_plural "{0} maps"
+msgstr[0] "{0} карта"
+msgstr[1] "{0} карта"
+
+#. {0} = numbers.Kills
+#. {0} = run.Kills
+#: CareerCard.cs MvpCard.cs
+msgid "1 kill"
+msgid_plural "{0} kills"
+msgstr[0] "{0} килл"
+msgstr[1] "{0} килл"
+
+#. {0} = career.LastDay
+#: CareerCard.cs
+msgid "Last day: {0}"
+msgstr "Соңғы күн: {0}"
+
+#. {0} = first
+#: CareerCard.cs
+msgid "Since {0}"
+msgstr "{0} жылдан"
+
+#: CareerCard.cs
+msgid "Next: coach"
+msgstr "Жаттықтырмақшы"
+
+#: CareerCard.cs
+msgid "Next: analyst"
+msgstr "Енді: аналитик"
+
+#: CareerCard.cs
+msgid "Last club"
+msgstr "Соңғы клуб"
+
+#: CareerCard.cs HallOfFame.cs HallPlayer.cs
+msgid "Best season"
+msgstr "Үздік маусым"
+
+#. {0} = count
+#: CareerCard.cs
+msgid "Only 1 map, too few to be the best season."
+msgid_plural "Only {0} maps, too few to be the best season."
+msgstr[0] "Тек {0} карта, үздік маусым болуға тым аз."
+msgstr[1] "Тек {0} карта, үздік маусым болуға тым аз."
+
+#. {0} = seasons
+#: CareerCard.cs
+msgid "1 season on record"
+msgid_plural "{0} seasons on record"
+msgstr[0] "Тіркелген {0} маусым"
+msgstr[1] "Тіркелген {0} маусым"
+
+#. {0} = clubs
+#: CareerCard.cs
+msgid "1 club"
+msgid_plural "{0} clubs"
+msgstr[0] "{0} клуб"
+msgstr[1] "{0} клуб"
+
+#. {0} = loans
+#: CareerCard.cs
+msgid "a loan"
+msgid_plural "{0} loans"
+msgstr[0] "{0} жалдау"
+msgstr[1] "{0} жалдау"
+
+#. {0} = text, {1} = lent
+#. {0} = string.Join(", ", facts.SkipLast(1)), {1} = facts[^1]
+#. {0} = string.Join(", ", names.Take(names.Count - 1)), {1} = names[^1]
+#: CareerCard.cs CareerEmails.cs TrainingPage.cs
+msgid "{0} and {1}"
+msgstr "{0} және {1}"
+
+#: CareerCard.cs
+msgid "Some years are missing."
+msgstr "Кейбір жылдар жетіспейді."
+
+#: CareerCard.cs
+msgid "MVP award"
+msgstr "MVP марапаты"
+
+#: CareerCard.cs
+msgid "Top 20 place"
+msgstr "Топ-20 орны"
+
+#: CareerCard.cs
+msgid "Higher step: better EMTV rating."
+msgstr "Жоғары саты: EMTV рейтингі жақсырақ."
+
+#. {0} = career.Since
+#: CareerCard.cs
+msgid "On record since {0}."
+msgstr "Тіркеу басталуы: {0}."
+
+#. {0} = loan.To
+#: CareerCard.cs
+msgid "Loan until {0}"
+msgstr "Жалдау соңы: {0}"
+
+#: CareerCard.cs
+msgid "Loan"
+msgstr "Жалдау"
+
+#. {0} = career.Since ?? start.Year
+#. {0} = career.Since ?? p.To.Year
+#. {0} = day
+#. {0} = start!.Value.Day
+#: CareerCard.cs TrainingMaps.cs TrainingPlayers.cs
+msgid "since {0}"
+msgstr "басталуы: {0}"
+
+#. {0} = stay.To
+#. {0} = p.To
+#: CareerCard.cs
+msgid "until {0}"
+msgstr "соңы: {0}"
+
+#. {0} = joined
+#: CareerCard.cs
+msgid "from {0}"
+msgstr "басы: {0}"
+
+#: CareerCard.cs PlayerCareer.cs StatisticsPage.cs
+msgid "Free agent"
+msgstr "Еркін агент"
+
+#: CareerCard.cs TeamPage.cs
+msgid "Trophies"
+msgstr "Кубоктар"
+
+#: CareerCard.cs HallOfFame.cs HallPlayer.cs StatFilters.cs Tournaments.cs
+msgid "Majors"
+msgstr "Major"
+
+#: CareerCard.cs PlayerCareer.cs
+msgid "MVP awards"
+msgstr "MVP марапаты"
+
+#. Option in the menu
+#. Column title, at most 6 letters
+#. Heading
+#. Column title, at most 8 letters
+#: CareerCard.cs HallOfFame.cs Home.cs MatchReport.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs TrainingOverview.cs TrainingPage.cs TrainingPlayers.cs
+msgid "Maps"
+msgstr "Карта"
+
+#. {0} = seasons, {1} = team.Name
+#: CareerCard.cs
+msgid "1 season for {0}"
+msgid_plural "{0} seasons for {1}"
+msgstr[0] "{1}: {0} маусым"
+msgstr[1] "{1}: {0} маусым"
+
+#. {0} = large, {1} = total
+#. {0} = (double)m.Won / m.Played, {1} = m.Played
+#. {0} = (double)map.Won / map.Played, {1} = map.Played
+#. {0} = m.Value.Won, {1} = m.Value.Played
+#. {0} = (double)part.Won / part.Played, {1} = part.Played
+#. {0} = _open + 1, {1} = pages
+#. {0} = plan.Count, {1} = Training.PlanSize
+#: CareerCard.cs Home.cs MatchReport.cs StatisticsPage.cs TacticResults.cs TrainingPlayers.cs
+msgid "{0} of {1}"
+msgstr "{1} ішінен {0}"
+
+#: CareerCard.cs
+msgid "Title"
+msgstr "Титул"
+
+#: CareerCard.cs HallPlayer.cs
+msgid "Honours"
+msgstr "Жетістіктер"
+
+#. {0} = count
+#: CareerCard.cs
+msgid "{0} tier 1"
+msgstr "1-деңгей: {0}"
+
+#. {0} = count
+#: CareerCard.cs
+msgid "{0} tier 2"
+msgstr "2-деңгей: {0}"
+
+#: CareerCard.cs HallOfFame.cs HallPlayer.cs
+msgid "2nd"
+msgstr "2-орын"
+
+#: CareerCard.cs TopPlayerCards.cs
+msgid "3rd"
+msgstr "3-орын"
+
+#. {0} = tier, {1} = club
+#: CareerCard.cs
+msgid "{0}, won with {1} in the best season"
+msgstr "{0}, үздік маусымда {1} сапында жеңіп алынды"
+
+#. {0} = tier, {1} = club
+#: CareerCard.cs
+msgid "{0}, won with {1}"
+msgstr "{0}, {1} жеңісі"
+
+#: CareerCard.cs HallOfFame.cs HallPlayer.cs MvpCard.cs MvpHome.cs PlayerStatisticsTab.cs
+msgid "MVP"
+msgstr "MVP"
+
+#. Column title, at most 10 letters
+#: CareerCard.cs HallOfFame.cs HallPlayer.cs PlayerCareer.cs
+msgid "Top 20"
+msgstr "Топ-20"
+
+#. {0} = career.Since
+#: CareerCard.cs
+msgid "In numbers since {0}"
+msgstr "{0} жылдан бергі сандар"
+
+#: CareerCard.cs
+msgid "The career in numbers"
+msgstr "Мансап сандармен"
+
+#: CareerCard.cs
+msgid "Kills"
+msgstr "Килл"
+
+#: CareerCard.cs StatFilters.cs
+msgid "Maps won"
+msgstr "Жеңген карталар"
+
+#. {0} = Bold(won), {1} = numbers.Maps, {2} = Averages.Percent((double)won / numbers.Maps)
+#: CareerCard.cs
+msgid "{0} of {1}, {2}"
+msgstr "{0}/{1}, {2}"
+
+#: CareerCard.cs StatFilters.cs
+msgid "Headshots"
+msgstr "Хедшот"
+
+#. {0} = Bold(heads), {1} = numbers.Kills, {2} = Averages.Percent((double)heads / numbers.Kills)
+#: CareerCard.cs
+msgid "{0} of {1} kills, {2}"
+msgstr "{0}/{1} килл, {2}"
+
+#: CareerCard.cs MvpCard.cs
+msgid "Best map"
+msgstr "Үздік карта"
+
+#. {0} = name, {1} = share, {2} = maps
+#: CareerCard.cs
+msgid "{0} {1} won, {2}"
+msgstr "{0} {1} жеңіс, {2}"
+
+#: CareerCard.cs
+msgid "Counts qualifiers too, unlike the other numbers here."
+msgstr "Мұндағы басқа сандардан өзгеше, іріктеулер де саналады."
+
+#: CareerCard.cs
+msgid "Biggest transfer"
+msgstr "Ең ірі трансфер"
+
+#. {0} = price, {1} = seller.Name, {2} = year
+#: CareerCard.cs
+msgid "{0} from {1}, {2}"
+msgstr "{0}, {1} сатты, {2}"
+
+#. Email
+#. {0} = career.Nick
+#: CareerEmails.cs
+msgid "The career of {0}"
+msgstr "{0}: мансап"
+
+#. Email
+#. {0} = career.Nick, {1} = first, {2} = last
+#: CareerEmails.cs
+msgid "The career of {0}, {1} – {2}"
+msgstr "{0}: мансап, {1} – {2}"
+
+#. {0} = who, {1} = Emails.Link(last)
+#: CareerEmails.cs
+msgid "{0} (last club {1})"
+msgstr "{0} (соңғы клубы: {1})"
+
+#. {0} = who, {1} = age
+#: CareerEmails.cs
+msgid "{0} has retired at the age of {1}."
+msgstr "{0} {1} жасында мансабын аяқтады."
+
+#. {0} = who
+#: CareerEmails.cs
+msgid "{0} has retired."
+msgstr "{0} мансабын аяқтады."
+
+#. {0} = titles
+#: CareerEmails.cs
+msgid "1 Major title"
+msgid_plural "{0} Major titles"
+msgstr[0] "{0} Major титулы"
+msgstr[1] "{0} Major титулы"
+
+#. {0} = career.Since, {1} = list
+#: CareerEmails.cs
+msgid "Since {0}: {1}."
+msgstr "{0} жылдан: {1}."
+
+#. {0} = career.Since, {1} = list
+#: CareerEmails.cs
+msgid "On record since {0}: {1}."
+msgstr "{0} жылдан бергі деректер: {1}."
+
+#. {0} = own, {1} = club
+#: CareerEmails.cs
+msgid "They played this map for {0}."
+msgid_plural "They played all {0} maps for {1}."
+msgstr[0] "Бұл {0} картаны {1} үшін ойнады."
+msgstr[1] "{0} картаның бәрін {1} үшін ойнады."
+
+#. {0} = own, {1} = club
+#: CareerEmails.cs
+msgid "1 of those maps was for {0}."
+msgid_plural "{0} of those maps were for {1}."
+msgstr[0] "Соның {0} картасын {1} үшін ойнады."
+msgstr[1] "Соның {0} картасын {1} үшін ойнады."
+
+#: CareerEmails.cs
+msgid "Some years of this career could not be read, so they are missing here."
+msgstr "Бұл мансаптың кейбір жылдары оқылмады, сондықтан олар мұнда жоқ."
+
+#: CareerEmails.cs
+msgid "They carry on as a coach."
+msgstr "Енді жаттықтырушы болады."
+
+#: CareerEmails.cs
+msgid "They carry on as an analyst."
+msgstr "Енді аналитик болады."
+
+#: CareerEmails.cs
+msgid "Dear Manager,"
+msgstr "Құрметті менеджер,"
 
 #. Name of a page in the menu, at most 22 letters
 #. Option in the menu
@@ -421,13 +812,13 @@ msgstr "Команда"
 
 #. Choice in the options menu, at most 28 letters
 #. Button, at most 28 letters
-#: Cheats.cs ContractWindow.cs Tournaments.cs
+#: Cheats.cs ContractWindow.cs Tournaments.cs TrainingOverview.cs
 msgid "Main team"
 msgstr "Негізгі құрам"
 
 #. Choice in the options menu, at most 28 letters
 #. Button, at most 28 letters
-#: Cheats.cs ContractWindow.cs Tournaments.cs
+#: Cheats.cs ContractWindow.cs Tournaments.cs TrainingPlayers.cs
 msgid "Academy"
 msgstr "Академия"
 
@@ -553,7 +944,7 @@ msgstr "Әдетте олардың біреуі ғана қатыса алад�
 msgid "Skip to date isn't a date the mod can read. Write it like 2026-08-31."
 msgstr "«Мына күнге дейін өткізу» өрісіндегі күнді мод оқи алмайды. Оны былай жаз: 2026-08-31."
 
-#: Cheats.cs
+#: Cheats.cs TrainingPlayers.cs
 msgid "Off"
 msgstr "Өшірулі"
 
@@ -705,7 +1096,7 @@ msgstr "Қалғандары: неше күн бұрын"
 msgid "overdue"
 msgstr "мерзімі өткен"
 
-#: ComingUp.cs Roster.cs
+#: ComingUp.cs Roster.cs TrainingMaps.cs TrainingOverview.cs
 msgid "today"
 msgstr "бүгін"
 
@@ -713,16 +1104,6 @@ msgstr "бүгін"
 #: ComingUp.cs
 msgid "Nothing runs out or starts soon."
 msgstr "Жақын арада ештеңе бітпейді және басталмайды."
-
-#. Button, at most 28 letters
-#. {0} = items.Count - count
-#. {0} = places.Count - most
-#. {0} = more
-#. {0} = found.Count - MostLines
-#. {0} = left
-#: ComingUp.cs HallPlayer.cs MvpCard.cs StopSkip.cs TopPlayerCards.cs
-msgid "and {0} more"
-msgstr "және тағы {0}"
 
 #. Title of a window
 #. Heading
@@ -1318,10 +1699,6 @@ msgid "1st"
 msgstr "1-орын"
 
 #: HallOfFame.cs HallPlayer.cs
-msgid "2nd"
-msgstr "2-орын"
-
-#: HallOfFame.cs HallPlayer.cs
 msgid "3rd-4th"
 msgstr "3-4-орын"
 
@@ -1339,16 +1716,12 @@ msgstr "Үздік ойыншылар"
 
 #. {0} = _entries.Count
 #. {0} = listed.Count
-#: HallOfFame.cs StatisticsPage.cs
+#. {0} = count
+#: HallOfFame.cs StatisticsPage.cs TrainingPlayers.cs
 msgid "1 player"
 msgid_plural "{0} players"
 msgstr[0] "{0} ойыншы"
 msgstr[1] "{0} ойыншы"
-
-#. Column title, at most 10 letters
-#: HallOfFame.cs HallPlayer.cs PlayerCareer.cs
-msgid "Top 20"
-msgstr "Топ-20"
 
 #: HallOfFame.cs
 msgid "Older"
@@ -1363,7 +1736,7 @@ msgstr "ұпай"
 msgid "rating"
 msgstr "рейтинг"
 
-#: HallOfFame.cs StatisticsPage.cs
+#: HallOfFame.cs StatisticsPage.cs TrainingOverview.cs
 msgid "Player"
 msgstr "Ойыншы"
 
@@ -1373,21 +1746,9 @@ msgstr "Ойыншы"
 msgid "Points"
 msgstr "Ұпай"
 
-#: HallOfFame.cs HallPlayer.cs
-msgid "Best season"
-msgstr "Үздік маусым"
-
 #: HallOfFame.cs
 msgid "Best place"
 msgstr "Үздік орны"
-
-#: HallOfFame.cs HallPlayer.cs MvpCard.cs MvpHome.cs PlayerStatisticsTab.cs
-msgid "MVP"
-msgstr "MVP"
-
-#: HallOfFame.cs HallPlayer.cs StatFilters.cs Tournaments.cs
-msgid "Majors"
-msgstr "Major"
 
 #: HallOfFame.cs HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs Tournaments.cs
 msgid "Tier 1"
@@ -1403,14 +1764,6 @@ msgstr "Жылдық топ-20-дағы үздік орны"
 #: HallOfFame.cs Home.cs LoanWatch.cs MatchReport.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
 msgid "Rating"
 msgstr "Рейтинг"
-
-#. Option in the menu
-#. Column title, at most 6 letters
-#. Heading
-#. Column title, at most 8 letters
-#: HallOfFame.cs Home.cs MatchReport.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
-msgid "Maps"
-msgstr "Карта"
 
 #: HallOfFame.cs StatisticsPage.cs
 msgid "Titles"
@@ -1452,12 +1805,13 @@ msgid "free agent"
 msgstr "еркін агент"
 
 #. {0} = entry.Name, {1} = age
-#: HallPlayer.cs
+#. {0} = FullName(person), {1} = person.Age
+#: HallPlayer.cs TrainingPage.cs
 msgid "{0}, age {1}"
 msgstr "{0}, {1} жаста"
 
 #. Button, at most 28 letters
-#: HallPlayer.cs
+#: HallPlayer.cs TrainingOverview.cs TrainingPlayers.cs
 msgid "More info"
 msgstr "Толығырақ"
 
@@ -1482,10 +1836,6 @@ msgstr "Топ-20 орындары"
 #: HallPlayer.cs
 msgid "Results of {0}"
 msgstr "{0} нәтижелері"
-
-#: HallPlayer.cs
-msgid "Honours"
-msgstr "Жетістіктер"
 
 #. Column title
 #: HallPlayer.cs MatchReport.cs PlayerStatisticsTab.cs TeamPage.cs TopPlayerCards.cs
@@ -1525,16 +1875,6 @@ msgstr "{0} маусымы"
 #: HallPlayer.cs
 msgid "Best season: {0}"
 msgstr "Үздік маусым: {0}"
-
-#. {0} = season.All.Maps
-#. {0} = maps
-#. {0} = n
-#. {0} = award.Maps
-#: HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs TopPlayerCards.cs
-msgid "1 map"
-msgid_plural "{0} maps"
-msgstr[0] "{0} карта"
-msgstr[1] "{0} карта"
 
 #. {0} = HallOfFame.FullSeason
 #: HallPlayer.cs
@@ -1790,14 +2130,6 @@ msgstr "ADR"
 msgid "No maps played this year yet."
 msgstr "Биыл әзірге карта ойналған жоқ."
 
-#. {0} = (double)m.Won / m.Played, {1} = m.Played
-#. {0} = (double)map.Won / map.Played, {1} = map.Played
-#. {0} = m.Value.Won, {1} = m.Value.Played
-#. {0} = (double)part.Won / part.Played, {1} = part.Played
-#: Home.cs MatchReport.cs StatisticsPage.cs TacticResults.cs
-msgid "{0} of {1}"
-msgstr "{1} ішінен {0}"
-
 #. Explanation
 #. {0} = FullMaps, which is 20
 #: Home.cs
@@ -1928,7 +2260,7 @@ msgstr "Жалдау бұрын басталған, сондықтан есеп 
 msgid "{0} from {1}"
 msgstr "{0} – {1}"
 
-#: LoanWatch.cs
+#: LoanWatch.cs TrainingPlayers.cs
 msgid "Skills"
 msgstr "Шеб."
 
@@ -2016,6 +2348,26 @@ msgstr "Major, 1-деңгей, өзімдікі"
 #: Mail.cs
 msgid "An email about the MVP when a tournament ends, with every map they played there. Mine are those your main team or academy takes part in, in any tier."
 msgstr "Турнир біткенде оның MVP-і туралы хат келеді, онда сол ойыншының турнирде ойнаған әр картасы көрсетіледі. «Өзімдікі» — деңгейіне қарамастан, негізгі құрамың немесе академияң қатысатын турнирлер."
+
+#. Option in the menu
+#: Mail.cs
+msgid "Career retrospectives"
+msgstr "Мансапқа шолу хаттары"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "My club, now or before"
+msgstr "Менің клубым, қазір не бұрын"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "Mine, saved and big names"
+msgstr "Өзімдікі, сақталған, әйгілі"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "An email on a player's last day about their whole career. Mine are all who ever played for your club or academy. Big names have won a Major, two MVP awards from tier 1 up or a lot of other titles, or were in a yearly top 10. At most three of them a month."
+msgstr "Ойыншының соңғы күнінде оның бүкіл мансабы туралы хат келеді. «Өзімдікі» — клубыңда немесе академияңда бір кезде ойнағандардың бәрі. «Әйгілі» — Major, 1-деңгейден бастап екі MVP марапатын не көптеген басқа титул жеңіп алған немесе жылдық топ-10 тізіміне кірген ойыншылар. Олар туралы айына ең көбі үш хат келеді."
 
 #. Option in the menu
 #: Mail.cs
@@ -2215,14 +2567,6 @@ msgstr "Д{0}"
 msgid "First MVP award"
 msgstr "Бірінші MVP марапаты"
 
-#. {0} = run.Earlier + 1
-#. {0} = count
-#: MvpCard.cs TopPlayerCards.cs
-msgid "1 MVP award"
-msgid_plural "{0} MVP awards"
-msgstr[0] "{0} MVP марапаты"
-msgstr[1] "{0} MVP марапаты"
-
 #. {0} = names
 #: MvpCard.cs
 msgid "Before: {0}"
@@ -2247,13 +2591,6 @@ msgid_plural "{0} matches"
 msgstr[0] "{0} матч"
 msgstr[1] "{0} матч"
 
-#. {0} = run.Kills
-#: MvpCard.cs
-msgid "1 kill"
-msgid_plural "{0} kills"
-msgstr[0] "{0} килл"
-msgstr[1] "{0} килл"
-
 #. {0} = run.Deaths
 #: MvpCard.cs
 msgid "1 death"
@@ -2263,7 +2600,7 @@ msgstr[1] "{0} өлім"
 
 #. Column title
 #. Column title, at most 12 letters
-#: MvpCard.cs PlayerInDepth.cs TacticResults.cs
+#: MvpCard.cs PlayerInDepth.cs TacticResults.cs TrainingMaps.cs
 msgid "Map"
 msgstr "Карта"
 
@@ -2276,10 +2613,6 @@ msgstr "Раундтар"
 #: MvpCard.cs
 msgid "Kills–deaths"
 msgstr "Килл–өлім"
-
-#: MvpCard.cs
-msgid "Best map"
-msgstr "Үздік карта"
 
 #. {0} = who, {1} = club, {2} = run.Name
 #: MvpEmails.cs
@@ -2661,51 +2994,19 @@ msgid "You still have to equip a higher-level office. Quality checks the cost ag
 msgstr "Деңгейі жоғарырақ кеңсені жабдықтау бәрібір өзіңнен. Quality құнын дүкен бюджетімен салыстырады. Орындалмаған уәде рухты түсіреді."
 
 #. Heading
-#: Options.cs
+#. Name of a page in the menu, at most 22 letters
+#: Options.cs TrainingPage.cs
 msgid "Training"
 msgstr "Жаттығу"
 
-#. Option in the menu
+#. {0} = TrainingAuto.Trainers.Count(t => t.On.Value), {1} = TrainingAuto.Trainers.Count
 #: Options.cs
-msgid "Training plans"
-msgstr "Жаттығу жоспарлары"
-
-#. Choice in the options menu, at most 28 letters
-#: Options.cs
-msgid "Fill empty plans"
-msgstr "Бос жоспарларды толтыру"
-
-#. Choice in the options menu, at most 28 letters
-#: Options.cs
-msgid "Train weakest skills"
-msgstr "Ең әлсіз қасиетті дамыту"
-
-#. Choice in the options menu, at most 28 letters
-#: Options.cs
-msgid "Train skills for the role"
-msgstr "Рөл қасиеттерін дамыту"
-
-#. Choice in the options menu, at most 28 letters
-#: Options.cs
-msgid "Leave to me"
-msgstr "Өзіме қалдыру"
-
-#. Explanation under an option
-#: Options.cs
-msgid "Covers both teams, for each trainer you employ. The last two keep every plan up to date, including ones you set yourself. Training for the role isn't proven to be better."
-msgstr "Екі командаға да, жұмыс істейтін әр жаттықтырушыңа қатысты. Соңғы екеуі барлық жоспарды, өзің құрғандарын да, жаңартып отырады. Рөлге сай жаттығудың артық екені дәлелденбеген."
+msgid "Training plans: now on the Training page, under Automatic training. {0} of {1} trainers on."
+msgstr "Жаттығу жоспарлары: енді «Жаттығу» бетінде, «Автоматты жаттығу» бөлімінде. Қосулы жаттықтырушы: {0}/{1}."
 
 #: Options.cs
 msgid "Defer the decision"
 msgstr "Шешімді кейінге қалдыру"
-
-#. Explanation
-#. {0} = plans
-#: Options.cs
-msgid "Set 1 training plan"
-msgid_plural "Set {0} training plans"
-msgstr[0] "{0} жаттығу жоспары құрылды"
-msgstr[1] "{0} жаттығу жоспары құрылды"
 
 #. Name of a page in the menu, at most 22 letters
 #: PageKeys.cs
@@ -2792,10 +3093,6 @@ msgid "Retired"
 msgstr "Мансабын аяқтаған"
 
 #: PlayerCareer.cs StatisticsPage.cs
-msgid "Free agent"
-msgstr "Еркін агент"
-
-#: PlayerCareer.cs StatisticsPage.cs
 msgid "Age"
 msgstr "Жасы"
 
@@ -2815,10 +3112,6 @@ msgstr "Топ-20, үздігі #{0}"
 #: PlayerCareer.cs
 msgid "Top 20 of the year"
 msgstr "Жылдың топ-20 тізімі"
-
-#: PlayerCareer.cs
-msgid "MVP awards"
-msgstr "MVP марапаты"
 
 #: PlayerCareer.cs
 msgid "Majors won"
@@ -3130,7 +3423,7 @@ msgid "The graph starts once there are two tournaments. Pick more events or a lo
 msgstr "График екі турнир болғанда басталады. Көбірек турнир немесе ұзағырақ уақыт таңда."
 
 #. Heading
-#: Plugin.cs StatisticsPage.cs
+#: Plugin.cs StatisticsPage.cs TrainingOverview.cs TrainingPage.cs
 msgid "Players"
 msgstr "Ойыншылар"
 
@@ -3427,11 +3720,11 @@ msgstr "Таяу Шығыс және Солтүстік Африка (MENA)"
 msgid "Other"
 msgstr "Басқа"
 
-#: ScoutWishes.cs
+#: ScoutWishes.cs TrainingPage.cs
 msgid "AWPer"
 msgstr "AWPer"
 
-#: ScoutWishes.cs
+#: ScoutWishes.cs TrainingPage.cs
 msgid "Rifler"
 msgstr "Rifler"
 
@@ -3439,11 +3732,11 @@ msgstr "Rifler"
 msgid "In-game leader"
 msgstr "IGL"
 
-#: ScoutWishes.cs
+#: ScoutWishes.cs TrainingPage.cs
 msgid "Support"
 msgstr "Support"
 
-#: ScoutWishes.cs
+#: ScoutWishes.cs TrainingPage.cs
 msgid "Lurker"
 msgstr "Lurker"
 
@@ -3532,15 +3825,7 @@ msgstr "Онлайн"
 msgid "Automatic ({0})"
 msgstr "Автоматты ({0})"
 
-#: StatFilters.cs
-msgid "Headshots"
-msgstr "Хедшот"
-
-#: StatFilters.cs
-msgid "Maps won"
-msgstr "Жеңген карталар"
-
-#: StatisticsPage.cs TeamPage.cs
+#: StatisticsPage.cs TeamPage.cs TrainingPage.cs
 msgid "Overview"
 msgstr "Шолу"
 
@@ -3987,7 +4272,7 @@ msgstr[1] "{0} ({1} рет)"
 msgid "Nothing needed an answer."
 msgstr "Жауапты қажет еткен ештеңе болмады."
 
-#: TacticResults.cs
+#: TacticResults.cs TrainingMaps.cs
 msgid "Last month"
 msgstr "Соңғы ай"
 
@@ -4081,10 +4366,6 @@ msgstr "Соңғы бес баған – қарсылас закупының ә�
 msgid "Roster"
 msgstr "Құрам"
 
-#: TeamPage.cs
-msgid "Trophies"
-msgstr "Кубоктар"
-
 #. {0} = ErsHistory.TeamOf(page).Name
 #: TeamPage.cs
 msgid "{0}: overview"
@@ -4140,7 +4421,7 @@ msgstr "Топ-{0} ішінде"
 msgid "Average age"
 msgstr "Орташа жас"
 
-#: TeamPage.cs
+#: TeamPage.cs TrainingMaps.cs TrainingPage.cs
 msgid "Coach"
 msgstr "Жаттықтырушы"
 
@@ -4240,10 +4521,6 @@ msgid "No MVP awards"
 msgstr "MVP марапаты жоқ"
 
 #: TopPlayerCards.cs
-msgid "3rd"
-msgstr "3-орын"
-
-#: TopPlayerCards.cs
 msgid "Team finishes"
 msgstr "Команда орындары"
 
@@ -4282,6 +4559,1257 @@ msgstr "Жоғарырақ деңгейді күту"
 #: Tournaments.cs
 msgid "Skips a tournament if a better tier you accept opens within this time and the two would clash."
 msgstr "Осы уақыт ішінде өзің қабылдайтын жоғарырақ деңгейлі турнир ашылып, екеуінің уақыты қабаттасса, турнирді өткізіп жібереді."
+
+#: TrainingAdvice.cs
+msgid "You have no trainers, so everyone trains alone at half speed."
+msgstr "Жаттықтырушың жоқ, сондықтан бәрі жарты жылдамдықпен өзі жаттығады."
+
+#: TrainingAdvice.cs
+msgid "All your trainers are away, so their plans rest."
+msgstr "Жаттықтырушыларыңның бәрі орнында жоқ, сондықтан жоспарлары күтеді."
+
+#: TrainingAdvice.cs
+msgid "Auto takes care of the plans. Nothing to do today."
+msgstr "Жоспарларды Авто реттейді. Бүгін істейтін іс жоқ."
+
+#: TrainingAdvice.cs
+msgid "You have put away every recommendation."
+msgstr "Барлық ұсынысты алып тастадың."
+
+#: TrainingAdvice.cs
+msgid "Every plan is right as it is."
+msgstr "Барлық жоспар осы күйінде дұрыс."
+
+#: TrainingAdvice.cs
+msgid "Every plan is right. Nothing to do today."
+msgstr "Барлық жоспар дұрыс. Бүгін істейтін іс жоқ."
+
+#: TrainingAdvice.cs
+msgid "fast"
+msgstr "жылдам"
+
+#: TrainingAdvice.cs
+msgid "steady"
+msgstr "бірқалыпты"
+
+#: TrainingAdvice.cs
+msgid "slow"
+msgstr "баяу"
+
+#: TrainingAdvice.cs TrainingPage.cs
+msgid "holds"
+msgstr "өзгермейді"
+
+#: TrainingAdvice.cs
+msgid "declines"
+msgstr "төмендейді"
+
+#: TrainingAdvice.cs
+msgid "declines fast"
+msgstr "тез түседі"
+
+#. Explanation
+#. {0} = plans
+#: TrainingAuto.cs
+msgid "Set 1 training plan"
+msgid_plural "Set {0} training plans"
+msgstr[0] "{0} жаттығу жоспары құрылды"
+msgstr[1] "{0} жаттығу жоспары құрылды"
+
+#. {0} = _ticked.Count, {1} = today
+#: TrainingMaps.cs
+msgid "1 map selected, {0} practised today"
+msgid_plural "{0} maps selected, {1} practised today"
+msgstr[0] "{0} карта белгіленген, бүгін {1} карта жаттығуы"
+msgstr[1] "{0} карта белгіленген, бүгін {1} карта жаттығуы"
+
+#. {0} = today
+#: TrainingMaps.cs
+msgid "1 map practised today"
+msgid_plural "{0} maps practised today"
+msgstr[0] "Бүгін {0} карта жаттығуы"
+msgstr[1] "Бүгін {0} карта жаттығуы"
+
+#: TrainingMaps.cs
+msgid "In a match: win chance against an equal team, compared with a map at your average. Practice also goes on while the team is away."
+msgstr "Матчта: тең командаға қарсы жеңіс ықтималдығы, орташа деңгейіңдегі картамен салыстырғанда. Команда орнында жоқ кезде де жаттығу жүре береді."
+
+#: TrainingMaps.cs
+msgid "Practise"
+msgstr "Жаттығу"
+
+#: TrainingMaps.cs
+msgid "Level"
+msgstr "Деңгей"
+
+#: TrainingMaps.cs
+msgid "In a month"
+msgstr "Бір айда"
+
+#: TrainingMaps.cs
+msgid "left alone"
+msgstr "жаттығу жоқ"
+
+#: TrainingMaps.cs TrainingOverview.cs
+msgid "practised"
+msgstr "жаттығу бар"
+
+#: TrainingMaps.cs
+msgid "In a match"
+msgstr "Матчта"
+
+#: TrainingMaps.cs
+msgid "Not in the pool"
+msgstr "Пулда жоқ"
+
+#: TrainingMaps.cs TrainingOverview.cs
+msgid "waits"
+msgstr "күтеді"
+
+#: TrainingMaps.cs TrainingOverview.cs
+msgid "rests"
+msgstr "демалады"
+
+#. Option in the menu
+#: TrainingMaps.cs TrainingOverview.cs
+msgid "Ban"
+msgstr "Бан"
+
+#. Option in the menu
+#: TrainingMaps.cs TrainingOverview.cs
+msgid "1st pick"
+msgstr "1-пик"
+
+#. Option in the menu
+#: TrainingMaps.cs TrainingOverview.cs
+msgid "Pick"
+msgstr "Пик"
+
+#. {0} = days
+#. {0} = some
+#: TrainingMaps.cs
+msgid "after 1 day"
+msgid_plural "after {0} days"
+msgstr[0] "{0} күннен кейін"
+msgstr[1] "{0} күннен кейін"
+
+#: TrainingMaps.cs
+msgid "not played"
+msgstr "ойналмаған"
+
+#: TrainingMaps.cs
+msgid "What a day of practice brings"
+msgstr "Бір күн жаттығу не береді"
+
+#: TrainingMaps.cs
+msgid "Analyst"
+msgstr "Аналитик"
+
+#: TrainingMaps.cs
+msgid "Each practised map, before its loss"
+msgstr "Жаттығуы бар әр карта, шығынын есептемегенде"
+
+#: TrainingMaps.cs TrainingOverview.cs TrainingPage.cs
+msgid "nobody"
+msgstr "ешкім"
+
+#: TrainingMaps.cs
+msgid "What counts in a match"
+msgstr "Матчта не маңызды"
+
+#: TrainingMaps.cs
+msgid "Not the level, but its distance to your own average."
+msgstr "Деңгейдің өзі емес, өз орташаңнан айырмасы."
+
+#. {0} = MapPractice.MostBelow, {1} = InColour(-MapPractice.MostBelow * MapPractice.WorthOfLevel)
+#: TrainingMaps.cs
+msgid "{0} below or worse: {1}"
+msgstr "{0} төмен не нашар: {1}"
+
+#. {0} = MapPractice.MostAbove, {1} = InColour(MapPractice.MostAbove * MapPractice.WorthOfLevel)
+#: TrainingMaps.cs
+msgid "{0} above or better: {1}"
+msgstr "{0} жоғары не жақсы: {1}"
+
+#. {0} = level
+#: TrainingMaps.cs
+msgid "level {0}"
+msgstr "деңгей {0}"
+
+#: TrainingMaps.cs
+msgid "In the map pool"
+msgstr "Карта пулында"
+
+#: TrainingMaps.cs
+msgid "Not in the map pool"
+msgstr "Карта пулында жоқ"
+
+#: TrainingMaps.cs
+msgid "Banned, so it isn't practised"
+msgstr "Бан қойылған, сондықтан жаттығусыз"
+
+#: TrainingMaps.cs
+msgid "Practised today by Auto"
+msgstr "Бүгін жаттығу бар (Авто)"
+
+#: TrainingMaps.cs
+msgid "Practised every day"
+msgstr "Күн сайын жаттығу"
+
+#: TrainingMaps.cs
+msgid "Selected, but waits today"
+msgstr "Белгіленген, бүгін күтеді"
+
+#: TrainingMaps.cs
+msgid "Rests, far enough above your average"
+msgstr "Демалады, орташаңнан жеткілікті жоғары"
+
+#: TrainingMaps.cs
+msgid "Not practised"
+msgstr "Жаттығу жоқ"
+
+#: TrainingMaps.cs
+msgid "At your average"
+msgstr "Орташа деңгейіңде"
+
+#. {0} = -apart
+#: TrainingMaps.cs
+msgid "1 below your average"
+msgid_plural "{0} below your average"
+msgstr[0] "Орташаңнан {0} төмен"
+msgstr[1] "Орташаңнан {0} төмен"
+
+#. {0} = apart
+#: TrainingMaps.cs
+msgid "1 above your average"
+msgid_plural "{0} above your average"
+msgstr[0] "Орташаңнан {0} жоғары"
+msgstr[1] "Орташаңнан {0} жоғары"
+
+#: TrainingMaps.cs
+msgid "With and without practice"
+msgstr "Жаттығумен және жаттығусыз"
+
+#: TrainingMaps.cs
+msgid "Left alone"
+msgstr "Жаттығу жоқ"
+
+#: TrainingMaps.cs
+msgid "Practised"
+msgstr "Жаттығу бар"
+
+#: TrainingMaps.cs
+msgid "Change a day"
+msgstr "Күндік өзгеріс"
+
+#: TrainingMaps.cs
+msgid "Level in a week"
+msgstr "Бір аптада деңгейі"
+
+#: TrainingMaps.cs
+msgid "Level in a month"
+msgstr "Бір айда деңгейі"
+
+#: TrainingMaps.cs
+msgid "Counts in a match"
+msgstr "Матчтағы әсері"
+
+#: TrainingMaps.cs
+msgid "Counts in full"
+msgstr "Толық әсері"
+
+#. {0} = full
+#: TrainingMaps.cs
+msgid "Counts in full, from level {0}"
+msgstr "{0}-деңгейден толық әсер етеді"
+
+#: TrainingMaps.cs
+msgid "already"
+msgstr "жетті"
+
+#: TrainingMaps.cs
+msgid "never"
+msgstr "ешқашан"
+
+#: TrainingMaps.cs
+msgid "What Auto does today"
+msgstr "Авто бүгін не істейді"
+
+#: TrainingMaps.cs
+msgid "What is practised today"
+msgstr "Бүгінгі карта жаттығуы"
+
+#: TrainingMaps.cs
+msgid "Your main team needs five players before maps can be practised."
+msgstr "Карта жаттығуы үшін негізгі құрамыңда бес ойыншы болуы керек."
+
+#: TrainingMaps.cs
+msgid "practised every day until you change it"
+msgstr "өзің өзгерткенше күн сайын жаттығу"
+
+#: TrainingMaps.cs
+msgid "You can tick up to three maps."
+msgstr "Үш картаға дейін белгілей аласың."
+
+#: TrainingMaps.cs
+msgid "A fourth tick takes the place of the first."
+msgstr "Төртінші белгі біріншісінің орнына түседі."
+
+#: TrainingMaps.cs
+msgid "your only selected map"
+msgstr "жалғыз белгіленген картаң"
+
+#: TrainingMaps.cs
+msgid "not in the pool, but a place is free"
+msgstr "пулда жоқ, бірақ бос орын бар"
+
+#. {0} = inPool
+#: TrainingMaps.cs
+msgid "your only selected map in the pool"
+msgid_plural "lowest of your {0} selected maps in the pool"
+msgstr[0] "пулдағы {0} белгіленген картаң"
+msgstr[1] "пулдағы {0} белгіленгеннің ең төмені"
+
+#: TrainingMaps.cs
+msgid "waits until it is among the three lowest"
+msgid_plural "wait until they are among the three lowest"
+msgstr[0] "ең төмен үш картаның қатарына кіргенше күтеді"
+msgstr[1] "ең төмен үш картаның қатарына кіргенше күтеді"
+
+#: TrainingMaps.cs
+msgid "waits, as the lowest maps in the pool go first"
+msgid_plural "wait, as the lowest maps in the pool go first"
+msgstr[0] "күтеді, алдымен пулдағы ең төмен карталар жүреді"
+msgstr[1] "күтеді, алдымен пулдағы ең төмен карталар жүреді"
+
+#: TrainingMaps.cs
+msgid "your 1st pick"
+msgstr "1-пигің"
+
+#: TrainingMaps.cs
+msgid "your pick"
+msgstr "пигің"
+
+#: TrainingMaps.cs
+msgid "lowest of the other maps"
+msgstr "басқа карталардың ең төмені"
+
+#: TrainingMaps.cs
+msgid "second lowest of the other maps"
+msgstr "басқа карталардың төменнен екіншісі"
+
+#: TrainingMaps.cs
+msgid "third lowest of the other maps"
+msgstr "басқа карталардың төменнен үшіншісі"
+
+#: TrainingMaps.cs
+msgid "rests, as more practice adds nothing in a match"
+msgid_plural "rest, as more practice adds nothing in a match"
+msgstr[0] "демалады, қосымша жаттығу матчта ештеңе қоспайды"
+msgstr[1] "демалады, қосымша жаттығу матчта ештеңе қоспайды"
+
+#: TrainingMaps.cs
+msgid "You have no picks yet, so the lowest maps have their turn."
+msgstr "Әзірге пигің жоқ, сондықтан кезек ең төмен карталарда."
+
+#: TrainingMaps.cs
+msgid "lowest map in the pool"
+msgstr "пулдағы ең төмен карта"
+
+#: TrainingMaps.cs
+msgid "Chosen again every day, banned maps last."
+msgstr "Күн сайын қайта таңдалады, бан қойылған карталар ең соңында."
+
+#: TrainingMaps.cs
+msgid "second lowest"
+msgstr "төменнен екінші"
+
+#: TrainingMaps.cs
+msgid "third lowest"
+msgstr "төменнен үшінші"
+
+#. {0} = come
+#: TrainingMaps.cs
+msgid "{0} since today"
+msgstr "{0} бүгіннен бері"
+
+#. {0} = come, {1} = leave
+#: TrainingMaps.cs
+msgid "{0} for {1} since today"
+msgstr "бүгіннен {1} орнына {0}"
+
+#. {0} = freePicks
+#: TrainingMaps.cs
+msgid "1 pick"
+msgid_plural "{0} picks"
+msgstr[0] "{0} пик"
+msgstr[1] "{0} пик"
+
+#. {0} = freeBans
+#: TrainingMaps.cs
+msgid "1 ban"
+msgid_plural "{0} bans"
+msgstr[0] "{0} бан"
+msgstr[1] "{0} бан"
+
+#: TrainingMaps.cs
+msgid "Your picks and bans"
+msgstr "Пиктерің мен бандарың"
+
+#: TrainingMaps.cs
+msgid "all picks and bans are used"
+msgstr "барлық пик пен бан қолданылды"
+
+#. {0} = picks, {1} = bans
+#: TrainingMaps.cs
+msgid "{0} and {1} still free"
+msgstr "{0} және {1} әлі бос"
+
+#: TrainingMaps.cs
+msgid "None yet. Click a map in the table to pick or ban it."
+msgstr "Әзірге жоқ. Пик не бан қою үшін кестедегі картаны бас."
+
+#: TrainingMaps.cs
+msgid "Choice"
+msgstr "Таңдау"
+
+#. {0} = bonus
+#: TrainingMaps.cs
+msgid "{0} as 1st pick"
+msgstr "1-пик ретінде {0}"
+
+#: TrainingMaps.cs
+msgid "practice only"
+msgstr "тек жаттығу"
+
+#. {0} = first.Value
+#: TrainingMaps.cs
+msgid "1st pick and practice, {0}"
+msgstr "1-пик және жаттығу, {0}"
+
+#. {0} = count
+#: TrainingOverview.cs
+msgid "1 recommendation"
+msgid_plural "{0} recommendations"
+msgstr[0] "{0} ұсыныс"
+msgstr[1] "{0} ұсыныс"
+
+#: TrainingOverview.cs
+msgid "Recommendation"
+msgstr "Ұсыныс"
+
+#: TrainingOverview.cs TrainingPage.cs
+msgid "Now"
+msgstr "Қазір"
+
+#: TrainingOverview.cs TrainingPage.cs
+msgid "After"
+msgstr "Кейін"
+
+#. {0} = RoleOf(player)
+#: TrainingOverview.cs
+msgid "Academy, {0}"
+msgstr "Академия, {0}"
+
+#: TrainingOverview.cs
+msgid "Leaves it out until something changes."
+msgstr "Бірдеңе өзгергенше оны көрсетпейді."
+
+#: TrainingOverview.cs
+msgid "nothing to do"
+msgstr "істейтін іс жоқ"
+
+#. {0} = advice.About.Count
+#: TrainingOverview.cs
+msgid "1 skill"
+msgid_plural "{0} skills"
+msgstr[0] "{0} шеберлік"
+msgstr[1] "{0} шеберлік"
+
+#: TrainingOverview.cs TrainingPlayers.cs
+msgid "Apply"
+msgstr "Қолдану"
+
+#: TrainingOverview.cs
+msgid "Auto applies the coach's from tomorrow"
+msgstr "Авто ертеңнен бастап жаттықтырушының ұсыныстарын қолданады"
+
+#: TrainingOverview.cs
+msgid "Auto applies the psychologist's from tomorrow"
+msgstr "Авто ертеңнен бастап психологтың ұсыныстарын қолданады"
+
+#: TrainingOverview.cs
+msgid "Auto applies the physiotherapist's from tomorrow"
+msgstr "Авто ертеңнен бастап физиотерапевттің ұсыныстарын қолданады"
+
+#: TrainingOverview.cs
+msgid "Auto applies those of the ticked trainers from tomorrow"
+msgstr "Авто ертеңнен бастап белгіленген жаттықтырушылардың ұсыныстарын қолданады"
+
+#. {0} = unlocked
+#: TrainingOverview.cs
+msgid "Apply all {0}"
+msgstr "Бәрін қолдану {0}"
+
+#: TrainingOverview.cs
+msgid "Players you have locked keep their plans."
+msgstr "Сен құлыптаған ойыншылардың жоспарлары өзгермейді."
+
+#: TrainingOverview.cs
+msgid "Undo"
+msgstr "Болдырмау"
+
+#. {0} = day, {1} = plans
+#: TrainingOverview.cs
+msgid "Last applied on {0}: 1 plan"
+msgid_plural "Last applied on {0}: {1} plans"
+msgstr[0] "Соңғы қолдану {0}: {1} жоспар"
+msgstr[1] "Соңғы қолдану {0}: {1} жоспар"
+
+#: TrainingOverview.cs
+msgid "Change in a month without days off, after decay"
+msgstr "Демалыс күндерінсіз бір айдағы өзгеріс, төмендеуі ескерілген"
+
+#. {0} = KindOf(job)
+#: TrainingOverview.cs
+msgid "{0} plans"
+msgstr "{0} жоспар"
+
+#. {0} = NameOf(TrainingAdvice.GoalOf(someone))
+#: TrainingOverview.cs
+msgid "Goal: {0}"
+msgstr "Мақсат: {0}"
+
+#: TrainingOverview.cs
+msgid "All skills"
+msgstr "Барлық шеберлік"
+
+#: TrainingOverview.cs
+msgid "Why"
+msgstr "Неге"
+
+#: TrainingOverview.cs TrainingPlayers.cs
+msgid "Automatic training"
+msgstr "Автоматты жаттығу"
+
+#. {0} = on, {1} = TrainingAuto.Trainers.Count + 1
+#: TrainingOverview.cs
+msgid "runs on every day that passes, {0} of {1} on"
+msgstr "өткен әр күні жұмыс істейді, қосулы: {0}/{1}"
+
+#: TrainingOverview.cs TrainingPage.cs
+msgid "Auto"
+msgstr "Авто"
+
+#: TrainingOverview.cs
+msgid "How"
+msgstr "Қалай"
+
+#: TrainingOverview.cs
+msgid "Last change"
+msgstr "Соңғы өзгеріс"
+
+#. {0} = KindOf(auto.Role)
+#: TrainingOverview.cs
+msgid "{0}, all players"
+msgstr "{0}, бәріне"
+
+#: TrainingOverview.cs TrainingPlayers.cs
+msgid "Search"
+msgstr "Іздеу"
+
+#: TrainingOverview.cs
+msgid "Map practice"
+msgstr "Карта жаттығуы"
+
+#: TrainingOverview.cs
+msgid "Locked, left alone by automatic training"
+msgstr "Құлыптаулы, автоматты жаттығу тиіспейді"
+
+#: TrainingOverview.cs
+msgid "banned"
+msgstr "бан қойылған"
+
+#: TrainingOverview.cs
+msgid "A day"
+msgstr "Күніне"
+
+#. Column title, at most 24 letters
+#: TrainingOverview.cs WinRecord.cs
+msgid "Win chance"
+msgstr "Жеңіс шансы"
+
+#: TrainingOverview.cs
+msgid "not in the pool"
+msgstr "пулда жоқ"
+
+#. Option in the menu
+#: TrainingPage.cs
+msgid "New Training page"
+msgstr "Жаңа «Жаттығу» беті"
+
+#. Explanation under an option
+#: TrainingPage.cs
+msgid "Recommends plans and says why, keeps them up to date by itself if you want, and shows all skills of a player side by side. Turn it off to get the game's own page back."
+msgstr "Жоспар ұсынып, себебін айтады, қаласаң, жоспарларды өзі жаңартып отырады және ойыншының барлық шеберлігін қатар көрсетеді. Ойынның өз бетін қайтару үшін өшір."
+
+#. Option in the menu
+#: TrainingPage.cs
+msgid "Training forecast"
+msgstr "Жаттығу болжамы"
+
+#. Choice in the options menu, at most 28 letters
+#: TrainingPage.cs
+msgid "Words"
+msgstr "Сөздер"
+
+#. Choice in the options menu, at most 28 letters
+#: TrainingPage.cs
+msgid "Exact numbers"
+msgstr "Нақты сандар"
+
+#. Explanation under an option
+#: TrainingPage.cs
+msgid "How the Training page shows what a month brings. Exact numbers also give away how much a player can still grow, which the game keeps secret."
+msgstr "«Жаттығу» беті бір айдың не беретінін қалай көрсетеді. Нақты сандар ойыншының әлі қанша өсе алатынын да ашып қояды, ал ойын мұны құпия ұстайды."
+
+#: TrainingPage.cs
+msgid "IGL"
+msgstr "IGL"
+
+#: TrainingPage.cs
+msgid "Entry"
+msgstr "Entry"
+
+#: TrainingPage.cs
+msgid "Second AWPer"
+msgstr "Екінші AWPer"
+
+#: TrainingPage.cs
+msgid "No role yet"
+msgstr "Әзірге рөл жоқ"
+
+#: TrainingPage.cs
+msgid "an IGL"
+msgstr "IGL"
+
+#: TrainingPage.cs
+msgid "an AWPer"
+msgstr "AWPer"
+
+#: TrainingPage.cs
+msgid "an entry player"
+msgstr "entry ойыншысы"
+
+#: TrainingPage.cs
+msgid "a lurker"
+msgstr "lurker"
+
+#: TrainingPage.cs
+msgid "a support player"
+msgstr "support ойыншысы"
+
+#: TrainingPage.cs
+msgid "a second AWPer"
+msgstr "екінші AWPer"
+
+#: TrainingPage.cs
+msgid "a rifler"
+msgstr "rifler"
+
+#: TrainingPage.cs
+msgid "this player"
+msgstr "осы ойыншы"
+
+#: TrainingPage.cs
+msgid "Psychologist"
+msgstr "Психолог"
+
+#: TrainingPage.cs
+msgid "Physiotherapist"
+msgstr "Физиотерапевт"
+
+#: TrainingPage.cs
+msgid "Technical"
+msgstr "Техникалық"
+
+#: TrainingPage.cs
+msgid "Mental"
+msgstr "Менталдық"
+
+#: TrainingPage.cs
+msgid "Physical"
+msgstr "Физикалық"
+
+#: TrainingPage.cs
+msgid "technical"
+msgstr "техникалық"
+
+#: TrainingPage.cs
+msgid "mental"
+msgstr "менталдық"
+
+#: TrainingPage.cs
+msgid "physical"
+msgstr "физикалық"
+
+#: TrainingPage.cs
+msgid "All-round"
+msgstr "Жан-жақты"
+
+#: TrainingPage.cs
+msgid "Long career"
+msgstr "Ұзақ мансап"
+
+#: TrainingPage.cs
+msgid "Hold"
+msgstr "Сақтау"
+
+#: TrainingPage.cs
+msgid "Best for role"
+msgstr "Рөлге ең қолайлы"
+
+#: TrainingPage.cs
+msgid "Weakest skills"
+msgstr "Ең әлсіз шеберлік"
+
+#: TrainingPage.cs
+msgid "Best for the role"
+msgstr "Рөлге ең қолайлы"
+
+#: TrainingPage.cs
+msgid "Fill empty plans"
+msgstr "Тек бостары"
+
+#: TrainingPage.cs
+msgid "Always the three weakest skills, also in your own plans."
+msgstr "Әрқашан ең әлсіз үш шеберлік, өз жоспарларыңда да."
+
+#: TrainingPage.cs
+msgid "Always what is best for the role or the goal, also in your own plans."
+msgstr "Әрқашан рөлге немесе мақсатқа ең қолайлысы, өз жоспарларыңда да."
+
+#: TrainingPage.cs
+msgid "Fills empty places, also in your own plans. The skills you chose stay."
+msgstr "Бос орындарды толтырады, өз жоспарларыңда да. Өзің таңдаған шеберліктер қалады."
+
+#: TrainingPage.cs
+msgid "For my picks"
+msgstr "Пиктерім үшін"
+
+#: TrainingPage.cs
+msgid "Lowest maps"
+msgstr "Ең төмен карта"
+
+#: TrainingPage.cs
+msgid "Selected maps"
+msgstr "Белгіленген карта"
+
+#. {0} = until
+#: TrainingPage.cs
+msgid "Injured until {0}"
+msgstr "Жарақатта (соңы {0})"
+
+#. {0} = until
+#: TrainingPage.cs
+msgid "Ill until {0}"
+msgstr "Ауру (соңы {0})"
+
+#. {0} = until
+#: TrainingPage.cs
+msgid "On vacation until {0}"
+msgstr "Демалыста (соңы {0})"
+
+#. {0} = until
+#: TrainingPage.cs
+msgid "At an event until {0}"
+msgstr "Іс-шарада (соңы {0})"
+
+#: TrainingPage.cs
+msgid "Injured"
+msgstr "Жарақатта"
+
+#: TrainingPage.cs
+msgid "Ill"
+msgstr "Ауру"
+
+#: TrainingPage.cs
+msgid "On vacation"
+msgstr "Демалыста"
+
+#: TrainingPage.cs
+msgid "At an event"
+msgstr "Іс-шарада"
+
+#: TrainingPage.cs
+msgid "Morale too low"
+msgstr "Рухы тым төмен"
+
+#. {0} = lead, {1} = kind
+#: TrainingPage.cs
+msgid "{0}: {1} plans rest."
+msgstr "{0}: {1} жоспар күтеді."
+
+#. {0} = lead, {1} = kind, {2} = days
+#: TrainingPage.cs
+msgid "{0}: {1} plans rest for 1 day."
+msgid_plural "{0}: {1} plans rest for {2} days."
+msgstr[0] "{0}: {1} жоспар {2} күн күтеді."
+msgstr[1] "{0}: {1} жоспар {2} күн күтеді."
+
+#. {0} = lead
+#. {0} = About(absence)
+#: TrainingPage.cs TrainingPlayers.cs
+msgid "{0}: every plan rests."
+msgstr "{0}: барлық жоспар күтеді."
+
+#. {0} = lead, {1} = days
+#: TrainingPage.cs
+msgid "{0}: every plan rests for 1 day."
+msgid_plural "{0}: every plan rests for {1} days."
+msgstr[0] "{0}: барлық жоспар {1} күн күтеді."
+msgstr[1] "{0}: барлық жоспар {1} күн күтеді."
+
+#. {0} = what, {1} = come
+#: TrainingPage.cs
+msgid "No {0} plan yet: {1} fits best."
+msgid_plural "No {0} plan yet: {1} fit best."
+msgstr[0] "Әлі {0} жоспар жоқ, үздігі: {1}."
+msgstr[1] "Әлі {0} жоспар жоқ, үздігі: {1}."
+
+#. {0} = what, {1} = come
+#: TrainingPage.cs
+msgid "Empty {0} slot: {1} fits best."
+msgid_plural "Empty {0} slots: {1} fit best."
+msgstr[0] "Бос {0} орын, үздігі: {1}."
+msgstr[1] "Бос {0} орындар, үздігі: {1}."
+
+#: TrainingPage.cs
+msgid "The plan is from before the new role."
+msgstr "Жоспар жаңа рөлге дейін жасалған."
+
+#. {0} = come, {1} = leave
+#: TrainingPage.cs
+msgid "New role, old plan: {0} instead of {1}."
+msgstr "Жаңа рөл, ескі жоспар: {1} орнына {0}."
+
+#. {0} = spared
+#: TrainingPage.cs
+msgid "{0} declines more slowly then."
+msgid_plural "{0} decline more slowly then."
+msgstr[0] "{0} сонда баяуырақ төмендейді."
+msgstr[1] "{0} сонда баяуырақ төмендейді."
+
+#. {0} = come, {1} = spared
+#: TrainingPage.cs
+msgid "{0}: {1} declines more slowly then."
+msgid_plural "{0}: {1} decline more slowly then."
+msgstr[0] "{0}: {1} сонда баяуырақ төмендейді."
+msgstr[1] "{0}: {1} сонда баяуырақ төмендейді."
+
+#. {0} = full
+#: TrainingPage.cs
+msgid "{0} is full at 20."
+msgid_plural "{0} are full at 20."
+msgstr[0] "{0} шегіне жетті: 20."
+msgstr[1] "{0} шегіне жетті: 20."
+
+#. {0} = come, {1} = full
+#: TrainingPage.cs
+msgid "{0}: {1} is full at 20."
+msgid_plural "{0}: {1} are full at 20."
+msgstr[0] "{0}: {1} шегіне жетті: 20."
+msgstr[1] "{0}: {1} шегіне жетті: 20."
+
+#. {0} = name
+#: TrainingPage.cs
+msgid "It fits the goal {0} better."
+msgid_plural "They fit the goal {0} better."
+msgstr[0] "{0} мақсатына көбірек сай."
+msgstr[1] "{0} мақсатына көбірек сай."
+
+#. {0} = come, {1} = name, {2} = leave
+#: TrainingPage.cs
+msgid "{0} fits the goal {1} better than {2}."
+msgid_plural "{0} fit the goal {1} better than {2}."
+msgstr[0] "{2} орнына {0}: {1} мақсатына көбірек сай."
+msgstr[1] "{2} орнына {0}: {1} мақсатына көбірек сай."
+
+#. {0} = forRole
+#: TrainingPage.cs
+msgid "It counts most for {0}."
+msgstr "Ең маңыздысы: {0} үшін."
+
+#. {0} = come, {1} = leave, {2} = forRole
+#: TrainingPage.cs
+msgid "{0} instead of {1}: it counts most for {2}."
+msgstr "{1} орнына {0}: {2} үшін ең маңыздысы."
+
+#. {0} = forRole
+#: TrainingPage.cs
+msgid "It counts more for {0}."
+msgid_plural "They count more for {0}."
+msgstr[0] "Маңыздырақ: {0} үшін."
+msgstr[1] "Маңыздырақ: {0} үшін."
+
+#. {0} = come, {1} = forRole, {2} = leave
+#: TrainingPage.cs
+msgid "{0} counts more for {1} than {2}."
+msgid_plural "{0} count more for {1} than {2}."
+msgstr[0] "{2} орнына {0}: {1} үшін тиімдірек."
+msgstr[1] "{2} орнына {0}: {1} үшін тиімдірек."
+
+#. {0} = productivity
+#: TrainingPage.cs
+msgid "{0} speeds up all training."
+msgstr "{0} бүкіл жаттығуды тездетеді."
+
+#. {0} = come, {1} = leave, {2} = productivity
+#: TrainingPage.cs
+msgid "{0} instead of {1}: {2} speeds up all training."
+msgstr "{1} орнына {0}: {2} бүкіл жаттығуды тездетеді."
+
+#: TrainingPage.cs
+msgid "Better over the next half year."
+msgstr "Келесі жарты жылда тиімдірек."
+
+#. {0} = come, {1} = leave
+#: TrainingPage.cs
+msgid "{0} instead of {1}: better over the next half year."
+msgstr "{1} орнына {0}: келесі жарты жылда тиімдірек."
+
+#. {0} = until
+#: TrainingPage.cs
+msgid "away until {0}"
+msgstr "жоқ (соңы {0})"
+
+#: TrainingPage.cs TrainingPlayers.cs
+msgid "away"
+msgstr "жоқ"
+
+#: TrainingPage.cs
+msgid "from tomorrow"
+msgstr "ертеңнен бастап"
+
+#. {0} = day, {1} = note.Count
+#: TrainingPage.cs
+msgid "{0}, 1 map"
+msgid_plural "{0}, {1} maps"
+msgstr[0] "{0}, {1} карта"
+msgstr[1] "{0}, {1} карта"
+
+#. {0} = day, {1} = note.Count
+#: TrainingPage.cs
+msgid "{0}, 1 plan"
+msgid_plural "{0}, {1} plans"
+msgstr[0] "{0}, {1} жоспар"
+msgstr[1] "{0}, {1} жоспар"
+
+#. {0} = 0.2
+#: TrainingPage.cs
+msgid "Fast: {0} or more in a month"
+msgstr "Жылдам: айына {0} не одан көп"
+
+#. {0} = 0.1
+#: TrainingPage.cs
+msgid "Steady: from {0} in a month"
+msgstr "Бірқалыпты: айына кемінде {0}"
+
+#. {0} = 0.02
+#: TrainingPage.cs
+msgid "Slow: from {0} in a month"
+msgstr "Баяу: айына кемінде {0}"
+
+#: TrainingPage.cs
+msgid "Holds: hardly any change in a month"
+msgstr "Өзгермейді: бір айда өзгеріс жоқтың қасы"
+
+#: TrainingPage.cs
+msgid "Declines: it loses more in a month than it gains"
+msgstr "Төмендейді: бір айда қосқанынан көп жоғалтады"
+
+#. {0} = -0.025
+#: TrainingPage.cs
+msgid "Declines fast: {0} or worse in a month"
+msgstr "Жылдам төмендейді: айына {0} не одан нашар"
+
+#: TrainingPage.cs TrainingPlayers.cs
+msgid "Value"
+msgstr "Мәні"
+
+#: TrainingPage.cs TrainingPlayers.cs
+msgid "For the role"
+msgstr "Рөл үшін"
+
+#: TrainingPage.cs
+msgid "in"
+msgstr "кіреді"
+
+#: TrainingPage.cs
+msgid "out"
+msgstr "шығады"
+
+#: TrainingPage.cs
+msgid "protected"
+msgstr "қорғалған"
+
+#. {0} = more
+#: TrainingPage.cs
+msgid "and 1 more skill"
+msgid_plural "and {0} more skills"
+msgstr[0] "тағы {0} шеберлік"
+msgstr[1] "тағы {0} шеберлік"
+
+#: TrainingPage.cs
+msgid "your main team needs five players before maps can be practised"
+msgstr "карта жаттығуы үшін негізгі құрамыңда бес ойыншы болуы керек"
+
+#. {0} = gain
+#: TrainingPage.cs
+msgid "tick up to three maps to practise; a practised map gains {0} a day before its loss"
+msgstr "жаттығу үшін үш картаға дейін белгіле; жаттығуы бар карта күніне {0} қосады, шығынын есептемегенде"
+
+#: TrainingPage.cs
+msgid "tick up to three maps to practise"
+msgstr "жаттығу үшін үш картаға дейін белгіле"
+
+#. {0} = gain
+#: TrainingPage.cs
+msgid "your picks first, then the lowest maps; a practised map gains {0} a day before its loss"
+msgstr "алдымен пиктерің, сосын ең төмен карталар; жаттығуы бар карта күніне {0} қосады, шығынын есептемегенде"
+
+#: TrainingPage.cs
+msgid "your picks first, then the lowest maps"
+msgstr "алдымен пиктерің, сосын ең төмен карталар"
+
+#. {0} = gain
+#: TrainingPage.cs
+msgid "the three lowest maps are practised each day; a practised map gains {0} a day before its loss"
+msgstr "күн сайын ең төмен үш картада жаттығу болады; жаттығуы бар карта күніне {0} қосады, шығынын есептемегенде"
+
+#: TrainingPage.cs
+msgid "the three lowest maps are practised each day"
+msgstr "күн сайын ең төмен үш картада жаттығу болады"
+
+#. {0} = gain
+#: TrainingPage.cs
+msgid "tick any maps, the three lowest in the pool are practised each day; a practised map gains {0} a day before its loss"
+msgstr "кез келген картаны белгіле, күн сайын пулдағы ең төмен үшеуінде жаттығу болады; жаттығуы бар карта күніне {0} қосады, шығынын есептемегенде"
+
+#: TrainingPage.cs
+msgid "tick any maps, the three lowest in the pool are practised each day"
+msgstr "кез келген картаны белгіле, күн сайын пулдағы ең төмен үшеуінде жаттығу болады"
+
+#. {0} = MapPractice.Average
+#: TrainingPage.cs
+msgid "<b><color=#ffffff>|</color></b> your average, {0}%"
+msgstr "<b><color=#ffffff>|</color></b> орташаң, {0}%"
+
+#: TrainingPlayers.cs
+msgid "You have no players yet."
+msgstr "Әзірге ойыншың жоқ."
+
+#: TrainingPlayers.cs
+msgid "Starters"
+msgstr "Негізгілер"
+
+#: TrainingPlayers.cs
+msgid "Bench"
+msgstr "Қосалқылар"
+
+#: TrainingPlayers.cs
+msgid "Tips"
+msgstr "Ұсын."
+
+#: TrainingPlayers.cs
+msgid "injured"
+msgstr "жарақатта"
+
+#: TrainingPlayers.cs
+msgid "ill"
+msgstr "ауру"
+
+#: TrainingPlayers.cs
+msgid "low morale"
+msgstr "рухы төмен"
+
+#: TrainingPlayers.cs
+msgid "growing"
+msgstr "өседі"
+
+#: TrainingPlayers.cs
+msgid "declining"
+msgstr "төмендейді"
+
+#: TrainingPlayers.cs
+msgid "holding"
+msgstr "өзгермейді"
+
+#: TrainingPlayers.cs
+msgid "Change in a month without days off, after decay. Ticks count from tomorrow."
+msgstr "Демалыс күндерінсіз бір айдағы өзгеріс, төмендеуі ескерілген. Белгілер ертеңнен бастап есептеледі."
+
+#: TrainingPlayers.cs
+msgid "A month"
+msgstr "Бір айда"
+
+#: TrainingPlayers.cs
+msgid "If ticked"
+msgstr "Белгіленсе"
+
+#: TrainingPlayers.cs
+msgid "nobody, trains alone at half speed"
+msgstr "ешкім, жарты жылдамдықпен өзі жаттығады"
+
+#. {0} = FullName(trainer), {1} = until
+#: TrainingPlayers.cs
+msgid "{0}, away until {1}"
+msgstr "{0}, жоқ (соңы {1})"
+
+#. {0} = FullName(trainer)
+#: TrainingPlayers.cs
+msgid "{0}, away"
+msgstr "{0}, жоқ"
+
+#. {0} = Training.PlanSize, {1} = Training.PlanSize
+#: TrainingPlayers.cs
+msgid "{0} of {1}, untick one first"
+msgstr "{0}/{1}, алдымен белгіні өшір"
+
+#. {0} = MoodOf(player)
+#: TrainingPlayers.cs
+msgid "Active, {0}"
+msgstr "Белсенді, {0}"
+
+#: TrainingPlayers.cs
+msgid "crushed"
+msgstr "күйреген"
+
+#: TrainingPlayers.cs
+msgid "burnt out"
+msgstr "қажыған"
+
+#: TrainingPlayers.cs
+msgid "irritated"
+msgstr "ашулы"
+
+#: TrainingPlayers.cs
+msgid "depressed"
+msgstr "күйзелген"
+
+#: TrainingPlayers.cs
+msgid "nervous"
+msgstr "мазасыз"
+
+#: TrainingPlayers.cs
+msgid "focused"
+msgstr "зейінді"
+
+#: TrainingPlayers.cs
+msgid "happy"
+msgstr "бақытты"
+
+#: TrainingPlayers.cs
+msgid "motivated"
+msgstr "ынталы"
+
+#: TrainingPlayers.cs
+msgid "charged"
+msgstr "жігерлі"
+
+#: TrainingPlayers.cs
+msgid "calm"
+msgstr "сабырлы"
+
+#: TrainingPlayers.cs
+msgid "Starting five"
+msgstr "Негізгі бестік"
+
+#: TrainingPlayers.cs
+msgid "Fully grown"
+msgstr "Толық дамыған"
+
+#: TrainingPlayers.cs
+msgid "A little room to grow"
+msgstr "Әлі аздап өсе алады"
+
+#: TrainingPlayers.cs
+msgid "Much room to grow"
+msgstr "Әлі көп өсе алады"
+
+#: TrainingPlayers.cs
+msgid "Goal"
+msgstr "Мақсат"
+
+#: TrainingPlayers.cs
+msgid "Lock: automatic training leaves this player alone"
+msgstr "Құлып: автоматты жаттығу бұл ойыншыға тиіспейді"
+
+#: TrainingPlayers.cs
+msgid "The skills that count for a player without a role."
+msgstr "Рөлі жоқ ойыншы үшін маңызды шеберліктер."
+
+#: TrainingPlayers.cs
+msgid "Endurance and Productivity first, and then the role."
+msgstr "Алдымен Төзімділік пен Өнімділік, содан кейін рөл."
+
+#: TrainingPlayers.cs
+msgid "Loses as little as possible of what counts for the role."
+msgstr "Рөл үшін маңыздысынан мүмкіндігінше аз жоғалтады."
+
+#: TrainingPlayers.cs
+msgid "The skills whose training adds most to the rating in this role."
+msgstr "Жаттығуы осы рөлдегі рейтингті ең көп көтеретін шеберліктер."
+
+#: TrainingPlayers.cs
+msgid "Suggested plan"
+msgstr "Ұсынылған жоспар"
+
+#. {0} = all.Count
+#: TrainingPlayers.cs
+msgid "1 change"
+msgid_plural "{0} changes"
+msgstr[0] "{0} өзгеріс"
+msgstr[1] "{0} өзгеріс"
+
+#. {0} = InSentence(next.Trainer!.Value)
+#: TrainingPlayers.cs
+msgid "Show the {0} plan"
+msgstr "Көрсету: {0} жоспар"
+
+#. {0} = others[0]
+#: TrainingPlayers.cs
+msgid "{0} plan is right as it is."
+msgstr "{0} жоспар осы күйінде дұрыс."
+
+#. {0} = others[0], {1} = others[1]
+#: TrainingPlayers.cs
+msgid "{0} and {1} plans are right as they are."
+msgstr "{0} және {1} жоспар осы күйінде дұрыс."
+
+#: TrainingPlayers.cs
+msgid "What training brought"
+msgstr "Жаттығу нәтижесі"
+
+#: TrainingPlayers.cs
+msgid "Recorded from today. The first changes show up in a few days."
+msgstr "Бүгіннен бастап жазылады. Алғашқы өзгерістер бірнеше күнде көрінеді."
+
+#: TrainingPlayers.cs
+msgid "Skill"
+msgstr "Шеберлік"
+
+#: TrainingPlayers.cs
+msgid "Then"
+msgstr "Бұрын"
+
+#: TrainingPlayers.cs
+msgid "Today"
+msgstr "Бүгін"
+
+#: TrainingPlayers.cs
+msgid "Change"
+msgstr "Өзгеріс"
 
 #. Title of a window
 #: Welcome.cs
@@ -4407,11 +5935,6 @@ msgstr "Ойынның жеңіс ықтималдығын нәтижелері�
 #: WinRecord.cs
 msgid "Your main team's matches since {0}. Expected is how many wins the game's chances add up to. A few matches can be far off by luck alone."
 msgstr "Негізгі құрамыңның матчтары, санау басталған күн: {0}. «Күтілгені» – ойын ықтималдықтарының қосындысы бойынша болуы тиіс жеңіс саны. Матч аз болса, тек сәттіліктің өзінен үлкен айырма шығуы мүмкін."
-
-#. Column title, at most 24 letters
-#: WinRecord.cs
-msgid "Win chance"
-msgstr "Жеңіс ықтималдығы"
 
 #. Column title
 #: WinRecord.cs

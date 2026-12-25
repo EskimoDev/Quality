@@ -22,18 +22,21 @@ internal static class Roster
     private sealed record Stretch(DateTime Start, DateTime End, bool? InFive);
 
     /// <summary>In place of a team's id, for an academy that is gone.</summary>
-    private const string Unknown = "?";
+    internal const string Unknown = "?";
 
     /// <param name="To">The new team, or empty for someone who left without one.</param>
     /// <param name="Club">For a move to an academy, its club. The game names that one when a loan ends.</param>
-    private sealed record Move(DateTime Day, string From, string To, bool IsLoan, string? Club);
+    /// <param name="Price">The fee. When a loan ends early, it is what that costs.</param>
+    private sealed record Move(DateTime Day, string From, string To, bool IsLoan, string? Club, int Price);
 
     /// <summary>The time between two moves, with the team at both ends. They differ if something in between wasn't noted.</summary>
-    private sealed class Part
+    internal sealed class Part
     {
         internal DateTime From, To;
         internal string? Begin, End; // Without a beginning, it is the start of the career.
         internal string? LoanFrom, Club;
+        internal int Price; // Of the move at the beginning.
+        internal (DateTime Day, int Price)? Bought; // By the club they were on loan at.
         internal readonly List<(DateTime Month, bool Here)> Seen = new();
 
         internal void Close(DateTime day, string team)
@@ -171,7 +174,7 @@ internal static class Roster
         part?.Seen.Add(month);
     }
 
-    private static List<Part> Parts(DataPlayer player, DateTime start, DateTime today)
+    internal static List<Part> Parts(DataPlayer player, DateTime start, DateTime today)
     {
         var moves = Moves(player).Where(m => m.Day >= start && m.Day <= today && m.From != m.To).OrderBy(m => m.Day).ToList();
         var parts = new List<Part> { new() { From = start } };
@@ -181,9 +184,13 @@ internal static class Roster
             // Several on one day go in the order in which each starts where the one before ended.
             var move = moves.Where(m => m.Day == moves[0].Day).OrderBy(m => m.From == now.Begin ? 0 : 1).ThenBy(m => m.To == "" ? 0 : 1).First();
             moves.Remove(move);
-            if (now.LoanFrom != null && now.LoanFrom == move.From && now.Begin == move.To) continue; // Bought after a loan, so they stayed.
+            if (now.LoanFrom != null && now.LoanFrom == move.From && now.Begin == move.To) // Bought after a loan, so they stayed.
+            {
+                now.Bought ??= (move.Day, move.Price);
+                continue;
+            }
             now.Close(move.Day, now.Begin == "" ? "" : now.LoanFrom != null && now.Club != null && now.Club == move.From ? now.Begin! : move.From);
-            parts.Add(new() { From = move.Day, Begin = move.To, LoanFrom = move.IsLoan ? move.From : null, Club = move.Club });
+            parts.Add(new() { From = move.Day, Begin = move.To, LoanFrom = move.IsLoan ? move.From : null, Club = move.Club, Price = move.Price });
         }
         parts[^1].Close(today, player.TeamId ?? "");
         return parts;
@@ -197,9 +204,9 @@ internal static class Roster
             var to = offer.ToAcademy ? MemberContract.ResolveDestinationTeamId(offer) : offer.TeamInput;
             // Without an academy, the game answers with the club itself.
             if (offer.ToAcademy && to == offer.TeamInput) to = Unknown;
-            yield return new(Day(offer.TransferDate), offer.TeamOutput ?? "", to ?? "", offer.TypeContract == TypeContract.LOAN, offer.ToAcademy ? offer.TeamInput : null);
+            yield return new(Day(offer.TransferDate), offer.TeamOutput ?? "", to ?? "", offer.TypeContract == TypeContract.LOAN, offer.ToAcademy ? offer.TeamInput : null, offer.TransferPrice);
         }
-        foreach (var offer in contract.Departures.Snapshot()) yield return new(Day(offer.TransferDate), offer.TeamOutput ?? "", "", false, null);
+        foreach (var offer in contract.Departures.Snapshot()) yield return new(Day(offer.TransferDate), offer.TeamOutput ?? "", "", false, null, 0);
     }
 
     /// <summary>When someone was in the five during a stay, by the line-up of each month and today's. Empty if there is nothing to go by.</summary>

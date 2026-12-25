@@ -95,6 +95,22 @@ internal sealed class Game
             .Where(file => !known.Contains(file) && Path.GetFileName(file) != "EM2026.ModKit.Branding.dll").ToList();
     }
 
+    /// <summary>Whether the iamgri mod is where the loader looks for mods. Goes by names only, and never opens a file.</summary>
+    public bool HasIamgri => HasIamgriIn(At("BepInEx/plugins"));
+
+    private static bool HasIamgriIn(string folder)
+    {
+        try
+        {
+            var folders = Directory.GetDirectories(folder);
+            return folders.Concat(Directory.GetFiles(folder).Where(file => file.EndsWith(".dll", StringComparison.OrdinalIgnoreCase))).Any(path => IsIamgri(Path.GetFileName(path))) || folders.Any(HasIamgriIn);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return false; } // Missing or locked, which is no reason to stop.
+    }
+
+    /// <summary>Whether a file, or a folder it is in, has the iamgri mod's name.</summary>
+    public static bool IsIamgri(string relative) => relative.Split('/').Any(name => name.StartsWith("iamgri", StringComparison.OrdinalIgnoreCase));
+
     /// <summary>Whether a mod uses QualityLib. A DLL names every library it needs, so looking for the name is enough.</summary>
     public bool UsesLibrary(string mod) => Encoding.GetEncoding(28591).GetString(File.ReadAllBytes(At(mod))).Contains("\0QualityLib\0");
 

@@ -10,7 +10,6 @@ namespace QualityLib.TestTools;
 internal static class TrainingRoleTests
 {
     private const string Mod = "eskimodev.quality";
-    private const string Key = "TrainingPlans";
 
     internal static void Register()
     {
@@ -30,31 +29,33 @@ internal static class TrainingRoleTests
         Career.MaxMorale(team);
         var players = team.GetAllPlayers().Snapshot();
         DataTrainings.Trainings.Clear();
-        return (coach!, players[0], players[1], Training.SkillsFor(StaffRole.Coach).ToList());
+        var skills = Training.SkillsFor(StaffRole.Coach).ToList();
+        foreach (var skill in skills) coach!.Attributes.SetValue(skill, 15, false, false); // A coach who is much better at one skill would tip the choice.
+        return (coach!, players[0], players[1], skills);
     }
 
-    private static void Give(DataPlayer player, PlayerMainRole main, PlayerSecondaryRole second = PlayerSecondaryRole.None)
+    internal static void Give(DataPlayer player, PlayerMainRole main, PlayerSecondaryRole second = PlayerSecondaryRole.None)
     {
         player.IsIGL = false;
         player.MainRole = main;
         player.SecondaryRole = second;
     }
 
-    private static void SetSkills(List<AttributeType> skills, Func<int, float> value, params DataPlayer[] players)
+    internal static void SetSkills(List<AttributeType> skills, Func<int, float> value, params DataPlayer[] players)
     {
         foreach (var player in players)
             for (var i = 0; i < skills.Count; i++) player.Attributes.SetValue(skills[i], value(i), false, false);
     }
 
     /// <summary>Lets the game train everyone for a day, and returns which of these skills went up.</summary>
-    private static List<List<AttributeType>> Improved(List<AttributeType> skills, params DataPlayer[] players)
+    internal static List<List<AttributeType>> Improved(List<AttributeType> skills, params DataPlayer[] players)
     {
         var before = players.Select(p => skills.Select(s => p.Attributes.GetValue(s)).ToList()).ToList();
         TrainingEventEngine.Instance.BeforeNextDay();
         return players.Select((p, n) => skills.Where((s, i) => p.Attributes.GetValue(s) > before[n][i]).ToList()).ToList();
     }
 
-    private static void SameSkills(IEnumerable<AttributeType> expected, IEnumerable<AttributeType> actual, string what) =>
+    internal static void SameSkills(IEnumerable<AttributeType> expected, IEnumerable<AttributeType> actual, string what) =>
         Same(string.Join(", ", expected.OrderBy(s => (int)s)), string.Join(", ", actual.OrderBy(s => (int)s)), what);
 
     /// <summary>With every skill equal, no skill left out may add more to the game's rating for the role than one that is trained.</summary>
@@ -84,7 +85,7 @@ internal static class TrainingRoleTests
 
         // Replaces a plan that is already there, like Train weakest skills.
         Training.SetPlan(first, coach, skills.Take(1));
-        Set(Mod, Key, "RoleSkills");
+        TrainingPageTests.Auto("BestForRole");
         Check(!DayIsHeld(), "something else held the day up");
         Check(GlobalValues.DataTeam.GetAllPlayersAndAcademy().Snapshot().All(p => Training.PlanFor(p, coach).Count == Training.PlanSize), "someone in the two teams has no full plan");
         var trained = Improved(skills, first, second);
@@ -109,11 +110,15 @@ internal static class TrainingRoleTests
         Same(Training.PlanSize, trained[0].Count, "skills that went up with one near its limit");
         Check(!trained[0].Contains(AttributeType.Rifle), "a rifler near the limit still trains the rifle");
 
-        // No role: the weakest skills, as with the other choices.
+        // No role: what counts most for the game's rating without one.
         Give(first, PlayerMainRole.None);
-        SetSkills(skills, i => 15 - i, first);
+        SetSkills(skills, _ => 10, first);
+        DataTrainings.Trainings.Clear();
         DayIsHeld();
-        SameSkills(WeakestOf(skills), Improved(skills, first)[0], "skills trained without a role");
+        trained = Improved(skills, first);
+        Same(Training.PlanSize, trained[0].Count, "skills that went up without a role");
+        SetSkills(skills, _ => 10, first);
+        AreTheBest(first, skills, trained[0]);
     }
 
     // Each skill in the list is a point lower than the one before.
@@ -124,14 +129,14 @@ internal static class TrainingRoleTests
         var (_, first, second, skills) = Prepare();
         Give(first, PlayerMainRole.Rifler);
         Give(second, PlayerMainRole.Rifler, PlayerSecondaryRole.Support);
-        foreach (var choice in new[] { "FillEmpty", "WeakestSkills" })
+        foreach (var choice in new[] { "FillEmpty", "Weakest" })
         {
-            Set(Mod, Key, "Off");
+            TrainingPageTests.AllOff();
             DataTrainings.Trainings.Clear();
             SetSkills(skills, i => 15 - i, first, second);
             DayIsHeld();
             Check(Improved(skills, first, second).All(s => s.Count == 0), "someone trained with the choice on Leave to me");
-            Set(Mod, Key, choice);
+            TrainingPageTests.Auto(choice);
             DayIsHeld();
             foreach (var trained in Improved(skills, first, second)) SameSkills(WeakestOf(skills), trained, $"skills trained on {choice}");
         }

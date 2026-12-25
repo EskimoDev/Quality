@@ -224,15 +224,7 @@ internal static class MvpEmailTests
                     Same(shown == full ? 0 : names.Count, tips, $"tooltips with the full name \"{full}\" on the {tier} card");
                     Check(texts.Any(t => t.Contains(total.Kills == 1 ? "1 kill" : $"{total.Kills} kills") && t.Contains(total.Deaths == 1 ? "1 death" : $"{total.Deaths} deaths")), $"the {tier} card has other totals: {string.Join(" | ", texts)}");
                     Same(string.Join(", ", lines.OrderBy(l => l)), string.Join(", ", texts.Where(t => Regex.IsMatch(t, @"^\d+–\d+$")).OrderBy(l => l)), $"kills and deaths of each map on the {tier} card");
-                    foreach (var text in card.GetComponentsInChildren<TMP_Text>())
-                    {
-                        Check(Shots.Fits(text) && !text.isTextTruncated, $"\"{text.text}\" is cut off on the {tier} card");
-                        Check(Shots.IsWhole(text), $"\"{text.text}\" can't be seen on the {tier} card, or only a part of it");
-                        Check(!Shots.BreaksWord(text), $"a word in \"{text.text}\" is broken over two lines on the {tier} card");
-                        Check(Inside(text.rectTransform, card), $"\"{text.text}\" goes over the side of the {tier} card");
-                    }
-                    var scroll = card.GetComponentInParent<ScrollRect>();
-                    if (scroll != null) Check(scroll.content.rect.height + 1f >= card.rect.height, $"the email doesn't scroll to the end of the {tier} card");
+                    CheckTexts(card, $"{tier}");
                     Delete(tournament);
                 }
         }
@@ -518,7 +510,7 @@ internal static class MvpEmailTests
     private static void Letter(string text) =>
         Check(Active<EmailView>().Any(v => v._bodyBeforeContent.isActiveAndEnabled && v._bodyBeforeContent.text.Contains(text)), $"the letter doesn't show \"{text}\"");
 
-    private static IEnumerable<Wait> Open(DataEmail email)
+    internal static IEnumerable<Wait> Open(DataEmail email)
     {
         foreach (var wait in Inbox()) yield return wait;
         Row(email).OnClick();
@@ -526,6 +518,20 @@ internal static class MvpEmailTests
         yield return Wait.Pause(0.5f);
     }
 
-    private static RectTransform[] Hosts() => Active<RectTransform>().Where(r => r.name == "QualityEmailCard").ToArray();
-    private static RectTransform Card() => Hosts() is { Length: 1 } hosts ? hosts[0] : throw new TestFailed($"there are {Hosts().Length} cards");
+    /// <summary>Whether every text on a card in an email can be read, and the email scrolls to its end.</summary>
+    internal static void CheckTexts(RectTransform card, string which)
+    {
+        foreach (var text in card.GetComponentsInChildren<TMP_Text>())
+        {
+            Check(Shots.Fits(text) && !text.isTextTruncated, $"\"{text.text}\" is cut off on the {which} card");
+            Check(Shots.IsWhole(text), $"\"{text.text}\" can't be seen on the {which} card, or only a part of it");
+            Check(!Shots.BreaksWord(text), $"a word in \"{text.text}\" is broken over two lines on the {which} card");
+            Check(Inside(text.rectTransform, card), $"\"{text.text}\" goes over the side of the {which} card");
+        }
+        var scroll = card.GetComponentInParent<ScrollRect>();
+        if (scroll != null) Check(scroll.content.rect.height + 1f >= card.rect.height, $"the email doesn't scroll to the end of the {which} card");
+    }
+
+    internal static RectTransform[] Hosts() => Active<RectTransform>().Where(r => r.name == "QualityEmailCard").ToArray();
+    internal static RectTransform Card() => Hosts() is { Length: 1 } hosts ? hosts[0] : throw new TestFailed($"there are {Hosts().Length} cards");
 }

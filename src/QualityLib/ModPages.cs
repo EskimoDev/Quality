@@ -392,7 +392,7 @@ public static class ModPages
     }
 
     /// <summary>Draws a page with a fixed size, in place of what was in the window.</summary>
-    private static RectTransform Fill(RectTransform window, Vector2 size, Action<Panel> draw)
+    internal static RectTransform Fill(RectTransform window, Vector2 size, Action<Panel> draw)
     {
         Clear(window);
         var content = Ui.Empty(window, "Content");

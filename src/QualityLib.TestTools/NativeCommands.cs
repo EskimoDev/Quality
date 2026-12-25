@@ -105,7 +105,7 @@ internal static class NativeCommands
             Add($"button {color}", () => NativeUi.Button(box, $"{color}", () => Heard.Add($"button {color}"), color).Place(i % 4 * 134f, 48f + i / 4 * 56f));
             Add($"badge {color}", () => NativeUi.Badge(box, $"{color}", color).Place(560f + i % 2 * 92f, 48f + i / 2 * 32f));
         }
-        Add("window button", () => NativeUi.Button(box, "Window", OpenWindow).Place(402f, 104f, 120f, 44f).Tooltip("Opens a window of your own."));
+        Add("window button", () => NativeUi.Button(box, "Window", OpenWindow).Place(500f, 178f, 120f, 44f).Tooltip("Opens a window of your own."));
 
         Title(0f, 180f, "Things to set");
         Add("toggle on", () => NativeUi.Toggle(box, "Ticked", true, v => Heard.Add($"toggle on {v}")).Place(0f, 226f, 180f));

@@ -222,6 +222,8 @@ internal static class QualityTests
         var players = GlobalValues.DataTeam.GetAllPlayersAndAcademy().Snapshot();
         var trainers = Training.Roles.Select(r => DataStaffs.GetMyStaffByRole(r)).Where(t => t != null).ToList();
         Check(trainers.Count > 0, "the club employs nobody who trains players");
+        Career.MakeAvailable(GlobalValues.DataTeam); // Nothing is filled while a trainer is away.
+        Career.MaxMorale(GlobalValues.DataTeam);
         int Plans() => trainers.Sum(t => players.Count(p => Training.PlanFor(p, t).Count > 0));
 
         DataTrainings.Trainings.Clear();
@@ -230,12 +232,13 @@ internal static class QualityTests
 
         var own = Training.SkillsFor(trainers[0].Role).Take(1).ToList();
         Training.SetPlan(players[0], trainers[0], own);
-        Set("TrainingPlans", "FillEmpty");
+        TrainingPageTests.Auto("FillEmpty");
         Check(!DayIsHeld(), "something else held the day up");
         Same(trainers.Count * players.Count, Plans(), "plans after filling the empty ones");
-        Same(1, Training.PlanFor(players[0], trainers[0]).Count, "skills in the plan the player made");
+        var filled = Training.PlanFor(players[0], trainers[0]);
+        Check(filled.Count == Training.PlanSize && filled.Contains(own[0]), "the open places of the player's own plan weren't filled, or the chosen skill is gone");
 
-        Set("TrainingPlans", "WeakestSkills");
+        TrainingPageTests.Auto("Weakest");
         DayIsHeld();
         Same(Training.PlanSize, Training.PlanFor(players[0], trainers[0]).Count, "skills in the replaced plan");
         Check(DataStaffs.GetMyStaffByRole(StaffRole.Coach) is not { } coach || players.All(p => p.MainRole == PlayerMainRole.AWPer || !Training.PlanFor(p, coach).Contains(AttributeType.Awp)), "someone who isn't an AWPer trains the AWP");

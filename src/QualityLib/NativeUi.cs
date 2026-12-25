@@ -9,8 +9,8 @@ using UnityEngine.UI;
 
 namespace QualityLib;
 
-/// <summary>The colours the game has buttons and badges in.</summary>
-public enum ButtonColor { Green, Cyan, Red, Yellow, Orange, Purple, Blue }
+/// <summary>The colours the game has buttons and badges in. Grey is for buttons that matter less, such as one in every row of a list.</summary>
+public enum ButtonColor { Green, Cyan, Red, Yellow, Orange, Purple, Blue, Grey }
 
 /// <summary>Something made with <see cref="NativeUi"/>.</summary>
 public class NativePart
@@ -135,7 +135,7 @@ public sealed class NativeControl<T> : NativePart
 /// Every part starts at the top left of where you put it, in the size the game uses. <see cref="Place{T}"/> moves it. Sizes are for a
 /// screen 1920 wide, and the game scales them.
 /// </summary>
-public static class NativeUi
+public static partial class NativeUi
 {
     /// <summary>Moves a part, counted from the top left corner of what it is in. A button's glow lies outside its size, as in the game.</summary>
     public static T Place<T>(this T part, float x, float y, float? width = null, float? height = null) where T : NativePart
@@ -938,10 +938,12 @@ public static class NativeUi
         if (!Faces.TryGetValue(color, out var face) || face == null)
         {
             var name = $"Btn01{color}_p";
-            face = Resources.FindObjectsOfTypeAll<Sprite>().FirstOrDefault(s => s.name == name);
+            face = Resources.FindObjectsOfTypeAll<Sprite>().FirstOrDefault(s => s.name == name || color == ButtonColor.Grey && s.name == "Btn01Gray_p");
+            if (face == null && color == ButtonColor.Grey) face = Look.GreyButton;
             if (face == null) return; // Keeps the colour it was copied with.
             Faces[color] = face;
         }
         image.sprite = face;
+        if (color == ButtonColor.Grey && face == Look.GreyButton) (image.type, image.pixelsPerUnitMultiplier) = (Image.Type.Sliced, 1f);
     }
 }

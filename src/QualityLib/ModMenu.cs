@@ -66,7 +66,7 @@ public sealed class MenuPage
 {
     internal readonly List<MenuRow> Rows = new();
     internal readonly HashSet<ConfigFile> Files = new();
-    internal Action? Changed, Closed;
+    internal Action? Changed, Closed, Reset;
     internal Func<(string Text, Tone? Tone)>? StatusText;
     internal (string Caption, Action Run, Func<bool> Enabled)? FooterAction;
 
@@ -173,6 +173,13 @@ public sealed class MenuPage
     public MenuPage Resets(params ConfigEntryBase[] settings)
     {
         foreach (var setting in settings) Uses(setting);
+        return this;
+    }
+
+    /// <summary>Runs after "Reset page" has put the settings back, for something you don't keep in a setting. The page needs at least one setting.</summary>
+    public MenuPage OnReset(Action run)
+    {
+        Reset += run;
         return this;
     }
 

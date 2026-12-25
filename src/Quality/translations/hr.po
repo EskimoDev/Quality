@@ -25,7 +25,7 @@ msgid "average {0}"
 msgstr "prosjek {0}"
 
 #. Below a number, keep it short
-#: Averages.cs Home.cs MvpCard.cs PlayerInDepth.cs StatFilters.cs TopPlayerCards.cs
+#: Averages.cs CareerCard.cs Home.cs MvpCard.cs PlayerInDepth.cs StatFilters.cs TopPlayerCards.cs
 msgid "EMTV rating"
 msgstr "EMTV ocjena"
 
@@ -49,7 +49,7 @@ msgstr "KAST"
 #. Column title, at most 7 letters
 #. Below a number, keep it short
 #. Column title, at most 8 letters
-#: Averages.cs HallOfFame.cs Home.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs TopPlayerCards.cs
+#: Averages.cs CareerCard.cs HallOfFame.cs Home.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs TopPlayerCards.cs
 msgid "K/D"
 msgstr "K/D"
 
@@ -78,7 +78,7 @@ msgstr "Asistencije po rundi"
 msgid "Opening kills per round"
 msgstr "Prva ubojstva po rundi"
 
-#: Averages.cs PlayerCareer.cs PlayerInDepth.cs StatFilters.cs
+#: Averages.cs CareerCard.cs PlayerCareer.cs PlayerInDepth.cs StatFilters.cs
 msgid "Clutches won"
 msgstr "Dobiveni clutchevi"
 
@@ -93,17 +93,422 @@ msgstr "K/D na Majorima i razini 1"
 #. {0} = year - player.BirthDate.Year
 #. {0} = age
 #. {0} = player.Age
-#: CardParts.cs HallPlayer.cs StatisticsPage.cs
+#: CardParts.cs CareerCard.cs HallPlayer.cs StatisticsPage.cs
 msgid "Age {0}"
 msgstr "Dob: {0}"
 
 #. {0} = count
-#: CardParts.cs
+#. {0} = titles
+#: CardParts.cs CareerCard.cs CareerEmails.cs
 msgid "1 trophy"
 msgid_plural "{0} trophies"
 msgstr[0] "{0} trofej"
 msgstr[1] "{0} trofeja"
 msgstr[2] "{0} trofeja"
+
+#. {0} = names.Count - shown
+#. Button, at most 28 letters
+#. {0} = items.Count - count
+#. {0} = places.Count - most
+#. {0} = more
+#. {0} = found.Count - MostLines
+#. {0} = left
+#: CareerCard.cs ComingUp.cs HallPlayer.cs MvpCard.cs StopSkip.cs TopPlayerCards.cs
+msgid "and {0} more"
+msgstr "i još {0}"
+
+#. {0} = career.Majors
+#. {0} = count
+#: CareerCard.cs CareerEmails.cs
+msgid "1 Major"
+msgid_plural "{0} Majors"
+msgstr[0] "{0} Major"
+msgstr[1] "{0} Majora"
+msgstr[2] "{0} Majora"
+
+#. {0} = career.MvpAwards
+#. {0} = awards.Count
+#. {0} = awards
+#. {0} = run.Earlier + 1
+#. {0} = count
+#: CareerCard.cs CareerEmails.cs MvpCard.cs TopPlayerCards.cs
+msgid "1 MVP award"
+msgid_plural "{0} MVP awards"
+msgstr[0] "{0} MVP titula"
+msgstr[1] "{0} MVP titule"
+msgstr[2] "{0} MVP titula"
+
+#. {0} = top20
+#. {0} = top20.Count
+#: CareerCard.cs
+msgid "1 top 20 place"
+msgid_plural "{0} top 20 places"
+msgstr[0] "{0} mjesto u top 20"
+msgstr[1] "{0} mjesta u top 20"
+msgstr[2] "{0} mjesta u top 20"
+
+#. {0} = seasons
+#: CareerCard.cs CareerEmails.cs
+msgid "1 season"
+msgid_plural "{0} seasons"
+msgstr[0] "{0} sezona"
+msgstr[1] "{0} sezone"
+msgstr[2] "{0} sezona"
+
+#. {0} = numbers.Maps
+#. {0} = season.Maps ?? 0
+#. {0} = best.Maps
+#. {0} = maps
+#. {0} = season.All.Maps
+#. {0} = n
+#. {0} = award.Maps
+#: CareerCard.cs CareerEmails.cs HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs TopPlayerCards.cs
+msgid "1 map"
+msgid_plural "{0} maps"
+msgstr[0] "{0} mapa"
+msgstr[1] "{0} mape"
+msgstr[2] "{0} mapa"
+
+#. {0} = numbers.Kills
+#. {0} = run.Kills
+#: CareerCard.cs MvpCard.cs
+msgid "1 kill"
+msgid_plural "{0} kills"
+msgstr[0] "Ubojstva {0}"
+msgstr[1] "Ubojstva {0}"
+msgstr[2] "Ubojstva {0}"
+
+#. {0} = career.LastDay
+#: CareerCard.cs
+msgid "Last day: {0}"
+msgstr "Zadnji dan: {0}"
+
+#. {0} = first
+#: CareerCard.cs
+msgid "Since {0}"
+msgstr "Od {0}."
+
+#: CareerCard.cs
+msgid "Next: coach"
+msgstr "Dalje: trener"
+
+#: CareerCard.cs
+msgid "Next: analyst"
+msgstr "Dalje: analitičar"
+
+#: CareerCard.cs
+msgid "Last club"
+msgstr "Zadnji klub"
+
+#: CareerCard.cs HallOfFame.cs HallPlayer.cs
+msgid "Best season"
+msgstr "Najbolja sezona"
+
+#. {0} = count
+#: CareerCard.cs
+msgid "Only 1 map, too few to be the best season."
+msgid_plural "Only {0} maps, too few to be the best season."
+msgstr[0] "Samo {0} mapa, premalo za najbolju sezonu."
+msgstr[1] "Samo {0} mape, premalo za najbolju sezonu."
+msgstr[2] "Samo {0} mapa, premalo za najbolju sezonu."
+
+#. {0} = seasons
+#: CareerCard.cs
+msgid "1 season on record"
+msgid_plural "{0} seasons on record"
+msgstr[0] "{0} zabilježena sezona"
+msgstr[1] "{0} zabilježene sezone"
+msgstr[2] "{0} zabilježenih sezona"
+
+#. {0} = clubs
+#: CareerCard.cs
+msgid "1 club"
+msgid_plural "{0} clubs"
+msgstr[0] "{0} klub"
+msgstr[1] "{0} kluba"
+msgstr[2] "{0} klubova"
+
+#. {0} = loans
+#: CareerCard.cs
+msgid "a loan"
+msgid_plural "{0} loans"
+msgstr[0] "{0} posudba"
+msgstr[1] "{0} posudbe"
+msgstr[2] "{0} posudbi"
+
+#. {0} = text, {1} = lent
+#. {0} = string.Join(", ", facts.SkipLast(1)), {1} = facts[^1]
+#. {0} = string.Join(", ", names.Take(names.Count - 1)), {1} = names[^1]
+#: CareerCard.cs CareerEmails.cs TrainingPage.cs
+msgid "{0} and {1}"
+msgstr "{0} i {1}"
+
+#: CareerCard.cs
+msgid "Some years are missing."
+msgstr "Neke godine nedostaju."
+
+#: CareerCard.cs
+msgid "MVP award"
+msgstr "MVP titula"
+
+#: CareerCard.cs
+msgid "Top 20 place"
+msgstr "Mjesto u top 20"
+
+#: CareerCard.cs
+msgid "Higher step: better EMTV rating."
+msgstr "Viša stepenica: bolja EMTV ocjena."
+
+#. {0} = career.Since
+#: CareerCard.cs
+msgid "On record since {0}."
+msgstr "Zabilježeno od {0}."
+
+#. {0} = loan.To
+#: CareerCard.cs
+msgid "Loan until {0}"
+msgstr "Posudba do {0}"
+
+#: CareerCard.cs
+msgid "Loan"
+msgstr "Posudba"
+
+#. {0} = career.Since ?? start.Year
+#. {0} = career.Since ?? p.To.Year
+#. {0} = day
+#. {0} = start!.Value.Day
+#: CareerCard.cs TrainingMaps.cs TrainingPlayers.cs
+msgid "since {0}"
+msgstr "od {0}"
+
+#. {0} = stay.To
+#. {0} = p.To
+#: CareerCard.cs
+msgid "until {0}"
+msgstr "do {0}"
+
+#. {0} = joined
+#: CareerCard.cs
+msgid "from {0}"
+msgstr "od {0}"
+
+#: CareerCard.cs PlayerCareer.cs StatisticsPage.cs
+msgid "Free agent"
+msgstr "Slobodan igrač"
+
+#: CareerCard.cs TeamPage.cs
+msgid "Trophies"
+msgstr "Trofeji"
+
+#: CareerCard.cs HallOfFame.cs HallPlayer.cs StatFilters.cs Tournaments.cs
+msgid "Majors"
+msgstr "Majori"
+
+#: CareerCard.cs PlayerCareer.cs
+msgid "MVP awards"
+msgstr "MVP titule"
+
+#. Option in the menu
+#. Column title, at most 6 letters
+#. Heading
+#. Column title, at most 8 letters
+#: CareerCard.cs HallOfFame.cs Home.cs MatchReport.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs TrainingOverview.cs TrainingPage.cs TrainingPlayers.cs
+msgid "Maps"
+msgstr "Mape"
+
+#. {0} = seasons, {1} = team.Name
+#: CareerCard.cs
+msgid "1 season for {0}"
+msgid_plural "{0} seasons for {1}"
+msgstr[0] "{0} sezona za {1}"
+msgstr[1] "{0} sezone za {1}"
+msgstr[2] "{0} sezona za {1}"
+
+#. {0} = large, {1} = total
+#. {0} = (double)m.Won / m.Played, {1} = m.Played
+#. {0} = (double)map.Won / map.Played, {1} = map.Played
+#. {0} = m.Value.Won, {1} = m.Value.Played
+#. {0} = (double)part.Won / part.Played, {1} = part.Played
+#. {0} = _open + 1, {1} = pages
+#. {0} = plan.Count, {1} = Training.PlanSize
+#: CareerCard.cs Home.cs MatchReport.cs StatisticsPage.cs TacticResults.cs TrainingPlayers.cs
+msgid "{0} of {1}"
+msgstr "{0} od {1}"
+
+#: CareerCard.cs
+msgid "Title"
+msgstr "Naslov"
+
+#: CareerCard.cs HallPlayer.cs
+msgid "Honours"
+msgstr "Priznanja"
+
+#. {0} = count
+#: CareerCard.cs
+msgid "{0} tier 1"
+msgstr "Razina 1: {0}"
+
+#. {0} = count
+#: CareerCard.cs
+msgid "{0} tier 2"
+msgstr "Razina 2: {0}"
+
+#: CareerCard.cs HallOfFame.cs HallPlayer.cs
+msgid "2nd"
+msgstr "2."
+
+#: CareerCard.cs TopPlayerCards.cs
+msgid "3rd"
+msgstr "3."
+
+#. {0} = tier, {1} = club
+#: CareerCard.cs
+msgid "{0}, won with {1} in the best season"
+msgstr "{0}, naslov za {1} u najboljoj sezoni"
+
+#. {0} = tier, {1} = club
+#: CareerCard.cs
+msgid "{0}, won with {1}"
+msgstr "{0}, naslov za {1}"
+
+#: CareerCard.cs HallOfFame.cs HallPlayer.cs MvpCard.cs MvpHome.cs PlayerStatisticsTab.cs
+msgid "MVP"
+msgstr "MVP"
+
+#. Column title, at most 10 letters
+#: CareerCard.cs HallOfFame.cs HallPlayer.cs PlayerCareer.cs
+msgid "Top 20"
+msgstr "Top 20"
+
+#. {0} = career.Since
+#: CareerCard.cs
+msgid "In numbers since {0}"
+msgstr "U brojkama od {0}"
+
+#: CareerCard.cs
+msgid "The career in numbers"
+msgstr "Karijera u brojkama"
+
+#: CareerCard.cs
+msgid "Kills"
+msgstr "Ubojstva"
+
+#: CareerCard.cs StatFilters.cs
+msgid "Maps won"
+msgstr "Dobivene mape"
+
+#. {0} = Bold(won), {1} = numbers.Maps, {2} = Averages.Percent((double)won / numbers.Maps)
+#: CareerCard.cs
+msgid "{0} of {1}, {2}"
+msgstr "{0} od {1}, {2}"
+
+#: CareerCard.cs StatFilters.cs
+msgid "Headshots"
+msgstr "Headshotovi"
+
+#. {0} = Bold(heads), {1} = numbers.Kills, {2} = Averages.Percent((double)heads / numbers.Kills)
+#: CareerCard.cs
+msgid "{0} of {1} kills, {2}"
+msgstr "{0}/{1} ubojstava, {2}"
+
+#: CareerCard.cs MvpCard.cs
+msgid "Best map"
+msgstr "Najbolja mapa"
+
+#. {0} = name, {1} = share, {2} = maps
+#: CareerCard.cs
+msgid "{0} {1} won, {2}"
+msgstr "{0} {1} pob., {2}"
+
+#: CareerCard.cs
+msgid "Counts qualifiers too, unlike the other numbers here."
+msgstr "Uključuje i kvalifikacije, za razliku od ostalih brojki ovdje."
+
+#: CareerCard.cs
+msgid "Biggest transfer"
+msgstr "Najveći transfer"
+
+#. {0} = price, {1} = seller.Name, {2} = year
+#: CareerCard.cs
+msgid "{0} from {1}, {2}"
+msgstr "{0} iz {1}, {2}."
+
+#. Email
+#. {0} = career.Nick
+#: CareerEmails.cs
+msgid "The career of {0}"
+msgstr "{0}: karijera"
+
+#. Email
+#. {0} = career.Nick, {1} = first, {2} = last
+#: CareerEmails.cs
+msgid "The career of {0}, {1} – {2}"
+msgstr "{0}: karijera, {1} – {2}"
+
+#. {0} = who, {1} = Emails.Link(last)
+#: CareerEmails.cs
+msgid "{0} (last club {1})"
+msgstr "{0} (posljednji klub: {1})"
+
+#. {0} = who, {1} = age
+#: CareerEmails.cs
+msgid "{0} has retired at the age of {1}."
+msgstr "{0} odlazi u mirovinu u {1}. godini."
+
+#. {0} = who
+#: CareerEmails.cs
+msgid "{0} has retired."
+msgstr "{0} odlazi u mirovinu."
+
+#. {0} = titles
+#: CareerEmails.cs
+msgid "1 Major title"
+msgid_plural "{0} Major titles"
+msgstr[0] "{0} naslov Majora"
+msgstr[1] "{0} naslova Majora"
+msgstr[2] "{0} naslova Majora"
+
+#. {0} = career.Since, {1} = list
+#: CareerEmails.cs
+msgid "Since {0}: {1}."
+msgstr "Od {0}: {1}."
+
+#. {0} = career.Since, {1} = list
+#: CareerEmails.cs
+msgid "On record since {0}: {1}."
+msgstr "Zabilježeno od {0}: {1}."
+
+#. {0} = own, {1} = club
+#: CareerEmails.cs
+msgid "They played this map for {0}."
+msgid_plural "They played all {0} maps for {1}."
+msgstr[0] "Odigrana je {0} mapa, i to samo za klub {1}."
+msgstr[1] "Sve {0} mape odigrane su za klub {1}."
+msgstr[2] "Svih {0} mapa odigrano je za klub {1}."
+
+#. {0} = own, {1} = club
+#: CareerEmails.cs
+msgid "1 of those maps was for {0}."
+msgid_plural "{0} of those maps were for {1}."
+msgstr[0] "{0} od tih mapa odigrana je za klub {1}."
+msgstr[1] "{0} od tih mapa odigrane su za klub {1}."
+msgstr[2] "{0} od tih mapa odigrano je za klub {1}."
+
+#: CareerEmails.cs
+msgid "Some years of this career could not be read, so they are missing here."
+msgstr "Neke godine ove karijere nisu se mogle pročitati, pa ovdje nedostaju."
+
+#: CareerEmails.cs
+msgid "They carry on as a coach."
+msgstr "Karijeru nastavlja u trenerskoj ulozi."
+
+#: CareerEmails.cs
+msgid "They carry on as an analyst."
+msgstr "Karijeru nastavlja u analitici."
+
+#: CareerEmails.cs
+msgid "Dear Manager,"
+msgstr "Poštovanje,"
 
 #. Name of a page in the menu, at most 22 letters
 #. Option in the menu
@@ -424,13 +829,13 @@ msgstr "Momčad"
 
 #. Choice in the options menu, at most 28 letters
 #. Button, at most 28 letters
-#: Cheats.cs ContractWindow.cs Tournaments.cs
+#: Cheats.cs ContractWindow.cs Tournaments.cs TrainingOverview.cs
 msgid "Main team"
 msgstr "Glavni sastav"
 
 #. Choice in the options menu, at most 28 letters
 #. Button, at most 28 letters
-#: Cheats.cs ContractWindow.cs Tournaments.cs
+#: Cheats.cs ContractWindow.cs Tournaments.cs TrainingPlayers.cs
 msgid "Academy"
 msgstr "Akademija"
 
@@ -560,7 +965,7 @@ msgstr "Inače može nastupiti samo jedna. Drugu momčad prijavi njezinom pozivn
 msgid "Skip to date isn't a date the mod can read. Write it like 2026-08-31."
 msgstr "Mod ne može pročitati datum u polju „Preskoči do datuma”. Upiši ga ovako: 2026-08-31."
 
-#: Cheats.cs
+#: Cheats.cs TrainingPlayers.cs
 msgid "Off"
 msgstr "Isključeno"
 
@@ -713,7 +1118,7 @@ msgstr "Dana unaprijed za ostalo"
 msgid "overdue"
 msgstr "rok je prošao"
 
-#: ComingUp.cs Roster.cs
+#: ComingUp.cs Roster.cs TrainingMaps.cs TrainingOverview.cs
 msgid "today"
 msgstr "danas"
 
@@ -721,16 +1126,6 @@ msgstr "danas"
 #: ComingUp.cs
 msgid "Nothing runs out or starts soon."
 msgstr "Uskoro ništa ne istječe i ne počinje."
-
-#. Button, at most 28 letters
-#. {0} = items.Count - count
-#. {0} = places.Count - most
-#. {0} = more
-#. {0} = found.Count - MostLines
-#. {0} = left
-#: ComingUp.cs HallPlayer.cs MvpCard.cs StopSkip.cs TopPlayerCards.cs
-msgid "and {0} more"
-msgstr "i još {0}"
 
 #. Title of a window
 #. Heading
@@ -1332,10 +1727,6 @@ msgid "1st"
 msgstr "1."
 
 #: HallOfFame.cs HallPlayer.cs
-msgid "2nd"
-msgstr "2."
-
-#: HallOfFame.cs HallPlayer.cs
 msgid "3rd-4th"
 msgstr "3.-4."
 
@@ -1353,17 +1744,13 @@ msgstr "Najbolji igrači"
 
 #. {0} = _entries.Count
 #. {0} = listed.Count
-#: HallOfFame.cs StatisticsPage.cs
+#. {0} = count
+#: HallOfFame.cs StatisticsPage.cs TrainingPlayers.cs
 msgid "1 player"
 msgid_plural "{0} players"
 msgstr[0] "{0} igrač"
 msgstr[1] "{0} igrača"
 msgstr[2] "{0} igrača"
-
-#. Column title, at most 10 letters
-#: HallOfFame.cs HallPlayer.cs PlayerCareer.cs
-msgid "Top 20"
-msgstr "Top 20"
 
 #: HallOfFame.cs
 msgid "Older"
@@ -1378,7 +1765,7 @@ msgstr "bodova"
 msgid "rating"
 msgstr "ocjena"
 
-#: HallOfFame.cs StatisticsPage.cs
+#: HallOfFame.cs StatisticsPage.cs TrainingOverview.cs
 msgid "Player"
 msgstr "Igrač"
 
@@ -1388,21 +1775,9 @@ msgstr "Igrač"
 msgid "Points"
 msgstr "Bodovi"
 
-#: HallOfFame.cs HallPlayer.cs
-msgid "Best season"
-msgstr "Najbolja sezona"
-
 #: HallOfFame.cs
 msgid "Best place"
 msgstr "Najbolje mjesto"
-
-#: HallOfFame.cs HallPlayer.cs MvpCard.cs MvpHome.cs PlayerStatisticsTab.cs
-msgid "MVP"
-msgstr "MVP"
-
-#: HallOfFame.cs HallPlayer.cs StatFilters.cs Tournaments.cs
-msgid "Majors"
-msgstr "Majori"
 
 #: HallOfFame.cs HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs Tournaments.cs
 msgid "Tier 1"
@@ -1418,14 +1793,6 @@ msgstr "Najbolje mjesto u godišnjem Top 20"
 #: HallOfFame.cs Home.cs LoanWatch.cs MatchReport.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
 msgid "Rating"
 msgstr "Ocjena"
-
-#. Option in the menu
-#. Column title, at most 6 letters
-#. Heading
-#. Column title, at most 8 letters
-#: HallOfFame.cs Home.cs MatchReport.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
-msgid "Maps"
-msgstr "Mape"
 
 #: HallOfFame.cs StatisticsPage.cs
 msgid "Titles"
@@ -1467,12 +1834,13 @@ msgid "free agent"
 msgstr "slobodan igrač"
 
 #. {0} = entry.Name, {1} = age
-#: HallPlayer.cs
+#. {0} = FullName(person), {1} = person.Age
+#: HallPlayer.cs TrainingPage.cs
 msgid "{0}, age {1}"
 msgstr "{0}, dob {1}"
 
 #. Button, at most 28 letters
-#: HallPlayer.cs
+#: HallPlayer.cs TrainingOverview.cs TrainingPlayers.cs
 msgid "More info"
 msgstr "Više informacija"
 
@@ -1497,10 +1865,6 @@ msgstr "Mjesta u top 20"
 #: HallPlayer.cs
 msgid "Results of {0}"
 msgstr "Rezultati {0}."
-
-#: HallPlayer.cs
-msgid "Honours"
-msgstr "Priznanja"
 
 #. Column title
 #: HallPlayer.cs MatchReport.cs PlayerStatisticsTab.cs TeamPage.cs TopPlayerCards.cs
@@ -1540,17 +1904,6 @@ msgstr "Sezona {0}."
 #: HallPlayer.cs
 msgid "Best season: {0}"
 msgstr "Najbolja sezona: {0}"
-
-#. {0} = season.All.Maps
-#. {0} = maps
-#. {0} = n
-#. {0} = award.Maps
-#: HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs TopPlayerCards.cs
-msgid "1 map"
-msgid_plural "{0} maps"
-msgstr[0] "{0} mapa"
-msgstr[1] "{0} mape"
-msgstr[2] "{0} mapa"
 
 #. {0} = HallOfFame.FullSeason
 #: HallPlayer.cs
@@ -1809,14 +2162,6 @@ msgstr "ADR"
 msgid "No maps played this year yet."
 msgstr "Ove godine još nije odigrana nijedna mapa."
 
-#. {0} = (double)m.Won / m.Played, {1} = m.Played
-#. {0} = (double)map.Won / map.Played, {1} = map.Played
-#. {0} = m.Value.Won, {1} = m.Value.Played
-#. {0} = (double)part.Won / part.Played, {1} = part.Played
-#: Home.cs MatchReport.cs StatisticsPage.cs TacticResults.cs
-msgid "{0} of {1}"
-msgstr "{0} od {1}"
-
 #. Explanation
 #. {0} = FullMaps, which is 20
 #: Home.cs
@@ -1950,7 +2295,7 @@ msgstr "Posudba je već trajala, pa se ovdje računa od kasnijeg dana: {0}."
 msgid "{0} from {1}"
 msgstr "{0} (od {1})"
 
-#: LoanWatch.cs
+#: LoanWatch.cs TrainingPlayers.cs
 msgid "Skills"
 msgstr "Vješ."
 
@@ -2038,6 +2383,26 @@ msgstr "Majori, razina 1 i moji"
 #: Mail.cs
 msgid "An email about the MVP when a tournament ends, with every map they played there. Mine are those your main team or academy takes part in, in any tier."
 msgstr "E-poruka o MVP-u kad turnir završi, sa svim mapama tog igrača na turniru. „Moji” su oni na kojima sudjeluje tvoj glavni sastav ili akademija, na bilo kojoj razini."
+
+#. Option in the menu
+#: Mail.cs
+msgid "Career retrospectives"
+msgstr "Retrospektive karijere"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "My club, now or before"
+msgstr "Moj klub, sada ili prije"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "Mine, saved and big names"
+msgstr "Moji, spremljeni i zvijezde"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "An email on a player's last day about their whole career. Mine are all who ever played for your club or academy. Big names have won a Major, two MVP awards from tier 1 up or a lot of other titles, or were in a yearly top 10. At most three of them a month."
+msgstr "E-poruka o cijeloj karijeri igrača na njegov zadnji dan. „Moji” su svi koji su ikad igrali za tvoj klub ili akademiju. „Zvijezde” imaju osvojen Major, dvije MVP titule od razine 1 naviše ili mnogo drugih naslova, ili su bile u top 10 godine. Najviše tri zvijezde mjesečno."
 
 #. Option in the menu
 #: Mail.cs
@@ -2239,15 +2604,6 @@ msgstr "R{0}"
 msgid "First MVP award"
 msgstr "Prva MVP titula"
 
-#. {0} = run.Earlier + 1
-#. {0} = count
-#: MvpCard.cs TopPlayerCards.cs
-msgid "1 MVP award"
-msgid_plural "{0} MVP awards"
-msgstr[0] "{0} MVP titula"
-msgstr[1] "{0} MVP titule"
-msgstr[2] "{0} MVP titula"
-
 #. {0} = names
 #: MvpCard.cs
 msgid "Before: {0}"
@@ -2273,14 +2629,6 @@ msgstr[0] "{0} meč"
 msgstr[1] "{0} meča"
 msgstr[2] "{0} mečeva"
 
-#. {0} = run.Kills
-#: MvpCard.cs
-msgid "1 kill"
-msgid_plural "{0} kills"
-msgstr[0] "Ubojstva {0}"
-msgstr[1] "Ubojstva {0}"
-msgstr[2] "Ubojstva {0}"
-
 #. {0} = run.Deaths
 #: MvpCard.cs
 msgid "1 death"
@@ -2291,7 +2639,7 @@ msgstr[2] "{0} smrti"
 
 #. Column title
 #. Column title, at most 12 letters
-#: MvpCard.cs PlayerInDepth.cs TacticResults.cs
+#: MvpCard.cs PlayerInDepth.cs TacticResults.cs TrainingMaps.cs
 msgid "Map"
 msgstr "Mapa"
 
@@ -2304,10 +2652,6 @@ msgstr "Runde"
 #: MvpCard.cs
 msgid "Kills–deaths"
 msgstr "Ubojstva–smrti"
-
-#: MvpCard.cs
-msgid "Best map"
-msgstr "Najbolja mapa"
 
 #. {0} = who, {1} = club, {2} = run.Name
 #: MvpEmails.cs
@@ -2691,52 +3035,19 @@ msgid "You still have to equip a higher-level office. Quality checks the cost ag
 msgstr "I dalje moraš opremiti ured više razine. Quality uspoređuje trošak s proračunom za trgovinu. Prekršeno obećanje šteti moralu."
 
 #. Heading
-#: Options.cs
+#. Name of a page in the menu, at most 22 letters
+#: Options.cs TrainingPage.cs
 msgid "Training"
 msgstr "Trening"
 
-#. Option in the menu
+#. {0} = TrainingAuto.Trainers.Count(t => t.On.Value), {1} = TrainingAuto.Trainers.Count
 #: Options.cs
-msgid "Training plans"
-msgstr "Planovi treninga"
-
-#. Choice in the options menu, at most 28 letters
-#: Options.cs
-msgid "Fill empty plans"
-msgstr "Popuni prazne planove"
-
-#. Choice in the options menu, at most 28 letters
-#: Options.cs
-msgid "Train weakest skills"
-msgstr "Treniraj najslabije vještine"
-
-#. Choice in the options menu, at most 28 letters
-#: Options.cs
-msgid "Train skills for the role"
-msgstr "Treniraj vještine za ulogu"
-
-#. Choice in the options menu, at most 28 letters
-#: Options.cs
-msgid "Leave to me"
-msgstr "Prepusti meni"
-
-#. Explanation under an option
-#: Options.cs
-msgid "Covers both teams, for each trainer you employ. The last two keep every plan up to date, including ones you set yourself. Training for the role isn't proven to be better."
-msgstr "Vrijedi za obje momčadi, za svakog trenera kojeg zaposliš. Zadnje dvije opcije održavaju sve planove ažurnima, i one koje ti postaviš. Nije dokazano da je trening za ulogu bolji."
+msgid "Training plans: now on the Training page, under Automatic training. {0} of {1} trainers on."
+msgstr "Planovi treninga: sada na stranici Trening, pod Automatski trening. Uključeni treneri: {0} od {1}."
 
 #: Options.cs
 msgid "Defer the decision"
 msgstr "Odgodi odluku"
-
-#. Explanation
-#. {0} = plans
-#: Options.cs
-msgid "Set 1 training plan"
-msgid_plural "Set {0} training plans"
-msgstr[0] "Postavljen {0} plan treninga"
-msgstr[1] "Postavljena {0} plana treninga"
-msgstr[2] "Postavljeno {0} planova treninga"
 
 #. Name of a page in the menu, at most 22 letters
 #: PageKeys.cs
@@ -2823,10 +3134,6 @@ msgid "Retired"
 msgstr "U mirovini"
 
 #: PlayerCareer.cs StatisticsPage.cs
-msgid "Free agent"
-msgstr "Slobodan igrač"
-
-#: PlayerCareer.cs StatisticsPage.cs
 msgid "Age"
 msgstr "Dob"
 
@@ -2846,10 +3153,6 @@ msgstr "Top 20, najbolje #{0}"
 #: PlayerCareer.cs
 msgid "Top 20 of the year"
 msgstr "Top 20 godine"
-
-#: PlayerCareer.cs
-msgid "MVP awards"
-msgstr "MVP titule"
 
 #: PlayerCareer.cs
 msgid "Majors won"
@@ -3163,7 +3466,7 @@ msgid "The graph starts once there are two tournaments. Pick more events or a lo
 msgstr "Grafikon počinje kad postoje dva turnira. Odaberi više turnira ili dulje razdoblje."
 
 #. Heading
-#: Plugin.cs StatisticsPage.cs
+#: Plugin.cs StatisticsPage.cs TrainingOverview.cs TrainingPage.cs
 msgid "Players"
 msgstr "Igrači"
 
@@ -3463,11 +3766,11 @@ msgstr "Bliski istok i sjeverna Afrika (MENA)"
 msgid "Other"
 msgstr "Ostalo"
 
-#: ScoutWishes.cs
+#: ScoutWishes.cs TrainingPage.cs
 msgid "AWPer"
 msgstr "AWPer"
 
-#: ScoutWishes.cs
+#: ScoutWishes.cs TrainingPage.cs
 msgid "Rifler"
 msgstr "Rifler"
 
@@ -3475,11 +3778,11 @@ msgstr "Rifler"
 msgid "In-game leader"
 msgstr "IGL"
 
-#: ScoutWishes.cs
+#: ScoutWishes.cs TrainingPage.cs
 msgid "Support"
 msgstr "Support"
 
-#: ScoutWishes.cs
+#: ScoutWishes.cs TrainingPage.cs
 msgid "Lurker"
 msgstr "Lurker"
 
@@ -3568,15 +3871,7 @@ msgstr "Online"
 msgid "Automatic ({0})"
 msgstr "Automatski ({0})"
 
-#: StatFilters.cs
-msgid "Headshots"
-msgstr "Headshotovi"
-
-#: StatFilters.cs
-msgid "Maps won"
-msgstr "Dobivene mape"
-
-#: StatisticsPage.cs TeamPage.cs
+#: StatisticsPage.cs TeamPage.cs TrainingPage.cs
 msgid "Overview"
 msgstr "Pregled"
 
@@ -4029,7 +4324,7 @@ msgstr[2] "{0} ({1} puta)"
 msgid "Nothing needed an answer."
 msgstr "Ništa nije tražilo odgovor."
 
-#: TacticResults.cs
+#: TacticResults.cs TrainingMaps.cs
 msgid "Last month"
 msgstr "Zadnji mjesec"
 
@@ -4124,10 +4419,6 @@ msgstr "Zadnjih pet stupaca prikazuje dobivene runde prema kupnji protivnika. Br
 msgid "Roster"
 msgstr "Sastav"
 
-#: TeamPage.cs
-msgid "Trophies"
-msgstr "Trofeji"
-
 #. {0} = ErsHistory.TeamOf(page).Name
 #: TeamPage.cs
 msgid "{0}: overview"
@@ -4184,7 +4475,7 @@ msgstr "U top {0}"
 msgid "Average age"
 msgstr "Prosječna dob"
 
-#: TeamPage.cs
+#: TeamPage.cs TrainingMaps.cs TrainingPage.cs
 msgid "Coach"
 msgstr "Trener"
 
@@ -4286,10 +4577,6 @@ msgid "No MVP awards"
 msgstr "Nema MVP titula"
 
 #: TopPlayerCards.cs
-msgid "3rd"
-msgstr "3."
-
-#: TopPlayerCards.cs
 msgid "Team finishes"
 msgstr "Plasmani momčadi"
 
@@ -4328,6 +4615,1288 @@ msgstr "Čekaj bolju razinu"
 #: Tournaments.cs
 msgid "Skips a tournament if a better tier you accept opens within this time and the two would clash."
 msgstr "Preskače turnir ako se u tom roku otvori turnir bolje razine koju prihvaćaš, a termini bi im se preklapali."
+
+#: TrainingAdvice.cs
+msgid "You have no trainers, so everyone trains alone at half speed."
+msgstr "Nemaš trenera, pa svi treniraju samostalno i upola sporije."
+
+#: TrainingAdvice.cs
+msgid "All your trainers are away, so their plans rest."
+msgstr "Nijedan tvoj trener trenutačno nije tu, pa njihovi planovi miruju."
+
+#: TrainingAdvice.cs
+msgid "Auto takes care of the plans. Nothing to do today."
+msgstr "Auto se brine o planovima. Danas nema posla."
+
+#: TrainingAdvice.cs
+msgid "You have put away every recommendation."
+msgstr "Sve su preporuke sklonjene."
+
+#: TrainingAdvice.cs
+msgid "Every plan is right as it is."
+msgstr "Svi su planovi dobri kakvi jesu."
+
+#: TrainingAdvice.cs
+msgid "Every plan is right. Nothing to do today."
+msgstr "Svi su planovi dobri. Danas nema posla."
+
+#: TrainingAdvice.cs
+msgid "fast"
+msgstr "brzo"
+
+#: TrainingAdvice.cs
+msgid "steady"
+msgstr "postojano"
+
+#: TrainingAdvice.cs
+msgid "slow"
+msgstr "sporo"
+
+#: TrainingAdvice.cs TrainingPage.cs
+msgid "holds"
+msgstr "drži se"
+
+#: TrainingAdvice.cs
+msgid "declines"
+msgstr "opada"
+
+#: TrainingAdvice.cs
+msgid "declines fast"
+msgstr "brzo opada"
+
+#. Explanation
+#. {0} = plans
+#: TrainingAuto.cs
+msgid "Set 1 training plan"
+msgid_plural "Set {0} training plans"
+msgstr[0] "Postavljen {0} plan treninga"
+msgstr[1] "Postavljena {0} plana treninga"
+msgstr[2] "Postavljeno {0} planova treninga"
+
+#. {0} = _ticked.Count, {1} = today
+#: TrainingMaps.cs
+msgid "1 map selected, {0} practised today"
+msgid_plural "{0} maps selected, {1} practised today"
+msgstr[0] "Označena {0} mapa, danas se vježba: {1}"
+msgstr[1] "Označene {0} mape, danas se vježba: {1}"
+msgstr[2] "Označeno {0} mapa, danas se vježba: {1}"
+
+#. {0} = today
+#: TrainingMaps.cs
+msgid "1 map practised today"
+msgid_plural "{0} maps practised today"
+msgstr[0] "Danas se vježba {0} mapa"
+msgstr[1] "Danas se vježbaju {0} mape"
+msgstr[2] "Danas se vježba {0} mapa"
+
+#: TrainingMaps.cs
+msgid "In a match: win chance against an equal team, compared with a map at your average. Practice also goes on while the team is away."
+msgstr "U meču: šansa za pobjedu protiv jednako jake momčadi, u usporedbi s mapom na tvom prosjeku. Vježbanje se nastavlja i dok momčad nije tu."
+
+#: TrainingMaps.cs
+msgid "Practise"
+msgstr "Vježbaj"
+
+#: TrainingMaps.cs
+msgid "Level"
+msgstr "Razina"
+
+#: TrainingMaps.cs
+msgid "In a month"
+msgstr "Za mjesec"
+
+#: TrainingMaps.cs
+msgid "left alone"
+msgstr "bez vježbanja"
+
+#: TrainingMaps.cs TrainingOverview.cs
+msgid "practised"
+msgstr "vježba se"
+
+#: TrainingMaps.cs
+msgid "In a match"
+msgstr "U meču"
+
+#: TrainingMaps.cs
+msgid "Not in the pool"
+msgstr "Nije u poolu"
+
+#: TrainingMaps.cs TrainingOverview.cs
+msgid "waits"
+msgstr "čeka"
+
+#: TrainingMaps.cs TrainingOverview.cs
+msgid "rests"
+msgstr "miruje"
+
+#. Option in the menu
+#: TrainingMaps.cs TrainingOverview.cs
+msgid "Ban"
+msgstr "Ban"
+
+#. Option in the menu
+#: TrainingMaps.cs TrainingOverview.cs
+msgid "1st pick"
+msgstr "1. izbor"
+
+#. Option in the menu
+#: TrainingMaps.cs TrainingOverview.cs
+msgid "Pick"
+msgstr "Izbor"
+
+#. {0} = days
+#. {0} = some
+#: TrainingMaps.cs
+msgid "after 1 day"
+msgid_plural "after {0} days"
+msgstr[0] "nakon {0} dana"
+msgstr[1] "nakon {0} dana"
+msgstr[2] "nakon {0} dana"
+
+#: TrainingMaps.cs
+msgid "not played"
+msgstr "ne igra se"
+
+#: TrainingMaps.cs
+msgid "What a day of practice brings"
+msgstr "Što donosi dan vježbanja"
+
+#: TrainingMaps.cs
+msgid "Analyst"
+msgstr "Analitičar"
+
+#: TrainingMaps.cs
+msgid "Each practised map, before its loss"
+msgstr "Svaka mapa koja se vježba, prije gubitka"
+
+#: TrainingMaps.cs TrainingOverview.cs TrainingPage.cs
+msgid "nobody"
+msgstr "nitko"
+
+#: TrainingMaps.cs
+msgid "What counts in a match"
+msgstr "Što vrijedi u meču"
+
+#: TrainingMaps.cs
+msgid "Not the level, but its distance to your own average."
+msgstr "Ne razina, nego njezina udaljenost od tvog prosjeka."
+
+#. {0} = MapPractice.MostBelow, {1} = InColour(-MapPractice.MostBelow * MapPractice.WorthOfLevel)
+#: TrainingMaps.cs
+msgid "{0} below or worse: {1}"
+msgstr "{0} ispod ili lošije: {1}"
+
+#. {0} = MapPractice.MostAbove, {1} = InColour(MapPractice.MostAbove * MapPractice.WorthOfLevel)
+#: TrainingMaps.cs
+msgid "{0} above or better: {1}"
+msgstr "{0} iznad ili bolje: {1}"
+
+#. {0} = level
+#: TrainingMaps.cs
+msgid "level {0}"
+msgstr "razina {0}"
+
+#: TrainingMaps.cs
+msgid "In the map pool"
+msgstr "U map poolu"
+
+#: TrainingMaps.cs
+msgid "Not in the map pool"
+msgstr "Nije u map poolu"
+
+#: TrainingMaps.cs
+msgid "Banned, so it isn't practised"
+msgstr "Banirana, pa se ne vježba"
+
+#: TrainingMaps.cs
+msgid "Practised today by Auto"
+msgstr "Danas se vježba (Auto)"
+
+#: TrainingMaps.cs
+msgid "Practised every day"
+msgstr "Vježba se svaki dan"
+
+#: TrainingMaps.cs
+msgid "Selected, but waits today"
+msgstr "Označena, ali danas čeka"
+
+#: TrainingMaps.cs
+msgid "Rests, far enough above your average"
+msgstr "Miruje, dovoljno je iznad tvog prosjeka"
+
+#: TrainingMaps.cs
+msgid "Not practised"
+msgstr "Ne vježba se"
+
+#: TrainingMaps.cs
+msgid "At your average"
+msgstr "Na tvom prosjeku"
+
+#. {0} = -apart
+#: TrainingMaps.cs
+msgid "1 below your average"
+msgid_plural "{0} below your average"
+msgstr[0] "{0} ispod tvog prosjeka"
+msgstr[1] "{0} ispod tvog prosjeka"
+msgstr[2] "{0} ispod tvog prosjeka"
+
+#. {0} = apart
+#: TrainingMaps.cs
+msgid "1 above your average"
+msgid_plural "{0} above your average"
+msgstr[0] "{0} iznad tvog prosjeka"
+msgstr[1] "{0} iznad tvog prosjeka"
+msgstr[2] "{0} iznad tvog prosjeka"
+
+#: TrainingMaps.cs
+msgid "With and without practice"
+msgstr "S vježbanjem i bez njega"
+
+#: TrainingMaps.cs
+msgid "Left alone"
+msgstr "Bez vježbanja"
+
+#: TrainingMaps.cs
+msgid "Practised"
+msgstr "Uz vježbanje"
+
+#: TrainingMaps.cs
+msgid "Change a day"
+msgstr "Promjena na dan"
+
+#: TrainingMaps.cs
+msgid "Level in a week"
+msgstr "Razina za tjedan"
+
+#: TrainingMaps.cs
+msgid "Level in a month"
+msgstr "Razina za mjesec"
+
+#: TrainingMaps.cs
+msgid "Counts in a match"
+msgstr "Vrijedi u meču"
+
+#: TrainingMaps.cs
+msgid "Counts in full"
+msgstr "Vrijedi u cijelosti"
+
+#. {0} = full
+#: TrainingMaps.cs
+msgid "Counts in full, from level {0}"
+msgstr "Vrijedi u cijelosti, od razine {0}"
+
+#: TrainingMaps.cs
+msgid "already"
+msgstr "već"
+
+#: TrainingMaps.cs
+msgid "never"
+msgstr "nikad"
+
+#: TrainingMaps.cs
+msgid "What Auto does today"
+msgstr "Što Auto radi danas"
+
+#: TrainingMaps.cs
+msgid "What is practised today"
+msgstr "Što se danas vježba"
+
+#: TrainingMaps.cs
+msgid "Your main team needs five players before maps can be practised."
+msgstr "Tvoj glavni sastav mora imati pet igrača da bi se mape mogle vježbati."
+
+#: TrainingMaps.cs
+msgid "practised every day until you change it"
+msgstr "vježba se svaki dan dok to ne promijeniš"
+
+#: TrainingMaps.cs
+msgid "You can tick up to three maps."
+msgstr "Možeš označiti najviše tri mape."
+
+#: TrainingMaps.cs
+msgid "A fourth tick takes the place of the first."
+msgstr "Četvrta kvačica zamjenjuje prvu."
+
+#: TrainingMaps.cs
+msgid "your only selected map"
+msgstr "tvoja jedina označena mapa"
+
+#: TrainingMaps.cs
+msgid "not in the pool, but a place is free"
+msgstr "izvan poola, ali ima slobodnog mjesta"
+
+#. {0} = inPool
+#: TrainingMaps.cs
+msgid "your only selected map in the pool"
+msgid_plural "lowest of your {0} selected maps in the pool"
+msgstr[0] "u poolu je označena samo {0} mapa"
+msgstr[1] "najniža od {0} označene mape u poolu"
+msgstr[2] "najniža od {0} označenih mapa u poolu"
+
+#: TrainingMaps.cs
+msgid "waits until it is among the three lowest"
+msgid_plural "wait until they are among the three lowest"
+msgstr[0] "čeka dok ne bude među tri najniže"
+msgstr[1] "čekaju dok ne budu među tri najniže"
+msgstr[2] "čekaju dok ne budu među tri najniže"
+
+#: TrainingMaps.cs
+msgid "waits, as the lowest maps in the pool go first"
+msgid_plural "wait, as the lowest maps in the pool go first"
+msgstr[0] "čeka jer su najniže mape u poolu prve na redu"
+msgstr[1] "čekaju jer su najniže mape u poolu prve na redu"
+msgstr[2] "čekaju jer su najniže mape u poolu prve na redu"
+
+#: TrainingMaps.cs
+msgid "your 1st pick"
+msgstr "tvoj 1. izbor"
+
+#: TrainingMaps.cs
+msgid "your pick"
+msgstr "tvoj izbor"
+
+#: TrainingMaps.cs
+msgid "lowest of the other maps"
+msgstr "najniža od ostalih mapa"
+
+#: TrainingMaps.cs
+msgid "second lowest of the other maps"
+msgstr "druga najniža od ostalih mapa"
+
+#: TrainingMaps.cs
+msgid "third lowest of the other maps"
+msgstr "treća najniža od ostalih mapa"
+
+#: TrainingMaps.cs
+msgid "rests, as more practice adds nothing in a match"
+msgid_plural "rest, as more practice adds nothing in a match"
+msgstr[0] "miruje jer dodatno vježbanje ne donosi ništa u meču"
+msgstr[1] "miruju jer dodatno vježbanje ne donosi ništa u meču"
+msgstr[2] "miruju jer dodatno vježbanje ne donosi ništa u meču"
+
+#: TrainingMaps.cs
+msgid "You have no picks yet, so the lowest maps have their turn."
+msgstr "Još nemaš nijedan izbor, pa su na redu najniže mape."
+
+#: TrainingMaps.cs
+msgid "lowest map in the pool"
+msgstr "najniža mapa u poolu"
+
+#: TrainingMaps.cs
+msgid "Chosen again every day, banned maps last."
+msgstr "Određuju se iznova svaki dan, banirane mape zadnje."
+
+#: TrainingMaps.cs
+msgid "second lowest"
+msgstr "druga najniža"
+
+#: TrainingMaps.cs
+msgid "third lowest"
+msgstr "treća najniža"
+
+#. {0} = come
+#: TrainingMaps.cs
+msgid "{0} since today"
+msgstr "{0} od danas"
+
+#. {0} = come, {1} = leave
+#: TrainingMaps.cs
+msgid "{0} for {1} since today"
+msgstr "{0} umjesto {1} od danas"
+
+#. {0} = freePicks
+#: TrainingMaps.cs
+msgid "1 pick"
+msgid_plural "{0} picks"
+msgstr[0] "{0} izbor"
+msgstr[1] "{0} izbora"
+msgstr[2] "{0} izbora"
+
+#. {0} = freeBans
+#: TrainingMaps.cs
+msgid "1 ban"
+msgid_plural "{0} bans"
+msgstr[0] "{0} ban"
+msgstr[1] "{0} bana"
+msgstr[2] "{0} banova"
+
+#: TrainingMaps.cs
+msgid "Your picks and bans"
+msgstr "Tvoji izbori i banovi"
+
+#: TrainingMaps.cs
+msgid "all picks and bans are used"
+msgstr "svi izbori i banovi iskorišteni"
+
+#. {0} = picks, {1} = bans
+#: TrainingMaps.cs
+msgid "{0} and {1} still free"
+msgstr "Još slobodno: {0} i {1}"
+
+#: TrainingMaps.cs
+msgid "None yet. Click a map in the table to pick or ban it."
+msgstr "Još ništa. Klikni mapu u tablici za izbor ili ban."
+
+#: TrainingMaps.cs
+msgid "Choice"
+msgstr "Odluka"
+
+#. {0} = bonus
+#: TrainingMaps.cs
+msgid "{0} as 1st pick"
+msgstr "{0} kao 1. izbor"
+
+#: TrainingMaps.cs
+msgid "practice only"
+msgstr "samo vježbanje"
+
+#. {0} = first.Value
+#: TrainingMaps.cs
+msgid "1st pick and practice, {0}"
+msgstr "1. izbor i vježbanje, {0}"
+
+#. {0} = count
+#: TrainingOverview.cs
+msgid "1 recommendation"
+msgid_plural "{0} recommendations"
+msgstr[0] "{0} preporuka"
+msgstr[1] "{0} preporuke"
+msgstr[2] "{0} preporuka"
+
+#: TrainingOverview.cs
+msgid "Recommendation"
+msgstr "Preporuka"
+
+#: TrainingOverview.cs TrainingPage.cs
+msgid "Now"
+msgstr "Sada"
+
+#: TrainingOverview.cs TrainingPage.cs
+msgid "After"
+msgstr "Poslije"
+
+#. {0} = RoleOf(player)
+#: TrainingOverview.cs
+msgid "Academy, {0}"
+msgstr "Akademija, {0}"
+
+#: TrainingOverview.cs
+msgid "Leaves it out until something changes."
+msgstr "Izostavlja je dok se nešto ne promijeni."
+
+#: TrainingOverview.cs
+msgid "nothing to do"
+msgstr "nema posla"
+
+#. {0} = advice.About.Count
+#: TrainingOverview.cs
+msgid "1 skill"
+msgid_plural "{0} skills"
+msgstr[0] "{0} vještina"
+msgstr[1] "{0} vještine"
+msgstr[2] "{0} vještina"
+
+#: TrainingOverview.cs TrainingPlayers.cs
+msgid "Apply"
+msgstr "Primijeni"
+
+#: TrainingOverview.cs
+msgid "Auto applies the coach's from tomorrow"
+msgstr "Auto od sutra primjenjuje trenerove preporuke"
+
+#: TrainingOverview.cs
+msgid "Auto applies the psychologist's from tomorrow"
+msgstr "Auto od sutra primjenjuje psihologove preporuke"
+
+#: TrainingOverview.cs
+msgid "Auto applies the physiotherapist's from tomorrow"
+msgstr "Auto od sutra primjenjuje fizioterapeutove preporuke"
+
+#: TrainingOverview.cs
+msgid "Auto applies those of the ticked trainers from tomorrow"
+msgstr "Auto od sutra primjenjuje preporuke označenih trenera"
+
+#. {0} = unlocked
+#: TrainingOverview.cs
+msgid "Apply all {0}"
+msgstr "Primijeni sve {0}"
+
+#: TrainingOverview.cs
+msgid "Players you have locked keep their plans."
+msgstr "Igrači koje zaključaš zadržavaju svoje planove."
+
+#: TrainingOverview.cs
+msgid "Undo"
+msgstr "Poništi"
+
+#. {0} = day, {1} = plans
+#: TrainingOverview.cs
+msgid "Last applied on {0}: 1 plan"
+msgid_plural "Last applied on {0}: {1} plans"
+msgstr[0] "Primijenjeno {0}: {1} plan"
+msgstr[1] "Primijenjeno {0}: {1} plana"
+msgstr[2] "Primijenjeno {0}: {1} planova"
+
+#: TrainingOverview.cs
+msgid "Change in a month without days off, after decay"
+msgstr "Promjena za mjesec bez slobodnih dana, nakon opadanja"
+
+#. {0} = KindOf(job)
+#: TrainingOverview.cs
+msgid "{0} plans"
+msgstr "{0} planovi"
+
+#. {0} = NameOf(TrainingAdvice.GoalOf(someone))
+#: TrainingOverview.cs
+msgid "Goal: {0}"
+msgstr "Cilj: {0}"
+
+#: TrainingOverview.cs
+msgid "All skills"
+msgstr "Sve vještine"
+
+#: TrainingOverview.cs
+msgid "Why"
+msgstr "Zašto"
+
+#: TrainingOverview.cs TrainingPlayers.cs
+msgid "Automatic training"
+msgstr "Automatski trening"
+
+#. {0} = on, {1} = TrainingAuto.Trainers.Count + 1
+#: TrainingOverview.cs
+msgid "runs on every day that passes, {0} of {1} on"
+msgstr "radi svakog dana koji prođe, uključeno {0} od {1}"
+
+#: TrainingOverview.cs TrainingPage.cs
+msgid "Auto"
+msgstr "Auto"
+
+#: TrainingOverview.cs
+msgid "How"
+msgstr "Kako"
+
+#: TrainingOverview.cs
+msgid "Last change"
+msgstr "Promjena"
+
+#. {0} = KindOf(auto.Role)
+#: TrainingOverview.cs
+msgid "{0}, all players"
+msgstr "{0}, svi igrači"
+
+#: TrainingOverview.cs TrainingPlayers.cs
+msgid "Search"
+msgstr "Traži"
+
+#: TrainingOverview.cs
+msgid "Map practice"
+msgstr "Vježbanje mapa"
+
+#: TrainingOverview.cs
+msgid "Locked, left alone by automatic training"
+msgstr "Zaključano, automatski trening ne dira ništa"
+
+#: TrainingOverview.cs
+msgid "banned"
+msgstr "banirana"
+
+#: TrainingOverview.cs
+msgid "A day"
+msgstr "Na dan"
+
+#. Column title, at most 24 letters
+#: TrainingOverview.cs WinRecord.cs
+msgid "Win chance"
+msgstr "Šansa pobjede"
+
+#: TrainingOverview.cs
+msgid "not in the pool"
+msgstr "nije u poolu"
+
+#. Option in the menu
+#: TrainingPage.cs
+msgid "New Training page"
+msgstr "Nova stranica Trening"
+
+#. Explanation under an option
+#: TrainingPage.cs
+msgid "Recommends plans and says why, keeps them up to date by itself if you want, and shows all skills of a player side by side. Turn it off to get the game's own page back."
+msgstr "Preporučuje planove i objašnjava zašto, po želji ih sama održava ažurnima i prikazuje sve vještine igrača jednu pokraj druge. Isključi je za povratak na izvornu stranicu igre."
+
+#. Option in the menu
+#: TrainingPage.cs
+msgid "Training forecast"
+msgstr "Prognoza treninga"
+
+#. Choice in the options menu, at most 28 letters
+#: TrainingPage.cs
+msgid "Words"
+msgstr "Riječi"
+
+#. Choice in the options menu, at most 28 letters
+#: TrainingPage.cs
+msgid "Exact numbers"
+msgstr "Točni brojevi"
+
+#. Explanation under an option
+#: TrainingPage.cs
+msgid "How the Training page shows what a month brings. Exact numbers also give away how much a player can still grow, which the game keeps secret."
+msgstr "Kako stranica Trening prikazuje što donosi mjesec dana. Točni brojevi otkrivaju i koliko igrač još može napredovati, što igra drži u tajnosti."
+
+#: TrainingPage.cs
+msgid "IGL"
+msgstr "IGL"
+
+#: TrainingPage.cs
+msgid "Entry"
+msgstr "Entry"
+
+#: TrainingPage.cs
+msgid "Second AWPer"
+msgstr "Drugi AWPer"
+
+#: TrainingPage.cs
+msgid "No role yet"
+msgstr "Još bez uloge"
+
+#: TrainingPage.cs
+msgid "an IGL"
+msgstr "IGL-a"
+
+#: TrainingPage.cs
+msgid "an AWPer"
+msgstr "AWPera"
+
+#: TrainingPage.cs
+msgid "an entry player"
+msgstr "entry igrača"
+
+#: TrainingPage.cs
+msgid "a lurker"
+msgstr "lurkera"
+
+#: TrainingPage.cs
+msgid "a support player"
+msgstr "support igrača"
+
+#: TrainingPage.cs
+msgid "a second AWPer"
+msgstr "drugog AWPera"
+
+#: TrainingPage.cs
+msgid "a rifler"
+msgstr "riflera"
+
+#: TrainingPage.cs
+msgid "this player"
+msgstr "ovog igrača"
+
+#: TrainingPage.cs
+msgid "Psychologist"
+msgstr "Psiholog"
+
+#: TrainingPage.cs
+msgid "Physiotherapist"
+msgstr "Fizioterapeut"
+
+#: TrainingPage.cs
+msgid "Technical"
+msgstr "Tehnički"
+
+#: TrainingPage.cs
+msgid "Mental"
+msgstr "Mentalni"
+
+#: TrainingPage.cs
+msgid "Physical"
+msgstr "Fizički"
+
+#: TrainingPage.cs
+msgid "technical"
+msgstr "tehnički"
+
+#: TrainingPage.cs
+msgid "mental"
+msgstr "mentalni"
+
+#: TrainingPage.cs
+msgid "physical"
+msgstr "fizički"
+
+#: TrainingPage.cs
+msgid "All-round"
+msgstr "Svestranost"
+
+#: TrainingPage.cs
+msgid "Long career"
+msgstr "Duga karijera"
+
+#: TrainingPage.cs
+msgid "Hold"
+msgstr "Održavanje"
+
+#: TrainingPage.cs
+msgid "Best for role"
+msgstr "Najbolje za ulogu"
+
+#: TrainingPage.cs
+msgid "Weakest skills"
+msgstr "Najslabije vještine"
+
+#: TrainingPage.cs
+msgid "Best for the role"
+msgstr "Najbolje za ulogu"
+
+#: TrainingPage.cs
+msgid "Fill empty plans"
+msgstr "Popuni prazne"
+
+#: TrainingPage.cs
+msgid "Always the three weakest skills, also in your own plans."
+msgstr "Uvijek tri najslabije vještine, i u tvojim vlastitim planovima."
+
+#: TrainingPage.cs
+msgid "Always what is best for the role or the goal, also in your own plans."
+msgstr "Uvijek ono što je najbolje za ulogu ili cilj, i u tvojim vlastitim planovima."
+
+#: TrainingPage.cs
+msgid "Fills empty places, also in your own plans. The skills you chose stay."
+msgstr "Popunjava prazna mjesta, i u tvojim vlastitim planovima. Vještine koje odabereš ostaju."
+
+#: TrainingPage.cs
+msgid "For my picks"
+msgstr "Za moje izbore"
+
+#: TrainingPage.cs
+msgid "Lowest maps"
+msgstr "Najniže mape"
+
+#: TrainingPage.cs
+msgid "Selected maps"
+msgstr "Označene mape"
+
+#. {0} = until
+#: TrainingPage.cs
+msgid "Injured until {0}"
+msgstr "Ozljeda do {0}"
+
+#. {0} = until
+#: TrainingPage.cs
+msgid "Ill until {0}"
+msgstr "Bolest do {0}"
+
+#. {0} = until
+#: TrainingPage.cs
+msgid "On vacation until {0}"
+msgstr "Na odmoru do {0}"
+
+#. {0} = until
+#: TrainingPage.cs
+msgid "At an event until {0}"
+msgstr "Na događaju do {0}"
+
+#: TrainingPage.cs
+msgid "Injured"
+msgstr "Ozljeda"
+
+#: TrainingPage.cs
+msgid "Ill"
+msgstr "Bolest"
+
+#: TrainingPage.cs
+msgid "On vacation"
+msgstr "Na odmoru"
+
+#: TrainingPage.cs
+msgid "At an event"
+msgstr "Na događaju"
+
+#: TrainingPage.cs
+msgid "Morale too low"
+msgstr "Prenizak moral"
+
+#. {0} = lead, {1} = kind
+#: TrainingPage.cs
+msgid "{0}: {1} plans rest."
+msgstr "{0}: {1} plan miruje."
+
+#. {0} = lead, {1} = kind, {2} = days
+#: TrainingPage.cs
+msgid "{0}: {1} plans rest for 1 day."
+msgid_plural "{0}: {1} plans rest for {2} days."
+msgstr[0] "{0}: {1} plan miruje {2} dan."
+msgstr[1] "{0}: {1} plan miruje {2} dana."
+msgstr[2] "{0}: {1} plan miruje {2} dana."
+
+#. {0} = lead
+#. {0} = About(absence)
+#: TrainingPage.cs TrainingPlayers.cs
+msgid "{0}: every plan rests."
+msgstr "{0}: svi planovi miruju."
+
+#. {0} = lead, {1} = days
+#: TrainingPage.cs
+msgid "{0}: every plan rests for 1 day."
+msgid_plural "{0}: every plan rests for {1} days."
+msgstr[0] "{0}: svi planovi miruju {1} dan."
+msgstr[1] "{0}: svi planovi miruju {1} dana."
+msgstr[2] "{0}: svi planovi miruju {1} dana."
+
+#. {0} = what, {1} = come
+#: TrainingPage.cs
+msgid "No {0} plan yet: {1} fits best."
+msgid_plural "No {0} plan yet: {1} fit best."
+msgstr[0] "Nedostaje {0} plan. Najbolje: {1}."
+msgstr[1] "Nedostaje {0} plan. Najbolje: {1}."
+msgstr[2] "Nedostaje {0} plan. Najbolje: {1}."
+
+#. {0} = what, {1} = come
+#: TrainingPage.cs
+msgid "Empty {0} slot: {1} fits best."
+msgid_plural "Empty {0} slots: {1} fit best."
+msgstr[0] "Nepotpun {0} plan. Najbolje: {1}."
+msgstr[1] "Nepotpun {0} plan. Najbolje: {1}."
+msgstr[2] "Nepotpun {0} plan. Najbolje: {1}."
+
+#: TrainingPage.cs
+msgid "The plan is from before the new role."
+msgstr "Plan je stariji od nove uloge."
+
+#. {0} = come, {1} = leave
+#: TrainingPage.cs
+msgid "New role, old plan: {0} instead of {1}."
+msgstr "Nova uloga, stari plan: {0}, a ne {1}."
+
+#. {0} = spared
+#: TrainingPage.cs
+msgid "{0} declines more slowly then."
+msgid_plural "{0} decline more slowly then."
+msgstr[0] "Tada sporije opada: {0}."
+msgstr[1] "Tada sporije opadaju: {0}."
+msgstr[2] "Tada sporije opadaju: {0}."
+
+#. {0} = come, {1} = spared
+#: TrainingPage.cs
+msgid "{0}: {1} declines more slowly then."
+msgid_plural "{0}: {1} decline more slowly then."
+msgstr[0] "{0}: tada sporije opada {1}."
+msgstr[1] "{0}: tada sporije opadaju {1}."
+msgstr[2] "{0}: tada sporije opadaju {1}."
+
+#. {0} = full
+#: TrainingPage.cs
+msgid "{0} is full at 20."
+msgid_plural "{0} are full at 20."
+msgstr[0] "{0} je na punih 20."
+msgstr[1] "{0} su na punih 20."
+msgstr[2] "{0} su na punih 20."
+
+#. {0} = come, {1} = full
+#: TrainingPage.cs
+msgid "{0}: {1} is full at 20."
+msgid_plural "{0}: {1} are full at 20."
+msgstr[0] "{0}: {1} je na punih 20."
+msgstr[1] "{0}: {1} su na punih 20."
+msgstr[2] "{0}: {1} su na punih 20."
+
+#. {0} = name
+#: TrainingPage.cs
+msgid "It fits the goal {0} better."
+msgid_plural "They fit the goal {0} better."
+msgstr[0] "Bolje odgovara cilju: {0}."
+msgstr[1] "Bolje odgovaraju cilju: {0}."
+msgstr[2] "Bolje odgovaraju cilju: {0}."
+
+#. {0} = come, {1} = name, {2} = leave
+#: TrainingPage.cs
+msgid "{0} fits the goal {1} better than {2}."
+msgid_plural "{0} fit the goal {1} better than {2}."
+msgstr[0] "{0} bolje odgovara cilju {1} nego {2}."
+msgstr[1] "{0} bolje odgovaraju cilju {1} nego {2}."
+msgstr[2] "{0} bolje odgovaraju cilju {1} nego {2}."
+
+#. {0} = forRole
+#: TrainingPage.cs
+msgid "It counts most for {0}."
+msgstr "Najviše vrijedi za {0}."
+
+#. {0} = come, {1} = leave, {2} = forRole
+#: TrainingPage.cs
+msgid "{0} instead of {1}: it counts most for {2}."
+msgstr "{0}, a ne {1}: najviše vrijedi za {2}."
+
+#. {0} = forRole
+#: TrainingPage.cs
+msgid "It counts more for {0}."
+msgid_plural "They count more for {0}."
+msgstr[0] "Više vrijedi za {0}."
+msgstr[1] "Više vrijede za {0}."
+msgstr[2] "Više vrijede za {0}."
+
+#. {0} = come, {1} = forRole, {2} = leave
+#: TrainingPage.cs
+msgid "{0} counts more for {1} than {2}."
+msgid_plural "{0} count more for {1} than {2}."
+msgstr[0] "{0} za {1} vrijedi više nego {2}."
+msgstr[1] "{0} za {1} vrijede više nego {2}."
+msgstr[2] "{0} za {1} vrijede više nego {2}."
+
+#. {0} = productivity
+#: TrainingPage.cs
+msgid "{0} speeds up all training."
+msgstr "{0} ubrzava sav trening."
+
+#. {0} = come, {1} = leave, {2} = productivity
+#: TrainingPage.cs
+msgid "{0} instead of {1}: {2} speeds up all training."
+msgstr "{0}, a ne {1}: {2} ubrzava sav trening."
+
+#: TrainingPage.cs
+msgid "Better over the next half year."
+msgstr "Bolje u idućih pola godine."
+
+#. {0} = come, {1} = leave
+#: TrainingPage.cs
+msgid "{0} instead of {1}: better over the next half year."
+msgstr "{0}, a ne {1}: bolje u idućih pola godine."
+
+#. {0} = until
+#: TrainingPage.cs
+msgid "away until {0}"
+msgstr "nije tu do {0}"
+
+#: TrainingPage.cs TrainingPlayers.cs
+msgid "away"
+msgstr "nije tu"
+
+#: TrainingPage.cs
+msgid "from tomorrow"
+msgstr "od sutra"
+
+#. {0} = day, {1} = note.Count
+#: TrainingPage.cs
+msgid "{0}, 1 map"
+msgid_plural "{0}, {1} maps"
+msgstr[0] "{0}, {1} mapa"
+msgstr[1] "{0}, {1} mape"
+msgstr[2] "{0}, {1} mapa"
+
+#. {0} = day, {1} = note.Count
+#: TrainingPage.cs
+msgid "{0}, 1 plan"
+msgid_plural "{0}, {1} plans"
+msgstr[0] "{0}, {1}x plan"
+msgstr[1] "{0}, {1}x plan"
+msgstr[2] "{0}, {1}x plan"
+
+#. {0} = 0.2
+#: TrainingPage.cs
+msgid "Fast: {0} or more in a month"
+msgstr "Brzo: {0} ili više mjesečno"
+
+#. {0} = 0.1
+#: TrainingPage.cs
+msgid "Steady: from {0} in a month"
+msgstr "Postojano: od {0} mjesečno"
+
+#. {0} = 0.02
+#: TrainingPage.cs
+msgid "Slow: from {0} in a month"
+msgstr "Sporo: od {0} mjesečno"
+
+#: TrainingPage.cs
+msgid "Holds: hardly any change in a month"
+msgstr "Drži se: jedva ikakva promjena mjesečno"
+
+#: TrainingPage.cs
+msgid "Declines: it loses more in a month than it gains"
+msgstr "Opada: mjesečno gubi više nego što dobiva"
+
+#. {0} = -0.025
+#: TrainingPage.cs
+msgid "Declines fast: {0} or worse in a month"
+msgstr "Brzo opada: {0} ili lošije mjesečno"
+
+#: TrainingPage.cs TrainingPlayers.cs
+msgid "Value"
+msgstr "Iznos"
+
+#: TrainingPage.cs TrainingPlayers.cs
+msgid "For the role"
+msgstr "Za ulogu"
+
+#: TrainingPage.cs
+msgid "in"
+msgstr "ulazi"
+
+#: TrainingPage.cs
+msgid "out"
+msgstr "izlazi"
+
+#: TrainingPage.cs
+msgid "protected"
+msgstr "zaštićena"
+
+#. {0} = more
+#: TrainingPage.cs
+msgid "and 1 more skill"
+msgid_plural "and {0} more skills"
+msgstr[0] "i još {0} vještina"
+msgstr[1] "i još {0} vještine"
+msgstr[2] "i još {0} vještina"
+
+#: TrainingPage.cs
+msgid "your main team needs five players before maps can be practised"
+msgstr "tvoj glavni sastav mora imati pet igrača da bi se mape mogle vježbati"
+
+#. {0} = gain
+#: TrainingPage.cs
+msgid "tick up to three maps to practise; a practised map gains {0} a day before its loss"
+msgstr "označi do tri mape za vježbanje; mapa koja se vježba dobiva {0} na dan prije gubitka"
+
+#: TrainingPage.cs
+msgid "tick up to three maps to practise"
+msgstr "označi do tri mape za vježbanje"
+
+#. {0} = gain
+#: TrainingPage.cs
+msgid "your picks first, then the lowest maps; a practised map gains {0} a day before its loss"
+msgstr "prvo tvoji izbori, zatim najniže mape; mapa koja se vježba dobiva {0} na dan prije gubitka"
+
+#: TrainingPage.cs
+msgid "your picks first, then the lowest maps"
+msgstr "prvo tvoji izbori, zatim najniže mape"
+
+#. {0} = gain
+#: TrainingPage.cs
+msgid "the three lowest maps are practised each day; a practised map gains {0} a day before its loss"
+msgstr "svaki dan vježbaju se tri najniže mape; mapa koja se vježba dobiva {0} na dan prije gubitka"
+
+#: TrainingPage.cs
+msgid "the three lowest maps are practised each day"
+msgstr "svaki dan vježbaju se tri najniže mape"
+
+#. {0} = gain
+#: TrainingPage.cs
+msgid "tick any maps, the three lowest in the pool are practised each day; a practised map gains {0} a day before its loss"
+msgstr "označi bilo koje mape, svaki dan vježbaju se tri najniže u poolu; mapa koja se vježba dobiva {0} na dan prije gubitka"
+
+#: TrainingPage.cs
+msgid "tick any maps, the three lowest in the pool are practised each day"
+msgstr "označi bilo koje mape, svaki dan vježbaju se tri najniže u poolu"
+
+#. {0} = MapPractice.Average
+#: TrainingPage.cs
+msgid "<b><color=#ffffff>|</color></b> your average, {0}%"
+msgstr "<b><color=#ffffff>|</color></b> tvoj prosjek, {0}%"
+
+#: TrainingPlayers.cs
+msgid "You have no players yet."
+msgstr "Još nemaš nijednog igrača."
+
+#: TrainingPlayers.cs
+msgid "Starters"
+msgstr "Starteri"
+
+#: TrainingPlayers.cs
+msgid "Bench"
+msgstr "Klupa"
+
+#: TrainingPlayers.cs
+msgid "Tips"
+msgstr "Prep."
+
+#: TrainingPlayers.cs
+msgid "injured"
+msgstr "ozljeda"
+
+#: TrainingPlayers.cs
+msgid "ill"
+msgstr "bolest"
+
+#: TrainingPlayers.cs
+msgid "low morale"
+msgstr "nizak moral"
+
+#: TrainingPlayers.cs
+msgid "growing"
+msgstr "napreduje"
+
+#: TrainingPlayers.cs
+msgid "declining"
+msgstr "nazaduje"
+
+#: TrainingPlayers.cs
+msgid "holding"
+msgstr "drži se"
+
+#: TrainingPlayers.cs
+msgid "Change in a month without days off, after decay. Ticks count from tomorrow."
+msgstr "Promjena za mjesec bez slobodnih dana, nakon opadanja. Kvačice vrijede od sutra."
+
+#: TrainingPlayers.cs
+msgid "A month"
+msgstr "Mjesečno"
+
+#: TrainingPlayers.cs
+msgid "If ticked"
+msgstr "S kvačicom"
+
+#: TrainingPlayers.cs
+msgid "nobody, trains alone at half speed"
+msgstr "nitko, samostalan trening upola sporije"
+
+#. {0} = FullName(trainer), {1} = until
+#: TrainingPlayers.cs
+msgid "{0}, away until {1}"
+msgstr "{0}, nije tu do {1}"
+
+#. {0} = FullName(trainer)
+#: TrainingPlayers.cs
+msgid "{0}, away"
+msgstr "{0}, nije tu"
+
+#. {0} = Training.PlanSize, {1} = Training.PlanSize
+#: TrainingPlayers.cs
+msgid "{0} of {1}, untick one first"
+msgstr "{0} od {1}, prvo odznači jednu"
+
+#. {0} = MoodOf(player)
+#: TrainingPlayers.cs
+msgid "Active, {0}"
+msgstr "Aktivno, {0}"
+
+#: TrainingPlayers.cs
+msgid "crushed"
+msgstr "slomljeno"
+
+#: TrainingPlayers.cs
+msgid "burnt out"
+msgstr "izgorjelo"
+
+#: TrainingPlayers.cs
+msgid "irritated"
+msgstr "razdraženo"
+
+#: TrainingPlayers.cs
+msgid "depressed"
+msgstr "depresivno"
+
+#: TrainingPlayers.cs
+msgid "nervous"
+msgstr "nervozno"
+
+#: TrainingPlayers.cs
+msgid "focused"
+msgstr "fokusirano"
+
+#: TrainingPlayers.cs
+msgid "happy"
+msgstr "sretno"
+
+#: TrainingPlayers.cs
+msgid "motivated"
+msgstr "motivirano"
+
+#: TrainingPlayers.cs
+msgid "charged"
+msgstr "energično"
+
+#: TrainingPlayers.cs
+msgid "calm"
+msgstr "mirno"
+
+#: TrainingPlayers.cs
+msgid "Starting five"
+msgstr "Početna postava"
+
+#: TrainingPlayers.cs
+msgid "Fully grown"
+msgstr "Rast završen"
+
+#: TrainingPlayers.cs
+msgid "A little room to grow"
+msgstr "Nešto prostora za rast"
+
+#: TrainingPlayers.cs
+msgid "Much room to grow"
+msgstr "Mnogo prostora za rast"
+
+#: TrainingPlayers.cs
+msgid "Goal"
+msgstr "Cilj"
+
+#: TrainingPlayers.cs
+msgid "Lock: automatic training leaves this player alone"
+msgstr "Zaključaj: automatski trening ne dira ovog igrača"
+
+#: TrainingPlayers.cs
+msgid "The skills that count for a player without a role."
+msgstr "Vještine koje vrijede za igrača bez uloge."
+
+#: TrainingPlayers.cs
+msgid "Endurance and Productivity first, and then the role."
+msgstr "Prvo Izdržljivost i Produktivnost, a zatim uloga."
+
+#: TrainingPlayers.cs
+msgid "Loses as little as possible of what counts for the role."
+msgstr "Gubi što je manje moguće od onoga što vrijedi za ulogu."
+
+#: TrainingPlayers.cs
+msgid "The skills whose training adds most to the rating in this role."
+msgstr "Vještine čiji trening najviše podiže ocjenu u ovoj ulozi."
+
+#: TrainingPlayers.cs
+msgid "Suggested plan"
+msgstr "Predloženi plan"
+
+#. {0} = all.Count
+#: TrainingPlayers.cs
+msgid "1 change"
+msgid_plural "{0} changes"
+msgstr[0] "{0} promjena"
+msgstr[1] "{0} promjene"
+msgstr[2] "{0} promjena"
+
+#. {0} = InSentence(next.Trainer!.Value)
+#: TrainingPlayers.cs
+msgid "Show the {0} plan"
+msgstr "Prikaži {0} plan"
+
+#. {0} = others[0]
+#: TrainingPlayers.cs
+msgid "{0} plan is right as it is."
+msgstr "{0} plan dobar je kakav jest."
+
+#. {0} = others[0], {1} = others[1]
+#: TrainingPlayers.cs
+msgid "{0} and {1} plans are right as they are."
+msgstr "{0} i {1} plan dobri su kakvi jesu."
+
+#: TrainingPlayers.cs
+msgid "What training brought"
+msgstr "Što je trening donio"
+
+#: TrainingPlayers.cs
+msgid "Recorded from today. The first changes show up in a few days."
+msgstr "Bilježi se od danas. Prve promjene vide se za nekoliko dana."
+
+#: TrainingPlayers.cs
+msgid "Skill"
+msgstr "Vještina"
+
+#: TrainingPlayers.cs
+msgid "Then"
+msgstr "Tada"
+
+#: TrainingPlayers.cs
+msgid "Today"
+msgstr "Danas"
+
+#: TrainingPlayers.cs
+msgid "Change"
+msgstr "Promjena"
 
 #. Title of a window
 #: Welcome.cs
@@ -4453,11 +6022,6 @@ msgstr "Za usporedbu šanse za pobjedu u igri s tvojim rezultatima treba {1} uta
 #: WinRecord.cs
 msgid "Your main team's matches since {0}. Expected is how many wins the game's chances add up to. A few matches can be far off by luck alone."
 msgstr "Utakmice tvog glavnog sastava od {0} nadalje. „Očekivano” je broj pobjeda koji daje zbroj šansi iz igre. Kod malo utakmica odstupanje može biti veliko i zbog same sreće."
-
-#. Column title, at most 24 letters
-#: WinRecord.cs
-msgid "Win chance"
-msgstr "Šansa za pobjedu"
 
 #. Column title
 #: WinRecord.cs

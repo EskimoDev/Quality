@@ -108,6 +108,28 @@ try {
         $own = [IO.File]::ReadAllText("$game\BepInEx\config\BepInEx.cfg") + "`r`n# the player's own"; Add-File "$game\BepInEx\config\BepInEx.cfg" $own
         Remove-Item "$game\winhttp.dll"; $run = Invoke-Setup $game '--install'
         Check 'a missing loader file is repaired, with ModKit''s settings kept' ($run.Ok -and (Test-Path "$game\winhttp.dll") -and $run.Text -match 'Repaired' -and [IO.File]::ReadAllText("$game\BepInEx\config\BepInEx.cfg") -eq $own) $run.Text
+
+        # The iamgri mod, made up of empty files with its names.
+        $game = New-Game; $mod = "$game\BepInEx\plugins\IamgriBetter\IamgriBetter.dll"; Add-File $mod ''; Add-File "$game\BepInEx\plugins\IamgriBetter\data\words.txt" ''
+        $theirs = { @(Get-State $game | Where-Object { $_ -match 'IamgriBetter' }) }; $before = & $theirs
+        $state = Get-State $game; $run = Invoke-Setup $game '--install'
+        Check 'iamgri mod: asks first and changes nothing' (!$run.Ok -and $run.Text -match '--beside-iamgri' -and !(Compare-State $state (Get-State $game))) $run.Text
+        Check 'iamgri mod: the status says it is there' ((Invoke-Setup $game '--status').Text -match 'iamgri mod: found')
+        $lock = [IO.File]::Open($mod, 'Open', 'Read', 'None') # Now the installer fails if it opens the file.
+        try {
+            $run = Invoke-Setup $game '--install', '--beside-iamgri'
+            Check 'iamgri mod: installs beside it once agreed' ($run.Ok -and (Test-Path "$game\BepInEx\plugins\Quality\Quality.dll")) $run.Text
+            $run = Invoke-Setup $game '--uninstall'
+            Check 'iamgri mod: uninstalling doesn''t ask' ($run.Ok -and !(Test-Path "$game\BepInEx\plugins\Quality\Quality.dll") -and !(Test-Path "$game\BepInEx\plugins\QualityLib")) $run.Text
+        }
+        finally { $lock.Dispose() }
+        Check 'iamgri mod: its files are the same before and after' (!(Compare-State $before (& $theirs))) (Compare-State $before (& $theirs))
+
+        $game = New-Game; Add-File "$game\BepInEx-other-mods\plugins\IamgriBetter\IamgriBetter.dll" ''
+        $run = Invoke-Setup $game '--install'
+        Check 'iamgri mod: a second set beside BepInEx doesn''t count' ($run.Ok -and (Invoke-Setup $game '--status').Text -notmatch 'iamgri') $run.Text
+        Add-File "$game\BepInEx\plugins\Mine\deep\IAMGRI.dll" ''; $state = Get-State $game; $run = Invoke-Setup $game '--install'
+        Check 'iamgri mod: a DLL alone counts, at any depth and also for an update' (!$run.Ok -and $run.Text -match '--beside-iamgri' -and !(Compare-State $state (Get-State $game))) $run.Text
     }
 
     if ($Part -eq 4) {

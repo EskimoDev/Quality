@@ -20,6 +20,7 @@ public sealed class Plugin : BasePlugin
         // Not the same as an unanswered message: 0.14.5 could be played for weeks without pressing one of its buttons.
         var isNew = !File.Exists(Config.ConfigFilePath);
         var answered = Welcome.BindAnswered(Config); // Before any other setting.
+        TrainingAuto.Bind(Config);
         var options = new Options(Config);
         options.AddPage(new Welcome(answered, options).AddRow);
         new ScoutWishes(Config).AddRows();
@@ -55,6 +56,7 @@ public sealed class Plugin : BasePlugin
         hall.AddRow();
         new StatisticsPage(Config, team).AddRow();
         new PlayerStatisticsTab(Config).AddRow();
+        new TrainingPage(Config).AddRow();
         ModMenu.Page(Id, "Quality").SubPage(T("Ratings"))
             .Header(T("World ranking"))
             .Toggle(T("Points before a match"), preview, T("Shows what a win or a loss would do to your points and place, in the window before a match."));
@@ -80,7 +82,7 @@ public sealed class Plugin : BasePlugin
         Emails.Register(Id, options.Answer);
         Money.RegisterAllocation(Id, () => options.FundsTarget);
         SponsorGoals.Register(Id, () => options.ClaimSponsorGoals);
-        DayAdvance.Before(Id, _ => options.FillTraining());
+        DayAdvance.Before(Id, _ => TrainingAuto.Run());
 
         FixChoices();
         Config.ConfigReloaded += (_, _) => FixChoices();

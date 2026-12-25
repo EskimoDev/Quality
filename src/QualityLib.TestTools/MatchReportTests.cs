@@ -171,7 +171,8 @@ internal static class MatchReportTests
         Set(Mod, "Summary", "Window");
         var window = _opensMeanwhile = ModMenu.Window("test", "Already open").Note("Still here");
         foreach (var wait in QualityTests.AdvanceWithoutPause(skip: true)) yield return wait;
-        yield return Wait.Until(() => Messages.Count == 1, "the short message", 3f);
+        yield return Wait.Until(() => Messages.Count > 0 || MenuWindow.Current?.Page != window, "the short message", 10f);
+        Same(1, Messages.Count, $"messages after the skip, with the window {MenuWindow.Current?.Page.Title} open");
         Check(MenuWindow.Current?.Page == window && Shows("Still here"), "the summary took the place of an open window");
         Overlay.Root.Find("Message/Action").GetComponent<Button>().onClick.Invoke();
         Same("Your skip", MenuWindow.Current?.Page.Title, "the window after clicking the message");

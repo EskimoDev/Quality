@@ -56,6 +56,8 @@ internal static class Autosaves
             var date = new DateTime(GlobalValues.CurrentDate.Ticks);
             if (date.Month != startingMonth || date.Day % 3 == 1) return true;
             if (MatchSaves.Enabled && !MatchSaves.CanOmit()) return true;
+            // The save at the start of a watched match can be left out, so this one has to hold the day.
+            if (MatchSaves.Enabled && GlobalValues.TodayMatches.Snapshot().Exists(MatchSaves.IsNewUserMatch)) return true;
             Volatile.Write(ref _deferred, new Deferred(GameEvents.Career, slot, club.Pointer));
             return false;
         }

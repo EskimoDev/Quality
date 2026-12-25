@@ -63,7 +63,7 @@ internal static class MatchSaves
         _watchedCareer = GameEvents.Career;
     }
 
-    // Fewer autosaves may owe a save from an earlier day. Quitting in the match must use the last save on disk.
+    // The starting save is only left out when Fewer autosaves owes nothing, so the last save on disk is from just before the match. Quitting must use that one.
     internal static bool QuittingDuringMatch() => _watchedCareer == GameEvents.Career &&
         (WorldHandover.InProgress || SceneController.Instance?.CurrentState == GameState.Simulating) &&
         _watchedMatch != null && (GlobalValues.CurrentMatch?.Id == _watchedMatch || GlobalValues.SuspendedUserMatch?.Id == _watchedMatch);
@@ -176,7 +176,8 @@ internal static class MatchAutoSavePatch
         {
             __state = MatchSaves.RetryBeforeSave();
             if (!MatchSaves.Enabled || (WatchedStartSaveScope.Match == null && SkipResultSaveScope.Match == null) || !MatchSaves.CanOmit()) return true;
-            if (WatchedStartSaveScope.Match is { IsMatchOver: true, ByTechicalIssue: true } start &&
+            // While Fewer autosaves owes a save, this one has to be written, or quitting in the match would lose those days too.
+            if (WatchedStartSaveScope.Match is { IsMatchOver: true, ByTechicalIssue: true } start && Autosaves.ForSave() == null &&
                 GlobalValues.CurrentMatch?.Pointer == start.Pointer &&
                 (WorldHandover.InProgress || SceneController.Instance?.CurrentState == GameState.Simulating))
             {

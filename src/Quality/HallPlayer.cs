@@ -164,33 +164,34 @@ internal static class HallPlayer
         OneLine(panel.Rect, places.Count == 0 ? "-" : string.Join("   ", texts), 15f, Muted, 170f, line, Wide - Pad - 170f, height - line, TextAlignmentOptions.MidlineRight);
     }
 
+    /// <param name="Place">0 for an award in a tournament where the place isn't known.</param>
     /// <param name="OnlyMvp">An award in a tournament that has no row of its own.</param>
-    private sealed record Result(string Tournament, HonourKind? Trophy, bool Mvp, string Last, int Rank, int Year, bool OnlyMvp = false);
+    internal sealed record Result(string Tournament, string Logo, TournamentType Tier, int Place, HonourKind? Trophy, bool Mvp, string Last, int Year, bool OnlyMvp = false);
 
     /// <summary>In a career every title and MVP award, and in a year where the team finished.</summary>
-    private static List<Result> ResultsOf(HallEntry entry)
+    internal static List<Result> ResultsOf(HallEntry entry)
     {
         var mvps = entry.Won.Where(h => h.Kind == HonourKind.Mvp).ToList();
         var results = new List<Result>();
         if (entry.Year is { } year)
             foreach (var placing in Honours.Placings(entry.Id, year))
-                Add(placing.Tournament, placing.Tier, placing.Place == 1, year, placing.Place switch { 1 => T("1st"), 2 => T("2nd"), _ => T("3rd-4th") });
+                Add(placing.Tournament, placing.LogoKey, placing.Tier, placing.Place, year, placing.Place switch { 1 => T("1st"), 2 => T("2nd"), _ => T("3rd-4th") });
         else
             foreach (var title in entry.Honours.Where(h => h.Kind is HonourKind.Major or HonourKind.Tier1 or HonourKind.Tier2))
-                Add(title.Tournament, title.Tier ?? TournamentType.T2, true, title.Year, $"{title.Year}");
-        results.AddRange(mvps.Select(m => new Result(m.Tournament, null, true, entry.Year == null ? $"{m.Year}" : "", Order(m.Tier), m.Year, OnlyMvp: true)));
-        return entry.Year == null ? results.OrderBy(r => r.Rank).ThenByDescending(r => r.Year).ToList() : results;
+                Add(title.Tournament, title.LogoKey, title.Tier ?? TournamentType.T2, 1, title.Year, $"{title.Year}");
+        results.AddRange(mvps.Select(m => new Result(m.Tournament, m.LogoKey, m.Tier ?? TournamentType.T4, m.Place, null, true, entry.Year == null ? $"{m.Year}" : "", m.Year, OnlyMvp: true)));
+        return entry.Year == null ? results.OrderBy(r => Order(r.Tier)).ThenByDescending(r => r.Year).ToList() : results;
 
-        void Add(string tournament, TournamentType tier, bool won, int when, string last)
+        void Add(string tournament, string logo, TournamentType tier, int place, int when, string last)
         {
             var award = mvps.FindIndex(m => m.Tournament == tournament && m.Year == when && m.Tier == tier);
             if (award >= 0) mvps.RemoveAt(award);
-            results.Add(new(tournament, won ? KindOf(tier) : null, award >= 0, last, Order(tier), when));
+            results.Add(new(tournament, logo, tier, place, place == 1 ? KindOf(tier) : null, award >= 0, last, when));
         }
     }
 
-    private static HonourKind KindOf(TournamentType tier) => tier switch { TournamentType.Major => HonourKind.Major, TournamentType.T1 => HonourKind.Tier1, _ => HonourKind.Tier2 };
-    private static int Order(TournamentType? tier) => tier switch { TournamentType.Major => 0, TournamentType.T1 => 1, TournamentType.T2 => 2, _ => 3 };
+    internal static HonourKind KindOf(TournamentType tier) => tier switch { TournamentType.Major => HonourKind.Major, TournamentType.T1 => HonourKind.Tier1, _ => HonourKind.Tier2 };
+    internal static int Order(TournamentType tier) => tier switch { TournamentType.Major => 0, TournamentType.T1 => 1, TournamentType.T2 => 2, _ => 3 };
 
     private static void DrawResults(Transform into, HallEntry entry)
     {

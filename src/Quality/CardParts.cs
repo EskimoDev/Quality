@@ -167,13 +167,14 @@ internal static class CardParts
 
     /// <summary>Large numbers beside each other, with what they are below.</summary>
     /// <param name="ink">The colour of the first.</param>
-    internal static void DrawNumbers(Transform stage, IReadOnlyList<(string Value, string Label)> numbers, Color ink, float x, float y, float width, float size, float label)
+    /// <param name="between">The colour of the lines between them.</param>
+    internal static void DrawNumbers(Transform stage, IReadOnlyList<(string Value, string Label)> numbers, Color ink, float x, float y, float width, float size, float label, Color? between = null)
     {
         for (var i = 0; i < numbers.Count; i++)
         {
             var each = width / numbers.Count;
             var left = x + i * each;
-            if (i > 0) Fill(stage, Line, left, y + 4f, 1f, size + label);
+            if (i > 0) Fill(stage, between ?? Line, left, y + 4f, 1f, size + label);
             Write(stage, numbers[i].Value, size, i == 0 ? ink : White, left, y, each, size * 1.08f, TextAlignmentOptions.Midline, bold: true, spacing: -3f);
             Write(stage, numbers[i].Label, label, Hex(0xe2e6ed), left + 4f, y + size * 1.08f, each - 8f, label * 1.4f, TextAlignmentOptions.Midline);
         }

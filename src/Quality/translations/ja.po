@@ -25,7 +25,7 @@ msgid "average {0}"
 msgstr "平均 {0}"
 
 #. Below a number, keep it short
-#: Averages.cs Home.cs MvpCard.cs PlayerInDepth.cs StatFilters.cs TopPlayerCards.cs
+#: Averages.cs CareerCard.cs Home.cs MvpCard.cs PlayerInDepth.cs StatFilters.cs TopPlayerCards.cs
 msgid "EMTV rating"
 msgstr "EMTV Rating"
 
@@ -49,7 +49,7 @@ msgstr "KAST"
 #. Column title, at most 7 letters
 #. Below a number, keep it short
 #. Column title, at most 8 letters
-#: Averages.cs HallOfFame.cs Home.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs TopPlayerCards.cs
+#: Averages.cs CareerCard.cs HallOfFame.cs Home.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs TopPlayerCards.cs
 msgid "K/D"
 msgstr "K/D"
 
@@ -76,7 +76,7 @@ msgstr "ラウンドごとのアシスト"
 msgid "Opening kills per round"
 msgstr "ラウンドごとのファーストキル"
 
-#: Averages.cs PlayerCareer.cs PlayerInDepth.cs StatFilters.cs
+#: Averages.cs CareerCard.cs PlayerCareer.cs PlayerInDepth.cs StatFilters.cs
 msgid "Clutches won"
 msgstr "クラッチ勝利"
 
@@ -91,15 +91,392 @@ msgstr "メジャーとティア1のK/D"
 #. {0} = year - player.BirthDate.Year
 #. {0} = age
 #. {0} = player.Age
-#: CardParts.cs HallPlayer.cs StatisticsPage.cs
+#: CardParts.cs CareerCard.cs HallPlayer.cs StatisticsPage.cs
 msgid "Age {0}"
 msgstr "{0}歳"
 
 #. {0} = count
-#: CardParts.cs
+#. {0} = titles
+#: CardParts.cs CareerCard.cs CareerEmails.cs
 msgid "1 trophy"
 msgid_plural "{0} trophies"
 msgstr[0] "トロフィー{0}個"
+
+#. {0} = names.Count - shown
+#. Button, at most 28 letters
+#. {0} = items.Count - count
+#. {0} = places.Count - most
+#. {0} = more
+#. {0} = found.Count - MostLines
+#. {0} = left
+#: CareerCard.cs ComingUp.cs HallPlayer.cs MvpCard.cs StopSkip.cs TopPlayerCards.cs
+msgid "and {0} more"
+msgstr "ほか{0}件"
+
+#. {0} = career.Majors
+#. {0} = count
+#: CareerCard.cs CareerEmails.cs
+msgid "1 Major"
+msgid_plural "{0} Majors"
+msgstr[0] "メジャー{0}回"
+
+#. {0} = career.MvpAwards
+#. {0} = awards.Count
+#. {0} = awards
+#. {0} = run.Earlier + 1
+#. {0} = count
+#: CareerCard.cs CareerEmails.cs MvpCard.cs TopPlayerCards.cs
+msgid "1 MVP award"
+msgid_plural "{0} MVP awards"
+msgstr[0] "MVP受賞{0}回"
+
+#. {0} = top20
+#. {0} = top20.Count
+#: CareerCard.cs
+msgid "1 top 20 place"
+msgid_plural "{0} top 20 places"
+msgstr[0] "トップ20入り{0}回"
+
+#. {0} = seasons
+#: CareerCard.cs CareerEmails.cs
+msgid "1 season"
+msgid_plural "{0} seasons"
+msgstr[0] "{0}シーズン"
+
+#. {0} = numbers.Maps
+#. {0} = season.Maps ?? 0
+#. {0} = best.Maps
+#. {0} = maps
+#. {0} = season.All.Maps
+#. {0} = n
+#. {0} = award.Maps
+#: CareerCard.cs CareerEmails.cs HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs TopPlayerCards.cs
+msgid "1 map"
+msgid_plural "{0} maps"
+msgstr[0] "{0}マップ"
+
+#. {0} = numbers.Kills
+#. {0} = run.Kills
+#: CareerCard.cs MvpCard.cs
+msgid "1 kill"
+msgid_plural "{0} kills"
+msgstr[0] "{0}キル"
+
+#. {0} = career.LastDay
+#: CareerCard.cs
+msgid "Last day: {0}"
+msgstr "最終日: {0}"
+
+#. {0} = first
+#: CareerCard.cs
+msgid "Since {0}"
+msgstr "{0}年から"
+
+#: CareerCard.cs
+msgid "Next: coach"
+msgstr "今後: コーチ"
+
+#: CareerCard.cs
+msgid "Next: analyst"
+msgstr "今後: アナリスト"
+
+#: CareerCard.cs
+msgid "Last club"
+msgstr "最終クラブ"
+
+#: CareerCard.cs HallOfFame.cs HallPlayer.cs
+msgid "Best season"
+msgstr "ベストシーズン"
+
+#. {0} = count
+#: CareerCard.cs
+msgid "Only 1 map, too few to be the best season."
+msgid_plural "Only {0} maps, too few to be the best season."
+msgstr[0] "{0}マップのみで、ベストシーズンとするには少なすぎます。"
+
+#. {0} = seasons
+#: CareerCard.cs
+msgid "1 season on record"
+msgid_plural "{0} seasons on record"
+msgstr[0] "記録は{0}シーズン"
+
+#. {0} = clubs
+#: CareerCard.cs
+msgid "1 club"
+msgid_plural "{0} clubs"
+msgstr[0] "{0}クラブ"
+
+#. {0} = loans
+#: CareerCard.cs
+msgid "a loan"
+msgid_plural "{0} loans"
+msgstr[0] "レンタル{0}回"
+
+#. {0} = text, {1} = lent
+#. {0} = string.Join(", ", facts.SkipLast(1)), {1} = facts[^1]
+#. {0} = string.Join(", ", names.Take(names.Count - 1)), {1} = names[^1]
+#: CareerCard.cs CareerEmails.cs TrainingPage.cs
+msgid "{0} and {1}"
+msgstr "{0}と{1}"
+
+#: CareerCard.cs
+msgid "Some years are missing."
+msgstr "一部の年が欠けています。"
+
+#: CareerCard.cs
+msgid "MVP award"
+msgstr "MVP受賞"
+
+#: CareerCard.cs
+msgid "Top 20 place"
+msgstr "トップ20入り"
+
+#: CareerCard.cs
+msgid "Higher step: better EMTV rating."
+msgstr "段が高いほどEMTVレーティングが良い。"
+
+#. {0} = career.Since
+#: CareerCard.cs
+msgid "On record since {0}."
+msgstr "{0}からの記録。"
+
+#. {0} = loan.To
+#: CareerCard.cs
+msgid "Loan until {0}"
+msgstr "{0}までレンタル"
+
+#: CareerCard.cs
+msgid "Loan"
+msgstr "レンタル"
+
+#. {0} = career.Since ?? start.Year
+#. {0} = career.Since ?? p.To.Year
+#. {0} = day
+#. {0} = start!.Value.Day
+#: CareerCard.cs TrainingMaps.cs TrainingPlayers.cs
+msgid "since {0}"
+msgstr "{0}から"
+
+#. {0} = stay.To
+#. {0} = p.To
+#: CareerCard.cs
+msgid "until {0}"
+msgstr "{0}まで"
+
+#. {0} = joined
+#: CareerCard.cs
+msgid "from {0}"
+msgstr "{0}から"
+
+#: CareerCard.cs PlayerCareer.cs StatisticsPage.cs
+msgid "Free agent"
+msgstr "フリーエージェント"
+
+#: CareerCard.cs TeamPage.cs
+msgid "Trophies"
+msgstr "トロフィー"
+
+#: CareerCard.cs HallOfFame.cs HallPlayer.cs StatFilters.cs Tournaments.cs
+msgid "Majors"
+msgstr "メジャー"
+
+#: CareerCard.cs PlayerCareer.cs
+msgid "MVP awards"
+msgstr "MVP受賞"
+
+#. Option in the menu
+#. Column title, at most 6 letters
+#. Heading
+#. Column title, at most 8 letters
+#: CareerCard.cs HallOfFame.cs Home.cs MatchReport.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs TrainingOverview.cs TrainingPage.cs TrainingPlayers.cs
+msgid "Maps"
+msgstr "マップ"
+
+#. {0} = seasons, {1} = team.Name
+#: CareerCard.cs
+msgid "1 season for {0}"
+msgid_plural "{0} seasons for {1}"
+msgstr[0] "{1}で{0}シーズン"
+
+#. {0} = large, {1} = total
+#. {0} = (double)m.Won / m.Played, {1} = m.Played
+#. {0} = (double)map.Won / map.Played, {1} = map.Played
+#. {0} = m.Value.Won, {1} = m.Value.Played
+#. {0} = (double)part.Won / part.Played, {1} = part.Played
+#. {0} = _open + 1, {1} = pages
+#. {0} = plan.Count, {1} = Training.PlanSize
+#: CareerCard.cs Home.cs MatchReport.cs StatisticsPage.cs TacticResults.cs TrainingPlayers.cs
+msgid "{0} of {1}"
+msgstr "{0} / {1}"
+
+#: CareerCard.cs
+msgid "Title"
+msgstr "優勝"
+
+#: CareerCard.cs HallPlayer.cs
+msgid "Honours"
+msgstr "受賞歴"
+
+#. {0} = count
+#: CareerCard.cs
+msgid "{0} tier 1"
+msgstr "ティア1: {0}"
+
+#. {0} = count
+#: CareerCard.cs
+msgid "{0} tier 2"
+msgstr "ティア2: {0}"
+
+#: CareerCard.cs HallOfFame.cs HallPlayer.cs
+msgid "2nd"
+msgstr "2位"
+
+#: CareerCard.cs TopPlayerCards.cs
+msgid "3rd"
+msgstr "3位"
+
+#. {0} = tier, {1} = club
+#: CareerCard.cs
+msgid "{0}, won with {1} in the best season"
+msgstr "{0}、ベストシーズンに{1}で優勝"
+
+#. {0} = tier, {1} = club
+#: CareerCard.cs
+msgid "{0}, won with {1}"
+msgstr "{0}、{1}で優勝"
+
+#: CareerCard.cs HallOfFame.cs HallPlayer.cs MvpCard.cs MvpHome.cs PlayerStatisticsTab.cs
+msgid "MVP"
+msgstr "MVP"
+
+#. Column title, at most 10 letters
+#: CareerCard.cs HallOfFame.cs HallPlayer.cs PlayerCareer.cs
+msgid "Top 20"
+msgstr "トップ20"
+
+#. {0} = career.Since
+#: CareerCard.cs
+msgid "In numbers since {0}"
+msgstr "数字で見る{0}以降"
+
+#: CareerCard.cs
+msgid "The career in numbers"
+msgstr "数字で見るキャリア"
+
+#: CareerCard.cs
+msgid "Kills"
+msgstr "キル"
+
+#: CareerCard.cs StatFilters.cs
+msgid "Maps won"
+msgstr "マップ勝利"
+
+#. {0} = Bold(won), {1} = numbers.Maps, {2} = Averages.Percent((double)won / numbers.Maps)
+#: CareerCard.cs
+msgid "{0} of {1}, {2}"
+msgstr "{1}中{0}、{2}"
+
+#: CareerCard.cs StatFilters.cs
+msgid "Headshots"
+msgstr "ヘッドショット"
+
+#. {0} = Bold(heads), {1} = numbers.Kills, {2} = Averages.Percent((double)heads / numbers.Kills)
+#: CareerCard.cs
+msgid "{0} of {1} kills, {2}"
+msgstr "{1}キル中{0}、{2}"
+
+#: CareerCard.cs MvpCard.cs
+msgid "Best map"
+msgstr "ベストマップ"
+
+#. {0} = name, {1} = share, {2} = maps
+#: CareerCard.cs
+msgid "{0} {1} won, {2}"
+msgstr "{0} 勝率{1}、{2}"
+
+#: CareerCard.cs
+msgid "Counts qualifiers too, unlike the other numbers here."
+msgstr "ここの他の数字と違い、予選も含みます。"
+
+#: CareerCard.cs
+msgid "Biggest transfer"
+msgstr "最高額の移籍"
+
+#. {0} = price, {1} = seller.Name, {2} = year
+#: CareerCard.cs
+msgid "{0} from {1}, {2}"
+msgstr "{0}、{1}から、{2}年"
+
+#. Email
+#. {0} = career.Nick
+#: CareerEmails.cs
+msgid "The career of {0}"
+msgstr "{0}のキャリア"
+
+#. Email
+#. {0} = career.Nick, {1} = first, {2} = last
+#: CareerEmails.cs
+msgid "The career of {0}, {1} – {2}"
+msgstr "{0}のキャリア、{1} – {2}"
+
+#. {0} = who, {1} = Emails.Link(last)
+#: CareerEmails.cs
+msgid "{0} (last club {1})"
+msgstr "{0} (最後の所属クラブ: {1})"
+
+#. {0} = who, {1} = age
+#: CareerEmails.cs
+msgid "{0} has retired at the age of {1}."
+msgstr "{0}が{1}歳で引退しました。"
+
+#. {0} = who
+#: CareerEmails.cs
+msgid "{0} has retired."
+msgstr "{0}が引退しました。"
+
+#. {0} = titles
+#: CareerEmails.cs
+msgid "1 Major title"
+msgid_plural "{0} Major titles"
+msgstr[0] "メジャー優勝{0}回"
+
+#. {0} = career.Since, {1} = list
+#: CareerEmails.cs
+msgid "Since {0}: {1}."
+msgstr "{0}から: {1}。"
+
+#. {0} = career.Since, {1} = list
+#: CareerEmails.cs
+msgid "On record since {0}: {1}."
+msgstr "{0}からの記録: {1}。"
+
+#. {0} = own, {1} = club
+#: CareerEmails.cs
+msgid "They played this map for {0}."
+msgid_plural "They played all {0} maps for {1}."
+msgstr[0] "全{0}マップを{1}でプレイしました。"
+
+#. {0} = own, {1} = club
+#: CareerEmails.cs
+msgid "1 of those maps was for {0}."
+msgid_plural "{0} of those maps were for {1}."
+msgstr[0] "そのうち{0}マップは{1}でプレイしました。"
+
+#: CareerEmails.cs
+msgid "Some years of this career could not be read, so they are missing here."
+msgstr "このキャリアの一部の年は読み取れなかったため、ここでは欠けています。"
+
+#: CareerEmails.cs
+msgid "They carry on as a coach."
+msgstr "今後はコーチを務めます。"
+
+#: CareerEmails.cs
+msgid "They carry on as an analyst."
+msgstr "今後はアナリストを務めます。"
+
+#: CareerEmails.cs
+msgid "Dear Manager,"
+msgstr "親愛なるマネージャー様"
 
 #. Name of a page in the menu, at most 22 letters
 #. Option in the menu
@@ -418,13 +795,13 @@ msgstr "チーム"
 
 #. Choice in the options menu, at most 28 letters
 #. Button, at most 28 letters
-#: Cheats.cs ContractWindow.cs Tournaments.cs
+#: Cheats.cs ContractWindow.cs Tournaments.cs TrainingOverview.cs
 msgid "Main team"
 msgstr "メインスカッド"
 
 #. Choice in the options menu, at most 28 letters
 #. Button, at most 28 letters
-#: Cheats.cs ContractWindow.cs Tournaments.cs
+#: Cheats.cs ContractWindow.cs Tournaments.cs TrainingPlayers.cs
 msgid "Academy"
 msgstr "アカデミー"
 
@@ -546,7 +923,7 @@ msgstr "通常はどちらか一方しか参加できません。2つ目のチ�
 msgid "Skip to date isn't a date the mod can read. Write it like 2026-08-31."
 msgstr "「指定日までスキップ」の日付を読み取れません。2026-08-31のように入力してください。"
 
-#: Cheats.cs
+#: Cheats.cs TrainingPlayers.cs
 msgid "Off"
 msgstr "オフ"
 
@@ -697,7 +1074,7 @@ msgstr "その他を何日先まで表示するか"
 msgid "overdue"
 msgstr "期限切れ"
 
-#: ComingUp.cs Roster.cs
+#: ComingUp.cs Roster.cs TrainingMaps.cs TrainingOverview.cs
 msgid "today"
 msgstr "今日"
 
@@ -705,16 +1082,6 @@ msgstr "今日"
 #: ComingUp.cs
 msgid "Nothing runs out or starts soon."
 msgstr "まもなく終了または開始するものはありません。"
-
-#. Button, at most 28 letters
-#. {0} = items.Count - count
-#. {0} = places.Count - most
-#. {0} = more
-#. {0} = found.Count - MostLines
-#. {0} = left
-#: ComingUp.cs HallPlayer.cs MvpCard.cs StopSkip.cs TopPlayerCards.cs
-msgid "and {0} more"
-msgstr "ほか{0}件"
 
 #. Title of a window
 #. Heading
@@ -1304,10 +1671,6 @@ msgid "1st"
 msgstr "1位"
 
 #: HallOfFame.cs HallPlayer.cs
-msgid "2nd"
-msgstr "2位"
-
-#: HallOfFame.cs HallPlayer.cs
 msgid "3rd-4th"
 msgstr "3-4位"
 
@@ -1325,15 +1688,11 @@ msgstr "最優秀選手"
 
 #. {0} = _entries.Count
 #. {0} = listed.Count
-#: HallOfFame.cs StatisticsPage.cs
+#. {0} = count
+#: HallOfFame.cs StatisticsPage.cs TrainingPlayers.cs
 msgid "1 player"
 msgid_plural "{0} players"
 msgstr[0] "{0}人"
-
-#. Column title, at most 10 letters
-#: HallOfFame.cs HallPlayer.cs PlayerCareer.cs
-msgid "Top 20"
-msgstr "トップ20"
 
 #: HallOfFame.cs
 msgid "Older"
@@ -1348,7 +1707,7 @@ msgstr "ポイント"
 msgid "rating"
 msgstr "レーティング"
 
-#: HallOfFame.cs StatisticsPage.cs
+#: HallOfFame.cs StatisticsPage.cs TrainingOverview.cs
 msgid "Player"
 msgstr "選手"
 
@@ -1358,21 +1717,9 @@ msgstr "選手"
 msgid "Points"
 msgstr "ポイント"
 
-#: HallOfFame.cs HallPlayer.cs
-msgid "Best season"
-msgstr "ベストシーズン"
-
 #: HallOfFame.cs
 msgid "Best place"
 msgstr "最高順位"
-
-#: HallOfFame.cs HallPlayer.cs MvpCard.cs MvpHome.cs PlayerStatisticsTab.cs
-msgid "MVP"
-msgstr "MVP"
-
-#: HallOfFame.cs HallPlayer.cs StatFilters.cs Tournaments.cs
-msgid "Majors"
-msgstr "メジャー"
 
 #: HallOfFame.cs HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs Tournaments.cs
 msgid "Tier 1"
@@ -1388,14 +1735,6 @@ msgstr "年間トップ20での最高順位"
 #: HallOfFame.cs Home.cs LoanWatch.cs MatchReport.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
 msgid "Rating"
 msgstr "レーティング"
-
-#. Option in the menu
-#. Column title, at most 6 letters
-#. Heading
-#. Column title, at most 8 letters
-#: HallOfFame.cs Home.cs MatchReport.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
-msgid "Maps"
-msgstr "マップ"
 
 #: HallOfFame.cs StatisticsPage.cs
 msgid "Titles"
@@ -1437,12 +1776,13 @@ msgid "free agent"
 msgstr "フリーエージェント"
 
 #. {0} = entry.Name, {1} = age
-#: HallPlayer.cs
+#. {0} = FullName(person), {1} = person.Age
+#: HallPlayer.cs TrainingPage.cs
 msgid "{0}, age {1}"
 msgstr "{0}、{1}歳"
 
 #. Button, at most 28 letters
-#: HallPlayer.cs
+#: HallPlayer.cs TrainingOverview.cs TrainingPlayers.cs
 msgid "More info"
 msgstr "詳細情報"
 
@@ -1467,10 +1807,6 @@ msgstr "トップ20の順位"
 #: HallPlayer.cs
 msgid "Results of {0}"
 msgstr "{0}年の結果"
-
-#: HallPlayer.cs
-msgid "Honours"
-msgstr "受賞歴"
 
 #. Column title
 #: HallPlayer.cs MatchReport.cs PlayerStatisticsTab.cs TeamPage.cs TopPlayerCards.cs
@@ -1510,15 +1846,6 @@ msgstr "{0}年シーズン"
 #: HallPlayer.cs
 msgid "Best season: {0}"
 msgstr "ベストシーズン: {0}"
-
-#. {0} = season.All.Maps
-#. {0} = maps
-#. {0} = n
-#. {0} = award.Maps
-#: HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs TopPlayerCards.cs
-msgid "1 map"
-msgid_plural "{0} maps"
-msgstr[0] "{0}マップ"
 
 #. {0} = HallOfFame.FullSeason
 #: HallPlayer.cs
@@ -1771,14 +2098,6 @@ msgstr "ADR"
 msgid "No maps played this year yet."
 msgstr "今年はまだマップをプレイしていません。"
 
-#. {0} = (double)m.Won / m.Played, {1} = m.Played
-#. {0} = (double)map.Won / map.Played, {1} = map.Played
-#. {0} = m.Value.Won, {1} = m.Value.Played
-#. {0} = (double)part.Won / part.Played, {1} = part.Played
-#: Home.cs MatchReport.cs StatisticsPage.cs TacticResults.cs
-msgid "{0} of {1}"
-msgstr "{0} / {1}"
-
 #. Explanation
 #. {0} = FullMaps, which is 20
 #: Home.cs
@@ -1906,7 +2225,7 @@ msgstr "レンタルがすでに始まっていたため、途中の日から集
 msgid "{0} from {1}"
 msgstr "{0}は{1}から"
 
-#: LoanWatch.cs
+#: LoanWatch.cs TrainingPlayers.cs
 msgid "Skills"
 msgstr "能力"
 
@@ -1994,6 +2313,26 @@ msgstr "メジャー、ティア1、自チーム"
 #: Mail.cs
 msgid "An email about the MVP when a tournament ends, with every map they played there. Mine are those your main team or academy takes part in, in any tier."
 msgstr "大会が終わると、MVPについてのメールが届きます。MVPがその大会でプレイした全マップも載っています。「自チーム」は、メインスカッドまたはアカデミーが出場する大会のことで、ティアは問いません。"
+
+#. Option in the menu
+#: Mail.cs
+msgid "Career retrospectives"
+msgstr "キャリアの振り返り"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "My club, now or before"
+msgstr "自クラブの現・元選手"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "Mine, saved and big names"
+msgstr "自クラブ、保存済み、有名選手"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "An email on a player's last day about their whole career. Mine are all who ever played for your club or academy. Big names have won a Major, two MVP awards from tier 1 up or a lot of other titles, or were in a yearly top 10. At most three of them a month."
+msgstr "選手の最終日に、キャリア全体についてのメールが届きます。「自クラブ」は、自分のクラブまたはアカデミーでプレイしたことのある全選手です。「有名選手」は、メジャーでの優勝、ティア1以上でのMVP受賞2回、その他の多数の優勝、または年間トップ10入りの経験がある選手で、メールは月に最大3通です。"
 
 #. Option in the menu
 #: Mail.cs
@@ -2191,13 +2530,6 @@ msgstr "T{0}"
 msgid "First MVP award"
 msgstr "初のMVP受賞"
 
-#. {0} = run.Earlier + 1
-#. {0} = count
-#: MvpCard.cs TopPlayerCards.cs
-msgid "1 MVP award"
-msgid_plural "{0} MVP awards"
-msgstr[0] "MVP受賞{0}回"
-
 #. {0} = names
 #: MvpCard.cs
 msgid "Before: {0}"
@@ -2221,12 +2553,6 @@ msgid "1 match"
 msgid_plural "{0} matches"
 msgstr[0] "{0}試合"
 
-#. {0} = run.Kills
-#: MvpCard.cs
-msgid "1 kill"
-msgid_plural "{0} kills"
-msgstr[0] "{0}キル"
-
 #. {0} = run.Deaths
 #: MvpCard.cs
 msgid "1 death"
@@ -2235,7 +2561,7 @@ msgstr[0] "{0}デス"
 
 #. Column title
 #. Column title, at most 12 letters
-#: MvpCard.cs PlayerInDepth.cs TacticResults.cs
+#: MvpCard.cs PlayerInDepth.cs TacticResults.cs TrainingMaps.cs
 msgid "Map"
 msgstr "マップ"
 
@@ -2248,10 +2574,6 @@ msgstr "ラウンド"
 #: MvpCard.cs
 msgid "Kills–deaths"
 msgstr "キル–デス"
-
-#: MvpCard.cs
-msgid "Best map"
-msgstr "ベストマップ"
 
 #. {0} = who, {1} = club, {2} = run.Name
 #: MvpEmails.cs
@@ -2631,50 +2953,19 @@ msgid "You still have to equip a higher-level office. Quality checks the cost ag
 msgstr "よりレベルの高いオフィスを導入する必要があります。Qualityが費用をショップの予算と照らし合わせます。約束を破ると士気が下がります。"
 
 #. Heading
-#: Options.cs
+#. Name of a page in the menu, at most 22 letters
+#: Options.cs TrainingPage.cs
 msgid "Training"
 msgstr "トレーニング"
 
-#. Option in the menu
+#. {0} = TrainingAuto.Trainers.Count(t => t.On.Value), {1} = TrainingAuto.Trainers.Count
 #: Options.cs
-msgid "Training plans"
-msgstr "トレーニングプラン"
-
-#. Choice in the options menu, at most 28 letters
-#: Options.cs
-msgid "Fill empty plans"
-msgstr "空のプランを埋める"
-
-#. Choice in the options menu, at most 28 letters
-#: Options.cs
-msgid "Train weakest skills"
-msgstr "最も弱いスキルを鍛える"
-
-#. Choice in the options menu, at most 28 letters
-#: Options.cs
-msgid "Train skills for the role"
-msgstr "ロールのスキルを鍛える"
-
-#. Choice in the options menu, at most 28 letters
-#: Options.cs
-msgid "Leave to me"
-msgstr "自分で決める"
-
-#. Explanation under an option
-#: Options.cs
-msgid "Covers both teams, for each trainer you employ. The last two keep every plan up to date, including ones you set yourself. Training for the role isn't proven to be better."
-msgstr "両チームで、雇用している各トレーナーが対象です。最後の2つは、自分で設定したものも含めて、すべてのプランを常に更新します。ロール別のトレーニングのほうが優れているという確証はありません。"
+msgid "Training plans: now on the Training page, under Automatic training. {0} of {1} trainers on."
+msgstr "トレーニングプラン: 「トレーニング」ページの「自動トレーニング」に移りました。トレーナー{1}人中{0}人がオンです。"
 
 #: Options.cs
 msgid "Defer the decision"
 msgstr "決定を先送りする"
-
-#. Explanation
-#. {0} = plans
-#: Options.cs
-msgid "Set 1 training plan"
-msgid_plural "Set {0} training plans"
-msgstr[0] "トレーニングプランを{0}件設定しました"
 
 #. Name of a page in the menu, at most 22 letters
 #: PageKeys.cs
@@ -2761,10 +3052,6 @@ msgid "Retired"
 msgstr "引退"
 
 #: PlayerCareer.cs StatisticsPage.cs
-msgid "Free agent"
-msgstr "フリーエージェント"
-
-#: PlayerCareer.cs StatisticsPage.cs
 msgid "Age"
 msgstr "年齢"
 
@@ -2784,10 +3071,6 @@ msgstr "トップ20、最高{0}位"
 #: PlayerCareer.cs
 msgid "Top 20 of the year"
 msgstr "年間トップ20"
-
-#: PlayerCareer.cs
-msgid "MVP awards"
-msgstr "MVP受賞"
 
 #: PlayerCareer.cs
 msgid "Majors won"
@@ -3097,7 +3380,7 @@ msgid "The graph starts once there are two tournaments. Pick more events or a lo
 msgstr "グラフは大会が2つ以上になると表示されます。大会を増やすか、期間を長くしてください。"
 
 #. Heading
-#: Plugin.cs StatisticsPage.cs
+#: Plugin.cs StatisticsPage.cs TrainingOverview.cs TrainingPage.cs
 msgid "Players"
 msgstr "選手"
 
@@ -3391,11 +3674,11 @@ msgstr "中東・北アフリカ (MENA)"
 msgid "Other"
 msgstr "その他"
 
-#: ScoutWishes.cs
+#: ScoutWishes.cs TrainingPage.cs
 msgid "AWPer"
 msgstr "AWPer"
 
-#: ScoutWishes.cs
+#: ScoutWishes.cs TrainingPage.cs
 msgid "Rifler"
 msgstr "Rifler"
 
@@ -3403,11 +3686,11 @@ msgstr "Rifler"
 msgid "In-game leader"
 msgstr "IGL"
 
-#: ScoutWishes.cs
+#: ScoutWishes.cs TrainingPage.cs
 msgid "Support"
 msgstr "Support"
 
-#: ScoutWishes.cs
+#: ScoutWishes.cs TrainingPage.cs
 msgid "Lurker"
 msgstr "Lurker"
 
@@ -3496,15 +3779,7 @@ msgstr "オンライン"
 msgid "Automatic ({0})"
 msgstr "自動 ({0})"
 
-#: StatFilters.cs
-msgid "Headshots"
-msgstr "ヘッドショット"
-
-#: StatFilters.cs
-msgid "Maps won"
-msgstr "マップ勝利"
-
-#: StatisticsPage.cs TeamPage.cs
+#: StatisticsPage.cs TeamPage.cs TrainingPage.cs
 msgid "Overview"
 msgstr "概要"
 
@@ -3945,7 +4220,7 @@ msgstr[0] "{0}（{1}回）"
 msgid "Nothing needed an answer."
 msgstr "回答が必要なことはありませんでした。"
 
-#: TacticResults.cs
+#: TacticResults.cs TrainingMaps.cs
 msgid "Last month"
 msgstr "過去1か月"
 
@@ -4038,10 +4313,6 @@ msgstr "最後の5列は、相手の購入タイプ別の勝利ラウンドで�
 msgid "Roster"
 msgstr "ロースター"
 
-#: TeamPage.cs
-msgid "Trophies"
-msgstr "トロフィー"
-
 #. {0} = ErsHistory.TeamOf(page).Name
 #: TeamPage.cs
 msgid "{0}: overview"
@@ -4096,7 +4367,7 @@ msgstr "トップ{0}入り"
 msgid "Average age"
 msgstr "平均年齢"
 
-#: TeamPage.cs
+#: TeamPage.cs TrainingMaps.cs TrainingPage.cs
 msgid "Coach"
 msgstr "コーチ"
 
@@ -4194,10 +4465,6 @@ msgid "No MVP awards"
 msgstr "MVP受賞なし"
 
 #: TopPlayerCards.cs
-msgid "3rd"
-msgstr "3位"
-
-#: TopPlayerCards.cs
 msgid "Team finishes"
 msgstr "チームの最終順位"
 
@@ -4236,6 +4503,1226 @@ msgstr "上位のティアを待つ"
 #: Tournaments.cs
 msgid "Skips a tournament if a better tier you accept opens within this time and the two would clash."
 msgstr "この期間内に、参加対象にしている上位ティアの大会の受付が始まり、日程が重なる場合は、下位のほうの大会を見送ります。"
+
+#: TrainingAdvice.cs
+msgid "You have no trainers, so everyone trains alone at half speed."
+msgstr "トレーナーがいないため、全員が半分の速度で自主トレーニングをします。"
+
+#: TrainingAdvice.cs
+msgid "All your trainers are away, so their plans rest."
+msgstr "トレーナーが全員不在のため、そのプランは休止しています。"
+
+#: TrainingAdvice.cs
+msgid "Auto takes care of the plans. Nothing to do today."
+msgstr "「自動」がプランを管理しています。今日やることはありません。"
+
+#: TrainingAdvice.cs
+msgid "You have put away every recommendation."
+msgstr "推奨をすべて非表示にしました。"
+
+#: TrainingAdvice.cs
+msgid "Every plan is right as it is."
+msgstr "どのプランも今のままで問題なし。"
+
+#: TrainingAdvice.cs
+msgid "Every plan is right. Nothing to do today."
+msgstr "どのプランも問題ありません。今日やることはありません。"
+
+#: TrainingAdvice.cs
+msgid "fast"
+msgstr "速い"
+
+#: TrainingAdvice.cs
+msgid "steady"
+msgstr "着実"
+
+#: TrainingAdvice.cs
+msgid "slow"
+msgstr "遅い"
+
+#: TrainingAdvice.cs TrainingPage.cs
+msgid "holds"
+msgstr "維持"
+
+#: TrainingAdvice.cs
+msgid "declines"
+msgstr "低下"
+
+#: TrainingAdvice.cs
+msgid "declines fast"
+msgstr "急低下"
+
+#. Explanation
+#. {0} = plans
+#: TrainingAuto.cs
+msgid "Set 1 training plan"
+msgid_plural "Set {0} training plans"
+msgstr[0] "トレーニングプランを{0}件設定しました"
+
+#. {0} = _ticked.Count, {1} = today
+#: TrainingMaps.cs
+msgid "1 map selected, {0} practised today"
+msgid_plural "{0} maps selected, {1} practised today"
+msgstr[0] "{0}マップを選択中、今日は{1}マップを練習"
+
+#. {0} = today
+#: TrainingMaps.cs
+msgid "1 map practised today"
+msgid_plural "{0} maps practised today"
+msgstr[0] "今日の練習: {0}マップ"
+
+#: TrainingMaps.cs
+msgid "In a match: win chance against an equal team, compared with a map at your average. Practice also goes on while the team is away."
+msgstr "試合で: 互角のチームに対する勝利確率を、自チームの平均レベルのマップと比べたものです。チームの不在中も練習は続きます。"
+
+#: TrainingMaps.cs
+msgid "Practise"
+msgstr "練習"
+
+#: TrainingMaps.cs
+msgid "Level"
+msgstr "レベル"
+
+#: TrainingMaps.cs
+msgid "In a month"
+msgstr "1か月後"
+
+#: TrainingMaps.cs
+msgid "left alone"
+msgstr "練習なし"
+
+#: TrainingMaps.cs TrainingOverview.cs
+msgid "practised"
+msgstr "練習あり"
+
+#: TrainingMaps.cs
+msgid "In a match"
+msgstr "試合で"
+
+#: TrainingMaps.cs
+msgid "Not in the pool"
+msgstr "マッププール外"
+
+#: TrainingMaps.cs TrainingOverview.cs
+msgid "waits"
+msgstr "待機"
+
+#: TrainingMaps.cs TrainingOverview.cs
+msgid "rests"
+msgstr "休止"
+
+#. Option in the menu
+#: TrainingMaps.cs TrainingOverview.cs
+msgid "Ban"
+msgstr "BAN"
+
+#. Option in the menu
+#: TrainingMaps.cs TrainingOverview.cs
+msgid "1st pick"
+msgstr "第1PICK"
+
+#. Option in the menu
+#: TrainingMaps.cs TrainingOverview.cs
+msgid "Pick"
+msgstr "PICK"
+
+#. {0} = days
+#. {0} = some
+#: TrainingMaps.cs
+msgid "after 1 day"
+msgid_plural "after {0} days"
+msgstr[0] "{0}日後"
+
+#: TrainingMaps.cs
+msgid "not played"
+msgstr "未プレイ"
+
+#: TrainingMaps.cs
+msgid "What a day of practice brings"
+msgstr "1日の練習の効果"
+
+#: TrainingMaps.cs
+msgid "Analyst"
+msgstr "アナリスト"
+
+#: TrainingMaps.cs
+msgid "Each practised map, before its loss"
+msgstr "練習した各マップ、減少分を引く前"
+
+#: TrainingMaps.cs TrainingOverview.cs TrainingPage.cs
+msgid "nobody"
+msgstr "担当なし"
+
+#: TrainingMaps.cs
+msgid "What counts in a match"
+msgstr "試合で効果があるもの"
+
+#: TrainingMaps.cs
+msgid "Not the level, but its distance to your own average."
+msgstr "レベルそのものではなく、自チームの平均との差です。"
+
+#. {0} = MapPractice.MostBelow, {1} = InColour(-MapPractice.MostBelow * MapPractice.WorthOfLevel)
+#: TrainingMaps.cs
+msgid "{0} below or worse: {1}"
+msgstr "{0}以上低い: {1}"
+
+#. {0} = MapPractice.MostAbove, {1} = InColour(MapPractice.MostAbove * MapPractice.WorthOfLevel)
+#: TrainingMaps.cs
+msgid "{0} above or better: {1}"
+msgstr "{0}以上高い: {1}"
+
+#. {0} = level
+#: TrainingMaps.cs
+msgid "level {0}"
+msgstr "レベル{0}"
+
+#: TrainingMaps.cs
+msgid "In the map pool"
+msgstr "マッププール内"
+
+#: TrainingMaps.cs
+msgid "Not in the map pool"
+msgstr "マッププール外"
+
+#: TrainingMaps.cs
+msgid "Banned, so it isn't practised"
+msgstr "BANしたため練習しません"
+
+#: TrainingMaps.cs
+msgid "Practised today by Auto"
+msgstr "今日は「自動」で練習"
+
+#: TrainingMaps.cs
+msgid "Practised every day"
+msgstr "毎日練習"
+
+#: TrainingMaps.cs
+msgid "Selected, but waits today"
+msgstr "選択中、ただし今日は待機"
+
+#: TrainingMaps.cs
+msgid "Rests, far enough above your average"
+msgstr "休止、平均より十分に高い"
+
+#: TrainingMaps.cs
+msgid "Not practised"
+msgstr "練習なし"
+
+#: TrainingMaps.cs
+msgid "At your average"
+msgstr "平均と同じ"
+
+#. {0} = -apart
+#: TrainingMaps.cs
+msgid "1 below your average"
+msgid_plural "{0} below your average"
+msgstr[0] "平均より{0}低い"
+
+#. {0} = apart
+#: TrainingMaps.cs
+msgid "1 above your average"
+msgid_plural "{0} above your average"
+msgstr[0] "平均より{0}高い"
+
+#: TrainingMaps.cs
+msgid "With and without practice"
+msgstr "練習ありと練習なし"
+
+#: TrainingMaps.cs
+msgid "Left alone"
+msgstr "練習なし"
+
+#: TrainingMaps.cs
+msgid "Practised"
+msgstr "練習あり"
+
+#: TrainingMaps.cs
+msgid "Change a day"
+msgstr "1日の変化"
+
+#: TrainingMaps.cs
+msgid "Level in a week"
+msgstr "1週間後のレベル"
+
+#: TrainingMaps.cs
+msgid "Level in a month"
+msgstr "1か月後のレベル"
+
+#: TrainingMaps.cs
+msgid "Counts in a match"
+msgstr "試合での効果"
+
+#: TrainingMaps.cs
+msgid "Counts in full"
+msgstr "最大効果"
+
+#. {0} = full
+#: TrainingMaps.cs
+msgid "Counts in full, from level {0}"
+msgstr "レベル{0}から最大効果"
+
+#: TrainingMaps.cs
+msgid "already"
+msgstr "到達済み"
+
+#: TrainingMaps.cs
+msgid "never"
+msgstr "到達しない"
+
+#: TrainingMaps.cs
+msgid "What Auto does today"
+msgstr "「自動」の今日の動き"
+
+#: TrainingMaps.cs
+msgid "What is practised today"
+msgstr "今日練習するマップ"
+
+#: TrainingMaps.cs
+msgid "Your main team needs five players before maps can be practised."
+msgstr "マップを練習するには、メインスカッドに選手が5人必要です。"
+
+#: TrainingMaps.cs
+msgid "practised every day until you change it"
+msgstr "変更するまで毎日練習"
+
+#: TrainingMaps.cs
+msgid "You can tick up to three maps."
+msgstr "3マップまでチェックできます。"
+
+#: TrainingMaps.cs
+msgid "A fourth tick takes the place of the first."
+msgstr "4つ目のチェックは1つ目と入れ替わります。"
+
+#: TrainingMaps.cs
+msgid "your only selected map"
+msgstr "選択中の唯一のマップ"
+
+#: TrainingMaps.cs
+msgid "not in the pool, but a place is free"
+msgstr "マッププール外、ただし空きあり"
+
+#. {0} = inPool
+#: TrainingMaps.cs
+msgid "your only selected map in the pool"
+msgid_plural "lowest of your {0} selected maps in the pool"
+msgstr[0] "マッププール内の選択中{0}マップで最低"
+
+#: TrainingMaps.cs
+msgid "waits until it is among the three lowest"
+msgid_plural "wait until they are among the three lowest"
+msgstr[0] "最も低い3マップに入るまで待機"
+
+#: TrainingMaps.cs
+msgid "waits, as the lowest maps in the pool go first"
+msgid_plural "wait, as the lowest maps in the pool go first"
+msgstr[0] "マッププール内の最も低いマップが優先のため待機"
+
+#: TrainingMaps.cs
+msgid "your 1st pick"
+msgstr "自チームの第1PICK"
+
+#: TrainingMaps.cs
+msgid "your pick"
+msgstr "自チームのPICK"
+
+#: TrainingMaps.cs
+msgid "lowest of the other maps"
+msgstr "他のマップで最も低い"
+
+#: TrainingMaps.cs
+msgid "second lowest of the other maps"
+msgstr "他のマップで2番目に低い"
+
+#: TrainingMaps.cs
+msgid "third lowest of the other maps"
+msgstr "他のマップで3番目に低い"
+
+#: TrainingMaps.cs
+msgid "rests, as more practice adds nothing in a match"
+msgid_plural "rest, as more practice adds nothing in a match"
+msgstr[0] "これ以上練習しても試合での効果は増えないため休止"
+
+#: TrainingMaps.cs
+msgid "You have no picks yet, so the lowest maps have their turn."
+msgstr "まだPICKがないため、最も低いマップの番です。"
+
+#: TrainingMaps.cs
+msgid "lowest map in the pool"
+msgstr "マッププール内で最も低い"
+
+#: TrainingMaps.cs
+msgid "Chosen again every day, banned maps last."
+msgstr "毎日選び直し、BANしたマップは最後です。"
+
+#: TrainingMaps.cs
+msgid "second lowest"
+msgstr "2番目に低い"
+
+#: TrainingMaps.cs
+msgid "third lowest"
+msgstr "3番目に低い"
+
+#. {0} = come
+#: TrainingMaps.cs
+msgid "{0} since today"
+msgstr "{0}、今日から"
+
+#. {0} = come, {1} = leave
+#: TrainingMaps.cs
+msgid "{0} for {1} since today"
+msgstr "今日から{1}の代わりに{0}"
+
+#. {0} = freePicks
+#: TrainingMaps.cs
+msgid "1 pick"
+msgid_plural "{0} picks"
+msgstr[0] "PICK{0}枠"
+
+#. {0} = freeBans
+#: TrainingMaps.cs
+msgid "1 ban"
+msgid_plural "{0} bans"
+msgstr[0] "BAN{0}枠"
+
+#: TrainingMaps.cs
+msgid "Your picks and bans"
+msgstr "自チームのPICKとBAN"
+
+#: TrainingMaps.cs
+msgid "all picks and bans are used"
+msgstr "PICKとBANはすべて使用済み"
+
+#. {0} = picks, {1} = bans
+#: TrainingMaps.cs
+msgid "{0} and {1} still free"
+msgstr "{0}と{1}が空き"
+
+#: TrainingMaps.cs
+msgid "None yet. Click a map in the table to pick or ban it."
+msgstr "まだありません。表のマップをクリックすると、PICKまたはBANできます。"
+
+#: TrainingMaps.cs
+msgid "Choice"
+msgstr "PICK/BAN"
+
+#. {0} = bonus
+#: TrainingMaps.cs
+msgid "{0} as 1st pick"
+msgstr "第1PICKで{0}"
+
+#: TrainingMaps.cs
+msgid "practice only"
+msgstr "練習のみ"
+
+#. {0} = first.Value
+#: TrainingMaps.cs
+msgid "1st pick and practice, {0}"
+msgstr "第1PICKと練習、{0}"
+
+#. {0} = count
+#: TrainingOverview.cs
+msgid "1 recommendation"
+msgid_plural "{0} recommendations"
+msgstr[0] "推奨{0}件"
+
+#: TrainingOverview.cs
+msgid "Recommendation"
+msgstr "推奨"
+
+#: TrainingOverview.cs TrainingPage.cs
+msgid "Now"
+msgstr "現在"
+
+#: TrainingOverview.cs TrainingPage.cs
+msgid "After"
+msgstr "変更後"
+
+#. {0} = RoleOf(player)
+#: TrainingOverview.cs
+msgid "Academy, {0}"
+msgstr "アカデミー、{0}"
+
+#: TrainingOverview.cs
+msgid "Leaves it out until something changes."
+msgstr "何かが変わるまで表示しません。"
+
+#: TrainingOverview.cs
+msgid "nothing to do"
+msgstr "やることなし"
+
+#. {0} = advice.About.Count
+#: TrainingOverview.cs
+msgid "1 skill"
+msgid_plural "{0} skills"
+msgstr[0] "スキル{0}個"
+
+#: TrainingOverview.cs TrainingPlayers.cs
+msgid "Apply"
+msgstr "適用"
+
+#: TrainingOverview.cs
+msgid "Auto applies the coach's from tomorrow"
+msgstr "明日から「自動」がコーチの推奨を適用"
+
+#: TrainingOverview.cs
+msgid "Auto applies the psychologist's from tomorrow"
+msgstr "明日から「自動」が心理学者の推奨を適用"
+
+#: TrainingOverview.cs
+msgid "Auto applies the physiotherapist's from tomorrow"
+msgstr "明日から「自動」が理学療法士の推奨を適用"
+
+#: TrainingOverview.cs
+msgid "Auto applies those of the ticked trainers from tomorrow"
+msgstr "明日から「自動」がチェック済みのトレーナーの推奨を適用"
+
+#. {0} = unlocked
+#: TrainingOverview.cs
+msgid "Apply all {0}"
+msgstr "{0}件すべて適用"
+
+#: TrainingOverview.cs
+msgid "Players you have locked keep their plans."
+msgstr "ロックした選手のプランは変わりません。"
+
+#: TrainingOverview.cs
+msgid "Undo"
+msgstr "元に戻す"
+
+#. {0} = day, {1} = plans
+#: TrainingOverview.cs
+msgid "Last applied on {0}: 1 plan"
+msgid_plural "Last applied on {0}: {1} plans"
+msgstr[0] "前回の適用 {0}: プラン{1}件"
+
+#: TrainingOverview.cs
+msgid "Change in a month without days off, after decay"
+msgstr "休みなしの場合の1か月の変化、減少分を引いた後"
+
+#. {0} = KindOf(job)
+#: TrainingOverview.cs
+msgid "{0} plans"
+msgstr "{0}プラン"
+
+#. {0} = NameOf(TrainingAdvice.GoalOf(someone))
+#: TrainingOverview.cs
+msgid "Goal: {0}"
+msgstr "目標: {0}"
+
+#: TrainingOverview.cs
+msgid "All skills"
+msgstr "全スキル"
+
+#: TrainingOverview.cs
+msgid "Why"
+msgstr "理由"
+
+#: TrainingOverview.cs TrainingPlayers.cs
+msgid "Automatic training"
+msgstr "自動トレーニング"
+
+#. {0} = on, {1} = TrainingAuto.Trainers.Count + 1
+#: TrainingOverview.cs
+msgid "runs on every day that passes, {0} of {1} on"
+msgstr "日が進むたびに実行、{1}件中{0}件オン"
+
+#: TrainingOverview.cs TrainingPage.cs
+msgid "Auto"
+msgstr "自動"
+
+#: TrainingOverview.cs
+msgid "How"
+msgstr "方法"
+
+#: TrainingOverview.cs
+msgid "Last change"
+msgstr "前回の変更"
+
+#. {0} = KindOf(auto.Role)
+#: TrainingOverview.cs
+msgid "{0}, all players"
+msgstr "{0}、全選手"
+
+#: TrainingOverview.cs TrainingPlayers.cs
+msgid "Search"
+msgstr "検索"
+
+#: TrainingOverview.cs
+msgid "Map practice"
+msgstr "マップ練習"
+
+#: TrainingOverview.cs
+msgid "Locked, left alone by automatic training"
+msgstr "ロック中、自動トレーニングの対象外"
+
+#: TrainingOverview.cs
+msgid "banned"
+msgstr "BAN済み"
+
+#: TrainingOverview.cs
+msgid "A day"
+msgstr "1日"
+
+#. Column title, at most 24 letters
+#: TrainingOverview.cs WinRecord.cs
+msgid "Win chance"
+msgstr "勝利確率"
+
+#: TrainingOverview.cs
+msgid "not in the pool"
+msgstr "マッププール外"
+
+#. Option in the menu
+#: TrainingPage.cs
+msgid "New Training page"
+msgstr "新しいトレーニングページ"
+
+#. Explanation under an option
+#: TrainingPage.cs
+msgid "Recommends plans and says why, keeps them up to date by itself if you want, and shows all skills of a player side by side. Turn it off to get the game's own page back."
+msgstr "プランを推奨してその理由を示し、希望すれば自動で最新の状態に保ち、選手の全スキルを並べて表示します。オフにすると、ゲーム本来のページに戻ります。"
+
+#. Option in the menu
+#: TrainingPage.cs
+msgid "Training forecast"
+msgstr "トレーニング予測"
+
+#. Choice in the options menu, at most 28 letters
+#: TrainingPage.cs
+msgid "Words"
+msgstr "言葉"
+
+#. Choice in the options menu, at most 28 letters
+#: TrainingPage.cs
+msgid "Exact numbers"
+msgstr "正確な数値"
+
+#. Explanation under an option
+#: TrainingPage.cs
+msgid "How the Training page shows what a month brings. Exact numbers also give away how much a player can still grow, which the game keeps secret."
+msgstr "1か月の成果をトレーニングページでどう表示するかを決めます。正確な数値では、ゲームが秘密にしている選手の成長の余地もわかってしまいます。"
+
+#: TrainingPage.cs
+msgid "IGL"
+msgstr "IGL"
+
+#: TrainingPage.cs
+msgid "Entry"
+msgstr "エントリー"
+
+#: TrainingPage.cs
+msgid "Second AWPer"
+msgstr "2人目のAWPer"
+
+#: TrainingPage.cs
+msgid "No role yet"
+msgstr "ロール未定"
+
+#: TrainingPage.cs
+msgid "an IGL"
+msgstr "IGL"
+
+#: TrainingPage.cs
+msgid "an AWPer"
+msgstr "AWPer"
+
+#: TrainingPage.cs
+msgid "an entry player"
+msgstr "エントリー"
+
+#: TrainingPage.cs
+msgid "a lurker"
+msgstr "Lurker"
+
+#: TrainingPage.cs
+msgid "a support player"
+msgstr "Support"
+
+#: TrainingPage.cs
+msgid "a second AWPer"
+msgstr "2人目のAWPer"
+
+#: TrainingPage.cs
+msgid "a rifler"
+msgstr "Rifler"
+
+#: TrainingPage.cs
+msgid "this player"
+msgstr "この選手"
+
+#: TrainingPage.cs
+msgid "Psychologist"
+msgstr "心理学者"
+
+#: TrainingPage.cs
+msgid "Physiotherapist"
+msgstr "理学療法士"
+
+#: TrainingPage.cs
+msgid "Technical"
+msgstr "テクニック"
+
+#: TrainingPage.cs
+msgid "Mental"
+msgstr "メンタル"
+
+#: TrainingPage.cs
+msgid "Physical"
+msgstr "フィジカル"
+
+#: TrainingPage.cs
+msgid "technical"
+msgstr "テクニック"
+
+#: TrainingPage.cs
+msgid "mental"
+msgstr "メンタル"
+
+#: TrainingPage.cs
+msgid "physical"
+msgstr "フィジカル"
+
+#: TrainingPage.cs
+msgid "All-round"
+msgstr "オールラウンド"
+
+#: TrainingPage.cs
+msgid "Long career"
+msgstr "長いキャリア"
+
+#: TrainingPage.cs
+msgid "Hold"
+msgstr "維持"
+
+#: TrainingPage.cs
+msgid "Best for role"
+msgstr "ロールに最適"
+
+#: TrainingPage.cs
+msgid "Weakest skills"
+msgstr "最も弱いスキル"
+
+#: TrainingPage.cs
+msgid "Best for the role"
+msgstr "ロールに最適"
+
+#: TrainingPage.cs
+msgid "Fill empty plans"
+msgstr "空きを埋める"
+
+#: TrainingPage.cs
+msgid "Always the three weakest skills, also in your own plans."
+msgstr "常に最も弱い3つのスキルにします。自分で設定したプランも対象です。"
+
+#: TrainingPage.cs
+msgid "Always what is best for the role or the goal, also in your own plans."
+msgstr "常にロールまたは目標に最適なものにします。自分で設定したプランも対象です。"
+
+#: TrainingPage.cs
+msgid "Fills empty places, also in your own plans. The skills you chose stay."
+msgstr "空き枠を埋めます。自分で設定したプランも対象です。自分で選んだスキルは残ります。"
+
+#: TrainingPage.cs
+msgid "For my picks"
+msgstr "自チームのPICK用"
+
+#: TrainingPage.cs
+msgid "Lowest maps"
+msgstr "最も低いマップ"
+
+#: TrainingPage.cs
+msgid "Selected maps"
+msgstr "選択したマップ"
+
+#. {0} = until
+#: TrainingPage.cs
+msgid "Injured until {0}"
+msgstr "{0}まで怪我"
+
+#. {0} = until
+#: TrainingPage.cs
+msgid "Ill until {0}"
+msgstr "{0}まで病気"
+
+#. {0} = until
+#: TrainingPage.cs
+msgid "On vacation until {0}"
+msgstr "{0}まで休暇"
+
+#. {0} = until
+#: TrainingPage.cs
+msgid "At an event until {0}"
+msgstr "{0}までイベント"
+
+#: TrainingPage.cs
+msgid "Injured"
+msgstr "怪我"
+
+#: TrainingPage.cs
+msgid "Ill"
+msgstr "病気"
+
+#: TrainingPage.cs
+msgid "On vacation"
+msgstr "休暇中"
+
+#: TrainingPage.cs
+msgid "At an event"
+msgstr "イベント参加中"
+
+#: TrainingPage.cs
+msgid "Morale too low"
+msgstr "士気が低すぎる"
+
+#. {0} = lead, {1} = kind
+#: TrainingPage.cs
+msgid "{0}: {1} plans rest."
+msgstr "{0}: {1}プランは休止。"
+
+#. {0} = lead, {1} = kind, {2} = days
+#: TrainingPage.cs
+msgid "{0}: {1} plans rest for 1 day."
+msgid_plural "{0}: {1} plans rest for {2} days."
+msgstr[0] "{0}: {1}プランは{2}日間休止。"
+
+#. {0} = lead
+#. {0} = About(absence)
+#: TrainingPage.cs TrainingPlayers.cs
+msgid "{0}: every plan rests."
+msgstr "{0}: 全プランが休止。"
+
+#. {0} = lead, {1} = days
+#: TrainingPage.cs
+msgid "{0}: every plan rests for 1 day."
+msgid_plural "{0}: every plan rests for {1} days."
+msgstr[0] "{0}: 全プランが{1}日間休止。"
+
+#. {0} = what, {1} = come
+#: TrainingPage.cs
+msgid "No {0} plan yet: {1} fits best."
+msgid_plural "No {0} plan yet: {1} fit best."
+msgstr[0] "{0}プランなし: {1}が最適。"
+
+#. {0} = what, {1} = come
+#: TrainingPage.cs
+msgid "Empty {0} slot: {1} fits best."
+msgid_plural "Empty {0} slots: {1} fit best."
+msgstr[0] "{0}プランに空き枠: {1}が最適。"
+
+#: TrainingPage.cs
+msgid "The plan is from before the new role."
+msgstr "このプランは新しいロールになる前のものです。"
+
+#. {0} = come, {1} = leave
+#: TrainingPage.cs
+msgid "New role, old plan: {0} instead of {1}."
+msgstr "新しいロール、古いプラン: {1}の代わりに{0}。"
+
+#. {0} = spared
+#: TrainingPage.cs
+msgid "{0} declines more slowly then."
+msgid_plural "{0} decline more slowly then."
+msgstr[0] "これで{0}の低下が遅くなります。"
+
+#. {0} = come, {1} = spared
+#: TrainingPage.cs
+msgid "{0}: {1} declines more slowly then."
+msgid_plural "{0}: {1} decline more slowly then."
+msgstr[0] "{0}: これで{1}の低下が遅くなります。"
+
+#. {0} = full
+#: TrainingPage.cs
+msgid "{0} is full at 20."
+msgid_plural "{0} are full at 20."
+msgstr[0] "{0}は上限の20です。"
+
+#. {0} = come, {1} = full
+#: TrainingPage.cs
+msgid "{0}: {1} is full at 20."
+msgid_plural "{0}: {1} are full at 20."
+msgstr[0] "{0}: {1}は上限の20です。"
+
+#. {0} = name
+#: TrainingPage.cs
+msgid "It fits the goal {0} better."
+msgid_plural "They fit the goal {0} better."
+msgstr[0] "目標「{0}」により合っています。"
+
+#. {0} = come, {1} = name, {2} = leave
+#: TrainingPage.cs
+msgid "{0} fits the goal {1} better than {2}."
+msgid_plural "{0} fit the goal {1} better than {2}."
+msgstr[0] "{0}は{2}より目標「{1}」に合っています。"
+
+#. {0} = forRole
+#: TrainingPage.cs
+msgid "It counts most for {0}."
+msgstr "{0}にとって最も重要です。"
+
+#. {0} = come, {1} = leave, {2} = forRole
+#: TrainingPage.cs
+msgid "{0} instead of {1}: it counts most for {2}."
+msgstr "{1}の代わりに{0}: {2}にとって最も重要です。"
+
+#. {0} = forRole
+#: TrainingPage.cs
+msgid "It counts more for {0}."
+msgid_plural "They count more for {0}."
+msgstr[0] "{0}にとってより重要です。"
+
+#. {0} = come, {1} = forRole, {2} = leave
+#: TrainingPage.cs
+msgid "{0} counts more for {1} than {2}."
+msgid_plural "{0} count more for {1} than {2}."
+msgstr[0] "{1}には{0}が{2}より重要です。"
+
+#. {0} = productivity
+#: TrainingPage.cs
+msgid "{0} speeds up all training."
+msgstr "{0}は全トレーニングを速めます。"
+
+#. {0} = come, {1} = leave, {2} = productivity
+#: TrainingPage.cs
+msgid "{0} instead of {1}: {2} speeds up all training."
+msgstr "{1}の代わりに{0}: {2}は全トレーニングを速めます。"
+
+#: TrainingPage.cs
+msgid "Better over the next half year."
+msgstr "今後半年間ではこちらが上です。"
+
+#. {0} = come, {1} = leave
+#: TrainingPage.cs
+msgid "{0} instead of {1}: better over the next half year."
+msgstr "{1}の代わりに{0}: 今後半年間ではこちらが上です。"
+
+#. {0} = until
+#: TrainingPage.cs
+msgid "away until {0}"
+msgstr "{0}まで不在"
+
+#: TrainingPage.cs TrainingPlayers.cs
+msgid "away"
+msgstr "不在"
+
+#: TrainingPage.cs
+msgid "from tomorrow"
+msgstr "明日から"
+
+#. {0} = day, {1} = note.Count
+#: TrainingPage.cs
+msgid "{0}, 1 map"
+msgid_plural "{0}, {1} maps"
+msgstr[0] "{0}、{1}マップ"
+
+#. {0} = day, {1} = note.Count
+#: TrainingPage.cs
+msgid "{0}, 1 plan"
+msgid_plural "{0}, {1} plans"
+msgstr[0] "{0}、{1}プラン"
+
+#. {0} = 0.2
+#: TrainingPage.cs
+msgid "Fast: {0} or more in a month"
+msgstr "速い: 1か月で{0}以上"
+
+#. {0} = 0.1
+#: TrainingPage.cs
+msgid "Steady: from {0} in a month"
+msgstr "着実: 1か月で{0}から"
+
+#. {0} = 0.02
+#: TrainingPage.cs
+msgid "Slow: from {0} in a month"
+msgstr "遅い: 1か月で{0}から"
+
+#: TrainingPage.cs
+msgid "Holds: hardly any change in a month"
+msgstr "維持: 1か月でほとんど変化なし"
+
+#: TrainingPage.cs
+msgid "Declines: it loses more in a month than it gains"
+msgstr "低下: 1か月で増加より減少が多い"
+
+#. {0} = -0.025
+#: TrainingPage.cs
+msgid "Declines fast: {0} or worse in a month"
+msgstr "急低下: 1か月で{0}以下"
+
+#: TrainingPage.cs TrainingPlayers.cs
+msgid "Value"
+msgstr "値"
+
+#: TrainingPage.cs TrainingPlayers.cs
+msgid "For the role"
+msgstr "重要度"
+
+#: TrainingPage.cs
+msgid "in"
+msgstr "追加"
+
+#: TrainingPage.cs
+msgid "out"
+msgstr "外す"
+
+#: TrainingPage.cs
+msgid "protected"
+msgstr "保護"
+
+#. {0} = more
+#: TrainingPage.cs
+msgid "and 1 more skill"
+msgid_plural "and {0} more skills"
+msgstr[0] "ほかスキル{0}個"
+
+#: TrainingPage.cs
+msgid "your main team needs five players before maps can be practised"
+msgstr "マップを練習するには、メインスカッドに選手が5人必要です"
+
+#. {0} = gain
+#: TrainingPage.cs
+msgid "tick up to three maps to practise; a practised map gains {0} a day before its loss"
+msgstr "練習するマップを3つまでチェック。練習したマップは1日に{0}上昇 (減少分を引く前)"
+
+#: TrainingPage.cs
+msgid "tick up to three maps to practise"
+msgstr "練習するマップを3つまでチェック"
+
+#. {0} = gain
+#: TrainingPage.cs
+msgid "your picks first, then the lowest maps; a practised map gains {0} a day before its loss"
+msgstr "自チームのPICKが先、次に最も低いマップ。練習したマップは1日に{0}上昇 (減少分を引く前)"
+
+#: TrainingPage.cs
+msgid "your picks first, then the lowest maps"
+msgstr "自チームのPICKが先、次に最も低いマップ"
+
+#. {0} = gain
+#: TrainingPage.cs
+msgid "the three lowest maps are practised each day; a practised map gains {0} a day before its loss"
+msgstr "最も低い3マップを毎日練習。練習したマップは1日に{0}上昇 (減少分を引く前)"
+
+#: TrainingPage.cs
+msgid "the three lowest maps are practised each day"
+msgstr "最も低い3マップを毎日練習"
+
+#. {0} = gain
+#: TrainingPage.cs
+msgid "tick any maps, the three lowest in the pool are practised each day; a practised map gains {0} a day before its loss"
+msgstr "好きなマップをチェック、そのうちマッププール内の最も低い3つを毎日練習。練習したマップは1日に{0}上昇 (減少分を引く前)"
+
+#: TrainingPage.cs
+msgid "tick any maps, the three lowest in the pool are practised each day"
+msgstr "好きなマップをチェック、そのうちマッププール内の最も低い3つを毎日練習"
+
+#. {0} = MapPractice.Average
+#: TrainingPage.cs
+msgid "<b><color=#ffffff>|</color></b> your average, {0}%"
+msgstr "<b><color=#ffffff>|</color></b> 自チームの平均、{0}%"
+
+#: TrainingPlayers.cs
+msgid "You have no players yet."
+msgstr "まだ選手がいません。"
+
+#: TrainingPlayers.cs
+msgid "Starters"
+msgstr "スタメン"
+
+#: TrainingPlayers.cs
+msgid "Bench"
+msgstr "ベンチ"
+
+#: TrainingPlayers.cs
+msgid "Tips"
+msgstr "推奨"
+
+#: TrainingPlayers.cs
+msgid "injured"
+msgstr "怪我"
+
+#: TrainingPlayers.cs
+msgid "ill"
+msgstr "病気"
+
+#: TrainingPlayers.cs
+msgid "low morale"
+msgstr "士気が低い"
+
+#: TrainingPlayers.cs
+msgid "growing"
+msgstr "成長中"
+
+#: TrainingPlayers.cs
+msgid "declining"
+msgstr "低下中"
+
+#: TrainingPlayers.cs
+msgid "holding"
+msgstr "維持"
+
+#: TrainingPlayers.cs
+msgid "Change in a month without days off, after decay. Ticks count from tomorrow."
+msgstr "休みなしの場合の1か月の変化、減少分を引いた後です。チェックは明日から反映されます。"
+
+#: TrainingPlayers.cs
+msgid "A month"
+msgstr "1か月"
+
+#: TrainingPlayers.cs
+msgid "If ticked"
+msgstr "チェック時"
+
+#: TrainingPlayers.cs
+msgid "nobody, trains alone at half speed"
+msgstr "担当なし、半分の速度で自主トレーニング"
+
+#. {0} = FullName(trainer), {1} = until
+#: TrainingPlayers.cs
+msgid "{0}, away until {1}"
+msgstr "{0}、{1}まで不在"
+
+#. {0} = FullName(trainer)
+#: TrainingPlayers.cs
+msgid "{0}, away"
+msgstr "{0}、不在"
+
+#. {0} = Training.PlanSize, {1} = Training.PlanSize
+#: TrainingPlayers.cs
+msgid "{0} of {1}, untick one first"
+msgstr "{0}/{1}、先に1つ外してください"
+
+#. {0} = MoodOf(player)
+#: TrainingPlayers.cs
+msgid "Active, {0}"
+msgstr "活動中、{0}"
+
+#: TrainingPlayers.cs
+msgid "crushed"
+msgstr "絶望"
+
+#: TrainingPlayers.cs
+msgid "burnt out"
+msgstr "燃え尽き"
+
+#: TrainingPlayers.cs
+msgid "irritated"
+msgstr "イライラ"
+
+#: TrainingPlayers.cs
+msgid "depressed"
+msgstr "落ち込み"
+
+#: TrainingPlayers.cs
+msgid "nervous"
+msgstr "緊張"
+
+#: TrainingPlayers.cs
+msgid "focused"
+msgstr "集中"
+
+#: TrainingPlayers.cs
+msgid "happy"
+msgstr "上機嫌"
+
+#: TrainingPlayers.cs
+msgid "motivated"
+msgstr "意欲的"
+
+#: TrainingPlayers.cs
+msgid "charged"
+msgstr "気合十分"
+
+#: TrainingPlayers.cs
+msgid "calm"
+msgstr "冷静"
+
+#: TrainingPlayers.cs
+msgid "Starting five"
+msgstr "スタメン5人"
+
+#: TrainingPlayers.cs
+msgid "Fully grown"
+msgstr "成長しきった"
+
+#: TrainingPlayers.cs
+msgid "A little room to grow"
+msgstr "成長の余地が少しある"
+
+#: TrainingPlayers.cs
+msgid "Much room to grow"
+msgstr "成長の余地が大きい"
+
+#: TrainingPlayers.cs
+msgid "Goal"
+msgstr "目標"
+
+#: TrainingPlayers.cs
+msgid "Lock: automatic training leaves this player alone"
+msgstr "ロック: 自動トレーニングはこの選手を変更しません"
+
+#: TrainingPlayers.cs
+msgid "The skills that count for a player without a role."
+msgstr "ロールのない選手にとって重要なスキルです。"
+
+#: TrainingPlayers.cs
+msgid "Endurance and Productivity first, and then the role."
+msgstr "まず持久力と生産性、次にロールです。"
+
+#: TrainingPlayers.cs
+msgid "Loses as little as possible of what counts for the role."
+msgstr "ロールにとって重要なものの低下をできるだけ抑えます。"
+
+#: TrainingPlayers.cs
+msgid "The skills whose training adds most to the rating in this role."
+msgstr "鍛えるとこのロールでのレーティングが最も上がるスキルです。"
+
+#: TrainingPlayers.cs
+msgid "Suggested plan"
+msgstr "推奨プラン"
+
+#. {0} = all.Count
+#: TrainingPlayers.cs
+msgid "1 change"
+msgid_plural "{0} changes"
+msgstr[0] "変更{0}件"
+
+#. {0} = InSentence(next.Trainer!.Value)
+#: TrainingPlayers.cs
+msgid "Show the {0} plan"
+msgstr "{0}プランを表示"
+
+#. {0} = others[0]
+#: TrainingPlayers.cs
+msgid "{0} plan is right as it is."
+msgstr "{0}プランは今のままで問題なし。"
+
+#. {0} = others[0], {1} = others[1]
+#: TrainingPlayers.cs
+msgid "{0} and {1} plans are right as they are."
+msgstr "{0}プランと{1}プランは今のままで問題なし。"
+
+#: TrainingPlayers.cs
+msgid "What training brought"
+msgstr "トレーニングの成果"
+
+#: TrainingPlayers.cs
+msgid "Recorded from today. The first changes show up in a few days."
+msgstr "今日から記録しています。最初の変化は数日後に表示されます。"
+
+#: TrainingPlayers.cs
+msgid "Skill"
+msgstr "スキル"
+
+#: TrainingPlayers.cs
+msgid "Then"
+msgstr "当時"
+
+#: TrainingPlayers.cs
+msgid "Today"
+msgstr "今日"
+
+#: TrainingPlayers.cs
+msgid "Change"
+msgstr "変化"
 
 #. Title of a window
 #: Welcome.cs
@@ -4361,11 +5848,6 @@ msgstr "ゲームの勝利確率と実際の結果を比べるには{1}試合が
 #: WinRecord.cs
 msgid "Your main team's matches since {0}. Expected is how many wins the game's chances add up to. A few matches can be far off by luck alone."
 msgstr "{0}以降のメインスカッドの試合です。「予想勝利数」は、ゲームの勝利確率を合計した勝利数です。試合数が少ないと、運だけで大きくずれることがあります。"
-
-#. Column title, at most 24 letters
-#: WinRecord.cs
-msgid "Win chance"
-msgstr "勝利確率"
 
 #. Column title
 #: WinRecord.cs
