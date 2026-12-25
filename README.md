@@ -96,6 +96,9 @@ Almost every part has its own option under **Settings → Quality**. Nothing is 
 - **Player pages and a Hall of fame:** their seasons, awards and biggest titles, the best players of your career and every year's top 20.
 - **Larger emails about the yearly top 20:** each player's whole season, with trophies, results and rankings.
 - **An email when a player retires:** a look back at their seasons, clubs, trophies and awards. It comes for anyone who ever played for your club, players you starred in Scouting and a few big names.
+- **News as articles:** transfers, benchings, rumours, retirements and more, with a headline and the facts. Farewell articles for players who leave are off until you turn them on.
+- **Less news from far away:** at the start, other clubs only make the news if they are in the top 10 or within 10 ranks of yours. The Mail page changes that.
+- **Modes and a code to share:** set many options at once, see every change first and undo it. Or give a friend your options as a short code.
 - **Warnings in time:** a player who comes back from loan to a full squad, a staff contract that ends, or a retirement announced before you sign someone.
 - **Ratings closer to HLTV's:** 1.00 is average, and deaths count.
 - **Your ranking as a graph:** the last year on Home, next to the ten teams around you.

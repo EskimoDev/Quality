@@ -25,6 +25,8 @@ Every automatic answer starts on "Ask me", which keeps the game's normal prompt,
 
 A mode sets many options at once. You see every change in a list first, and nothing happens until you press **Apply**. **Undo** takes back the last mode or code, also after a restart.
 
+![The Modes page](assets/modes.png)
+
 | Mode | What it is for |
 |---|---|
 | Off | The game almost as it comes. The menu stays |
@@ -315,6 +317,8 @@ The ranking graph there has no lines about the stages of a Major, the teams just
 | Loan watch | Your players on loan at other clubs and the ones you have on loan, with the club, matches played and EMTV rating there, the change in all trainable skills added up, and the day the loan ends. That day is red and says "no seat" if your player comes back within 14 days to a full squad. Worked out once a day, without qualifiers and scrims. Numbers from fewer than five maps are grey. The game doesn't keep what the skills were, so a loan that is already running counts from the first day the panel is on. Click a row to open the player. Hidden while there are no loans, but on an arranged Home it keeps its place and says so. Off from the start |
 
 ## Mail
+
+![A news email as an article](assets/news-article.png)
 
 | Option | What it does |
 |---|---|
