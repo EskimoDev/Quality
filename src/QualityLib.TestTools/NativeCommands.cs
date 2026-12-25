@@ -60,7 +60,7 @@ internal static class NativeCommands
         {
             var wanted = string.Join(' ', a);
             var target = BuiltInCommands.Active<RectTransform>().FirstOrDefault(r => r.name == wanted)
-                ?? BuiltInCommands.Active<StatusTooltip>().FirstOrDefault(t => t._statusText == wanted)?.GetComponent<RectTransform>();
+                ?? BuiltInCommands.Active<StatusTooltip>().FirstOrDefault(t => t._statusText?.Replace('\n', ' ') == wanted)?.GetComponent<RectTransform>();
             if (target == null) Fail("there is no such object on screen");
             ExecuteEvents.ExecuteHierarchy(target!.gameObject, new PointerEventData(EventSystem.current), ExecuteEvents.pointerEnterHandler);
         });

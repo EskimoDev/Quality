@@ -533,8 +533,8 @@ public static partial class NativeUi
         var rect = Ui.Empty(into, "Bubble");
         var box = Panel(rect);
         Ui.Fill(box.Rect, 0f);
-        // The game's box alone is see-through.
-        if (box.IsNative) Ui.Layer(rect, "Dark", null!, Look.WindowLow with { a = 0.97f }).SetAsFirstSibling();
+        // The game's box alone is see-through, and so is a dark layer of 97%: white text under it still shows.
+        if (box.IsNative) Ui.Layer(rect, "Dark", null!, Look.WindowLow with { a = 1f }).SetAsFirstSibling();
         var inside = Ui.Empty(rect, "Content");
         var panel = new Panel(inside, width - 2f * pad);
         draw(panel);
