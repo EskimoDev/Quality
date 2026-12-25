@@ -5,7 +5,7 @@ nav_order: 2
 
 # Options for players
 
-Open **Settings**, then **Quality**. Mods are listed on the left, and Quality has eleven pages: Skip day, Tournaments, Cheats, Hotkeys, Speed, Home, Mail, Contracts, Ratings, Training and Look.
+Open **Settings**, then **Quality**. Mods are listed on the left, and Quality has twelve pages: Modes, Skip day, Tournaments, Cheats, Hotkeys, Speed, Home, Mail, Contracts, Ratings, Training and Look.
 
 Press Escape to close the menu or a window, including the skip summary. If a list is open, Escape closes just the list. While typing or choosing a key, it cancels the edit.
 
@@ -20,6 +20,26 @@ Every automatic answer starts on "Ask me", which keeps the game's normal prompt,
 - **Keep asking me** changes nothing, and neither does closing the message.
 
 **Languages:** the menu, pages and emails follow the language you picked in the game. The translations were made by a machine, so [corrections are welcome](correct-a-translation).
+
+## Modes
+
+A mode sets many options at once. You see every change in a list first, and nothing happens until you press **Apply**. **Undo** takes back the last mode or code, also after a restart.
+
+| Mode | What it is for |
+|---|---|
+| Off | The game almost as it comes. The menu stays |
+| Minimal | Faster pages, fixes and warnings |
+| Skip-day | Minimal, and the answers that cost nothing are given for you |
+| Recommended | How Quality starts |
+| Max | Everything on, but no cheats and no answers that cost money |
+
+- No mode spends money, signs, sells, deletes or turns on a cheat. Your keys and your Home layout stay.
+- **Skip-day** and **Max** keep every answer you chose on Skip day and Tournaments, with its limits, and only fill in those still on "Ask me". **Delete read emails** and **Show a summary** stay as you set them too. **Off**, **Minimal** and **Recommended** put the answers back to "Ask me". The limits stay for when you choose the answer again.
+- **Off** also switches off automatic maps in the open career, if you turned them on there. Your other careers keep their own answer. To get the maps back, press **Undo** with that career open. Pressed anywhere else, it takes back the rest and waits for that career.
+- **Off** has no switch for two small things: the back button still skips the extra step after a skip, and Quality still counts how often you really win.
+- **Create a code** puts the options you changed into a short text for a friend. It never has names, clubs or careers in it. Answers that cost something and cheats are only added if you tick them. If you arrange Home yourself, your Home layout is added too, unless you take out the tick. Panels of other mods are left out of it.
+- **Paste a code** reads such a text from the clipboard and shows what it would change. Answers that cost something and cheats only count if you tick them there. Undo switches a cheat off again, but what it changed in your career, such as morale, stays. A code with any mistake is refused as a whole.
+- **Use their Home layout** has a tick of its own in that window. It replaces your own arrangement, switches on the panels it needs and takes over the other options of the Home page. Your panels from other mods stay, in a free place if theirs is taken. The window says which ones have no room. If the code has no layout, the tick is **Use their Home options** and your layout stays. Without the tick, your Home stays as it is.
 
 ## Skip day
 
@@ -99,7 +119,11 @@ The totals show what you pay now and what you'd pay if every selected offer went
 
 **Send offers** starts the game's normal talks and lists anyone it left out. You start with nobody ticked, and closing the window sends nothing. Replies can arrive together or on different days. Sending an offer has no immediate effect on morale. A refusal can put new talks on hold for a while.
 
+**Contracts button** on the Contracts page takes the button and the entry in the right-click menu away. The window still opens from the page.
+
 ## Faults of the game that are fixed
+
+**Fixes for the game** on the Speed page switches these off, except for the three that have an option of their own: Loan return warnings, One save per match and Faster Scouting.
 
 - Closing your academy uses all five of its budgets first. Your club's operating budget covers any shortfall, and any money left goes to your club's unallocated budget.
 - Your main team's tournament MVP counts toward the sponsor goal even if they are benched or away when the tournament ends.
@@ -198,6 +222,7 @@ These make the game itself faster.
 | Faster trophy boards | A club's details open quickly in a long career. The first time still takes a few seconds. On from the start |
 | Faster Scouting | Opening or filtering Scouting ranks each team once, not again for each of its players. After a search, filter or sort, the rows are drawn once and not twice. Prices stay the same. On from the start |
 | Skip the intro | Goes straight to the main menu when the game starts. Off from the start |
+| Fixes for the game | Puts right some [faults of the game](#faults-of-the-game-that-are-fixed). On from the start |
 
 ![The Speed page](assets/menu-speed.png)
 

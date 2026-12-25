@@ -572,11 +572,11 @@ internal static class HomeEditorTests
         Same(0, _clicked, "clicks that reached a panel while editing");
         Check(!Named(HomePanels.TabMark).Any(IsSeen), "the tabs of the ranking show while editing");
 
-        var day = GlobalValues.CurrentDate.Ticks;
+        var day = GlobalValues.CurrentDate.Date;
         CalendarController.Instance.ClickContinue(false);
         CalendarController.Instance.ClickContinue(true);
         yield return Wait.Pause(0.5f);
-        Check(!CalendarController.Instance.IsDayInProgress && GlobalValues.CurrentDate.Ticks == day, "a day began while editing");
+        Check(!CalendarController.Instance.IsDayInProgress && GlobalValues.CurrentDate.Date == day, "a day began while editing");
 
         Set(Mod, "Page hotkeys:Enabled", true);
         Set(Mod, "Page hotkeys:Mail", KeyCode.F2);
@@ -614,7 +614,7 @@ internal static class HomeEditorTests
         GamePages.Open("home");
         yield return PageReady("home", 0.5f);
         foreach (var wait in ComingUpTests.NextDay()) yield return wait;
-        Check(GlobalValues.CurrentDate.Ticks > day, "no day passed after editing");
+        Check(GlobalValues.CurrentDate.Date > day, "no day passed after editing");
     }
 
     private static IEnumerable<Wait> ManyCards((float[] Middles, float Top) columns)

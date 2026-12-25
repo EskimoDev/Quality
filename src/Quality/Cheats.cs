@@ -199,11 +199,17 @@ internal sealed class Cheats
         .OnClosed(() =>
         {
             _result = "";
-            var points = (_on.Value, _pointsMain.Value, _pointsAcademy.Value);
-            if (points == _applied) return;
-            _applied = points;
-            Career.RefreshRanking();
+            RefreshPoints();
         });
+
+    /// <summary>Works the ranking out again if the points for it have changed. Not for every step of a slider, because it takes a moment.</summary>
+    internal void RefreshPoints()
+    {
+        var points = (_on.Value, _pointsMain.Value, _pointsAcademy.Value);
+        if (points == _applied) return;
+        _applied = points;
+        Career.RefreshRanking();
+    }
 
     private static string Points(int points) => points == 0 ? T("Off") : points.ToString("N0");
 

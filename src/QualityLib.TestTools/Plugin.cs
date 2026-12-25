@@ -114,6 +114,7 @@ public sealed class Plugin : BasePlugin
         TranslationTests.Register();
         SmallFixTests.Register();
         WelcomeTests.Register();
+        ModesTests.Register();
         SharedFunctionTests.Register();
         RareBugTests.Register();
         GamePartsTests.Register();

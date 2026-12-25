@@ -80,7 +80,7 @@ internal static class TrainingPageTests
         catch (TargetInvocationException e) when (e.InnerException != null) { throw new TestFailed($"{type}.{method} failed: {e.InnerException}"); }
     }
 
-    private static T Read<T>(object from, string property) => (T)(from.GetType().GetProperty(property, Any) ?? throw new TestFailed($"{from.GetType().Name}.{property} is gone")).GetValue(from)!;
+    internal static T Read<T>(object from, string property) => (T)(from.GetType().GetProperty(property, Any) ?? throw new TestFailed($"{from.GetType().Name}.{property} is gone")).GetValue(from)!;
 
     /// <summary>
     /// Gives the Training page the notes of a career in which nobody has touched it, or a copy of the present ones. Run what this returns to put

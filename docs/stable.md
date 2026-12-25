@@ -73,7 +73,7 @@ Not covered: the game's own types, such as `DataTeam`, what a game update breaks
 - `Ratings.InTournaments`
 - `TeamStats`: everything
 - `Rankings`: `History` and `Preview`, with `RankingMonth` and `Outlook`
-- `HomePanels`, `HomeColumn` and `MatchPanels`: everything except `HomePanels.AddInsteadOfOrganization`, `HomePanels.AddRankingTab`, `HomePanels.Arrange`, `HomePanels.DrawFinal`, `HomePanels.Edit`, `HomePanels.CanEdit` and what has a `HomeSize`
+- `HomePanels`, `HomeColumn` and `MatchPanels`: everything except `HomePanels.AddInsteadOfOrganization`, `HomePanels.AddRankingTab`, `HomePanels.Arrange`, `HomePanels.DrawFinal`, `HomePanels.Edit`, `HomePanels.CanEdit`, `HomePanels.Placed`, `HomePanels.Scrolls`, `HomePanels.RefreshOnce` and what has a `HomeSize`
 - `Panel`: `Table`, `Row`, `Numbers`, `Bars`, `Graph`, `Note`, `Button` and `Space`
 - `Column`, `Tone` and `Cell`: everything except `Cell.Number`, `Cell.Below`, `Cell.Ink`, `Cell.Flag`, `Cell.TournamentLogo`, `Cell.Honour` and `Cell.Portrait`
 
@@ -95,7 +95,7 @@ These are new, or Quality doesn't use them itself, so they are less proven. You 
 - **[Key events on Home](events#add-a-line-to-key-events-on-home)** `KeyEvents.Add`
 - **[Sizes on Home](stats#sizes-on-a-home-that-players-arrange):** `HomePanels.Add` with sizes, `HomePanels.Room` and `HomeSize`
 - **[Waiting for a free page](menu#hotkeys-and-screen-buttons):** `GamePages.WhenFree`
-- **Panels in the menu, and newer parts of a window:** `MenuPage.Panel`, `WindowAction`, `StatusWithTone` and `Choices`
+- **Panels in the menu, and newer parts of a window:** `MenuPage.Panel`, `WindowAction`, `StatusWithTone`, `Choices`, `LastButton`, `OnOpened`, and `Toggle` for a value you store yourself
 - **[The scout's report](career#overriding-the-games-decisions):** `ScoutReports.LeftOut`
 - **Newer parts of a panel:** `SortedTable`, `Sorting`, `Cell.Number`, `BarChart`, `Rows`, `CheckRow`, `Buttons`, `Graph` with `GraphPoint`, `StatBars` and `StatLines` with `StatBar`, `Timeline` with `TimelineRow`, `TimelineBar` and `TimelineLegend`, `Profile`, `Trophies`, `Photos`, `Faces`, `Tabs`, `Results` with `MatchResult`, `Dropdown`, `Dropdowns`, `Card`, `Columns`, `Scroll`, `ScrollingTable`, `LongTable` with `LongRow`, `Tiles`, `Versus` with `VersusBar`, `Box`, `DrawIn`, `Cell.Flag`, `Cell.TournamentLogo`, `Cell.Honour`, `Cell.Below` and `Cell.Ink`
 - **[Your own part in a game page](stats#in-place-of-a-part-of-the-games-pages):** `GameParts`, `GamePart` with `Training` and `FilledPart` with `AskedFor`, and `GamePages.OpenPlayerStatistics`
@@ -115,13 +115,13 @@ These are new, or Quality doesn't use them itself, so they are less proven. You 
 
 Quality uses only what is public, so a few things are public just for that. They can change in any version. Leave them alone in your own mod.
 
-- **Switches Quality sets from its own pages:** everything in `Speed`, `Ratings.OnGamePages`, `Negotiations.FillCounterOffers`, `TransferNews`, `TopPlayerEmails.Draw` with `TopPlayerCard`, `TopPlayerEmails.ShowRating`, `Hotkeys.TabBetweenFields`, and changing `Look.Style`. There is one of each for the whole game, so two mods would undo each other's choice
+- **Switches Quality sets from its own pages:** everything in `Speed`, `GameFixes.On`, `Ratings.OnGamePages`, `Negotiations.FillCounterOffers`, `TransferNews`, `TopPlayerEmails.Draw` with `TopPlayerCard`, `TopPlayerEmails.ShowRating`, `Hotkeys.TabBetweenFields`, and changing `Look.Style`. There is one of each for the whole game, so two mods would undo each other's choice
 - **News as articles:** `NewsEmails.Read` and `Hold` with `NewsEmail` and `NewsKind`, and `TransferNews.Keep`. Only one mod can read them or choose which arrive
 - **The Contracts window:** `ContractRenewals` and everything in it
 - **Organization on Home:** `HomePanels.AddInsteadOfOrganization` and `Cell.Portrait`. Only one panel can be in that place
 - **Tabs beside the ranking on Home:** `HomePanels.AddRankingTab`
-- **Home that players arrange:** `HomePanels.Arrange`, `HomePanels.Edit` and `HomePanels.CanEdit`. Only one mod can turn it on, and the form of a saved layout may still change
+- **Home that players arrange:** `HomePanels.Arrange`, `HomePanels.Edit`, `HomePanels.CanEdit`, `HomePanels.Scrolls`, and `HomePanels.Placed` with `HomePlace`. Only one mod can turn it on, and the form of a saved layout may still change
 - **The MVP below a final on Home:** `HomePanels.DrawFinal` with `HomeFinal`. Only one mod can draw it
-- **Small helpers:** `Panel.Picture` (use [`NativeUi.Picture`](native#pictures-and-player-cards) in your own mod), `GamePages.Current`, `GamePages.IsCovered`, `GamePages.Refresh`, `Invitations.BothTeamsMayEnter`, `Money.NameOf`, `OnlyIf.IsSet` and `OnlyIf.Holds`
+- **Small helpers:** `Panel.Picture` (use [`NativeUi.Picture`](native#pictures-and-player-cards) in your own mod), `GamePages.Current`, `GamePages.IsCovered`, `GamePages.Refresh`, `HomePanels.RefreshOnce`, `Invitations.BothTeamsMayEnter`, `Money.NameOf`, `OnlyIf.IsSet` and `OnlyIf.Holds`
 
 `CareerFile` and `Plugin.Load` are public only because C# and the loader need them to be.

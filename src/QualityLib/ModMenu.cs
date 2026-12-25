@@ -66,9 +66,10 @@ public sealed class MenuPage
 {
     internal readonly List<MenuRow> Rows = new();
     internal readonly HashSet<ConfigFile> Files = new();
-    internal Action? Changed, Closed, Reset;
+    internal Action? Opened, Changed, Closed, Reset;
     internal Func<(string Text, Tone? Tone)>? StatusText;
     internal (string Caption, Action Run, Func<bool> Enabled)? FooterAction;
+    internal (string Caption, Action Run)? Last;
 
     internal readonly List<MenuPage> SubPages = new();
     internal readonly MenuPage? Parent;
@@ -187,6 +188,9 @@ public sealed class MenuPage
     public MenuPage Toggle(string label, ConfigEntry<bool> setting, string help = "") =>
         Add(new ToggleRow(label, help, () => setting.Value, v => setting.Value = v)).Uses(setting);
 
+    /// <summary>An on/off switch whose value you store yourself.</summary>
+    public MenuPage Toggle(string label, Func<bool> get, Action<bool> set, string help = "") => Add(new ToggleRow(label, help, get, set));
+
     /// <summary>A slider for whole numbers.</summary>
     /// <param name="show">Turns the value into the text shown beside the slider, such as v => $"{v}%".</param>
     public MenuPage Slider(string label, ConfigEntry<int> setting, int min, int max, Func<int, string>? show = null, string help = "") =>
@@ -232,6 +236,16 @@ public sealed class MenuPage
     public MenuPage Key(string label, ConfigEntry<UnityEngine.KeyCode> setting, string help = "") =>
         Add(new KeyRow(label, help, () => setting.Value, key => setting.Value = key)).Uses(setting);
 
+    /// <summary>
+    /// Runs each time the player opens this page, before it is drawn. Fill the page again here if its rows depend on something that changes
+    /// elsewhere. It doesn't run when an open page is only drawn again.
+    /// </summary>
+    public MenuPage OnOpened(Action run)
+    {
+        Opened += run;
+        return this;
+    }
+
     /// <summary>Runs after the player changes anything on this page.</summary>
     public MenuPage OnChanged(Action run)
     {
@@ -265,6 +279,17 @@ public sealed class MenuPage
     {
         if (!IsWindow) throw new InvalidOperationException("Use a button row on an options page.");
         FooterAction = (caption, run, enabled);
+        return this;
+    }
+
+    /// <summary>
+    /// Gives the last button of a window something else to do than close it, such as "Cancel" that goes back to a page. The cross and Escape
+    /// still close the window.
+    /// </summary>
+    public MenuPage LastButton(string caption, Action run)
+    {
+        if (!IsWindow) throw new InvalidOperationException("The last button of an options page is always Close.");
+        Last = (caption, run);
         return this;
     }
 

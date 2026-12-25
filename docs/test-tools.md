@@ -151,6 +151,7 @@ state
 | `training overview`, `training players [player]`, `training maps` | Open that tab of Quality's Training page, with this player |
 | `training example` | Give the club an ordinary team to look at there: a bench of two, an academy, skills from 8 to 18, an empty slot, a skill at 20, a player without a plan, one who is injured, and a physiotherapist on vacation. It changes the open career, but doesn't save it |
 | `trainingfacts`, `trainingfacts plans [days]` | Show each skill of the main five with its weight for the role and what a month brings, now and in a plan, what to expect of each map, and how long the automatic training takes before a day with everything on. With `plans`, measure what different plans do to some players' ratings over 180 days or that many, and put everything back |
+| `modespage page`, `confirm`, `share`, `paste`, `damaged` or `newer` | Open Quality's page Modes or one of its windows, without changing an option |
 | `unrest` | Give your players every reason to complain, and count who does |
 | `bid <fee>`, `wage <wage> <months>`, `sign`, `target` | Sign one player step by step, over several days |
 | `deals` | List open offers, agreed moves and the newest emails |

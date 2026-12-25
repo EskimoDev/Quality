@@ -294,7 +294,8 @@ internal static class QualityTests
     private static void ResetCoversAll()
     {
         var known = ModMenu.Pages.Where(p => p.ModId == Quality).SelectMany(p => p.SubPages.Append(p)).SelectMany(p => p.Settings).Select(s => s.Definition).ToHashSet();
-        var missing = Tests.ConfigOf(Quality).Select(s => s.Key).Where(k => !known.Contains(k)).ToList();
+        // The page Modes has no Reset page. What it keeps is only for its own Undo.
+        var missing = Tests.ConfigOf(Quality).Select(s => s.Key).Where(k => !known.Contains(k) && k.Key != "ModesUndo").ToList();
         Check(missing.Count == 0, "Reset page forgets " + string.Join(", ", missing.Select(m => $"{m.Section}: {m.Key}")));
     }
 

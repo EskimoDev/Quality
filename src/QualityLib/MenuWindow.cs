@@ -145,7 +145,9 @@ internal sealed class MenuWindow
         _shade.SetAsLastSibling();
         _box.sizeDelta = new Vector2(Width, _tall);
 
-        var (close, closeText) = Ui.Button(_box, "Close", T("Close"), Ui.Kind.Main, Close);
+        var (close, closeText) = page?.Last is { } last
+            ? Ui.Button(_box, "Close", Translations.Of(page.ModId).Text(last.Caption), Ui.Kind.Main, last.Run)
+            : Ui.Button(_box, "Close", T("Close"), Ui.Kind.Main, Close);
         Ui.Shrink(closeText);
         Ui.Place(close, Width - Pad - FooterButtonWidth, FooterY, FooterButtonWidth, FooterButtonHeight);
         // The plain look has no cross, so it always needs the button.
@@ -240,7 +242,11 @@ internal sealed class MenuWindow
     {
         if (page.Rows.Count == 0 && page.SubPages.Count > 0) page = page.SubPages[0];
         var scrolled = keepScroll && _content != null ? _content.anchoredPosition.y : 0f;
-        if (page != _page) Leave();
+        if (page != _page)
+        {
+            Leave();
+            if (Current == this && page.Opened != null) Ui.Safely(page.Title, page.Opened);
+        }
         if (Current != this) return;
         Save();
         CloseList();

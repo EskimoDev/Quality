@@ -6,7 +6,7 @@ namespace Quality;
 /// <summary>Settings that make the game itself faster.</summary>
 internal sealed class Faster
 {
-    private readonly ConfigEntry<bool> _market, _messages, _pictures, _trophies, _scouting, _intro, _autosaves, _matchSaves;
+    private readonly ConfigEntry<bool> _market, _messages, _pictures, _trophies, _scouting, _intro, _autosaves, _matchSaves, _fixes;
     private readonly ConfigEntry<int> _pause;
 
     internal Faster(ConfigFile file)
@@ -23,6 +23,9 @@ internal sealed class Faster
         _matchSaves = file.Bind(s, "OneSavePerMatch", false, "Omits an earlier match save when the game saves the result later in the same flow.");
         file.SettingChanged += (_, _) => Apply();
         Apply();
+        _fixes = file.Bind(s, "GameFixes", true, "Puts right faults of the game, such as the money when an academy closes and contract emails that never come.");
+        _fixes.SettingChanged += (_, _) => GameFixes.On = _fixes.Value;
+        GameFixes.On = _fixes.Value;
     }
 
     private void Apply() => (Speed.PauseBetweenDays, Speed.FasterTransferMarket, Speed.FasterMessages, Speed.FasterPictures, Speed.FasterTrophies, Speed.FasterScouting, Speed.SkipIntro, Speed.FewerAutosaves, Speed.OneSavePerMatch) =
@@ -41,5 +44,7 @@ internal sealed class Faster
         .Toggle(T("Faster trophy boards"), _trophies, T("A club's details and Statistics open every past season to show trophies. This remembers them after the first time."))
         .Toggle(T("Faster Scouting"), _scouting, T("For every price on the list the game ranks that player's whole team again. This ranks each team once. Prices stay the same."))
         .Header(T("Starting the game"))
-        .Toggle(T("Skip the intro"), _intro, T("Goes straight to the main menu, without the opening video. Counts from the next start."));
+        .Toggle(T("Skip the intro"), _intro, T("Goes straight to the main menu, without the opening video. Counts from the next start."))
+        .Header(T("Faults of the game"))
+        .Toggle(T("Fixes for the game"), _fixes, T("Puts right the money when an academy closes, the sponsor goal for a tournament MVP, contract dates after a loan, and notices the game leaves out."));
 }

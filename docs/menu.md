@@ -24,6 +24,7 @@ ModMenu.Page(Id, "Your mod")
 | `Choice(label, setting)` | Any type with an `AcceptableValueList` |
 | `Choice(label, choices, get, set)` | A list you store yourself |
 | `Toggle(label, setting)` | `bool` |
+| `Toggle(label, get, set)` | An on/off value you store yourself |
 | `Slider(label, setting, min, max)` | `int` or `float` |
 | `Text(label, setting)` | `string`. Saved on Enter or a click elsewhere. |
 | `Text(label, get, set)` | A text you store yourself |
@@ -394,6 +395,7 @@ Report.WindowAction("Send", Send, () => Ticked.Count > 0)
 ```
 
 - `WindowAction` is for windows only, and each has one. It is grey while the last function returns false.
+- `LastButton("Cancel", GoBack)` puts something else in the place of Close, for example to go back to your page. The cross and Escape still close the window.
 - `Status(() => text)` is the same as `StatusWithTone` in the usual colour. Long text wraps, and the window makes room for it below the scrolling area.
 
 [Which window?](elements#which-window) says when a `NativeUi.Window` fits better.
@@ -434,6 +436,7 @@ A message can be missed. For something the player must see or answer, use [`Nati
 
 ## Reacting
 
+- `OnOpened(action)` runs each time the player opens the page, before it is drawn. Fill the page again there if it shows something that changes elsewhere.
 - `OnChanged(action)` runs after the player changes anything on the page.
 - `OnClosed(action)` runs when they leave the page or close the menu. If it opens a window, that window takes priority over the one being opened.
 - `Status(() => text)` shows a line at the bottom of the window, such as the result of a button.

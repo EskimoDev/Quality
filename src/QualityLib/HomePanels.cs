@@ -11,6 +11,11 @@ namespace QualityLib;
 /// <summary>Where a panel goes on the Home page. The left and middle columns scroll. The right one has the ranking, which makes room.</summary>
 public enum HomeColumn { Left, Middle, Right }
 
+/// <summary>Where a panel is on Home, see <see cref="HomePanels.Placed"/>. The numbers start at 1, as in a saved layout.</summary>
+/// <param name="Id">What a saved layout calls it.</param>
+/// <param name="Title">Empty for the game's own parts, and for a panel whose mod isn't there.</param>
+public sealed record HomePlace(string Id, string Title, int Page, int Column, int Place, HomeSize Size);
+
 /// <summary>Adds panels to the game's Home page, between its own ones and in the same look.</summary>
 public static class HomePanels
 {
@@ -109,6 +114,26 @@ public static class HomePanels
         (Arranged, CarryOver) = (new(modId, isOn, read, save, start, turnOff), keepShown);
     }
 
+    /// <summary>
+    /// The panels on Home. On one the player arranged that is the layout in use, also with panels whose mod isn't there now. Otherwise it is
+    /// the saved layout, if there is one, and then the other panels that are shown, which have no place: their page and place are 0.
+    /// </summary>
+    public static IReadOnlyList<HomePlace> Placed
+    {
+        get
+        {
+            var isOn = Arranged is { } arranged && arranged.IsOn();
+            var places = isOn || !string.IsNullOrWhiteSpace(Arranged?.Read())
+                ? HomeGrid.Layout.Spots.Select(s => new HomePlace(s.Id, All.FirstOrDefault(e => e.Id == s.Id)?.Title ?? "", s.Page + 1, s.Column + 1, s.Place + 1, (HomeSize)s.Size)).ToList()
+                : new List<HomePlace>();
+            if (!isOn) places.AddRange(All.Where(e => places.All(p => p.Id != e.Id) && IsShown(e)).OrderBy(e => e.Order).Select(e => new HomePlace(e.Id, e.Title, 0, (int)e.Column + 1, 0, e.Sizes[0])).ToList());
+            return places;
+        }
+    }
+
+    /// <summary>Whether the columns of an arranged Home scroll. All panels are on page 1 then, and a place is counted from the top of its column.</summary>
+    public static bool Scrolls => HomeGrid.Layout.Scrolls;
+
     internal static (Func<HomeFinal, float> Height, Action<RectTransform, HomeFinal> Draw)? FinalDrawing { get; private set; }
 
     /// <summary>
@@ -157,6 +182,20 @@ public static class HomePanels
         if (HomeGrid.IsSaving) return;
         _drawnFor = default;
         if (All.Count > 0 || Arranged != null) DrawIfChanged();
+    }
+
+    private static bool _isHeld, _isAsked;
+
+    /// <summary>Makes many changes at once, such as to options that each call <see cref="Refresh"/>. The panels are drawn once, after the last one.</summary>
+    public static void RefreshOnce(Action change)
+    {
+        (_isHeld, _isAsked) = (true, false);
+        try { change(); }
+        finally
+        {
+            _isHeld = false;
+            if (_isAsked) Ui.Safely("the Home panels", Refresh);
+        }
     }
 
     /// <summary>Saves a layout whose panels are moved without drawing them all. They still are if something else has changed too.</summary>
@@ -223,6 +262,11 @@ public static class HomePanels
 
     internal static void Draw(HomeWindow_rd2 home)
     {
+        if (_isHeld)
+        {
+            (_home, _isAsked) = (home, true);
+            return;
+        }
         var page = HomeGrid.Of(home);
         var arranged = HomeGrid.Settle(page);
         var now = StateNow(page, arranged);

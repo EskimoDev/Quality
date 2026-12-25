@@ -16,6 +16,7 @@ namespace QualityLib;
 internal static class HomeGrid
 {
     internal const string Organization = "game.organization", Today = "game.today", Featured = "game.featured", Results = "game.results", Ranking = "game.ranking";
+    internal static readonly string[] GamePanels = { Organization, Today, Featured, Results, Ranking };
 
     /// <summary>The size of one place, in the units of the layer.</summary>
     internal const float Width = 520f, Height = 200f;
@@ -130,7 +131,7 @@ internal static class HomeGrid
         {
             if (Layer == null) return Array.Empty<Known>();
             var page = _page!;
-            return new[] { Organization, Today, Featured, Results, Ranking }.Concat(HomePanels.All.OrderBy(e => e.Order).Select(e => e.Id)).Distinct()
+            return GamePanels.Concat(HomePanels.All.OrderBy(e => e.Order).Select(e => e.Id)).Distinct()
                 .Select(id => new Known(id, TitleOf(page, id), SizesOf(id), (box, size) => Fill(page, box, id, size, false))).ToList();
         }
     }
@@ -291,9 +292,9 @@ internal static class HomeGrid
     }
 
     private static HomePanels.Entry? EntryOf(string id) => HomePanels.All.FirstOrDefault(e => e.Id == id);
-    private static bool IsKnown(string id) => id is Organization or Today or Featured or Results or Ranking || EntryOf(id) != null;
+    private static bool IsKnown(string id) => GamePanels.Contains(id) || EntryOf(id) != null;
 
-    private static IReadOnlyList<HomeSize> SizesOf(string id) => id switch
+    internal static IReadOnlyList<HomeSize> SizesOf(string id) => id switch
     {
         Organization => new[] { HomeSize.Medium },
         Featured => new[] { HomeSize.Small },

@@ -58,6 +58,27 @@ internal static class TrainingAuto
         GameParts.Refresh();
     }
 
+    /// <summary>Whether the player switched the maps on in the open career itself, so that the setting doesn't decide there.</summary>
+    internal static bool MapsOnHere => GamePages.IsOpen && GlobalValues.DataTeam != null && Notes.Kept.Value.Training.MapsOn == true;
+
+    /// <summary>Leaves the maps of the open career to the setting again. The rule stays.</summary>
+    /// <param name="by">Which change did it, for <see cref="RestoreMaps"/>.</param>
+    internal static void ClearMaps(string by)
+    {
+        var notes = Notes.Kept.Value.Training;
+        (notes.MapsOn, notes.MapsOffBy) = (null, by);
+    }
+
+    /// <summary>Takes <see cref="ClearMaps"/> back. False if that change wasn't made in the open career, or none is open.</summary>
+    internal static bool RestoreMaps(string by)
+    {
+        if (!GamePages.IsOpen || GlobalValues.DataTeam == null) return false;
+        var notes = Notes.Kept.Value.Training;
+        if (notes.MapsOffBy != by) return false;
+        (notes.MapsOn, notes.MapsOffBy) = (true, null);
+        return true;
+    }
+
     private static void CarryOver()
     {
         // Off is what the new settings start with. After "Reset page" it must not switch off what was chosen since.

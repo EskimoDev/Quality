@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using BepInEx.Configuration;
 using QualityLib;
 using static QualityLib.ContractRenewals;
 
@@ -19,14 +20,16 @@ internal sealed class ContractWindow
 
     private ContractWindow(ContractRenewals renewals) => _renewals = renewals;
 
-    internal static void Add()
+    internal static void Add(ConfigFile file)
     {
-        foreach (var page in new[] { "squad", "staffsquad" }) PageButtons.Add(Plugin.Id, page, T("Contracts"), Open, () => Available && IsOwnTeam());
+        var button = file.Bind("Contracts", "ContractsButton", true, "Shows the Contracts button on Squad and Staff, and Contracts in the menu on a right-click.");
+        foreach (var page in new[] { "squad", "staffsquad" }) PageButtons.Add(Plugin.Id, page, T("Contracts"), Open, () => button.Value && Available && IsOwnTeam());
         ModMenu.Page(Plugin.Id, "Quality").SubPage(T("Contracts"))
-            .Button(T("Offer renewals to players and staff"), T("Open Contracts"), Open);
+            .Button(T("Offer renewals to players and staff"), T("Open Contracts"), Open)
+            .Toggle(T("Contracts button"), button, T("On Squad and Staff, and in the menu on a right-click on your own people. The window also opens from here."));
         // The game renews the CEO's contract by itself, so the window leaves them out too.
         PersonMenu.Add(Plugin.Id, T("Contracts"), person => Open(person.Id),
-            person => GamePages.IsOpen && DataTeam.IsOwnedByUser(person.TeamId) && person.TryCast<DataStaff>()?.Role != StaffRole.CEO, WhyNot);
+            person => button.Value && GamePages.IsOpen && DataTeam.IsOwnedByUser(person.TeamId) && person.TryCast<DataStaff>()?.Role != StaffRole.CEO, WhyNot);
     }
 
     /// <summary>Why this person can't be ticked, as in the window itself.</summary>

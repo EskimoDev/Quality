@@ -20,6 +20,8 @@ public sealed class Plugin : BasePlugin
         // Not the same as an unanswered message: 0.14.5 could be played for weeks without pressing one of its buttons.
         var isNew = !File.Exists(Config.ConfigFilePath);
         var answered = Welcome.BindAnswered(Config); // Before any other setting.
+        Cheats? cheats = null;
+        _ = new Modes(Config, () => cheats?.RefreshPoints()); // Before the other pages, so that it is the first in the list.
         TrainingAuto.Bind(Config);
         var options = new Options(Config);
         options.AddPage(new Welcome(answered, options).AddRow);
@@ -31,7 +33,7 @@ public sealed class Plugin : BasePlugin
         tournaments.AddPage();
         Invitations.Register(Id, tournaments.Answer);
 
-        var cheats = new Cheats(Config);
+        cheats = new Cheats(Config);
         cheats.AddPage();
         DayAdvance.After(Id, cheats.KeepCondition);
         new PageKeys(Config).AddPage();
@@ -43,7 +45,7 @@ public sealed class Plugin : BasePlugin
         var career = new PlayerCareer(Config);
         var hall = new HallOfFame(Config, career);
         new Mail(Config, hall).AddPage();
-        ContractWindow.Add();
+        ContractWindow.Add(Config);
 
         var preview = Config.Bind("Ratings", "PointsPreview", true, "Shows what a match would do to your place in the ranking.");
         var rating = Config.Bind("Ratings", "HltvStyle", true, "Shows a rating closer to HLTV's on the game's pages.");
@@ -86,6 +88,7 @@ public sealed class Plugin : BasePlugin
 
         FixChoices();
         Config.ConfigReloaded += (_, _) => FixChoices();
+        OptionTable.Build(Config);
     }
 
     /// <summary>The loader takes any number for a choice, such as 99, when it is typed into the settings file. Nobody knows what that means, so it goes back to normal.</summary>

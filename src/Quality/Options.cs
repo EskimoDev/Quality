@@ -153,16 +153,21 @@ internal sealed class Options
         DayAdvance.Refresh();
     }
 
+    private static readonly System.Collections.Generic.Dictionary<string, System.Func<bool?>> Defers = new();
+
+    /// <summary>Whether the menu offers "Defer the decision" for a request, by the key of its setting. Null while the game's dialogs aren't loaded.</summary>
+    internal static bool? CanDefer(string key) => Defers[key]();
+
     private void RequestRow(MenuPage page, string label, ConfigEntry<RequestChoice> setting, string positive, string negative,
         string help, params DialogSubject[] subjects)
     {
         // The game replaces its dialog list on reset. Both groups can use the same result until then.
         (System.IntPtr Pointer, int Count) checkedDialogs = default;
         var hasNeutral = false;
-        bool HasNeutral()
+        bool? HasNeutral()
         {
             var dialogs = DataChatDialogs.ChatDialogs;
-            if (dialogs == null) return false;
+            if (dialogs == null || dialogs.Count == 0) return null;
             var loaded = (dialogs.Pointer, dialogs.Count);
             if (loaded == checkedDialogs) return hasNeutral;
             hasNeutral = dialogs.Snapshot().Any(dialog => dialog != null && subjects.Contains(dialog.Subject)
@@ -173,10 +178,11 @@ internal sealed class Options
             return hasNeutral;
         }
 
+        Defers[setting.Definition.Key] = HasNeutral;
         var agree = setting == _transferRequests ? RequestChoice.ListForSale : RequestChoice.Agree;
         page.Resets(setting)
-            .Group(() => !HasNeutral(), rows => Add(rows, new[] { T("Ask me"), negative, positive }, new[] { RequestChoice.AskMe, RequestChoice.Decline, agree }));
-        page.Group(HasNeutral, rows => Add(rows, new[] { T("Ask me"), negative, T("Defer the decision"), positive },
+            .Group(() => HasNeutral() != true, rows => Add(rows, new[] { T("Ask me"), negative, positive }, new[] { RequestChoice.AskMe, RequestChoice.Decline, agree }));
+        page.Group(() => HasNeutral() == true, rows => Add(rows, new[] { T("Ask me"), negative, T("Defer the decision"), positive },
             new[] { RequestChoice.AskMe, RequestChoice.Decline, RequestChoice.Defer, agree }));
 
         void Add(MenuPage rows, string[] labels, RequestChoice[] choices) => rows

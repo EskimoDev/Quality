@@ -22,6 +22,9 @@ internal sealed class TrainingNotes
     public bool? MapsOn { get; set; }
     public MapRule? MapsRule { get; set; }
 
+    /// <summary>The mode that switched the maps off here, so that its Undo can switch them on again. Null if none did.</summary>
+    public string? MapsOffBy { get; set; }
+
     /// <summary>The maps that take part with the rule Selected maps. The game itself only has room for three.</summary>
     public List<string> Maps { get; set; } = new();
 

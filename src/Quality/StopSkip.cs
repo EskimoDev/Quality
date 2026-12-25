@@ -12,7 +12,7 @@ internal sealed class StopSkip
     private const int MostLines = 4;
 
     // Nothing is below the first step.
-    private static readonly MentalStatusType[] Moods = Enum.GetValues<MentalStatusType>()[1..];
+    internal static readonly MentalStatusType[] Moods = Enum.GetValues<MentalStatusType>()[1..];
 
     private sealed record Reason(string Key, string Name, string Why, Action Open);
 
@@ -55,7 +55,7 @@ internal sealed class StopSkip
             .Toggle(T("No seat for a player back from loan"), _loanSeats, T($"Players of the main team and the academy whose loan ends within {LoanSeats.Days} days while the squad will be full."));
     }
 
-    private static string NameOf(MentalStatusType mood) => mood switch
+    internal static string NameOf(MentalStatusType mood) => mood switch
     {
         MentalStatusType.Crushed => T("Crushed"), MentalStatusType.Burnout => T("Burnout"), MentalStatusType.Irritated => T("Irritated"),
         MentalStatusType.Depressed => T("Depressed"), MentalStatusType.Nervous => T("Nervous"), MentalStatusType.Focused => T("Focused"),
