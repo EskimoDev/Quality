@@ -196,7 +196,8 @@ internal static partial class MailWindow
     {
         if (_width == 0f) Locate();
         var search = _window!._quickSearch.Text;
-        if (search != _searched) (_reading, _searched) = (false, search); // The results are more use than the open email.
+        // The results are more use than the open email, and none of them may be left out for being newer than the chosen day.
+        if (search != _searched) (_reading, _start, _isMonth, _searched) = (false, null, false, search);
         var signature = Signature();
         if (signature == _drawn) return;
         BeforeDraw?.Invoke();
@@ -228,7 +229,8 @@ internal static partial class MailWindow
         _drawn = signature;
 
         // The part that was selected may have been made again.
-        if (focused != null && (focus == null || !focus.activeInHierarchy)
+        // A row that is used again for the same email is there, but no longer selected.
+        if (focused != null && (events!.currentSelectedGameObject == null || !focus!.activeInHierarchy)
             && _root!.GetComponentsInChildren<Button>().FirstOrDefault(b => b.name == focused) is { } same) events!.SetSelectedGameObject(same.gameObject);
     }
 

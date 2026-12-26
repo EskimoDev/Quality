@@ -68,7 +68,8 @@ public static class GamePages
     public static bool IsCovered()
     {
         var popups = PopupCreator.Instance;
-        return NativeWindow.IsAnyOpen || RosterBuyoutWindow.IsOpen || popups != null && new Component[]
+        return NativeWindow.IsAnyOpen || RosterBuyoutWindow.IsOpen || CoreBreakWarning.IsOpen || StickerZoomWindow.IsOpen
+            || UserComparePicker.IsOpen || UserComparisonWindow.IsOpen || popups != null && new Component[]
         {
             popups._debugMatch, popups._popupWinLose, popups._popupYesNo, popups._matchDetailsPopup, popups._staffRoleDetailsPopup, popups._orderPopup, popups._contractFirePopup,
             popups._offerSendedPopup, popups._physicalHistoryView, popups._mentalHistoryView, popups._trainingPopup, popups._popupContractOffer, popups._popupTransferOffer,

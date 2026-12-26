@@ -63,7 +63,12 @@ internal static partial class MailWindow
         _dirty = true;
         if (!IsWanted || !MainThreadGuard.IsMainThread || !window.IsShown) return false;
         // Not only when it is drawn next: during a skip that can take a while, and the buttons of an answered email would stay.
-        if (_window == window && IsReading) RefreshAnswered();
+        if (_window == window && IsReading)
+        {
+            // After the back arrow nothing else draws the reader, and what its buttons allow may have changed.
+            if (_away && Returning) window._emailView.Refresh();
+            else RefreshAnswered();
+        }
         Mount(window);
         if (_away) Arrive();
         return true;

@@ -166,12 +166,16 @@ internal static class MailPageTests
         Same(first, Open, "the open email after Previous");
 
         // The game's arrow at the top comes back to the same email.
+        var buttons = BuiltInCommands.Active<EmailView>().Single()._btnContainer;
+        Check(buttons.activeSelf, "the open request has no buttons");
         GamePages.Open("home");
         yield return BuiltInCommands.PageReady("home", 0.5f);
+        buttons.SetActive(false); // Only drawing the reader again brings them back.
         MainWindows._instance.GoBack();
         yield return BuiltInCommands.PageReady("inbox", 0.5f);
         yield return Wait.Pause(0.3f);
         Same(first, Open, "the open email after going back to the page");
+        Check(BuiltInCommands.Active<EmailView>().Single()._btnContainer.activeSelf, "the reader wasn't drawn again after going back");
         BuiltInCommands.Press("Back to the emails");
         yield return Wait.Pause(0.3f);
         Check(!MailWindow.IsReading, "still reading after Overview");
@@ -247,6 +251,16 @@ internal static class MailPageTests
         // The game may close the menu first, with the same key.
         Check(!MailWindow.Escape() && MailWindow.IsReading, "the key that closed the menu closed the email too");
         yield return Wait.Pause(0.1f);
+        var players = GlobalValues.DataTeam.GetAllPlayers().Snapshot();
+        try
+        {
+            UserComparisonWindow.Show(players[0], players[1]);
+            yield return Wait.Pause(0.2f);
+            Check(UserComparisonWindow.IsOpen, "the game's comparison didn't open");
+            Check(!MailWindow.Escape() && MailWindow.IsReading, "Escape closed the email behind the comparison");
+        }
+        finally { UserComparisonWindow.Hide(); }
+        yield return Wait.Pause(0.1f);
         Check(MailWindow.Escape() && !MailWindow.IsReading, "Escape doesn't leave the email");
         GamePages.Open("home");
     }
@@ -281,6 +295,18 @@ internal static class MailPageTests
         Buttons("Read all").Single().onClick.Invoke();
         Check(shown.All(e => e.IsRead), "an email in the list is still unread");
         Check(newer.All(e => !e.IsRead), "the button also took emails that aren't in the list");
+
+        // A search from here also finds what is newer than the chosen day.
+        var window = MainWindows._instance._inbox.Cast<InboxWindow>();
+        var was = window._quickSearch._text;
+        try
+        {
+            window._quickSearch._text = newer[0].Subject;
+            window.Renew();
+            yield return Wait.Pause(0.2f);
+            Check(MailWindow.Shown!.Items.Any(i => i.Email.Pointer == newer[0].Pointer), "the search left out an email newer than the chosen day");
+        }
+        finally { window._quickSearch._text = was; }
         GamePages.Open("home");
     }
 
@@ -395,10 +421,14 @@ internal static class MailPageTests
 
         // Pictures take the longest, so a new email must not make those of the others again.
         var pictures = MailWindow.Shown.Rows.ToDictionary(r => r.Item!.Email.Pointer, r => r.Picture!.GetInstanceID());
+        var selected = MailWindow.Shown.Rows.First();
+        var email = selected.Item!.Email.Pointer;
+        UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(selected.Rect.gameObject);
         draws = MailWindow.Draws;
         Emails.Send("One more", "", EmailAuthorFactory.CreateNews());
         yield return Wait.Pause(0.3f);
         Check(MailWindow.Draws > draws, "a new email didn't draw the page again");
+        Same($"Mail {email}", UnityEngine.EventSystems.EventSystem.current.currentSelectedGameObject?.name, "the selected row after the list was drawn again");
         var kept = MailWindow.Shown.Rows.Count(r => pictures.TryGetValue(r.Item!.Email.Pointer, out var was) && was == r.Picture!.GetInstanceID());
         Check(kept >= pictures.Count - 3, $"only {kept} of {pictures.Count} rows kept their picture");
 
