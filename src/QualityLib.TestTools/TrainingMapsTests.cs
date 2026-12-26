@@ -23,6 +23,7 @@ internal static class TrainingMapsTests
         Test("ticks and rules change the practice", TicksAndRules);
         Test("without Auto", WithoutAuto);
         Test("pick and ban", PickAndBan);
+        Test("a ban doesn't lose the selection", BanKeepsSelection);
         Test("the numbers come true", NumbersComeTrue);
         Test("both Auto boxes agree", BothAutos);
         Test("no coach, no analyst and too few players", NobodyThere);
@@ -159,6 +160,39 @@ internal static class TrainingMapsTests
             foreach (var wait in Click(outside)) yield return wait;
             Same(0, Parts("MapPick").Length + Parts("MapBan").Length, "buttons for a map outside the pool");
         }
+        GamePages.Open("home");
+    }
+
+    private static IEnumerable<Wait> BanKeepsSelection()
+    {
+        var pool = PrepareMaps(i => 40 + i * 5);
+        var three = pool.Take(3).ToList();
+        bool Ticked(MapType map) => Row(map).GetComponentsInChildren<Toggle>().Any(t => t.isOn);
+        foreach (var wait in OpenMaps()) yield return wait;
+        // A fourth tick and back makes the game's three the selection.
+        foreach (var wait in Tick(Row(pool[3]))) yield return wait;
+        foreach (var wait in Tick(Row(pool[3]))) yield return wait;
+
+        MapPractice.ToggleBan(pool[0]);
+        foreach (var wait in OpenMaps()) yield return wait;
+        foreach (var wait in Tick(Row(pool[^1]))) yield return wait;
+        Check(!Ticked(pool[0]), "a banned map is shown as ticked");
+        Same(Names(new[] { pool[1], pool[2], pool[^1] }), NextDay(), "the maps practised with one of the selection banned");
+        MapPractice.ToggleBan(pool[0]);
+        foreach (var wait in OpenMaps()) yield return wait;
+        Same(Names(three.Append(pool[^1])), Names(MapPractice.All.Where(Ticked)), "the ticked maps after the ban ended");
+
+        // Every selected map banned, and the rule chosen again. Three bans are all there are.
+        foreach (var wait in Tick(Row(pool[^1]))) yield return wait;
+        foreach (var map in three) MapPractice.ToggleBan(map);
+        foreach (var wait in OpenMaps()) yield return wait;
+        foreach (var wait in Rule(2)) yield return wait; // Lowest maps.
+        NextDay();
+        foreach (var wait in Rule(0)) yield return wait; // Selected maps.
+        Check(!three.Any(Ticked), "a banned map is shown as ticked after the rule was chosen again");
+        foreach (var map in three) MapPractice.ToggleBan(map);
+        foreach (var wait in OpenMaps()) yield return wait;
+        foreach (var map in three) Check(Ticked(map), $"{map} was lost from the selection while it was banned");
         GamePages.Open("home");
     }
 
