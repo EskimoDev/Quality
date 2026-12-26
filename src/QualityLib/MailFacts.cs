@@ -62,9 +62,10 @@ internal static class MailFacts
 
     private static IEnumerable<MethodBase> TargetMethods()
     {
+        // Not SendActivityLetter: it takes a Nullable, and hooking such a function closes the game.
         yield return AccessTools.Method(typeof(UserEventEngine), nameof(UserEventEngine.CheckContractExpiryNotifications));
         foreach (var name in new[] { nameof(FinancesEventEngine.SendTravelLetter), nameof(FinancesEventEngine.SendNoEventManagerEmail),
-            nameof(FinancesEventEngine.SendWageWarning), nameof(FinancesEventEngine.SendActivityLetter), nameof(FinancesEventEngine.SendStickerRevivalLetter),
+            nameof(FinancesEventEngine.SendWageWarning), nameof(FinancesEventEngine.SendStickerRevivalLetter),
             nameof(FinancesEventEngine.CoverAcademyWageDebt), nameof(FinancesEventEngine.CheckOperationStatus) })
             yield return AccessTools.Method(typeof(FinancesEventEngine), name);
     }

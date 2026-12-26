@@ -434,7 +434,7 @@ When `CheckForEvents` ends a match inside `NextDayLoop.MoveNext`, `EndMatch` sav
 - **Settings** exists twice, in the main menu and in a career, with different layouts.
 - **Morale** records don't know whose they are. QualityLib looks up the club's own each day and after a contract changes at the club.
 - **Lists** in the game change while you loop over them. Use `Snapshot()`.
-- **Nullable results** can't be read. The interop throws on an empty one, so don't call game functions that return a `Nullable`, such as `DataOffers.IsInBanPlayer`. Read what they look at instead, here `BanPlayers`.
+- **Nullable results** can't be read. The interop throws on an empty one, so don't call game functions that return a `Nullable`, such as `DataOffers.IsInBanPlayer`. Read what they look at instead, here `BanPlayers`. Functions that take one can't be hooked either: the game closes, as with `FinancesEventEngine.SendActivityLetter`.
 
 ## After a game update
 
