@@ -37,7 +37,7 @@ internal static class MailPageTests
     private static Button[] Buttons(string start) => BuiltInCommands.Active<Button>().Where(b => b.name.StartsWith(start)).ToArray();
     private static DataEmail[] Waiting => DataEmails.Emails.Snapshot().Where(e => e.IsActive).ToArray();
 
-    private static IEnumerable<Wait> OpenMail()
+    internal static IEnumerable<Wait> OpenMail()
     {
         GamePages.Open("home");
         yield return BuiltInCommands.PageReady("home", 0.5f);

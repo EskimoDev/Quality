@@ -173,6 +173,10 @@ internal static class OptionTable
         Add("OT", "How long the money lasts", ordinary, Switch("Runway"), OnlyMax(1));
 
         page = section = "Mail";
+        Add("MN", "New mail page", ordinary, Switch("NewMailPage"), Set(0, 0, 0, 1));
+        Add("MO", "   Group tabs", ordinary, Switch("GroupTabs"), OnlyMax(1), "New mail page");
+        Add("MP", "   Good to know", ordinary, Switch("GoodToKnow"), OnlyMax(1), "New mail page");
+        Add("MQ", "Badge counts", ordinary, Pick("BadgeCounts", "To answer", "To answer and unread club emails", "All unread"), Set(2, 2, 2, 0)); // The game counts all unread.
         Add("MA", "Staff contract reminders", ordinary, Switch("StaffContractReminders"), Set(0, 1, 1, 1));
         Add("MB", "Loan return warnings", ordinary, Switch("LoanSeatWarnings"), Set(0, 1, 1, 1));
         Add("MC", "Fill in counter-offers", ordinary, Switch("FillCounterOffers"), Set(0, 1, 1, 1));

@@ -28,7 +28,7 @@ internal static class ShareCode
     // List goes up when an option or a panel is added or a default changes. A code with a lower one then has to leave the new options alone.
     private const int Format = 1, List = 2;
     /// <summary>The options that weren't in the first list, with the list they came in.</summary>
-    private static readonly Dictionary<string, int> Since = new() { ["JB"] = 2, ["RM"] = 2 };
+    private static readonly Dictionary<string, int> Since = new() { ["JB"] = 2, ["RM"] = 2, ["MN"] = 2, ["MO"] = 2, ["MP"] = 2, ["MQ"] = 2 };
     private const string Name = "QUALITY";
     private const int Longest = 1000, MostDigits = 10;
 

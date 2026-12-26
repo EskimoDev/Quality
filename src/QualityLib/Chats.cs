@@ -194,7 +194,8 @@ public static class Chats
     {
         var popups = PopupCreator.Instance;
         if (popups == null) return false;
-        return IsShowing(popups._popupTransferOffer) || IsShowing(popups._popupContractOffer);
+        // The form behind a mod's page is switched on too, but no chat opened it.
+        return OfferWindow.Current == null && IsShowing(popups._popupTransferOffer) || IsShowing(popups._popupContractOffer);
 
         static bool IsShowing(UnityEngine.Component popup) => popup != null && popup.gameObject.activeInHierarchy;
     }

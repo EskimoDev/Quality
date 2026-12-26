@@ -19,7 +19,7 @@ internal static class ModesTests
     private const string Damaged = "This code is damaged", Newer = "This code needs a newer Quality";
 
     /// <summary>The columns of the table in Quality.OptionTable, and how many options each mode changes for a new player.</summary>
-    private static readonly (string Name, int? Column, int Changes)[] Modes = { ("Off", 0, 30), ("Minimal", 1, 16), ("Skip-day", 2, 21),("Recommended", null, 0), ("Max", 3, 27) };
+    private static readonly (string Name, int? Column, int Changes)[] Modes = { ("Off", 0, 32), ("Minimal", 1, 18), ("Skip-day", 2, 23), ("Recommended", null, 0), ("Max", 3, 27) };
 
     // Never changed by a mode and never an option in a code. A new option belongs here or in Quality.OptionTable. The Home layout has a part of its own in a code.
     private static readonly string[] LeftAlone = new[]
@@ -240,9 +240,9 @@ internal static class ModesTests
 
         // A few by hand, so that a mistake in the table is noticed too.
         Choose("Skip-day");
-        foreach (var (key, value) in new[] { ("IncomeEmails", "Confirm"), ("PsychologicalHelp", "Agree"), ("PauseBetweenDays", "0"), ("MvpEmails", "Never"), ("NewsAsArticles", "false"), ("FarewellArticles", "false") }) Same(value, ValueOf(key), key);
+        foreach (var (key, value) in new[] { ("IncomeEmails", "Confirm"), ("PsychologicalHelp", "Agree"), ("PauseBetweenDays", "0"), ("MvpEmails", "Never"), ("NewsAsArticles", "false"), ("FarewellArticles", "false"), ("NewMailPage", "false"), ("BadgeCounts", "AllUnread") }) Same(value, ValueOf(key), key);
         Choose("Max");
-        foreach (var (key, value) in new[] { ("MvpEmails", "All"), ("NewsAsArticles", "true"), ("NewsTop", "10"), ("NewsNear", "10"), ("FarewellArticles", "true"), ("TransferNews", "Weekly"), ("CoachAuto", "true"), ("CoachRule", "FillEmpty"), ("OpenMatchReport", "true"), ("FewerAutosaves", "false"), ("OneSavePerMatch", "false"), ("Forecast", "Numbers") }) Same(value, ValueOf(key), key);
+        foreach (var (key, value) in new[] { ("NewMailPage", "true"), ("BadgeCounts", "ToAnswer"), ("MvpEmails", "All"), ("NewsAsArticles", "true"), ("NewsTop", "10"), ("NewsNear", "10"), ("FarewellArticles", "true"), ("TransferNews", "Weekly"), ("CoachAuto", "true"), ("CoachRule", "FillEmpty"), ("OpenMatchReport", "true"), ("FewerAutosaves", "false"), ("OneSavePerMatch", "false"), ("Forecast", "Numbers") }) Same(value, ValueOf(key), key);
     }
 
     private static string ValueOf(string key) => ConfigOf(Mod).Single(s => s.Key.Key == key).Value.GetSerializedValue();
@@ -345,7 +345,7 @@ internal static class ModesTests
 
     private static void KeptAnswers()
     {
-        foreach (var (name, changes) in new[] { ("Skip-day", 17), ("Max", 23) }) // Four fewer than without answers of one's own.
+        foreach (var (name, changes) in new[] { ("Skip-day", 19), ("Max", 23) }) // Four fewer than without answers of one's own.
         {
             var chosen = ChooseAnswers().ToDictionary(o => o, o => o.Now);
             ModMenu.Open(Page);
@@ -497,14 +497,17 @@ internal static class ModesTests
     /// <summary>A code from before an option was added says nothing about it. A later one without it means the sender had the default.</summary>
     private static void OlderList()
     {
-        foreach (var (list, value) in new[] { (1, "false"), (2, "true") })
+        var added = new[] { "OfferPage", "MarketValue", "NewMailPage", "GroupTabs", "GoodToKnow" };
+        foreach (var (list, value, badge) in new[] { (1, "false", "AllUnread"), (2, "true", "ToAnswer") })
         {
-            foreach (var key in new[] { "OfferPage", "MarketValue" }) Set(Mod, key, false);
+            foreach (var key in added) Set(Mod, key, false);
+            Set(Mod, "BadgeCounts", "AllUnread");
             Set(Mod, "IncomeEmails", "AskMe");
             Paste(Code("SB1", list: list));
             Click("Apply");
             Same("Confirm", ValueOf("IncomeEmails"), $"the option in the code with list {list}");
-            foreach (var key in new[] { "OfferPage", "MarketValue" }) Same(value, ValueOf(key), $"{key} after a code with list {list}");
+            foreach (var key in added) Same(value, ValueOf(key), $"{key} after a code with list {list}");
+            Same(badge, ValueOf("BadgeCounts"), $"BadgeCounts after a code with list {list}");
         }
     }
 

@@ -851,7 +851,10 @@ internal static partial class MailWindow
                 return isLong && biggest > 0 ? T($"{count}, biggest ${biggest:N0}") : count;
             case nameof(TransferOfferContent):
                 var price = email.Content.Cast<TransferOfferContent>().ContractData?.TransferPrice ?? 0;
-                return price <= 0 ? "" : isLong ? T($"${price:N0} offered") : $"${price.ToString("N0", Translations.Culture)}";
+                // After the first round the other club's price is in CounterOffer, as on the card in the email.
+                var offer = PendingOffer.In(email);
+                if (offer is { Kind: OfferKind.BidForYours or OfferKind.Haggling } && offer.Offer.CounterOffer > 0) price = offer.Offer.CounterOffer;
+                return price <= 0 ? "" : isLong && offer?.Kind != OfferKind.Haggling ? T($"${price:N0} offered") : $"${price.ToString("N0", Translations.Culture)}";
             case nameof(TournamentRegistrationContent):
                 if (!isLong || email.Content.Cast<TournamentRegistrationContent>().TournamentData is not { } tournament) return "";
                 return T($"Starts {new DateTime(tournament.DateStart.Ticks):d MMMM}, prize pool ${tournament.PrizeFund:N0}");

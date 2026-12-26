@@ -23,6 +23,9 @@ internal static class DealPageTests
     {
         Add("a bid opens from its email, and leaving changes nothing", FromEmail);
         Add("their price opens from its email", TheirAnswer);
+        Add("a bid on the new Mail page", () => OnNewMail(() => Incoming()));
+        Add("their price on the new Mail page", () => OnNewMail(TheirPrice));
+        Add("a chat that a rule answers behind the page", ChatBehind);
         Add("a new bid from the player's page", NewBid);
         Add("accept", () => Sell(accept: true));
         Add("counter-offer", () => Sell(accept: false));
@@ -62,8 +65,8 @@ internal static class DealPageTests
             "bid" => Timed(Incoming()),
             "offer" => Timed(TheirPrice()),
             "loan" => TimedLoan(LoanTarget()),
-            "mail bid" => MvpEmailTests.Open(Incoming().Email),
-            "mail offer" => MvpEmailTests.Open(TheirPrice().Email),
+            "mail bid" => InMail(Incoming().Email),
+            "mail offer" => InMail(TheirPrice().Email),
             _ => throw new TestFailed("give bid, offer, loan, mail bid or mail offer"),
         };
     }
@@ -233,6 +236,76 @@ internal static class DealPageTests
             yield return Opened();
             yield return Wait.Pause(0.5f);
         }
+    }
+
+    /// <summary>Opens an email on the Mail page that is on, the new one or the game's.</summary>
+    private static IEnumerable<Wait> InMail(DataEmail email)
+    {
+        if (!MailPage.NewPage)
+        {
+            foreach (var wait in MvpEmailTests.Open(email)) yield return wait;
+            yield break;
+        }
+        foreach (var wait in MailPageTests.OpenMail()) yield return wait;
+        MailWindow.Open(email);
+        yield return Wait.Until(() => MvpEmailTests.Hosts().Length == 1, "one card", 5f);
+        yield return Wait.Pause(0.5f);
+    }
+
+    /// <summary>The card in the new Mail page's reader, the way to the offer and back, and what is left after Decline.</summary>
+    private static IEnumerable<Wait> OnNewMail(Func<PendingOffer> make)
+    {
+        Set(Mod, "NewMailPage", true);
+        var offer = make();
+        var (email, isTheirs) = (offer.Email, offer.Kind == OfferKind.Haggling);
+        var sum = Money(isTheirs ? offer.Offer.CounterOffer : offer.Price);
+        Same(isTheirs ? sum : $"{sum} offered", MailWindow.Fact(email, true), "the sum on the overview");
+        foreach (var wait in InMail(email)) yield return wait;
+        LooksRight("on opening");
+
+        foreach (var wait in Confirm()) yield return wait;
+        MainWindows._instance.GoBack();
+        yield return Left();
+        yield return Wait.Pause(0.5f);
+        LooksRight("after going back");
+
+        foreach (var wait in Confirm()) yield return wait;
+        Check(Form.Decline(), "the offer couldn't be declined");
+        yield return Left();
+        yield return Wait.Pause(0.5f);
+        Same("inbox", GamePages.Current, "the page after declining");
+        Check(!email.IsActive && new MailPage().Waiting.All(i => i.Email.Pointer != email.Pointer), "the declined offer is still under To answer");
+        Same(0, MvpEmailTests.Hosts().Length, "cards after declining");
+        Check(!Active<EmailView>().Single()._btnContainer.activeInHierarchy, "the declined offer still has buttons");
+
+        void LooksRight(string when)
+        {
+            Check(MailWindow.OpenEmail?.Pointer == email.Pointer, $"the offer isn't the open email {when}");
+            var card = MvpEmailTests.Card(); // Fails if there isn't exactly one.
+            Check(Texts(card).Any(t => t.Contains(sum)), $"the card has no {sum} {when}");
+            Check(TopPlayerEmailTests.Inside(card, card.parent.GetComponent<RectTransform>()), $"the card is wider than the email {when}");
+        }
+
+        static IEnumerable<Wait> Confirm()
+        {
+            Active<EmailView>().Single()._confirmBtn.onClick.Invoke();
+            yield return Opened();
+            yield return Wait.Pause(0.5f);
+        }
+    }
+
+    /// <summary>The form behind the page isn't an offer that the chat opened, so the day goes on.</summary>
+    private static IEnumerable<Wait> ChatBehind()
+    {
+        Situation.Clear();
+        SkipIf(Situation.DayIsHeld(), "something else holds the day");
+        foreach (var wait in FromProfile(Targets().First())) yield return wait;
+        yield return Opened();
+        Set(Mod, "FiveStarHotels", "Decline");
+        Chat(DialogSubject.five_star_hotel, StaffRole.EventManager);
+        Same(1, Situation.OpenChats, "open chats");
+        Check(!Situation.DayIsHeld(), "the form behind the page stopped the day");
+        Same(0, Situation.OpenChats, "open chats after the rule");
     }
 
     private static IEnumerable<Wait> FromProfile(DataPlayer player)
