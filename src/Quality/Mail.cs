@@ -14,6 +14,7 @@ internal sealed class Mail
 
     private readonly ConfigEntry<bool> _staff, _counterOffers, _topPlayers;
     private readonly ConfigEntry<News> _transfers;
+    private readonly ConfigEntry<MailBadge> _badge;
     private readonly ConfigEntry<int> _delete;
     private readonly SavedPlayers _saved;
     private readonly LoanSeats _seats;
@@ -25,6 +26,10 @@ internal sealed class Mail
     internal Mail(ConfigFile file, HallOfFame hall)
     {
         const string s = "Mail";
+        MailPage.TrackKinds = true;
+        _badge = file.Bind(s, "BadgeCounts", MailBadge.ToAnswer, "What the number beside Mail counts.");
+        _badge.SettingChanged += (_, _) => MailPage.Badge = _badge.Value;
+        MailPage.Badge = _badge.Value;
         _saved = new(file, s);
         _seats = new(file, s);
         _staff = file.Bind(s, "StaffContractReminders", true, "Sends an email 6, 3 and 1 months before a staff contract ends.");
@@ -50,6 +55,10 @@ internal sealed class Mail
     private void Apply() => TransferNews.Days = _transfers.Value switch { News.Weekly => 7, News.Never => 0, _ => 1 };
 
     internal void AddPage() => ModMenu.Page(Plugin.Id, "Quality").SubPage(T("Mail"))
+        .EnumChoice(T("Badge counts"), _badge, v => v switch
+        {
+            MailBadge.ToAnswer => T("To answer"), MailBadge.ToAnswerAndClub => T("To answer and unread club emails"), _ => T("All unread"),
+        }, T("The number beside Mail. Club emails include matches, your team and club finances."))
         .Toggle(T("Staff contract reminders"), _staff, T("An email 6, 3 and 1 months before a staff contract ends, in both teams. The game already does this for players."))
         .Toggle(T("Loan return warnings"), _seats.On, T($"An email when one of your players comes back from loan within {LoanSeats.Days} days and the squad will be full. The game would release them for nothing."))
         .Toggle(T("Fill in counter-offers"), _counterOffers, T("Start with the wage and contract length they asked for. You can still edit the offer before sending it."))
@@ -88,9 +97,10 @@ internal sealed class Mail
         {
             var ending = group.ToList();
             var lines = ending.Select(e => T($"{Emails.Link(e.Person)}, {e.Role}: until {e.Until}"));
-            Emails.Send(ending.Count == 1 ? T($"Your {ending[0].Role}'s contract ends in {group.Key}") : T(ending.Count, $"1 staff contract ends in {group.Key}", $"{ending.Count} staff contracts end in {group.Key}"),
+            var email = Emails.Send(ending.Count == 1 ? T($"Your {ending[0].Role}'s contract ends in {group.Key}") : T(ending.Count, $"1 staff contract ends in {group.Key}", $"{ending.Count} staff contracts end in {group.Key}"),
                 ending.Count == 1 ? T($"This contract ends in {group.Key}:\n\n{string.Join("\n", lines)}\n\nIf you want to keep them, offer a new contract in time.")
                     : T($"These contracts end in {group.Key}:\n\n{string.Join("\n", lines)}\n\nIf you want to keep them, offer a new contract in time."));
+            MailPage.ContractReminder(email);
         }
     }
 }

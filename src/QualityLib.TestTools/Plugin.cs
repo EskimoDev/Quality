@@ -51,6 +51,7 @@ public sealed class Plugin : BasePlugin
         TextFieldTabTests.Register();
         ContractEmailTests.Register();
         MailTests.Register();
+        MailPageTests.Register();
         SavedPlayersTests.Register();
         LibraryTests.Register();
         InterfaceTests.Register();

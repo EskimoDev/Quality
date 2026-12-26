@@ -36,6 +36,7 @@ internal sealed class CareerEmails
     internal CareerEmails(ConfigFile file, string section)
     {
         For = file.Bind(section, "CareerEmails", Which.Big, "The players whose career you get an email about on their last day. Mine are those who ever played for your main team or academy, Big adds saved players and at most three big names a month.");
+        MailPage.RegisterCard(Plugin.Id, Card, _ => MailGroup.AwardsAndRankings);
         EmailCards.Register(Plugin.Id, Card, (panel, card) => CareerCard.Draw(panel, card, Careers.WithTop20(JsonSerializer.Deserialize<CareerRecord>(card.Data)!)));
         GameEvents.Retired += Retired;
         DayAdvance.After(Plugin.Id, SendDue);

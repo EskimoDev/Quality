@@ -34,6 +34,7 @@ internal sealed class MvpEmails
     internal MvpEmails(ConfigFile file, string section)
     {
         For = file.Bind(section, "MvpEmails", Which.Big, "The tournaments whose MVP you get an email about. Mine are those of your main team or academy, Big adds Majors and tier 1, All adds tier 2.");
+        MailPage.RegisterCard(Plugin.Id, Card, _ => MailGroup.AwardsAndRankings);
         EmailCards.Register(Plugin.Id, Card, (panel, card) => MvpCard.Draw(panel, card, JsonSerializer.Deserialize<MvpRun>(card.Data)!));
         GameEvents.TournamentFinished += tournament =>
         {

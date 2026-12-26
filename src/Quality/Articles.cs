@@ -26,6 +26,7 @@ internal sealed class Articles
         On = file.Bind(section, "NewsAsArticles", true, "Shows the game's news about transfers, benchings and contracts as an article with pictures.");
         Farewells = file.Bind(section, "FarewellArticles", false, "Sends an article when a player of the club is released or leaves because the contract ran out.");
         On.SettingChanged += (_, _) => EmailCards.Refresh();
+        MailPage.RegisterCard(Plugin.Id, Card, Group);
         EmailCards.Register(Plugin.Id, Card, (panel, card) =>
         {
             if (On.Value) NewsCard.Draw(panel, card, JsonSerializer.Deserialize<NewsArticle>(card.Data)!.WithLater());
@@ -42,6 +43,16 @@ internal sealed class Articles
     }
 
     private static void Attach(DataEmail email, NewsArticle article) => EmailCards.Attach(email, Plugin.Id, Card, JsonSerializer.Serialize(article.WithNumbers(), Compact));
+
+    private static MailGroup Group(string data)
+    {
+        using var card = JsonDocument.Parse(data);
+        if (card.RootElement.TryGetProperty(nameof(NewsArticle.Kind), out var kind))
+            return (NewsKind)kind.GetInt32() is NewsKind.Sale or NewsKind.Signing ? MailGroup.MyTeam : MailGroup.TransferNews;
+        if (card.RootElement.TryGetProperty(nameof(NewsArticle.Club), out var club) && club.TryGetProperty(nameof(NewsClub.Id), out var id)
+            && id.GetString() is { } team && DataTeam.IsOwnedByUser(team)) return MailGroup.MyTeam;
+        return MailGroup.TransferNews;
+    }
 
     private void Left(Departure departure)
     {

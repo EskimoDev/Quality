@@ -73,6 +73,7 @@ public static class EmailCards
         var cards = LibraryData.Now.EmailCards;
         while (cards.ContainsKey(KeyOf(email))) email.Date = new(email.Date.Ticks + 1);
         cards[KeyOf(email)] = new(modId, name, data);
+        MailPage.Forget(email);
     }
 
     /// <summary>The game deletes emails in several ways, so the cards of those go once a day, when the game is done with it.</summary>
@@ -88,7 +89,7 @@ public static class EmailCards
     public static void Refresh() => Ui.Safely("the card in an email", Draw);
 
     /// <summary>Emails have no id. The game saves both of these and never changes them.</summary>
-    private static string KeyOf(DataEmail email) => $"{email.Date.Ticks} {email.Subject}";
+    internal static string KeyOf(DataEmail email) => $"{email.Date.Ticks} {email.Subject}";
 
     internal static void Shown(EmailView view, DataEmail? email) => Ui.Safely("the card in an email", () =>
     {

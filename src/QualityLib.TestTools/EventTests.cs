@@ -292,7 +292,7 @@ internal static class EventTests
     private static Func<PendingOffer, OfferReply>? _answer;
 
     /// <summary>Has a club bid for one of the player's people, and returns the offer as it waits in the inbox.</summary>
-    private static PendingOffer Bid(DataPlayer player)
+    internal static PendingOffer Bid(DataPlayer player)
     {
         foreach (var buyer in Experiments.Rivals().Take(40).ToList())
         {

@@ -322,6 +322,7 @@ The ranking graph there has no lines about the stages of a Major, the teams just
 
 | Option | What it does |
 |---|---|
+| Badge counts | The number beside Mail counts emails waiting for an answer, even after you open them. You can include unread club mail too, or choose all unread mail. |
 | Staff contract reminders | An email 6, 3 and 1 months before a staff contract ends. The game already does this for players. On from the start |
 | Loan return warnings | An email when one of your players comes back from loan within 14 days and the squad will be full. Counts today's squad, agreed arrivals and loans that end by then, but not agreed sales. Once for each loan, and again only if a seat was free in between. On from the start |
 | Fill in counter-offers | Open a contract reply with the wage and length the player or staff member asked for. On from the start. You can edit the terms and you still press Send |

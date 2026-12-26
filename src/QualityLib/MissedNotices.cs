@@ -55,8 +55,8 @@ internal static class MissedNotices
                 if (players.Count == 0) continue;
                 var variant = 1 + (today.DayOfYear + months) % TextVariants;
                 var subject = Text(UserEventEngine.ContractExpirySubjectKey(variant), IsBossMale);
-                Send(club, team.Id == club.Id ? subject : $"{subject} - {team.Name}", Text(UserEventEngine.ContractExpiryIntroKey(variant), IsBossMale),
-                    players.Select(p => Line(p, today)), Text(UserEventEngine.ContractExpiryOutroKey(variant), IsBossMale));
+                MailPage.ContractReminder(Send(club, team.Id == club.Id ? subject : $"{subject} - {team.Name}", Text(UserEventEngine.ContractExpiryIntroKey(variant), IsBossMale),
+                    players.Select(p => Line(p, today)), Text(UserEventEngine.ContractExpiryOutroKey(variant), IsBossMale)));
             }
         }
     }
@@ -110,7 +110,7 @@ internal static class MissedNotices
     }
 
     /// <summary>From the scout to the CEO, or from the club if there is none, as the game does it.</summary>
-    private static void Send(DataTeam club, string subject, string intro, IEnumerable<string> lines, string outro)
+    private static DataEmail Send(DataTeam club, string subject, string intro, IEnumerable<string> lines, string outro)
     {
         var texts = CreatorDataEmails.Emails;
         var boss = Boss;
@@ -118,7 +118,7 @@ internal static class MissedNotices
         var greeting = texts.GreetingLine(boss, boss == null ? null : LinkFormatter.Format(boss, LinkDisplayMode.FullName));
         var sender = scout == null ? texts.BoardOfDirectors
             : $"{LinkFormatter.Format(scout, LinkDisplayMode.FullName)}\n{GenderTextResolver.Resolve(texts.SignatureRole(scout.Role), scout.IsMale)}";
-        Emails.Send(subject, $"{greeting}\n\n{intro}\n\n{string.Join("\n", lines)}\n\n{outro}\n\n{sender}\n{Emails.Link(club)}",
+        return Emails.Send(subject, $"{greeting}\n\n{intro}\n\n{string.Join("\n", lines)}\n\n{outro}\n\n{sender}\n{Emails.Link(club)}",
             scout == null ? EmailAuthorFactory.Create(club) : EmailAuthorFactory.Create(scout));
     }
 }

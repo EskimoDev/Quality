@@ -150,6 +150,7 @@ public static class GameEvents
     /// <summary>Lets go of what was worked out or read for a career that is closed. Nobody asks for it again, and it is several megabytes.</summary>
     private static void ForgetNumbers()
     {
+        MailPage.Forget();
         RecentMatches.Forget();
         InDepth.Forget();
         PlayerSearch.Forget();

@@ -10,6 +10,7 @@ internal static class LibraryData
         public WatchedMaps.Kept WatchedMaps = new();
         public TransferNews.Kept TransferNews = new();
         public Dictionary<string, EmailCards.Kept> EmailCards = new();
+        public Dictionary<string, MailPage.Kind> MailKinds = new();
     }
 
     private static readonly CareerData<Kept> Career = new(Plugin.Id);
