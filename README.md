@@ -92,12 +92,15 @@ Almost every part has its own option under **Settings → Quality**. Nothing is 
 
 **There's more:**
 
+- **A new Mail page:** emails that wait for an answer first, then your emails by day, with tabs for matches, your team, transfer news and more. The game's own page is one option away.
+- **Transfer offers on their own page:** the talks so far, the market value, your scout's estimate and what the deal changes.
+- **Market value on player pages:** also on the Attributes tab and at the top of Career.
 - **A new Training page:** what to change in a player's plan and why, all 19 skills of a player at once, and what practice does to each map. Each trainer and the maps can also be automatic. Quality changes no plan by itself until you turn that on.
 - **Player pages and a Hall of fame:** their seasons, awards and biggest titles, the best players of your career and every year's top 20.
 - **Larger emails about the yearly top 20:** each player's whole season, with trophies, results and rankings.
 - **An email when a player retires:** a look back at their seasons, clubs, trophies and awards. It comes for anyone who ever played for your club, players you starred in Scouting and a few big names.
 - **News as articles:** transfers, benchings, rumours, retirements and more, with a headline and the facts. Farewell articles for players who leave are off until you turn them on.
-- **Less news from far away:** at the start, other clubs only make the news if they are in the top 10 or within 10 ranks of yours. The Mail page changes that.
+- **Less news from far away:** at the start, other clubs only make the news if they are in the top 10 or within 10 ranks of yours. The Mail page of Quality's options changes that.
 - **Modes and a code to share:** set many options at once, see every change first and undo it. Or give a friend your options as a short code.
 - **Warnings in time:** a player who comes back from loan to a full squad, a staff contract that ends, or a retirement announced before you sign someone.
 - **Ratings closer to HLTV's:** 1.00 is average, and deaths count.

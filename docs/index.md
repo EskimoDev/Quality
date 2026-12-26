@@ -5,7 +5,7 @@ nav_order: 1
 
 # Quality
 
-An all-in-one quality-of-life mod for Esports Manager 2026, in the game's own look. It adds ratings, statistics and new pages, shows the game's news as articles, answers routine prompts if you want it to, and makes the game faster. Ready-made [modes](players#modes) set many options at once, and a code shares them with a friend. It comes with **QualityLib**, a library other mods can use for an options menu, pages, tables, automatic answers and more.
+An all-in-one quality-of-life mod for Esports Manager 2026, in the game's own look. It adds ratings, statistics and new pages, among them a Mail overview and a page for transfer offers, shows the game's news as articles, answers routine prompts if you want it to, and makes the game faster. Ready-made [modes](players#modes) set many options at once, and a code shares them with a friend. It comes with **QualityLib**, a library other mods can use for an options menu, pages, tables, automatic answers and more.
 
 ![Quality's options](assets/menu-skip-day.png)
 

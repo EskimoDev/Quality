@@ -225,7 +225,7 @@ EmailCards.Send(Id, "camp", "12", "Training camp", $"{Emails.Link(player)} is ba
 
 ### The group of an email
 
-Quality's Mail page sorts emails into groups. `MailPage.GroupOf(email)` says which one an email is in. If your emails have a card, `MailPage.RegisterCard(Id, "camp", data => MailGroup.MyTeam)` chooses the group for that kind of card. `new MailPage()` has all emails by day and month, and only reads them.
+Quality's Mail page sorts emails into groups. `MailPage.GroupOf(email)` says which one an email is in. If your emails have a card, `MailPage.RegisterCard(Id, "camp", data => MailGroup.MyTeam)` chooses the group for that kind of card. This counts for plain letters while `MailPage.TrackKinds` is on, which Quality sets. `new MailPage()` has all emails by day and month, and only reads them.
 
 ### Emails about the yearly top 20
 
