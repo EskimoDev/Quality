@@ -18,10 +18,17 @@ internal static class ShareCode
     /// <param name="Values">The options by their two letters.</param>
     /// <param name="Unknown">How many options a newer version has added, which are left out.</param>
     /// <param name="Home">Null if the sender didn't add it.</param>
-    internal sealed record Reading(Result Result, string Text, IReadOnlyDictionary<string, long> Values, int Unknown, SharedHome? Home = null);
+    /// <param name="Options">The list of options the sender's version had.</param>
+    internal sealed record Reading(Result Result, string Text, IReadOnlyDictionary<string, long> Values, int Unknown, SharedHome? Home = null, long Options = List)
+    {
+        /// <summary>Whether the sender's version had this option. If not, the code says nothing about it.</summary>
+        internal bool Knows(Option option) => !Since.TryGetValue(option.Id, out var list) || Options >= list;
+    }
 
     // List goes up when an option or a panel is added or a default changes. A code with a lower one then has to leave the new options alone.
-    private const int Format = 1, List = 1;
+    private const int Format = 1, List = 2;
+    /// <summary>The options that weren't in the first list, with the list they came in.</summary>
+    private static readonly Dictionary<string, int> Since = new() { ["JB"] = 2, ["RM"] = 2 };
     private const string Name = "QUALITY";
     private const int Longest = 1000, MostDigits = 10;
 
@@ -80,7 +87,7 @@ internal static class ShareCode
         }
         SharedHome? home = null;
         if (parts.Length == 5 && (home = SharedHome.Read(parts[3], list > List)) == null) return Damaged;
-        return new(Result.Fine, code, values, unknown.Count, home);
+        return new(Result.Fine, code, values, unknown.Count, home, list);
     }
 
     // Not char.IsLetter or IsDigit, which also take those of other alphabets.

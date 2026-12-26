@@ -19,7 +19,7 @@ internal static class ModesTests
     private const string Damaged = "This code is damaged", Newer = "This code needs a newer Quality";
 
     /// <summary>The columns of the table in Quality.OptionTable, and how many options each mode changes for a new player.</summary>
-    private static readonly (string Name, int? Column, int Changes)[] Modes = { ("Off", 0, 28), ("Minimal", 1, 14), ("Skip-day", 2, 19), ("Recommended", null, 0), ("Max", 3, 27) };
+    private static readonly (string Name, int? Column, int Changes)[] Modes = { ("Off", 0, 30), ("Minimal", 1, 16), ("Skip-day", 2, 21),("Recommended", null, 0), ("Max", 3, 27) };
 
     // Never changed by a mode and never an option in a code. A new option belongs here or in Quality.OptionTable. The Home layout has a part of its own in a code.
     private static readonly string[] LeftAlone = new[]
@@ -55,6 +55,7 @@ internal static class ModesTests
         Test("share code: money and cheats wait for a tick", Unticked);
         Test("share code: the news options", NewsOptions);
         Test("share code: a newer list of options", NewerList);
+        Test("share code: an older list of options", OlderList);
         Test("share code: bad codes change nothing", BadCodes);
         Test("share code: every panel is known", EveryPanel);
         Test("share code: the Home layout there and back", HomeRoundTrip);
@@ -344,7 +345,7 @@ internal static class ModesTests
 
     private static void KeptAnswers()
     {
-        foreach (var (name, changes) in new[] { ("Skip-day", 15), ("Max", 23) }) // Four fewer than without answers of one's own.
+        foreach (var (name, changes) in new[] { ("Skip-day", 17), ("Max", 23) }) // Four fewer than without answers of one's own.
         {
             var chosen = ChooseAnswers().ToDictionary(o => o, o => o.Now);
             ModMenu.Open(Page);
@@ -487,10 +488,24 @@ internal static class ModesTests
 
     private static void NewerList()
     {
-        Paste(Code("SB1ZY7ZZ12", list: 2));
+        Paste(Code("SB1ZY7ZZ12", list: 3));
         Check(Shown().Contains("2 options are newer than your Quality"), "the window doesn't say that two options were left out");
         Click("Apply");
         Same("Confirm", ValueOf("IncomeEmails"), "the option that is known");
+    }
+
+    /// <summary>A code from before an option was added says nothing about it. A later one without it means the sender had the default.</summary>
+    private static void OlderList()
+    {
+        foreach (var (list, value) in new[] { (1, "false"), (2, "true") })
+        {
+            foreach (var key in new[] { "OfferPage", "MarketValue" }) Set(Mod, key, false);
+            Set(Mod, "IncomeEmails", "AskMe");
+            Paste(Code("SB1", list: list));
+            Click("Apply");
+            Same("Confirm", ValueOf("IncomeEmails"), $"the option in the code with list {list}");
+            foreach (var key in new[] { "OfferPage", "MarketValue" }) Same(value, ValueOf(key), $"{key} after a code with list {list}");
+        }
     }
 
     private static void BadCodes()
@@ -506,7 +521,7 @@ internal static class ModesTests
             ("too long", Code(string.Concat(Enumerable.Repeat("SB1", 400))), Damaged), ("too long, with spaces", good + new string(' ', 1000), Damaged),
             ("wrong checksum", good[..^1] + (good[^1] == '0' ? '1' : '0'), Damaged), ("no checksum", good[..^9], Damaged), ("one part more", good + "-1", Damaged),
             ("newer format", Code("SB1", format: 2), Newer), ("format 0", Code("SB1", format: 0), Damaged), ("list 0", Code("SB1", list: 0), Damaged),
-            ("unknown letters", Code("ZZ1"), Damaged), ("unknown letters twice", Code("ZZ1ZZ1", list: 2), Damaged), ("an option twice", Code("SB1SB1"), Damaged),
+            ("unknown letters", Code("ZZ1"), Damaged), ("unknown letters twice", Code("ZZ1ZZ1", list: 3), Damaged), ("an option twice", Code("SB1SB1"), Damaged),
             ("a good option first", Code("SB1PA1001"), Damaged), ("out of range", Code("SB2"), Damaged), ("a choice this option doesn't have", Code("SO1"), Damaged),
             ("days that aren't in the list", Code("MI8"), Damaged), ("a world rank that isn't in the list", Code("MK11"), Damaged), ("a distance that isn't in the list", Code("ML1"), Damaged), ("too much money", Code("SN2000000001"), Damaged), ("negative", Code("PA-1"), Damaged),
             ("overflow", Code("PA4294967296"), Damaged), ("more digits than any number", Code("PA99999999999999999999"), Damaged), ("a zero in front", Code("SB01"), Damaged),
@@ -521,8 +536,8 @@ internal static class ModesTests
             ("place 0", "PQO110M", 1), ("a panel below the end of the page", "PQO114M", 1), ("a place far down", "SQO1201M", 1), ("a zero in front", "SQO101M", 1),
             ("a huge place", "SQO199999999999M", 1), ("a size this panel doesn't have", "PQO111S", 1), ("an unknown size", "PQO111X", 1), ("no size", "PQO111", 1), ("no place", "PQO11M", 1),
             ("a panel twice", "PQO111MQO121M", 1), ("panels over each other", "PQO111MOB112S", 1), ("panels over each other in a column", "SQO11MOB12S", 1),
-            ("an unknown panel", "PZZ111S", 1), ("an unknown panel twice", "PZZ111SZZ121S", 2), ("an unknown panel over another", "PQO111MZZ112S", 2),
-            ("too many panels", "S" + string.Concat(Enumerable.Range(0, 25).Select(i => $"Z{(char)('A' + i)}1{i + 1}S")), 2), ("a part after it", "PQO111M-1", 1),
+            ("an unknown panel", "PZZ111S", 1), ("an unknown panel twice", "PZZ111SZZ121S", 3), ("an unknown panel over another", "PQO111MZZ112S", 3),
+            ("too many panels", "S" + string.Concat(Enumerable.Range(0, 25).Select(i => $"Z{(char)('A' + i)}1{i + 1}S")), 3), ("a part after it", "PQO111M-1", 1),
         })
             bad.Add(($"a Home layout with {what}", Code($"SB1-{home}", list: list), Damaged));
         foreach (var (what, code, title) in bad)
@@ -647,7 +662,7 @@ internal static class ModesTests
         Click("Copy");
         Same(4, GUIUtility.systemCopyBuffer.Split('-').Length, "parts of a code without Home");
 
-        Paste(Code("-PZZ111SQO121M", list: 2));
+        Paste(Code("-PZZ111SQO121M", list: 3));
         Check(Shown().Contains("1 panel is newer than your Quality"), "the window doesn't say that a panel was left out");
         OnlyBox().isOn = true;
         Click("Apply");

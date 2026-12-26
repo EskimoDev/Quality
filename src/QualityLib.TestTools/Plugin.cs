@@ -48,6 +48,8 @@ public sealed class Plugin : BasePlugin
         SquadTests.Register();
         ContractRenewalTests.Register();
         ContractWindowTests.Register();
+        OfferWindowTests.Register();
+        DealPageTests.Register();
         TextFieldTabTests.Register();
         ContractEmailTests.Register();
         MailTests.Register();

@@ -67,6 +67,7 @@ internal sealed class PlayerCareer
         };
         if (!string.IsNullOrEmpty(player.Country)) facts.Insert(1, (T("Country"), Cell.Flag(player.Country) with { Text = Translations.Country(player.Country) }));
         if (RoleOf(player) is { Length: > 0 } role) facts.Add((T("Role"), role));
+        if (MarketValue.OnPlayerPages && MarketValue.TextOf(player) is { Length: > 0 } value) facts.Add((T("Market value"), value));
         return facts.ToArray();
     }
 
@@ -83,7 +84,7 @@ internal sealed class PlayerCareer
         return (Cell.Honour(first), group.Count(), group.Key == HonourKind.Top20 ? T($"Top 20, best #{first.Place}") : NameOf(group.Key));
     }
 
-    private static string NameOf(HonourKind kind) => kind switch
+    internal static string NameOf(HonourKind kind) => kind switch
     {
         HonourKind.Top20 => T("Top 20 of the year"),
         HonourKind.Mvp => T("MVP awards"),

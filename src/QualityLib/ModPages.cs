@@ -16,7 +16,7 @@ public sealed class ModPage
     internal string Name { get; init; } = "";
     internal string ModId { get; init; } = "";
     internal Func<ModPage, string> Title { get; init; } = null!;
-    internal Action<ModPage, Panel> Draw { get; init; } = null!;
+    internal Action<ModPage, Panel> Draw { get; set; } = null!; // The test tools make it fail.
     internal Sprite? Icon { get; set; }
     internal string? Button { get; init; }
     internal string After { get; init; } = "";
@@ -136,6 +136,8 @@ public static class ModPages
 
     internal static void Forget()
     {
+        OfferWindow.Close();
+        OfferPages.Forget();
         _shown = null;
         MenuHeights.Clear();
         _highlighted = null;
@@ -316,11 +318,14 @@ public static class ModPages
     /// <summary>Coming back needs the title again, even in the same frame.</summary>
     internal static void Left(Windows page)
     {
+        OfferWindow.Left(page);
         if (_shown?.Window == page.gameObject) _shown = null;
     }
 
     internal static void Tick()
     {
+        OfferWindow.Tick();
+        OfferPages.Tick();
         if (All.Count == 0 || !GamePages.IsOpen) return;
         var windows = MainWindows._instance;
         FollowHighlight(windows._topLogo);
@@ -346,7 +351,11 @@ public static class ModPages
             var window = page.Window!.GetComponent<RectTransform>();
             page.Content = page.Canvas is { } size ? Fill(window, size, panel => page.Draw(page, panel)) : Fill(window, opened ? null : page.Content, panel => page.Draw(page, panel));
         }
-        catch (Exception e) { Plugin.Logger.LogError($"{page.ModId}: the page {page.Name} failed: {e}"); }
+        catch (Exception e)
+        {
+            Plugin.Logger.LogError($"{page.ModId}: the page {page.Name} failed: {e}");
+            OfferPages.Failed(page);
+        }
     }
 
     /// <summary>Whether what is on the open page has to be drawn now. If so, everything is ready for it.</summary>

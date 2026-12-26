@@ -402,7 +402,10 @@ internal static class NativeTests
 
     /// <summary>A click with everything a real one goes through: it only counts if nothing lies on top.</summary>
     /// <param name="on">A part of it to put the mouse on. Without one that is its middle.</param>
-    internal static void Press(RectTransform rect, float across = 0.5f, RectTransform? on = null)
+    internal static void Press(RectTransform rect, float across = 0.5f, RectTransform? on = null) => LetGo(Hold(rect, across, on));
+
+    /// <summary>The first half of a click. A real one lasts some frames, and what was pressed has to be there until <see cref="LetGo"/>.</summary>
+    internal static (GameObject Hit, PointerEventData Pointer) Hold(RectTransform rect, float across = 0.5f, RectTransform? on = null)
     {
         var point = Middle(on ?? rect, across);
         var hit = Hit(point);
@@ -412,8 +415,14 @@ internal static class NativeTests
         EventSystem.current.RaycastAll(pointer, hits);
         pointer.pointerCurrentRaycast = pointer.pointerPressRaycast = hits[0];
         ExecuteEvents.ExecuteHierarchy(hit, pointer, ExecuteEvents.pointerDownHandler);
-        ExecuteEvents.ExecuteHierarchy(hit, pointer, ExecuteEvents.pointerUpHandler);
-        ExecuteEvents.ExecuteHierarchy(hit, pointer, ExecuteEvents.pointerClickHandler);
+        return (hit!, pointer);
+    }
+
+    internal static void LetGo((GameObject Hit, PointerEventData Pointer) press)
+    {
+        Check(press.Hit != null, "what was pressed was gone before the mouse was let go");
+        ExecuteEvents.ExecuteHierarchy(press.Hit, press.Pointer, ExecuteEvents.pointerUpHandler);
+        ExecuteEvents.ExecuteHierarchy(press.Hit, press.Pointer, ExecuteEvents.pointerClickHandler);
     }
 
     private static void PressWords(string words, RectTransform? inside = null)

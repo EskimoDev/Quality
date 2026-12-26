@@ -69,11 +69,11 @@ public static class GamePages
     {
         var popups = PopupCreator.Instance;
         return NativeWindow.IsAnyOpen || RosterBuyoutWindow.IsOpen || CoreBreakWarning.IsOpen || StickerZoomWindow.IsOpen
-            || UserComparePicker.IsOpen || UserComparisonWindow.IsOpen || popups != null && new Component[]
+            || UserComparePicker.IsOpen || UserComparisonWindow.IsOpen || popups != null && (OfferWindow.Covers(popups) || new Component[]
         {
             popups._debugMatch, popups._popupWinLose, popups._popupYesNo, popups._matchDetailsPopup, popups._staffRoleDetailsPopup, popups._orderPopup, popups._contractFirePopup,
-            popups._offerSendedPopup, popups._physicalHistoryView, popups._mentalHistoryView, popups._trainingPopup, popups._popupContractOffer, popups._popupTransferOffer,
-        }.Any(p => p != null && p.gameObject.activeInHierarchy);
+            popups._offerSendedPopup, popups._physicalHistoryView, popups._mentalHistoryView, popups._trainingPopup, popups._popupContractOffer,
+        }.Any(p => p != null && p.gameObject.activeInHierarchy));
     }
 
     private static readonly List<(string Page, Action Run)> Waiting = new();

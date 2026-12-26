@@ -35,6 +35,7 @@ public static class EmailCards
     internal sealed record Kept(string ModId, string Name, string Data);
 
     private static readonly Dictionary<(string ModId, string Name), Action<Panel, EmailCard>> Drawings = new();
+    private static readonly Dictionary<(string ModId, string Name), Func<DataEmail, bool>> Fitting = new();
     private static readonly HashSet<(string, string)> Failed = new();
     private static readonly EmailCardHost Host = new("QualityEmailCard");
     private static (EmailView View, DataEmail Email, Kept Card)? _open;
@@ -49,6 +50,18 @@ public static class EmailCards
         if (Drawings.Count == 0) DayAdvance.After(Plugin.Id, SortOut);
         Drawings[(modId, name)] = draw;
         Failed.Remove((modId, name));
+    }
+
+    /// <summary>
+    /// Shows a card in every email that fits, such as one of the game's, between its letter and what the game has below it. Nothing is saved, and
+    /// an email with a card of its own keeps that one.
+    /// </summary>
+    /// <param name="fits">Asked each time an email opens. It must only decide.</param>
+    /// <param name="draw">As for <see cref="Register"/>. The data of the card is empty.</param>
+    public static void RegisterFor(string modId, string name, Func<DataEmail, bool> fits, Action<Panel, EmailCard> draw)
+    {
+        Register(modId, name, draw);
+        Fitting[(modId, name)] = fits;
     }
 
     /// <summary>Like <see cref="Emails.Send"/>, with a card.</summary>
@@ -94,7 +107,13 @@ public static class EmailCards
     internal static void Shown(EmailView view, DataEmail? email) => Ui.Safely("the card in an email", () =>
     {
         Forget();
-        if (email == null || !GameEvents.IsCareerOpen || !LibraryData.Now.EmailCards.TryGetValue(KeyOf(email), out var card)) return;
+        if (email == null || !GameEvents.IsCareerOpen) return;
+        if (!LibraryData.Now.EmailCards.TryGetValue(KeyOf(email), out var card))
+        {
+            var kind = Fitting.FirstOrDefault(f => f.Value(email)).Key;
+            if (kind.Name == null) return;
+            card = new(kind.ModId, kind.Name, "");
+        }
         _open = (view, email, card);
         Draw();
     });
@@ -137,7 +156,7 @@ public static class EmailCards
             var block = view._contentBlock.transform; // Turned off in an email without anything of the game's below the letter.
             var parent = block.parent.GetComponent<RectTransform>();
             var margin = parent.GetComponent<UnityEngine.UI.LayoutGroup>()?.padding.horizontal ?? 0;
-            var shown = Host.Show(parent, block.GetSiblingIndex() + 1, margin, 560f, panel =>
+            var shown = Host.Show(parent, block.GetSiblingIndex() + (Fitting.ContainsKey(kind) ? 0 : 1), margin, 560f, panel =>
             {
                 var drawn = new EmailCard(email, card.Data);
                 draw(panel, drawn);

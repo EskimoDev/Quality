@@ -261,8 +261,8 @@ internal sealed class Modes
 
     private void Confirm(ShareCode.Reading code)
     {
-        // The sender had the default for whatever isn't in the code.
-        long To(Option option) => code.Values.TryGetValue(option.Id, out var value) ? value : option.Default;
+        // The sender had the default for whatever isn't in the code, unless their version didn't have the option yet.
+        long To(Option option) => code.Values.TryGetValue(option.Id, out var value) ? value : code.Knows(option) ? option.Default : option.Now ?? option.Default;
         List<Change> Of(OptionGroup group) => OptionTable.All.Where(o => o.Group == group).Select(o => new Change(o, To(o))).ToList();
 
         // Everything about Home has a tick of its own. What the layout needs is on, whatever the code says about the same options.

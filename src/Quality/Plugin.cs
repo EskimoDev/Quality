@@ -46,15 +46,21 @@ public sealed class Plugin : BasePlugin
         var hall = new HallOfFame(Config, career);
         new Mail(Config, hall).AddPage();
         ContractWindow.Add(Config);
+        new DealPage(Config).AddRow();
 
         var preview = Config.Bind("Ratings", "PointsPreview", true, "Shows what a match would do to your place in the ranking.");
         var rating = Config.Bind("Ratings", "HltvStyle", true, "Shows a rating closer to HLTV's on the game's pages.");
         Ratings.OnGamePages = rating.Value;
         rating.SettingChanged += (_, _) => Ratings.OnGamePages = rating.Value;
+        var value = Config.Bind("Ratings", "MarketValue", true, "Shows a player's market value on the Attributes tab and on the Career page.");
+        MarketValue.OnPlayerPages = value.Value;
+        value.SettingChanged += (_, _) => MarketValue.OnPlayerPages = value.Value;
         ModMenu.Page(Id, "Quality").SubPage(T("Ratings"))
             .Header(T("Players"))
             .Toggle(T("Rating closer to HLTV's"), rating, T("On Squad instead of KDA, on player, match and statistics pages, and for MVPs and the yearly top 20. Morale and prices keep using the game's own rating."));
         career.AddRow();
+        ModMenu.Page(Id, "Quality").SubPage(T("Ratings"))
+            .Toggle(T("Market value on player pages"), value, T("The price from the Transfer tab, also on the Attributes tab and at the top of Career. It is a question mark if your scout can't judge the player."));
         hall.AddRow();
         new StatisticsPage(Config, team).AddRow();
         new PlayerStatisticsTab(Config).AddRow();

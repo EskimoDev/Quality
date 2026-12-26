@@ -97,6 +97,22 @@ internal static class SkipDeals
     private static long AddedWage(ContractOffer booked, List<DataUser> members) =>
         Math.Max(0L, (long)booked.Salary - (members.FirstOrDefault(m => m.Id == booked.UserId)?.Contract?.Salary ?? 0));
 
+    /// <summary>What deals that are already booked will still change for a team: the fees it pays, how much its wages rise, and who comes and goes.</summary>
+    internal sealed record AgreedDeals(bool Any, long Fees, long Wages, List<DataUser> Coming, HashSet<string> Going);
+
+    /// <summary>The game takes fees, wages and places on the day of the move. What a sale brings isn't counted, because it can still fall through.</summary>
+    /// <param name="except">Whose deals are left out.</param>
+    internal static AgreedDeals Agreed(DataTeam team, DataUser except)
+    {
+        var members = Members(team);
+        var booked = Booked(team).Where(b => b.UserId != except.Id).ToList();
+        var leaving = DataOffers.ContractTransfers.Snapshot().Where(b => b._isActiveNegolations && b.UserId != except.Id && MemberContract.ResolveDestinationTeamId(b) != team.Id)
+            .Select(b => b.UserId).ToHashSet();
+        var going = members.Where(m => leaving.Contains(m.Id)).ToList();
+        return new(booked.Count + going.Count > 0, booked.Sum(b => (long)Math.Max(0, b.TransferPrice)), booked.Sum(b => AddedWage(b, members)) - Wages(going),
+            booked.Select(b => b.User).Where(u => u != null).ToList(), going.Select(m => m.Id).ToHashSet());
+    }
+
     private static bool Fits(DataTeam team, DataUser person, int salary, int? fee = null)
     {
         var budget = DataFinances.LedgerOfUserSquad(team);

@@ -189,10 +189,12 @@ internal static class OptionTable
 
         page = section = "Contracts";
         Add("JA", "Contracts button", ordinary, Switch("ContractsButton"), Set(0, 1, 1, 1));
+        Add("JB", "Offers on their own page", ordinary, Switch("OfferPage"), Set(0, 0, 0, 1));
 
         page = section = "Ratings";
         Add("RA", "Rating closer to HLTV's", ordinary, Switch("HltvStyle"), Set(0, 0, 0, 1));
         Add("RB", "Player career", ordinary, Switch("PlayerCareer"), Set(0, 0, 0, 1));
+        Add("RM", "Market value on player pages", ordinary, Switch("MarketValue"), Set(0, 0, 0, 1));
         Add("RC", "Hall of fame", ordinary, Switch("HallOfFame"), Set(0, 0, 0, 1));
         Add("RD", "New Statistics page", ordinary, Switch("StatisticsPage"), Set(0, 0, 0, 1));
         Add("RE", "New Statistics tab", ordinary, Switch("PlayerStatisticsTab"), Set(0, 0, 0, 1));

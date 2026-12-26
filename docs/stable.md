@@ -89,7 +89,7 @@ These are new, or Quality doesn't use them itself, so they are less proven. You 
 - **Accolades:** `Honours`, `Honour`, `HonourKind` and `Placing`
 - **Buttons on the game's pages:** `TeamButtons`, `PlayerTabs`, and `TopPlayerEmails` except `Draw` and `ShowRating`
 - **Mail** includes `MailPage` (snapshots, `GroupOf`, `RegisterCard`, `ContractReminder`, `MarkRead` and `AskDelete`), `MailItem`, `MailPeriod` and `MailGroup`. The switches for the page, badge and tracking belong to Quality.
-- **[Cards in emails](stats#a-card-in-an-email):** `EmailCards` and `EmailCard`. Newest are `EmailCards.Attach`, `EmailCard.HidesLetter` and `NativeUi.Sender`
+- **[Cards in emails](stats#a-card-in-an-email):** `EmailCards` and `EmailCard`. Newest are `EmailCards.RegisterFor`, `EmailCards.Attach`, `EmailCard.HidesLetter` and `NativeUi.Sender`
 - **[Entries in the menu on a person](menu#the-menu-on-a-player-or-staff-member):** `PersonMenu.Add`
 - **Newer events:** `GameEvents.Left`, `Listed`, `Retired`, `Injured` and `TournamentFinished`, with `Departure`
 - **[Calls on a later day](events#do-something-on-a-later-day)** `Later` and `LaterCall`
@@ -120,6 +120,8 @@ Quality uses only what is public, so a few things are public just for that. They
 - **Switches Quality sets from its own pages:** everything in `Speed`, `GameFixes.On`, `Ratings.OnGamePages`, `Negotiations.FillCounterOffers`, `TransferNews` except `Keep`, `TopPlayerEmails.Draw` with `TopPlayerCard`, `TopPlayerEmails.ShowRating`, `Hotkeys.TabBetweenFields`, and changing `Look.Style`. There is one of each for the whole game, so two mods would undo each other's choice
 - **News as articles:** `NewsEmails.Read` and `Hold` with `NewsEmail` and `NewsKind`, and `TransferNews.Keep`. Only one mod can read them or choose which arrive
 - **The Contracts window:** `ContractRenewals` and everything in it
+- **Offers on their own page:** `OfferPages`, and `OfferWindow` with `Result` and `Card`. Only one mod can open its page in place of the game's window
+- **Market value:** `MarketValue.OnPlayerPages`. You can use `MarketValue.Of` and `TextOf`, but they are new and may still change
 - **Organization on Home:** `HomePanels.AddInsteadOfOrganization` and `Cell.Portrait`. Only one panel can be in that place
 - **Tabs beside the ranking on Home:** `HomePanels.AddRankingTab`
 - **Home that players arrange:** `HomePanels.Arrange`, `HomePanels.Edit`, `HomePanels.CanEdit`, `HomePanels.Scrolls`, and `HomePanels.Placed` with `HomePlace`. Only one mod can turn it on, and the form of a saved layout may still change
