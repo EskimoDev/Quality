@@ -1,0 +1,63 @@
+name: Nexus
+
+# Puts a finished GitHub release on the Nexus Mods page. Only by hand.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version of the release, such as 1.2.3 or 1.2.3-beta
+        type: string
+        required: true
+      publish:
+        description: Publish it. Without this, it only shows what would change.
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nexus
+  cancel-in-progress: false
+
+jobs:
+  nexus:
+    if: github.repository == 'EskimoDev/Quality' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      VERSION: ${{ inputs.version }}
+      PUBLISH: ${{ inputs.publish }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEXUSMODS_API_KEY: ${{ secrets.NEXUSMODS_API_KEY }}
+        run: node tools/nexus/nexus.mjs check
+
+      - name: Upload
+        if: inputs.publish && steps.check.outputs.upload == 'true'
+        uses: Nexus-Mods/upload-action@98532f7670c27cbecc78fae03fa3e278147827e2 # v1.0.0-beta.11
+        with:
+          api_key: ${{ secrets.NEXUSMODS_API_KEY }}
+          file_id: ${{ steps.check.outputs.file_id }}
+          filename: ${{ steps.check.outputs.zip }}
+          version: ${{ steps.check.outputs.version }}
+          display_name: ${{ steps.check.outputs.display_name }}
+          category: main
+          archive_existing_version: true
+          update_mod_version: true
+          allow_mod_manager_download: true
+          primary_mod_manager_download: true
+
+      - name: Finish
+        if: inputs.publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEXUSMODS_API_KEY: ${{ secrets.NEXUSMODS_API_KEY }}
+        run: node tools/nexus/nexus.mjs finish

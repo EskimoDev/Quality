@@ -12,6 +12,7 @@ Quality is a BepInEx mod for Esports Manager 2026. Full docs: https://eskimodev.
 - `docs`: the website. Update it in the same change as the code.
 - `installer`: the Windows installer, a small .NET Framework program with no other dependencies.
 - `tools`: scripts that run the tests, package a release and test the installer.
+- `tools/nexus`: the texts of the Nexus Mods page and the script that publishes a release there.
 
 ## Build
 
@@ -37,6 +38,17 @@ tools\test-installer.ps1 -Installer dist\Quality-Installer-<version>-beta.exe
 ```
 
 The first makes the zip and the installer from what was built. The second tries the installer on made-up game folders and needs no game. Run it after every change to `installer`.
+
+## Nexus
+
+The Nexus Mods page is updated by the workflow in `.github/workflows/nexus.yml`, after the GitHub release is out.
+
+1. With each release, update `tools/nexus/description.txt` and `tools/nexus/changelog.txt`. The first line of the changelog is the version. Each line after the empty one is one entry.
+2. Run it without publishing: `gh workflow run nexus.yml -f version=<version>`. Read the plan in the run's summary.
+3. Publish only after the owner says yes: the same command with `-f publish=true`. If it fails, run it again. It only does what is missing.
+4. Check the page. The gallery pictures and the summary are added by hand.
+
+After changing `tools/nexus`, run `node tools/nexus/test.mjs`. It needs no key and no network.
 
 ## Texts
 
