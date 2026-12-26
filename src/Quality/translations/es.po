@@ -30,7 +30,7 @@ msgid "average {0}"
 msgstr "media de {0}"
 
 #. Below a number, keep it short
-#: Averages.cs CareerCard.cs Home.cs MvpCard.cs PlayerInDepth.cs StatFilters.cs TopPlayerCards.cs
+#: Averages.cs CareerCard.cs DealSides.cs Home.cs MvpCard.cs PlayerInDepth.cs StatFilters.cs TopPlayerCards.cs
 msgid "EMTV rating"
 msgstr "Rating EMTV"
 
@@ -159,10 +159,12 @@ msgstr[1] "{0} temp."
 #. {0} = season.Maps ?? 0
 #. {0} = best.Maps
 #. {0} = maps
+#. {0} = played.Maps
+#. {0} = stats.Maps
 #. {0} = season.All.Maps
 #. {0} = n
 #. {0} = award.Maps
-#: CareerCard.cs CareerEmails.cs HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs TopPlayerCards.cs
+#: CareerCard.cs CareerEmails.cs DealSides.cs HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs TopPlayerCards.cs
 msgid "1 map"
 msgid_plural "{0} maps"
 msgstr[0] "{0} mapa"
@@ -263,7 +265,7 @@ msgstr "Registro desde {0}."
 msgid "Loan until {0}"
 msgstr "Cesión hasta {0}"
 
-#: CareerCard.cs
+#: CareerCard.cs DealPage.cs DealSides.cs
 msgid "Loan"
 msgstr "Cesión"
 
@@ -277,13 +279,16 @@ msgstr "desde {0}"
 
 #. {0} = stay.To
 #. {0} = p.To
+#. {0} = until
+#. {0} = last
 #. {0} = end
-#: CareerCard.cs NewsCard.cs
+#: CareerCard.cs DealPage.cs DealSides.cs NewsCard.cs
 msgid "until {0}"
 msgstr "hasta {0}"
 
 #. {0} = joined
-#: CareerCard.cs
+#. {0} = deal.Date
+#: CareerCard.cs DealSides.cs
 msgid "from {0}"
 msgstr "desde {0}"
 
@@ -319,13 +324,14 @@ msgstr[0] "{0} temp. en {1}"
 msgstr[1] "{0} temp. en {1}"
 
 #. {0} = large, {1} = total
+#. {0} = most, {1} = rows.Count
 #. {0} = (double)m.Won / m.Played, {1} = m.Played
 #. {0} = (double)map.Won / map.Played, {1} = map.Played
 #. {0} = m.Value.Won, {1} = m.Value.Played
 #. {0} = (double)part.Won / part.Played, {1} = part.Played
 #. {0} = _open + 1, {1} = pages
 #. {0} = plan.Count, {1} = Training.PlanSize
-#: CareerCard.cs Home.cs MatchReport.cs StatisticsPage.cs TacticResults.cs TrainingPlayers.cs
+#: CareerCard.cs DealSides.cs Home.cs MatchReport.cs StatisticsPage.cs TacticResults.cs TrainingPlayers.cs
 msgid "{0} of {1}"
 msgstr "{0} de {1}"
 
@@ -817,13 +823,13 @@ msgstr "Equipo"
 
 #. Choice in the options menu, at most 28 letters
 #. Button, at most 28 letters
-#: Cheats.cs ContractWindow.cs Tournaments.cs TrainingOverview.cs
+#: Cheats.cs ContractWindow.cs DealPage.cs DealSides.cs Tournaments.cs TrainingOverview.cs
 msgid "Main team"
 msgstr "Equipo principal"
 
 #. Choice in the options menu, at most 28 letters
 #. Button, at most 28 letters
-#: Cheats.cs ContractWindow.cs Tournaments.cs TrainingPlayers.cs
+#: Cheats.cs ContractWindow.cs DealPage.cs DealSides.cs Tournaments.cs TrainingPlayers.cs
 msgid "Academy"
 msgstr "Academia"
 
@@ -862,7 +868,7 @@ msgstr[0] "{0}: {1} miembro del personal con la habilidad al máximo."
 msgstr[1] "{0}: {1} miembros del personal con la habilidad al máximo."
 
 #. Option in the menu
-#: Cheats.cs
+#: Cheats.cs DealSides.cs
 msgid "Morale"
 msgstr "Moral"
 
@@ -1054,7 +1060,7 @@ msgstr "Primero carga una carrera."
 #. Option in the menu
 #. Name of a page in the menu, at most 22 letters
 #. Title of a window
-#: ComingUp.cs ContractWindow.cs
+#: ComingUp.cs ContractWindow.cs DealPage.cs
 msgid "Contracts"
 msgstr "Contratos"
 
@@ -1188,11 +1194,11 @@ msgstr "«Contratos» está disponible en las páginas del club entre un día y 
 
 #. {0} = m
 #. {0} = MonthsLeft
-#. {0} = n
 #. {0} = months
+#. {0} = n
 #. Choice in the options menu, at most 28 letters
 #. {0} = v
-#: Contracts.cs ContractWindow.cs OptionTable.cs Roster.cs StopSkip.cs
+#: Contracts.cs ContractWindow.cs DealSides.cs OptionTable.cs Roster.cs StopSkip.cs
 msgid "1 month"
 msgid_plural "{0} months"
 msgstr[0] "{0} mes"
@@ -1202,7 +1208,7 @@ msgstr[1] "{0} meses"
 msgid "Same as now"
 msgstr "Igual que ahora"
 
-#: ContractWindow.cs NewsCard.cs
+#: ContractWindow.cs DealPage.cs NewsCard.cs OfferCard.cs PlayerCareer.cs
 msgid "Market value"
 msgstr "Valor de mercado"
 
@@ -1415,7 +1421,7 @@ msgstr "analista"
 msgid "PR manager"
 msgstr "Resp. de RR. PP."
 
-#: Contracts.cs
+#: Contracts.cs DealPage.cs
 msgid "CFO"
 msgstr "Director financiero"
 
@@ -1430,6 +1436,585 @@ msgstr "gerente de eventos"
 #: Contracts.cs
 msgid "CEO"
 msgstr "Director ejecutivo"
+
+#. {0} = club
+#: Deal.cs
+msgid "{0} offer, loan fee"
+msgstr "Oferta de {0}, tarifa de cesión"
+
+#. {0} = club
+#: Deal.cs
+msgid "{0} offer"
+msgstr "Oferta de {0}"
+
+#. {0} = club
+#: Deal.cs
+msgid "{0} ask, loan fee"
+msgstr "Pide {0}, tarifa de cesión"
+
+#. {0} = club
+#: Deal.cs
+msgid "{0} ask"
+msgstr "Pide {0}"
+
+#: Deal.cs
+msgid "exactly the market value"
+msgstr "justo el valor de mercado"
+
+#. {0} = apart
+#: Deal.cs
+msgid "${0} below market value"
+msgstr "${0} por debajo del valor de mercado"
+
+#. {0} = apart
+#: Deal.cs
+msgid "${0} above market value"
+msgstr "${0} por encima del valor de mercado"
+
+#. Option in the menu
+#: DealPage.cs
+msgid "Offers on their own page"
+msgstr "Ofertas en su propia página"
+
+#. Explanation under an option
+#: DealPage.cs
+msgid "Transfer emails and the button on a player's page open a page with the player, the talks and what the deal changes. The email compares the sum with the market value. Turn it off to get the game's own window and email back."
+msgstr "Los correos de traspasos y el botón de la página de un jugador abren una página con el jugador, las negociaciones y lo que cambia el acuerdo. El correo compara la suma con el valor de mercado. Desactívalo para recuperar la ventana y el correo del juego."
+
+#: DealPage.cs
+msgid "Transfer offer"
+msgstr "Oferta de traspaso"
+
+#. {0} = player.Nick
+#: DealPage.cs
+msgid "Transfer offer for {0}"
+msgstr "Oferta de traspaso por {0}"
+
+#. {0} = player.Nick
+#: DealPage.cs
+msgid "Your offer for {0}"
+msgstr "Tu oferta por {0}"
+
+#. Explanation
+#: DealPage.cs
+msgid "There is no open offer here now."
+msgstr "Ahora no hay ninguna oferta abierta aquí."
+
+#: DealPage.cs
+msgid "What changes"
+msgstr "Qué cambia"
+
+#: DealPage.cs
+msgid "with the deals already agreed"
+msgstr "con los acuerdos ya cerrados"
+
+#: DealPage.cs
+msgid "The offer"
+msgstr "La oferta"
+
+#: DealPage.cs DealSides.cs
+msgid "Their answer"
+msgstr "Su respuesta"
+
+#: DealPage.cs
+msgid "New offer"
+msgstr "Nueva oferta"
+
+#: DealPage.cs
+msgid "Offers so far"
+msgstr "Ofertas hasta ahora"
+
+#: DealPage.cs
+msgid "None yet. This is the first one."
+msgstr "Todavía ninguna. Esta es la primera."
+
+#: DealPage.cs
+msgid "Your offer"
+msgstr "Tu oferta"
+
+#: DealPage.cs
+msgid "Your answer"
+msgstr "Tu respuesta"
+
+#: DealPage.cs
+msgid "Send"
+msgstr "Enviar"
+
+#: DealPage.cs Options.cs
+msgid "Decline"
+msgstr "Rechazar"
+
+#. {0} = bidder.Name
+#: DealPage.cs
+msgid "If you decline, {0} won't deal with you for a while."
+msgstr "Si rechazas, {0} no querrá hacer traspasos contigo durante un tiempo."
+
+#: DealPage.cs
+msgid "Buyer"
+msgstr "Comprador"
+
+#: DealPage.cs
+msgid "Seller"
+msgstr "Vendedor"
+
+#. {0} = place
+#: DealPage.cs
+msgid "Buyer, ranked #{0}"
+msgstr "Comprador, puesto #{0}"
+
+#. {0} = place
+#: DealPage.cs
+msgid "Seller, ranked #{0}"
+msgstr "Vendedor, puesto #{0}"
+
+#: DealPage.cs
+msgid "Your offer, loan fee"
+msgstr "Tu oferta, tarifa cesión"
+
+#: DealPage.cs
+msgid "Scout's estimate"
+msgstr "Estimación del ojeador"
+
+#. {0} = paid.Day.Year
+#: DealPage.cs
+msgid "You paid in {0}"
+msgstr "Pagaste en {0}"
+
+#: DealPage.cs OfferCard.cs
+msgid "Your last offer"
+msgstr "Tu última oferta"
+
+#: DealPage.cs
+msgid "You have no scout."
+msgstr "No tienes ojeador."
+
+#: DealPage.cs
+msgid "You have no CFO."
+msgstr "No tienes CFO."
+
+#: DealPage.cs
+msgid "Find one"
+msgstr "Buscar uno"
+
+#: DealPage.cs
+msgid "Scout"
+msgstr "Ojeador"
+
+#: DealPage.cs
+msgid "Loan fee"
+msgstr "Tarifa de cesión"
+
+#: DealPage.cs
+msgid "Fee"
+msgstr "Tarifa"
+
+#: DealPage.cs
+msgid "Transfer date"
+msgstr "Fecha de transferencia"
+
+#: DealPage.cs
+msgid "Contract type"
+msgstr "Tipo de contrato"
+
+#. {0} = form.MinLoanMonths, {1} = form.MaxLoanMonths
+#: DealPage.cs
+msgid "Months, {0} to {1}"
+msgstr "Meses, de {0} a {1}"
+
+#: DealPage.cs
+msgid "Joins"
+msgstr "Se incorpora a"
+
+#: DealPage.cs
+msgid "Full time"
+msgstr "Jornada completa"
+
+#: DealPage.cs
+msgid "Fill in their price"
+msgstr "Poner su precio"
+
+#: DealPage.cs
+msgid "Send with the fee unchanged to accept."
+msgstr "Pulsa «Enviar» sin cambiar la tarifa para aceptar."
+
+#: DealPage.cs
+msgid "Change the fee to make a counter-offer."
+msgstr "Cambia la tarifa para hacer una contraoferta."
+
+#: DealPage.cs
+msgid "Type a fee."
+msgstr "Pon una tarifa."
+
+#. {0} = deal.Form.MinLoanMonths, {1} = deal.Form.MaxLoanMonths
+#: DealPage.cs
+msgid "Type how long the loan is, from {0} to {1} months."
+msgstr "Escribe la duración de la cesión, de {0} a {1} meses."
+
+#: DealPage.cs
+msgid "The club answers by email."
+msgstr "El club responde por correo."
+
+#: DealPage.cs
+msgid "Send makes a counter-offer."
+msgstr "«Enviar» hace una contraoferta."
+
+#. {0} = apart
+#: DealPage.cs
+msgid "${0} above their offer. Send makes a counter-offer."
+msgstr "${0} por encima de su oferta. «Enviar» hace una contraoferta."
+
+#. {0} = apart
+#: DealPage.cs
+msgid "${0} below their offer. Send makes a counter-offer."
+msgstr "${0} por debajo de su oferta. «Enviar» hace una contraoferta."
+
+#: DealPage.cs
+msgid "This is their price."
+msgstr "Este es su precio."
+
+#. {0} = apart
+#: DealPage.cs
+msgid "${0} below their price."
+msgstr "${0} menos que su precio."
+
+#. {0} = apart
+#: DealPage.cs
+msgid "${0} above their price."
+msgstr "${0} más que su precio."
+
+#: DealPage.cs
+msgid "The same as your last offer."
+msgstr "Igual que tu última oferta."
+
+#. {0} = last
+#: DealPage.cs
+msgid "${0} above your last offer."
+msgstr "${0} más que tu última oferta."
+
+#. {0} = -last
+#: DealPage.cs
+msgid "${0} below your last offer."
+msgstr "${0} menos que la última."
+
+#: DealSides.cs
+msgid "Club"
+msgstr "Club"
+
+#. {0} = mine.Name
+#: DealSides.cs
+msgid "At {0} since"
+msgstr "En {0} desde"
+
+#: DealSides.cs
+msgid "There since"
+msgstr "Allí desde"
+
+#. Column title, at most 11 letters
+#: DealSides.cs
+msgid "Contract to"
+msgstr "Vence"
+
+#: DealSides.cs
+msgid "Time left"
+msgstr "Tiempo restante"
+
+#: DealSides.cs
+msgid "Wage"
+msgstr "Salario"
+
+#. {0} = player.Salary
+#: DealSides.cs
+msgid "${0} a month"
+msgstr "${0} al mes"
+
+#: DealSides.cs
+msgid "not known to you"
+msgstr "no lo conoces"
+
+#. {0} = FormDays, which is 90
+#. Column title, at most 11 letters
+#: DealSides.cs
+msgid "Last {0} days"
+msgstr "Últimos {0} d."
+
+#: DealSides.cs PlayerCareer.cs
+msgid "Career"
+msgstr "Carrera"
+
+#: DealSides.cs
+msgid "Career earnings"
+msgstr "Premios en su carrera"
+
+#: DealSides.cs
+msgid "still reading"
+msgstr "cargando"
+
+#: DealSides.cs
+msgid "No maps yet"
+msgstr "Aún sin mapas"
+
+#. {0} = nick
+#: DealSides.cs
+msgid "If {0} goes"
+msgstr "Si {0} se va"
+
+#. {0} = nick
+#: DealSides.cs
+msgid "If {0} stays"
+msgstr "Si {0} se queda"
+
+#. {0} = nick
+#: DealSides.cs
+msgid "If {0} comes"
+msgstr "Si {0} llega"
+
+#: DealSides.cs
+msgid "If you don't bid"
+msgstr "Si no pujas"
+
+#: DealSides.cs
+msgid "If you decline"
+msgstr "Si rechazas"
+
+#: DealSides.cs
+msgid "as today"
+msgstr "como hoy"
+
+#: DealSides.cs
+msgid "Transfer budget"
+msgstr "Presup. transferencias"
+
+#: DealSides.cs NewsCard.cs NewsTexts.cs
+msgid "On loan"
+msgstr "En cesión"
+
+#: DealSides.cs
+msgid "Stays"
+msgstr "Se queda"
+
+#: DealSides.cs
+msgid "the contract is the same"
+msgstr "el contrato no cambia"
+
+#: DealSides.cs
+msgid "Here on loan"
+msgstr "En cesión aquí"
+
+#: DealSides.cs
+msgid "Monthly wages"
+msgstr "Salarios mensuales"
+
+#. {0} = deal.Player.Salary
+#: DealSides.cs
+msgid "${0} less"
+msgstr "${0} menos"
+
+#. {0} = now.Wages
+#: DealSides.cs
+msgid "${0} + wage"
+msgstr "${0} + salario"
+
+#: DealSides.cs
+msgid "agreed later"
+msgstr "se acuerda después"
+
+#. {0} = nick
+#: DealSides.cs
+msgid "With {0}"
+msgstr "Con {0}"
+
+#. {0} = nick
+#. {0} = news.Player!.Nick
+#: DealSides.cs NewsCard.cs
+msgid "Without {0}"
+msgstr "Sin {0}"
+
+#. {0} = move
+#: DealSides.cs
+msgid "leaves around {0}"
+msgstr "se va hacia el {0}"
+
+#. {0} = move
+#: DealSides.cs
+msgid "arrives around {0}"
+msgstr "llega hacia el {0}"
+
+#. {0} = start
+#: DealSides.cs
+msgid "starts on {0}"
+msgstr "empieza el {0}"
+
+#: DealSides.cs
+msgid "What comes next"
+msgstr "Siguiente paso"
+
+#: DealSides.cs
+msgid "Contract talks"
+msgstr "Negociación de contrato"
+
+#: DealSides.cs
+msgid "Talks stopped"
+msgstr "Negociaciones paradas"
+
+#: DealSides.cs
+msgid "with this club, for a while"
+msgstr "con este club, por un tiempo"
+
+#: DealSides.cs
+msgid "by email, in the next days"
+msgstr "por correo, en los próximos días"
+
+#: DealSides.cs
+msgid "Nothing changes"
+msgstr "Nada cambia"
+
+#: DealSides.cs
+msgid "once the club agrees"
+msgstr "cuando el club acepte"
+
+#: DealSides.cs
+msgid "Talks end"
+msgstr "Fin de las negociaciones"
+
+#: DealSides.cs
+msgid "this offer is closed"
+msgstr "esta oferta queda cerrada"
+
+#: DealSides.cs
+msgid "no fee yet"
+msgstr "aún sin tarifa"
+
+#. {0} = typed
+#: DealSides.cs
+msgid "${0} more"
+msgstr "${0} más"
+
+#. {0} = typed
+#: DealSides.cs
+msgid "at the ${0} they ask"
+msgstr "con los ${0} que piden"
+
+#. {0} = typed
+#: DealSides.cs
+msgid "at the ${0} you typed"
+msgstr "con los ${0} que has escrito"
+
+#: DealSides.cs
+msgid "AWPers in the academy"
+msgstr "AWPers en la academia"
+
+#: DealSides.cs
+msgid "AWPers in the squad"
+msgstr "AWPers en la plantilla"
+
+#: DealSides.cs
+msgid "Riflers in the academy"
+msgstr "Riflers en la academia"
+
+#: DealSides.cs
+msgid "Riflers in the squad"
+msgstr "Riflers en la plantilla"
+
+#: DealSides.cs
+msgid "Players without a role"
+msgstr "Jugadores sin rol"
+
+#: DealSides.cs TrainingPlayers.cs
+msgid "Bench"
+msgstr "Banquillo"
+
+#: DealSides.cs
+msgid "Your other AWPers outside the main team"
+msgstr "Tus otros AWPers fuera del equipo principal"
+
+#: DealSides.cs
+msgid "Your other riflers outside the main team"
+msgstr "Tus otros riflers fuera del equipo principal"
+
+#: DealSides.cs
+msgid "Next to your AWPers"
+msgstr "Frente a tus AWPers"
+
+#: DealSides.cs
+msgid "Next to your riflers"
+msgstr "Frente a tus riflers"
+
+#: DealSides.cs
+msgid "You have no other AWPer on the bench or in the academy."
+msgstr "No tienes ningún otro AWPer en el banquillo ni en la academia."
+
+#: DealSides.cs
+msgid "You have no other rifler on the bench or in the academy."
+msgstr "No tienes ningún otro rifler en el banquillo ni en la academia."
+
+#: DealSides.cs
+msgid "You have no AWPer now."
+msgstr "Ahora no tienes AWPer."
+
+#: DealSides.cs
+msgid "You have no rifler now."
+msgstr "Ahora no tienes rifler."
+
+#. Column title
+#: DealSides.cs HallOfFame.cs StatisticsPage.cs TrainingOverview.cs
+msgid "Player"
+msgstr "Jugador"
+
+#. Column title, at most 5 letters
+#: DealSides.cs PlayerCareer.cs StatisticsPage.cs
+msgid "Age"
+msgstr "Edad"
+
+#. Column title, at most 11 letters
+#. {0} = year
+#: DealSides.cs
+msgid "Rating {0}"
+msgstr "Val. {0}"
+
+#. Column title, at most 10 letters
+#: DealSides.cs TrainingPage.cs TrainingPlayers.cs
+msgid "Value"
+msgstr "Valor"
+
+#. Heading
+#. Column title
+#: DealSides.cs Plugin.cs TeamPage.cs
+msgid "World ranking"
+msgstr "Ranking mundial"
+
+#. {0} = place, {1} = before
+#: DealSides.cs
+msgid "#{0}, was #{1}"
+msgstr "#{0}, antes #{1}"
+
+#: DealSides.cs
+msgid "Ranking points"
+msgstr "Puntos del ranking"
+
+#: DealSides.cs
+msgid "AWPers in their main team"
+msgstr "AWPers de su equipo principal"
+
+#: DealSides.cs
+msgid "Riflers in their main team"
+msgstr "Riflers de su equipo principal"
+
+#: DealSides.cs
+msgid "Before that"
+msgstr "Antes de eso"
+
+#: DealSides.cs
+msgid "Latest signing"
+msgstr "Último fichaje"
+
+#: DealSides.cs
+msgid "Latest sale"
+msgstr "Última venta"
+
+#. {0} = about
+#: DealSides.cs
+msgid "{0}, no fee"
+msgstr "{0}, sin tarifa"
 
 #: ErsHistory.cs PlayerInDepth.cs StatFilters.cs TacticResults.cs
 msgid "Whole career"
@@ -1768,10 +2353,6 @@ msgstr "puntos"
 #: HallOfFame.cs
 msgid "rating"
 msgstr "rating"
-
-#: HallOfFame.cs StatisticsPage.cs TrainingOverview.cs
-msgid "Player"
-msgstr "Jugador"
 
 #. Choice in the options menu, at most 28 letters
 #. Column title, at most 10 letters
@@ -2310,6 +2891,61 @@ msgstr "sin plaza, {0}"
 #: Mail.cs
 msgid "Mail"
 msgstr "Correo"
+
+#. Option in the menu
+#: Mail.cs
+msgid "New mail page"
+msgstr "Nueva página de correo"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "Mail opens on an overview: what needs an answer, what is good to know, then your emails by day. Off: the game's own page."
+msgstr "«Correo» se abre con un resumen: lo que necesita respuesta, lo que conviene saber y después tus correos por día. Desactivado: la página del juego."
+
+#. Option in the menu
+#: Mail.cs
+msgid "Group tabs"
+msgstr "Pestañas por grupo"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "A tab for each group, such as Matches or Transfer news. Off: All, Inbox and Outbox."
+msgstr "Una pestaña por cada grupo, como Partidos o Noticias fichajes. Desactivado: Todos, Entrada y Salida."
+
+#. Option in the menu
+#: Mail.cs
+msgid "Good to know"
+msgstr "Conviene saber"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "Unread reports and contract reminders from the last 7 days, above the days."
+msgstr "Informes sin leer y avisos de contratos de los últimos 7 días, encima de los días."
+
+#. Option in the menu
+#: Mail.cs
+msgid "Badge counts"
+msgstr "El contador cuenta"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "To answer"
+msgstr "Por responder"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "To answer and unread club emails"
+msgstr "Por responder, club sin leer"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "All unread"
+msgstr "Todos sin leer"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "The number beside Mail. Club emails include matches, your team and club finances."
+msgstr "El número junto a «Correo». Los correos del club incluyen los partidos, tu equipo y las finanzas del club."
 
 #. Option in the menu
 #: Mail.cs
@@ -3277,10 +3913,6 @@ msgstr "Trofeos Tier 2 ganados en el club"
 msgid "MVP awards won since joining"
 msgstr "Premios MVP ganados en el club"
 
-#: NewsCard.cs NewsTexts.cs
-msgid "On loan"
-msgstr "En cesión"
-
 #: NewsCard.cs
 msgid "New"
 msgstr "Fichaje"
@@ -3292,11 +3924,6 @@ msgstr "Entrenador"
 #: NewsCard.cs Roster.cs
 msgid "On the bench"
 msgstr "En el banquillo"
-
-#. {0} = news.Player!.Nick
-#: NewsCard.cs
-msgid "Without {0}"
-msgstr "Sin {0}"
 
 #. {0} = end
 #: NewsCard.cs
@@ -3758,6 +4385,23 @@ msgstr "{0}, edad: {1}."
 msgid "{0} is {1} years old and plays {2}."
 msgstr "{0} (edad: {1}) juega {2}."
 
+#: OfferCard.cs
+msgid "Their offer"
+msgstr "Su oferta"
+
+#: OfferCard.cs
+msgid "Their price"
+msgstr "Su precio"
+
+#: OfferCard.cs
+msgid "Our scout's estimate"
+msgstr "Estimación, nuestro ojeador"
+
+#. {0} = paid.Day
+#: OfferCard.cs
+msgid "You paid, {0}"
+msgstr "Pagaste, {0}"
+
 #. {0} = budgets[i]
 #. {0} = budget.Name
 #: OptionTable.cs StopSkip.cs
@@ -3772,10 +4416,6 @@ msgstr "Regla"
 #: Options.cs
 msgid "Ask me"
 msgstr "Preguntarme"
-
-#: Options.cs
-msgid "Decline"
-msgstr "Rechazar"
 
 #: Options.cs
 msgid "Monthly raise"
@@ -4179,10 +4819,6 @@ msgstr "Años"
 msgid "{0}: career"
 msgstr "{0}: carrera"
 
-#: PlayerCareer.cs
-msgid "Career"
-msgstr "Carrera"
-
 #. Option in the menu
 #: PlayerCareer.cs
 msgid "Player career"
@@ -4210,10 +4846,6 @@ msgstr "Aún no ha ganado nada. Aquí se muestran los puestos en el top 20 anual
 #: PlayerCareer.cs
 msgid "Retired"
 msgstr "Retirado"
-
-#: PlayerCareer.cs StatisticsPage.cs
-msgid "Age"
-msgstr "Edad"
 
 #: PlayerCareer.cs TeamPage.cs
 msgid "Country"
@@ -4556,11 +5188,15 @@ msgstr "Valoración más cercana a la de HLTV"
 msgid "On Squad instead of KDA, on player, match and statistics pages, and for MVPs and the yearly top 20. Morale and prices keep using the game's own rating."
 msgstr "Sustituye al KDA en «Plantilla» y se usa en las páginas de jugadores y partidos, en «Estadísticas», para los MVP y para el top 20 anual. La moral y los precios siguen usando la valoración del juego."
 
-#. Heading
-#. Column title
-#: Plugin.cs TeamPage.cs
-msgid "World ranking"
-msgstr "Ranking mundial"
+#. Option in the menu
+#: Plugin.cs
+msgid "Market value on player pages"
+msgstr "Valor de mercado en la página del jugador"
+
+#. Explanation under an option
+#: Plugin.cs
+msgid "The price from the Transfer tab, also on the Attributes tab and at the top of Career. It is a question mark if your scout can't judge the player."
+msgstr "El precio de la pestaña «Traspaso», también en la pestaña «Atributos» y en la parte superior de «Carrera». Aparece un signo de interrogación si tu ojeador no puede valorar al jugador."
 
 #. Option in the menu
 #: Plugin.cs
@@ -6603,10 +7239,6 @@ msgid "Declines fast: {0} or worse in a month"
 msgstr "Baja rápido: {0} o peor en un mes"
 
 #: TrainingPage.cs TrainingPlayers.cs
-msgid "Value"
-msgstr "Valor"
-
-#: TrainingPage.cs TrainingPlayers.cs
 msgid "For the role"
 msgstr "Para el rol"
 
@@ -6681,10 +7313,6 @@ msgstr "Aún no tienes jugadores."
 #: TrainingPlayers.cs
 msgid "Starters"
 msgstr "Titulares"
-
-#: TrainingPlayers.cs
-msgid "Bench"
-msgstr "Banquillo"
 
 #: TrainingPlayers.cs
 msgid "Tips"

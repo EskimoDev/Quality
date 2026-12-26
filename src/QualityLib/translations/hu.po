@@ -777,6 +777,260 @@ msgstr "Az alapkeret benevezve: {0}"
 msgid "exact contract dates after loans"
 msgstr "pontos szerződési dátumok kölcsön után"
 
+#: MailBadge.cs
+msgid "the mail badge"
+msgstr "a „Levelek” melletti szám"
+
+#: MailFacts.cs
+msgid "mail groups"
+msgstr "levélcsoportok"
+
+#: MailPage.cs
+msgid "Delete emails"
+msgstr "Levelek törlése"
+
+#. {0} = selected.Count
+#: MailPage.cs
+msgid "Delete 1 email?"
+msgid_plural "Delete {0} emails?"
+msgstr[0] "Törölsz {0} levelet?"
+msgstr[1] "Törölsz {0} levelet?"
+
+#: MailWindow.cs
+msgid "the new Mail page"
+msgstr "az új „Levelek” oldal"
+
+#: MailWindowDraw.cs
+msgid "All"
+msgstr "Összes"
+
+#: MailWindowDraw.cs
+msgid "To answer"
+msgstr "Válaszra vár"
+
+#: MailWindowDraw.cs
+msgid "Matches"
+msgstr "Mérkőzések"
+
+#: MailWindowDraw.cs
+msgid "My team"
+msgstr "Csapatom"
+
+#: MailWindowDraw.cs
+msgid "Club & money"
+msgstr "Klub és pénz"
+
+#: MailWindowDraw.cs
+msgid "Transfer news"
+msgstr "Átigazolási hírek"
+
+#: MailWindowDraw.cs
+msgid "Awards & rankings"
+msgstr "Díjak és rangsorok"
+
+#: MailWindowDraw.cs
+msgid "Sent"
+msgstr "Elküldött"
+
+#: MailWindowDraw.cs
+msgid "Inbox"
+msgstr "Beérkezett"
+
+#: MailWindowDraw.cs
+msgid "Outbox"
+msgstr "Elküldött"
+
+#: MailWindowDraw.cs
+msgid "Good to know"
+msgstr "Jó tudni"
+
+#: MailWindowDraw.cs
+msgid "Your club"
+msgstr "A klubod"
+
+#: MailWindowDraw.cs
+msgid "World news"
+msgstr "Hírek a világból"
+
+#. {0} = page.Days.Sum(d => d.Items.Count)
+#: MailWindowDraw.cs
+msgid "{0} found"
+msgstr "Találat: {0}"
+
+#. {0} = page.All.Count(i => i.Unread)
+#. {0} = unread
+#. {0} = day.Unread
+#: MailWindowDraw.cs
+msgid "{0} unread"
+msgstr "Olvasatlan: {0}"
+
+#: MailWindowDraw.cs
+msgid "Search results"
+msgstr "Keresési találatok"
+
+#: MailWindowDraw.cs
+msgid "Read this month"
+msgstr "Hónap olvasottnak"
+
+#: MailWindowDraw.cs
+msgid "Delete this month"
+msgstr "E hónap törlése"
+
+#: MailWindowDraw.cs
+msgid "Read this day"
+msgstr "Nap olvasottnak"
+
+#: MailWindowDraw.cs
+msgid "Delete this day"
+msgstr "E nap törlése"
+
+#. {0} = rows.Count(i => i.Unread)
+#: MailWindowDraw.cs
+msgid "Read all {0}"
+msgstr "Összes olvasottnak: {0}"
+
+#. {0} = rows.Count
+#: MailWindowDraw.cs
+msgid "Delete all {0}"
+msgstr "Összes törlése: {0}"
+
+#: MailWindowDraw.cs
+msgid "Nothing here."
+msgstr "Itt nincs semmi."
+
+#: MailWindowDraw.cs
+msgid "Read them in a row"
+msgstr "Olvasás sorban"
+
+#. {0} = club.Length, {1} = day.Above
+#. {0} = before.Rows.Count, {1} = before.Above
+#: MailWindowDraw.cs
+msgid "{0} here, {1} above"
+msgstr "{0} itt, {1} fentebb"
+
+#: MailWindowDraw.cs
+msgid "All of this day's emails are above."
+msgstr "A nap összes levele fentebb van."
+
+#: MailWindowDraw.cs
+msgid "No emails."
+msgstr "Nincs levél."
+
+#. {0} = DayName(before.Start)
+#: MailWindowDraw.cs
+msgid "Yesterday: {0}"
+msgstr "Tegnap: {0}"
+
+#. {0} = of.Above
+#: MailWindowDraw.cs
+msgid "{0} above"
+msgstr "{0} fentebb"
+
+#: MailWindowDraw.cs
+msgid "The next day starts once these are answered"
+msgstr "A következő nap csak akkor kezdődik, ha ezekre válaszoltál"
+
+#. {0} = items.Count - 5
+#: MailWindowDraw.cs
+msgid "{0} more to answer"
+msgstr "Még {0} vár válaszra"
+
+#. {0} = items.Count
+#. {0} = day.Waiting
+#: MailWindowDraw.cs
+msgid "{0} to answer"
+msgstr "Válaszra vár: {0}"
+
+#: MailWindowDraw.cs
+msgid "Unread from the last 7 days"
+msgstr "Olvasatlan, az elmúlt 7 napból"
+
+#. {0} = day.Club
+#: MailWindowDraw.cs
+msgid "{0} club"
+msgstr "Klub: {0}"
+
+#. {0} = day.News
+#: MailWindowDraw.cs
+msgid "{0} news"
+msgstr "Hírek: {0}"
+
+#: MailWindowDraw.cs
+msgid "Older"
+msgstr "Régebbiek"
+
+#. {0} = month.Start
+#: MailWindowDraw.cs
+msgid "Rest of {0}"
+msgstr "{0}: a többi"
+
+#. {0} = CountOf(page.All.Count), {1} = page.All.Count(i => i.Unread)
+#: MailWindowDraw.cs
+msgid "{0}, {1} unread. The game keeps the latest 500 and deletes the oldest."
+msgstr "{0}, olvasatlan: {1}. A játék a legutóbbi 500-at tartja meg, a legrégebbieket törli."
+
+#: MailWindowDraw.cs
+msgid "Overview"
+msgstr "Áttekintés"
+
+#: MailWindowDraw.cs
+msgid "Previous"
+msgstr "Előző"
+
+#: MailWindowDraw.cs
+msgid "Next"
+msgstr "Következő"
+
+#: MailWindowDraw.cs
+msgid "Next to answer"
+msgstr "Következő válaszra váró"
+
+#. {0} = deals.Count
+#: MailWindowDraw.cs
+msgid "1 deal"
+msgid_plural "{0} deals"
+msgstr[0] "{0} üzlet"
+msgstr[1] "{0} üzlet"
+
+#. {0} = count, {1} = biggest
+#: MailWindowDraw.cs
+msgid "{0}, biggest ${1}"
+msgstr "{0}, a legnagyobb: ${1}"
+
+#. {0} = price
+#: MailWindowDraw.cs
+msgid "${0} offered"
+msgstr "Ajánlat: ${0}"
+
+#. {0} = new DateTime(tournament.DateStart.Ticks), {1} = tournament.PrizeFund
+#: MailWindowDraw.cs
+msgid "Starts {0}, prize pool ${1}"
+msgstr "Kezdés: {0}, díjalap: ${1}"
+
+#. {0} = fine
+#: MailWindowDraw.cs
+msgid "A claim of ${0}"
+msgstr "Követelés: ${0}"
+
+#. {0} = count
+#: MailWindowDraw.cs
+msgid "1 email"
+msgid_plural "{0} emails"
+msgstr[0] "{0} levél"
+msgstr[1] "{0} levél"
+
+#: MailWindowDraw.cs PanelTimeline.cs
+msgid "Today"
+msgstr "Ma"
+
+#: MarketValue.cs
+msgid "the market value on a player's page"
+msgstr "a piaci érték a játékos oldalán"
+
+#: MarketValue.cs
+msgid "Market value"
+msgstr "Piaci érték"
+
 #: MatchPanels.cs
 msgid "panels before a match"
 msgstr "panelek mérkőzés előtt"
@@ -990,6 +1244,10 @@ msgstr "mindig aláíró szponzorok"
 msgid "news as articles"
 msgstr "hírek cikkként"
 
+#: OfferPages.cs OfferWindow.cs
+msgid "offers on their own page"
+msgstr "ajánlatok saját oldalon"
+
 #: Offers.cs
 msgid "transfers and contracts"
 msgstr "átigazolások és szerződések"
@@ -1077,10 +1335,6 @@ msgstr "A grafikon két eredménytől jelenik meg."
 #: PanelLists.cs
 msgid "Search"
 msgstr "Keresés"
-
-#: PanelTimeline.cs
-msgid "Today"
-msgstr "Ma"
 
 #: People.cs
 msgid "no injuries"

@@ -779,6 +779,263 @@ msgstr "Zgłoszono główną drużynę do turnieju {0}"
 msgid "exact contract dates after loans"
 msgstr "dokładne daty kontraktów po wypożyczeniach"
 
+#: MailBadge.cs
+msgid "the mail badge"
+msgstr "licznik poczty"
+
+#: MailFacts.cs
+msgid "mail groups"
+msgstr "grupy e-maili"
+
+#: MailPage.cs
+msgid "Delete emails"
+msgstr "Usuń e-maile"
+
+#. {0} = selected.Count
+#: MailPage.cs
+msgid "Delete 1 email?"
+msgid_plural "Delete {0} emails?"
+msgstr[0] "Usunąć {0} e-mail?"
+msgstr[1] "Usunąć {0} e-maile?"
+msgstr[2] "Usunąć {0} e-maili?"
+
+#: MailWindow.cs
+msgid "the new Mail page"
+msgstr "nowa strona poczty"
+
+#: MailWindowDraw.cs
+msgid "All"
+msgstr "Wszystko"
+
+#: MailWindowDraw.cs
+msgid "To answer"
+msgstr "Do odpowiedzi"
+
+#: MailWindowDraw.cs
+msgid "Matches"
+msgstr "Mecze"
+
+#: MailWindowDraw.cs
+msgid "My team"
+msgstr "Moja drużyna"
+
+#: MailWindowDraw.cs
+msgid "Club & money"
+msgstr "Klub i finanse"
+
+#: MailWindowDraw.cs
+msgid "Transfer news"
+msgstr "Newsy transferowe"
+
+#: MailWindowDraw.cs
+msgid "Awards & rankings"
+msgstr "Nagrody i rankingi"
+
+#: MailWindowDraw.cs
+msgid "Sent"
+msgstr "Wysłane"
+
+#: MailWindowDraw.cs
+msgid "Inbox"
+msgstr "Odebrane"
+
+#: MailWindowDraw.cs
+msgid "Outbox"
+msgstr "Wysłane"
+
+#: MailWindowDraw.cs
+msgid "Good to know"
+msgstr "Warto wiedzieć"
+
+#: MailWindowDraw.cs
+msgid "Your club"
+msgstr "Twój klub"
+
+#: MailWindowDraw.cs
+msgid "World news"
+msgstr "Wieści ze świata"
+
+#. {0} = page.Days.Sum(d => d.Items.Count)
+#: MailWindowDraw.cs
+msgid "{0} found"
+msgstr "Znaleziono: {0}"
+
+#. {0} = page.All.Count(i => i.Unread)
+#. {0} = unread
+#. {0} = day.Unread
+#: MailWindowDraw.cs
+msgid "{0} unread"
+msgstr "Nieprzeczyt.: {0}"
+
+#: MailWindowDraw.cs
+msgid "Search results"
+msgstr "Wyniki wyszukiwania"
+
+#: MailWindowDraw.cs
+msgid "Read this month"
+msgstr "Odczytaj z tego miesiąca"
+
+#: MailWindowDraw.cs
+msgid "Delete this month"
+msgstr "Usuń z tego miesiąca"
+
+#: MailWindowDraw.cs
+msgid "Read this day"
+msgstr "Odczytaj z tego dnia"
+
+#: MailWindowDraw.cs
+msgid "Delete this day"
+msgstr "Usuń z tego dnia"
+
+#. {0} = rows.Count(i => i.Unread)
+#: MailWindowDraw.cs
+msgid "Read all {0}"
+msgstr "Odczytaj wszystkie: {0}"
+
+#. {0} = rows.Count
+#: MailWindowDraw.cs
+msgid "Delete all {0}"
+msgstr "Usuń wszystkie: {0}"
+
+#: MailWindowDraw.cs
+msgid "Nothing here."
+msgstr "Nic tu nie ma."
+
+#: MailWindowDraw.cs
+msgid "Read them in a row"
+msgstr "Czytaj po kolei"
+
+#. {0} = club.Length, {1} = day.Above
+#. {0} = before.Rows.Count, {1} = before.Above
+#: MailWindowDraw.cs
+msgid "{0} here, {1} above"
+msgstr "{0} tutaj, {1} wyżej"
+
+#: MailWindowDraw.cs
+msgid "All of this day's emails are above."
+msgstr "Wszystkie e-maile z tego dnia są wyżej."
+
+#: MailWindowDraw.cs
+msgid "No emails."
+msgstr "Brak e-maili."
+
+#. {0} = DayName(before.Start)
+#: MailWindowDraw.cs
+msgid "Yesterday: {0}"
+msgstr "Wczoraj: {0}"
+
+#. {0} = of.Above
+#: MailWindowDraw.cs
+msgid "{0} above"
+msgstr "{0} wyżej"
+
+#: MailWindowDraw.cs
+msgid "The next day starts once these are answered"
+msgstr "Następny dzień zacznie się, gdy odpowiesz na te e-maile"
+
+#. {0} = items.Count - 5
+#: MailWindowDraw.cs
+msgid "{0} more to answer"
+msgstr "Jeszcze do odpowiedzi: {0}"
+
+#. {0} = items.Count
+#. {0} = day.Waiting
+#: MailWindowDraw.cs
+msgid "{0} to answer"
+msgstr "Do odpowiedzi: {0}"
+
+#: MailWindowDraw.cs
+msgid "Unread from the last 7 days"
+msgstr "Nieprzeczytane z ostatnich 7 dni"
+
+#. {0} = day.Club
+#: MailWindowDraw.cs
+msgid "{0} club"
+msgstr "Klub: {0}"
+
+#. {0} = day.News
+#: MailWindowDraw.cs
+msgid "{0} news"
+msgstr "Wiadomości: {0}"
+
+#: MailWindowDraw.cs
+msgid "Older"
+msgstr "Starsze"
+
+#. {0} = month.Start
+#: MailWindowDraw.cs
+msgid "Rest of {0}"
+msgstr "Reszta: {0}"
+
+#. {0} = CountOf(page.All.Count), {1} = page.All.Count(i => i.Unread)
+#: MailWindowDraw.cs
+msgid "{0}, {1} unread. The game keeps the latest 500 and deletes the oldest."
+msgstr "{0}, nieprzeczytane: {1}. Gra przechowuje 500 najnowszych i usuwa najstarsze."
+
+#: MailWindowDraw.cs
+msgid "Overview"
+msgstr "Przegląd"
+
+#: MailWindowDraw.cs
+msgid "Previous"
+msgstr "Poprzedni"
+
+#: MailWindowDraw.cs
+msgid "Next"
+msgstr "Następny"
+
+#: MailWindowDraw.cs
+msgid "Next to answer"
+msgstr "Następny do odpowiedzi"
+
+#. {0} = deals.Count
+#: MailWindowDraw.cs
+msgid "1 deal"
+msgid_plural "{0} deals"
+msgstr[0] "{0} transakcja"
+msgstr[1] "{0} transakcje"
+msgstr[2] "{0} transakcji"
+
+#. {0} = count, {1} = biggest
+#: MailWindowDraw.cs
+msgid "{0}, biggest ${1}"
+msgstr "{0}, największa kwota: ${1}"
+
+#. {0} = price
+#: MailWindowDraw.cs
+msgid "${0} offered"
+msgstr "Oferta: ${0}"
+
+#. {0} = new DateTime(tournament.DateStart.Ticks), {1} = tournament.PrizeFund
+#: MailWindowDraw.cs
+msgid "Starts {0}, prize pool ${1}"
+msgstr "Początek: {0}, pula nagród ${1}"
+
+#. {0} = fine
+#: MailWindowDraw.cs
+msgid "A claim of ${0}"
+msgstr "Roszczenie: ${0}"
+
+#. {0} = count
+#: MailWindowDraw.cs
+msgid "1 email"
+msgid_plural "{0} emails"
+msgstr[0] "{0} e-mail"
+msgstr[1] "{0} e-maile"
+msgstr[2] "{0} e-maili"
+
+#: MailWindowDraw.cs PanelTimeline.cs
+msgid "Today"
+msgstr "Dziś"
+
+#: MarketValue.cs
+msgid "the market value on a player's page"
+msgstr "wartość rynkowa na stronie gracza"
+
+#: MarketValue.cs
+msgid "Market value"
+msgstr "Wartość rynkowa"
+
 #: MatchPanels.cs
 msgid "panels before a match"
 msgstr "panele przed meczem"
@@ -993,6 +1250,10 @@ msgstr "sponsorzy zawsze podpisują umowy"
 msgid "news as articles"
 msgstr "wiadomości jako artykuły"
 
+#: OfferPages.cs OfferWindow.cs
+msgid "offers on their own page"
+msgstr "oferty na osobnej stronie"
+
 #: Offers.cs
 msgid "transfers and contracts"
 msgstr "transfery i kontrakty"
@@ -1080,10 +1341,6 @@ msgstr "Wykres pojawi się po dwóch wynikach."
 #: PanelLists.cs
 msgid "Search"
 msgstr "Szukaj"
-
-#: PanelTimeline.cs
-msgid "Today"
-msgstr "Dziś"
 
 #: People.cs
 msgid "no injuries"

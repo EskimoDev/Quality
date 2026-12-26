@@ -30,7 +30,7 @@ msgid "average {0}"
 msgstr "орташа {0}"
 
 #. Below a number, keep it short
-#: Averages.cs CareerCard.cs Home.cs MvpCard.cs PlayerInDepth.cs StatFilters.cs TopPlayerCards.cs
+#: Averages.cs CareerCard.cs DealSides.cs Home.cs MvpCard.cs PlayerInDepth.cs StatFilters.cs TopPlayerCards.cs
 msgid "EMTV rating"
 msgstr "EMTV рейтингі"
 
@@ -159,10 +159,12 @@ msgstr[1] "{0} маусым"
 #. {0} = season.Maps ?? 0
 #. {0} = best.Maps
 #. {0} = maps
+#. {0} = played.Maps
+#. {0} = stats.Maps
 #. {0} = season.All.Maps
 #. {0} = n
 #. {0} = award.Maps
-#: CareerCard.cs CareerEmails.cs HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs TopPlayerCards.cs
+#: CareerCard.cs CareerEmails.cs DealSides.cs HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs TopPlayerCards.cs
 msgid "1 map"
 msgid_plural "{0} maps"
 msgstr[0] "{0} карта"
@@ -263,7 +265,7 @@ msgstr "Тіркеу басталуы: {0}."
 msgid "Loan until {0}"
 msgstr "Жалдау соңы: {0}"
 
-#: CareerCard.cs
+#: CareerCard.cs DealPage.cs DealSides.cs
 msgid "Loan"
 msgstr "Жалдау"
 
@@ -277,13 +279,16 @@ msgstr "басталуы: {0}"
 
 #. {0} = stay.To
 #. {0} = p.To
+#. {0} = until
+#. {0} = last
 #. {0} = end
-#: CareerCard.cs NewsCard.cs
+#: CareerCard.cs DealPage.cs DealSides.cs NewsCard.cs
 msgid "until {0}"
 msgstr "соңы: {0}"
 
 #. {0} = joined
-#: CareerCard.cs
+#. {0} = deal.Date
+#: CareerCard.cs DealSides.cs
 msgid "from {0}"
 msgstr "басы: {0}"
 
@@ -319,13 +324,14 @@ msgstr[0] "{1}: {0} маусым"
 msgstr[1] "{1}: {0} маусым"
 
 #. {0} = large, {1} = total
+#. {0} = most, {1} = rows.Count
 #. {0} = (double)m.Won / m.Played, {1} = m.Played
 #. {0} = (double)map.Won / map.Played, {1} = map.Played
 #. {0} = m.Value.Won, {1} = m.Value.Played
 #. {0} = (double)part.Won / part.Played, {1} = part.Played
 #. {0} = _open + 1, {1} = pages
 #. {0} = plan.Count, {1} = Training.PlanSize
-#: CareerCard.cs Home.cs MatchReport.cs StatisticsPage.cs TacticResults.cs TrainingPlayers.cs
+#: CareerCard.cs DealSides.cs Home.cs MatchReport.cs StatisticsPage.cs TacticResults.cs TrainingPlayers.cs
 msgid "{0} of {1}"
 msgstr "{1} ішінен {0}"
 
@@ -817,13 +823,13 @@ msgstr "Команда"
 
 #. Choice in the options menu, at most 28 letters
 #. Button, at most 28 letters
-#: Cheats.cs ContractWindow.cs Tournaments.cs TrainingOverview.cs
+#: Cheats.cs ContractWindow.cs DealPage.cs DealSides.cs Tournaments.cs TrainingOverview.cs
 msgid "Main team"
 msgstr "Негізгі құрам"
 
 #. Choice in the options menu, at most 28 letters
 #. Button, at most 28 letters
-#: Cheats.cs ContractWindow.cs Tournaments.cs TrainingPlayers.cs
+#: Cheats.cs ContractWindow.cs DealPage.cs DealSides.cs Tournaments.cs TrainingPlayers.cs
 msgid "Academy"
 msgstr "Академия"
 
@@ -862,7 +868,7 @@ msgstr[0] "{0}: {1} қызметкердің шеберлігі максимум
 msgstr[1] "{0}: {1} қызметкердің шеберлігі максимумда."
 
 #. Option in the menu
-#: Cheats.cs
+#: Cheats.cs DealSides.cs
 msgid "Morale"
 msgstr "Рух"
 
@@ -1054,7 +1060,7 @@ msgstr "Алдымен мансапты жүкте."
 #. Option in the menu
 #. Name of a page in the menu, at most 22 letters
 #. Title of a window
-#: ComingUp.cs ContractWindow.cs
+#: ComingUp.cs ContractWindow.cs DealPage.cs
 msgid "Contracts"
 msgstr "Келісімшарттар"
 
@@ -1188,11 +1194,11 @@ msgstr "«Келісімшарттар» оқулықтан кейін, күнд
 
 #. {0} = m
 #. {0} = MonthsLeft
-#. {0} = n
 #. {0} = months
+#. {0} = n
 #. Choice in the options menu, at most 28 letters
 #. {0} = v
-#: Contracts.cs ContractWindow.cs OptionTable.cs Roster.cs StopSkip.cs
+#: Contracts.cs ContractWindow.cs DealSides.cs OptionTable.cs Roster.cs StopSkip.cs
 msgid "1 month"
 msgid_plural "{0} months"
 msgstr[0] "{0} ай"
@@ -1202,7 +1208,7 @@ msgstr[1] "{0} ай"
 msgid "Same as now"
 msgstr "Қазіргідей"
 
-#: ContractWindow.cs NewsCard.cs
+#: ContractWindow.cs DealPage.cs NewsCard.cs OfferCard.cs PlayerCareer.cs
 msgid "Market value"
 msgstr "Нарықтық баға"
 
@@ -1415,7 +1421,7 @@ msgstr "аналитик"
 msgid "PR manager"
 msgstr "PR-менеджер"
 
-#: Contracts.cs
+#: Contracts.cs DealPage.cs
 msgid "CFO"
 msgstr "Қаржы директоры"
 
@@ -1430,6 +1436,585 @@ msgstr "ивент-менеджер"
 #: Contracts.cs
 msgid "CEO"
 msgstr "Бас директор"
+
+#. {0} = club
+#: Deal.cs
+msgid "{0} offer, loan fee"
+msgstr "{0} ұсынысы, жалдау төлемі"
+
+#. {0} = club
+#: Deal.cs
+msgid "{0} offer"
+msgstr "{0} ұсынысы"
+
+#. {0} = club
+#: Deal.cs
+msgid "{0} ask, loan fee"
+msgstr "{0} талабы, жалдау төлемі"
+
+#. {0} = club
+#: Deal.cs
+msgid "{0} ask"
+msgstr "{0} талабы"
+
+#: Deal.cs
+msgid "exactly the market value"
+msgstr "дәл нарықтық бағаға тең"
+
+#. {0} = apart
+#: Deal.cs
+msgid "${0} below market value"
+msgstr "нарықтық бағадан ${0} төмен"
+
+#. {0} = apart
+#: Deal.cs
+msgid "${0} above market value"
+msgstr "нарықтық бағадан ${0} жоғары"
+
+#. Option in the menu
+#: DealPage.cs
+msgid "Offers on their own page"
+msgstr "Ұсыныстар бөлек бетте"
+
+#. Explanation under an option
+#: DealPage.cs
+msgid "Transfer emails and the button on a player's page open a page with the player, the talks and what the deal changes. The email compares the sum with the market value. Turn it off to get the game's own window and email back."
+msgstr "Трансфер хаттары мен ойыншы бетіндегі батырма ойыншы, келіссөздер және мәміле нені өзгертетіні көрсетілген бетті ашады. Хат соманы нарықтық бағамен салыстырады. Ойынның өз терезесі мен хатын қайтару үшін өшір."
+
+#: DealPage.cs
+msgid "Transfer offer"
+msgstr "Трансфер ұсынысы"
+
+#. {0} = player.Nick
+#: DealPage.cs
+msgid "Transfer offer for {0}"
+msgstr "Трансфер ұсынысы: {0}"
+
+#. {0} = player.Nick
+#: DealPage.cs
+msgid "Your offer for {0}"
+msgstr "Сенің ұсынысың: {0}"
+
+#. Explanation
+#: DealPage.cs
+msgid "There is no open offer here now."
+msgstr "Қазір мұнда ашық ұсыныс жоқ."
+
+#: DealPage.cs
+msgid "What changes"
+msgstr "Не өзгереді"
+
+#: DealPage.cs
+msgid "with the deals already agreed"
+msgstr "келісілген мәмілелерді қоса"
+
+#: DealPage.cs
+msgid "The offer"
+msgstr "Ұсыныс"
+
+#: DealPage.cs DealSides.cs
+msgid "Their answer"
+msgstr "Олардың жауабы"
+
+#: DealPage.cs
+msgid "New offer"
+msgstr "Жаңа ұсыныс"
+
+#: DealPage.cs
+msgid "Offers so far"
+msgstr "Осыған дейінгі ұсыныстар"
+
+#: DealPage.cs
+msgid "None yet. This is the first one."
+msgstr "Әзірге жоқ. Бұл – біріншісі."
+
+#: DealPage.cs
+msgid "Your offer"
+msgstr "Сенің ұсынысың"
+
+#: DealPage.cs
+msgid "Your answer"
+msgstr "Сенің жауабың"
+
+#: DealPage.cs
+msgid "Send"
+msgstr "Жіберу"
+
+#: DealPage.cs Options.cs
+msgid "Decline"
+msgstr "Бас тарту"
+
+#. {0} = bidder.Name
+#: DealPage.cs
+msgid "If you decline, {0} won't deal with you for a while."
+msgstr "Бас тартсаң, {0} біраз уақыт сенімен мәміле жасамайды."
+
+#: DealPage.cs
+msgid "Buyer"
+msgstr "Алушы"
+
+#: DealPage.cs
+msgid "Seller"
+msgstr "Сатушы"
+
+#. {0} = place
+#: DealPage.cs
+msgid "Buyer, ranked #{0}"
+msgstr "Алушы, рейтингте #{0}"
+
+#. {0} = place
+#: DealPage.cs
+msgid "Seller, ranked #{0}"
+msgstr "Сатушы, рейтингте #{0}"
+
+#: DealPage.cs
+msgid "Your offer, loan fee"
+msgstr "Ұсынысың, жалдау төлемі"
+
+#: DealPage.cs
+msgid "Scout's estimate"
+msgstr "Скауттың бағалауы"
+
+#. {0} = paid.Day.Year
+#: DealPage.cs
+msgid "You paid in {0}"
+msgstr "{0} жылы төлегенің"
+
+#: DealPage.cs OfferCard.cs
+msgid "Your last offer"
+msgstr "Соңғы ұсынысың"
+
+#: DealPage.cs
+msgid "You have no scout."
+msgstr "Сенде скаут жоқ."
+
+#: DealPage.cs
+msgid "You have no CFO."
+msgstr "Сенде CFO жоқ."
+
+#: DealPage.cs
+msgid "Find one"
+msgstr "Іздеу"
+
+#: DealPage.cs
+msgid "Scout"
+msgstr "Скаут"
+
+#: DealPage.cs
+msgid "Loan fee"
+msgstr "Жалдау төлемі"
+
+#: DealPage.cs
+msgid "Fee"
+msgstr "Төлем"
+
+#: DealPage.cs
+msgid "Transfer date"
+msgstr "Трансфер күні"
+
+#: DealPage.cs
+msgid "Contract type"
+msgstr "Келісімшарт түрі"
+
+#. {0} = form.MinLoanMonths, {1} = form.MaxLoanMonths
+#: DealPage.cs
+msgid "Months, {0} to {1}"
+msgstr "Ай саны, {0}–{1}"
+
+#: DealPage.cs
+msgid "Joins"
+msgstr "Қосылатын құрам"
+
+#: DealPage.cs
+msgid "Full time"
+msgstr "Толық жұмыс күні"
+
+#: DealPage.cs
+msgid "Fill in their price"
+msgstr "Олардың бағасын қою"
+
+#: DealPage.cs
+msgid "Send with the fee unchanged to accept."
+msgstr "Қабылдау үшін төлемді өзгертпей, «Жіберу» батырмасын бас."
+
+#: DealPage.cs
+msgid "Change the fee to make a counter-offer."
+msgstr "Қарсы ұсыныс жасау үшін төлемді өзгерт."
+
+#: DealPage.cs
+msgid "Type a fee."
+msgstr "Төлемді жаз."
+
+#. {0} = deal.Form.MinLoanMonths, {1} = deal.Form.MaxLoanMonths
+#: DealPage.cs
+msgid "Type how long the loan is, from {0} to {1} months."
+msgstr "Жалдау мерзімін жаз: {0}–{1} ай аралығы."
+
+#: DealPage.cs
+msgid "The club answers by email."
+msgstr "Клуб хат арқылы жауап береді."
+
+#: DealPage.cs
+msgid "Send makes a counter-offer."
+msgstr "«Жіберу» қарсы ұсыныс жасайды."
+
+#. {0} = apart
+#: DealPage.cs
+msgid "${0} above their offer. Send makes a counter-offer."
+msgstr "Олардың ұсынысынан ${0} жоғары. «Жіберу» қарсы ұсыныс жасайды."
+
+#. {0} = apart
+#: DealPage.cs
+msgid "${0} below their offer. Send makes a counter-offer."
+msgstr "Олардың ұсынысынан ${0} төмен. «Жіберу» қарсы ұсыныс жасайды."
+
+#: DealPage.cs
+msgid "This is their price."
+msgstr "Бұл – олардың бағасы."
+
+#. {0} = apart
+#: DealPage.cs
+msgid "${0} below their price."
+msgstr "Бағасынан ${0} төмен."
+
+#. {0} = apart
+#: DealPage.cs
+msgid "${0} above their price."
+msgstr "Бағасынан ${0} жоғары."
+
+#: DealPage.cs
+msgid "The same as your last offer."
+msgstr "Соңғы ұсынысыңмен бірдей."
+
+#. {0} = last
+#: DealPage.cs
+msgid "${0} above your last offer."
+msgstr "Соңғы ұсынысыңнан ${0} жоғары."
+
+#. {0} = -last
+#: DealPage.cs
+msgid "${0} below your last offer."
+msgstr "Соңғы ұсынысыңнан ${0} төмен."
+
+#: DealSides.cs
+msgid "Club"
+msgstr "Клуб"
+
+#. {0} = mine.Name
+#: DealSides.cs
+msgid "At {0} since"
+msgstr "{0}: келген күні"
+
+#: DealSides.cs
+msgid "There since"
+msgstr "Онда келген күні"
+
+#. Column title, at most 11 letters
+#: DealSides.cs
+msgid "Contract to"
+msgstr "Мерзімі"
+
+#: DealSides.cs
+msgid "Time left"
+msgstr "Қалған мерзім"
+
+#: DealSides.cs
+msgid "Wage"
+msgstr "Жалақы"
+
+#. {0} = player.Salary
+#: DealSides.cs
+msgid "${0} a month"
+msgstr "айына ${0}"
+
+#: DealSides.cs
+msgid "not known to you"
+msgstr "саған белгісіз"
+
+#. {0} = FormDays, which is 90
+#. Column title, at most 11 letters
+#: DealSides.cs
+msgid "Last {0} days"
+msgstr "Соңғы {0} күн"
+
+#: DealSides.cs PlayerCareer.cs
+msgid "Career"
+msgstr "Мансап"
+
+#: DealSides.cs
+msgid "Career earnings"
+msgstr "Мансаптағы табыс"
+
+#: DealSides.cs
+msgid "still reading"
+msgstr "әлі оқылып жатыр"
+
+#: DealSides.cs
+msgid "No maps yet"
+msgstr "Әзірге карта жоқ"
+
+#. {0} = nick
+#: DealSides.cs
+msgid "If {0} goes"
+msgstr "{0} кетсе"
+
+#. {0} = nick
+#: DealSides.cs
+msgid "If {0} stays"
+msgstr "{0} қалса"
+
+#. {0} = nick
+#: DealSides.cs
+msgid "If {0} comes"
+msgstr "{0} келсе"
+
+#: DealSides.cs
+msgid "If you don't bid"
+msgstr "Ұсыныс жасамасаң"
+
+#: DealSides.cs
+msgid "If you decline"
+msgstr "Бас тартсаң"
+
+#: DealSides.cs
+msgid "as today"
+msgstr "бүгінгідей"
+
+#: DealSides.cs
+msgid "Transfer budget"
+msgstr "Трансфер бюджеті"
+
+#: DealSides.cs NewsCard.cs NewsTexts.cs
+msgid "On loan"
+msgstr "Жалға берілген"
+
+#: DealSides.cs
+msgid "Stays"
+msgstr "Қалады"
+
+#: DealSides.cs
+msgid "the contract is the same"
+msgstr "келісімшарт өзгермейді"
+
+#: DealSides.cs
+msgid "Here on loan"
+msgstr "Жалға келеді"
+
+#: DealSides.cs
+msgid "Monthly wages"
+msgstr "Айлық жалақылар"
+
+#. {0} = deal.Player.Salary
+#: DealSides.cs
+msgid "${0} less"
+msgstr "${0} кем"
+
+#. {0} = now.Wages
+#: DealSides.cs
+msgid "${0} + wage"
+msgstr "${0} + жалақы"
+
+#: DealSides.cs
+msgid "agreed later"
+msgstr "кейін келісіледі"
+
+#. {0} = nick
+#: DealSides.cs
+msgid "With {0}"
+msgstr "{0} бар кезде"
+
+#. {0} = nick
+#. {0} = news.Player!.Nick
+#: DealSides.cs NewsCard.cs
+msgid "Without {0}"
+msgstr "{0} жоқ құрам"
+
+#. {0} = move
+#: DealSides.cs
+msgid "leaves around {0}"
+msgstr "шамамен {0} кетеді"
+
+#. {0} = move
+#: DealSides.cs
+msgid "arrives around {0}"
+msgstr "шамамен {0} келеді"
+
+#. {0} = start
+#: DealSides.cs
+msgid "starts on {0}"
+msgstr "басталуы: {0}"
+
+#: DealSides.cs
+msgid "What comes next"
+msgstr "Әрі қарай не болады"
+
+#: DealSides.cs
+msgid "Contract talks"
+msgstr "Келісімшарт келіссөзі"
+
+#: DealSides.cs
+msgid "Talks stopped"
+msgstr "Келіссөздер тоқтады"
+
+#: DealSides.cs
+msgid "with this club, for a while"
+msgstr "осы клубпен, біраз уақытқа"
+
+#: DealSides.cs
+msgid "by email, in the next days"
+msgstr "хат арқылы, жақын күндері"
+
+#: DealSides.cs
+msgid "Nothing changes"
+msgstr "Ештеңе өзгермейді"
+
+#: DealSides.cs
+msgid "once the club agrees"
+msgstr "клуб келіскен соң"
+
+#: DealSides.cs
+msgid "Talks end"
+msgstr "Келіссөздер бітеді"
+
+#: DealSides.cs
+msgid "this offer is closed"
+msgstr "бұл ұсыныс жабылады"
+
+#: DealSides.cs
+msgid "no fee yet"
+msgstr "төлем әлі жоқ"
+
+#. {0} = typed
+#: DealSides.cs
+msgid "${0} more"
+msgstr "${0} артық"
+
+#. {0} = typed
+#: DealSides.cs
+msgid "at the ${0} they ask"
+msgstr "олар сұраған ${0} бойынша"
+
+#. {0} = typed
+#: DealSides.cs
+msgid "at the ${0} you typed"
+msgstr "сен жазған ${0} бойынша"
+
+#: DealSides.cs
+msgid "AWPers in the academy"
+msgstr "Академиядағы AWPer-лер"
+
+#: DealSides.cs
+msgid "AWPers in the squad"
+msgstr "Құрамдағы AWPer-лер"
+
+#: DealSides.cs
+msgid "Riflers in the academy"
+msgstr "Академиядағы рифлерлер"
+
+#: DealSides.cs
+msgid "Riflers in the squad"
+msgstr "Құрамдағы рифлерлер"
+
+#: DealSides.cs
+msgid "Players without a role"
+msgstr "Рөлі жоқ ойыншылар"
+
+#: DealSides.cs TrainingPlayers.cs
+msgid "Bench"
+msgstr "Қосалқылар"
+
+#: DealSides.cs
+msgid "Your other AWPers outside the main team"
+msgstr "Негізгі құрамнан тыс басқа AWPer-лерің"
+
+#: DealSides.cs
+msgid "Your other riflers outside the main team"
+msgstr "Негізгі құрамнан тыс басқа рифлерлерің"
+
+#: DealSides.cs
+msgid "Next to your AWPers"
+msgstr "AWPer-леріңмен салыстыру"
+
+#: DealSides.cs
+msgid "Next to your riflers"
+msgstr "Рифлерлеріңмен салыстыру"
+
+#: DealSides.cs
+msgid "You have no other AWPer on the bench or in the academy."
+msgstr "Қосалқы құрамда да, академияда да басқа AWPer-ің жоқ."
+
+#: DealSides.cs
+msgid "You have no other rifler on the bench or in the academy."
+msgstr "Қосалқы құрамда да, академияда да басқа рифлерің жоқ."
+
+#: DealSides.cs
+msgid "You have no AWPer now."
+msgstr "Қазір сенде AWPer жоқ."
+
+#: DealSides.cs
+msgid "You have no rifler now."
+msgstr "Қазір сенде рифлер жоқ."
+
+#. Column title
+#: DealSides.cs HallOfFame.cs StatisticsPage.cs TrainingOverview.cs
+msgid "Player"
+msgstr "Ойыншы"
+
+#. Column title, at most 5 letters
+#: DealSides.cs PlayerCareer.cs StatisticsPage.cs
+msgid "Age"
+msgstr "Жасы"
+
+#. Column title, at most 11 letters
+#. {0} = year
+#: DealSides.cs
+msgid "Rating {0}"
+msgstr "{0} рейтингі"
+
+#. Column title, at most 10 letters
+#: DealSides.cs TrainingPage.cs TrainingPlayers.cs
+msgid "Value"
+msgstr "Мәні"
+
+#. Heading
+#. Column title
+#: DealSides.cs Plugin.cs TeamPage.cs
+msgid "World ranking"
+msgstr "Әлемдік рейтинг"
+
+#. {0} = place, {1} = before
+#: DealSides.cs
+msgid "#{0}, was #{1}"
+msgstr "#{0}, бұрын #{1}"
+
+#: DealSides.cs
+msgid "Ranking points"
+msgstr "Рейтинг ұпайлары"
+
+#: DealSides.cs
+msgid "AWPers in their main team"
+msgstr "Негізгі құрамындағы AWPer-лер"
+
+#: DealSides.cs
+msgid "Riflers in their main team"
+msgstr "Негізгі құрамындағы рифлерлер"
+
+#: DealSides.cs
+msgid "Before that"
+msgstr "Одан бұрын"
+
+#: DealSides.cs
+msgid "Latest signing"
+msgstr "Соңғы сатып алу"
+
+#: DealSides.cs
+msgid "Latest sale"
+msgstr "Соңғы сату"
+
+#. {0} = about
+#: DealSides.cs
+msgid "{0}, no fee"
+msgstr "{0}, төлемсіз"
 
 #: ErsHistory.cs PlayerInDepth.cs StatFilters.cs TacticResults.cs
 msgid "Whole career"
@@ -1768,10 +2353,6 @@ msgstr "ұпай"
 #: HallOfFame.cs
 msgid "rating"
 msgstr "рейтинг"
-
-#: HallOfFame.cs StatisticsPage.cs TrainingOverview.cs
-msgid "Player"
-msgstr "Ойыншы"
 
 #. Choice in the options menu, at most 28 letters
 #. Column title, at most 10 letters
@@ -2310,6 +2891,61 @@ msgstr "орын жоқ, {0}"
 #: Mail.cs
 msgid "Mail"
 msgstr "Пошта"
+
+#. Option in the menu
+#: Mail.cs
+msgid "New mail page"
+msgstr "Жаңа пошта беті"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "Mail opens on an overview: what needs an answer, what is good to know, then your emails by day. Off: the game's own page."
+msgstr "Пошта шолудан басталады: не жауап күтеді, нені білген жөн, содан кейін күндер бойынша хаттарың. Өшірулі: ойынның өз беті."
+
+#. Option in the menu
+#: Mail.cs
+msgid "Group tabs"
+msgstr "Топ қойындылары"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "A tab for each group, such as Matches or Transfer news. Off: All, Inbox and Outbox."
+msgstr "Матчтар немесе Трансфер хабары сияқты әр топқа бір қойынды. Өшірулі: Бәрі, Кіріс хаттар және Шығыс хаттар."
+
+#. Option in the menu
+#: Mail.cs
+msgid "Good to know"
+msgstr "Білген жөн"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "Unread reports and contract reminders from the last 7 days, above the days."
+msgstr "Соңғы 7 күннің оқылмаған есептері мен келісімшарт ескертпелері, күндердің үстінде."
+
+#. Option in the menu
+#: Mail.cs
+msgid "Badge counts"
+msgstr "Белгі нені санайды"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "To answer"
+msgstr "Жауап керек"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "To answer and unread club emails"
+msgstr "Жауап керек, клуб: оқылмаған"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "All unread"
+msgstr "Барлық оқылмаған"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "The number beside Mail. Club emails include matches, your team and club finances."
+msgstr "«Пошта» жанындағы сан. Клуб хаттарына матчтар, командаң және клуб қаржысы кіреді."
 
 #. Option in the menu
 #: Mail.cs
@@ -3277,10 +3913,6 @@ msgstr "Келгелі алған Tier 2 кубоктары"
 msgid "MVP awards won since joining"
 msgstr "Келгелі алған MVP марапаттары"
 
-#: NewsCard.cs NewsTexts.cs
-msgid "On loan"
-msgstr "Жалға берілген"
-
 #: NewsCard.cs
 msgid "New"
 msgstr "Жаңа"
@@ -3292,11 +3924,6 @@ msgstr "Жаттықтырушы"
 #: NewsCard.cs Roster.cs
 msgid "On the bench"
 msgstr "Қосалқы құрамда"
-
-#. {0} = news.Player!.Nick
-#: NewsCard.cs
-msgid "Without {0}"
-msgstr "{0} жоқ құрам"
 
 #. {0} = end
 #: NewsCard.cs
@@ -3758,6 +4385,23 @@ msgstr "{0}: жасы – {1}."
 msgid "{0} is {1} years old and plays {2}."
 msgstr "{0}: жасы – {1}, ойындағы рөлі – {2}."
 
+#: OfferCard.cs
+msgid "Their offer"
+msgstr "Олардың ұсынысы"
+
+#: OfferCard.cs
+msgid "Their price"
+msgstr "Олардың бағасы"
+
+#: OfferCard.cs
+msgid "Our scout's estimate"
+msgstr "Біздің скауттың бағалауы"
+
+#. {0} = paid.Day
+#: OfferCard.cs
+msgid "You paid, {0}"
+msgstr "Сен төлеген, {0}"
+
 #. {0} = budgets[i]
 #. {0} = budget.Name
 #: OptionTable.cs StopSkip.cs
@@ -3772,10 +4416,6 @@ msgstr "Ереже"
 #: Options.cs
 msgid "Ask me"
 msgstr "Менен сұрау"
-
-#: Options.cs
-msgid "Decline"
-msgstr "Бас тарту"
 
 #: Options.cs
 msgid "Monthly raise"
@@ -4179,10 +4819,6 @@ msgstr "Жылдар"
 msgid "{0}: career"
 msgstr "{0}: мансап"
 
-#: PlayerCareer.cs
-msgid "Career"
-msgstr "Мансап"
-
 #. Option in the menu
 #: PlayerCareer.cs
 msgid "Player career"
@@ -4210,10 +4846,6 @@ msgstr "Әзірге ештеңе жеңбеген. Бұл бетте жылды
 #: PlayerCareer.cs
 msgid "Retired"
 msgstr "Мансабын аяқтаған"
-
-#: PlayerCareer.cs StatisticsPage.cs
-msgid "Age"
-msgstr "Жасы"
 
 #: PlayerCareer.cs TeamPage.cs
 msgid "Country"
@@ -4556,11 +5188,15 @@ msgstr "HLTV рейтингіне жақынырақ рейтинг"
 msgid "On Squad instead of KDA, on player, match and statistics pages, and for MVPs and the yearly top 20. Morale and prices keep using the game's own rating."
 msgstr "«Құрам» бетінде KDA орнына, ойыншы, матч және статистика беттерінде, сондай-ақ MVP мен жылдың топ-20 тізімі үшін. Рух пен бағалар ойынның өз рейтингін қолдана береді."
 
-#. Heading
-#. Column title
-#: Plugin.cs TeamPage.cs
-msgid "World ranking"
-msgstr "Әлемдік рейтинг"
+#. Option in the menu
+#: Plugin.cs
+msgid "Market value on player pages"
+msgstr "Ойыншы беттеріндегі нарықтық баға"
+
+#. Explanation under an option
+#: Plugin.cs
+msgid "The price from the Transfer tab, also on the Attributes tab and at the top of Career. It is a question mark if your scout can't judge the player."
+msgstr "«Трансфер» қойындысындағы баға «Қасиеттер» қойындысында және «Мансап» қойындысының жоғарғы жағында да көрсетіледі. Скаутың ойыншыны бағалай алмаса, сұрақ белгісі тұрады."
 
 #. Option in the menu
 #: Plugin.cs
@@ -6603,10 +7239,6 @@ msgid "Declines fast: {0} or worse in a month"
 msgstr "Жылдам төмендейді: айына {0} не одан нашар"
 
 #: TrainingPage.cs TrainingPlayers.cs
-msgid "Value"
-msgstr "Мәні"
-
-#: TrainingPage.cs TrainingPlayers.cs
 msgid "For the role"
 msgstr "Рөл үшін"
 
@@ -6681,10 +7313,6 @@ msgstr "Әзірге ойыншың жоқ."
 #: TrainingPlayers.cs
 msgid "Starters"
 msgstr "Негізгілер"
-
-#: TrainingPlayers.cs
-msgid "Bench"
-msgstr "Қосалқылар"
 
 #: TrainingPlayers.cs
 msgid "Tips"

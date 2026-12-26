@@ -779,6 +779,263 @@ msgstr "Echipa principală a fost înscrisă la {0}"
 msgid "exact contract dates after loans"
 msgstr "datele exacte ale contractelor după împrumuturi"
 
+#: MailBadge.cs
+msgid "the mail badge"
+msgstr "numărul de lângă „Mail”"
+
+#: MailFacts.cs
+msgid "mail groups"
+msgstr "grupurile de email-uri"
+
+#: MailPage.cs
+msgid "Delete emails"
+msgstr "Șterge email-uri"
+
+#. {0} = selected.Count
+#: MailPage.cs
+msgid "Delete 1 email?"
+msgid_plural "Delete {0} emails?"
+msgstr[0] "Șterg {0} email?"
+msgstr[1] "Șterg {0} email-uri?"
+msgstr[2] "Șterg email: {0}?"
+
+#: MailWindow.cs
+msgid "the new Mail page"
+msgstr "pagina „Mail” nouă"
+
+#: MailWindowDraw.cs
+msgid "All"
+msgstr "Toate"
+
+#: MailWindowDraw.cs
+msgid "To answer"
+msgstr "De răspuns"
+
+#: MailWindowDraw.cs
+msgid "Matches"
+msgstr "Meciuri"
+
+#: MailWindowDraw.cs
+msgid "My team"
+msgstr "Echipa mea"
+
+#: MailWindowDraw.cs
+msgid "Club & money"
+msgstr "Club și bani"
+
+#: MailWindowDraw.cs
+msgid "Transfer news"
+msgstr "Știri transferuri"
+
+#: MailWindowDraw.cs
+msgid "Awards & rankings"
+msgstr "Premii și clasamente"
+
+#: MailWindowDraw.cs
+msgid "Sent"
+msgstr "Trimise"
+
+#: MailWindowDraw.cs
+msgid "Inbox"
+msgstr "Primite"
+
+#: MailWindowDraw.cs
+msgid "Outbox"
+msgstr "Trimise"
+
+#: MailWindowDraw.cs
+msgid "Good to know"
+msgstr "Bine de știut"
+
+#: MailWindowDraw.cs
+msgid "Your club"
+msgstr "Clubul tău"
+
+#: MailWindowDraw.cs
+msgid "World news"
+msgstr "Știri din lume"
+
+#. {0} = page.Days.Sum(d => d.Items.Count)
+#: MailWindowDraw.cs
+msgid "{0} found"
+msgstr "Găsite: {0}"
+
+#. {0} = page.All.Count(i => i.Unread)
+#. {0} = unread
+#. {0} = day.Unread
+#: MailWindowDraw.cs
+msgid "{0} unread"
+msgstr "Necitite: {0}"
+
+#: MailWindowDraw.cs
+msgid "Search results"
+msgstr "Rezultate căutare"
+
+#: MailWindowDraw.cs
+msgid "Read this month"
+msgstr "Marchează luna ca citită"
+
+#: MailWindowDraw.cs
+msgid "Delete this month"
+msgstr "Șterge luna aceasta"
+
+#: MailWindowDraw.cs
+msgid "Read this day"
+msgstr "Marchează ziua ca citită"
+
+#: MailWindowDraw.cs
+msgid "Delete this day"
+msgstr "Șterge ziua aceasta"
+
+#. {0} = rows.Count(i => i.Unread)
+#: MailWindowDraw.cs
+msgid "Read all {0}"
+msgstr "Marchează ca citite: {0}"
+
+#. {0} = rows.Count
+#: MailWindowDraw.cs
+msgid "Delete all {0}"
+msgstr "Șterge tot: {0}"
+
+#: MailWindowDraw.cs
+msgid "Nothing here."
+msgstr "Nimic aici."
+
+#: MailWindowDraw.cs
+msgid "Read them in a row"
+msgstr "Citește-le pe rând"
+
+#. {0} = club.Length, {1} = day.Above
+#. {0} = before.Rows.Count, {1} = before.Above
+#: MailWindowDraw.cs
+msgid "{0} here, {1} above"
+msgstr "{0} aici, {1} mai sus"
+
+#: MailWindowDraw.cs
+msgid "All of this day's emails are above."
+msgstr "Toate email-urile din această zi sunt mai sus."
+
+#: MailWindowDraw.cs
+msgid "No emails."
+msgstr "Niciun email."
+
+#. {0} = DayName(before.Start)
+#: MailWindowDraw.cs
+msgid "Yesterday: {0}"
+msgstr "Ieri: {0}"
+
+#. {0} = of.Above
+#: MailWindowDraw.cs
+msgid "{0} above"
+msgstr "{0} mai sus"
+
+#: MailWindowDraw.cs
+msgid "The next day starts once these are answered"
+msgstr "Ziua următoare începe după ce răspunzi la acestea"
+
+#. {0} = items.Count - 5
+#: MailWindowDraw.cs
+msgid "{0} more to answer"
+msgstr "De răspuns, încă: {0}"
+
+#. {0} = items.Count
+#. {0} = day.Waiting
+#: MailWindowDraw.cs
+msgid "{0} to answer"
+msgstr "De răspuns: {0}"
+
+#: MailWindowDraw.cs
+msgid "Unread from the last 7 days"
+msgstr "Necitite din ultimele 7 zile"
+
+#. {0} = day.Club
+#: MailWindowDraw.cs
+msgid "{0} club"
+msgstr "Club: {0}"
+
+#. {0} = day.News
+#: MailWindowDraw.cs
+msgid "{0} news"
+msgstr "Știri: {0}"
+
+#: MailWindowDraw.cs
+msgid "Older"
+msgstr "Mai vechi"
+
+#. {0} = month.Start
+#: MailWindowDraw.cs
+msgid "Rest of {0}"
+msgstr "Restul din {0}"
+
+#. {0} = CountOf(page.All.Count), {1} = page.All.Count(i => i.Unread)
+#: MailWindowDraw.cs
+msgid "{0}, {1} unread. The game keeps the latest 500 and deletes the oldest."
+msgstr "{0}, necitite: {1}. Jocul păstrează ultimele 500 și le șterge pe cele mai vechi."
+
+#: MailWindowDraw.cs
+msgid "Overview"
+msgstr "Sumar"
+
+#: MailWindowDraw.cs
+msgid "Previous"
+msgstr "Anterior"
+
+#: MailWindowDraw.cs
+msgid "Next"
+msgstr "Următorul"
+
+#: MailWindowDraw.cs
+msgid "Next to answer"
+msgstr "Următorul de răspuns"
+
+#. {0} = deals.Count
+#: MailWindowDraw.cs
+msgid "1 deal"
+msgid_plural "{0} deals"
+msgstr[0] "{0} acord"
+msgstr[1] "{0} acorduri"
+msgstr[2] "{0} de acorduri"
+
+#. {0} = count, {1} = biggest
+#: MailWindowDraw.cs
+msgid "{0}, biggest ${1}"
+msgstr "{0}, cel mai mare: ${1}"
+
+#. {0} = price
+#: MailWindowDraw.cs
+msgid "${0} offered"
+msgstr "Ofertă: ${0}"
+
+#. {0} = new DateTime(tournament.DateStart.Ticks), {1} = tournament.PrizeFund
+#: MailWindowDraw.cs
+msgid "Starts {0}, prize pool ${1}"
+msgstr "Începe pe {0}, fond de premiere ${1}"
+
+#. {0} = fine
+#: MailWindowDraw.cs
+msgid "A claim of ${0}"
+msgstr "Sumă pretinsă: ${0}"
+
+#. {0} = count
+#: MailWindowDraw.cs
+msgid "1 email"
+msgid_plural "{0} emails"
+msgstr[0] "{0} email"
+msgstr[1] "{0} email-uri"
+msgstr[2] "Email: {0}"
+
+#: MailWindowDraw.cs PanelTimeline.cs
+msgid "Today"
+msgstr "Azi"
+
+#: MarketValue.cs
+msgid "the market value on a player's page"
+msgstr "valoarea de piață pe pagina jucătorului"
+
+#: MarketValue.cs
+msgid "Market value"
+msgstr "Valoarea de piață"
+
 #: MatchPanels.cs
 msgid "panels before a match"
 msgstr "panouri înainte de meci"
@@ -993,6 +1250,10 @@ msgstr "sponsorii semnează mereu"
 msgid "news as articles"
 msgstr "știrile ca articole"
 
+#: OfferPages.cs OfferWindow.cs
+msgid "offers on their own page"
+msgstr "oferte pe o pagină proprie"
+
 #: Offers.cs
 msgid "transfers and contracts"
 msgstr "transferuri și contracte"
@@ -1080,10 +1341,6 @@ msgstr "Graficul apare după ce există două rezultate."
 #: PanelLists.cs
 msgid "Search"
 msgstr "Caută"
-
-#: PanelTimeline.cs
-msgid "Today"
-msgstr "Azi"
 
 #: People.cs
 msgid "no injuries"

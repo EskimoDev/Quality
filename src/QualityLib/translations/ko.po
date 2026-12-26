@@ -775,6 +775,257 @@ msgstr "주전 팀 대회 참가 등록: {0}"
 msgid "exact contract dates after loans"
 msgstr "임대 후 정확한 계약 날짜"
 
+#: MailBadge.cs
+msgid "the mail badge"
+msgstr "메일 배지"
+
+#: MailFacts.cs
+msgid "mail groups"
+msgstr "메일 그룹"
+
+#: MailPage.cs
+msgid "Delete emails"
+msgstr "이메일 삭제"
+
+#. {0} = selected.Count
+#: MailPage.cs
+msgid "Delete 1 email?"
+msgid_plural "Delete {0} emails?"
+msgstr[0] "이메일 {0}건 삭제?"
+
+#: MailWindow.cs
+msgid "the new Mail page"
+msgstr "새 메일 페이지"
+
+#: MailWindowDraw.cs
+msgid "All"
+msgstr "전체"
+
+#: MailWindowDraw.cs
+msgid "To answer"
+msgstr "답변 필요"
+
+#: MailWindowDraw.cs
+msgid "Matches"
+msgstr "경기"
+
+#: MailWindowDraw.cs
+msgid "My team"
+msgstr "내 팀"
+
+#: MailWindowDraw.cs
+msgid "Club & money"
+msgstr "클럽·재정"
+
+#: MailWindowDraw.cs
+msgid "Transfer news"
+msgstr "이적 소식"
+
+#: MailWindowDraw.cs
+msgid "Awards & rankings"
+msgstr "수상 및 랭킹"
+
+#: MailWindowDraw.cs
+msgid "Sent"
+msgstr "보낸 메일"
+
+#: MailWindowDraw.cs
+msgid "Inbox"
+msgstr "받은 편지함"
+
+#: MailWindowDraw.cs
+msgid "Outbox"
+msgstr "보낸 편지함"
+
+#: MailWindowDraw.cs
+msgid "Good to know"
+msgstr "알아두면 좋은 소식"
+
+#: MailWindowDraw.cs
+msgid "Your club"
+msgstr "내 클럽"
+
+#: MailWindowDraw.cs
+msgid "World news"
+msgstr "세계 소식"
+
+#. {0} = page.Days.Sum(d => d.Items.Count)
+#: MailWindowDraw.cs
+msgid "{0} found"
+msgstr "{0}건 찾음"
+
+#. {0} = page.All.Count(i => i.Unread)
+#. {0} = unread
+#. {0} = day.Unread
+#: MailWindowDraw.cs
+msgid "{0} unread"
+msgstr "안 읽음 {0}건"
+
+#: MailWindowDraw.cs
+msgid "Search results"
+msgstr "검색 결과"
+
+#: MailWindowDraw.cs
+msgid "Read this month"
+msgstr "이번 달 읽음 처리"
+
+#: MailWindowDraw.cs
+msgid "Delete this month"
+msgstr "이번 달 삭제"
+
+#: MailWindowDraw.cs
+msgid "Read this day"
+msgstr "이날 읽음 처리"
+
+#: MailWindowDraw.cs
+msgid "Delete this day"
+msgstr "이날 삭제"
+
+#. {0} = rows.Count(i => i.Unread)
+#: MailWindowDraw.cs
+msgid "Read all {0}"
+msgstr "{0}건 모두 읽음 처리"
+
+#. {0} = rows.Count
+#: MailWindowDraw.cs
+msgid "Delete all {0}"
+msgstr "{0}건 모두 삭제"
+
+#: MailWindowDraw.cs
+msgid "Nothing here."
+msgstr "내용 없음."
+
+#: MailWindowDraw.cs
+msgid "Read them in a row"
+msgstr "이어서 읽기"
+
+#. {0} = club.Length, {1} = day.Above
+#. {0} = before.Rows.Count, {1} = before.Above
+#: MailWindowDraw.cs
+msgid "{0} here, {1} above"
+msgstr "여기 {0}건, 위 {1}건"
+
+#: MailWindowDraw.cs
+msgid "All of this day's emails are above."
+msgstr "이날의 이메일은 모두 위에 있습니다."
+
+#: MailWindowDraw.cs
+msgid "No emails."
+msgstr "이메일 없음."
+
+#. {0} = DayName(before.Start)
+#: MailWindowDraw.cs
+msgid "Yesterday: {0}"
+msgstr "어제: {0}"
+
+#. {0} = of.Above
+#: MailWindowDraw.cs
+msgid "{0} above"
+msgstr "위에 {0}건"
+
+#: MailWindowDraw.cs
+msgid "The next day starts once these are answered"
+msgstr "아래 이메일에 모두 답변해야 다음 날로 넘어갑니다"
+
+#. {0} = items.Count - 5
+#: MailWindowDraw.cs
+msgid "{0} more to answer"
+msgstr "답변 필요 {0}건 더"
+
+#. {0} = items.Count
+#. {0} = day.Waiting
+#: MailWindowDraw.cs
+msgid "{0} to answer"
+msgstr "답변 필요 {0}건"
+
+#: MailWindowDraw.cs
+msgid "Unread from the last 7 days"
+msgstr "최근 7일의 읽지 않은 이메일"
+
+#. {0} = day.Club
+#: MailWindowDraw.cs
+msgid "{0} club"
+msgstr "클럽 {0}건"
+
+#. {0} = day.News
+#: MailWindowDraw.cs
+msgid "{0} news"
+msgstr "소식 {0}건"
+
+#: MailWindowDraw.cs
+msgid "Older"
+msgstr "지난 메일"
+
+#. {0} = month.Start
+#: MailWindowDraw.cs
+msgid "Rest of {0}"
+msgstr "{0} 나머지"
+
+#. {0} = CountOf(page.All.Count), {1} = page.All.Count(i => i.Unread)
+#: MailWindowDraw.cs
+msgid "{0}, {1} unread. The game keeps the latest 500 and deletes the oldest."
+msgstr "{0}, 읽지 않음 {1}건. 게임은 최신 500건을 보관하고 가장 오래된 것부터 삭제합니다."
+
+#: MailWindowDraw.cs
+msgid "Overview"
+msgstr "개요"
+
+#: MailWindowDraw.cs
+msgid "Previous"
+msgstr "이전"
+
+#: MailWindowDraw.cs
+msgid "Next"
+msgstr "다음"
+
+#: MailWindowDraw.cs
+msgid "Next to answer"
+msgstr "다음 답변 필요"
+
+#. {0} = deals.Count
+#: MailWindowDraw.cs
+msgid "1 deal"
+msgid_plural "{0} deals"
+msgstr[0] "거래 {0}건"
+
+#. {0} = count, {1} = biggest
+#: MailWindowDraw.cs
+msgid "{0}, biggest ${1}"
+msgstr "{0}, 최고액 ${1}"
+
+#. {0} = price
+#: MailWindowDraw.cs
+msgid "${0} offered"
+msgstr "제안 ${0}"
+
+#. {0} = new DateTime(tournament.DateStart.Ticks), {1} = tournament.PrizeFund
+#: MailWindowDraw.cs
+msgid "Starts {0}, prize pool ${1}"
+msgstr "{0} 시작, 총상금 ${1}"
+
+#. {0} = fine
+#: MailWindowDraw.cs
+msgid "A claim of ${0}"
+msgstr "청구액 ${0}"
+
+#. {0} = count
+#: MailWindowDraw.cs
+msgid "1 email"
+msgid_plural "{0} emails"
+msgstr[0] "메일 {0}건"
+
+#: MailWindowDraw.cs PanelTimeline.cs
+msgid "Today"
+msgstr "오늘"
+
+#: MarketValue.cs
+msgid "the market value on a player's page"
+msgstr "선수 페이지의 시장 가치"
+
+#: MarketValue.cs
+msgid "Market value"
+msgstr "시장 가치"
+
 #: MatchPanels.cs
 msgid "panels before a match"
 msgstr "경기 전 패널"
@@ -987,6 +1238,10 @@ msgstr "스폰서 항상 계약"
 msgid "news as articles"
 msgstr "소식 기사 보기"
 
+#: OfferPages.cs OfferWindow.cs
+msgid "offers on their own page"
+msgstr "제안 전용 페이지"
+
 #: Offers.cs
 msgid "transfers and contracts"
 msgstr "이적 및 계약"
@@ -1074,10 +1329,6 @@ msgstr "그래프는 결과가 두 개 이상일 때부터 표시됩니다."
 #: PanelLists.cs
 msgid "Search"
 msgstr "검색"
-
-#: PanelTimeline.cs
-msgid "Today"
-msgstr "오늘"
 
 #: People.cs
 msgid "no injuries"

@@ -30,7 +30,7 @@ msgid "average {0}"
 msgstr "povprečje {0}"
 
 #. Below a number, keep it short
-#: Averages.cs CareerCard.cs Home.cs MvpCard.cs PlayerInDepth.cs StatFilters.cs TopPlayerCards.cs
+#: Averages.cs CareerCard.cs DealSides.cs Home.cs MvpCard.cs PlayerInDepth.cs StatFilters.cs TopPlayerCards.cs
 msgid "EMTV rating"
 msgstr "Ocena EMTV"
 
@@ -171,10 +171,12 @@ msgstr[3] "{0} sezon"
 #. {0} = season.Maps ?? 0
 #. {0} = best.Maps
 #. {0} = maps
+#. {0} = played.Maps
+#. {0} = stats.Maps
 #. {0} = season.All.Maps
 #. {0} = n
 #. {0} = award.Maps
-#: CareerCard.cs CareerEmails.cs HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs TopPlayerCards.cs
+#: CareerCard.cs CareerEmails.cs DealSides.cs HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs TopPlayerCards.cs
 msgid "1 map"
 msgid_plural "{0} maps"
 msgstr[0] "{0} mapa"
@@ -287,7 +289,7 @@ msgstr "Zabeleženo od {0}."
 msgid "Loan until {0}"
 msgstr "Posoja do {0}"
 
-#: CareerCard.cs
+#: CareerCard.cs DealPage.cs DealSides.cs
 msgid "Loan"
 msgstr "Posoja"
 
@@ -301,13 +303,16 @@ msgstr "od {0}"
 
 #. {0} = stay.To
 #. {0} = p.To
+#. {0} = until
+#. {0} = last
 #. {0} = end
-#: CareerCard.cs NewsCard.cs
+#: CareerCard.cs DealPage.cs DealSides.cs NewsCard.cs
 msgid "until {0}"
 msgstr "do {0}"
 
 #. {0} = joined
-#: CareerCard.cs
+#. {0} = deal.Date
+#: CareerCard.cs DealSides.cs
 msgid "from {0}"
 msgstr "od {0}"
 
@@ -345,13 +350,14 @@ msgstr[2] "{0} sezone za {1}"
 msgstr[3] "{0} sezon za {1}"
 
 #. {0} = large, {1} = total
+#. {0} = most, {1} = rows.Count
 #. {0} = (double)m.Won / m.Played, {1} = m.Played
 #. {0} = (double)map.Won / map.Played, {1} = map.Played
 #. {0} = m.Value.Won, {1} = m.Value.Played
 #. {0} = (double)part.Won / part.Played, {1} = part.Played
 #. {0} = _open + 1, {1} = pages
 #. {0} = plan.Count, {1} = Training.PlanSize
-#: CareerCard.cs Home.cs MatchReport.cs StatisticsPage.cs TacticResults.cs TrainingPlayers.cs
+#: CareerCard.cs DealSides.cs Home.cs MatchReport.cs StatisticsPage.cs TacticResults.cs TrainingPlayers.cs
 msgid "{0} of {1}"
 msgstr "{0} od {1}"
 
@@ -851,13 +857,13 @@ msgstr "Ekipa"
 
 #. Choice in the options menu, at most 28 letters
 #. Button, at most 28 letters
-#: Cheats.cs ContractWindow.cs Tournaments.cs TrainingOverview.cs
+#: Cheats.cs ContractWindow.cs DealPage.cs DealSides.cs Tournaments.cs TrainingOverview.cs
 msgid "Main team"
 msgstr "Prva ekipa"
 
 #. Choice in the options menu, at most 28 letters
 #. Button, at most 28 letters
-#: Cheats.cs ContractWindow.cs Tournaments.cs TrainingPlayers.cs
+#: Cheats.cs ContractWindow.cs DealPage.cs DealSides.cs Tournaments.cs TrainingPlayers.cs
 msgid "Academy"
 msgstr "Akademija"
 
@@ -900,7 +906,7 @@ msgstr[2] "{0}: {1} člani osebja z najvišjimi veščinami."
 msgstr[3] "{0}: {1} članov osebja z najvišjimi veščinami."
 
 #. Option in the menu
-#: Cheats.cs
+#: Cheats.cs DealSides.cs
 msgid "Morale"
 msgstr "Morala"
 
@@ -1098,7 +1104,7 @@ msgstr "Najprej naloži kariero."
 #. Option in the menu
 #. Name of a page in the menu, at most 22 letters
 #. Title of a window
-#: ComingUp.cs ContractWindow.cs
+#: ComingUp.cs ContractWindow.cs DealPage.cs
 msgid "Contracts"
 msgstr "Pogodbe"
 
@@ -1232,11 +1238,11 @@ msgstr "Stran »Pogodbe« je na voljo na straneh kluba med dnevi, po koncu vodi�
 
 #. {0} = m
 #. {0} = MonthsLeft
-#. {0} = n
 #. {0} = months
+#. {0} = n
 #. Choice in the options menu, at most 28 letters
 #. {0} = v
-#: Contracts.cs ContractWindow.cs OptionTable.cs Roster.cs StopSkip.cs
+#: Contracts.cs ContractWindow.cs DealSides.cs OptionTable.cs Roster.cs StopSkip.cs
 msgid "1 month"
 msgid_plural "{0} months"
 msgstr[0] "{0} mesec"
@@ -1248,7 +1254,7 @@ msgstr[3] "{0} mesecev"
 msgid "Same as now"
 msgstr "Enako kot zdaj"
 
-#: ContractWindow.cs NewsCard.cs
+#: ContractWindow.cs DealPage.cs NewsCard.cs OfferCard.cs PlayerCareer.cs
 msgid "Market value"
 msgstr "Tržna vrednost"
 
@@ -1465,7 +1471,7 @@ msgstr "analitik"
 msgid "PR manager"
 msgstr "PR-menedžer"
 
-#: Contracts.cs
+#: Contracts.cs DealPage.cs
 msgid "CFO"
 msgstr "Finančni direktor"
 
@@ -1480,6 +1486,585 @@ msgstr "menedžer dogodkov"
 #: Contracts.cs
 msgid "CEO"
 msgstr "Izvršni direktor"
+
+#. {0} = club
+#: Deal.cs
+msgid "{0} offer, loan fee"
+msgstr "{0}: ponujeno za posojo"
+
+#. {0} = club
+#: Deal.cs
+msgid "{0} offer"
+msgstr "{0}: ponudba"
+
+#. {0} = club
+#: Deal.cs
+msgid "{0} ask, loan fee"
+msgstr "{0}: zahtevano za posojo"
+
+#. {0} = club
+#: Deal.cs
+msgid "{0} ask"
+msgstr "{0}: zahtevana cena"
+
+#: Deal.cs
+msgid "exactly the market value"
+msgstr "točno tržna vrednost"
+
+#. {0} = apart
+#: Deal.cs
+msgid "${0} below market value"
+msgstr "${0} pod tržno vrednostjo"
+
+#. {0} = apart
+#: Deal.cs
+msgid "${0} above market value"
+msgstr "${0} nad tržno vrednostjo"
+
+#. Option in the menu
+#: DealPage.cs
+msgid "Offers on their own page"
+msgstr "Ponudbe na svoji strani"
+
+#. Explanation under an option
+#: DealPage.cs
+msgid "Transfer emails and the button on a player's page open a page with the player, the talks and what the deal changes. The email compares the sum with the market value. Turn it off to get the game's own window and email back."
+msgstr "E-sporočila o prestopih in gumb na strani igralca odprejo stran z igralcem, pogajanji in tem, kar posel spremeni. E-sporočilo primerja znesek s tržno vrednostjo. Izklopi, če želiš nazaj okno in e-sporočilo same igre."
+
+#: DealPage.cs
+msgid "Transfer offer"
+msgstr "Ponudba za prestop"
+
+#. {0} = player.Nick
+#: DealPage.cs
+msgid "Transfer offer for {0}"
+msgstr "Ponudba za prestop: {0}"
+
+#. {0} = player.Nick
+#: DealPage.cs
+msgid "Your offer for {0}"
+msgstr "Tvoja ponudba: {0}"
+
+#. Explanation
+#: DealPage.cs
+msgid "There is no open offer here now."
+msgstr "Tu zdaj ni odprte ponudbe."
+
+#: DealPage.cs
+msgid "What changes"
+msgstr "Kaj se spremeni"
+
+#: DealPage.cs
+msgid "with the deals already agreed"
+msgstr "z že dogovorjenimi posli"
+
+#: DealPage.cs
+msgid "The offer"
+msgstr "Ponudba"
+
+#: DealPage.cs DealSides.cs
+msgid "Their answer"
+msgstr "Njihov odgovor"
+
+#: DealPage.cs
+msgid "New offer"
+msgstr "Nova ponudba"
+
+#: DealPage.cs
+msgid "Offers so far"
+msgstr "Dosedanje ponudbe"
+
+#: DealPage.cs
+msgid "None yet. This is the first one."
+msgstr "Še ni nobene. Ta je prva."
+
+#: DealPage.cs
+msgid "Your offer"
+msgstr "Tvoja ponudba"
+
+#: DealPage.cs
+msgid "Your answer"
+msgstr "Tvoj odgovor"
+
+#: DealPage.cs
+msgid "Send"
+msgstr "Pošlji"
+
+#: DealPage.cs Options.cs
+msgid "Decline"
+msgstr "Zavrni"
+
+#. {0} = bidder.Name
+#: DealPage.cs
+msgid "If you decline, {0} won't deal with you for a while."
+msgstr "Če zavrneš, s klubom {0} nekaj časa ne bo mogoče skleniti prestopa."
+
+#: DealPage.cs
+msgid "Buyer"
+msgstr "Kupec"
+
+#: DealPage.cs
+msgid "Seller"
+msgstr "Prodajalec"
+
+#. {0} = place
+#: DealPage.cs
+msgid "Buyer, ranked #{0}"
+msgstr "Kupec, mesto {0}"
+
+#. {0} = place
+#: DealPage.cs
+msgid "Seller, ranked #{0}"
+msgstr "Prodajalec, mesto {0}"
+
+#: DealPage.cs
+msgid "Your offer, loan fee"
+msgstr "Tvoja ponudba, posoja"
+
+#: DealPage.cs
+msgid "Scout's estimate"
+msgstr "Skavtova cenitev"
+
+#. {0} = paid.Day.Year
+#: DealPage.cs
+msgid "You paid in {0}"
+msgstr "Plačano leta {0}"
+
+#: DealPage.cs OfferCard.cs
+msgid "Your last offer"
+msgstr "Tvoja zadnja ponudba"
+
+#: DealPage.cs
+msgid "You have no scout."
+msgstr "Nimaš skavta."
+
+#: DealPage.cs
+msgid "You have no CFO."
+msgstr "Nimaš CFO-ja."
+
+#: DealPage.cs
+msgid "Find one"
+msgstr "Poišči"
+
+#: DealPage.cs
+msgid "Scout"
+msgstr "Skavt"
+
+#: DealPage.cs
+msgid "Loan fee"
+msgstr "Odškodnina za posojo"
+
+#: DealPage.cs
+msgid "Fee"
+msgstr "Odškodnina"
+
+#: DealPage.cs
+msgid "Transfer date"
+msgstr "Datum prestopa"
+
+#: DealPage.cs
+msgid "Contract type"
+msgstr "Vrsta pogodbe"
+
+#. {0} = form.MinLoanMonths, {1} = form.MaxLoanMonths
+#: DealPage.cs
+msgid "Months, {0} to {1}"
+msgstr "Meseci, od {0} do {1}"
+
+#: DealPage.cs
+msgid "Joins"
+msgstr "Pridruži se"
+
+#: DealPage.cs
+msgid "Full time"
+msgstr "Polni delovni čas"
+
+#: DealPage.cs
+msgid "Fill in their price"
+msgstr "Vpiši njihovo ceno"
+
+#: DealPage.cs
+msgid "Send with the fee unchanged to accept."
+msgstr "Za sprejem klikni »Pošlji« z nespremenjeno odškodnino."
+
+#: DealPage.cs
+msgid "Change the fee to make a counter-offer."
+msgstr "Spremeni odškodnino za nasprotno ponudbo."
+
+#: DealPage.cs
+msgid "Type a fee."
+msgstr "Vpiši odškodnino"
+
+#. {0} = deal.Form.MinLoanMonths, {1} = deal.Form.MaxLoanMonths
+#: DealPage.cs
+msgid "Type how long the loan is, from {0} to {1} months."
+msgstr "Vpiši trajanje posoje, od {0} do {1} mesecev."
+
+#: DealPage.cs
+msgid "The club answers by email."
+msgstr "Klub odgovori po e-pošti."
+
+#: DealPage.cs
+msgid "Send makes a counter-offer."
+msgstr "»Pošlji« pošlje nasprotno ponudbo."
+
+#. {0} = apart
+#: DealPage.cs
+msgid "${0} above their offer. Send makes a counter-offer."
+msgstr "${0} nad njihovo ponudbo. »Pošlji« pošlje nasprotno ponudbo."
+
+#. {0} = apart
+#: DealPage.cs
+msgid "${0} below their offer. Send makes a counter-offer."
+msgstr "${0} pod njihovo ponudbo. »Pošlji« pošlje nasprotno ponudbo."
+
+#: DealPage.cs
+msgid "This is their price."
+msgstr "To je njihova cena."
+
+#. {0} = apart
+#: DealPage.cs
+msgid "${0} below their price."
+msgstr "${0} pod njihovo ceno."
+
+#. {0} = apart
+#: DealPage.cs
+msgid "${0} above their price."
+msgstr "${0} nad njihovo ceno."
+
+#: DealPage.cs
+msgid "The same as your last offer."
+msgstr "Enako kot tvoja zadnja ponudba."
+
+#. {0} = last
+#: DealPage.cs
+msgid "${0} above your last offer."
+msgstr "${0} nad tvojo zadnjo ponudbo."
+
+#. {0} = -last
+#: DealPage.cs
+msgid "${0} below your last offer."
+msgstr "${0} pod tvojo zadnjo ponudbo."
+
+#: DealSides.cs
+msgid "Club"
+msgstr "Klub"
+
+#. {0} = mine.Name
+#: DealSides.cs
+msgid "At {0} since"
+msgstr "V klubu {0} od"
+
+#: DealSides.cs
+msgid "There since"
+msgstr "Tam od"
+
+#. Column title, at most 11 letters
+#: DealSides.cs
+msgid "Contract to"
+msgstr "Pogodba do"
+
+#: DealSides.cs
+msgid "Time left"
+msgstr "Preostali čas"
+
+#: DealSides.cs
+msgid "Wage"
+msgstr "Plača"
+
+#. {0} = player.Salary
+#: DealSides.cs
+msgid "${0} a month"
+msgstr "${0} na mesec"
+
+#: DealSides.cs
+msgid "not known to you"
+msgstr "ni ti znana"
+
+#. {0} = FormDays, which is 90
+#. Column title, at most 11 letters
+#: DealSides.cs
+msgid "Last {0} days"
+msgstr "Zadnjih {0} dni"
+
+#: DealSides.cs PlayerCareer.cs
+msgid "Career"
+msgstr "Kariera"
+
+#: DealSides.cs
+msgid "Career earnings"
+msgstr "Nagrade v karieri"
+
+#: DealSides.cs
+msgid "still reading"
+msgstr "še se bere"
+
+#: DealSides.cs
+msgid "No maps yet"
+msgstr "Še brez map"
+
+#. {0} = nick
+#: DealSides.cs
+msgid "If {0} goes"
+msgstr "Če {0} odide"
+
+#. {0} = nick
+#: DealSides.cs
+msgid "If {0} stays"
+msgstr "Če {0} ostane"
+
+#. {0} = nick
+#: DealSides.cs
+msgid "If {0} comes"
+msgstr "Če {0} pride"
+
+#: DealSides.cs
+msgid "If you don't bid"
+msgstr "Če ne daš ponudbe"
+
+#: DealSides.cs
+msgid "If you decline"
+msgstr "Če zavrneš"
+
+#: DealSides.cs
+msgid "as today"
+msgstr "kot danes"
+
+#: DealSides.cs
+msgid "Transfer budget"
+msgstr "Proračun za prestope"
+
+#: DealSides.cs NewsCard.cs NewsTexts.cs
+msgid "On loan"
+msgstr "Na posoji"
+
+#: DealSides.cs
+msgid "Stays"
+msgstr "Ostane"
+
+#: DealSides.cs
+msgid "the contract is the same"
+msgstr "pogodba je ista"
+
+#: DealSides.cs
+msgid "Here on loan"
+msgstr "Tu na posoji"
+
+#: DealSides.cs
+msgid "Monthly wages"
+msgstr "Mesečne plače"
+
+#. {0} = deal.Player.Salary
+#: DealSides.cs
+msgid "${0} less"
+msgstr "${0} manj"
+
+#. {0} = now.Wages
+#: DealSides.cs
+msgid "${0} + wage"
+msgstr "${0} + plača"
+
+#: DealSides.cs
+msgid "agreed later"
+msgstr "dogovor pozneje"
+
+#. {0} = nick
+#: DealSides.cs
+msgid "With {0}"
+msgstr "Ekipa + {0}"
+
+#. {0} = nick
+#. {0} = news.Player!.Nick
+#: DealSides.cs NewsCard.cs
+msgid "Without {0}"
+msgstr "Brez: {0}"
+
+#. {0} = move
+#: DealSides.cs
+msgid "leaves around {0}"
+msgstr "odide okoli {0}"
+
+#. {0} = move
+#: DealSides.cs
+msgid "arrives around {0}"
+msgstr "pride okoli {0}"
+
+#. {0} = start
+#: DealSides.cs
+msgid "starts on {0}"
+msgstr "začne se {0}"
+
+#: DealSides.cs
+msgid "What comes next"
+msgstr "Kaj sledi"
+
+#: DealSides.cs
+msgid "Contract talks"
+msgstr "Pogodbena pogajanja"
+
+#: DealSides.cs
+msgid "Talks stopped"
+msgstr "Pogajanja ustavljena"
+
+#: DealSides.cs
+msgid "with this club, for a while"
+msgstr "s tem klubom, nekaj časa"
+
+#: DealSides.cs
+msgid "by email, in the next days"
+msgstr "po e-pošti, v naslednjih dneh"
+
+#: DealSides.cs
+msgid "Nothing changes"
+msgstr "Nič se ne spremeni"
+
+#: DealSides.cs
+msgid "once the club agrees"
+msgstr "ko klub privoli"
+
+#: DealSides.cs
+msgid "Talks end"
+msgstr "Konec pogajanj"
+
+#: DealSides.cs
+msgid "this offer is closed"
+msgstr "ta ponudba je zaključena"
+
+#: DealSides.cs
+msgid "no fee yet"
+msgstr "odškodnine še ni"
+
+#. {0} = typed
+#: DealSides.cs
+msgid "${0} more"
+msgstr "${0} več"
+
+#. {0} = typed
+#: DealSides.cs
+msgid "at the ${0} they ask"
+msgstr "pri zahtevanih ${0}"
+
+#. {0} = typed
+#: DealSides.cs
+msgid "at the ${0} you typed"
+msgstr "pri vpisanih ${0}"
+
+#: DealSides.cs
+msgid "AWPers in the academy"
+msgstr "AWPerji v akademiji"
+
+#: DealSides.cs
+msgid "AWPers in the squad"
+msgstr "AWPerji v postavi"
+
+#: DealSides.cs
+msgid "Riflers in the academy"
+msgstr "Riflerji v akademiji"
+
+#: DealSides.cs
+msgid "Riflers in the squad"
+msgstr "Riflerji v postavi"
+
+#: DealSides.cs
+msgid "Players without a role"
+msgstr "Igralci brez vloge"
+
+#: DealSides.cs TrainingPlayers.cs
+msgid "Bench"
+msgstr "Klop"
+
+#: DealSides.cs
+msgid "Your other AWPers outside the main team"
+msgstr "Tvoji drugi AWPerji zunaj prve ekipe"
+
+#: DealSides.cs
+msgid "Your other riflers outside the main team"
+msgstr "Tvoji drugi riflerji zunaj prve ekipe"
+
+#: DealSides.cs
+msgid "Next to your AWPers"
+msgstr "Ob tvojih AWPerjih"
+
+#: DealSides.cs
+msgid "Next to your riflers"
+msgstr "Ob tvojih riflerjih"
+
+#: DealSides.cs
+msgid "You have no other AWPer on the bench or in the academy."
+msgstr "Na klopi in v akademiji nimaš drugega AWPerja."
+
+#: DealSides.cs
+msgid "You have no other rifler on the bench or in the academy."
+msgstr "Na klopi in v akademiji nimaš drugega riflerja."
+
+#: DealSides.cs
+msgid "You have no AWPer now."
+msgstr "Trenutno nimaš AWPerja."
+
+#: DealSides.cs
+msgid "You have no rifler now."
+msgstr "Trenutno nimaš riflerja."
+
+#. Column title
+#: DealSides.cs HallOfFame.cs StatisticsPage.cs TrainingOverview.cs
+msgid "Player"
+msgstr "Igralec"
+
+#. Column title, at most 5 letters
+#: DealSides.cs PlayerCareer.cs StatisticsPage.cs
+msgid "Age"
+msgstr "Starost"
+
+#. Column title, at most 11 letters
+#. {0} = year
+#: DealSides.cs
+msgid "Rating {0}"
+msgstr "Ocena {0}"
+
+#. Column title, at most 10 letters
+#: DealSides.cs TrainingPage.cs TrainingPlayers.cs
+msgid "Value"
+msgstr "Vredn."
+
+#. Heading
+#. Column title
+#: DealSides.cs Plugin.cs TeamPage.cs
+msgid "World ranking"
+msgstr "Svetovna lestvica"
+
+#. {0} = place, {1} = before
+#: DealSides.cs
+msgid "#{0}, was #{1}"
+msgstr "#{0}, prej #{1}"
+
+#: DealSides.cs
+msgid "Ranking points"
+msgstr "Točke na lestvici"
+
+#: DealSides.cs
+msgid "AWPers in their main team"
+msgstr "AWPerji v prvi ekipi"
+
+#: DealSides.cs
+msgid "Riflers in their main team"
+msgstr "Riflerji v prvi ekipi"
+
+#: DealSides.cs
+msgid "Before that"
+msgstr "Pred tem"
+
+#: DealSides.cs
+msgid "Latest signing"
+msgstr "Zadnja okrepitev"
+
+#: DealSides.cs
+msgid "Latest sale"
+msgstr "Zadnja prodaja"
+
+#. {0} = about
+#: DealSides.cs
+msgid "{0}, no fee"
+msgstr "{0}, brez odškodnine"
 
 #: ErsHistory.cs PlayerInDepth.cs StatFilters.cs TacticResults.cs
 msgid "Whole career"
@@ -1826,10 +2411,6 @@ msgstr "točk"
 #: HallOfFame.cs
 msgid "rating"
 msgstr "ocena"
-
-#: HallOfFame.cs StatisticsPage.cs TrainingOverview.cs
-msgid "Player"
-msgstr "Igralec"
 
 #. Choice in the options menu, at most 28 letters
 #. Column title, at most 10 letters
@@ -2380,6 +2961,61 @@ msgstr "ni mesta, {0}"
 #: Mail.cs
 msgid "Mail"
 msgstr "Pošta"
+
+#. Option in the menu
+#: Mail.cs
+msgid "New mail page"
+msgstr "Nova stran pošte"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "Mail opens on an overview: what needs an answer, what is good to know, then your emails by day. Off: the game's own page."
+msgstr "»Pošta« se odpre s pregledom: kaj je za odgovor, kaj je dobro vedeti, nato tvoja e-sporočila po dnevih. Izklopljeno: stran same igre."
+
+#. Option in the menu
+#: Mail.cs
+msgid "Group tabs"
+msgstr "Zavihki po skupinah"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "A tab for each group, such as Matches or Transfer news. Off: All, Inbox and Outbox."
+msgstr "Zavihek za vsako skupino, na primer »Tekme« ali »Prestopne novice«. Izklopljeno: »Vse«, »Prejeto« in »Poslano«."
+
+#. Option in the menu
+#: Mail.cs
+msgid "Good to know"
+msgstr "Dobro je vedeti"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "Unread reports and contract reminders from the last 7 days, above the days."
+msgstr "Neprebrana poročila in opomniki o pogodbah iz zadnjih 7 dni, nad dnevi."
+
+#. Option in the menu
+#: Mail.cs
+msgid "Badge counts"
+msgstr "Značka šteje"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "To answer"
+msgstr "Za odgovor"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "To answer and unread club emails"
+msgstr "Za odgovor + neprebr. kluba"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "All unread"
+msgstr "Vse neprebrano"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "The number beside Mail. Club emails include matches, your team and club finances."
+msgstr "Številka ob možnosti »Pošta«. Med klubska e-sporočila spadajo tekme, tvoja ekipa in finance kluba."
 
 #. Option in the menu
 #: Mail.cs
@@ -3379,10 +4015,6 @@ msgstr "Trofeje Tier 2 od prihoda"
 msgid "MVP awards won since joining"
 msgstr "Nagrade MVP od prihoda"
 
-#: NewsCard.cs NewsTexts.cs
-msgid "On loan"
-msgstr "Na posoji"
-
 #: NewsCard.cs
 msgid "New"
 msgstr "Novo"
@@ -3394,11 +4026,6 @@ msgstr "Trener"
 #: NewsCard.cs Roster.cs
 msgid "On the bench"
 msgstr "Na klopi"
-
-#. {0} = news.Player!.Nick
-#: NewsCard.cs
-msgid "Without {0}"
-msgstr "Brez: {0}"
 
 #. {0} = end
 #: NewsCard.cs
@@ -3866,6 +4493,23 @@ msgstr "{0} – starost: {1}."
 msgid "{0} is {1} years old and plays {2}."
 msgstr "{0} – starost: {1}, vloga: {2}."
 
+#: OfferCard.cs
+msgid "Their offer"
+msgstr "Njihova ponudba"
+
+#: OfferCard.cs
+msgid "Their price"
+msgstr "Njihova cena"
+
+#: OfferCard.cs
+msgid "Our scout's estimate"
+msgstr "Cenitev našega skavta"
+
+#. {0} = paid.Day
+#: OfferCard.cs
+msgid "You paid, {0}"
+msgstr "Plačano {0}"
+
 #. {0} = budgets[i]
 #. {0} = budget.Name
 #: OptionTable.cs StopSkip.cs
@@ -3880,10 +4524,6 @@ msgstr "Pravilo"
 #: Options.cs
 msgid "Ask me"
 msgstr "Vprašaj me"
-
-#: Options.cs
-msgid "Decline"
-msgstr "Zavrni"
 
 #: Options.cs
 msgid "Monthly raise"
@@ -4287,10 +4927,6 @@ msgstr "Leta"
 msgid "{0}: career"
 msgstr "{0}: kariera"
 
-#: PlayerCareer.cs
-msgid "Career"
-msgstr "Kariera"
-
 #. Option in the menu
 #: PlayerCareer.cs
 msgid "Player career"
@@ -4318,10 +4954,6 @@ msgstr "Še nič osvojenega. Ta stran našteva mesta med top 20 leta, nazive MVP
 #: PlayerCareer.cs
 msgid "Retired"
 msgstr "Upokojen"
-
-#: PlayerCareer.cs StatisticsPage.cs
-msgid "Age"
-msgstr "Starost"
 
 #: PlayerCareer.cs TeamPage.cs
 msgid "Country"
@@ -4668,11 +5300,15 @@ msgstr "Ocena, bližja HLTV"
 msgid "On Squad instead of KDA, on player, match and statistics pages, and for MVPs and the yearly top 20. Morale and prices keep using the game's own rating."
 msgstr "Na strani »Postava« namesto KDA, na straneh igralcev, tekem in statistike ter za nazive MVP in top 20 leta. Morala in cene še naprej uporabljajo oceno igre."
 
-#. Heading
-#. Column title
-#: Plugin.cs TeamPage.cs
-msgid "World ranking"
-msgstr "Svetovna lestvica"
+#. Option in the menu
+#: Plugin.cs
+msgid "Market value on player pages"
+msgstr "Tržna vrednost na straneh igralcev"
+
+#. Explanation under an option
+#: Plugin.cs
+msgid "The price from the Transfer tab, also on the Attributes tab and at the top of Career. It is a question mark if your scout can't judge the player."
+msgstr "Cena z zavihka »Prestop« tudi na zavihku »Lastnosti« in na vrhu zavihka »Kariera«. Če skavt igralca ne more oceniti, je tam vprašaj."
 
 #. Option in the menu
 #: Plugin.cs
@@ -6799,10 +7435,6 @@ msgid "Declines fast: {0} or worse in a month"
 msgstr "Hitro upada: {0} ali slabše na mesec"
 
 #: TrainingPage.cs TrainingPlayers.cs
-msgid "Value"
-msgstr "Vredn."
-
-#: TrainingPage.cs TrainingPlayers.cs
 msgid "For the role"
 msgstr "Za vlogo"
 
@@ -6879,10 +7511,6 @@ msgstr "Igralcev še nimaš."
 #: TrainingPlayers.cs
 msgid "Starters"
 msgstr "Peterka"
-
-#: TrainingPlayers.cs
-msgid "Bench"
-msgstr "Klop"
 
 #: TrainingPlayers.cs
 msgid "Tips"

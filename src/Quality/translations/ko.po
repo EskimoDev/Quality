@@ -30,7 +30,7 @@ msgid "average {0}"
 msgstr "평균 {0}"
 
 #. Below a number, keep it short
-#: Averages.cs CareerCard.cs Home.cs MvpCard.cs PlayerInDepth.cs StatFilters.cs TopPlayerCards.cs
+#: Averages.cs CareerCard.cs DealSides.cs Home.cs MvpCard.cs PlayerInDepth.cs StatFilters.cs TopPlayerCards.cs
 msgid "EMTV rating"
 msgstr "EMTV 레이팅"
 
@@ -153,10 +153,12 @@ msgstr[0] "{0}시즌"
 #. {0} = season.Maps ?? 0
 #. {0} = best.Maps
 #. {0} = maps
+#. {0} = played.Maps
+#. {0} = stats.Maps
 #. {0} = season.All.Maps
 #. {0} = n
 #. {0} = award.Maps
-#: CareerCard.cs CareerEmails.cs HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs TopPlayerCards.cs
+#: CareerCard.cs CareerEmails.cs DealSides.cs HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs TopPlayerCards.cs
 msgid "1 map"
 msgid_plural "{0} maps"
 msgstr[0] "맵 {0}개"
@@ -251,7 +253,7 @@ msgstr "{0}부터 기록됨."
 msgid "Loan until {0}"
 msgstr "{0}까지 임대"
 
-#: CareerCard.cs
+#: CareerCard.cs DealPage.cs DealSides.cs
 msgid "Loan"
 msgstr "임대"
 
@@ -265,13 +267,16 @@ msgstr "{0}부터"
 
 #. {0} = stay.To
 #. {0} = p.To
+#. {0} = until
+#. {0} = last
 #. {0} = end
-#: CareerCard.cs NewsCard.cs
+#: CareerCard.cs DealPage.cs DealSides.cs NewsCard.cs
 msgid "until {0}"
 msgstr "{0}까지"
 
 #. {0} = joined
-#: CareerCard.cs
+#. {0} = deal.Date
+#: CareerCard.cs DealSides.cs
 msgid "from {0}"
 msgstr "{0}부터"
 
@@ -306,13 +311,14 @@ msgid_plural "{0} seasons for {1}"
 msgstr[0] "{1}에서 {0}시즌"
 
 #. {0} = large, {1} = total
+#. {0} = most, {1} = rows.Count
 #. {0} = (double)m.Won / m.Played, {1} = m.Played
 #. {0} = (double)map.Won / map.Played, {1} = map.Played
 #. {0} = m.Value.Won, {1} = m.Value.Played
 #. {0} = (double)part.Won / part.Played, {1} = part.Played
 #. {0} = _open + 1, {1} = pages
 #. {0} = plan.Count, {1} = Training.PlanSize
-#: CareerCard.cs Home.cs MatchReport.cs StatisticsPage.cs TacticResults.cs TrainingPlayers.cs
+#: CareerCard.cs DealSides.cs Home.cs MatchReport.cs StatisticsPage.cs TacticResults.cs TrainingPlayers.cs
 msgid "{0} of {1}"
 msgstr "{0} / {1}"
 
@@ -800,13 +806,13 @@ msgstr "팀"
 
 #. Choice in the options menu, at most 28 letters
 #. Button, at most 28 letters
-#: Cheats.cs ContractWindow.cs Tournaments.cs TrainingOverview.cs
+#: Cheats.cs ContractWindow.cs DealPage.cs DealSides.cs Tournaments.cs TrainingOverview.cs
 msgid "Main team"
 msgstr "주전 팀"
 
 #. Choice in the options menu, at most 28 letters
 #. Button, at most 28 letters
-#: Cheats.cs ContractWindow.cs Tournaments.cs TrainingPlayers.cs
+#: Cheats.cs ContractWindow.cs DealPage.cs DealSides.cs Tournaments.cs TrainingPlayers.cs
 msgid "Academy"
 msgstr "아카데미"
 
@@ -843,7 +849,7 @@ msgid_plural "{0}: {1} staff at maximum skill."
 msgstr[0] "{0}: 스태프 {1}명의 능력치가 최대입니다."
 
 #. Option in the menu
-#: Cheats.cs
+#: Cheats.cs DealSides.cs
 msgid "Morale"
 msgstr "사기"
 
@@ -1032,7 +1038,7 @@ msgstr "먼저 커리어를 불러오세요."
 #. Option in the menu
 #. Name of a page in the menu, at most 22 letters
 #. Title of a window
-#: ComingUp.cs ContractWindow.cs
+#: ComingUp.cs ContractWindow.cs DealPage.cs
 msgid "Contracts"
 msgstr "계약"
 
@@ -1166,11 +1172,11 @@ msgstr "'계약'은 튜토리얼이 끝난 뒤, 날짜가 진행 중이 아닐 �
 
 #. {0} = m
 #. {0} = MonthsLeft
-#. {0} = n
 #. {0} = months
+#. {0} = n
 #. Choice in the options menu, at most 28 letters
 #. {0} = v
-#: Contracts.cs ContractWindow.cs OptionTable.cs Roster.cs StopSkip.cs
+#: Contracts.cs ContractWindow.cs DealSides.cs OptionTable.cs Roster.cs StopSkip.cs
 msgid "1 month"
 msgid_plural "{0} months"
 msgstr[0] "{0}개월"
@@ -1179,7 +1185,7 @@ msgstr[0] "{0}개월"
 msgid "Same as now"
 msgstr "현재와 동일"
 
-#: ContractWindow.cs NewsCard.cs
+#: ContractWindow.cs DealPage.cs NewsCard.cs OfferCard.cs PlayerCareer.cs
 msgid "Market value"
 msgstr "시장 가치"
 
@@ -1390,7 +1396,7 @@ msgstr "분석가"
 msgid "PR manager"
 msgstr "홍보 매니저"
 
-#: Contracts.cs
+#: Contracts.cs DealPage.cs
 msgid "CFO"
 msgstr "CFO"
 
@@ -1405,6 +1411,585 @@ msgstr "이벤트 매니저"
 #: Contracts.cs
 msgid "CEO"
 msgstr "CEO"
+
+#. {0} = club
+#: Deal.cs
+msgid "{0} offer, loan fee"
+msgstr "{0}의 제안 임대료"
+
+#. {0} = club
+#: Deal.cs
+msgid "{0} offer"
+msgstr "{0}의 제안"
+
+#. {0} = club
+#: Deal.cs
+msgid "{0} ask, loan fee"
+msgstr "{0}의 요구 임대료"
+
+#. {0} = club
+#: Deal.cs
+msgid "{0} ask"
+msgstr "{0}의 요구액"
+
+#: Deal.cs
+msgid "exactly the market value"
+msgstr "시장 가치와 동일"
+
+#. {0} = apart
+#: Deal.cs
+msgid "${0} below market value"
+msgstr "시장 가치보다 ${0} 낮음"
+
+#. {0} = apart
+#: Deal.cs
+msgid "${0} above market value"
+msgstr "시장 가치보다 ${0} 높음"
+
+#. Option in the menu
+#: DealPage.cs
+msgid "Offers on their own page"
+msgstr "제안 전용 페이지"
+
+#. Explanation under an option
+#: DealPage.cs
+msgid "Transfer emails and the button on a player's page open a page with the player, the talks and what the deal changes. The email compares the sum with the market value. Turn it off to get the game's own window and email back."
+msgstr "이적 이메일과 선수 페이지의 버튼을 누르면 선수, 지금까지의 협상, 거래로 달라지는 점을 보여 주는 페이지가 열립니다. 이메일은 금액을 시장 가치와 비교합니다. 끄면 게임의 기존 창과 이메일로 돌아갑니다."
+
+#: DealPage.cs
+msgid "Transfer offer"
+msgstr "이적 제안"
+
+#. {0} = player.Nick
+#: DealPage.cs
+msgid "Transfer offer for {0}"
+msgstr "이적 제안: {0}"
+
+#. {0} = player.Nick
+#: DealPage.cs
+msgid "Your offer for {0}"
+msgstr "내 제안: {0}"
+
+#. Explanation
+#: DealPage.cs
+msgid "There is no open offer here now."
+msgstr "지금은 여기에 진행 중인 제안이 없습니다."
+
+#: DealPage.cs
+msgid "What changes"
+msgstr "달라지는 점"
+
+#: DealPage.cs
+msgid "with the deals already agreed"
+msgstr "합의된 거래 포함"
+
+#: DealPage.cs
+msgid "The offer"
+msgstr "이번 제안"
+
+#: DealPage.cs DealSides.cs
+msgid "Their answer"
+msgstr "상대 답변"
+
+#: DealPage.cs
+msgid "New offer"
+msgstr "새 제안"
+
+#: DealPage.cs
+msgid "Offers so far"
+msgstr "지금까지의 제안"
+
+#: DealPage.cs
+msgid "None yet. This is the first one."
+msgstr "아직 없습니다. 이번이 처음입니다."
+
+#: DealPage.cs
+msgid "Your offer"
+msgstr "내 제안"
+
+#: DealPage.cs
+msgid "Your answer"
+msgstr "내 답변"
+
+#: DealPage.cs
+msgid "Send"
+msgstr "보내기"
+
+#: DealPage.cs Options.cs
+msgid "Decline"
+msgstr "거절"
+
+#. {0} = bidder.Name
+#: DealPage.cs
+msgid "If you decline, {0} won't deal with you for a while."
+msgstr "거절하면 {0} 클럽은 한동안 거래에 응하지 않습니다."
+
+#: DealPage.cs
+msgid "Buyer"
+msgstr "영입 클럽"
+
+#: DealPage.cs
+msgid "Seller"
+msgstr "판매 클럽"
+
+#. {0} = place
+#: DealPage.cs
+msgid "Buyer, ranked #{0}"
+msgstr "영입 클럽, {0}위"
+
+#. {0} = place
+#: DealPage.cs
+msgid "Seller, ranked #{0}"
+msgstr "판매 클럽, {0}위"
+
+#: DealPage.cs
+msgid "Your offer, loan fee"
+msgstr "내 제안 임대료"
+
+#: DealPage.cs
+msgid "Scout's estimate"
+msgstr "스카우트 추정가"
+
+#. {0} = paid.Day.Year
+#: DealPage.cs
+msgid "You paid in {0}"
+msgstr "{0}년 지불액"
+
+#: DealPage.cs OfferCard.cs
+msgid "Your last offer"
+msgstr "지난 제안"
+
+#: DealPage.cs
+msgid "You have no scout."
+msgstr "스카우트가 없습니다."
+
+#: DealPage.cs
+msgid "You have no CFO."
+msgstr "CFO가 없습니다."
+
+#: DealPage.cs
+msgid "Find one"
+msgstr "찾아보기"
+
+#: DealPage.cs
+msgid "Scout"
+msgstr "스카우트"
+
+#: DealPage.cs
+msgid "Loan fee"
+msgstr "임대료"
+
+#: DealPage.cs
+msgid "Fee"
+msgstr "이적료"
+
+#: DealPage.cs
+msgid "Transfer date"
+msgstr "이적일"
+
+#: DealPage.cs
+msgid "Contract type"
+msgstr "계약 유형"
+
+#. {0} = form.MinLoanMonths, {1} = form.MaxLoanMonths
+#: DealPage.cs
+msgid "Months, {0} to {1}"
+msgstr "기간 ({0}~{1}개월)"
+
+#: DealPage.cs
+msgid "Joins"
+msgstr "합류 팀"
+
+#: DealPage.cs
+msgid "Full time"
+msgstr "정규직"
+
+#: DealPage.cs
+msgid "Fill in their price"
+msgstr "상대 요구액 입력"
+
+#: DealPage.cs
+msgid "Send with the fee unchanged to accept."
+msgstr "이적료를 그대로 두고 '보내기'를 누르면 수락합니다."
+
+#: DealPage.cs
+msgid "Change the fee to make a counter-offer."
+msgstr "이적료를 바꾸면 역제안이 됩니다."
+
+#: DealPage.cs
+msgid "Type a fee."
+msgstr "이적료 입력."
+
+#. {0} = deal.Form.MinLoanMonths, {1} = deal.Form.MaxLoanMonths
+#: DealPage.cs
+msgid "Type how long the loan is, from {0} to {1} months."
+msgstr "임대 기간을 {0}~{1}개월 사이로 입력하세요."
+
+#: DealPage.cs
+msgid "The club answers by email."
+msgstr "클럽이 이메일로 답변합니다."
+
+#: DealPage.cs
+msgid "Send makes a counter-offer."
+msgstr "'보내기'를 누르면 역제안이 됩니다."
+
+#. {0} = apart
+#: DealPage.cs
+msgid "${0} above their offer. Send makes a counter-offer."
+msgstr "상대 제안보다 ${0} 높습니다. '보내기'를 누르면 역제안이 됩니다."
+
+#. {0} = apart
+#: DealPage.cs
+msgid "${0} below their offer. Send makes a counter-offer."
+msgstr "상대 제안보다 ${0} 낮습니다. '보내기'를 누르면 역제안이 됩니다."
+
+#: DealPage.cs
+msgid "This is their price."
+msgstr "상대의 요구액입니다."
+
+#. {0} = apart
+#: DealPage.cs
+msgid "${0} below their price."
+msgstr "요구액보다 ${0} 낮음"
+
+#. {0} = apart
+#: DealPage.cs
+msgid "${0} above their price."
+msgstr "요구액보다 ${0} 높음"
+
+#: DealPage.cs
+msgid "The same as your last offer."
+msgstr "지난 제안과 같은 금액입니다."
+
+#. {0} = last
+#: DealPage.cs
+msgid "${0} above your last offer."
+msgstr "지난 제안보다 ${0} 높음"
+
+#. {0} = -last
+#: DealPage.cs
+msgid "${0} below your last offer."
+msgstr "지난 제안보다 ${0} 낮음"
+
+#: DealSides.cs
+msgid "Club"
+msgstr "클럽"
+
+#. {0} = mine.Name
+#: DealSides.cs
+msgid "At {0} since"
+msgstr "{0} 입단일"
+
+#: DealSides.cs
+msgid "There since"
+msgstr "입단일"
+
+#. Column title, at most 11 letters
+#: DealSides.cs
+msgid "Contract to"
+msgstr "계약 만료"
+
+#: DealSides.cs
+msgid "Time left"
+msgstr "남은 기간"
+
+#: DealSides.cs
+msgid "Wage"
+msgstr "급여"
+
+#. {0} = player.Salary
+#: DealSides.cs
+msgid "${0} a month"
+msgstr "월 ${0}"
+
+#: DealSides.cs
+msgid "not known to you"
+msgstr "알 수 없음"
+
+#. {0} = FormDays, which is 90
+#. Column title, at most 11 letters
+#: DealSides.cs
+msgid "Last {0} days"
+msgstr "최근 {0}일"
+
+#: DealSides.cs PlayerCareer.cs
+msgid "Career"
+msgstr "커리어"
+
+#: DealSides.cs
+msgid "Career earnings"
+msgstr "통산 상금"
+
+#: DealSides.cs
+msgid "still reading"
+msgstr "불러오는 중"
+
+#: DealSides.cs
+msgid "No maps yet"
+msgstr "출전 맵 없음"
+
+#. {0} = nick
+#: DealSides.cs
+msgid "If {0} goes"
+msgstr "{0} 이적 시"
+
+#. {0} = nick
+#: DealSides.cs
+msgid "If {0} stays"
+msgstr "{0} 잔류 시"
+
+#. {0} = nick
+#: DealSides.cs
+msgid "If {0} comes"
+msgstr "{0} 합류 시"
+
+#: DealSides.cs
+msgid "If you don't bid"
+msgstr "제안 안 할 때"
+
+#: DealSides.cs
+msgid "If you decline"
+msgstr "거절할 때"
+
+#: DealSides.cs
+msgid "as today"
+msgstr "지금과 같음"
+
+#: DealSides.cs
+msgid "Transfer budget"
+msgstr "이적 예산"
+
+#: DealSides.cs NewsCard.cs NewsTexts.cs
+msgid "On loan"
+msgstr "임대 중"
+
+#: DealSides.cs
+msgid "Stays"
+msgstr "잔류"
+
+#: DealSides.cs
+msgid "the contract is the same"
+msgstr "계약은 그대로"
+
+#: DealSides.cs
+msgid "Here on loan"
+msgstr "임대로 합류"
+
+#: DealSides.cs
+msgid "Monthly wages"
+msgstr "월 급여 총액"
+
+#. {0} = deal.Player.Salary
+#: DealSides.cs
+msgid "${0} less"
+msgstr "${0} 감소"
+
+#. {0} = now.Wages
+#: DealSides.cs
+msgid "${0} + wage"
+msgstr "${0} + 급여"
+
+#: DealSides.cs
+msgid "agreed later"
+msgstr "급여는 추후 합의"
+
+#. {0} = nick
+#: DealSides.cs
+msgid "With {0}"
+msgstr "{0} 포함 시"
+
+#. {0} = nick
+#. {0} = news.Player!.Nick
+#: DealSides.cs NewsCard.cs
+msgid "Without {0}"
+msgstr "{0} 이탈 후"
+
+#. {0} = move
+#: DealSides.cs
+msgid "leaves around {0}"
+msgstr "{0}경 떠남"
+
+#. {0} = move
+#: DealSides.cs
+msgid "arrives around {0}"
+msgstr "{0}경 합류"
+
+#. {0} = start
+#: DealSides.cs
+msgid "starts on {0}"
+msgstr "{0} 시작"
+
+#: DealSides.cs
+msgid "What comes next"
+msgstr "다음 단계"
+
+#: DealSides.cs
+msgid "Contract talks"
+msgstr "계약 협상"
+
+#: DealSides.cs
+msgid "Talks stopped"
+msgstr "협상 중단"
+
+#: DealSides.cs
+msgid "with this club, for a while"
+msgstr "이 클럽과는 한동안"
+
+#: DealSides.cs
+msgid "by email, in the next days"
+msgstr "며칠 안에 이메일로"
+
+#: DealSides.cs
+msgid "Nothing changes"
+msgstr "변화 없음"
+
+#: DealSides.cs
+msgid "once the club agrees"
+msgstr "클럽이 동의하면"
+
+#: DealSides.cs
+msgid "Talks end"
+msgstr "협상 종료"
+
+#: DealSides.cs
+msgid "this offer is closed"
+msgstr "이 제안은 종료됨"
+
+#: DealSides.cs
+msgid "no fee yet"
+msgstr "이적료 미입력"
+
+#. {0} = typed
+#: DealSides.cs
+msgid "${0} more"
+msgstr "${0} 증가"
+
+#. {0} = typed
+#: DealSides.cs
+msgid "at the ${0} they ask"
+msgstr "상대 요구액 ${0} 기준"
+
+#. {0} = typed
+#: DealSides.cs
+msgid "at the ${0} you typed"
+msgstr "입력한 ${0} 기준"
+
+#: DealSides.cs
+msgid "AWPers in the academy"
+msgstr "아카데미 AWPer"
+
+#: DealSides.cs
+msgid "AWPers in the squad"
+msgstr "스쿼드 AWPer"
+
+#: DealSides.cs
+msgid "Riflers in the academy"
+msgstr "아카데미 라이플러"
+
+#: DealSides.cs
+msgid "Riflers in the squad"
+msgstr "스쿼드 라이플러"
+
+#: DealSides.cs
+msgid "Players without a role"
+msgstr "역할 없는 선수"
+
+#: DealSides.cs TrainingPlayers.cs
+msgid "Bench"
+msgstr "후보"
+
+#: DealSides.cs
+msgid "Your other AWPers outside the main team"
+msgstr "주전 팀 밖의 다른 AWPer"
+
+#: DealSides.cs
+msgid "Your other riflers outside the main team"
+msgstr "주전 팀 밖의 다른 라이플러"
+
+#: DealSides.cs
+msgid "Next to your AWPers"
+msgstr "내 AWPer와 비교"
+
+#: DealSides.cs
+msgid "Next to your riflers"
+msgstr "내 라이플러와 비교"
+
+#: DealSides.cs
+msgid "You have no other AWPer on the bench or in the academy."
+msgstr "벤치와 아카데미에 다른 AWPer가 없습니다."
+
+#: DealSides.cs
+msgid "You have no other rifler on the bench or in the academy."
+msgstr "벤치와 아카데미에 다른 라이플러가 없습니다."
+
+#: DealSides.cs
+msgid "You have no AWPer now."
+msgstr "현재 AWPer 없음"
+
+#: DealSides.cs
+msgid "You have no rifler now."
+msgstr "현재 라이플러 없음"
+
+#. Column title
+#: DealSides.cs HallOfFame.cs StatisticsPage.cs TrainingOverview.cs
+msgid "Player"
+msgstr "선수"
+
+#. Column title, at most 5 letters
+#: DealSides.cs PlayerCareer.cs StatisticsPage.cs
+msgid "Age"
+msgstr "나이"
+
+#. Column title, at most 11 letters
+#. {0} = year
+#: DealSides.cs
+msgid "Rating {0}"
+msgstr "{0}년 레이팅"
+
+#. Column title, at most 10 letters
+#: DealSides.cs TrainingPage.cs TrainingPlayers.cs
+msgid "Value"
+msgstr "수치"
+
+#. Heading
+#. Column title
+#: DealSides.cs Plugin.cs TeamPage.cs
+msgid "World ranking"
+msgstr "세계 랭킹"
+
+#. {0} = place, {1} = before
+#: DealSides.cs
+msgid "#{0}, was #{1}"
+msgstr "{0}위, 이전 {1}위"
+
+#: DealSides.cs
+msgid "Ranking points"
+msgstr "랭킹 포인트"
+
+#: DealSides.cs
+msgid "AWPers in their main team"
+msgstr "상대 주전 팀의 AWPer"
+
+#: DealSides.cs
+msgid "Riflers in their main team"
+msgstr "상대 주전 팀 라이플러"
+
+#: DealSides.cs
+msgid "Before that"
+msgstr "그 이전"
+
+#: DealSides.cs
+msgid "Latest signing"
+msgstr "최근 영입"
+
+#: DealSides.cs
+msgid "Latest sale"
+msgstr "최근 판매"
+
+#. {0} = about
+#: DealSides.cs
+msgid "{0}, no fee"
+msgstr "{0}, 이적료 없음"
 
 #: ErsHistory.cs PlayerInDepth.cs StatFilters.cs TacticResults.cs
 msgid "Whole career"
@@ -1739,10 +2324,6 @@ msgstr "포인트"
 #: HallOfFame.cs
 msgid "rating"
 msgstr "레이팅"
-
-#: HallOfFame.cs StatisticsPage.cs TrainingOverview.cs
-msgid "Player"
-msgstr "선수"
 
 #. Choice in the options menu, at most 28 letters
 #. Column title, at most 10 letters
@@ -2275,6 +2856,61 @@ msgstr "자리 없음, {0}"
 #: Mail.cs
 msgid "Mail"
 msgstr "메일"
+
+#. Option in the menu
+#: Mail.cs
+msgid "New mail page"
+msgstr "새 메일 페이지"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "Mail opens on an overview: what needs an answer, what is good to know, then your emails by day. Off: the game's own page."
+msgstr "메일을 열면 개요가 먼저 나옵니다. 답변 필요 항목, 알아두면 좋은 소식, 그다음 날짜별 이메일 순입니다. 끄기: 게임의 기존 페이지."
+
+#. Option in the menu
+#: Mail.cs
+msgid "Group tabs"
+msgstr "그룹 탭"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "A tab for each group, such as Matches or Transfer news. Off: All, Inbox and Outbox."
+msgstr "'경기'나 '이적 소식'처럼 그룹마다 탭이 생깁니다. 끄기: '전체', '받은 편지함', '보낸 편지함'."
+
+#. Option in the menu
+#: Mail.cs
+msgid "Good to know"
+msgstr "알아두면 좋은 소식"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "Unread reports and contract reminders from the last 7 days, above the days."
+msgstr "최근 7일의 읽지 않은 보고서와 계약 알림을 날짜별 목록 위에 표시합니다."
+
+#. Option in the menu
+#: Mail.cs
+msgid "Badge counts"
+msgstr "배지 숫자 기준"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "To answer"
+msgstr "답변 필요"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "To answer and unread club emails"
+msgstr "답변 필요·읽지 않은 클럽 이메일"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "All unread"
+msgstr "읽지 않은 전체"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "The number beside Mail. Club emails include matches, your team and club finances."
+msgstr "메일 옆의 숫자입니다. 클럽 이메일에는 경기, 내 팀, 클럽 재정 관련 이메일이 포함됩니다."
 
 #. Option in the menu
 #: Mail.cs
@@ -3226,10 +3862,6 @@ msgstr "입단 후 티어 2 트로피"
 msgid "MVP awards won since joining"
 msgstr "입단 후 MVP 수상"
 
-#: NewsCard.cs NewsTexts.cs
-msgid "On loan"
-msgstr "임대 중"
-
 #: NewsCard.cs
 msgid "New"
 msgstr "신입"
@@ -3241,11 +3873,6 @@ msgstr "코치"
 #: NewsCard.cs Roster.cs
 msgid "On the bench"
 msgstr "후보"
-
-#. {0} = news.Player!.Nick
-#: NewsCard.cs
-msgid "Without {0}"
-msgstr "{0} 이탈 후"
 
 #. {0} = end
 #: NewsCard.cs
@@ -3704,6 +4331,23 @@ msgstr "{0} 선수의 나이는 {1}세다."
 msgid "{0} is {1} years old and plays {2}."
 msgstr "{0} 선수의 나이는 {1}세, 역할: {2}."
 
+#: OfferCard.cs
+msgid "Their offer"
+msgstr "상대 제안"
+
+#: OfferCard.cs
+msgid "Their price"
+msgstr "상대 요구액"
+
+#: OfferCard.cs
+msgid "Our scout's estimate"
+msgstr "우리 스카우트 추정가"
+
+#. {0} = paid.Day
+#: OfferCard.cs
+msgid "You paid, {0}"
+msgstr "{0} 지불액"
+
 #. {0} = budgets[i]
 #. {0} = budget.Name
 #: OptionTable.cs StopSkip.cs
@@ -3718,10 +4362,6 @@ msgstr "규칙"
 #: Options.cs
 msgid "Ask me"
 msgstr "나에게 묻기"
-
-#: Options.cs
-msgid "Decline"
-msgstr "거절"
 
 #: Options.cs
 msgid "Monthly raise"
@@ -4125,10 +4765,6 @@ msgstr "연도별"
 msgid "{0}: career"
 msgstr "{0}: 커리어"
 
-#: PlayerCareer.cs
-msgid "Career"
-msgstr "커리어"
-
 #. Option in the menu
 #: PlayerCareer.cs
 msgid "Player career"
@@ -4156,10 +4792,6 @@ msgstr "아직 수상 기록이 없습니다. 이 페이지에는 연간 톱 20 
 #: PlayerCareer.cs
 msgid "Retired"
 msgstr "은퇴"
-
-#: PlayerCareer.cs StatisticsPage.cs
-msgid "Age"
-msgstr "나이"
 
 #: PlayerCareer.cs TeamPage.cs
 msgid "Country"
@@ -4500,11 +5132,15 @@ msgstr "HLTV에 더 가까운 레이팅"
 msgid "On Squad instead of KDA, on player, match and statistics pages, and for MVPs and the yearly top 20. Morale and prices keep using the game's own rating."
 msgstr "'로스터'에서 KDA 대신 표시되며, 선수, 경기, 통계 페이지와 MVP 및 연간 톱 20에도 사용됩니다. 사기와 가격에는 게임의 기본 레이팅이 계속 사용됩니다."
 
-#. Heading
-#. Column title
-#: Plugin.cs TeamPage.cs
-msgid "World ranking"
-msgstr "세계 랭킹"
+#. Option in the menu
+#: Plugin.cs
+msgid "Market value on player pages"
+msgstr "선수 페이지에 시장 가치 표시"
+
+#. Explanation under an option
+#: Plugin.cs
+msgid "The price from the Transfer tab, also on the Attributes tab and at the top of Career. It is a question mark if your scout can't judge the player."
+msgstr "이적 탭의 가격을 능력치 탭과 커리어 탭 상단에도 표시합니다. 스카우트가 선수를 평가할 수 없으면 물음표로 표시됩니다."
 
 #. Option in the menu
 #: Plugin.cs
@@ -6505,10 +7141,6 @@ msgid "Declines fast: {0} or worse in a month"
 msgstr "빠른 하락: 한 달에 {0} 이하"
 
 #: TrainingPage.cs TrainingPlayers.cs
-msgid "Value"
-msgstr "수치"
-
-#: TrainingPage.cs TrainingPlayers.cs
 msgid "For the role"
 msgstr "역할 중요도"
 
@@ -6582,10 +7214,6 @@ msgstr "아직 선수가 없습니다."
 #: TrainingPlayers.cs
 msgid "Starters"
 msgstr "선발"
-
-#: TrainingPlayers.cs
-msgid "Bench"
-msgstr "후보"
 
 #: TrainingPlayers.cs
 msgid "Tips"

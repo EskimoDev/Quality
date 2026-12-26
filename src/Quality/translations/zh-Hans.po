@@ -30,7 +30,7 @@ msgid "average {0}"
 msgstr "平均 {0}"
 
 #. Below a number, keep it short
-#: Averages.cs CareerCard.cs Home.cs MvpCard.cs PlayerInDepth.cs StatFilters.cs TopPlayerCards.cs
+#: Averages.cs CareerCard.cs DealSides.cs Home.cs MvpCard.cs PlayerInDepth.cs StatFilters.cs TopPlayerCards.cs
 msgid "EMTV rating"
 msgstr "EMTV 评分"
 
@@ -153,10 +153,12 @@ msgstr[0] "{0} 个赛季"
 #. {0} = season.Maps ?? 0
 #. {0} = best.Maps
 #. {0} = maps
+#. {0} = played.Maps
+#. {0} = stats.Maps
 #. {0} = season.All.Maps
 #. {0} = n
 #. {0} = award.Maps
-#: CareerCard.cs CareerEmails.cs HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs TopPlayerCards.cs
+#: CareerCard.cs CareerEmails.cs DealSides.cs HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs TopPlayerCards.cs
 msgid "1 map"
 msgid_plural "{0} maps"
 msgstr[0] "{0} 张地图"
@@ -251,7 +253,7 @@ msgstr "记录始于 {0}。"
 msgid "Loan until {0}"
 msgstr "租借至 {0}"
 
-#: CareerCard.cs
+#: CareerCard.cs DealPage.cs DealSides.cs
 msgid "Loan"
 msgstr "租借"
 
@@ -265,13 +267,16 @@ msgstr "自 {0} 起"
 
 #. {0} = stay.To
 #. {0} = p.To
+#. {0} = until
+#. {0} = last
 #. {0} = end
-#: CareerCard.cs NewsCard.cs
+#: CareerCard.cs DealPage.cs DealSides.cs NewsCard.cs
 msgid "until {0}"
 msgstr "至 {0}"
 
 #. {0} = joined
-#: CareerCard.cs
+#. {0} = deal.Date
+#: CareerCard.cs DealSides.cs
 msgid "from {0}"
 msgstr "自 {0} 起"
 
@@ -306,13 +311,14 @@ msgid_plural "{0} seasons for {1}"
 msgstr[0] "{1}：{0} 个赛季"
 
 #. {0} = large, {1} = total
+#. {0} = most, {1} = rows.Count
 #. {0} = (double)m.Won / m.Played, {1} = m.Played
 #. {0} = (double)map.Won / map.Played, {1} = map.Played
 #. {0} = m.Value.Won, {1} = m.Value.Played
 #. {0} = (double)part.Won / part.Played, {1} = part.Played
 #. {0} = _open + 1, {1} = pages
 #. {0} = plan.Count, {1} = Training.PlanSize
-#: CareerCard.cs Home.cs MatchReport.cs StatisticsPage.cs TacticResults.cs TrainingPlayers.cs
+#: CareerCard.cs DealSides.cs Home.cs MatchReport.cs StatisticsPage.cs TacticResults.cs TrainingPlayers.cs
 msgid "{0} of {1}"
 msgstr "{1} 项中的 {0} 项"
 
@@ -800,13 +806,13 @@ msgstr "战队"
 
 #. Choice in the options menu, at most 28 letters
 #. Button, at most 28 letters
-#: Cheats.cs ContractWindow.cs Tournaments.cs TrainingOverview.cs
+#: Cheats.cs ContractWindow.cs DealPage.cs DealSides.cs Tournaments.cs TrainingOverview.cs
 msgid "Main team"
 msgstr "主力队"
 
 #. Choice in the options menu, at most 28 letters
 #. Button, at most 28 letters
-#: Cheats.cs ContractWindow.cs Tournaments.cs TrainingPlayers.cs
+#: Cheats.cs ContractWindow.cs DealPage.cs DealSides.cs Tournaments.cs TrainingPlayers.cs
 msgid "Academy"
 msgstr "青训营"
 
@@ -843,7 +849,7 @@ msgid_plural "{0}: {1} staff at maximum skill."
 msgstr[0] "{0}：{1} 名员工的技能已达最高。"
 
 #. Option in the menu
-#: Cheats.cs
+#: Cheats.cs DealSides.cs
 msgid "Morale"
 msgstr "士气"
 
@@ -1032,7 +1038,7 @@ msgstr "请先加载生涯。"
 #. Option in the menu
 #. Name of a page in the menu, at most 22 letters
 #. Title of a window
-#: ComingUp.cs ContractWindow.cs
+#: ComingUp.cs ContractWindow.cs DealPage.cs
 msgid "Contracts"
 msgstr "合同工作"
 
@@ -1166,11 +1172,11 @@ msgstr "教程结束后，每天推进日期前可在俱乐部页面打开“合
 
 #. {0} = m
 #. {0} = MonthsLeft
-#. {0} = n
 #. {0} = months
+#. {0} = n
 #. Choice in the options menu, at most 28 letters
 #. {0} = v
-#: Contracts.cs ContractWindow.cs OptionTable.cs Roster.cs StopSkip.cs
+#: Contracts.cs ContractWindow.cs DealSides.cs OptionTable.cs Roster.cs StopSkip.cs
 msgid "1 month"
 msgid_plural "{0} months"
 msgstr[0] "{0} 个月"
@@ -1179,7 +1185,7 @@ msgstr[0] "{0} 个月"
 msgid "Same as now"
 msgstr "维持现状"
 
-#: ContractWindow.cs NewsCard.cs
+#: ContractWindow.cs DealPage.cs NewsCard.cs OfferCard.cs PlayerCareer.cs
 msgid "Market value"
 msgstr "市场价格"
 
@@ -1390,7 +1396,7 @@ msgstr "分析师"
 msgid "PR manager"
 msgstr "公关经理"
 
-#: Contracts.cs
+#: Contracts.cs DealPage.cs
 msgid "CFO"
 msgstr "首席财务官"
 
@@ -1405,6 +1411,585 @@ msgstr "活动经理"
 #: Contracts.cs
 msgid "CEO"
 msgstr "首席执行官"
+
+#. {0} = club
+#: Deal.cs
+msgid "{0} offer, loan fee"
+msgstr "{0}的报价（租借费）"
+
+#. {0} = club
+#: Deal.cs
+msgid "{0} offer"
+msgstr "{0}的报价"
+
+#. {0} = club
+#: Deal.cs
+msgid "{0} ask, loan fee"
+msgstr "{0}的要价（租借费）"
+
+#. {0} = club
+#: Deal.cs
+msgid "{0} ask"
+msgstr "{0}的要价"
+
+#: Deal.cs
+msgid "exactly the market value"
+msgstr "正好等于市场价格"
+
+#. {0} = apart
+#: Deal.cs
+msgid "${0} below market value"
+msgstr "比市场价格低 ${0}"
+
+#. {0} = apart
+#: Deal.cs
+msgid "${0} above market value"
+msgstr "比市场价格高 ${0}"
+
+#. Option in the menu
+#: DealPage.cs
+msgid "Offers on their own page"
+msgstr "专属页面显示报价"
+
+#. Explanation under an option
+#: DealPage.cs
+msgid "Transfer emails and the button on a player's page open a page with the player, the talks and what the deal changes. The email compares the sum with the market value. Turn it off to get the game's own window and email back."
+msgstr "转会邮件和选手页面上的按钮会打开一个页面，显示选手、谈判情况以及交易带来的变化。邮件会将金额与市场价格作比较。关闭后恢复游戏自带的窗口和邮件。"
+
+#: DealPage.cs
+msgid "Transfer offer"
+msgstr "转会报价"
+
+#. {0} = player.Nick
+#: DealPage.cs
+msgid "Transfer offer for {0}"
+msgstr "对 {0} 的转会报价"
+
+#. {0} = player.Nick
+#: DealPage.cs
+msgid "Your offer for {0}"
+msgstr "你对 {0} 的报价"
+
+#. Explanation
+#: DealPage.cs
+msgid "There is no open offer here now."
+msgstr "目前这里没有待处理的报价。"
+
+#: DealPage.cs
+msgid "What changes"
+msgstr "会有哪些变化"
+
+#: DealPage.cs
+msgid "with the deals already agreed"
+msgstr "含已谈妥的交易"
+
+#: DealPage.cs
+msgid "The offer"
+msgstr "本次报价"
+
+#: DealPage.cs DealSides.cs
+msgid "Their answer"
+msgstr "对方回复"
+
+#: DealPage.cs
+msgid "New offer"
+msgstr "新报价"
+
+#: DealPage.cs
+msgid "Offers so far"
+msgstr "历次报价"
+
+#: DealPage.cs
+msgid "None yet. This is the first one."
+msgstr "暂无，这是第一份。"
+
+#: DealPage.cs
+msgid "Your offer"
+msgstr "你的报价"
+
+#: DealPage.cs
+msgid "Your answer"
+msgstr "你的回复"
+
+#: DealPage.cs
+msgid "Send"
+msgstr "发送"
+
+#: DealPage.cs Options.cs
+msgid "Decline"
+msgstr "拒绝"
+
+#. {0} = bidder.Name
+#: DealPage.cs
+msgid "If you decline, {0} won't deal with you for a while."
+msgstr "如果你拒绝，{0} 将在一段时间内不与你交易。"
+
+#: DealPage.cs
+msgid "Buyer"
+msgstr "买方"
+
+#: DealPage.cs
+msgid "Seller"
+msgstr "卖方"
+
+#. {0} = place
+#: DealPage.cs
+msgid "Buyer, ranked #{0}"
+msgstr "买方，排名第{0}"
+
+#. {0} = place
+#: DealPage.cs
+msgid "Seller, ranked #{0}"
+msgstr "卖方，排名第{0}"
+
+#: DealPage.cs
+msgid "Your offer, loan fee"
+msgstr "你的租借费报价"
+
+#: DealPage.cs
+msgid "Scout's estimate"
+msgstr "球探估价"
+
+#. {0} = paid.Day.Year
+#: DealPage.cs
+msgid "You paid in {0}"
+msgstr "{0}年你支付了"
+
+#: DealPage.cs OfferCard.cs
+msgid "Your last offer"
+msgstr "你上次的报价"
+
+#: DealPage.cs
+msgid "You have no scout."
+msgstr "你还没有球探。"
+
+#: DealPage.cs
+msgid "You have no CFO."
+msgstr "你还没有CFO。"
+
+#: DealPage.cs
+msgid "Find one"
+msgstr "去寻找"
+
+#: DealPage.cs
+msgid "Scout"
+msgstr "球探"
+
+#: DealPage.cs
+msgid "Loan fee"
+msgstr "租借费"
+
+#: DealPage.cs
+msgid "Fee"
+msgstr "费用"
+
+#: DealPage.cs
+msgid "Transfer date"
+msgstr "转会日期"
+
+#: DealPage.cs
+msgid "Contract type"
+msgstr "合同类型"
+
+#. {0} = form.MinLoanMonths, {1} = form.MaxLoanMonths
+#: DealPage.cs
+msgid "Months, {0} to {1}"
+msgstr "月数（{0}–{1}）"
+
+#: DealPage.cs
+msgid "Joins"
+msgstr "加入队伍"
+
+#: DealPage.cs
+msgid "Full time"
+msgstr "全职"
+
+#: DealPage.cs
+msgid "Fill in their price"
+msgstr "填入对方要价"
+
+#: DealPage.cs
+msgid "Send with the fee unchanged to accept."
+msgstr "费用保持不变并点击“发送”即为接受。"
+
+#: DealPage.cs
+msgid "Change the fee to make a counter-offer."
+msgstr "修改费用即可还价。"
+
+#: DealPage.cs
+msgid "Type a fee."
+msgstr "请输入费用。"
+
+#. {0} = deal.Form.MinLoanMonths, {1} = deal.Form.MaxLoanMonths
+#: DealPage.cs
+msgid "Type how long the loan is, from {0} to {1} months."
+msgstr "请输入租借时长，{0} 至 {1} 个月。"
+
+#: DealPage.cs
+msgid "The club answers by email."
+msgstr "俱乐部会通过邮件回复。"
+
+#: DealPage.cs
+msgid "Send makes a counter-offer."
+msgstr "点击“发送”即为还价。"
+
+#. {0} = apart
+#: DealPage.cs
+msgid "${0} above their offer. Send makes a counter-offer."
+msgstr "比对方报价高 ${0}。点击“发送”即为还价。"
+
+#. {0} = apart
+#: DealPage.cs
+msgid "${0} below their offer. Send makes a counter-offer."
+msgstr "比对方报价低 ${0}。点击“发送”即为还价。"
+
+#: DealPage.cs
+msgid "This is their price."
+msgstr "这是对方的要价。"
+
+#. {0} = apart
+#: DealPage.cs
+msgid "${0} below their price."
+msgstr "比对方要价低 ${0}。"
+
+#. {0} = apart
+#: DealPage.cs
+msgid "${0} above their price."
+msgstr "比对方要价高 ${0}。"
+
+#: DealPage.cs
+msgid "The same as your last offer."
+msgstr "与你上次的报价相同。"
+
+#. {0} = last
+#: DealPage.cs
+msgid "${0} above your last offer."
+msgstr "比上次报价高 ${0}。"
+
+#. {0} = -last
+#: DealPage.cs
+msgid "${0} below your last offer."
+msgstr "比上次报价低 ${0}。"
+
+#: DealSides.cs
+msgid "Club"
+msgstr "俱乐部"
+
+#. {0} = mine.Name
+#: DealSides.cs
+msgid "At {0} since"
+msgstr "加入{0}的时间"
+
+#: DealSides.cs
+msgid "There since"
+msgstr "加入时间"
+
+#. Column title, at most 11 letters
+#: DealSides.cs
+msgid "Contract to"
+msgstr "合同至"
+
+#: DealSides.cs
+msgid "Time left"
+msgstr "剩余时间"
+
+#: DealSides.cs
+msgid "Wage"
+msgstr "工资"
+
+#. {0} = player.Salary
+#: DealSides.cs
+msgid "${0} a month"
+msgstr "每月 ${0}"
+
+#: DealSides.cs
+msgid "not known to you"
+msgstr "尚不知晓"
+
+#. {0} = FormDays, which is 90
+#. Column title, at most 11 letters
+#: DealSides.cs
+msgid "Last {0} days"
+msgstr "近{0}天"
+
+#: DealSides.cs PlayerCareer.cs
+msgid "Career"
+msgstr "生涯"
+
+#: DealSides.cs
+msgid "Career earnings"
+msgstr "生涯总奖金"
+
+#: DealSides.cs
+msgid "still reading"
+msgstr "读取中"
+
+#: DealSides.cs
+msgid "No maps yet"
+msgstr "暂无地图记录"
+
+#. {0} = nick
+#: DealSides.cs
+msgid "If {0} goes"
+msgstr "如果{0}离队"
+
+#. {0} = nick
+#: DealSides.cs
+msgid "If {0} stays"
+msgstr "如果{0}留队"
+
+#. {0} = nick
+#: DealSides.cs
+msgid "If {0} comes"
+msgstr "如果{0}加盟"
+
+#: DealSides.cs
+msgid "If you don't bid"
+msgstr "如果不报价"
+
+#: DealSides.cs
+msgid "If you decline"
+msgstr "如果拒绝"
+
+#: DealSides.cs
+msgid "as today"
+msgstr "与现在相同"
+
+#: DealSides.cs
+msgid "Transfer budget"
+msgstr "转会预算"
+
+#: DealSides.cs NewsCard.cs NewsTexts.cs
+msgid "On loan"
+msgstr "租借中"
+
+#: DealSides.cs
+msgid "Stays"
+msgstr "留队"
+
+#: DealSides.cs
+msgid "the contract is the same"
+msgstr "合同不变"
+
+#: DealSides.cs
+msgid "Here on loan"
+msgstr "租借加盟"
+
+#: DealSides.cs
+msgid "Monthly wages"
+msgstr "每月工资总额"
+
+#. {0} = deal.Player.Salary
+#: DealSides.cs
+msgid "${0} less"
+msgstr "减少 ${0}"
+
+#. {0} = now.Wages
+#: DealSides.cs
+msgid "${0} + wage"
+msgstr "${0} + 工资"
+
+#: DealSides.cs
+msgid "agreed later"
+msgstr "工资稍后商定"
+
+#. {0} = nick
+#: DealSides.cs
+msgid "With {0}"
+msgstr "有{0}时"
+
+#. {0} = nick
+#. {0} = news.Player!.Nick
+#: DealSides.cs NewsCard.cs
+msgid "Without {0}"
+msgstr "{0}离队后"
+
+#. {0} = move
+#: DealSides.cs
+msgid "leaves around {0}"
+msgstr "约{0}离队"
+
+#. {0} = move
+#: DealSides.cs
+msgid "arrives around {0}"
+msgstr "约{0}到队"
+
+#. {0} = start
+#: DealSides.cs
+msgid "starts on {0}"
+msgstr "{0}开始"
+
+#: DealSides.cs
+msgid "What comes next"
+msgstr "下一步"
+
+#: DealSides.cs
+msgid "Contract talks"
+msgstr "合同谈判"
+
+#: DealSides.cs
+msgid "Talks stopped"
+msgstr "谈判中止"
+
+#: DealSides.cs
+msgid "with this club, for a while"
+msgstr "与这家俱乐部，持续一段时间"
+
+#: DealSides.cs
+msgid "by email, in the next days"
+msgstr "几天内通过邮件送达"
+
+#: DealSides.cs
+msgid "Nothing changes"
+msgstr "没有变化"
+
+#: DealSides.cs
+msgid "once the club agrees"
+msgstr "俱乐部同意后"
+
+#: DealSides.cs
+msgid "Talks end"
+msgstr "谈判结束"
+
+#: DealSides.cs
+msgid "this offer is closed"
+msgstr "此报价已关闭"
+
+#: DealSides.cs
+msgid "no fee yet"
+msgstr "尚未输入费用"
+
+#. {0} = typed
+#: DealSides.cs
+msgid "${0} more"
+msgstr "增加 ${0}"
+
+#. {0} = typed
+#: DealSides.cs
+msgid "at the ${0} they ask"
+msgstr "按对方要的 ${0} 计算"
+
+#. {0} = typed
+#: DealSides.cs
+msgid "at the ${0} you typed"
+msgstr "按你输入的 ${0} 计算"
+
+#: DealSides.cs
+msgid "AWPers in the academy"
+msgstr "青训营的AWP手"
+
+#: DealSides.cs
+msgid "AWPers in the squad"
+msgstr "阵容中的AWP手"
+
+#: DealSides.cs
+msgid "Riflers in the academy"
+msgstr "青训营的步枪手"
+
+#: DealSides.cs
+msgid "Riflers in the squad"
+msgstr "阵容中的步枪手"
+
+#: DealSides.cs
+msgid "Players without a role"
+msgstr "没有角色的选手"
+
+#: DealSides.cs TrainingPlayers.cs
+msgid "Bench"
+msgstr "替补"
+
+#: DealSides.cs
+msgid "Your other AWPers outside the main team"
+msgstr "主力队以外的其他AWP手"
+
+#: DealSides.cs
+msgid "Your other riflers outside the main team"
+msgstr "主力队以外的其他步枪手"
+
+#: DealSides.cs
+msgid "Next to your AWPers"
+msgstr "对比你的AWP手"
+
+#: DealSides.cs
+msgid "Next to your riflers"
+msgstr "对比你的步枪手"
+
+#: DealSides.cs
+msgid "You have no other AWPer on the bench or in the academy."
+msgstr "替补席和青训营里没有其他AWP手。"
+
+#: DealSides.cs
+msgid "You have no other rifler on the bench or in the academy."
+msgstr "替补席和青训营里没有其他步枪手。"
+
+#: DealSides.cs
+msgid "You have no AWPer now."
+msgstr "你现在没有AWP手。"
+
+#: DealSides.cs
+msgid "You have no rifler now."
+msgstr "你现在没有步枪手。"
+
+#. Column title
+#: DealSides.cs HallOfFame.cs StatisticsPage.cs TrainingOverview.cs
+msgid "Player"
+msgstr "选手"
+
+#. Column title, at most 5 letters
+#: DealSides.cs PlayerCareer.cs StatisticsPage.cs
+msgid "Age"
+msgstr "年龄"
+
+#. Column title, at most 11 letters
+#. {0} = year
+#: DealSides.cs
+msgid "Rating {0}"
+msgstr "{0}年评分"
+
+#. Column title, at most 10 letters
+#: DealSides.cs TrainingPage.cs TrainingPlayers.cs
+msgid "Value"
+msgstr "数值"
+
+#. Heading
+#. Column title
+#: DealSides.cs Plugin.cs TeamPage.cs
+msgid "World ranking"
+msgstr "世界排名"
+
+#. {0} = place, {1} = before
+#: DealSides.cs
+msgid "#{0}, was #{1}"
+msgstr "第{0}，原第{1}"
+
+#: DealSides.cs
+msgid "Ranking points"
+msgstr "排名积分"
+
+#: DealSides.cs
+msgid "AWPers in their main team"
+msgstr "对方主力队的AWP手"
+
+#: DealSides.cs
+msgid "Riflers in their main team"
+msgstr "对方主力队的步枪手"
+
+#: DealSides.cs
+msgid "Before that"
+msgstr "再之前"
+
+#: DealSides.cs
+msgid "Latest signing"
+msgstr "最近签约"
+
+#: DealSides.cs
+msgid "Latest sale"
+msgstr "最近出售"
+
+#. {0} = about
+#: DealSides.cs
+msgid "{0}, no fee"
+msgstr "{0}，免费"
 
 #: ErsHistory.cs PlayerInDepth.cs StatFilters.cs TacticResults.cs
 msgid "Whole career"
@@ -1739,10 +2324,6 @@ msgstr "积分"
 #: HallOfFame.cs
 msgid "rating"
 msgstr "评分"
-
-#: HallOfFame.cs StatisticsPage.cs TrainingOverview.cs
-msgid "Player"
-msgstr "选手"
 
 #. Choice in the options menu, at most 28 letters
 #. Column title, at most 10 letters
@@ -2275,6 +2856,61 @@ msgstr "无名额，{0}"
 #: Mail.cs
 msgid "Mail"
 msgstr "邮件"
+
+#. Option in the menu
+#: Mail.cs
+msgid "New mail page"
+msgstr "新版邮件页面"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "Mail opens on an overview: what needs an answer, what is good to know, then your emails by day. Off: the game's own page."
+msgstr "打开“邮件”先看到概览：待回复的事项、值得一看的内容，然后是按天排列的邮件。关闭：使用游戏自带页面。"
+
+#. Option in the menu
+#: Mail.cs
+msgid "Group tabs"
+msgstr "分组标签"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "A tab for each group, such as Matches or Transfer news. Off: All, Inbox and Outbox."
+msgstr "每个邮件分组一个标签，例如“比赛”或“转会消息”。关闭：“全部”“收件箱”和“发件箱”。"
+
+#. Option in the menu
+#: Mail.cs
+msgid "Good to know"
+msgstr "值得一看"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "Unread reports and contract reminders from the last 7 days, above the days."
+msgstr "最近 7 天的未读报告和合同提醒，显示在按天排列的邮件上方。"
+
+#. Option in the menu
+#: Mail.cs
+msgid "Badge counts"
+msgstr "角标计数"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "To answer"
+msgstr "待回复"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "To answer and unread club emails"
+msgstr "待回复和未读俱乐部邮件"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "All unread"
+msgstr "全部未读"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "The number beside Mail. Club emails include matches, your team and club finances."
+msgstr "“邮件”旁的数字。俱乐部邮件包括比赛、你的战队和俱乐部财务。"
 
 #. Option in the menu
 #: Mail.cs
@@ -3226,10 +3862,6 @@ msgstr "加盟后的二级赛事冠军奖杯"
 msgid "MVP awards won since joining"
 msgstr "加盟后获得的 MVP"
 
-#: NewsCard.cs NewsTexts.cs
-msgid "On loan"
-msgstr "租借中"
-
 #: NewsCard.cs
 msgid "New"
 msgstr "新援"
@@ -3241,11 +3873,6 @@ msgstr "教练"
 #: NewsCard.cs Roster.cs
 msgid "On the bench"
 msgstr "替补"
-
-#. {0} = news.Player!.Nick
-#: NewsCard.cs
-msgid "Without {0}"
-msgstr "{0}离队后"
 
 #. {0} = end
 #: NewsCard.cs
@@ -3704,6 +4331,23 @@ msgstr "{0}今年 {1} 岁。"
 msgid "{0} is {1} years old and plays {2}."
 msgstr "{0}今年 {1} 岁，担任{2}。"
 
+#: OfferCard.cs
+msgid "Their offer"
+msgstr "对方报价"
+
+#: OfferCard.cs
+msgid "Their price"
+msgstr "对方要价"
+
+#: OfferCard.cs
+msgid "Our scout's estimate"
+msgstr "我方球探估价"
+
+#. {0} = paid.Day
+#: OfferCard.cs
+msgid "You paid, {0}"
+msgstr "{0}你支付了"
+
 #. {0} = budgets[i]
 #. {0} = budget.Name
 #: OptionTable.cs StopSkip.cs
@@ -3718,10 +4362,6 @@ msgstr "规则"
 #: Options.cs
 msgid "Ask me"
 msgstr "询问我"
-
-#: Options.cs
-msgid "Decline"
-msgstr "拒绝"
 
 #: Options.cs
 msgid "Monthly raise"
@@ -4125,10 +4765,6 @@ msgstr "历年"
 msgid "{0}: career"
 msgstr "{0}：生涯"
 
-#: PlayerCareer.cs
-msgid "Career"
-msgstr "生涯"
-
 #. Option in the menu
 #: PlayerCareer.cs
 msgid "Player career"
@@ -4156,10 +4792,6 @@ msgstr "暂无获奖记录。这里列出年度前 20 名的名次、MVP 奖项�
 #: PlayerCareer.cs
 msgid "Retired"
 msgstr "已退役"
-
-#: PlayerCareer.cs StatisticsPage.cs
-msgid "Age"
-msgstr "年龄"
 
 #: PlayerCareer.cs TeamPage.cs
 msgid "Country"
@@ -4500,11 +5132,15 @@ msgstr "更接近 HLTV 的评分"
 msgid "On Squad instead of KDA, on player, match and statistics pages, and for MVPs and the yearly top 20. Morale and prices keep using the game's own rating."
 msgstr "在“阵容”页替代 KDA，也用于选手页、比赛页和“统计”页，以及 MVP 和年度前 20 名评选。士气和价格仍按游戏原有评分计算。"
 
-#. Heading
-#. Column title
-#: Plugin.cs TeamPage.cs
-msgid "World ranking"
-msgstr "世界排名"
+#. Option in the menu
+#: Plugin.cs
+msgid "Market value on player pages"
+msgstr "选手页面显示市场价格"
+
+#. Explanation under an option
+#: Plugin.cs
+msgid "The price from the Transfer tab, also on the Attributes tab and at the top of Career. It is a question mark if your scout can't judge the player."
+msgstr "“转会”标签页上的价格，也显示在“属性”标签页和“生涯”标签页顶部。如果球探无法评估该选手，则显示问号。"
 
 #. Option in the menu
 #: Plugin.cs
@@ -6505,10 +7141,6 @@ msgid "Declines fast: {0} or worse in a month"
 msgstr "快速下降：一个月 {0} 或更低"
 
 #: TrainingPage.cs TrainingPlayers.cs
-msgid "Value"
-msgstr "数值"
-
-#: TrainingPage.cs TrainingPlayers.cs
 msgid "For the role"
 msgstr "角色重要度"
 
@@ -6582,10 +7214,6 @@ msgstr "你还没有选手。"
 #: TrainingPlayers.cs
 msgid "Starters"
 msgstr "首发"
-
-#: TrainingPlayers.cs
-msgid "Bench"
-msgstr "替补"
 
 #: TrainingPlayers.cs
 msgid "Tips"

@@ -781,6 +781,266 @@ msgstr "Prva ekipa prijavljena na turnir {0}"
 msgid "exact contract dates after loans"
 msgstr "točni datumi pogodb po posojah"
 
+#: MailBadge.cs
+msgid "the mail badge"
+msgstr "značka pri pošti"
+
+#: MailFacts.cs
+msgid "mail groups"
+msgstr "skupine e-sporočil"
+
+#: MailPage.cs
+msgid "Delete emails"
+msgstr "Izbriši e-pošto"
+
+#. {0} = selected.Count
+#: MailPage.cs
+msgid "Delete 1 email?"
+msgid_plural "Delete {0} emails?"
+msgstr[0] "Brisati {0} sporočilo?"
+msgstr[1] "Brisati {0} sporočili?"
+msgstr[2] "Brisati {0} sporočila?"
+msgstr[3] "Brisati {0} sporočil?"
+
+#: MailWindow.cs
+msgid "the new Mail page"
+msgstr "nova stran »Pošta«"
+
+#: MailWindowDraw.cs
+msgid "All"
+msgstr "Vse"
+
+#: MailWindowDraw.cs
+msgid "To answer"
+msgstr "Za odgovor"
+
+#: MailWindowDraw.cs
+msgid "Matches"
+msgstr "Tekme"
+
+#: MailWindowDraw.cs
+msgid "My team"
+msgstr "Moja ekipa"
+
+#: MailWindowDraw.cs
+msgid "Club & money"
+msgstr "Klub in denar"
+
+#: MailWindowDraw.cs
+msgid "Transfer news"
+msgstr "Prestopne novice"
+
+#: MailWindowDraw.cs
+msgid "Awards & rankings"
+msgstr "Nagrade in lestvice"
+
+#: MailWindowDraw.cs
+msgid "Sent"
+msgstr "Poslano"
+
+#: MailWindowDraw.cs
+msgid "Inbox"
+msgstr "Prejeto"
+
+#: MailWindowDraw.cs
+msgid "Outbox"
+msgstr "Poslano"
+
+#: MailWindowDraw.cs
+msgid "Good to know"
+msgstr "Dobro je vedeti"
+
+#: MailWindowDraw.cs
+msgid "Your club"
+msgstr "Tvoj klub"
+
+#: MailWindowDraw.cs
+msgid "World news"
+msgstr "Novice iz sveta"
+
+#. {0} = page.Days.Sum(d => d.Items.Count)
+#: MailWindowDraw.cs
+msgid "{0} found"
+msgstr "Najdeno: {0}"
+
+#. {0} = page.All.Count(i => i.Unread)
+#. {0} = unread
+#. {0} = day.Unread
+#: MailWindowDraw.cs
+msgid "{0} unread"
+msgstr "Neprebrano: {0}"
+
+#: MailWindowDraw.cs
+msgid "Search results"
+msgstr "Rezultati iskanja"
+
+#: MailWindowDraw.cs
+msgid "Read this month"
+msgstr "Označi mesec kot prebran"
+
+#: MailWindowDraw.cs
+msgid "Delete this month"
+msgstr "Izbriši ta mesec"
+
+#: MailWindowDraw.cs
+msgid "Read this day"
+msgstr "Označi dan kot prebran"
+
+#: MailWindowDraw.cs
+msgid "Delete this day"
+msgstr "Izbriši ta dan"
+
+#. {0} = rows.Count(i => i.Unread)
+#: MailWindowDraw.cs
+msgid "Read all {0}"
+msgstr "Označi prebrano: {0}"
+
+#. {0} = rows.Count
+#: MailWindowDraw.cs
+msgid "Delete all {0}"
+msgstr "Izbriši vse ({0})"
+
+#: MailWindowDraw.cs
+msgid "Nothing here."
+msgstr "Tu ni ničesar."
+
+#: MailWindowDraw.cs
+msgid "Read them in a row"
+msgstr "Preberi po vrsti"
+
+#. {0} = club.Length, {1} = day.Above
+#. {0} = before.Rows.Count, {1} = before.Above
+#: MailWindowDraw.cs
+msgid "{0} here, {1} above"
+msgstr "Tu: {0}, zgoraj: {1}"
+
+#: MailWindowDraw.cs
+msgid "All of this day's emails are above."
+msgstr "Vsa e-sporočila tega dne so zgoraj."
+
+#: MailWindowDraw.cs
+msgid "No emails."
+msgstr "Ni e-sporočil."
+
+#. {0} = DayName(before.Start)
+#: MailWindowDraw.cs
+msgid "Yesterday: {0}"
+msgstr "Včeraj: {0}"
+
+#. {0} = of.Above
+#: MailWindowDraw.cs
+msgid "{0} above"
+msgstr "Zgoraj: {0}"
+
+#: MailWindowDraw.cs
+msgid "The next day starts once these are answered"
+msgstr "Naslednji dan se začne šele, ko odgovoriš na ta e-sporočila"
+
+#. {0} = items.Count - 5
+#: MailWindowDraw.cs
+msgid "{0} more to answer"
+msgstr "Še za odgovor: {0}"
+
+#. {0} = items.Count
+#. {0} = day.Waiting
+#: MailWindowDraw.cs
+msgid "{0} to answer"
+msgstr "Za odgovor: {0}"
+
+#: MailWindowDraw.cs
+msgid "Unread from the last 7 days"
+msgstr "Neprebrano iz zadnjih 7 dni"
+
+#. {0} = day.Club
+#: MailWindowDraw.cs
+msgid "{0} club"
+msgstr "Klub: {0}"
+
+#. {0} = day.News
+#: MailWindowDraw.cs
+msgid "{0} news"
+msgstr "Novice: {0}"
+
+#: MailWindowDraw.cs
+msgid "Older"
+msgstr "Starejše"
+
+#. {0} = month.Start
+#: MailWindowDraw.cs
+msgid "Rest of {0}"
+msgstr "Preostanek: {0}"
+
+#. {0} = CountOf(page.All.Count), {1} = page.All.Count(i => i.Unread)
+#: MailWindowDraw.cs
+msgid "{0}, {1} unread. The game keeps the latest 500 and deletes the oldest."
+msgstr "{0}, neprebrano: {1}. Igra hrani zadnjih 500, najstarejše pa izbriše."
+
+#: MailWindowDraw.cs
+msgid "Overview"
+msgstr "Pregled"
+
+#: MailWindowDraw.cs
+msgid "Previous"
+msgstr "Prejšnje"
+
+#: MailWindowDraw.cs
+msgid "Next"
+msgstr "Naslednje"
+
+#: MailWindowDraw.cs
+msgid "Next to answer"
+msgstr "Naslednje za odgovor"
+
+#. {0} = deals.Count
+#: MailWindowDraw.cs
+msgid "1 deal"
+msgid_plural "{0} deals"
+msgstr[0] "{0} posel"
+msgstr[1] "{0} posla"
+msgstr[2] "{0} posli"
+msgstr[3] "{0} poslov"
+
+#. {0} = count, {1} = biggest
+#: MailWindowDraw.cs
+msgid "{0}, biggest ${1}"
+msgstr "{0}, največji ${1}"
+
+#. {0} = price
+#: MailWindowDraw.cs
+msgid "${0} offered"
+msgstr "Ponujeno ${0}"
+
+#. {0} = new DateTime(tournament.DateStart.Ticks), {1} = tournament.PrizeFund
+#: MailWindowDraw.cs
+msgid "Starts {0}, prize pool ${1}"
+msgstr "Začne se {0}, nagradni sklad ${1}"
+
+#. {0} = fine
+#: MailWindowDraw.cs
+msgid "A claim of ${0}"
+msgstr "Zahtevek za ${0}"
+
+#. {0} = count
+#: MailWindowDraw.cs
+msgid "1 email"
+msgid_plural "{0} emails"
+msgstr[0] "{0} sporočilo"
+msgstr[1] "{0} sporočili"
+msgstr[2] "{0} sporočila"
+msgstr[3] "{0} sporočil"
+
+#: MailWindowDraw.cs PanelTimeline.cs
+msgid "Today"
+msgstr "Danes"
+
+#: MarketValue.cs
+msgid "the market value on a player's page"
+msgstr "tržna vrednost na strani igralca"
+
+#: MarketValue.cs
+msgid "Market value"
+msgstr "Tržna vrednost"
+
 #: MatchPanels.cs
 msgid "panels before a match"
 msgstr "plošče pred tekmo"
@@ -996,6 +1256,10 @@ msgstr "sponzorji vedno podpišejo"
 msgid "news as articles"
 msgstr "novice kot članki"
 
+#: OfferPages.cs OfferWindow.cs
+msgid "offers on their own page"
+msgstr "ponudbe na svoji strani"
+
 #: Offers.cs
 msgid "transfers and contracts"
 msgstr "prestopi in pogodbe"
@@ -1083,10 +1347,6 @@ msgstr "Graf se začne, ko sta na voljo dva rezultata."
 #: PanelLists.cs
 msgid "Search"
 msgstr "Išči"
-
-#: PanelTimeline.cs
-msgid "Today"
-msgstr "Danes"
 
 #: People.cs
 msgid "no injuries"

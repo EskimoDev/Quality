@@ -30,7 +30,7 @@ msgid "average {0}"
 msgstr "平均 {0}"
 
 #. Below a number, keep it short
-#: Averages.cs CareerCard.cs Home.cs MvpCard.cs PlayerInDepth.cs StatFilters.cs TopPlayerCards.cs
+#: Averages.cs CareerCard.cs DealSides.cs Home.cs MvpCard.cs PlayerInDepth.cs StatFilters.cs TopPlayerCards.cs
 msgid "EMTV rating"
 msgstr "EMTV Rating"
 
@@ -153,10 +153,12 @@ msgstr[0] "{0}シーズン"
 #. {0} = season.Maps ?? 0
 #. {0} = best.Maps
 #. {0} = maps
+#. {0} = played.Maps
+#. {0} = stats.Maps
 #. {0} = season.All.Maps
 #. {0} = n
 #. {0} = award.Maps
-#: CareerCard.cs CareerEmails.cs HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs TopPlayerCards.cs
+#: CareerCard.cs CareerEmails.cs DealSides.cs HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs TopPlayerCards.cs
 msgid "1 map"
 msgid_plural "{0} maps"
 msgstr[0] "{0}マップ"
@@ -251,7 +253,7 @@ msgstr "{0}からの記録。"
 msgid "Loan until {0}"
 msgstr "{0}までレンタル"
 
-#: CareerCard.cs
+#: CareerCard.cs DealPage.cs DealSides.cs
 msgid "Loan"
 msgstr "レンタル"
 
@@ -265,13 +267,16 @@ msgstr "{0}から"
 
 #. {0} = stay.To
 #. {0} = p.To
+#. {0} = until
+#. {0} = last
 #. {0} = end
-#: CareerCard.cs NewsCard.cs
+#: CareerCard.cs DealPage.cs DealSides.cs NewsCard.cs
 msgid "until {0}"
 msgstr "{0}まで"
 
 #. {0} = joined
-#: CareerCard.cs
+#. {0} = deal.Date
+#: CareerCard.cs DealSides.cs
 msgid "from {0}"
 msgstr "{0}から"
 
@@ -306,13 +311,14 @@ msgid_plural "{0} seasons for {1}"
 msgstr[0] "{1}で{0}シーズン"
 
 #. {0} = large, {1} = total
+#. {0} = most, {1} = rows.Count
 #. {0} = (double)m.Won / m.Played, {1} = m.Played
 #. {0} = (double)map.Won / map.Played, {1} = map.Played
 #. {0} = m.Value.Won, {1} = m.Value.Played
 #. {0} = (double)part.Won / part.Played, {1} = part.Played
 #. {0} = _open + 1, {1} = pages
 #. {0} = plan.Count, {1} = Training.PlanSize
-#: CareerCard.cs Home.cs MatchReport.cs StatisticsPage.cs TacticResults.cs TrainingPlayers.cs
+#: CareerCard.cs DealSides.cs Home.cs MatchReport.cs StatisticsPage.cs TacticResults.cs TrainingPlayers.cs
 msgid "{0} of {1}"
 msgstr "{0} / {1}"
 
@@ -800,13 +806,13 @@ msgstr "チーム"
 
 #. Choice in the options menu, at most 28 letters
 #. Button, at most 28 letters
-#: Cheats.cs ContractWindow.cs Tournaments.cs TrainingOverview.cs
+#: Cheats.cs ContractWindow.cs DealPage.cs DealSides.cs Tournaments.cs TrainingOverview.cs
 msgid "Main team"
 msgstr "メインスカッド"
 
 #. Choice in the options menu, at most 28 letters
 #. Button, at most 28 letters
-#: Cheats.cs ContractWindow.cs Tournaments.cs TrainingPlayers.cs
+#: Cheats.cs ContractWindow.cs DealPage.cs DealSides.cs Tournaments.cs TrainingPlayers.cs
 msgid "Academy"
 msgstr "アカデミー"
 
@@ -843,7 +849,7 @@ msgid_plural "{0}: {1} staff at maximum skill."
 msgstr[0] "{0}: スタッフ{1}人のスキルが最大になりました。"
 
 #. Option in the menu
-#: Cheats.cs
+#: Cheats.cs DealSides.cs
 msgid "Morale"
 msgstr "士気"
 
@@ -1032,7 +1038,7 @@ msgstr "先にキャリアをロードしてください。"
 #. Option in the menu
 #. Name of a page in the menu, at most 22 letters
 #. Title of a window
-#: ComingUp.cs ContractWindow.cs
+#: ComingUp.cs ContractWindow.cs DealPage.cs
 msgid "Contracts"
 msgstr "契約"
 
@@ -1166,11 +1172,11 @@ msgstr "「契約」は、チュートリアル終了後、日程の合間にク
 
 #. {0} = m
 #. {0} = MonthsLeft
-#. {0} = n
 #. {0} = months
+#. {0} = n
 #. Choice in the options menu, at most 28 letters
 #. {0} = v
-#: Contracts.cs ContractWindow.cs OptionTable.cs Roster.cs StopSkip.cs
+#: Contracts.cs ContractWindow.cs DealSides.cs OptionTable.cs Roster.cs StopSkip.cs
 msgid "1 month"
 msgid_plural "{0} months"
 msgstr[0] "{0}か月"
@@ -1179,7 +1185,7 @@ msgstr[0] "{0}か月"
 msgid "Same as now"
 msgstr "現在と同じ"
 
-#: ContractWindow.cs NewsCard.cs
+#: ContractWindow.cs DealPage.cs NewsCard.cs OfferCard.cs PlayerCareer.cs
 msgid "Market value"
 msgstr "市場価格"
 
@@ -1390,7 +1396,7 @@ msgstr "アナリスト"
 msgid "PR manager"
 msgstr "広報マネージャー"
 
-#: Contracts.cs
+#: Contracts.cs DealPage.cs
 msgid "CFO"
 msgstr "CFO"
 
@@ -1405,6 +1411,585 @@ msgstr "イベントマネージャー"
 #: Contracts.cs
 msgid "CEO"
 msgstr "CEO"
+
+#. {0} = club
+#: Deal.cs
+msgid "{0} offer, loan fee"
+msgstr "{0}のオファー（レンタル料）"
+
+#. {0} = club
+#: Deal.cs
+msgid "{0} offer"
+msgstr "{0}のオファー"
+
+#. {0} = club
+#: Deal.cs
+msgid "{0} ask, loan fee"
+msgstr "{0}の希望額（レンタル料）"
+
+#. {0} = club
+#: Deal.cs
+msgid "{0} ask"
+msgstr "{0}の希望額"
+
+#: Deal.cs
+msgid "exactly the market value"
+msgstr "市場価格ちょうど"
+
+#. {0} = apart
+#: Deal.cs
+msgid "${0} below market value"
+msgstr "市場価格より${0}低い"
+
+#. {0} = apart
+#: Deal.cs
+msgid "${0} above market value"
+msgstr "市場価格より${0}高い"
+
+#. Option in the menu
+#: DealPage.cs
+msgid "Offers on their own page"
+msgstr "オファー専用ページ"
+
+#. Explanation under an option
+#: DealPage.cs
+msgid "Transfer emails and the button on a player's page open a page with the player, the talks and what the deal changes. The email compares the sum with the market value. Turn it off to get the game's own window and email back."
+msgstr "移籍のメールと選手ページのボタンから、選手、これまでの交渉、取引で変わることをまとめたページが開きます。メールでは金額を市場価格と比較します。オフにすると、ゲーム本来のウィンドウとメールに戻ります。"
+
+#: DealPage.cs
+msgid "Transfer offer"
+msgstr "移籍オファー"
+
+#. {0} = player.Nick
+#: DealPage.cs
+msgid "Transfer offer for {0}"
+msgstr "{0}への移籍オファー"
+
+#. {0} = player.Nick
+#: DealPage.cs
+msgid "Your offer for {0}"
+msgstr "{0}への自分のオファー"
+
+#. Explanation
+#: DealPage.cs
+msgid "There is no open offer here now."
+msgstr "現在ここに受付中のオファーはありません。"
+
+#: DealPage.cs
+msgid "What changes"
+msgstr "変わること"
+
+#: DealPage.cs
+msgid "with the deals already agreed"
+msgstr "合意済みの取引を含む"
+
+#: DealPage.cs
+msgid "The offer"
+msgstr "このオファー"
+
+#: DealPage.cs DealSides.cs
+msgid "Their answer"
+msgstr "相手の回答"
+
+#: DealPage.cs
+msgid "New offer"
+msgstr "新しいオファー"
+
+#: DealPage.cs
+msgid "Offers so far"
+msgstr "これまでのオファー"
+
+#: DealPage.cs
+msgid "None yet. This is the first one."
+msgstr "まだありません。これが最初です。"
+
+#: DealPage.cs
+msgid "Your offer"
+msgstr "自分のオファー"
+
+#: DealPage.cs
+msgid "Your answer"
+msgstr "自分の回答"
+
+#: DealPage.cs
+msgid "Send"
+msgstr "送信"
+
+#: DealPage.cs Options.cs
+msgid "Decline"
+msgstr "拒否"
+
+#. {0} = bidder.Name
+#: DealPage.cs
+msgid "If you decline, {0} won't deal with you for a while."
+msgstr "辞退すると、{0}はしばらく取引に応じなくなります。"
+
+#: DealPage.cs
+msgid "Buyer"
+msgstr "買い手"
+
+#: DealPage.cs
+msgid "Seller"
+msgstr "売り手"
+
+#. {0} = place
+#: DealPage.cs
+msgid "Buyer, ranked #{0}"
+msgstr "買い手・{0}位"
+
+#. {0} = place
+#: DealPage.cs
+msgid "Seller, ranked #{0}"
+msgstr "売り手・{0}位"
+
+#: DealPage.cs
+msgid "Your offer, loan fee"
+msgstr "自分の提示レンタル料"
+
+#: DealPage.cs
+msgid "Scout's estimate"
+msgstr "スカウトの見積もり"
+
+#. {0} = paid.Day.Year
+#: DealPage.cs
+msgid "You paid in {0}"
+msgstr "{0}年の支払額"
+
+#: DealPage.cs OfferCard.cs
+msgid "Your last offer"
+msgstr "前回のオファー"
+
+#: DealPage.cs
+msgid "You have no scout."
+msgstr "スカウトがいません。"
+
+#: DealPage.cs
+msgid "You have no CFO."
+msgstr "CFOがいません。"
+
+#: DealPage.cs
+msgid "Find one"
+msgstr "探す"
+
+#: DealPage.cs
+msgid "Scout"
+msgstr "スカウト"
+
+#: DealPage.cs
+msgid "Loan fee"
+msgstr "レンタル料"
+
+#: DealPage.cs
+msgid "Fee"
+msgstr "移籍金"
+
+#: DealPage.cs
+msgid "Transfer date"
+msgstr "移籍日"
+
+#: DealPage.cs
+msgid "Contract type"
+msgstr "契約タイプ"
+
+#. {0} = form.MinLoanMonths, {1} = form.MaxLoanMonths
+#: DealPage.cs
+msgid "Months, {0} to {1}"
+msgstr "月数（{0}～{1}）"
+
+#: DealPage.cs
+msgid "Joins"
+msgstr "加入先"
+
+#: DealPage.cs
+msgid "Full time"
+msgstr "フルタイム"
+
+#: DealPage.cs
+msgid "Fill in their price"
+msgstr "相手の希望額を入力"
+
+#: DealPage.cs
+msgid "Send with the fee unchanged to accept."
+msgstr "移籍金を変えずに「送信」すると承諾になります。"
+
+#: DealPage.cs
+msgid "Change the fee to make a counter-offer."
+msgstr "移籍金を変えると逆オファーになります。"
+
+#: DealPage.cs
+msgid "Type a fee."
+msgstr "移籍金を入力。"
+
+#. {0} = deal.Form.MinLoanMonths, {1} = deal.Form.MaxLoanMonths
+#: DealPage.cs
+msgid "Type how long the loan is, from {0} to {1} months."
+msgstr "レンタル期間を{0}～{1}か月で入力してください。"
+
+#: DealPage.cs
+msgid "The club answers by email."
+msgstr "クラブはメールで回答します。"
+
+#: DealPage.cs
+msgid "Send makes a counter-offer."
+msgstr "「送信」で逆オファーになります。"
+
+#. {0} = apart
+#: DealPage.cs
+msgid "${0} above their offer. Send makes a counter-offer."
+msgstr "相手のオファーより${0}高い金額です。「送信」で逆オファーになります。"
+
+#. {0} = apart
+#: DealPage.cs
+msgid "${0} below their offer. Send makes a counter-offer."
+msgstr "相手のオファーより${0}低い金額です。「送信」で逆オファーになります。"
+
+#: DealPage.cs
+msgid "This is their price."
+msgstr "これが相手の希望額です。"
+
+#. {0} = apart
+#: DealPage.cs
+msgid "${0} below their price."
+msgstr "希望額より${0}低い"
+
+#. {0} = apart
+#: DealPage.cs
+msgid "${0} above their price."
+msgstr "希望額より${0}高い"
+
+#: DealPage.cs
+msgid "The same as your last offer."
+msgstr "前回のオファーと同額です。"
+
+#. {0} = last
+#: DealPage.cs
+msgid "${0} above your last offer."
+msgstr "前回オファーより${0}高い"
+
+#. {0} = -last
+#: DealPage.cs
+msgid "${0} below your last offer."
+msgstr "前回オファーより${0}低い"
+
+#: DealSides.cs
+msgid "Club"
+msgstr "クラブ"
+
+#. {0} = mine.Name
+#: DealSides.cs
+msgid "At {0} since"
+msgstr "{0}在籍開始"
+
+#: DealSides.cs
+msgid "There since"
+msgstr "在籍開始"
+
+#. Column title, at most 11 letters
+#: DealSides.cs
+msgid "Contract to"
+msgstr "契約満了"
+
+#: DealSides.cs
+msgid "Time left"
+msgstr "残り期間"
+
+#: DealSides.cs
+msgid "Wage"
+msgstr "給料"
+
+#. {0} = player.Salary
+#: DealSides.cs
+msgid "${0} a month"
+msgstr "月${0}"
+
+#: DealSides.cs
+msgid "not known to you"
+msgstr "こちらでは不明"
+
+#. {0} = FormDays, which is 90
+#. Column title, at most 11 letters
+#: DealSides.cs
+msgid "Last {0} days"
+msgstr "直近{0}日"
+
+#: DealSides.cs PlayerCareer.cs
+msgid "Career"
+msgstr "キャリア"
+
+#: DealSides.cs
+msgid "Career earnings"
+msgstr "通算獲得賞金"
+
+#: DealSides.cs
+msgid "still reading"
+msgstr "読み込み中"
+
+#: DealSides.cs
+msgid "No maps yet"
+msgstr "マップ出場なし"
+
+#. {0} = nick
+#: DealSides.cs
+msgid "If {0} goes"
+msgstr "{0}が抜けた場合"
+
+#. {0} = nick
+#: DealSides.cs
+msgid "If {0} stays"
+msgstr "{0}が残る場合"
+
+#. {0} = nick
+#: DealSides.cs
+msgid "If {0} comes"
+msgstr "{0}が加入した場合"
+
+#: DealSides.cs
+msgid "If you don't bid"
+msgstr "オファーしない場合"
+
+#: DealSides.cs
+msgid "If you decline"
+msgstr "辞退した場合"
+
+#: DealSides.cs
+msgid "as today"
+msgstr "現状のまま"
+
+#: DealSides.cs
+msgid "Transfer budget"
+msgstr "移籍予算"
+
+#: DealSides.cs NewsCard.cs NewsTexts.cs
+msgid "On loan"
+msgstr "レンタル中"
+
+#: DealSides.cs
+msgid "Stays"
+msgstr "残留"
+
+#: DealSides.cs
+msgid "the contract is the same"
+msgstr "契約は変わりません"
+
+#: DealSides.cs
+msgid "Here on loan"
+msgstr "レンタルで在籍"
+
+#: DealSides.cs
+msgid "Monthly wages"
+msgstr "月給の合計"
+
+#. {0} = deal.Player.Salary
+#: DealSides.cs
+msgid "${0} less"
+msgstr "${0}減"
+
+#. {0} = now.Wages
+#: DealSides.cs
+msgid "${0} + wage"
+msgstr "${0}＋給料"
+
+#: DealSides.cs
+msgid "agreed later"
+msgstr "給料は後で合意"
+
+#. {0} = nick
+#: DealSides.cs
+msgid "With {0}"
+msgstr "{0}がいる場合"
+
+#. {0} = nick
+#. {0} = news.Player!.Nick
+#: DealSides.cs NewsCard.cs
+msgid "Without {0}"
+msgstr "{0}退団後"
+
+#. {0} = move
+#: DealSides.cs
+msgid "leaves around {0}"
+msgstr "{0}頃に退団"
+
+#. {0} = move
+#: DealSides.cs
+msgid "arrives around {0}"
+msgstr "{0}頃に加入"
+
+#. {0} = start
+#: DealSides.cs
+msgid "starts on {0}"
+msgstr "{0}に開始"
+
+#: DealSides.cs
+msgid "What comes next"
+msgstr "次の流れ"
+
+#: DealSides.cs
+msgid "Contract talks"
+msgstr "契約交渉"
+
+#: DealSides.cs
+msgid "Talks stopped"
+msgstr "交渉停止"
+
+#: DealSides.cs
+msgid "with this club, for a while"
+msgstr "このクラブとは当分の間"
+
+#: DealSides.cs
+msgid "by email, in the next days"
+msgstr "数日中にメールで届きます"
+
+#: DealSides.cs
+msgid "Nothing changes"
+msgstr "変化なし"
+
+#: DealSides.cs
+msgid "once the club agrees"
+msgstr "クラブの合意後"
+
+#: DealSides.cs
+msgid "Talks end"
+msgstr "交渉終了"
+
+#: DealSides.cs
+msgid "this offer is closed"
+msgstr "このオファーは終了"
+
+#: DealSides.cs
+msgid "no fee yet"
+msgstr "移籍金は未入力"
+
+#. {0} = typed
+#: DealSides.cs
+msgid "${0} more"
+msgstr "${0}増"
+
+#. {0} = typed
+#: DealSides.cs
+msgid "at the ${0} they ask"
+msgstr "相手の希望額${0}で計算"
+
+#. {0} = typed
+#: DealSides.cs
+msgid "at the ${0} you typed"
+msgstr "入力した${0}で計算"
+
+#: DealSides.cs
+msgid "AWPers in the academy"
+msgstr "アカデミーのAWPer"
+
+#: DealSides.cs
+msgid "AWPers in the squad"
+msgstr "スカッドのAWPer"
+
+#: DealSides.cs
+msgid "Riflers in the academy"
+msgstr "アカデミーのライフラー"
+
+#: DealSides.cs
+msgid "Riflers in the squad"
+msgstr "スカッドのライフラー"
+
+#: DealSides.cs
+msgid "Players without a role"
+msgstr "ロールのない選手"
+
+#: DealSides.cs TrainingPlayers.cs
+msgid "Bench"
+msgstr "ベンチ"
+
+#: DealSides.cs
+msgid "Your other AWPers outside the main team"
+msgstr "メインスカッド外のほかのAWPer"
+
+#: DealSides.cs
+msgid "Your other riflers outside the main team"
+msgstr "メインスカッド外のほかのライフラー"
+
+#: DealSides.cs
+msgid "Next to your AWPers"
+msgstr "自分のAWPerと比較"
+
+#: DealSides.cs
+msgid "Next to your riflers"
+msgstr "自分のライフラーと比較"
+
+#: DealSides.cs
+msgid "You have no other AWPer on the bench or in the academy."
+msgstr "ベンチにもアカデミーにも、ほかのAWPerはいません。"
+
+#: DealSides.cs
+msgid "You have no other rifler on the bench or in the academy."
+msgstr "ベンチにもアカデミーにも、ほかのライフラーはいません。"
+
+#: DealSides.cs
+msgid "You have no AWPer now."
+msgstr "現在AWPerがいません。"
+
+#: DealSides.cs
+msgid "You have no rifler now."
+msgstr "現在ライフラーがいません。"
+
+#. Column title
+#: DealSides.cs HallOfFame.cs StatisticsPage.cs TrainingOverview.cs
+msgid "Player"
+msgstr "選手"
+
+#. Column title, at most 5 letters
+#: DealSides.cs PlayerCareer.cs StatisticsPage.cs
+msgid "Age"
+msgstr "年齢"
+
+#. Column title, at most 11 letters
+#. {0} = year
+#: DealSides.cs
+msgid "Rating {0}"
+msgstr "{0}年レーティング"
+
+#. Column title, at most 10 letters
+#: DealSides.cs TrainingPage.cs TrainingPlayers.cs
+msgid "Value"
+msgstr "値"
+
+#. Heading
+#. Column title
+#: DealSides.cs Plugin.cs TeamPage.cs
+msgid "World ranking"
+msgstr "世界ランキング"
+
+#. {0} = place, {1} = before
+#: DealSides.cs
+msgid "#{0}, was #{1}"
+msgstr "{0}位、前{1}位"
+
+#: DealSides.cs
+msgid "Ranking points"
+msgstr "ランキングポイント"
+
+#: DealSides.cs
+msgid "AWPers in their main team"
+msgstr "相手メインスカッドのAWPer"
+
+#: DealSides.cs
+msgid "Riflers in their main team"
+msgstr "相手メインスカッドのライフラー"
+
+#: DealSides.cs
+msgid "Before that"
+msgstr "その前"
+
+#: DealSides.cs
+msgid "Latest signing"
+msgstr "直近の獲得"
+
+#: DealSides.cs
+msgid "Latest sale"
+msgstr "直近の売却"
+
+#. {0} = about
+#: DealSides.cs
+msgid "{0}, no fee"
+msgstr "{0}、移籍金なし"
 
 #: ErsHistory.cs PlayerInDepth.cs StatFilters.cs TacticResults.cs
 msgid "Whole career"
@@ -1739,10 +2324,6 @@ msgstr "ポイント"
 #: HallOfFame.cs
 msgid "rating"
 msgstr "レーティング"
-
-#: HallOfFame.cs StatisticsPage.cs TrainingOverview.cs
-msgid "Player"
-msgstr "選手"
 
 #. Choice in the options menu, at most 28 letters
 #. Column title, at most 10 letters
@@ -2275,6 +2856,61 @@ msgstr "枠なし、{0}"
 #: Mail.cs
 msgid "Mail"
 msgstr "メール"
+
+#. Option in the menu
+#: Mail.cs
+msgid "New mail page"
+msgstr "新しい「メール」ページ"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "Mail opens on an overview: what needs an answer, what is good to know, then your emails by day. Off: the game's own page."
+msgstr "「メール」を開くと、まず一覧が表示されます。要回答のもの、知っておきたいもの、続いて日ごとのメールです。オフ: ゲーム本来のページ。"
+
+#. Option in the menu
+#: Mail.cs
+msgid "Group tabs"
+msgstr "グループのタブ"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "A tab for each group, such as Matches or Transfer news. Off: All, Inbox and Outbox."
+msgstr "「試合」や「移籍ニュース」など、グループごとのタブを表示します。オフ: 「すべて」「受信箱」「送信箱」。"
+
+#. Option in the menu
+#: Mail.cs
+msgid "Good to know"
+msgstr "知っておきたい"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "Unread reports and contract reminders from the last 7 days, above the days."
+msgstr "直近7日間の未読レポートと契約のお知らせを、日ごとのメールの上に表示します。"
+
+#. Option in the menu
+#: Mail.cs
+msgid "Badge counts"
+msgstr "バッジの対象"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "To answer"
+msgstr "要回答"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "To answer and unread club emails"
+msgstr "要回答と未読クラブメール"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "All unread"
+msgstr "すべての未読"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "The number beside Mail. Club emails include matches, your team and club finances."
+msgstr "「メール」の横の数字です。クラブのメールには、試合、自チーム、クラブの財務に関するものが含まれます。"
 
 #. Option in the menu
 #: Mail.cs
@@ -3226,10 +3862,6 @@ msgstr "加入後のTier 2トロフィー"
 msgid "MVP awards won since joining"
 msgstr "加入後のMVP受賞"
 
-#: NewsCard.cs NewsTexts.cs
-msgid "On loan"
-msgstr "レンタル中"
-
 #: NewsCard.cs
 msgid "New"
 msgstr "新加入"
@@ -3241,11 +3873,6 @@ msgstr "コーチ"
 #: NewsCard.cs Roster.cs
 msgid "On the bench"
 msgstr "ベンチ"
-
-#. {0} = news.Player!.Nick
-#: NewsCard.cs
-msgid "Without {0}"
-msgstr "{0}退団後"
 
 #. {0} = end
 #: NewsCard.cs
@@ -3704,6 +4331,23 @@ msgstr "{0}は{1}歳。"
 msgid "{0} is {1} years old and plays {2}."
 msgstr "{0}は{1}歳で、ロールは{2}。"
 
+#: OfferCard.cs
+msgid "Their offer"
+msgstr "相手のオファー"
+
+#: OfferCard.cs
+msgid "Their price"
+msgstr "相手の希望額"
+
+#: OfferCard.cs
+msgid "Our scout's estimate"
+msgstr "うちのスカウトの見積もり"
+
+#. {0} = paid.Day
+#: OfferCard.cs
+msgid "You paid, {0}"
+msgstr "{0}の支払額"
+
 #. {0} = budgets[i]
 #. {0} = budget.Name
 #: OptionTable.cs StopSkip.cs
@@ -3718,10 +4362,6 @@ msgstr "ルール"
 #: Options.cs
 msgid "Ask me"
 msgstr "確認する"
-
-#: Options.cs
-msgid "Decline"
-msgstr "拒否"
 
 #: Options.cs
 msgid "Monthly raise"
@@ -4125,10 +4765,6 @@ msgstr "年別"
 msgid "{0}: career"
 msgstr "{0}: キャリア"
 
-#: PlayerCareer.cs
-msgid "Career"
-msgstr "キャリア"
-
 #. Option in the menu
 #: PlayerCareer.cs
 msgid "Player career"
@@ -4156,10 +4792,6 @@ msgstr "まだ何も獲得していません。このページには、年間ト
 #: PlayerCareer.cs
 msgid "Retired"
 msgstr "引退"
-
-#: PlayerCareer.cs StatisticsPage.cs
-msgid "Age"
-msgstr "年齢"
 
 #: PlayerCareer.cs TeamPage.cs
 msgid "Country"
@@ -4500,11 +5132,15 @@ msgstr "HLTVに近いレーティング"
 msgid "On Squad instead of KDA, on player, match and statistics pages, and for MVPs and the yearly top 20. Morale and prices keep using the game's own rating."
 msgstr "「スカッド」ではKDAの代わりに表示し、選手、試合、統計の各ページ、MVP、年間トップ20にも使います。士気と価格には、これまでどおりゲーム本来のレーティングが使われます。"
 
-#. Heading
-#. Column title
-#: Plugin.cs TeamPage.cs
-msgid "World ranking"
-msgstr "世界ランキング"
+#. Option in the menu
+#: Plugin.cs
+msgid "Market value on player pages"
+msgstr "選手ページに市場価格を表示"
+
+#. Explanation under an option
+#: Plugin.cs
+msgid "The price from the Transfer tab, also on the Attributes tab and at the top of Career. It is a question mark if your scout can't judge the player."
+msgstr "「移籍」タブの金額を、「能力値」タブと「キャリア」タブの上部にも表示します。スカウトがその選手を評価できない場合は「？」になります。"
 
 #. Option in the menu
 #: Plugin.cs
@@ -6505,10 +7141,6 @@ msgid "Declines fast: {0} or worse in a month"
 msgstr "急低下: 1か月で{0}以下"
 
 #: TrainingPage.cs TrainingPlayers.cs
-msgid "Value"
-msgstr "値"
-
-#: TrainingPage.cs TrainingPlayers.cs
 msgid "For the role"
 msgstr "重要度"
 
@@ -6582,10 +7214,6 @@ msgstr "まだ選手がいません。"
 #: TrainingPlayers.cs
 msgid "Starters"
 msgstr "スタメン"
-
-#: TrainingPlayers.cs
-msgid "Bench"
-msgstr "ベンチ"
 
 #: TrainingPlayers.cs
 msgid "Tips"

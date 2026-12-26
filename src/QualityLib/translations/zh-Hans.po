@@ -775,6 +775,257 @@ msgstr "已为主力队报名参加 {0}"
 msgid "exact contract dates after loans"
 msgstr "租借后的准确合同日期"
 
+#: MailBadge.cs
+msgid "the mail badge"
+msgstr "邮件角标"
+
+#: MailFacts.cs
+msgid "mail groups"
+msgstr "邮件分组"
+
+#: MailPage.cs
+msgid "Delete emails"
+msgstr "删除邮件"
+
+#. {0} = selected.Count
+#: MailPage.cs
+msgid "Delete 1 email?"
+msgid_plural "Delete {0} emails?"
+msgstr[0] "删除{0}封邮件？"
+
+#: MailWindow.cs
+msgid "the new Mail page"
+msgstr "新版邮件页面"
+
+#: MailWindowDraw.cs
+msgid "All"
+msgstr "全部"
+
+#: MailWindowDraw.cs
+msgid "To answer"
+msgstr "待回复"
+
+#: MailWindowDraw.cs
+msgid "Matches"
+msgstr "比赛"
+
+#: MailWindowDraw.cs
+msgid "My team"
+msgstr "我的战队"
+
+#: MailWindowDraw.cs
+msgid "Club & money"
+msgstr "俱乐部与财务"
+
+#: MailWindowDraw.cs
+msgid "Transfer news"
+msgstr "转会消息"
+
+#: MailWindowDraw.cs
+msgid "Awards & rankings"
+msgstr "奖项与排名"
+
+#: MailWindowDraw.cs
+msgid "Sent"
+msgstr "已发送"
+
+#: MailWindowDraw.cs
+msgid "Inbox"
+msgstr "收件箱"
+
+#: MailWindowDraw.cs
+msgid "Outbox"
+msgstr "发件箱"
+
+#: MailWindowDraw.cs
+msgid "Good to know"
+msgstr "值得一看"
+
+#: MailWindowDraw.cs
+msgid "Your club"
+msgstr "你的俱乐部"
+
+#: MailWindowDraw.cs
+msgid "World news"
+msgstr "世界动态"
+
+#. {0} = page.Days.Sum(d => d.Items.Count)
+#: MailWindowDraw.cs
+msgid "{0} found"
+msgstr "找到{0}封"
+
+#. {0} = page.All.Count(i => i.Unread)
+#. {0} = unread
+#. {0} = day.Unread
+#: MailWindowDraw.cs
+msgid "{0} unread"
+msgstr "{0}封未读"
+
+#: MailWindowDraw.cs
+msgid "Search results"
+msgstr "搜索结果"
+
+#: MailWindowDraw.cs
+msgid "Read this month"
+msgstr "本月全部标为已读"
+
+#: MailWindowDraw.cs
+msgid "Delete this month"
+msgstr "删除本月邮件"
+
+#: MailWindowDraw.cs
+msgid "Read this day"
+msgstr "当天全部标为已读"
+
+#: MailWindowDraw.cs
+msgid "Delete this day"
+msgstr "删除当天邮件"
+
+#. {0} = rows.Count(i => i.Unread)
+#: MailWindowDraw.cs
+msgid "Read all {0}"
+msgstr "{0}封全部标为已读"
+
+#. {0} = rows.Count
+#: MailWindowDraw.cs
+msgid "Delete all {0}"
+msgstr "删除全部{0}封"
+
+#: MailWindowDraw.cs
+msgid "Nothing here."
+msgstr "这里没有内容。"
+
+#: MailWindowDraw.cs
+msgid "Read them in a row"
+msgstr "连续阅读"
+
+#. {0} = club.Length, {1} = day.Above
+#. {0} = before.Rows.Count, {1} = before.Above
+#: MailWindowDraw.cs
+msgid "{0} here, {1} above"
+msgstr "此处{0}封，上方{1}封"
+
+#: MailWindowDraw.cs
+msgid "All of this day's emails are above."
+msgstr "当天的邮件都在上方。"
+
+#: MailWindowDraw.cs
+msgid "No emails."
+msgstr "没有邮件。"
+
+#. {0} = DayName(before.Start)
+#: MailWindowDraw.cs
+msgid "Yesterday: {0}"
+msgstr "昨天：{0}"
+
+#. {0} = of.Above
+#: MailWindowDraw.cs
+msgid "{0} above"
+msgstr "上方{0}封"
+
+#: MailWindowDraw.cs
+msgid "The next day starts once these are answered"
+msgstr "回复完以下邮件后才能进入下一天"
+
+#. {0} = items.Count - 5
+#: MailWindowDraw.cs
+msgid "{0} more to answer"
+msgstr "还有{0}封待回复"
+
+#. {0} = items.Count
+#. {0} = day.Waiting
+#: MailWindowDraw.cs
+msgid "{0} to answer"
+msgstr "{0}封待回复"
+
+#: MailWindowDraw.cs
+msgid "Unread from the last 7 days"
+msgstr "最近 7 天的未读邮件"
+
+#. {0} = day.Club
+#: MailWindowDraw.cs
+msgid "{0} club"
+msgstr "俱乐部{0}封"
+
+#. {0} = day.News
+#: MailWindowDraw.cs
+msgid "{0} news"
+msgstr "{0}条消息"
+
+#: MailWindowDraw.cs
+msgid "Older"
+msgstr "更早"
+
+#. {0} = month.Start
+#: MailWindowDraw.cs
+msgid "Rest of {0}"
+msgstr "{0}的其余邮件"
+
+#. {0} = CountOf(page.All.Count), {1} = page.All.Count(i => i.Unread)
+#: MailWindowDraw.cs
+msgid "{0}, {1} unread. The game keeps the latest 500 and deletes the oldest."
+msgstr "{0}，{1}封未读。游戏保留最新的 500 封，并删除最早的邮件。"
+
+#: MailWindowDraw.cs
+msgid "Overview"
+msgstr "概览"
+
+#: MailWindowDraw.cs
+msgid "Previous"
+msgstr "上一个"
+
+#: MailWindowDraw.cs
+msgid "Next"
+msgstr "下一个"
+
+#: MailWindowDraw.cs
+msgid "Next to answer"
+msgstr "下一封待回复"
+
+#. {0} = deals.Count
+#: MailWindowDraw.cs
+msgid "1 deal"
+msgid_plural "{0} deals"
+msgstr[0] "{0}笔交易"
+
+#. {0} = count, {1} = biggest
+#: MailWindowDraw.cs
+msgid "{0}, biggest ${1}"
+msgstr "{0}，最高 ${1}"
+
+#. {0} = price
+#: MailWindowDraw.cs
+msgid "${0} offered"
+msgstr "报价 ${0}"
+
+#. {0} = new DateTime(tournament.DateStart.Ticks), {1} = tournament.PrizeFund
+#: MailWindowDraw.cs
+msgid "Starts {0}, prize pool ${1}"
+msgstr "{0}开始，奖金池 ${1}"
+
+#. {0} = fine
+#: MailWindowDraw.cs
+msgid "A claim of ${0}"
+msgstr "索赔 ${0}"
+
+#. {0} = count
+#: MailWindowDraw.cs
+msgid "1 email"
+msgid_plural "{0} emails"
+msgstr[0] "{0}封邮件"
+
+#: MailWindowDraw.cs PanelTimeline.cs
+msgid "Today"
+msgstr "今天"
+
+#: MarketValue.cs
+msgid "the market value on a player's page"
+msgstr "选手页面上的市场价格"
+
+#: MarketValue.cs
+msgid "Market value"
+msgstr "市场价格"
+
 #: MatchPanels.cs
 msgid "panels before a match"
 msgstr "赛前面板"
@@ -987,6 +1238,10 @@ msgstr "赞助商总会签约"
 msgid "news as articles"
 msgstr "文章形式的新闻"
 
+#: OfferPages.cs OfferWindow.cs
+msgid "offers on their own page"
+msgstr "专属页面显示报价"
+
 #: Offers.cs
 msgid "transfers and contracts"
 msgstr "转会与合同"
@@ -1074,10 +1329,6 @@ msgstr "有两场比赛结果后才会显示图表。"
 #: PanelLists.cs
 msgid "Search"
 msgstr "搜索"
-
-#: PanelTimeline.cs
-msgid "Today"
-msgstr "今天"
 
 #: People.cs
 msgid "no injuries"

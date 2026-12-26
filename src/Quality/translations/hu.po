@@ -30,7 +30,7 @@ msgid "average {0}"
 msgstr "átlag: {0}"
 
 #. Below a number, keep it short
-#: Averages.cs CareerCard.cs Home.cs MvpCard.cs PlayerInDepth.cs StatFilters.cs TopPlayerCards.cs
+#: Averages.cs CareerCard.cs DealSides.cs Home.cs MvpCard.cs PlayerInDepth.cs StatFilters.cs TopPlayerCards.cs
 msgid "EMTV rating"
 msgstr "EMTV-értékelés"
 
@@ -159,10 +159,12 @@ msgstr[1] "{0} szezon"
 #. {0} = season.Maps ?? 0
 #. {0} = best.Maps
 #. {0} = maps
+#. {0} = played.Maps
+#. {0} = stats.Maps
 #. {0} = season.All.Maps
 #. {0} = n
 #. {0} = award.Maps
-#: CareerCard.cs CareerEmails.cs HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs TopPlayerCards.cs
+#: CareerCard.cs CareerEmails.cs DealSides.cs HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs TopPlayerCards.cs
 msgid "1 map"
 msgid_plural "{0} maps"
 msgstr[0] "{0} pálya"
@@ -263,7 +265,7 @@ msgstr "Adatok {0} óta."
 msgid "Loan until {0}"
 msgstr "Kölcsön eddig: {0}"
 
-#: CareerCard.cs
+#: CareerCard.cs DealPage.cs DealSides.cs
 msgid "Loan"
 msgstr "Kölcsön"
 
@@ -277,13 +279,16 @@ msgstr "{0} óta"
 
 #. {0} = stay.To
 #. {0} = p.To
+#. {0} = until
+#. {0} = last
 #. {0} = end
-#: CareerCard.cs NewsCard.cs
+#: CareerCard.cs DealPage.cs DealSides.cs NewsCard.cs
 msgid "until {0}"
 msgstr "eddig: {0}"
 
 #. {0} = joined
-#: CareerCard.cs
+#. {0} = deal.Date
+#: CareerCard.cs DealSides.cs
 msgid "from {0}"
 msgstr "ettől: {0}"
 
@@ -319,13 +324,14 @@ msgstr[0] "{0} szezon itt: {1}"
 msgstr[1] "{0} szezon itt: {1}"
 
 #. {0} = large, {1} = total
+#. {0} = most, {1} = rows.Count
 #. {0} = (double)m.Won / m.Played, {1} = m.Played
 #. {0} = (double)map.Won / map.Played, {1} = map.Played
 #. {0} = m.Value.Won, {1} = m.Value.Played
 #. {0} = (double)part.Won / part.Played, {1} = part.Played
 #. {0} = _open + 1, {1} = pages
 #. {0} = plan.Count, {1} = Training.PlanSize
-#: CareerCard.cs Home.cs MatchReport.cs StatisticsPage.cs TacticResults.cs TrainingPlayers.cs
+#: CareerCard.cs DealSides.cs Home.cs MatchReport.cs StatisticsPage.cs TacticResults.cs TrainingPlayers.cs
 msgid "{0} of {1}"
 msgstr "{0} / {1}"
 
@@ -817,13 +823,13 @@ msgstr "Csapat"
 
 #. Choice in the options menu, at most 28 letters
 #. Button, at most 28 letters
-#: Cheats.cs ContractWindow.cs Tournaments.cs TrainingOverview.cs
+#: Cheats.cs ContractWindow.cs DealPage.cs DealSides.cs Tournaments.cs TrainingOverview.cs
 msgid "Main team"
 msgstr "Alapkeret"
 
 #. Choice in the options menu, at most 28 letters
 #. Button, at most 28 letters
-#: Cheats.cs ContractWindow.cs Tournaments.cs TrainingPlayers.cs
+#: Cheats.cs ContractWindow.cs DealPage.cs DealSides.cs Tournaments.cs TrainingPlayers.cs
 msgid "Academy"
 msgstr "Akadémia"
 
@@ -862,7 +868,7 @@ msgstr[0] "{0}: {1} stábtag maximális készséggel."
 msgstr[1] "{0}: {1} stábtag maximális készséggel."
 
 #. Option in the menu
-#: Cheats.cs
+#: Cheats.cs DealSides.cs
 msgid "Morale"
 msgstr "Morál"
 
@@ -1054,7 +1060,7 @@ msgstr "Előbb tölts be egy karriert."
 #. Option in the menu
 #. Name of a page in the menu, at most 22 letters
 #. Title of a window
-#: ComingUp.cs ContractWindow.cs
+#: ComingUp.cs ContractWindow.cs DealPage.cs
 msgid "Contracts"
 msgstr "Szerződések"
 
@@ -1188,11 +1194,11 @@ msgstr "A „Szerződések” a klub oldalain érhető el, két nap között, az
 
 #. {0} = m
 #. {0} = MonthsLeft
-#. {0} = n
 #. {0} = months
+#. {0} = n
 #. Choice in the options menu, at most 28 letters
 #. {0} = v
-#: Contracts.cs ContractWindow.cs OptionTable.cs Roster.cs StopSkip.cs
+#: Contracts.cs ContractWindow.cs DealSides.cs OptionTable.cs Roster.cs StopSkip.cs
 msgid "1 month"
 msgid_plural "{0} months"
 msgstr[0] "{0} hónap"
@@ -1202,7 +1208,7 @@ msgstr[1] "{0} hónap"
 msgid "Same as now"
 msgstr "Mint most"
 
-#: ContractWindow.cs NewsCard.cs
+#: ContractWindow.cs DealPage.cs NewsCard.cs OfferCard.cs PlayerCareer.cs
 msgid "Market value"
 msgstr "Piaci érték"
 
@@ -1415,7 +1421,7 @@ msgstr "elemző"
 msgid "PR manager"
 msgstr "PR-menedzser"
 
-#: Contracts.cs
+#: Contracts.cs DealPage.cs
 msgid "CFO"
 msgstr "Pénzügyi igazgató"
 
@@ -1430,6 +1436,585 @@ msgstr "eseményszervező"
 #: Contracts.cs
 msgid "CEO"
 msgstr "Vezérigazgató"
+
+#. {0} = club
+#: Deal.cs
+msgid "{0} offer, loan fee"
+msgstr "{0} ajánlata, kölcsöndíj"
+
+#. {0} = club
+#: Deal.cs
+msgid "{0} offer"
+msgstr "{0} ajánlata"
+
+#. {0} = club
+#: Deal.cs
+msgid "{0} ask, loan fee"
+msgstr "{0} kérése, kölcsöndíj"
+
+#. {0} = club
+#: Deal.cs
+msgid "{0} ask"
+msgstr "{0}: kért ár"
+
+#: Deal.cs
+msgid "exactly the market value"
+msgstr "pontosan a piaci érték"
+
+#. {0} = apart
+#: Deal.cs
+msgid "${0} below market value"
+msgstr "Piaci érték alatt: ${0}"
+
+#. {0} = apart
+#: Deal.cs
+msgid "${0} above market value"
+msgstr "Piaci érték felett: ${0}"
+
+#. Option in the menu
+#: DealPage.cs
+msgid "Offers on their own page"
+msgstr "Ajánlatok saját oldalon"
+
+#. Explanation under an option
+#: DealPage.cs
+msgid "Transfer emails and the button on a player's page open a page with the player, the talks and what the deal changes. The email compares the sum with the market value. Turn it off to get the game's own window and email back."
+msgstr "Az átigazolási levelek és a játékos oldalán lévő gomb olyan oldalt nyit meg, amelyen ott a játékos, a tárgyalás és az, hogy min változtat az üzlet. A levél az összeget a piaci értékhez méri. Kikapcsolva visszakapod a játék saját ablakát és levelét."
+
+#: DealPage.cs
+msgid "Transfer offer"
+msgstr "Átigazolási ajánlat"
+
+#. {0} = player.Nick
+#: DealPage.cs
+msgid "Transfer offer for {0}"
+msgstr "Átigazolási ajánlat: {0}"
+
+#. {0} = player.Nick
+#: DealPage.cs
+msgid "Your offer for {0}"
+msgstr "Ajánlatod: {0}"
+
+#. Explanation
+#: DealPage.cs
+msgid "There is no open offer here now."
+msgstr "Itt most nincs nyitott ajánlat."
+
+#: DealPage.cs
+msgid "What changes"
+msgstr "Mi változik"
+
+#: DealPage.cs
+msgid "with the deals already agreed"
+msgstr "a már megkötött üzletekkel"
+
+#: DealPage.cs
+msgid "The offer"
+msgstr "Az ajánlat"
+
+#: DealPage.cs DealSides.cs
+msgid "Their answer"
+msgstr "Az ő válaszuk"
+
+#: DealPage.cs
+msgid "New offer"
+msgstr "Új ajánlat"
+
+#: DealPage.cs
+msgid "Offers so far"
+msgstr "Eddigi ajánlatok"
+
+#: DealPage.cs
+msgid "None yet. This is the first one."
+msgstr "Még nincs. Ez az első."
+
+#: DealPage.cs
+msgid "Your offer"
+msgstr "Ajánlatod"
+
+#: DealPage.cs
+msgid "Your answer"
+msgstr "A válaszod"
+
+#: DealPage.cs
+msgid "Send"
+msgstr "Küldés"
+
+#: DealPage.cs Options.cs
+msgid "Decline"
+msgstr "Elutasítás"
+
+#. {0} = bidder.Name
+#: DealPage.cs
+msgid "If you decline, {0} won't deal with you for a while."
+msgstr "Ha elutasítod, egy ideig nem köt veled üzletet: {0}."
+
+#: DealPage.cs
+msgid "Buyer"
+msgstr "Vevő"
+
+#: DealPage.cs
+msgid "Seller"
+msgstr "Eladó"
+
+#. {0} = place
+#: DealPage.cs
+msgid "Buyer, ranked #{0}"
+msgstr "Vevő, {0}. hely"
+
+#. {0} = place
+#: DealPage.cs
+msgid "Seller, ranked #{0}"
+msgstr "Eladó, {0}. hely"
+
+#: DealPage.cs
+msgid "Your offer, loan fee"
+msgstr "Ajánlatod, kölcsöndíj"
+
+#: DealPage.cs
+msgid "Scout's estimate"
+msgstr "A felderítő becslése"
+
+#. {0} = paid.Day.Year
+#: DealPage.cs
+msgid "You paid in {0}"
+msgstr "Ennyit fizettél ({0})"
+
+#: DealPage.cs OfferCard.cs
+msgid "Your last offer"
+msgstr "Előző ajánlatod"
+
+#: DealPage.cs
+msgid "You have no scout."
+msgstr "Nincs felderítőd."
+
+#: DealPage.cs
+msgid "You have no CFO."
+msgstr "Nincs CFO-d."
+
+#: DealPage.cs
+msgid "Find one"
+msgstr "Keresés"
+
+#: DealPage.cs
+msgid "Scout"
+msgstr "Felderítő"
+
+#: DealPage.cs
+msgid "Loan fee"
+msgstr "Kölcsöndíj"
+
+#: DealPage.cs
+msgid "Fee"
+msgstr "Átigazolási díj"
+
+#: DealPage.cs
+msgid "Transfer date"
+msgstr "Átigazolás dátuma"
+
+#: DealPage.cs
+msgid "Contract type"
+msgstr "Szerződés típusa"
+
+#. {0} = form.MinLoanMonths, {1} = form.MaxLoanMonths
+#: DealPage.cs
+msgid "Months, {0} to {1}"
+msgstr "Hónapok: {0}–{1}"
+
+#: DealPage.cs
+msgid "Joins"
+msgstr "Ide kerül"
+
+#: DealPage.cs
+msgid "Full time"
+msgstr "Teljes munkaidő"
+
+#: DealPage.cs
+msgid "Fill in their price"
+msgstr "Az ő áruk beírása"
+
+#: DealPage.cs
+msgid "Send with the fee unchanged to accept."
+msgstr "Az elfogadáshoz hagyd változatlanul a díjat, és nyomd meg a „Küldés” gombot."
+
+#: DealPage.cs
+msgid "Change the fee to make a counter-offer."
+msgstr "Ellenajánlathoz módosítsd a díjat."
+
+#: DealPage.cs
+msgid "Type a fee."
+msgstr "Add meg a díjat."
+
+#. {0} = deal.Form.MinLoanMonths, {1} = deal.Form.MaxLoanMonths
+#: DealPage.cs
+msgid "Type how long the loan is, from {0} to {1} months."
+msgstr "Írd be a kölcsön hosszát: {0}–{1} hónap."
+
+#: DealPage.cs
+msgid "The club answers by email."
+msgstr "A klub levélben válaszol."
+
+#: DealPage.cs
+msgid "Send makes a counter-offer."
+msgstr "A „Küldés” ellenajánlatot tesz."
+
+#. {0} = apart
+#: DealPage.cs
+msgid "${0} above their offer. Send makes a counter-offer."
+msgstr "Az ő ajánlatuk felett: ${0}. A „Küldés” ellenajánlatot tesz."
+
+#. {0} = apart
+#: DealPage.cs
+msgid "${0} below their offer. Send makes a counter-offer."
+msgstr "Az ő ajánlatuk alatt: ${0}. A „Küldés” ellenajánlatot tesz."
+
+#: DealPage.cs
+msgid "This is their price."
+msgstr "Ez az ő áruk."
+
+#. {0} = apart
+#: DealPage.cs
+msgid "${0} below their price."
+msgstr "Az ő áruk alatt: ${0}."
+
+#. {0} = apart
+#: DealPage.cs
+msgid "${0} above their price."
+msgstr "Az ő áruk felett: ${0}."
+
+#: DealPage.cs
+msgid "The same as your last offer."
+msgstr "Ugyanaz, mint az előző ajánlatod."
+
+#. {0} = last
+#: DealPage.cs
+msgid "${0} above your last offer."
+msgstr "Előző ajánlatod felett: ${0}."
+
+#. {0} = -last
+#: DealPage.cs
+msgid "${0} below your last offer."
+msgstr "Előző ajánlatod alatt: ${0}."
+
+#: DealSides.cs
+msgid "Club"
+msgstr "Klub"
+
+#. {0} = mine.Name
+#: DealSides.cs
+msgid "At {0} since"
+msgstr "{0}: itt ekkortól"
+
+#: DealSides.cs
+msgid "There since"
+msgstr "Ott ekkortól"
+
+#. Column title, at most 11 letters
+#: DealSides.cs
+msgid "Contract to"
+msgstr "Szerz. vége"
+
+#: DealSides.cs
+msgid "Time left"
+msgstr "Hátralévő idő"
+
+#: DealSides.cs
+msgid "Wage"
+msgstr "Fizetés"
+
+#. {0} = player.Salary
+#: DealSides.cs
+msgid "${0} a month"
+msgstr "havi ${0}"
+
+#: DealSides.cs
+msgid "not known to you"
+msgstr "nem ismert számodra"
+
+#. {0} = FormDays, which is 90
+#. Column title, at most 11 letters
+#: DealSides.cs
+msgid "Last {0} days"
+msgstr "Utolsó {0} nap"
+
+#: DealSides.cs PlayerCareer.cs
+msgid "Career"
+msgstr "Karrier"
+
+#: DealSides.cs
+msgid "Career earnings"
+msgstr "Karrier nyereménye"
+
+#: DealSides.cs
+msgid "still reading"
+msgstr "még töltődik"
+
+#: DealSides.cs
+msgid "No maps yet"
+msgstr "Még nincs pálya"
+
+#. {0} = nick
+#: DealSides.cs
+msgid "If {0} goes"
+msgstr "Ha {0} elmegy"
+
+#. {0} = nick
+#: DealSides.cs
+msgid "If {0} stays"
+msgstr "Ha {0} marad"
+
+#. {0} = nick
+#: DealSides.cs
+msgid "If {0} comes"
+msgstr "Ha {0} jön"
+
+#: DealSides.cs
+msgid "If you don't bid"
+msgstr "Ha nem teszel ajánlatot"
+
+#: DealSides.cs
+msgid "If you decline"
+msgstr "Ha elutasítod"
+
+#: DealSides.cs
+msgid "as today"
+msgstr "mint ma"
+
+#: DealSides.cs
+msgid "Transfer budget"
+msgstr "Átigazolási keret"
+
+#: DealSides.cs NewsCard.cs NewsTexts.cs
+msgid "On loan"
+msgstr "Kölcsönben"
+
+#: DealSides.cs
+msgid "Stays"
+msgstr "Marad"
+
+#: DealSides.cs
+msgid "the contract is the same"
+msgstr "a szerződés ugyanaz"
+
+#: DealSides.cs
+msgid "Here on loan"
+msgstr "Kölcsönben nálad"
+
+#: DealSides.cs
+msgid "Monthly wages"
+msgstr "Havi fizetések"
+
+#. {0} = deal.Player.Salary
+#: DealSides.cs
+msgid "${0} less"
+msgstr "Kevesebb: ${0}"
+
+#. {0} = now.Wages
+#: DealSides.cs
+msgid "${0} + wage"
+msgstr "${0} + fizetés"
+
+#: DealSides.cs
+msgid "agreed later"
+msgstr "később egyeztetik"
+
+#. {0} = nick
+#: DealSides.cs
+msgid "With {0}"
+msgstr "Vele: {0}"
+
+#. {0} = nick
+#. {0} = news.Player!.Nick
+#: DealSides.cs NewsCard.cs
+msgid "Without {0}"
+msgstr "{0} nélkül"
+
+#. {0} = move
+#: DealSides.cs
+msgid "leaves around {0}"
+msgstr "kb. ekkor távozik: {0}"
+
+#. {0} = move
+#: DealSides.cs
+msgid "arrives around {0}"
+msgstr "kb. ekkor érkezik: {0}"
+
+#. {0} = start
+#: DealSides.cs
+msgid "starts on {0}"
+msgstr "kezdete: {0}"
+
+#: DealSides.cs
+msgid "What comes next"
+msgstr "Mi következik"
+
+#: DealSides.cs
+msgid "Contract talks"
+msgstr "Szerződéstárgyalás"
+
+#: DealSides.cs
+msgid "Talks stopped"
+msgstr "A tárgyalás leállt"
+
+#: DealSides.cs
+msgid "with this club, for a while"
+msgstr "ezzel a klubbal, egy ideig"
+
+#: DealSides.cs
+msgid "by email, in the next days"
+msgstr "levélben, a következő napokban"
+
+#: DealSides.cs
+msgid "Nothing changes"
+msgstr "Semmi sem változik"
+
+#: DealSides.cs
+msgid "once the club agrees"
+msgstr "ha a klub beleegyezik"
+
+#: DealSides.cs
+msgid "Talks end"
+msgstr "A tárgyalás véget ér"
+
+#: DealSides.cs
+msgid "this offer is closed"
+msgstr "ez az ajánlat lezárult"
+
+#: DealSides.cs
+msgid "no fee yet"
+msgstr "még nincs díj"
+
+#. {0} = typed
+#: DealSides.cs
+msgid "${0} more"
+msgstr "Több: ${0}"
+
+#. {0} = typed
+#: DealSides.cs
+msgid "at the ${0} they ask"
+msgstr "a kért díjjal: ${0}"
+
+#. {0} = typed
+#: DealSides.cs
+msgid "at the ${0} you typed"
+msgstr "a beírt díjjal: ${0}"
+
+#: DealSides.cs
+msgid "AWPers in the academy"
+msgstr "AWP-sek az akadémián"
+
+#: DealSides.cs
+msgid "AWPers in the squad"
+msgstr "AWP-sek a keretben"
+
+#: DealSides.cs
+msgid "Riflers in the academy"
+msgstr "Riflerek az akadémián"
+
+#: DealSides.cs
+msgid "Riflers in the squad"
+msgstr "Riflerek a keretben"
+
+#: DealSides.cs
+msgid "Players without a role"
+msgstr "Játékosok szerep nélkül"
+
+#: DealSides.cs TrainingPlayers.cs
+msgid "Bench"
+msgstr "Kispad"
+
+#: DealSides.cs
+msgid "Your other AWPers outside the main team"
+msgstr "Többi AWP-sed az alapkereten kívül"
+
+#: DealSides.cs
+msgid "Your other riflers outside the main team"
+msgstr "Többi riflered az alapkereten kívül"
+
+#: DealSides.cs
+msgid "Next to your AWPers"
+msgstr "AWP-seid mellett"
+
+#: DealSides.cs
+msgid "Next to your riflers"
+msgstr "Riflereid mellett"
+
+#: DealSides.cs
+msgid "You have no other AWPer on the bench or in the academy."
+msgstr "Nincs másik AWP-sed a kispadon vagy az akadémián."
+
+#: DealSides.cs
+msgid "You have no other rifler on the bench or in the academy."
+msgstr "Nincs másik riflered a kispadon vagy az akadémián."
+
+#: DealSides.cs
+msgid "You have no AWPer now."
+msgstr "Most nincs AWP-sed."
+
+#: DealSides.cs
+msgid "You have no rifler now."
+msgstr "Most nincs riflered."
+
+#. Column title
+#: DealSides.cs HallOfFame.cs StatisticsPage.cs TrainingOverview.cs
+msgid "Player"
+msgstr "Játékos"
+
+#. Column title, at most 5 letters
+#: DealSides.cs PlayerCareer.cs StatisticsPage.cs
+msgid "Age"
+msgstr "Kor"
+
+#. Column title, at most 11 letters
+#. {0} = year
+#: DealSides.cs
+msgid "Rating {0}"
+msgstr "Értékelés {0}"
+
+#. Column title, at most 10 letters
+#: DealSides.cs TrainingPage.cs TrainingPlayers.cs
+msgid "Value"
+msgstr "Érték"
+
+#. Heading
+#. Column title
+#: DealSides.cs Plugin.cs TeamPage.cs
+msgid "World ranking"
+msgstr "Világranglista"
+
+#. {0} = place, {1} = before
+#: DealSides.cs
+msgid "#{0}, was #{1}"
+msgstr "#{0}, előtte #{1}"
+
+#: DealSides.cs
+msgid "Ranking points"
+msgstr "Rangsorpontok"
+
+#: DealSides.cs
+msgid "AWPers in their main team"
+msgstr "AWP-seik az alapkeretben"
+
+#: DealSides.cs
+msgid "Riflers in their main team"
+msgstr "Riflereik az alapkeretben"
+
+#: DealSides.cs
+msgid "Before that"
+msgstr "Azelőtt"
+
+#: DealSides.cs
+msgid "Latest signing"
+msgstr "Legutóbbi igazolás"
+
+#: DealSides.cs
+msgid "Latest sale"
+msgstr "Legutóbbi eladás"
+
+#. {0} = about
+#: DealSides.cs
+msgid "{0}, no fee"
+msgstr "{0}, díj nélkül"
 
 #: ErsHistory.cs PlayerInDepth.cs StatFilters.cs TacticResults.cs
 msgid "Whole career"
@@ -1768,10 +2353,6 @@ msgstr "pont"
 #: HallOfFame.cs
 msgid "rating"
 msgstr "értékelés"
-
-#: HallOfFame.cs StatisticsPage.cs TrainingOverview.cs
-msgid "Player"
-msgstr "Játékos"
 
 #. Choice in the options menu, at most 28 letters
 #. Column title, at most 10 letters
@@ -2310,6 +2891,61 @@ msgstr "nincs hely, {0}"
 #: Mail.cs
 msgid "Mail"
 msgstr "Levelek"
+
+#. Option in the menu
+#: Mail.cs
+msgid "New mail page"
+msgstr "Új „Levelek” oldal"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "Mail opens on an overview: what needs an answer, what is good to know, then your emails by day. Off: the game's own page."
+msgstr "A „Levelek” áttekintéssel nyílik: mi vár válaszra, mit jó tudni, majd a leveleid napok szerint. Ki: a játék saját oldala."
+
+#. Option in the menu
+#: Mail.cs
+msgid "Group tabs"
+msgstr "Csoportfülek"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "A tab for each group, such as Matches or Transfer news. Off: All, Inbox and Outbox."
+msgstr "Minden csoportnak külön fül, például Mérkőzések vagy Átigazolási hírek. Ki: Összes, Beérkezett és Elküldött."
+
+#. Option in the menu
+#: Mail.cs
+msgid "Good to know"
+msgstr "Jó tudni"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "Unread reports and contract reminders from the last 7 days, above the days."
+msgstr "Az elmúlt 7 nap olvasatlan jelentései és szerződés-emlékeztetői, a napok fölött."
+
+#. Option in the menu
+#: Mail.cs
+msgid "Badge counts"
+msgstr "A jelvény ezt számolja"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "To answer"
+msgstr "Válaszra vár"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "To answer and unread club emails"
+msgstr "Válaszra + olvasatlan klub"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "All unread"
+msgstr "Minden olvasatlan"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "The number beside Mail. Club emails include matches, your team and club finances."
+msgstr "A „Levelek” melletti szám. A klublevelek közé tartoznak a mérkőzések, a csapatod és a klub pénzügyei."
 
 #. Option in the menu
 #: Mail.cs
@@ -3277,10 +3913,6 @@ msgstr "Nyert Tier 2 trófeák érkezés óta"
 msgid "MVP awards won since joining"
 msgstr "Nyert MVP-díjak érkezés óta"
 
-#: NewsCard.cs NewsTexts.cs
-msgid "On loan"
-msgstr "Kölcsönben"
-
 #: NewsCard.cs
 msgid "New"
 msgstr "Új"
@@ -3292,11 +3924,6 @@ msgstr "Edző"
 #: NewsCard.cs Roster.cs
 msgid "On the bench"
 msgstr "A kispadon"
-
-#. {0} = news.Player!.Nick
-#: NewsCard.cs
-msgid "Without {0}"
-msgstr "{0} nélkül"
 
 #. {0} = end
 #: NewsCard.cs
@@ -3758,6 +4385,23 @@ msgstr "{0} {1} éves."
 msgid "{0} is {1} years old and plays {2}."
 msgstr "{0} {1} éves, posztja: {2}."
 
+#: OfferCard.cs
+msgid "Their offer"
+msgstr "Az ő ajánlatuk"
+
+#: OfferCard.cs
+msgid "Their price"
+msgstr "Az ő áruk"
+
+#: OfferCard.cs
+msgid "Our scout's estimate"
+msgstr "A felderítőnk becslése"
+
+#. {0} = paid.Day
+#: OfferCard.cs
+msgid "You paid, {0}"
+msgstr "Fizettél, {0}"
+
 #. {0} = budgets[i]
 #. {0} = budget.Name
 #: OptionTable.cs StopSkip.cs
@@ -3772,10 +4416,6 @@ msgstr "Szabály"
 #: Options.cs
 msgid "Ask me"
 msgstr "Kérdezz meg"
-
-#: Options.cs
-msgid "Decline"
-msgstr "Elutasítás"
 
 #: Options.cs
 msgid "Monthly raise"
@@ -4179,10 +4819,6 @@ msgstr "Évek"
 msgid "{0}: career"
 msgstr "{0}: karrier"
 
-#: PlayerCareer.cs
-msgid "Career"
-msgstr "Karrier"
-
 #. Option in the menu
 #: PlayerCareer.cs
 msgid "Player career"
@@ -4210,10 +4846,6 @@ msgstr "Még nem nyert semmit. Ez az oldal az éves top 20-as helyezéseket, az 
 #: PlayerCareer.cs
 msgid "Retired"
 msgstr "Visszavonult"
-
-#: PlayerCareer.cs StatisticsPage.cs
-msgid "Age"
-msgstr "Kor"
 
 #: PlayerCareer.cs TeamPage.cs
 msgid "Country"
@@ -4556,11 +5188,15 @@ msgstr "HLTV-hez közelebbi értékelés"
 msgid "On Squad instead of KDA, on player, match and statistics pages, and for MVPs and the yearly top 20. Morale and prices keep using the game's own rating."
 msgstr "A „Keret” oldalon a KDA helyett, a játékosok, a mérkőzések és a statisztikák oldalain, valamint az MVP-knél és az éves top 20-nál. A morál és az árak továbbra is a játék saját értékelését használják."
 
-#. Heading
-#. Column title
-#: Plugin.cs TeamPage.cs
-msgid "World ranking"
-msgstr "Világranglista"
+#. Option in the menu
+#: Plugin.cs
+msgid "Market value on player pages"
+msgstr "Piaci érték a játékosok oldalán"
+
+#. Explanation under an option
+#: Plugin.cs
+msgid "The price from the Transfer tab, also on the Attributes tab and at the top of Career. It is a question mark if your scout can't judge the player."
+msgstr "Az „Átigazolás” fülön látható ár a „Tulajdonságok” fülön és a „Karrier” tetején is megjelenik. Kérdőjel látszik, ha a felderítőd nem tudja megítélni a játékost."
 
 #. Option in the menu
 #: Plugin.cs
@@ -6603,10 +7239,6 @@ msgid "Declines fast: {0} or worse in a month"
 msgstr "Gyorsan csökken: havi {0} vagy rosszabb"
 
 #: TrainingPage.cs TrainingPlayers.cs
-msgid "Value"
-msgstr "Érték"
-
-#: TrainingPage.cs TrainingPlayers.cs
 msgid "For the role"
 msgstr "A szerephez"
 
@@ -6681,10 +7313,6 @@ msgstr "Még nincsenek játékosaid."
 #: TrainingPlayers.cs
 msgid "Starters"
 msgstr "Kezdők"
-
-#: TrainingPlayers.cs
-msgid "Bench"
-msgstr "Kispad"
 
 #: TrainingPlayers.cs
 msgid "Tips"

@@ -779,6 +779,263 @@ msgstr "Основний склад зареєстровано на турнір
 msgid "exact contract dates after loans"
 msgstr "точні дати контрактів після оренди"
 
+#: MailBadge.cs
+msgid "the mail badge"
+msgstr "значок пошти"
+
+#: MailFacts.cs
+msgid "mail groups"
+msgstr "групи листів"
+
+#: MailPage.cs
+msgid "Delete emails"
+msgstr "Видалити листи"
+
+#. {0} = selected.Count
+#: MailPage.cs
+msgid "Delete 1 email?"
+msgid_plural "Delete {0} emails?"
+msgstr[0] "Видалити {0} лист?"
+msgstr[1] "Видалити {0} листи?"
+msgstr[2] "Видалити {0} листів?"
+
+#: MailWindow.cs
+msgid "the new Mail page"
+msgstr "нова сторінка «Пошта»"
+
+#: MailWindowDraw.cs
+msgid "All"
+msgstr "Усі"
+
+#: MailWindowDraw.cs
+msgid "To answer"
+msgstr "На відповідь"
+
+#: MailWindowDraw.cs
+msgid "Matches"
+msgstr "Матчі"
+
+#: MailWindowDraw.cs
+msgid "My team"
+msgstr "Моя команда"
+
+#: MailWindowDraw.cs
+msgid "Club & money"
+msgstr "Клуб і гроші"
+
+#: MailWindowDraw.cs
+msgid "Transfer news"
+msgstr "Новини трансферів"
+
+#: MailWindowDraw.cs
+msgid "Awards & rankings"
+msgstr "Нагороди й рейтинги"
+
+#: MailWindowDraw.cs
+msgid "Sent"
+msgstr "Надіслані"
+
+#: MailWindowDraw.cs
+msgid "Inbox"
+msgstr "Вхідні"
+
+#: MailWindowDraw.cs
+msgid "Outbox"
+msgstr "Вихідні"
+
+#: MailWindowDraw.cs
+msgid "Good to know"
+msgstr "Варто знати"
+
+#: MailWindowDraw.cs
+msgid "Your club"
+msgstr "Ваш клуб"
+
+#: MailWindowDraw.cs
+msgid "World news"
+msgstr "Новини світу"
+
+#. {0} = page.Days.Sum(d => d.Items.Count)
+#: MailWindowDraw.cs
+msgid "{0} found"
+msgstr "Знайдено: {0}"
+
+#. {0} = page.All.Count(i => i.Unread)
+#. {0} = unread
+#. {0} = day.Unread
+#: MailWindowDraw.cs
+msgid "{0} unread"
+msgstr "Непрочитано: {0}"
+
+#: MailWindowDraw.cs
+msgid "Search results"
+msgstr "Результати пошуку"
+
+#: MailWindowDraw.cs
+msgid "Read this month"
+msgstr "Прочитати весь місяць"
+
+#: MailWindowDraw.cs
+msgid "Delete this month"
+msgstr "Видалити за цей місяць"
+
+#: MailWindowDraw.cs
+msgid "Read this day"
+msgstr "Прочитати весь день"
+
+#: MailWindowDraw.cs
+msgid "Delete this day"
+msgstr "Видалити за цей день"
+
+#. {0} = rows.Count(i => i.Unread)
+#: MailWindowDraw.cs
+msgid "Read all {0}"
+msgstr "Прочитати всі: {0}"
+
+#. {0} = rows.Count
+#: MailWindowDraw.cs
+msgid "Delete all {0}"
+msgstr "Видалити всі: {0}"
+
+#: MailWindowDraw.cs
+msgid "Nothing here."
+msgstr "Тут порожньо."
+
+#: MailWindowDraw.cs
+msgid "Read them in a row"
+msgstr "Читати поспіль"
+
+#. {0} = club.Length, {1} = day.Above
+#. {0} = before.Rows.Count, {1} = before.Above
+#: MailWindowDraw.cs
+msgid "{0} here, {1} above"
+msgstr "Тут: {0}, вище: {1}"
+
+#: MailWindowDraw.cs
+msgid "All of this day's emails are above."
+msgstr "Усі листи цього дня — вище."
+
+#: MailWindowDraw.cs
+msgid "No emails."
+msgstr "Листів немає."
+
+#. {0} = DayName(before.Start)
+#: MailWindowDraw.cs
+msgid "Yesterday: {0}"
+msgstr "Учора: {0}"
+
+#. {0} = of.Above
+#: MailWindowDraw.cs
+msgid "{0} above"
+msgstr "Вище: {0}"
+
+#: MailWindowDraw.cs
+msgid "The next day starts once these are answered"
+msgstr "Наступний день почнеться, коли ви відповісте на ці листи"
+
+#. {0} = items.Count - 5
+#: MailWindowDraw.cs
+msgid "{0} more to answer"
+msgstr "Ще на відповідь: {0}"
+
+#. {0} = items.Count
+#. {0} = day.Waiting
+#: MailWindowDraw.cs
+msgid "{0} to answer"
+msgstr "На відповідь: {0}"
+
+#: MailWindowDraw.cs
+msgid "Unread from the last 7 days"
+msgstr "Непрочитані за останні 7 днів"
+
+#. {0} = day.Club
+#: MailWindowDraw.cs
+msgid "{0} club"
+msgstr "Клуб: {0}"
+
+#. {0} = day.News
+#: MailWindowDraw.cs
+msgid "{0} news"
+msgstr "Новини: {0}"
+
+#: MailWindowDraw.cs
+msgid "Older"
+msgstr "Раніше"
+
+#. {0} = month.Start
+#: MailWindowDraw.cs
+msgid "Rest of {0}"
+msgstr "Решта за {0}"
+
+#. {0} = CountOf(page.All.Count), {1} = page.All.Count(i => i.Unread)
+#: MailWindowDraw.cs
+msgid "{0}, {1} unread. The game keeps the latest 500 and deletes the oldest."
+msgstr "{0}, непрочитаних: {1}. Гра зберігає останні 500 і видаляє найстаріші."
+
+#: MailWindowDraw.cs
+msgid "Overview"
+msgstr "Огляд"
+
+#: MailWindowDraw.cs
+msgid "Previous"
+msgstr "Попередній"
+
+#: MailWindowDraw.cs
+msgid "Next"
+msgstr "Наступний"
+
+#: MailWindowDraw.cs
+msgid "Next to answer"
+msgstr "Наступний на відповідь"
+
+#. {0} = deals.Count
+#: MailWindowDraw.cs
+msgid "1 deal"
+msgid_plural "{0} deals"
+msgstr[0] "{0} угода"
+msgstr[1] "{0} угоди"
+msgstr[2] "{0} угод"
+
+#. {0} = count, {1} = biggest
+#: MailWindowDraw.cs
+msgid "{0}, biggest ${1}"
+msgstr "{0}, найбільша: ${1}"
+
+#. {0} = price
+#: MailWindowDraw.cs
+msgid "${0} offered"
+msgstr "пропонують ${0}"
+
+#. {0} = new DateTime(tournament.DateStart.Ticks), {1} = tournament.PrizeFund
+#: MailWindowDraw.cs
+msgid "Starts {0}, prize pool ${1}"
+msgstr "Старт {0}, призовий фонд ${1}"
+
+#. {0} = fine
+#: MailWindowDraw.cs
+msgid "A claim of ${0}"
+msgstr "Позов на ${0}"
+
+#. {0} = count
+#: MailWindowDraw.cs
+msgid "1 email"
+msgid_plural "{0} emails"
+msgstr[0] "{0} лист"
+msgstr[1] "{0} листи"
+msgstr[2] "{0} листів"
+
+#: MailWindowDraw.cs PanelTimeline.cs
+msgid "Today"
+msgstr "Сьогодні"
+
+#: MarketValue.cs
+msgid "the market value on a player's page"
+msgstr "ринкова ціна на сторінці гравця"
+
+#: MarketValue.cs
+msgid "Market value"
+msgstr "Ринкова ціна"
+
 #: MatchPanels.cs
 msgid "panels before a match"
 msgstr "панелі перед матчем"
@@ -993,6 +1250,10 @@ msgstr "спонсори завжди підписують"
 msgid "news as articles"
 msgstr "новини у вигляді статей"
 
+#: OfferPages.cs OfferWindow.cs
+msgid "offers on their own page"
+msgstr "пропозиції на окремій сторінці"
+
 #: Offers.cs
 msgid "transfers and contracts"
 msgstr "трансфери та контракти"
@@ -1080,10 +1341,6 @@ msgstr "Графік з'явиться, щойно буде два резуль�
 #: PanelLists.cs
 msgid "Search"
 msgstr "Пошук"
-
-#: PanelTimeline.cs
-msgid "Today"
-msgstr "Сьогодні"
 
 #: People.cs
 msgid "no injuries"

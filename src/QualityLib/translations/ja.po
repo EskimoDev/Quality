@@ -775,6 +775,257 @@ msgstr "メインスカッドを{0}に登録"
 msgid "exact contract dates after loans"
 msgstr "ローン後の正確な契約日"
 
+#: MailBadge.cs
+msgid "the mail badge"
+msgstr "メールのバッジ"
+
+#: MailFacts.cs
+msgid "mail groups"
+msgstr "メールのグループ分け"
+
+#: MailPage.cs
+msgid "Delete emails"
+msgstr "メールを削除"
+
+#. {0} = selected.Count
+#: MailPage.cs
+msgid "Delete 1 email?"
+msgid_plural "Delete {0} emails?"
+msgstr[0] "メール{0}件を削除？"
+
+#: MailWindow.cs
+msgid "the new Mail page"
+msgstr "新しい「メール」ページ"
+
+#: MailWindowDraw.cs
+msgid "All"
+msgstr "すべて"
+
+#: MailWindowDraw.cs
+msgid "To answer"
+msgstr "要回答"
+
+#: MailWindowDraw.cs
+msgid "Matches"
+msgstr "試合"
+
+#: MailWindowDraw.cs
+msgid "My team"
+msgstr "マイチーム"
+
+#: MailWindowDraw.cs
+msgid "Club & money"
+msgstr "クラブと財務"
+
+#: MailWindowDraw.cs
+msgid "Transfer news"
+msgstr "移籍ニュース"
+
+#: MailWindowDraw.cs
+msgid "Awards & rankings"
+msgstr "表彰・ランキング"
+
+#: MailWindowDraw.cs
+msgid "Sent"
+msgstr "送信済み"
+
+#: MailWindowDraw.cs
+msgid "Inbox"
+msgstr "受信箱"
+
+#: MailWindowDraw.cs
+msgid "Outbox"
+msgstr "送信箱"
+
+#: MailWindowDraw.cs
+msgid "Good to know"
+msgstr "知っておきたい"
+
+#: MailWindowDraw.cs
+msgid "Your club"
+msgstr "自クラブ"
+
+#: MailWindowDraw.cs
+msgid "World news"
+msgstr "世界のニュース"
+
+#. {0} = page.Days.Sum(d => d.Items.Count)
+#: MailWindowDraw.cs
+msgid "{0} found"
+msgstr "{0}件ヒット"
+
+#. {0} = page.All.Count(i => i.Unread)
+#. {0} = unread
+#. {0} = day.Unread
+#: MailWindowDraw.cs
+msgid "{0} unread"
+msgstr "未読{0}件"
+
+#: MailWindowDraw.cs
+msgid "Search results"
+msgstr "検索結果"
+
+#: MailWindowDraw.cs
+msgid "Read this month"
+msgstr "今月分を既読にする"
+
+#: MailWindowDraw.cs
+msgid "Delete this month"
+msgstr "今月分を削除"
+
+#: MailWindowDraw.cs
+msgid "Read this day"
+msgstr "この日を既読にする"
+
+#: MailWindowDraw.cs
+msgid "Delete this day"
+msgstr "この日を削除"
+
+#. {0} = rows.Count(i => i.Unread)
+#: MailWindowDraw.cs
+msgid "Read all {0}"
+msgstr "{0}件すべて既読"
+
+#. {0} = rows.Count
+#: MailWindowDraw.cs
+msgid "Delete all {0}"
+msgstr "{0}件すべて削除"
+
+#: MailWindowDraw.cs
+msgid "Nothing here."
+msgstr "何もありません。"
+
+#: MailWindowDraw.cs
+msgid "Read them in a row"
+msgstr "続けて読む"
+
+#. {0} = club.Length, {1} = day.Above
+#. {0} = before.Rows.Count, {1} = before.Above
+#: MailWindowDraw.cs
+msgid "{0} here, {1} above"
+msgstr "ここに{0}件、上に{1}件"
+
+#: MailWindowDraw.cs
+msgid "All of this day's emails are above."
+msgstr "この日のメールはすべて上にあります。"
+
+#: MailWindowDraw.cs
+msgid "No emails."
+msgstr "メールなし。"
+
+#. {0} = DayName(before.Start)
+#: MailWindowDraw.cs
+msgid "Yesterday: {0}"
+msgstr "昨日: {0}"
+
+#. {0} = of.Above
+#: MailWindowDraw.cs
+msgid "{0} above"
+msgstr "上に{0}件"
+
+#: MailWindowDraw.cs
+msgid "The next day starts once these are answered"
+msgstr "以下に回答すると次の日に進みます"
+
+#. {0} = items.Count - 5
+#: MailWindowDraw.cs
+msgid "{0} more to answer"
+msgstr "要回答があと{0}件"
+
+#. {0} = items.Count
+#. {0} = day.Waiting
+#: MailWindowDraw.cs
+msgid "{0} to answer"
+msgstr "要回答{0}件"
+
+#: MailWindowDraw.cs
+msgid "Unread from the last 7 days"
+msgstr "直近7日間の未読"
+
+#. {0} = day.Club
+#: MailWindowDraw.cs
+msgid "{0} club"
+msgstr "クラブ{0}件"
+
+#. {0} = day.News
+#: MailWindowDraw.cs
+msgid "{0} news"
+msgstr "ニュース{0}件"
+
+#: MailWindowDraw.cs
+msgid "Older"
+msgstr "それ以前"
+
+#. {0} = month.Start
+#: MailWindowDraw.cs
+msgid "Rest of {0}"
+msgstr "{0}の残り"
+
+#. {0} = CountOf(page.All.Count), {1} = page.All.Count(i => i.Unread)
+#: MailWindowDraw.cs
+msgid "{0}, {1} unread. The game keeps the latest 500 and deletes the oldest."
+msgstr "{0}、未読{1}件。ゲームは最新の500件を保持し、古いものから削除します。"
+
+#: MailWindowDraw.cs
+msgid "Overview"
+msgstr "一覧"
+
+#: MailWindowDraw.cs
+msgid "Previous"
+msgstr "前へ"
+
+#: MailWindowDraw.cs
+msgid "Next"
+msgstr "次へ"
+
+#: MailWindowDraw.cs
+msgid "Next to answer"
+msgstr "次の要回答"
+
+#. {0} = deals.Count
+#: MailWindowDraw.cs
+msgid "1 deal"
+msgid_plural "{0} deals"
+msgstr[0] "{0}件の取引"
+
+#. {0} = count, {1} = biggest
+#: MailWindowDraw.cs
+msgid "{0}, biggest ${1}"
+msgstr "{0}、最高額${1}"
+
+#. {0} = price
+#: MailWindowDraw.cs
+msgid "${0} offered"
+msgstr "オファー${0}"
+
+#. {0} = new DateTime(tournament.DateStart.Ticks), {1} = tournament.PrizeFund
+#: MailWindowDraw.cs
+msgid "Starts {0}, prize pool ${1}"
+msgstr "{0}開始、賞金総額${1}"
+
+#. {0} = fine
+#: MailWindowDraw.cs
+msgid "A claim of ${0}"
+msgstr "請求額${0}"
+
+#. {0} = count
+#: MailWindowDraw.cs
+msgid "1 email"
+msgid_plural "{0} emails"
+msgstr[0] "メール{0}件"
+
+#: MailWindowDraw.cs PanelTimeline.cs
+msgid "Today"
+msgstr "今日"
+
+#: MarketValue.cs
+msgid "the market value on a player's page"
+msgstr "選手ページの市場価格"
+
+#: MarketValue.cs
+msgid "Market value"
+msgstr "市場価格"
+
 #: MatchPanels.cs
 msgid "panels before a match"
 msgstr "試合前のパネル"
@@ -987,6 +1238,10 @@ msgstr "スポンサーが必ず契約する"
 msgid "news as articles"
 msgstr "ニュースの記事表示"
 
+#: OfferPages.cs OfferWindow.cs
+msgid "offers on their own page"
+msgstr "オファー専用ページ"
+
 #: Offers.cs
 msgid "transfers and contracts"
 msgstr "移籍と契約"
@@ -1074,10 +1329,6 @@ msgstr "結果が2つそろうとグラフが表示されます。"
 #: PanelLists.cs
 msgid "Search"
 msgstr "検索"
-
-#: PanelTimeline.cs
-msgid "Today"
-msgstr "今日"
 
 #: People.cs
 msgid "no injuries"

@@ -30,7 +30,7 @@ msgid "average {0}"
 msgstr "ortalama {0}"
 
 #. Below a number, keep it short
-#: Averages.cs CareerCard.cs Home.cs MvpCard.cs PlayerInDepth.cs StatFilters.cs TopPlayerCards.cs
+#: Averages.cs CareerCard.cs DealSides.cs Home.cs MvpCard.cs PlayerInDepth.cs StatFilters.cs TopPlayerCards.cs
 msgid "EMTV rating"
 msgstr "EMTV reytingi"
 
@@ -159,10 +159,12 @@ msgstr[1] "{0} sezon"
 #. {0} = season.Maps ?? 0
 #. {0} = best.Maps
 #. {0} = maps
+#. {0} = played.Maps
+#. {0} = stats.Maps
 #. {0} = season.All.Maps
 #. {0} = n
 #. {0} = award.Maps
-#: CareerCard.cs CareerEmails.cs HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs TopPlayerCards.cs
+#: CareerCard.cs CareerEmails.cs DealSides.cs HallPlayer.cs PlayerStatisticsTab.cs StatFilters.cs TopPlayerCards.cs
 msgid "1 map"
 msgid_plural "{0} maps"
 msgstr[0] "{0} harita"
@@ -263,7 +265,7 @@ msgstr "Kayıt başlangıcı: {0}."
 msgid "Loan until {0}"
 msgstr "Kira bitişi: {0}"
 
-#: CareerCard.cs
+#: CareerCard.cs DealPage.cs DealSides.cs
 msgid "Loan"
 msgstr "Kiralık"
 
@@ -277,13 +279,16 @@ msgstr "başlangıç {0}"
 
 #. {0} = stay.To
 #. {0} = p.To
+#. {0} = until
+#. {0} = last
 #. {0} = end
-#: CareerCard.cs NewsCard.cs
+#: CareerCard.cs DealPage.cs DealSides.cs NewsCard.cs
 msgid "until {0}"
 msgstr "sonu: {0}"
 
 #. {0} = joined
-#: CareerCard.cs
+#. {0} = deal.Date
+#: CareerCard.cs DealSides.cs
 msgid "from {0}"
 msgstr "başı: {0}"
 
@@ -319,13 +324,14 @@ msgstr[0] "{1}: {0} sezon"
 msgstr[1] "{1}: {0} sezon"
 
 #. {0} = large, {1} = total
+#. {0} = most, {1} = rows.Count
 #. {0} = (double)m.Won / m.Played, {1} = m.Played
 #. {0} = (double)map.Won / map.Played, {1} = map.Played
 #. {0} = m.Value.Won, {1} = m.Value.Played
 #. {0} = (double)part.Won / part.Played, {1} = part.Played
 #. {0} = _open + 1, {1} = pages
 #. {0} = plan.Count, {1} = Training.PlanSize
-#: CareerCard.cs Home.cs MatchReport.cs StatisticsPage.cs TacticResults.cs TrainingPlayers.cs
+#: CareerCard.cs DealSides.cs Home.cs MatchReport.cs StatisticsPage.cs TacticResults.cs TrainingPlayers.cs
 msgid "{0} of {1}"
 msgstr "{0} / {1}"
 
@@ -817,13 +823,13 @@ msgstr "Takım"
 
 #. Choice in the options menu, at most 28 letters
 #. Button, at most 28 letters
-#: Cheats.cs ContractWindow.cs Tournaments.cs TrainingOverview.cs
+#: Cheats.cs ContractWindow.cs DealPage.cs DealSides.cs Tournaments.cs TrainingOverview.cs
 msgid "Main team"
 msgstr "Ana takım"
 
 #. Choice in the options menu, at most 28 letters
 #. Button, at most 28 letters
-#: Cheats.cs ContractWindow.cs Tournaments.cs TrainingPlayers.cs
+#: Cheats.cs ContractWindow.cs DealPage.cs DealSides.cs Tournaments.cs TrainingPlayers.cs
 msgid "Academy"
 msgstr "Akademi"
 
@@ -862,7 +868,7 @@ msgstr[0] "{0}: {1} personelin becerileri en üst düzeyde."
 msgstr[1] "{0}: {1} personelin becerileri en üst düzeyde."
 
 #. Option in the menu
-#: Cheats.cs
+#: Cheats.cs DealSides.cs
 msgid "Morale"
 msgstr "Moral"
 
@@ -1054,7 +1060,7 @@ msgstr "Önce bir kariyer yükleyin."
 #. Option in the menu
 #. Name of a page in the menu, at most 22 letters
 #. Title of a window
-#: ComingUp.cs ContractWindow.cs
+#: ComingUp.cs ContractWindow.cs DealPage.cs
 msgid "Contracts"
 msgstr "Sözleşmeler"
 
@@ -1188,11 +1194,11 @@ msgstr "“Sözleşmeler”, öğreticiden sonra, günler arasında kulüp sayfa
 
 #. {0} = m
 #. {0} = MonthsLeft
-#. {0} = n
 #. {0} = months
+#. {0} = n
 #. Choice in the options menu, at most 28 letters
 #. {0} = v
-#: Contracts.cs ContractWindow.cs OptionTable.cs Roster.cs StopSkip.cs
+#: Contracts.cs ContractWindow.cs DealSides.cs OptionTable.cs Roster.cs StopSkip.cs
 msgid "1 month"
 msgid_plural "{0} months"
 msgstr[0] "{0} ay"
@@ -1202,7 +1208,7 @@ msgstr[1] "{0} ay"
 msgid "Same as now"
 msgstr "Şimdikiyle aynı"
 
-#: ContractWindow.cs NewsCard.cs
+#: ContractWindow.cs DealPage.cs NewsCard.cs OfferCard.cs PlayerCareer.cs
 msgid "Market value"
 msgstr "Piyasa değeri"
 
@@ -1415,7 +1421,7 @@ msgstr "analist"
 msgid "PR manager"
 msgstr "PR yöneticisi"
 
-#: Contracts.cs
+#: Contracts.cs DealPage.cs
 msgid "CFO"
 msgstr "Mali işler direktörü"
 
@@ -1430,6 +1436,585 @@ msgstr "etkinlik yöneticisi"
 #: Contracts.cs
 msgid "CEO"
 msgstr "CEO"
+
+#. {0} = club
+#: Deal.cs
+msgid "{0} offer, loan fee"
+msgstr "{0}: kiralama ücreti teklifi"
+
+#. {0} = club
+#: Deal.cs
+msgid "{0} offer"
+msgstr "{0} teklifi"
+
+#. {0} = club
+#: Deal.cs
+msgid "{0} ask, loan fee"
+msgstr "{0}: istenen kiralama ücreti"
+
+#. {0} = club
+#: Deal.cs
+msgid "{0} ask"
+msgstr "{0}: istenen"
+
+#: Deal.cs
+msgid "exactly the market value"
+msgstr "tam piyasa değeri kadar"
+
+#. {0} = apart
+#: Deal.cs
+msgid "${0} below market value"
+msgstr "piyasa değerinin ${0} altında"
+
+#. {0} = apart
+#: Deal.cs
+msgid "${0} above market value"
+msgstr "piyasa değerinin ${0} üstünde"
+
+#. Option in the menu
+#: DealPage.cs
+msgid "Offers on their own page"
+msgstr "Teklifler ayrı sayfada"
+
+#. Explanation under an option
+#: DealPage.cs
+msgid "Transfer emails and the button on a player's page open a page with the player, the talks and what the deal changes. The email compares the sum with the market value. Turn it off to get the game's own window and email back."
+msgstr "Transfer e-postaları ve oyuncu sayfasındaki düğme; oyuncuyu, görüşmeleri ve anlaşmanın neyi değiştirdiğini gösteren bir sayfa açar. E-posta, tutarı piyasa değeriyle karşılaştırır. Oyunun kendi penceresine ve e-postasına dönmek için kapatın."
+
+#: DealPage.cs
+msgid "Transfer offer"
+msgstr "Transfer teklifi"
+
+#. {0} = player.Nick
+#: DealPage.cs
+msgid "Transfer offer for {0}"
+msgstr "Transfer teklifi: {0}"
+
+#. {0} = player.Nick
+#: DealPage.cs
+msgid "Your offer for {0}"
+msgstr "Teklifiniz: {0}"
+
+#. Explanation
+#: DealPage.cs
+msgid "There is no open offer here now."
+msgstr "Şu anda burada açık teklif yok."
+
+#: DealPage.cs
+msgid "What changes"
+msgstr "Neler değişir"
+
+#: DealPage.cs
+msgid "with the deals already agreed"
+msgstr "yapılmış anlaşmalar dahil"
+
+#: DealPage.cs
+msgid "The offer"
+msgstr "Teklif"
+
+#: DealPage.cs DealSides.cs
+msgid "Their answer"
+msgstr "Onların yanıtı"
+
+#: DealPage.cs
+msgid "New offer"
+msgstr "Yeni teklif"
+
+#: DealPage.cs
+msgid "Offers so far"
+msgstr "Önceki teklifler"
+
+#: DealPage.cs
+msgid "None yet. This is the first one."
+msgstr "Henüz yok. Bu ilk teklif."
+
+#: DealPage.cs
+msgid "Your offer"
+msgstr "Teklifiniz"
+
+#: DealPage.cs
+msgid "Your answer"
+msgstr "Yanıtınız"
+
+#: DealPage.cs
+msgid "Send"
+msgstr "Gönder"
+
+#: DealPage.cs Options.cs
+msgid "Decline"
+msgstr "Reddet"
+
+#. {0} = bidder.Name
+#: DealPage.cs
+msgid "If you decline, {0} won't deal with you for a while."
+msgstr "Reddederseniz şu kulüp bir süre sizinle anlaşma yapmaz: {0}."
+
+#: DealPage.cs
+msgid "Buyer"
+msgstr "Alıcı"
+
+#: DealPage.cs
+msgid "Seller"
+msgstr "Satıcı"
+
+#. {0} = place
+#: DealPage.cs
+msgid "Buyer, ranked #{0}"
+msgstr "Alıcı, sıralama #{0}"
+
+#. {0} = place
+#: DealPage.cs
+msgid "Seller, ranked #{0}"
+msgstr "Satıcı, sıralama #{0}"
+
+#: DealPage.cs
+msgid "Your offer, loan fee"
+msgstr "Kiralama ücretiniz"
+
+#: DealPage.cs
+msgid "Scout's estimate"
+msgstr "Gözlemcinin tahmini"
+
+#. {0} = paid.Day.Year
+#: DealPage.cs
+msgid "You paid in {0}"
+msgstr "{0} yılında ödediğiniz"
+
+#: DealPage.cs OfferCard.cs
+msgid "Your last offer"
+msgstr "Son teklifiniz"
+
+#: DealPage.cs
+msgid "You have no scout."
+msgstr "Gözlemciniz yok."
+
+#: DealPage.cs
+msgid "You have no CFO."
+msgstr "CFO'nuz yok."
+
+#: DealPage.cs
+msgid "Find one"
+msgstr "Bul"
+
+#: DealPage.cs
+msgid "Scout"
+msgstr "Gözlemci"
+
+#: DealPage.cs
+msgid "Loan fee"
+msgstr "Kiralama ücreti"
+
+#: DealPage.cs
+msgid "Fee"
+msgstr "Ücret"
+
+#: DealPage.cs
+msgid "Transfer date"
+msgstr "Transfer tarihi"
+
+#: DealPage.cs
+msgid "Contract type"
+msgstr "Sözleşme türü"
+
+#. {0} = form.MinLoanMonths, {1} = form.MaxLoanMonths
+#: DealPage.cs
+msgid "Months, {0} to {1}"
+msgstr "Ay, {0}–{1} arası"
+
+#: DealPage.cs
+msgid "Joins"
+msgstr "Katılacağı takım"
+
+#: DealPage.cs
+msgid "Full time"
+msgstr "Tam zamanlı"
+
+#: DealPage.cs
+msgid "Fill in their price"
+msgstr "Onların fiyatını yaz"
+
+#: DealPage.cs
+msgid "Send with the fee unchanged to accept."
+msgstr "Kabul etmek için ücreti değiştirmeden “Gönder”e basın."
+
+#: DealPage.cs
+msgid "Change the fee to make a counter-offer."
+msgstr "Karşı teklif yapmak için ücreti değiştirin."
+
+#: DealPage.cs
+msgid "Type a fee."
+msgstr "Bir ücret yazın."
+
+#. {0} = deal.Form.MinLoanMonths, {1} = deal.Form.MaxLoanMonths
+#: DealPage.cs
+msgid "Type how long the loan is, from {0} to {1} months."
+msgstr "Kiralama süresini yazın: {0} ile {1} ay arası."
+
+#: DealPage.cs
+msgid "The club answers by email."
+msgstr "Kulüp e-postayla yanıt verir."
+
+#: DealPage.cs
+msgid "Send makes a counter-offer."
+msgstr "“Gönder” karşı teklif yapar."
+
+#. {0} = apart
+#: DealPage.cs
+msgid "${0} above their offer. Send makes a counter-offer."
+msgstr "Tekliflerinin ${0} üstünde. “Gönder” karşı teklif yapar."
+
+#. {0} = apart
+#: DealPage.cs
+msgid "${0} below their offer. Send makes a counter-offer."
+msgstr "Tekliflerinin ${0} altında. “Gönder” karşı teklif yapar."
+
+#: DealPage.cs
+msgid "This is their price."
+msgstr "Bu onların fiyatı."
+
+#. {0} = apart
+#: DealPage.cs
+msgid "${0} below their price."
+msgstr "Fiyatlarının ${0} altında."
+
+#. {0} = apart
+#: DealPage.cs
+msgid "${0} above their price."
+msgstr "Fiyatlarının ${0} üstünde."
+
+#: DealPage.cs
+msgid "The same as your last offer."
+msgstr "Son teklifinizle aynı."
+
+#. {0} = last
+#: DealPage.cs
+msgid "${0} above your last offer."
+msgstr "Son teklifinizden ${0} fazla."
+
+#. {0} = -last
+#: DealPage.cs
+msgid "${0} below your last offer."
+msgstr "Son teklifinizden ${0} az."
+
+#: DealSides.cs
+msgid "Club"
+msgstr "Kulüp"
+
+#. {0} = mine.Name
+#: DealSides.cs
+msgid "At {0} since"
+msgstr "{0}: geliş tarihi"
+
+#: DealSides.cs
+msgid "There since"
+msgstr "Oraya geliş tarihi"
+
+#. Column title, at most 11 letters
+#: DealSides.cs
+msgid "Contract to"
+msgstr "Sözl. bitiş"
+
+#: DealSides.cs
+msgid "Time left"
+msgstr "Kalan süre"
+
+#: DealSides.cs
+msgid "Wage"
+msgstr "Maaş"
+
+#. {0} = player.Salary
+#: DealSides.cs
+msgid "${0} a month"
+msgstr "Ayda ${0}"
+
+#: DealSides.cs
+msgid "not known to you"
+msgstr "bilmiyorsunuz"
+
+#. {0} = FormDays, which is 90
+#. Column title, at most 11 letters
+#: DealSides.cs
+msgid "Last {0} days"
+msgstr "Son {0} gün"
+
+#: DealSides.cs PlayerCareer.cs
+msgid "Career"
+msgstr "Kariyer"
+
+#: DealSides.cs
+msgid "Career earnings"
+msgstr "Kariyer kazancı"
+
+#: DealSides.cs
+msgid "still reading"
+msgstr "hâlâ okunuyor"
+
+#: DealSides.cs
+msgid "No maps yet"
+msgstr "Henüz harita yok"
+
+#. {0} = nick
+#: DealSides.cs
+msgid "If {0} goes"
+msgstr "{0} giderse"
+
+#. {0} = nick
+#: DealSides.cs
+msgid "If {0} stays"
+msgstr "{0} kalırsa"
+
+#. {0} = nick
+#: DealSides.cs
+msgid "If {0} comes"
+msgstr "{0} gelirse"
+
+#: DealSides.cs
+msgid "If you don't bid"
+msgstr "Teklif vermezseniz"
+
+#: DealSides.cs
+msgid "If you decline"
+msgstr "Reddederseniz"
+
+#: DealSides.cs
+msgid "as today"
+msgstr "bugünkü gibi"
+
+#: DealSides.cs
+msgid "Transfer budget"
+msgstr "Transfer bütçesi"
+
+#: DealSides.cs NewsCard.cs NewsTexts.cs
+msgid "On loan"
+msgstr "Kiralık"
+
+#: DealSides.cs
+msgid "Stays"
+msgstr "Kalır"
+
+#: DealSides.cs
+msgid "the contract is the same"
+msgstr "sözleşme aynı kalır"
+
+#: DealSides.cs
+msgid "Here on loan"
+msgstr "Kiralık gelir"
+
+#: DealSides.cs
+msgid "Monthly wages"
+msgstr "Aylık maaşlar"
+
+#. {0} = deal.Player.Salary
+#: DealSides.cs
+msgid "${0} less"
+msgstr "${0} daha az"
+
+#. {0} = now.Wages
+#: DealSides.cs
+msgid "${0} + wage"
+msgstr "${0} + maaş"
+
+#: DealSides.cs
+msgid "agreed later"
+msgstr "sonra kararlaştırılır"
+
+#. {0} = nick
+#: DealSides.cs
+msgid "With {0}"
+msgstr "{0} ile"
+
+#. {0} = nick
+#. {0} = news.Player!.Nick
+#: DealSides.cs NewsCard.cs
+msgid "Without {0}"
+msgstr "{0} olmadan"
+
+#. {0} = move
+#: DealSides.cs
+msgid "leaves around {0}"
+msgstr "ayrılış: yaklaşık {0}"
+
+#. {0} = move
+#: DealSides.cs
+msgid "arrives around {0}"
+msgstr "geliş: yaklaşık {0}"
+
+#. {0} = start
+#: DealSides.cs
+msgid "starts on {0}"
+msgstr "başlangıç: {0}"
+
+#: DealSides.cs
+msgid "What comes next"
+msgstr "Sırada ne var"
+
+#: DealSides.cs
+msgid "Contract talks"
+msgstr "Sözleşme görüşmesi"
+
+#: DealSides.cs
+msgid "Talks stopped"
+msgstr "Görüşmeler durdu"
+
+#: DealSides.cs
+msgid "with this club, for a while"
+msgstr "bu kulüple, bir süreliğine"
+
+#: DealSides.cs
+msgid "by email, in the next days"
+msgstr "e-postayla, birkaç gün içinde"
+
+#: DealSides.cs
+msgid "Nothing changes"
+msgstr "Hiçbir şey değişmez"
+
+#: DealSides.cs
+msgid "once the club agrees"
+msgstr "kulüp anlaşmayı kabul edince"
+
+#: DealSides.cs
+msgid "Talks end"
+msgstr "Görüşmeler biter"
+
+#: DealSides.cs
+msgid "this offer is closed"
+msgstr "bu teklif kapanır"
+
+#: DealSides.cs
+msgid "no fee yet"
+msgstr "henüz ücret yok"
+
+#. {0} = typed
+#: DealSides.cs
+msgid "${0} more"
+msgstr "${0} daha fazla"
+
+#. {0} = typed
+#: DealSides.cs
+msgid "at the ${0} they ask"
+msgstr "istedikleri ${0} ile"
+
+#. {0} = typed
+#: DealSides.cs
+msgid "at the ${0} you typed"
+msgstr "yazdığınız ${0} ile"
+
+#: DealSides.cs
+msgid "AWPers in the academy"
+msgstr "Akademideki AWPer'lar"
+
+#: DealSides.cs
+msgid "AWPers in the squad"
+msgstr "Kadrodaki AWPer'lar"
+
+#: DealSides.cs
+msgid "Riflers in the academy"
+msgstr "Akademideki rifler'ler"
+
+#: DealSides.cs
+msgid "Riflers in the squad"
+msgstr "Kadrodaki rifler'ler"
+
+#: DealSides.cs
+msgid "Players without a role"
+msgstr "Rolü olmayan oyuncular"
+
+#: DealSides.cs TrainingPlayers.cs
+msgid "Bench"
+msgstr "Yedekler"
+
+#: DealSides.cs
+msgid "Your other AWPers outside the main team"
+msgstr "Ana takım dışındaki diğer AWPer'larınız"
+
+#: DealSides.cs
+msgid "Your other riflers outside the main team"
+msgstr "Ana takım dışındaki diğer rifler'leriniz"
+
+#: DealSides.cs
+msgid "Next to your AWPers"
+msgstr "AWPer'larınızla kıyas"
+
+#: DealSides.cs
+msgid "Next to your riflers"
+msgstr "Rifler'lerinizle kıyas"
+
+#: DealSides.cs
+msgid "You have no other AWPer on the bench or in the academy."
+msgstr "Yedek kadroda veya akademide başka AWPer'ınız yok."
+
+#: DealSides.cs
+msgid "You have no other rifler on the bench or in the academy."
+msgstr "Yedek kadroda veya akademide başka rifler'iniz yok."
+
+#: DealSides.cs
+msgid "You have no AWPer now."
+msgstr "Şu anda AWPer'ınız yok."
+
+#: DealSides.cs
+msgid "You have no rifler now."
+msgstr "Şu anda rifler'iniz yok."
+
+#. Column title
+#: DealSides.cs HallOfFame.cs StatisticsPage.cs TrainingOverview.cs
+msgid "Player"
+msgstr "Oyuncu"
+
+#. Column title, at most 5 letters
+#: DealSides.cs PlayerCareer.cs StatisticsPage.cs
+msgid "Age"
+msgstr "Yaş"
+
+#. Column title, at most 11 letters
+#. {0} = year
+#: DealSides.cs
+msgid "Rating {0}"
+msgstr "{0} reytingi"
+
+#. Column title, at most 10 letters
+#: DealSides.cs TrainingPage.cs TrainingPlayers.cs
+msgid "Value"
+msgstr "Değer"
+
+#. Heading
+#. Column title
+#: DealSides.cs Plugin.cs TeamPage.cs
+msgid "World ranking"
+msgstr "Dünya sıralaması"
+
+#. {0} = place, {1} = before
+#: DealSides.cs
+msgid "#{0}, was #{1}"
+msgstr "#{0}, önceki #{1}"
+
+#: DealSides.cs
+msgid "Ranking points"
+msgstr "Sıralama puanları"
+
+#: DealSides.cs
+msgid "AWPers in their main team"
+msgstr "Ana takımlarındaki AWPer'lar"
+
+#: DealSides.cs
+msgid "Riflers in their main team"
+msgstr "Ana takımlarındaki rifler'ler"
+
+#: DealSides.cs
+msgid "Before that"
+msgstr "Ondan önce"
+
+#: DealSides.cs
+msgid "Latest signing"
+msgstr "Son alım"
+
+#: DealSides.cs
+msgid "Latest sale"
+msgstr "Son satış"
+
+#. {0} = about
+#: DealSides.cs
+msgid "{0}, no fee"
+msgstr "{0}, ücretsiz"
 
 #: ErsHistory.cs PlayerInDepth.cs StatFilters.cs TacticResults.cs
 msgid "Whole career"
@@ -1768,10 +2353,6 @@ msgstr "puan"
 #: HallOfFame.cs
 msgid "rating"
 msgstr "reyting"
-
-#: HallOfFame.cs StatisticsPage.cs TrainingOverview.cs
-msgid "Player"
-msgstr "Oyuncu"
 
 #. Choice in the options menu, at most 28 letters
 #. Column title, at most 10 letters
@@ -2310,6 +2891,61 @@ msgstr "yer yok, {0}"
 #: Mail.cs
 msgid "Mail"
 msgstr "Posta"
+
+#. Option in the menu
+#: Mail.cs
+msgid "New mail page"
+msgstr "Yeni posta sayfası"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "Mail opens on an overview: what needs an answer, what is good to know, then your emails by day. Off: the game's own page."
+msgstr "Posta bir genel bakışla açılır: yanıt bekleyenler, bilmekte fayda olanlar, sonra gün gün e-postalarınız. Kapalı: oyunun kendi sayfası."
+
+#. Option in the menu
+#: Mail.cs
+msgid "Group tabs"
+msgstr "Grup sekmeleri"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "A tab for each group, such as Matches or Transfer news. Off: All, Inbox and Outbox."
+msgstr "Maçlar veya Transfer haberi gibi her grup için bir sekme. Kapalı: Tümü, Gelen Kutusu ve Giden Kutusu."
+
+#. Option in the menu
+#: Mail.cs
+msgid "Good to know"
+msgstr "Bilmekte fayda var"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "Unread reports and contract reminders from the last 7 days, above the days."
+msgstr "Son 7 günün okunmamış raporları ve sözleşme hatırlatmaları, günlerin üstünde."
+
+#. Option in the menu
+#: Mail.cs
+msgid "Badge counts"
+msgstr "Rozette sayılan"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "To answer"
+msgstr "Yanıtsız"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "To answer and unread club emails"
+msgstr "Yanıtsız, kulüp: okunmamış"
+
+#. Choice in the options menu, at most 28 letters
+#: Mail.cs
+msgid "All unread"
+msgstr "Tüm okunmamışlar"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "The number beside Mail. Club emails include matches, your team and club finances."
+msgstr "Posta yanındaki sayı. Kulüp e-postaları maçları, takımınızı ve kulüp finanslarını kapsar."
 
 #. Option in the menu
 #: Mail.cs
@@ -3277,10 +3913,6 @@ msgstr "Katıldığından beri Tier 2 kupa"
 msgid "MVP awards won since joining"
 msgstr "Katıldığından beri MVP ödülü"
 
-#: NewsCard.cs NewsTexts.cs
-msgid "On loan"
-msgstr "Kiralık"
-
 #: NewsCard.cs
 msgid "New"
 msgstr "Yeni"
@@ -3292,11 +3924,6 @@ msgstr "Antrenör"
 #: NewsCard.cs Roster.cs
 msgid "On the bench"
 msgstr "Yedekte"
-
-#. {0} = news.Player!.Nick
-#: NewsCard.cs
-msgid "Without {0}"
-msgstr "{0} olmadan"
 
 #. {0} = end
 #: NewsCard.cs
@@ -3758,6 +4385,23 @@ msgstr "{0} {1} yaşında."
 msgid "{0} is {1} years old and plays {2}."
 msgstr "{0} {1} yaşında ve {2} olarak oynuyor."
 
+#: OfferCard.cs
+msgid "Their offer"
+msgstr "Onların teklifi"
+
+#: OfferCard.cs
+msgid "Their price"
+msgstr "Onların fiyatı"
+
+#: OfferCard.cs
+msgid "Our scout's estimate"
+msgstr "Gözlemcimizin tahmini"
+
+#. {0} = paid.Day
+#: OfferCard.cs
+msgid "You paid, {0}"
+msgstr "Ödediğiniz, {0}"
+
 #. {0} = budgets[i]
 #. {0} = budget.Name
 #: OptionTable.cs StopSkip.cs
@@ -3772,10 +4416,6 @@ msgstr "Kural"
 #: Options.cs
 msgid "Ask me"
 msgstr "Bana sor"
-
-#: Options.cs
-msgid "Decline"
-msgstr "Reddet"
 
 #: Options.cs
 msgid "Monthly raise"
@@ -4179,10 +4819,6 @@ msgstr "Yıllar"
 msgid "{0}: career"
 msgstr "{0}: kariyer"
 
-#: PlayerCareer.cs
-msgid "Career"
-msgstr "Kariyer"
-
 #. Option in the menu
 #: PlayerCareer.cs
 msgid "Player career"
@@ -4210,10 +4846,6 @@ msgstr "Henüz bir şey kazanılmadı. Bu sayfa; yılın ilk 20'sindeki sıralar
 #: PlayerCareer.cs
 msgid "Retired"
 msgstr "Emekli"
-
-#: PlayerCareer.cs StatisticsPage.cs
-msgid "Age"
-msgstr "Yaş"
 
 #: PlayerCareer.cs TeamPage.cs
 msgid "Country"
@@ -4556,11 +5188,15 @@ msgstr "HLTV'ye daha yakın reyting"
 msgid "On Squad instead of KDA, on player, match and statistics pages, and for MVPs and the yearly top 20. Morale and prices keep using the game's own rating."
 msgstr "Kadro sayfasında KDA yerine; oyuncu, maç ve istatistik sayfalarında; MVP'ler ve yılın ilk 20'si için. Moral ve fiyatlar oyunun kendi reytingini kullanmaya devam eder."
 
-#. Heading
-#. Column title
-#: Plugin.cs TeamPage.cs
-msgid "World ranking"
-msgstr "Dünya sıralaması"
+#. Option in the menu
+#: Plugin.cs
+msgid "Market value on player pages"
+msgstr "Oyuncu sayfalarında piyasa değeri"
+
+#. Explanation under an option
+#: Plugin.cs
+msgid "The price from the Transfer tab, also on the Attributes tab and at the top of Career. It is a question mark if your scout can't judge the player."
+msgstr "Transfer sekmesindeki fiyat, Özellikler sekmesinde ve Kariyer sekmesinin en üstünde de gösterilir. Gözlemciniz oyuncuyu değerlendiremiyorsa soru işareti görünür."
 
 #. Option in the menu
 #: Plugin.cs
@@ -6603,10 +7239,6 @@ msgid "Declines fast: {0} or worse in a month"
 msgstr "Hızla düşüyor: ayda {0} veya daha kötüsü"
 
 #: TrainingPage.cs TrainingPlayers.cs
-msgid "Value"
-msgstr "Değer"
-
-#: TrainingPage.cs TrainingPlayers.cs
 msgid "For the role"
 msgstr "Rol için"
 
@@ -6681,10 +7313,6 @@ msgstr "Henüz oyuncunuz yok."
 #: TrainingPlayers.cs
 msgid "Starters"
 msgstr "İlk beş"
-
-#: TrainingPlayers.cs
-msgid "Bench"
-msgstr "Yedekler"
 
 #: TrainingPlayers.cs
 msgid "Tips"

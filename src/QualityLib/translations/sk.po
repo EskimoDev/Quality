@@ -779,6 +779,263 @@ msgstr "Hlavný tím prihlásený na turnaj: {0}"
 msgid "exact contract dates after loans"
 msgstr "presné dátumy zmlúv po hosťovaniach"
 
+#: MailBadge.cs
+msgid "the mail badge"
+msgstr "číslo pri Pošte"
+
+#: MailFacts.cs
+msgid "mail groups"
+msgstr "skupiny emailov"
+
+#: MailPage.cs
+msgid "Delete emails"
+msgstr "Vymazať emaily"
+
+#. {0} = selected.Count
+#: MailPage.cs
+msgid "Delete 1 email?"
+msgid_plural "Delete {0} emails?"
+msgstr[0] "Vymazať {0} email?"
+msgstr[1] "Vymazať {0} emaily?"
+msgstr[2] "Vymazať {0} emailov?"
+
+#: MailWindow.cs
+msgid "the new Mail page"
+msgstr "nová stránka Pošta"
+
+#: MailWindowDraw.cs
+msgid "All"
+msgstr "Všetky"
+
+#: MailWindowDraw.cs
+msgid "To answer"
+msgstr "Na odpoveď"
+
+#: MailWindowDraw.cs
+msgid "Matches"
+msgstr "Zápasy"
+
+#: MailWindowDraw.cs
+msgid "My team"
+msgstr "Môj tím"
+
+#: MailWindowDraw.cs
+msgid "Club & money"
+msgstr "Klub a peniaze"
+
+#: MailWindowDraw.cs
+msgid "Transfer news"
+msgstr "Prestupové správy"
+
+#: MailWindowDraw.cs
+msgid "Awards & rankings"
+msgstr "Ocenenia a rebríčky"
+
+#: MailWindowDraw.cs
+msgid "Sent"
+msgstr "Odoslané"
+
+#: MailWindowDraw.cs
+msgid "Inbox"
+msgstr "Doručené"
+
+#: MailWindowDraw.cs
+msgid "Outbox"
+msgstr "Odoslané"
+
+#: MailWindowDraw.cs
+msgid "Good to know"
+msgstr "Dobré vedieť"
+
+#: MailWindowDraw.cs
+msgid "Your club"
+msgstr "Tvoj klub"
+
+#: MailWindowDraw.cs
+msgid "World news"
+msgstr "Správy zo sveta"
+
+#. {0} = page.Days.Sum(d => d.Items.Count)
+#: MailWindowDraw.cs
+msgid "{0} found"
+msgstr "Nájdené: {0}"
+
+#. {0} = page.All.Count(i => i.Unread)
+#. {0} = unread
+#. {0} = day.Unread
+#: MailWindowDraw.cs
+msgid "{0} unread"
+msgstr "Neprečítané: {0}"
+
+#: MailWindowDraw.cs
+msgid "Search results"
+msgstr "Výsledky hľadania"
+
+#: MailWindowDraw.cs
+msgid "Read this month"
+msgstr "Prečítať tento mesiac"
+
+#: MailWindowDraw.cs
+msgid "Delete this month"
+msgstr "Vymazať tento mesiac"
+
+#: MailWindowDraw.cs
+msgid "Read this day"
+msgstr "Prečítať tento deň"
+
+#: MailWindowDraw.cs
+msgid "Delete this day"
+msgstr "Vymazať tento deň"
+
+#. {0} = rows.Count(i => i.Unread)
+#: MailWindowDraw.cs
+msgid "Read all {0}"
+msgstr "Prečítať všetky: {0}"
+
+#. {0} = rows.Count
+#: MailWindowDraw.cs
+msgid "Delete all {0}"
+msgstr "Vymazať všetky: {0}"
+
+#: MailWindowDraw.cs
+msgid "Nothing here."
+msgstr "Nič tu nie je."
+
+#: MailWindowDraw.cs
+msgid "Read them in a row"
+msgstr "Čítať jeden po druhom"
+
+#. {0} = club.Length, {1} = day.Above
+#. {0} = before.Rows.Count, {1} = before.Above
+#: MailWindowDraw.cs
+msgid "{0} here, {1} above"
+msgstr "{0} tu, {1} vyššie"
+
+#: MailWindowDraw.cs
+msgid "All of this day's emails are above."
+msgstr "Všetky emaily z tohto dňa sú vyššie."
+
+#: MailWindowDraw.cs
+msgid "No emails."
+msgstr "Žiadne emaily."
+
+#. {0} = DayName(before.Start)
+#: MailWindowDraw.cs
+msgid "Yesterday: {0}"
+msgstr "Včera: {0}"
+
+#. {0} = of.Above
+#: MailWindowDraw.cs
+msgid "{0} above"
+msgstr "{0} vyššie"
+
+#: MailWindowDraw.cs
+msgid "The next day starts once these are answered"
+msgstr "Ďalší deň sa začne, až keď na tieto emaily odpovieš"
+
+#. {0} = items.Count - 5
+#: MailWindowDraw.cs
+msgid "{0} more to answer"
+msgstr "Ešte na odpoveď: {0}"
+
+#. {0} = items.Count
+#. {0} = day.Waiting
+#: MailWindowDraw.cs
+msgid "{0} to answer"
+msgstr "Na odpoveď: {0}"
+
+#: MailWindowDraw.cs
+msgid "Unread from the last 7 days"
+msgstr "Neprečítané za posledných 7 dní"
+
+#. {0} = day.Club
+#: MailWindowDraw.cs
+msgid "{0} club"
+msgstr "Klub: {0}"
+
+#. {0} = day.News
+#: MailWindowDraw.cs
+msgid "{0} news"
+msgstr "Správy: {0}"
+
+#: MailWindowDraw.cs
+msgid "Older"
+msgstr "Staršie"
+
+#. {0} = month.Start
+#: MailWindowDraw.cs
+msgid "Rest of {0}"
+msgstr "Zvyšok: {0}"
+
+#. {0} = CountOf(page.All.Count), {1} = page.All.Count(i => i.Unread)
+#: MailWindowDraw.cs
+msgid "{0}, {1} unread. The game keeps the latest 500 and deletes the oldest."
+msgstr "{0}, neprečítané: {1}. Hra uchováva 500 najnovších a najstaršie maže."
+
+#: MailWindowDraw.cs
+msgid "Overview"
+msgstr "Prehľad"
+
+#: MailWindowDraw.cs
+msgid "Previous"
+msgstr "Predchádzajúci"
+
+#: MailWindowDraw.cs
+msgid "Next"
+msgstr "Ďalší"
+
+#: MailWindowDraw.cs
+msgid "Next to answer"
+msgstr "Ďalší na odpoveď"
+
+#. {0} = deals.Count
+#: MailWindowDraw.cs
+msgid "1 deal"
+msgid_plural "{0} deals"
+msgstr[0] "{0} obchod"
+msgstr[1] "{0} obchody"
+msgstr[2] "{0} obchodov"
+
+#. {0} = count, {1} = biggest
+#: MailWindowDraw.cs
+msgid "{0}, biggest ${1}"
+msgstr "{0}, najvyššia suma ${1}"
+
+#. {0} = price
+#: MailWindowDraw.cs
+msgid "${0} offered"
+msgstr "Ponuka: ${0}"
+
+#. {0} = new DateTime(tournament.DateStart.Ticks), {1} = tournament.PrizeFund
+#: MailWindowDraw.cs
+msgid "Starts {0}, prize pool ${1}"
+msgstr "Začiatok: {0}, výherný fond ${1}"
+
+#. {0} = fine
+#: MailWindowDraw.cs
+msgid "A claim of ${0}"
+msgstr "Nárok: ${0}"
+
+#. {0} = count
+#: MailWindowDraw.cs
+msgid "1 email"
+msgid_plural "{0} emails"
+msgstr[0] "{0} email"
+msgstr[1] "{0} emaily"
+msgstr[2] "{0} emailov"
+
+#: MailWindowDraw.cs PanelTimeline.cs
+msgid "Today"
+msgstr "Dnes"
+
+#: MarketValue.cs
+msgid "the market value on a player's page"
+msgstr "trhová hodnota na stránke hráča"
+
+#: MarketValue.cs
+msgid "Market value"
+msgstr "Trhová hodnota"
+
 #: MatchPanels.cs
 msgid "panels before a match"
 msgstr "panely pred zápasom"
@@ -993,6 +1250,10 @@ msgstr "sponzori vždy podpíšu"
 msgid "news as articles"
 msgstr "správy ako články"
 
+#: OfferPages.cs OfferWindow.cs
+msgid "offers on their own page"
+msgstr "ponuky na vlastnej stránke"
+
 #: Offers.cs
 msgid "transfers and contracts"
 msgstr "prestupy a zmluvy"
@@ -1080,10 +1341,6 @@ msgstr "Graf sa zobrazí, keď budú k dispozícii dva výsledky."
 #: PanelLists.cs
 msgid "Search"
 msgstr "Hľadať"
-
-#: PanelTimeline.cs
-msgid "Today"
-msgstr "Dnes"
 
 #: People.cs
 msgid "no injuries"

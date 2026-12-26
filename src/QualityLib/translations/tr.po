@@ -777,6 +777,260 @@ msgstr "Ana takım turnuvaya kaydedildi: {0}"
 msgid "exact contract dates after loans"
 msgstr "kiralama sonrası kesin sözleşme tarihleri"
 
+#: MailBadge.cs
+msgid "the mail badge"
+msgstr "posta rozeti"
+
+#: MailFacts.cs
+msgid "mail groups"
+msgstr "posta grupları"
+
+#: MailPage.cs
+msgid "Delete emails"
+msgstr "E-postaları sil"
+
+#. {0} = selected.Count
+#: MailPage.cs
+msgid "Delete 1 email?"
+msgid_plural "Delete {0} emails?"
+msgstr[0] "{0} e-posta silinsin?"
+msgstr[1] "{0} e-posta silinsin?"
+
+#: MailWindow.cs
+msgid "the new Mail page"
+msgstr "yeni Posta sayfası"
+
+#: MailWindowDraw.cs
+msgid "All"
+msgstr "Tümü"
+
+#: MailWindowDraw.cs
+msgid "To answer"
+msgstr "Yanıtsız"
+
+#: MailWindowDraw.cs
+msgid "Matches"
+msgstr "Maçlar"
+
+#: MailWindowDraw.cs
+msgid "My team"
+msgstr "Takımım"
+
+#: MailWindowDraw.cs
+msgid "Club & money"
+msgstr "Kulüp ve para"
+
+#: MailWindowDraw.cs
+msgid "Transfer news"
+msgstr "Transfer haberi"
+
+#: MailWindowDraw.cs
+msgid "Awards & rankings"
+msgstr "Ödül ve sıralama"
+
+#: MailWindowDraw.cs
+msgid "Sent"
+msgstr "Gönderilen"
+
+#: MailWindowDraw.cs
+msgid "Inbox"
+msgstr "Gelen Kutusu"
+
+#: MailWindowDraw.cs
+msgid "Outbox"
+msgstr "Giden Kutusu"
+
+#: MailWindowDraw.cs
+msgid "Good to know"
+msgstr "Bilmekte fayda var"
+
+#: MailWindowDraw.cs
+msgid "Your club"
+msgstr "Kulübünüz"
+
+#: MailWindowDraw.cs
+msgid "World news"
+msgstr "Dünyadan haberler"
+
+#. {0} = page.Days.Sum(d => d.Items.Count)
+#: MailWindowDraw.cs
+msgid "{0} found"
+msgstr "{0} bulundu"
+
+#. {0} = page.All.Count(i => i.Unread)
+#. {0} = unread
+#. {0} = day.Unread
+#: MailWindowDraw.cs
+msgid "{0} unread"
+msgstr "{0} okunmamış"
+
+#: MailWindowDraw.cs
+msgid "Search results"
+msgstr "Arama sonuçları"
+
+#: MailWindowDraw.cs
+msgid "Read this month"
+msgstr "Bu ayı okundu say"
+
+#: MailWindowDraw.cs
+msgid "Delete this month"
+msgstr "Bu ayı sil"
+
+#: MailWindowDraw.cs
+msgid "Read this day"
+msgstr "Bu günü okundu say"
+
+#: MailWindowDraw.cs
+msgid "Delete this day"
+msgstr "Bu günü sil"
+
+#. {0} = rows.Count(i => i.Unread)
+#: MailWindowDraw.cs
+msgid "Read all {0}"
+msgstr "Tümünü okundu say ({0})"
+
+#. {0} = rows.Count
+#: MailWindowDraw.cs
+msgid "Delete all {0}"
+msgstr "Tümünü sil ({0})"
+
+#: MailWindowDraw.cs
+msgid "Nothing here."
+msgstr "Burada bir şey yok."
+
+#: MailWindowDraw.cs
+msgid "Read them in a row"
+msgstr "Sırayla oku"
+
+#. {0} = club.Length, {1} = day.Above
+#. {0} = before.Rows.Count, {1} = before.Above
+#: MailWindowDraw.cs
+msgid "{0} here, {1} above"
+msgstr "{0} burada, {1} yukarıda"
+
+#: MailWindowDraw.cs
+msgid "All of this day's emails are above."
+msgstr "Bu günün tüm e-postaları yukarıda."
+
+#: MailWindowDraw.cs
+msgid "No emails."
+msgstr "E-posta yok."
+
+#. {0} = DayName(before.Start)
+#: MailWindowDraw.cs
+msgid "Yesterday: {0}"
+msgstr "Dün: {0}"
+
+#. {0} = of.Above
+#: MailWindowDraw.cs
+msgid "{0} above"
+msgstr "{0} yukarıda"
+
+#: MailWindowDraw.cs
+msgid "The next day starts once these are answered"
+msgstr "Bunlar yanıtlanınca sonraki gün başlar"
+
+#. {0} = items.Count - 5
+#: MailWindowDraw.cs
+msgid "{0} more to answer"
+msgstr "{0} yanıtsız e-posta daha"
+
+#. {0} = items.Count
+#. {0} = day.Waiting
+#: MailWindowDraw.cs
+msgid "{0} to answer"
+msgstr "{0} yanıtsız"
+
+#: MailWindowDraw.cs
+msgid "Unread from the last 7 days"
+msgstr "Son 7 günün okunmamışları"
+
+#. {0} = day.Club
+#: MailWindowDraw.cs
+msgid "{0} club"
+msgstr "Kulüp: {0}"
+
+#. {0} = day.News
+#: MailWindowDraw.cs
+msgid "{0} news"
+msgstr "{0} haber"
+
+#: MailWindowDraw.cs
+msgid "Older"
+msgstr "Daha eski"
+
+#. {0} = month.Start
+#: MailWindowDraw.cs
+msgid "Rest of {0}"
+msgstr "{0}: kalanlar"
+
+#. {0} = CountOf(page.All.Count), {1} = page.All.Count(i => i.Unread)
+#: MailWindowDraw.cs
+msgid "{0}, {1} unread. The game keeps the latest 500 and deletes the oldest."
+msgstr "{0}, {1} okunmamış. Oyun en son 500 tanesini saklar ve en eskileri siler."
+
+#: MailWindowDraw.cs
+msgid "Overview"
+msgstr "Genel bakış"
+
+#: MailWindowDraw.cs
+msgid "Previous"
+msgstr "Önceki"
+
+#: MailWindowDraw.cs
+msgid "Next"
+msgstr "Sonraki"
+
+#: MailWindowDraw.cs
+msgid "Next to answer"
+msgstr "Sıradaki yanıtsız"
+
+#. {0} = deals.Count
+#: MailWindowDraw.cs
+msgid "1 deal"
+msgid_plural "{0} deals"
+msgstr[0] "{0} anlaşma"
+msgstr[1] "{0} anlaşma"
+
+#. {0} = count, {1} = biggest
+#: MailWindowDraw.cs
+msgid "{0}, biggest ${1}"
+msgstr "{0}, en büyüğü ${1}"
+
+#. {0} = price
+#: MailWindowDraw.cs
+msgid "${0} offered"
+msgstr "${0} teklif edildi"
+
+#. {0} = new DateTime(tournament.DateStart.Ticks), {1} = tournament.PrizeFund
+#: MailWindowDraw.cs
+msgid "Starts {0}, prize pool ${1}"
+msgstr "Başlangıç: {0}, ödül havuzu ${1}"
+
+#. {0} = fine
+#: MailWindowDraw.cs
+msgid "A claim of ${0}"
+msgstr "${0} tutarında talep"
+
+#. {0} = count
+#: MailWindowDraw.cs
+msgid "1 email"
+msgid_plural "{0} emails"
+msgstr[0] "{0} e-posta"
+msgstr[1] "{0} e-posta"
+
+#: MailWindowDraw.cs PanelTimeline.cs
+msgid "Today"
+msgstr "Bugün"
+
+#: MarketValue.cs
+msgid "the market value on a player's page"
+msgstr "oyuncu sayfasındaki piyasa değeri"
+
+#: MarketValue.cs
+msgid "Market value"
+msgstr "Piyasa değeri"
+
 #: MatchPanels.cs
 msgid "panels before a match"
 msgstr "maç öncesi paneller"
@@ -990,6 +1244,10 @@ msgstr "her zaman imzalayan sponsorlar"
 msgid "news as articles"
 msgstr "haberlerin makale olarak gösterilmesi"
 
+#: OfferPages.cs OfferWindow.cs
+msgid "offers on their own page"
+msgstr "teklifler ayrı sayfada"
+
 #: Offers.cs
 msgid "transfers and contracts"
 msgstr "transferler ve sözleşmeler"
@@ -1077,10 +1335,6 @@ msgstr "Grafik, iki sonuç olduğunda başlar."
 #: PanelLists.cs
 msgid "Search"
 msgstr "Ara"
-
-#: PanelTimeline.cs
-msgid "Today"
-msgstr "Bugün"
 
 #: People.cs
 msgid "no injuries"
