@@ -230,7 +230,7 @@ internal static class DealSides
         var recent = Ratings.InLastDays(FormDays);
         var table = NativeUi.Table(into, width, new Column[]
         {
-            new(T("Player")) { FitText = true }, new(T("Age"), 48f, Right: true), new(T($"Rating {year}"), 104f, Right: true), new(T($"Last {FormDays} days"), 104f, Right: true),
+            new(T("Player")) { FitText = true }, new(T("Age"), 52f, Right: true) { FitText = true }, new(T($"Rating {year}"), 104f, Right: true) { FitText = true }, new(T($"Last {FormDays} days"), 104f, Right: true) { FitText = true },
             new(T("Value"), 92f, Right: true) { FitText = true }, new(T("Contract to"), 104f, Right: true) { FitText = true },
         }, new TableOptions { TitleHeight = title, RowHeight = row }).Place(0f, y);
         foreach (var (one, place) in rows.Take(most))

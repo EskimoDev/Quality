@@ -160,11 +160,11 @@ internal sealed class DealPage
         var y = 318f;
         foreach (var step in steps.TakeLast(3))
         {
-            const float date = 104f, name = 210f, row = 28f;
+            const float date = 104f, name = 190f, until = 130f, row = 28f;
             OneLine(into, step.Day is { } on ? T($"{on:d MMM yyyy}") : "", 14f, Muted, Pad, y, date, row, least: Least);
             var by = DealSides.Short(into, step.By?.Name ?? "", 16f, LinkBlue, Pad + date, y, name, row);
             if (step.By is { } team) AsLink(by, () => GamePages.OpenTeam(team));
-            if (step.Until is { } until) OneLine(into, T($"until {until:d MMMM}"), 14f, Muted, Pad + date + name, y, 110f, row, least: Least);
+            if (step.Until is { } end) OneLine(into, T($"until {end:d MMMM}"), 14f, Muted, Pad + date + name, y, until, row, least: Least);
             OneLine(into, Deal.Money(step.Sum), 16f, White, Pad + Room - 100f, y, 100f, row, TextAlignmentOptions.MidlineRight, bold: true, least: Least);
             y += row;
         }
@@ -209,8 +209,8 @@ internal sealed class DealPage
         var (club, sum) = (deal.Other?.Name ?? "", deal.Price ?? deal.Fee);
         var label = deal.Offer != null ? Deal.LabelOf(club, deal.IsSelling, deal.IsLoan) : deal.IsLoan ? T("Your offer, loan fee") : T("Your offer");
         OneLine(into, label, 15f, Muted, 14f, 6f, Room - 28f, 24f, least: Least);
-        OneLine(into, sum is { } fee ? Deal.Money(fee) : "-", 36f, White, 14f, 30f, 250f, 48f, bold: true);
-        OneLine(into, Deal.Compare(sum, deal.Value, deal.IsLoan), 16f, Ink, 270f, 30f, Room - 284f, 48f, TextAlignmentOptions.MidlineRight, least: Least);
+        OneLine(into, sum is { } fee ? Deal.Money(fee) : "-", 36f, White, 14f, 30f, 222f, 48f, bold: true);
+        OneLine(into, Deal.Compare(sum, deal.Value, deal.IsLoan), 16f, Ink, 240f, 30f, Room - 254f, 48f, TextAlignmentOptions.MidlineRight, least: Least);
 
         var tiles = new List<(string Label, string Value)>();
         if (!deal.IsLoan) tiles.Add((T("Market value"), deal.Value is { } value ? Deal.Money(value) : "?"));
@@ -262,7 +262,7 @@ internal sealed class DealPage
             SmallButton(into, card.Search != "" ? card.Search : T("Find one"), () => GamePages.FindStaff(role), ButtonColor.Cyan, Room - find - CardPad, y + (height - 32f) / 2f, 32f, 14f, find);
             return;
         }
-        const float x = Face + 2f * CardPad + 4f, title = 90f;
+        const float x = Face + 2f * CardPad + 4f, title = 160f;
         NativeUi.Face(into, person, Face).Place(CardPad, y + (height - Face) / 2f);
         y += CardPad;
         DealSides.Short(into, FullName(person), 16f, White, x, y, CardWords - title, NameHigh, bold: true);
@@ -302,12 +302,13 @@ internal sealed class DealPage
         if (form.CanChooseDestination) fields.Add((T("Joins"), (box, width) =>
             SmallList(box, new[] { T("Main team"), T("Academy") }, form.Academy ? 1 : 0, i => Set(() => form.Academy = i == 1), 0f, 0f, width, 34f).Rect.name = "Offer destination"));
 
-        var widths = new[] { 128f, 142f, 112f, 114f }; // With the gaps as wide as the column.
+        var widths = new[] { 120f, 150f, 112f, 114f }; // With the gaps as wide as the column.
         var x = Pad;
         for (var i = 0; i < fields.Count; i++)
         {
             if (i > 0 && i % widths.Length == 0) (x, y) = (Pad, y + each);
             var width = widths[i % widths.Length];
+            if (i == fields.Count - 1) width = Mathf.Clamp(Pad + Room - x, width, 180f); // The words are longer in other languages.
             OneLine(into, fields[i].Label, 14f, Muted, x, y, width, label, least: Least);
             fields[i].Draw(Fill(into, Color.clear, x, y + label, width, 34f).Rect, width);
             x += width + gap;
