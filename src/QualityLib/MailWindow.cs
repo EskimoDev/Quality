@@ -17,7 +17,7 @@ internal static partial class MailWindow
 {
     internal const string Name = "QualityMail";
 
-    private static readonly Type[] Patches = { typeof(MailRenewPatch), typeof(MailArrivePatch), typeof(MailClickPatch), typeof(MailFirstPatch), typeof(MailHistoryPatch) };
+    private static readonly Type[] Patches = { typeof(MailRenewPatch), typeof(MailArrivePatch), typeof(MailClickPatch), typeof(MailFirstPatch), typeof(MailHistoryPatch), typeof(MailSwitchPatch) };
     private static readonly List<(CanvasGroup Group, float Alpha, bool Interactable, bool Blocks)> Hidden = new();
     private static readonly PageSize Size = new();
 
@@ -26,6 +26,7 @@ internal static partial class MailWindow
     private static CanvasGroup? _reader; // The game's reader with its frame.
     private static bool _on, _groupTabs = true, _highlights = true, _failed, _warned, _dirty;
     private static bool _away = true; // The player has been elsewhere since it was last drawn.
+    private static bool _wasBehind; // Something was in front of the open email in the last frame.
 
     /// <summary>While the game's arrows at the top take the player back or forward.</summary>
     internal static bool Returning;
@@ -61,6 +62,8 @@ internal static partial class MailWindow
     {
         _dirty = true;
         if (!IsWanted || !MainThreadGuard.IsMainThread || !window.IsShown) return false;
+        // Not only when it is drawn next: during a skip that can take a while, and the buttons of an answered email would stay.
+        if (_window == window && IsReading) RefreshAnswered();
         Mount(window);
         if (_away) Arrive();
         return true;
@@ -84,6 +87,12 @@ internal static partial class MailWindow
 
     internal static bool ClickingFirst(InboxWindow window) => Clicking(window, DataEmails.GetActive() ?? DataEmails.GetLastUnread());
 
+    /// <summary>The player chose a page in the side menu. With Mail open already and everything read, the game does nothing else that shows it.</summary>
+    internal static void Switching(string? page)
+    {
+        if (IsWanted && IsMounted && string.Equals(page, "inbox", StringComparison.OrdinalIgnoreCase)) Arrive();
+    }
+
     private static void Arrive()
     {
         (_away, _dirty) = (false, true);
@@ -101,6 +110,8 @@ internal static partial class MailWindow
         _root = Ui.Empty(window.transform, Name);
         _root.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
         Hide(window.transform, reader, search);
+        // It counts the game's own list, and is a part of the search box.
+        if (window._emailCounter is { } counter && counter != null && counter.transform.IsChildOf(search)) Show(Keep(counter.transform), false);
         if (_reader == null) throw new InvalidOperationException("the reader isn't on the page");
         (_drawn, _width, _dirty) = (null, 0f, true);
     }
@@ -154,7 +165,7 @@ internal static partial class MailWindow
 
     internal static void Fail(Exception e)
     {
-        _failed = true;
+        (_failed, _away) = (true, true); // If it is turned on again, it starts on the overview.
         if (!_warned) Plugin.Logger.LogWarning($"The new Mail page failed, so the game's own is shown: {e}");
         _warned = true;
         try { GiveBack(); }
@@ -208,12 +219,16 @@ internal static partial class MailWindow
         }
         (_reading ? _narrow : _list)?.Tick();
         if (Input.anyKeyDown) Keys(Input.GetKeyDown);
+        _wasBehind = _reading && HomeEditor.IsBehind();
     });
+
+    /// <summary>Whether a window, menu or list lies over the page. The game may have closed it with this same key a moment ago.</summary>
+    private static bool IsBehind => _wasBehind || HomeEditor.IsBehind();
 
     /// <summary>Page up and Page down, or the buttons at the top of a controller, go to the emails before and after the open one.</summary>
     internal static void Keys(Func<KeyCode, bool> pressed)
     {
-        if (EventSystem.current is not { } events || events == null || Hotkeys.IsTyping() || ModMenu.IsOpen || GamePages.IsCovered()) return;
+        if (EventSystem.current is not { } events || events == null || Hotkeys.IsTyping() || IsBehind) return;
         if (_reading && (pressed(KeyCode.PageDown) || pressed(KeyCode.JoystickButton5))) Move(true);
         else if (_reading && (pressed(KeyCode.PageUp) || pressed(KeyCode.JoystickButton4))) Move(false);
         else if (_reading && pressed(KeyCode.JoystickButton1)) Back();
@@ -225,7 +240,7 @@ internal static partial class MailWindow
     /// <summary>Escape leaves an open email first.</summary>
     internal static bool Escape()
     {
-        if (!IsReading || GamePages.Current != "inbox" || GamePages.IsCovered()) return false;
+        if (!IsReading || GamePages.Current != "inbox" || IsBehind) return false;
         Back();
         return true;
     }
@@ -269,6 +284,17 @@ internal static class MailFirstPatch
     {
         try { return !MailWindow.ClickingFirst(__instance); }
         catch (Exception e) { MailWindow.Fail(e); return true; }
+    }
+}
+
+/// <summary>Not InboxWindow.Init, which is generic. The arrows at the top and links use another overload.</summary>
+[HarmonyPatch(typeof(MainWindows), nameof(MainWindows.SwitchWindows), typeof(string))]
+internal static class MailSwitchPatch
+{
+    private static void Prefix(string? __0)
+    {
+        try { MailWindow.Switching(__0); }
+        catch (Exception e) { MailWindow.Fail(e); }
     }
 }
 

@@ -22,6 +22,13 @@ internal static class MailPageTests
         TestCommands.Register("mailshow", "mailshow <overview|quiet|open|tab>: shows the new Mail page in one of its states. Use mailfill first.", Display);
         Tests.Register("mail page: opens on the overview and changes nothing", Mod, Landing, fresh: true);
         Tests.Register("mail page: opening, next, answering and back", Mod, Reading, fresh: true);
+        Tests.Register("mail page: next, previous and the ways back", Mod, Steps, fresh: true);
+        Tests.Register("mail page: an open email that a rule answers", Mod, Answered, fresh: true);
+        Tests.Register("mail page: a request while an answered email is open", Mod, NewRequest, fresh: true);
+        Tests.Register("mail page: Escape with a menu in front", Mod, Escapes, fresh: true);
+        Tests.Register("mail page: a card that can't choose its group", Mod, BadCard, fresh: true);
+        Tests.Register("mail page: the buttons of a tab from a chosen day", Mod, ChosenDay, fresh: true);
+        Tests.Register("mail page: another career with Mail open", Mod, OtherCareer, fresh: true);
         Tests.Register("mail page: options and the game's own page", Mod, Options, fresh: true);
         Tests.Register("mail page: an error brings back the game's page", Mod, Broken, fresh: true);
         Tests.Register("mail page: 500 emails", Mod, Many, fresh: true);
@@ -63,7 +70,7 @@ internal static class MailPageTests
             DataEmails.Add(letter);
         }
         Reminder(0);
-        Emails.Send("A club letter", "Words");
+        Emails.Send($"A club letter about {Emails.Link(BuiltInCommands.Player())}", "Words");
         Emails.Send("A news letter", "", EmailAuthorFactory.CreateNews());
         LawsuitEventEngine.Instance.SendLawsuit();
         LawsuitEventEngine.Instance.SendLawsuit();
@@ -81,6 +88,9 @@ internal static class MailPageTests
         Same(Math.Min(6, Waiting.Length), Buttons("Answer ").Length, "cards to answer");
         Check(Buttons("Know ").Length > 0, "the reminder isn't under Good to know");
         Check(Buttons("Month ").Length > 0, "no older months");
+        var window = MainWindows._instance._inbox.Cast<InboxWindow>();
+        Check(!window.transform.Find(MailWindow.Name).GetComponentsInChildren<TMPro.TMP_Text>().Any(t => t.text.Contains("<link")), "a subject still has the game's link in it");
+        Check(window._emailCounter.GetComponentsInParent<UnityEngine.CanvasGroup>(true).Any(g => g.alpha < 0.01f), "the game's own counter still shows");
 
         var draws = MailWindow.Draws;
         DataEmails.OnChanged?.Invoke();
@@ -130,20 +140,163 @@ internal static class MailPageTests
         yield return Wait.Pause(0.3f);
         Check(MailWindow.OpenEmail is { IsActive: true }, "next doesn't lead to another email to answer");
 
+        BuiltInCommands.Press("Back to the emails");
+        yield return Wait.Pause(0.3f);
+        Same(Math.Min(6, Waiting.Length), Buttons("Answer ").Length, "cards after one answer");
+        Check(Waiting.Length < waiting, "the answered claim still waits");
+        GamePages.Open("home");
+    }
+
+    private static IntPtr Open => MailWindow.OpenEmail?.Pointer ?? IntPtr.Zero;
+
+    private static IEnumerable<Wait> Steps()
+    {
+        SomeMail();
+        foreach (var wait in OpenMail()) yield return wait;
+        BuiltInCommands.Press($"Answer {new MailPage().Waiting[0].Email.Pointer}");
+        yield return Wait.Pause(0.3f);
+        var (first, second) = (MailWindow.Order[0].Email.Pointer, MailWindow.Order[1].Email.Pointer);
+        Same(first, Open, "the open email");
+        Check(!Buttons("Previous email").Single().interactable, "there is a previous email before the first");
+        BuiltInCommands.Press("Next email");
+        yield return Wait.Pause(0.3f);
+        Same(second, Open, "the open email after Next");
+        BuiltInCommands.Press("Previous email");
+        yield return Wait.Pause(0.3f);
+        Same(first, Open, "the open email after Previous");
+
         // The game's arrow at the top comes back to the same email.
-        var open = MailWindow.OpenEmail!.Pointer;
         GamePages.Open("home");
         yield return BuiltInCommands.PageReady("home", 0.5f);
         MainWindows._instance.GoBack();
         yield return BuiltInCommands.PageReady("inbox", 0.5f);
         yield return Wait.Pause(0.3f);
-        Same(open, MailWindow.OpenEmail?.Pointer ?? IntPtr.Zero, "the open email after going back to the page");
-
+        Same(first, Open, "the open email after going back to the page");
         BuiltInCommands.Press("Back to the emails");
         yield return Wait.Pause(0.3f);
         Check(!MailWindow.IsReading, "still reading after Overview");
-        Same(Math.Min(6, Waiting.Length), Buttons("Answer ").Length, "cards after one answer");
-        Check(Waiting.Length < waiting, "the answered claim still waits");
+
+        // With nothing to answer or read, the game itself does nothing on a click on Mail in the side menu.
+        Situation.Clear();
+        MailPage.MarkRead(DataEmails.Emails.Snapshot());
+        MailWindow.Open(DataEmails.Emails.Snapshot()[^1]);
+        yield return Wait.Pause(0.3f);
+        Check(MailWindow.IsReading && DataEmails.GetActive() == null && DataEmails.GetLastUnread() == null, "this needs an open email with everything read");
+        MainWindows._instance.SwitchWindows("inbox");
+        yield return Wait.Pause(0.3f);
+        Check(!MailWindow.IsReading, "Mail in the side menu doesn't lead to the overview");
+        GamePages.Open("home");
+    }
+
+    private static IEnumerable<Wait> Answered()
+    {
+        SomeMail();
+        foreach (var wait in OpenMail()) yield return wait;
+        var claim = Waiting.First(e => e.Content.TryCast<LawsuitEmailContent>() != null);
+        MailWindow.Open(claim);
+        yield return Wait.Pause(0.3f);
+        var view = BuiltInCommands.Active<EmailView>().Single();
+        Check(view._btnContainer.activeInHierarchy, "the claim has no buttons");
+        Skips.Begin(); // One that stops before its first day. The page isn't drawn until that is noticed.
+        Check(Skips.IsSkipping, "the skip didn't begin");
+        DataEmails.Deactivate(claim); // As the buttons do that a rule presses.
+        Check(!view._btnContainer.activeInHierarchy, "the buttons of an answered email can still be pressed");
+        yield return Wait.Until(() => !Skips.IsSkipping, "the skip to end", 5f);
+        yield return Wait.Pause(0.2f);
+        Same(claim.Pointer, Open, "the open email after the skip");
+        GamePages.Open("home");
+    }
+
+    private static IEnumerable<Wait> NewRequest()
+    {
+        SomeMail();
+        foreach (var wait in OpenMail()) yield return wait;
+        MailWindow.PickTab(1); // To answer.
+        yield return Wait.Pause(0.2f);
+        var answered = MailWindow.Shown!.Items.First().Email;
+        MailWindow.Open(answered);
+        yield return Wait.Pause(0.2f);
+        var before = MailWindow.Order.Select(i => i.Email.Pointer).ToArray();
+        DataEmails.Deactivate(answered);
+        yield return Wait.Pause(0.2f);
+        var waiting = Waiting.Length;
+        LawsuitEventEngine.Instance.SendLawsuit();
+        Check(Waiting.Length > waiting, "no new request came");
+        yield return Wait.Pause(0.3f);
+        Same(answered.Pointer, Open, "the open email after a new request");
+        var after = MailWindow.Order.Select(i => i.Email.Pointer).ToArray();
+        Check(before.SequenceEqual(after.Take(before.Length)), "the list changed its order while reading");
+        Check(Waiting.All(e => after.Contains(e.Pointer)), "the new request isn't in the list");
+        GamePages.Open("home");
+    }
+
+    private static IEnumerable<Wait> Escapes()
+    {
+        SomeMail();
+        foreach (var wait in OpenMail()) yield return wait;
+        MailWindow.Open(Waiting[0]);
+        yield return Wait.Pause(0.3f);
+        try
+        {
+            UserContextMenuBuilder.ShowFor(BuiltInCommands.Player(), new UnityEngine.Vector2(UnityEngine.Screen.width / 2f, UnityEngine.Screen.height / 2f), Ui.Font, null);
+            yield return Wait.Pause(0.1f);
+            Check(UserContextMenu.IsOpen, "the game's menu didn't stay open");
+            Check(!MailWindow.Escape() && MailWindow.IsReading, "Escape closed the email behind the menu");
+        }
+        finally { UserContextMenu.Hide(); }
+        // The game may close the menu first, with the same key.
+        Check(!MailWindow.Escape() && MailWindow.IsReading, "the key that closed the menu closed the email too");
+        yield return Wait.Pause(0.1f);
+        Check(MailWindow.Escape() && !MailWindow.IsReading, "Escape doesn't leave the email");
+        GamePages.Open("home");
+    }
+
+    private static IEnumerable<Wait> BadCard()
+    {
+        const string name = "test broken group";
+        Check(MailPage.TrackKinds, "cards aren't asked for a group");
+        MailPage.RegisterCard(Plugin.Id, name, _ => throw new InvalidOperationException("broken on purpose"));
+        var email = EmailCards.Send(Plugin.Id, name, "", "A bad card", "Words", EmailAuthorFactory.CreateNews());
+        Same(MailGroup.TransferNews, MailPage.GroupOf(email), "the group from the sender");
+        foreach (var wait in OpenMail()) yield return wait;
+        MailWindow.PickTab(5); // Transfer news.
+        yield return Wait.Pause(0.2f);
+        Check(MailWindow.IsMounted && MailWindow.Shown!.Items.Any(i => i.Email.Pointer == email.Pointer), "the email isn't on the new page");
+        GamePages.Open("home");
+    }
+
+    private static IEnumerable<Wait> ChosenDay()
+    {
+        SomeMail();
+        foreach (var wait in OpenMail()) yield return wait;
+        MailWindow.PickTab(5); // Transfer news.
+        yield return Wait.Pause(0.2f);
+        var all = MailWindow.Shown!.Items.Select(i => i.Email).ToArray();
+        BuiltInCommands.Press($"Day {Today.AddDays(-2):yyyy-MM-dd}");
+        yield return Wait.Pause(0.2f);
+        var shown = MailWindow.Shown.Items.Select(i => i.Email).ToArray();
+        var newer = all.Where(e => shown.All(s => s.Pointer != e.Pointer) && !e.IsRead).ToArray();
+        Check(shown.Length > 0 && newer.Length > 0, "this needs news before and after the chosen day");
+        Same($"Delete all {shown.Length}", Buttons("Delete all").Single().name, "the button");
+        Buttons("Read all").Single().onClick.Invoke();
+        Check(shown.All(e => e.IsRead), "an email in the list is still unread");
+        Check(newer.All(e => !e.IsRead), "the button also took emails that aren't in the list");
+        GamePages.Open("home");
+    }
+
+    private static IEnumerable<Wait> OtherCareer()
+    {
+        SomeMail();
+        foreach (var wait in OpenMail()) yield return wait;
+        MailWindow.Open(Waiting[0]);
+        yield return Wait.Pause(0.3f);
+        Check(MailWindow.IsReading, "no email is open");
+        foreach (var wait in BuiltInCommands.Load(SlotController.CurrentSlot)) yield return wait;
+        Check(!MailWindow.IsReading && MailWindow.Order.Count == 0, "the last career's emails are still kept");
+        foreach (var wait in OpenMail()) yield return wait;
+        Check(!MailWindow.IsReading, "an email opened by itself");
+        var there = DataEmails.Emails.Snapshot().Select(e => e.Pointer).ToHashSet();
+        Check(MailWindow.Shown!.Items.All(i => there.Contains(i.Email.Pointer)), "an email of the last career is in the list");
         GamePages.Open("home");
     }
 
@@ -154,7 +307,9 @@ internal static class MailPageTests
         var rows = BuiltInCommands.Active<EmailRow>().Where(r => r._email != null).ToArray();
         Check(rows.Length > 0 && rows[0].GetComponentsInParent<UnityEngine.CanvasGroup>(true).All(g => g.alpha > 0.9f && g.interactable), $"the game's list can't be used {when}");
         rows[^1].OnClick();
-        Same(rows[^1]._email.Pointer, BuiltInCommands.Active<EmailView>().Single().GetEmail().Pointer, $"the email a click opens {when}");
+        var view = BuiltInCommands.Active<EmailView>().Single();
+        Same(rows[^1]._email.Pointer, view.GetEmail().Pointer, $"the email a click opens {when}");
+        Check(view.GetComponentsInParent<UnityEngine.CanvasGroup>(true).All(g => g.alpha > 0.9f && g.interactable && g.blocksRaycasts), $"the game's reader can't be used {when}");
     }
 
     private static IEnumerable<Wait> Options()
@@ -182,16 +337,31 @@ internal static class MailPageTests
     private static IEnumerable<Wait> Broken()
     {
         SomeMail();
-        try
+        foreach (var when in new[] { "in the first draw", "in a later draw", "while reading" })
         {
-            MailWindow.BeforeDraw = () => throw new InvalidOperationException("on purpose");
-            GamePages.Open("inbox");
-            yield return BuiltInCommands.PageReady("inbox", 0.5f);
-            yield return Wait.Pause(0.3f);
-            OwnPage("after an error");
+            // Turned on again, it gets another chance.
+            Set(Mod, "NewMailPage", false);
+            Set(Mod, "NewMailPage", true);
+            try
+            {
+                if (when != "in the first draw")
+                {
+                    foreach (var wait in OpenMail()) yield return wait;
+                    if (when == "while reading") MailWindow.Open(Waiting[0]);
+                    yield return Wait.Pause(0.3f);
+                    Same(when == "while reading", MailWindow.IsReading, $"whether an email is open before the error {when}");
+                }
+                MailWindow.BeforeDraw = () => throw new InvalidOperationException("on purpose");
+                if (when == "in the first draw") GamePages.Open("inbox");
+                else Emails.Send("Another letter", "Words");
+                yield return BuiltInCommands.PageReady("inbox", 0.5f);
+                yield return Wait.Pause(0.3f);
+                OwnPage($"after an error {when}");
+            }
+            finally { MailWindow.BeforeDraw = null; }
+            GamePages.Open("home");
+            yield return BuiltInCommands.PageReady("home", 0.5f);
         }
-        finally { MailWindow.BeforeDraw = null; }
-        GamePages.Open("home");
     }
 
     private static IEnumerable<Wait> Many()
@@ -210,16 +380,33 @@ internal static class MailPageTests
         GamePages.Open("inbox");
         MailWindow.Tick();
         Check(MailWindow.Draws > draws, "the page wasn't drawn at once, so the time says nothing");
+        const double most = 500; // Far above what it takes, as several games can share the computer.
+        Check(watch.Elapsed.TotalMilliseconds < most, $"Mail took {watch.Elapsed.TotalMilliseconds:0} ms to open");
         TestCommands.Print($"Mail with 500 emails opened in {watch.Elapsed.TotalMilliseconds:0} ms.");
         yield return BuiltInCommands.PageReady("inbox", 0.5f);
         MailWindow.PickTab(5);
         watch.Restart();
         MailWindow.Tick();
+        Check(watch.Elapsed.TotalMilliseconds < most, $"a tab took {watch.Elapsed.TotalMilliseconds:0} ms");
         TestCommands.Print($"The tab Transfer news took {watch.Elapsed.TotalMilliseconds:0} ms.");
         yield return Wait.Pause(0.3f);
         Check(MailWindow.Shown!.Items.Count() > 100, "too few emails on the tab for this test");
         Check(MailWindow.Shown.Built <= 100, $"{MailWindow.Shown.Built} rows were made");
+
+        // Pictures take the longest, so a new email must not make those of the others again.
+        var pictures = MailWindow.Shown.Rows.ToDictionary(r => r.Item!.Email.Pointer, r => r.Picture!.GetInstanceID());
+        draws = MailWindow.Draws;
+        Emails.Send("One more", "", EmailAuthorFactory.CreateNews());
+        yield return Wait.Pause(0.3f);
+        Check(MailWindow.Draws > draws, "a new email didn't draw the page again");
+        var kept = MailWindow.Shown.Rows.Count(r => pictures.TryGetValue(r.Item!.Email.Pointer, out var was) && was == r.Picture!.GetInstanceID());
+        Check(kept >= pictures.Count - 3, $"only {kept} of {pictures.Count} rows kept their picture");
+
+        watch.Restart();
         MailWindow.Open(MailWindow.Shown.Items.Last().Email);
+        MailWindow.Tick();
+        Check(watch.Elapsed.TotalMilliseconds < most, $"an email took {watch.Elapsed.TotalMilliseconds:0} ms to open");
+        TestCommands.Print($"An email with 500 in the list opened in {watch.Elapsed.TotalMilliseconds:0} ms.");
         yield return Wait.Pause(0.3f);
         Check(MailWindow.Shown.Rows.Any(r => MailWindow.IsOpen(r.Item!)), "the open email isn't in view in the list");
         GamePages.Open("home");

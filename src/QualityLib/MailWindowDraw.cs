@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.RegularExpressions;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -16,7 +17,7 @@ internal static partial class MailWindow
     private sealed record Section(string Title, IReadOnlyList<MailItem> Items);
 
     internal const int NewsRibbon = 0;
-    private const float ReaderLeft = 533f, ReaderTop = 67f, PageHeight = 983f, DaysWide = 325f;
+    private const float ReaderLeft = 533f, ReaderTop = 67f, PageHeight = 983f, DaysWide = 325f, NarrowWide = 508f;
 
     internal static readonly Color RowColor = Look.C(0x0C1018, 0.5f), Selected = Look.C(0x07090D), ReadColor = Look.C(0xC9CDD4);
     private static readonly Color CardColor = Look.C(0x0C1018, 0.6f), CellColor = Look.C(0x0C1018, 0.36f), MonthColor = Look.C(0x0C1018, 0.3f), BarColor = Look.C(0x0C1018, 0.8f), Link = Look.C(0x4DB4F0);
@@ -42,6 +43,9 @@ internal static partial class MailWindow
     private static string? _view, _searched;
     private static float _width, _height, _readerBottom;
     private static EmailRow? _probe;
+    private static Image? _readIcon, _deleteIcon; // The game's own, on the buttons that are hidden now.
+    private static TextMeshProUGUI? _ruler;
+    private static readonly Dictionary<string, bool> Long = new(); // Which subjects need two lines in the narrow list. Measuring takes a while.
 
     // For tests.
     internal static int Draws { get; private set; }
@@ -66,6 +70,8 @@ internal static partial class MailWindow
     {
         (_top, _overview, _parts, _beside, _bar, _previous, _next) = (null, null, null, null, null, null, null);
         (_days, _list, _narrow, _listed, _drawn, _width) = (null, null, null, null, null, 0f);
+        (_readIcon, _deleteIcon, _ruler) = (null, null, null);
+        Long.Clear();
         if (_probe != null) UnityEngine.Object.Destroy(_probe.gameObject);
         _probe = null;
     }
@@ -199,13 +205,13 @@ internal static partial class MailWindow
         var tab = Tabs[_tab];
         var page = PageOf(tab);
         _there = page.All.Select(i => i.Email.Pointer).ToHashSet();
-        if (_reading && page.Waiting.Any(i => IndexOf(i.Email) < 0))
+        if (_reading && page.Waiting.Where(i => IndexOf(i.Email) < 0).ToArray() is { Length: > 0 } came)
         {
-            // One that needs an answer came while another was open. It has to be in the list too.
+            // One that needs an answer came while another was open. It has to be in the list too, and the rest stays as it was.
             var open = _order[_at].Email;
-            SetOrder(Sections(page, tab, tab.IsOverview && !IsSearching));
-            _at = Math.Max(0, IndexOf(open));
-            _reading = _order[_at].Email.Pointer == open.Pointer;
+            var before = _sections[0].Items[0].Group == MailGroup.ToAnswer ? _sections[0].Items : Array.Empty<MailItem>();
+            SetOrder(_sections.Skip(before.Count > 0 ? 1 : 0).Prepend(new(T("To answer"), before.Concat(came).ToArray())).ToList());
+            _at = IndexOf(open);
         }
 
         var events = EventSystem.current;
@@ -249,6 +255,14 @@ internal static partial class MailWindow
         _parts = Ui.Empty(_overview, "Parts");
         Ui.Fill(_parts, 0f);
         (_list, _narrow) = (new(_overview, true), new(_beside, false));
+        _ruler = Write(_beside, "", 16f, Color.white, 0f, 0f, 10f, 10f, bold: true);
+        _readIcon = IconOf(nameof(InboxWindow.ReadAll));
+        _deleteIcon = IconOf(nameof(InboxWindow.DeleteAll)) ?? IconIn(view._deleteBtn);
+
+        // The game's window has no field for these buttons, but they say what they call.
+        Image? IconOf(string call) => _window!.GetComponentsInChildren<Button>(true)
+            .FirstOrDefault(b => (b.onClick?.m_PersistentCalls?.m_Calls).Snapshot().Any(c => c.m_MethodName == call)) is { } button ? IconIn(button.gameObject) : null;
+        static Image? IconIn(GameObject button) => button.GetComponentsInChildren<Image>(true).LastOrDefault(i => i.sprite != null && i.rectTransform.rect.width < 60f);
 
         RectTransform Part(string name)
         {
@@ -261,7 +275,9 @@ internal static partial class MailWindow
 
     private static void DrawTabs(MailPage page)
     {
-        const float room = 1400f;
+        var room = 1400f;
+        var note = IsSearching ? T($"{page.Days.Sum(d => d.Items.Count)} found") : _groupTabs ? "" : T($"{page.All.Count(i => i.Unread)} unread");
+        if (note != "") room = _width - 235f - WidthOf(Write(_top!, note, 16f, Look.Soft, _width - 420f, 14f, 205f, 30f, right: true));
         var tabs = Tabs;
         var names = tabs.Select(tab =>
         {
@@ -283,7 +299,6 @@ internal static partial class MailWindow
         }
         var scale = Mathf.Min(1f, room / (wide + 24f)); // Some languages need more than there is before the search box.
         strip.Rect.localScale = new Vector3(scale, scale, 1f);
-        if (!_groupTabs) Write(_top!, T($"{page.All.Count(i => i.Unread)} unread"), 16f, Look.Soft, _width - 420f, 14f, 205f, 30f, right: true);
     }
 
     private static void DrawOverview(MailPage page, Tab tab)
@@ -330,10 +345,12 @@ internal static partial class MailWindow
         }
         else
         {
-            counted.AddRange(page.Days.SelectMany(d => d.Items));
-            rows.AddRange(page.Days.SelectMany(d => d.Rows));
+            // The buttons take what the list below shows, so nothing newer than the chosen day.
+            var days = From(page).ToArray();
+            counted.AddRange(days.SelectMany(d => d.Items));
+            rows.AddRange(days.SelectMany(d => d.Rows));
             words = (T($"Read all {rows.Count(i => i.Unread)}"), T($"Delete all {rows.Count}"));
-            foreach (var day in From(page)) if (day.Rows.Count > 0) AddDay(entries, DayName(day.Start), day.Rows);
+            foreach (var day in days) if (day.Rows.Count > 0) AddDay(entries, DayName(day.Start), day.Rows);
         }
         if (entries.Count == 0) entries.Add(new(60f, Draw: (into, width) => Write(into, T("Nothing here."), 18f, Look.Soft, 10f, 10f, width - 20f, 40f)));
 
@@ -354,36 +371,37 @@ internal static partial class MailWindow
         var head = Ui.Empty(_parts!, "Head");
         Ui.Place(head, x, y, width, 56f);
         var right = width;
-        if (rows.Any(i => i.Email is { IsActive: false }))
-        {
-            var words = Button(delete, () => MailPage.AskDelete(rows.Select(i => i.Email)));
-            if (_window!._emailView._deleteBtn.GetComponentsInChildren<Image>(true).LastOrDefault(i => i.sprite != null) is { } bin)
-            {
-                var icon = Ui.Empty(words, "Icon").gameObject.AddComponent<Image>();
-                Ui.CopyImage(bin, icon);
-                (icon.preserveAspect, icon.raycastTarget) = (true, false);
-                Ui.Place(icon.rectTransform, -24f, 9f, 18f, 20f);
-                right -= 28f;
-            }
-        }
-        if (rows.Any(i => i.Unread)) Button(read, () => MailPage.MarkRead(rows.Select(i => i.Email)));
+        if (rows.Any(i => i.Email is { IsActive: false })) Button(delete, _deleteIcon, () => MailPage.AskDelete(rows.Select(i => i.Email)));
+        if (rows.Any(i => i.Unread)) Button(read, _readIcon, () => MailPage.MarkRead(rows.Select(i => i.Email)));
 
         var name = Write(head, title, 26f, Color.white, 0f, 8f, 10f, 40f, bold: true);
-        var wide = Mathf.Min(right - 20f, Mathf.Ceil(name.GetPreferredValues(title, 2000f, 0f).x) + 4f);
+        var wide = Mathf.Min(right - 20f, WidthOf(name));
         Ui.Place(name.rectTransform, 0f, 8f, wide, 40f);
         var unread = counted.Count(i => i.Unread);
         var count = CountOf(counted.Count) + (unread > 0 ? ", " + T($"{unread} unread") : "");
         if (counted.Count > 0) Write(head, count, 16f, Look.Soft, wide + 14f, 12f, Mathf.Max(0f, right - wide - 34f), 36f);
 
-        RectTransform Button(string text, Action run)
+        void Button(string text, Image? source, Action run)
         {
+            const float high = 38f;
             var part = Click(head, text, Color.clear, run);
-            var words = Write(part, text, 17f, Color.white, 0f, 0f, 10f, 38f);
-            var size = Mathf.Ceil(words.GetPreferredValues(text, 1000f, 0f).x) + 4f;
-            Ui.Place(words.rectTransform, 0f, 0f, size, 38f);
-            Ui.Place(part, right - size, 9f, size, 38f);
-            right -= size + 26f;
-            return part;
+            var start = 0f;
+            if (source != null)
+            {
+                var icon = Ui.Empty(part, "Icon").gameObject.AddComponent<Image>();
+                Ui.CopyImage(source, icon);
+                icon.raycastTarget = false;
+                // As large as the game has it. Its pictures have room around them, so another size would make them tiny.
+                var size = source.rectTransform.rect.size;
+                size = size.x > 1f && size.y > 1f ? size * Mathf.Min(1f, high / size.y) : new Vector2(22f, 22f);
+                Ui.Place(icon.rectTransform, 0f, (high - size.y) / 2f, size.x, size.y);
+                start = size.x + 8f;
+            }
+            var words = Write(part, text, 17f, Color.white, start, 0f, 10f, high);
+            var full = WidthOf(words);
+            Ui.Place(words.rectTransform, start, 0f, full, high);
+            Ui.Place(part, right - start - full, 9f, start + full, high);
+            right -= start + full + 26f;
         }
     }
 
@@ -394,7 +412,16 @@ internal static partial class MailWindow
         entries.AddRange(items.Select(Entry));
     }
 
-    private static MailList.Entry Entry(MailItem item) => new(MailRow.Height + 2f, item);
+    private static MailList.Entry Entry(MailItem item) => new(MailRow.Height + MailRow.Gap, item);
+    private static MailList.Entry NarrowEntry(MailItem item) => new((IsLong(item.Email) ? MailRow.Tall : MailRow.Height) + MailRow.Gap, item);
+
+    private static bool IsLong(DataEmail email)
+    {
+        var subject = email.Subject ?? "";
+        if (subject.Length <= 25) return false; // Fits with the widest letters too.
+        if (Long.TryGetValue(subject, out var isLong)) return isLong;
+        return Long[subject] = _ruler!.GetPreferredValues(Plain(email), 10000f, 0f).x > NarrowWide - 24f - MailRow.NarrowSides;
+    }
 
     private static void AddHeading(List<MailList.Entry> entries, string title, string count, Action? run = null)
     {
@@ -469,7 +496,7 @@ internal static partial class MailWindow
         var row = Click(into, title, RowColor, run);
         Ui.Place(row, 0f, 0f, width, 70f);
         Write(row, title, 16f, Color.white, 20f, 12f, width - 320f, 24f, bold: true);
-        Write(row, string.Join(" · ", items.Take(4).Select(i => i.Email.Subject)), 15f, Look.Soft, 20f, 36f, width - 320f, 22f);
+        Write(row, string.Join(" · ", items.Take(4).Select(i => Plain(i.Email))), 15f, Look.Soft, 20f, 36f, width - 320f, 22f);
         Write(row, count, 15f, Look.Soft, width - 290f, 0f, 250f, 70f, right: true);
         Write(row, ">", 20f, Color.white, width - 30f, 0f, 20f, 70f, bold: true);
     });
@@ -513,17 +540,21 @@ internal static partial class MailWindow
     {
         var card = Click(_parts!, $"Answer {email.Pointer}", CardColor, () => Open(email));
         Ui.Place(card, x, y, wide, high);
-        Ribbon(card, RibbonOf(email), 0f, 30f, 60f);
-        NativeUi.Sender(card, email).Place(46f, (high - 64f) / 2f, 64f, 64f);
+        Ribbon(card, RibbonOf(email), 0f, 30f, high);
+        Sender(card, email, 46f, (high - 64f) / 2f, 64f, 64f);
         var isTall = high > 100f;
         var fact = count <= 3 ? Fact(email, true) : "";
         var room = count == 1 && fact != "" ? wide / 2f - 140f : wide - 170f;
-        Write(card, email.Subject, 18f, Color.white, 130f, isTall ? 20f : 18f, room, 26f, bold: true);
-        Write(card, email.Author.Name, 15f, Look.Soft, 130f, isTall ? 44f : 46f, room, 22f);
+        var subject = Write(card, Plain(email), 18f, Color.white, 130f, 0f, room, 26f, bold: true);
+        var (top, lines) = WidthOf(subject) > room ? (isTall ? 10f : 6f, 50f) : (isTall ? 20f : 18f, 26f);
+        Ui.Place(subject.rectTransform, 130f, top, room, lines);
+        Wrap(subject);
+        var below = top + lines;
+        Write(card, email.Author.Name, 15f, Look.Soft, 130f, below, room, 22f);
         if (isTall && fact != "")
         {
-            Ui.Rule(card, 130f, 73f, wide - 146f);
-            Write(card, fact, 16f, Color.white, 130f, 82f, wide - 146f, 24f);
+            Ui.Rule(card, 130f, below + 28f, wide - 146f);
+            Ui.Shrink(Write(card, fact, 16f, Color.white, 130f, below + 37f, wide - 146f, 24f));
         }
         else if (fact != "") Write(card, fact, 16f, Color.white, wide / 2f, 0f, wide / 2f - 50f, high, right: true);
         SetDot(Dot(card, wide - 26f, 11f), email.IsRead);
@@ -535,7 +566,7 @@ internal static partial class MailWindow
         var line = Click(_parts!, "To answer line", BarColor, () => PickAnswers(items[0].Email));
         Ui.Place(line, 0f, y, _width, 42f);
         Write(line, T($"{items.Count} to answer"), 16f, Color.white, 15f, 0f, 400f, 42f, bold: true);
-        Write(line, string.Join(", ", items.Take(4).Select(i => i.Email.Subject)), 15f, Look.Soft, 430f, 0f, _width - 470f, 42f, right: true);
+        Write(line, string.Join(", ", items.Take(4).Select(i => Plain(i.Email))), 15f, Look.Soft, 430f, 0f, _width - 470f, 42f, right: true);
         Write(line, ">", 20f, Color.white, _width - 28f, 0f, 20f, 42f, bold: true);
         return y + 54f;
     }
@@ -553,9 +584,8 @@ internal static partial class MailWindow
             var cell = Click(_parts!, $"Know {email.Pointer}", CellColor, () => Open(email));
             Ui.Place(cell, i * (wide + gap), y, wide, high);
             SetDot(Dot(cell, 9f, 32f), email.IsRead);
-            Ribbon(cell, RibbonOf(email), 31f, 28f, 46f);
-            var subject = Write(cell, email.Subject, 16f, Color.white, 71f, 8f, wide - 85f, 42f, bold: true);
-            (subject.textWrappingMode, subject.lineSpacing) = (TextWrappingModes.Normal, -10f);
+            Ribbon(cell, RibbonOf(email), 31f, 28f, high);
+            Wrap(Write(cell, Plain(email), 16f, Color.white, 71f, 8f, wide - 85f, 42f, bold: true));
             Write(cell, email.Author.Name, 14f, Look.Soft, 71f, 52f, wide - 215f, 20f);
             Write(cell, ShortDay(item.Day), 14f, Look.Soft, wide - 144f, 52f, 130f, 20f, right: true);
         }
@@ -580,8 +610,12 @@ internal static partial class MailWindow
             var isChosen = first == day.Start;
             var cell = Click(into, $"Day {day.Start:yyyy-MM-dd}", isChosen ? Selected : RowColor, () => PickDay(day.Start));
             Ui.Place(cell, 0f, top, wide, 62f);
-            Write(cell, DayName(day.Start), 16f, Color.white, 16f, 8f, wide - 130f, 24f, bold: true);
-            Write(cell, isChosen ? CountOf(day.Items.Count) : $"{day.Items.Count}", 15f, Look.Soft, wide - 114f, 8f, 100f, 24f, right: true);
+            var name = Write(cell, DayName(day.Start), 16f, Color.white, 16f, 8f, 10f, 24f, bold: true);
+            var count = Write(cell, isChosen ? CountOf(day.Items.Count) : $"{day.Items.Count}", 15f, Look.Soft, wide - 114f, 8f, 100f, 24f, right: true);
+            float Room() => wide - 36f - Mathf.Min(100f, WidthOf(count));
+            if (WidthOf(name) > Room()) count.text = $"{day.Items.Count}"; // The name of the day matters more than the word.
+            Ui.Place(name.rectTransform, 16f, 8f, Room(), 24f);
+            Ui.Shrink(name);
             var parts = new List<string>();
             if (!isOverview) parts.Add(T($"{day.Unread} unread"));
             else
@@ -618,20 +652,20 @@ internal static partial class MailWindow
 
     // ---- An open email ----
 
+    /// <summary>Takes the buttons away from an email that was answered. The game only does this while it draws its own list.</summary>
+    private static void RefreshAnswered()
+    {
+        if (!_wasActive || _order[_at].Email.IsActive) return;
+        _wasActive = false;
+        _window!._emailView.Refresh();
+    }
+
     private static void DrawReading(Tab tab)
     {
         var view = _window!._emailView;
         var item = _order[_at];
-        // The game only does these while it draws its own list, for example after an answer in a window.
-        if (!IsThere(item))
-        {
-            if (view.GetEmail()?.Pointer == item.Email.Pointer) view.Clear();
-        }
-        else if (_wasActive && !item.Email.IsActive)
-        {
-            _wasActive = false;
-            view.Refresh();
-        }
+        if (IsThere(item)) RefreshAnswered();
+        else if (view.GetEmail()?.Pointer == item.Email.Pointer) view.Clear();
 
         Ui.Remove(_bar);
         _bar = Click(_beside!, "Back to the emails", BarColor, Back);
@@ -640,7 +674,7 @@ internal static partial class MailWindow
         Write(_bar, tab.IsOverview ? T("Overview") : tab.Name, 16f, Link, 36f, 0f, 220f, 46f, bold: true);
         Write(_bar, DayName(item.Day), 15f, Look.Soft, 256f, 0f, 218f, 46f, right: true);
 
-        _narrow!.Place(0f, ReaderTop + 52f, 508f, _height - ReaderTop - 52f);
+        _narrow!.Place(0f, ReaderTop + 52f, NarrowWide, _height - ReaderTop - 52f);
         if (_listed != _sections)
         {
             _listed = _sections;
@@ -649,9 +683,9 @@ internal static partial class MailWindow
             {
                 if (entries.Count > 0) entries.Add(new(14f));
                 AddHeading(entries, section.Title, $"{section.Items.Count}");
-                entries.AddRange(section.Items.Select(Entry));
+                entries.AddRange(section.Items.Select(NarrowEntry));
             }
-            _narrow.Show(entries, false);
+            _narrow.Show(entries, _beside!.gameObject.activeSelf); // It was on screen already if only a new request came.
         }
         else _narrow.Refresh();
         _narrow.Reveal(item.Email);
@@ -670,7 +704,9 @@ internal static partial class MailWindow
             var step = Click(_beside!, name, BarColor, () => Move(forward));
             Ui.Place(step, x, y, wide, high);
             Write(step, forward ? ">" : "<", 20f, Color.white, forward ? wide - 32f : 16f, 0f, 20f, high, bold: true);
-            Write(step, "", 15f, Look.Soft, 44f, 0f, wide - 88f, high, right: forward).name = "Words";
+            var words = Write(step, "", 15f, Look.Soft, 44f, 0f, wide - 88f, high, right: forward);
+            words.name = "Words";
+            Wrap(words);
             return step;
         }
 
@@ -683,7 +719,7 @@ internal static partial class MailWindow
                 var target = _order[at];
                 var isAnswer = target.Email.IsActive && target.Group == MailGroup.ToAnswer;
                 var label = isAnswer ? T("Next to answer") : target.Day != item.Day && target.Day < item.Day && item.Group != MailGroup.ToAnswer ? DayName(target.Day) : name;
-                words.text = $"{(isAnswer && step != _next ? name : label)}  <b><color=#FFFFFF>{target.Email.Subject}</color></b>";
+                words.text = $"{(isAnswer && step != _next ? name : label)}  <b><color=#FFFFFF>{Plain(target.Email)}</color></b>";
             }
             step.GetComponent<Button>().interactable = to != null;
             var group = step.GetComponent<CanvasGroup>();
@@ -703,6 +739,7 @@ internal static partial class MailWindow
         // Without a mouse the selected one has to be seen.
         var colors = button.colors;
         colors.selectedColor = colors.highlightedColor;
+        colors.disabledColor = colors.normalColor; // Otherwise the light under the mouse stays on, brighter than anything else.
         button.colors = colors;
         return rect;
     }
@@ -716,6 +753,19 @@ internal static partial class MailWindow
         return words;
     }
 
+    /// <summary>Lets words take two lines, if their place is high enough for them.</summary>
+    internal static void Wrap(TextMeshProUGUI words)
+    {
+        (words.textWrappingMode, words.lineSpacing) = (TextWrappingModes.Normal, -10f);
+        Ui.Shrink(words);
+    }
+
+    /// <summary>The room words need on one line.</summary>
+    private static float WidthOf(TMP_Text words) => Mathf.Ceil(words.GetPreferredValues(words.text, 10000f, 0f).x) + 4f;
+
+    /// <summary>A subject without the game's links in it. Names in it can have a _, so that stays.</summary>
+    internal static string Plain(DataEmail email) => Regex.Replace(email.Subject ?? "", "<[^>]+>", "");
+
     private static string Quiet(object count) => $"<size=16><color=#A9B1BE>{count}</color></size>";
 
     private static void Heading(Transform into, string title, string count, float x, float y) => NativeUi.Heading(into, $"{title} {Quiet(count)}").Place(x, y);
@@ -724,7 +774,7 @@ internal static partial class MailWindow
     private static void DrawLine(RectTransform into, string title, string count, float width)
     {
         var words = Write(into, title, 15f, Color.white, 2f, 0f, 10f, 30f, bold: true);
-        var wide = Mathf.Min(width - 60f, Mathf.Ceil(words.GetPreferredValues(title, 1000f, 0f).x) + 4f);
+        var wide = Mathf.Min(width - 60f, WidthOf(words));
         Ui.Place(words.rectTransform, 2f, 0f, wide, 30f);
         Ui.Rule(into, wide + 14f, 15f, width - wide - 50f);
         Write(into, count, 15f, Look.Soft, width - 44f, 0f, 42f, 30f, right: true);
@@ -759,19 +809,32 @@ internal static partial class MailWindow
         return -1;
     }
 
-    /// <summary>One of the game's ribbons, hanging from the top. It gets smaller as a whole, as it fades out at the bottom.</summary>
+    /// <summary>The picture of who sent an email, in the middle of its place whatever its shape. Unity keeps a wide one at its pivot, which is the corner otherwise.</summary>
+    internal static void Sender(Transform into, DataEmail email, float x, float y, float wide, float high)
+    {
+        var rect = NativeUi.Sender(into, email).Place(x, y, wide, high).Rect;
+        rect.pivot = new Vector2(0.5f, 0.5f);
+        rect.anchoredPosition = new Vector2(x + wide / 2f, -y - high / 2f);
+    }
+
+    /// <summary>
+    /// One of the game's ribbons, hanging from the top. It gets smaller as a whole, and what is longer than its place is cut off. Little is
+    /// left of it there, as it fades out.
+    /// </summary>
     internal static void Ribbon(Transform into, int kind, float x, float wide, float high)
     {
         if (kind < 0) return;
-        var part = Native.Take($"MailRibbon{kind}", into, () => _window!._emailRowPrefab._icons[kind].transform, model =>
+        var place = Ui.Empty(into, "Ribbon");
+        Ui.Place(place, x, 0f, wide, high);
+        place.gameObject.AddComponent<RectMask2D>();
+        var part = Native.Take($"MailRibbon{kind}", place, () => _window!._emailRowPrefab._icons[kind].transform, model =>
         {
             var size = _window!._emailRowPrefab._icons[kind].GetComponent<RectTransform>().rect.size;
             Native.Size(model, size.x > 1f ? size.x : 34f, size.y > 1f ? size.y : 60f);
         });
         if (part == null) return;
-        var scale = Mathf.Min(wide / part.sizeDelta.x, high / part.sizeDelta.y);
+        var scale = wide / part.sizeDelta.x;
         part.localScale = new Vector3(scale, scale, 1f);
-        part.anchoredPosition = new Vector2(x, 0f);
     }
 
     /// <summary>What an email is about in a few words, for the kinds that have a number to show.</summary>

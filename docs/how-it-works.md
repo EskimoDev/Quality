@@ -204,7 +204,7 @@ In the open conversation, `TalkContent.Renew` still calls `TalkChatRow.Init` for
 
 `InboxWindow.Init` calls `Renew` and then `ShowWithoutTurning` with the first email to answer or the newest unread one, which marks it read. With `MailPage.NewPage` on, QualityLib skips both and puts its own part into the game's window. The game's list is only made invisible. Its search box, history and `EmailView` stay, and an email opens with `DataEmails.MarkAsRead` and `EmailView.Init`, as a click on the game's row does.
 
-The page reads `DataEmails.Emails` and never changes its order or adds to it. `DataEmails.OnChanged` only marks the page as out of date. The next frame draws it if an email, the search, the day or an option is different. Lists only build the rows in view. If anything fails, the game's page comes back and the log has one warning.
+The page reads `DataEmails.Emails` and never changes its order or adds to it. `DataEmails.OnChanged` only marks the page as out of date. The next frame draws it if an email, the search, the day or an option is different. Lists only build the rows in view. Only the reader is refreshed at once when the open email was answered, so that its buttons don't stay during a skip. With everything read, `Init` opens no email, so a hook on `MainWindows.SwitchWindows(string)` takes a click on Mail in the side menu to the overview. If anything fails, the game's page comes back and the log has one warning.
 
 ## Saved players
 

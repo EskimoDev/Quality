@@ -110,6 +110,7 @@ public sealed class MailPage
     // Keep the wrapper too, so a removed email's address can't be reused while cached.
     private static readonly Dictionary<IntPtr, (DataEmail Email, Kind Kind)> Known = new();
     private static readonly Dictionary<(string, string), Func<string, MailGroup>> Cards = new();
+    private static bool _warned;
 
     /// <summary>Recognise plain letters with a saved card, including ones from earlier versions of the mod.</summary>
     public static void RegisterCard(string modId, string name, Func<string, MailGroup> group)
@@ -155,11 +156,22 @@ public sealed class MailPage
             var data = LibraryData.Now;
             if (data.MailKinds.TryGetValue(MailFacts.Key(email), out var kind)) return kind;
             if (data.EmailCards.TryGetValue(EmailCards.KeyOf(email), out var card) && Cards.TryGetValue((card.ModId, card.Name), out var group))
-                return group(card.Data) switch
+            {
+                try
                 {
-                    MailGroup.AwardsAndRankings => Kind.Award, MailGroup.TransferNews => Kind.News,
-                    MailGroup.ClubAndMoney => Kind.Money, MailGroup.Matches => Kind.Match, _ => Kind.Team,
-                };
+                    return group(card.Data) switch
+                    {
+                        MailGroup.AwardsAndRankings => Kind.Award, MailGroup.TransferNews => Kind.News,
+                        MailGroup.ClubAndMoney => Kind.Money, MailGroup.Matches => Kind.Match, _ => Kind.Team,
+                    };
+                }
+                catch (Exception e)
+                {
+                    // The sender decides below. One bad card must not take the whole page away.
+                    if (!_warned) Plugin.Logger.LogWarning($"{card.ModId}: could not choose a group for an email with the card \"{card.Name}\": {e.Message}");
+                    _warned = true;
+                }
+            }
         }
         return email.Author.Type switch
         {

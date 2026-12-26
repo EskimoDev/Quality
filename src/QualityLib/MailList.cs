@@ -21,7 +21,7 @@ internal sealed class MailList
     private readonly List<(float Y, Entry Entry)> _entries = new();
     private readonly Dictionary<int, RectTransform> _parts = new();
     private readonly Dictionary<int, MailRow> _rows = new();
-    private readonly Stack<MailRow> _spare = new();
+    private readonly List<MailRow> _spare = new();
     private NativeScroll? _scroll;
     private Vector2 _size;
     private float _drawnAt;
@@ -63,7 +63,7 @@ internal sealed class MailList
 
     internal void Show(IEnumerable<Entry> entries, bool keepsPlace)
     {
-        foreach (var i in _rows.Keys.ToList()) Free(i);
+        foreach (var i in _rows.Keys.OrderBy(i => i).ToList()) Free(i);
         foreach (var part in _parts.Values) Ui.Remove(part);
         _parts.Clear();
         _entries.Clear();
@@ -140,11 +140,11 @@ internal sealed class MailList
             if (!IsNear(i) || _rows.ContainsKey(i) || _parts.ContainsKey(i)) continue;
             if (entry.Item is { } item)
             {
-                var row = _spare.Count > 0 ? _spare.Pop() : new MailRow(content, width, _isWide);
-                _rows[i] = row;
-                Ui.Place(row.Rect, 0f, y, width, MailRow.Height);
+                var row = _rows[i] = Spare(item) ?? new MailRow(content, width, _isWide);
+                var height = entry.Height - MailRow.Gap;
+                Ui.Place(row.Rect, 0f, y, width, height);
                 row.Rect.gameObject.SetActive(true);
-                row.Show(item);
+                row.Show(item, height);
             }
             else if (entry.Draw != null)
             {
@@ -155,6 +155,17 @@ internal sealed class MailList
         }
     }
 
+    /// <summary>The row that showed this email before, as its picture takes the longest. Otherwise the one from furthest down.</summary>
+    private MailRow? Spare(MailItem item)
+    {
+        if (_spare.Count == 0) return null;
+        var at = _spare.FindIndex(r => r.Item?.Email.Pointer == item.Email.Pointer);
+        if (at < 0) at = _spare.Count - 1;
+        var row = _spare[at];
+        _spare.RemoveAt(at);
+        return row;
+    }
+
     private void Free(int i)
     {
         var row = _rows[i];
@@ -162,14 +173,18 @@ internal sealed class MailList
         var events = EventSystem.current;
         if (events != null && events.currentSelectedGameObject == row.Rect.gameObject) events.SetSelectedGameObject(null); // It will show another email.
         row.Rect.gameObject.SetActive(false);
-        _spare.Push(row);
+        _spare.Add(row);
     }
 }
 
 /// <summary>One email in a list, with the sender beside the subject or, in the narrow list, below it.</summary>
 internal sealed class MailRow
 {
-    internal const float Height = 48f;
+    /// <summary>Tall is for a subject of two lines in the narrow list. The wide one has room for both.</summary>
+    internal const float Height = 48f, Tall = 68f, Gap = 2f;
+
+    /// <summary>What the narrow list needs beside the subject.</summary>
+    internal const float NarrowSides = 85f;
 
     private readonly bool _isWide;
     private readonly Image _back, _dot;
@@ -180,6 +195,9 @@ internal sealed class MailRow
     internal RectTransform Rect { get; }
     internal MailItem? Item { get; private set; }
 
+    /// <summary>For tests: the picture is made again only for another email.</summary>
+    internal RectTransform? Picture => _picture;
+
     internal MailRow(Transform into, float width, bool isWide)
     {
         _isWide = isWide;
@@ -188,19 +206,21 @@ internal sealed class MailRow
         _dot = MailWindow.Dot(Rect, 10f, 17f);
         if (isWide)
         {
-            _subject = MailWindow.Write(Rect, "", 16f, Color.white, 92f, 0f, width - 574f, Height);
-            _sender = MailWindow.Write(Rect, "", 15f, Look.Soft, width - 472f, 0f, 224f, Height);
-            _fact = MailWindow.Write(Rect, "", 15f, Look.Soft, width - 240f, 0f, 220f, Height, right: true);
+            _subject = MailWindow.Write(Rect, "", 16f, Color.white, 92f, 0f, width - 654f, Height);
+            _sender = MailWindow.Write(Rect, "", 15f, Look.Soft, width - 552f, 0f, 212f, Height);
+            _fact = MailWindow.Write(Rect, "", 15f, Look.Soft, width - 330f, 0f, 310f, Height, right: true);
+            Ui.Shrink(_fact);
         }
         else
         {
-            _subject = MailWindow.Write(Rect, "", 16f, Color.white, 71f, 4f, width - 85f, 22f);
+            _subject = MailWindow.Write(Rect, "", 16f, Color.white, 71f, 3f, width - NarrowSides, 23f);
             _sender = MailWindow.Write(Rect, "", 14f, Look.Soft, 71f, 25f, width - 225f, 19f);
             _fact = MailWindow.Write(Rect, "", 14f, Look.Soft, width - 154f, 25f, 140f, 19f, right: true);
         }
+        MailWindow.Wrap(_subject);
     }
 
-    internal void Show(MailItem item)
+    internal void Show(MailItem item, float height)
     {
         Item = item;
         Refresh();
@@ -209,15 +229,21 @@ internal sealed class MailRow
         if (_shown == shown) return;
         _shown = shown;
         Rect.name = $"Mail {email.Pointer}";
-        _subject.text = email.Subject;
+        _subject.text = MailWindow.Plain(email);
         _sender.text = email.Author.Name;
         _fact.text = MailWindow.Fact(email, _isWide) is { Length: > 0 } fact ? fact : _isWide ? "" : MailWindow.ShortDay(item.Day);
+        if (!_isWide)
+        {
+            _subject.rectTransform.sizeDelta = new Vector2(_subject.rectTransform.sizeDelta.x, height - 25f);
+            foreach (var part in new[] { _sender, _fact }) part.rectTransform.anchoredPosition = new Vector2(part.rectTransform.anchoredPosition.x, 23f - height);
+            _dot.rectTransform.anchoredPosition = new Vector2(10f, (14f - height) / 2f);
+        }
         Ui.Remove(_picture);
         _picture = Ui.Empty(Rect, "Picture");
-        Ui.Place(_picture, 0f, 0f, 80f, Height);
+        Ui.Place(_picture, 0f, 0f, 80f, height);
         var kind = MailWindow.RibbonOf(email);
-        if (_isWide && kind == MailWindow.NewsRibbon) NativeUi.Sender(_picture, email).Place(32f, 10f, 42f, 28f);
-        else MailWindow.Ribbon(_picture, kind, _isWide ? 39f : 31f, 28f, 46f);
+        if (kind == MailWindow.NewsRibbon) MailWindow.Sender(_picture, email, _isWide ? 32f : 28f, 10f, _isWide ? 42f : 38f, 28f);
+        else MailWindow.Ribbon(_picture, kind, _isWide ? 39f : 31f, 28f, height);
     }
 
     internal void Refresh()

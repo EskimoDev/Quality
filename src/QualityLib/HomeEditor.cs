@@ -212,7 +212,7 @@ internal static class HomeEditor
         }
     }
 
-    private static bool IsBehind() => ModMenu.IsOpen || GamePages.IsCovered() || UserContextMenu.IsOpen || StyledDropdown.IsListOpen;
+    internal static bool IsBehind() => ModMenu.IsOpen || GamePages.IsCovered() || UserContextMenu.IsOpen || StyledDropdown.IsListOpen;
 
     private static Vector2 PointOf(Vector2 screen)
     {

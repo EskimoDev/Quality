@@ -10,7 +10,7 @@ namespace QualityLib;
 internal static class MailFacts
 {
     internal static bool Enabled { get; private set; }
-    private static bool _attached, _warned;
+    private static bool _attached, _warned, _added;
     [ThreadStatic] private static Kind? _sending;
 
     internal static void Enable(bool enabled)
@@ -38,6 +38,7 @@ internal static class MailFacts
         try
         {
             LibraryData.Now.MailKinds[Key(email)] = kind;
+            _added = true;
             MailPage.Forget(email);
         }
         catch (Exception e) { Warn(e); }
@@ -45,7 +46,9 @@ internal static class MailFacts
 
     private static void Prune()
     {
-        if (!Enabled || LibraryData.Now.MailKinds is not { Count: > 64 } kinds) return;
+        // Every email has to be read for this, so not on days without a new fact.
+        if (!Enabled || !_added || LibraryData.Now.MailKinds is not { Count: > 64 } kinds) return;
+        _added = false;
         var live = DataEmails.Emails.Snapshot().Where(e => e != null).Select(Key).ToHashSet();
         foreach (var key in kinds.Keys.Where(k => !live.Contains(k)).ToList()) kinds.Remove(key);
     }
