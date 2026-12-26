@@ -200,6 +200,12 @@ To step aside for another mod, use a [`Conflict`](prompts#step-aside-for-another
 
 In the open conversation, `TalkContent.Renew` still calls `TalkChatRow.Init` for every message. That sets the date, text, link and portrait from current game data. `ImageLoader` already skips face detection if the same portrait is still in that row.
 
+## The new Mail page
+
+`InboxWindow.Init` calls `Renew` and then `ShowWithoutTurning` with the first email to answer or the newest unread one, which marks it read. With `MailPage.NewPage` on, QualityLib skips both and puts its own part into the game's window. The game's list is only made invisible. Its search box, history and `EmailView` stay, and an email opens with `DataEmails.MarkAsRead` and `EmailView.Init`, as a click on the game's row does.
+
+The page reads `DataEmails.Emails` and never changes its order or adds to it. `DataEmails.OnChanged` only marks the page as out of date. The next frame draws it if an email, the search, the day or an option is different. Lists only build the rows in view. If anything fails, the game's page comes back and the log has one warning.
+
 ## Saved players
 
 `DataSavedUsers.Saved` has the players and staff starred in Scouting, as link ids. `LinkHelper.ResolveUserLink` finds the person. `ScoutingVisibility.IsHiddenFromScout` compares a player's rating with the scout's level. `ScoutingQuickFilter` asks it before it looks at sales, loans and players who want to leave, but `ScoutingRow` shows the club and the end of the contract to everyone. **Watch my saved players** does the same. What it already told is kept with the career, in `Mods/eskimodev.quality.json`.

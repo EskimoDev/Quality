@@ -322,6 +322,9 @@ The ranking graph there has no lines about the stages of a Major, the teams just
 
 | Option | What it does |
 |---|---|
+| New mail page | Mail opens on an overview and marks nothing read by itself. What needs an answer is at the top, then your emails by day, with older ones by month. Opening one shows it in the game's reader, with the list beside it. Previous and Next, or Page up and Page down, go through the emails in the order of the page, and Escape goes back. "Read" and "Delete" only touch the day, month or group shown, never an email that needs an answer or one that is shown above the days. Delete asks first. On from the start. Off shows the game's own page |
+| Group tabs | A tab for each group: To answer, Matches, My team, Club & money, Transfer news, Awards & rankings and Sent. On from the start. Off: All, Inbox and Outbox. Only shows with **New mail page** on |
+| Good to know | The newest unread contract reminder, opponent analysis, monthly report and finance report of the last 7 days, above the days. On from the start. Only shows with **New mail page** on |
 | Badge counts | The number beside Mail counts emails waiting for an answer, even after you open them. You can include unread club mail too, or choose all unread mail. |
 | Staff contract reminders | An email 6, 3 and 1 months before a staff contract ends. The game already does this for players. On from the start |
 | Loan return warnings | An email when one of your players comes back from loan within 14 days and the squad will be full. Counts today's squad, agreed arrivals and loans that end by then, but not agreed sales. Once for each loan, and again only if a seat was free in between. On from the start |

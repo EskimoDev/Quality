@@ -426,6 +426,7 @@ internal static class TopPlayerEmailTests
 
     internal static IEnumerable<Wait> Inbox()
     {
+        Set("eskimodev.quality", "NewMailPage", false); // The cards are the same there, and these click the game's own rows.
         GamePages.Open("home");
         yield return PageReady("home", 0.5f);
         GamePages.Open("inbox");

@@ -12,7 +12,7 @@ internal sealed class Mail
 
     private static readonly int[] Ages = { 0, 7, 14, 30, 60, 90 };
 
-    private readonly ConfigEntry<bool> _staff, _counterOffers, _topPlayers;
+    private readonly ConfigEntry<bool> _newPage, _groupTabs, _goodToKnow, _staff, _counterOffers, _topPlayers;
     private readonly ConfigEntry<News> _transfers;
     private readonly ConfigEntry<MailBadge> _badge;
     private readonly ConfigEntry<int> _delete;
@@ -30,6 +30,11 @@ internal sealed class Mail
         _badge = file.Bind(s, "BadgeCounts", MailBadge.ToAnswer, "What the number beside Mail counts.");
         _badge.SettingChanged += (_, _) => MailPage.Badge = _badge.Value;
         MailPage.Badge = _badge.Value;
+        _newPage = file.Bind(s, "NewMailPage", true, "Shows an overview with days and groups in place of the game's list of emails.");
+        _groupTabs = file.Bind(s, "GroupTabs", true, "A tab for each group of emails on the new Mail page. Off: All, Inbox and Outbox.");
+        _goodToKnow = file.Bind(s, "GoodToKnow", true, "Shows unread reports and contract reminders of the last 7 days above the days on the new Mail page.");
+        foreach (var option in new[] { _newPage, _groupTabs, _goodToKnow }) option.SettingChanged += (_, _) => ShowPage();
+        ShowPage();
         _saved = new(file, s);
         _seats = new(file, s);
         _staff = file.Bind(s, "StaffContractReminders", true, "Sends an email 6, 3 and 1 months before a staff contract ends.");
@@ -50,11 +55,17 @@ internal sealed class Mail
         DayAdvance.After(Plugin.Id, NewDay);
     }
 
+    private void ShowPage() => (MailPage.GroupTabs, MailPage.Highlights, MailPage.NewPage) = (_groupTabs.Value, _goodToKnow.Value, _newPage.Value);
+
     private void ShowCards() => TopPlayerEmails.Draw = _topPlayers.Value ? _cards.Draw : null;
 
     private void Apply() => TransferNews.Days = _transfers.Value switch { News.Weekly => 7, News.Never => 0, _ => 1 };
 
     internal void AddPage() => ModMenu.Page(Plugin.Id, "Quality").SubPage(T("Mail"))
+        .Toggle(T("New mail page"), _newPage, T("Mail opens on an overview: what needs an answer, what is good to know, then your emails by day. Off: the game's own page."))
+        .Group(() => _newPage.Value, page => page
+            .Toggle(T("   Group tabs"), _groupTabs, T("A tab for each group, such as Matches or Transfer news. Off: All, Inbox and Outbox."))
+            .Toggle(T("   Good to know"), _goodToKnow, T("Unread reports and contract reminders from the last 7 days, above the days.")))
         .EnumChoice(T("Badge counts"), _badge, v => v switch
         {
             MailBadge.ToAnswer => T("To answer"), MailBadge.ToAnswerAndClub => T("To answer and unread club emails"), _ => T("All unread"),

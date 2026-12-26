@@ -48,6 +48,7 @@ internal static class ListTests
     private static IEnumerable<Wait> Mail()
     {
         for (var i = 0; i < 3; i++) LawsuitEventEngine.Instance.SendLawsuit(); // These have buttons.
+        Set(Mod, "NewMailPage", false); // This is about the game's own list.
         GamePages.Open("inbox");
         yield return PageReady("inbox", 0.5f);
         var emails = DataEmails.Emails.Snapshot().AsEnumerable().Reverse().Take(6).ToList();
@@ -133,6 +134,7 @@ internal static class ListTests
         try
         {
             Set(Mod, "FasterPictures", false);
+            Set(Mod, "NewMailPage", false);
             foreach (var messages in new[] { false, true })
             {
                 Set(Mod, "FasterMessages", messages);

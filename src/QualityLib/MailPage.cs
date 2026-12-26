@@ -45,6 +45,15 @@ public sealed class MailPage
         set => MailBadgePatch.Apply(value);
     }
 
+    /// <summary>Shows an overview in place of the game's list on the Mail page. If it fails, the game's own comes back.</summary>
+    public static bool NewPage { get => MailWindow.IsOn; set => MailWindow.IsOn = value; }
+
+    /// <summary>Whether the new page has a tab for each group. Otherwise it has All, Inbox and Outbox.</summary>
+    public static bool GroupTabs { get => MailWindow.GroupTabs; set => MailWindow.GroupTabs = value; }
+
+    /// <summary>Whether the new page shows the highlights above the days.</summary>
+    public static bool Highlights { get => MailWindow.Highlights; set => MailWindow.Highlights = value; }
+
     public IReadOnlyList<MailItem> All { get; }
     public IReadOnlyList<MailItem> Waiting { get; }
     public IReadOnlyList<MailItem> GoodToKnow { get; }

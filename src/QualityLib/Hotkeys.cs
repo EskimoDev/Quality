@@ -54,7 +54,7 @@ public static class Hotkeys
                 if (IsTyping() || menu.CloseList()) return;
                 if (_listener == null) { menu.Close(); return; }
             }
-            else if (!IsTyping() && (HomeEditor.Escape() || ModPages.GoBack())) { _escapeFrame = Time.frameCount; return; }
+            else if (!IsTyping() && (HomeEditor.Escape() || ModPages.GoBack() || MailWindow.Escape())) { _escapeFrame = Time.frameCount; return; }
         }
         if (_listener is { } listener)
         {
@@ -139,6 +139,7 @@ internal static class FramePatch
         Panel.DrawSeen();
         Ui.Safely("pages", ModPages.Tick);
         Ui.Safely("parts of the game's pages", GameParts.Tick);
+        MailWindow.Tick();
         Ui.Safely("the card of a graph", GraphCard.Tick);
         Ui.Safely("a tooltip", Tooltips.Tick);
         Ui.Safely("past years", Seasons.Tick);

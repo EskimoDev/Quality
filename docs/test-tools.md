@@ -161,6 +161,7 @@ state
 | `play 2026-06-01` | Skip to a date the way a player would. Matches get an instant result, and it stops at anything the mods leave open |
 | `timing SquadWindow.Renew` | From then on, show how long each call of a game function takes. Takes several names |
 | `mailfill` | Add about 26 emails over four days for screenshots in a test career. Existing requests count towards the three waiting for answers. The game can open registration, make a bid and pay income. Reload without saving afterwards. |
+| `mailshow overview`, `mailshow quiet`, `mailshow open`, `mailshow tab` | Show the new Mail page after `mailfill`: the overview, the same with nothing to answer, an open email, or the tab Transfer news. `quiet` clears what is waiting, and `open` marks that email read. Reload without saving afterwards |
 | `clicks 20` | Time repeat clicks in Mail and Talk. The last two Talk lines show the change from turning on Faster portraits and logos |
 | `world` | Print a fingerprint of every player and club, to compare two runs |
 | `started`, `years`, `chunks` | Show how long the game took to reach the main menu, and time adding up each year or reading each month of this year |

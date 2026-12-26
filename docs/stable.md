@@ -88,7 +88,7 @@ These are new, or Quality doesn't use them itself, so they are less proven. You 
 - **Maps, sides and clutches:** `InDepth`, `PlayerDepth` and `Tally`
 - **Accolades:** `Honours`, `Honour`, `HonourKind` and `Placing`
 - **Buttons on the game's pages:** `TeamButtons`, `PlayerTabs`, and `TopPlayerEmails` except `Draw` and `ShowRating`
-- **Mail** includes `MailPage` (snapshots, `GroupOf`, `RegisterCard`, `ContractReminder`, `MarkRead` and `AskDelete`), `MailItem`, `MailPeriod` and `MailGroup`. The badge and tracking switches belong to Quality.
+- **Mail** includes `MailPage` (snapshots, `GroupOf`, `RegisterCard`, `ContractReminder`, `MarkRead` and `AskDelete`), `MailItem`, `MailPeriod` and `MailGroup`. The switches for the page, badge and tracking belong to Quality.
 - **[Cards in emails](stats#a-card-in-an-email):** `EmailCards` and `EmailCard`. Newest are `EmailCards.Attach`, `EmailCard.HidesLetter` and `NativeUi.Sender`
 - **[Entries in the menu on a person](menu#the-menu-on-a-player-or-staff-member):** `PersonMenu.Add`
 - **Newer events:** `GameEvents.Left`, `Listed`, `Retired`, `Injured` and `TournamentFinished`, with `Departure`
@@ -116,7 +116,7 @@ These are new, or Quality doesn't use them itself, so they are less proven. You 
 
 Quality uses only what is public, so a few things are public just for that. They can change in any version. Leave them alone in your own mod.
 
-- Quality sets `MailPage.Badge` with `MailBadge` and enables `MailPage.TrackKinds` to keep sender facts in the career.
+- Quality sets `MailPage.NewPage`, `MailPage.GroupTabs`, `MailPage.Highlights` and `MailPage.Badge` with `MailBadge`, and enables `MailPage.TrackKinds` to keep sender facts in the career.
 - **Switches Quality sets from its own pages:** everything in `Speed`, `GameFixes.On`, `Ratings.OnGamePages`, `Negotiations.FillCounterOffers`, `TransferNews` except `Keep`, `TopPlayerEmails.Draw` with `TopPlayerCard`, `TopPlayerEmails.ShowRating`, `Hotkeys.TabBetweenFields`, and changing `Look.Style`. There is one of each for the whole game, so two mods would undo each other's choice
 - **News as articles:** `NewsEmails.Read` and `Hold` with `NewsEmail` and `NewsKind`, and `TransferNews.Keep`. Only one mod can read them or choose which arrive
 - **The Contracts window:** `ContractRenewals` and everything in it

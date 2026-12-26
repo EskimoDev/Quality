@@ -16,7 +16,7 @@ internal static class Native
     private static Transform? _workshop;
 
     // Things are put together in here first. Nothing inside runs, because it is switched off.
-    private static Transform Workshop
+    internal static Transform Workshop
     {
         get
         {

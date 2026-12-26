@@ -222,6 +222,10 @@ EmailCards.Send(Id, "camp", "12", "Training camp", $"{Emails.Link(player)} is ba
 - `card.Frame` is the colour of the line around the card. Call `EmailCards.Refresh()` after an option behind it changes. If you draw nothing, there is no card.
 - `EmailCards.Attach` puts a card in an email that is already there, such as one of the game's. Set `card.HidesLetter` while you draw to show the card in place of the letter. `NativeUi.Sender` draws the sender's picture.
 
+### The group of an email
+
+Quality's Mail page sorts emails into groups. `MailPage.GroupOf(email)` says which one an email is in. If your emails have a card, `MailPage.RegisterCard(Id, "camp", data => MailGroup.MyTeam)` chooses the group for that kind of card. `new MailPage()` has all emails by day and month, and only reads them.
+
 ### Emails about the yearly top 20
 
 `TopPlayerEmails.AddButton` puts a button in the game's emails about the yearly top 20. It is below the medal on the game's card, and at the bottom of Quality's larger one:

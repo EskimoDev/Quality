@@ -151,6 +151,7 @@ public static class GameEvents
     private static void ForgetNumbers()
     {
         MailPage.Forget();
+        MailWindow.Forget();
         RecentMatches.Forget();
         InDepth.Forget();
         PlayerSearch.Forget();
