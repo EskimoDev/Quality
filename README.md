@@ -13,7 +13,7 @@ Better stats, fewer chores and faster pages, all in the game's own look.
 <a href="https://eskimodev.github.io/Quality/players"><img src="docs/assets/readme/button-options.png" alt="All options" height="52"></a>
 <a href="#for-modders"><img src="docs/assets/readme/button-modders.png" alt="For modders" height="52"></a>
 
-![Latest version](https://img.shields.io/github/v/release/EskimoDev/Quality?include_prereleases&label=version&color=35a55c)
+![Latest version](docs/assets/readme/version.svg)
 ![Made for game version 1.1.4.8](https://img.shields.io/badge/game-1.1.4.8-2aa7b8)
 [![MIT licence](https://img.shields.io/badge/licence-MIT-2aa7b8)](LICENSE)
 
