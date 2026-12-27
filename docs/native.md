@@ -253,7 +253,7 @@ NativeUi.PlayerCard(box, player, left: ($"Age {player.Age}", ButtonColor.Cyan)).
 
 - With `open: true`, a click on a photo or logo opens that page.
 - `Picture` shows the picture of a cell, such as `Cell.TournamentLogo(key)` or `Cell.Honour(honour)`, or one from inside your mod: `NativeUi.Picture(box, typeof(Plugin).Assembly, "cup.png")`. Embed it with a `LogicalName`, as for the [icon of a page](stats#a-page-of-your-own). It is loaded once.
-- `PlayerCard` has a photo, flag, role, name and stars, and room for two badges of yours: `left` and `right`. A click on the photo opens the player's page, unless you give it an `onClick`.
+- `PlayerCard` has a photo, flag, role, name and stars, and room for two badges of yours: `left` and `right`. A click on the photo opens the player's page, unless you give it an `onClick`. A name that is too long ends in dots.
 - A copied card has no buttons to change the squad.
 - Cards take a moment to make. For a whole line-up, `Photos` of a [panel](menu#parts-for-a-page) is quicker.
 

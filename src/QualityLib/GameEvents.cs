@@ -19,6 +19,11 @@ public sealed class Signing
 
     public bool IsRenewal => From != null && From.Id == To?.Id;
     public bool IsLoan => Contract.TypeContract == TypeContract.LOAN;
+
+    /// <summary>The contract replaced by this one. The old offer can be missing or older than the start day.</summary>
+    public DateTime? PreviousStart { get; internal init; }
+    public string? PreviousOfferId { get; internal init; }
+    public bool IsLoanReturn { get; internal init; }
 }
 
 /// <summary>Someone who has left a club without a new one.</summary>
@@ -35,7 +40,7 @@ public sealed class Departure
 }
 
 /// <summary>
-/// Tells mods what has happened in the game. Events arrive on the next frame, when the game has finished with them, so it is safe to change
+/// Tells mods what has happened in the game. Except for ContractStarted, events arrive on the next frame, when the game has finished with them, so it is safe to change
 /// things. If your code throws, that is logged under its name and the other mods still get the event.
 /// </summary>
 public static class GameEvents
@@ -48,6 +53,18 @@ public static class GameEvents
 
     /// <summary>Someone's new contract has started, at any club.</summary>
     public static event Action<Signing>? Signed;
+
+    /// <summary>Like Signed, but immediately, before even a save on the same frame. Only update your own records here.
+    /// This can run on the game's day thread. The game may still be working on the move.</summary>
+    public static event Action<Signing>? ContractStarted;
+
+    /// <summary>True if the game could be changed for ContractStarted, Left, Retired, DayAdvance.After and CareerData. Check after subscribing to Left
+    /// and Retired. What it covers can change with the game.</summary>
+    public static bool CanTrackContracts => Plugin.IsAttached(typeof(FramePatch)) && Plugin.IsAttached(typeof(DayBegunPatch))
+        && Plugin.IsAttached(typeof(SignedPatch)) && Plugin.IsAttached(typeof(LoanContractReturnPatch))
+        && Plugin.IsAttached(typeof(StrandedStaffPatch)) && Plugin.IsAttached(typeof(LeftPatch)) && Plugin.IsAttached(typeof(RetiredPatch))
+        && Plugin.IsAttached(typeof(SaveStartedPatch)) && Plugin.IsAttached(typeof(SaveWrittenPatch))
+        && Plugin.IsAttached(typeof(BackupPatch)) && Plugin.IsAttached(typeof(RestorePatch));
 
     // The game is only changed for these once a mod asks for them.
 
@@ -95,7 +112,7 @@ public static class GameEvents
     private static readonly ConcurrentQueue<Action> Waiting = new();
     private static (IntPtr Club, IntPtr Teams) _open;
 
-    internal static bool IsCareerOpen => _open.Club != IntPtr.Zero;
+    public static bool IsCareerOpen => _open.Club != IntPtr.Zero;
 
     /// <summary>Goes up whenever a career is opened or closed.</summary>
     internal static int Career { get; private set; }
@@ -172,6 +189,8 @@ public static class GameEvents
         Changes++;
         People.ContractChanged(signing);
         if (IsCareerOpen && Signed != null) Waiting.Enqueue(() => Raise(Signed, handler => handler(signing)));
+        if (IsCareerOpen && ContractStarted != null && SceneController.Instance?.CurrentState == GameState.Managing)
+            Raise(ContractStarted, handler => handler(signing));
     }
 
     internal static void HasLeft(MemberContract contract, string? from, DepartureReason reason)
@@ -237,19 +256,28 @@ internal static class MatchFinishedPatch
 [HarmonyPatch(typeof(MemberContract), nameof(MemberContract.NewContract))]
 internal static class SignedPatch
 {
-    private static void Prefix(ContractOffer? offer, out string? __state)
+    private static void Prefix(MemberContract __instance, ContractOffer? offer, out (string Team, DateTime? Start, string? Id)? __state)
     {
         __state = null;
-        try { if (GameEvents.IsCareerOpen) __state = offer?.User?.TeamId ?? ""; }
+        try
+        {
+            if (!GameEvents.IsCareerOpen) return;
+            var team = offer?.User?.TeamId ?? "";
+            __state = (team, null, null);
+            if (__instance.IsContract) __state = (team, new DateTime(__instance.StartDate.Ticks).Date, __instance.CurrentOffer?.Id);
+        }
         catch (Exception e) { Plugin.Logger.LogError($"Could not read the former team for a signing: {e}"); }
     }
 
-    private static void Postfix(ContractOffer? offer, string? __state)
+    private static void Postfix(ContractOffer? offer, (string Team, DateTime? Start, string? Id)? __state, bool __runOriginal)
     {
-        if (__state == null || !GameEvents.IsCareerOpen) return;
+        if (!__runOriginal || __state is not { } before || !GameEvents.IsCareerOpen) return;
         Ui.Safely("a signing event", () =>
         {
-            if (offer?.User is { } person) GameEvents.Started(new Signing(person, Team(__state), Team(person.TeamId), offer));
+            if (offer?.User is { } person) GameEvents.Started(new Signing(person, Team(before.Team), Team(person.TeamId), offer)
+            {
+                PreviousStart = before.Start, PreviousOfferId = before.Id, IsLoanReturn = LoanContractReturnPatch.Returning == person.Pointer
+            });
         });
     }
 

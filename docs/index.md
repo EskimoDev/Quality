@@ -9,6 +9,16 @@ An all-in-one quality-of-life mod for Esports Manager 2026, in the game's own lo
 
 ![Quality's options](assets/menu-skip-day.png)
 
+## Quality Plus
+
+[Quality Plus](players#quality-plus) is an optional second mod inside Quality that changes how a career plays: contract talks with new terms, buying a club's core, and players with a character of their own. **All of it is off at the start.** Without it, Quality stays the light mod it was, and careers don't change. Use a career you don't mind experimenting with, or make a backup first.
+
+![A contract offer on its own page](assets/plus-contract.png)
+
+![The page for buying the core of another club](assets/plus-core.png)
+
+![What is known about a player's character](assets/plus-character.png)
+
 ## You play with it
 
 **Use Quality or the [iamgri mod](https://www.nexusmods.com/esportsmanager2026/mods/86), not both.** They do many of the same things, and using them together isn't supported.

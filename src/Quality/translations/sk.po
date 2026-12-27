@@ -277,7 +277,7 @@ msgstr "Údaje od {0}."
 msgid "Loan until {0}"
 msgstr "Hosťovanie do {0}"
 
-#: CareerCard.cs DealPage.cs DealSides.cs
+#: CareerCard.cs ContractPage.cs DealPage.cs DealSides.cs
 msgid "Loan"
 msgstr "Hosťovanie"
 
@@ -303,7 +303,7 @@ msgstr "do {0}"
 msgid "from {0}"
 msgstr "od {0}"
 
-#: CareerCard.cs PlayerCareer.cs StatisticsPage.cs
+#: CareerCard.cs ContractPage.cs PlayerCareer.cs StatisticsPage.cs
 msgid "Free agent"
 msgstr "Voľný hráč"
 
@@ -339,11 +339,17 @@ msgstr[2] "{1}: {0} sezón"
 #. {0} = most, {1} = rows.Count
 #. {0} = (double)m.Won / m.Played, {1} = m.Played
 #. {0} = (double)map.Won / map.Played, {1} = map.Played
+#. {0} = maps.Played, {1} = maps.Of
+#. {0} = PlusPlaces.MapsFor(place, maps.Of), {1} = maps.Of
+#. {0} = squad, {1} = AiMarketRules.MaxFullSquadSize
+#. {0} = squad + players.Count - quote.Released.Count, {1} = AiMarketRules.MaxFullSquadSize
+#. {0} = starters, {1} = PlusNumbers.MostStarters
+#. {0} = starters + players.Count, {1} = PlusNumbers.MostStarters
 #. {0} = m.Value.Won, {1} = m.Value.Played
 #. {0} = (double)part.Won / part.Played, {1} = part.Played
 #. {0} = _open + 1, {1} = pages
 #. {0} = plan.Count, {1} = Training.PlanSize
-#: CareerCard.cs DealSides.cs Home.cs MatchReport.cs StatisticsPage.cs TacticResults.cs TrainingPlayers.cs
+#: AgreedPage.cs CareerCard.cs CorePage.cs DealSides.cs Home.cs MatchReport.cs StatisticsPage.cs TacticResults.cs TrainingPlayers.cs
 msgid "{0} of {1}"
 msgstr "{0} z {1}"
 
@@ -839,13 +845,13 @@ msgstr "Tím"
 
 #. Choice in the options menu, at most 28 letters
 #. Button, at most 28 letters
-#: Cheats.cs ContractWindow.cs DealPage.cs DealSides.cs Tournaments.cs TrainingOverview.cs
+#: Cheats.cs ContractPage.cs ContractWindow.cs DealPage.cs DealSides.cs Tournaments.cs TrainingOverview.cs
 msgid "Main team"
 msgstr "Hlavný tím"
 
 #. Choice in the options menu, at most 28 letters
 #. Button, at most 28 letters
-#: Cheats.cs ContractWindow.cs DealPage.cs DealSides.cs Tournaments.cs TrainingPlayers.cs
+#: AgreedPage.cs Cheats.cs ContractPage.cs ContractWindow.cs DealPage.cs DealSides.cs PlusPlaces.cs Tournaments.cs TrainingPlayers.cs
 msgid "Academy"
 msgstr "Akadémia"
 
@@ -886,7 +892,7 @@ msgstr[1] "{0}: {1} členovia personálu s maximálnymi zručnosťami."
 msgstr[2] "{0}: {1} členov personálu s maximálnymi zručnosťami."
 
 #. Option in the menu
-#: Cheats.cs DealSides.cs
+#: Cheats.cs ContractPage.cs DealSides.cs
 msgid "Morale"
 msgstr "Morálka"
 
@@ -1141,7 +1147,7 @@ msgstr "Čoskoro sa nič nekončí ani nezačína."
 #. Title of a window
 #. Heading
 #. Option in the menu
-#: ComingUp.cs Home.cs
+#: AgreedPage.cs ComingUp.cs Home.cs
 msgid "Coming up"
 msgstr "Nadchádzajúce"
 
@@ -1219,7 +1225,7 @@ msgstr "Stránka „Zmluvy“ je dostupná na stránkach klubu medzi dňami, po 
 #. {0} = n
 #. Choice in the options menu, at most 28 letters
 #. {0} = v
-#: Contracts.cs ContractWindow.cs DealSides.cs OptionTable.cs Roster.cs StopSkip.cs
+#: ContractPage.cs Contracts.cs ContractWindow.cs DealSides.cs OptionTable.cs Roster.cs StopSkip.cs
 msgid "1 month"
 msgid_plural "{0} months"
 msgstr[0] "{0} mesiac"
@@ -1230,7 +1236,7 @@ msgstr[2] "{0} mesiacov"
 msgid "Same as now"
 msgstr "Ako teraz"
 
-#: ContractWindow.cs DealPage.cs NewsCard.cs OfferCard.cs PlayerCareer.cs
+#: AgreedPage.cs ContractPage.cs ContractWindow.cs CorePage.cs DealPage.cs NewsCard.cs OfferCard.cs PlayerCareer.cs
 msgid "Market value"
 msgstr "Trhová hodnota"
 
@@ -1268,7 +1274,7 @@ msgid "Replies arrive by email as days pass. Sending an offer has no immediate e
 msgstr "Odpovede prídu emailom v priebehu ďalších dní. Odoslanie ponuky nemá okamžitý vplyv na morálku. Odmietnutie môže pozastaviť nové rokovania."
 
 #. Option in the menu
-#: ContractWindow.cs
+#: ContractWindow.cs PersonTalks.cs
 msgid "Contract length"
 msgstr "Dĺžka zmluvy"
 
@@ -1298,7 +1304,7 @@ msgid "Everyone"
 msgstr "Všetci"
 
 #. Button, at most 28 letters
-#: ContractWindow.cs
+#: ContractWindow.cs CorePage.cs
 msgid "Nobody"
 msgstr "Nikto"
 
@@ -1524,7 +1530,7 @@ msgstr "Tvoja ponuka: {0}"
 msgid "There is no open offer here now."
 msgstr "Momentálne tu nie je otvorená ponuka."
 
-#: DealPage.cs
+#: ContractPage.cs DealPage.cs
 msgid "What changes"
 msgstr "Čo sa zmení"
 
@@ -1536,7 +1542,7 @@ msgstr "s už dohodnutými obchodmi"
 msgid "The offer"
 msgstr "Ponuka"
 
-#: DealPage.cs DealSides.cs
+#: ContractPage.cs CorePage.cs DealPage.cs DealSides.cs
 msgid "Their answer"
 msgstr "Ich odpoveď"
 
@@ -1552,7 +1558,7 @@ msgstr "Doterajšie ponuky"
 msgid "None yet. This is the first one."
 msgstr "Zatiaľ žiadna. Toto je prvá."
 
-#: DealPage.cs
+#: CorePage.cs DealPage.cs
 msgid "Your offer"
 msgstr "Tvoja ponuka"
 
@@ -1560,11 +1566,15 @@ msgstr "Tvoja ponuka"
 msgid "Your answer"
 msgstr "Tvoja odpoveď"
 
-#: DealPage.cs
+#: ContractPage.cs CorePage.cs DealPage.cs
 msgid "Send"
 msgstr "Odoslať"
 
-#: DealPage.cs Options.cs
+#: DealPage.cs PersonNotices.cs
+msgid "Decline: 4 weeks to fix it"
+msgstr "Odmietnuť: 4 týždne na nápravu"
+
+#: ContractPage.cs DealPage.cs Options.cs
 msgid "Decline"
 msgstr "Odmietnuť"
 
@@ -1604,7 +1614,7 @@ msgstr "Odhad skauta"
 msgid "You paid in {0}"
 msgstr "Zaplatené v roku {0}"
 
-#: DealPage.cs OfferCard.cs
+#: ContractPage.cs DealPage.cs OfferCard.cs
 msgid "Your last offer"
 msgstr "Tvoja posledná ponuka"
 
@@ -1616,15 +1626,15 @@ msgstr "Nemáš skauta."
 msgid "You have no CFO."
 msgstr "Nemáš CFO."
 
-#: DealPage.cs
+#: ContractPage.cs DealPage.cs
 msgid "Find one"
 msgstr "Nájsť"
 
-#: DealPage.cs
+#: ContractPage.cs DealPage.cs
 msgid "Scout"
 msgstr "Skaut"
 
-#: DealPage.cs
+#: ContractPage.cs DealPage.cs
 msgid "Loan fee"
 msgstr "Poplatok za hosť."
 
@@ -1645,7 +1655,7 @@ msgstr "Typ zmluvy"
 msgid "Months, {0} to {1}"
 msgstr "Mesiace, od {0} do {1}"
 
-#: DealPage.cs
+#: ContractPage.cs DealPage.cs
 msgid "Joins"
 msgstr "Nový tím"
 
@@ -1720,7 +1730,7 @@ msgstr "${0} nad poslednou ponukou."
 msgid "${0} below your last offer."
 msgstr "${0} pod poslednou ponukou."
 
-#: DealSides.cs
+#: ContractPage.cs CorePage.cs DealSides.cs
 msgid "Club"
 msgstr "Klub"
 
@@ -1734,24 +1744,32 @@ msgid "There since"
 msgstr "V klube od"
 
 #. Column title, at most 11 letters
-#: DealSides.cs
+#: ContractPage.cs CorePage.cs DealSides.cs
 msgid "Contract to"
 msgstr "Zmluva do"
 
-#: DealSides.cs
+#: ContractPage.cs DealSides.cs
 msgid "Time left"
 msgstr "Zostávajúci čas"
 
-#: DealSides.cs
+#: ContractPage.cs DealSides.cs PersonTalks.cs
 msgid "Wage"
 msgstr "Plat"
 
 #. {0} = player.Salary
-#: DealSides.cs
+#. {0} = _player.Salary
+#. {0} = offer.Wage
+#. {0} = wants
+#. {0} = rival.Wage
+#. {0} = stay
+#. {0} = lead
+#. {0} = basis
+#. {0} = asked
+#: ContractPage.cs DealSides.cs PersonTalks.cs
 msgid "${0} a month"
 msgstr "${0} mesačne"
 
-#: DealSides.cs
+#: ContractPage.cs DealSides.cs
 msgid "not known to you"
 msgstr "ti neznámy"
 
@@ -1804,11 +1822,11 @@ msgstr "Ak odmietneš"
 msgid "as today"
 msgstr "ako dnes"
 
-#: DealSides.cs
+#: ContractPage.cs CorePage.cs DealSides.cs
 msgid "Transfer budget"
 msgstr "Prestupový rozpočet"
 
-#: DealSides.cs NewsCard.cs NewsTexts.cs
+#: AgreedPage.cs DealSides.cs NewsCard.cs NewsTexts.cs
 msgid "On loan"
 msgstr "Na hosťovaní"
 
@@ -1824,7 +1842,7 @@ msgstr "zmluva sa nemení"
 msgid "Here on loan"
 msgstr "Na hosťovaní u nás"
 
-#: DealSides.cs
+#: ContractPage.cs CorePage.cs DealSides.cs
 msgid "Monthly wages"
 msgstr "Mesačné platy"
 
@@ -1980,7 +1998,7 @@ msgid "You have no rifler now."
 msgstr "Teraz nemáš riflera."
 
 #. Column title
-#: DealSides.cs HallOfFame.cs StatisticsPage.cs TrainingOverview.cs
+#: AgreedPage.cs CorePage.cs DealSides.cs HallOfFame.cs StatisticsPage.cs TrainingOverview.cs
 msgid "Player"
 msgstr "Hráč"
 
@@ -2002,7 +2020,7 @@ msgstr "Hodnota"
 
 #. Heading
 #. Column title
-#: DealSides.cs Plugin.cs TeamPage.cs
+#: CorePage.cs DealSides.cs Plugin.cs TeamPage.cs
 msgid "World ranking"
 msgstr "Svetový rebríček"
 
@@ -2403,7 +2421,7 @@ msgstr "Najlepšie miesto v ročnom Top 20"
 #. Column title, at most 8 letters
 #. Column title, at most 10 letters
 #. Below a number, keep it short
-#: HallOfFame.cs Home.cs LoanWatch.cs MatchReport.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
+#: CorePage.cs HallOfFame.cs Home.cs LoanWatch.cs MatchReport.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
 msgid "Rating"
 msgstr "Hodnotenie"
 
@@ -2475,7 +2493,9 @@ msgid "Top 20 places"
 msgstr "Miesta v top 20"
 
 #. {0} = year
-#: HallPlayer.cs
+#. {0} = seller.Name
+#. {0} = mine.Name
+#: CorePage.cs HallPlayer.cs
 msgid "Results of {0}"
 msgstr "Výsledky roka {0}"
 
@@ -2807,7 +2827,7 @@ msgstr "mapy"
 msgid "No big tournament is scheduled for the rest of the year."
 msgstr "Do konca roka nie je naplánovaný žiadny veľký turnaj."
 
-#: Home.cs
+#: ContractPage.cs Home.cs
 msgid "Starts"
 msgstr "Začiatok"
 
@@ -3468,7 +3488,7 @@ msgstr "Môžeš to vrátiť na stránke Režimy."
 msgid "Apply"
 msgstr "Použiť"
 
-#: Modes.cs
+#: Modes.cs PersonMail.cs PlusLoans.cs PlusPlaces.cs QualityPlus.cs
 msgid "Cancel"
 msgstr "Zrušiť"
 
@@ -3478,13 +3498,13 @@ msgid "Page"
 msgstr "Stránka"
 
 #. Column title
-#: Modes.cs
+#: AgreedPage.cs Modes.cs
 msgid "Option"
 msgstr "Možnosť"
 
 #. Column title, at most 28 letters
 #. Column title, at most 27 letters
-#: Modes.cs TrainingOverview.cs TrainingPage.cs
+#: ContractPage.cs Modes.cs TrainingOverview.cs TrainingPage.cs
 msgid "Now"
 msgstr "Teraz"
 
@@ -3560,6 +3580,11 @@ msgstr "Iba tebou zmenené možnosti. Ostatné sú také, s akými začína Qual
 #: Modes.cs
 msgid "Not in the code"
 msgstr "Čo v kóde nie je"
+
+#. Explanation
+#: Modes.cs
+msgid "Not in the code: Quality Plus. It changes how a career plays, so everyone chooses it alone."
+msgstr "V kóde nie je: Quality Plus. Mení priebeh kariéry, preto si ho každý volí sám."
 
 #. Explanation
 #: Modes.cs
@@ -3851,7 +3876,8 @@ msgid "MVP of {0}: {1}"
 msgstr "MVP turnaja {0}: {1}"
 
 #. {0} = s.Year
-#: NewsCard.cs
+#. {0} = season.Year
+#: ContractPage.cs NewsCard.cs
 msgid "EMTV rating {0}"
 msgstr "Rating EMTV {0}"
 
@@ -3897,7 +3923,7 @@ msgstr[2] "Zobraziť {0} odpovedí"
 msgid "Time at {0}"
 msgstr "Pôsobenie: {0}"
 
-#: NewsCard.cs TrainingPlayers.cs
+#: CorePage.cs NewsCard.cs TrainingPlayers.cs
 msgid "Today"
 msgstr "Dnes"
 
@@ -4904,6 +4930,11 @@ msgstr "Na dôchodku"
 msgid "Country"
 msgstr "Krajina"
 
+#. Column title
+#: AgreedPage.cs ContractPage.cs PersonJoin.cs PersonPage.cs PersonTalks.cs PlayerCareer.cs PlusBids.cs
+msgid "Release clause"
+msgstr "Výstupná klauzula"
+
 #: PlayerCareer.cs
 msgid ", in-game leader"
 msgstr ", IGL"
@@ -5316,6 +5347,2439 @@ msgstr "Ak vyhráš"
 #: Plugin.cs
 msgid "If you lose"
 msgstr "Ak prehráš"
+
+#. Title of a window
+#: AgreedPage.cs PersonMail.cs PersonSettlement.cs
+msgid "Agreed terms"
+msgstr "Dohody"
+
+#. {0} = bid.To?.Name ?? T("Another club")
+#: AgreedPage.cs
+msgid "{0} asks for an <b>option to buy</b>."
+msgstr "{0}: žiadosť o <b>opciu na kúpu</b>."
+
+#: AgreedPage.cs
+msgid "Another club"
+msgstr "Iný klub"
+
+#: AgreedPage.cs
+msgid "Loan bid"
+msgstr "Ponuka host."
+
+#: AgreedPage.cs PersonMail.cs
+msgid "Open email"
+msgstr "Otvoriť email"
+
+#. {0} = missing
+#: AgreedPage.cs
+msgid "<b>1 map</b> short of the promise."
+msgid_plural "<b>{0} maps</b> short of the promise."
+msgstr[0] "Do splnenia sľubu chýba <b>{0} mapa</b>."
+msgstr[1] "Do splnenia sľubu chýbajú <b>{0} mapy</b>."
+msgstr[2] "Do splnenia sľubu chýba <b>{0} máp</b>."
+
+#. {0} = Day(end)
+#: AgreedPage.cs
+msgid "Warned about the <b>promised place</b>. Decision on {0}."
+msgstr "Varovanie pre <b>sľúbené miesto</b>. Rozhodnutie: {0}."
+
+#: AgreedPage.cs
+msgid "Warned"
+msgstr "Varuje"
+
+#. Button, at most 28 letters
+#: AgreedPage.cs PlusPlaces.cs
+msgid "Settle it"
+msgstr "Vyrovnať to"
+
+#. {0} = DataTeams.Get(bid.Buyer)?.Name ?? T("Another club"), {1} = Day(bid.Until)
+#: AgreedPage.cs
+msgid "<b>{0}</b> met the clause. Decision on {1}."
+msgstr "<b>{0}</b>: klauzula splnená. Rozhodnutie: {1}."
+
+#: AgreedPage.cs
+msgid "Bid"
+msgstr "Ponuka"
+
+#. {0} = Day(last)
+#: AgreedPage.cs
+msgid "The <b>option to buy</b> ends on {0}."
+msgstr "<b>Opcia na kúpu</b> končí: {0}."
+
+#. Button, at most 28 letters
+#: AgreedPage.cs PlusLoans.cs
+msgid "Buy"
+msgstr "Kúpiť"
+
+#: AgreedPage.cs
+msgid "The clause is below the <b>market value</b>."
+msgstr "Klauzula je nižšia ako <b>trhová hodnota</b>."
+
+#: AgreedPage.cs
+msgid "Clause low"
+msgstr "Nízka kl."
+
+#. Explanation
+#: AgreedPage.cs
+msgid "QP Contracts is off. What was agreed rests until you switch it on again."
+msgstr "QP Zmluvy sú vypnuté. Dohody sú pozastavené, kým QP Zmluvy znova nezapneš."
+
+#. Explanation
+#: AgreedPage.cs
+msgid "Nobody at your club has extra terms. You can agree on them on the page for a contract offer."
+msgstr "Nikto v tvojom klube nemá dodatočné podmienky. Môžeš ich dohodnúť na stránke ponuky zmluvy."
+
+#: AgreedPage.cs
+msgid "Needs attention"
+msgstr "Vyžaduje pozornosť"
+
+#: AgreedPage.cs CorePage.cs
+msgid "Squad"
+msgstr "Súpiska"
+
+#. {0} = player.Nick
+#: AgreedPage.cs
+msgid "Maps for {0}"
+msgstr "Mapy: {0}"
+
+#. {0} = player.Nick
+#: AgreedPage.cs
+msgid "Bid for {0}"
+msgstr "Ponuka: {0}"
+
+#. {0} = player.Nick
+#: AgreedPage.cs
+msgid "Option on {0}"
+msgstr "Opcia: {0}"
+
+#. {0} = dates.Count - MostDates
+#: AgreedPage.cs
+msgid "and 1 more date"
+msgid_plural "and {0} more dates"
+msgstr[0] "a ešte {0} termín"
+msgstr[1] "a ešte {0} termíny"
+msgstr[2] "a ešte {0} termínov"
+
+#. {0} = tournament.Name
+#: AgreedPage.cs
+msgid "Title bonuses, {0}"
+msgstr "Bonusy za titul, {0}"
+
+#: AgreedPage.cs ContractPage.cs CorePage.cs
+msgid "Operating budget"
+msgstr "Prevádzkový rozpočet"
+
+#. {0} = string.Join(", ", parts)
+#: AgreedPage.cs
+msgid "Switched off and resting: {0}"
+msgstr "Vypnuté a pozastavené: {0}"
+
+#. Column title
+#. Title of a window
+#: AgreedPage.cs ContractPage.cs CorePage.cs PersonTalks.cs PlusPlaces.cs
+msgid "Promised place"
+msgstr "Sľúbené miesto"
+
+#. Column title
+#: AgreedPage.cs
+msgid "Contract until"
+msgstr "Zmluva do"
+
+#. {0} = role
+#: AgreedPage.cs
+msgid "{0}, on loan"
+msgstr "{0}, na hosťovaní"
+
+#. {0} = role
+#: AgreedPage.cs
+msgid "{0}, academy"
+msgstr "{0}, akadémia"
+
+#: AgreedPage.cs
+msgid "resting"
+msgstr "pozastavené"
+
+#. {0} = maps.Played, {1} = maps.Of
+#. {0} = m.Played, {1} = m.Maps
+#: AgreedPage.cs PersonMail.cs
+msgid "{0} of {1} maps"
+msgstr "Mapy: {0} z {1}"
+
+#. {0} = ValueOf(player)
+#: AgreedPage.cs
+msgid "value {0}"
+msgstr "hodnota {0}"
+
+#. {0} = club.Name
+#: AgreedPage.cs
+msgid "On loan from {0}"
+msgstr "Na hosťovaní z klubu {0}"
+
+#: AgreedPage.cs
+msgid "Contract"
+msgstr "Zmluva"
+
+#. Title of a window
+#: AgreedPage.cs ContractPage.cs PlusLoans.cs
+msgid "Option to buy"
+msgstr "Opcia na kúpu"
+
+#. Button, at most 28 letters
+#: AgreedPage.cs PlusLoans.cs
+msgid "Don't buy"
+msgstr "Nekupovať"
+
+#. Button, at most 28 letters
+#: AgreedPage.cs PersonMail.cs
+msgid "New contract"
+msgstr "Nová zmluva"
+
+#: AgreedPage.cs
+msgid "Wage a month"
+msgstr "Plat za mesiac"
+
+#: AgreedPage.cs
+msgid "Signing bonus, paid"
+msgstr "Bonus za podpis, vyplatený"
+
+#: AgreedPage.cs PlusTerms.cs
+msgid "Signing bonus"
+msgstr "Bonus za podpis"
+
+#: AgreedPage.cs PlusTerms.cs
+msgid "Title bonus, tier 1 win"
+msgstr "Bonus za titul tier 1"
+
+#: AgreedPage.cs
+msgid "Switched off"
+msgstr "Vypnuté"
+
+#: AgreedPage.cs ContractPage.cs PersonTalks.cs
+msgid "Decision"
+msgstr "Rozhodnutie"
+
+#: AgreedPage.cs
+msgid "Usable from"
+msgstr "Použiteľná od"
+
+#: AgreedPage.cs
+msgid "Usable since"
+msgstr "Použiteľná už od"
+
+#: AgreedPage.cs
+msgid "Maps since the warning"
+msgstr "Mapy od varovania"
+
+#: AgreedPage.cs
+msgid "Maps, last 8 weeks"
+msgstr "Mapy, posledných 8 týždňov"
+
+#: AgreedPage.cs
+msgid "none yet"
+msgstr "zatiaľ žiadne"
+
+#: AgreedPage.cs
+msgid "Maps promised"
+msgstr "Sľúbené mapy"
+
+#: AgreedPage.cs
+msgid "Time until"
+msgstr "Čas do"
+
+#: AgreedPage.cs
+msgid "Clause if broken"
+msgstr "Klauzula pri porušení sľubu"
+
+#: AgreedPage.cs ContractPage.cs PlusLoans.cs
+msgid "Price to buy"
+msgstr "Cena kúpy"
+
+#: AgreedPage.cs
+msgid "Last day"
+msgstr "Posledný deň"
+
+#: AgreedPage.cs ContractPage.cs
+msgid "Contract if you buy"
+msgstr "Zmluva po kúpe"
+
+#. {0} = PlusNumbers.OptionMonths, {1} = PlusLoans.WageFor(member.Player.Contract.Salary)
+#. {0} = PlusNumbers.OptionMonths, {1} = PlusLoans.WageFor(pay)
+#: AgreedPage.cs ContractPage.cs
+msgid "{0} months at ${1}"
+msgstr "{0} mes. po ${1}"
+
+#: AgreedPage.cs
+msgid "Your choice"
+msgstr "Tvoja voľba"
+
+#: AgreedPage.cs PlusLoans.cs
+msgid "Fee for you"
+msgstr "Poplatok pre teba"
+
+#. {0} = player.Nick
+#: ContractPage.cs
+msgid "Contract offer for {0}"
+msgstr "Ponuka zmluvy pre: {0}"
+
+#: ContractPage.cs
+msgid "Contract offer"
+msgstr "Ponuka zmluvy"
+
+#. Explanation
+#: ContractPage.cs
+msgid "There is no open contract offer here now."
+msgstr "Momentálne tu nie je žiadna otvorená ponuka zmluvy."
+
+#: ContractPage.cs
+msgid "The contract"
+msgstr "Zmluva"
+
+#. {0} = _player.Nick
+#: ContractPage.cs
+msgid "{0} wants at least"
+msgstr "Minimum pre: {0}"
+
+#. {0} = least
+#. {0} = form.Months
+#. {0} = PlusNumbers.OptionMonths
+#. {0} = months
+#: ContractPage.cs PersonTalks.cs
+msgid "{0} months"
+msgstr "{0} mes."
+
+#: ContractPage.cs
+msgid "Agreed fee"
+msgstr "Dohodnutý poplatok"
+
+#: ContractPage.cs
+msgid "Wage per month"
+msgstr "Mesačný plat"
+
+#: ContractPage.cs
+msgid "Length in months"
+msgstr "Dĺžka v mesiacoch"
+
+#. {0} = form.MinMonths, {1} = form.MaxMonths
+#. {0} = Amount(before), {1} = Amount(after)
+#: ContractPage.cs Summary.cs
+msgid "{0} to {1}"
+msgstr "od {0} do {1}"
+
+#. Heading
+#: ContractPage.cs QualityPlus.cs
+msgid "Terms"
+msgstr "Podmienky"
+
+#: ContractPage.cs CorePage.cs PlusLoans.cs
+msgid "No"
+msgstr "Nie"
+
+#: ContractPage.cs CorePage.cs PlusLoans.cs
+msgid "Yes"
+msgstr "Áno"
+
+#. {0} = StaticEngine.FormatNumber(value), {1} = StaticEngine.FormatNumber(PlusClauses.Most(value))
+#: ContractPage.cs
+msgid "${0} to ${1}"
+msgstr "od ${0} do ${1}"
+
+#: ContractPage.cs
+msgid "1 to 4 times value"
+msgstr "1 až 4-násobok hodnoty"
+
+#. {0} = _player.Nick
+#: ContractPage.cs
+msgid "{0} asks"
+msgstr "Požiadavka: {0}"
+
+#: ContractPage.cs
+msgid "No maps are promised at the academy."
+msgstr "V akadémii sa mapy nesľubujú."
+
+#. {0} = left, {1} = PlusNumbers.MostStarters
+#: ContractPage.cs
+msgid "1 of {0} promised starts is left."
+msgid_plural "{0} of {1} promised starts are left."
+msgstr[0] "Voľné sľúbené miesta v základe: {0} z {1}."
+msgstr[1] "Voľné sľúbené miesta v základe: {0} z {1}."
+msgstr[2] "Voľné sľúbené miesta v základe: {0} z {1}."
+
+#: ContractPage.cs
+msgid "They already have a promised starting place."
+msgstr "Táto osoba už má sľúbené miesto v základe."
+
+#. {0} = most
+#: ContractPage.cs
+msgid "up to ${0}"
+msgstr "najviac ${0}"
+
+#: ContractPage.cs
+msgid "type a wage first"
+msgstr "najprv zadaj plat"
+
+#: ContractPage.cs
+msgid "Nobody has this job."
+msgstr "Túto prácu nikto nerobí."
+
+#: ContractPage.cs
+msgid "Lawyer"
+msgstr "Právnik"
+
+#. {0} = starters
+#: ContractPage.cs
+msgid "Starter isn't possible: {0} others are promised a start."
+msgstr "Základ nie je možný: sľúbené miesta pre iných: {0}."
+
+#: ContractPage.cs
+msgid "Choose a release clause between 1 and 4 times market value, or leave it blank."
+msgstr "Vyber výstupnú klauzulu od 1- do 4-násobku trhovej hodnoty alebo nechaj pole prázdne."
+
+#. {0} = T(term.Name), {1} = term.Most(Asked(form))
+#: ContractPage.cs
+msgid "{0}: ${1} is the most."
+msgstr "{0}: najviac ${1}."
+
+#. {0} = bonus
+#: ContractPage.cs
+msgid "The operating budget can't pay a signing bonus of ${0}."
+msgstr "Prevádzkový rozpočet nestačí na bonus za podpis ${0}."
+
+#. {0} = fee
+#: ContractPage.cs
+msgid "The transfer budget can't pay the loan fee and ${0} for the option to buy."
+msgstr "Prestupový rozpočet nestačí na poplatok za hosťovanie a ${0} za opciu na kúpu."
+
+#: ContractPage.cs
+msgid "With this contract"
+msgstr "S touto zmluvou"
+
+#. {0} = months
+#: ContractPage.cs
+msgid "{0} months of wages and the signing bonus"
+msgstr "Platy za {0} mes. a bonus za podpis"
+
+#. {0} = months
+#: ContractPage.cs PersonTalks.cs
+msgid "{0} months of wages"
+msgstr "Platy za {0} mes."
+
+#: ContractPage.cs
+msgid "Fee for the option"
+msgstr "Poplatok za opciu"
+
+#: ContractPage.cs
+msgid "You pay the fee with the loan fee, from the transfer budget, and never get it back. A letter asks you 30 days before the end of the loan."
+msgstr "Tento poplatok platíš spolu s poplatkom za hosťovanie z prestupového rozpočtu a nikdy sa nevracia. 30 dní pred koncom hosťovania ti príde email s otázkou."
+
+#: ContractPage.cs
+msgid "If you win a Major"
+msgstr "Ak vyhráš Major"
+
+#: ContractPage.cs
+msgid "If you win a tier 1 tournament"
+msgstr "Ak vyhráš turnaj tier 1"
+
+#: ContractPage.cs
+msgid "If you win a tier 2 tournament"
+msgstr "Ak vyhráš turnaj tier 2"
+
+#. {0} = PlusTerms.TitleFor(tier, title)
+#: ContractPage.cs
+msgid "${0} each time"
+msgstr "${0} zakaždým"
+
+#. {0} = _player.Nick
+#: ContractPage.cs
+msgid "What {0} says"
+msgstr "Čo hovorí {0}"
+
+#. {0} = wants
+#: ContractPage.cs
+msgid "wants ${0} a month"
+msgstr "chce ${0} mesačne"
+
+#: ContractPage.cs
+msgid "Wants a clause or a higher wage"
+msgstr "Chce klauzulu alebo vyšší plat"
+
+#: ContractPage.cs
+msgid "Helps a lot"
+msgstr "Veľmi pomáha"
+
+#: ContractPage.cs
+msgid "Helps a little"
+msgstr "Trochu pomáha"
+
+#: ContractPage.cs
+msgid "The fee stays within 1 to 4 times value on signing day. A renewal starts a new 90-day wait only if it beats a rival bid."
+msgstr "Suma klauzuly zostáva od 1 do 4-násobku hodnoty v deň podpisu. Predĺženie spustí nové 90-dňové čakanie, len ak prekoná konkurenčnú ponuku."
+
+#. {0} = doubts
+#: ContractPage.cs
+msgid "Your scout: \"{0}\""
+msgstr "Tvoj skaut: „{0}“"
+
+#. {0} = _player.Nick
+#: ContractPage.cs
+msgid "The signing bonus stays with {0}, even if you sell."
+msgstr "{0}: bonus za podpis sa nevracia, ani keď dôjde k predaju."
+
+#: ContractPage.cs PersonTalks.cs
+msgid "The answer comes by email, in the next days."
+msgstr "Odpoveď príde emailom v najbližších dňoch."
+
+#: ContractPage.cs PersonTalks.cs
+msgid "Says no, whatever the wage"
+msgstr "Odmietne pri akomkoľvek plate"
+
+#: ContractPage.cs
+msgid "Wants a much higher wage for it"
+msgstr "Chce za to oveľa vyšší plat"
+
+#: ContractPage.cs
+msgid "As expected"
+msgstr "Podľa očakávania"
+
+#: ContractPage.cs
+msgid "\"I want to play, not watch.\""
+msgstr "„Chcem hrať, nie sa prizerať.“"
+
+#: ContractPage.cs
+msgid "\"I know I would have to earn my place.\""
+msgstr "„Viem, že o svoje miesto budem musieť zabojovať.“"
+
+#: ContractPage.cs
+msgid "\"An academy is fine for me.\""
+msgstr "„Akadémia mi vyhovuje.“"
+
+#: CoreBuyouts.cs
+msgid "Buying a core"
+msgstr "Kúpa jadra"
+
+#: CoreBuyouts.cs
+msgid "In a roster buyout the players have to agree too. Each one who comes gets a moving bonus of two months' wage, and a promise to start if promised places are on. One buyout in 12 months, and you can't sell the players for 180 days."
+msgstr "Pri odkúpení súpisky musia súhlasiť aj hráči. Každý, kto príde, dostane bonus za príchod vo výške dvoch mesačných platov a sľub miesta v základnej päťke, ak sú zapnuté sľúbené miesta. Jedno odkúpenie za 12 mesiacov a kúpených hráčov nemôžeš 180 dní predať."
+
+#. {0} = player.Nick, {1} = seller.Name
+#: CoreBuyouts.cs
+msgid "{0} is no longer at {1}."
+msgstr "{0} už nie je v klube {1}."
+
+#: CoreBuyouts.cs
+msgid "left the club"
+msgstr "už nie je v klube"
+
+#. {0} = player.Nick
+#: CoreBuyouts.cs
+msgid "{0} has agreed to join another club."
+msgstr "{0} už má dohodnutý prestup do iného klubu."
+
+#: CoreBuyouts.cs
+msgid "joining another club"
+msgstr "prestup do iného klubu"
+
+#. {0} = seller.Name, {1} = next
+#: CoreBuyouts.cs
+msgid "{0} said no to your last bid. They take a new one from {1}."
+msgstr "Klub {0} odmietol tvoju poslednú ponuku. Novú prijme od {1}."
+
+#. {0} = last.AddMonths(CoreNumbers.BetweenMonths)
+#: CoreBuyouts.cs
+msgid "You can buy one core in 12 months. The next one is possible from {0}."
+msgstr "Za 12 mesiacov môžeš kúpiť jedno jadro. Ďalšie bude možné od {0}."
+
+#. {0} = players.Count, {1} = PlusNumbers.MostStarters
+#: CoreBuyouts.cs
+msgid "All {0} expect to start, but you can promise only {1} players a start."
+msgstr "Miesto v základnej päťke očakávajú všetci ({0}), no sľúbiť ho môžeš len tomuto počtu hráčov: {1}."
+
+#. {0} = names
+#: CoreBuyouts.cs
+msgid "These have that promise already: {0}."
+msgstr "Tento sľub už majú: {0}."
+
+#. {0} = bonuses, {1} = Math.Max(0L, budget)
+#: CoreBuyouts.cs
+msgid "The moving bonuses come to ${0}, and the operating budget has only ${1} left for them."
+msgstr "Bonusy za príchod spolu tvoria ${0}, ale v prevádzkovom rozpočte na ne zostáva len ${1}."
+
+#. {0} = bonuses, {1} = severance, {2} = Math.Max(0L, budget)
+#: CoreBuyouts.cs
+msgid "The moving bonuses come to ${0} and the severance for the players you release to ${1}, and the operating budget has only ${2} left for both."
+msgstr "Bonusy za príchod spolu tvoria ${0} a odstupné pre hráčov, ktorých prepustíš, ${1}, ale v prevádzkovom rozpočte na oboje zostáva len ${2}."
+
+#: CoreBuyouts.cs
+msgid "The players could not be asked. No bid went out."
+msgstr "Hráčov sa nepodarilo opýtať. Žiadna ponuka neodišla."
+
+#: CoreBuyouts.cs
+msgid "The players could not be asked. Nobody has moved."
+msgstr "Hráčov sa nepodarilo opýtať. Nikto neprestúpil."
+
+#: CoreBuyouts.cs
+msgid "These aren't the players you made the bid for. Nobody has moved."
+msgstr "Toto nie sú hráči, na ktorých išla tvoja ponuka. Nikto neprestúpil."
+
+#. {0} = Bonuses(players)
+#: CoreBuyouts.cs
+msgid "If they come, you pay ${0} in moving bonuses from the operating budget."
+msgstr "Ak prídu, zaplatíš ${0} na bonusoch za príchod z prevádzkového rozpočtu."
+
+#. {0} = PersonNumbers.Long, {1} = longer
+#: CoreBuyouts.cs
+msgid "New contracts of {0} months at the same wage: {1}."
+msgstr "Nové zmluvy na {0} mes. s rovnakým platom: {1}."
+
+#. Email
+#. {0} = seller.Name
+#: CoreBuyouts.cs
+msgid "The roster buyout from {0} is off"
+msgstr "Odkúpenie súpisky od klubu {0} je zrušené"
+
+#. Email
+#. {0} = Emails.Link(seller)
+#: CoreBuyouts.cs
+msgid "Your bid for players of {0} has ended. Nobody moves and nothing is paid."
+msgstr "Tvoja ponuka na hráčov klubu {0} sa skončila. Nikto neprestupuje a nič sa neplatí."
+
+#. {0} = sum
+#: CoreBuyouts.cs
+msgid "Moving bonuses paid: ${0}."
+msgstr "Vyplatené bonusy za príchod: ${0}."
+
+#. {0} = player!.Nick
+#: CoreBuyouts.cs
+msgid "Moving bonus for {0}"
+msgstr "Bonus za príchod: {0}"
+
+#. {0} = player.Nick, {1} = GlobalValues.DataTeam.ERS, {2} = seller.ERS
+#: CoreCharacter.cs
+msgid "{0} doesn't want to join a club of our rank: {1} ranking points against {2}."
+msgstr "{0} nechce prísť do klubu s naším postavením v rebríčku: body do rebríčka {1} oproti {2}."
+
+#: CoreCharacter.cs
+msgid "too few points"
+msgstr "málo bodov"
+
+#. {0} = player.Nick, {1} = seller.Name, {2} = there, {3} = left
+#: CoreCharacter.cs
+msgid "{0} has been at {1} for {2} months, has {3} months left and wants to stay."
+msgstr "{0} je v klube {1} už {2} mes., má ešte {3} mes. do konca zmluvy a chce tam zostať."
+
+#: CoreCharacter.cs
+msgid "wants to stay"
+msgstr "chce zostať"
+
+#. {0} = player.Nick, {1} = PersonNumbers.Long
+#: CoreCharacter.cs
+msgid "{0} wants a contract of {1} months at the same wage."
+msgstr "{0} chce zmluvu na {1} mes. s rovnakým platom."
+
+#. {0} = team.Name
+#: CorePage.cs
+msgid "Offer to buy {0}'s core"
+msgstr "Ponuka za jadro: {0}"
+
+#: CorePage.cs
+msgid "Buy core"
+msgstr "Kúpiť jadro"
+
+#. Explanation
+#: CorePage.cs
+msgid "Buying a core is off. The button on the club's page opens the game's own window."
+msgstr "Možnosť „Kúpa jadra“ je vypnutá. Tlačidlo na stránke klubu otvára vlastné okno hry."
+
+#: CorePage.cs
+msgid "Their five"
+msgstr "Ich päťka"
+
+#. {0} = count, {1} = five.Count, {2} = RosterBuyout.MinPlayers
+#: CorePage.cs
+msgid "{0} of {1} chosen, at least {2}"
+msgstr "Vybrané: {0} z {1}, aspoň {2}"
+
+#: CorePage.cs
+msgid "Not asked"
+msgstr "Otázka nepadla"
+
+#. {0} = answer.Months
+#: CorePage.cs
+msgid "Yes, with a contract of {0} months"
+msgstr "Áno, so zmluvou na {0} mes."
+
+#: CorePage.cs
+msgid "Price"
+msgstr "Cena"
+
+#. {0} = Deal.Money(quote.Price), {1} = _multiplier
+#: CorePage.cs
+msgid "{0}, {1} times their value"
+msgstr "{0}, {1} × ich trhová hodnota"
+
+#: CorePage.cs
+msgid "Moving bonuses"
+msgstr "Bonusy za príchod"
+
+#: CorePage.cs
+msgid "Their wages a month"
+msgstr "Ich platy za mesiac"
+
+#. {0} = PlusPlaces.NameOf(PlusPlace.Starter)
+#: CorePage.cs
+msgid "{0}, for each of them"
+msgstr "{0}, pre každého z nich"
+
+#. {0} = RosterBuyout.MinPlayers
+#: CorePage.cs
+msgid "Choose at least {0} players."
+msgstr "Vyber aspoň {0} hráčov."
+
+#: CorePage.cs
+msgid "The game doesn't allow this buyout now."
+msgstr "Hra teraz toto odkúpenie nedovoľuje."
+
+#. {0} = quote.Price, {1} = Math.Max(0, DataFinances.TransferBudget)
+#: CorePage.cs
+msgid "The price is ${0}, and the transfer budget has only ${1}."
+msgstr "Cena je ${0}, ale v prestupovom rozpočte je len ${1}."
+
+#. {0} = _seller.Name
+#: CorePage.cs
+msgid "Will {0} sell?"
+msgstr "Predá klub {0}?"
+
+#. {0} = RosterBuyoutWillingness.MaxMultiplier
+#: CorePage.cs
+msgid "Price above {0} times their value"
+msgstr "Cena nad {0}-násobkom ich trhovej hodnoty"
+
+#: CorePage.cs
+msgid "The players would all come."
+msgstr "Všetci hráči by prišli."
+
+#. {0} = no
+#: CorePage.cs
+msgid "1 of the players says no."
+msgid_plural "{0} of the players say no."
+msgstr[0] "{0} z hráčov hovorí nie."
+msgstr[1] "{0} hráči hovoria nie."
+msgstr[2] "{0} hráčov hovorí nie."
+
+#. {0} = _seller.Name, {1} = RosterBuyout.ReplyMinDays, {2} = RosterBuyout.ReplyMaxDaysExclusive - 1
+#: CorePage.cs
+msgid "{0} answer in {1} to {2} days, and the players are asked again before the deal is done."
+msgstr "Klub {0} odpovie o {1} až {2} dní a pred uzavretím obchodu dostanú hráči otázku znova."
+
+#: CorePage.cs
+msgid "Your bid"
+msgstr "Tvoja ponuka"
+
+#: CorePage.cs
+msgid "State"
+msgstr "Stav"
+
+#: CorePage.cs
+msgid "They said yes. Their letter waits in your mail."
+msgstr "Súhlasili. Ich email čaká v tvojej pošte."
+
+#: CorePage.cs
+msgid "Answered"
+msgstr "Odpovedané"
+
+#: CorePage.cs
+msgid "Waiting for their answer"
+msgstr "Čaká sa na ich odpoveď"
+
+#. {0} = RosterBuyout.ReplyMinDays, {1} = RosterBuyout.ReplyMaxDaysExclusive - 1
+#: CorePage.cs
+msgid "They answer {0} to {1} days after the bid."
+msgstr "Odpovedajú {0} až {1} dní po ponuke."
+
+#: CorePage.cs
+msgid "This bid went out without asking the players, so it is the game's own. Nobody gets a bonus or a promise."
+msgstr "Táto ponuka odišla bez opýtania hráčov, takže je to bežná ponuka samotnej hry. Nikto nedostane bonus ani sľub."
+
+#: CorePage.cs
+msgid "After the deal"
+msgstr "Po obchode"
+
+#. {0} = place, {1} = seller.ERS
+#: CorePage.cs
+msgid "about #{0}, {1} points"
+msgstr "asi #{0}, {1} b."
+
+#. {0} = seller.ERS
+#. {0} = team.ERS
+#: CorePage.cs
+msgid "{0} points"
+msgstr "{0} b."
+
+#. {0} = DataTeam.MinERS
+#: CorePage.cs
+msgid "about {0} points"
+msgstr "asi {0} b."
+
+#: CorePage.cs
+msgid "What happens to the results"
+msgstr "Čo sa stane s výsledkami"
+
+#. {0} = mine.Name
+#: CorePage.cs
+msgid "All go to {0}"
+msgstr "Všetky prejdú do klubu {0}"
+
+#: CorePage.cs
+msgid "Gone for good"
+msgstr "Navždy preč"
+
+#. {0} = mine.Name
+#: CorePage.cs
+msgid "What changes at {0}"
+msgstr "Čo sa zmení v klube {0}"
+
+#. {0} = now, {1} = team.ERS
+#: CorePage.cs
+msgid "#{0}, {1} points"
+msgstr "#{0}, {1} b."
+
+#: CorePage.cs
+msgid "With them"
+msgstr "S nimi"
+
+#: CorePage.cs
+msgid "Promised starts"
+msgstr "Sľúbené miesta v päťke"
+
+#: CorePage.cs
+msgid "Released"
+msgstr "Prepustení"
+
+#. {0} = Nicks(quote.Released.Snapshot()), {1} = Deal.Money(quote.Severance)
+#: CorePage.cs
+msgid "{0}, severance {1}"
+msgstr "{0}, odstupné {1}"
+
+#: CorePage.cs
+msgid "Out of the line-up"
+msgstr "Mimo päťky"
+
+#: CorePage.cs
+msgid "Sponsors that may follow"
+msgstr "Sponzori, ktorí môžu prísť za nimi"
+
+#. {0} = all.Count - MostSponsors
+#: CorePage.cs
+msgid "and 1 more sponsor"
+msgid_plural "and {0} more sponsors"
+msgstr[0] "a ešte {0} sponzor"
+msgstr[1] "a ešte {0} sponzori"
+msgstr[2] "a ešte {0} sponzorov"
+
+#: PersonData.cs
+msgid "The dates of this save and its characters differ. QP Personality is resting and its file is unchanged."
+msgstr "Dátumy tejto uloženej hry a jej pováh sa líšia. QP Osobnosť je pozastavená a jej súbor sa nemení."
+
+#: PersonData.cs
+msgid "This career needs a newer Quality. QP Personality is resting and its file is unchanged."
+msgstr "Táto kariéra potrebuje novší Quality. QP Osobnosť je pozastavená a jej súbor sa nemení."
+
+#: PersonData.cs
+msgid "Quality couldn't read the characters in this career. QP Personality is resting and its file is unchanged."
+msgstr "Quality nedokázal načítať povahy v tejto kariére. QP Osobnosť je pozastavená a jej súbor sa nemení."
+
+#. {0} = price
+#. {0} = wage
+#: PersonDates.cs PersonSettlement.cs
+msgid "Agreed: rotation, ${0} paid."
+msgstr "Dohodnuté: rotácia, zaplatené ${0}."
+
+#. {0} = price
+#: PersonDates.cs
+msgid "Agreed: promise ended, ${0} paid."
+msgstr "Dohodnuté: sľub zrušený, zaplatené ${0}."
+
+#: PersonDates.cs PersonSettlement.cs
+msgid "Agreed: a new contract."
+msgstr "Dohodnuté: nová zmluva."
+
+#. {0} = limit
+#. {0} = _player.TransferCost * PersonNumbers.ClauseLimit
+#: PersonJoin.cs PersonTalks.cs
+msgid "Release clause up to ${0}"
+msgstr "Výstupná klauzula najviac ${0}"
+
+#. {0} = mate.Nick
+#: PersonJoin.cs
+msgid "{0} as a starter"
+msgstr "{0} v základe"
+
+#: PersonJoin.cs PersonMail.cs PersonPage.cs PersonTalks.cs
+msgid "A promised starting place"
+msgstr "Sľúbené miesto v základe"
+
+#: PersonJoin.cs PersonTalks.cs
+msgid "The full wage"
+msgstr "Plný plat"
+
+#: PersonJoin.cs PersonTalks.cs
+msgid "changes nothing"
+msgstr "nič nemení"
+
+#: PersonJoin.cs
+msgid "No terms are enough today"
+msgstr "Dnes nestačia žiadne podmienky"
+
+#. {0} = club.ERS, {1} = DataTeams.Get(player.TeamId).ERS
+#: PersonJoin.cs
+msgid "{0} and {1} points"
+msgstr "Body: {0} a {1}"
+
+#: PersonJoin.cs
+msgid "Ask again"
+msgstr "Opýtaj sa znova"
+
+#: PersonJoin.cs
+msgid "last 6 contract months"
+msgstr "v posledných 6 mesiacoch zmluvy"
+
+#: PersonJoin.cs
+msgid "Wage with this clause"
+msgstr "Plat s touto klauzulou"
+
+#: PersonJoin.cs
+msgid "More wage"
+msgstr "Vyšší plat"
+
+#: PersonJoin.cs
+msgid "either"
+msgstr "stačí jedna"
+
+#: PersonJoin.cs
+msgid "both met"
+msgstr "obe splnené"
+
+#: PersonJoin.cs
+msgid "both needed"
+msgstr "treba obe"
+
+#: PersonJoin.cs
+msgid "offered"
+msgstr "v ponuke"
+
+#: PersonJoin.cs
+msgid "needed"
+msgstr "potrebné"
+
+#. {0} = club.Name
+#: PersonJoin.cs
+msgid "To join {0}"
+msgstr "Na príchod do klubu {0}"
+
+#: PersonJoin.cs PersonTalks.cs
+msgid "promised"
+msgstr "sľúbené"
+
+#: PersonJoin.cs
+msgid "not offered"
+msgstr "nie je v ponuke"
+
+#: PersonKept.cs
+msgid "Starting place kept for 26 weeks"
+msgstr "Miesto v základe dodržané 26 týždňov"
+
+#: PersonKept.cs
+msgid "Rotation kept for 26 weeks"
+msgstr "Rotácia dodržaná 26 týždňov"
+
+#: PersonKept.cs
+msgid "Helps you once if you miss a deadline"
+msgstr "Raz pomôže, ak zmeškáš termín"
+
+#: PersonMail.cs PlusLoans.cs PlusPlaces.cs StopSkip.cs
+msgid "Skip stopped"
+msgstr "Preskakovanie zastavené"
+
+#. {0} = m.Played, {1} = m.Maps, {2} = m.Required
+#: PersonMail.cs
+msgid "Starting place not given: {0} of {1} maps, {2} promised"
+msgstr "Sľúbené miesto v päťke nedodržané: {0} z {1} máp, sľúbené: {2}"
+
+#. {0} = m.Played, {1} = m.Maps, {2} = m.Required
+#: PersonMail.cs
+msgid "Rotation: {0} of {1} maps, {2} promised"
+msgstr "Rotácia: {0} z {1} máp, sľúbené: {2}"
+
+#. {0} = m.Required, {1} = m.Maps
+#: PersonMail.cs
+msgid "World ranking: #{0} to #{1}"
+msgstr "Svetový rebríček: z #{0} na #{1}"
+
+#. {0} = m.Price
+#: PersonMail.cs
+msgid "Offer refused: ${0}"
+msgstr "Odmietnutá ponuka: ${0}"
+
+#: PersonMail.cs PersonRolePage.cs PersonRoles.cs
+msgid "IGL in matches"
+msgstr "IGL v zápasoch"
+
+#. {0} = DataPlayers.Get(m.Mate)?.Nick
+#: PersonMail.cs
+msgid "Agreed terms: {0}"
+msgstr "Dohody: {0}"
+
+#: PersonMail.cs
+msgid "Transfer request"
+msgstr "Žiadosť o prestup"
+
+#. {0} = GlobalValues.DataTeam.Name
+#: PersonMail.cs PersonSettlement.cs
+msgid "No new contract at {0}"
+msgstr "Už žiadna nová zmluva v klube {0}"
+
+#. {0} = Date(m.Until)
+#: PersonMail.cs
+msgid "Offer open until {0}."
+msgstr "Návrh platí do {0}."
+
+#. {0} = p.Salary, {1} = m.Monthly
+#: PersonMail.cs
+msgid "${0} now, ${1} a month."
+msgstr "${0} teraz, ${1} mesačne."
+
+#: PersonMail.cs
+msgid "One month's wage"
+msgstr "Jeden mesačný plat"
+
+#: PersonMail.cs
+msgid "The agreement was a starting place, and I don't have one."
+msgstr "Dohoda znela: miesto v základnej päťke, a ja ho nemám."
+
+#. {0} = m.Maps, {1} = m.Played, {2} = m.Required
+#: PersonMail.cs
+msgid "The agreement was a starting place. I could have played {0} maps, and I played {1}. It should be {2}."
+msgstr "Dohoda znela: miesto v základnej päťke. Mapy, na ktorých sa dalo hrať: {0}. Z toho moje: {1}. Malo ich byť: {2}."
+
+#. {0} = m.Maps, {1} = m.Played, {2} = m.Required
+#: PersonMail.cs
+msgid "The agreement was a place in the rotation. I could have played {0} maps, and I played {1}. It should be {2}."
+msgstr "Dohoda znela: miesto v rotácii. Mapy, na ktorých sa dalo hrať: {0}. Z toho moje: {1}. Malo ich byť: {2}."
+
+#. {0} = m.Played, {1} = m.Maps
+#: PersonMail.cs
+msgid "I played {0} of the last {1} maps. I'd like that to change."
+msgstr "Moja účasť na posledných mapách: {0} z {1}. Chcem, aby sa to zmenilo."
+
+#. {0} = m.Required, {1} = m.Maps
+#: PersonMail.cs
+msgid "We were #{0} in the world a year ago and are #{1} now. I'd like to talk about that."
+msgstr "Pred rokom sme boli na svete #{0} a teraz sme #{1}. Chcem sa o tom porozprávať."
+
+#. {0} = m.Price
+#: PersonMail.cs
+msgid "You turned down an offer of ${0} for me. I'd like to talk about my contract."
+msgstr "Ponuka ${0} za mňa bola odmietnutá. Chcem sa porozprávať o svojej zmluve."
+
+#: PersonMail.cs
+msgid "I was the IGL, and now I'm not. I'd like the role back, or one month's wage."
+msgstr "Rola IGL bola moja a teraz už nie je. Chcem ju späť, alebo jeden mesačný plat."
+
+#. {0} = DataPlayers.Get(m.Mate)?.Nick
+#: PersonMail.cs
+msgid "You agreed that {0} would stay. That isn't the case any more."
+msgstr "Bola dohoda, že {0} zostáva. To už neplatí."
+
+#: PersonMail.cs
+msgid "I'd like to talk about my future here."
+msgstr "Chcem sa porozprávať o svojej budúcnosti tu."
+
+#. {0} = until
+#: PersonMail.cs
+msgid "We can settle this until {0}."
+msgstr "Môžeme to vyriešiť do {0}."
+
+#: PersonMail.cs
+msgid "After that I won't sign a new contract here."
+msgstr "Potom tu už novú zmluvu nepodpíšem."
+
+#. {0} = PlusNumbers.CountedDays / Week
+#: PersonMail.cs
+msgid "After that you have {0} more weeks."
+msgstr "Potom máš ešte čas navyše, počet týždňov: {0}."
+
+#. {0} = p.Salary
+#: PersonMail.cs
+msgid "After that it costs ${0}."
+msgstr "Potom to bude stáť ${0}."
+
+#. {0} = reduced
+#: PersonMail.cs
+msgid "My release clause would fall to ${0}."
+msgstr "Moja výstupná klauzula by klesla na ${0}."
+
+#: PersonMail.cs
+msgid "The deadline has passed."
+msgstr "Termín uplynul."
+
+#: PersonMail.cs
+msgid "I won't sign a new contract here."
+msgstr "Novú zmluvu tu nepodpíšem."
+
+#. {0} = until
+#: PersonMail.cs
+msgid "It can still be put right until {0}."
+msgstr "Ešte sa to dá napraviť do {0}."
+
+#. {0} = until, {1} = p.Salary
+#: PersonMail.cs
+msgid "We can still agree until {0}. It costs ${1} now."
+msgstr "Ešte sa môžeme dohodnúť do {0}. Teraz to stojí ${1}."
+
+#. {0} = m.Monthly
+#: PersonMail.cs
+msgid "My wage would be ${0} a month from then on."
+msgstr "Môj plat by potom bol ${0} mesačne."
+
+#. {0} = m.Reduced, {1} = m.Clause
+#: PersonMail.cs
+msgid "My release clause is now ${0}, down from ${1}."
+msgstr "Moja výstupná klauzula je teraz ${0}, predtým ${1}."
+
+#. {0} = Date(m.Until)
+#: PersonMail.cs
+msgid "There is something to settle by {0}."
+msgstr "Do {0} treba niečo vyriešiť."
+
+#. {0} = p.Nick, {1} = Date(m.Until)
+#: PersonMail.cs
+msgid "{0}: let's settle this by {1}"
+msgstr "{0}: vyriešme to do {1}"
+
+#. {0} = p.Nick, {1} = Date(deadline)
+#: PersonMail.cs
+msgid "{0}: the deadline passed on {1}"
+msgstr "{0}: termín uplynul {1}"
+
+#: PersonMail.cs
+msgid "let's settle this"
+msgstr "vyriešme to"
+
+#: PersonMail.cs
+msgid "the deadline passed"
+msgstr "termín uplynul"
+
+#: PersonMail.cs
+msgid "covers as IGL until then"
+msgstr "dovtedy dočasne ako IGL"
+
+#: PersonMail.cs PersonPage.cs
+msgid "After a missed deadline: one month's wage"
+msgstr "Po zmeškanom termíne: jeden mesačný plat"
+
+#: PersonMail.cs PersonPage.cs
+msgid "After a missed deadline: 8 more weeks"
+msgstr "Po zmeškanom termíne: ďalších 8 týždňov"
+
+#: PersonMail.cs PersonPage.cs
+msgid "After a missed deadline: no new contract here"
+msgstr "Po zmeškanom termíne: žiadna nová zmluva v tomto klube"
+
+#. {0} = m.Price
+#: PersonMail.cs
+msgid "Agree a price: ${0}"
+msgstr "Dohodnúť cenu: ${0}"
+
+#: PersonMail.cs PlusPlaces.cs
+msgid "Starter"
+msgstr "Základ"
+
+#. {0} = m.Reduced, {1} = m.Clause
+#: PersonMail.cs
+msgid "Release clause ${0}, was ${1}"
+msgstr "Výstupná klauzula ${0}, predtým ${1}"
+
+#. Button, at most 28 letters
+#: PersonMail.cs PlusPlaces.cs
+msgid "Rotation"
+msgstr "Rotácia"
+
+#. {0} = price, {1} = Date(Today + AgreementDays)
+#: PersonMail.cs
+msgid "${0} until {1}."
+msgstr "${0}, platí do {1}."
+
+#. {0} = mate.Nick, {1} = Date(Today + AgreementDays)
+#: PersonMail.cs
+msgid "{0} until {1}."
+msgstr "{0} zostáva do {1}."
+
+#. {0} = loan.To?.Name
+#: PersonMail.cs
+msgid "Loan: {0}, starter"
+msgstr "Hosťovanie: {0}, základ"
+
+#: PersonMail.cs
+msgid "Five places are promised already."
+msgstr "Päť miest je už sľúbených."
+
+#. {0} = PlusNumbers.StarterMaps, {1} = PlusNumbers.CountedDays / Week
+#: PersonMail.cs
+msgid "{0}% of the maps in the next {1} weeks. No new contract until then."
+msgstr "{0}% máp v najbližších týždňoch ({1}). Dovtedy žiadna nová zmluva."
+
+#. {0} = PlusNumbers.StarterMaps, {1} = PlusNumbers.CountedDays / Week
+#: PersonMail.cs
+msgid "{0}% of the maps in the next {1} weeks."
+msgstr "{0}% máp v najbližších týždňoch ({1})."
+
+#. {0} = PlusNumbers.StarterMaps, {1} = Date(m.Until)
+#: PersonMail.cs
+msgid "{0}% of the maps by {1}."
+msgstr "{0} % máp do {1}."
+
+#. {0} = p.Salary
+#. {0} = wage
+#. Explanation under an option
+#. {0} = way.Value.Price
+#: PersonMail.cs
+msgid "${0} now."
+msgstr "${0} teraz."
+
+#. {0} = PlusNumbers.StarterMaps
+#: PersonMail.cs
+msgid "{0}% of the maps. Nothing to pay."
+msgstr "{0}% máp. Nič sa neplatí."
+
+#. {0} = m.Price, {1} = Date(m.Until)
+#: PersonMail.cs
+msgid "Agreed: a price of ${0} until {1}."
+msgstr "Dohodnuté: cena ${0} do {1}."
+
+#. {0} = DataPlayers.Get(m.Mate)?.Nick, {1} = Date(m.Until)
+#: PersonMail.cs
+msgid "Agreed: {0} stays until {1}."
+msgstr "Dohodnuté: {0} zostáva do {1}."
+
+#. {0} = Date(m.Until)
+#: PersonMail.cs
+msgid "Agreed: rotation, checked on {0}."
+msgstr "Dohodnuté: rotácia, kontrola {0}."
+
+#. {0} = Date(m.Until)
+#: PersonMail.cs
+msgid "Agreed: a starting place, checked on {0}."
+msgstr "Dohodnuté: miesto v základnej päťke, kontrola {0}."
+
+#. Explanation
+#. {0} = LoanWatch.DateOf(p.Contract.EndDate)
+#: PersonMail.cs
+msgid "Agreed: the contract ends on {0}."
+msgstr "Dohodnuté: zmluva sa končí {0}."
+
+#. Button, at most 28 letters
+#: PersonMail.cs
+msgid "Keep the contract"
+msgstr "Ponechať zmluvu"
+
+#. Button, at most 28 letters
+#: PersonMail.cs Welcome.cs
+msgid "Not now"
+msgstr "Teraz nie"
+
+#. Explanation under an option
+#. {0} = LoanWatch.DateOf(p.Contract.EndDate)
+#: PersonMail.cs
+msgid "It ends on {0}, without a new one."
+msgstr "Skončí sa {0}, bez novej."
+
+#. Explanation under an option
+#. {0} = Date(m.Until)
+#: PersonMail.cs
+msgid "You can still answer until {0}."
+msgstr "Odpovedať môžeš ešte do {0}."
+
+#. Button, at most 28 letters
+#: PersonMail.cs
+msgid "Rotation instead"
+msgstr "Radšej rotácia"
+
+#. Button, at most 28 letters
+#: PersonMail.cs
+msgid "End the promise"
+msgstr "Zrušiť sľub"
+
+#. Explanation under an option
+#: PersonMail.cs
+msgid "The promise can't be lowered."
+msgstr "Sľub sa nedá znížiť."
+
+#. Explanation under an option
+#. {0} = way.Value.Price, {1} = PlusNumbers.RotationMaps
+#: PersonMail.cs
+msgid "${0} now. Then {1}% of the maps count from today."
+msgstr "Teraz ${0}. Potom {1}% máp, počíta sa odo dneška."
+
+#. Button, at most 28 letters
+#: PersonMail.cs
+msgid "You'll get your maps"
+msgstr "Dostaneš svoje mapy"
+
+#. Explanation under an option
+#. {0} = PlusPlaces.ShareOf(m.Place), {1} = Date(m.Until)
+#: PersonMail.cs
+msgid "{0}% of the maps by {1}. Nothing to pay."
+msgstr "{0}% máp do {1}. Nič sa neplatí."
+
+#. Button, at most 28 letters
+#: PersonMail.cs
+msgid "Pay one month's wage"
+msgstr "Vyplatiť mesačný plat"
+
+#. Button, at most 28 letters
+#. {0} = p.Nick
+#: PersonMail.cs
+msgid "Make {0} IGL again"
+msgstr "Vrátiť IGL: {0}"
+
+#. Explanation under an option
+#: PersonMail.cs
+msgid "The role goes back today."
+msgstr "Rola sa vracia dnes."
+
+#. Button, at most 28 letters
+#: PersonMail.cs
+msgid "Open the player page"
+msgstr "Otvoriť stránku hráča"
+
+#. Explanation under an option
+#: PersonMail.cs
+msgid "Make an offer yourself."
+msgstr "Predlož ponuku osobne."
+
+#. Explanation under an option
+#. {0} = months, {1} = asked
+#: PersonMail.cs
+msgid "{0} months at ${1} a month."
+msgstr "{0} mes. po ${1} mesačne."
+
+#. Button, at most 28 letters
+#: PersonMail.cs
+msgid "You'll start"
+msgstr "Budeš v základnej päťke"
+
+#. Button, at most 28 letters
+#: PersonMail.cs
+msgid "Keep a team-mate"
+msgstr "Ponechať niekoho z tímu"
+
+#. Button, at most 28 letters
+#. {0} = mate.Nick
+#: PersonMail.cs
+msgid "{0} stays"
+msgstr "{0} zostáva"
+
+#. Explanation under an option
+#: PersonMail.cs
+msgid "No team-mate is available."
+msgstr "Nie je z koho v tíme vybrať."
+
+#. Explanation under an option
+#. {0} = until
+#: PersonMail.cs
+msgid "Not sold until {0}."
+msgstr "Bez predaja do {0}."
+
+#. Button, at most 28 letters
+#: PersonMail.cs
+msgid "Loan as a starter"
+msgstr "Hosťovať v základnej päťke"
+
+#. Explanation under an option
+#. {0} = clubTo.Name
+#: PersonMail.cs
+msgid "To {0}."
+msgstr "Klub: {0}."
+
+#. Explanation under an option
+#: PersonMail.cs
+msgid "No club has asked yet."
+msgstr "Zatiaľ sa neozval žiadny klub."
+
+#. Button, at most 28 letters
+#: PersonMail.cs
+msgid "Other terms"
+msgstr "Iné podmienky"
+
+#. Explanation under an option
+#: PersonMail.cs
+msgid "See the other choices."
+msgstr "Pozri si ostatné možnosti."
+
+#. Button, at most 28 letters
+#: PersonMail.cs
+msgid "Agree a price"
+msgstr "Dohodnúť cenu"
+
+#. Explanation under an option
+#. {0} = price, {1} = p.Nick, {2} = until
+#: PersonMail.cs
+msgid "${0}. The first bid at that price for {1} by {2} is accepted."
+msgstr "${0}. Prvá ponuka za túto cenu predložená do {2} bude prijatá. Týka sa: {1}."
+
+#. Explanation under an option
+#. {0} = wage, {1} = PlusNumbers.RotationMaps
+#: PersonMail.cs
+msgid "${0} now. Then {1}% of the maps."
+msgstr "Teraz ${0}. Potom {1}% máp."
+
+#: PersonPage.cs
+msgid "In this career"
+msgstr "V tejto kariére"
+
+#: PersonPage.cs
+msgid "Show"
+msgstr "Zobraziť"
+
+#: PersonPage.cs
+msgid "Hidden"
+msgstr "Skryté"
+
+#: PersonPage.cs
+msgid "Undo neutral"
+msgstr "Zrušiť neutrálnu povahu"
+
+#: PersonPage.cs
+msgid "Set to neutral"
+msgstr "Nastaviť neutrálnu povahu"
+
+#. {0} = player.Nick
+#: PersonPage.cs
+msgid "Set {0} to neutral?"
+msgstr "Nastaviť neutrálnu povahu: {0}?"
+
+#: PersonPage.cs
+msgid "From now on the ordinary rules apply to every new question."
+msgstr "Odteraz platia pre každú novú vec bežné pravidlá."
+
+#. {0} = date
+#: PersonPage.cs
+msgid "The answer of {0} stays until this matter is closed."
+msgstr "Odpoveď zo dňa {0} platí, kým sa táto záležitosť neuzavrie."
+
+#: PersonPage.cs
+msgid "Hide"
+msgstr "Skryť"
+
+#: PersonPage.cs
+msgid "All entries"
+msgstr "Všetky záznamy"
+
+#: PersonPage.cs
+msgid "Terms: not known yet"
+msgstr "Podmienky: zatiaľ neznáme"
+
+#: PersonPage.cs
+msgid "Known when contract talks open"
+msgstr "Zistíš pri rokovaní o zmluve"
+
+#: PersonPage.cs
+msgid "Contract length: not known yet"
+msgstr "Dĺžka zmluvy: zatiaľ neznáma"
+
+#: PersonPage.cs
+msgid "After a missed deadline: not known yet"
+msgstr "Po zmeškanom termíne: zatiaľ neznáme"
+
+#: PersonPage.cs
+msgid "Known when a place is promised"
+msgstr "Zistíš, keď sľúbiš miesto"
+
+#: PersonPage.cs
+msgid "Roles: not known yet"
+msgstr "Roly: zatiaľ neznáme"
+
+#: PersonPage.cs
+msgid "Known when asked about a role"
+msgstr "Zistíš pri ponuke roly"
+
+#: PersonPage.cs
+msgid "Contract length: short term"
+msgstr "Dĺžka zmluvy: krátka"
+
+#: PersonPage.cs
+msgid "Contract length: long term"
+msgstr "Dĺžka zmluvy: dlhá"
+
+#: PersonPage.cs
+msgid "IGL in matches: would cover for 90 days"
+msgstr "IGL v zápasoch: možný zástup na 90 dní"
+
+#: PersonPage.cs
+msgid "Would consider leading the academy team"
+msgstr "Vedenie tímu akadémie prichádza do úvahy"
+
+#: PersonPage.cs
+msgid "Contract length: ordinary rules"
+msgstr "Dĺžka zmluvy: bežné pravidlá"
+
+#: PersonPage.cs
+msgid "Terms: ordinary rules"
+msgstr "Podmienky: bežné pravidlá"
+
+#: PersonPage.cs
+msgid "Roles: ordinary rules"
+msgstr "Roly: bežné pravidlá"
+
+#. {0} = day
+#: PersonPage.cs
+msgid "Known since {0}"
+msgstr "Známe od {0}"
+
+#: PersonRolePage.cs
+msgid "Roles"
+msgstr "Roly"
+
+#: PersonRolePage.cs PersonRoles.cs PersonTalks.cs
+msgid "Lead the academy team"
+msgstr "Viesť tím akadémie"
+
+#. {0} = Date(member.CoverUntil)
+#. {0} = Date(CoverEnd(club!, player))
+#: PersonRoles.cs
+msgid "Covers as IGL until {0}."
+msgstr "Dočasne v role IGL do {0}."
+
+#: PersonRoles.cs
+msgid "Nobody else in the starting five would do it."
+msgstr "Nikto iný zo základnej päťky sa toho neujme."
+
+#. {0} = next.Nick
+#: PersonRoles.cs
+msgid "Then {0} has the role."
+msgstr "Potom túto rolu preberie {0}."
+
+#. {0} = next.Nick
+#: PersonRoles.cs
+msgid "The 90 days as IGL are over. {0} has the role."
+msgstr "90 dní v role IGL sa skončilo. Túto rolu má {0}."
+
+#. Email
+#. {0} = p.Nick, {1} = Date(Today)
+#: PersonRoles.cs
+msgid "{0}: agreed role, {1}"
+msgstr "{0}: dohodnutá rola, {1}"
+
+#. {0} = player.Nick
+#: PersonRoles.cs
+msgid "Make {0} IGL?"
+msgstr "Nový IGL: {0}?"
+
+#. {0} = day
+#: PersonRoles.cs
+msgid "Not before {0}."
+msgstr "Nie skôr ako {0}."
+
+#. {0} = now, {1} = then
+#: PersonRoles.cs
+msgid "Team rating {0} to {1}."
+msgstr "Hodnotenie tímu: z {0} na {1}."
+
+#. {0} = end
+#: PersonRoles.cs
+msgid "Would cover until {0}."
+msgstr "Dočasné zastupovanie by trvalo do {0}."
+
+#. {0} = before.Nick
+#: PersonRoles.cs
+msgid "{0} gives up the role."
+msgstr "{0} sa vzdá tejto roly."
+
+#. {0} = p.Nick, {1} = from, {2} = TrainingPage.Tag(p.Rating > was ? TrainingPage.Good : TrainingPage.Bad...
+#: PersonRoles.cs
+msgid "{0}: {1} to {2}"
+msgstr "{0}: z {1} na {2}"
+
+#: PersonRoles.cs
+msgid "Not in this career."
+msgstr "Nie v tejto kariére."
+
+#: PersonRoles.cs
+msgid "There is no academy team."
+msgstr "Tím akadémie neexistuje."
+
+#. {0} = other.Nick
+#: PersonRoles.cs
+msgid "{0} has this role."
+msgstr "Túto rolu má {0}."
+
+#: PersonRoles.cs
+msgid "The agreed terms come first."
+msgstr "Najprv dohodnuté podmienky."
+
+#: PersonRoles.cs
+msgid "Not during a loan."
+msgstr "Nie počas hosťovania."
+
+#: PersonRoles.cs
+msgid "Only after 30 days on the bench or with 6 months left."
+msgstr "Až po 30 dňoch na lavičke alebo keď do konca zmluvy zostáva najviac 6 mesiacov."
+
+#: PersonRoles.cs
+msgid "The academy team is full."
+msgstr "Tím akadémie je plný."
+
+#. {0} = (long)months * wage, {1} = months, {2} = (long)Math.Min(months, MonthsLeft(player)) * player.Salary
+#: PersonRoles.cs
+msgid "${0} for {1} months, of which ${2} is owed already. One academy place."
+msgstr "${0} za {1} mes., z toho ${2} sa dlhuje už teraz. Jedno miesto v akadémii."
+
+#. {0} = talent
+#: PersonRoles.cs
+msgid "{0} waits 16 weeks for maps instead of 8."
+msgstr "{0} čaká na mapy 16 týždňov namiesto 8."
+
+#. {0} = player.Salary
+#: PersonRoles.cs
+msgid "The agreement to lead the academy team has ended. The wage is ${0} a month."
+msgstr "Dohoda o vedení tímu akadémie sa skončila. Plat je ${0} mesačne."
+
+#: PersonRoles.cs
+msgid "The promised starting place is back."
+msgstr "Sľúbené miesto v základnej päťke sa vracia."
+
+#: PersonRoles.cs
+msgid "The promised place in the rotation is back."
+msgstr "Sľúbené miesto v rotácii sa vracia."
+
+#: PersonRoles.cs
+msgid "Ask"
+msgstr "Opýtať sa"
+
+#: PersonRoles.cs
+msgid "IGL in matches: only from the starting five."
+msgstr "IGL v zápasoch: len zo základnej päťky."
+
+#: PersonRoles.cs
+msgid "Is the IGL."
+msgstr "Je IGL."
+
+#: PersonRoles.cs
+msgid "Appoint"
+msgstr "Vymenovať"
+
+#. {0} = day
+#: PersonRoles.cs
+msgid "IGL in matches: not before {0}."
+msgstr "IGL v zápasoch: nie skôr ako {0}."
+
+#: PersonRoles.cs
+msgid "Would cover for 90 days."
+msgstr "Dočasné zastupovanie by trvalo 90 dní."
+
+#. {0} = now, {1} = then
+#: PersonRoles.cs
+msgid "Would do it. Team rating {0} to {1}."
+msgstr "Súhlasí. Hodnotenie tímu: z {0} na {1}."
+
+#: PersonRoles.cs
+msgid "Leads the academy team."
+msgstr "Vedie tím akadémie."
+
+#: PersonRoles.cs
+msgid "Joins the academy team as soon as there is room."
+msgstr "Do tímu akadémie sa pridá, len čo bude miesto."
+
+#: PersonRoles.cs
+msgid "The offer for the academy team is out."
+msgstr "Ponuka pre tím akadémie je odoslaná."
+
+#: PersonRoles.cs
+msgid "Is at the academy already."
+msgstr "Už je v akadémii."
+
+#. {0} = months, {1} = wage
+#: PersonRoles.cs
+msgid "Academy team: {0} months for ${1} a month."
+msgstr "Tím akadémie: {0} mes. za ${1} mesačne."
+
+#: PersonRoles.cs
+msgid "Offer"
+msgstr "Ponuka"
+
+#. {0} = DataPlayers.Get(agreed)?.Nick
+#: PersonRoles.cs
+msgid "Rotation, while {0} stays."
+msgstr "Rotácia, kým {0} zostáva."
+
+#. {0} = talent.Nick
+#: PersonRoles.cs
+msgid "Rotation, so that {0} starts"
+msgstr "Rotácia a miesto v päťke pre: {0}"
+
+#. {0} = player.Nick, {1} = talent.Nick
+#: PersonRoles.cs
+msgid "{0} keeps the same wage. If {1} leaves, the promised starting place is back."
+msgstr "{0}: plat sa nemení. Ak {1} odíde, sľúbené miesto v základnej päťke sa vráti."
+
+#. {0} = player.Nick, {1} = talent.Nick
+#: PersonRoles.cs
+msgid "{0} keeps the same wage, for as long as {1} stays."
+msgstr "{0}: plat sa nemení, kým {1} zostáva."
+
+#. {0} = talent.Nick
+#: PersonRoles.cs
+msgid "Same wage, while {0} stays."
+msgstr "Rovnaký plat, kým {0} zostáva."
+
+#: PersonRoles.cs
+msgid "Agree"
+msgstr "Súhlasiť"
+
+#. {0} = talent.Nick
+#: PersonRoles.cs
+msgid "Rotation, so that {0} starts?"
+msgstr "Rotácia a miesto v päťke pre: {0}?"
+
+#: PersonRoles.cs
+msgid "Only with a starting place."
+msgstr "Len s miestom v základnej päťke."
+
+#: PersonRoles.cs
+msgid "For 25% more wage."
+msgstr "Za plat vyšší o 25 %."
+
+#. Name of a page in the menu, at most 22 letters
+#: PersonSettings.cs
+msgid "QP Personality"
+msgstr "QP Osobnosť"
+
+#: PersonSettings.cs
+msgid "Players have a character"
+msgstr "Hráči majú povahu"
+
+#. Explanation
+#: PersonSettings.cs
+msgid "Quality Plus has to be on too. QP Contracts can stay off."
+msgstr "Zapnutý musí byť aj Quality Plus. QP Zmluvy môžu zostať vypnuté."
+
+#. Explanation
+#: PersonSettings.cs
+msgid "Attributes on a player's page shows what you know. Contract shows the roles of your players from 29."
+msgstr "„Atribúty“ na stránke hráča ukazujú, čo vieš. „Zmluva“ ukazuje roly tvojich hráčov od 29 rokov."
+
+#. Option in the menu
+#: PersonSettings.cs
+msgid "Who has one"
+msgstr "Kto ju má"
+
+#. Choice in the options menu, at most 28 letters
+#: PersonSettings.cs
+msgid "Everybody"
+msgstr "Všetci"
+
+#. Choice in the options menu, at most 28 letters
+#: PersonSettings.cs
+msgid "Only players the game creates after you switch this on"
+msgstr "Len hráči, ktorých hra vytvorí po zapnutí"
+
+#. Option in the menu
+#: PersonSettings.cs
+msgid "Some can't be won back"
+msgstr "Niektorých nezískaš späť"
+
+#. Explanation under an option
+#: PersonSettings.cs
+msgid "Off: nobody rules out a new contract for good."
+msgstr "Vypnuté: nikto novú zmluvu nevylúči navždy."
+
+#: PersonSettings.cs
+msgid "Show texts about players"
+msgstr "Zobrazovať texty o hráčoch"
+
+#: PersonSettings.cs
+msgid "QP Personality keeps the same characters in this career. Players can ask for different terms."
+msgstr "QP Osobnosť zachová v tejto kariére rovnaké povahy. Hráči môžu žiadať rôzne podmienky."
+
+#: PersonSettings.cs
+msgid "QP Personality will rest. The characters and what you have learned stay in this career."
+msgstr "QP Osobnosť sa pozastaví. Povahy a to, čo vieš o hráčoch, zostanú v tejto kariére."
+
+#: PersonSettlement.cs
+msgid "Agreed: a loan as a starter."
+msgstr "Dohodnuté: hosťovanie v základnej päťke."
+
+#. {0} = p.Nick
+#. {0} = player.Nick
+#: PersonSettlement.cs PlusPlaces.cs
+msgid "Promised place settled with {0}"
+msgstr "Vyrovnanie za sľúbené miesto: {0}"
+
+#. {0} = wage
+#: PersonSettlement.cs
+msgid "Agreed: ${0} paid."
+msgstr "Dohodnuté: zaplatené ${0}."
+
+#. {0} = p.Nick
+#: PersonSettlement.cs
+msgid "Agreed: {0} is IGL again."
+msgstr "Dohodnuté: {0} je znova IGL."
+
+#: PersonSettlement.cs
+msgid "Agreed: rotation."
+msgstr "Dohodnuté: rotácia."
+
+#. {0} = wage
+#: PersonSettlement.cs
+msgid "Agreed: a starting place, ${0} paid."
+msgstr "Dohodnuté: miesto v základnej päťke, zaplatené ${0}."
+
+#: PersonSettlement.cs
+msgid "Agreed: a starting place."
+msgstr "Dohodnuté: miesto v základnej päťke."
+
+#. {0} = player.Nick, {1} = offer.User.Nick, {2} = Date(agreement.Until)
+#: PersonSettlement.cs
+msgid "You promised {0} that {1} stays until {2}."
+msgstr "Tvoj sľub pre: {0} – {1} zostáva do {2}."
+
+#. {0} = share
+#: PersonTalks.cs
+msgid "You promise {0}% of the main team's official maps over 8 weeks while available. After a warning you have 4 weeks. Then morale drops and the clause falls by a quarter."
+msgstr "Sľubuješ {0} % oficiálnych máp hlavného tímu počas 8 týždňov, keď môže táto osoba hrať. Po varovaní máš 4 týždne. Potom klesne morálka a klauzula sa zníži o štvrtinu."
+
+#. {0} = share
+#: PersonTalks.cs
+msgid "You promise {0}% of the main team's official maps, counted over 8 weeks while they are available. If you fall short, you get a warning and 4 weeks. After that their morale drops and they ask to leave."
+msgstr "Sľubuješ {0} % oficiálnych máp hlavného tímu počítaných počas 8 týždňov, keď môže táto osoba hrať. Ak ich nebude dosť, dostaneš varovanie a 4 týždne. Potom tejto osobe klesne morálka a požiada o odchod."
+
+#. {0} = PlusPlaces.WayOut(terms, wage, months).Price
+#: PersonTalks.cs
+msgid "After a warning you can settle it once, for up to ${0}."
+msgstr "Po varovaní sa môžeš raz vyrovnať, najviac za ${0}."
+
+#. {0} = PersonNumbers.Long
+#: PersonTalks.cs
+msgid "Contract length: {0} months or more"
+msgstr "Dĺžka zmluvy: {0} mes. alebo viac"
+
+#. {0} = ask.LastShort
+#: PersonTalks.cs
+msgid "Contract length: {0} months or less"
+msgstr "Dĺžka zmluvy: {0} mes. alebo menej"
+
+#. {0} = LoanWatch.DateOf(GlobalValues.CurrentDate).AddMonths(PersonNumbers.Lea...
+#: PersonTalks.cs
+msgid "to {0} at most"
+msgstr "najneskôr do {0}"
+
+#. {0} = length, {1} = PersonNumbers.LengthMore, {2} = price.Wage
+#: PersonWindow.cs
+msgid "{0}  +{1}  ${2} a month"
+msgstr "{0}  +{1}  ${2} mesačne"
+
+#. {0} = length, {1} = price.Wage
+#: PersonWindow.cs
+msgid "{0}  ${1} a month"
+msgstr "{0}  ${1} mesačne"
+
+#. {0} = player.Nick
+#: PlusBids.cs
+msgid "Skip stopped. A club met {0}'s release clause. You have 7 days to offer a new contract."
+msgstr "Preskakovanie zastavené. Niektorý klub splnil výstupnú klauzulu ({0}). Máš 7 dní na ponuku novej zmluvy."
+
+#: PlusBids.cs PlusLoans.cs PlusPlaces.cs StopSkip.cs
+msgid "Open page"
+msgstr "Otvoriť stránku"
+
+#. {0} = Emails.Link(buyer), {1} = Emails.Link(player), {2} = price
+#: PlusBids.cs
+msgid "{0} met the release clause for {1} with a bid of ${2}. You cannot decline the fee."
+msgstr "{0}: ponuka ${2} spĺňa výstupnú klauzulu ({1}). Túto sumu nemôžeš odmietnuť."
+
+#. {0} = bid.Until
+#: PlusBids.cs
+msgid "Offer a new contract on the player's page before {0}. Without an offer they go."
+msgstr "Ponúkni novú zmluvu na stránke hráča pred {0}. Bez ponuky hráč odíde."
+
+#. {0} = bid.Wage, {1} = PlusPlaces.NameOf(bid.Place)
+#: PlusBids.cs
+msgid "The other club offers ${0} a month ({1})."
+msgstr "Druhý klub ponúka ${0} mesačne ({1})."
+
+#. {0} = bid.Wage, {1} = PlusPlaces.NameOf(bid.Place)
+#: PlusBids.cs
+msgid "The other club offers ${0} a month ({1}). Match the wage and place to keep the player."
+msgstr "Druhý klub ponúka ${0} mesačne ({1}). Ak si chceš hráča udržať, dorovnaj plat aj miesto."
+
+#. {0} = player.Nick, {1} = bid.Until
+#: PlusBids.cs
+msgid "{0} will compare the two offers on {1}."
+msgstr "{0} porovná obe ponuky: {1}."
+
+#. Email
+#. {0} = player.Nick
+#: PlusBids.cs
+msgid "{0} is staying"
+msgstr "{0} zostáva"
+
+#. Email
+#. {0} = player.Nick
+#: PlusBids.cs
+msgid "{0} is leaving"
+msgstr "{0} odchádza"
+
+#. Email
+#. {0} = Emails.Link(player)
+#: PlusBids.cs
+msgid "{0} chose your new contract."
+msgstr "{0} si vyberá tvoju novú zmluvu."
+
+#. Email
+#. {0} = Emails.Link(player), {1} = Emails.Link(buyer), {2} = bid.Fee
+#: PlusBids.cs
+msgid "{0} chose {1}. You get ${2} when they move."
+msgstr "{0}: vybraný klub je {1}. Pri odchode dostaneš ${2}."
+
+#. {0} = Emails.Link(player)
+#: PlusBids.cs
+msgid "The move of {0} can no longer go ahead. No release fee was paid."
+msgstr "Odchod sa už nemôže uskutočniť: {0}. Suma z klauzuly nebola zaplatená."
+
+#: PlusBids.cs
+msgid "Your contract offer is back in ordinary talks."
+msgstr "Tvoja ponuka zmluvy je späť v bežných rokovaniach."
+
+#: PlusBids.cs
+msgid "Your contract offer has ended."
+msgstr "Tvoja ponuka zmluvy sa skončila."
+
+#. Email
+#. {0} = player.Nick
+#: PlusBids.cs
+msgid "The bid for {0} is closed"
+msgstr "Ponuka je uzavretá: {0}"
+
+#: PlusClauses.cs
+msgid "Release clauses"
+msgstr "Výstupné klauzuly"
+
+#: PlusClauses.cs
+msgid "A lower price can save wages. After 90 days a club that bids the price goes straight to the player. You have 7 days to offer a new contract. You can use other clubs' clauses too."
+msgstr "Nižšia cena môže ušetriť na platoch. Po 90 dňoch môže klub, ktorý ponúkne túto cenu, rokovať priamo s hráčom. Máš 7 dní na ponuku novej zmluvy. Klauzuly iných klubov môžeš využiť aj ty."
+
+#: PlusClauses.cs
+msgid "Cannot decline"
+msgstr "Nedá sa odmietnuť"
+
+#: PlusClauses.cs
+msgid "No talks with their club"
+msgstr "S klubom sa nerokuje"
+
+#: PlusClauses.cs
+msgid "Clause rests"
+msgstr "Klauzula pozastavená"
+
+#. {0} = bid.Until
+#: PlusClauses.cs
+msgid "Offer a new contract before {0}."
+msgstr "Ponúkni novú zmluvu pred {0}."
+
+#: PlusContracts.cs
+msgid "This career needs a newer Quality. Quality Plus is resting and its file is unchanged."
+msgstr "Táto kariéra potrebuje novší Quality. Mod Quality Plus je pozastavený a jeho súbor sa nemení."
+
+#: PlusContracts.cs
+msgid "The extra terms in this career are damaged. Quality Plus is resting and its file is unchanged."
+msgstr "Dodatočné podmienky v tejto kariére sú poškodené. Mod Quality Plus je pozastavený a jeho súbor sa nemení."
+
+#. {0} = ended
+#: PlusContracts.cs
+msgid "Terms of 1 player ended while Quality was off."
+msgid_plural "Terms of {0} players ended while Quality was off."
+msgstr[0] "Kým bol Quality vypnutý, skončili sa podmienky {0} hráča."
+msgstr[1] "Kým bol Quality vypnutý, skončili sa podmienky {0} hráčov."
+msgstr[2] "Kým bol Quality vypnutý, skončili sa podmienky {0} hráčov."
+
+#. {0} = names
+#: PlusContracts.cs
+msgid "Extra terms ended: {0}. The contract or deal they belonged to is gone."
+msgstr "Dodatočné podmienky sa skončili: {0}. Zmluva alebo dohoda, ku ktorej patrili, už neexistuje."
+
+#: PlusLoans.cs
+msgid "Loan options"
+msgstr "Opcie pri hosťovaní"
+
+#: PlusLoans.cs
+msgid "A loan can come with a fixed price to buy the player at the end. The option costs a fee that is never returned. A letter asks you 30 days before the end, and without an answer the player goes back. Other clubs can ask for an option on your players too."
+msgstr "Hosťovanie môže mať pevnú cenu, za ktorú sa dá hráč na konci kúpiť. Za opciu sa platí poplatok, ktorý sa nevracia. 30 dní pred koncom ti príde email s otázkou a bez odpovede sa hráč vráti. Aj iné kluby môžu žiadať opciu na tvojich hráčov."
+
+#. {0} = Emails.Link(buyer), {1} = price, {2} = fee
+#: PlusLoans.cs
+msgid "{0} would also like an option to buy at the end of the loan, for ${1}. They pay ${2} for it, which you keep. You choose on the page for the offer. If you only accept the loan, there is no option."
+msgstr "{0} chce aj opciu na kúpu na konci hosťovania za ${1}. Platí za ňu ${2}, ktoré ti zostanú. Vyberáš na stránke ponuky. Ak prijmeš iba hosťovanie, opcia nebude."
+
+#. {0} = Emails.Link(owner), {1} = Emails.Link(player)
+#: PlusLoans.cs
+msgid "{0} won't give an option to buy {1}."
+msgstr "{0} nedá opciu na kúpu ({1})."
+
+#. {0} = price, {1} = fee
+#: PlusLoans.cs
+msgid "They agree to an option to buy for ${0}. It costs ${1}, paid with the loan fee."
+msgstr "Súhlasia s opciou na kúpu za ${0}. Stojí ${1} a platí sa s poplatkom za hosťovanie."
+
+#. {0} = price, {1} = fee
+#: PlusLoans.cs
+msgid "For an option to buy they want a price of ${0}. It would cost ${1}, paid with the loan fee."
+msgstr "Pri opcii na kúpu chcú cenu ${0}. Opcia by stála ${1} a platila by sa s poplatkom za hosťovanie."
+
+#. {0} = price, {1} = fee
+#: PlusLoans.cs
+msgid "They also offer you an option to buy at the end of the loan, for ${0}. It would cost ${1}, paid with the loan fee."
+msgstr "Ponúkajú ti aj opciu na kúpu na konci hosťovania za ${0}. Stála by ${1} a platila by sa s poplatkom za hosťovanie."
+
+#: PlusLoans.cs
+msgid "The player has announced their retirement."
+msgstr "Ohlásený koniec kariéry."
+
+#: PlusLoans.cs
+msgid "No club gives an option on its two best players."
+msgstr "Žiadny klub nedáva opciu na svojich dvoch najlepších hráčov."
+
+#: PlusLoans.cs
+msgid "With Yes they can buy the player on the last day of the loan for this price. They pay you 10% of it on the first day, which you keep. With No they still borrow the player."
+msgstr "Pri „Áno“ môžu hráča kúpiť v posledný deň hosťovania za túto cenu. V prvý deň ti zaplatia 10 % z nej a tie ti zostanú. Pri „Nie“ si hráča aj tak požičajú."
+
+#: PlusLoans.cs
+msgid "With Yes you can buy the player on the last day of the loan for a fixed price. The club says in its answer whether it agrees."
+msgstr "Pri „Áno“ môžeš hráča kúpiť v posledný deň hosťovania za pevnú cenu. Klub v odpovedi napíše, či súhlasí."
+
+#: PlusLoans.cs
+msgid "Between 100 and 150% of today's market value. Leave it blank to have the club name its price."
+msgstr "Od 100 do 150 % dnešnej trhovej hodnoty. Ak necháš pole prázdne, cenu určí klub."
+
+#: PlusLoans.cs
+msgid "Fee for it"
+msgstr "Poplatok za opciu"
+
+#: PlusLoans.cs
+msgid "10% of the price to buy. It comes on the first day, and you keep it."
+msgstr "10 % z ceny kúpy. Príde v prvý deň a zostane ti."
+
+#: PlusLoans.cs
+msgid "10% of the price to buy. You pay it on the first day with the loan fee, from the transfer budget, and never get it back."
+msgstr "10 % z ceny kúpy. Platíš ho v prvý deň spolu s poplatkom za hosťovanie z prestupového rozpočtu a nikdy sa nevracia."
+
+#. {0} = player.Nick
+#: PlusLoans.cs
+msgid "No option to buy {0}"
+msgstr "Bez opcie na kúpu: {0}"
+
+#. {0} = Emails.Link(player), {1} = PlusNumbers.OptionFeeDays
+#: PlusLoans.cs
+msgid "The fee for the option to buy {0} wasn't paid within {1} days of the loan's first day. The loan goes on without it."
+msgstr "Poplatok za opciu na kúpu ({0}) nebol zaplatený do {1} dní od prvého dňa hosťovania. Hosťovanie pokračuje bez nej."
+
+#. {0} = fee, {1} = Emails.Link(player)
+#: PlusLoans.cs
+msgid "The transfer budget couldn't pay ${0} for the option to buy {1}. The loan goes on without it."
+msgstr "Prestupový rozpočet nestačil na ${0} za opciu na kúpu ({1}). Hosťovanie pokračuje bez nej."
+
+#. {0} = Emails.Link(borrower), {1} = fee, {2} = Emails.Link(player)
+#: PlusLoans.cs
+msgid "{0} couldn't pay ${1} for the option to buy {2}. The loan goes on without it."
+msgstr "{0} nemá na zaplatenie ${1} za opciu na kúpu ({2}). Hosťovanie pokračuje bez nej."
+
+#. {0} = player.Nick
+#: PlusLoans.cs
+msgid "Option to buy {0}"
+msgstr "Opcia na kúpu: {0}"
+
+#. Email
+#. {0} = player.Nick
+#: PlusLoans.cs
+msgid "Do you want to buy {0}?"
+msgstr "Chceš kúpiť: {0}?"
+
+#. Email
+#. {0} = Emails.Link(player), {1} = end, {2} = option.Price
+#: PlusLoans.cs
+msgid "The loan of {0} ends on {1}. You have an option to buy for ${2}."
+msgstr "{0}: hosťovanie sa končí {1}. Máš opciu na kúpu za ${2}."
+
+#. Email
+#: PlusLoans.cs
+msgid "Without an answer the player goes back. The fee you paid for the option isn't returned."
+msgstr "Bez odpovede sa hráč vráti. Poplatok za opciu sa nevracia."
+
+#. Explanation
+#. {0} = player.Nick, {1} = end
+#: PlusLoans.cs
+msgid "You buy {0} on the last day of the loan, {1}."
+msgstr "Kúpa v posledný deň hosťovania: {0}, {1}."
+
+#. Explanation
+#. {0} = terms.Option.Price, {1} = PlusNumbers.OptionMonths, {2} = WageFor(player.Contract.Salary)
+#: PlusLoans.cs
+msgid "${0}, then {1} months at ${2} a month"
+msgstr "${0}, potom {1} mes. po ${2} mesačne"
+
+#. Explanation
+#. {0} = price, {1} = player.Nick, {2} = end
+#: PlusLoans.cs
+msgid "You pay ${0} for {1} on the last day of the loan, {2}."
+msgstr "Platíš ${0} za kúpu ({1}) v posledný deň hosťovania, {2}."
+
+#. Explanation
+#. {0} = PlusNumbers.OptionMonths, {1} = WageFor(player.Contract.Salary)
+#: PlusLoans.cs
+msgid "The new contract runs {0} months at ${1} a month, as agreed at the start."
+msgstr "Nová zmluva trvá {0} mes. s platom ${1} mesačne, ako bolo dohodnuté na začiatku."
+
+#. Explanation
+#: PlusLoans.cs
+msgid "The money has to be in the transfer budget on that day. Until then you can change your mind."
+msgstr "Peniaze musia byť v ten deň v prestupovom rozpočte. Dovtedy si to môžeš rozmyslieť."
+
+#. {0} = ledger.TransferBudget
+#: PlusLoans.cs
+msgid "The transfer budget has only ${0} now."
+msgstr "V prestupovom rozpočte je teraz len ${0}."
+
+#. {0} = player.Nick
+#: PlusLoans.cs
+msgid "The loan of {0} ends soon, and you have an option to buy. Your inbox has the details."
+msgstr "{0}: hosťovanie sa čoskoro končí a máš opciu na kúpu. Podrobnosti sú v doručenej pošte."
+
+#: PlusLoans.cs
+msgid "One of the two clubs no longer exists."
+msgstr "Jeden z dvoch klubov už neexistuje."
+
+#: PlusLoans.cs
+msgid "The player is retiring."
+msgstr "Hráč končí kariéru."
+
+#: PlusLoans.cs
+msgid "The squad has no room."
+msgstr "Na súpiske nie je miesto."
+
+#: PlusLoans.cs
+msgid "The transfer budget is too small."
+msgstr "Prestupový rozpočet je príliš malý."
+
+#: PlusLoans.cs
+msgid "They decided against it."
+msgstr "Klub, ktorý si hráča požičal, sa rozhodol nekúpiť ho."
+
+#. {0} = player.Nick
+#: PlusLoans.cs
+msgid "{0} was not bought"
+msgstr "Kúpa sa nepodarila: {0}"
+
+#. {0} = Emails.Link(player)
+#: PlusLoans.cs
+msgid "You couldn't buy {0} at the end of the loan, so the loan ends as usual."
+msgstr "Nepodarilo sa ti kúpiť hráča ({0}) na konci hosťovania, takže sa hosťovanie končí ako zvyčajne."
+
+#. {0} = Emails.Link(player)
+#: PlusLoans.cs
+msgid "The other club didn't use its option to buy {0}, so the loan ends as usual."
+msgstr "Druhý klub nevyužil opciu na kúpu ({0}), takže sa hosťovanie končí ako zvyčajne."
+
+#: PlusLoans.cs
+msgid "The game refused the contract."
+msgstr "Hra zmluvu odmietla."
+
+#. {0} = player.Nick
+#: PlusLoans.cs
+msgid "{0} bought after the loan"
+msgstr "Kúpa po hosťovaní: {0}"
+
+#. {0} = player.Nick
+#: PlusLoans.cs
+msgid "{0} sold after the loan"
+msgstr "Predaj po hosťovaní: {0}"
+
+#. {0} = player.Nick
+#: PlusLoans.cs
+msgid "{0} stays with you"
+msgstr "{0} zostáva u teba"
+
+#. {0} = Emails.Link(player), {1} = Emails.Link(owner), {2} = price, {3} = PlusNumbers.OptionMonths, {4} = player.Contract.Salary
+#: PlusLoans.cs
+msgid "You bought {0} from {1} for ${2}. The new contract runs {3} months at ${4} a month."
+msgstr "Kúpa: {0}, z klubu {1}, za ${2}. Nová zmluva trvá {3} mes. s platom ${4} mesačne."
+
+#. {0} = player.Nick
+#: PlusLoans.cs
+msgid "{0} was bought"
+msgstr "Kúpa dokončená: {0}"
+
+#. {0} = Emails.Link(borrower), {1} = Emails.Link(player), {2} = price
+#: PlusLoans.cs
+msgid "{0} used the option to buy {1} at the end of the loan. You get ${2}."
+msgstr "{0} využíva opciu na kúpu ({1}) na konci hosťovania. Dostaneš ${2}."
+
+#: PlusPlaces.cs
+msgid "Promised places"
+msgstr "Sľúbené miesta"
+
+#: PlusPlaces.cs
+msgid "Each new contract promises a place in the team. A better place than the player expects lowers the asked wage, a worse one raises it. Quality counts the maps they play, and they warn you before a promise is broken."
+msgstr "Každá nová zmluva sľubuje miesto v tíme. Lepšie miesto, než hráč čaká, znižuje požadovaný plat, horšie ho zvyšuje. Quality počíta odohrané mapy a hráč ťa varuje skôr, než sa sľub poruší."
+
+#: PlusPlaces.cs
+msgid "No promise"
+msgstr "Bez sľubu"
+
+#: PlusPlaces.cs
+msgid "a place in the starting five"
+msgstr "miesto v základnej päťke"
+
+#: PlusPlaces.cs
+msgid "a place in the rotation"
+msgstr "miesto v rotácii"
+
+#. {0} = PlaceInWords(place), {1} = maps.Of, {2} = maps.Played, {3} = ShareOf(place)
+#: PlusPlaces.cs
+msgid "You promised me {0}. I could have played {1} maps in the last 8 weeks, and I played {2}. It should be {3}%."
+msgstr "Mám sľúbené {0}. Za posledných 8 týždňov bolo pre mňa k dispozícii máp: {1}, na mojom konte je ich {2}. Malo by to byť {3} %."
+
+#. {0} = until
+#: PlusPlaces.cs
+msgid "Only maps from today count. If you haven't put it right by {0}, my release clause falls by a quarter."
+msgstr "Počítajú sa len mapy odo dneška. Ak to do {0} nenapravíš, moja výstupná klauzula klesne o štvrtinu."
+
+#. {0} = until
+#: PlusPlaces.cs
+msgid "I will look at it again on {0}, and only maps from today on will count. If nothing has changed by then, I will want to leave."
+msgstr "Vrátim sa k tomu {0} a budú sa počítať len mapy odo dneška. Ak sa dovtedy nič nezmení, budem chcieť odísť."
+
+#. {0} = way.Price
+#: PlusPlaces.cs
+msgid "If you can't keep your word, pay me ${0} and I will settle for the rotation."
+msgstr "Ak nemôžeš dodržať slovo, zaplať mi ${0} a uspokojím sa s rotáciou."
+
+#. {0} = way.Price
+#: PlusPlaces.cs
+msgid "If you can't keep your word, pay me ${0} and we forget the promise."
+msgstr "Ak nemôžeš dodržať slovo, zaplať mi ${0} a na sľub zabudneme."
+
+#. Email
+#. {0} = player.Nick
+#: PlusPlaces.cs
+msgid "{0}: you promised me more maps"
+msgstr "{0}: malo byť pre mňa viac máp"
+
+#. {0} = PlaceInWords(place), {1} = maps.Played, {2} = maps.Of
+#: PlusPlaces.cs
+msgid "You promised me {0}. I played {1} of {2} maps since I warned you. You broke your word."
+msgstr "Mám sľúbené {0}. Od môjho varovania sú moje mapy {1} z {2}. Slovo nebolo dodržané."
+
+#. {0} = terms.Clause.Amount
+#: PlusPlaces.cs
+msgid "My release clause is now ${0}."
+msgstr "Moja výstupná klauzula je teraz ${0}."
+
+#: PlusPlaces.cs
+msgid "I want to leave the club."
+msgstr "Chcem odísť z klubu."
+
+#. Email
+#. {0} = player.Nick
+#: PlusPlaces.cs
+msgid "{0}: you broke your promise"
+msgstr "{0}: porušený sľub"
+
+#: PlusPlaces.cs
+msgid "a promised place is about to be broken. Your inbox has the details."
+msgstr "sľub o mieste bude čoskoro porušený. Podrobnosti sú v doručenej pošte."
+
+#. Explanation
+#. {0} = way.Price
+#: PlusPlaces.cs
+msgid "End the promise for ${0}"
+msgstr "Zrušiť sľub za ${0}"
+
+#. Explanation
+#. {0} = way.Price
+#: PlusPlaces.cs
+msgid "Agree on the rotation for ${0}"
+msgstr "Dohodnúť rotáciu za ${0}"
+
+#. Explanation
+#. {0} = player.Nick
+#: PlusPlaces.cs
+msgid "{0} gives up the promise."
+msgstr "{0} sa vzdáva sľubu."
+
+#. Explanation
+#. {0} = player.Nick, {1} = PlusNumbers.RotationMaps
+#: PlusPlaces.cs
+msgid "{0} settles for the rotation, {1}% of the maps."
+msgstr "{0} sa uspokojí s rotáciou, {1} % máp."
+
+#. Explanation
+#. {0} = price
+#: PlusPlaces.cs
+msgid "You pay ${0} from the operating budget. This works once per contract."
+msgstr "Platíš ${0} z prevádzkového rozpočtu. Dá sa to raz za zmluvu."
+
+#. Explanation
+#: PlusPlaces.cs
+msgid "That is one month's wage, or what the lower place would have cost for the months left if that is more."
+msgstr "Je to jeden mesačný plat alebo, ak je to viac, suma, ktorú by nižšie miesto stálo za zostávajúce mesiace."
+
+#. Button, at most 28 letters
+#: PlusPlaces.cs
+msgid "Pay"
+msgstr "Zaplatiť"
+
+#: PlusPlaces.cs
+msgid "The operating budget can't pay this."
+msgstr "Prevádzkový rozpočet na to nestačí."
+
+#: PlusStars.cs
+msgid "Stars choose their club"
+msgstr "Hviezdy si vyberajú klub"
+
+#: PlusStars.cs
+msgid "One of the world's 250 best players only joins if your club isn't much weaker than theirs. No wage changes that. Your scout tells you before you bid."
+msgstr "Niekto z 250 najlepších hráčov sveta príde, len ak tvoj klub nie je oveľa slabší ako jeho súčasný klub. Žiadny plat to nezmení. Skaut ti to povie ešte pred ponukou."
+
+#. {0} = mate.Nick
+#: PlusStars.cs
+msgid "Would consider us with a clause and {0} in the five."
+msgstr "Náš klub by prichádzal do úvahy, ak bude klauzula a {0} v základe."
+
+#: PlusStars.cs
+msgid "I'm not sure they would come to a club of our rank."
+msgstr "Nemám istotu, že táto osoba príde do klubu s naším miestom v rebríčku."
+
+#: PlusStars.cs
+msgid "I don't think they would come to a club of our rank."
+msgstr "Nemyslím si, že táto osoba príde do klubu s naším miestom v rebríčku."
+
+#: PlusTerms.cs
+msgid "Paid once, on the first day, from the operating budget. It stays with the player, even if you sell. The longer the contract, the less it counts for each month."
+msgstr "Vypláca sa raz, v prvý deň, z prevádzkového rozpočtu. Zostáva hráčovi aj po predaji. Čím dlhšia zmluva, tým menej znamená v prepočte na mesiac."
+
+#: PlusTerms.cs
+msgid "Paid once, on the first day"
+msgstr "Vypláca sa raz, v prvý deň"
+
+#: PlusTerms.cs
+msgid "Paid the same day from the operating budget, which can go below zero. Everyone whose contract had it when the tournament started gets it, played or not. Only titles of the team they signed for count, the main team or the academy. It counts most at a club in the top 10, and hardly at all below #30."
+msgstr "Vypláca sa v ten istý deň z prevádzkového rozpočtu, ktorý môže klesnúť pod nulu. Dostane ho každý, kto ho mal v zmluve na začiatku turnaja, bez ohľadu na to, či hral. Počítajú sa len tituly tímu zo zmluvy: hlavného tímu alebo akadémie. Najviac znamená v klube z top 10 a pod #30 takmer vôbec."
+
+#: PlusTerms.cs
+msgid "Only if the team wins"
+msgstr "Len ak tím vyhrá"
+
+#. {0} = TitleFor(TournamentType.Major, sum), {1} = TitleFor(TournamentType.T2, sum)
+#: PlusTerms.cs
+msgid "Only if the team wins. Major ${0}, tier 2 ${1}"
+msgstr "Len ak tím vyhrá. Major ${0}, tier 2 ${1}"
+
+#. {0} = person.Nick
+#: PlusTerms.cs
+msgid "Signing bonus for {0}"
+msgstr "Bonus za podpis: {0}"
+
+#. {0} = person.Nick, {1} = tournament.Name
+#: PlusTerms.cs
+msgid "Title bonus for {0}, {1}"
+msgstr "Bonus za titul: {0}, {1}"
+
+#. {0} = tournament.Name, {1} = paid
+#: PlusTerms.cs
+msgid "{0} won. Title bonuses paid: ${1}."
+msgstr "Vyhratý turnaj: {0}. Vyplatené bonusy za titul: ${1}."
+
+#: QualityPlus.cs
+msgid "Quality Plus"
+msgstr "Quality Plus"
+
+#. Name of a page in the menu, at most 22 letters
+#: QualityPlus.cs
+msgid "Settings"
+msgstr "Nastavenia"
+
+#. Explanation
+#: QualityPlus.cs
+msgid "Quality Plus changes how a career plays. Choose the parts you want on their own pages."
+msgstr "Quality Plus mení priebeh kariéry. Časti, ktoré chceš, si vyber na ich stránkach."
+
+#. Name of a page in the menu, at most 22 letters
+#: QualityPlus.cs
+msgid "QP Contracts"
+msgstr "QP Zmluvy"
+
+#. Explanation
+#: QualityPlus.cs
+msgid "Contract talks with a player open on their own page, with the parts you switch on here. Quality Plus has to be on too."
+msgstr "Rokovania o zmluve s hráčom sa otvárajú na samostatnej stránke s časťami, ktoré tu zapneš. Zapnutý musí byť aj Quality Plus."
+
+#. Heading
+#: QualityPlus.cs
+msgid "Who joins you"
+msgstr "Kto k tebe príde"
+
+#. Explanation
+#: QualityPlus.cs
+msgid "A part you switch off rests, and the game's contracts and wages go on. Bonuses already offered or agreed are still paid, and agreed options to buy go on."
+msgstr "Vypnutá časť je pozastavená a zmluvy a platy z hry fungujú ďalej. Už ponúknuté alebo dohodnuté bonusy sa stále vyplácajú a dohodnuté opcie na kúpu platia ďalej."
+
+#: QualityPlus.cs
+msgid "Quality Plus is off until you restart the game, because of an error. Changes to extra terms since your last save are lost."
+msgstr "Quality Plus je pre chybu vypnutý, kým nereštartuješ hru. Zmeny dodatočných podmienok od posledného uloženia sú stratené."
+
+#: QualityPlus.cs
+msgid "Quality Plus is off until you restart the game. A game function it needs is unavailable. Your data is safe."
+msgstr "Quality Plus je vypnutý, kým nereštartuješ hru. Funkcia hry, ktorú potrebuje, nie je dostupná. Tvoje údaje sú v bezpečí."
+
+#. Explanation
+#: QualityPlus.cs
+msgid "From today, new contracts can have extra terms. Contracts you already have stay as they are."
+msgstr "Odo dneška môžu mať nové zmluvy dodatočné podmienky. Zmluvy, ktoré už máš, zostávajú bez zmeny."
+
+#. Explanation
+#: QualityPlus.cs
+msgid "Choose the terms you want to offer on the page QP Contracts."
+msgstr "Podmienky, ktoré chceš ponúkať, si vyber na stránke QP Zmluvy."
+
+#. Explanation
+#. {0} = count
+#: QualityPlus.cs
+msgid "1 contract with terms will rest."
+msgid_plural "{0} contracts with terms will rest."
+msgstr[0] "Pozastaví sa {0} zmluva s podmienkami."
+msgstr[1] "Pozastavia sa {0} zmluvy s podmienkami."
+msgstr[2] "Pozastaví sa {0} zmlúv s podmienkami."
+
+#. Explanation
+#: QualityPlus.cs
+msgid "Wages, lengths, fees paid and confirmed moves stay as agreed."
+msgstr "Platy, dĺžky, zaplatené poplatky a potvrdené presuny zostávajú podľa dohody."
+
+#. Explanation
+#. {0} = options
+#: QualityPlus.cs
+msgid "1 loan has an option to buy. It is over if the loan ends while this is off, or if its fee isn't paid within 2 days of the loan's first day."
+msgid_plural "{0} loans have an option to buy. An option is over if the loan ends while this is off, or if its fee isn't paid within 2 days of the loan's first day."
+msgstr[0] "{0} hosťovanie má opciu na kúpu. Opcia prepadne, ak sa hosťovanie skončí, kým je toto vypnuté, alebo ak poplatok za ňu nebude zaplatený do 2 dní od prvého dňa hosťovania."
+msgstr[1] "{0} hosťovania majú opciu na kúpu. Opcia prepadne, ak sa hosťovanie skončí, kým je toto vypnuté, alebo ak poplatok za ňu nebude zaplatený do 2 dní od prvého dňa hosťovania."
+msgstr[2] "{0} hosťovaní má opciu na kúpu. Opcia prepadne, ak sa hosťovanie skončí, kým je toto vypnuté, alebo ak poplatok za ňu nebude zaplatený do 2 dní od prvého dňa hosťovania."
+
+#. Button, at most 28 letters
+#: QualityPlus.cs
+msgid "Switch on"
+msgstr "Zapnúť"
+
+#. Button, at most 28 letters
+#: QualityPlus.cs
+msgid "Switch off"
+msgstr "Vypnúť"
 
 #. Explanation
 #: Roster.cs
@@ -5922,14 +8386,6 @@ msgid "no seat after the loan, which ends on {0}"
 msgstr "žiadne miesto po hosťovaní, ktoré sa končí {0}"
 
 #: StopSkip.cs
-msgid "Skip stopped"
-msgstr "Preskakovanie zastavené"
-
-#: StopSkip.cs
-msgid "Open page"
-msgstr "Otvoriť stránku"
-
-#: StopSkip.cs
 msgid "Show all"
 msgstr "Zobraziť všetko"
 
@@ -6001,11 +8457,6 @@ msgstr "Vybavené za teba: {0}"
 #: Summary.cs
 msgid "{0} to {1}, {2}."
 msgstr "{0} – {1}, {2}."
-
-#. {0} = Amount(before), {1} = Amount(after)
-#: Summary.cs
-msgid "{0} to {1}"
-msgstr "od {0} do {1}"
 
 #. Explanation
 #: Summary.cs
@@ -7618,6 +10069,26 @@ msgstr "Odpovedať za mňa na najjednoduchšie otázky"
 msgid "Quick setup"
 msgstr "Rýchle nastavenie"
 
+#. Title of a window
+#: Welcome.cs
+msgid "New: Quality Plus"
+msgstr "Novinka: Quality Plus"
+
+#. Explanation
+#: Welcome.cs
+msgid "Quality now has a second mod inside it. Quality Plus changes how the game plays, starting with contracts: release clauses, bonuses, promised places and loans with an option to buy. Players can also have a character of their own."
+msgstr "V Quality je teraz druhý mod. Quality Plus mení spôsob hrania, začína sa to zmluvami: výstupné klauzuly, bonusy, sľúbené miesta a hosťovania s opciou na kúpu. Hráči môžu mať aj vlastnú povahu."
+
+#. Explanation
+#: Welcome.cs
+msgid "It is off, and your career is unchanged. You find it under Settings, Quality, Quality Plus."
+msgstr "Je vypnutý a tvoja kariéra sa nemení. Nájdeš ho v: Nastavenia, Quality, Quality Plus."
+
+#. Button, at most 28 letters
+#: Welcome.cs
+msgid "Show me"
+msgstr "Ukázať"
+
 #. Explanation
 #: Welcome.cs
 msgid "Quality can answer routine prompts for you when you press Continue or skip, and it adds ratings, statistics and new pages. It answers nothing until you choose it. You find everything under Settings, then Quality."
@@ -7657,6 +10128,16 @@ msgstr "Naďalej sa ma pýtať"
 #: Welcome.cs
 msgid "Changes nothing. You still get every prompt, and can choose answers later."
 msgstr "Nič nezmení. Naďalej dostaneš každú otázku a odpovede si môžeš vybrať neskôr."
+
+#. Option in the menu
+#: Welcome.cs
+msgid "Want the game itself to change?"
+msgstr "Chceš zmeniť aj samotnú hru?"
+
+#. Explanation under an option
+#: Welcome.cs
+msgid "Quality Plus is a second mod inside Quality. It adds release clauses, bonuses, promises and options to buy to contracts, and can give each player a character. It is off until you switch it on, under Settings, Quality, Quality Plus."
+msgstr "Quality Plus je druhý mod vnútri Quality. K zmluvám pridáva výstupné klauzuly, bonusy, sľuby a opcie na kúpu a každému hráčovi môže dať povahu. Je vypnutý, kým ho nezapneš: Nastavenia, Quality, Quality Plus."
 
 #: WinChance.cs
 msgid "Team power"

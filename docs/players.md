@@ -7,17 +7,22 @@ nav_order: 2
 
 Open **Settings**, then **Quality**. Mods are listed on the left, and Quality has twelve pages: Modes, Skip day, Tournaments, Cheats, Hotkeys, Speed, Home, Mail, Contracts, Ratings, Training and Look.
 
+**Send feedback**, at the bottom of Quality's and QualityLib's pages, shows where to tell us what works and what doesn't. Its buttons open Discord or Nexus Mods in your browser, and the game sends nothing.
+
 Press Escape to close the menu or a window, including the skip summary. If a list is open, Escape closes just the list. While typing or choosing a key, it cancels the edit.
 
 Every automatic answer starts on "Ask me", which keeps the game's normal prompt, and automatic training starts off. Answers are only given when you press Continue or skip, so you can still deal with a waiting prompt yourself first.
 
-**The first start:** the first time you open a career with Quality, a message on Home says what it does and gives you three choices. It comes back each time you load a career until you press one of the three. It doesn't come in the tutorial, or if you update from an older version. The **Quick setup** button at the top of **Skip day** opens it again.
+**The first start:** the first time you open a career with Quality, a message on Home says what it does and gives you four choices. It comes back each time you load a career until you press one of them. It doesn't come in the tutorial, or if you update from an older version. The **Quick setup** button at the top of **Skip day** opens it again.
 
 ![The message on the first start](assets/welcome.png)
 
 - **Quick setup** sets **Income and sponsor emails** to Confirm, **Sponsor goal rewards** to Claim and **Sick or injured** to Acknowledge. Those answers cost nothing and decide nothing. Everything else stays on "Ask me".
 - **Choose myself** opens Quality's options.
 - **Keep asking me** changes nothing, and neither does closing the message.
+- **Show me** opens the page of [Quality Plus](#quality-plus), which stays off until you switch it on.
+
+If you had Quality before Quality Plus, a short message tells you about it once.
 
 **Languages:** the menu, pages and emails follow the language you picked in the game. The translations were made by a machine, so [corrections are welcome](correct-a-translation).
 
@@ -42,6 +47,144 @@ A mode sets many options at once. You see every change in a list first, and noth
 - **Create a code** puts the options you changed into a short text for a friend. It never has names, clubs or careers in it. Answers that cost something and cheats are only added if you tick them. If you arrange Home yourself, your Home layout is added too, unless you take out the tick. Panels of other mods are left out of it.
 - **Paste a code** reads such a text from the clipboard and shows what it would change. Answers that cost something and cheats only count if you tick them there. Undo switches a cheat off again, but what it changed in your career, such as morale, stays. A code with any mistake is refused as a whole. A code from an older version leaves options alone that it didn't have yet.
 - **Use their Home layout** has a tick of its own in that window. It replaces your own arrangement, switches on the panels it needs and takes over the other options of the Home page. Your panels from other mods stay, in a free place if theirs is taken. The window says which ones have no room. If the code has no layout, the tick is **Use their Home options** and your layout stays. Without the tick, your Home stays as it is.
+
+## Quality Plus
+
+Quality Plus has its own entry on the left. Turn it on under **Settings**, then choose **QP Contracts**, **QP Personality** or both. All three start off. A part works while its own switch and **Quality Plus** are both on. In a career, a switch asks first if it starts or stops a part, so you are warned once, whichever you switch first. The mode **Off** asks the same way. Other modes leave it alone. Share codes leave it out.
+
+With **QP Contracts** on, contract talks with a player open on a full page instead of in the game's small window: after a club agrees to your bid, for a free agent, for a renewal, and for your reply to a counter-offer. Staff keep the game's window. The page shows the player, your offer, what it changes and what the player thinks of it.
+
+Two bonuses can lower the wage a player asks for. Each has a switch on the same page, and both start off. That switch only decides whether new offers can have the bonus. What is already offered or agreed stays, and is paid.
+
+- **Signing bonus:** paid once, on the first day. It can be up to 6 months of the asked wage and lowers that wage by up to 10%. The player keeps it, even if you sell.
+- **Title bonus:** paid the same day, only if the team wins. Everyone whose contract had it when the tournament started gets it, played or not, also after a renewal, sale or loan since. Someone you signed for the main team and sent to the academy gets it for the main team's titles. Someone you signed for the academy gets it for the academy's titles, even after a call to the main team. You set the sum for a tier 1 win, up to 3 months of the asked wage. A Major pays double, tier 2 half, and smaller ones nothing. It counts most for a club in the top 10, less down to #30, and very little below that.
+
+All terms together lower the wage by up to 20%. Both bonuses come from the operating budget. You can't send a signing bonus that budget can't pay, but a title bonus can take it below zero. So can a signing bonus, if the money is gone by the first day. A loan can only have an option to buy. A renewal opens with the terms in use now, and the old ones end when it starts. During a loan the terms rest.
+
+**Release clauses** start off. Leave the field blank for none. The fee must be between 1 and 4 times market value on signing day. If your scout can't judge the value, the page leaves a clause you type out of the wage and the scout's advice until you send the offer. The clause rests for the first 90 days and during a loan. Renewals only restart the 90 days if your offer beats a rival bid. That also holds if a contract without a clause came in between.
+
+- A clause up to 1.25 times value lowers the asked wage by 12%. At 1.5 times it saves 8%, at twice 4%, and at three times or more nothing. The steps between are even. Someone joining from a higher ranked club asks for 10% more without a clause.
+- Each Monday Quality looks for a buyer willing to pay up to 1.5 times today's value. A higher clause still counts if the game sends a bid that meets it, including a raised bid in reply to your price.
+- A club that meets an active clause goes straight to the player. You can't decline the fee. The email stops a skip. The letter and contract page show the rival's monthly wage and place. Offer at least as much and as good a place before the date in the letter to keep the player. Without a new offer they go.
+- The player decides on the seventh day, even on holiday. Other bids, including loans, wait until then. If the buyer drops out, your offer goes back to ordinary talks where possible. The letter tells you what happened. A bid past its date when you switch back on can't sell the player.
+- You can do the same. Look under the market value on the player's page or under **No talks with their club** on the deal page. The player can still refuse. A smaller bid goes through the usual talks. The game's freezes still apply. You pay on the move and no ranking points change hands.
+- At clubs below #20, one in four new signings aged 25 or less gets a clause at 1.5 to 2.5 times value. A buyer can use one clause per club in 30 days and try the same player again after 6 months. Other clubs can spend up to 60% of their transfer budget on one clause.
+- Switch clauses off and a pending bid or renewal goes back to ordinary talks. Confirmed moves stand.
+
+**Loan options** start off. A loan can then come with a fixed price to buy the player at the end. It needs **Offers on their own page**, under Contracts. The switch only decides whether new loans can have an option. What is agreed goes on, is paid and can be used by both clubs.
+
+- For a loan bid, choose **Option to buy** on the deal page and type a price, or leave it blank to have the club name one. The price is 100 to 150% of today's market value. Clubs ask for 125% for players up to 21 and 110% for older ones, and come down by up to 10 points. If your scout can't judge the value, they round their price up a lot, so it can be higher than that. They never give an option on their two best players. Sometimes they offer one unasked.
+- The option costs 10% of the price. It is paid from the transfer budget on the first day of the loan and never returned. You decide on the contract page, which shows the price, the fee and the wage. The fees for options in other agreed loans count against the budget there. If the budget can't pay the fee on that day, the loan goes on without the option.
+- A letter asks you 30 days before the end, and a skip stops. Press **Buy** in it to buy on the last day. You can change your mind until then. Without an answer the player goes back.
+- After buying, the player has a contract of 24 months at 15% more than the loan wage. As after any signing, other clubs leave them alone at first, so you can't sell them on at once.
+- If something is in the way on the last day, the loan ends as usual and an email says why: the budget, a full squad, a club that is gone, or a player who retires.
+- With **QP Contracts** or **Quality Plus** off, options rest. If the fee isn't paid within 2 days of the loan's first day, the option is over. So is an option whose last day passes. You get no email while it is off.
+- Other clubs sometimes ask for an option on your player. The page starts on **No**, and they still borrow the player then. With **Yes** you get the fee on the first day. On the last day they buy if they can pay and the price is no more than today's value, or 125% of it for someone who would start there. The value counts as if the contract weren't running out. Automatic answers never give an option.
+
+Three more switches on that page give players a will of their own. All start off.
+
+- **Promised places:** each new contract promises a place in the team. The page says what the player expects.
+  - You can promise five players a start at the same time, and the page says how many of these are left. Offers that are still open count too. Broken promises, loans to other clubs and players with an agreed move away don't. A player who comes back from a loan has the promise again, so that can lead to six. Contracts from before that go over five keep their promise. Whoever has the promise already, in their contract or your last offer, can be offered it again.
+  - **Starter** is 60% of the main team's official maps, **Rotation** 20%. Only maps they were available for count. At the **Academy** no maps are promised.
+  - Whoever starts today, lost their place less than 30 days ago, or would be among your five best expects to start. Joining the bench on arrival doesn't count. A start nobody expected lowers the asked wage by 10%, within the 20% for all terms. Rotation for someone who expects to start raises it by 25%. Someone who expects a place in the main team turns down the academy, whatever the wage. The one exception is a player who [leads the academy team](#roles).
+  - Each Monday Quality looks at the last 8 weeks, once there were 10 maps. If you fall short, the player warns you by email, and a skip stops. Four weeks later only the maps since the warning count. With fewer than 10 it waits, and after 8 weeks the warning ends. If it is still too little, morale drops and the release clause falls by a quarter. Without a clause the player asks to leave. This happens once per contract.
+  - After a warning you can settle it from the email, once per contract. It costs one month's wage, or what the lower place would have cost for the months left if that is more. The page and the email name the sum. A starter then agrees on the rotation, and a promise of rotation ends. The count starts again.
+  - A renewal with the same or a lower place keeps the count and an open warning. A new or higher promise starts a new count.
+  - The promise rests during a loan, and an open warning ends. Switch the option off and nothing is counted. Later the count starts again.
+- **Stars choose their club:** one of the world's 250 best players only joins if your club has enough ranking points next to theirs: 80% for the top 25, down to 40% at place 250. Half of that is enough if they want to leave, have at most 6 months left, or have been on the bench for 30 days. No wage changes a no. Your scout tells you before you bid, but isn't sure if it is close. Loans, renewals and your own academy players aren't affected. For players without a club the game's own rule stays. With the cheat **Offers always accepted** nobody says no.
+
+  - A promise to start and a clause of at most 1.5 times value lower the share needed by 10 percentage points. Only the best reduction counts.
+- **Buying a core:** in the game's roster buyout the players have to agree too, and you can bid more. Up to twice their value the price and the chance stay the game's, and so do the letter, the ranking points and the sponsors.
+  - On another club's page and its Squad page, a **Buy core** button at the top opens a page of its own, in place of the game's buyout button. While your bid for another club is out, it says so when you click it. Tick at least three of their five, set the price, and see each player's answer, the club's chance to say yes, and what changes for both clubs. If someone says no, hold the mouse over their row to see why, even before you tick them. Your own results are gone for good after a buyout. **Send** stays grey while the price is above your transfer budget. An open bid shows its state there, with the game's button to withdraw it. If it went out while this was off, the page says that nobody was asked.
+  - You can bid up to 6 times the players' value, where the game's window stops at 2. Above that the chance climbs further, to 70% at 6 times. For the core of a top 32 club it is 35% at 2 times, 47% at 3, 58% at 4 and 66% at 5. A club that is at 70% or more by then keeps its chance. The seller gets the whole price.
+  - A club that says no to your bid takes no other from you for 60 days. The page gives the date. Other clubs are free meanwhile. A bid you withdraw, a player's no or a bid the game ends doesn't count.
+  - Each one answers for themselves. A star needs enough ranking points, as with **Stars choose their club**, also with that switch off. If someone says no, the bid can't go out, and the page says who and why.
+  - Each one who comes gets a moving bonus of two months' wage from the operating budget. It also has to cover the severance if the game releases players to make room. With **Promised places** on they are also promised a start, so they have to fit within the five.
+  - You can buy one core in 12 months.
+  - The players are asked again each day and when you confirm. If someone changes their mind, the bid ends with an email, and nobody moves. If only your budget, a free start or the 12 months are missing, the letter stays open.
+  - You can't sell or loan out these players to other clubs for 180 days. The starters left behind can lose morale. For 60 days half of the usual ranking points is enough for them.
+  - Switch it off and a bid is the game's own again, also one you sent before. It keeps its price and its chance. What follows a finished buyout goes on.
+
+**Agreed terms** is a page with everything you agreed on with your players, those at the academy and those you borrowed. Open it with the button on Squad, with a right-click on a player who has terms, or from the message after a skip stops for one of them.
+
+- **Needs attention** shows up to three players. Warnings about a promised place and bids that met a release clause come first, in red. Then come options to buy whose letter is there and clubs that ask for an option, by date, and last a clause below market value that rivals can use now.
+- **Coming up** lists the next dates, the title bonuses for the next tournament of yours that pays any, and the operating budget. **Squad** has everyone else with terms.
+- Click a player to see their terms on the right, with one button at most: settle the promise, open the email, buy or don't buy, or offer a new contract. The page itself changes nothing.
+- Terms of a part you switched off rest. The page says which ones.
+
+If you switch off **QP Contracts** or **Quality Plus**, all terms rest. Titles won meanwhile are never paid, but a signing bonus you still owe is paid once both are on again. An option to buy can end meanwhile, see above. In open talks, the wage a player named goes back to the one without terms.
+
+The terms are kept in a separate file. You can keep playing and saving with Quality Plus off or Quality removed. When you switch it back on, it checks which contracts still match. Late deals and moves to or from your academy keep their terms. A message tells you when terms end for a reason that wasn't yours. A newer file waits for a newer Quality, and a damaged one is left alone.
+
+### QP Personality
+
+#### In short
+
+- **What a character is:** four things about a player that Quality makes up for this career. Which terms they ask for, how long a contract they like, what follows a missed date, and which roles they take. About four in ten follow the ordinary rules in each. It says nothing about the real person.
+- **How you learn it:** by asking. Open contract talks, promise a place, ask about a role, or star someone in Scouting for 30 days with a scout. Until then the page says **not known yet**. A question changes nothing, and the answer stays the same until something in the career changes.
+- **Where you see it:** **In this career** on Attributes, and **Roles** on Contract for your own players from 29.
+- **Hide** takes the texts about one player away. They still act the same.
+- **Set to neutral** makes one player follow the ordinary rules. You can undo it.
+- **Show texts about players** hides the texts for everybody, and **Players have a character** switches all of it off.
+
+#### Settings and terms
+
+Switch on **Players have a character**. Each player gets four scores the first day you use this part, or the day they appear. They stay the same through training, transfers, saving and switching off and on. Retired players without a club drop out.
+
+- **Who has one** starts at **Everybody**. The other choice includes only players first seen after the day you switched this part on in this career.
+- **Some can't be won back** starts on. Switch it off and nobody rules out a new contract. After a missed deadline there are eight weeks to settle, then the wish to leave stands and you have 18 more.
+- **Show texts about players** starts on. Switch it off to hide the texts for everybody.
+
+The scores are based on Loyalty, Stress Resistance, Conflict and Leader, with a separate draw for each. They belong to this career. Quality keeps them in their own file beside the save. A damaged file or one from a newer version rests unchanged. QP Contracts can stay off. With **Stars choose their club**, a low release clause and a familiar starter can help a player join. They must have played ten official maps together. Others need a promised start at full wage. A wage alone won't do.
+
+In **QP Contracts**, some players ask for a release clause up to twice their value or 10% more pay. A start saves nothing for them. Others who expect to start need it in writing. No wage replaces it and a clause saves nothing. Each rule needs its own term switched on.
+
+The contract page shows each change per month and the total for the whole contract. Before a bid, **To join** shows which terms would be enough for a star, even without a scout.
+
+The wage starts with what the game asks when talks open, without the bench cut. Savings add up to at most 20%. Extras go on top. The result rounds to $100. A short contract means up to 18 months or the game's minimum if longer. A long one means at least 24. Going against a player's choice costs 10% more.
+
+With **QP Contracts** off, the game's own window can show the length and wage. If there isn't room for the line, the game keeps its own wage. Release bids need **QP Contracts**.
+
+After a clause bid, a player who wants a long contract stays for 90% of the other wage over 24 months or more. Someone who wants a short one asks for 110% beyond 18 months. The place must be at least as good.
+
+With **Buying a core**, someone who likes long contracts says no after 24 months at their club if more than 6 months are left. Otherwise they come, and get a contract of 24 months at the same wage if less is left. In a new career these months count from its first day.
+
+Open **Attributes** on a player's page, at your club or another. **In this career** sits below **History & Comparison**. Each row says when you can learn the terms, or when you learned them. Looking changes nothing. Opening contract talks reveals the terms and preferred length. Choosing a promised place reveals what follows a missed date. For someone elsewhere, 30 days in a row starred in Scouting with a scout reveal the terms and length too. Counting starts on the first day Quality sees the star.
+
+#### Notices
+
+An open matter comes first under **In this career**. Click it to open the email. **All entries** shows the other terms too. Look under **Coming up** with **Promises** on to find the letter again.
+
+The letter stops a skip. The subject gives the deadline. The player explains what happened and what it will cost to wait. Choose an answer below the letter. **Not now** leaves the date as it is. Your rules for chats leave the letter alone. After you agree, the card shows the terms. If you miss the date, the next letter says what you can still do.
+
+The Monday warning counts as notice. Other notices come at most once a week.
+
+- With no promised place, playing under 20% of at least ten available maps in eight weeks can bring a notice. Qualifiers count. Training and walkovers without maps don't. This replaces the game's bench complaints for your team.
+- A fall in rank counts after three monthly checks against a year earlier. The place number must at least double and rise by 15 or more.
+- **Decline** warns you about a bid at market value or more from a higher club or a top ten club. A new contract can settle this or a request to leave. A losing streak can end in time on its own.
+- Giving the IGL role back or paying one month's wage settles a change of IGL. Leaving it costs at most one morale step.
+
+You have four weeks. A missed date can cost morale and cut a release clause by a quarter. Settle in time and the clause goes back. An existing bid keeps its price. Only a request started here can be cleared here. If you agree to keep a team-mate, selling, loaning out or releasing them breaks that on the day they go. A release clause, retirement or a contract that runs out doesn't. Bids for them are always left to you.
+
+The player can ask for a month's wage with new terms, give eight more weeks or rule out renewal. Keep a promised place for 26 weeks without a warning and the player gains one step of morale. The next broken promise gets one easier answer. Only one counts at a time.
+
+Only one player at a time can rule out renewal. Terms agreed before that but not confirmed are off. Agree a price for 26 weeks, promise a start without renewing or let the contract run out. Give that start for eight weeks and the matter is closed. Otherwise only the price or the end of the contract is left. The first bid at the agreed price goes through. The game still has to complete the move.
+
+You can keep playing with Quality removed. Those days are a pause. After more than eight weeks without it, open matters end without a penalty. If the characters file is from a later day than the save, this part rests and tells you once. A new career in the same slot starts with new characters. Switching off pauses open matters. So does the cheat for loyal players. Matters about a promised place also pause while **Promised places** or **QP Contracts** is off. A loan pauses the player's dates too. Renewing or moving to the academy keeps the matter. Leaving the club ends it.
+
+#### Roles
+
+Open **Contract** on the page of one of your players from 29. **Roles** sits below **Wage history**. Press **Ask** for the answer.
+
+- **IGL:** the tick on Squad asks the same question, for players of any age. It shows the average rating of the starting five now and with the new IGL. Most say yes. Some only cover for 90 days. You can try several players on one day: only who has the role when the day passes counts. An email reminds you a week before. Then the role goes back to the one before, or to the best of the five who would do it. You can ask them again after 90 more days. If the game fills an empty role itself, that is cover for 90 days too, and nobody minds. Someone willing then keeps the role if the one before isn't in the five.
+- **Lead the academy team:** one player at a time. Some always would, some only after 30 days on the bench or with 6 months left, and some never. **Offer** opens the usual contract window, filled in with 90% of today's wage. The answer is yes if you don't go below that and the contract ends within 24 months. If the move cancels something you promised in Talk, you are asked before the offer opens. The player moves to the academy team once the first day of the contract is over. If that team is full, a LAN tournament is on or the player is on holiday, the move waits for up to 8 weeks. After that the agreement ends, as it does when you bring the player back to the main team. The wage and the promised place from before come back, and an email says so. If five others are promised a start by then, a notice follows. A newer contract ends the agreement too, and then that contract counts. Your best player up to 21, from the bench if there is one, then waits 16 weeks for maps instead of 8 before a notice.
+- **Make room for a young player:** someone who expects to start can agree on the rotation at the same wage, for as long as your best player up to 21 stays. It needs **Promised places**. If the young player leaves for good, the promised start is back. If five others have that promise already, you get a notice instead. Without a promise before, there is none afterwards either. Others only do it for 25% more, or not at all.
+
+Switched off, the tick works as in the game and nothing changes back by itself. The days of a cover wait. If the leader's new contract starts while it is off, they stay in the main team. A leader already at the academy stays there until the contract ends, also with Quality removed. The game never sends them away because of their age, but it won't renew them there without Quality.
+
+#### Hide and neutral
+
+**Hide** leaves just **Hidden** and **Show** under the heading. **Set to neutral** asks first. Ordinary rules then apply to new questions about this player. **Undo neutral** brings the same character back.
 
 ## Skip day
 
@@ -162,6 +305,7 @@ The main team and the academy each have Ask me, Decline or Accept for Majors and
 - **Wait for a better tier** declines a tournament if a better accepted tier opens within that many days and the two would clash. It starts at 14 days. Choose up to 30, or 0 to never wait.
 - If both teams are invited to the same tournament, the main team gets it. A cheat lets both in.
 - An invitation to an accepted tier is declined if the team is already playing or something better is taken.
+- If you decline every invitation, keep an eye on the board's warning. After 365 days without a competitive match for the main team, the game can end your career. Scrims and academy matches don't count.
 
 ## Cheats
 
@@ -359,7 +503,7 @@ The ranking graph there has no lines about the stages of a Major, the teams just
 **Rating closer to HLTV's**, **Player career**, **Hall of fame**, **New Statistics page**, **New Statistics tab**, **Points before a match**, **ERS history** and **Team overview** are on from the start. With **Rating closer to HLTV's** on, Squad shows each player's rating this year in place of KDA. A dash means they have no maps yet. Click the figure to see the other numbers. Turn the option off and reopen Squad to see the game's usual choice.
 
 - **Rating closer to HLTV's:** the game's own rating hardly counts deaths. This one weighs kills, deaths, damage, KAST, multi-kills, opening kills and clutches much like HLTV does, and 1.00 is average. It shows on the player, match, tournament and statistics pages, and picks MVPs and the yearly top 20. Morale and prices keep using the game's own rating, so turning this off leaves no trace in your career, apart from prizes already given.
-- **Market value on player pages:** the price from the game's Transfer tab, also on the Attributes tab and at the top of Career. It is a question mark if your scout can't judge the player, as on the Transfer tab. On from the start.
+- **Market value on player pages:** the price from the game's Transfer tab, also on the Attributes tab, beside Potential, and at the top of Career. It is a question mark if your scout can't judge the player, as on the Transfer tab. A release clause has its own heading on the Attributes tab, below the market value and beside Reputation. On from the start.
 - **Player career:** a page with everything a player has done. Click **Career** beside Statistics on any player's page, or right-click a player and choose **Career**. At the top are their photo, team, country, age and role, and what they won. Below that are five tabs:
   - **Rating:** their EMTV rating, where 1.00 is average, and a box each for kills, deaths, damage, KAST, multi-kills, opening duels, clutches and AWP kills. It uses the last year they played in. The mark on each line is the average of everyone with at least ten maps that year. Green is clearly better than that, and red is worse. There is nothing about trading and utility, because the game doesn't record them for skipped matches.
   - **In depth:** their EMTV rating on each map, and rounds won on attack and defence, in pistol rounds and in clutches. It also shows how often they had the first kill or first death of a round, and how often it was the kill. Pick this year or the whole career. Everything is compared with the average of everyone with at least ten maps. Numbers from fewer than five maps or 20 rounds are grey, because they don't mean much yet. Rounds won are the team's, with the player in it. There is no rating for one side, pistol rounds or clutches, because the game keeps kills and damage for a whole map only. Qualifiers and scrims are left out, and a map counts on the day it was played. The first time, the page reads old maps month by month and says so. It only reads while this tab is open, and starts again after you load the career.

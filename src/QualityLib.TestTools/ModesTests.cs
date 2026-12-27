@@ -25,7 +25,7 @@ internal static class ModesTests
     private static readonly string[] LeftAlone = new[]
     {
         "Skip day: ScoutAgeFrom", "Skip day: ScoutAgeTo", "Skip day: TrainingPlans", "Cheats: CheatModeKey", "Cheats: SkipToDate",
-        "Home: Arranged", "Home: Layout", "Home: RankingGraphOpen", "Training: PlansCarriedOver", "Look: Style", "Start: WelcomeAnswered", $"Start: {UndoKey}",
+        "Home: Arranged", "Home: Layout", "Home: RankingGraphOpen", "Training: PlansCarriedOver", "Look: Style", "Start: WelcomeAnswered", "Start: QualityPlusSeen", $"Start: {UndoKey}",
     }
         .Concat(new[] { "EU", "CIS", "UA", "NA", "BR", "SA", "CN", "ASIA", "OCE", "MENA", "Other" }.Select(r => $"Skip day: ScoutRegion{r}"))
         .Concat(new[] { "AWPer", "Rifler", "Leader", "Support", "Lurker", "Sniper" }.Select(r => $"Skip day: ScoutRole{r}"))
@@ -45,6 +45,7 @@ internal static class ModesTests
         Test("modes: each sets its options and is in use", EachMode);
         Test("modes: Undo puts everything back", UndoAll);
         Test("modes: Off switches the fixes off", Fixes);
+        Test("plus: modes, Undo and share codes", Plus);
         Test("modes: maps of the open career", CareerMaps);
         Test("modes: Undo of maps from another career", OtherCareerMaps);
         Test("modes: Skip-day and Max keep answers", KeptAnswers);
@@ -123,7 +124,7 @@ internal static class ModesTests
 
     private static MenuPage Page => ModMenu.Page(Mod, "Quality").SubPage("Modes");
 
-    private static void Click(string name)
+    internal static void Click(string name)
     {
         var button = Overlay.Root.GetComponentsInChildren<Button>().FirstOrDefault(b => b.name == name) ?? throw new TestFailed($"there is no button {name}");
         Check(button.interactable, $"the button {name} is grey");
@@ -277,6 +278,46 @@ internal static class ModesTests
         Same("False False False False False False False", On(), "the fixes with Off");
         Click(UndoRow);
         Same("True True True True True True True", On(), "the fixes after Undo");
+    }
+
+    private static void Plus()
+    {
+        Set(Mod, "QualityPlus", true);
+        Set(Mod, "QPContracts", true);
+        foreach (var mode in new[] { "Minimal", "Skip-day", "Max", "Recommended" })
+        {
+            Choose(mode);
+            Same("true", ValueOf("QualityPlus"), $"Quality Plus after {mode}");
+            Same("true", ValueOf("QPContracts"), $"QP Contracts after {mode}");
+        }
+        Click("Make a code from my options");
+        Check(Shown().Contains("Not in the code: Quality Plus"), "the omission isn't explained");
+        Click("Copy");
+        var code = GUIUtility.systemCopyBuffer;
+        Check(!code.Contains("QA") && !code.Contains("QB"), "a Plus switch went into the code");
+        Paste(Code("QA1"));
+        Same(Damaged, MenuWindow.Current?.Page.Title, "a code with a Plus switch");
+        Paste(Code("SB1"));
+        Click("Apply");
+        Same("true", ValueOf("QualityPlus"), "Quality Plus after Apply");
+        Same("true", ValueOf("QPContracts"), "QP Contracts after Apply");
+
+        var before = Settings();
+        Click("Off");
+        Click("Apply");
+        Unchanged(before, "before confirming Off");
+        Click("Close"); // The last button says Cancel.
+        Unchanged(before, "after cancelling Off");
+        Click("Off");
+        Click("Apply");
+        Click("Switch off");
+        Same("false", ValueOf("QualityPlus"), "Quality Plus after Off");
+        Same("true", ValueOf("QPContracts"), "the part's own choice after Off");
+        Same("Off", InUse(), "the chosen mode");
+        Click(UndoRow);
+        Same("false", ValueOf("QualityPlus"), "before confirming Undo");
+        Click("Switch on");
+        Unchanged(before, "after Undo");
     }
 
     private static void CareerMaps()

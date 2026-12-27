@@ -44,6 +44,7 @@ These events are asked each time the game is about to decide something. Return t
 | `Negotiations.AlwaysAccepted` | `true` | The other side accepts this offer as it stands |
 | `Negotiations.SponsorAlwaysSigns` | `true` | A sponsor signs whatever the club's rating |
 | `AcademyRules.AnyAge` | `true` | Players of any age can move or sign for your academy |
+| `AcademyRules.MayJoin` | `true` | This player can sign for your academy at any age. The button on Squad keeps its limit |
 | `People.NeverInjured` | `true` | Nobody in this team gets injured or ill |
 | `People.MoraleHeld` | `true` | Morale in this team never drops |
 | `People.NeverUnsettled` | `true` | Players in this team never ask for a transfer, playing time or a raise |
@@ -68,6 +69,7 @@ Negotiations.AlwaysAccepted += offer => !DataTeam.IsOwnedByUser(offer.TeamOutput
 - The library only changes the game once something subscribes, so subscribe when your feature is first turned on.
 - Keep answers quick and don't change anything in them. Some are asked hundreds of times a day, and offers can be answered away from the main thread.
 - If one throws, the library logs the error and asks the next mod.
+- A move to the academy cancels what the player was promised in Talk. Before your mod moves someone, call `AcademyRules.AskAboutPromises(player, move)`. It asks like the button on Squad and runs `move` after Yes. `false` means there is nothing to ask.
 - `Matches.Outcome` is asked for every team in the world, not only the player's.
 - `Matches.OddsAreChanged(match)` is `true` if an answer to `Matches.Outcome` decides this match, or another mod has changed how the game works out the odds. Check it before you show the game's own odds.
 - `Matches.ResultIsChanged(match)` is also `true` if another mod has changed one of the functions that make or record a result. It can't tell whether that mod only listens there. Check it before you count a result as the game's own.

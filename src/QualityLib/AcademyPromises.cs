@@ -24,14 +24,24 @@ internal static class AcademyPromises
         {
             var player = __instance._player;
             if (player == null) { Warn("The card has no player."); return true; }
-            if (player.TeamId != GlobalValues.TeamId || QuestionFor(player) is not { } question) return true;
+            if (QuestionFor(player) is not { } question) return true;
             // The game's own first two checks. They tell the player why it can't be done, and then there is nothing to ask.
             if (__instance.RefuseSendDownIfLanHolds() || !__instance.HasAcademyRoomNow()) return false;
             var id = player.Id;
-            NativeUi.Ask(T("Move to the academy?"), question, () => Continue(__instance, id));
+            NativeUi.Ask(Title, question, () => Continue(__instance, id));
             return false;
         }
         catch (Exception e) { Warn(e.Message); return true; }
+    }
+
+    private static string Title => T("Move to the academy?");
+
+    /// <summary>The same question before a mod moves someone. False if there is nothing to ask.</summary>
+    internal static bool Ask(DataPlayer player, Action move)
+    {
+        if (QuestionFor(player) is not { } question) return false;
+        NativeUi.Ask(Title, question, move);
+        return true;
     }
 
     /// <summary>The same click again. The game can still ask its own questions, about a holiday or the core of the team.</summary>
@@ -45,6 +55,7 @@ internal static class AcademyPromises
 
     private static string? QuestionFor(DataPlayer player)
     {
+        if (player.TeamId != GlobalValues.TeamId) return null; // Only a move out of the main team deletes them.
         var promises = DataTalks.GetAllPromisesFromUser(player.Id).Snapshot();
         if (promises.Count == 0) return null;
         return T($"Moving {LinkFormatter.DisplayName(player)} to the academy cancels what you promised:") + "\n\n" + string.Join("\n", promises.Select(Line));

@@ -91,6 +91,10 @@ msgstr "保存せずに終了"
 msgid "You lose everything since the last save that worked."
 msgstr "最後に成功した保存以降の内容がすべて失われます。"
 
+#: BuyoutPages.cs
+msgid "roster buyouts on their own page"
+msgstr "専用ページでのロースター買収"
+
 #: Career.cs
 msgid "ranking points"
 msgstr "ランキングポイント"
@@ -98,6 +102,11 @@ msgstr "ランキングポイント"
 #: Career.cs
 msgid "invitations to every tournament"
 msgstr "すべての大会への招待"
+
+#. {0} = kept
+#: CareerData.cs
+msgid "A mod's data in this career could not be read, so it starts empty. The old file is kept as {0}."
+msgstr "このキャリアのMODデータを読み込めなかったため、空の状態で開始します。古いファイルは{0}として保存されています。"
 
 #. {0} = file
 #: CareerData.cs
@@ -314,6 +323,10 @@ msgstr "{0}へのオファーは終了しました"
 msgid "The contract of {0} ended before the club answered your offer. The offer is closed, and the player is a free agent now."
 msgstr "クラブがオファーに回答する前に、{0}の契約が満了しました。オファーは終了し、この選手は現在フリーエージェントです。"
 
+#: ContractForm.cs
+msgid "contract talks on their own page"
+msgstr "専用ページでの契約交渉"
+
 #: ContractRenewals.cs
 msgid "Player"
 msgstr "選手"
@@ -442,6 +455,61 @@ msgstr "週1回の移籍ニュース"
 #: Emails.cs
 msgid "transfer news about chosen clubs"
 msgstr "選んだクラブの移籍ニュース"
+
+#. Explanation under an option
+#: Feedback.cs MenuWindow.cs
+msgid "Send feedback"
+msgstr "感想を送る"
+
+#: Feedback.cs
+msgid "What works well, and what doesn't?"
+msgstr "良いところ、気になるところを教えてください。"
+
+#: Feedback.cs
+msgid "Quality's thread on Discord"
+msgstr "DiscordのQualityスレッド"
+
+#: Feedback.cs
+msgid "In the mods section of the official Esports Manager 2026 Discord."
+msgstr "Esports Manager 2026公式DiscordのMODセクションにあります。"
+
+#: Feedback.cs
+msgid "Open thread"
+msgstr "スレッドを開く"
+
+#: Feedback.cs
+msgid "Not on that Discord yet?"
+msgstr "まだそのDiscordに参加していませんか？"
+
+#: Feedback.cs
+msgid "Join first, then open the thread."
+msgstr "先にサーバーに参加してから、スレッドを開いてください。"
+
+#: Feedback.cs
+msgid "Join the Discord"
+msgstr "Discordに参加"
+
+#: Feedback.cs
+msgid "Nexus Mods"
+msgstr "Nexus Mods"
+
+#: Feedback.cs
+msgid "No Discord? Leave a comment on Quality's page."
+msgstr "Discordを使っていない場合は、Qualityのページにコメントしてください。"
+
+#: Feedback.cs
+msgid "Open Nexus"
+msgstr "Nexusを開く"
+
+#. Explanation under an option
+#: Feedback.cs
+msgid "Opens in your browser. Nothing is sent from the game."
+msgstr "ブラウザで開きます。ゲームからは何も送信されません。"
+
+#. Explanation under an option
+#: Feedback.cs MenuWindow.cs
+msgid "Close"
+msgstr "閉じる"
 
 #. {0} = string.Join(T(" and "), mods), {1} = Plugin.Version
 #: GameCheck.cs
@@ -775,6 +843,10 @@ msgstr "メインスカッドを{0}に登録"
 msgid "exact contract dates after loans"
 msgstr "ローン後の正確な契約日"
 
+#: LoanEnds.cs
+msgid "the last day of a loan"
+msgstr "レンタルの最終日"
+
 #: MailBadge.cs
 msgid "the mail badge"
 msgstr "メールのバッジ"
@@ -1044,11 +1116,6 @@ msgstr "左メニューのハイライト"
 
 #. Explanation under an option
 #: MenuWindow.cs
-msgid "Close"
-msgstr "閉じる"
-
-#. Explanation under an option
-#: MenuWindow.cs
 msgid "Reset page"
 msgstr "ページをリセット"
 
@@ -1231,8 +1298,24 @@ msgid "offers always accepted"
 msgstr "オファーが必ず承諾される"
 
 #: Negotiations.cs
+msgid "binding transfer prices"
+msgstr "拘束力のある移籍価格"
+
+#: Negotiations.cs
 msgid "sponsors always sign"
 msgstr "スポンサーが必ず契約する"
+
+#: Negotiations.cs
+msgid "extra terms in contract talks"
+msgstr "契約交渉の追加条件"
+
+#: Negotiations.cs
+msgid "players who turn down a contract"
+msgstr "契約を断る選手"
+
+#: Negotiations.cs
+msgid "the scout's advice before a bid"
+msgstr "オファー前のスカウトの助言"
 
 #: NewsEmails.cs
 msgid "news as articles"
@@ -1245,6 +1328,14 @@ msgstr "オファー専用ページ"
 #: Offers.cs
 msgid "transfers and contracts"
 msgstr "移籍と契約"
+
+#: Offers.cs
+msgid "answers to your bids"
+msgstr "自分のオファーへの返答"
+
+#: Offers.cs
+msgid "incoming transfer bids"
+msgstr "届く移籍オファー"
 
 #. {0} = offer.Price, {1} = name
 #: Offers.cs
@@ -1483,6 +1574,10 @@ msgstr "引退を表明済み、{0}に引退"
 #: RetiringNotice.cs
 msgid "Has announced retirement"
 msgstr "引退を表明済み"
+
+#: RosterBuyouts.cs
+msgid "roster buyouts"
+msgstr "ロースター買収"
 
 #: ScoutReports.cs
 msgid "what the scout reports on"

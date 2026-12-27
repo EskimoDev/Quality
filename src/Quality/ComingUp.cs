@@ -109,6 +109,9 @@ internal sealed class ComingUp
             foreach (var promise in DataTalks.Promises.Snapshot())
                 if (promise.FinishDate.Ticks > 0 && promise.Author is { } author) // The game shows some without a date.
                     Add(author, T("promise runs out"), DateOf(promise.FinishDate), _days.Value, () => PromiseExtention.GetDescription(promise));
+        if (_promises.Value)
+            foreach (var (player, what, until, open) in PersonCharacter.Coming())
+                if (IsNear(until, _days.Value)) items.Add(new(player.Nick, what, until, open));
         if (_tournaments.Value)
             foreach (var (tournament, start, _) in Home.NotStarted().Where(t => t.Own && IsNear(t.Start, _days.Value)))
                 items.Add(new(tournament.Name, tournament.IsParticipant ? T("starts") : T("starts for the academy"), start, () => GamePages.OpenTournament(tournament)));

@@ -22,6 +22,9 @@ public sealed class CareerData<T> : CareerFile where T : class, new()
     /// <param name="modId">Your plugin's id. It is also the file's name.</param>
     public CareerData(string modId) : base(modId) { }
 
+    /// <summary>Set to false to leave the file untouched, even after reading it. Keeps the value in memory until the career closes.</summary>
+    public bool SaveChanges { get; set; } = true;
+
     /// <summary>This career's data, or a new <typeparamref name="T"/> if it has none yet. Throws if no career is open.</summary>
     public T Value
     {
@@ -34,7 +37,7 @@ public sealed class CareerData<T> : CareerFile where T : class, new()
     }
 
     // Data nobody has looked at since the career was opened can't have changed, so the file is left as it is.
-    private protected override byte[]? Bytes => _value != null && _career == GameEvents.Career ? JsonSerializer.SerializeToUtf8Bytes(_value, Format) : null;
+    private protected override byte[]? Bytes => SaveChanges && _value != null && _career == GameEvents.Career ? JsonSerializer.SerializeToUtf8Bytes(_value, Format) : null;
 
     private protected override void Close() => (_value, _career) = (null, -1);
 }
@@ -77,8 +80,11 @@ public abstract class CareerFile
         catch (Exception e)
         {
             // The next save would write over it, so keep what is there.
-            File.Copy(file, file + ".unreadable", true);
-            Plugin.Logger.LogError($"{_modId}: the data in this career could not be read, so it starts empty. The old file is kept as {Path.GetFileName(file)}.unreadable. {e}");
+            var kept = file + ".unreadable";
+            File.Copy(file, kept, true);
+            kept = Path.GetFileName(kept);
+            Plugin.Logger.LogError($"{_modId}: the data in this career could not be read, so it starts empty. The old file is kept as {kept}. {e}");
+            Messages.Show(T($"A mod's data in this career could not be read, so it starts empty. The old file is kept as {kept}."), 15f, null, null, true);
             return null;
         }
     }

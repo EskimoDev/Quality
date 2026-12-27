@@ -1,14 +1,20 @@
-0.19.0-beta
+0.20.1-beta
 
-New Mail page: it opens on an overview with the emails that wait for an answer first, then Good to know, then your emails by day. On from the start.
-Mail tabs for To answer, Matches, My team, Club & money, Transfer news, Awards & rankings and Sent. You can read or delete a day, a month or what a tab lists. Emails that wait for an answer are never deleted that way.
-The number beside Mail now counts only the emails that wait for an answer. Badge counts changes it.
-New options New mail page, Group tabs, Good to know and Badge counts on the Mail page. Turn New mail page off to get the game's own page back.
-Bids for your players and your own offers open on a page of their own, with the talks, the market value, your scout's estimate and what the deal changes.
-The email with an offer has a short summary.
-New option Offers on their own page on the Contracts page. On from the start.
-Market value on player pages, on the Attributes tab and at the top of Career. On from the start.
-Medals for 4th to 20th show the place number in Accolades, in the trophy row of the career page and in the Hall of fame too.
-Fixed in Training: with Selected maps, a banned map could drop out of the selection when you ticked another map. It now stays selected and comes back when the ban ends.
-The new options are part of the Modes page and the share code. Codes from 0.18.0 still work.
-Off, Minimal and Skip-day use the game's own Mail page and offer window. If you chose one of them before, choose it again.
+New: Quality Plus, an optional second mod inside Quality that changes how a career plays. All of it is off at the start. Find it under Settings, Quality, Quality Plus, with a main switch and a switch for each part. Use a career you don't mind experimenting with, or make a backup first.
+QP Contracts: contract talks with a player open on their own page. Each of the terms below has its own switch.
+QP Contracts: signing bonus, title bonus and release clause. A club that pays an active clause goes straight to the player, at your club too.
+QP Contracts: loans with an option to buy.
+QP Contracts: promised places in the team (starter, rotation or academy). Starter and rotation are counted in maps.
+QP Contracts: stars can turn down a much weaker club.
+QP Contracts: buy the core of another club, three to five of its starters. The players are asked too. Buy core is at the top of the club's page, and Send only works within the transfer budget. You can bid up to 6 times the players' value, and above twice the value the chance rises to at most 70%. A club that says no takes no other bid from you for 60 days.
+QP Contracts: the page Agreed terms shows what you promised and the coming dates. Open it from Squad.
+QP Personality: each player gets a character of their own for this career, which you find out step by step. It is made up for the game and says nothing about the real person.
+QP Personality: a player writes to you when something you promised doesn't happen, and you can settle it.
+QP Personality: some players only cover as IGL for 90 days, some can lead the academy team, and some can make room for a young player.
+Switching Quality Plus off or removing Quality keeps your career playable. See the description for what happens to open terms.
+The mode Off switches Quality Plus off and asks first if that stops a part in your career. The share code leaves Quality Plus out.
+The market value on a player's page now has its own heading beside Potential.
+New button Send feedback in Quality's settings. It opens Discord or Nexus Mods in your browser, and the game sends nothing.
+A short message about Quality Plus comes once.
+A sum below zero is written as -$5,000 and no longer as $-5,000.
+For modders: new parts in QualityLib for contract talks, roster buyouts, loan ends, transfer bids, contract tracking, two places on a player's page and more. The list "What stays stable" in the documentation has them all.

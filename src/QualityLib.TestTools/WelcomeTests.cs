@@ -15,6 +15,7 @@ namespace QualityLib.TestTools;
 internal static class WelcomeTests
 {
     private const string Mod = "eskimodev.quality", Answered = "WelcomeAnswered";
+    internal const string PlusSeen = "QualityPlusSeen";
     private const string Quick = "Answer the simplest prompts for me", Choose = "Pick each answer myself", Keep = "Leave it as it is";
     private const float Longer = 1.6f; // Than the message ever takes on a free page.
 
@@ -30,13 +31,14 @@ internal static class WelcomeTests
     /// <summary>Commands and tests run without the message, also in a copy of the game whose settings file is new.</summary>
     internal static void Skip()
     {
-        if (OtherMods.IsLoaded(Mod) && ConfigOf(Mod).FirstOrDefault(s => s.Key.Key == Answered).Value is { } seen) seen.BoxedValue = true;
+        if (!OtherMods.IsLoaded(Mod)) return;
+        foreach (var seen in ConfigOf(Mod).Where(s => s.Key.Key is Answered or PlusSeen).Select(s => s.Value).ToList()) seen.BoxedValue = true;
     }
 
     private static bool IsShown => MenuWindow.Current?.Page.Title == "Welcome to Quality";
 
     private static Dictionary<string, string> Settings() =>
-        ConfigOf(Mod).Where(s => s.Key.Key != Answered).ToDictionary(s => $"{s.Key.Section}: {s.Key.Key}", s => s.Value.GetSerializedValue());
+        ConfigOf(Mod).Where(s => s.Key.Key is not (Answered or PlusSeen)).ToDictionary(s => $"{s.Key.Section}: {s.Key.Key}", s => s.Value.GetSerializedValue());
 
     private static string Changed(Dictionary<string, string> before) =>
         string.Join(", ", Settings().Where(s => before[s.Key] != s.Value).Select(s => $"{s.Key} = {s.Value}").OrderBy(s => s, StringComparer.Ordinal));

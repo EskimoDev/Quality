@@ -265,7 +265,7 @@ msgstr "Gegevens sinds {0}."
 msgid "Loan until {0}"
 msgstr "Huur tot {0}"
 
-#: CareerCard.cs DealPage.cs DealSides.cs
+#: CareerCard.cs ContractPage.cs DealPage.cs DealSides.cs
 msgid "Loan"
 msgstr "Huur"
 
@@ -291,7 +291,7 @@ msgstr "tot {0}"
 msgid "from {0}"
 msgstr "vanaf {0}"
 
-#: CareerCard.cs PlayerCareer.cs StatisticsPage.cs
+#: CareerCard.cs ContractPage.cs PlayerCareer.cs StatisticsPage.cs
 msgid "Free agent"
 msgstr "Clubloos"
 
@@ -326,11 +326,17 @@ msgstr[1] "{1}: {0} seizoenen"
 #. {0} = most, {1} = rows.Count
 #. {0} = (double)m.Won / m.Played, {1} = m.Played
 #. {0} = (double)map.Won / map.Played, {1} = map.Played
+#. {0} = maps.Played, {1} = maps.Of
+#. {0} = PlusPlaces.MapsFor(place, maps.Of), {1} = maps.Of
+#. {0} = squad, {1} = AiMarketRules.MaxFullSquadSize
+#. {0} = squad + players.Count - quote.Released.Count, {1} = AiMarketRules.MaxFullSquadSize
+#. {0} = starters, {1} = PlusNumbers.MostStarters
+#. {0} = starters + players.Count, {1} = PlusNumbers.MostStarters
 #. {0} = m.Value.Won, {1} = m.Value.Played
 #. {0} = (double)part.Won / part.Played, {1} = part.Played
 #. {0} = _open + 1, {1} = pages
 #. {0} = plan.Count, {1} = Training.PlanSize
-#: CareerCard.cs DealSides.cs Home.cs MatchReport.cs StatisticsPage.cs TacticResults.cs TrainingPlayers.cs
+#: AgreedPage.cs CareerCard.cs CorePage.cs DealSides.cs Home.cs MatchReport.cs StatisticsPage.cs TacticResults.cs TrainingPlayers.cs
 msgid "{0} of {1}"
 msgstr "{0} van {1}"
 
@@ -822,13 +828,13 @@ msgstr "Team"
 
 #. Choice in the options menu, at most 28 letters
 #. Button, at most 28 letters
-#: Cheats.cs ContractWindow.cs DealPage.cs DealSides.cs Tournaments.cs TrainingOverview.cs
+#: Cheats.cs ContractPage.cs ContractWindow.cs DealPage.cs DealSides.cs Tournaments.cs TrainingOverview.cs
 msgid "Main team"
 msgstr "Hoofdteam"
 
 #. Choice in the options menu, at most 28 letters
 #. Button, at most 28 letters
-#: Cheats.cs ContractWindow.cs DealPage.cs DealSides.cs Tournaments.cs TrainingPlayers.cs
+#: AgreedPage.cs Cheats.cs ContractPage.cs ContractWindow.cs DealPage.cs DealSides.cs PlusPlaces.cs Tournaments.cs TrainingPlayers.cs
 msgid "Academy"
 msgstr "Academie"
 
@@ -867,7 +873,7 @@ msgstr[0] "{0}: {1} staflid met maximale vaardigheid."
 msgstr[1] "{0}: {1} stafleden met maximale vaardigheid."
 
 #. Option in the menu
-#: Cheats.cs DealSides.cs
+#: Cheats.cs ContractPage.cs DealSides.cs
 msgid "Morale"
 msgstr "Moraal"
 
@@ -1119,7 +1125,7 @@ msgstr "Er loopt binnenkort niets af en er begint niets."
 #. Title of a window
 #. Heading
 #. Option in the menu
-#: ComingUp.cs Home.cs
+#: AgreedPage.cs ComingUp.cs Home.cs
 msgid "Coming up"
 msgstr "Binnenkort"
 
@@ -1197,7 +1203,7 @@ msgstr "“Contracten” is na de uitleg beschikbaar op de pagina's van de club,
 #. {0} = n
 #. Choice in the options menu, at most 28 letters
 #. {0} = v
-#: Contracts.cs ContractWindow.cs DealSides.cs OptionTable.cs Roster.cs StopSkip.cs
+#: ContractPage.cs Contracts.cs ContractWindow.cs DealSides.cs OptionTable.cs Roster.cs StopSkip.cs
 msgid "1 month"
 msgid_plural "{0} months"
 msgstr[0] "{0} maand"
@@ -1207,7 +1213,7 @@ msgstr[1] "{0} maanden"
 msgid "Same as now"
 msgstr "Zelfde als nu"
 
-#: ContractWindow.cs DealPage.cs NewsCard.cs OfferCard.cs PlayerCareer.cs
+#: AgreedPage.cs ContractPage.cs ContractWindow.cs CorePage.cs DealPage.cs NewsCard.cs OfferCard.cs PlayerCareer.cs
 msgid "Market value"
 msgstr "Marktwaarde"
 
@@ -1245,7 +1251,7 @@ msgid "Replies arrive by email as days pass. Sending an offer has no immediate e
 msgstr "Antwoorden komen in de loop van de dagen per e-mail. Een aanbieding versturen heeft niet meteen invloed op de moraal. Na een weigering moet je soms wachten met nieuwe onderhandelingen."
 
 #. Option in the menu
-#: ContractWindow.cs
+#: ContractWindow.cs PersonTalks.cs
 msgid "Contract length"
 msgstr "Contractduur"
 
@@ -1275,7 +1281,7 @@ msgid "Everyone"
 msgstr "Iedereen"
 
 #. Button, at most 28 letters
-#: ContractWindow.cs
+#: ContractWindow.cs CorePage.cs
 msgid "Nobody"
 msgstr "Niemand"
 
@@ -1499,7 +1505,7 @@ msgstr "Jouw bod op {0}"
 msgid "There is no open offer here now."
 msgstr "Er is hier nu geen open bod."
 
-#: DealPage.cs
+#: ContractPage.cs DealPage.cs
 msgid "What changes"
 msgstr "Wat verandert"
 
@@ -1511,7 +1517,7 @@ msgstr "met de al afgesproken deals"
 msgid "The offer"
 msgstr "Het bod"
 
-#: DealPage.cs DealSides.cs
+#: ContractPage.cs CorePage.cs DealPage.cs DealSides.cs
 msgid "Their answer"
 msgstr "Hun antwoord"
 
@@ -1527,7 +1533,7 @@ msgstr "Biedingen tot nu toe"
 msgid "None yet. This is the first one."
 msgstr "Nog geen. Dit is het eerste."
 
-#: DealPage.cs
+#: CorePage.cs DealPage.cs
 msgid "Your offer"
 msgstr "Jouw bod"
 
@@ -1535,11 +1541,15 @@ msgstr "Jouw bod"
 msgid "Your answer"
 msgstr "Jouw antwoord"
 
-#: DealPage.cs
+#: ContractPage.cs CorePage.cs DealPage.cs
 msgid "Send"
 msgstr "Versturen"
 
-#: DealPage.cs Options.cs
+#: DealPage.cs PersonNotices.cs
+msgid "Decline: 4 weeks to fix it"
+msgstr "Afwijzen: 4 weken om te fixen"
+
+#: ContractPage.cs DealPage.cs Options.cs
 msgid "Decline"
 msgstr "Afwijzen"
 
@@ -1579,7 +1589,7 @@ msgstr "Schatting van de scout"
 msgid "You paid in {0}"
 msgstr "Door jou betaald in {0}"
 
-#: DealPage.cs OfferCard.cs
+#: ContractPage.cs DealPage.cs OfferCard.cs
 msgid "Your last offer"
 msgstr "Je laatste bod"
 
@@ -1591,15 +1601,15 @@ msgstr "Je hebt geen scout."
 msgid "You have no CFO."
 msgstr "Je hebt geen CFO."
 
-#: DealPage.cs
+#: ContractPage.cs DealPage.cs
 msgid "Find one"
 msgstr "Zoek er een"
 
-#: DealPage.cs
+#: ContractPage.cs DealPage.cs
 msgid "Scout"
 msgstr "Scout"
 
-#: DealPage.cs
+#: ContractPage.cs DealPage.cs
 msgid "Loan fee"
 msgstr "Huurbedrag"
 
@@ -1620,7 +1630,7 @@ msgstr "Contracttype"
 msgid "Months, {0} to {1}"
 msgstr "Maanden, {0} tot {1}"
 
-#: DealPage.cs
+#: ContractPage.cs DealPage.cs
 msgid "Joins"
 msgstr "Nieuw team"
 
@@ -1695,7 +1705,7 @@ msgstr "${0} boven je laatste bod."
 msgid "${0} below your last offer."
 msgstr "${0} onder je laatste bod."
 
-#: DealSides.cs
+#: ContractPage.cs CorePage.cs DealSides.cs
 msgid "Club"
 msgstr "Club"
 
@@ -1709,24 +1719,32 @@ msgid "There since"
 msgstr "Daar sinds"
 
 #. Column title, at most 11 letters
-#: DealSides.cs
+#: ContractPage.cs CorePage.cs DealSides.cs
 msgid "Contract to"
 msgstr "Loopt tot"
 
-#: DealSides.cs
+#: ContractPage.cs DealSides.cs
 msgid "Time left"
 msgstr "Resterende tijd"
 
-#: DealSides.cs
+#: ContractPage.cs DealSides.cs PersonTalks.cs
 msgid "Wage"
 msgstr "Salaris"
 
 #. {0} = player.Salary
-#: DealSides.cs
+#. {0} = _player.Salary
+#. {0} = offer.Wage
+#. {0} = wants
+#. {0} = rival.Wage
+#. {0} = stay
+#. {0} = lead
+#. {0} = basis
+#. {0} = asked
+#: ContractPage.cs DealSides.cs PersonTalks.cs
 msgid "${0} a month"
 msgstr "${0} per maand"
 
-#: DealSides.cs
+#: ContractPage.cs DealSides.cs
 msgid "not known to you"
 msgstr "onbekend voor jou"
 
@@ -1779,11 +1797,11 @@ msgstr "Als je afwijst"
 msgid "as today"
 msgstr "zoals vandaag"
 
-#: DealSides.cs
+#: ContractPage.cs CorePage.cs DealSides.cs
 msgid "Transfer budget"
 msgstr "Transferbudget"
 
-#: DealSides.cs NewsCard.cs NewsTexts.cs
+#: AgreedPage.cs DealSides.cs NewsCard.cs NewsTexts.cs
 msgid "On loan"
 msgstr "Op huurbasis"
 
@@ -1799,7 +1817,7 @@ msgstr "het contract blijft gelijk"
 msgid "Here on loan"
 msgstr "Hier op huurbasis"
 
-#: DealSides.cs
+#: ContractPage.cs CorePage.cs DealSides.cs
 msgid "Monthly wages"
 msgstr "Maandsalarissen"
 
@@ -1955,7 +1973,7 @@ msgid "You have no rifler now."
 msgstr "Je hebt nu geen rifler."
 
 #. Column title
-#: DealSides.cs HallOfFame.cs StatisticsPage.cs TrainingOverview.cs
+#: AgreedPage.cs CorePage.cs DealSides.cs HallOfFame.cs StatisticsPage.cs TrainingOverview.cs
 msgid "Player"
 msgstr "Speler"
 
@@ -1977,7 +1995,7 @@ msgstr "Waarde"
 
 #. Heading
 #. Column title
-#: DealSides.cs Plugin.cs TeamPage.cs
+#: CorePage.cs DealSides.cs Plugin.cs TeamPage.cs
 msgid "World ranking"
 msgstr "Wereldranglijst"
 
@@ -2374,7 +2392,7 @@ msgstr "Beste plaats in jaarlijkse top 20"
 #. Column title, at most 8 letters
 #. Column title, at most 10 letters
 #. Below a number, keep it short
-#: HallOfFame.cs Home.cs LoanWatch.cs MatchReport.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
+#: CorePage.cs HallOfFame.cs Home.cs LoanWatch.cs MatchReport.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
 msgid "Rating"
 msgstr "Rating"
 
@@ -2446,7 +2464,9 @@ msgid "Top 20 places"
 msgstr "Top 20-plaatsen"
 
 #. {0} = year
-#: HallPlayer.cs
+#. {0} = seller.Name
+#. {0} = mine.Name
+#: CorePage.cs HallPlayer.cs
 msgid "Results of {0}"
 msgstr "Resultaten van {0}"
 
@@ -2775,7 +2795,7 @@ msgstr "maps"
 msgid "No big tournament is scheduled for the rest of the year."
 msgstr "Er staat voor de rest van het jaar geen groot toernooi gepland."
 
-#: Home.cs
+#: ContractPage.cs Home.cs
 msgid "Starts"
 msgstr "Begint"
 
@@ -3428,7 +3448,7 @@ msgstr "Je kunt dit ongedaan maken op de pagina “Modi”."
 msgid "Apply"
 msgstr "Toepassen"
 
-#: Modes.cs
+#: Modes.cs PersonMail.cs PlusLoans.cs PlusPlaces.cs QualityPlus.cs
 msgid "Cancel"
 msgstr "Annuleren"
 
@@ -3438,13 +3458,13 @@ msgid "Page"
 msgstr "Pagina"
 
 #. Column title
-#: Modes.cs
+#: AgreedPage.cs Modes.cs
 msgid "Option"
 msgstr "Optie"
 
 #. Column title, at most 28 letters
 #. Column title, at most 27 letters
-#: Modes.cs TrainingOverview.cs TrainingPage.cs
+#: ContractPage.cs Modes.cs TrainingOverview.cs TrainingPage.cs
 msgid "Now"
 msgstr "Nu"
 
@@ -3519,6 +3539,11 @@ msgstr "Alleen opties die je hebt gewijzigd. De rest is zoals Quality begint."
 #: Modes.cs
 msgid "Not in the code"
 msgstr "Niet in de code"
+
+#. Explanation
+#: Modes.cs
+msgid "Not in the code: Quality Plus. It changes how a career plays, so everyone chooses it alone."
+msgstr "Niet in de code: Quality Plus. Het verandert hoe een carrière verloopt, dus iedereen kiest het zelf."
 
 #. Explanation
 #: Modes.cs
@@ -3802,7 +3827,8 @@ msgid "MVP of {0}: {1}"
 msgstr "MVP van {0}: {1}"
 
 #. {0} = s.Year
-#: NewsCard.cs
+#. {0} = season.Year
+#: ContractPage.cs NewsCard.cs
 msgid "EMTV rating {0}"
 msgstr "EMTV-rating {0}"
 
@@ -3846,7 +3872,7 @@ msgstr[1] "{0} reacties lezen"
 msgid "Time at {0}"
 msgstr "Tijd bij {0}"
 
-#: NewsCard.cs TrainingPlayers.cs
+#: CorePage.cs NewsCard.cs TrainingPlayers.cs
 msgid "Today"
 msgstr "Vandaag"
 
@@ -4850,6 +4876,11 @@ msgstr "Gestopt"
 msgid "Country"
 msgstr "Land"
 
+#. Column title
+#: AgreedPage.cs ContractPage.cs PersonJoin.cs PersonPage.cs PersonTalks.cs PlayerCareer.cs PlusBids.cs
+msgid "Release clause"
+msgstr "Afkoopclausule"
+
 #: PlayerCareer.cs
 msgid ", in-game leader"
 msgstr ", IGL"
@@ -5260,6 +5291,2431 @@ msgstr "Als je wint"
 #: Plugin.cs
 msgid "If you lose"
 msgstr "Als je verliest"
+
+#. Title of a window
+#: AgreedPage.cs PersonMail.cs PersonSettlement.cs
+msgid "Agreed terms"
+msgstr "Afspraken"
+
+#. {0} = bid.To?.Name ?? T("Another club")
+#: AgreedPage.cs
+msgid "{0} asks for an <b>option to buy</b>."
+msgstr "{0} vraagt om een <b>koopoptie</b>."
+
+#: AgreedPage.cs
+msgid "Another club"
+msgstr "Een andere club"
+
+#: AgreedPage.cs
+msgid "Loan bid"
+msgstr "Huurbod"
+
+#: AgreedPage.cs PersonMail.cs
+msgid "Open email"
+msgstr "E-mail openen"
+
+#. {0} = missing
+#: AgreedPage.cs
+msgid "<b>1 map</b> short of the promise."
+msgid_plural "<b>{0} maps</b> short of the promise."
+msgstr[0] "<b>{0} map</b> te weinig voor de belofte."
+msgstr[1] "<b>{0} maps</b> te weinig voor de belofte."
+
+#. {0} = Day(end)
+#: AgreedPage.cs
+msgid "Warned about the <b>promised place</b>. Decision on {0}."
+msgstr "Gewaarschuwd over de <b>beloofde plek</b>. Beslissing op {0}."
+
+#: AgreedPage.cs
+msgid "Warned"
+msgstr "Waarschuwt"
+
+#. Button, at most 28 letters
+#: AgreedPage.cs PlusPlaces.cs
+msgid "Settle it"
+msgstr "Afkopen"
+
+#. {0} = DataTeams.Get(bid.Buyer)?.Name ?? T("Another club"), {1} = Day(bid.Until)
+#: AgreedPage.cs
+msgid "<b>{0}</b> met the clause. Decision on {1}."
+msgstr "<b>{0}</b> heeft de clausule geactiveerd. Beslissing op {1}."
+
+#: AgreedPage.cs
+msgid "Bid"
+msgstr "Bod"
+
+#. {0} = Day(last)
+#: AgreedPage.cs
+msgid "The <b>option to buy</b> ends on {0}."
+msgstr "De <b>koopoptie</b> loopt af op {0}."
+
+#. Button, at most 28 letters
+#: AgreedPage.cs PlusLoans.cs
+msgid "Buy"
+msgstr "Kopen"
+
+#: AgreedPage.cs
+msgid "The clause is below the <b>market value</b>."
+msgstr "De clausule ligt onder de <b>marktwaarde</b>."
+
+#: AgreedPage.cs
+msgid "Clause low"
+msgstr "Te laag"
+
+#. Explanation
+#: AgreedPage.cs
+msgid "QP Contracts is off. What was agreed rests until you switch it on again."
+msgstr "QP Contracten staat uit. De afspraken zijn gepauzeerd tot je het weer aanzet."
+
+#. Explanation
+#: AgreedPage.cs
+msgid "Nobody at your club has extra terms. You can agree on them on the page for a contract offer."
+msgstr "Niemand bij je club heeft extra voorwaarden. Je kunt ze afspreken op de pagina “Contractaanbod”."
+
+#: AgreedPage.cs
+msgid "Needs attention"
+msgstr "Vraagt aandacht"
+
+#: AgreedPage.cs CorePage.cs
+msgid "Squad"
+msgstr "Selectie"
+
+#. {0} = player.Nick
+#: AgreedPage.cs
+msgid "Maps for {0}"
+msgstr "Maps voor {0}"
+
+#. {0} = player.Nick
+#: AgreedPage.cs
+msgid "Bid for {0}"
+msgstr "Bod op {0}"
+
+#. {0} = player.Nick
+#: AgreedPage.cs
+msgid "Option on {0}"
+msgstr "Koopoptie: {0}"
+
+#. {0} = dates.Count - MostDates
+#: AgreedPage.cs
+msgid "and 1 more date"
+msgid_plural "and {0} more dates"
+msgstr[0] "en nog {0} datum"
+msgstr[1] "en nog {0} data"
+
+#. {0} = tournament.Name
+#: AgreedPage.cs
+msgid "Title bonuses, {0}"
+msgstr "Titelbonussen, {0}"
+
+#: AgreedPage.cs ContractPage.cs CorePage.cs
+msgid "Operating budget"
+msgstr "Bedrijfsbudget"
+
+#. {0} = string.Join(", ", parts)
+#: AgreedPage.cs
+msgid "Switched off and resting: {0}"
+msgstr "Uitgezet en gepauzeerd: {0}"
+
+#. Column title
+#. Title of a window
+#: AgreedPage.cs ContractPage.cs CorePage.cs PersonTalks.cs PlusPlaces.cs
+msgid "Promised place"
+msgstr "Beloofde plek"
+
+#. Column title
+#: AgreedPage.cs
+msgid "Contract until"
+msgstr "Contract tot"
+
+#. {0} = role
+#: AgreedPage.cs
+msgid "{0}, on loan"
+msgstr "{0}, gehuurd"
+
+#. {0} = role
+#: AgreedPage.cs
+msgid "{0}, academy"
+msgstr "{0}, academie"
+
+#: AgreedPage.cs
+msgid "resting"
+msgstr "gepauzeerd"
+
+#. {0} = maps.Played, {1} = maps.Of
+#. {0} = m.Played, {1} = m.Maps
+#: AgreedPage.cs PersonMail.cs
+msgid "{0} of {1} maps"
+msgstr "{0} van {1} maps"
+
+#. {0} = ValueOf(player)
+#: AgreedPage.cs
+msgid "value {0}"
+msgstr "waarde {0}"
+
+#. {0} = club.Name
+#: AgreedPage.cs
+msgid "On loan from {0}"
+msgstr "Gehuurd van {0}"
+
+#: AgreedPage.cs
+msgid "Contract"
+msgstr "Contract"
+
+#. Title of a window
+#: AgreedPage.cs ContractPage.cs PlusLoans.cs
+msgid "Option to buy"
+msgstr "Koopoptie"
+
+#. Button, at most 28 letters
+#: AgreedPage.cs PlusLoans.cs
+msgid "Don't buy"
+msgstr "Niet kopen"
+
+#. Button, at most 28 letters
+#: AgreedPage.cs PersonMail.cs
+msgid "New contract"
+msgstr "Nieuw contract"
+
+#: AgreedPage.cs
+msgid "Wage a month"
+msgstr "Salaris per maand"
+
+#: AgreedPage.cs
+msgid "Signing bonus, paid"
+msgstr "Tekenbonus, betaald"
+
+#: AgreedPage.cs PlusTerms.cs
+msgid "Signing bonus"
+msgstr "Tekenbonus"
+
+#: AgreedPage.cs PlusTerms.cs
+msgid "Title bonus, tier 1 win"
+msgstr "Titelbonus, tier 1-zege"
+
+#: AgreedPage.cs
+msgid "Switched off"
+msgstr "Uitgezet"
+
+#: AgreedPage.cs ContractPage.cs PersonTalks.cs
+msgid "Decision"
+msgstr "Beslissing"
+
+#: AgreedPage.cs
+msgid "Usable from"
+msgstr "Te gebruiken vanaf"
+
+#: AgreedPage.cs
+msgid "Usable since"
+msgstr "Te gebruiken sinds"
+
+#: AgreedPage.cs
+msgid "Maps since the warning"
+msgstr "Maps sinds de waarschuwing"
+
+#: AgreedPage.cs
+msgid "Maps, last 8 weeks"
+msgstr "Maps, laatste 8 weken"
+
+#: AgreedPage.cs
+msgid "none yet"
+msgstr "nog geen"
+
+#: AgreedPage.cs
+msgid "Maps promised"
+msgstr "Beloofde maps"
+
+#: AgreedPage.cs
+msgid "Time until"
+msgstr "Tijd tot"
+
+#: AgreedPage.cs
+msgid "Clause if broken"
+msgstr "Clausule bij breuk"
+
+#: AgreedPage.cs ContractPage.cs PlusLoans.cs
+msgid "Price to buy"
+msgstr "Koopprijs"
+
+#: AgreedPage.cs
+msgid "Last day"
+msgstr "Laatste dag"
+
+#: AgreedPage.cs ContractPage.cs
+msgid "Contract if you buy"
+msgstr "Contract bij aankoop"
+
+#. {0} = PlusNumbers.OptionMonths, {1} = PlusLoans.WageFor(member.Player.Contract.Salary)
+#. {0} = PlusNumbers.OptionMonths, {1} = PlusLoans.WageFor(pay)
+#: AgreedPage.cs ContractPage.cs
+msgid "{0} months at ${1}"
+msgstr "{0} maanden à ${1}"
+
+#: AgreedPage.cs
+msgid "Your choice"
+msgstr "Jouw keuze"
+
+#: AgreedPage.cs PlusLoans.cs
+msgid "Fee for you"
+msgstr "Bedrag voor jou"
+
+#. {0} = player.Nick
+#: ContractPage.cs
+msgid "Contract offer for {0}"
+msgstr "Contractaanbod voor {0}"
+
+#: ContractPage.cs
+msgid "Contract offer"
+msgstr "Contractaanbod"
+
+#. Explanation
+#: ContractPage.cs
+msgid "There is no open contract offer here now."
+msgstr "Er staat hier nu geen contractaanbod open."
+
+#: ContractPage.cs
+msgid "The contract"
+msgstr "Het contract"
+
+#. {0} = _player.Nick
+#: ContractPage.cs
+msgid "{0} wants at least"
+msgstr "Minimale duur voor {0}"
+
+#. {0} = least
+#. {0} = form.Months
+#. {0} = PlusNumbers.OptionMonths
+#. {0} = months
+#: ContractPage.cs PersonTalks.cs
+msgid "{0} months"
+msgstr "{0} maanden"
+
+#: ContractPage.cs
+msgid "Agreed fee"
+msgstr "Afgesproken transfersom"
+
+#: ContractPage.cs
+msgid "Wage per month"
+msgstr "Salaris per maand"
+
+#: ContractPage.cs
+msgid "Length in months"
+msgstr "Duur in maanden"
+
+#. {0} = form.MinMonths, {1} = form.MaxMonths
+#. {0} = Amount(before), {1} = Amount(after)
+#: ContractPage.cs Summary.cs
+msgid "{0} to {1}"
+msgstr "{0} → {1}"
+
+#. Heading
+#: ContractPage.cs QualityPlus.cs
+msgid "Terms"
+msgstr "Voorwaarden"
+
+#: ContractPage.cs CorePage.cs PlusLoans.cs
+msgid "No"
+msgstr "Nee"
+
+#: ContractPage.cs CorePage.cs PlusLoans.cs
+msgid "Yes"
+msgstr "Ja"
+
+#. {0} = StaticEngine.FormatNumber(value), {1} = StaticEngine.FormatNumber(PlusClauses.Most(value))
+#: ContractPage.cs
+msgid "${0} to ${1}"
+msgstr "${0} tot ${1}"
+
+#: ContractPage.cs
+msgid "1 to 4 times value"
+msgstr "1 tot 4 keer de waarde"
+
+#. {0} = _player.Nick
+#: ContractPage.cs
+msgid "{0} asks"
+msgstr "Vraag van {0}"
+
+#: ContractPage.cs
+msgid "No maps are promised at the academy."
+msgstr "Bij de academie worden geen maps beloofd."
+
+#. {0} = left, {1} = PlusNumbers.MostStarters
+#: ContractPage.cs
+msgid "1 of {0} promised starts is left."
+msgid_plural "{0} of {1} promised starts are left."
+msgstr[0] "{0} van {1} beloofde basisplekken is nog vrij."
+msgstr[1] "{0} van {1} beloofde basisplekken zijn nog vrij."
+
+#: ContractPage.cs
+msgid "They already have a promised starting place."
+msgstr "Deze speler heeft al een beloofde basisplek."
+
+#. {0} = most
+#: ContractPage.cs
+msgid "up to ${0}"
+msgstr "tot ${0}"
+
+#: ContractPage.cs
+msgid "type a wage first"
+msgstr "vul eerst salaris in"
+
+#: ContractPage.cs
+msgid "Nobody has this job."
+msgstr "Niemand heeft deze functie."
+
+#: ContractPage.cs
+msgid "Lawyer"
+msgstr "Advocaat"
+
+#. {0} = starters
+#: ContractPage.cs
+msgid "Starter isn't possible: {0} others are promised a start."
+msgstr "Basisplek kan niet: aan {0} anderen is al een basisplek beloofd."
+
+#: ContractPage.cs
+msgid "Choose a release clause between 1 and 4 times market value, or leave it blank."
+msgstr "Kies een afkoopclausule tussen 1 en 4 keer de marktwaarde, of laat het veld leeg."
+
+#. {0} = T(term.Name), {1} = term.Most(Asked(form))
+#: ContractPage.cs
+msgid "{0}: ${1} is the most."
+msgstr "{0}: ${1} is het maximum."
+
+#. {0} = bonus
+#: ContractPage.cs
+msgid "The operating budget can't pay a signing bonus of ${0}."
+msgstr "Het bedrijfsbudget kan geen tekenbonus van ${0} betalen."
+
+#. {0} = fee
+#: ContractPage.cs
+msgid "The transfer budget can't pay the loan fee and ${0} for the option to buy."
+msgstr "Het transferbudget kan de huursom en ${0} voor de koopoptie niet betalen."
+
+#: ContractPage.cs
+msgid "With this contract"
+msgstr "Met dit contract"
+
+#. {0} = months
+#: ContractPage.cs
+msgid "{0} months of wages and the signing bonus"
+msgstr "{0} maandsalarissen en de tekenbonus"
+
+#. {0} = months
+#: ContractPage.cs PersonTalks.cs
+msgid "{0} months of wages"
+msgstr "{0} maandsalarissen"
+
+#: ContractPage.cs
+msgid "Fee for the option"
+msgstr "Bedrag voor de optie"
+
+#: ContractPage.cs
+msgid "You pay the fee with the loan fee, from the transfer budget, and never get it back. A letter asks you 30 days before the end of the loan."
+msgstr "Je betaalt het bedrag samen met de huursom uit het transferbudget en krijgt het nooit terug. 30 dagen voor het einde van de huur krijg je een e-mail met de vraag."
+
+#: ContractPage.cs
+msgid "If you win a Major"
+msgstr "Als je een Major wint"
+
+#: ContractPage.cs
+msgid "If you win a tier 1 tournament"
+msgstr "Als je een tier 1-toernooi wint"
+
+#: ContractPage.cs
+msgid "If you win a tier 2 tournament"
+msgstr "Als je een tier 2-toernooi wint"
+
+#. {0} = PlusTerms.TitleFor(tier, title)
+#: ContractPage.cs
+msgid "${0} each time"
+msgstr "${0} per keer"
+
+#. {0} = _player.Nick
+#: ContractPage.cs
+msgid "What {0} says"
+msgstr "Wat {0} zegt"
+
+#. {0} = wants
+#: ContractPage.cs
+msgid "wants ${0} a month"
+msgstr "wil ${0} per maand"
+
+#: ContractPage.cs
+msgid "Wants a clause or a higher wage"
+msgstr "Wil een clausule of meer salaris"
+
+#: ContractPage.cs
+msgid "Helps a lot"
+msgstr "Helpt veel"
+
+#: ContractPage.cs
+msgid "Helps a little"
+msgstr "Helpt een beetje"
+
+#: ContractPage.cs
+msgid "The fee stays within 1 to 4 times value on signing day. A renewal starts a new 90-day wait only if it beats a rival bid."
+msgstr "De clausule blijft op de tekendag tussen 1 en 4 keer de waarde. Een verlenging start alleen een nieuwe wachttijd van 90 dagen als die een concurrerend bod verslaat."
+
+#. {0} = doubts
+#: ContractPage.cs
+msgid "Your scout: \"{0}\""
+msgstr "Je scout: “{0}”"
+
+#. {0} = _player.Nick
+#: ContractPage.cs
+msgid "The signing bonus stays with {0}, even if you sell."
+msgstr "De tekenbonus blijft bij {0}, ook als je verkoopt."
+
+#: ContractPage.cs PersonTalks.cs
+msgid "The answer comes by email, in the next days."
+msgstr "Het antwoord komt de komende dagen per e-mail."
+
+#: ContractPage.cs PersonTalks.cs
+msgid "Says no, whatever the wage"
+msgstr "Zegt nee, bij elk salaris"
+
+#: ContractPage.cs
+msgid "Wants a much higher wage for it"
+msgstr "Wil er veel meer salaris voor"
+
+#: ContractPage.cs
+msgid "As expected"
+msgstr "Zoals verwacht"
+
+#: ContractPage.cs
+msgid "\"I want to play, not watch.\""
+msgstr "“Ik wil spelen, niet toekijken.”"
+
+#: ContractPage.cs
+msgid "\"I know I would have to earn my place.\""
+msgstr "“Ik weet dat ik mijn plek zou moeten verdienen.”"
+
+#: ContractPage.cs
+msgid "\"An academy is fine for me.\""
+msgstr "“Een academie vind ik prima.”"
+
+#: CoreBuyouts.cs
+msgid "Buying a core"
+msgstr "Een kern kopen"
+
+#: CoreBuyouts.cs
+msgid "In a roster buyout the players have to agree too. Each one who comes gets a moving bonus of two months' wage, and a promise to start if promised places are on. One buyout in 12 months, and you can't sell the players for 180 days."
+msgstr "Bij een selectie-buyout moeten de spelers ook akkoord gaan. Iedereen die komt, krijgt een overstapbonus van twee maandsalarissen en, als “Beloofde plekken” aanstaat, de belofte van een basisplek. Eén buyout per 12 maanden, en je kunt de gekochte spelers 180 dagen niet verkopen."
+
+#. {0} = player.Nick, {1} = seller.Name
+#: CoreBuyouts.cs
+msgid "{0} is no longer at {1}."
+msgstr "{0} zit niet meer bij {1}."
+
+#: CoreBuyouts.cs
+msgid "left the club"
+msgstr "weg bij de club"
+
+#. {0} = player.Nick
+#: CoreBuyouts.cs
+msgid "{0} has agreed to join another club."
+msgstr "{0} heeft al ingestemd met een overstap naar een andere club."
+
+#: CoreBuyouts.cs
+msgid "joining another club"
+msgstr "gaat naar een andere club"
+
+#. {0} = seller.Name, {1} = next
+#: CoreBuyouts.cs
+msgid "{0} said no to your last bid. They take a new one from {1}."
+msgstr "{0} heeft je laatste bod afgewezen. Een nieuw bod kan vanaf {1}."
+
+#. {0} = last.AddMonths(CoreNumbers.BetweenMonths)
+#: CoreBuyouts.cs
+msgid "You can buy one core in 12 months. The next one is possible from {0}."
+msgstr "Je kunt één kern per 12 maanden kopen. De volgende kan vanaf {0}."
+
+#. {0} = players.Count, {1} = PlusNumbers.MostStarters
+#: CoreBuyouts.cs
+msgid "All {0} expect to start, but you can promise only {1} players a start."
+msgstr "Alle {0} verwachten een basisplek, maar je kunt er maar aan {1} spelers een beloven."
+
+#. {0} = names
+#: CoreBuyouts.cs
+msgid "These have that promise already: {0}."
+msgstr "Deze spelers hebben die belofte al: {0}."
+
+#. {0} = bonuses, {1} = Math.Max(0L, budget)
+#: CoreBuyouts.cs
+msgid "The moving bonuses come to ${0}, and the operating budget has only ${1} left for them."
+msgstr "De overstapbonussen komen op ${0}, en in het bedrijfsbudget is er daarvoor nog maar ${1} over."
+
+#. {0} = bonuses, {1} = severance, {2} = Math.Max(0L, budget)
+#: CoreBuyouts.cs
+msgid "The moving bonuses come to ${0} and the severance for the players you release to ${1}, and the operating budget has only ${2} left for both."
+msgstr "De overstapbonussen komen op ${0} en de ontslagvergoedingen voor de spelers die je laat gaan op ${1}, en in het bedrijfsbudget is er voor beide nog maar ${2} over."
+
+#: CoreBuyouts.cs
+msgid "The players could not be asked. No bid went out."
+msgstr "De spelers konden niet worden gevraagd. Er is geen bod verstuurd."
+
+#: CoreBuyouts.cs
+msgid "The players could not be asked. Nobody has moved."
+msgstr "De spelers konden niet worden gevraagd. Niemand is van club veranderd."
+
+#: CoreBuyouts.cs
+msgid "These aren't the players you made the bid for. Nobody has moved."
+msgstr "Dit zijn niet de spelers waarvoor je het bod hebt gedaan. Niemand is van club veranderd."
+
+#. {0} = Bonuses(players)
+#: CoreBuyouts.cs
+msgid "If they come, you pay ${0} in moving bonuses from the operating budget."
+msgstr "Als ze komen, betaal je ${0} aan overstapbonussen uit het bedrijfsbudget."
+
+#. {0} = PersonNumbers.Long, {1} = longer
+#: CoreBuyouts.cs
+msgid "New contracts of {0} months at the same wage: {1}."
+msgstr "Nieuwe contracten van {0} maanden tegen hetzelfde salaris: {1}."
+
+#. Email
+#. {0} = seller.Name
+#: CoreBuyouts.cs
+msgid "The roster buyout from {0} is off"
+msgstr "De selectie-buyout bij {0} gaat niet door"
+
+#. Email
+#. {0} = Emails.Link(seller)
+#: CoreBuyouts.cs
+msgid "Your bid for players of {0} has ended. Nobody moves and nothing is paid."
+msgstr "Je bod op spelers van {0} is beëindigd. Niemand verandert van club en er wordt niets betaald."
+
+#. {0} = sum
+#: CoreBuyouts.cs
+msgid "Moving bonuses paid: ${0}."
+msgstr "Betaalde overstapbonussen: ${0}."
+
+#. {0} = player!.Nick
+#: CoreBuyouts.cs
+msgid "Moving bonus for {0}"
+msgstr "Overstapbonus voor {0}"
+
+#. {0} = player.Nick, {1} = GlobalValues.DataTeam.ERS, {2} = seller.ERS
+#: CoreCharacter.cs
+msgid "{0} doesn't want to join a club of our rank: {1} ranking points against {2}."
+msgstr "{0} wil niet naar een club van ons niveau op de ranglijst: {1} ranglijstpunten tegen {2}."
+
+#: CoreCharacter.cs
+msgid "too few points"
+msgstr "te weinig punten"
+
+#. {0} = player.Nick, {1} = seller.Name, {2} = there, {3} = left
+#: CoreCharacter.cs
+msgid "{0} has been at {1} for {2} months, has {3} months left and wants to stay."
+msgstr "{0} zit al {2} maanden bij {1}, heeft nog {3} maanden contract en wil blijven."
+
+#: CoreCharacter.cs
+msgid "wants to stay"
+msgstr "wil blijven"
+
+#. {0} = player.Nick, {1} = PersonNumbers.Long
+#: CoreCharacter.cs
+msgid "{0} wants a contract of {1} months at the same wage."
+msgstr "{0} wil een contract van {1} maanden tegen hetzelfde salaris."
+
+#. {0} = team.Name
+#: CorePage.cs
+msgid "Offer to buy {0}'s core"
+msgstr "Bod op de kern van {0}"
+
+#: CorePage.cs
+msgid "Buy core"
+msgstr "Kern kopen"
+
+#. Explanation
+#: CorePage.cs
+msgid "Buying a core is off. The button on the club's page opens the game's own window."
+msgstr "“Een kern kopen” staat uit. De knop op de pagina van de club opent het venster van het spel zelf."
+
+#: CorePage.cs
+msgid "Their five"
+msgstr "Hun basisvijf"
+
+#. {0} = count, {1} = five.Count, {2} = RosterBuyout.MinPlayers
+#: CorePage.cs
+msgid "{0} of {1} chosen, at least {2}"
+msgstr "{0} van {1} gekozen, minstens {2}"
+
+#: CorePage.cs
+msgid "Not asked"
+msgstr "Niet gevraagd"
+
+#. {0} = answer.Months
+#: CorePage.cs
+msgid "Yes, with a contract of {0} months"
+msgstr "Ja, met een contract van {0} maanden"
+
+#: CorePage.cs
+msgid "Price"
+msgstr "Prijs"
+
+#. {0} = Deal.Money(quote.Price), {1} = _multiplier
+#: CorePage.cs
+msgid "{0}, {1} times their value"
+msgstr "{0}, {1}× hun waarde"
+
+#: CorePage.cs
+msgid "Moving bonuses"
+msgstr "Overstapbonussen"
+
+#: CorePage.cs
+msgid "Their wages a month"
+msgstr "Hun salarissen per maand"
+
+#. {0} = PlusPlaces.NameOf(PlusPlace.Starter)
+#: CorePage.cs
+msgid "{0}, for each of them"
+msgstr "{0}, voor elk van hen"
+
+#. {0} = RosterBuyout.MinPlayers
+#: CorePage.cs
+msgid "Choose at least {0} players."
+msgstr "Kies minstens {0} spelers."
+
+#: CorePage.cs
+msgid "The game doesn't allow this buyout now."
+msgstr "Het spel staat deze buyout nu niet toe."
+
+#. {0} = quote.Price, {1} = Math.Max(0, DataFinances.TransferBudget)
+#: CorePage.cs
+msgid "The price is ${0}, and the transfer budget has only ${1}."
+msgstr "De prijs is ${0}, en in het transferbudget zit maar ${1}."
+
+#. {0} = _seller.Name
+#: CorePage.cs
+msgid "Will {0} sell?"
+msgstr "Wil {0} verkopen?"
+
+#. {0} = RosterBuyoutWillingness.MaxMultiplier
+#: CorePage.cs
+msgid "Price above {0} times their value"
+msgstr "Prijs boven {0}× hun waarde"
+
+#: CorePage.cs
+msgid "The players would all come."
+msgstr "De spelers zouden allemaal komen."
+
+#. {0} = no
+#: CorePage.cs
+msgid "1 of the players says no."
+msgid_plural "{0} of the players say no."
+msgstr[0] "{0} van de spelers zegt nee."
+msgstr[1] "{0} van de spelers zeggen nee."
+
+#. {0} = _seller.Name, {1} = RosterBuyout.ReplyMinDays, {2} = RosterBuyout.ReplyMaxDaysExclusive - 1
+#: CorePage.cs
+msgid "{0} answer in {1} to {2} days, and the players are asked again before the deal is done."
+msgstr "{0} antwoordt binnen {1} tot {2} dagen, en de spelers worden opnieuw gevraagd voordat de deal rond is."
+
+#: CorePage.cs
+msgid "Your bid"
+msgstr "Je bod"
+
+#: CorePage.cs
+msgid "State"
+msgstr "Status"
+
+#: CorePage.cs
+msgid "They said yes. Their letter waits in your mail."
+msgstr "Ze hebben ja gezegd. Hun brief ligt in je Postvak IN."
+
+#: CorePage.cs
+msgid "Answered"
+msgstr "Beantwoord"
+
+#: CorePage.cs
+msgid "Waiting for their answer"
+msgstr "Wachten op hun antwoord"
+
+#. {0} = RosterBuyout.ReplyMinDays, {1} = RosterBuyout.ReplyMaxDaysExclusive - 1
+#: CorePage.cs
+msgid "They answer {0} to {1} days after the bid."
+msgstr "Ze antwoorden {0} tot {1} dagen na het bod."
+
+#: CorePage.cs
+msgid "This bid went out without asking the players, so it is the game's own. Nobody gets a bonus or a promise."
+msgstr "Dit bod is verstuurd zonder de spelers te vragen, dus het is het bod van het spel zelf. Niemand krijgt een bonus of een belofte."
+
+#: CorePage.cs
+msgid "After the deal"
+msgstr "Na de deal"
+
+#. {0} = place, {1} = seller.ERS
+#: CorePage.cs
+msgid "about #{0}, {1} points"
+msgstr "ongeveer #{0}, {1} punten"
+
+#. {0} = seller.ERS
+#. {0} = team.ERS
+#: CorePage.cs
+msgid "{0} points"
+msgstr "{0} punten"
+
+#. {0} = DataTeam.MinERS
+#: CorePage.cs
+msgid "about {0} points"
+msgstr "ongeveer {0} punten"
+
+#: CorePage.cs
+msgid "What happens to the results"
+msgstr "Wat er met de resultaten gebeurt"
+
+#. {0} = mine.Name
+#: CorePage.cs
+msgid "All go to {0}"
+msgstr "Alles gaat naar {0}"
+
+#: CorePage.cs
+msgid "Gone for good"
+msgstr "Voorgoed weg"
+
+#. {0} = mine.Name
+#: CorePage.cs
+msgid "What changes at {0}"
+msgstr "Wat er verandert bij {0}"
+
+#. {0} = now, {1} = team.ERS
+#: CorePage.cs
+msgid "#{0}, {1} points"
+msgstr "#{0}, {1} punten"
+
+#: CorePage.cs
+msgid "With them"
+msgstr "Met hen"
+
+#: CorePage.cs
+msgid "Promised starts"
+msgstr "Beloofde basisplekken"
+
+#: CorePage.cs
+msgid "Released"
+msgstr "Ontslagen"
+
+#. {0} = Nicks(quote.Released.Snapshot()), {1} = Deal.Money(quote.Severance)
+#: CorePage.cs
+msgid "{0}, severance {1}"
+msgstr "{0}, ontslagvergoeding {1}"
+
+#: CorePage.cs
+msgid "Out of the line-up"
+msgstr "Uit de basisvijf"
+
+#: CorePage.cs
+msgid "Sponsors that may follow"
+msgstr "Sponsors die kunnen volgen"
+
+#. {0} = all.Count - MostSponsors
+#: CorePage.cs
+msgid "and 1 more sponsor"
+msgid_plural "and {0} more sponsors"
+msgstr[0] "en nog {0} sponsor"
+msgstr[1] "en nog {0} sponsors"
+
+#: PersonData.cs
+msgid "The dates of this save and its characters differ. QP Personality is resting and its file is unchanged."
+msgstr "De datums van deze save en van de karakters verschillen. QP Persoonlijkheid is gepauzeerd en het bestand blijft ongewijzigd."
+
+#: PersonData.cs
+msgid "This career needs a newer Quality. QP Personality is resting and its file is unchanged."
+msgstr "Deze carrière heeft een nieuwere Quality nodig. QP Persoonlijkheid is gepauzeerd en het bestand blijft ongewijzigd."
+
+#: PersonData.cs
+msgid "Quality couldn't read the characters in this career. QP Personality is resting and its file is unchanged."
+msgstr "Quality kon de karakters in deze carrière niet lezen. QP Persoonlijkheid is gepauzeerd en het bestand blijft ongewijzigd."
+
+#. {0} = price
+#. {0} = wage
+#: PersonDates.cs PersonSettlement.cs
+msgid "Agreed: rotation, ${0} paid."
+msgstr "Afgesproken: rotatie, ${0} betaald."
+
+#. {0} = price
+#: PersonDates.cs
+msgid "Agreed: promise ended, ${0} paid."
+msgstr "Afgesproken: belofte vervallen, ${0} betaald."
+
+#: PersonDates.cs PersonSettlement.cs
+msgid "Agreed: a new contract."
+msgstr "Afgesproken: een nieuw contract."
+
+#. {0} = limit
+#. {0} = _player.TransferCost * PersonNumbers.ClauseLimit
+#: PersonJoin.cs PersonTalks.cs
+msgid "Release clause up to ${0}"
+msgstr "Afkoopclausule tot ${0}"
+
+#. {0} = mate.Nick
+#: PersonJoin.cs
+msgid "{0} as a starter"
+msgstr "Basisplek voor {0}"
+
+#: PersonJoin.cs PersonMail.cs PersonPage.cs PersonTalks.cs
+msgid "A promised starting place"
+msgstr "Een beloofde basisplek"
+
+#: PersonJoin.cs PersonTalks.cs
+msgid "The full wage"
+msgstr "Het volle salaris"
+
+#: PersonJoin.cs PersonTalks.cs
+msgid "changes nothing"
+msgstr "verandert niets"
+
+#: PersonJoin.cs
+msgid "No terms are enough today"
+msgstr "Vandaag zijn geen voorwaarden genoeg"
+
+#. {0} = club.ERS, {1} = DataTeams.Get(player.TeamId).ERS
+#: PersonJoin.cs
+msgid "{0} and {1} points"
+msgstr "{0} en {1} punten"
+
+#: PersonJoin.cs
+msgid "Ask again"
+msgstr "Opnieuw vragen"
+
+#: PersonJoin.cs
+msgid "last 6 contract months"
+msgstr "laatste 6 contractmaanden"
+
+#: PersonJoin.cs
+msgid "Wage with this clause"
+msgstr "Salaris met deze clausule"
+
+#: PersonJoin.cs
+msgid "More wage"
+msgstr "Meer salaris"
+
+#: PersonJoin.cs
+msgid "either"
+msgstr "een van beide"
+
+#: PersonJoin.cs
+msgid "both met"
+msgstr "beide vervuld"
+
+#: PersonJoin.cs
+msgid "both needed"
+msgstr "beide nodig"
+
+#: PersonJoin.cs
+msgid "offered"
+msgstr "geboden"
+
+#: PersonJoin.cs
+msgid "needed"
+msgstr "nodig"
+
+#. {0} = club.Name
+#: PersonJoin.cs
+msgid "To join {0}"
+msgstr "Om naar {0} te komen"
+
+#: PersonJoin.cs PersonTalks.cs
+msgid "promised"
+msgstr "beloofd"
+
+#: PersonJoin.cs
+msgid "not offered"
+msgstr "niet geboden"
+
+#: PersonKept.cs
+msgid "Starting place kept for 26 weeks"
+msgstr "Basisplek 26 weken gehouden"
+
+#: PersonKept.cs
+msgid "Rotation kept for 26 weeks"
+msgstr "Rotatie 26 weken gehouden"
+
+#: PersonKept.cs
+msgid "Helps you once if you miss a deadline"
+msgstr "Helpt 1 keer bij gemiste deadline"
+
+#: PersonMail.cs PlusLoans.cs PlusPlaces.cs StopSkip.cs
+msgid "Skip stopped"
+msgstr "Overslaan gestopt"
+
+#. {0} = m.Played, {1} = m.Maps, {2} = m.Required
+#: PersonMail.cs
+msgid "Starting place not given: {0} of {1} maps, {2} promised"
+msgstr "Basisplek niet gegeven: {0} van {1} maps, {2} beloofd"
+
+#. {0} = m.Played, {1} = m.Maps, {2} = m.Required
+#: PersonMail.cs
+msgid "Rotation: {0} of {1} maps, {2} promised"
+msgstr "Rotatie: {0} van {1} maps, {2} beloofd"
+
+#. {0} = m.Required, {1} = m.Maps
+#: PersonMail.cs
+msgid "World ranking: #{0} to #{1}"
+msgstr "Wereldranglijst: #{0} naar #{1}"
+
+#. {0} = m.Price
+#: PersonMail.cs
+msgid "Offer refused: ${0}"
+msgstr "Bod afgewezen: ${0}"
+
+#: PersonMail.cs PersonRolePage.cs PersonRoles.cs
+msgid "IGL in matches"
+msgstr "IGL in wedstrijden"
+
+#. {0} = DataPlayers.Get(m.Mate)?.Nick
+#: PersonMail.cs
+msgid "Agreed terms: {0}"
+msgstr "Afspraken: {0}"
+
+#: PersonMail.cs
+msgid "Transfer request"
+msgstr "Transferverzoek"
+
+#. {0} = GlobalValues.DataTeam.Name
+#: PersonMail.cs PersonSettlement.cs
+msgid "No new contract at {0}"
+msgstr "Geen nieuw contract bij {0}"
+
+#. {0} = Date(m.Until)
+#: PersonMail.cs
+msgid "Offer open until {0}."
+msgstr "Aanbod geldig tot {0}."
+
+#. {0} = p.Salary, {1} = m.Monthly
+#: PersonMail.cs
+msgid "${0} now, ${1} a month."
+msgstr "${0} nu, ${1} per maand."
+
+#: PersonMail.cs
+msgid "One month's wage"
+msgstr "Eén maandsalaris"
+
+#: PersonMail.cs
+msgid "The agreement was a starting place, and I don't have one."
+msgstr "De afspraak was een basisplaats, en die heb ik niet."
+
+#. {0} = m.Maps, {1} = m.Played, {2} = m.Required
+#: PersonMail.cs
+msgid "The agreement was a starting place. I could have played {0} maps, and I played {1}. It should be {2}."
+msgstr "De afspraak was een basisplaats. Ik had {0} maps kunnen spelen en ik heb er {1} gespeeld. Het zouden er {2} moeten zijn."
+
+#. {0} = m.Maps, {1} = m.Played, {2} = m.Required
+#: PersonMail.cs
+msgid "The agreement was a place in the rotation. I could have played {0} maps, and I played {1}. It should be {2}."
+msgstr "De afspraak was een plek in de rotatie. Ik had {0} maps kunnen spelen en ik heb er {1} gespeeld. Het zouden er {2} moeten zijn."
+
+#. {0} = m.Played, {1} = m.Maps
+#: PersonMail.cs
+msgid "I played {0} of the last {1} maps. I'd like that to change."
+msgstr "Ik heb {0} van de laatste {1} maps gespeeld. Ik wil graag dat dat verandert."
+
+#. {0} = m.Required, {1} = m.Maps
+#: PersonMail.cs
+msgid "We were #{0} in the world a year ago and are #{1} now. I'd like to talk about that."
+msgstr "Een jaar geleden stonden we op plek {0} van de wereldranglijst en nu op plek {1}. Daar wil ik het over hebben."
+
+#. {0} = m.Price
+#: PersonMail.cs
+msgid "You turned down an offer of ${0} for me. I'd like to talk about my contract."
+msgstr "Je hebt een bod van ${0} op mij afgewezen. Ik wil het over mijn contract hebben."
+
+#: PersonMail.cs
+msgid "I was the IGL, and now I'm not. I'd like the role back, or one month's wage."
+msgstr "Ik was de IGL, en nu niet meer. Ik wil die rol terug, of een maandsalaris."
+
+#. {0} = DataPlayers.Get(m.Mate)?.Nick
+#: PersonMail.cs
+msgid "You agreed that {0} would stay. That isn't the case any more."
+msgstr "Je had afgesproken dat {0} zou blijven. Dat is niet meer zo."
+
+#: PersonMail.cs
+msgid "I'd like to talk about my future here."
+msgstr "Ik wil het over mijn toekomst hier hebben."
+
+#. {0} = until
+#: PersonMail.cs
+msgid "We can settle this until {0}."
+msgstr "We kunnen dit nog tot {0} regelen."
+
+#: PersonMail.cs
+msgid "After that I won't sign a new contract here."
+msgstr "Daarna teken ik hier geen nieuw contract meer."
+
+#. {0} = PlusNumbers.CountedDays / Week
+#: PersonMail.cs
+msgid "After that you have {0} more weeks."
+msgstr "Daarna heb je nog {0} weken."
+
+#. {0} = p.Salary
+#: PersonMail.cs
+msgid "After that it costs ${0}."
+msgstr "Daarna kost het ${0}."
+
+#. {0} = reduced
+#: PersonMail.cs
+msgid "My release clause would fall to ${0}."
+msgstr "Mijn afkoopclausule zou dan zakken naar ${0}."
+
+#: PersonMail.cs
+msgid "The deadline has passed."
+msgstr "De deadline is verstreken."
+
+#: PersonMail.cs
+msgid "I won't sign a new contract here."
+msgstr "Ik teken hier geen nieuw contract."
+
+#. {0} = until
+#: PersonMail.cs
+msgid "It can still be put right until {0}."
+msgstr "Het kan nog tot {0} worden rechtgezet."
+
+#. {0} = until, {1} = p.Salary
+#: PersonMail.cs
+msgid "We can still agree until {0}. It costs ${1} now."
+msgstr "We kunnen het nog tot {0} eens worden. Het kost nu ${1}."
+
+#. {0} = m.Monthly
+#: PersonMail.cs
+msgid "My wage would be ${0} a month from then on."
+msgstr "Mijn salaris zou vanaf dan ${0} per maand zijn."
+
+#. {0} = m.Reduced, {1} = m.Clause
+#: PersonMail.cs
+msgid "My release clause is now ${0}, down from ${1}."
+msgstr "Mijn afkoopclausule is nu ${0} in plaats van ${1}."
+
+#. {0} = Date(m.Until)
+#: PersonMail.cs
+msgid "There is something to settle by {0}."
+msgstr "Er is iets te regelen, uiterlijk {0}."
+
+#. {0} = p.Nick, {1} = Date(m.Until)
+#: PersonMail.cs
+msgid "{0}: let's settle this by {1}"
+msgstr "{0}: laten we dit uiterlijk {1} regelen"
+
+#. {0} = p.Nick, {1} = Date(deadline)
+#: PersonMail.cs
+msgid "{0}: the deadline passed on {1}"
+msgstr "{0}: de deadline is op {1} verstreken"
+
+#: PersonMail.cs
+msgid "let's settle this"
+msgstr "laten we dit regelen"
+
+#: PersonMail.cs
+msgid "the deadline passed"
+msgstr "de deadline is verstreken"
+
+#: PersonMail.cs
+msgid "covers as IGL until then"
+msgstr "valt tot dan in als IGL"
+
+#: PersonMail.cs PersonPage.cs
+msgid "After a missed deadline: one month's wage"
+msgstr "Na een gemiste deadline: een maandsalaris"
+
+#: PersonMail.cs PersonPage.cs
+msgid "After a missed deadline: 8 more weeks"
+msgstr "Na een gemiste deadline: nog 8 weken"
+
+#: PersonMail.cs PersonPage.cs
+msgid "After a missed deadline: no new contract here"
+msgstr "Na een gemiste deadline: geen nieuw contract hier"
+
+#. {0} = m.Price
+#: PersonMail.cs
+msgid "Agree a price: ${0}"
+msgstr "Prijs afspreken: ${0}"
+
+#: PersonMail.cs PlusPlaces.cs
+msgid "Starter"
+msgstr "Basisplek"
+
+#. {0} = m.Reduced, {1} = m.Clause
+#: PersonMail.cs
+msgid "Release clause ${0}, was ${1}"
+msgstr "Afkoopclausule ${0}, was ${1}"
+
+#. Button, at most 28 letters
+#: PersonMail.cs PlusPlaces.cs
+msgid "Rotation"
+msgstr "Rotatie"
+
+#. {0} = price, {1} = Date(Today + AgreementDays)
+#: PersonMail.cs
+msgid "${0} until {1}."
+msgstr "${0} tot {1}."
+
+#. {0} = mate.Nick, {1} = Date(Today + AgreementDays)
+#: PersonMail.cs
+msgid "{0} until {1}."
+msgstr "{0} tot {1}."
+
+#. {0} = loan.To?.Name
+#: PersonMail.cs
+msgid "Loan: {0}, starter"
+msgstr "Huur: {0}, basisplek"
+
+#: PersonMail.cs
+msgid "Five places are promised already."
+msgstr "Er zijn al vijf plekken beloofd."
+
+#. {0} = PlusNumbers.StarterMaps, {1} = PlusNumbers.CountedDays / Week
+#: PersonMail.cs
+msgid "{0}% of the maps in the next {1} weeks. No new contract until then."
+msgstr "{0}% van de maps in de komende {1} weken. Tot dan geen nieuw contract."
+
+#. {0} = PlusNumbers.StarterMaps, {1} = PlusNumbers.CountedDays / Week
+#: PersonMail.cs
+msgid "{0}% of the maps in the next {1} weeks."
+msgstr "{0}% van de maps in de komende {1} weken."
+
+#. {0} = PlusNumbers.StarterMaps, {1} = Date(m.Until)
+#: PersonMail.cs
+msgid "{0}% of the maps by {1}."
+msgstr "{0}% van de maps vóór {1}."
+
+#. {0} = p.Salary
+#. {0} = wage
+#. Explanation under an option
+#. {0} = way.Value.Price
+#: PersonMail.cs
+msgid "${0} now."
+msgstr "${0} nu."
+
+#. {0} = PlusNumbers.StarterMaps
+#: PersonMail.cs
+msgid "{0}% of the maps. Nothing to pay."
+msgstr "{0}% van de maps. Niets te betalen."
+
+#. {0} = m.Price, {1} = Date(m.Until)
+#: PersonMail.cs
+msgid "Agreed: a price of ${0} until {1}."
+msgstr "Afgesproken: een prijs van ${0} tot {1}."
+
+#. {0} = DataPlayers.Get(m.Mate)?.Nick, {1} = Date(m.Until)
+#: PersonMail.cs
+msgid "Agreed: {0} stays until {1}."
+msgstr "Afgesproken: {0} blijft tot {1}."
+
+#. {0} = Date(m.Until)
+#: PersonMail.cs
+msgid "Agreed: rotation, checked on {0}."
+msgstr "Afgesproken: rotatie, controle op {0}."
+
+#. {0} = Date(m.Until)
+#: PersonMail.cs
+msgid "Agreed: a starting place, checked on {0}."
+msgstr "Afgesproken: een basisplaats, controle op {0}."
+
+#. Explanation
+#. {0} = LoanWatch.DateOf(p.Contract.EndDate)
+#: PersonMail.cs
+msgid "Agreed: the contract ends on {0}."
+msgstr "Afgesproken: het contract loopt op {0} af."
+
+#. Button, at most 28 letters
+#: PersonMail.cs
+msgid "Keep the contract"
+msgstr "Contract behouden"
+
+#. Button, at most 28 letters
+#: PersonMail.cs Welcome.cs
+msgid "Not now"
+msgstr "Niet nu"
+
+#. Explanation under an option
+#. {0} = LoanWatch.DateOf(p.Contract.EndDate)
+#: PersonMail.cs
+msgid "It ends on {0}, without a new one."
+msgstr "Het loopt op {0} af, zonder nieuw contract."
+
+#. Explanation under an option
+#. {0} = Date(m.Until)
+#: PersonMail.cs
+msgid "You can still answer until {0}."
+msgstr "Je kunt nog tot {0} antwoorden."
+
+#. Button, at most 28 letters
+#: PersonMail.cs
+msgid "Rotation instead"
+msgstr "Toch rotatie"
+
+#. Button, at most 28 letters
+#: PersonMail.cs
+msgid "End the promise"
+msgstr "Belofte beëindigen"
+
+#. Explanation under an option
+#: PersonMail.cs
+msgid "The promise can't be lowered."
+msgstr "De belofte kan niet worden verlaagd."
+
+#. Explanation under an option
+#. {0} = way.Value.Price, {1} = PlusNumbers.RotationMaps
+#: PersonMail.cs
+msgid "${0} now. Then {1}% of the maps count from today."
+msgstr "${0} nu. Daarna telt {1}% van de maps, vanaf vandaag."
+
+#. Button, at most 28 letters
+#: PersonMail.cs
+msgid "You'll get your maps"
+msgstr "Je krijgt je maps"
+
+#. Explanation under an option
+#. {0} = PlusPlaces.ShareOf(m.Place), {1} = Date(m.Until)
+#: PersonMail.cs
+msgid "{0}% of the maps by {1}. Nothing to pay."
+msgstr "{0}% van de maps uiterlijk {1}. Niets te betalen."
+
+#. Button, at most 28 letters
+#: PersonMail.cs
+msgid "Pay one month's wage"
+msgstr "Een maandsalaris betalen"
+
+#. Button, at most 28 letters
+#. {0} = p.Nick
+#: PersonMail.cs
+msgid "Make {0} IGL again"
+msgstr "{0} weer IGL maken"
+
+#. Explanation under an option
+#: PersonMail.cs
+msgid "The role goes back today."
+msgstr "De rol gaat vandaag terug."
+
+#. Button, at most 28 letters
+#: PersonMail.cs
+msgid "Open the player page"
+msgstr "Spelerspagina openen"
+
+#. Explanation under an option
+#: PersonMail.cs
+msgid "Make an offer yourself."
+msgstr "Doe zelf een aanbod."
+
+#. Explanation under an option
+#. {0} = months, {1} = asked
+#: PersonMail.cs
+msgid "{0} months at ${1} a month."
+msgstr "{0} maanden voor ${1} per maand."
+
+#. Button, at most 28 letters
+#: PersonMail.cs
+msgid "You'll start"
+msgstr "Je krijgt een basisplaats"
+
+#. Button, at most 28 letters
+#: PersonMail.cs
+msgid "Keep a team-mate"
+msgstr "Een teamgenoot houden"
+
+#. Button, at most 28 letters
+#. {0} = mate.Nick
+#: PersonMail.cs
+msgid "{0} stays"
+msgstr "{0} blijft"
+
+#. Explanation under an option
+#: PersonMail.cs
+msgid "No team-mate is available."
+msgstr "Er is geen teamgenoot beschikbaar."
+
+#. Explanation under an option
+#. {0} = until
+#: PersonMail.cs
+msgid "Not sold until {0}."
+msgstr "Wordt tot {0} niet verkocht."
+
+#. Button, at most 28 letters
+#: PersonMail.cs
+msgid "Loan as a starter"
+msgstr "Verhuren met basisplaats"
+
+#. Explanation under an option
+#. {0} = clubTo.Name
+#: PersonMail.cs
+msgid "To {0}."
+msgstr "Aan {0}."
+
+#. Explanation under an option
+#: PersonMail.cs
+msgid "No club has asked yet."
+msgstr "Nog geen club heeft erom gevraagd."
+
+#. Button, at most 28 letters
+#: PersonMail.cs
+msgid "Other terms"
+msgstr "Andere voorwaarden"
+
+#. Explanation under an option
+#: PersonMail.cs
+msgid "See the other choices."
+msgstr "Bekijk de andere keuzes."
+
+#. Button, at most 28 letters
+#: PersonMail.cs
+msgid "Agree a price"
+msgstr "Prijs afspreken"
+
+#. Explanation under an option
+#. {0} = price, {1} = p.Nick, {2} = until
+#: PersonMail.cs
+msgid "${0}. The first bid at that price for {1} by {2} is accepted."
+msgstr "${0}. Het eerste bod vanaf dat bedrag op {1}, uiterlijk {2}, wordt geaccepteerd."
+
+#. Explanation under an option
+#. {0} = wage, {1} = PlusNumbers.RotationMaps
+#: PersonMail.cs
+msgid "${0} now. Then {1}% of the maps."
+msgstr "${0} nu. Daarna {1}% van de maps."
+
+#: PersonPage.cs
+msgid "In this career"
+msgstr "In deze carrière"
+
+#: PersonPage.cs
+msgid "Show"
+msgstr "Tonen"
+
+#: PersonPage.cs
+msgid "Hidden"
+msgstr "Verborgen"
+
+#: PersonPage.cs
+msgid "Undo neutral"
+msgstr "Neutraal ongedaan maken"
+
+#: PersonPage.cs
+msgid "Set to neutral"
+msgstr "Op neutraal zetten"
+
+#. {0} = player.Nick
+#: PersonPage.cs
+msgid "Set {0} to neutral?"
+msgstr "{0} op neutraal zetten?"
+
+#: PersonPage.cs
+msgid "From now on the ordinary rules apply to every new question."
+msgstr "Vanaf nu gelden bij elke nieuwe vraag de gewone regels."
+
+#. {0} = date
+#: PersonPage.cs
+msgid "The answer of {0} stays until this matter is closed."
+msgstr "Het antwoord van {0} blijft tot deze kwestie is afgesloten."
+
+#: PersonPage.cs
+msgid "Hide"
+msgstr "Verbergen"
+
+#: PersonPage.cs
+msgid "All entries"
+msgstr "Alle vermeldingen"
+
+#: PersonPage.cs
+msgid "Terms: not known yet"
+msgstr "Voorwaarden: nog niet bekend"
+
+#: PersonPage.cs
+msgid "Known when contract talks open"
+msgstr "Bekend bij contractgesprekken"
+
+#: PersonPage.cs
+msgid "Contract length: not known yet"
+msgstr "Contractduur: nog niet bekend"
+
+#: PersonPage.cs
+msgid "After a missed deadline: not known yet"
+msgstr "Na een gemiste deadline: nog niet bekend"
+
+#: PersonPage.cs
+msgid "Known when a place is promised"
+msgstr "Bekend als je een plek belooft"
+
+#: PersonPage.cs
+msgid "Roles: not known yet"
+msgstr "Rollen: nog niet bekend"
+
+#: PersonPage.cs
+msgid "Known when asked about a role"
+msgstr "Bekend bij een vraag over een rol"
+
+#: PersonPage.cs
+msgid "Contract length: short term"
+msgstr "Contractduur: korte termijn"
+
+#: PersonPage.cs
+msgid "Contract length: long term"
+msgstr "Contractduur: lange termijn"
+
+#: PersonPage.cs
+msgid "IGL in matches: would cover for 90 days"
+msgstr "IGL in wedstrijden: zou 90 dagen invallen"
+
+#: PersonPage.cs
+msgid "Would consider leading the academy team"
+msgstr "Zou het leiden van het academieteam overwegen"
+
+#: PersonPage.cs
+msgid "Contract length: ordinary rules"
+msgstr "Contractduur: gewone regels"
+
+#: PersonPage.cs
+msgid "Terms: ordinary rules"
+msgstr "Voorwaarden: gewone regels"
+
+#: PersonPage.cs
+msgid "Roles: ordinary rules"
+msgstr "Rollen: gewone regels"
+
+#. {0} = day
+#: PersonPage.cs
+msgid "Known since {0}"
+msgstr "Bekend sinds {0}"
+
+#: PersonRolePage.cs
+msgid "Roles"
+msgstr "Rollen"
+
+#: PersonRolePage.cs PersonRoles.cs PersonTalks.cs
+msgid "Lead the academy team"
+msgstr "Het academieteam leiden"
+
+#. {0} = Date(member.CoverUntil)
+#. {0} = Date(CoverEnd(club!, player))
+#: PersonRoles.cs
+msgid "Covers as IGL until {0}."
+msgstr "Valt in als IGL tot {0}."
+
+#: PersonRoles.cs
+msgid "Nobody else in the starting five would do it."
+msgstr "Niemand anders uit de basisvijf wilde het doen."
+
+#. {0} = next.Nick
+#: PersonRoles.cs
+msgid "Then {0} has the role."
+msgstr "Daarna heeft {0} de rol."
+
+#. {0} = next.Nick
+#: PersonRoles.cs
+msgid "The 90 days as IGL are over. {0} has the role."
+msgstr "De 90 dagen als IGL zijn voorbij. {0} heeft de rol."
+
+#. Email
+#. {0} = p.Nick, {1} = Date(Today)
+#: PersonRoles.cs
+msgid "{0}: agreed role, {1}"
+msgstr "{0}: afgesproken rol, {1}"
+
+#. {0} = player.Nick
+#: PersonRoles.cs
+msgid "Make {0} IGL?"
+msgstr "{0} IGL maken?"
+
+#. {0} = day
+#: PersonRoles.cs
+msgid "Not before {0}."
+msgstr "Niet vóór {0}."
+
+#. {0} = now, {1} = then
+#: PersonRoles.cs
+msgid "Team rating {0} to {1}."
+msgstr "Teamrating van {0} naar {1}."
+
+#. {0} = end
+#: PersonRoles.cs
+msgid "Would cover until {0}."
+msgstr "Zou invallen tot {0}."
+
+#. {0} = before.Nick
+#: PersonRoles.cs
+msgid "{0} gives up the role."
+msgstr "{0} staat de rol af."
+
+#. {0} = p.Nick, {1} = from, {2} = TrainingPage.Tag(p.Rating > was ? TrainingPage.Good : TrainingPage.Bad...
+#: PersonRoles.cs
+msgid "{0}: {1} to {2}"
+msgstr "{0}: van {1} naar {2}"
+
+#: PersonRoles.cs
+msgid "Not in this career."
+msgstr "Niet in deze carrière."
+
+#: PersonRoles.cs
+msgid "There is no academy team."
+msgstr "Er is geen academieteam."
+
+#. {0} = other.Nick
+#: PersonRoles.cs
+msgid "{0} has this role."
+msgstr "{0} heeft deze rol."
+
+#: PersonRoles.cs
+msgid "The agreed terms come first."
+msgstr "Eerst moeten de afgesproken voorwaarden zijn afgehandeld."
+
+#: PersonRoles.cs
+msgid "Not during a loan."
+msgstr "Niet tijdens een huurperiode."
+
+#: PersonRoles.cs
+msgid "Only after 30 days on the bench or with 6 months left."
+msgstr "Alleen na 30 dagen op de bank of met nog hooguit 6 maanden contract."
+
+#: PersonRoles.cs
+msgid "The academy team is full."
+msgstr "Het academieteam is vol."
+
+#. {0} = (long)months * wage, {1} = months, {2} = (long)Math.Min(months, MonthsLeft(player)) * player.Salary
+#: PersonRoles.cs
+msgid "${0} for {1} months, of which ${2} is owed already. One academy place."
+msgstr "${0} voor {1} maanden, waarvan je ${2} al verschuldigd bent. Eén plek in de academie."
+
+#. {0} = talent
+#: PersonRoles.cs
+msgid "{0} waits 16 weeks for maps instead of 8."
+msgstr "{0} wacht 16 weken op maps in plaats van 8."
+
+#. {0} = player.Salary
+#: PersonRoles.cs
+msgid "The agreement to lead the academy team has ended. The wage is ${0} a month."
+msgstr "De afspraak om het academieteam te leiden is beëindigd. Het salaris is ${0} per maand."
+
+#: PersonRoles.cs
+msgid "The promised starting place is back."
+msgstr "De beloofde basisplek geldt weer."
+
+#: PersonRoles.cs
+msgid "The promised place in the rotation is back."
+msgstr "De beloofde plek in de rotatie geldt weer."
+
+#: PersonRoles.cs
+msgid "Ask"
+msgstr "Vragen"
+
+#: PersonRoles.cs
+msgid "IGL in matches: only from the starting five."
+msgstr "IGL in wedstrijden: alleen uit de basisvijf."
+
+#: PersonRoles.cs
+msgid "Is the IGL."
+msgstr "Is de IGL."
+
+#: PersonRoles.cs
+msgid "Appoint"
+msgstr "Aanstellen"
+
+#. {0} = day
+#: PersonRoles.cs
+msgid "IGL in matches: not before {0}."
+msgstr "IGL in wedstrijden: niet vóór {0}."
+
+#: PersonRoles.cs
+msgid "Would cover for 90 days."
+msgstr "Zou 90 dagen invallen."
+
+#. {0} = now, {1} = then
+#: PersonRoles.cs
+msgid "Would do it. Team rating {0} to {1}."
+msgstr "Zou het doen. Teamrating van {0} naar {1}."
+
+#: PersonRoles.cs
+msgid "Leads the academy team."
+msgstr "Leidt het academieteam."
+
+#: PersonRoles.cs
+msgid "Joins the academy team as soon as there is room."
+msgstr "Gaat naar het academieteam zodra er plek is."
+
+#: PersonRoles.cs
+msgid "The offer for the academy team is out."
+msgstr "Het aanbod voor het academieteam is verstuurd."
+
+#: PersonRoles.cs
+msgid "Is at the academy already."
+msgstr "Zit al in de academie."
+
+#. {0} = months, {1} = wage
+#: PersonRoles.cs
+msgid "Academy team: {0} months for ${1} a month."
+msgstr "Academieteam: {0} maanden voor ${1} per maand."
+
+#: PersonRoles.cs
+msgid "Offer"
+msgstr "Bod"
+
+#. {0} = DataPlayers.Get(agreed)?.Nick
+#: PersonRoles.cs
+msgid "Rotation, while {0} stays."
+msgstr "Rotatie, zolang {0} blijft."
+
+#. {0} = talent.Nick
+#: PersonRoles.cs
+msgid "Rotation, so that {0} starts"
+msgstr "Rotatie, zodat {0} in de basis staat"
+
+#. {0} = player.Nick, {1} = talent.Nick
+#: PersonRoles.cs
+msgid "{0} keeps the same wage. If {1} leaves, the promised starting place is back."
+msgstr "{0} houdt hetzelfde salaris. Als {1} vertrekt, geldt de beloofde basisplek weer."
+
+#. {0} = player.Nick, {1} = talent.Nick
+#: PersonRoles.cs
+msgid "{0} keeps the same wage, for as long as {1} stays."
+msgstr "{0} houdt hetzelfde salaris, zolang {1} blijft."
+
+#. {0} = talent.Nick
+#: PersonRoles.cs
+msgid "Same wage, while {0} stays."
+msgstr "Hetzelfde salaris, zolang {0} blijft."
+
+#: PersonRoles.cs
+msgid "Agree"
+msgstr "Akkoord"
+
+#. {0} = talent.Nick
+#: PersonRoles.cs
+msgid "Rotation, so that {0} starts?"
+msgstr "Rotatie, zodat {0} in de basis staat?"
+
+#: PersonRoles.cs
+msgid "Only with a starting place."
+msgstr "Alleen met een basisplek."
+
+#: PersonRoles.cs
+msgid "For 25% more wage."
+msgstr "Voor 25% meer salaris."
+
+#. Name of a page in the menu, at most 22 letters
+#: PersonSettings.cs
+msgid "QP Personality"
+msgstr "QP Persoonlijkheid"
+
+#: PersonSettings.cs
+msgid "Players have a character"
+msgstr "Spelers hebben een karakter"
+
+#. Explanation
+#: PersonSettings.cs
+msgid "Quality Plus has to be on too. QP Contracts can stay off."
+msgstr "Quality Plus moet ook aan staan. QP Contracten mag uit blijven."
+
+#. Explanation
+#: PersonSettings.cs
+msgid "Attributes on a player's page shows what you know. Contract shows the roles of your players from 29."
+msgstr "“Eigenschappen” op de pagina van een speler toont wat je weet. “Contract” toont de rollen van je spelers vanaf 29 jaar."
+
+#. Option in the menu
+#: PersonSettings.cs
+msgid "Who has one"
+msgstr "Wie er een heeft"
+
+#. Choice in the options menu, at most 28 letters
+#: PersonSettings.cs
+msgid "Everybody"
+msgstr "Iedereen"
+
+#. Choice in the options menu, at most 28 letters
+#: PersonSettings.cs
+msgid "Only players the game creates after you switch this on"
+msgstr "Alleen spelers die het spel hierna aanmaakt"
+
+#. Option in the menu
+#: PersonSettings.cs
+msgid "Some can't be won back"
+msgstr "Sommigen zijn niet terug te winnen"
+
+#. Explanation under an option
+#: PersonSettings.cs
+msgid "Off: nobody rules out a new contract for good."
+msgstr "Uit: niemand sluit een nieuw contract voorgoed uit."
+
+#: PersonSettings.cs
+msgid "Show texts about players"
+msgstr "Teksten over spelers tonen"
+
+#: PersonSettings.cs
+msgid "QP Personality keeps the same characters in this career. Players can ask for different terms."
+msgstr "QP Persoonlijkheid houdt dezelfde karakters in deze carrière. Spelers kunnen om andere voorwaarden vragen."
+
+#: PersonSettings.cs
+msgid "QP Personality will rest. The characters and what you have learned stay in this career."
+msgstr "QP Persoonlijkheid wordt gepauzeerd. De karakters en wat je te weten bent gekomen blijven in deze carrière."
+
+#: PersonSettlement.cs
+msgid "Agreed: a loan as a starter."
+msgstr "Afgesproken: een verhuur met basisplaats."
+
+#. {0} = p.Nick
+#. {0} = player.Nick
+#: PersonSettlement.cs PlusPlaces.cs
+msgid "Promised place settled with {0}"
+msgstr "Beloofde plek afgekocht: {0}"
+
+#. {0} = wage
+#: PersonSettlement.cs
+msgid "Agreed: ${0} paid."
+msgstr "Afgesproken: ${0} betaald."
+
+#. {0} = p.Nick
+#: PersonSettlement.cs
+msgid "Agreed: {0} is IGL again."
+msgstr "Afgesproken: {0} is weer IGL."
+
+#: PersonSettlement.cs
+msgid "Agreed: rotation."
+msgstr "Afgesproken: rotatie."
+
+#. {0} = wage
+#: PersonSettlement.cs
+msgid "Agreed: a starting place, ${0} paid."
+msgstr "Afgesproken: een basisplaats, ${0} betaald."
+
+#: PersonSettlement.cs
+msgid "Agreed: a starting place."
+msgstr "Afgesproken: een basisplaats."
+
+#. {0} = player.Nick, {1} = offer.User.Nick, {2} = Date(agreement.Until)
+#: PersonSettlement.cs
+msgid "You promised {0} that {1} stays until {2}."
+msgstr "Je hebt {0} beloofd dat {1} tot {2} blijft."
+
+#. {0} = share
+#: PersonTalks.cs
+msgid "You promise {0}% of the main team's official maps over 8 weeks while available. After a warning you have 4 weeks. Then morale drops and the clause falls by a quarter."
+msgstr "Je belooft {0}% van de officiële maps van het hoofdteam over 8 weken, als de speler beschikbaar is. Na een waarschuwing heb je 4 weken. Daarna daalt het moreel en zakt de clausule met een kwart."
+
+#. {0} = share
+#: PersonTalks.cs
+msgid "You promise {0}% of the main team's official maps, counted over 8 weeks while they are available. If you fall short, you get a warning and 4 weeks. After that their morale drops and they ask to leave."
+msgstr "Je belooft {0}% van de officiële maps van het hoofdteam, geteld over 8 weken waarin de speler beschikbaar is. Kom je tekort, dan krijg je een waarschuwing en 4 weken. Daarna daalt het moreel en volgt een transferverzoek."
+
+#. {0} = PlusPlaces.WayOut(terms, wage, months).Price
+#: PersonTalks.cs
+msgid "After a warning you can settle it once, for up to ${0}."
+msgstr "Na een waarschuwing kun je dit één keer afkopen, voor maximaal ${0}."
+
+#. {0} = PersonNumbers.Long
+#: PersonTalks.cs
+msgid "Contract length: {0} months or more"
+msgstr "Contractduur: {0} maanden of langer"
+
+#. {0} = ask.LastShort
+#: PersonTalks.cs
+msgid "Contract length: {0} months or less"
+msgstr "Contractduur: {0} maanden of korter"
+
+#. {0} = LoanWatch.DateOf(GlobalValues.CurrentDate).AddMonths(PersonNumbers.Lea...
+#: PersonTalks.cs
+msgid "to {0} at most"
+msgstr "uiterlijk tot {0}"
+
+#. {0} = length, {1} = PersonNumbers.LengthMore, {2} = price.Wage
+#: PersonWindow.cs
+msgid "{0}  +{1}  ${2} a month"
+msgstr "{0}  +{1}  ${2} per maand"
+
+#. {0} = length, {1} = price.Wage
+#: PersonWindow.cs
+msgid "{0}  ${1} a month"
+msgstr "{0}  ${1} per maand"
+
+#. {0} = player.Nick
+#: PlusBids.cs
+msgid "Skip stopped. A club met {0}'s release clause. You have 7 days to offer a new contract."
+msgstr "Overslaan gestopt. Een club heeft de afkoopclausule van {0} geactiveerd. Je hebt 7 dagen om een nieuw contract aan te bieden."
+
+#: PlusBids.cs PlusLoans.cs PlusPlaces.cs StopSkip.cs
+msgid "Open page"
+msgstr "Pagina openen"
+
+#. {0} = Emails.Link(buyer), {1} = Emails.Link(player), {2} = price
+#: PlusBids.cs
+msgid "{0} met the release clause for {1} with a bid of ${2}. You cannot decline the fee."
+msgstr "{0} heeft de afkoopclausule van {1} geactiveerd met een bod van ${2}. Je kunt de afkoopsom niet afwijzen."
+
+#. {0} = bid.Until
+#: PlusBids.cs
+msgid "Offer a new contract on the player's page before {0}. Without an offer they go."
+msgstr "Bied vóór {0} een nieuw contract aan op de pagina van de speler. Zonder aanbod volgt een vertrek."
+
+#. {0} = bid.Wage, {1} = PlusPlaces.NameOf(bid.Place)
+#: PlusBids.cs
+msgid "The other club offers ${0} a month ({1})."
+msgstr "De andere club biedt ${0} per maand ({1})."
+
+#. {0} = bid.Wage, {1} = PlusPlaces.NameOf(bid.Place)
+#: PlusBids.cs
+msgid "The other club offers ${0} a month ({1}). Match the wage and place to keep the player."
+msgstr "De andere club biedt ${0} per maand ({1}). Evenaar het salaris en de plek om de speler te houden."
+
+#. {0} = player.Nick, {1} = bid.Until
+#: PlusBids.cs
+msgid "{0} will compare the two offers on {1}."
+msgstr "{0} vergelijkt de twee aanbiedingen op {1}."
+
+#. Email
+#. {0} = player.Nick
+#: PlusBids.cs
+msgid "{0} is staying"
+msgstr "{0} blijft"
+
+#. Email
+#. {0} = player.Nick
+#: PlusBids.cs
+msgid "{0} is leaving"
+msgstr "{0} vertrekt"
+
+#. Email
+#. {0} = Emails.Link(player)
+#: PlusBids.cs
+msgid "{0} chose your new contract."
+msgstr "{0} heeft voor je nieuwe contract gekozen."
+
+#. Email
+#. {0} = Emails.Link(player), {1} = Emails.Link(buyer), {2} = bid.Fee
+#: PlusBids.cs
+msgid "{0} chose {1}. You get ${2} when they move."
+msgstr "{0} heeft voor {1} gekozen. Je krijgt ${2} bij het vertrek."
+
+#. {0} = Emails.Link(player)
+#: PlusBids.cs
+msgid "The move of {0} can no longer go ahead. No release fee was paid."
+msgstr "De overstap van {0} kan niet meer doorgaan. Er is geen afkoopsom betaald."
+
+#: PlusBids.cs
+msgid "Your contract offer is back in ordinary talks."
+msgstr "Je contractaanbod is weer onderdeel van gewone gesprekken."
+
+#: PlusBids.cs
+msgid "Your contract offer has ended."
+msgstr "Je contractaanbod is vervallen."
+
+#. Email
+#. {0} = player.Nick
+#: PlusBids.cs
+msgid "The bid for {0} is closed"
+msgstr "Het bod op {0} is afgehandeld"
+
+#: PlusClauses.cs
+msgid "Release clauses"
+msgstr "Afkoopclausules"
+
+#: PlusClauses.cs
+msgid "A lower price can save wages. After 90 days a club that bids the price goes straight to the player. You have 7 days to offer a new contract. You can use other clubs' clauses too."
+msgstr "Een lagere prijs kan salaris besparen. Na 90 dagen gaat een club die de prijs biedt rechtstreeks naar de speler. Je hebt 7 dagen om een nieuw contract aan te bieden. Jij kunt ook de clausules van andere clubs gebruiken."
+
+#: PlusClauses.cs
+msgid "Cannot decline"
+msgstr "Niet af te wijzen"
+
+#: PlusClauses.cs
+msgid "No talks with their club"
+msgstr "Zonder clubgesprek"
+
+#: PlusClauses.cs
+msgid "Clause rests"
+msgstr "Clausule gepauzeerd"
+
+#. {0} = bid.Until
+#: PlusClauses.cs
+msgid "Offer a new contract before {0}."
+msgstr "Bied vóór {0} een nieuw contract aan."
+
+#: PlusContracts.cs
+msgid "This career needs a newer Quality. Quality Plus is resting and its file is unchanged."
+msgstr "Deze carrière heeft een nieuwere Quality nodig. Quality Plus is gepauzeerd en het bestand blijft ongewijzigd."
+
+#: PlusContracts.cs
+msgid "The extra terms in this career are damaged. Quality Plus is resting and its file is unchanged."
+msgstr "De extra voorwaarden in deze carrière zijn beschadigd. Quality Plus is gepauzeerd en het bestand blijft ongewijzigd."
+
+#. {0} = ended
+#: PlusContracts.cs
+msgid "Terms of 1 player ended while Quality was off."
+msgid_plural "Terms of {0} players ended while Quality was off."
+msgstr[0] "Bij {0} speler zijn extra voorwaarden geëindigd terwijl Quality uit stond."
+msgstr[1] "Bij {0} spelers zijn extra voorwaarden geëindigd terwijl Quality uit stond."
+
+#. {0} = names
+#: PlusContracts.cs
+msgid "Extra terms ended: {0}. The contract or deal they belonged to is gone."
+msgstr "Extra voorwaarden beëindigd: {0}. Het bijbehorende contract of de deal bestaat niet meer."
+
+#: PlusLoans.cs
+msgid "Loan options"
+msgstr "Huuropties"
+
+#: PlusLoans.cs
+msgid "A loan can come with a fixed price to buy the player at the end. The option costs a fee that is never returned. A letter asks you 30 days before the end, and without an answer the player goes back. Other clubs can ask for an option on your players too."
+msgstr "Een huur kan een vaste prijs bevatten om de speler aan het einde te kopen. De optie kost een bedrag dat nooit wordt terugbetaald. 30 dagen voor het einde krijg je een e-mail met de vraag, en zonder antwoord gaat de speler terug. Andere clubs kunnen ook om een optie op jouw spelers vragen."
+
+#. {0} = Emails.Link(buyer), {1} = price, {2} = fee
+#: PlusLoans.cs
+msgid "{0} would also like an option to buy at the end of the loan, for ${1}. They pay ${2} for it, which you keep. You choose on the page for the offer. If you only accept the loan, there is no option."
+msgstr "{0} wil ook graag een koopoptie aan het einde van de huur, voor ${1}. Ze betalen daarvoor ${2}, die jij houdt. Je kiest op de pagina van het aanbod. Accepteer je alleen de huur, dan is er geen optie."
+
+#. {0} = Emails.Link(owner), {1} = Emails.Link(player)
+#: PlusLoans.cs
+msgid "{0} won't give an option to buy {1}."
+msgstr "{0} geeft geen koopoptie op {1}."
+
+#. {0} = price, {1} = fee
+#: PlusLoans.cs
+msgid "They agree to an option to buy for ${0}. It costs ${1}, paid with the loan fee."
+msgstr "Ze gaan akkoord met een koopoptie voor ${0}. Die kost ${1}, te betalen met de huursom."
+
+#. {0} = price, {1} = fee
+#: PlusLoans.cs
+msgid "For an option to buy they want a price of ${0}. It would cost ${1}, paid with the loan fee."
+msgstr "Voor een koopoptie willen ze een prijs van ${0}. Die zou ${1} kosten, te betalen met de huursom."
+
+#. {0} = price, {1} = fee
+#: PlusLoans.cs
+msgid "They also offer you an option to buy at the end of the loan, for ${0}. It would cost ${1}, paid with the loan fee."
+msgstr "Ze bieden je ook een koopoptie aan het einde van de huur aan, voor ${0}. Die zou ${1} kosten, te betalen met de huursom."
+
+#: PlusLoans.cs
+msgid "The player has announced their retirement."
+msgstr "De speler heeft het afscheid al aangekondigd."
+
+#: PlusLoans.cs
+msgid "No club gives an option on its two best players."
+msgstr "Geen club geeft een optie op de eigen twee beste spelers."
+
+#: PlusLoans.cs
+msgid "With Yes they can buy the player on the last day of the loan for this price. They pay you 10% of it on the first day, which you keep. With No they still borrow the player."
+msgstr "Bij Ja kunnen ze de speler op de laatste dag van de huur voor deze prijs kopen. Ze betalen je op de eerste dag 10% ervan, die je houdt. Bij Nee huren ze de speler toch."
+
+#: PlusLoans.cs
+msgid "With Yes you can buy the player on the last day of the loan for a fixed price. The club says in its answer whether it agrees."
+msgstr "Bij Ja kun je de speler op de laatste dag van de huur voor een vaste prijs kopen. De club zegt in het antwoord of ze akkoord gaat."
+
+#: PlusLoans.cs
+msgid "Between 100 and 150% of today's market value. Leave it blank to have the club name its price."
+msgstr "Tussen 100 en 150% van de marktwaarde van vandaag. Laat leeg om de club een prijs te laten noemen."
+
+#: PlusLoans.cs
+msgid "Fee for it"
+msgstr "Bedrag ervoor"
+
+#: PlusLoans.cs
+msgid "10% of the price to buy. It comes on the first day, and you keep it."
+msgstr "10% van de koopprijs. Het komt op de eerste dag en je houdt het."
+
+#: PlusLoans.cs
+msgid "10% of the price to buy. You pay it on the first day with the loan fee, from the transfer budget, and never get it back."
+msgstr "10% van de koopprijs. Je betaalt het op de eerste dag samen met de huursom uit het transferbudget en krijgt het nooit terug."
+
+#. {0} = player.Nick
+#: PlusLoans.cs
+msgid "No option to buy {0}"
+msgstr "Geen koopoptie: {0}"
+
+#. {0} = Emails.Link(player), {1} = PlusNumbers.OptionFeeDays
+#: PlusLoans.cs
+msgid "The fee for the option to buy {0} wasn't paid within {1} days of the loan's first day. The loan goes on without it."
+msgstr "Het bedrag voor de koopoptie op {0} is niet binnen {1} dagen na de eerste dag van de huur betaald. De huur gaat zonder optie door."
+
+#. {0} = fee, {1} = Emails.Link(player)
+#: PlusLoans.cs
+msgid "The transfer budget couldn't pay ${0} for the option to buy {1}. The loan goes on without it."
+msgstr "Het transferbudget kon ${0} voor de koopoptie op {1} niet betalen. De huur gaat zonder optie door."
+
+#. {0} = Emails.Link(borrower), {1} = fee, {2} = Emails.Link(player)
+#: PlusLoans.cs
+msgid "{0} couldn't pay ${1} for the option to buy {2}. The loan goes on without it."
+msgstr "{0} kon ${1} voor de koopoptie op {2} niet betalen. De huur gaat zonder optie door."
+
+#. {0} = player.Nick
+#: PlusLoans.cs
+msgid "Option to buy {0}"
+msgstr "Koopoptie: {0}"
+
+#. Email
+#. {0} = player.Nick
+#: PlusLoans.cs
+msgid "Do you want to buy {0}?"
+msgstr "Wil je {0} kopen?"
+
+#. Email
+#. {0} = Emails.Link(player), {1} = end, {2} = option.Price
+#: PlusLoans.cs
+msgid "The loan of {0} ends on {1}. You have an option to buy for ${2}."
+msgstr "De huur van {0} loopt af op {1}. Je hebt een koopoptie voor ${2}."
+
+#. Email
+#: PlusLoans.cs
+msgid "Without an answer the player goes back. The fee you paid for the option isn't returned."
+msgstr "Zonder antwoord gaat de speler terug. Het bedrag dat je voor de optie hebt betaald, krijg je niet terug."
+
+#. Explanation
+#. {0} = player.Nick, {1} = end
+#: PlusLoans.cs
+msgid "You buy {0} on the last day of the loan, {1}."
+msgstr "Je koopt {0} op de laatste dag van de huur, {1}."
+
+#. Explanation
+#. {0} = terms.Option.Price, {1} = PlusNumbers.OptionMonths, {2} = WageFor(player.Contract.Salary)
+#: PlusLoans.cs
+msgid "${0}, then {1} months at ${2} a month"
+msgstr "${0}, daarna {1} maanden à ${2} per maand"
+
+#. Explanation
+#. {0} = price, {1} = player.Nick, {2} = end
+#: PlusLoans.cs
+msgid "You pay ${0} for {1} on the last day of the loan, {2}."
+msgstr "Je betaalt ${0} voor {1} op de laatste dag van de huur, {2}."
+
+#. Explanation
+#. {0} = PlusNumbers.OptionMonths, {1} = WageFor(player.Contract.Salary)
+#: PlusLoans.cs
+msgid "The new contract runs {0} months at ${1} a month, as agreed at the start."
+msgstr "Het nieuwe contract loopt {0} maanden à ${1} per maand, zoals bij het begin afgesproken."
+
+#. Explanation
+#: PlusLoans.cs
+msgid "The money has to be in the transfer budget on that day. Until then you can change your mind."
+msgstr "Het geld moet die dag in het transferbudget zitten. Tot dan kun je van gedachten veranderen."
+
+#. {0} = ledger.TransferBudget
+#: PlusLoans.cs
+msgid "The transfer budget has only ${0} now."
+msgstr "In het transferbudget zit nu maar ${0}."
+
+#. {0} = player.Nick
+#: PlusLoans.cs
+msgid "The loan of {0} ends soon, and you have an option to buy. Your inbox has the details."
+msgstr "De huur van {0} loopt bijna af en je hebt een koopoptie. De details staan in je Postvak IN."
+
+#: PlusLoans.cs
+msgid "One of the two clubs no longer exists."
+msgstr "Een van de twee clubs bestaat niet meer."
+
+#: PlusLoans.cs
+msgid "The player is retiring."
+msgstr "De speler stopt."
+
+#: PlusLoans.cs
+msgid "The squad has no room."
+msgstr "Er is geen plek in de selectie."
+
+#: PlusLoans.cs
+msgid "The transfer budget is too small."
+msgstr "Het transferbudget is te klein."
+
+#: PlusLoans.cs
+msgid "They decided against it."
+msgstr "Ze hebben besloten het niet te doen."
+
+#. {0} = player.Nick
+#: PlusLoans.cs
+msgid "{0} was not bought"
+msgstr "{0} is niet gekocht"
+
+#. {0} = Emails.Link(player)
+#: PlusLoans.cs
+msgid "You couldn't buy {0} at the end of the loan, so the loan ends as usual."
+msgstr "Je kon {0} aan het einde van de huur niet kopen, dus de huur eindigt gewoon."
+
+#. {0} = Emails.Link(player)
+#: PlusLoans.cs
+msgid "The other club didn't use its option to buy {0}, so the loan ends as usual."
+msgstr "De andere club heeft de koopoptie op {0} niet gebruikt, dus de huur eindigt gewoon."
+
+#: PlusLoans.cs
+msgid "The game refused the contract."
+msgstr "Het spel heeft het contract geweigerd."
+
+#. {0} = player.Nick
+#: PlusLoans.cs
+msgid "{0} bought after the loan"
+msgstr "{0} gekocht na de huur"
+
+#. {0} = player.Nick
+#: PlusLoans.cs
+msgid "{0} sold after the loan"
+msgstr "{0} verkocht na de huur"
+
+#. {0} = player.Nick
+#: PlusLoans.cs
+msgid "{0} stays with you"
+msgstr "{0} blijft bij je"
+
+#. {0} = Emails.Link(player), {1} = Emails.Link(owner), {2} = price, {3} = PlusNumbers.OptionMonths, {4} = player.Contract.Salary
+#: PlusLoans.cs
+msgid "You bought {0} from {1} for ${2}. The new contract runs {3} months at ${4} a month."
+msgstr "Je hebt {0} van {1} gekocht voor ${2}. Het nieuwe contract loopt {3} maanden à ${4} per maand."
+
+#. {0} = player.Nick
+#: PlusLoans.cs
+msgid "{0} was bought"
+msgstr "{0} is gekocht"
+
+#. {0} = Emails.Link(borrower), {1} = Emails.Link(player), {2} = price
+#: PlusLoans.cs
+msgid "{0} used the option to buy {1} at the end of the loan. You get ${2}."
+msgstr "{0} heeft aan het einde van de huur de koopoptie op {1} gebruikt. Je krijgt ${2}."
+
+#: PlusPlaces.cs
+msgid "Promised places"
+msgstr "Beloofde plekken"
+
+#: PlusPlaces.cs
+msgid "Each new contract promises a place in the team. A better place than the player expects lowers the asked wage, a worse one raises it. Quality counts the maps they play, and they warn you before a promise is broken."
+msgstr "Elk nieuw contract belooft een plek in het team. Een betere plek dan verwacht verlaagt de salariseis, een slechtere verhoogt die. Quality telt de gespeelde maps, en er volgt een waarschuwing voordat een belofte wordt gebroken."
+
+#: PlusPlaces.cs
+msgid "No promise"
+msgstr "Geen belofte"
+
+#: PlusPlaces.cs
+msgid "a place in the starting five"
+msgstr "een plek in de basisvijf"
+
+#: PlusPlaces.cs
+msgid "a place in the rotation"
+msgstr "een plek in de rotatie"
+
+#. {0} = PlaceInWords(place), {1} = maps.Of, {2} = maps.Played, {3} = ShareOf(place)
+#: PlusPlaces.cs
+msgid "You promised me {0}. I could have played {1} maps in the last 8 weeks, and I played {2}. It should be {3}%."
+msgstr "Je hebt me {0} beloofd. Ik had de afgelopen 8 weken {1} maps kunnen spelen en ik heb er {2} gespeeld. Het zou {3}% moeten zijn."
+
+#. {0} = until
+#: PlusPlaces.cs
+msgid "Only maps from today count. If you haven't put it right by {0}, my release clause falls by a quarter."
+msgstr "Alleen maps vanaf vandaag tellen. Als je het niet vóór {0} hebt rechtgezet, zakt mijn afkoopclausule met een kwart."
+
+#. {0} = until
+#: PlusPlaces.cs
+msgid "I will look at it again on {0}, and only maps from today on will count. If nothing has changed by then, I will want to leave."
+msgstr "Op {0} kijk ik er weer naar, en alleen maps vanaf vandaag tellen. Als er dan niets is veranderd, wil ik weg."
+
+#. {0} = way.Price
+#: PlusPlaces.cs
+msgid "If you can't keep your word, pay me ${0} and I will settle for the rotation."
+msgstr "Als je je woord niet kunt houden, betaal me ${0} en dan neem ik genoegen met de rotatie."
+
+#. {0} = way.Price
+#: PlusPlaces.cs
+msgid "If you can't keep your word, pay me ${0} and we forget the promise."
+msgstr "Als je je woord niet kunt houden, betaal me ${0} en we vergeten de belofte."
+
+#. Email
+#. {0} = player.Nick
+#: PlusPlaces.cs
+msgid "{0}: you promised me more maps"
+msgstr "{0}: je had me meer maps beloofd"
+
+#. {0} = PlaceInWords(place), {1} = maps.Played, {2} = maps.Of
+#: PlusPlaces.cs
+msgid "You promised me {0}. I played {1} of {2} maps since I warned you. You broke your word."
+msgstr "Je had me {0} beloofd. Sinds mijn waarschuwing heb ik {1} van de {2} maps gespeeld. Je hebt je woord gebroken."
+
+#. {0} = terms.Clause.Amount
+#: PlusPlaces.cs
+msgid "My release clause is now ${0}."
+msgstr "Mijn afkoopclausule is nu ${0}."
+
+#: PlusPlaces.cs
+msgid "I want to leave the club."
+msgstr "Ik wil weg bij de club."
+
+#. Email
+#. {0} = player.Nick
+#: PlusPlaces.cs
+msgid "{0}: you broke your promise"
+msgstr "{0}: je hebt je belofte gebroken"
+
+#: PlusPlaces.cs
+msgid "a promised place is about to be broken. Your inbox has the details."
+msgstr "een belofte over een plek dreigt te worden gebroken. De details staan in je Postvak IN."
+
+#. Explanation
+#. {0} = way.Price
+#: PlusPlaces.cs
+msgid "End the promise for ${0}"
+msgstr "Beëindig de belofte voor ${0}"
+
+#. Explanation
+#. {0} = way.Price
+#: PlusPlaces.cs
+msgid "Agree on the rotation for ${0}"
+msgstr "Spreek rotatie af voor ${0}"
+
+#. Explanation
+#. {0} = player.Nick
+#: PlusPlaces.cs
+msgid "{0} gives up the promise."
+msgstr "{0} ziet af van de belofte."
+
+#. Explanation
+#. {0} = player.Nick, {1} = PlusNumbers.RotationMaps
+#: PlusPlaces.cs
+msgid "{0} settles for the rotation, {1}% of the maps."
+msgstr "{0} neemt genoegen met de rotatie, {1}% van de maps."
+
+#. Explanation
+#. {0} = price
+#: PlusPlaces.cs
+msgid "You pay ${0} from the operating budget. This works once per contract."
+msgstr "Je betaalt ${0} uit het bedrijfsbudget. Dit kan één keer per contract."
+
+#. Explanation
+#: PlusPlaces.cs
+msgid "That is one month's wage, or what the lower place would have cost for the months left if that is more."
+msgstr "Dat is één maandsalaris, of wat de lagere plek voor de resterende maanden had gekost als dat meer is."
+
+#. Button, at most 28 letters
+#: PlusPlaces.cs
+msgid "Pay"
+msgstr "Betalen"
+
+#: PlusPlaces.cs
+msgid "The operating budget can't pay this."
+msgstr "Het bedrijfsbudget kan dit niet betalen."
+
+#: PlusStars.cs
+msgid "Stars choose their club"
+msgstr "Sterren kiezen hun club"
+
+#: PlusStars.cs
+msgid "One of the world's 250 best players only joins if your club isn't much weaker than theirs. No wage changes that. Your scout tells you before you bid."
+msgstr "Wie bij de 250 beste spelers ter wereld hoort, komt alleen als je club niet veel zwakker is dan de huidige. Geen enkel salaris verandert dat. Je scout zegt het je voordat je biedt."
+
+#. {0} = mate.Nick
+#: PlusStars.cs
+msgid "Would consider us with a clause and {0} in the five."
+msgstr "Zou ons overwegen met een clausule en {0} in de basisvijf."
+
+#: PlusStars.cs
+msgid "I'm not sure they would come to a club of our rank."
+msgstr "Ik weet niet zeker of die naar een club met onze plaats op de ranglijst zou komen."
+
+#: PlusStars.cs
+msgid "I don't think they would come to a club of our rank."
+msgstr "Ik denk niet dat die naar een club met onze plaats op de ranglijst zou komen."
+
+#: PlusTerms.cs
+msgid "Paid once, on the first day, from the operating budget. It stays with the player, even if you sell. The longer the contract, the less it counts for each month."
+msgstr "Eén keer betaald, op de eerste dag, uit het bedrijfsbudget. Die blijft bij de speler, ook als je verkoopt. Hoe langer het contract, hoe minder die per maand telt."
+
+#: PlusTerms.cs
+msgid "Paid once, on the first day"
+msgstr "Eén keer betaald, op de eerste dag"
+
+#: PlusTerms.cs
+msgid "Paid the same day from the operating budget, which can go below zero. Everyone whose contract had it when the tournament started gets it, played or not. Only titles of the team they signed for count, the main team or the academy. It counts most at a club in the top 10, and hardly at all below #30."
+msgstr "Wordt dezelfde dag betaald uit het bedrijfsbudget, dat onder nul kan komen. Iedereen die de bonus in het contract had toen het toernooi begon, krijgt hem, gespeeld of niet. Alleen titels van het team waarvoor is getekend tellen, hoofdteam of academie. Hij telt het zwaarst bij een club in de top 10 en nauwelijks onder #30."
+
+#: PlusTerms.cs
+msgid "Only if the team wins"
+msgstr "Alleen als het team wint"
+
+#. {0} = TitleFor(TournamentType.Major, sum), {1} = TitleFor(TournamentType.T2, sum)
+#: PlusTerms.cs
+msgid "Only if the team wins. Major ${0}, tier 2 ${1}"
+msgstr "Alleen als het team wint. Major ${0}, tier 2 ${1}"
+
+#. {0} = person.Nick
+#: PlusTerms.cs
+msgid "Signing bonus for {0}"
+msgstr "Tekenbonus voor {0}"
+
+#. {0} = person.Nick, {1} = tournament.Name
+#: PlusTerms.cs
+msgid "Title bonus for {0}, {1}"
+msgstr "Titelbonus voor {0}, {1}"
+
+#. {0} = tournament.Name, {1} = paid
+#: PlusTerms.cs
+msgid "{0} won. Title bonuses paid: ${1}."
+msgstr "{0} gewonnen. Uitbetaalde titelbonussen: ${1}."
+
+#: QualityPlus.cs
+msgid "Quality Plus"
+msgstr "Quality Plus"
+
+#. Name of a page in the menu, at most 22 letters
+#: QualityPlus.cs
+msgid "Settings"
+msgstr "Instellingen"
+
+#. Explanation
+#: QualityPlus.cs
+msgid "Quality Plus changes how a career plays. Choose the parts you want on their own pages."
+msgstr "Quality Plus verandert hoe een carrière verloopt. Kies de onderdelen die je wilt op hun eigen pagina's."
+
+#. Name of a page in the menu, at most 22 letters
+#: QualityPlus.cs
+msgid "QP Contracts"
+msgstr "QP Contracten"
+
+#. Explanation
+#: QualityPlus.cs
+msgid "Contract talks with a player open on their own page, with the parts you switch on here. Quality Plus has to be on too."
+msgstr "Contractgesprekken met een speler openen op een eigen pagina, met de onderdelen die je hier aanzet. Quality Plus moet ook aan staan."
+
+#. Heading
+#: QualityPlus.cs
+msgid "Who joins you"
+msgstr "Wie bij je komt"
+
+#. Explanation
+#: QualityPlus.cs
+msgid "A part you switch off rests, and the game's contracts and wages go on. Bonuses already offered or agreed are still paid, and agreed options to buy go on."
+msgstr "Een onderdeel dat je uitzet, wordt gepauzeerd, en de contracten en salarissen van het spel lopen door. Al aangeboden of afgesproken bonussen worden nog betaald, en afgesproken koopopties blijven gelden."
+
+#: QualityPlus.cs
+msgid "Quality Plus is off until you restart the game, because of an error. Changes to extra terms since your last save are lost."
+msgstr "Quality Plus staat door een fout uit tot je het spel opnieuw start. Wijzigingen in extra voorwaarden sinds je laatste keer opslaan gaan verloren."
+
+#: QualityPlus.cs
+msgid "Quality Plus is off until you restart the game. A game function it needs is unavailable. Your data is safe."
+msgstr "Quality Plus staat uit tot je het spel opnieuw start. Een benodigde spelfunctie is niet beschikbaar. Je gegevens zijn veilig."
+
+#. Explanation
+#: QualityPlus.cs
+msgid "From today, new contracts can have extra terms. Contracts you already have stay as they are."
+msgstr "Vanaf vandaag kunnen nieuwe contracten extra voorwaarden hebben. Bestaande contracten blijven zoals ze zijn."
+
+#. Explanation
+#: QualityPlus.cs
+msgid "Choose the terms you want to offer on the page QP Contracts."
+msgstr "Kies de voorwaarden die je wilt aanbieden op de pagina “QP Contracten”."
+
+#. Explanation
+#. {0} = count
+#: QualityPlus.cs
+msgid "1 contract with terms will rest."
+msgid_plural "{0} contracts with terms will rest."
+msgstr[0] "{0} contract met voorwaarden wordt gepauzeerd."
+msgstr[1] "{0} contracten met voorwaarden worden gepauzeerd."
+
+#. Explanation
+#: QualityPlus.cs
+msgid "Wages, lengths, fees paid and confirmed moves stay as agreed."
+msgstr "Salarissen, looptijden, betaalde bedragen en bevestigde overstappen blijven zoals afgesproken."
+
+#. Explanation
+#. {0} = options
+#: QualityPlus.cs
+msgid "1 loan has an option to buy. It is over if the loan ends while this is off, or if its fee isn't paid within 2 days of the loan's first day."
+msgid_plural "{0} loans have an option to buy. An option is over if the loan ends while this is off, or if its fee isn't paid within 2 days of the loan's first day."
+msgstr[0] "{0} huur heeft een koopoptie. De optie vervalt als de huur eindigt terwijl dit uit staat, of als het bedrag ervoor niet binnen 2 dagen na de eerste dag van de huur is betaald."
+msgstr[1] "{0} huren hebben een koopoptie. Een optie vervalt als de huur eindigt terwijl dit uit staat, of als het bedrag ervoor niet binnen 2 dagen na de eerste dag van de huur is betaald."
+
+#. Button, at most 28 letters
+#: QualityPlus.cs
+msgid "Switch on"
+msgstr "Aanzetten"
+
+#. Button, at most 28 letters
+#: QualityPlus.cs
+msgid "Switch off"
+msgstr "Uitzetten"
 
 #. Explanation
 #: Roster.cs
@@ -5859,14 +8315,6 @@ msgid "no seat after the loan, which ends on {0}"
 msgstr "geen plek na de verhuur, die eindigt op {0}"
 
 #: StopSkip.cs
-msgid "Skip stopped"
-msgstr "Overslaan gestopt"
-
-#: StopSkip.cs
-msgid "Open page"
-msgstr "Pagina openen"
-
-#: StopSkip.cs
 msgid "Show all"
 msgstr "Alles tonen"
 
@@ -5937,11 +8385,6 @@ msgstr "{0} voor je afgehandeld"
 #: Summary.cs
 msgid "{0} to {1}, {2}."
 msgstr "{0} tot {1}, {2}."
-
-#. {0} = Amount(before), {1} = Amount(after)
-#: Summary.cs
-msgid "{0} to {1}"
-msgstr "{0} → {1}"
 
 #. Explanation
 #: Summary.cs
@@ -7518,6 +9961,26 @@ msgstr "De eenvoudigste vragen voor mij beantwoorden"
 msgid "Quick setup"
 msgstr "Snelle instelling"
 
+#. Title of a window
+#: Welcome.cs
+msgid "New: Quality Plus"
+msgstr "Nieuw: Quality Plus"
+
+#. Explanation
+#: Welcome.cs
+msgid "Quality now has a second mod inside it. Quality Plus changes how the game plays, starting with contracts: release clauses, bonuses, promised places and loans with an option to buy. Players can also have a character of their own."
+msgstr "Quality heeft nu een tweede mod in zich. Quality Plus verandert hoe het spel werkt, te beginnen met contracten: afkoopclausules, bonussen, beloofde plekken en huur met een koopoptie. Spelers kunnen ook een eigen karakter hebben."
+
+#. Explanation
+#: Welcome.cs
+msgid "It is off, and your career is unchanged. You find it under Settings, Quality, Quality Plus."
+msgstr "Het staat uit en je carrière is ongewijzigd. Je vindt het onder Instellingen, Quality, Quality Plus."
+
+#. Button, at most 28 letters
+#: Welcome.cs
+msgid "Show me"
+msgstr "Laat zien"
+
 #. Explanation
 #: Welcome.cs
 msgid "Quality can answer routine prompts for you when you press Continue or skip, and it adds ratings, statistics and new pages. It answers nothing until you choose it. You find everything under Settings, then Quality."
@@ -7557,6 +10020,16 @@ msgstr "Blijf het mij vragen"
 #: Welcome.cs
 msgid "Changes nothing. You still get every prompt, and can choose answers later."
 msgstr "Verandert niets. Je krijgt nog steeds elke vraag en kunt later antwoorden kiezen."
+
+#. Option in the menu
+#: Welcome.cs
+msgid "Want the game itself to change?"
+msgstr "Wil je dat het spel zelf verandert?"
+
+#. Explanation under an option
+#: Welcome.cs
+msgid "Quality Plus is a second mod inside Quality. It adds release clauses, bonuses, promises and options to buy to contracts, and can give each player a character. It is off until you switch it on, under Settings, Quality, Quality Plus."
+msgstr "Quality Plus is een tweede mod binnen Quality. Hij voegt afkoopclausules, bonussen, beloftes en koopopties toe aan contracten en kan elke speler een karakter geven. Hij staat uit totdat je hem aanzet, onder “Instellingen”, Quality, Quality Plus."
 
 #: WinChance.cs
 msgid "Team power"

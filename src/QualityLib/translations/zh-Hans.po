@@ -91,6 +91,10 @@ msgstr "不保存并退出"
 msgid "You lose everything since the last save that worked."
 msgstr "上次成功存档之后的所有进度都会丢失。"
 
+#: BuyoutPages.cs
+msgid "roster buyouts on their own page"
+msgstr "单独页面上的阵容收购"
+
 #: Career.cs
 msgid "ranking points"
 msgstr "排名积分"
@@ -98,6 +102,11 @@ msgstr "排名积分"
 #: Career.cs
 msgid "invitations to every tournament"
 msgstr "所有赛事均有邀请"
+
+#. {0} = kept
+#: CareerData.cs
+msgid "A mod's data in this career could not be read, so it starts empty. The old file is kept as {0}."
+msgstr "此生涯中某个模组的数据无法读取，因此从空白开始。旧文件保留为 {0}。"
 
 #. {0} = file
 #: CareerData.cs
@@ -314,6 +323,10 @@ msgstr "你对 {0} 的报价已关闭"
 msgid "The contract of {0} ended before the club answered your offer. The offer is closed, and the player is a free agent now."
 msgstr "{0} 的合同在俱乐部答复你的报价之前已到期。报价已关闭，该选手现在是自由球员。"
 
+#: ContractForm.cs
+msgid "contract talks on their own page"
+msgstr "独立页面上的合同谈判"
+
 #: ContractRenewals.cs
 msgid "Player"
 msgstr "选手"
@@ -442,6 +455,61 @@ msgstr "每周汇总一次转会消息"
 #: Emails.cs
 msgid "transfer news about chosen clubs"
 msgstr "所选俱乐部的转会消息"
+
+#. Explanation under an option
+#: Feedback.cs MenuWindow.cs
+msgid "Send feedback"
+msgstr "发送反馈"
+
+#: Feedback.cs
+msgid "What works well, and what doesn't?"
+msgstr "哪些地方好用，哪些地方不好用？"
+
+#: Feedback.cs
+msgid "Quality's thread on Discord"
+msgstr "Quality 的 Discord 子区"
+
+#: Feedback.cs
+msgid "In the mods section of the official Esports Manager 2026 Discord."
+msgstr "位于 Esports Manager 2026 官方 Discord 的模组分区。"
+
+#: Feedback.cs
+msgid "Open thread"
+msgstr "打开子区"
+
+#: Feedback.cs
+msgid "Not on that Discord yet?"
+msgstr "还没加入那个 Discord？"
+
+#: Feedback.cs
+msgid "Join first, then open the thread."
+msgstr "请先加入，再打开子区。"
+
+#: Feedback.cs
+msgid "Join the Discord"
+msgstr "加入 Discord"
+
+#: Feedback.cs
+msgid "Nexus Mods"
+msgstr "Nexus Mods"
+
+#: Feedback.cs
+msgid "No Discord? Leave a comment on Quality's page."
+msgstr "不用 Discord？请在 Quality 的页面留言。"
+
+#: Feedback.cs
+msgid "Open Nexus"
+msgstr "打开 Nexus"
+
+#. Explanation under an option
+#: Feedback.cs
+msgid "Opens in your browser. Nothing is sent from the game."
+msgstr "将在浏览器中打开。游戏本身不会发送任何内容。"
+
+#. Explanation under an option
+#: Feedback.cs MenuWindow.cs
+msgid "Close"
+msgstr "关闭"
 
 #. {0} = string.Join(T(" and "), mods), {1} = Plugin.Version
 #: GameCheck.cs
@@ -775,6 +843,10 @@ msgstr "已为主力队报名参加 {0}"
 msgid "exact contract dates after loans"
 msgstr "租借后的准确合同日期"
 
+#: LoanEnds.cs
+msgid "the last day of a loan"
+msgstr "租借的最后一天"
+
 #: MailBadge.cs
 msgid "the mail badge"
 msgstr "邮件角标"
@@ -1044,11 +1116,6 @@ msgstr "左侧菜单高亮"
 
 #. Explanation under an option
 #: MenuWindow.cs
-msgid "Close"
-msgstr "关闭"
-
-#. Explanation under an option
-#: MenuWindow.cs
 msgid "Reset page"
 msgstr "重置本页"
 
@@ -1231,8 +1298,24 @@ msgid "offers always accepted"
 msgstr "报价总会被接受"
 
 #: Negotiations.cs
+msgid "binding transfer prices"
+msgstr "有约束力的转会价格"
+
+#: Negotiations.cs
 msgid "sponsors always sign"
 msgstr "赞助商总会签约"
+
+#: Negotiations.cs
+msgid "extra terms in contract talks"
+msgstr "合同谈判中的附加条款"
+
+#: Negotiations.cs
+msgid "players who turn down a contract"
+msgstr "拒绝合同的选手"
+
+#: Negotiations.cs
+msgid "the scout's advice before a bid"
+msgstr "出价前的球探建议"
 
 #: NewsEmails.cs
 msgid "news as articles"
@@ -1245,6 +1328,14 @@ msgstr "专属页面显示报价"
 #: Offers.cs
 msgid "transfers and contracts"
 msgstr "转会与合同"
+
+#: Offers.cs
+msgid "answers to your bids"
+msgstr "对你报价的回复"
+
+#: Offers.cs
+msgid "incoming transfer bids"
+msgstr "收到的转会报价"
 
 #. {0} = offer.Price, {1} = name
 #: Offers.cs
@@ -1483,6 +1574,10 @@ msgstr "已宣布退役，将于 {0} 退役"
 #: RetiringNotice.cs
 msgid "Has announced retirement"
 msgstr "已宣布退役"
+
+#: RosterBuyouts.cs
+msgid "roster buyouts"
+msgstr "阵容收购"
 
 #: ScoutReports.cs
 msgid "what the scout reports on"

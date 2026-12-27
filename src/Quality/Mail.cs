@@ -98,7 +98,9 @@ internal sealed class Mail
     {
         var today = new DateTime(GlobalValues.CurrentDate.Ticks).Date;
         if (_staff.Value) Remind(today);
-        if (_delete.Value > 0) Emails.Delete(e => e.IsRead && e.Date.Ticks < today.AddDays(-_delete.Value).Ticks);
+        if (_delete.Value <= 0) return;
+        var open = PersonCharacter.OpenLetters();
+        Emails.Delete(e => e.IsRead && e.Date.Ticks < today.AddDays(-_delete.Value).Ticks && !open.Contains(e.Pointer));
     }
 
     /// <summary>The game writes about players 6, 3 and 1 months before the end. Staff contracts just run out.</summary>

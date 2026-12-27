@@ -186,7 +186,8 @@ internal sealed class DealPage
         const float button = (Room - 12f) / 2f, buttons = 914f, height = 40f;
         SmallButton(into, T("Send"), Send, ButtonColor.Green, Pad + Room - button, buttons, height, 17f, button);
         if (!deal.Form.CanDecline) return;
-        SmallButton(into, T("Decline"), Decline, ButtonColor.Grey, Pad, buttons, height, 17f, button);
+        var notice = deal.Offer != null && PersonCharacter.BringsNotice(deal.Offer.Offer);
+        SmallButton(into, notice ? T("Decline: 4 weeks to fix it") : T("Decline"), Decline, ButtonColor.Grey, Pad, buttons, height, 17f, button);
         if (deal.IsSelling && deal.Other is { } bidder) OneLine(into, T($"If you decline, {bidder.Name} won't deal with you for a while."), 14f, Mid, Pad, buttons - 30f, Room, 24f, least: Least);
     }
 
@@ -302,6 +303,8 @@ internal sealed class DealPage
         if (form.CanChooseDestination) fields.Add((T("Joins"), (box, width) =>
             SmallList(box, new[] { T("Main team"), T("Academy") }, form.Academy ? 1 : 0, i => Set(() => form.Academy = i == 1), 0f, 0f, width, 34f).Rect.name = "Offer destination"));
 
+        PlusClauses.AddRow(deal, fields);
+        PlusLoans.AddRows(deal, fields);
         var widths = new[] { 120f, 150f, 112f, 114f }; // With the gaps as wide as the column.
         var x = Pad;
         for (var i = 0; i < fields.Count; i++)

@@ -130,8 +130,12 @@ state
 | `load <slot>`, `menu` | Open a career, or go back to the main menu without saving |
 | `baseline <slot> [name]` | Keep this career as the clean one, or as an extra one under a name |
 | `save` | Save the career |
+| `plus sample` | With Quality Plus and QP Contracts on, add empty sets of terms to up to three players at your club and save |
+| `plus state` | List each entry beside the person's real contract. With Plus off, read the saved file |
 | `autosave-quit arm`, `autosave-quit verify` | Prepare an omitted Continue save, close the test game's window, then verify the career and mod data after restarting. Use `autosave-quit quit` in place of `arm` to ask Unity to quit from the command, or `autosave-quit match` to quit during a watched match |
-| `until <yyyy-mm-dd>` | Skip a long time to get an older career. The club's matches get an instant result, contracts are extended and prompts are ignored |
+| `until <yyyy-mm-dd>` | Skip a long time to get an older career. The club's matches get an instant result, contracts are extended and prompts are ignored. After three minutes on one date it prints the state and fails |
+| `newyear` | Show what can stop the day, including dismissal for inactivity or bankruptcy. Leaves the career alone |
+| `newyear resume` | If the game dismissed the manager for inactivity alone, restart that clock today in the open test copy. The next autosave keeps the change |
 | `wait <seconds>` | Only needed for things no command waits for |
 | `hooks`, `hooks <text>` | List game functions that more than one mod changes, or everything changed with that text in its name |
 | `state`, `teams`, `invites`, `tournaments`, `lock` | Show the career, squads, invitations, schedule, and whether Continue can be pressed |
@@ -152,6 +156,10 @@ state
 | `training example` | Give the club an ordinary team to look at there: a bench of two, an academy, skills from 8 to 18, an empty slot, a skill at 20, a player without a plan, one who is injured, and a physiotherapist on vacation. It changes the open career, but doesn't save it |
 | `offerfacts <player>` | Open a player by nickname or ID. Compare both transfer costs with the player's tabs and a Scouting row, including what the scout hides. Leaves the Transfer tab open |
 | `dealpage bid`, `dealpage offer` or `dealpage loan` | Have a club bid for one of your players, answer a bid of yours with a price, or start a loan offer, and open Quality's page for it twice. Writes down how many milliseconds each time took from the click, and how many of them went into the other club's last deals. `dealpage mail bid` and `dealpage mail offer` open the email instead, on the new Mail page if that is on. Works several times in a row. It changes the open career, but doesn't save it |
+| `contractpage signing`, `contractpage renewal` or `contractpage counter` | With Quality Plus and QP Contracts on, open Quality's page for a contract offer to a free agent or one of your players, or for a player's counter-offer. Switch the bonuses on first to see their rows. It changes the open career, but doesn't save it |
+| `plusterms`, `plusterms empty` | Open Quality's page Agreed terms with made-up terms for your players: a warning, a bid, a low clause and a borrowed player with an option to buy. With `empty`, nobody has terms. It switches Quality Plus and its parts on. It changes the open career, but doesn't save it |
+| `corepage`, `corepage no`, `corepage club` or `corepage squad` | Open Quality's page Buy a core for a club that fits, with three players chosen. With `no`, your club has too few ranking points for a star among them. With `club` or `squad`, it stops at the button on that page of the club. It switches Quality Plus and Buying a core on, and works while your club is at a tournament too. It writes down the notice on the page, or why the page can't be shown. It changes the open career, but doesn't save it |
+| `playervalue`, `playervalue clause` or `playervalue character` | Open the page of one of your players to see the market value beside Potential. With `clause` or `character`, the player gets a release clause of 1.25 times the value. With `character`, QP Personality is switched on too and everything about the player is known. It switches Quality Plus and release clauses on. It changes the open career, but doesn't save it |
 | `trainingfacts`, `trainingfacts plans [days]` | Show each skill of the main five with its weight for the role and what a month brings, now and in a plan, what to expect of each map, and how long the automatic training takes before a day with everything on. With `plans`, measure what different plans do to some players' ratings over 180 days or that many, and put everything back |
 | `modespage page`, `confirm`, `share`, `paste`, `damaged` or `newer` | Open Quality's page Modes or one of its windows, without changing an option |
 | `unrest` | Give your players every reason to complain, and count who does |
@@ -198,6 +206,12 @@ state
 | `scrollto <object> <0 to 1>` | Scroll the list this object is in. 0 is the top |
 | `tournament <name> [players or teams]` | Open a tournament of this year, or its statistics |
 | `ignore`, `clearemails`, `add <budget> <amount>` | Clear chats, clear emails, change a budget |
+
+### Checking Quality Plus across restarts
+
+Use a test career. Run `plus sample`, switch Quality Plus off and restart. Play a few days, renew one of the contracts, save and run `plus state`. The entries should still be the old ones. Repeat with the Quality plugin removed. Keep QualityLib and the test tools installed so the copy still uses TestSaves.
+
+Put Quality back and turn both switches on. Look for one message about the players whose terms ended. Run `plus state` again. Only unchanged contracts should still have their terms. Save and reopen to check that the message doesn't come back.
 
 ## Pictures of every page
 

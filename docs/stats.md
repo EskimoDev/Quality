@@ -279,7 +279,7 @@ Call `PlayerTabs.Refresh()` after an option behind it changes.
 
 ## In place of a part of the game's pages
 
-`GameParts.Fill` puts your panel where the game's Statistics page, its Training page, or the Statistics tab of a player's page was. Use it only to replace what is there. Another part often fits better:
+`GameParts.Fill` puts your panel on the game's Statistics or Training page, or on a player's Statistics, Attributes or Contract tab. Other places for a panel include the following.
 
 - For something new, make a [page of your own](#a-page-of-your-own).
 - For one more tab on a player's page, use `PlayerTabs.Add`.
@@ -297,8 +297,10 @@ GameParts.Fill(Id, GamePart.PlayerStatistics, () => enabled.Value, (part, panel)
 ![The Statistics tab of a player, with the game's dial and Quality's filters, bars and table](assets/player-statistics.png)
 
 - `GamePart.Statistics` is the whole Statistics page, and scrolls like a page of your own. `GamePart.PlayerStatistics` is the Statistics tab of a player's page. It is 913 by 945 and doesn't scroll, so use [`Scroll`](menu#parts-beside-each-other) for a long list. The player is `part.Player`.
-- `GamePart.Training` is the whole Training page: 1617 by 980 from the top left corner, without a margin. It doesn't scroll, and gets smaller if the window has less room. `part.AskedFor` is set while it is drawn if the game has asked for another tab of its page since the last time: the trainer's job, or `StaffRole.Analyst` for the maps. These three are the only parts you can fill.
-- **Quality fills all three itself**, and all are on from the start. If several mods fill the same part, the first one that wants to be shown is, in the order they called `Fill`. So your part may only show once the player turns off New Statistics page or New Statistics tab on Quality's Ratings page, or New Training page on its Training page. Say so beside your option.
+- `GamePart.Training` is the whole Training page, 1617 by 980 from the top left corner, without a margin. It doesn't scroll, and gets smaller if the window has less room. `part.AskedFor` is set while it is drawn if the game has asked for another tab of its page since the last time, the trainer's job or `StaffRole.Analyst` for the maps.
+- `GamePart.PlayerAttributes` fills the empty space below History & Comparison. You have 913 by 233. The game's charts stay on screen. Use `part.Player` for the player on the page. QP Personality can take this space even when it has nothing to show for that player.
+- `GamePart.PlayerContract` fills the empty space below Wage history on the Contract tab, 913 by 233. It works like `PlayerAttributes`.
+- Quality uses the first three from the start. QP Personality can use the last two. If several mods fill the same part, the first one that wants to be shown is, in the order they called `Fill`. Say beside your option which other option may have to be turned off.
 - Leave the game's Training page alone during the tutorial, which points at things on it: `() => enabled.Value && !GlobalValues.IsTutorial`.
 - The page keeps its button on the left, its title and the back button. The game's own comes back if `isShown` says false or your code throws.
 - `part.Height` is how high your panel can be. On Statistics that is what fits without scrolling.

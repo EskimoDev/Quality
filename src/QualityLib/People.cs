@@ -32,6 +32,20 @@ public static class People
     }
     private static Func<DataTeam, bool>? _neverUnsettled;
 
+    /// <summary>
+    /// Has a player ask to leave, as the game's own transfer requests do. The wish ends by itself after these days. False if they already want to
+    /// leave, or if <see cref="NeverUnsettled"/> stops it.
+    /// </summary>
+    /// <param name="reason">One of the game's own.</param>
+    public static bool AskToLeave(DataPlayer player, int days, TransferRequestReason reason)
+    {
+        // The game never takes back WantsTransfer. An old wish is only over by its date.
+        if (player.WantsTransfer && player.WantsTransferExpiry.Ticks >= GlobalValues.CurrentDate.Date.Ticks || Safely(() => IsNeverUnsettled(player.TeamId))) return false;
+        // AITransferRequestPass has no function of its own for this. It sets the same three.
+        (player.WantsTransfer, player.WantsTransferExpiry, player.WantsTransferReason) = (true, GlobalValues.CurrentDate.Date.AddDays(days), reason);
+        return true;
+    }
+
     /// <summary>Return true to have a team's players understand each other perfectly, whatever languages they speak.</summary>
     public static event Func<DataTeam, bool>? FullCohesion
     {

@@ -19,6 +19,10 @@ public enum GamePart
     /// less room, everything gets smaller. It is drawn each time it opens, because roles, picks and bans change on other pages.
     /// </summary>
     Training,
+    /// <summary>The empty space below History &amp; Comparison on Attributes, 913 by 233. The game's own tab stays visible.</summary>
+    PlayerAttributes,
+    /// <summary>The empty space below Wage history on the Contract tab of a player's page, 913 by 233. The game's own tab stays visible.</summary>
+    PlayerContract,
 }
 
 /// <summary>A part of a game page while a mod fills it.</summary>
@@ -168,7 +172,11 @@ public static class GameParts
         (place.Stale, place.DrawnFor) = (false, drawnFor);
         if (part == null) { Restore(place); return; }
         (part.Player, part.AskedFor, place.AskedFor) = (open.Player, place.AskedFor, null);
-        if (isKept) { Hide(place, open.Window); return; } // The game can have added something.
+        if (isKept)
+        {
+            if (open.Part is not (GamePart.PlayerAttributes or GamePart.PlayerContract)) Hide(place, open.Window); // The game can have added something.
+            return;
+        }
         try
         {
             ModPages.GetReady();
@@ -222,7 +230,12 @@ public static class GameParts
         if (current == windows._statistic) return (GamePart.Statistics, current.GetComponent<RectTransform>(), null);
         if (current == windows._training) return (GamePart.Training, current.GetComponent<RectTransform>(), null);
         if (current != windows._player || current.TryCast<Player>() is not { } page) return null;
-        if (page._player is not { } player || page._statistic == null || page._currentWindow != page._statistic) return null;
+        if (page._player is not { } player) return null;
+        if (page._attributes != null && page._currentWindow == page._attributes)
+            return (GamePart.PlayerAttributes, page._attributes.GetComponent<RectTransform>(), player);
+        if (page._contract != null && page._currentWindow == page._contract)
+            return (GamePart.PlayerContract, page._contract.GetComponent<RectTransform>(), player);
+        if (page._statistic == null || page._currentWindow != page._statistic) return null;
         return (GamePart.PlayerStatistics, page._statistic.GetComponent<RectTransform>(), player);
     }
 
@@ -239,6 +252,22 @@ public static class GameParts
                 place.Root.offsetMax = new Vector2(0f, Mathf.Max(0f, window.InverseTransformPoint(room.TransformPoint(new Vector3(0f, room.rect.yMax))).y - window.rect.yMax));
         }
         var root = place.Root;
+        if (part.Part is GamePart.PlayerAttributes or GamePart.PlayerContract)
+        {
+            // Measure in the tab itself. The page can still be sliding in.
+            var graph = (part.Part == GamePart.PlayerContract ? window.GetComponent<UserContractWindow>()._diagramController
+                : window.GetComponent<AttributeOverview>()._diagramController).GetComponent<RectTransform>();
+            var corner = window.InverseTransformPoint(graph.TransformPoint(graph.rect.min));
+            var top = corner.y - 8f;
+            var width = window.rect.xMax - corner.x;
+            var canvas = window.GetComponentInParent<Canvas>().rootCanvas.GetComponent<RectTransform>();
+            var height = top - window.InverseTransformPoint(canvas.TransformPoint(canvas.rect.min)).y;
+            if (width <= 0 || height <= 0) { Restore(place); return; }
+            Ui.Place(root, corner.x - window.rect.xMin, window.rect.yMax - top, width, height);
+            part.Height = 233f;
+            place.Content = ModPages.Fill(root, new Vector2(913f, part.Height), panel => part.Draw(part, panel));
+            return;
+        }
         Hide(place, window);
         place.HasOverview = false;
         if (part.Part == GamePart.Statistics)

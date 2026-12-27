@@ -118,6 +118,9 @@ internal sealed class MenuWindow
     private MenuPage _page = null!;
     private bool _leaving;
     internal MenuPage Page => _page;
+    /// <summary>The window of "Send feedback", while it is open over this one.</summary>
+    internal RectTransform? FeedbackWindow { get; private set; }
+    internal RectTransform Hint => _status.rectTransform;
 
     internal MenuWindow(MenuPage? page)
     {
@@ -146,7 +149,7 @@ internal sealed class MenuWindow
         _box.sizeDelta = new Vector2(Width, _tall);
 
         var (close, closeText) = page?.Last is { } last
-            ? Ui.Button(_box, "Close", Translations.Of(page.ModId).Text(last.Caption), Ui.Kind.Main, last.Run)
+            ? Ui.Button(_box, "Close", page.Say(last.Caption), Ui.Kind.Main, last.Run)
             : Ui.Button(_box, "Close", T("Close"), Ui.Kind.Main, Close);
         Ui.Shrink(closeText);
         Ui.Place(close, Width - Pad - FooterButtonWidth, FooterY, FooterButtonWidth, FooterButtonHeight);
@@ -174,10 +177,18 @@ internal sealed class MenuWindow
 
     private void Reset()
     {
-        foreach (var setting in _page.Settings) setting.BoxedValue = setting.DefaultValue;
-        if (_page.Reset != null) Ui.Safely(_page.Title, _page.Reset);
-        Changed();
-        Show(_page);
+        var page = _page;
+        if (page.AskReset != null) page.AskReset(Apply);
+        else Apply();
+
+        void Apply()
+        {
+            foreach (var setting in page.Settings) setting.BoxedValue = setting.DefaultValue;
+            if (page.Reset != null) Ui.Safely(page.Title, page.Reset);
+            if (Current != this || _page != page) return;
+            Changed();
+            Show(page);
+        }
     }
 
     private void Changed()
@@ -250,6 +261,7 @@ internal sealed class MenuWindow
         if (Current != this) return;
         Save();
         CloseList();
+        CloseFeedback();
         Hotkeys.Listen(null);
         _page = page;
         if (!page.IsWindow) _lastPage = page;
@@ -279,6 +291,14 @@ internal sealed class MenuWindow
             Ui.Shrink(resetText);
             Ui.Place(reset, Width - Pad - used - FooterButtonWidth, FooterY, FooterButtonWidth, FooterButtonHeight);
             used += FooterButtonWidth + Gap;
+        }
+        if (Feedback.IsFor(page))
+        {
+            var (send, sendText) = Ui.Button(_body, "Feedback", T("Send feedback"), Ui.Kind.Side, OpenFeedback);
+            var wide = Mathf.Clamp(Mathf.Ceil(sendText.GetPreferredValues(sendText.text).x) + 36f, 220f, 260f);
+            Ui.Shrink(sendText);
+            Ui.Place(send, Width - Pad - used - wide, FooterY, wide, FooterButtonHeight);
+            used += wide + Gap;
         }
         Ui.Place(_status.rectTransform, Pad, FooterY, Width - Pad * 2f - used, FooterButtonHeight);
         float y = 0f, x = Pad;
@@ -325,7 +345,7 @@ internal sealed class MenuWindow
         void AddTab(RectTransform side, MenuPage other, float indent, float tall)
         {
             var here = other == page;
-            var (tab, name) = Ui.Button(side, $"Page {other.Title}", Translations.Of(other.ModId).Text(other.Title), Ui.Kind.Tab, () => Show(other), TextAlignmentOptions.MidlineLeft);
+            var (tab, name) = Ui.Button(side, $"Page {other.Title}", other.Say(other.Title), Ui.Kind.Tab, () => Show(other), TextAlignmentOptions.MidlineLeft);
             Ui.Shrink(name);
             name.color = here || other == page.Parent ? Look.Text : Look.Soft;
             if (here) Highlight(tab, tall);
@@ -336,7 +356,7 @@ internal sealed class MenuWindow
     }
 
     /// <summary>A text of the page's own mod in the player's language. It was made when the mod loaded, before the game had one.</summary>
-    private string Say(string text) => Translations.Of(_page.ModId).Text(text);
+    private string Say(string text) => _page.Say(text);
 
     /// <summary>Adds one row and returns the height it used.</summary>
     private float Add(RectTransform content, MenuRow row, float y)
@@ -387,7 +407,22 @@ internal sealed class MenuWindow
         return Mathf.Max(used, ControlHeight) + Gap;
     }
 
-    private static float Wrapped(RectTransform content, string value, float size, float x, float y, float width, Color? color = null, bool plain = false)
+    private void OpenFeedback()
+    {
+        if (FeedbackWindow != null) return;
+        CloseList();
+        FeedbackWindow = Feedback.Window(_shade, () => CloseFeedback());
+    }
+
+    internal bool CloseFeedback()
+    {
+        if (FeedbackWindow == null) return false;
+        Ui.Remove(FeedbackWindow);
+        FeedbackWindow = null;
+        return true;
+    }
+
+    internal static float Wrapped(RectTransform content, string value, float size, float x, float y, float width, Color? color = null, bool plain = false)
     {
         var text = Ui.Text(content, value, size, color ?? Look.Soft, TextAlignmentOptions.TopLeft);
         if (plain) text.richText = text.parseCtrlCharacters = false;

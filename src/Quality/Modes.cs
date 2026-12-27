@@ -91,7 +91,11 @@ internal sealed class Modes
         AddNotes(window, changes);
         ModMenu.Open(window
             .Status(() => T("You can undo this on the Modes page."))
-            .WindowAction(T("Apply"), () => Apply(changes, maps), () => true)
+            .WindowAction(T("Apply"), () =>
+            {
+                if (changes.Any(c => c.Option.Id == QualityPlus.Option)) QualityPlus.ConfirmMode(false, () => Apply(changes, maps), Back);
+                else Apply(changes, maps);
+            }, () => true)
             .LastButton(T("Cancel"), Back));
     }
 
@@ -137,6 +141,14 @@ internal sealed class Modes
     private void Undo()
     {
         var before = ReadUndo();
+        if (before.FirstOrDefault(p => p.StartsWith(QualityPlus.Option + "=")) is { } plus
+            && bool.TryParse(Uri.UnescapeDataString(plus[3..]), out var on))
+            QualityPlus.ConfirmMode(on, () => Restore(before), Back);
+        else Restore(before);
+    }
+
+    private void Restore(List<string> before)
+    {
         var id = _undo.Value.Split(';')[0];
         AtOnce(() =>
         {
@@ -217,6 +229,7 @@ internal sealed class Modes
                 panel.Note(T("Only options that you changed. The rest is as Quality starts."));
             })
             .Header(T("Not in the code"))
+            .Note(T("Not in the code: Quality Plus. It changes how a career plays, so everyone chooses it alone."))
             .Note(T("Your name, your club and your careers. Saved players and scout wishes. Page hotkeys, Style and the budgets that stop a skip. Options of other mods."))
             .Status(() => _copied ? T("Copied. You can paste it now.") : "")
             .WindowAction(T("Copy"), () => { GUIUtility.systemCopyBuffer = code; _copied = true; }, () => true);

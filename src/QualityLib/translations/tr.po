@@ -91,6 +91,10 @@ msgstr "Kaydetmeden çık"
 msgid "You lose everything since the last save that worked."
 msgstr "Son başarılı kayıttan sonraki her şeyi kaybedersiniz."
 
+#: BuyoutPages.cs
+msgid "roster buyouts on their own page"
+msgstr "ayrı sayfada kadro satın alımları"
+
 #: Career.cs
 msgid "ranking points"
 msgstr "sıralama puanları"
@@ -98,6 +102,11 @@ msgstr "sıralama puanları"
 #: Career.cs
 msgid "invitations to every tournament"
 msgstr "her turnuvaya davet"
+
+#. {0} = kept
+#: CareerData.cs
+msgid "A mod's data in this career could not be read, so it starts empty. The old file is kept as {0}."
+msgstr "Bir modun bu kariyerdeki verileri okunamadı, bu yüzden boş başlıyor. Eski dosya {0} adıyla saklandı."
 
 #. {0} = file
 #: CareerData.cs
@@ -314,6 +323,10 @@ msgstr "{0} için teklifiniz kapandı"
 msgid "The contract of {0} ended before the club answered your offer. The offer is closed, and the player is a free agent now."
 msgstr "{0} adlı oyuncunun sözleşmesi, kulüp teklifinizi yanıtlamadan sona erdi. Teklif kapandı ve kendisi artık serbest oyuncu."
 
+#: ContractForm.cs
+msgid "contract talks on their own page"
+msgstr "ayrı bir sayfada sözleşme görüşmeleri"
+
 #: ContractRenewals.cs
 msgid "Player"
 msgstr "Oyuncu"
@@ -442,6 +455,61 @@ msgstr "haftada bir transfer haberleri"
 #: Emails.cs
 msgid "transfer news about chosen clubs"
 msgstr "seçilen kulüplerin transfer haberleri"
+
+#. Explanation under an option
+#: Feedback.cs MenuWindow.cs
+msgid "Send feedback"
+msgstr "Geri bildirim gönder"
+
+#: Feedback.cs
+msgid "What works well, and what doesn't?"
+msgstr "Neler iyi çalışıyor, neler çalışmıyor?"
+
+#: Feedback.cs
+msgid "Quality's thread on Discord"
+msgstr "Quality'nin Discord'daki alt başlığı"
+
+#: Feedback.cs
+msgid "In the mods section of the official Esports Manager 2026 Discord."
+msgstr "Resmi Esports Manager 2026 Discord sunucusunun mod bölümünde."
+
+#: Feedback.cs
+msgid "Open thread"
+msgstr "Alt başlığı aç"
+
+#: Feedback.cs
+msgid "Not on that Discord yet?"
+msgstr "Henüz o Discord sunucusunda değil misiniz?"
+
+#: Feedback.cs
+msgid "Join first, then open the thread."
+msgstr "Önce sunucuya katılın, sonra alt başlığı açın."
+
+#: Feedback.cs
+msgid "Join the Discord"
+msgstr "Discord'a katıl"
+
+#: Feedback.cs
+msgid "Nexus Mods"
+msgstr "Nexus Mods"
+
+#: Feedback.cs
+msgid "No Discord? Leave a comment on Quality's page."
+msgstr "Discord kullanmıyor musunuz? Quality'nin sayfasına yorum bırakın."
+
+#: Feedback.cs
+msgid "Open Nexus"
+msgstr "Nexus'u aç"
+
+#. Explanation under an option
+#: Feedback.cs
+msgid "Opens in your browser. Nothing is sent from the game."
+msgstr "Tarayıcınızda açılır. Oyundan hiçbir şey gönderilmez."
+
+#. Explanation under an option
+#: Feedback.cs MenuWindow.cs
+msgid "Close"
+msgstr "Kapat"
 
 #. {0} = string.Join(T(" and "), mods), {1} = Plugin.Version
 #: GameCheck.cs
@@ -777,6 +845,10 @@ msgstr "Ana takım turnuvaya kaydedildi: {0}"
 msgid "exact contract dates after loans"
 msgstr "kiralama sonrası kesin sözleşme tarihleri"
 
+#: LoanEnds.cs
+msgid "the last day of a loan"
+msgstr "kiralamanın son günü"
+
 #: MailBadge.cs
 msgid "the mail badge"
 msgstr "posta rozeti"
@@ -1049,11 +1121,6 @@ msgstr "sol menüdeki vurgu"
 
 #. Explanation under an option
 #: MenuWindow.cs
-msgid "Close"
-msgstr "Kapat"
-
-#. Explanation under an option
-#: MenuWindow.cs
 msgid "Reset page"
 msgstr "Sayfayı sıfırla"
 
@@ -1237,8 +1304,24 @@ msgid "offers always accepted"
 msgstr "her zaman kabul edilen teklifler"
 
 #: Negotiations.cs
+msgid "binding transfer prices"
+msgstr "bağlayıcı transfer fiyatları"
+
+#: Negotiations.cs
 msgid "sponsors always sign"
 msgstr "her zaman imzalayan sponsorlar"
+
+#: Negotiations.cs
+msgid "extra terms in contract talks"
+msgstr "sözleşme görüşmelerinde ek şartlar"
+
+#: Negotiations.cs
+msgid "players who turn down a contract"
+msgstr "sözleşmeyi reddeden oyuncular"
+
+#: Negotiations.cs
+msgid "the scout's advice before a bid"
+msgstr "teklif öncesi gözlemci tavsiyesi"
 
 #: NewsEmails.cs
 msgid "news as articles"
@@ -1251,6 +1334,14 @@ msgstr "teklifler ayrı sayfada"
 #: Offers.cs
 msgid "transfers and contracts"
 msgstr "transferler ve sözleşmeler"
+
+#: Offers.cs
+msgid "answers to your bids"
+msgstr "tekliflerinize verilen yanıtlar"
+
+#: Offers.cs
+msgid "incoming transfer bids"
+msgstr "gelen transfer teklifleri"
 
 #. {0} = offer.Price, {1} = name
 #: Offers.cs
@@ -1489,6 +1580,10 @@ msgstr "Emekliliğini açıkladı, emeklilik tarihi: {0}"
 #: RetiringNotice.cs
 msgid "Has announced retirement"
 msgstr "Emekliliğini açıkladı"
+
+#: RosterBuyouts.cs
+msgid "roster buyouts"
+msgstr "kadro satın alımları"
 
 #: ScoutReports.cs
 msgid "what the scout reports on"

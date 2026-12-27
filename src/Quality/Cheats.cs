@@ -19,7 +19,11 @@ internal sealed class Cheats
 
     private static readonly int[] Amounts = { 100_000, 1_000_000, 10_000_000, 100_000_000 };
 
-    private readonly ConfigEntry<bool> _on, _mode, _inviteMain, _inviteAcademy, _together, _offers, _anyAge, _sponsors, _injuries, _morale, _loyal, _scouted, _free, _unlocked, _form, _fit, _cohesion;
+    private static ConfigEntry<bool> _on = null!, _offers = null!, _loyal = null!;
+    internal static bool AreOffersAccepted => _on.Value && _offers.Value;
+    internal static bool Loyal => _on.Value && _loyal.Value;
+
+    private readonly ConfigEntry<bool> _mode, _inviteMain, _inviteAcademy, _together, _anyAge, _sponsors, _injuries, _morale, _scouted, _free, _unlocked, _form, _fit, _cohesion;
     private readonly ConfigEntry<int> _pointsMain, _pointsAcademy, _skipDays;
     private readonly ConfigEntry<MatchOutcome> _matchesMain, _matchesAcademy;
     private readonly ConfigEntry<string> _skipTo;
@@ -68,7 +72,7 @@ internal sealed class Cheats
         WhenOn(() => _together.Value, () => Invitations.BothTeamsAllowed += _ => _on.Value && _together.Value);
         WhenOn(() => _matchesMain.Value != MatchOutcome.Normal || _matchesAcademy.Value != MatchOutcome.Normal,
             () => Matches.Outcome += team => !_on.Value ? MatchOutcome.Normal : (IsMain(team) ? _matchesMain : IsAcademy(team) ? _matchesAcademy : null)?.Value ?? MatchOutcome.Normal);
-        WhenOn(() => _offers.Value, () => Negotiations.AlwaysAccepted += _ => _on.Value && _offers.Value);
+        WhenOn(() => _offers.Value, () => Negotiations.AlwaysAccepted += _ => AreOffersAccepted);
         WhenOn(() => _anyAge.Value, () => AcademyRules.AnyAge += () => _on.Value && _anyAge.Value);
         WhenOn(() => _sponsors.Value, () => Negotiations.SponsorAlwaysSigns += _ => _on.Value && _sponsors.Value);
         WhenOn(() => _injuries.Value, () => People.NeverInjured += _ => _on.Value && _injuries.Value);
@@ -81,7 +85,7 @@ internal sealed class Cheats
                     signing.Person.MentalStatus?.ShiftStatus((int)MentalStatusType.Charged, MentalChangeReason.MoraleRecovery);
             };
         });
-        WhenOn(() => _loyal.Value, () => People.NeverUnsettled += _ => _on.Value && _loyal.Value);
+        WhenOn(() => _loyal.Value, () => People.NeverUnsettled += _ => Loyal);
         WhenOn(() => _scouted.Value, () => People.FullyScouted += () => _on.Value && _scouted.Value);
         WhenOn(() => _cohesion.Value, () => People.FullCohesion += _ => _on.Value && _cohesion.Value);
         WhenOn(() => _free.Value, () => Shop.Free += () => _on.Value && _free.Value);

@@ -101,6 +101,7 @@ internal static class NextVersionTests
         try
         {
             foreach (var i in gap) history[i] = 0f;
+            yield return Wait.Pause(0f); // Points are read once a frame, and the career that just opened may have read them in this one.
             var from = new DateTime(GlobalValues.CurrentDate.Year, GlobalValues.CurrentDate.Month, 1).AddMonths(-12);
             var expected = Rankings.LongHistory(team).Count(m => m.Month >= from);
             Check(expected is > 1 and < 13, $"the last year should have months missing but has {expected}");

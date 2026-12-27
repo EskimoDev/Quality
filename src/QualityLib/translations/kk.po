@@ -91,6 +91,10 @@ msgstr "Сақтамай шығу"
 msgid "You lose everything since the last save that worked."
 msgstr "Соңғы сәтті сақтаудан бергінің бәрін жоғалтасың."
 
+#: BuyoutPages.cs
+msgid "roster buyouts on their own page"
+msgstr "құрамды жеке бетте сатып алу"
+
 #: Career.cs
 msgid "ranking points"
 msgstr "рейтинг ұпайлары"
@@ -98,6 +102,11 @@ msgstr "рейтинг ұпайлары"
 #: Career.cs
 msgid "invitations to every tournament"
 msgstr "барлық турнирге шақыру"
+
+#. {0} = kept
+#: CareerData.cs
+msgid "A mod's data in this career could not be read, so it starts empty. The old file is kept as {0}."
+msgstr "Модтың осы мансаптағы деректері оқылмады, сондықтан ол бос басталады. Ескі файл {0} атауымен сақталды."
 
 #. {0} = file
 #: CareerData.cs
@@ -314,6 +323,10 @@ msgstr "Ұсынысың жабылды: {0}"
 msgid "The contract of {0} ended before the club answered your offer. The offer is closed, and the player is a free agent now."
 msgstr "{0}: клуб ұсынысыңа жауап бергенше, келісімшарттың мерзімі бітіп кетті. Ұсыныс жабылды, ойыншы енді — еркін агент."
 
+#: ContractForm.cs
+msgid "contract talks on their own page"
+msgstr "жеке беттегі келісімшарт келіссөздері"
+
 #: ContractRenewals.cs
 msgid "Player"
 msgstr "Ойыншы"
@@ -442,6 +455,61 @@ msgstr "трансфер жаңалықтары аптасына бір рет"
 #: Emails.cs
 msgid "transfer news about chosen clubs"
 msgstr "таңдалған клубтардың трансфер жаңалықтары"
+
+#. Explanation under an option
+#: Feedback.cs MenuWindow.cs
+msgid "Send feedback"
+msgstr "Пікір жіберу"
+
+#: Feedback.cs
+msgid "What works well, and what doesn't?"
+msgstr "Не жақсы жұмыс істейді, ал не істемейді?"
+
+#: Feedback.cs
+msgid "Quality's thread on Discord"
+msgstr "Quality-нің Discord-тағы треді"
+
+#: Feedback.cs
+msgid "In the mods section of the official Esports Manager 2026 Discord."
+msgstr "Esports Manager 2026 ресми Discord серверінің модтар бөлімінде."
+
+#: Feedback.cs
+msgid "Open thread"
+msgstr "Тредті ашу"
+
+#: Feedback.cs
+msgid "Not on that Discord yet?"
+msgstr "Ол Discord-та әлі жоқсың ба?"
+
+#: Feedback.cs
+msgid "Join first, then open the thread."
+msgstr "Алдымен қосыл, содан кейін тредті аш."
+
+#: Feedback.cs
+msgid "Join the Discord"
+msgstr "Discord-қа қосылу"
+
+#: Feedback.cs
+msgid "Nexus Mods"
+msgstr "Nexus Mods"
+
+#: Feedback.cs
+msgid "No Discord? Leave a comment on Quality's page."
+msgstr "Discord жоқ па? Quality бетіне пікір қалдыр."
+
+#: Feedback.cs
+msgid "Open Nexus"
+msgstr "Nexus-ты ашу"
+
+#. Explanation under an option
+#: Feedback.cs
+msgid "Opens in your browser. Nothing is sent from the game."
+msgstr "Браузеріңде ашылады. Ойыннан ештеңе жіберілмейді."
+
+#. Explanation under an option
+#: Feedback.cs MenuWindow.cs
+msgid "Close"
+msgstr "Жабу"
 
 #. {0} = string.Join(T(" and "), mods), {1} = Plugin.Version
 #: GameCheck.cs
@@ -777,6 +845,10 @@ msgstr "Негізгі құрам турнирге тіркелді: {0}"
 msgid "exact contract dates after loans"
 msgstr "жалдан кейінгі келісімшарттардың нақты күндері"
 
+#: LoanEnds.cs
+msgid "the last day of a loan"
+msgstr "жалдаудың соңғы күні"
+
 #: MailBadge.cs
 msgid "the mail badge"
 msgstr "пошта белгісі"
@@ -1049,11 +1121,6 @@ msgstr "сол жақ мәзірдегі белгілеу"
 
 #. Explanation under an option
 #: MenuWindow.cs
-msgid "Close"
-msgstr "Жабу"
-
-#. Explanation under an option
-#: MenuWindow.cs
 msgid "Reset page"
 msgstr "Қалпына келтіру"
 
@@ -1237,8 +1304,24 @@ msgid "offers always accepted"
 msgstr "ұсыныстар әрқашан қабылданады"
 
 #: Negotiations.cs
+msgid "binding transfer prices"
+msgstr "міндетті трансфер бағалары"
+
+#: Negotiations.cs
 msgid "sponsors always sign"
 msgstr "демеушілер әрқашан келіседі"
+
+#: Negotiations.cs
+msgid "extra terms in contract talks"
+msgstr "келісімшарт келіссөздеріндегі қосымша талаптар"
+
+#: Negotiations.cs
+msgid "players who turn down a contract"
+msgstr "келісімшарттан бас тартатын ойыншылар"
+
+#: Negotiations.cs
+msgid "the scout's advice before a bid"
+msgstr "ұсыныс алдындағы скаут кеңесі"
 
 #: NewsEmails.cs
 msgid "news as articles"
@@ -1251,6 +1334,14 @@ msgstr "ұсыныстар бөлек бетте"
 #: Offers.cs
 msgid "transfers and contracts"
 msgstr "трансферлер мен келісімшарттар"
+
+#: Offers.cs
+msgid "answers to your bids"
+msgstr "ұсыныстарыңа жауаптар"
+
+#: Offers.cs
+msgid "incoming transfer bids"
+msgstr "келіп түсетін трансфер ұсыныстары"
 
 #. {0} = offer.Price, {1} = name
 #: Offers.cs
@@ -1489,6 +1580,10 @@ msgstr "Мансабын аяқтайтынын айтты, аяқтайтын �
 #: RetiringNotice.cs
 msgid "Has announced retirement"
 msgstr "Мансабын аяқтайтынын айтты"
+
+#: RosterBuyouts.cs
+msgid "roster buyouts"
+msgstr "құрамды сатып алу"
 
 #: ScoutReports.cs
 msgid "what the scout reports on"

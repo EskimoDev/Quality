@@ -8,7 +8,7 @@ namespace Quality;
 
 /// <summary>
 /// Money: can spend or move money, sign, sell or delete, or is the limit of one that does. Every mode leaves those on "Ask me" or "Never".
-/// LeftOut: only makes sense for one club or one keyboard, so it is never in a code.
+/// LeftOut: personal choices, never in a code.
 /// </summary>
 internal enum OptionGroup { Ordinary, Money, Cheat, LeftOut }
 
@@ -225,6 +225,20 @@ internal static class OptionTable
         page = section = "Look";
         Add("LA", "Names in the left menu", ordinary, Switch("MenuSections"), Set(0, 1, 1, 1));
 
+        page = section = "Quality Plus";
+        Add(QualityPlus.Option, "Quality Plus", leftOut, Switch("QualityPlus"), Set(0, null, null, null));
+        Add("QB", "QP Contracts", leftOut, Switch("QPContracts"), Leave());
+        Add("QC", "Signing bonus", leftOut, Switch("SigningBonus"), Leave());
+        Add("QD", "Title bonus, tier 1 win", leftOut, Switch("TitleBonus"), Leave());
+        Add("QH", PlusClauses.Name, leftOut, Switch("ReleaseClauses"), Set(0, null, null, null));
+        Add("QI", PlusLoans.Name, leftOut, Switch("LoanOptions"), Set(0, null, null, null));
+        Add("QE", PlusPlaces.Name, leftOut, Switch("PromisedPlaces"), Leave());
+        Add("QG", PlusStars.Name, leftOut, Switch("StarsChoose"), Leave());
+        Add("QN", CoreBuyouts.Name, leftOut, Switch("BuyingACore"), Leave());
+        Add("QJ", "Players have a character", leftOut, Switch("QPPersonality"), Leave());
+        Add("QX", "Who has one", leftOut, Switch("PersonNewOnly", "Everybody", "Only players the game creates after you switch this on"), Leave());
+        Add("QL", "Some can't be won back", leftOut, Switch("PersonFirm"), Leave());
+        Add("QM", "Show texts about players", leftOut, Switch("PersonTexts"), Leave());
         All = all;
 
         void Add(string id, string name, OptionGroup group, Kind kind, long?[] sets, string prefix = "", (string, long)? under = null, bool keeps = false) =>

@@ -91,6 +91,10 @@ msgstr "Вийти без збереження"
 msgid "You lose everything since the last save that worked."
 msgstr "Ви втратите все, що було після останнього вдалого збереження."
 
+#: BuyoutPages.cs
+msgid "roster buyouts on their own page"
+msgstr "викуп складу на окремій сторінці"
+
 #: Career.cs
 msgid "ranking points"
 msgstr "очки рейтингу"
@@ -98,6 +102,11 @@ msgstr "очки рейтингу"
 #: Career.cs
 msgid "invitations to every tournament"
 msgstr "запрошення на всі турніри"
+
+#. {0} = kept
+#: CareerData.cs
+msgid "A mod's data in this career could not be read, so it starts empty. The old file is kept as {0}."
+msgstr "Дані мода в цій кар'єрі не вдалося прочитати, тому вони починаються з нуля. Старий файл збережено як {0}."
 
 #. {0} = file
 #: CareerData.cs
@@ -314,6 +323,10 @@ msgstr "Вашу пропозицію закрито: {0}"
 msgid "The contract of {0} ended before the club answered your offer. The offer is closed, and the player is a free agent now."
 msgstr "Контракт гравця ({0}) закінчився, перш ніж клуб відповів на вашу пропозицію. Пропозицію закрито, і тепер гравець — вільний агент."
 
+#: ContractForm.cs
+msgid "contract talks on their own page"
+msgstr "переговори щодо контракту на окремій сторінці"
+
 #: ContractRenewals.cs
 msgid "Player"
 msgstr "Гравець"
@@ -442,6 +455,61 @@ msgstr "новини трансферів раз на тиждень"
 #: Emails.cs
 msgid "transfer news about chosen clubs"
 msgstr "новини трансферів про вибрані клуби"
+
+#. Explanation under an option
+#: Feedback.cs MenuWindow.cs
+msgid "Send feedback"
+msgstr "Надіслати відгук"
+
+#: Feedback.cs
+msgid "What works well, and what doesn't?"
+msgstr "Що працює добре, а що ні?"
+
+#: Feedback.cs
+msgid "Quality's thread on Discord"
+msgstr "Гілка Quality у Discord"
+
+#: Feedback.cs
+msgid "In the mods section of the official Esports Manager 2026 Discord."
+msgstr "У розділі модів на офіційному Discord-сервері Esports Manager 2026."
+
+#: Feedback.cs
+msgid "Open thread"
+msgstr "Відкрити гілку"
+
+#: Feedback.cs
+msgid "Not on that Discord yet?"
+msgstr "Ще не на цьому сервері?"
+
+#: Feedback.cs
+msgid "Join first, then open the thread."
+msgstr "Спершу приєднайтеся, а потім відкрийте гілку."
+
+#: Feedback.cs
+msgid "Join the Discord"
+msgstr "Вступити в Discord"
+
+#: Feedback.cs
+msgid "Nexus Mods"
+msgstr "Nexus Mods"
+
+#: Feedback.cs
+msgid "No Discord? Leave a comment on Quality's page."
+msgstr "Не маєте Discord? Залиште коментар на сторінці Quality."
+
+#: Feedback.cs
+msgid "Open Nexus"
+msgstr "Відкрити Nexus"
+
+#. Explanation under an option
+#: Feedback.cs
+msgid "Opens in your browser. Nothing is sent from the game."
+msgstr "Відкриється у вашому браузері. Гра нічого не надсилає."
+
+#. Explanation under an option
+#: Feedback.cs MenuWindow.cs
+msgid "Close"
+msgstr "Закрити"
 
 #. {0} = string.Join(T(" and "), mods), {1} = Plugin.Version
 #: GameCheck.cs
@@ -779,6 +847,10 @@ msgstr "Основний склад зареєстровано на турнір
 msgid "exact contract dates after loans"
 msgstr "точні дати контрактів після оренди"
 
+#: LoanEnds.cs
+msgid "the last day of a loan"
+msgstr "останній день оренди"
+
 #: MailBadge.cs
 msgid "the mail badge"
 msgstr "значок пошти"
@@ -1054,11 +1126,6 @@ msgstr "підсвічування в меню ліворуч"
 
 #. Explanation under an option
 #: MenuWindow.cs
-msgid "Close"
-msgstr "Закрити"
-
-#. Explanation under an option
-#: MenuWindow.cs
 msgid "Reset page"
 msgstr "Скинути сторінку"
 
@@ -1243,8 +1310,24 @@ msgid "offers always accepted"
 msgstr "пропозиції завжди приймають"
 
 #: Negotiations.cs
+msgid "binding transfer prices"
+msgstr "обов'язкові трансферні ціни"
+
+#: Negotiations.cs
 msgid "sponsors always sign"
 msgstr "спонсори завжди підписують"
+
+#: Negotiations.cs
+msgid "extra terms in contract talks"
+msgstr "особливі умови в переговорах щодо контракту"
+
+#: Negotiations.cs
+msgid "players who turn down a contract"
+msgstr "гравці, які відхиляють контракт"
+
+#: Negotiations.cs
+msgid "the scout's advice before a bid"
+msgstr "порада скаута перед заявкою"
 
 #: NewsEmails.cs
 msgid "news as articles"
@@ -1257,6 +1340,14 @@ msgstr "пропозиції на окремій сторінці"
 #: Offers.cs
 msgid "transfers and contracts"
 msgstr "трансфери та контракти"
+
+#: Offers.cs
+msgid "answers to your bids"
+msgstr "відповіді на ваші заявки"
+
+#: Offers.cs
+msgid "incoming transfer bids"
+msgstr "вхідні трансферні заявки"
 
 #. {0} = offer.Price, {1} = name
 #: Offers.cs
@@ -1495,6 +1586,10 @@ msgstr "Оголошено кінець кар'єри, дата завершен
 #: RetiringNotice.cs
 msgid "Has announced retirement"
 msgstr "Оголошено кінець кар'єри"
+
+#: RosterBuyouts.cs
+msgid "roster buyouts"
+msgstr "викуп складу"
 
 #: ScoutReports.cs
 msgid "what the scout reports on"

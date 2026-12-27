@@ -92,7 +92,7 @@ internal static class AcademyPromiseTests
     }
 
     /// <summary>Healthy players of the main team, young enough for the academy.</summary>
-    private static List<DataPlayer> Prepare(int count)
+    internal static List<DataPlayer> Prepare(int count)
     {
         var (club, academy) = (GlobalValues.DataTeam, Experiments.Academy());
         SkipIf(academy.FullSquad.Count + count > 10, "the academy has no room");
@@ -107,7 +107,7 @@ internal static class AcademyPromiseTests
         return players;
     }
 
-    private static IEnumerable<Wait> OpenSquad()
+    internal static IEnumerable<Wait> OpenSquad()
     {
         GamePages.Open("squad");
         yield return PageReady("squad", 0.5f);
@@ -115,14 +115,14 @@ internal static class AcademyPromiseTests
     }
 
     // A card without a player keeps the last one it had.
-    private static PlayerSquadCard Card(DataPlayer player) =>
+    internal static PlayerSquadCard Card(DataPlayer player) =>
         Active<PlayerSquadCard>().FirstOrDefault(c => c._content.activeSelf && c._addToAcademy.activeSelf && c._player?.Id == player.Id)
         ?? throw new TestFailed($"{player.Nick} has no card with an academy button");
 
     private static void Click(DataPlayer player) =>
         (Card(player)._addToAcademy.GetComponentInChildren<Button>(true) ?? throw new TestFailed("the academy button isn't a button")).onClick.Invoke();
 
-    private static void Settle(DataPlayer player)
+    internal static void Settle(DataPlayer player)
     {
         Check(!IsAsked, "there was a question too many");
         if (CoreBreakWarning.IsOpen) CoreBreakWarning.Confirm(); // The game's own warning about ranking points.

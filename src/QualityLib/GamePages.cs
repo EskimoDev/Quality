@@ -24,10 +24,11 @@ public static class GamePages
     /// <summary>The current page's name, or null when the game's pages are hidden.</summary>
     public static string? Current => IsOpen ? MainWindows._instance._currentWindowName : null;
 
-    /// <summary>Asks the game to refresh the page on screen.</summary>
+    /// <summary>Asks the game to refresh the page on screen. A mod's own page is drawn again on the next frame.</summary>
     public static void Refresh()
     {
-        if (IsOpen) Ui.Safely("refreshing the game page", () => MainWindows._instance.RenewCurrentWindow());
+        if (ModPages.All.Find(page => page.Name == Current) is { } own) own.Refresh();
+        else if (IsOpen) Ui.Safely("refreshing the game page", () => MainWindows._instance.RenewCurrentWindow());
     }
 
     /// <summary>
@@ -69,10 +70,10 @@ public static class GamePages
     {
         var popups = PopupCreator.Instance;
         return NativeWindow.IsAnyOpen || RosterBuyoutWindow.IsOpen || CoreBreakWarning.IsOpen || StickerZoomWindow.IsOpen
-            || UserComparePicker.IsOpen || UserComparisonWindow.IsOpen || popups != null && (OfferWindow.Covers(popups) || new Component[]
+            || UserComparePicker.IsOpen || UserComparisonWindow.IsOpen || popups != null && (OfferWindow.Covers(popups) || ContractForm.Covers(popups) || new Component[]
         {
             popups._debugMatch, popups._popupWinLose, popups._popupYesNo, popups._matchDetailsPopup, popups._staffRoleDetailsPopup, popups._orderPopup, popups._contractFirePopup,
-            popups._offerSendedPopup, popups._physicalHistoryView, popups._mentalHistoryView, popups._trainingPopup, popups._popupContractOffer,
+            popups._offerSendedPopup, popups._physicalHistoryView, popups._mentalHistoryView, popups._trainingPopup,
         }.Any(p => p != null && p.gameObject.activeInHierarchy));
     }
 

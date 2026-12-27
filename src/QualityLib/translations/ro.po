@@ -91,6 +91,10 @@ msgstr "Ieși fără să salvezi"
 msgid "You lose everything since the last save that worked."
 msgstr "Pierzi tot ce ai făcut de la ultima salvare reușită."
 
+#: BuyoutPages.cs
+msgid "roster buyouts on their own page"
+msgstr "cumpărările de lot pe pagină separată"
+
 #: Career.cs
 msgid "ranking points"
 msgstr "puncte în clasament"
@@ -98,6 +102,11 @@ msgstr "puncte în clasament"
 #: Career.cs
 msgid "invitations to every tournament"
 msgstr "invitații la toate turneele"
+
+#. {0} = kept
+#: CareerData.cs
+msgid "A mod's data in this career could not be read, so it starts empty. The old file is kept as {0}."
+msgstr "Datele unui mod din această carieră nu au putut fi citite, așa că pornesc goale. Fișierul vechi este păstrat ca {0}."
 
 #. {0} = file
 #: CareerData.cs
@@ -314,6 +323,10 @@ msgstr "Oferta ta pentru {0} s-a închis"
 msgid "The contract of {0} ended before the club answered your offer. The offer is closed, and the player is a free agent now."
 msgstr "{0}: contractul s-a încheiat înainte ca clubul să răspundă la oferta ta. Oferta s-a închis, iar jucătorul a devenit jucător liber."
 
+#: ContractForm.cs
+msgid "contract talks on their own page"
+msgstr "negocieri de contract pe pagină separată"
+
 #: ContractRenewals.cs
 msgid "Player"
 msgstr "Jucător"
@@ -442,6 +455,61 @@ msgstr "știri despre transferuri o dată pe săptămână"
 #: Emails.cs
 msgid "transfer news about chosen clubs"
 msgstr "știri despre transferuri de la cluburile alese"
+
+#. Explanation under an option
+#: Feedback.cs MenuWindow.cs
+msgid "Send feedback"
+msgstr "Trimite o părere"
+
+#: Feedback.cs
+msgid "What works well, and what doesn't?"
+msgstr "Ce merge bine și ce nu?"
+
+#: Feedback.cs
+msgid "Quality's thread on Discord"
+msgstr "Firul Quality de pe Discord"
+
+#: Feedback.cs
+msgid "In the mods section of the official Esports Manager 2026 Discord."
+msgstr "În secțiunea de mod-uri a serverului oficial de Discord Esports Manager 2026."
+
+#: Feedback.cs
+msgid "Open thread"
+msgstr "Deschide firul"
+
+#: Feedback.cs
+msgid "Not on that Discord yet?"
+msgstr "Nu ești încă pe acel Discord?"
+
+#: Feedback.cs
+msgid "Join first, then open the thread."
+msgstr "Intră mai întâi pe server, apoi deschide firul."
+
+#: Feedback.cs
+msgid "Join the Discord"
+msgstr "Intră pe Discord"
+
+#: Feedback.cs
+msgid "Nexus Mods"
+msgstr "Nexus Mods"
+
+#: Feedback.cs
+msgid "No Discord? Leave a comment on Quality's page."
+msgstr "Nu ai Discord? Lasă un comentariu pe pagina Quality."
+
+#: Feedback.cs
+msgid "Open Nexus"
+msgstr "Deschide Nexus"
+
+#. Explanation under an option
+#: Feedback.cs
+msgid "Opens in your browser. Nothing is sent from the game."
+msgstr "Se deschide în browserul tău. Jocul nu trimite nimic."
+
+#. Explanation under an option
+#: Feedback.cs MenuWindow.cs
+msgid "Close"
+msgstr "Închide"
 
 #. {0} = string.Join(T(" and "), mods), {1} = Plugin.Version
 #: GameCheck.cs
@@ -779,6 +847,10 @@ msgstr "Echipa principală a fost înscrisă la {0}"
 msgid "exact contract dates after loans"
 msgstr "datele exacte ale contractelor după împrumuturi"
 
+#: LoanEnds.cs
+msgid "the last day of a loan"
+msgstr "ultima zi a unui împrumut"
+
 #: MailBadge.cs
 msgid "the mail badge"
 msgstr "numărul de lângă „Mail”"
@@ -1054,11 +1126,6 @@ msgstr "evidențierea din meniul din stânga"
 
 #. Explanation under an option
 #: MenuWindow.cs
-msgid "Close"
-msgstr "Închide"
-
-#. Explanation under an option
-#: MenuWindow.cs
 msgid "Reset page"
 msgstr "Resetează pagina"
 
@@ -1243,8 +1310,24 @@ msgid "offers always accepted"
 msgstr "oferte acceptate mereu"
 
 #: Negotiations.cs
+msgid "binding transfer prices"
+msgstr "prețuri de transfer obligatorii"
+
+#: Negotiations.cs
 msgid "sponsors always sign"
 msgstr "sponsorii semnează mereu"
+
+#: Negotiations.cs
+msgid "extra terms in contract talks"
+msgstr "termeni suplimentari în negocierile de contract"
+
+#: Negotiations.cs
+msgid "players who turn down a contract"
+msgstr "jucători care refuză un contract"
+
+#: Negotiations.cs
+msgid "the scout's advice before a bid"
+msgstr "sfatul scouterului înaintea unei oferte"
 
 #: NewsEmails.cs
 msgid "news as articles"
@@ -1257,6 +1340,14 @@ msgstr "oferte pe o pagină proprie"
 #: Offers.cs
 msgid "transfers and contracts"
 msgstr "transferuri și contracte"
+
+#: Offers.cs
+msgid "answers to your bids"
+msgstr "răspunsurile la ofertele tale"
+
+#: Offers.cs
+msgid "incoming transfer bids"
+msgstr "ofertele de transfer primite"
 
 #. {0} = offer.Price, {1} = name
 #: Offers.cs
@@ -1495,6 +1586,10 @@ msgstr "Și-a anunțat retragerea, se retrage pe {0}"
 #: RetiringNotice.cs
 msgid "Has announced retirement"
 msgstr "Și-a anunțat retragerea"
+
+#: RosterBuyouts.cs
+msgid "roster buyouts"
+msgstr "cumpărările de lot"
 
 #: ScoutReports.cs
 msgid "what the scout reports on"

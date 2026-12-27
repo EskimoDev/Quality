@@ -29,6 +29,14 @@ public static class ModMenu
         return page;
     }
 
+    /// <summary>A separate entry on the left that uses the translations of an existing plugin.</summary>
+    public static MenuPage Page(string modId, string title, string translationsFrom)
+    {
+        var page = Page(modId, title);
+        page.Texts = Translations.Of(translationsFrom);
+        return page;
+    }
+
     /// <summary>True while the options menu is on screen.</summary>
     public static bool IsOpen => MenuWindow.Current != null;
 
@@ -67,6 +75,9 @@ public sealed class MenuPage
     internal readonly List<MenuRow> Rows = new();
     internal readonly HashSet<ConfigFile> Files = new();
     internal Action? Opened, Changed, Closed, Reset;
+    internal Action<Action>? AskReset;
+    internal Translations? Texts;
+    internal string Say(string text) => (Texts ?? Parent?.Texts ?? Translations.Of(ModId)).Text(text);
     internal Func<(string Text, Tone? Tone)>? StatusText;
     internal (string Caption, Action Run, Func<bool> Enabled)? FooterAction;
     internal (string Caption, Action Run)? Last;
@@ -181,6 +192,13 @@ public sealed class MenuPage
     public MenuPage OnReset(Action run)
     {
         Reset += run;
+        return this;
+    }
+
+    /// <summary>Ask before Reset page. Call the supplied action only if the player agrees.</summary>
+    public MenuPage ConfirmReset(Action<Action> ask)
+    {
+        AskReset = ask;
         return this;
     }
 

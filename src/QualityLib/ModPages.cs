@@ -138,6 +138,9 @@ public static class ModPages
     {
         OfferWindow.Close();
         OfferPages.Forget();
+        ContractForm.Close();
+        ContractPages.Forget();
+        BuyoutPages.Forget();
         _shown = null;
         MenuHeights.Clear();
         _highlighted = null;
@@ -319,6 +322,7 @@ public static class ModPages
     internal static void Left(Windows page)
     {
         OfferWindow.Left(page);
+        ContractForm.Left(page);
         if (_shown?.Window == page.gameObject) _shown = null;
     }
 
@@ -326,7 +330,10 @@ public static class ModPages
     {
         OfferWindow.Tick();
         OfferPages.Tick();
-        if (All.Count == 0 || !GamePages.IsOpen) return;
+        ContractForm.Tick();
+        ContractPages.Tick();
+        BuyoutPages.Tick();
+        if (All.Count == 0 || !GamePages.IsOpen || GlobalValues.DataTeam == null) return; // No club while a career is closing, and the day changes then.
         var windows = MainWindows._instance;
         FollowHighlight(windows._topLogo);
         var page = All.Find(p => p.Name == windows._currentWindowName);
@@ -350,11 +357,14 @@ public static class ModPages
             windows._nameWindow.text = page.Title(page);
             var window = page.Window!.GetComponent<RectTransform>();
             page.Content = page.Canvas is { } size ? Fill(window, size, panel => page.Draw(page, panel)) : Fill(window, opened ? null : page.Content, panel => page.Draw(page, panel));
+            BuyoutPages.Drawn(page);
         }
         catch (Exception e)
         {
             Plugin.Logger.LogError($"{page.ModId}: the page {page.Name} failed: {e}");
             OfferPages.Failed(page);
+            ContractPages.Failed(page);
+            BuyoutPages.Failed(page);
         }
     }
 

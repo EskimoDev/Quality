@@ -68,6 +68,7 @@ internal sealed class PlayerCareer
         if (!string.IsNullOrEmpty(player.Country)) facts.Insert(1, (T("Country"), Cell.Flag(player.Country) with { Text = Translations.Country(player.Country) }));
         if (RoleOf(player) is { Length: > 0 } role) facts.Add((T("Role"), role));
         if (MarketValue.OnPlayerPages && MarketValue.TextOf(player) is { Length: > 0 } value) facts.Add((T("Market value"), value));
+        if (PlusClauses.Price(player) is { } clause) facts.Add((T("Release clause"), Deal.Money(clause)));
         return facts.ToArray();
     }
 

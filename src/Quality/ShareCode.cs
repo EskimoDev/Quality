@@ -45,7 +45,7 @@ internal static class ShareCode
 
     internal static string Write(IEnumerable<Option> options, SharedHome? home)
     {
-        var text = $"{Name}{Format}-{List}-{string.Concat(options.Select(o => $"{o.Id}{o.Now}"))}";
+        var text = $"{Name}{Format}-{List}-{string.Concat(options.Where(o => o.Group != OptionGroup.LeftOut).Select(o => $"{o.Id}{o.Now}"))}";
         if (home != null) text += $"-{home.Write()}";
         return $"{text}-{Checksum(text)}";
     }

@@ -90,11 +90,25 @@ Almost every part has its own option under **Settings → Quality**. Nothing is 
 </tr>
 </table>
 
+## Quality Plus
+
+An optional second mod inside Quality that changes how a career plays. **All of it is off at the start.** Without it, Quality stays the light mod it was, and careers don't change. Turn it on under **Settings → Quality → Quality Plus**, with a main switch and one for each part. Use a career you don't mind experimenting with, or make a backup first.
+
+- **QP Contracts:** contract talks with a player on their own page, with signing and title bonuses, release clauses, loans with an option to buy, promised places in the team, stars who turn down a much weaker club, and buying the core of another club.
+- **QP Personality:** each player gets a made-up character of their own for this career, and you find it out step by step. They write when a promise isn't kept, and some only cover as IGL for 90 days.
+
+You can keep playing and saving with it off, or with Quality removed. [What it does, and what happens when you switch it off](https://eskimodev.github.io/Quality/players#quality-plus)
+
+<img src="docs/assets/plus-contract.png" alt="A contract offer on its own page in QP Contracts" width="100%">
+<img src="docs/assets/plus-core.png" alt="The page for buying the core of another club" width="100%">
+<img src="docs/assets/plus-character.png" alt="What is known about a player's character" width="100%">
+
 **There's more:**
 
 - **A new Mail page:** emails that wait for an answer first, then your emails by day, with tabs for matches, your team, transfer news and more. The game's own page is one option away.
 - **Transfer offers on their own page:** the talks so far, the market value, your scout's estimate and what the deal changes.
-- **Market value on player pages:** also on the Attributes tab and at the top of Career.
+- **Market value on player pages:** also on the Attributes tab, beside Potential, and at the top of Career.
+- **Send feedback:** a button in Quality's options that opens Discord or Nexus Mods in your browser. The game sends nothing.
 - **A new Training page:** what to change in a player's plan and why, all 19 skills of a player at once, and what practice does to each map. Each trainer and the maps can also be automatic. Quality changes no plan by itself until you turn that on.
 - **Player pages and a Hall of fame:** their seasons, awards and biggest titles, the best players of your career and every year's top 20.
 - **Larger emails about the yearly top 20:** each player's whole season, with trophies, results and rankings.
@@ -122,7 +136,7 @@ Almost every part has its own option under **Settings → Quality**. Nothing is 
 2. Download **Quality-Installer** from the [newest release](https://github.com/EskimoDev/Quality/releases) and open it.
 3. Click **Install**, then start the game through Steam. The first start can take a minute or more.
 
-The first time you open a career, a short message offers a quick setup. To update, download the newest installer and open it. It can also remove Quality.
+The first time you open a career, a short message offers a quick setup. If you had Quality before Quality Plus, a message tells you about it once. To update, download the newest installer and open it. It can also remove Quality.
 
 The installer finds the game, and downloads the mod loader [EM26 ModKit](https://www.nexusmods.com/esportsmanager2026/mods/66) from its author if you don't have it. If the iamgri mod is in the game folder, it warns you before it changes anything. Windows may warn you about an unknown publisher, because the installer isn't signed. [Its source is here](installer).
 
@@ -144,14 +158,14 @@ The installer finds the game, and downloads the mod loader [EM26 ModKit](https:/
 <details>
 <summary><b>Is it safe for my career?</b></summary>
 
-Automatic answers do what the game's own buttons do. Your options are kept outside your saves, and Quality keeps small files of its own with each career. Cheats are different: money, skills and signings, for example, are saved in your career and can't be undone, so back up your save first.
+Automatic answers do what the game's own buttons do. Your options are kept outside your saves, and Quality keeps small files of its own with each career. Cheats are different: money, skills and signings, for example, are saved in your career and can't be undone, so back up your save first. Quality Plus changes how a career plays, so make a backup before you switch it on.
 
 </details>
 
 <details>
 <summary><b>Why does a skip still stop sometimes?</b></summary>
 
-Match days, transfer bids, counteroffers and players who suggest a transfer still need you. So does anything you left on **Ask me**, or that a budget can't cover. A skip also stops for any reason you turned on under **Stop the skip when...**. The game also stops every skip after 7 days, unless you change that under Cheats.
+Match days, transfer bids, counteroffers and players who suggest a transfer still need you. So does anything you left on **Ask me**, or that a budget can't cover. A skip also stops for any reason you turned on under **Stop the skip when...**. With Quality Plus on, it can stop for a letter about your terms or from a player. The game also stops every skip after 7 days, unless you change that under Cheats.
 
 </details>
 

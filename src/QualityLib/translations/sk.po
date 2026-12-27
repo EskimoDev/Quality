@@ -91,6 +91,10 @@ msgstr "Odísť bez uloženia"
 msgid "You lose everything since the last save that worked."
 msgstr "Prídeš o všetko od posledného úspešného uloženia."
 
+#: BuyoutPages.cs
+msgid "roster buyouts on their own page"
+msgstr "odkúpenia súpisky na vlastnej stránke"
+
 #: Career.cs
 msgid "ranking points"
 msgstr "body do rebríčka"
@@ -98,6 +102,11 @@ msgstr "body do rebríčka"
 #: Career.cs
 msgid "invitations to every tournament"
 msgstr "pozvánky na všetky turnaje"
+
+#. {0} = kept
+#: CareerData.cs
+msgid "A mod's data in this career could not be read, so it starts empty. The old file is kept as {0}."
+msgstr "Údaje modu v tejto kariére sa nepodarilo načítať, preto začínajú prázdne. Starý súbor je uložený ako {0}."
 
 #. {0} = file
 #: CareerData.cs
@@ -314,6 +323,10 @@ msgstr "Tvoja ponuka je uzavretá: {0}"
 msgid "The contract of {0} ended before the club answered your offer. The offer is closed, and the player is a free agent now."
 msgstr "{0}: zmluva sa skončila skôr, ako klub odpovedal na tvoju ponuku. Ponuka je uzavretá a z hráča je teraz voľný hráč."
 
+#: ContractForm.cs
+msgid "contract talks on their own page"
+msgstr "rokovania o zmluve na samostatnej stránke"
+
 #: ContractRenewals.cs
 msgid "Player"
 msgstr "Hráč"
@@ -442,6 +455,61 @@ msgstr "správy o prestupoch raz za týždeň"
 #: Emails.cs
 msgid "transfer news about chosen clubs"
 msgstr "správy o prestupoch vybraných klubov"
+
+#. Explanation under an option
+#: Feedback.cs MenuWindow.cs
+msgid "Send feedback"
+msgstr "Poslať spätnú väzbu"
+
+#: Feedback.cs
+msgid "What works well, and what doesn't?"
+msgstr "Čo funguje dobre a čo nie?"
+
+#: Feedback.cs
+msgid "Quality's thread on Discord"
+msgstr "Vlákno Quality na Discorde"
+
+#: Feedback.cs
+msgid "In the mods section of the official Esports Manager 2026 Discord."
+msgstr "V sekcii modov na oficiálnom Discorde hry Esports Manager 2026."
+
+#: Feedback.cs
+msgid "Open thread"
+msgstr "Otvoriť vlákno"
+
+#: Feedback.cs
+msgid "Not on that Discord yet?"
+msgstr "Ešte nie si na tom Discorde?"
+
+#: Feedback.cs
+msgid "Join first, then open the thread."
+msgstr "Najprv sa pridaj a potom otvor vlákno."
+
+#: Feedback.cs
+msgid "Join the Discord"
+msgstr "Pridať sa na Discord"
+
+#: Feedback.cs
+msgid "Nexus Mods"
+msgstr "Nexus Mods"
+
+#: Feedback.cs
+msgid "No Discord? Leave a comment on Quality's page."
+msgstr "Nemáš Discord? Nechaj komentár na stránke Quality."
+
+#: Feedback.cs
+msgid "Open Nexus"
+msgstr "Otvoriť Nexus"
+
+#. Explanation under an option
+#: Feedback.cs
+msgid "Opens in your browser. Nothing is sent from the game."
+msgstr "Otvorí sa v tvojom prehliadači. Hra nič neodosiela."
+
+#. Explanation under an option
+#: Feedback.cs MenuWindow.cs
+msgid "Close"
+msgstr "Zavrieť"
 
 #. {0} = string.Join(T(" and "), mods), {1} = Plugin.Version
 #: GameCheck.cs
@@ -779,6 +847,10 @@ msgstr "Hlavný tím prihlásený na turnaj: {0}"
 msgid "exact contract dates after loans"
 msgstr "presné dátumy zmlúv po hosťovaniach"
 
+#: LoanEnds.cs
+msgid "the last day of a loan"
+msgstr "posledný deň hosťovania"
+
 #: MailBadge.cs
 msgid "the mail badge"
 msgstr "číslo pri Pošte"
@@ -1054,11 +1126,6 @@ msgstr "zvýraznenie v ľavom menu"
 
 #. Explanation under an option
 #: MenuWindow.cs
-msgid "Close"
-msgstr "Zavrieť"
-
-#. Explanation under an option
-#: MenuWindow.cs
 msgid "Reset page"
 msgstr "Obnoviť stránku"
 
@@ -1243,8 +1310,24 @@ msgid "offers always accepted"
 msgstr "ponuky vždy prijaté"
 
 #: Negotiations.cs
+msgid "binding transfer prices"
+msgstr "záväzné prestupové ceny"
+
+#: Negotiations.cs
 msgid "sponsors always sign"
 msgstr "sponzori vždy podpíšu"
+
+#: Negotiations.cs
+msgid "extra terms in contract talks"
+msgstr "dodatočné podmienky pri rokovaní o zmluve"
+
+#: Negotiations.cs
+msgid "players who turn down a contract"
+msgstr "hráči, ktorí odmietnu zmluvu"
+
+#: Negotiations.cs
+msgid "the scout's advice before a bid"
+msgstr "rada skauta pred ponukou"
 
 #: NewsEmails.cs
 msgid "news as articles"
@@ -1257,6 +1340,14 @@ msgstr "ponuky na vlastnej stránke"
 #: Offers.cs
 msgid "transfers and contracts"
 msgstr "prestupy a zmluvy"
+
+#: Offers.cs
+msgid "answers to your bids"
+msgstr "odpovede na tvoje ponuky"
+
+#: Offers.cs
+msgid "incoming transfer bids"
+msgstr "prichádzajúce prestupové ponuky"
 
 #. {0} = offer.Price, {1} = name
 #: Offers.cs
@@ -1495,6 +1586,10 @@ msgstr "Oznámený odchod na dôchodok, odchádza {0}"
 #: RetiringNotice.cs
 msgid "Has announced retirement"
 msgstr "Oznámený odchod na dôchodok"
+
+#: RosterBuyouts.cs
+msgid "roster buyouts"
+msgstr "odkúpenia súpisky"
 
 #: ScoutReports.cs
 msgid "what the scout reports on"

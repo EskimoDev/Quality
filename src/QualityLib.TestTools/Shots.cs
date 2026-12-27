@@ -126,6 +126,12 @@ internal static class Shots
 
         all.Add(new("Window: Your progress is not saved", () => Opened(() => HarmonyLib.AccessTools.Method(typeof(Autosaves), "Ask").Invoke(null, null), () => IsWindow("Your progress is not saved"))));
 
+        all.Add(new("Window: Send feedback", () => Opened(() =>
+        {
+            ModMenu.Open(ModMenu.Pages.First(Feedback.IsFor));
+            Overlay.Root.GetComponentsInChildren<Button>().First(b => b.name == "Feedback").onClick.Invoke();
+        }, () => MenuWindow.Current?.FeedbackWindow != null)));
+
         foreach (var page in ModPages.All)
             all.Add(new($"Page: {page.Name}", () => Opened(() => { if (page.Button == null) page.Open(BuiltInCommands.Player()); else page.Open(); }, () => GamePages.Current == page.Name)));
 
@@ -315,7 +321,7 @@ internal static class Shots
     /// <summary>The lists that are longer than what is on screen. The menu's list of pages stays where it is, and so do the ones before a match.</summary>
     private static List<ScrollRect> Lists()
     {
-        if (!ModMenu.IsOpen && GamePages.IsCovered()) return new();
+        if (!ModMenu.IsOpen && GamePages.IsCovered() || MenuWindow.Current?.FeedbackWindow != null) return new(); // Nothing scrolls behind that window.
         var lists = Shown().GetComponentsInChildren<ScrollRect>().Where(l => l.vertical && l.content != null && ViewOf(l) > 1f);
         if (ModMenu.IsOpen) lists = lists.OrderByDescending(l => l.GetComponent<RectTransform>().rect.width).Take(1);
         return lists.Where(l => l.content.rect.height > ViewOf(l) + 2f).ToList();

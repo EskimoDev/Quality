@@ -91,6 +91,10 @@ msgstr "Wyjdź bez zapisywania"
 msgid "You lose everything since the last save that worked."
 msgstr "Stracisz wszystko od ostatniego udanego zapisu."
 
+#: BuyoutPages.cs
+msgid "roster buyouts on their own page"
+msgstr "wykupy składu na osobnej stronie"
+
 #: Career.cs
 msgid "ranking points"
 msgstr "punkty rankingowe"
@@ -98,6 +102,11 @@ msgstr "punkty rankingowe"
 #: Career.cs
 msgid "invitations to every tournament"
 msgstr "zaproszenia na każdy turniej"
+
+#. {0} = kept
+#: CareerData.cs
+msgid "A mod's data in this career could not be read, so it starts empty. The old file is kept as {0}."
+msgstr "Nie udało się odczytać danych moda w tej karierze, więc zaczynają się od zera. Stary plik zachowano jako {0}."
 
 #. {0} = file
 #: CareerData.cs
@@ -314,6 +323,10 @@ msgstr "Twoja oferta została zamknięta: {0}"
 msgid "The contract of {0} ended before the club answered your offer. The offer is closed, and the player is a free agent now."
 msgstr "Kontrakt gracza ({0}) wygasł, zanim klub odpowiedział na twoją ofertę. Oferta została zamknięta, a gracz jest teraz wolnym agentem."
 
+#: ContractForm.cs
+msgid "contract talks on their own page"
+msgstr "rozmowy o kontrakcie na osobnej stronie"
+
 #: ContractRenewals.cs
 msgid "Player"
 msgstr "Gracz"
@@ -442,6 +455,61 @@ msgstr "wiadomości transferowe raz w tygodniu"
 #: Emails.cs
 msgid "transfer news about chosen clubs"
 msgstr "wiadomości transferowe o wybranych klubach"
+
+#. Explanation under an option
+#: Feedback.cs MenuWindow.cs
+msgid "Send feedback"
+msgstr "Wyślij opinię"
+
+#: Feedback.cs
+msgid "What works well, and what doesn't?"
+msgstr "Co działa dobrze, a co nie?"
+
+#: Feedback.cs
+msgid "Quality's thread on Discord"
+msgstr "Wątek Quality na Discordzie"
+
+#: Feedback.cs
+msgid "In the mods section of the official Esports Manager 2026 Discord."
+msgstr "W dziale z modami na oficjalnym Discordzie Esports Manager 2026."
+
+#: Feedback.cs
+msgid "Open thread"
+msgstr "Otwórz wątek"
+
+#: Feedback.cs
+msgid "Not on that Discord yet?"
+msgstr "Nie ma cię jeszcze na tym Discordzie?"
+
+#: Feedback.cs
+msgid "Join first, then open the thread."
+msgstr "Najpierw dołącz, a potem otwórz wątek."
+
+#: Feedback.cs
+msgid "Join the Discord"
+msgstr "Dołącz do Discorda"
+
+#: Feedback.cs
+msgid "Nexus Mods"
+msgstr "Nexus Mods"
+
+#: Feedback.cs
+msgid "No Discord? Leave a comment on Quality's page."
+msgstr "Nie masz Discorda? Zostaw komentarz na stronie Quality."
+
+#: Feedback.cs
+msgid "Open Nexus"
+msgstr "Otwórz Nexus"
+
+#. Explanation under an option
+#: Feedback.cs
+msgid "Opens in your browser. Nothing is sent from the game."
+msgstr "Otworzy się w twojej przeglądarce. Gra niczego nie wysyła."
+
+#. Explanation under an option
+#: Feedback.cs MenuWindow.cs
+msgid "Close"
+msgstr "Zamknij"
 
 #. {0} = string.Join(T(" and "), mods), {1} = Plugin.Version
 #: GameCheck.cs
@@ -779,6 +847,10 @@ msgstr "Zgłoszono główną drużynę do turnieju {0}"
 msgid "exact contract dates after loans"
 msgstr "dokładne daty kontraktów po wypożyczeniach"
 
+#: LoanEnds.cs
+msgid "the last day of a loan"
+msgstr "ostatni dzień wypożyczenia"
+
 #: MailBadge.cs
 msgid "the mail badge"
 msgstr "licznik poczty"
@@ -1054,11 +1126,6 @@ msgstr "podświetlenie w lewym menu"
 
 #. Explanation under an option
 #: MenuWindow.cs
-msgid "Close"
-msgstr "Zamknij"
-
-#. Explanation under an option
-#: MenuWindow.cs
 msgid "Reset page"
 msgstr "Resetuj stronę"
 
@@ -1243,8 +1310,24 @@ msgid "offers always accepted"
 msgstr "oferty zawsze przyjmowane"
 
 #: Negotiations.cs
+msgid "binding transfer prices"
+msgstr "wiążące ceny transferowe"
+
+#: Negotiations.cs
 msgid "sponsors always sign"
 msgstr "sponsorzy zawsze podpisują umowy"
+
+#: Negotiations.cs
+msgid "extra terms in contract talks"
+msgstr "dodatkowe warunki w rozmowach o kontrakcie"
+
+#: Negotiations.cs
+msgid "players who turn down a contract"
+msgstr "gracze odrzucający kontrakt"
+
+#: Negotiations.cs
+msgid "the scout's advice before a bid"
+msgstr "rada skauta przed ofertą"
 
 #: NewsEmails.cs
 msgid "news as articles"
@@ -1257,6 +1340,14 @@ msgstr "oferty na osobnej stronie"
 #: Offers.cs
 msgid "transfers and contracts"
 msgstr "transfery i kontrakty"
+
+#: Offers.cs
+msgid "answers to your bids"
+msgstr "odpowiedzi na twoje oferty"
+
+#: Offers.cs
+msgid "incoming transfer bids"
+msgstr "przychodzące oferty transferowe"
 
 #. {0} = offer.Price, {1} = name
 #: Offers.cs
@@ -1495,6 +1586,10 @@ msgstr "Ogłoszony koniec kariery, nastąpi {0}"
 #: RetiringNotice.cs
 msgid "Has announced retirement"
 msgstr "Ogłoszony koniec kariery"
+
+#: RosterBuyouts.cs
+msgid "roster buyouts"
+msgstr "wykupy składu"
 
 #: ScoutReports.cs
 msgid "what the scout reports on"

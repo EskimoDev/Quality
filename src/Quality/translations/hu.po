@@ -265,7 +265,7 @@ msgstr "Adatok {0} óta."
 msgid "Loan until {0}"
 msgstr "Kölcsön eddig: {0}"
 
-#: CareerCard.cs DealPage.cs DealSides.cs
+#: CareerCard.cs ContractPage.cs DealPage.cs DealSides.cs
 msgid "Loan"
 msgstr "Kölcsön"
 
@@ -291,7 +291,7 @@ msgstr "eddig: {0}"
 msgid "from {0}"
 msgstr "ettől: {0}"
 
-#: CareerCard.cs PlayerCareer.cs StatisticsPage.cs
+#: CareerCard.cs ContractPage.cs PlayerCareer.cs StatisticsPage.cs
 msgid "Free agent"
 msgstr "Szabadügynök"
 
@@ -326,11 +326,17 @@ msgstr[1] "{0} szezon itt: {1}"
 #. {0} = most, {1} = rows.Count
 #. {0} = (double)m.Won / m.Played, {1} = m.Played
 #. {0} = (double)map.Won / map.Played, {1} = map.Played
+#. {0} = maps.Played, {1} = maps.Of
+#. {0} = PlusPlaces.MapsFor(place, maps.Of), {1} = maps.Of
+#. {0} = squad, {1} = AiMarketRules.MaxFullSquadSize
+#. {0} = squad + players.Count - quote.Released.Count, {1} = AiMarketRules.MaxFullSquadSize
+#. {0} = starters, {1} = PlusNumbers.MostStarters
+#. {0} = starters + players.Count, {1} = PlusNumbers.MostStarters
 #. {0} = m.Value.Won, {1} = m.Value.Played
 #. {0} = (double)part.Won / part.Played, {1} = part.Played
 #. {0} = _open + 1, {1} = pages
 #. {0} = plan.Count, {1} = Training.PlanSize
-#: CareerCard.cs DealSides.cs Home.cs MatchReport.cs StatisticsPage.cs TacticResults.cs TrainingPlayers.cs
+#: AgreedPage.cs CareerCard.cs CorePage.cs DealSides.cs Home.cs MatchReport.cs StatisticsPage.cs TacticResults.cs TrainingPlayers.cs
 msgid "{0} of {1}"
 msgstr "{0} / {1}"
 
@@ -822,13 +828,13 @@ msgstr "Csapat"
 
 #. Choice in the options menu, at most 28 letters
 #. Button, at most 28 letters
-#: Cheats.cs ContractWindow.cs DealPage.cs DealSides.cs Tournaments.cs TrainingOverview.cs
+#: Cheats.cs ContractPage.cs ContractWindow.cs DealPage.cs DealSides.cs Tournaments.cs TrainingOverview.cs
 msgid "Main team"
 msgstr "Alapkeret"
 
 #. Choice in the options menu, at most 28 letters
 #. Button, at most 28 letters
-#: Cheats.cs ContractWindow.cs DealPage.cs DealSides.cs Tournaments.cs TrainingPlayers.cs
+#: AgreedPage.cs Cheats.cs ContractPage.cs ContractWindow.cs DealPage.cs DealSides.cs PlusPlaces.cs Tournaments.cs TrainingPlayers.cs
 msgid "Academy"
 msgstr "Akadémia"
 
@@ -867,7 +873,7 @@ msgstr[0] "{0}: {1} stábtag maximális készséggel."
 msgstr[1] "{0}: {1} stábtag maximális készséggel."
 
 #. Option in the menu
-#: Cheats.cs DealSides.cs
+#: Cheats.cs ContractPage.cs DealSides.cs
 msgid "Morale"
 msgstr "Morál"
 
@@ -1119,7 +1125,7 @@ msgstr "Semmi sem jár le vagy kezdődik hamarosan."
 #. Title of a window
 #. Heading
 #. Option in the menu
-#: ComingUp.cs Home.cs
+#: AgreedPage.cs ComingUp.cs Home.cs
 msgid "Coming up"
 msgstr "Közelgő"
 
@@ -1197,7 +1203,7 @@ msgstr "A „Szerződések” a klub oldalain érhető el, két nap között, az
 #. {0} = n
 #. Choice in the options menu, at most 28 letters
 #. {0} = v
-#: Contracts.cs ContractWindow.cs DealSides.cs OptionTable.cs Roster.cs StopSkip.cs
+#: ContractPage.cs Contracts.cs ContractWindow.cs DealSides.cs OptionTable.cs Roster.cs StopSkip.cs
 msgid "1 month"
 msgid_plural "{0} months"
 msgstr[0] "{0} hónap"
@@ -1207,7 +1213,7 @@ msgstr[1] "{0} hónap"
 msgid "Same as now"
 msgstr "Mint most"
 
-#: ContractWindow.cs DealPage.cs NewsCard.cs OfferCard.cs PlayerCareer.cs
+#: AgreedPage.cs ContractPage.cs ContractWindow.cs CorePage.cs DealPage.cs NewsCard.cs OfferCard.cs PlayerCareer.cs
 msgid "Market value"
 msgstr "Piaci érték"
 
@@ -1245,7 +1251,7 @@ msgid "Replies arrive by email as days pass. Sending an offer has no immediate e
 msgstr "A válaszok a következő napokban levélben érkeznek. Az ajánlat elküldése nincs azonnali hatással a morálra. Elutasítás után szünetelhetnek az új tárgyalások."
 
 #. Option in the menu
-#: ContractWindow.cs
+#: ContractWindow.cs PersonTalks.cs
 msgid "Contract length"
 msgstr "Szerződés hossza"
 
@@ -1275,7 +1281,7 @@ msgid "Everyone"
 msgstr "Mindenki"
 
 #. Button, at most 28 letters
-#: ContractWindow.cs
+#: ContractWindow.cs CorePage.cs
 msgid "Nobody"
 msgstr "Senki"
 
@@ -1499,7 +1505,7 @@ msgstr "Ajánlatod: {0}"
 msgid "There is no open offer here now."
 msgstr "Itt most nincs nyitott ajánlat."
 
-#: DealPage.cs
+#: ContractPage.cs DealPage.cs
 msgid "What changes"
 msgstr "Mi változik"
 
@@ -1511,7 +1517,7 @@ msgstr "a már megkötött üzletekkel"
 msgid "The offer"
 msgstr "Az ajánlat"
 
-#: DealPage.cs DealSides.cs
+#: ContractPage.cs CorePage.cs DealPage.cs DealSides.cs
 msgid "Their answer"
 msgstr "Az ő válaszuk"
 
@@ -1527,7 +1533,7 @@ msgstr "Eddigi ajánlatok"
 msgid "None yet. This is the first one."
 msgstr "Még nincs. Ez az első."
 
-#: DealPage.cs
+#: CorePage.cs DealPage.cs
 msgid "Your offer"
 msgstr "Ajánlatod"
 
@@ -1535,11 +1541,15 @@ msgstr "Ajánlatod"
 msgid "Your answer"
 msgstr "A válaszod"
 
-#: DealPage.cs
+#: ContractPage.cs CorePage.cs DealPage.cs
 msgid "Send"
 msgstr "Küldés"
 
-#: DealPage.cs Options.cs
+#: DealPage.cs PersonNotices.cs
+msgid "Decline: 4 weeks to fix it"
+msgstr "Elutasítás: 4 hét a megoldásra"
+
+#: ContractPage.cs DealPage.cs Options.cs
 msgid "Decline"
 msgstr "Elutasítás"
 
@@ -1579,7 +1589,7 @@ msgstr "A felderítő becslése"
 msgid "You paid in {0}"
 msgstr "Ennyit fizettél ({0})"
 
-#: DealPage.cs OfferCard.cs
+#: ContractPage.cs DealPage.cs OfferCard.cs
 msgid "Your last offer"
 msgstr "Előző ajánlatod"
 
@@ -1591,15 +1601,15 @@ msgstr "Nincs felderítőd."
 msgid "You have no CFO."
 msgstr "Nincs CFO-d."
 
-#: DealPage.cs
+#: ContractPage.cs DealPage.cs
 msgid "Find one"
 msgstr "Keresés"
 
-#: DealPage.cs
+#: ContractPage.cs DealPage.cs
 msgid "Scout"
 msgstr "Felderítő"
 
-#: DealPage.cs
+#: ContractPage.cs DealPage.cs
 msgid "Loan fee"
 msgstr "Kölcsöndíj"
 
@@ -1620,7 +1630,7 @@ msgstr "Szerződés típusa"
 msgid "Months, {0} to {1}"
 msgstr "Hónapok: {0}–{1}"
 
-#: DealPage.cs
+#: ContractPage.cs DealPage.cs
 msgid "Joins"
 msgstr "Ide kerül"
 
@@ -1695,7 +1705,7 @@ msgstr "Előző ajánlatod felett: ${0}."
 msgid "${0} below your last offer."
 msgstr "Előző ajánlatod alatt: ${0}."
 
-#: DealSides.cs
+#: ContractPage.cs CorePage.cs DealSides.cs
 msgid "Club"
 msgstr "Klub"
 
@@ -1709,24 +1719,32 @@ msgid "There since"
 msgstr "Ott ekkortól"
 
 #. Column title, at most 11 letters
-#: DealSides.cs
+#: ContractPage.cs CorePage.cs DealSides.cs
 msgid "Contract to"
 msgstr "Szerz. vége"
 
-#: DealSides.cs
+#: ContractPage.cs DealSides.cs
 msgid "Time left"
 msgstr "Hátralévő idő"
 
-#: DealSides.cs
+#: ContractPage.cs DealSides.cs PersonTalks.cs
 msgid "Wage"
 msgstr "Fizetés"
 
 #. {0} = player.Salary
-#: DealSides.cs
+#. {0} = _player.Salary
+#. {0} = offer.Wage
+#. {0} = wants
+#. {0} = rival.Wage
+#. {0} = stay
+#. {0} = lead
+#. {0} = basis
+#. {0} = asked
+#: ContractPage.cs DealSides.cs PersonTalks.cs
 msgid "${0} a month"
 msgstr "havi ${0}"
 
-#: DealSides.cs
+#: ContractPage.cs DealSides.cs
 msgid "not known to you"
 msgstr "nem ismert számodra"
 
@@ -1779,11 +1797,11 @@ msgstr "Ha elutasítod"
 msgid "as today"
 msgstr "mint ma"
 
-#: DealSides.cs
+#: ContractPage.cs CorePage.cs DealSides.cs
 msgid "Transfer budget"
 msgstr "Átigazolási keret"
 
-#: DealSides.cs NewsCard.cs NewsTexts.cs
+#: AgreedPage.cs DealSides.cs NewsCard.cs NewsTexts.cs
 msgid "On loan"
 msgstr "Kölcsönben"
 
@@ -1799,7 +1817,7 @@ msgstr "a szerződés ugyanaz"
 msgid "Here on loan"
 msgstr "Kölcsönben nálad"
 
-#: DealSides.cs
+#: ContractPage.cs CorePage.cs DealSides.cs
 msgid "Monthly wages"
 msgstr "Havi fizetések"
 
@@ -1955,7 +1973,7 @@ msgid "You have no rifler now."
 msgstr "Most nincs riflered."
 
 #. Column title
-#: DealSides.cs HallOfFame.cs StatisticsPage.cs TrainingOverview.cs
+#: AgreedPage.cs CorePage.cs DealSides.cs HallOfFame.cs StatisticsPage.cs TrainingOverview.cs
 msgid "Player"
 msgstr "Játékos"
 
@@ -1977,7 +1995,7 @@ msgstr "Érték"
 
 #. Heading
 #. Column title
-#: DealSides.cs Plugin.cs TeamPage.cs
+#: CorePage.cs DealSides.cs Plugin.cs TeamPage.cs
 msgid "World ranking"
 msgstr "Világranglista"
 
@@ -2374,7 +2392,7 @@ msgstr "Legjobb helyezés éves top 20-ban"
 #. Column title, at most 8 letters
 #. Column title, at most 10 letters
 #. Below a number, keep it short
-#: HallOfFame.cs Home.cs LoanWatch.cs MatchReport.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
+#: CorePage.cs HallOfFame.cs Home.cs LoanWatch.cs MatchReport.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
 msgid "Rating"
 msgstr "Értékelés"
 
@@ -2446,7 +2464,9 @@ msgid "Top 20 places"
 msgstr "Top 20-as helyek"
 
 #. {0} = year
-#: HallPlayer.cs
+#. {0} = seller.Name
+#. {0} = mine.Name
+#: CorePage.cs HallPlayer.cs
 msgid "Results of {0}"
 msgstr "{0} eredményei"
 
@@ -2775,7 +2795,7 @@ msgstr "pálya"
 msgid "No big tournament is scheduled for the rest of the year."
 msgstr "Az év hátralévő részére nincs nagy torna kiírva."
 
-#: Home.cs
+#: ContractPage.cs Home.cs
 msgid "Starts"
 msgstr "Kezdés"
 
@@ -3428,7 +3448,7 @@ msgstr "Ezt a „Módok” oldalon vonhatod vissza."
 msgid "Apply"
 msgstr "Alkalmaz"
 
-#: Modes.cs
+#: Modes.cs PersonMail.cs PlusLoans.cs PlusPlaces.cs QualityPlus.cs
 msgid "Cancel"
 msgstr "Mégse"
 
@@ -3438,13 +3458,13 @@ msgid "Page"
 msgstr "Oldal"
 
 #. Column title
-#: Modes.cs
+#: AgreedPage.cs Modes.cs
 msgid "Option"
 msgstr "Beállítás"
 
 #. Column title, at most 28 letters
 #. Column title, at most 27 letters
-#: Modes.cs TrainingOverview.cs TrainingPage.cs
+#: ContractPage.cs Modes.cs TrainingOverview.cs TrainingPage.cs
 msgid "Now"
 msgstr "Most"
 
@@ -3519,6 +3539,11 @@ msgstr "Csak az általad módosított beállítások. A többi olyan, ahogy a Qu
 #: Modes.cs
 msgid "Not in the code"
 msgstr "Nincs a kódban"
+
+#. Explanation
+#: Modes.cs
+msgid "Not in the code: Quality Plus. It changes how a career plays, so everyone chooses it alone."
+msgstr "Nincs benne a kódban: Quality Plus. Megváltoztatja a karrier játékmenetét, ezért mindenki maga dönt róla."
 
 #. Explanation
 #: Modes.cs
@@ -3802,7 +3827,8 @@ msgid "MVP of {0}: {1}"
 msgstr "{0} MVP-je: {1}"
 
 #. {0} = s.Year
-#: NewsCard.cs
+#. {0} = season.Year
+#: ContractPage.cs NewsCard.cs
 msgid "EMTV rating {0}"
 msgstr "EMTV-értékelés {0}"
 
@@ -3846,7 +3872,7 @@ msgstr[1] "{0} válasz elolvasása"
 msgid "Time at {0}"
 msgstr "Idő itt: {0}"
 
-#: NewsCard.cs TrainingPlayers.cs
+#: CorePage.cs NewsCard.cs TrainingPlayers.cs
 msgid "Today"
 msgstr "Ma"
 
@@ -4850,6 +4876,11 @@ msgstr "Visszavonult"
 msgid "Country"
 msgstr "Ország"
 
+#. Column title
+#: AgreedPage.cs ContractPage.cs PersonJoin.cs PersonPage.cs PersonTalks.cs PlayerCareer.cs PlusBids.cs
+msgid "Release clause"
+msgstr "Kivásárlási záradék"
+
 #: PlayerCareer.cs
 msgid ", in-game leader"
 msgstr ", IGL"
@@ -5260,6 +5291,2431 @@ msgstr "Ha nyersz"
 #: Plugin.cs
 msgid "If you lose"
 msgstr "Ha veszítesz"
+
+#. Title of a window
+#: AgreedPage.cs PersonMail.cs PersonSettlement.cs
+msgid "Agreed terms"
+msgstr "Megegyezések"
+
+#. {0} = bid.To?.Name ?? T("Another club")
+#: AgreedPage.cs
+msgid "{0} asks for an <b>option to buy</b>."
+msgstr "{0} <b>vételi opciót</b> kér."
+
+#: AgreedPage.cs
+msgid "Another club"
+msgstr "Egy másik klub"
+
+#: AgreedPage.cs
+msgid "Loan bid"
+msgstr "Kölcsönajánlat"
+
+#: AgreedPage.cs PersonMail.cs
+msgid "Open email"
+msgstr "Levél megnyitása"
+
+#. {0} = missing
+#: AgreedPage.cs
+msgid "<b>1 map</b> short of the promise."
+msgid_plural "<b>{0} maps</b> short of the promise."
+msgstr[0] "<b>{0} pálya</b> hiányzik az ígérethez."
+msgstr[1] "<b>{0} pálya</b> hiányzik az ígérethez."
+
+#. {0} = Day(end)
+#: AgreedPage.cs
+msgid "Warned about the <b>promised place</b>. Decision on {0}."
+msgstr "Figyelmeztetés az <b>ígért hely</b> miatt. Döntés napja: {0}."
+
+#: AgreedPage.cs
+msgid "Warned"
+msgstr "Szólt"
+
+#. Button, at most 28 letters
+#: AgreedPage.cs PlusPlaces.cs
+msgid "Settle it"
+msgstr "Rendezés"
+
+#. {0} = DataTeams.Get(bid.Buyer)?.Name ?? T("Another club"), {1} = Day(bid.Until)
+#: AgreedPage.cs
+msgid "<b>{0}</b> met the clause. Decision on {1}."
+msgstr "<b>{0}</b> elérte a záradék árát. Döntés napja: {1}."
+
+#: AgreedPage.cs
+msgid "Bid"
+msgstr "Ajánlat"
+
+#. {0} = Day(last)
+#: AgreedPage.cs
+msgid "The <b>option to buy</b> ends on {0}."
+msgstr "A <b>vételi opció</b> lejár: {0}."
+
+#. Button, at most 28 letters
+#: AgreedPage.cs PlusLoans.cs
+msgid "Buy"
+msgstr "Megveszem"
+
+#: AgreedPage.cs
+msgid "The clause is below the <b>market value</b>."
+msgstr "A záradék a <b>piaci érték</b> alatt van."
+
+#: AgreedPage.cs
+msgid "Clause low"
+msgstr "Olcsó zár."
+
+#. Explanation
+#: AgreedPage.cs
+msgid "QP Contracts is off. What was agreed rests until you switch it on again."
+msgstr "A QP Szerződések ki van kapcsolva. A megállapodások szünetelnek, amíg újra be nem kapcsolod."
+
+#. Explanation
+#: AgreedPage.cs
+msgid "Nobody at your club has extra terms. You can agree on them on the page for a contract offer."
+msgstr "A klubodban senkinek sincsenek extra feltételei. A szerződéses ajánlat oldalán állapodhatsz meg róluk."
+
+#: AgreedPage.cs
+msgid "Needs attention"
+msgstr "Figyelmet kér"
+
+#: AgreedPage.cs CorePage.cs
+msgid "Squad"
+msgstr "Keret"
+
+#. {0} = player.Nick
+#: AgreedPage.cs
+msgid "Maps for {0}"
+msgstr "Pályák: {0}"
+
+#. {0} = player.Nick
+#: AgreedPage.cs
+msgid "Bid for {0}"
+msgstr "Ajánlat: {0}"
+
+#. {0} = player.Nick
+#: AgreedPage.cs
+msgid "Option on {0}"
+msgstr "Opció: {0}"
+
+#. {0} = dates.Count - MostDates
+#: AgreedPage.cs
+msgid "and 1 more date"
+msgid_plural "and {0} more dates"
+msgstr[0] "és még {0} dátum"
+msgstr[1] "és még {0} dátum"
+
+#. {0} = tournament.Name
+#: AgreedPage.cs
+msgid "Title bonuses, {0}"
+msgstr "Trófeabónuszok, {0}"
+
+#: AgreedPage.cs ContractPage.cs CorePage.cs
+msgid "Operating budget"
+msgstr "Működési keret"
+
+#. {0} = string.Join(", ", parts)
+#: AgreedPage.cs
+msgid "Switched off and resting: {0}"
+msgstr "Kikapcsolva, szünetel: {0}"
+
+#. Column title
+#. Title of a window
+#: AgreedPage.cs ContractPage.cs CorePage.cs PersonTalks.cs PlusPlaces.cs
+msgid "Promised place"
+msgstr "Ígért hely"
+
+#. Column title
+#: AgreedPage.cs
+msgid "Contract until"
+msgstr "Szerződés eddig"
+
+#. {0} = role
+#: AgreedPage.cs
+msgid "{0}, on loan"
+msgstr "{0}, kölcsönben"
+
+#. {0} = role
+#: AgreedPage.cs
+msgid "{0}, academy"
+msgstr "{0}, akadémia"
+
+#: AgreedPage.cs
+msgid "resting"
+msgstr "szünetel"
+
+#. {0} = maps.Played, {1} = maps.Of
+#. {0} = m.Played, {1} = m.Maps
+#: AgreedPage.cs PersonMail.cs
+msgid "{0} of {1} maps"
+msgstr "{0}/{1} pálya"
+
+#. {0} = ValueOf(player)
+#: AgreedPage.cs
+msgid "value {0}"
+msgstr "érték: {0}"
+
+#. {0} = club.Name
+#: AgreedPage.cs
+msgid "On loan from {0}"
+msgstr "Kölcsönben innen: {0}"
+
+#: AgreedPage.cs
+msgid "Contract"
+msgstr "Szerződés"
+
+#. Title of a window
+#: AgreedPage.cs ContractPage.cs PlusLoans.cs
+msgid "Option to buy"
+msgstr "Vételi opció"
+
+#. Button, at most 28 letters
+#: AgreedPage.cs PlusLoans.cs
+msgid "Don't buy"
+msgstr "Nem veszem meg"
+
+#. Button, at most 28 letters
+#: AgreedPage.cs PersonMail.cs
+msgid "New contract"
+msgstr "Új szerződés"
+
+#: AgreedPage.cs
+msgid "Wage a month"
+msgstr "Havi fizetés"
+
+#: AgreedPage.cs
+msgid "Signing bonus, paid"
+msgstr "Aláírási bónusz, kifizetve"
+
+#: AgreedPage.cs PlusTerms.cs
+msgid "Signing bonus"
+msgstr "Aláírási bónusz"
+
+#: AgreedPage.cs PlusTerms.cs
+msgid "Title bonus, tier 1 win"
+msgstr "Trófeabónusz, tier 1"
+
+#: AgreedPage.cs
+msgid "Switched off"
+msgstr "Kikapcsolva"
+
+#: AgreedPage.cs ContractPage.cs PersonTalks.cs
+msgid "Decision"
+msgstr "Döntés"
+
+#: AgreedPage.cs
+msgid "Usable from"
+msgstr "Használható ettől"
+
+#: AgreedPage.cs
+msgid "Usable since"
+msgstr "Már használható ettől"
+
+#: AgreedPage.cs
+msgid "Maps since the warning"
+msgstr "Pályák a figyelmeztetés óta"
+
+#: AgreedPage.cs
+msgid "Maps, last 8 weeks"
+msgstr "Pályák, utolsó 8 hét"
+
+#: AgreedPage.cs
+msgid "none yet"
+msgstr "még egy sem"
+
+#: AgreedPage.cs
+msgid "Maps promised"
+msgstr "Ígért pályák"
+
+#: AgreedPage.cs
+msgid "Time until"
+msgstr "Határidő"
+
+#: AgreedPage.cs
+msgid "Clause if broken"
+msgstr "Záradék ígéretszegéskor"
+
+#: AgreedPage.cs ContractPage.cs PlusLoans.cs
+msgid "Price to buy"
+msgstr "Vételár"
+
+#: AgreedPage.cs
+msgid "Last day"
+msgstr "Utolsó nap"
+
+#: AgreedPage.cs ContractPage.cs
+msgid "Contract if you buy"
+msgstr "Szerződés vétel esetén"
+
+#. {0} = PlusNumbers.OptionMonths, {1} = PlusLoans.WageFor(member.Player.Contract.Salary)
+#. {0} = PlusNumbers.OptionMonths, {1} = PlusLoans.WageFor(pay)
+#: AgreedPage.cs ContractPage.cs
+msgid "{0} months at ${1}"
+msgstr "{0} hónap, havi ${1}"
+
+#: AgreedPage.cs
+msgid "Your choice"
+msgstr "A döntésed"
+
+#: AgreedPage.cs PlusLoans.cs
+msgid "Fee for you"
+msgstr "Neked járó díj"
+
+#. {0} = player.Nick
+#: ContractPage.cs
+msgid "Contract offer for {0}"
+msgstr "Szerződéses ajánlat: {0}"
+
+#: ContractPage.cs
+msgid "Contract offer"
+msgstr "Szerződéses ajánlat"
+
+#. Explanation
+#: ContractPage.cs
+msgid "There is no open contract offer here now."
+msgstr "Most nincs itt nyitott szerződéses ajánlat."
+
+#: ContractPage.cs
+msgid "The contract"
+msgstr "A szerződés"
+
+#. {0} = _player.Nick
+#: ContractPage.cs
+msgid "{0} wants at least"
+msgstr "{0} minimum ennyit kér"
+
+#. {0} = least
+#. {0} = form.Months
+#. {0} = PlusNumbers.OptionMonths
+#. {0} = months
+#: ContractPage.cs PersonTalks.cs
+msgid "{0} months"
+msgstr "{0} hónap"
+
+#: ContractPage.cs
+msgid "Agreed fee"
+msgstr "Megállapodott díj"
+
+#: ContractPage.cs
+msgid "Wage per month"
+msgstr "Havi fizetés"
+
+#: ContractPage.cs
+msgid "Length in months"
+msgstr "Hossz hónapokban"
+
+#. {0} = form.MinMonths, {1} = form.MaxMonths
+#. {0} = Amount(before), {1} = Amount(after)
+#: ContractPage.cs Summary.cs
+msgid "{0} to {1}"
+msgstr "{0} – {1}"
+
+#. Heading
+#: ContractPage.cs QualityPlus.cs
+msgid "Terms"
+msgstr "Feltételek"
+
+#: ContractPage.cs CorePage.cs PlusLoans.cs
+msgid "No"
+msgstr "Nem"
+
+#: ContractPage.cs CorePage.cs PlusLoans.cs
+msgid "Yes"
+msgstr "Igen"
+
+#. {0} = StaticEngine.FormatNumber(value), {1} = StaticEngine.FormatNumber(PlusClauses.Most(value))
+#: ContractPage.cs
+msgid "${0} to ${1}"
+msgstr "${0} – ${1}"
+
+#: ContractPage.cs
+msgid "1 to 4 times value"
+msgstr "az érték 1–4-szerese"
+
+#. {0} = _player.Nick
+#: ContractPage.cs
+msgid "{0} asks"
+msgstr "{0} kérése"
+
+#: ContractPage.cs
+msgid "No maps are promised at the academy."
+msgstr "Az akadémián nem jár ígért pálya."
+
+#. {0} = left, {1} = PlusNumbers.MostStarters
+#: ContractPage.cs
+msgid "1 of {0} promised starts is left."
+msgid_plural "{0} of {1} promised starts are left."
+msgstr[0] "Még ígérhető kezdőhely: {0} (összesen: {1})."
+msgstr[1] "Még ígérhető kezdőhely: {0} (összesen: {1})."
+
+#: ContractPage.cs
+msgid "They already have a promised starting place."
+msgstr "Már van ígért kezdőhelye."
+
+#. {0} = most
+#: ContractPage.cs
+msgid "up to ${0}"
+msgstr "legfeljebb ${0}"
+
+#: ContractPage.cs
+msgid "type a wage first"
+msgstr "fizetést adj meg előbb"
+
+#: ContractPage.cs
+msgid "Nobody has this job."
+msgstr "Ezt a munkakört senki sem tölti be."
+
+#: ContractPage.cs
+msgid "Lawyer"
+msgstr "Ügyvéd"
+
+#. {0} = starters
+#: ContractPage.cs
+msgid "Starter isn't possible: {0} others are promised a start."
+msgstr "Kezdő nem lehet: már {0} másik játékosnak van ígért kezdőhelye."
+
+#: ContractPage.cs
+msgid "Choose a release clause between 1 and 4 times market value, or leave it blank."
+msgstr "Válassz a piaci érték 1–4-szerese közötti kivásárlási záradékot, vagy hagyd üresen."
+
+#. {0} = T(term.Name), {1} = term.Most(Asked(form))
+#: ContractPage.cs
+msgid "{0}: ${1} is the most."
+msgstr "{0}: legfeljebb ${1}."
+
+#. {0} = bonus
+#: ContractPage.cs
+msgid "The operating budget can't pay a signing bonus of ${0}."
+msgstr "A működési keret nem fedez ${0} aláírási bónuszt."
+
+#. {0} = fee
+#: ContractPage.cs
+msgid "The transfer budget can't pay the loan fee and ${0} for the option to buy."
+msgstr "Az átigazolási keret nem fedezi a kölcsöndíjat és a vételi opció ${0} díját."
+
+#: ContractPage.cs
+msgid "With this contract"
+msgstr "Ezzel a szerződéssel"
+
+#. {0} = months
+#: ContractPage.cs
+msgid "{0} months of wages and the signing bonus"
+msgstr "{0} havi fizetés és az aláírási bónusz"
+
+#. {0} = months
+#: ContractPage.cs PersonTalks.cs
+msgid "{0} months of wages"
+msgstr "{0} havi fizetés"
+
+#: ContractPage.cs
+msgid "Fee for the option"
+msgstr "Az opció díja"
+
+#: ContractPage.cs
+msgid "You pay the fee with the loan fee, from the transfer budget, and never get it back. A letter asks you 30 days before the end of the loan."
+msgstr "A díjat a kölcsöndíjjal együtt fizeted az átigazolási keretből, és soha nem kapod vissza. A kölcsön vége előtt 30 nappal levélben megkérdeznek."
+
+#: ContractPage.cs
+msgid "If you win a Major"
+msgstr "Ha Majort nyersz"
+
+#: ContractPage.cs
+msgid "If you win a tier 1 tournament"
+msgstr "Ha tier 1 tornát nyersz"
+
+#: ContractPage.cs
+msgid "If you win a tier 2 tournament"
+msgstr "Ha tier 2 tornát nyersz"
+
+#. {0} = PlusTerms.TitleFor(tier, title)
+#: ContractPage.cs
+msgid "${0} each time"
+msgstr "alkalmanként ${0}"
+
+#. {0} = _player.Nick
+#: ContractPage.cs
+msgid "What {0} says"
+msgstr "{0} véleménye"
+
+#. {0} = wants
+#: ContractPage.cs
+msgid "wants ${0} a month"
+msgstr "havi ${0}-t kér"
+
+#: ContractPage.cs
+msgid "Wants a clause or a higher wage"
+msgstr "Záradékot vagy magasabb fizetést kér"
+
+#: ContractPage.cs
+msgid "Helps a lot"
+msgstr "Sokat segít"
+
+#: ContractPage.cs
+msgid "Helps a little"
+msgstr "Kicsit segít"
+
+#: ContractPage.cs
+msgid "The fee stays within 1 to 4 times value on signing day. A renewal starts a new 90-day wait only if it beats a rival bid."
+msgstr "A záradék ára az aláírás napján az érték 1–4-szerese marad. A hosszabbítás csak akkor indít új, 90 napos várakozást, ha legyőz egy rivális ajánlatot."
+
+#. {0} = doubts
+#: ContractPage.cs
+msgid "Your scout: \"{0}\""
+msgstr "A felderítőd: „{0}”"
+
+#. {0} = _player.Nick
+#: ContractPage.cs
+msgid "The signing bonus stays with {0}, even if you sell."
+msgstr "Az aláírási bónusz akkor is megmarad a játékosnak ({0}), ha eladod."
+
+#: ContractPage.cs PersonTalks.cs
+msgid "The answer comes by email, in the next days."
+msgstr "A válasz levélben érkezik a következő napokban."
+
+#: ContractPage.cs PersonTalks.cs
+msgid "Says no, whatever the wage"
+msgstr "Nemet mond, bármi is a fizetés"
+
+#: ContractPage.cs
+msgid "Wants a much higher wage for it"
+msgstr "Sokkal magasabb fizetést kér érte"
+
+#: ContractPage.cs
+msgid "As expected"
+msgstr "Ahogy várta"
+
+#: ContractPage.cs
+msgid "\"I want to play, not watch.\""
+msgstr "„Játszani akarok, nem nézni.”"
+
+#: ContractPage.cs
+msgid "\"I know I would have to earn my place.\""
+msgstr "„Tudom, hogy ki kellene harcolnom a helyem.”"
+
+#: ContractPage.cs
+msgid "\"An academy is fine for me.\""
+msgstr "„Nekem az akadémia is jó.”"
+
+#: CoreBuyouts.cs
+msgid "Buying a core"
+msgstr "Mag megvásárlása"
+
+#: CoreBuyouts.cs
+msgid "In a roster buyout the players have to agree too. Each one who comes gets a moving bonus of two months' wage, and a promise to start if promised places are on. One buyout in 12 months, and you can't sell the players for 180 days."
+msgstr "Keretkivásárlásnál a játékosoknak is bele kell egyezniük. Aki jön, két havi fizetésnek megfelelő átköltözési bónuszt kap, és ígéretet, hogy kezdő lesz, ha a megígért helyek be vannak kapcsolva. 12 hónaponként egy kivásárlás lehet, és a játékosokat 180 napig nem adhatod el."
+
+#. {0} = player.Nick, {1} = seller.Name
+#: CoreBuyouts.cs
+msgid "{0} is no longer at {1}."
+msgstr "{0} már nincs itt: {1}."
+
+#: CoreBuyouts.cs
+msgid "left the club"
+msgstr "elhagyta a klubot"
+
+#. {0} = player.Nick
+#: CoreBuyouts.cs
+msgid "{0} has agreed to join another club."
+msgstr "{0} már beleegyezett, hogy egy másik klubhoz igazol."
+
+#: CoreBuyouts.cs
+msgid "joining another club"
+msgstr "máshová igazol"
+
+#. {0} = seller.Name, {1} = next
+#: CoreBuyouts.cs
+msgid "{0} said no to your last bid. They take a new one from {1}."
+msgstr "{0} nemet mondott a legutóbbi ajánlatodra. Újat ekkortól fogad: {1}."
+
+#. {0} = last.AddMonths(CoreNumbers.BetweenMonths)
+#: CoreBuyouts.cs
+msgid "You can buy one core in 12 months. The next one is possible from {0}."
+msgstr "12 hónaponként egy magot vehetsz meg. A következő ekkortól lehetséges: {0}."
+
+#. {0} = players.Count, {1} = PlusNumbers.MostStarters
+#: CoreBuyouts.cs
+msgid "All {0} expect to start, but you can promise only {1} players a start."
+msgstr "Mind a(z) {0} játékos kezdő szeretne lenni, de csak {1} játékosnak ígérhetsz kezdőhelyet."
+
+#. {0} = names
+#: CoreBuyouts.cs
+msgid "These have that promise already: {0}."
+msgstr "Ez az ígéret már megvan: {0}."
+
+#. {0} = bonuses, {1} = Math.Max(0L, budget)
+#: CoreBuyouts.cs
+msgid "The moving bonuses come to ${0}, and the operating budget has only ${1} left for them."
+msgstr "Az átköltözési bónuszok összege ${0}, a működési keretben pedig csak ${1} maradt rájuk."
+
+#. {0} = bonuses, {1} = severance, {2} = Math.Max(0L, budget)
+#: CoreBuyouts.cs
+msgid "The moving bonuses come to ${0} and the severance for the players you release to ${1}, and the operating budget has only ${2} left for both."
+msgstr "Az átköltözési bónuszok összege ${0}, az általad elbocsátott játékosok végkielégítése ${1}, a működési keretben pedig csak ${2} maradt a kettőre együtt."
+
+#: CoreBuyouts.cs
+msgid "The players could not be asked. No bid went out."
+msgstr "A játékosokat nem sikerült megkérdezni. Nem ment el ajánlat."
+
+#: CoreBuyouts.cs
+msgid "The players could not be asked. Nobody has moved."
+msgstr "A játékosokat nem sikerült megkérdezni. Senki sem váltott klubot."
+
+#: CoreBuyouts.cs
+msgid "These aren't the players you made the bid for. Nobody has moved."
+msgstr "Nem ezekre a játékosokra tettél ajánlatot. Senki sem váltott klubot."
+
+#. {0} = Bonuses(players)
+#: CoreBuyouts.cs
+msgid "If they come, you pay ${0} in moving bonuses from the operating budget."
+msgstr "Ha jönnek, ${0} átköltözési bónuszt fizetsz a működési keretből."
+
+#. {0} = PersonNumbers.Long, {1} = longer
+#: CoreBuyouts.cs
+msgid "New contracts of {0} months at the same wage: {1}."
+msgstr "Új, {0} hónapos szerződés ugyanazzal a fizetéssel: {1}."
+
+#. Email
+#. {0} = seller.Name
+#: CoreBuyouts.cs
+msgid "The roster buyout from {0} is off"
+msgstr "A keretkivásárlás meghiúsult: {0}"
+
+#. Email
+#. {0} = Emails.Link(seller)
+#: CoreBuyouts.cs
+msgid "Your bid for players of {0} has ended. Nobody moves and nothing is paid."
+msgstr "Véget ért a játékosokra tett ajánlatod ennél a klubnál: {0}. Senki sem vált klubot, és semmit sem kell fizetni."
+
+#. {0} = sum
+#: CoreBuyouts.cs
+msgid "Moving bonuses paid: ${0}."
+msgstr "Kifizetett átköltözési bónuszok: ${0}."
+
+#. {0} = player!.Nick
+#: CoreBuyouts.cs
+msgid "Moving bonus for {0}"
+msgstr "Átköltözési bónusz: {0}"
+
+#. {0} = player.Nick, {1} = GlobalValues.DataTeam.ERS, {2} = seller.ERS
+#: CoreCharacter.cs
+msgid "{0} doesn't want to join a club of our rank: {1} ranking points against {2}."
+msgstr "{0} nem akar a mi szintünkön álló klubhoz igazolni: {1} rangsorpont áll szemben {2} ponttal."
+
+#: CoreCharacter.cs
+msgid "too few points"
+msgstr "kevés a pont"
+
+#. {0} = player.Nick, {1} = seller.Name, {2} = there, {3} = left
+#: CoreCharacter.cs
+msgid "{0} has been at {1} for {2} months, has {3} months left and wants to stay."
+msgstr "{0} {2} hónapja van itt: {1}, a szerződéséből még {3} hónap van hátra, és maradni akar."
+
+#: CoreCharacter.cs
+msgid "wants to stay"
+msgstr "maradni akar"
+
+#. {0} = player.Nick, {1} = PersonNumbers.Long
+#: CoreCharacter.cs
+msgid "{0} wants a contract of {1} months at the same wage."
+msgstr "{0} {1} hónapos szerződést kér ugyanazzal a fizetéssel."
+
+#. {0} = team.Name
+#: CorePage.cs
+msgid "Offer to buy {0}'s core"
+msgstr "Ajánlat a mag megvételére: {0}"
+
+#: CorePage.cs
+msgid "Buy core"
+msgstr "Mag megvétele"
+
+#. Explanation
+#: CorePage.cs
+msgid "Buying a core is off. The button on the club's page opens the game's own window."
+msgstr "A „Mag megvásárlása” ki van kapcsolva. A klub oldalán lévő gomb a játék saját ablakát nyitja meg."
+
+#: CorePage.cs
+msgid "Their five"
+msgstr "Az ő ötösük"
+
+#. {0} = count, {1} = five.Count, {2} = RosterBuyout.MinPlayers
+#: CorePage.cs
+msgid "{0} of {1} chosen, at least {2}"
+msgstr "{0}/{1} kiválasztva, legalább {2}"
+
+#: CorePage.cs
+msgid "Not asked"
+msgstr "Nem kérdezték meg"
+
+#. {0} = answer.Months
+#: CorePage.cs
+msgid "Yes, with a contract of {0} months"
+msgstr "Igen, {0} hónapos szerződéssel"
+
+#: CorePage.cs
+msgid "Price"
+msgstr "Ár"
+
+#. {0} = Deal.Money(quote.Price), {1} = _multiplier
+#: CorePage.cs
+msgid "{0}, {1} times their value"
+msgstr "{0}, az értékük × {1}"
+
+#: CorePage.cs
+msgid "Moving bonuses"
+msgstr "Átköltözési bónuszok"
+
+#: CorePage.cs
+msgid "Their wages a month"
+msgstr "Fizetéseik havonta"
+
+#. {0} = PlusPlaces.NameOf(PlusPlace.Starter)
+#: CorePage.cs
+msgid "{0}, for each of them"
+msgstr "{0}, mindegyiküknek"
+
+#. {0} = RosterBuyout.MinPlayers
+#: CorePage.cs
+msgid "Choose at least {0} players."
+msgstr "Válassz legalább {0} játékost."
+
+#: CorePage.cs
+msgid "The game doesn't allow this buyout now."
+msgstr "A játék most nem engedi ezt a kivásárlást."
+
+#. {0} = quote.Price, {1} = Math.Max(0, DataFinances.TransferBudget)
+#: CorePage.cs
+msgid "The price is ${0}, and the transfer budget has only ${1}."
+msgstr "Az ár ${0}, az átigazolási keretben pedig csak ${1} van."
+
+#. {0} = _seller.Name
+#: CorePage.cs
+msgid "Will {0} sell?"
+msgstr "{0}: eladja őket?"
+
+#. {0} = RosterBuyoutWillingness.MaxMultiplier
+#: CorePage.cs
+msgid "Price above {0} times their value"
+msgstr "Ár az értékük {0}-szerese fölött"
+
+#: CorePage.cs
+msgid "The players would all come."
+msgstr "Mindegyik játékos jönne."
+
+#. {0} = no
+#: CorePage.cs
+msgid "1 of the players says no."
+msgid_plural "{0} of the players say no."
+msgstr[0] "{0} játékos nemet mond."
+msgstr[1] "{0} játékos nemet mond."
+
+#. {0} = _seller.Name, {1} = RosterBuyout.ReplyMinDays, {2} = RosterBuyout.ReplyMaxDaysExclusive - 1
+#: CorePage.cs
+msgid "{0} answer in {1} to {2} days, and the players are asked again before the deal is done."
+msgstr "{0}: a válasz {1}–{2} napon belül érkezik, és az üzlet lezárása előtt a játékosokat újra megkérdezik."
+
+#: CorePage.cs
+msgid "Your bid"
+msgstr "Az ajánlatod"
+
+#: CorePage.cs
+msgid "State"
+msgstr "Állapot"
+
+#: CorePage.cs
+msgid "They said yes. Their letter waits in your mail."
+msgstr "Igent mondtak. A levelük a „Levelek” között vár."
+
+#: CorePage.cs
+msgid "Answered"
+msgstr "Megválaszolva"
+
+#: CorePage.cs
+msgid "Waiting for their answer"
+msgstr "Várakozás a válaszukra"
+
+#. {0} = RosterBuyout.ReplyMinDays, {1} = RosterBuyout.ReplyMaxDaysExclusive - 1
+#: CorePage.cs
+msgid "They answer {0} to {1} days after the bid."
+msgstr "Az ajánlat után {0}–{1} nappal válaszolnak."
+
+#: CorePage.cs
+msgid "This bid went out without asking the players, so it is the game's own. Nobody gets a bonus or a promise."
+msgstr "Ez az ajánlat a játékosok megkérdezése nélkül ment el, ezért a játék saját ajánlata. Senki sem kap bónuszt vagy ígéretet."
+
+#: CorePage.cs
+msgid "After the deal"
+msgstr "Az üzlet után"
+
+#. {0} = place, {1} = seller.ERS
+#: CorePage.cs
+msgid "about #{0}, {1} points"
+msgstr "kb. #{0}, {1} pont"
+
+#. {0} = seller.ERS
+#. {0} = team.ERS
+#: CorePage.cs
+msgid "{0} points"
+msgstr "{0} pont"
+
+#. {0} = DataTeam.MinERS
+#: CorePage.cs
+msgid "about {0} points"
+msgstr "kb. {0} pont"
+
+#: CorePage.cs
+msgid "What happens to the results"
+msgstr "Mi lesz az eredményekkel"
+
+#. {0} = mine.Name
+#: CorePage.cs
+msgid "All go to {0}"
+msgstr "Mind átkerül ide: {0}"
+
+#: CorePage.cs
+msgid "Gone for good"
+msgstr "Végleg elvesznek"
+
+#. {0} = mine.Name
+#: CorePage.cs
+msgid "What changes at {0}"
+msgstr "Mi változik itt: {0}"
+
+#. {0} = now, {1} = team.ERS
+#: CorePage.cs
+msgid "#{0}, {1} points"
+msgstr "#{0}, {1} pont"
+
+#: CorePage.cs
+msgid "With them"
+msgstr "Velük"
+
+#: CorePage.cs
+msgid "Promised starts"
+msgstr "Megígért kezdőhelyek"
+
+#: CorePage.cs
+msgid "Released"
+msgstr "Elbocsátva"
+
+#. {0} = Nicks(quote.Released.Snapshot()), {1} = Deal.Money(quote.Severance)
+#: CorePage.cs
+msgid "{0}, severance {1}"
+msgstr "{0}, végkielégítés: {1}"
+
+#: CorePage.cs
+msgid "Out of the line-up"
+msgstr "Kikerül a kezdőötösből"
+
+#: CorePage.cs
+msgid "Sponsors that may follow"
+msgstr "Szponzorok, akik követhetik őket"
+
+#. {0} = all.Count - MostSponsors
+#: CorePage.cs
+msgid "and 1 more sponsor"
+msgid_plural "and {0} more sponsors"
+msgstr[0] "és még {0} szponzor"
+msgstr[1] "és még {0} szponzor"
+
+#: PersonData.cs
+msgid "The dates of this save and its characters differ. QP Personality is resting and its file is unchanged."
+msgstr "A mentés és a benne lévő személyiségek dátumai eltérnek. A QP Személyiség szünetel, a fájlja változatlan."
+
+#: PersonData.cs
+msgid "This career needs a newer Quality. QP Personality is resting and its file is unchanged."
+msgstr "Ehhez a karrierhez újabb Quality kell. A QP Személyiség szünetel, a fájlja változatlan."
+
+#: PersonData.cs
+msgid "Quality couldn't read the characters in this career. QP Personality is resting and its file is unchanged."
+msgstr "A Quality nem tudta beolvasni a karrier személyiségeit. A QP Személyiség szünetel, a fájlja változatlan."
+
+#. {0} = price
+#. {0} = wage
+#: PersonDates.cs PersonSettlement.cs
+msgid "Agreed: rotation, ${0} paid."
+msgstr "Megállapodás: rotáció, ${0} kifizetve."
+
+#. {0} = price
+#: PersonDates.cs
+msgid "Agreed: promise ended, ${0} paid."
+msgstr "Megállapodás: az ígéret megszűnt, ${0} kifizetve."
+
+#: PersonDates.cs PersonSettlement.cs
+msgid "Agreed: a new contract."
+msgstr "Megállapodás: új szerződés."
+
+#. {0} = limit
+#. {0} = _player.TransferCost * PersonNumbers.ClauseLimit
+#: PersonJoin.cs PersonTalks.cs
+msgid "Release clause up to ${0}"
+msgstr "Kivásárlási záradék, legfeljebb ${0}"
+
+#. {0} = mate.Nick
+#: PersonJoin.cs
+msgid "{0} as a starter"
+msgstr "{0} kezdőként"
+
+#: PersonJoin.cs PersonMail.cs PersonPage.cs PersonTalks.cs
+msgid "A promised starting place"
+msgstr "Ígért kezdőhely"
+
+#: PersonJoin.cs PersonTalks.cs
+msgid "The full wage"
+msgstr "A teljes fizetés"
+
+#: PersonJoin.cs PersonTalks.cs
+msgid "changes nothing"
+msgstr "nem változtat semmin"
+
+#: PersonJoin.cs
+msgid "No terms are enough today"
+msgstr "Ma semmilyen feltétel nem elég"
+
+#. {0} = club.ERS, {1} = DataTeams.Get(player.TeamId).ERS
+#: PersonJoin.cs
+msgid "{0} and {1} points"
+msgstr "{0} és {1} pont"
+
+#: PersonJoin.cs
+msgid "Ask again"
+msgstr "Újra megkérdezhető"
+
+#: PersonJoin.cs
+msgid "last 6 contract months"
+msgstr "a szerződés utolsó 6 hónapjában"
+
+#: PersonJoin.cs
+msgid "Wage with this clause"
+msgstr "Fizetés ezzel a záradékkal"
+
+#: PersonJoin.cs
+msgid "More wage"
+msgstr "Több fizetés"
+
+#: PersonJoin.cs
+msgid "either"
+msgstr "egyik elég"
+
+#: PersonJoin.cs
+msgid "both met"
+msgstr "mindkettő teljesül"
+
+#: PersonJoin.cs
+msgid "both needed"
+msgstr "mindkettő kell"
+
+#: PersonJoin.cs
+msgid "offered"
+msgstr "felajánlva"
+
+#: PersonJoin.cs
+msgid "needed"
+msgstr "szükséges"
+
+#. {0} = club.Name
+#: PersonJoin.cs
+msgid "To join {0}"
+msgstr "A csatlakozás feltételei: {0}"
+
+#: PersonJoin.cs PersonTalks.cs
+msgid "promised"
+msgstr "megígérve"
+
+#: PersonJoin.cs
+msgid "not offered"
+msgstr "nincs felajánlva"
+
+#: PersonKept.cs
+msgid "Starting place kept for 26 weeks"
+msgstr "Kezdőhely betartva 26 hétig"
+
+#: PersonKept.cs
+msgid "Rotation kept for 26 weeks"
+msgstr "Rotáció betartva 26 hétig"
+
+#: PersonKept.cs
+msgid "Helps you once if you miss a deadline"
+msgstr "Egyszer segít, ha lejár a határidő"
+
+#: PersonMail.cs PlusLoans.cs PlusPlaces.cs StopSkip.cs
+msgid "Skip stopped"
+msgstr "Az átugrás megállt"
+
+#. {0} = m.Played, {1} = m.Maps, {2} = m.Required
+#: PersonMail.cs
+msgid "Starting place not given: {0} of {1} maps, {2} promised"
+msgstr "Nem kapta meg a kezdőhelyet: {0}/{1} pálya, megígérve: {2}"
+
+#. {0} = m.Played, {1} = m.Maps, {2} = m.Required
+#: PersonMail.cs
+msgid "Rotation: {0} of {1} maps, {2} promised"
+msgstr "Rotáció: {0}/{1} pálya, megígérve: {2}"
+
+#. {0} = m.Required, {1} = m.Maps
+#: PersonMail.cs
+msgid "World ranking: #{0} to #{1}"
+msgstr "Világranglista: #{0} → #{1}"
+
+#. {0} = m.Price
+#: PersonMail.cs
+msgid "Offer refused: ${0}"
+msgstr "Elutasított ajánlat: ${0}"
+
+#: PersonMail.cs PersonRolePage.cs PersonRoles.cs
+msgid "IGL in matches"
+msgstr "IGL a mérkőzéseken"
+
+#. {0} = DataPlayers.Get(m.Mate)?.Nick
+#: PersonMail.cs
+msgid "Agreed terms: {0}"
+msgstr "Megegyezések: {0}"
+
+#: PersonMail.cs
+msgid "Transfer request"
+msgstr "Távozási kérelem"
+
+#. {0} = GlobalValues.DataTeam.Name
+#: PersonMail.cs PersonSettlement.cs
+msgid "No new contract at {0}"
+msgstr "Nincs több új szerződés itt: {0}"
+
+#. {0} = Date(m.Until)
+#: PersonMail.cs
+msgid "Offer open until {0}."
+msgstr "Az ajánlat eddig él: {0}."
+
+#. {0} = p.Salary, {1} = m.Monthly
+#: PersonMail.cs
+msgid "${0} now, ${1} a month."
+msgstr "${0} most, havi ${1}."
+
+#: PersonMail.cs
+msgid "One month's wage"
+msgstr "Egyhavi fizetés"
+
+#: PersonMail.cs
+msgid "The agreement was a starting place, and I don't have one."
+msgstr "A megállapodás egy kezdőhelyről szólt, és nekem nincs ilyenem."
+
+#. {0} = m.Maps, {1} = m.Played, {2} = m.Required
+#: PersonMail.cs
+msgid "The agreement was a starting place. I could have played {0} maps, and I played {1}. It should be {2}."
+msgstr "A megállapodás egy kezdőhelyről szólt. {0} pályán játszhattam volna, és {1} pályán játszottam. {2} pályának kellene lennie."
+
+#. {0} = m.Maps, {1} = m.Played, {2} = m.Required
+#: PersonMail.cs
+msgid "The agreement was a place in the rotation. I could have played {0} maps, and I played {1}. It should be {2}."
+msgstr "A megállapodás egy helyről szólt a rotációban. {0} pályán játszhattam volna, és {1} pályán játszottam. {2} pályának kellene lennie."
+
+#. {0} = m.Played, {1} = m.Maps
+#: PersonMail.cs
+msgid "I played {0} of the last {1} maps. I'd like that to change."
+msgstr "Az utolsó {1} pályából {0} pályán játszottam. Szeretném, ha ez változna."
+
+#. {0} = m.Required, {1} = m.Maps
+#: PersonMail.cs
+msgid "We were #{0} in the world a year ago and are #{1} now. I'd like to talk about that."
+msgstr "A világranglistán a helyezésünk egy éve {0}. volt, most pedig {1}. helyen állunk. Szeretnék erről beszélni."
+
+#. {0} = m.Price
+#: PersonMail.cs
+msgid "You turned down an offer of ${0} for me. I'd like to talk about my contract."
+msgstr "Elutasítottál egy ${0} összegű ajánlatot, amelyet értem tettek. Szeretnék a szerződésemről beszélni."
+
+#: PersonMail.cs
+msgid "I was the IGL, and now I'm not. I'd like the role back, or one month's wage."
+msgstr "Én voltam az IGL, és már nem vagyok az. Kérem vissza a szerepet, vagy egyhavi fizetést."
+
+#. {0} = DataPlayers.Get(m.Mate)?.Nick
+#: PersonMail.cs
+msgid "You agreed that {0} would stay. That isn't the case any more."
+msgstr "Beleegyeztél, hogy {0} marad. Ez már nem így van."
+
+#: PersonMail.cs
+msgid "I'd like to talk about my future here."
+msgstr "Szeretnék beszélni az itteni jövőmről."
+
+#. {0} = until
+#: PersonMail.cs
+msgid "We can settle this until {0}."
+msgstr "Eddig rendezhetjük a dolgot: {0}."
+
+#: PersonMail.cs
+msgid "After that I won't sign a new contract here."
+msgstr "Azután nem írok alá itt új szerződést."
+
+#. {0} = PlusNumbers.CountedDays / Week
+#: PersonMail.cs
+msgid "After that you have {0} more weeks."
+msgstr "Azután még {0} heted van."
+
+#. {0} = p.Salary
+#: PersonMail.cs
+msgid "After that it costs ${0}."
+msgstr "Azután ez ${0} összegbe kerül."
+
+#. {0} = reduced
+#: PersonMail.cs
+msgid "My release clause would fall to ${0}."
+msgstr "A kivásárlási záradékom ${0} összegre csökkenne."
+
+#: PersonMail.cs
+msgid "The deadline has passed."
+msgstr "A határidő lejárt."
+
+#: PersonMail.cs
+msgid "I won't sign a new contract here."
+msgstr "Nem fogok itt új szerződést aláírni."
+
+#. {0} = until
+#: PersonMail.cs
+msgid "It can still be put right until {0}."
+msgstr "Eddig még helyre lehet hozni: {0}."
+
+#. {0} = until, {1} = p.Salary
+#: PersonMail.cs
+msgid "We can still agree until {0}. It costs ${1} now."
+msgstr "Még megegyezhetünk, határidő: {0}. Az ára most ${1}."
+
+#. {0} = m.Monthly
+#: PersonMail.cs
+msgid "My wage would be ${0} a month from then on."
+msgstr "Onnantól a fizetésem havi ${0} lenne."
+
+#. {0} = m.Reduced, {1} = m.Clause
+#: PersonMail.cs
+msgid "My release clause is now ${0}, down from ${1}."
+msgstr "A kivásárlási záradékom most ${0}, korábban ${1} volt."
+
+#. {0} = Date(m.Until)
+#: PersonMail.cs
+msgid "There is something to settle by {0}."
+msgstr "Valamit rendezni kell, határidő: {0}."
+
+#. {0} = p.Nick, {1} = Date(m.Until)
+#: PersonMail.cs
+msgid "{0}: let's settle this by {1}"
+msgstr "{0}: rendezzük ezt, határidő: {1}"
+
+#. {0} = p.Nick, {1} = Date(deadline)
+#: PersonMail.cs
+msgid "{0}: the deadline passed on {1}"
+msgstr "{0}: a határidő lejárt ({1})"
+
+#: PersonMail.cs
+msgid "let's settle this"
+msgstr "rendezzük ezt"
+
+#: PersonMail.cs
+msgid "the deadline passed"
+msgstr "a határidő lejárt"
+
+#: PersonMail.cs
+msgid "covers as IGL until then"
+msgstr "addig helyettes IGL"
+
+#: PersonMail.cs PersonPage.cs
+msgid "After a missed deadline: one month's wage"
+msgstr "Lekésett határidő után: egyhavi fizetés"
+
+#: PersonMail.cs PersonPage.cs
+msgid "After a missed deadline: 8 more weeks"
+msgstr "Lekésett határidő után: még 8 hét"
+
+#: PersonMail.cs PersonPage.cs
+msgid "After a missed deadline: no new contract here"
+msgstr "Lekésett határidő után: itt nincs új szerződés"
+
+#. {0} = m.Price
+#: PersonMail.cs
+msgid "Agree a price: ${0}"
+msgstr "Megegyezés az árról: ${0}"
+
+#: PersonMail.cs PlusPlaces.cs
+msgid "Starter"
+msgstr "Kezdő"
+
+#. {0} = m.Reduced, {1} = m.Clause
+#: PersonMail.cs
+msgid "Release clause ${0}, was ${1}"
+msgstr "Kivásárlási záradék: ${0}, eddig ${1}"
+
+#. Button, at most 28 letters
+#: PersonMail.cs PlusPlaces.cs
+msgid "Rotation"
+msgstr "Rotáció"
+
+#. {0} = price, {1} = Date(Today + AgreementDays)
+#: PersonMail.cs
+msgid "${0} until {1}."
+msgstr "${0}, eddig: {1}."
+
+#. {0} = mate.Nick, {1} = Date(Today + AgreementDays)
+#: PersonMail.cs
+msgid "{0} until {1}."
+msgstr "{0}, eddig: {1}."
+
+#. {0} = loan.To?.Name
+#: PersonMail.cs
+msgid "Loan: {0}, starter"
+msgstr "Kölcsön: {0}, kezdőként"
+
+#: PersonMail.cs
+msgid "Five places are promised already."
+msgstr "Már öt hely van megígérve."
+
+#. {0} = PlusNumbers.StarterMaps, {1} = PlusNumbers.CountedDays / Week
+#: PersonMail.cs
+msgid "{0}% of the maps in the next {1} weeks. No new contract until then."
+msgstr "A következő {1} hétben a pályák {0}%-a. Addig nincs új szerződés."
+
+#. {0} = PlusNumbers.StarterMaps, {1} = PlusNumbers.CountedDays / Week
+#: PersonMail.cs
+msgid "{0}% of the maps in the next {1} weeks."
+msgstr "A következő {1} hétben a pályák {0}%-a."
+
+#. {0} = PlusNumbers.StarterMaps, {1} = Date(m.Until)
+#: PersonMail.cs
+msgid "{0}% of the maps by {1}."
+msgstr "A pályák {0}%-a eddig: {1}."
+
+#. {0} = p.Salary
+#. {0} = wage
+#. Explanation under an option
+#. {0} = way.Value.Price
+#: PersonMail.cs
+msgid "${0} now."
+msgstr "${0} most."
+
+#. {0} = PlusNumbers.StarterMaps
+#: PersonMail.cs
+msgid "{0}% of the maps. Nothing to pay."
+msgstr "A pályák {0}%-a. Nem kell fizetni."
+
+#. {0} = m.Price, {1} = Date(m.Until)
+#: PersonMail.cs
+msgid "Agreed: a price of ${0} until {1}."
+msgstr "Megállapodás: ${0} az ár eddig: {1}."
+
+#. {0} = DataPlayers.Get(m.Mate)?.Nick, {1} = Date(m.Until)
+#: PersonMail.cs
+msgid "Agreed: {0} stays until {1}."
+msgstr "Megállapodás: {0} marad eddig: {1}."
+
+#. {0} = Date(m.Until)
+#: PersonMail.cs
+msgid "Agreed: rotation, checked on {0}."
+msgstr "Megállapodás: rotáció, ellenőrzés: {0}."
+
+#. {0} = Date(m.Until)
+#: PersonMail.cs
+msgid "Agreed: a starting place, checked on {0}."
+msgstr "Megállapodás: kezdőhely, ellenőrzés: {0}."
+
+#. Explanation
+#. {0} = LoanWatch.DateOf(p.Contract.EndDate)
+#: PersonMail.cs
+msgid "Agreed: the contract ends on {0}."
+msgstr "Megállapodás: a szerződés lejár: {0}."
+
+#. Button, at most 28 letters
+#: PersonMail.cs
+msgid "Keep the contract"
+msgstr "Marad a szerződés"
+
+#. Button, at most 28 letters
+#: PersonMail.cs Welcome.cs
+msgid "Not now"
+msgstr "Most nem"
+
+#. Explanation under an option
+#. {0} = LoanWatch.DateOf(p.Contract.EndDate)
+#: PersonMail.cs
+msgid "It ends on {0}, without a new one."
+msgstr "Lejár: {0}, és nem jön új."
+
+#. Explanation under an option
+#. {0} = Date(m.Until)
+#: PersonMail.cs
+msgid "You can still answer until {0}."
+msgstr "Még válaszolhatsz, határidő: {0}."
+
+#. Button, at most 28 letters
+#: PersonMail.cs
+msgid "Rotation instead"
+msgstr "Inkább rotáció"
+
+#. Button, at most 28 letters
+#: PersonMail.cs
+msgid "End the promise"
+msgstr "Ígéret megszüntetése"
+
+#. Explanation under an option
+#: PersonMail.cs
+msgid "The promise can't be lowered."
+msgstr "Az ígéretet nem lehet csökkenteni."
+
+#. Explanation under an option
+#. {0} = way.Value.Price, {1} = PlusNumbers.RotationMaps
+#: PersonMail.cs
+msgid "${0} now. Then {1}% of the maps count from today."
+msgstr "${0} most. Utána a pályák {1}%-a, mától számolva."
+
+#. Button, at most 28 letters
+#: PersonMail.cs
+msgid "You'll get your maps"
+msgstr "Megkapod a pályáidat"
+
+#. Explanation under an option
+#. {0} = PlusPlaces.ShareOf(m.Place), {1} = Date(m.Until)
+#: PersonMail.cs
+msgid "{0}% of the maps by {1}. Nothing to pay."
+msgstr "A pályák {0}%-a eddig: {1}. Nem kell fizetni."
+
+#. Button, at most 28 letters
+#: PersonMail.cs
+msgid "Pay one month's wage"
+msgstr "Egyhavi fizetés kifizetése"
+
+#. Button, at most 28 letters
+#. {0} = p.Nick
+#: PersonMail.cs
+msgid "Make {0} IGL again"
+msgstr "{0} újra IGL"
+
+#. Explanation under an option
+#: PersonMail.cs
+msgid "The role goes back today."
+msgstr "A szerep mától visszakerül."
+
+#. Button, at most 28 letters
+#: PersonMail.cs
+msgid "Open the player page"
+msgstr "Játékos oldalának megnyitása"
+
+#. Explanation under an option
+#: PersonMail.cs
+msgid "Make an offer yourself."
+msgstr "Tegyél te ajánlatot."
+
+#. Explanation under an option
+#. {0} = months, {1} = asked
+#: PersonMail.cs
+msgid "{0} months at ${1} a month."
+msgstr "{0} hónap, havi ${1}."
+
+#. Button, at most 28 letters
+#: PersonMail.cs
+msgid "You'll start"
+msgstr "Kezdő leszel"
+
+#. Button, at most 28 letters
+#: PersonMail.cs
+msgid "Keep a team-mate"
+msgstr "Egy csapattárs marad"
+
+#. Button, at most 28 letters
+#. {0} = mate.Nick
+#: PersonMail.cs
+msgid "{0} stays"
+msgstr "{0} marad"
+
+#. Explanation under an option
+#: PersonMail.cs
+msgid "No team-mate is available."
+msgstr "Nincs elérhető csapattárs."
+
+#. Explanation under an option
+#. {0} = until
+#: PersonMail.cs
+msgid "Not sold until {0}."
+msgstr "Eddig nem eladó: {0}."
+
+#. Button, at most 28 letters
+#: PersonMail.cs
+msgid "Loan as a starter"
+msgstr "Kölcsön kezdőként"
+
+#. Explanation under an option
+#. {0} = clubTo.Name
+#: PersonMail.cs
+msgid "To {0}."
+msgstr "Célklub: {0}."
+
+#. Explanation under an option
+#: PersonMail.cs
+msgid "No club has asked yet."
+msgstr "Még egy klub sem jelentkezett."
+
+#. Button, at most 28 letters
+#: PersonMail.cs
+msgid "Other terms"
+msgstr "Egyéb feltételek"
+
+#. Explanation under an option
+#: PersonMail.cs
+msgid "See the other choices."
+msgstr "Nézd meg a többi lehetőséget."
+
+#. Button, at most 28 letters
+#: PersonMail.cs
+msgid "Agree a price"
+msgstr "Megegyezés az árról"
+
+#. Explanation under an option
+#. {0} = price, {1} = p.Nick, {2} = until
+#: PersonMail.cs
+msgid "${0}. The first bid at that price for {1} by {2} is accepted."
+msgstr "${0}. Az első, legalább ekkora ajánlatot elfogadjuk (játékos: {1}, határidő: {2})."
+
+#. Explanation under an option
+#. {0} = wage, {1} = PlusNumbers.RotationMaps
+#: PersonMail.cs
+msgid "${0} now. Then {1}% of the maps."
+msgstr "${0} most. Utána a pályák {1}%-a."
+
+#: PersonPage.cs
+msgid "In this career"
+msgstr "Ebben a karrierben"
+
+#: PersonPage.cs
+msgid "Show"
+msgstr "Megjelenítés"
+
+#: PersonPage.cs
+msgid "Hidden"
+msgstr "Elrejtve"
+
+#: PersonPage.cs
+msgid "Undo neutral"
+msgstr "Semleges visszavonása"
+
+#: PersonPage.cs
+msgid "Set to neutral"
+msgstr "Semlegesre állítás"
+
+#. {0} = player.Nick
+#: PersonPage.cs
+msgid "Set {0} to neutral?"
+msgstr "Semlegesre állítod: {0}?"
+
+#: PersonPage.cs
+msgid "From now on the ordinary rules apply to every new question."
+msgstr "Mostantól minden új kérdésre az általános szabályok érvényesek."
+
+#. {0} = date
+#: PersonPage.cs
+msgid "The answer of {0} stays until this matter is closed."
+msgstr "A válasz, amely ezen a napon született: {0}, az ügy lezárásáig érvényben marad."
+
+#: PersonPage.cs
+msgid "Hide"
+msgstr "Elrejtés"
+
+#: PersonPage.cs
+msgid "All entries"
+msgstr "Összes bejegyzés"
+
+#: PersonPage.cs
+msgid "Terms: not known yet"
+msgstr "Feltételek: még nem ismert"
+
+#: PersonPage.cs
+msgid "Known when contract talks open"
+msgstr "A tárgyalás kezdetén kiderül"
+
+#: PersonPage.cs
+msgid "Contract length: not known yet"
+msgstr "Szerződés hossza: még nem ismert"
+
+#: PersonPage.cs
+msgid "After a missed deadline: not known yet"
+msgstr "Lekésett határidő után: még nem tudni"
+
+#: PersonPage.cs
+msgid "Known when a place is promised"
+msgstr "Hely ígérésekor derül ki"
+
+#: PersonPage.cs
+msgid "Roles: not known yet"
+msgstr "Szerepek: még nem ismert"
+
+#: PersonPage.cs
+msgid "Known when asked about a role"
+msgstr "Szerepre való felkéréskor derül ki"
+
+#: PersonPage.cs
+msgid "Contract length: short term"
+msgstr "Szerződés hossza: rövid távú"
+
+#: PersonPage.cs
+msgid "Contract length: long term"
+msgstr "Szerződés hossza: hosszú távú"
+
+#: PersonPage.cs
+msgid "IGL in matches: would cover for 90 days"
+msgstr "IGL a mérkőzéseken: 90 napig beugrana"
+
+#: PersonPage.cs
+msgid "Would consider leading the academy team"
+msgstr "Fontolóra venné az akadémiai csapat vezetését"
+
+#: PersonPage.cs
+msgid "Contract length: ordinary rules"
+msgstr "Szerződés hossza: általános szabályok"
+
+#: PersonPage.cs
+msgid "Terms: ordinary rules"
+msgstr "Feltételek: általános szabályok"
+
+#: PersonPage.cs
+msgid "Roles: ordinary rules"
+msgstr "Szerepek: általános szabályok"
+
+#. {0} = day
+#: PersonPage.cs
+msgid "Known since {0}"
+msgstr "Ismert ettől: {0}"
+
+#: PersonRolePage.cs
+msgid "Roles"
+msgstr "Szerepek"
+
+#: PersonRolePage.cs PersonRoles.cs PersonTalks.cs
+msgid "Lead the academy team"
+msgstr "Az akadémiai csapat vezetése"
+
+#. {0} = Date(member.CoverUntil)
+#. {0} = Date(CoverEnd(club!, player))
+#: PersonRoles.cs
+msgid "Covers as IGL until {0}."
+msgstr "Helyettes IGL eddig: {0}."
+
+#: PersonRoles.cs
+msgid "Nobody else in the starting five would do it."
+msgstr "A kezdőötösből senki más nem vállalná."
+
+#. {0} = next.Nick
+#: PersonRoles.cs
+msgid "Then {0} has the role."
+msgstr "Utána ezé a szerep: {0}."
+
+#. {0} = next.Nick
+#: PersonRoles.cs
+msgid "The 90 days as IGL are over. {0} has the role."
+msgstr "Letelt a 90 nap IGL-ként. A szerep mostantól ezé: {0}."
+
+#. Email
+#. {0} = p.Nick, {1} = Date(Today)
+#: PersonRoles.cs
+msgid "{0}: agreed role, {1}"
+msgstr "{0}: megállapodás szerinti szerep, {1}"
+
+#. {0} = player.Nick
+#: PersonRoles.cs
+msgid "Make {0} IGL?"
+msgstr "Legyen {0} az IGL?"
+
+#. {0} = day
+#: PersonRoles.cs
+msgid "Not before {0}."
+msgstr "Leghamarabb: {0}."
+
+#. {0} = now, {1} = then
+#: PersonRoles.cs
+msgid "Team rating {0} to {1}."
+msgstr "Csapatértékelés: {0} helyett {1}."
+
+#. {0} = end
+#: PersonRoles.cs
+msgid "Would cover until {0}."
+msgstr "Eddig helyettesítene: {0}."
+
+#. {0} = before.Nick
+#: PersonRoles.cs
+msgid "{0} gives up the role."
+msgstr "{0} átadja a szerepet."
+
+#. {0} = p.Nick, {1} = from, {2} = TrainingPage.Tag(p.Rating > was ? TrainingPage.Good : TrainingPage.Bad...
+#: PersonRoles.cs
+msgid "{0}: {1} to {2}"
+msgstr "{0}: {1} helyett {2}"
+
+#: PersonRoles.cs
+msgid "Not in this career."
+msgstr "Ebben a karrierben nem."
+
+#: PersonRoles.cs
+msgid "There is no academy team."
+msgstr "Nincs akadémiai csapat."
+
+#. {0} = other.Nick
+#: PersonRoles.cs
+msgid "{0} has this role."
+msgstr "Ez a szerep már ezé: {0}."
+
+#: PersonRoles.cs
+msgid "The agreed terms come first."
+msgstr "Előbb a megállapodott feltételek jönnek."
+
+#: PersonRoles.cs
+msgid "Not during a loan."
+msgstr "Kölcsön alatt nem lehet."
+
+#: PersonRoles.cs
+msgid "Only after 30 days on the bench or with 6 months left."
+msgstr "Csak 30 kispadon töltött nap után, vagy ha a szerződéséből legfeljebb 6 hónap van hátra."
+
+#: PersonRoles.cs
+msgid "The academy team is full."
+msgstr "Az akadémiai csapat megtelt."
+
+#. {0} = (long)months * wage, {1} = months, {2} = (long)Math.Min(months, MonthsLeft(player)) * player.Salary
+#: PersonRoles.cs
+msgid "${0} for {1} months, of which ${2} is owed already. One academy place."
+msgstr "${0} {1} hónapra, ebből ${2} már most is jár. Egy akadémiai hely."
+
+#. {0} = talent
+#: PersonRoles.cs
+msgid "{0} waits 16 weeks for maps instead of 8."
+msgstr "{0} 8 helyett 16 hétig vár a pályákra."
+
+#. {0} = player.Salary
+#: PersonRoles.cs
+msgid "The agreement to lead the academy team has ended. The wage is ${0} a month."
+msgstr "Véget ért a megállapodás az akadémiai csapat vezetéséről. A fizetés havi ${0}."
+
+#: PersonRoles.cs
+msgid "The promised starting place is back."
+msgstr "A megígért kezdőhely visszaállt."
+
+#: PersonRoles.cs
+msgid "The promised place in the rotation is back."
+msgstr "A megígért hely a rotációban visszaállt."
+
+#: PersonRoles.cs
+msgid "Ask"
+msgstr "Kérdezd meg"
+
+#: PersonRoles.cs
+msgid "IGL in matches: only from the starting five."
+msgstr "IGL a meccseken: csak a kezdőötösből."
+
+#: PersonRoles.cs
+msgid "Is the IGL."
+msgstr "Jelenleg IGL."
+
+#: PersonRoles.cs
+msgid "Appoint"
+msgstr "Kinevezés"
+
+#. {0} = day
+#: PersonRoles.cs
+msgid "IGL in matches: not before {0}."
+msgstr "IGL a meccseken: leghamarabb {0}."
+
+#: PersonRoles.cs
+msgid "Would cover for 90 days."
+msgstr "90 napig helyettes IGL lenne."
+
+#. {0} = now, {1} = then
+#: PersonRoles.cs
+msgid "Would do it. Team rating {0} to {1}."
+msgstr "Vállalná. Csapatértékelés: {0} helyett {1}."
+
+#: PersonRoles.cs
+msgid "Leads the academy team."
+msgstr "Az akadémiai csapatot vezeti."
+
+#: PersonRoles.cs
+msgid "Joins the academy team as soon as there is room."
+msgstr "Amint lesz hely, az akadémiai csapathoz kerül."
+
+#: PersonRoles.cs
+msgid "The offer for the academy team is out."
+msgstr "Az ajánlat az akadémiai csapathoz elment."
+
+#: PersonRoles.cs
+msgid "Is at the academy already."
+msgstr "Már az akadémián van."
+
+#. {0} = months, {1} = wage
+#: PersonRoles.cs
+msgid "Academy team: {0} months for ${1} a month."
+msgstr "Akadémiai csapat: {0} hónap, havi ${1}."
+
+#: PersonRoles.cs
+msgid "Offer"
+msgstr "Ajánlat"
+
+#. {0} = DataPlayers.Get(agreed)?.Nick
+#: PersonRoles.cs
+msgid "Rotation, while {0} stays."
+msgstr "Rotáció, amíg {0} marad."
+
+#. {0} = talent.Nick
+#: PersonRoles.cs
+msgid "Rotation, so that {0} starts"
+msgstr "Rotáció, hogy {0} kezdő lehessen"
+
+#. {0} = player.Nick, {1} = talent.Nick
+#: PersonRoles.cs
+msgid "{0} keeps the same wage. If {1} leaves, the promised starting place is back."
+msgstr "{0} fizetése nem változik. Ha {1} távozik, a megígért kezdőhely visszaáll."
+
+#. {0} = player.Nick, {1} = talent.Nick
+#: PersonRoles.cs
+msgid "{0} keeps the same wage, for as long as {1} stays."
+msgstr "{0} fizetése nem változik, amíg {1} marad."
+
+#. {0} = talent.Nick
+#: PersonRoles.cs
+msgid "Same wage, while {0} stays."
+msgstr "Ugyanaz a fizetés, amíg {0} marad."
+
+#: PersonRoles.cs
+msgid "Agree"
+msgstr "Elfogadom"
+
+#. {0} = talent.Nick
+#: PersonRoles.cs
+msgid "Rotation, so that {0} starts?"
+msgstr "Rotáció, hogy {0} kezdő lehessen?"
+
+#: PersonRoles.cs
+msgid "Only with a starting place."
+msgstr "Csak kezdőhellyel."
+
+#: PersonRoles.cs
+msgid "For 25% more wage."
+msgstr "25%-kal magasabb fizetésért."
+
+#. Name of a page in the menu, at most 22 letters
+#: PersonSettings.cs
+msgid "QP Personality"
+msgstr "QP Személyiség"
+
+#: PersonSettings.cs
+msgid "Players have a character"
+msgstr "A játékosoknak személyiségük van"
+
+#. Explanation
+#: PersonSettings.cs
+msgid "Quality Plus has to be on too. QP Contracts can stay off."
+msgstr "A Quality Plusnak is bekapcsolva kell lennie. A QP Szerződések kikapcsolva maradhat."
+
+#. Explanation
+#: PersonSettings.cs
+msgid "Attributes on a player's page shows what you know. Contract shows the roles of your players from 29."
+msgstr "A játékos oldalán a „Tulajdonságok” azt mutatja, amit tudsz. A „Szerződés” a 29 éves vagy idősebb játékosaid szerepeit mutatja."
+
+#. Option in the menu
+#: PersonSettings.cs
+msgid "Who has one"
+msgstr "Kik kapják"
+
+#. Choice in the options menu, at most 28 letters
+#: PersonSettings.cs
+msgid "Everybody"
+msgstr "Mindenki"
+
+#. Choice in the options menu, at most 28 letters
+#: PersonSettings.cs
+msgid "Only players the game creates after you switch this on"
+msgstr "Csak a bekapcsolás után létrejövő játékosok"
+
+#. Option in the menu
+#: PersonSettings.cs
+msgid "Some can't be won back"
+msgstr "Van, akit nem lehet visszanyerni"
+
+#. Explanation under an option
+#: PersonSettings.cs
+msgid "Off: nobody rules out a new contract for good."
+msgstr "Ki: senki sem zárja ki végleg az új szerződést."
+
+#: PersonSettings.cs
+msgid "Show texts about players"
+msgstr "Játékosokról szóló szövegek mutatása"
+
+#: PersonSettings.cs
+msgid "QP Personality keeps the same characters in this career. Players can ask for different terms."
+msgstr "A QP Személyiség ebben a karrierben ugyanazokat a személyiségeket tartja meg. A játékosok eltérő feltételeket kérhetnek."
+
+#: PersonSettings.cs
+msgid "QP Personality will rest. The characters and what you have learned stay in this career."
+msgstr "A QP Személyiség szünetelni fog. A személyiségek és a megtudott dolgok megmaradnak ebben a karrierben."
+
+#: PersonSettlement.cs
+msgid "Agreed: a loan as a starter."
+msgstr "Megállapodás: kölcsön kezdőként."
+
+#. {0} = p.Nick
+#. {0} = player.Nick
+#: PersonSettlement.cs PlusPlaces.cs
+msgid "Promised place settled with {0}"
+msgstr "Rendezett ígért hely: {0}"
+
+#. {0} = wage
+#: PersonSettlement.cs
+msgid "Agreed: ${0} paid."
+msgstr "Megállapodás: ${0} kifizetve."
+
+#. {0} = p.Nick
+#: PersonSettlement.cs
+msgid "Agreed: {0} is IGL again."
+msgstr "Megállapodás: {0} újra IGL."
+
+#: PersonSettlement.cs
+msgid "Agreed: rotation."
+msgstr "Megállapodás: rotáció."
+
+#. {0} = wage
+#: PersonSettlement.cs
+msgid "Agreed: a starting place, ${0} paid."
+msgstr "Megállapodás: kezdőhely, ${0} kifizetve."
+
+#: PersonSettlement.cs
+msgid "Agreed: a starting place."
+msgstr "Megállapodás: kezdőhely."
+
+#. {0} = player.Nick, {1} = offer.User.Nick, {2} = Date(agreement.Until)
+#: PersonSettlement.cs
+msgid "You promised {0} that {1} stays until {2}."
+msgstr "{0} ígéretet kapott tőled, hogy {1} eddig marad: {2}."
+
+#. {0} = share
+#: PersonTalks.cs
+msgid "You promise {0}% of the main team's official maps over 8 weeks while available. After a warning you have 4 weeks. Then morale drops and the clause falls by a quarter."
+msgstr "Megígéred az alapkeret hivatalos pályáinak {0}%-át 8 hét alatt, amíg bevethető. Figyelmeztetés után 4 heted van. Utána a morál romlik, és a záradék a negyedével csökken."
+
+#. {0} = share
+#: PersonTalks.cs
+msgid "You promise {0}% of the main team's official maps, counted over 8 weeks while they are available. If you fall short, you get a warning and 4 weeks. After that their morale drops and they ask to leave."
+msgstr "Megígéred az alapkeret hivatalos pályáinak {0}%-át, 8 héten át számolva, amíg bevethető. Ha elmaradsz tőle, figyelmeztetést és 4 hetet kapsz. Utána romlik a morálja, és távozni akar."
+
+#. {0} = PlusPlaces.WayOut(terms, wage, months).Price
+#: PersonTalks.cs
+msgid "After a warning you can settle it once, for up to ${0}."
+msgstr "Figyelmeztetés után egyszer rendezheted, legfeljebb ${0}-ért."
+
+#. {0} = PersonNumbers.Long
+#: PersonTalks.cs
+msgid "Contract length: {0} months or more"
+msgstr "Szerződés hossza: legalább {0} hónap"
+
+#. {0} = ask.LastShort
+#: PersonTalks.cs
+msgid "Contract length: {0} months or less"
+msgstr "Szerződés hossza: legfeljebb {0} hónap"
+
+#. {0} = LoanWatch.DateOf(GlobalValues.CurrentDate).AddMonths(PersonNumbers.Lea...
+#: PersonTalks.cs
+msgid "to {0} at most"
+msgstr "legfeljebb eddig: {0}"
+
+#. {0} = length, {1} = PersonNumbers.LengthMore, {2} = price.Wage
+#: PersonWindow.cs
+msgid "{0}  +{1}  ${2} a month"
+msgstr "{0}  +{1}  havi ${2}"
+
+#. {0} = length, {1} = price.Wage
+#: PersonWindow.cs
+msgid "{0}  ${1} a month"
+msgstr "{0}  havi ${1}"
+
+#. {0} = player.Nick
+#: PlusBids.cs
+msgid "Skip stopped. A club met {0}'s release clause. You have 7 days to offer a new contract."
+msgstr "Az átugrás megállt. Egy klub elérte a kivásárlási záradék árát ({0}). 7 napod van új szerződést ajánlani."
+
+#: PlusBids.cs PlusLoans.cs PlusPlaces.cs StopSkip.cs
+msgid "Open page"
+msgstr "Oldal megnyitása"
+
+#. {0} = Emails.Link(buyer), {1} = Emails.Link(player), {2} = price
+#: PlusBids.cs
+msgid "{0} met the release clause for {1} with a bid of ${2}. You cannot decline the fee."
+msgstr "{0} elérte a kivásárlási záradék árát. Játékos: {1}, ajánlat: ${2}. A díjat nem utasíthatod el."
+
+#. {0} = bid.Until
+#: PlusBids.cs
+msgid "Offer a new contract on the player's page before {0}. Without an offer they go."
+msgstr "Ajánlj új szerződést a játékos oldalán eddig: {0}. Ajánlat nélkül távozik."
+
+#. {0} = bid.Wage, {1} = PlusPlaces.NameOf(bid.Place)
+#: PlusBids.cs
+msgid "The other club offers ${0} a month ({1})."
+msgstr "A másik klub havi ${0}-t kínál ({1})."
+
+#. {0} = bid.Wage, {1} = PlusPlaces.NameOf(bid.Place)
+#: PlusBids.cs
+msgid "The other club offers ${0} a month ({1}). Match the wage and place to keep the player."
+msgstr "A másik klub havi ${0}-t kínál ({1}). A játékos megtartásához add meg ugyanezt a fizetést és helyet."
+
+#. {0} = player.Nick, {1} = bid.Until
+#: PlusBids.cs
+msgid "{0} will compare the two offers on {1}."
+msgstr "{0} összehasonlítja a két ajánlatot. Döntés napja: {1}."
+
+#. Email
+#. {0} = player.Nick
+#: PlusBids.cs
+msgid "{0} is staying"
+msgstr "{0} marad"
+
+#. Email
+#. {0} = player.Nick
+#: PlusBids.cs
+msgid "{0} is leaving"
+msgstr "{0} távozik"
+
+#. Email
+#. {0} = Emails.Link(player)
+#: PlusBids.cs
+msgid "{0} chose your new contract."
+msgstr "{0} a te új szerződésedet választotta."
+
+#. Email
+#. {0} = Emails.Link(player), {1} = Emails.Link(buyer), {2} = bid.Fee
+#: PlusBids.cs
+msgid "{0} chose {1}. You get ${2} when they move."
+msgstr "{0} döntése: {1}. A távozáskor ${2} a tiéd."
+
+#. {0} = Emails.Link(player)
+#: PlusBids.cs
+msgid "The move of {0} can no longer go ahead. No release fee was paid."
+msgstr "Ez az átigazolás már nem valósulhat meg: {0}. Záradékdíjat nem fizettek."
+
+#: PlusBids.cs
+msgid "Your contract offer is back in ordinary talks."
+msgstr "A szerződéses ajánlatod visszakerült a szokásos tárgyalásba."
+
+#: PlusBids.cs
+msgid "Your contract offer has ended."
+msgstr "A szerződéses ajánlatod megszűnt."
+
+#. Email
+#. {0} = player.Nick
+#: PlusBids.cs
+msgid "The bid for {0} is closed"
+msgstr "Lezárult az ajánlat: {0}"
+
+#: PlusClauses.cs
+msgid "Release clauses"
+msgstr "Kivásárlási záradékok"
+
+#: PlusClauses.cs
+msgid "A lower price can save wages. After 90 days a club that bids the price goes straight to the player. You have 7 days to offer a new contract. You can use other clubs' clauses too."
+msgstr "Az alacsonyabb ár fizetést spórolhat. 90 nap után az a klub, amely megadja az árat, egyenesen a játékoshoz megy. 7 napod van új szerződést ajánlani. Más klubok záradékait te is használhatod."
+
+#: PlusClauses.cs
+msgid "Cannot decline"
+msgstr "Nem utasítható el"
+
+#: PlusClauses.cs
+msgid "No talks with their club"
+msgstr "Nincs klubtárgyalás"
+
+#: PlusClauses.cs
+msgid "Clause rests"
+msgstr "A záradék szünetel"
+
+#. {0} = bid.Until
+#: PlusClauses.cs
+msgid "Offer a new contract before {0}."
+msgstr "Ajánlj új szerződést eddig: {0}."
+
+#: PlusContracts.cs
+msgid "This career needs a newer Quality. Quality Plus is resting and its file is unchanged."
+msgstr "Ehhez a karrierhez újabb Quality kell. A Quality Plus szünetel, a fájlja változatlan."
+
+#: PlusContracts.cs
+msgid "The extra terms in this career are damaged. Quality Plus is resting and its file is unchanged."
+msgstr "Az extra feltételek ebben a karrierben sérültek. A Quality Plus szünetel, a fájlja változatlan."
+
+#. {0} = ended
+#: PlusContracts.cs
+msgid "Terms of 1 player ended while Quality was off."
+msgid_plural "Terms of {0} players ended while Quality was off."
+msgstr[0] "{0} játékos feltételei megszűntek, amíg a Quality ki volt kapcsolva."
+msgstr[1] "{0} játékos feltételei megszűntek, amíg a Quality ki volt kapcsolva."
+
+#. {0} = names
+#: PlusContracts.cs
+msgid "Extra terms ended: {0}. The contract or deal they belonged to is gone."
+msgstr "Megszűnt extra feltételek: {0}. A hozzájuk tartozó szerződés vagy megállapodás már nem létezik."
+
+#: PlusLoans.cs
+msgid "Loan options"
+msgstr "Kölcsönopciók"
+
+#: PlusLoans.cs
+msgid "A loan can come with a fixed price to buy the player at the end. The option costs a fee that is never returned. A letter asks you 30 days before the end, and without an answer the player goes back. Other clubs can ask for an option on your players too."
+msgstr "A kölcsönhöz rögzített ár tartozhat, amelyen a végén megvehető a játékos. Az opciónak díja van, amely soha nem jár vissza. A vége előtt 30 nappal levélben megkérdeznek, és válasz nélkül a játékos visszatér. Más klubok a te játékosaidra is kérhetnek opciót."
+
+#. {0} = Emails.Link(buyer), {1} = price, {2} = fee
+#: PlusLoans.cs
+msgid "{0} would also like an option to buy at the end of the loan, for ${1}. They pay ${2} for it, which you keep. You choose on the page for the offer. If you only accept the loan, there is no option."
+msgstr "{0} vételi opciót is szeretne a kölcsön végére, ${1} áron. Ezért ${2}-t fizetnek, ami nálad marad. Az ajánlat oldalán választhatsz. Ha csak a kölcsönt fogadod el, nincs opció."
+
+#. {0} = Emails.Link(owner), {1} = Emails.Link(player)
+#: PlusLoans.cs
+msgid "{0} won't give an option to buy {1}."
+msgstr "{0} nem ad vételi opciót erre a játékosra: {1}."
+
+#. {0} = price, {1} = fee
+#: PlusLoans.cs
+msgid "They agree to an option to buy for ${0}. It costs ${1}, paid with the loan fee."
+msgstr "Belemennek egy vételi opcióba ${0} áron. A díja ${1}, a kölcsöndíjjal együtt fizetendő."
+
+#. {0} = price, {1} = fee
+#: PlusLoans.cs
+msgid "For an option to buy they want a price of ${0}. It would cost ${1}, paid with the loan fee."
+msgstr "Vételi opció esetén ${0} árat kérnek. A díja ${1} lenne, a kölcsöndíjjal együtt fizetendő."
+
+#. {0} = price, {1} = fee
+#: PlusLoans.cs
+msgid "They also offer you an option to buy at the end of the loan, for ${0}. It would cost ${1}, paid with the loan fee."
+msgstr "Vételi opciót is kínálnak a kölcsön végére, ${0} áron. A díja ${1} lenne, a kölcsöndíjjal együtt fizetendő."
+
+#: PlusLoans.cs
+msgid "The player has announced their retirement."
+msgstr "A játékos bejelentette a visszavonulását."
+
+#: PlusLoans.cs
+msgid "No club gives an option on its two best players."
+msgstr "Egyetlen klub sem ad opciót a két legjobb játékosára."
+
+#: PlusLoans.cs
+msgid "With Yes they can buy the player on the last day of the loan for this price. They pay you 10% of it on the first day, which you keep. With No they still borrow the player."
+msgstr "Igen esetén a kölcsön utolsó napján ezen az áron megvehetik a játékost. Az első napon az ár 10%-át fizetik neked, ami nálad marad. Nem esetén is kölcsönveszik a játékost."
+
+#: PlusLoans.cs
+msgid "With Yes you can buy the player on the last day of the loan for a fixed price. The club says in its answer whether it agrees."
+msgstr "Igen esetén a kölcsön utolsó napján rögzített áron megveheted a játékost. A klub a válaszában jelzi, hogy beleegyezik-e."
+
+#: PlusLoans.cs
+msgid "Between 100 and 150% of today's market value. Leave it blank to have the club name its price."
+msgstr "A mai piaci érték 100–150%-a között. Hagyd üresen, hogy a klub mondja meg az árat."
+
+#: PlusLoans.cs
+msgid "Fee for it"
+msgstr "Az opció díja"
+
+#: PlusLoans.cs
+msgid "10% of the price to buy. It comes on the first day, and you keep it."
+msgstr "A vételár 10%-a. Az első napon érkezik, és nálad marad."
+
+#: PlusLoans.cs
+msgid "10% of the price to buy. You pay it on the first day with the loan fee, from the transfer budget, and never get it back."
+msgstr "A vételár 10%-a. Az első napon fizeted a kölcsöndíjjal együtt, az átigazolási keretből, és soha nem kapod vissza."
+
+#. {0} = player.Nick
+#: PlusLoans.cs
+msgid "No option to buy {0}"
+msgstr "Nincs vételi opció: {0}"
+
+#. {0} = Emails.Link(player), {1} = PlusNumbers.OptionFeeDays
+#: PlusLoans.cs
+msgid "The fee for the option to buy {0} wasn't paid within {1} days of the loan's first day. The loan goes on without it."
+msgstr "A vételi opció díját ({0}) nem fizették ki a kölcsön első napjától számított {1} napon belül. A kölcsön opció nélkül folytatódik."
+
+#. {0} = fee, {1} = Emails.Link(player)
+#: PlusLoans.cs
+msgid "The transfer budget couldn't pay ${0} for the option to buy {1}. The loan goes on without it."
+msgstr "Az átigazolási keret nem fedezte a vételi opció díját (${0}, játékos: {1}). A kölcsön opció nélkül folytatódik."
+
+#. {0} = Emails.Link(borrower), {1} = fee, {2} = Emails.Link(player)
+#: PlusLoans.cs
+msgid "{0} couldn't pay ${1} for the option to buy {2}. The loan goes on without it."
+msgstr "{0} nem tudta kifizetni a vételi opció díját (${1}, játékos: {2}). A kölcsön opció nélkül folytatódik."
+
+#. {0} = player.Nick
+#: PlusLoans.cs
+msgid "Option to buy {0}"
+msgstr "Vételi opció: {0}"
+
+#. Email
+#. {0} = player.Nick
+#: PlusLoans.cs
+msgid "Do you want to buy {0}?"
+msgstr "Megveszed őt: {0}?"
+
+#. Email
+#. {0} = Emails.Link(player), {1} = end, {2} = option.Price
+#: PlusLoans.cs
+msgid "The loan of {0} ends on {1}. You have an option to buy for ${2}."
+msgstr "Kölcsönjátékos: {0}. A kölcsön vége: {1}. Vételi opciód van ${2} áron."
+
+#. Email
+#: PlusLoans.cs
+msgid "Without an answer the player goes back. The fee you paid for the option isn't returned."
+msgstr "Válasz nélkül a játékos visszatér. Az opcióért fizetett díj nem jár vissza."
+
+#. Explanation
+#. {0} = player.Nick, {1} = end
+#: PlusLoans.cs
+msgid "You buy {0} on the last day of the loan, {1}."
+msgstr "A kölcsön utolsó napján megveszed: {0}. Dátum: {1}."
+
+#. Explanation
+#. {0} = terms.Option.Price, {1} = PlusNumbers.OptionMonths, {2} = WageFor(player.Contract.Salary)
+#: PlusLoans.cs
+msgid "${0}, then {1} months at ${2} a month"
+msgstr "${0}, majd {1} hónap, havi ${2}"
+
+#. Explanation
+#. {0} = price, {1} = player.Nick, {2} = end
+#: PlusLoans.cs
+msgid "You pay ${0} for {1} on the last day of the loan, {2}."
+msgstr "A kölcsön utolsó napján ({2}) ${0}-t fizetsz ezért a játékosért: {1}."
+
+#. Explanation
+#. {0} = PlusNumbers.OptionMonths, {1} = WageFor(player.Contract.Salary)
+#: PlusLoans.cs
+msgid "The new contract runs {0} months at ${1} a month, as agreed at the start."
+msgstr "Az új szerződés {0} hónapra szól, havi ${1} fizetéssel, ahogy az elején megállapodtatok."
+
+#. Explanation
+#: PlusLoans.cs
+msgid "The money has to be in the transfer budget on that day. Until then you can change your mind."
+msgstr "A pénznek aznap az átigazolási keretben kell lennie. Addig még meggondolhatod magad."
+
+#. {0} = ledger.TransferBudget
+#: PlusLoans.cs
+msgid "The transfer budget has only ${0} now."
+msgstr "Az átigazolási keretben most csak ${0} van."
+
+#. {0} = player.Nick
+#: PlusLoans.cs
+msgid "The loan of {0} ends soon, and you have an option to buy. Your inbox has the details."
+msgstr "Hamarosan lejár egy kölcsön ({0}), és vételi opciód van. A részletek a beérkezett levelek között vannak."
+
+#: PlusLoans.cs
+msgid "One of the two clubs no longer exists."
+msgstr "A két klub egyike már nem létezik."
+
+#: PlusLoans.cs
+msgid "The player is retiring."
+msgstr "A játékos visszavonul."
+
+#: PlusLoans.cs
+msgid "The squad has no room."
+msgstr "A keretben nincs hely."
+
+#: PlusLoans.cs
+msgid "The transfer budget is too small."
+msgstr "Az átigazolási keret túl kicsi."
+
+#: PlusLoans.cs
+msgid "They decided against it."
+msgstr "Úgy döntöttek, nem élnek vele."
+
+#. {0} = player.Nick
+#: PlusLoans.cs
+msgid "{0} was not bought"
+msgstr "Nem jött létre a vétel: {0}"
+
+#. {0} = Emails.Link(player)
+#: PlusLoans.cs
+msgid "You couldn't buy {0} at the end of the loan, so the loan ends as usual."
+msgstr "A kölcsön végén nem tudtad megvenni őt: {0}, ezért a kölcsön a szokásos módon ér véget."
+
+#. {0} = Emails.Link(player)
+#: PlusLoans.cs
+msgid "The other club didn't use its option to buy {0}, so the loan ends as usual."
+msgstr "A másik klub nem élt a vételi opcióval ({0}), ezért a kölcsön a szokásos módon ér véget."
+
+#: PlusLoans.cs
+msgid "The game refused the contract."
+msgstr "A játék elutasította a szerződést."
+
+#. {0} = player.Nick
+#: PlusLoans.cs
+msgid "{0} bought after the loan"
+msgstr "Vétel a kölcsön után: {0}"
+
+#. {0} = player.Nick
+#: PlusLoans.cs
+msgid "{0} sold after the loan"
+msgstr "Eladás a kölcsön után: {0}"
+
+#. {0} = player.Nick
+#: PlusLoans.cs
+msgid "{0} stays with you"
+msgstr "{0} nálad marad"
+
+#. {0} = Emails.Link(player), {1} = Emails.Link(owner), {2} = price, {3} = PlusNumbers.OptionMonths, {4} = player.Contract.Salary
+#: PlusLoans.cs
+msgid "You bought {0} from {1} for ${2}. The new contract runs {3} months at ${4} a month."
+msgstr "Megvetted őt: {0}. Korábbi klub: {1}, ár: ${2}. Az új szerződés {3} hónapra szól, havi ${4} fizetéssel."
+
+#. {0} = player.Nick
+#: PlusLoans.cs
+msgid "{0} was bought"
+msgstr "Megvették: {0}"
+
+#. {0} = Emails.Link(borrower), {1} = Emails.Link(player), {2} = price
+#: PlusLoans.cs
+msgid "{0} used the option to buy {1} at the end of the loan. You get ${2}."
+msgstr "{0} a kölcsön végén élt a vételi opcióval. Játékos: {1}. A tiéd ${2}."
+
+#: PlusPlaces.cs
+msgid "Promised places"
+msgstr "Ígért helyek"
+
+#: PlusPlaces.cs
+msgid "Each new contract promises a place in the team. A better place than the player expects lowers the asked wage, a worse one raises it. Quality counts the maps they play, and they warn you before a promise is broken."
+msgstr "Minden új szerződés helyet ígér a csapatban. A játékos elvárásánál jobb hely csökkenti a kért fizetést, a rosszabb növeli. A Quality számolja a játszott pályákat, a játékos pedig figyelmeztet, mielőtt egy ígéret megszegésre kerülne."
+
+#: PlusPlaces.cs
+msgid "No promise"
+msgstr "Nincs ígéret"
+
+#: PlusPlaces.cs
+msgid "a place in the starting five"
+msgstr "egy helyet a kezdőötösben"
+
+#: PlusPlaces.cs
+msgid "a place in the rotation"
+msgstr "egy helyet a rotációban"
+
+#. {0} = PlaceInWords(place), {1} = maps.Of, {2} = maps.Played, {3} = ShareOf(place)
+#: PlusPlaces.cs
+msgid "You promised me {0}. I could have played {1} maps in the last 8 weeks, and I played {2}. It should be {3}%."
+msgstr "Megígértél nekem {0}. Az utolsó 8 hétben {1} pályán játszhattam volna, és {2} pályán játszottam. {3}% kellene."
+
+#. {0} = until
+#: PlusPlaces.cs
+msgid "Only maps from today count. If you haven't put it right by {0}, my release clause falls by a quarter."
+msgstr "Csak a mától játszott pályák számítanak. Ha eddig nem hozod helyre: {0}, a kivásárlási záradékom a negyedével csökken."
+
+#. {0} = until
+#: PlusPlaces.cs
+msgid "I will look at it again on {0}, and only maps from today on will count. If nothing has changed by then, I will want to leave."
+msgstr "Ekkor újra megnézem: {0}, és csak a mától játszott pályák számítanak. Ha addig semmi sem változik, el akarok menni."
+
+#. {0} = way.Price
+#: PlusPlaces.cs
+msgid "If you can't keep your word, pay me ${0} and I will settle for the rotation."
+msgstr "Ha nem tudod tartani a szavad, fizess nekem ${0}-t, és beérem a rotációval."
+
+#. {0} = way.Price
+#: PlusPlaces.cs
+msgid "If you can't keep your word, pay me ${0} and we forget the promise."
+msgstr "Ha nem tudod tartani a szavad, fizess nekem ${0}-t, és elfelejtjük az ígéretet."
+
+#. Email
+#. {0} = player.Nick
+#: PlusPlaces.cs
+msgid "{0}: you promised me more maps"
+msgstr "{0}: több pályát ígértél nekem"
+
+#. {0} = PlaceInWords(place), {1} = maps.Played, {2} = maps.Of
+#: PlusPlaces.cs
+msgid "You promised me {0}. I played {1} of {2} maps since I warned you. You broke your word."
+msgstr "Megígértél nekem {0}. A figyelmeztetésem óta {2} pályából {1} jutott nekem. Megszegted a szavad."
+
+#. {0} = terms.Clause.Amount
+#: PlusPlaces.cs
+msgid "My release clause is now ${0}."
+msgstr "A kivásárlási záradékom mostantól ${0}."
+
+#: PlusPlaces.cs
+msgid "I want to leave the club."
+msgstr "El akarok menni a klubtól."
+
+#. Email
+#. {0} = player.Nick
+#: PlusPlaces.cs
+msgid "{0}: you broke your promise"
+msgstr "{0}: megszegted az ígéreted"
+
+#: PlusPlaces.cs
+msgid "a promised place is about to be broken. Your inbox has the details."
+msgstr "hamarosan megszegsz egy helyre vonatkozó ígéretet. A részletek a beérkezett levelek között vannak."
+
+#. Explanation
+#. {0} = way.Price
+#: PlusPlaces.cs
+msgid "End the promise for ${0}"
+msgstr "Ígéret megszüntetése ${0}-ért"
+
+#. Explanation
+#. {0} = way.Price
+#: PlusPlaces.cs
+msgid "Agree on the rotation for ${0}"
+msgstr "Megegyezés a rotációról ${0}-ért"
+
+#. Explanation
+#. {0} = player.Nick
+#: PlusPlaces.cs
+msgid "{0} gives up the promise."
+msgstr "{0} lemond az ígéretről."
+
+#. Explanation
+#. {0} = player.Nick, {1} = PlusNumbers.RotationMaps
+#: PlusPlaces.cs
+msgid "{0} settles for the rotation, {1}% of the maps."
+msgstr "{0} beéri a rotációval, a pályák {1}%-ával."
+
+#. Explanation
+#. {0} = price
+#: PlusPlaces.cs
+msgid "You pay ${0} from the operating budget. This works once per contract."
+msgstr "${0}-t fizetsz a működési keretből. Ez szerződésenként egyszer lehetséges."
+
+#. Explanation
+#: PlusPlaces.cs
+msgid "That is one month's wage, or what the lower place would have cost for the months left if that is more."
+msgstr "Ez egyhavi fizetés, vagy amennyibe az alacsonyabb hely került volna a hátralévő hónapokra, ha az több."
+
+#. Button, at most 28 letters
+#: PlusPlaces.cs
+msgid "Pay"
+msgstr "Kifizetem"
+
+#: PlusPlaces.cs
+msgid "The operating budget can't pay this."
+msgstr "A működési keret ezt nem fedezi."
+
+#: PlusStars.cs
+msgid "Stars choose their club"
+msgstr "A sztárok klubot választanak"
+
+#: PlusStars.cs
+msgid "One of the world's 250 best players only joins if your club isn't much weaker than theirs. No wage changes that. Your scout tells you before you bid."
+msgstr "A világ 250 legjobb játékosa közül bárki csak akkor jön, ha a klubod nem sokkal gyengébb a sajátjánál. Ezen semmilyen fizetés nem változtat. A felderítőd még az ajánlat előtt szól."
+
+#. {0} = mate.Nick
+#: PlusStars.cs
+msgid "Would consider us with a clause and {0} in the five."
+msgstr "Záradékkal, és ha {0} az ötösben van, fontolóra venne minket."
+
+#: PlusStars.cs
+msgid "I'm not sure they would come to a club of our rank."
+msgstr "Nem vagyok biztos benne, hogy a mi helyezésünkkel rendelkező klubhoz jönne."
+
+#: PlusStars.cs
+msgid "I don't think they would come to a club of our rank."
+msgstr "Nem hiszem, hogy a mi helyezésünkkel rendelkező klubhoz jönne."
+
+#: PlusTerms.cs
+msgid "Paid once, on the first day, from the operating budget. It stays with the player, even if you sell. The longer the contract, the less it counts for each month."
+msgstr "Egyszer fizetendő, az első napon, a működési keretből. A játékosnál marad, akkor is, ha eladod. Minél hosszabb a szerződés, annál kevesebbet számít havonta."
+
+#: PlusTerms.cs
+msgid "Paid once, on the first day"
+msgstr "Egyszer fizetendő, az első napon"
+
+#: PlusTerms.cs
+msgid "Paid the same day from the operating budget, which can go below zero. Everyone whose contract had it when the tournament started gets it, played or not. Only titles of the team they signed for count, the main team or the academy. It counts most at a club in the top 10, and hardly at all below #30."
+msgstr "Még aznap fizetendő a működési keretből, amely nulla alá is mehet. Mindenki megkapja, akinek a szerződésében benne volt a torna kezdetekor, akár játszott, akár nem. Csak annak a csapatnak a trófeái számítanak, ahová aláírt: az alapkeret vagy az akadémia. Leginkább a top 10 klubjainál számít, a #30 alatt alig."
+
+#: PlusTerms.cs
+msgid "Only if the team wins"
+msgstr "Csak ha a csapat nyer"
+
+#. {0} = TitleFor(TournamentType.Major, sum), {1} = TitleFor(TournamentType.T2, sum)
+#: PlusTerms.cs
+msgid "Only if the team wins. Major ${0}, tier 2 ${1}"
+msgstr "Csak ha a csapat nyer. Major: ${0}, tier 2: ${1}"
+
+#. {0} = person.Nick
+#: PlusTerms.cs
+msgid "Signing bonus for {0}"
+msgstr "Aláírási bónusz: {0}"
+
+#. {0} = person.Nick, {1} = tournament.Name
+#: PlusTerms.cs
+msgid "Title bonus for {0}, {1}"
+msgstr "Trófeabónusz: {0}, {1}"
+
+#. {0} = tournament.Name, {1} = paid
+#: PlusTerms.cs
+msgid "{0} won. Title bonuses paid: ${1}."
+msgstr "Megnyert torna: {0}. Kifizetett trófeabónuszok: ${1}."
+
+#: QualityPlus.cs
+msgid "Quality Plus"
+msgstr "Quality Plus"
+
+#. Name of a page in the menu, at most 22 letters
+#: QualityPlus.cs
+msgid "Settings"
+msgstr "Beállítások"
+
+#. Explanation
+#: QualityPlus.cs
+msgid "Quality Plus changes how a career plays. Choose the parts you want on their own pages."
+msgstr "A Quality Plus megváltoztatja a karrier játékmenetét. A kívánt részeket a saját oldalukon választhatod ki."
+
+#. Name of a page in the menu, at most 22 letters
+#: QualityPlus.cs
+msgid "QP Contracts"
+msgstr "QP Szerződések"
+
+#. Explanation
+#: QualityPlus.cs
+msgid "Contract talks with a player open on their own page, with the parts you switch on here. Quality Plus has to be on too."
+msgstr "A játékossal folytatott szerződéstárgyalás külön oldalon nyílik meg, az itt bekapcsolt részekkel. A Quality Plusnak is bekapcsolva kell lennie."
+
+#. Heading
+#: QualityPlus.cs
+msgid "Who joins you"
+msgstr "Ki csatlakozik hozzád"
+
+#. Explanation
+#: QualityPlus.cs
+msgid "A part you switch off rests, and the game's contracts and wages go on. Bonuses already offered or agreed are still paid, and agreed options to buy go on."
+msgstr "A kikapcsolt rész szünetel, a játék szerződései és fizetései pedig mennek tovább. A már felajánlott vagy megállapodott bónuszokat kifizetik, a megállapodott vételi opciók pedig érvényben maradnak."
+
+#: QualityPlus.cs
+msgid "Quality Plus is off until you restart the game, because of an error. Changes to extra terms since your last save are lost."
+msgstr "A Quality Plus egy hiba miatt ki van kapcsolva, amíg újra nem indítod a játékot. Az extra feltételek utolsó mentés óta történt változásai elvesztek."
+
+#: QualityPlus.cs
+msgid "Quality Plus is off until you restart the game. A game function it needs is unavailable. Your data is safe."
+msgstr "A Quality Plus ki van kapcsolva, amíg újra nem indítod a játékot. Egy szükséges játékfunkció nem érhető el. Az adataid biztonságban vannak."
+
+#. Explanation
+#: QualityPlus.cs
+msgid "From today, new contracts can have extra terms. Contracts you already have stay as they are."
+msgstr "Mától az új szerződésekben extra feltételek is lehetnek. A meglévő szerződéseid változatlanok maradnak."
+
+#. Explanation
+#: QualityPlus.cs
+msgid "Choose the terms you want to offer on the page QP Contracts."
+msgstr "A QP Szerződések oldalon válaszd ki, milyen feltételeket akarsz kínálni."
+
+#. Explanation
+#. {0} = count
+#: QualityPlus.cs
+msgid "1 contract with terms will rest."
+msgid_plural "{0} contracts with terms will rest."
+msgstr[0] "{0} feltételes szerződés szünetelni fog."
+msgstr[1] "{0} feltételes szerződés szünetelni fog."
+
+#. Explanation
+#: QualityPlus.cs
+msgid "Wages, lengths, fees paid and confirmed moves stay as agreed."
+msgstr "A fizetések, a hosszok, a kifizetett díjak és a megerősített átigazolások a megállapodás szerint maradnak."
+
+#. Explanation
+#. {0} = options
+#: QualityPlus.cs
+msgid "1 loan has an option to buy. It is over if the loan ends while this is off, or if its fee isn't paid within 2 days of the loan's first day."
+msgid_plural "{0} loans have an option to buy. An option is over if the loan ends while this is off, or if its fee isn't paid within 2 days of the loan's first day."
+msgstr[0] "{0} kölcsönhöz vételi opció tartozik. Az opció elvész, ha a kölcsön ez alatt a kikapcsolás alatt ér véget, vagy ha a díját nem fizetik ki a kölcsön első napjától számított 2 napon belül."
+msgstr[1] "{0} kölcsönhöz vételi opció tartozik. Egy opció elvész, ha a kölcsön ez alatt a kikapcsolás alatt ér véget, vagy ha a díját nem fizetik ki a kölcsön első napjától számított 2 napon belül."
+
+#. Button, at most 28 letters
+#: QualityPlus.cs
+msgid "Switch on"
+msgstr "Bekapcsolás"
+
+#. Button, at most 28 letters
+#: QualityPlus.cs
+msgid "Switch off"
+msgstr "Kikapcsolás"
 
 #. Explanation
 #: Roster.cs
@@ -5859,14 +8315,6 @@ msgid "no seat after the loan, which ends on {0}"
 msgstr "nincs hely a kölcsön után, amelynek vége: {0}"
 
 #: StopSkip.cs
-msgid "Skip stopped"
-msgstr "Az átugrás megállt"
-
-#: StopSkip.cs
-msgid "Open page"
-msgstr "Oldal megnyitása"
-
-#: StopSkip.cs
 msgid "Show all"
 msgstr "Összes mutatása"
 
@@ -5937,11 +8385,6 @@ msgstr "{0} dolog elintézve helyetted"
 #: Summary.cs
 msgid "{0} to {1}, {2}."
 msgstr "{0} – {1}, {2}."
-
-#. {0} = Amount(before), {1} = Amount(after)
-#: Summary.cs
-msgid "{0} to {1}"
-msgstr "{0} – {1}"
 
 #. Explanation
 #: Summary.cs
@@ -7518,6 +9961,26 @@ msgstr "Válaszolj helyettem a legegyszerűbb kérdésekre"
 msgid "Quick setup"
 msgstr "Gyors beállítás"
 
+#. Title of a window
+#: Welcome.cs
+msgid "New: Quality Plus"
+msgstr "Újdonság: Quality Plus"
+
+#. Explanation
+#: Welcome.cs
+msgid "Quality now has a second mod inside it. Quality Plus changes how the game plays, starting with contracts: release clauses, bonuses, promised places and loans with an option to buy. Players can also have a character of their own."
+msgstr "A Quality mostantól egy második modot is tartalmaz. A Quality Plus megváltoztatja a játékmenetet, elsőként a szerződéseknél: kivásárlási záradékok, bónuszok, megígért helyek és vételi opciós kölcsönök. A játékosoknak saját jellemük is lehet."
+
+#. Explanation
+#: Welcome.cs
+msgid "It is off, and your career is unchanged. You find it under Settings, Quality, Quality Plus."
+msgstr "Ki van kapcsolva, a karriered pedig változatlan. Itt találod: Beállítások, Quality, Quality Plus."
+
+#. Button, at most 28 letters
+#: Welcome.cs
+msgid "Show me"
+msgstr "Mutasd"
+
 #. Explanation
 #: Welcome.cs
 msgid "Quality can answer routine prompts for you when you press Continue or skip, and it adds ratings, statistics and new pages. It answers nothing until you choose it. You find everything under Settings, then Quality."
@@ -7557,6 +10020,16 @@ msgstr "Kérdezz továbbra is"
 #: Welcome.cs
 msgid "Changes nothing. You still get every prompt, and can choose answers later."
 msgstr "Semmit sem változtat meg. Továbbra is minden kérdést megkapsz, és a válaszokat később is kiválaszthatod."
+
+#. Option in the menu
+#: Welcome.cs
+msgid "Want the game itself to change?"
+msgstr "Szeretnéd, hogy maga a játék is változzon?"
+
+#. Explanation under an option
+#: Welcome.cs
+msgid "Quality Plus is a second mod inside Quality. It adds release clauses, bonuses, promises and options to buy to contracts, and can give each player a character. It is off until you switch it on, under Settings, Quality, Quality Plus."
+msgstr "A Quality Plus egy második mod a Quality modon belül. Kivásárlási záradékokat, bónuszokat, ígéreteket és vételi opciókat ad a szerződésekhez, és minden játékosnak jellemet adhat. Ki van kapcsolva, amíg be nem kapcsolod itt: Beállítások, Quality, Quality Plus."
 
 #: WinChance.cs
 msgid "Team power"

@@ -146,8 +146,9 @@ internal static class SmallFixTests
 
     private static IEnumerable<Wait> RankingTabs()
     {
-        GamePages.Open("home");
-        yield return PageReady("home", 0.5f);
+        // So the game's own list has to be there. Only a click on a tab draws an open Home again.
+        Set(Mod, "RankingGraphOpen", false);
+        foreach (var wait in ComingUpTests.ReopenHome()) yield return wait;
         yield return Wait.Until(() => RankingParts().Length > 0, "the tabs on Home", 3f);
         var home = Active<HomeWindow_rd2>()[0];
         var list = home.ranksScrollRect.GetComponent<RectTransform>();

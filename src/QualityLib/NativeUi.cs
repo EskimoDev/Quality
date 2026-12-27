@@ -827,7 +827,14 @@ public static partial class NativeUi
             }
             Piece("Card nick", 18f, 16f, 260f, 242f, 30f).alignment = TextAlignmentOptions.Center;
         }
-        Words("Card nick").text = player.Nick;
+        var nick = Words("Card nick");
+        nick.text = player.Nick;
+        // A name wider than the card ends in dots. The box has to be as high as the line then, or nothing is drawn.
+        if (nick.GetPreferredValues(player.Nick ?? "", 10000f, 0f) is var needed && needed.x > 230f)
+        {
+            (nick.textWrappingMode, nick.overflowMode) = (TextWrappingModes.NoWrap, TextOverflowModes.Ellipsis);
+            nick.rectTransform.sizeDelta += Vector2.up * Mathf.Max(0f, Mathf.Ceil(needed.y) + 1f - nick.rectTransform.rect.height);
+        }
         Words("Card role").text = player.MainRole.ToString();
         Words("Card rating").text = player.Rating.ToString("0.0", Translations.Culture);
         if (native) Native.Inside(rect, "Card stars").GetComponent<Image>().fillAmount = player.Rating / 20f;

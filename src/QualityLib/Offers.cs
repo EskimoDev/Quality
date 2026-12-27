@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using HarmonyLib;
 
 namespace QualityLib;
 
@@ -79,6 +80,57 @@ public static class Offers
 {
     private static readonly Rules<Func<PendingOffer, OfferReply>> Registered = new("offer", Mark("transfers and contracts"));
 
+    /// <summary>Return true to block new bids, including loans, while a sale is being settled.</summary>
+    public static event Func<DataPlayer, bool>? ClosedToBids
+    {
+        add { WatchBids(); _closed += value; }
+        remove => _closed -= value;
+    }
+    private static Func<DataPlayer, bool>? _closed;
+
+    /// <summary>A full-time bid before automatic replies. In a reply to your price the bid is Offer.CounterOffer. May run on the game's day thread.</summary>
+    public static event Action<PendingOffer>? BidReceived
+    {
+        add { WatchBids(); _received += value; }
+        remove => _received -= value;
+    }
+    private static Action<PendingOffer>? _received;
+
+    /// <summary>A new loan bid for one of your players, before automatic replies. May run on the game's day thread.</summary>
+    public static event Action<PendingOffer>? LoanBidReceived
+    {
+        add { WatchBids(); _loanReceived += value; }
+        remove => _loanReceived -= value;
+    }
+    private static Action<PendingOffer>? _loanReceived;
+
+    /// <summary>A club has answered your bid, for a transfer or a loan, and its email is in the inbox. After a refusal the offer is no longer active. May run on the game's day thread.</summary>
+    public static event Action<PendingOffer>? BidAnswered
+    {
+        add { Plugin.Need(Mark("answers to your bids"), typeof(BidAnsweredPatch)); _answered += value; }
+        remove => _answered -= value;
+    }
+    private static Action<PendingOffer>? _answered;
+    public static bool CanWatchAnswers => Plugin.IsAttached(typeof(BidAnsweredPatch));
+
+    internal static void Answered(ContractOffer offer)
+    {
+        if (_answered != null && Pending.FirstOrDefault(o => o.Kind is OfferKind.BidAgreed or OfferKind.Haggling && o.Offer.Id == offer.Id) is { } answer) _answered(answer);
+    }
+
+    /// <summary>True while rules answer the inbox, so nothing that is sent now comes from the player.</summary>
+    internal static bool IsSettling { get; private set; }
+
+    private static void WatchBids() => Plugin.Need(Mark("incoming transfer bids"), typeof(IncomingBidPatch), typeof(CounterBidPatch));
+    public static bool CanWatchBids => Plugin.IsAttached(typeof(IncomingBidPatch)) && Plugin.IsAttached(typeof(CounterBidPatch));
+    internal static bool Closed(DataPlayer player) => Ask.Any(_closed, player);
+
+    internal static void Received(ContractOffer offer)
+    {
+        var tell = offer.TypeContract == TypeContract.LOAN ? _loanReceived : _received;
+        if (tell != null && Pending.FirstOrDefault(o => o.Kind == OfferKind.BidForYours && o.Offer.Id == offer.Id) is { } bid) tell(bid);
+    }
+
     /// <summary>Adds a rule. The first rule that does not return Leave decides.</summary>
     public static void Register(string modId, Func<PendingOffer, OfferReply> rule) => Registered.Add(modId, rule);
 
@@ -102,6 +154,13 @@ public static class Offers
 
     internal static void Settle()
     {
+        IsSettling = true;
+        try { SettleAll(); }
+        finally { IsSettling = false; }
+    }
+
+    private static void SettleAll()
+    {
         foreach (var email in DataEmails.Emails.Snapshot())
         {
             // Read again each time: closing one deal can end others.
@@ -124,5 +183,60 @@ public static class Offers
             var deal = offer.Kind == OfferKind.BidForYours ? T($"${offer.Price:N0} for {name}") : T($"deal with {name}");
             Skips.Note(mod, reply.Kind switch { OfferReply.Kinds.Ask => T($"Asked ${reply.Price:N0}: {deal}"), OfferReply.Kinds.Accept => T($"Accepted: {deal}"), _ => T($"Declined: {deal}") });
         }
+    }
+}
+
+[HarmonyPatch(typeof(ContractEngine), nameof(ContractEngine.CreateAIOfferToUserPlayer))]
+internal static class IncomingBidPatch
+{
+    private static bool Prefix(DataPlayer player, TypeContract type, out int __state)
+    {
+        __state = -1;
+        try
+        {
+            if (!GameEvents.IsCareerOpen) return true;
+            if (Offers.Closed(player)) return false;
+            if (type is TypeContract.FULLTIME or TypeContract.LOAN) __state = DataOffers.TransferOffers.Count;
+        }
+        catch (Exception e) { Plugin.Logger.LogError($"Could not check competing bids: {e}"); }
+        return true;
+    }
+
+    private static void Postfix(DataPlayer player, DataTeam buyerTeam, int __state)
+    {
+        if (__state < 0) return;
+        try
+        {
+            var offers = DataOffers.TransferOffers;
+            if (offers.Count > __state && offers[__state] is { _isActiveNegolations: true } bid && bid.UserId == player.Id && bid.TeamInput == buyerTeam.Id)
+                Offers.Received(bid);
+        }
+        catch (Exception e) { Plugin.Logger.LogError($"Could not read an incoming bid: {e}"); }
+    }
+}
+
+[HarmonyPatch(typeof(OfferResponseEngine), nameof(OfferResponseEngine.CreateSigningTransferEmail))]
+internal static class BidAnsweredPatch
+{
+    [HarmonyPriority(Priority.Last)]
+    private static void Postfix(ContractOffer contractOffer)
+    {
+        try { if (GameEvents.IsCareerOpen && contractOffer != null) Offers.Answered(contractOffer); }
+        catch (Exception e) { Plugin.Logger.LogError($"Could not read a club's answer: {e}"); }
+    }
+}
+
+[HarmonyPatch(typeof(OfferResponseEngine), nameof(OfferResponseEngine.CreateAIResponseToUserCounterEmail))]
+internal static class CounterBidPatch
+{
+    private static void Postfix(ContractOffer contractOffer)
+    {
+        try
+        {
+            if (GameEvents.IsCareerOpen && !Negotiations.IsAccepting
+                && contractOffer is { TypeContract: TypeContract.FULLTIME, _isActiveNegolations: true, CounterOffer: > 0 })
+                Offers.Received(contractOffer);
+        }
+        catch (Exception e) { Plugin.Logger.LogError($"Could not read a counter-offer: {e}"); }
     }
 }

@@ -457,8 +457,8 @@ internal sealed class TrainingPage
             if (text != "") OneLine(into, text.ToUpperInvariant(), 14f, Hex(0xdcdfe4), x, 0f, width, height, centred ? TextAlignmentOptions.Midline : TextAlignmentOptions.MidlineLeft, least: Least);
     }
 
-    /// <summary>The photo, name, role and two facts at the top right, as in the Hall of fame, with one button.</summary>
-    internal static void DrawWho(Transform into, DataUser person, string role, string first, string second, string button, Action onClick)
+    /// <summary>The photo, name, role and two facts at the top right, as in the Hall of fame, with one button if it does something.</summary>
+    internal static NativeButton? DrawWho(Transform into, DataUser person, string role, string first, string second, string button, Action? onClick)
     {
         const float x = Right + 201f, width = RightWide - 201f;
         var tile = Fill(into, Hex(0x0d1117, 0.65f), Right + 4f, Top, 170f, 170f);
@@ -476,7 +476,7 @@ internal sealed class TrainingPage
         OneLine(into, age, 16f, Hex(0xc3c7ce), x, 80f, width, 26f, least: Least);
         OneLine(into, first, 16f, Hex(0xc3c7ce), x, 106f, width, 26f, least: Least);
         OneLine(into, second, 16f, Hex(0xc3c7ce), x, 132f, width, 26f, least: Least);
-        SmallButton(into, button, onClick, ButtonColor.Cyan, Right + 200f, 184f, 32f, 16f);
+        return onClick == null ? null : SmallButton(into, button, onClick, ButtonColor.Cyan, Right + 200f, 184f, 32f, 16f);
     }
 
     internal static NativeButton SmallButton(Transform into, string caption, Action onClick, ButtonColor color, float x, float y, float height = 30f, float size = 14f, float? width = null)

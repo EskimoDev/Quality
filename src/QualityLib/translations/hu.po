@@ -91,6 +91,10 @@ msgstr "Kilépés mentés nélkül"
 msgid "You lose everything since the last save that worked."
 msgstr "Mindent elveszítesz, ami az utolsó sikeres mentés óta történt."
 
+#: BuyoutPages.cs
+msgid "roster buyouts on their own page"
+msgstr "keretkivásárlás saját oldalon"
+
 #: Career.cs
 msgid "ranking points"
 msgstr "rangsorpontok"
@@ -98,6 +102,11 @@ msgstr "rangsorpontok"
 #: Career.cs
 msgid "invitations to every tournament"
 msgstr "meghívó minden tornára"
+
+#. {0} = kept
+#: CareerData.cs
+msgid "A mod's data in this career could not be read, so it starts empty. The old file is kept as {0}."
+msgstr "Egy mod adatait ebben a karrierben nem sikerült beolvasni, ezért üresen indul. A régi fájl megmaradt ezen a néven: {0}."
 
 #. {0} = file
 #: CareerData.cs
@@ -314,6 +323,10 @@ msgstr "Lezárult az ajánlatod: {0}"
 msgid "The contract of {0} ended before the club answered your offer. The offer is closed, and the player is a free agent now."
 msgstr "{0} szerződése lejárt, mielőtt a klub válaszolt volna az ajánlatodra. Az ajánlat lezárult, és a játékos most már szabadügynök."
 
+#: ContractForm.cs
+msgid "contract talks on their own page"
+msgstr "szerződéstárgyalás külön oldalon"
+
 #: ContractRenewals.cs
 msgid "Player"
 msgstr "Játékos"
@@ -442,6 +455,61 @@ msgstr "átigazolási hírek hetente egyszer"
 #: Emails.cs
 msgid "transfer news about chosen clubs"
 msgstr "átigazolási hírek a kiválasztott klubokról"
+
+#. Explanation under an option
+#: Feedback.cs MenuWindow.cs
+msgid "Send feedback"
+msgstr "Visszajelzés küldése"
+
+#: Feedback.cs
+msgid "What works well, and what doesn't?"
+msgstr "Mi működik jól, és mi nem?"
+
+#: Feedback.cs
+msgid "Quality's thread on Discord"
+msgstr "A Quality gondolatmenete Discordon"
+
+#: Feedback.cs
+msgid "In the mods section of the official Esports Manager 2026 Discord."
+msgstr "Az Esports Manager 2026 hivatalos Discordjának mod szekciójában."
+
+#: Feedback.cs
+msgid "Open thread"
+msgstr "Megnyitás"
+
+#: Feedback.cs
+msgid "Not on that Discord yet?"
+msgstr "Még nem vagy tagja annak a Discordnak?"
+
+#: Feedback.cs
+msgid "Join first, then open the thread."
+msgstr "Előbb csatlakozz, aztán nyisd meg a gondolatmenetet."
+
+#: Feedback.cs
+msgid "Join the Discord"
+msgstr "Belépés a Discordra"
+
+#: Feedback.cs
+msgid "Nexus Mods"
+msgstr "Nexus Mods"
+
+#: Feedback.cs
+msgid "No Discord? Leave a comment on Quality's page."
+msgstr "Nincs Discordod? Írj hozzászólást a Quality oldalán."
+
+#: Feedback.cs
+msgid "Open Nexus"
+msgstr "Nexus megnyitása"
+
+#. Explanation under an option
+#: Feedback.cs
+msgid "Opens in your browser. Nothing is sent from the game."
+msgstr "A böngésződben nyílik meg. A játék semmit sem küld el."
+
+#. Explanation under an option
+#: Feedback.cs MenuWindow.cs
+msgid "Close"
+msgstr "Bezárás"
 
 #. {0} = string.Join(T(" and "), mods), {1} = Plugin.Version
 #: GameCheck.cs
@@ -777,6 +845,10 @@ msgstr "Az alapkeret benevezve: {0}"
 msgid "exact contract dates after loans"
 msgstr "pontos szerződési dátumok kölcsön után"
 
+#: LoanEnds.cs
+msgid "the last day of a loan"
+msgstr "a kölcsön utolsó napja"
+
 #: MailBadge.cs
 msgid "the mail badge"
 msgstr "a „Levelek” melletti szám"
@@ -1049,11 +1121,6 @@ msgstr "a bal oldali menü kiemelése"
 
 #. Explanation under an option
 #: MenuWindow.cs
-msgid "Close"
-msgstr "Bezárás"
-
-#. Explanation under an option
-#: MenuWindow.cs
 msgid "Reset page"
 msgstr "Oldal visszaállítása"
 
@@ -1237,8 +1304,24 @@ msgid "offers always accepted"
 msgstr "mindig elfogadott ajánlatok"
 
 #: Negotiations.cs
+msgid "binding transfer prices"
+msgstr "kötelező átigazolási árak"
+
+#: Negotiations.cs
 msgid "sponsors always sign"
 msgstr "mindig aláíró szponzorok"
+
+#: Negotiations.cs
+msgid "extra terms in contract talks"
+msgstr "extra feltételek a szerződéstárgyaláson"
+
+#: Negotiations.cs
+msgid "players who turn down a contract"
+msgstr "szerződést visszautasító játékosok"
+
+#: Negotiations.cs
+msgid "the scout's advice before a bid"
+msgstr "a felderítő tanácsa ajánlat előtt"
 
 #: NewsEmails.cs
 msgid "news as articles"
@@ -1251,6 +1334,14 @@ msgstr "ajánlatok saját oldalon"
 #: Offers.cs
 msgid "transfers and contracts"
 msgstr "átigazolások és szerződések"
+
+#: Offers.cs
+msgid "answers to your bids"
+msgstr "válaszok az ajánlataidra"
+
+#: Offers.cs
+msgid "incoming transfer bids"
+msgstr "beérkező átigazolási ajánlatok"
 
 #. {0} = offer.Price, {1} = name
 #: Offers.cs
@@ -1489,6 +1580,10 @@ msgstr "Bejelentette visszavonulását, ekkor vonul vissza: {0}"
 #: RetiringNotice.cs
 msgid "Has announced retirement"
 msgstr "Bejelentette visszavonulását"
+
+#: RosterBuyouts.cs
+msgid "roster buyouts"
+msgstr "keretkivásárlás"
 
 #: ScoutReports.cs
 msgid "what the scout reports on"

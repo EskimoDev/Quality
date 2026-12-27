@@ -277,7 +277,7 @@ msgstr "Данные есть с {0}."
 msgid "Loan until {0}"
 msgstr "Аренда до {0}"
 
-#: CareerCard.cs DealPage.cs DealSides.cs
+#: CareerCard.cs ContractPage.cs DealPage.cs DealSides.cs
 msgid "Loan"
 msgstr "Аренда"
 
@@ -303,7 +303,7 @@ msgstr "до {0}"
 msgid "from {0}"
 msgstr "с {0}"
 
-#: CareerCard.cs PlayerCareer.cs StatisticsPage.cs
+#: CareerCard.cs ContractPage.cs PlayerCareer.cs StatisticsPage.cs
 msgid "Free agent"
 msgstr "Свободный агент"
 
@@ -339,11 +339,17 @@ msgstr[2] "{0} сезонов за {1}"
 #. {0} = most, {1} = rows.Count
 #. {0} = (double)m.Won / m.Played, {1} = m.Played
 #. {0} = (double)map.Won / map.Played, {1} = map.Played
+#. {0} = maps.Played, {1} = maps.Of
+#. {0} = PlusPlaces.MapsFor(place, maps.Of), {1} = maps.Of
+#. {0} = squad, {1} = AiMarketRules.MaxFullSquadSize
+#. {0} = squad + players.Count - quote.Released.Count, {1} = AiMarketRules.MaxFullSquadSize
+#. {0} = starters, {1} = PlusNumbers.MostStarters
+#. {0} = starters + players.Count, {1} = PlusNumbers.MostStarters
 #. {0} = m.Value.Won, {1} = m.Value.Played
 #. {0} = (double)part.Won / part.Played, {1} = part.Played
 #. {0} = _open + 1, {1} = pages
 #. {0} = plan.Count, {1} = Training.PlanSize
-#: CareerCard.cs DealSides.cs Home.cs MatchReport.cs StatisticsPage.cs TacticResults.cs TrainingPlayers.cs
+#: AgreedPage.cs CareerCard.cs CorePage.cs DealSides.cs Home.cs MatchReport.cs StatisticsPage.cs TacticResults.cs TrainingPlayers.cs
 msgid "{0} of {1}"
 msgstr "{0} из {1}"
 
@@ -839,13 +845,13 @@ msgstr "Команда"
 
 #. Choice in the options menu, at most 28 letters
 #. Button, at most 28 letters
-#: Cheats.cs ContractWindow.cs DealPage.cs DealSides.cs Tournaments.cs TrainingOverview.cs
+#: Cheats.cs ContractPage.cs ContractWindow.cs DealPage.cs DealSides.cs Tournaments.cs TrainingOverview.cs
 msgid "Main team"
 msgstr "Основа"
 
 #. Choice in the options menu, at most 28 letters
 #. Button, at most 28 letters
-#: Cheats.cs ContractWindow.cs DealPage.cs DealSides.cs Tournaments.cs TrainingPlayers.cs
+#: AgreedPage.cs Cheats.cs ContractPage.cs ContractWindow.cs DealPage.cs DealSides.cs PlusPlaces.cs Tournaments.cs TrainingPlayers.cs
 msgid "Academy"
 msgstr "Академия"
 
@@ -886,7 +892,7 @@ msgstr[1] "{0}: {1} сотрудника с максимальными навы�
 msgstr[2] "{0}: {1} сотрудников с максимальными навыками."
 
 #. Option in the menu
-#: Cheats.cs DealSides.cs
+#: Cheats.cs ContractPage.cs DealSides.cs
 msgid "Morale"
 msgstr "Мораль"
 
@@ -1141,7 +1147,7 @@ msgstr "В ближайшее время ничего не истекает и �
 #. Title of a window
 #. Heading
 #. Option in the menu
-#: ComingUp.cs Home.cs
+#: AgreedPage.cs ComingUp.cs Home.cs
 msgid "Coming up"
 msgstr "Скоро"
 
@@ -1219,7 +1225,7 @@ msgstr "«Контракты» доступны на страницах клуб
 #. {0} = n
 #. Choice in the options menu, at most 28 letters
 #. {0} = v
-#: Contracts.cs ContractWindow.cs DealSides.cs OptionTable.cs Roster.cs StopSkip.cs
+#: ContractPage.cs Contracts.cs ContractWindow.cs DealSides.cs OptionTable.cs Roster.cs StopSkip.cs
 msgid "1 month"
 msgid_plural "{0} months"
 msgstr[0] "{0} месяц"
@@ -1230,7 +1236,7 @@ msgstr[2] "{0} месяцев"
 msgid "Same as now"
 msgstr "Как сейчас"
 
-#: ContractWindow.cs DealPage.cs NewsCard.cs OfferCard.cs PlayerCareer.cs
+#: AgreedPage.cs ContractPage.cs ContractWindow.cs CorePage.cs DealPage.cs NewsCard.cs OfferCard.cs PlayerCareer.cs
 msgid "Market value"
 msgstr "Рыночная цена"
 
@@ -1268,7 +1274,7 @@ msgid "Replies arrive by email as days pass. Sending an offer has no immediate e
 msgstr "Ответы придут по почте в следующие дни. Само предложение сразу на мораль не влияет. После отказа новые переговоры могут быть на паузе."
 
 #. Option in the menu
-#: ContractWindow.cs
+#: ContractWindow.cs PersonTalks.cs
 msgid "Contract length"
 msgstr "Срок контракта"
 
@@ -1298,7 +1304,7 @@ msgid "Everyone"
 msgstr "Все"
 
 #. Button, at most 28 letters
-#: ContractWindow.cs
+#: ContractWindow.cs CorePage.cs
 msgid "Nobody"
 msgstr "Никто"
 
@@ -1524,7 +1530,7 @@ msgstr "Ваше предложение: {0}"
 msgid "There is no open offer here now."
 msgstr "Сейчас здесь нет открытого предложения."
 
-#: DealPage.cs
+#: ContractPage.cs DealPage.cs
 msgid "What changes"
 msgstr "Что изменится"
 
@@ -1536,7 +1542,7 @@ msgstr "с учётом уже согласованных сделок"
 msgid "The offer"
 msgstr "Предложение"
 
-#: DealPage.cs DealSides.cs
+#: ContractPage.cs CorePage.cs DealPage.cs DealSides.cs
 msgid "Their answer"
 msgstr "Ответ клуба"
 
@@ -1552,7 +1558,7 @@ msgstr "История предложений"
 msgid "None yet. This is the first one."
 msgstr "Пока нет. Это будет первое."
 
-#: DealPage.cs
+#: CorePage.cs DealPage.cs
 msgid "Your offer"
 msgstr "Вы предлагаете"
 
@@ -1560,11 +1566,15 @@ msgstr "Вы предлагаете"
 msgid "Your answer"
 msgstr "Ваш ответ"
 
-#: DealPage.cs
+#: ContractPage.cs CorePage.cs DealPage.cs
 msgid "Send"
 msgstr "Отправить"
 
-#: DealPage.cs Options.cs
+#: DealPage.cs PersonNotices.cs
+msgid "Decline: 4 weeks to fix it"
+msgstr "Отклонить: 4 недели на решение"
+
+#: ContractPage.cs DealPage.cs Options.cs
 msgid "Decline"
 msgstr "Отклонить"
 
@@ -1604,7 +1614,7 @@ msgstr "Оценка скаута"
 msgid "You paid in {0}"
 msgstr "Вы заплатили в {0} году"
 
-#: DealPage.cs OfferCard.cs
+#: ContractPage.cs DealPage.cs OfferCard.cs
 msgid "Your last offer"
 msgstr "Ваше предложение"
 
@@ -1616,15 +1626,15 @@ msgstr "У вас нет скаута."
 msgid "You have no CFO."
 msgstr "У вас нет финдиректора."
 
-#: DealPage.cs
+#: ContractPage.cs DealPage.cs
 msgid "Find one"
 msgstr "Найти"
 
-#: DealPage.cs
+#: ContractPage.cs DealPage.cs
 msgid "Scout"
 msgstr "Скаут"
 
-#: DealPage.cs
+#: ContractPage.cs DealPage.cs
 msgid "Loan fee"
 msgstr "Стоимость аренды"
 
@@ -1645,7 +1655,7 @@ msgstr "Тип контракта"
 msgid "Months, {0} to {1}"
 msgstr "Месяцы, от {0} до {1}"
 
-#: DealPage.cs
+#: ContractPage.cs DealPage.cs
 msgid "Joins"
 msgstr "Куда перейдёт"
 
@@ -1720,7 +1730,7 @@ msgstr "+${0} к последнему предложению"
 msgid "${0} below your last offer."
 msgstr "−${0} к последнему предложению"
 
-#: DealSides.cs
+#: ContractPage.cs CorePage.cs DealSides.cs
 msgid "Club"
 msgstr "Клуб"
 
@@ -1734,24 +1744,32 @@ msgid "There since"
 msgstr "В клубе с"
 
 #. Column title, at most 11 letters
-#: DealSides.cs
+#: ContractPage.cs CorePage.cs DealSides.cs
 msgid "Contract to"
 msgstr "Контракт до"
 
-#: DealSides.cs
+#: ContractPage.cs DealSides.cs
 msgid "Time left"
 msgstr "Осталось"
 
-#: DealSides.cs
+#: ContractPage.cs DealSides.cs PersonTalks.cs
 msgid "Wage"
 msgstr "Зарплата"
 
 #. {0} = player.Salary
-#: DealSides.cs
+#. {0} = _player.Salary
+#. {0} = offer.Wage
+#. {0} = wants
+#. {0} = rival.Wage
+#. {0} = stay
+#. {0} = lead
+#. {0} = basis
+#. {0} = asked
+#: ContractPage.cs DealSides.cs PersonTalks.cs
 msgid "${0} a month"
 msgstr "${0} в месяц"
 
-#: DealSides.cs
+#: ContractPage.cs DealSides.cs
 msgid "not known to you"
 msgstr "вам неизвестна"
 
@@ -1804,11 +1822,11 @@ msgstr "Если отклоните"
 msgid "as today"
 msgstr "как сегодня"
 
-#: DealSides.cs
+#: ContractPage.cs CorePage.cs DealSides.cs
 msgid "Transfer budget"
 msgstr "Трансферный бюджет"
 
-#: DealSides.cs NewsCard.cs NewsTexts.cs
+#: AgreedPage.cs DealSides.cs NewsCard.cs NewsTexts.cs
 msgid "On loan"
 msgstr "В аренде"
 
@@ -1824,7 +1842,7 @@ msgstr "контракт тот же"
 msgid "Here on loan"
 msgstr "Здесь в аренде"
 
-#: DealSides.cs
+#: ContractPage.cs CorePage.cs DealSides.cs
 msgid "Monthly wages"
 msgstr "Зарплаты в месяц"
 
@@ -1980,7 +1998,7 @@ msgid "You have no rifler now."
 msgstr "Сейчас у вас нет рифлера."
 
 #. Column title
-#: DealSides.cs HallOfFame.cs StatisticsPage.cs TrainingOverview.cs
+#: AgreedPage.cs CorePage.cs DealSides.cs HallOfFame.cs StatisticsPage.cs TrainingOverview.cs
 msgid "Player"
 msgstr "Игрок"
 
@@ -2002,7 +2020,7 @@ msgstr "Знач."
 
 #. Heading
 #. Column title
-#: DealSides.cs Plugin.cs TeamPage.cs
+#: CorePage.cs DealSides.cs Plugin.cs TeamPage.cs
 msgid "World ranking"
 msgstr "Мировой рейтинг"
 
@@ -2403,7 +2421,7 @@ msgstr "Лучшее место в топ-20 года"
 #. Column title, at most 8 letters
 #. Column title, at most 10 letters
 #. Below a number, keep it short
-#: HallOfFame.cs Home.cs LoanWatch.cs MatchReport.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
+#: CorePage.cs HallOfFame.cs Home.cs LoanWatch.cs MatchReport.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
 msgid "Rating"
 msgstr "Рейтинг"
 
@@ -2475,7 +2493,9 @@ msgid "Top 20 places"
 msgstr "Места в топ-20"
 
 #. {0} = year
-#: HallPlayer.cs
+#. {0} = seller.Name
+#. {0} = mine.Name
+#: CorePage.cs HallPlayer.cs
 msgid "Results of {0}"
 msgstr "Результаты {0} г."
 
@@ -2807,7 +2827,7 @@ msgstr "сыграно карт"
 msgid "No big tournament is scheduled for the rest of the year."
 msgstr "До конца года крупных турниров не запланировано."
 
-#: Home.cs
+#: ContractPage.cs Home.cs
 msgid "Starts"
 msgstr "Начало"
 
@@ -3468,7 +3488,7 @@ msgstr "Это можно отменить на странице «Режимы�
 msgid "Apply"
 msgstr "Применить"
 
-#: Modes.cs
+#: Modes.cs PersonMail.cs PlusLoans.cs PlusPlaces.cs QualityPlus.cs
 msgid "Cancel"
 msgstr "Отмена"
 
@@ -3478,13 +3498,13 @@ msgid "Page"
 msgstr "Страница"
 
 #. Column title
-#: Modes.cs
+#: AgreedPage.cs Modes.cs
 msgid "Option"
 msgstr "Параметр"
 
 #. Column title, at most 28 letters
 #. Column title, at most 27 letters
-#: Modes.cs TrainingOverview.cs TrainingPage.cs
+#: ContractPage.cs Modes.cs TrainingOverview.cs TrainingPage.cs
 msgid "Now"
 msgstr "Сейчас"
 
@@ -3560,6 +3580,11 @@ msgstr "Только параметры, которые вы изменили. �
 #: Modes.cs
 msgid "Not in the code"
 msgstr "Не входит в код"
+
+#. Explanation
+#: Modes.cs
+msgid "Not in the code: Quality Plus. It changes how a career plays, so everyone chooses it alone."
+msgstr "Не входит в код: Quality Plus. Он меняет то, как играется карьера, поэтому каждый выбирает его сам."
 
 #. Explanation
 #: Modes.cs
@@ -3851,7 +3876,8 @@ msgid "MVP of {0}: {1}"
 msgstr "MVP турнира {0}: {1}"
 
 #. {0} = s.Year
-#: NewsCard.cs
+#. {0} = season.Year
+#: ContractPage.cs NewsCard.cs
 msgid "EMTV rating {0}"
 msgstr "Рейтинг EMTV {0}"
 
@@ -3897,7 +3923,7 @@ msgstr[2] "Читать {0} ответов"
 msgid "Time at {0}"
 msgstr "В клубе {0}"
 
-#: NewsCard.cs TrainingPlayers.cs
+#: CorePage.cs NewsCard.cs TrainingPlayers.cs
 msgid "Today"
 msgstr "Сегодня"
 
@@ -4904,6 +4930,11 @@ msgstr "Завершил карьеру"
 msgid "Country"
 msgstr "Страна"
 
+#. Column title
+#: AgreedPage.cs ContractPage.cs PersonJoin.cs PersonPage.cs PersonTalks.cs PlayerCareer.cs PlusBids.cs
+msgid "Release clause"
+msgstr "Отступные"
+
 #: PlayerCareer.cs
 msgid ", in-game leader"
 msgstr ", капитан (IGL)"
@@ -5316,6 +5347,2439 @@ msgstr "При победе"
 #: Plugin.cs
 msgid "If you lose"
 msgstr "При поражении"
+
+#. Title of a window
+#: AgreedPage.cs PersonMail.cs PersonSettlement.cs
+msgid "Agreed terms"
+msgstr "Договорено"
+
+#. {0} = bid.To?.Name ?? T("Another club")
+#: AgreedPage.cs
+msgid "{0} asks for an <b>option to buy</b>."
+msgstr "{0} просит <b>опцию выкупа</b>."
+
+#: AgreedPage.cs
+msgid "Another club"
+msgstr "Другой клуб"
+
+#: AgreedPage.cs
+msgid "Loan bid"
+msgstr "Заявка: аренда"
+
+#: AgreedPage.cs PersonMail.cs
+msgid "Open email"
+msgstr "Открыть письмо"
+
+#. {0} = missing
+#: AgreedPage.cs
+msgid "<b>1 map</b> short of the promise."
+msgid_plural "<b>{0} maps</b> short of the promise."
+msgstr[0] "До обещания не хватает <b>{0} карты</b>."
+msgstr[1] "До обещания не хватает <b>{0} карт</b>."
+msgstr[2] "До обещания не хватает <b>{0} карт</b>."
+
+#. {0} = Day(end)
+#: AgreedPage.cs
+msgid "Warned about the <b>promised place</b>. Decision on {0}."
+msgstr "Предупреждение: <b>обещанное место</b>. Решение: {0}."
+
+#: AgreedPage.cs
+msgid "Warned"
+msgstr "Предупр."
+
+#. Button, at most 28 letters
+#: AgreedPage.cs PlusPlaces.cs
+msgid "Settle it"
+msgstr "Уладить"
+
+#. {0} = DataTeams.Get(bid.Buyer)?.Name ?? T("Another club"), {1} = Day(bid.Until)
+#: AgreedPage.cs
+msgid "<b>{0}</b> met the clause. Decision on {1}."
+msgstr "<b>{0}</b>: заявка на сумму отступных. Решение: {1}."
+
+#: AgreedPage.cs
+msgid "Bid"
+msgstr "Заявка"
+
+#. {0} = Day(last)
+#: AgreedPage.cs
+msgid "The <b>option to buy</b> ends on {0}."
+msgstr "<b>Опция выкупа</b> действует до {0}."
+
+#. Button, at most 28 letters
+#: AgreedPage.cs PlusLoans.cs
+msgid "Buy"
+msgstr "Выкупить"
+
+#: AgreedPage.cs
+msgid "The clause is below the <b>market value</b>."
+msgstr "Отступные ниже <b>рыночной цены</b>."
+
+#: AgreedPage.cs
+msgid "Clause low"
+msgstr "Отст. мало"
+
+#. Explanation
+#: AgreedPage.cs
+msgid "QP Contracts is off. What was agreed rests until you switch it on again."
+msgstr "QP Контракты выключены. Договорённое на паузе, пока вы не включите их снова."
+
+#. Explanation
+#: AgreedPage.cs
+msgid "Nobody at your club has extra terms. You can agree on them on the page for a contract offer."
+msgstr "Ни у кого в вашем клубе нет особых условий. Их можно согласовать на странице предложения контракта."
+
+#: AgreedPage.cs
+msgid "Needs attention"
+msgstr "Требуют внимания"
+
+#: AgreedPage.cs CorePage.cs
+msgid "Squad"
+msgstr "Состав"
+
+#. {0} = player.Nick
+#: AgreedPage.cs
+msgid "Maps for {0}"
+msgstr "Карты: {0}"
+
+#. {0} = player.Nick
+#: AgreedPage.cs
+msgid "Bid for {0}"
+msgstr "Заявка: {0}"
+
+#. {0} = player.Nick
+#: AgreedPage.cs
+msgid "Option on {0}"
+msgstr "Опция: {0}"
+
+#. {0} = dates.Count - MostDates
+#: AgreedPage.cs
+msgid "and 1 more date"
+msgid_plural "and {0} more dates"
+msgstr[0] "и ещё {0} дата"
+msgstr[1] "и ещё {0} даты"
+msgstr[2] "и ещё {0} дат"
+
+#. {0} = tournament.Name
+#: AgreedPage.cs
+msgid "Title bonuses, {0}"
+msgstr "Бонусы за титул: {0}"
+
+#: AgreedPage.cs ContractPage.cs CorePage.cs
+msgid "Operating budget"
+msgstr "Операционный бюджет"
+
+#. {0} = string.Join(", ", parts)
+#: AgreedPage.cs
+msgid "Switched off and resting: {0}"
+msgstr "Выключено и на паузе: {0}"
+
+#. Column title
+#. Title of a window
+#: AgreedPage.cs ContractPage.cs CorePage.cs PersonTalks.cs PlusPlaces.cs
+msgid "Promised place"
+msgstr "Обещанное место"
+
+#. Column title
+#: AgreedPage.cs
+msgid "Contract until"
+msgstr "Контракт до"
+
+#. {0} = role
+#: AgreedPage.cs
+msgid "{0}, on loan"
+msgstr "{0}, в аренде"
+
+#. {0} = role
+#: AgreedPage.cs
+msgid "{0}, academy"
+msgstr "{0}, академия"
+
+#: AgreedPage.cs
+msgid "resting"
+msgstr "на паузе"
+
+#. {0} = maps.Played, {1} = maps.Of
+#. {0} = m.Played, {1} = m.Maps
+#: AgreedPage.cs PersonMail.cs
+msgid "{0} of {1} maps"
+msgstr "Карты: {0} из {1}"
+
+#. {0} = ValueOf(player)
+#: AgreedPage.cs
+msgid "value {0}"
+msgstr "цена {0}"
+
+#. {0} = club.Name
+#: AgreedPage.cs
+msgid "On loan from {0}"
+msgstr "В аренде из клуба {0}"
+
+#: AgreedPage.cs
+msgid "Contract"
+msgstr "Контракт"
+
+#. Title of a window
+#: AgreedPage.cs ContractPage.cs PlusLoans.cs
+msgid "Option to buy"
+msgstr "Опция выкупа"
+
+#. Button, at most 28 letters
+#: AgreedPage.cs PlusLoans.cs
+msgid "Don't buy"
+msgstr "Не выкупать"
+
+#. Button, at most 28 letters
+#: AgreedPage.cs PersonMail.cs
+msgid "New contract"
+msgstr "Новый контракт"
+
+#: AgreedPage.cs
+msgid "Wage a month"
+msgstr "Зарплата в месяц"
+
+#: AgreedPage.cs
+msgid "Signing bonus, paid"
+msgstr "Бонус за подпись, выплачен"
+
+#: AgreedPage.cs PlusTerms.cs
+msgid "Signing bonus"
+msgstr "Бонус за подпись"
+
+#: AgreedPage.cs PlusTerms.cs
+msgid "Title bonus, tier 1 win"
+msgstr "Бонус за титул, тир 1"
+
+#: AgreedPage.cs
+msgid "Switched off"
+msgstr "Выключено"
+
+#: AgreedPage.cs ContractPage.cs PersonTalks.cs
+msgid "Decision"
+msgstr "Решение"
+
+#: AgreedPage.cs
+msgid "Usable from"
+msgstr "Начнут действовать с"
+
+#: AgreedPage.cs
+msgid "Usable since"
+msgstr "Действуют с"
+
+#: AgreedPage.cs
+msgid "Maps since the warning"
+msgstr "Карты после предупреждения"
+
+#: AgreedPage.cs
+msgid "Maps, last 8 weeks"
+msgstr "Карты за 8 недель"
+
+#: AgreedPage.cs
+msgid "none yet"
+msgstr "пока нет"
+
+#: AgreedPage.cs
+msgid "Maps promised"
+msgstr "Обещано карт"
+
+#: AgreedPage.cs
+msgid "Time until"
+msgstr "Срок до"
+
+#: AgreedPage.cs
+msgid "Clause if broken"
+msgstr "Отступные при нарушении"
+
+#: AgreedPage.cs ContractPage.cs PlusLoans.cs
+msgid "Price to buy"
+msgstr "Цена выкупа"
+
+#: AgreedPage.cs
+msgid "Last day"
+msgstr "Последний день"
+
+#: AgreedPage.cs ContractPage.cs
+msgid "Contract if you buy"
+msgstr "Контракт при выкупе"
+
+#. {0} = PlusNumbers.OptionMonths, {1} = PlusLoans.WageFor(member.Player.Contract.Salary)
+#. {0} = PlusNumbers.OptionMonths, {1} = PlusLoans.WageFor(pay)
+#: AgreedPage.cs ContractPage.cs
+msgid "{0} months at ${1}"
+msgstr "{0} мес. по ${1}"
+
+#: AgreedPage.cs
+msgid "Your choice"
+msgstr "Ваш выбор"
+
+#: AgreedPage.cs PlusLoans.cs
+msgid "Fee for you"
+msgstr "Плата вам"
+
+#. {0} = player.Nick
+#: ContractPage.cs
+msgid "Contract offer for {0}"
+msgstr "Предложение контракта: {0}"
+
+#: ContractPage.cs
+msgid "Contract offer"
+msgstr "Предложение контракта"
+
+#. Explanation
+#: ContractPage.cs
+msgid "There is no open contract offer here now."
+msgstr "Сейчас здесь нет открытого предложения контракта."
+
+#: ContractPage.cs
+msgid "The contract"
+msgstr "Контракт"
+
+#. {0} = _player.Nick
+#: ContractPage.cs
+msgid "{0} wants at least"
+msgstr "{0} хочет минимум"
+
+#. {0} = least
+#. {0} = form.Months
+#. {0} = PlusNumbers.OptionMonths
+#. {0} = months
+#: ContractPage.cs PersonTalks.cs
+msgid "{0} months"
+msgstr "{0} мес."
+
+#: ContractPage.cs
+msgid "Agreed fee"
+msgstr "Согласованная сумма"
+
+#: ContractPage.cs
+msgid "Wage per month"
+msgstr "Зарплата в месяц"
+
+#: ContractPage.cs
+msgid "Length in months"
+msgstr "Срок в месяцах"
+
+#. {0} = form.MinMonths, {1} = form.MaxMonths
+#. {0} = Amount(before), {1} = Amount(after)
+#: ContractPage.cs Summary.cs
+msgid "{0} to {1}"
+msgstr "с {0} до {1}"
+
+#. Heading
+#: ContractPage.cs QualityPlus.cs
+msgid "Terms"
+msgstr "Условия"
+
+#: ContractPage.cs CorePage.cs PlusLoans.cs
+msgid "No"
+msgstr "Нет"
+
+#: ContractPage.cs CorePage.cs PlusLoans.cs
+msgid "Yes"
+msgstr "Да"
+
+#. {0} = StaticEngine.FormatNumber(value), {1} = StaticEngine.FormatNumber(PlusClauses.Most(value))
+#: ContractPage.cs
+msgid "${0} to ${1}"
+msgstr "от ${0} до ${1}"
+
+#: ContractPage.cs
+msgid "1 to 4 times value"
+msgstr "от 1 до 4 рыночных цен"
+
+#. {0} = _player.Nick
+#: ContractPage.cs
+msgid "{0} asks"
+msgstr "{0} просит"
+
+#: ContractPage.cs
+msgid "No maps are promised at the academy."
+msgstr "В академии карты не обещают."
+
+#. {0} = left, {1} = PlusNumbers.MostStarters
+#: ContractPage.cs
+msgid "1 of {0} promised starts is left."
+msgid_plural "{0} of {1} promised starts are left."
+msgstr[0] "Свободных обещаний места в пятёрке: {0} из {1}."
+msgstr[1] "Свободных обещаний места в пятёрке: {0} из {1}."
+msgstr[2] "Свободных обещаний места в пятёрке: {0} из {1}."
+
+#: ContractPage.cs
+msgid "They already have a promised starting place."
+msgstr "У этого игрока уже есть обещанное место в пятёрке."
+
+#. {0} = most
+#: ContractPage.cs
+msgid "up to ${0}"
+msgstr "до ${0}"
+
+#: ContractPage.cs
+msgid "type a wage first"
+msgstr "сначала зарплата"
+
+#: ContractPage.cs
+msgid "Nobody has this job."
+msgstr "Эту должность никто не занимает."
+
+#: ContractPage.cs
+msgid "Lawyer"
+msgstr "Юрист"
+
+#. {0} = starters
+#: ContractPage.cs
+msgid "Starter isn't possible: {0} others are promised a start."
+msgstr "«Стартер» выбрать нельзя: место в пятёрке уже обещано другим игрокам: {0}."
+
+#: ContractPage.cs
+msgid "Choose a release clause between 1 and 4 times market value, or leave it blank."
+msgstr "Укажите отступные от 1 до 4 рыночных цен или оставьте поле пустым."
+
+#. {0} = T(term.Name), {1} = term.Most(Asked(form))
+#: ContractPage.cs
+msgid "{0}: ${1} is the most."
+msgstr "{0}: максимум ${1}."
+
+#. {0} = bonus
+#: ContractPage.cs
+msgid "The operating budget can't pay a signing bonus of ${0}."
+msgstr "Операционному бюджету не по силам бонус за подпись ${0}."
+
+#. {0} = fee
+#: ContractPage.cs
+msgid "The transfer budget can't pay the loan fee and ${0} for the option to buy."
+msgstr "Трансферному бюджету не по силам плата за аренду и ${0} за опцию выкупа."
+
+#: ContractPage.cs
+msgid "With this contract"
+msgstr "С этим контрактом"
+
+#. {0} = months
+#: ContractPage.cs
+msgid "{0} months of wages and the signing bonus"
+msgstr "Зарплата за {0} мес. и бонус за подпись"
+
+#. {0} = months
+#: ContractPage.cs PersonTalks.cs
+msgid "{0} months of wages"
+msgstr "Зарплата за {0} мес."
+
+#: ContractPage.cs
+msgid "Fee for the option"
+msgstr "Плата за опцию"
+
+#: ContractPage.cs
+msgid "You pay the fee with the loan fee, from the transfer budget, and never get it back. A letter asks you 30 days before the end of the loan."
+msgstr "Эту плату вы вносите вместе с платой за аренду из трансферного бюджета, и она не возвращается. За 30 дней до конца аренды вам придёт письмо с вопросом."
+
+#: ContractPage.cs
+msgid "If you win a Major"
+msgstr "Если выиграете мейджор"
+
+#: ContractPage.cs
+msgid "If you win a tier 1 tournament"
+msgstr "Если выиграете турнир тир 1"
+
+#: ContractPage.cs
+msgid "If you win a tier 2 tournament"
+msgstr "Если выиграете турнир тир 2"
+
+#. {0} = PlusTerms.TitleFor(tier, title)
+#: ContractPage.cs
+msgid "${0} each time"
+msgstr "${0} каждый раз"
+
+#. {0} = _player.Nick
+#: ContractPage.cs
+msgid "What {0} says"
+msgstr "Что говорит {0}"
+
+#. {0} = wants
+#: ContractPage.cs
+msgid "wants ${0} a month"
+msgstr "хочет ${0} в месяц"
+
+#: ContractPage.cs
+msgid "Wants a clause or a higher wage"
+msgstr "Нужны отступные или зарплата выше"
+
+#: ContractPage.cs
+msgid "Helps a lot"
+msgstr "Сильно помогает"
+
+#: ContractPage.cs
+msgid "Helps a little"
+msgstr "Немного помогает"
+
+#: ContractPage.cs
+msgid "The fee stays within 1 to 4 times value on signing day. A renewal starts a new 90-day wait only if it beats a rival bid."
+msgstr "Отступные в день подписания остаются в пределах от 1 до 4 рыночных цен. Продление запускает новое 90-дневное ожидание, только если перебивает заявку другого клуба."
+
+#. {0} = doubts
+#: ContractPage.cs
+msgid "Your scout: \"{0}\""
+msgstr "Ваш скаут: «{0}»"
+
+#. {0} = _player.Nick
+#: ContractPage.cs
+msgid "The signing bonus stays with {0}, even if you sell."
+msgstr "Бонус за подпись останется у игрока {0}, даже в случае продажи."
+
+#: ContractPage.cs PersonTalks.cs
+msgid "The answer comes by email, in the next days."
+msgstr "Ответ придёт на почту в ближайшие дни."
+
+#: ContractPage.cs PersonTalks.cs
+msgid "Says no, whatever the wage"
+msgstr "Отказ при любой зарплате"
+
+#: ContractPage.cs
+msgid "Wants a much higher wage for it"
+msgstr "За это хочет гораздо большую зарплату"
+
+#: ContractPage.cs
+msgid "As expected"
+msgstr "Как и ожидалось"
+
+#: ContractPage.cs
+msgid "\"I want to play, not watch.\""
+msgstr "«Я хочу играть, а не смотреть»."
+
+#: ContractPage.cs
+msgid "\"I know I would have to earn my place.\""
+msgstr "«Я понимаю, что своё место мне придётся заслужить»."
+
+#: ContractPage.cs
+msgid "\"An academy is fine for me.\""
+msgstr "«Академия меня устраивает»."
+
+#: CoreBuyouts.cs
+msgid "Buying a core"
+msgstr "Покупка костяка"
+
+#: CoreBuyouts.cs
+msgid "In a roster buyout the players have to agree too. Each one who comes gets a moving bonus of two months' wage, and a promise to start if promised places are on. One buyout in 12 months, and you can't sell the players for 180 days."
+msgstr "При выкупе состава игроки тоже должны согласиться. Все, кто переходит, получают подъёмные в размере двух месячных зарплат и обещание места в пятёрке, если включены обещанные места. Один выкуп за 12 месяцев, и этих игроков нельзя продать 180 дней."
+
+#. {0} = player.Nick, {1} = seller.Name
+#: CoreBuyouts.cs
+msgid "{0} is no longer at {1}."
+msgstr "{0} больше не в клубе {1}."
+
+#: CoreBuyouts.cs
+msgid "left the club"
+msgstr "уже не в клубе"
+
+#. {0} = player.Nick
+#: CoreBuyouts.cs
+msgid "{0} has agreed to join another club."
+msgstr "{0}: уже есть согласие перейти в другой клуб."
+
+#: CoreBuyouts.cs
+msgid "joining another club"
+msgstr "переходит в другой клуб"
+
+#. {0} = seller.Name, {1} = next
+#: CoreBuyouts.cs
+msgid "{0} said no to your last bid. They take a new one from {1}."
+msgstr "Клуб {0} отклонил ваше прошлое предложение. Новое он примет с {1}."
+
+#. {0} = last.AddMonths(CoreNumbers.BetweenMonths)
+#: CoreBuyouts.cs
+msgid "You can buy one core in 12 months. The next one is possible from {0}."
+msgstr "Купить костяк можно один раз за 12 месяцев. Следующая покупка возможна с {0}."
+
+#. {0} = players.Count, {1} = PlusNumbers.MostStarters
+#: CoreBuyouts.cs
+msgid "All {0} expect to start, but you can promise only {1} players a start."
+msgstr "Игроков, ждущих места в пятёрке: {0}, а обещать его можно только стольким: {1}."
+
+#. {0} = names
+#: CoreBuyouts.cs
+msgid "These have that promise already: {0}."
+msgstr "Это обещание уже есть у этих игроков: {0}."
+
+#. {0} = bonuses, {1} = Math.Max(0L, budget)
+#: CoreBuyouts.cs
+msgid "The moving bonuses come to ${0}, and the operating budget has only ${1} left for them."
+msgstr "Подъёмные составляют ${0}, а в операционном бюджете на них осталось только ${1}."
+
+#. {0} = bonuses, {1} = severance, {2} = Math.Max(0L, budget)
+#: CoreBuyouts.cs
+msgid "The moving bonuses come to ${0} and the severance for the players you release to ${1}, and the operating budget has only ${2} left for both."
+msgstr "Подъёмные составляют ${0}, выходные пособия отпускаемым игрокам — ${1}, а в операционном бюджете на всё это осталось только ${2}."
+
+#: CoreBuyouts.cs
+msgid "The players could not be asked. No bid went out."
+msgstr "Не удалось спросить игроков. Предложение не отправлено."
+
+#: CoreBuyouts.cs
+msgid "The players could not be asked. Nobody has moved."
+msgstr "Не удалось спросить игроков. Никто не перешёл."
+
+#: CoreBuyouts.cs
+msgid "These aren't the players you made the bid for. Nobody has moved."
+msgstr "Это не те игроки, на которых вы делали предложение. Никто не перешёл."
+
+#. {0} = Bonuses(players)
+#: CoreBuyouts.cs
+msgid "If they come, you pay ${0} in moving bonuses from the operating budget."
+msgstr "Если они перейдут, вы заплатите подъёмные из операционного бюджета: ${0}."
+
+#. {0} = PersonNumbers.Long, {1} = longer
+#: CoreBuyouts.cs
+msgid "New contracts of {0} months at the same wage: {1}."
+msgstr "Новые контракты на {0} мес. с той же зарплатой: {1}."
+
+#. Email
+#. {0} = seller.Name
+#: CoreBuyouts.cs
+msgid "The roster buyout from {0} is off"
+msgstr "Выкуп состава у клуба {0} отменён"
+
+#. Email
+#. {0} = Emails.Link(seller)
+#: CoreBuyouts.cs
+msgid "Your bid for players of {0} has ended. Nobody moves and nothing is paid."
+msgstr "Ваше предложение по игрокам клуба {0} больше не действует. Никто не переходит, и ничего не оплачивается."
+
+#. {0} = sum
+#: CoreBuyouts.cs
+msgid "Moving bonuses paid: ${0}."
+msgstr "Выплаченные подъёмные: ${0}."
+
+#. {0} = player!.Nick
+#: CoreBuyouts.cs
+msgid "Moving bonus for {0}"
+msgstr "Подъёмные: {0}"
+
+#. {0} = player.Nick, {1} = GlobalValues.DataTeam.ERS, {2} = seller.ERS
+#: CoreCharacter.cs
+msgid "{0} doesn't want to join a club of our rank: {1} ranking points against {2}."
+msgstr "{0} не хочет в клуб нашего уровня: очки рейтинга — {1} против {2}."
+
+#: CoreCharacter.cs
+msgid "too few points"
+msgstr "мало очков"
+
+#. {0} = player.Nick, {1} = seller.Name, {2} = there, {3} = left
+#: CoreCharacter.cs
+msgid "{0} has been at {1} for {2} months, has {3} months left and wants to stay."
+msgstr "{0} уже {2} мес. в клубе {1} и хочет там остаться, а до конца контракта ещё {3} мес."
+
+#: CoreCharacter.cs
+msgid "wants to stay"
+msgstr "хочет остаться"
+
+#. {0} = player.Nick, {1} = PersonNumbers.Long
+#: CoreCharacter.cs
+msgid "{0} wants a contract of {1} months at the same wage."
+msgstr "{0} хочет контракт на {1} мес. с той же зарплатой."
+
+#. {0} = team.Name
+#: CorePage.cs
+msgid "Offer to buy {0}'s core"
+msgstr "Предложение о покупке ядра: {0}"
+
+#: CorePage.cs
+msgid "Buy core"
+msgstr "Купить костяк"
+
+#. Explanation
+#: CorePage.cs
+msgid "Buying a core is off. The button on the club's page opens the game's own window."
+msgstr "Покупка костяка выключена. Кнопка на странице клуба открывает окно самой игры."
+
+#: CorePage.cs
+msgid "Their five"
+msgstr "Их пятёрка"
+
+#. {0} = count, {1} = five.Count, {2} = RosterBuyout.MinPlayers
+#: CorePage.cs
+msgid "{0} of {1} chosen, at least {2}"
+msgstr "Выбрано {0} из {1}, минимум {2}"
+
+#: CorePage.cs
+msgid "Not asked"
+msgstr "Не спрашивали"
+
+#. {0} = answer.Months
+#: CorePage.cs
+msgid "Yes, with a contract of {0} months"
+msgstr "Да, с контрактом на {0} мес."
+
+#: CorePage.cs
+msgid "Price"
+msgstr "Цена"
+
+#. {0} = Deal.Money(quote.Price), {1} = _multiplier
+#: CorePage.cs
+msgid "{0}, {1} times their value"
+msgstr "{0} — рыночная цена × {1}"
+
+#: CorePage.cs
+msgid "Moving bonuses"
+msgstr "Подъёмные"
+
+#: CorePage.cs
+msgid "Their wages a month"
+msgstr "Их зарплаты в месяц"
+
+#. {0} = PlusPlaces.NameOf(PlusPlace.Starter)
+#: CorePage.cs
+msgid "{0}, for each of them"
+msgstr "{0} — каждому из них"
+
+#. {0} = RosterBuyout.MinPlayers
+#: CorePage.cs
+msgid "Choose at least {0} players."
+msgstr "Выберите игроков: минимум {0}."
+
+#: CorePage.cs
+msgid "The game doesn't allow this buyout now."
+msgstr "Сейчас игра не разрешает этот выкуп."
+
+#. {0} = quote.Price, {1} = Math.Max(0, DataFinances.TransferBudget)
+#: CorePage.cs
+msgid "The price is ${0}, and the transfer budget has only ${1}."
+msgstr "Цена составляет ${0}, а в трансферном бюджете только ${1}."
+
+#. {0} = _seller.Name
+#: CorePage.cs
+msgid "Will {0} sell?"
+msgstr "Продаст ли клуб {0}?"
+
+#. {0} = RosterBuyoutWillingness.MaxMultiplier
+#: CorePage.cs
+msgid "Price above {0} times their value"
+msgstr "Цена выше, чем рыночная × {0}"
+
+#: CorePage.cs
+msgid "The players would all come."
+msgstr "Все эти игроки готовы перейти."
+
+#. {0} = no
+#: CorePage.cs
+msgid "1 of the players says no."
+msgid_plural "{0} of the players say no."
+msgstr[0] "{0} из игроков отказывается."
+msgstr[1] "{0} из игроков отказываются."
+msgstr[2] "{0} из игроков отказываются."
+
+#. {0} = _seller.Name, {1} = RosterBuyout.ReplyMinDays, {2} = RosterBuyout.ReplyMaxDaysExclusive - 1
+#: CorePage.cs
+msgid "{0} answer in {1} to {2} days, and the players are asked again before the deal is done."
+msgstr "{0}: ответ придёт через {1}–{2} дн., а перед завершением сделки игроков спросят ещё раз."
+
+#: CorePage.cs
+msgid "Your bid"
+msgstr "Ваше предложение"
+
+#: CorePage.cs
+msgid "State"
+msgstr "Статус"
+
+#: CorePage.cs
+msgid "They said yes. Their letter waits in your mail."
+msgstr "Они согласны. Их письмо ждёт на почте."
+
+#: CorePage.cs
+msgid "Answered"
+msgstr "Ответ получен"
+
+#: CorePage.cs
+msgid "Waiting for their answer"
+msgstr "Ждём их ответа"
+
+#. {0} = RosterBuyout.ReplyMinDays, {1} = RosterBuyout.ReplyMaxDaysExclusive - 1
+#: CorePage.cs
+msgid "They answer {0} to {1} days after the bid."
+msgstr "Отвечают через {0}–{1} дн. после предложения."
+
+#: CorePage.cs
+msgid "This bid went out without asking the players, so it is the game's own. Nobody gets a bonus or a promise."
+msgstr "Это предложение отправлено без опроса игроков, поэтому это обычный выкуп самой игры. Никто не получит ни подъёмных, ни обещания."
+
+#: CorePage.cs
+msgid "After the deal"
+msgstr "После сделки"
+
+#. {0} = place, {1} = seller.ERS
+#: CorePage.cs
+msgid "about #{0}, {1} points"
+msgstr "около #{0}, очки: {1}"
+
+#. {0} = seller.ERS
+#. {0} = team.ERS
+#: CorePage.cs
+msgid "{0} points"
+msgstr "Очки: {0}"
+
+#. {0} = DataTeam.MinERS
+#: CorePage.cs
+msgid "about {0} points"
+msgstr "Очки: около {0}"
+
+#: CorePage.cs
+msgid "What happens to the results"
+msgstr "Что будет с результатами"
+
+#. {0} = mine.Name
+#: CorePage.cs
+msgid "All go to {0}"
+msgstr "Все достаются клубу {0}"
+
+#: CorePage.cs
+msgid "Gone for good"
+msgstr "Удаляются навсегда"
+
+#. {0} = mine.Name
+#: CorePage.cs
+msgid "What changes at {0}"
+msgstr "Что меняется: {0}"
+
+#. {0} = now, {1} = team.ERS
+#: CorePage.cs
+msgid "#{0}, {1} points"
+msgstr "#{0}, очки: {1}"
+
+#: CorePage.cs
+msgid "With them"
+msgstr "С ними"
+
+#: CorePage.cs
+msgid "Promised starts"
+msgstr "Обещанные места в пятёрке"
+
+#: CorePage.cs
+msgid "Released"
+msgstr "Будут отпущены"
+
+#. {0} = Nicks(quote.Released.Snapshot()), {1} = Deal.Money(quote.Severance)
+#: CorePage.cs
+msgid "{0}, severance {1}"
+msgstr "{0}, выходное пособие {1}"
+
+#: CorePage.cs
+msgid "Out of the line-up"
+msgstr "Вне пятёрки"
+
+#: CorePage.cs
+msgid "Sponsors that may follow"
+msgstr "Спонсоры, которые могут перейти"
+
+#. {0} = all.Count - MostSponsors
+#: CorePage.cs
+msgid "and 1 more sponsor"
+msgid_plural "and {0} more sponsors"
+msgstr[0] "и ещё {0} спонсор"
+msgstr[1] "и ещё {0} спонсора"
+msgstr[2] "и ещё {0} спонсоров"
+
+#: PersonData.cs
+msgid "The dates of this save and its characters differ. QP Personality is resting and its file is unchanged."
+msgstr "Даты этого сохранения и его характеров не совпадают. QP Характеры на паузе, их файл не изменён."
+
+#: PersonData.cs
+msgid "This career needs a newer Quality. QP Personality is resting and its file is unchanged."
+msgstr "Этой карьере нужна более новая версия Quality. QP Характеры на паузе, их файл не изменён."
+
+#: PersonData.cs
+msgid "Quality couldn't read the characters in this career. QP Personality is resting and its file is unchanged."
+msgstr "Quality не удалось прочитать характеры в этой карьере. QP Характеры на паузе, их файл не изменён."
+
+#. {0} = price
+#. {0} = wage
+#: PersonDates.cs PersonSettlement.cs
+msgid "Agreed: rotation, ${0} paid."
+msgstr "Согласовано: ротация, выплачено ${0}."
+
+#. {0} = price
+#: PersonDates.cs
+msgid "Agreed: promise ended, ${0} paid."
+msgstr "Согласовано: обещание снято, выплачено ${0}."
+
+#: PersonDates.cs PersonSettlement.cs
+msgid "Agreed: a new contract."
+msgstr "Согласовано: новый контракт."
+
+#. {0} = limit
+#. {0} = _player.TransferCost * PersonNumbers.ClauseLimit
+#: PersonJoin.cs PersonTalks.cs
+msgid "Release clause up to ${0}"
+msgstr "Отступные не выше ${0}"
+
+#. {0} = mate.Nick
+#: PersonJoin.cs
+msgid "{0} as a starter"
+msgstr "{0} как стартер"
+
+#: PersonJoin.cs PersonMail.cs PersonPage.cs PersonTalks.cs
+msgid "A promised starting place"
+msgstr "Обещанное место в пятёрке"
+
+#: PersonJoin.cs PersonTalks.cs
+msgid "The full wage"
+msgstr "Полная зарплата"
+
+#: PersonJoin.cs PersonTalks.cs
+msgid "changes nothing"
+msgstr "ничего не меняет"
+
+#: PersonJoin.cs
+msgid "No terms are enough today"
+msgstr "Сегодня не поможут никакие условия"
+
+#. {0} = club.ERS, {1} = DataTeams.Get(player.TeamId).ERS
+#: PersonJoin.cs
+msgid "{0} and {1} points"
+msgstr "Очки: {0} и {1}"
+
+#: PersonJoin.cs
+msgid "Ask again"
+msgstr "Спросить снова"
+
+#: PersonJoin.cs
+msgid "last 6 contract months"
+msgstr "последние 6 месяцев контракта"
+
+#: PersonJoin.cs
+msgid "Wage with this clause"
+msgstr "Зарплата с такими отступными"
+
+#: PersonJoin.cs
+msgid "More wage"
+msgstr "Зарплата выше"
+
+#: PersonJoin.cs
+msgid "either"
+msgstr "любое из двух"
+
+#: PersonJoin.cs
+msgid "both met"
+msgstr "оба выполнены"
+
+#: PersonJoin.cs
+msgid "both needed"
+msgstr "нужны оба"
+
+#: PersonJoin.cs
+msgid "offered"
+msgstr "предложено"
+
+#: PersonJoin.cs
+msgid "needed"
+msgstr "нужно"
+
+#. {0} = club.Name
+#: PersonJoin.cs
+msgid "To join {0}"
+msgstr "Для перехода в клуб {0}"
+
+#: PersonJoin.cs PersonTalks.cs
+msgid "promised"
+msgstr "обещано"
+
+#: PersonJoin.cs
+msgid "not offered"
+msgstr "не предложено"
+
+#: PersonKept.cs
+msgid "Starting place kept for 26 weeks"
+msgstr "Место в пятёрке сохранялось 26 недель"
+
+#: PersonKept.cs
+msgid "Rotation kept for 26 weeks"
+msgstr "Ротация сохранялась 26 недель"
+
+#: PersonKept.cs
+msgid "Helps you once if you miss a deadline"
+msgstr "Выручит один раз при срыве срока"
+
+#: PersonMail.cs PlusLoans.cs PlusPlaces.cs StopSkip.cs
+msgid "Skip stopped"
+msgstr "Пропуск остановлен"
+
+#. {0} = m.Played, {1} = m.Maps, {2} = m.Required
+#: PersonMail.cs
+msgid "Starting place not given: {0} of {1} maps, {2} promised"
+msgstr "Место в пятёрке не дано: карты — {0} из {1}, обещано {2}"
+
+#. {0} = m.Played, {1} = m.Maps, {2} = m.Required
+#: PersonMail.cs
+msgid "Rotation: {0} of {1} maps, {2} promised"
+msgstr "Ротация: карты — {0} из {1}, обещано {2}"
+
+#. {0} = m.Required, {1} = m.Maps
+#: PersonMail.cs
+msgid "World ranking: #{0} to #{1}"
+msgstr "Мировой рейтинг: с #{0} на #{1}"
+
+#. {0} = m.Price
+#: PersonMail.cs
+msgid "Offer refused: ${0}"
+msgstr "Отказ от предложения: ${0}"
+
+#: PersonMail.cs PersonRolePage.cs PersonRoles.cs
+msgid "IGL in matches"
+msgstr "IGL в матчах"
+
+#. {0} = DataPlayers.Get(m.Mate)?.Nick
+#: PersonMail.cs
+msgid "Agreed terms: {0}"
+msgstr "Договорено: {0}"
+
+#: PersonMail.cs
+msgid "Transfer request"
+msgstr "Просьба о трансфере"
+
+#. {0} = GlobalValues.DataTeam.Name
+#: PersonMail.cs PersonSettlement.cs
+msgid "No new contract at {0}"
+msgstr "Нового контракта с клубом {0} не будет никогда"
+
+#. {0} = Date(m.Until)
+#: PersonMail.cs
+msgid "Offer open until {0}."
+msgstr "Предложение действует до {0}."
+
+#. {0} = p.Salary, {1} = m.Monthly
+#: PersonMail.cs
+msgid "${0} now, ${1} a month."
+msgstr "${0} сейчас, ${1} в месяц."
+
+#: PersonMail.cs
+msgid "One month's wage"
+msgstr "Зарплата за месяц"
+
+#: PersonMail.cs
+msgid "The agreement was a starting place, and I don't have one."
+msgstr "Мы договаривались о месте в стартовой пятёрке, а у меня его нет."
+
+#. {0} = m.Maps, {1} = m.Played, {2} = m.Required
+#: PersonMail.cs
+msgid "The agreement was a starting place. I could have played {0} maps, and I played {1}. It should be {2}."
+msgstr "Мы договаривались о месте в стартовой пятёрке. Можно было сыграть карт: {0}, на моём счету: {1}. А должно быть: {2}."
+
+#. {0} = m.Maps, {1} = m.Played, {2} = m.Required
+#: PersonMail.cs
+msgid "The agreement was a place in the rotation. I could have played {0} maps, and I played {1}. It should be {2}."
+msgstr "Мы договаривались о месте в ротации. Можно было сыграть карт: {0}, на моём счету: {1}. А должно быть: {2}."
+
+#. {0} = m.Played, {1} = m.Maps
+#: PersonMail.cs
+msgid "I played {0} of the last {1} maps. I'd like that to change."
+msgstr "Из последних карт ({1}) на моём счету: {0}. Хочу, чтобы это изменилось."
+
+#. {0} = m.Required, {1} = m.Maps
+#: PersonMail.cs
+msgid "We were #{0} in the world a year ago and are #{1} now. I'd like to talk about that."
+msgstr "Год назад мы были #{0} в мире, а сейчас мы #{1}. Хочу об этом поговорить."
+
+#. {0} = m.Price
+#: PersonMail.cs
+msgid "You turned down an offer of ${0} for me. I'd like to talk about my contract."
+msgstr "Вы отклонили предложение в ${0} за меня. Хочу поговорить о своём контракте."
+
+#: PersonMail.cs
+msgid "I was the IGL, and now I'm not. I'd like the role back, or one month's wage."
+msgstr "Роль IGL была моей, а теперь нет. Хочу вернуть эту роль или получить месячную зарплату."
+
+#. {0} = DataPlayers.Get(m.Mate)?.Nick
+#: PersonMail.cs
+msgid "You agreed that {0} would stay. That isn't the case any more."
+msgstr "Вы обещали, что {0} останется. Это уже не так."
+
+#: PersonMail.cs
+msgid "I'd like to talk about my future here."
+msgstr "Хочу поговорить о своём будущем здесь."
+
+#. {0} = until
+#: PersonMail.cs
+msgid "We can settle this until {0}."
+msgstr "Мы можем уладить это до {0}."
+
+#: PersonMail.cs
+msgid "After that I won't sign a new contract here."
+msgstr "После этого я не подпишу здесь новый контракт."
+
+#. {0} = PlusNumbers.CountedDays / Week
+#: PersonMail.cs
+msgid "After that you have {0} more weeks."
+msgstr "После этого у вас будет ещё {0} нед."
+
+#. {0} = p.Salary
+#: PersonMail.cs
+msgid "After that it costs ${0}."
+msgstr "После этого это будет стоить ${0}."
+
+#. {0} = reduced
+#: PersonMail.cs
+msgid "My release clause would fall to ${0}."
+msgstr "Сумма моих отступных упадёт до ${0}."
+
+#: PersonMail.cs
+msgid "The deadline has passed."
+msgstr "Срок прошёл."
+
+#: PersonMail.cs
+msgid "I won't sign a new contract here."
+msgstr "Я не подпишу здесь новый контракт."
+
+#. {0} = until
+#: PersonMail.cs
+msgid "It can still be put right until {0}."
+msgstr "Это ещё можно исправить до {0}."
+
+#. {0} = until, {1} = p.Salary
+#: PersonMail.cs
+msgid "We can still agree until {0}. It costs ${1} now."
+msgstr "Мы ещё можем договориться до {0}. Теперь это стоит ${1}."
+
+#. {0} = m.Monthly
+#: PersonMail.cs
+msgid "My wage would be ${0} a month from then on."
+msgstr "После этого моя зарплата будет ${0} в месяц."
+
+#. {0} = m.Reduced, {1} = m.Clause
+#: PersonMail.cs
+msgid "My release clause is now ${0}, down from ${1}."
+msgstr "Сумма моих отступных теперь ${0} вместо ${1}."
+
+#. {0} = Date(m.Until)
+#: PersonMail.cs
+msgid "There is something to settle by {0}."
+msgstr "Нужно кое-что уладить до {0}."
+
+#. {0} = p.Nick, {1} = Date(m.Until)
+#: PersonMail.cs
+msgid "{0}: let's settle this by {1}"
+msgstr "{0}: давайте это уладим до {1}"
+
+#. {0} = p.Nick, {1} = Date(deadline)
+#: PersonMail.cs
+msgid "{0}: the deadline passed on {1}"
+msgstr "{0}: срок прошёл {1}"
+
+#: PersonMail.cs
+msgid "let's settle this"
+msgstr "давайте это уладим"
+
+#: PersonMail.cs
+msgid "the deadline passed"
+msgstr "срок прошёл"
+
+#: PersonMail.cs
+msgid "covers as IGL until then"
+msgstr "временно капитан до этой даты"
+
+#: PersonMail.cs PersonPage.cs
+msgid "After a missed deadline: one month's wage"
+msgstr "После срыва срока: месячная зарплата"
+
+#: PersonMail.cs PersonPage.cs
+msgid "After a missed deadline: 8 more weeks"
+msgstr "После срыва срока: ещё 8 недель"
+
+#: PersonMail.cs PersonPage.cs
+msgid "After a missed deadline: no new contract here"
+msgstr "После срыва срока: нового контракта здесь не будет"
+
+#. {0} = m.Price
+#: PersonMail.cs
+msgid "Agree a price: ${0}"
+msgstr "Договориться о цене: ${0}"
+
+#: PersonMail.cs PlusPlaces.cs
+msgid "Starter"
+msgstr "Стартер"
+
+#. {0} = m.Reduced, {1} = m.Clause
+#: PersonMail.cs
+msgid "Release clause ${0}, was ${1}"
+msgstr "Отступные ${0}, было ${1}"
+
+#. Button, at most 28 letters
+#: PersonMail.cs PlusPlaces.cs
+msgid "Rotation"
+msgstr "Ротация"
+
+#. {0} = price, {1} = Date(Today + AgreementDays)
+#: PersonMail.cs
+msgid "${0} until {1}."
+msgstr "${0} до {1}."
+
+#. {0} = mate.Nick, {1} = Date(Today + AgreementDays)
+#: PersonMail.cs
+msgid "{0} until {1}."
+msgstr "{0} до {1}."
+
+#. {0} = loan.To?.Name
+#: PersonMail.cs
+msgid "Loan: {0}, starter"
+msgstr "Аренда: {0}, стартер"
+
+#: PersonMail.cs
+msgid "Five places are promised already."
+msgstr "Все пять мест уже обещаны."
+
+#. {0} = PlusNumbers.StarterMaps, {1} = PlusNumbers.CountedDays / Week
+#: PersonMail.cs
+msgid "{0}% of the maps in the next {1} weeks. No new contract until then."
+msgstr "{0}% карт в ближайшие {1} нед. До тех пор никакого нового контракта."
+
+#. {0} = PlusNumbers.StarterMaps, {1} = PlusNumbers.CountedDays / Week
+#: PersonMail.cs
+msgid "{0}% of the maps in the next {1} weeks."
+msgstr "{0}% карт в ближайшие {1} нед."
+
+#. {0} = PlusNumbers.StarterMaps, {1} = Date(m.Until)
+#: PersonMail.cs
+msgid "{0}% of the maps by {1}."
+msgstr "{0}% карт до {1}."
+
+#. {0} = p.Salary
+#. {0} = wage
+#. Explanation under an option
+#. {0} = way.Value.Price
+#: PersonMail.cs
+msgid "${0} now."
+msgstr "${0} сейчас."
+
+#. {0} = PlusNumbers.StarterMaps
+#: PersonMail.cs
+msgid "{0}% of the maps. Nothing to pay."
+msgstr "{0}% карт. Платить ничего не нужно."
+
+#. {0} = m.Price, {1} = Date(m.Until)
+#: PersonMail.cs
+msgid "Agreed: a price of ${0} until {1}."
+msgstr "Согласовано: цена ${0} до {1}."
+
+#. {0} = DataPlayers.Get(m.Mate)?.Nick, {1} = Date(m.Until)
+#: PersonMail.cs
+msgid "Agreed: {0} stays until {1}."
+msgstr "Согласовано: {0} остаётся до {1}."
+
+#. {0} = Date(m.Until)
+#: PersonMail.cs
+msgid "Agreed: rotation, checked on {0}."
+msgstr "Согласовано: ротация, проверка {0}."
+
+#. {0} = Date(m.Until)
+#: PersonMail.cs
+msgid "Agreed: a starting place, checked on {0}."
+msgstr "Согласовано: место в стартовой пятёрке, проверка {0}."
+
+#. Explanation
+#. {0} = LoanWatch.DateOf(p.Contract.EndDate)
+#: PersonMail.cs
+msgid "Agreed: the contract ends on {0}."
+msgstr "Согласовано: контракт закончится {0}."
+
+#. Button, at most 28 letters
+#: PersonMail.cs
+msgid "Keep the contract"
+msgstr "Оставить контракт"
+
+#. Button, at most 28 letters
+#: PersonMail.cs Welcome.cs
+msgid "Not now"
+msgstr "Не сейчас"
+
+#. Explanation under an option
+#. {0} = LoanWatch.DateOf(p.Contract.EndDate)
+#: PersonMail.cs
+msgid "It ends on {0}, without a new one."
+msgstr "Он закончится {0}, нового не будет."
+
+#. Explanation under an option
+#. {0} = Date(m.Until)
+#: PersonMail.cs
+msgid "You can still answer until {0}."
+msgstr "Ответить ещё можно до {0}."
+
+#. Button, at most 28 letters
+#: PersonMail.cs
+msgid "Rotation instead"
+msgstr "Ротация взамен"
+
+#. Button, at most 28 letters
+#: PersonMail.cs
+msgid "End the promise"
+msgstr "Отменить обещание"
+
+#. Explanation under an option
+#: PersonMail.cs
+msgid "The promise can't be lowered."
+msgstr "Обещание нельзя понизить."
+
+#. Explanation under an option
+#. {0} = way.Value.Price, {1} = PlusNumbers.RotationMaps
+#: PersonMail.cs
+msgid "${0} now. Then {1}% of the maps count from today."
+msgstr "${0} сейчас. Затем {1}% карт, отсчёт с сегодняшнего дня."
+
+#. Button, at most 28 letters
+#: PersonMail.cs
+msgid "You'll get your maps"
+msgstr "Вы получите свои карты"
+
+#. Explanation under an option
+#. {0} = PlusPlaces.ShareOf(m.Place), {1} = Date(m.Until)
+#: PersonMail.cs
+msgid "{0}% of the maps by {1}. Nothing to pay."
+msgstr "{0}% карт к {1}. Платить ничего не нужно."
+
+#. Button, at most 28 letters
+#: PersonMail.cs
+msgid "Pay one month's wage"
+msgstr "Выплатить месячную зарплату"
+
+#. Button, at most 28 letters
+#. {0} = p.Nick
+#: PersonMail.cs
+msgid "Make {0} IGL again"
+msgstr "{0}: снова IGL"
+
+#. Explanation under an option
+#: PersonMail.cs
+msgid "The role goes back today."
+msgstr "Роль возвращается сегодня."
+
+#. Button, at most 28 letters
+#: PersonMail.cs
+msgid "Open the player page"
+msgstr "Открыть страницу игрока"
+
+#. Explanation under an option
+#: PersonMail.cs
+msgid "Make an offer yourself."
+msgstr "Сделайте предложение сами."
+
+#. Explanation under an option
+#. {0} = months, {1} = asked
+#: PersonMail.cs
+msgid "{0} months at ${1} a month."
+msgstr "{0} мес. по ${1} в месяц."
+
+#. Button, at most 28 letters
+#: PersonMail.cs
+msgid "You'll start"
+msgstr "Будете в стартовой пятёрке"
+
+#. Button, at most 28 letters
+#: PersonMail.cs
+msgid "Keep a team-mate"
+msgstr "Оставить тиммейта"
+
+#. Button, at most 28 letters
+#. {0} = mate.Nick
+#: PersonMail.cs
+msgid "{0} stays"
+msgstr "{0} остаётся"
+
+#. Explanation under an option
+#: PersonMail.cs
+msgid "No team-mate is available."
+msgstr "Подходящих тиммейтов нет."
+
+#. Explanation under an option
+#. {0} = until
+#: PersonMail.cs
+msgid "Not sold until {0}."
+msgstr "Не продаётся до {0}."
+
+#. Button, at most 28 letters
+#: PersonMail.cs
+msgid "Loan as a starter"
+msgstr "В аренду в стартовую пятёрку"
+
+#. Explanation under an option
+#. {0} = clubTo.Name
+#: PersonMail.cs
+msgid "To {0}."
+msgstr "Клуб: {0}."
+
+#. Explanation under an option
+#: PersonMail.cs
+msgid "No club has asked yet."
+msgstr "Запросов от клубов пока нет."
+
+#. Button, at most 28 letters
+#: PersonMail.cs
+msgid "Other terms"
+msgstr "Другие условия"
+
+#. Explanation under an option
+#: PersonMail.cs
+msgid "See the other choices."
+msgstr "Посмотреть другие варианты."
+
+#. Button, at most 28 letters
+#: PersonMail.cs
+msgid "Agree a price"
+msgstr "Договориться о цене"
+
+#. Explanation under an option
+#. {0} = price, {1} = p.Nick, {2} = until
+#: PersonMail.cs
+msgid "${0}. The first bid at that price for {1} by {2} is accepted."
+msgstr "${0}. Первое предложение с такой ценой за игрока {1} до {2} будет принято."
+
+#. Explanation under an option
+#. {0} = wage, {1} = PlusNumbers.RotationMaps
+#: PersonMail.cs
+msgid "${0} now. Then {1}% of the maps."
+msgstr "${0} сейчас. Затем {1}% карт."
+
+#: PersonPage.cs
+msgid "In this career"
+msgstr "В этой карьере"
+
+#: PersonPage.cs
+msgid "Show"
+msgstr "Показать"
+
+#: PersonPage.cs
+msgid "Hidden"
+msgstr "Скрыто"
+
+#: PersonPage.cs
+msgid "Undo neutral"
+msgstr "Отменить нейтральный характер"
+
+#: PersonPage.cs
+msgid "Set to neutral"
+msgstr "Сделать характер нейтральным"
+
+#. {0} = player.Nick
+#: PersonPage.cs
+msgid "Set {0} to neutral?"
+msgstr "Сделать характер нейтральным: {0}?"
+
+#: PersonPage.cs
+msgid "From now on the ordinary rules apply to every new question."
+msgstr "Отныне к каждому новому вопросу применяются обычные правила."
+
+#. {0} = date
+#: PersonPage.cs
+msgid "The answer of {0} stays until this matter is closed."
+msgstr "Ответ от {0} действует, пока этот вопрос не закрыт."
+
+#: PersonPage.cs
+msgid "Hide"
+msgstr "Скрыть"
+
+#: PersonPage.cs
+msgid "All entries"
+msgstr "Все записи"
+
+#: PersonPage.cs
+msgid "Terms: not known yet"
+msgstr "Условия: пока неизвестно"
+
+#: PersonPage.cs
+msgid "Known when contract talks open"
+msgstr "Станет ясно на переговорах"
+
+#: PersonPage.cs
+msgid "Contract length: not known yet"
+msgstr "Срок контракта: пока неизвестно"
+
+#: PersonPage.cs
+msgid "After a missed deadline: not known yet"
+msgstr "После срыва срока: пока неизвестно"
+
+#: PersonPage.cs
+msgid "Known when a place is promised"
+msgstr "Станет ясно при обещании места"
+
+#: PersonPage.cs
+msgid "Roles: not known yet"
+msgstr "Роли: пока неизвестно"
+
+#: PersonPage.cs
+msgid "Known when asked about a role"
+msgstr "Станет ясно при вопросе о роли"
+
+#: PersonPage.cs
+msgid "Contract length: short term"
+msgstr "Срок контракта: короткий"
+
+#: PersonPage.cs
+msgid "Contract length: long term"
+msgstr "Срок контракта: долгий"
+
+#: PersonPage.cs
+msgid "IGL in matches: would cover for 90 days"
+msgstr "IGL в матчах: готовность подменять 90 дней"
+
+#: PersonPage.cs
+msgid "Would consider leading the academy team"
+msgstr "Возможно согласие возглавить академию"
+
+#: PersonPage.cs
+msgid "Contract length: ordinary rules"
+msgstr "Срок контракта: обычные правила"
+
+#: PersonPage.cs
+msgid "Terms: ordinary rules"
+msgstr "Условия: обычные правила"
+
+#: PersonPage.cs
+msgid "Roles: ordinary rules"
+msgstr "Роли: обычные правила"
+
+#. {0} = day
+#: PersonPage.cs
+msgid "Known since {0}"
+msgstr "Известно с {0}"
+
+#: PersonRolePage.cs
+msgid "Roles"
+msgstr "Роли"
+
+#: PersonRolePage.cs PersonRoles.cs PersonTalks.cs
+msgid "Lead the academy team"
+msgstr "Возглавить академию"
+
+#. {0} = Date(member.CoverUntil)
+#. {0} = Date(CoverEnd(club!, player))
+#: PersonRoles.cs
+msgid "Covers as IGL until {0}."
+msgstr "Временно в роли капитана до {0}."
+
+#: PersonRoles.cs
+msgid "Nobody else in the starting five would do it."
+msgstr "Никто другой из стартовой пятёрки за это не возьмётся."
+
+#. {0} = next.Nick
+#: PersonRoles.cs
+msgid "Then {0} has the role."
+msgstr "Потом эта роль переходит: {0}."
+
+#. {0} = next.Nick
+#: PersonRoles.cs
+msgid "The 90 days as IGL are over. {0} has the role."
+msgstr "90 дней в роли капитана прошли. Эту роль теперь занимает: {0}."
+
+#. Email
+#. {0} = p.Nick, {1} = Date(Today)
+#: PersonRoles.cs
+msgid "{0}: agreed role, {1}"
+msgstr "{0}: согласованная роль, {1}"
+
+#. {0} = player.Nick
+#: PersonRoles.cs
+msgid "Make {0} IGL?"
+msgstr "Назначить капитаном: {0}?"
+
+#. {0} = day
+#: PersonRoles.cs
+msgid "Not before {0}."
+msgstr "Не раньше {0}."
+
+#. {0} = now, {1} = then
+#: PersonRoles.cs
+msgid "Team rating {0} to {1}."
+msgstr "Рейтинг команды: было {0}, будет {1}."
+
+#. {0} = end
+#: PersonRoles.cs
+msgid "Would cover until {0}."
+msgstr "Капитанство было бы временным, до {0}."
+
+#. {0} = before.Nick
+#: PersonRoles.cs
+msgid "{0} gives up the role."
+msgstr "{0} отдаёт эту роль."
+
+#. {0} = p.Nick, {1} = from, {2} = TrainingPage.Tag(p.Rating > was ? TrainingPage.Good : TrainingPage.Bad...
+#: PersonRoles.cs
+msgid "{0}: {1} to {2}"
+msgstr "{0}: было {1}, будет {2}"
+
+#: PersonRoles.cs
+msgid "Not in this career."
+msgstr "Не в этой карьере."
+
+#: PersonRoles.cs
+msgid "There is no academy team."
+msgstr "Академии нет."
+
+#. {0} = other.Nick
+#: PersonRoles.cs
+msgid "{0} has this role."
+msgstr "Эту роль уже занимает: {0}."
+
+#: PersonRoles.cs
+msgid "The agreed terms come first."
+msgstr "Сначала согласованные условия."
+
+#: PersonRoles.cs
+msgid "Not during a loan."
+msgstr "Не во время аренды."
+
+#: PersonRoles.cs
+msgid "Only after 30 days on the bench or with 6 months left."
+msgstr "Только после 30 дней на скамейке или когда до конца контракта не больше 6 мес."
+
+#: PersonRoles.cs
+msgid "The academy team is full."
+msgstr "В академии нет свободных мест."
+
+#. {0} = (long)months * wage, {1} = months, {2} = (long)Math.Min(months, MonthsLeft(player)) * player.Salary
+#: PersonRoles.cs
+msgid "${0} for {1} months, of which ${2} is owed already. One academy place."
+msgstr "${0} за {1} мес., из них ${2} уже причитается по нынешнему контракту. Одно место в академии."
+
+#. {0} = talent
+#: PersonRoles.cs
+msgid "{0} waits 16 weeks for maps instead of 8."
+msgstr "{0} ждёт карт 16 недель вместо 8."
+
+#. {0} = player.Salary
+#: PersonRoles.cs
+msgid "The agreement to lead the academy team has ended. The wage is ${0} a month."
+msgstr "Договорённость о лидерстве в академии закончилась. Зарплата — ${0} в месяц."
+
+#: PersonRoles.cs
+msgid "The promised starting place is back."
+msgstr "Обещанное место в пятёрке возвращается."
+
+#: PersonRoles.cs
+msgid "The promised place in the rotation is back."
+msgstr "Обещанное место в ротации возвращается."
+
+#: PersonRoles.cs
+msgid "Ask"
+msgstr "Спросить"
+
+#: PersonRoles.cs
+msgid "IGL in matches: only from the starting five."
+msgstr "Капитан в матчах: только из стартовой пятёрки."
+
+#: PersonRoles.cs
+msgid "Is the IGL."
+msgstr "Сейчас капитан."
+
+#: PersonRoles.cs
+msgid "Appoint"
+msgstr "Назначить"
+
+#. {0} = day
+#: PersonRoles.cs
+msgid "IGL in matches: not before {0}."
+msgstr "Капитан в матчах: не раньше {0}."
+
+#: PersonRoles.cs
+msgid "Would cover for 90 days."
+msgstr "Временное капитанство на 90 дней."
+
+#. {0} = now, {1} = then
+#: PersonRoles.cs
+msgid "Would do it. Team rating {0} to {1}."
+msgstr "Согласие есть. Рейтинг команды: было {0}, будет {1}."
+
+#: PersonRoles.cs
+msgid "Leads the academy team."
+msgstr "Лидер академии."
+
+#: PersonRoles.cs
+msgid "Joins the academy team as soon as there is room."
+msgstr "Переход в академию, как только там будет место."
+
+#: PersonRoles.cs
+msgid "The offer for the academy team is out."
+msgstr "Предложение по академии отправлено."
+
+#: PersonRoles.cs
+msgid "Is at the academy already."
+msgstr "Уже в академии."
+
+#. {0} = months, {1} = wage
+#: PersonRoles.cs
+msgid "Academy team: {0} months for ${1} a month."
+msgstr "Академия: {0} мес., ${1} в месяц."
+
+#: PersonRoles.cs
+msgid "Offer"
+msgstr "Оферта"
+
+#. {0} = DataPlayers.Get(agreed)?.Nick
+#: PersonRoles.cs
+msgid "Rotation, while {0} stays."
+msgstr "Ротация, пока {0} в клубе."
+
+#. {0} = talent.Nick
+#: PersonRoles.cs
+msgid "Rotation, so that {0} starts"
+msgstr "Ротация, а в пятёрке — {0}"
+
+#. {0} = player.Nick, {1} = talent.Nick
+#: PersonRoles.cs
+msgid "{0} keeps the same wage. If {1} leaves, the promised starting place is back."
+msgstr "{0}: зарплата та же. Если {1} уйдёт, обещанное место в пятёрке вернётся."
+
+#. {0} = player.Nick, {1} = talent.Nick
+#: PersonRoles.cs
+msgid "{0} keeps the same wage, for as long as {1} stays."
+msgstr "{0}: зарплата та же, пока {1} в клубе."
+
+#. {0} = talent.Nick
+#: PersonRoles.cs
+msgid "Same wage, while {0} stays."
+msgstr "Та же зарплата, пока {0} в клубе."
+
+#: PersonRoles.cs
+msgid "Agree"
+msgstr "Согласиться"
+
+#. {0} = talent.Nick
+#: PersonRoles.cs
+msgid "Rotation, so that {0} starts?"
+msgstr "Ротация, а в пятёрке — {0}?"
+
+#: PersonRoles.cs
+msgid "Only with a starting place."
+msgstr "Только с местом в пятёрке."
+
+#: PersonRoles.cs
+msgid "For 25% more wage."
+msgstr "За зарплату на 25% выше."
+
+#. Name of a page in the menu, at most 22 letters
+#: PersonSettings.cs
+msgid "QP Personality"
+msgstr "QP Характеры"
+
+#: PersonSettings.cs
+msgid "Players have a character"
+msgstr "У игроков есть характер"
+
+#. Explanation
+#: PersonSettings.cs
+msgid "Quality Plus has to be on too. QP Contracts can stay off."
+msgstr "Quality Plus тоже должен быть включён. QP Контракты можно не включать."
+
+#. Explanation
+#: PersonSettings.cs
+msgid "Attributes on a player's page shows what you know. Contract shows the roles of your players from 29."
+msgstr "«Характеристики» на странице игрока показывают то, что вы знаете. «Контракт» показывает роли ваших игроков от 29 лет."
+
+#. Option in the menu
+#: PersonSettings.cs
+msgid "Who has one"
+msgstr "У кого он есть"
+
+#. Choice in the options menu, at most 28 letters
+#: PersonSettings.cs
+msgid "Everybody"
+msgstr "У всех"
+
+#. Choice in the options menu, at most 28 letters
+#: PersonSettings.cs
+msgid "Only players the game creates after you switch this on"
+msgstr "Только у созданных игрой после включения"
+
+#. Option in the menu
+#: PersonSettings.cs
+msgid "Some can't be won back"
+msgstr "Некоторых не вернуть"
+
+#. Explanation under an option
+#: PersonSettings.cs
+msgid "Off: nobody rules out a new contract for good."
+msgstr "Выкл: никто не отказывается от нового контракта навсегда."
+
+#: PersonSettings.cs
+msgid "Show texts about players"
+msgstr "Показывать тексты об игроках"
+
+#: PersonSettings.cs
+msgid "QP Personality keeps the same characters in this career. Players can ask for different terms."
+msgstr "QP Характеры сохраняют те же характеры в этой карьере. Игроки могут просить разные условия."
+
+#: PersonSettings.cs
+msgid "QP Personality will rest. The characters and what you have learned stay in this career."
+msgstr "QP Характеры встанут на паузу. Характеры и то, что вы узнали, останутся в этой карьере."
+
+#: PersonSettlement.cs
+msgid "Agreed: a loan as a starter."
+msgstr "Согласовано: аренда в стартовую пятёрку."
+
+#. {0} = p.Nick
+#. {0} = player.Nick
+#: PersonSettlement.cs PlusPlaces.cs
+msgid "Promised place settled with {0}"
+msgstr "Обещанное место улажено: {0}"
+
+#. {0} = wage
+#: PersonSettlement.cs
+msgid "Agreed: ${0} paid."
+msgstr "Согласовано: выплачено ${0}."
+
+#. {0} = p.Nick
+#: PersonSettlement.cs
+msgid "Agreed: {0} is IGL again."
+msgstr "Согласовано: {0} снова IGL."
+
+#: PersonSettlement.cs
+msgid "Agreed: rotation."
+msgstr "Согласовано: ротация."
+
+#. {0} = wage
+#: PersonSettlement.cs
+msgid "Agreed: a starting place, ${0} paid."
+msgstr "Согласовано: место в стартовой пятёрке, выплачено ${0}."
+
+#: PersonSettlement.cs
+msgid "Agreed: a starting place."
+msgstr "Согласовано: место в стартовой пятёрке."
+
+#. {0} = player.Nick, {1} = offer.User.Nick, {2} = Date(agreement.Until)
+#: PersonSettlement.cs
+msgid "You promised {0} that {1} stays until {2}."
+msgstr "Вы обещали игроку {0}, что {1} останется до {2}."
+
+#. {0} = share
+#: PersonTalks.cs
+msgid "You promise {0}% of the main team's official maps over 8 weeks while available. After a warning you have 4 weeks. Then morale drops and the clause falls by a quarter."
+msgstr "Вы обещаете {0}% официальных карт основной команды за 8 недель, пока игрок в строю. После предупреждения у вас есть 4 недели. Затем мораль падает, а отступные снижаются на четверть."
+
+#. {0} = share
+#: PersonTalks.cs
+msgid "You promise {0}% of the main team's official maps, counted over 8 weeks while they are available. If you fall short, you get a warning and 4 weeks. After that their morale drops and they ask to leave."
+msgstr "Вы обещаете {0}% официальных карт основной команды за 8 недель, пока игрок в строю. При нехватке карт вы получите предупреждение и 4 недели. После этого мораль игрока упадёт и последует просьба о трансфере."
+
+#. {0} = PlusPlaces.WayOut(terms, wage, months).Price
+#: PersonTalks.cs
+msgid "After a warning you can settle it once, for up to ${0}."
+msgstr "После предупреждения это можно один раз уладить, не более чем за ${0}."
+
+#. {0} = PersonNumbers.Long
+#: PersonTalks.cs
+msgid "Contract length: {0} months or more"
+msgstr "Срок контракта: {0} мес. или больше"
+
+#. {0} = ask.LastShort
+#: PersonTalks.cs
+msgid "Contract length: {0} months or less"
+msgstr "Срок контракта: {0} мес. или меньше"
+
+#. {0} = LoanWatch.DateOf(GlobalValues.CurrentDate).AddMonths(PersonNumbers.Lea...
+#: PersonTalks.cs
+msgid "to {0} at most"
+msgstr "не дольше чем до {0}"
+
+#. {0} = length, {1} = PersonNumbers.LengthMore, {2} = price.Wage
+#: PersonWindow.cs
+msgid "{0}  +{1}  ${2} a month"
+msgstr "{0}  +{1}  ${2} в месяц"
+
+#. {0} = length, {1} = price.Wage
+#: PersonWindow.cs
+msgid "{0}  ${1} a month"
+msgstr "{0}  ${1} в месяц"
+
+#. {0} = player.Nick
+#: PlusBids.cs
+msgid "Skip stopped. A club met {0}'s release clause. You have 7 days to offer a new contract."
+msgstr "Пропуск остановлен. Один из клубов готов заплатить отступные за игрока {0}. У вас 7 дней, чтобы предложить новый контракт."
+
+#: PlusBids.cs PlusLoans.cs PlusPlaces.cs StopSkip.cs
+msgid "Open page"
+msgstr "Открыть страницу"
+
+#. {0} = Emails.Link(buyer), {1} = Emails.Link(player), {2} = price
+#: PlusBids.cs
+msgid "{0} met the release clause for {1} with a bid of ${2}. You cannot decline the fee."
+msgstr "{0}: заявка на сумму отступных за игрока {1}, ${2}. Отклонить эту сумму нельзя."
+
+#. {0} = bid.Until
+#: PlusBids.cs
+msgid "Offer a new contract on the player's page before {0}. Without an offer they go."
+msgstr "Предложите новый контракт на странице игрока до {0}. Без предложения игрок уйдёт."
+
+#. {0} = bid.Wage, {1} = PlusPlaces.NameOf(bid.Place)
+#: PlusBids.cs
+msgid "The other club offers ${0} a month ({1})."
+msgstr "Другой клуб предлагает ${0} в месяц ({1})."
+
+#. {0} = bid.Wage, {1} = PlusPlaces.NameOf(bid.Place)
+#: PlusBids.cs
+msgid "The other club offers ${0} a month ({1}). Match the wage and place to keep the player."
+msgstr "Другой клуб предлагает ${0} в месяц ({1}). Чтобы сохранить игрока, дайте такие же зарплату и место."
+
+#. {0} = player.Nick, {1} = bid.Until
+#: PlusBids.cs
+msgid "{0} will compare the two offers on {1}."
+msgstr "{0} сравнит оба предложения {1}."
+
+#. Email
+#. {0} = player.Nick
+#: PlusBids.cs
+msgid "{0} is staying"
+msgstr "{0} остаётся"
+
+#. Email
+#. {0} = player.Nick
+#: PlusBids.cs
+msgid "{0} is leaving"
+msgstr "{0} уходит"
+
+#. Email
+#. {0} = Emails.Link(player)
+#: PlusBids.cs
+msgid "{0} chose your new contract."
+msgstr "Выбор игрока {0}: ваш новый контракт."
+
+#. Email
+#. {0} = Emails.Link(player), {1} = Emails.Link(buyer), {2} = bid.Fee
+#: PlusBids.cs
+msgid "{0} chose {1}. You get ${2} when they move."
+msgstr "Выбор игрока {0}: {1}. При переходе вы получите ${2}."
+
+#. {0} = Emails.Link(player)
+#: PlusBids.cs
+msgid "The move of {0} can no longer go ahead. No release fee was paid."
+msgstr "Переход игрока {0} больше не может состояться. Отступные не выплачены."
+
+#: PlusBids.cs
+msgid "Your contract offer is back in ordinary talks."
+msgstr "Ваше предложение контракта вернулось в обычные переговоры."
+
+#: PlusBids.cs
+msgid "Your contract offer has ended."
+msgstr "Ваше предложение контракта больше не действует."
+
+#. Email
+#. {0} = player.Nick
+#: PlusBids.cs
+msgid "The bid for {0} is closed"
+msgstr "Вопрос о заявке на игрока {0} закрыт"
+
+#: PlusClauses.cs
+msgid "Release clauses"
+msgstr "Отступные"
+
+#: PlusClauses.cs
+msgid "A lower price can save wages. After 90 days a club that bids the price goes straight to the player. You have 7 days to offer a new contract. You can use other clubs' clauses too."
+msgstr "С низкими отступными можно сэкономить на зарплате. Через 90 дней клуб, предложивший эту сумму, обращается прямо к игроку. У вас есть 7 дней, чтобы предложить новый контракт. Вы тоже можете пользоваться отступными в других клубах."
+
+#: PlusClauses.cs
+msgid "Cannot decline"
+msgstr "Нельзя отклонить"
+
+#: PlusClauses.cs
+msgid "No talks with their club"
+msgstr "Клуб не спрашивают"
+
+#: PlusClauses.cs
+msgid "Clause rests"
+msgstr "Отступные на паузе"
+
+#. {0} = bid.Until
+#: PlusClauses.cs
+msgid "Offer a new contract before {0}."
+msgstr "Предложите новый контракт до {0}."
+
+#: PlusContracts.cs
+msgid "This career needs a newer Quality. Quality Plus is resting and its file is unchanged."
+msgstr "Этой карьере нужна более новая версия Quality. Quality Plus на паузе, его файл не изменён."
+
+#: PlusContracts.cs
+msgid "The extra terms in this career are damaged. Quality Plus is resting and its file is unchanged."
+msgstr "Особые условия в этой карьере повреждены. Quality Plus на паузе, его файл не изменён."
+
+#. {0} = ended
+#: PlusContracts.cs
+msgid "Terms of 1 player ended while Quality was off."
+msgid_plural "Terms of {0} players ended while Quality was off."
+msgstr[0] "Пока Quality не работал, прекратились условия {0} игрока."
+msgstr[1] "Пока Quality не работал, прекратились условия {0} игроков."
+msgstr[2] "Пока Quality не работал, прекратились условия {0} игроков."
+
+#. {0} = names
+#: PlusContracts.cs
+msgid "Extra terms ended: {0}. The contract or deal they belonged to is gone."
+msgstr "Особые условия прекращены: {0}. Контракта или сделки, к которым они относились, больше нет."
+
+#: PlusLoans.cs
+msgid "Loan options"
+msgstr "Опции в аренде"
+
+#: PlusLoans.cs
+msgid "A loan can come with a fixed price to buy the player at the end. The option costs a fee that is never returned. A letter asks you 30 days before the end, and without an answer the player goes back. Other clubs can ask for an option on your players too."
+msgstr "Аренда может включать фиксированную цену, по которой игрока можно выкупить в конце. За опцию вносится плата, которая не возвращается. За 30 дней до конца вам придёт письмо с вопросом, и без ответа игрок вернётся обратно. Другие клубы тоже могут просить опцию на ваших игроков."
+
+#. {0} = Emails.Link(buyer), {1} = price, {2} = fee
+#: PlusLoans.cs
+msgid "{0} would also like an option to buy at the end of the loan, for ${1}. They pay ${2} for it, which you keep. You choose on the page for the offer. If you only accept the loan, there is no option."
+msgstr "{0} также хочет опцию выкупа в конце аренды за ${1}. За неё вам платят ${2}, и эти деньги остаются у вас. Выбор делается на странице этого предложения. Если принять только аренду, опции не будет."
+
+#. {0} = Emails.Link(owner), {1} = Emails.Link(player)
+#: PlusLoans.cs
+msgid "{0} won't give an option to buy {1}."
+msgstr "{0} не даёт опцию выкупа игрока {1}."
+
+#. {0} = price, {1} = fee
+#: PlusLoans.cs
+msgid "They agree to an option to buy for ${0}. It costs ${1}, paid with the loan fee."
+msgstr "Клуб согласен на опцию выкупа за ${0}. Она стоит ${1} и оплачивается вместе с платой за аренду."
+
+#. {0} = price, {1} = fee
+#: PlusLoans.cs
+msgid "For an option to buy they want a price of ${0}. It would cost ${1}, paid with the loan fee."
+msgstr "За опцию выкупа клуб хочет цену ${0}. Сама опция будет стоить ${1} и оплачивается вместе с платой за аренду."
+
+#. {0} = price, {1} = fee
+#: PlusLoans.cs
+msgid "They also offer you an option to buy at the end of the loan, for ${0}. It would cost ${1}, paid with the loan fee."
+msgstr "Клуб также предлагает вам опцию выкупа в конце аренды за ${0}. Она будет стоить ${1} и оплачивается вместе с платой за аренду."
+
+#: PlusLoans.cs
+msgid "The player has announced their retirement."
+msgstr "Объявлено о завершении карьеры этого игрока."
+
+#: PlusLoans.cs
+msgid "No club gives an option on its two best players."
+msgstr "Ни один клуб не даёт опцию на двух своих лучших игроков."
+
+#: PlusLoans.cs
+msgid "With Yes they can buy the player on the last day of the loan for this price. They pay you 10% of it on the first day, which you keep. With No they still borrow the player."
+msgstr "При «Да» клуб сможет выкупить игрока в последний день аренды по этой цене. 10% от неё вам платят в первый день, и они остаются у вас. При «Нет» игрока всё равно берут в аренду."
+
+#: PlusLoans.cs
+msgid "With Yes you can buy the player on the last day of the loan for a fixed price. The club says in its answer whether it agrees."
+msgstr "При «Да» вы сможете выкупить игрока в последний день аренды по фиксированной цене. Клуб сообщит в ответе, согласен ли он."
+
+#: PlusLoans.cs
+msgid "Between 100 and 150% of today's market value. Leave it blank to have the club name its price."
+msgstr "От 100 до 150% сегодняшней рыночной цены. Оставьте пустым, чтобы клуб назвал свою цену."
+
+#: PlusLoans.cs
+msgid "Fee for it"
+msgstr "Плата за опцию"
+
+#: PlusLoans.cs
+msgid "10% of the price to buy. It comes on the first day, and you keep it."
+msgstr "10% от цены выкупа. Приходит в первый день и остаётся у вас."
+
+#: PlusLoans.cs
+msgid "10% of the price to buy. You pay it on the first day with the loan fee, from the transfer budget, and never get it back."
+msgstr "10% от цены выкупа. Вы платите это в первый день вместе с платой за аренду из трансферного бюджета, и деньги не возвращаются."
+
+#. {0} = player.Nick
+#: PlusLoans.cs
+msgid "No option to buy {0}"
+msgstr "Опции выкупа больше нет: {0}"
+
+#. {0} = Emails.Link(player), {1} = PlusNumbers.OptionFeeDays
+#: PlusLoans.cs
+msgid "The fee for the option to buy {0} wasn't paid within {1} days of the loan's first day. The loan goes on without it."
+msgstr "Плата за опцию выкупа игрока {0} не внесена за {1} дн. с первого дня аренды. Аренда продолжается без опции."
+
+#. {0} = fee, {1} = Emails.Link(player)
+#: PlusLoans.cs
+msgid "The transfer budget couldn't pay ${0} for the option to buy {1}. The loan goes on without it."
+msgstr "Трансферного бюджета не хватило, чтобы заплатить ${0} за опцию выкупа игрока {1}. Аренда продолжается без опции."
+
+#. {0} = Emails.Link(borrower), {1} = fee, {2} = Emails.Link(player)
+#: PlusLoans.cs
+msgid "{0} couldn't pay ${1} for the option to buy {2}. The loan goes on without it."
+msgstr "{0} не может заплатить ${1} за опцию выкупа игрока {2}. Аренда продолжается без опции."
+
+#. {0} = player.Nick
+#: PlusLoans.cs
+msgid "Option to buy {0}"
+msgstr "Опция выкупа: {0}"
+
+#. Email
+#. {0} = player.Nick
+#: PlusLoans.cs
+msgid "Do you want to buy {0}?"
+msgstr "Хотите выкупить игрока {0}?"
+
+#. Email
+#. {0} = Emails.Link(player), {1} = end, {2} = option.Price
+#: PlusLoans.cs
+msgid "The loan of {0} ends on {1}. You have an option to buy for ${2}."
+msgstr "Аренда игрока {0} заканчивается {1}. У вас есть опция выкупа за ${2}."
+
+#. Email
+#: PlusLoans.cs
+msgid "Without an answer the player goes back. The fee you paid for the option isn't returned."
+msgstr "Без ответа игрок вернётся обратно. Уплаченная за опцию сумма не возвращается."
+
+#. Explanation
+#. {0} = player.Nick, {1} = end
+#: PlusLoans.cs
+msgid "You buy {0} on the last day of the loan, {1}."
+msgstr "Вы выкупаете игрока {0} в последний день аренды, {1}."
+
+#. Explanation
+#. {0} = terms.Option.Price, {1} = PlusNumbers.OptionMonths, {2} = WageFor(player.Contract.Salary)
+#: PlusLoans.cs
+msgid "${0}, then {1} months at ${2} a month"
+msgstr "${0}, затем {1} мес. по ${2} в месяц"
+
+#. Explanation
+#. {0} = price, {1} = player.Nick, {2} = end
+#: PlusLoans.cs
+msgid "You pay ${0} for {1} on the last day of the loan, {2}."
+msgstr "Вы платите ${0} за игрока {1} в последний день аренды, {2}."
+
+#. Explanation
+#. {0} = PlusNumbers.OptionMonths, {1} = WageFor(player.Contract.Salary)
+#: PlusLoans.cs
+msgid "The new contract runs {0} months at ${1} a month, as agreed at the start."
+msgstr "Новый контракт рассчитан на {0} мес. по ${1} в месяц, как было согласовано в начале."
+
+#. Explanation
+#: PlusLoans.cs
+msgid "The money has to be in the transfer budget on that day. Until then you can change your mind."
+msgstr "В этот день деньги должны быть в трансферном бюджете. До тех пор можно передумать."
+
+#. {0} = ledger.TransferBudget
+#: PlusLoans.cs
+msgid "The transfer budget has only ${0} now."
+msgstr "Сейчас в трансферном бюджете только ${0}."
+
+#. {0} = player.Nick
+#: PlusLoans.cs
+msgid "The loan of {0} ends soon, and you have an option to buy. Your inbox has the details."
+msgstr "Аренда игрока {0} скоро закончится, и у вас есть опция выкупа. Подробности во входящих."
+
+#: PlusLoans.cs
+msgid "One of the two clubs no longer exists."
+msgstr "Одного из двух клубов больше не существует."
+
+#: PlusLoans.cs
+msgid "The player is retiring."
+msgstr "Игрок завершает карьеру."
+
+#: PlusLoans.cs
+msgid "The squad has no room."
+msgstr "В составе нет места."
+
+#: PlusLoans.cs
+msgid "The transfer budget is too small."
+msgstr "Трансферный бюджет слишком мал."
+
+#: PlusLoans.cs
+msgid "They decided against it."
+msgstr "Клуб решил этого не делать."
+
+#. {0} = player.Nick
+#: PlusLoans.cs
+msgid "{0} was not bought"
+msgstr "{0}: выкуп не состоялся"
+
+#. {0} = Emails.Link(player)
+#: PlusLoans.cs
+msgid "You couldn't buy {0} at the end of the loan, so the loan ends as usual."
+msgstr "Вам не удалось выкупить игрока {0} в конце аренды, поэтому аренда заканчивается как обычно."
+
+#. {0} = Emails.Link(player)
+#: PlusLoans.cs
+msgid "The other club didn't use its option to buy {0}, so the loan ends as usual."
+msgstr "Другой клуб не воспользовался опцией выкупа игрока {0}, поэтому аренда заканчивается как обычно."
+
+#: PlusLoans.cs
+msgid "The game refused the contract."
+msgstr "Игра отклонила контракт."
+
+#. {0} = player.Nick
+#: PlusLoans.cs
+msgid "{0} bought after the loan"
+msgstr "Выкуп после аренды: {0}"
+
+#. {0} = player.Nick
+#: PlusLoans.cs
+msgid "{0} sold after the loan"
+msgstr "Продажа после аренды: {0}"
+
+#. {0} = player.Nick
+#: PlusLoans.cs
+msgid "{0} stays with you"
+msgstr "{0} остаётся у вас"
+
+#. {0} = Emails.Link(player), {1} = Emails.Link(owner), {2} = price, {3} = PlusNumbers.OptionMonths, {4} = player.Contract.Salary
+#: PlusLoans.cs
+msgid "You bought {0} from {1} for ${2}. The new contract runs {3} months at ${4} a month."
+msgstr "Вы выкупили игрока {0} у клуба {1} за ${2}. Новый контракт рассчитан на {3} мес. по ${4} в месяц."
+
+#. {0} = player.Nick
+#: PlusLoans.cs
+msgid "{0} was bought"
+msgstr "{0}: выкуп состоялся"
+
+#. {0} = Emails.Link(borrower), {1} = Emails.Link(player), {2} = price
+#: PlusLoans.cs
+msgid "{0} used the option to buy {1} at the end of the loan. You get ${2}."
+msgstr "{0} использует опцию выкупа игрока {1} в конце аренды. Вы получаете ${2}."
+
+#: PlusPlaces.cs
+msgid "Promised places"
+msgstr "Обещанные места"
+
+#: PlusPlaces.cs
+msgid "Each new contract promises a place in the team. A better place than the player expects lowers the asked wage, a worse one raises it. Quality counts the maps they play, and they warn you before a promise is broken."
+msgstr "Каждый новый контракт обещает место в команде. Место лучше ожидаемого снижает запрашиваемую зарплату, место хуже — повышает. Quality считает сыгранные игроком карты, и перед нарушением обещания вы получите предупреждение."
+
+#: PlusPlaces.cs
+msgid "No promise"
+msgstr "Без обещаний"
+
+#: PlusPlaces.cs
+msgid "a place in the starting five"
+msgstr "место в стартовой пятёрке"
+
+#: PlusPlaces.cs
+msgid "a place in the rotation"
+msgstr "место в ротации"
+
+#. {0} = PlaceInWords(place), {1} = maps.Of, {2} = maps.Played, {3} = ShareOf(place)
+#: PlusPlaces.cs
+msgid "You promised me {0}. I could have played {1} maps in the last 8 weeks, and I played {2}. It should be {3}%."
+msgstr "Вы обещали мне {0}. Из возможных карт за последние 8 недель ({1}) на моём счету {2}. Должно быть {3}%."
+
+#. {0} = until
+#: PlusPlaces.cs
+msgid "Only maps from today count. If you haven't put it right by {0}, my release clause falls by a quarter."
+msgstr "Считаются только карты с сегодняшнего дня. Если вы не исправите это до {0}, мои отступные снизятся на четверть."
+
+#. {0} = until
+#: PlusPlaces.cs
+msgid "I will look at it again on {0}, and only maps from today on will count. If nothing has changed by then, I will want to leave."
+msgstr "Я вернусь к этому {0}, и считаться будут только карты с сегодняшнего дня. Если к тому времени ничего не изменится, я захочу уйти."
+
+#. {0} = way.Price
+#: PlusPlaces.cs
+msgid "If you can't keep your word, pay me ${0} and I will settle for the rotation."
+msgstr "Если вы не можете сдержать слово, заплатите мне ${0}, и я соглашусь на ротацию."
+
+#. {0} = way.Price
+#: PlusPlaces.cs
+msgid "If you can't keep your word, pay me ${0} and we forget the promise."
+msgstr "Если вы не можете сдержать слово, заплатите мне ${0}, и забудем об обещании."
+
+#. Email
+#. {0} = player.Nick
+#: PlusPlaces.cs
+msgid "{0}: you promised me more maps"
+msgstr "{0}: вы обещали мне больше карт"
+
+#. {0} = PlaceInWords(place), {1} = maps.Played, {2} = maps.Of
+#: PlusPlaces.cs
+msgid "You promised me {0}. I played {1} of {2} maps since I warned you. You broke your word."
+msgstr "Вы обещали мне {0}. С момента моего предупреждения на моём счету карт: {1} из {2}. Вы не сдержали слово."
+
+#. {0} = terms.Clause.Amount
+#: PlusPlaces.cs
+msgid "My release clause is now ${0}."
+msgstr "Мои отступные теперь ${0}."
+
+#: PlusPlaces.cs
+msgid "I want to leave the club."
+msgstr "Я хочу уйти из клуба."
+
+#. Email
+#. {0} = player.Nick
+#: PlusPlaces.cs
+msgid "{0}: you broke your promise"
+msgstr "{0}: вы нарушили обещание"
+
+#: PlusPlaces.cs
+msgid "a promised place is about to be broken. Your inbox has the details."
+msgstr "обещание о месте вот-вот будет нарушено. Подробности во входящих."
+
+#. Explanation
+#. {0} = way.Price
+#: PlusPlaces.cs
+msgid "End the promise for ${0}"
+msgstr "Отменить обещание за ${0}"
+
+#. Explanation
+#. {0} = way.Price
+#: PlusPlaces.cs
+msgid "Agree on the rotation for ${0}"
+msgstr "Договориться о ротации за ${0}"
+
+#. Explanation
+#. {0} = player.Nick
+#: PlusPlaces.cs
+msgid "{0} gives up the promise."
+msgstr "{0} отказывается от обещания."
+
+#. Explanation
+#. {0} = player.Nick, {1} = PlusNumbers.RotationMaps
+#: PlusPlaces.cs
+msgid "{0} settles for the rotation, {1}% of the maps."
+msgstr "{0} соглашается на ротацию, {1}% карт."
+
+#. Explanation
+#. {0} = price
+#: PlusPlaces.cs
+msgid "You pay ${0} from the operating budget. This works once per contract."
+msgstr "Вы платите ${0} из операционного бюджета. Это можно сделать один раз за контракт."
+
+#. Explanation
+#: PlusPlaces.cs
+msgid "That is one month's wage, or what the lower place would have cost for the months left if that is more."
+msgstr "Это зарплата за месяц или, если больше, то, во что обошлось бы место ниже за оставшиеся месяцы."
+
+#. Button, at most 28 letters
+#: PlusPlaces.cs
+msgid "Pay"
+msgstr "Заплатить"
+
+#: PlusPlaces.cs
+msgid "The operating budget can't pay this."
+msgstr "Операционному бюджету это не по силам."
+
+#: PlusStars.cs
+msgid "Stars choose their club"
+msgstr "Звёзды выбирают клуб"
+
+#: PlusStars.cs
+msgid "One of the world's 250 best players only joins if your club isn't much weaker than theirs. No wage changes that. Your scout tells you before you bid."
+msgstr "Игрок из 250 лучших в мире придёт, только если ваш клуб не намного слабее его нынешнего. Никакая зарплата этого не изменит. Скаут скажет вам об этом до заявки."
+
+#. {0} = mate.Nick
+#: PlusStars.cs
+msgid "Would consider us with a clause and {0} in the five."
+msgstr "Думаю, к нам пойдёт, если будут отступные и {0} в пятёрке."
+
+#: PlusStars.cs
+msgid "I'm not sure they would come to a club of our rank."
+msgstr "Не уверен, что игрок согласится перейти в клуб нашего ранга."
+
+#: PlusStars.cs
+msgid "I don't think they would come to a club of our rank."
+msgstr "Не думаю, что игрок согласится перейти в клуб нашего ранга."
+
+#: PlusTerms.cs
+msgid "Paid once, on the first day, from the operating budget. It stays with the player, even if you sell. The longer the contract, the less it counts for each month."
+msgstr "Выплачивается один раз, в первый день, из операционного бюджета. Остаётся у игрока, даже если вы его продадите. Чем длиннее контракт, тем меньше он весит в каждом месяце."
+
+#: PlusTerms.cs
+msgid "Paid once, on the first day"
+msgstr "Выплачивается один раз, в первый день"
+
+#: PlusTerms.cs
+msgid "Paid the same day from the operating budget, which can go below zero. Everyone whose contract had it when the tournament started gets it, played or not. Only titles of the team they signed for count, the main team or the academy. It counts most at a club in the top 10, and hardly at all below #30."
+msgstr "Выплачивается в тот же день из операционного бюджета, который может уйти в минус. Получают все, у кого этот бонус был в контракте на старте турнира, неважно, играли они или нет. Считаются только титулы той команды, в которую игрок подписан: основной или академии. Больше всего он значит в клубе из топ-10 и почти ничего не значит ниже #30."
+
+#: PlusTerms.cs
+msgid "Only if the team wins"
+msgstr "Только если команда победит"
+
+#. {0} = TitleFor(TournamentType.Major, sum), {1} = TitleFor(TournamentType.T2, sum)
+#: PlusTerms.cs
+msgid "Only if the team wins. Major ${0}, tier 2 ${1}"
+msgstr "Только если команда победит. Мейджор ${0}, тир 2 ${1}"
+
+#. {0} = person.Nick
+#: PlusTerms.cs
+msgid "Signing bonus for {0}"
+msgstr "Бонус за подпись: {0}"
+
+#. {0} = person.Nick, {1} = tournament.Name
+#: PlusTerms.cs
+msgid "Title bonus for {0}, {1}"
+msgstr "Бонус за титул: {0}, {1}"
+
+#. {0} = tournament.Name, {1} = paid
+#: PlusTerms.cs
+msgid "{0} won. Title bonuses paid: ${1}."
+msgstr "{0}: победа. Выплачено бонусов за титул: ${1}."
+
+#: QualityPlus.cs
+msgid "Quality Plus"
+msgstr "Quality Plus"
+
+#. Name of a page in the menu, at most 22 letters
+#: QualityPlus.cs
+msgid "Settings"
+msgstr "Настройки"
+
+#. Explanation
+#: QualityPlus.cs
+msgid "Quality Plus changes how a career plays. Choose the parts you want on their own pages."
+msgstr "Quality Plus меняет то, как играется карьера. Выберите нужные части на их страницах."
+
+#. Name of a page in the menu, at most 22 letters
+#: QualityPlus.cs
+msgid "QP Contracts"
+msgstr "QP Контракты"
+
+#. Explanation
+#: QualityPlus.cs
+msgid "Contract talks with a player open on their own page, with the parts you switch on here. Quality Plus has to be on too."
+msgstr "Переговоры о контракте с игроком открываются на отдельной странице, с теми частями, что вы включите здесь. Quality Plus тоже должен быть включён."
+
+#. Heading
+#: QualityPlus.cs
+msgid "Who joins you"
+msgstr "Кто к вам придёт"
+
+#. Explanation
+#: QualityPlus.cs
+msgid "A part you switch off rests, and the game's contracts and wages go on. Bonuses already offered or agreed are still paid, and agreed options to buy go on."
+msgstr "Выключенная часть встаёт на паузу, а контракты и зарплаты самой игры действуют дальше. Уже предложенные или согласованные бонусы всё равно выплачиваются, а согласованные опции выкупа действуют дальше."
+
+#: QualityPlus.cs
+msgid "Quality Plus is off until you restart the game, because of an error. Changes to extra terms since your last save are lost."
+msgstr "Quality Plus выключен до перезапуска игры из-за ошибки. Изменения особых условий после последнего сохранения потеряны."
+
+#: QualityPlus.cs
+msgid "Quality Plus is off until you restart the game. A game function it needs is unavailable. Your data is safe."
+msgstr "Quality Plus выключен до перезапуска игры. Нужная ему функция игры недоступна. Ваши данные в безопасности."
+
+#. Explanation
+#: QualityPlus.cs
+msgid "From today, new contracts can have extra terms. Contracts you already have stay as they are."
+msgstr "С сегодняшнего дня в новых контрактах могут быть особые условия. Уже имеющиеся контракты остаются как есть."
+
+#. Explanation
+#: QualityPlus.cs
+msgid "Choose the terms you want to offer on the page QP Contracts."
+msgstr "Выберите условия, которые хотите предлагать, на странице «QP Контракты»."
+
+#. Explanation
+#. {0} = count
+#: QualityPlus.cs
+msgid "1 contract with terms will rest."
+msgid_plural "{0} contracts with terms will rest."
+msgstr[0] "{0} контракт с условиями встанет на паузу."
+msgstr[1] "{0} контракта с условиями встанут на паузу."
+msgstr[2] "{0} контрактов с условиями встанут на паузу."
+
+#. Explanation
+#: QualityPlus.cs
+msgid "Wages, lengths, fees paid and confirmed moves stay as agreed."
+msgstr "Зарплаты, сроки, уплаченные суммы и подтверждённые переходы остаются в силе."
+
+#. Explanation
+#. {0} = options
+#: QualityPlus.cs
+msgid "1 loan has an option to buy. It is over if the loan ends while this is off, or if its fee isn't paid within 2 days of the loan's first day."
+msgid_plural "{0} loans have an option to buy. An option is over if the loan ends while this is off, or if its fee isn't paid within 2 days of the loan's first day."
+msgstr[0] "{0} аренда с опцией выкупа. Опция пропадёт, если аренда закончится, пока это выключено, или если плату за неё не внести за 2 дня с первого дня аренды."
+msgstr[1] "{0} аренды с опцией выкупа. Опция пропадёт, если аренда закончится, пока это выключено, или если плату за неё не внести за 2 дня с первого дня аренды."
+msgstr[2] "{0} аренд с опцией выкупа. Опция пропадёт, если аренда закончится, пока это выключено, или если плату за неё не внести за 2 дня с первого дня аренды."
+
+#. Button, at most 28 letters
+#: QualityPlus.cs
+msgid "Switch on"
+msgstr "Включить"
+
+#. Button, at most 28 letters
+#: QualityPlus.cs
+msgid "Switch off"
+msgstr "Выключить"
 
 #. Explanation
 #: Roster.cs
@@ -5922,14 +8386,6 @@ msgid "no seat after the loan, which ends on {0}"
 msgstr "нет места после аренды, которая заканчивается {0}"
 
 #: StopSkip.cs
-msgid "Skip stopped"
-msgstr "Пропуск остановлен"
-
-#: StopSkip.cs
-msgid "Open page"
-msgstr "Открыть страницу"
-
-#: StopSkip.cs
 msgid "Show all"
 msgstr "Показать все"
 
@@ -6001,11 +8457,6 @@ msgstr "Сделано за вас: {0}"
 #: Summary.cs
 msgid "{0} to {1}, {2}."
 msgstr "{0} – {1}, {2}."
-
-#. {0} = Amount(before), {1} = Amount(after)
-#: Summary.cs
-msgid "{0} to {1}"
-msgstr "с {0} до {1}"
 
 #. Explanation
 #: Summary.cs
@@ -7618,6 +10069,26 @@ msgstr "Отвечать за меня на самые простые запро
 msgid "Quick setup"
 msgstr "Быстрая настройка"
 
+#. Title of a window
+#: Welcome.cs
+msgid "New: Quality Plus"
+msgstr "Новое: Quality Plus"
+
+#. Explanation
+#: Welcome.cs
+msgid "Quality now has a second mod inside it. Quality Plus changes how the game plays, starting with contracts: release clauses, bonuses, promised places and loans with an option to buy. Players can also have a character of their own."
+msgstr "Теперь внутри Quality есть второй мод. Quality Plus меняет саму игру, начиная с контрактов: отступные, бонусы, обещанные места и аренда с правом выкупа. А ещё у игроков может быть свой характер."
+
+#. Explanation
+#: Welcome.cs
+msgid "It is off, and your career is unchanged. You find it under Settings, Quality, Quality Plus."
+msgstr "Он выключен, и ваша карьера не изменилась. Вы найдёте его в разделе «Настройки», Quality, Quality Plus."
+
+#. Button, at most 28 letters
+#: Welcome.cs
+msgid "Show me"
+msgstr "Показать"
+
 #. Explanation
 #: Welcome.cs
 msgid "Quality can answer routine prompts for you when you press Continue or skip, and it adds ratings, statistics and new pages. It answers nothing until you choose it. You find everything under Settings, then Quality."
@@ -7657,6 +10128,16 @@ msgstr "Спрашивать меня"
 #: Welcome.cs
 msgid "Changes nothing. You still get every prompt, and can choose answers later."
 msgstr "Ничего не меняет. Вы по-прежнему получаете все запросы и можете выбрать ответы позже."
+
+#. Option in the menu
+#: Welcome.cs
+msgid "Want the game itself to change?"
+msgstr "Хотите изменить саму игру?"
+
+#. Explanation under an option
+#: Welcome.cs
+msgid "Quality Plus is a second mod inside Quality. It adds release clauses, bonuses, promises and options to buy to contracts, and can give each player a character. It is off until you switch it on, under Settings, Quality, Quality Plus."
+msgstr "Quality Plus — второй мод внутри Quality. Он добавляет в контракты отступные, бонусы, обещания и право выкупа и может дать каждому игроку характер. Он выключен, пока вы его не включите: «Настройки», Quality, Quality Plus."
 
 #: WinChance.cs
 msgid "Team power"

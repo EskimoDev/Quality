@@ -1,4 +1,7 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
 using HarmonyLib;
 
 namespace QualityLib;
@@ -22,6 +25,29 @@ public static class OfferPages
     {
         (_page, _isOn) = (page, isOn);
         Plugin.Need(Mark("offers on their own page"), typeof(NewOfferPagePatch), typeof(OfferReplyPagePatch), typeof(TransferFormTakenPatch));
+    }
+
+    /// <summary>
+    /// The player has sent something from the page, also after a question of the game's: a bid, a price of their own, or a yes to a bid. It comes with
+    /// the offer the game goes on with. Automatic replies aren't raised.
+    /// </summary>
+    public static event Action<OfferWindow, ContractOffer>? Sent
+    {
+        add { Plugin.Need(Mark("offers on their own page"), typeof(OfferSentPatch), typeof(OfferAcceptedPatch)); _sent += value; }
+        remove => _sent -= value;
+    }
+    private static Action<OfferWindow, ContractOffer>? _sent;
+
+    /// <summary>True if the game could be changed for <see cref="Sent"/>. Check after subscribing.</summary>
+    public static bool CanWatchSent => Plugin.IsAttached(typeof(OfferSentPatch)) && Plugin.IsAttached(typeof(OfferAcceptedPatch));
+
+    /// <param name="accepted">The bid that was agreed to, or null to look for the new one.</param>
+    internal static void HasSent(ContractOffer? accepted)
+    {
+        if (_sent == null || Offers.IsSettling || OfferWindow.Current is not { } form || _asked is not { } asked) return;
+        var offer = accepted ?? DataOffers.TransferOffers.Snapshot().LastOrDefault(o => o.UserId == asked.PlayerId && o._isActiveNegolations);
+        if (offer == null || offer.UserId != asked.PlayerId || accepted != null && !DataOffers.ContractTransfers.Contains(accepted)) return;
+        _sent(form, offer);
     }
 
     /// <summary>
@@ -114,6 +140,33 @@ internal static class NewOfferPagePatch
 {
     private static bool Prefix(DataUser player, PlayerTransferWindow window) =>
         window == null || !OfferPages.TakeOver(player, null, creator => creator.ShowTransferOffer(player, window));
+}
+
+/// <summary>The game's Send ends in one of these for a new bid, for another one in the same talks and for a price of your own.</summary>
+[HarmonyPatch]
+internal static class OfferSentPatch
+{
+    private static IEnumerable<MethodBase> TargetMethods() => new[]
+    {
+        nameof(ContractEngine.CreateTransferOffer), nameof(ContractEngine.SendAgainTransferOffer), nameof(ContractEngine.SendUserCounterTransferOfferAsSeller),
+    }.Select(name => AccessTools.Method(typeof(ContractEngine), name));
+
+    private static void Postfix()
+    {
+        try { OfferPages.HasSent(null); }
+        catch (Exception e) { Plugin.Logger.LogError($"Could not note an offer sent from its page: {e}"); }
+    }
+}
+
+/// <summary>A yes to their bid.</summary>
+[HarmonyPatch(typeof(ContractEngine), nameof(ContractEngine.AddToTransfer))]
+internal static class OfferAcceptedPatch
+{
+    private static void Postfix(ContractOffer offer)
+    {
+        try { if (offer != null) OfferPages.HasSent(offer); }
+        catch (Exception e) { Plugin.Logger.LogError($"Could not note a bid accepted on its page: {e}"); }
+    }
 }
 
 [HarmonyPatch(typeof(PopupCreator), nameof(PopupCreator.ShowOfferForEditTransfer))]

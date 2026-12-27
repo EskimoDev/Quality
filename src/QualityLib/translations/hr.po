@@ -91,6 +91,10 @@ msgstr "Izađi bez spremanja"
 msgid "You lose everything since the last save that worked."
 msgstr "Gubiš sve od zadnjeg uspješnog spremanja."
 
+#: BuyoutPages.cs
+msgid "roster buyouts on their own page"
+msgstr "otkup sastava na vlastitoj stranici"
+
 #: Career.cs
 msgid "ranking points"
 msgstr "bodovi na ljestvici"
@@ -98,6 +102,11 @@ msgstr "bodovi na ljestvici"
 #: Career.cs
 msgid "invitations to every tournament"
 msgstr "pozivnice na sve turnire"
+
+#. {0} = kept
+#: CareerData.cs
+msgid "A mod's data in this career could not be read, so it starts empty. The old file is kept as {0}."
+msgstr "Podatke jednog moda u ovoj karijeri nije bilo moguće pročitati, pa počinje bez njih. Stara datoteka sačuvana je kao {0}."
 
 #. {0} = file
 #: CareerData.cs
@@ -314,6 +323,10 @@ msgstr "Tvoja ponuda je zatvorena: {0}"
 msgid "The contract of {0} ended before the club answered your offer. The offer is closed, and the player is a free agent now."
 msgstr "{0}: ugovor je istekao prije nego što je klub odgovorio na tvoju ponudu. Ponuda je zatvorena, a igrač je sada slobodan."
 
+#: ContractForm.cs
+msgid "contract talks on their own page"
+msgstr "pregovori o ugovoru na zasebnoj stranici"
+
 #: ContractRenewals.cs
 msgid "Player"
 msgstr "Igrač"
@@ -442,6 +455,61 @@ msgstr "vijesti o transferima jednom tjedno"
 #: Emails.cs
 msgid "transfer news about chosen clubs"
 msgstr "vijesti o transferima odabranih klubova"
+
+#. Explanation under an option
+#: Feedback.cs MenuWindow.cs
+msgid "Send feedback"
+msgstr "Pošalji dojmove"
+
+#: Feedback.cs
+msgid "What works well, and what doesn't?"
+msgstr "Što radi dobro, a što ne?"
+
+#: Feedback.cs
+msgid "Quality's thread on Discord"
+msgstr "Nit moda Quality na Discordu"
+
+#: Feedback.cs
+msgid "In the mods section of the official Esports Manager 2026 Discord."
+msgstr "U odjeljku za modove na službenom Discordu igre Esports Manager 2026."
+
+#: Feedback.cs
+msgid "Open thread"
+msgstr "Otvori nit"
+
+#: Feedback.cs
+msgid "Not on that Discord yet?"
+msgstr "Još nisi na tom Discordu?"
+
+#: Feedback.cs
+msgid "Join first, then open the thread."
+msgstr "Prvo se pridruži, a zatim otvori nit."
+
+#: Feedback.cs
+msgid "Join the Discord"
+msgstr "Pridruži se Discordu"
+
+#: Feedback.cs
+msgid "Nexus Mods"
+msgstr "Nexus Mods"
+
+#: Feedback.cs
+msgid "No Discord? Leave a comment on Quality's page."
+msgstr "Nemaš Discord? Ostavi komentar na stranici moda Quality."
+
+#: Feedback.cs
+msgid "Open Nexus"
+msgstr "Otvori Nexus"
+
+#. Explanation under an option
+#: Feedback.cs
+msgid "Opens in your browser. Nothing is sent from the game."
+msgstr "Otvara se u tvom pregledniku. Igra ništa ne šalje."
+
+#. Explanation under an option
+#: Feedback.cs MenuWindow.cs
+msgid "Close"
+msgstr "Zatvori"
 
 #. {0} = string.Join(T(" and "), mods), {1} = Plugin.Version
 #: GameCheck.cs
@@ -779,6 +847,10 @@ msgstr "Glavni sastav prijavljen na turnir: {0}"
 msgid "exact contract dates after loans"
 msgstr "točni datumi ugovora nakon posudbi"
 
+#: LoanEnds.cs
+msgid "the last day of a loan"
+msgstr "zadnji dan posudbe"
+
 #: MailBadge.cs
 msgid "the mail badge"
 msgstr "značka na pošti"
@@ -1054,11 +1126,6 @@ msgstr "isticanje u lijevom izborniku"
 
 #. Explanation under an option
 #: MenuWindow.cs
-msgid "Close"
-msgstr "Zatvori"
-
-#. Explanation under an option
-#: MenuWindow.cs
 msgid "Reset page"
 msgstr "Poništi stranicu"
 
@@ -1243,8 +1310,24 @@ msgid "offers always accepted"
 msgstr "ponude se uvijek prihvaćaju"
 
 #: Negotiations.cs
+msgid "binding transfer prices"
+msgstr "obvezujuće cijene transfera"
+
+#: Negotiations.cs
 msgid "sponsors always sign"
 msgstr "sponzori uvijek potpisuju"
+
+#: Negotiations.cs
+msgid "extra terms in contract talks"
+msgstr "dodatni uvjeti u pregovorima o ugovoru"
+
+#: Negotiations.cs
+msgid "players who turn down a contract"
+msgstr "igrači koji odbijaju ugovor"
+
+#: Negotiations.cs
+msgid "the scout's advice before a bid"
+msgstr "savjet skauta prije ponude"
 
 #: NewsEmails.cs
 msgid "news as articles"
@@ -1257,6 +1340,14 @@ msgstr "ponude na vlastitoj stranici"
 #: Offers.cs
 msgid "transfers and contracts"
 msgstr "transferi i ugovori"
+
+#: Offers.cs
+msgid "answers to your bids"
+msgstr "odgovori na tvoje ponude"
+
+#: Offers.cs
+msgid "incoming transfer bids"
+msgstr "pristigle ponude za transfer"
 
 #. {0} = offer.Price, {1} = name
 #: Offers.cs
@@ -1495,6 +1586,10 @@ msgstr "Najavljen odlazak u mirovinu, odlazi {0}"
 #: RetiringNotice.cs
 msgid "Has announced retirement"
 msgstr "Najavljen odlazak u mirovinu"
+
+#: RosterBuyouts.cs
+msgid "roster buyouts"
+msgstr "otkup sastava"
 
 #: ScoutReports.cs
 msgid "what the scout reports on"

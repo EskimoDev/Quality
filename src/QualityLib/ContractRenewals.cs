@@ -104,6 +104,12 @@ public sealed class ContractRenewals
     /// <summary>Why this person can't get an offer on these terms, or null. The game's window turns down a wage over the limit, so it isn't lowered here either.</summary>
     public string? WhyNot(Member member, Terms terms) => member.Blocked ?? WhyNot(Wage(member, terms), _wageLimit);
 
+    /// <summary>
+    /// Why the game's own page can't offer this person a contract now, or null. Unlike in <see cref="Member.Blocked"/>, your promise of a new contract
+    /// is no reason, as an offer is how you keep it.
+    /// </summary>
+    public string? WhyNotAlone(Member member) => _entries.TryGetValue(member.Id, out var entry) ? Blocked(entry.Person, entry.TeamId, alone: true) : member.Blocked;
+
     private static string? WhyNot(int wage, int limit) => wage == 0 ? T("The offer would be $0") : wage > limit ? T("Over the wage limit") : null;
 
     /// <summary>What the wage rule comes to.</summary>
@@ -205,7 +211,8 @@ public sealed class ContractRenewals
     // The game keeps wages as 32-bit fractions. One close to the highest whole number comes back negative.
     private static int WageLimit() => (int)Math.Clamp(2L * DataFinances.WageBudget, 0, 1_000_000_000);
 
-    private static string? Blocked(DataUser person, string teamId)
+    /// <param name="alone">For an offer to this one person, which a promise doesn't stand in the way of.</param>
+    private static string? Blocked(DataUser person, string teamId, bool alone = false)
     {
         if (person.TeamId != teamId || !DataTeam.IsOwnedByUser(teamId)) return T("Outside your club");
         if (ContractEngine.IsOnLoan(person)) return T("On loan");
@@ -214,7 +221,7 @@ public sealed class ContractRenewals
         if (DataOffers.HasActiveNegotiations(person)) return T("Already in talks");
         if (IsBanned(DataOffers.BanTeams, teamId) || IsBanned(DataOffers.BanPlayers, person.Id)) return T("Refusal cooldown");
         if (person.Contract is not { IsContract: true }) return T("No current contract");
-        if (DataTalks.GetAllPromisesFromUser(person.Id).Snapshot().Any(p => p.FinishDate.Ticks >= Today.Ticks
+        if (!alone && DataTalks.GetAllPromisesFromUser(person.Id).Snapshot().Any(p => p.FinishDate.Ticks >= Today.Ticks
             && p.Subject is DialogSubject.wage_demand or DialogSubject.contract_renewal or DialogSubject.contract_renewal_newcomer)) return T("Contract promise");
 
         if (!ContractEngine.IsContractOfferBlocked(person)) return CanBeEmailed(person) ? null : T("Can't be emailed");

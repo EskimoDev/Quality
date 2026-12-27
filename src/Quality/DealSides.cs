@@ -258,6 +258,7 @@ internal static class DealSides
         var (place, before, mine) = (TeamPage.PlaceOf(club), club.PrevRank, GlobalValues.DataTeam);
         Fact(T("World ranking"), place == 0 ? "-" : before > 0 && before != place ? T($"#{place}, was #{before}") : $"#{place}");
         Fact(T("Ranking points"), T($"{club.ERS:N0}, {mine.Name} {mine.ERS:N0}"));
+        if (!deal.IsSelling && !deal.IsLoan && PersonJoin.Draw(into, deal.Player, y, width, deal.Mine?.IsAcademy == true)) return;
         var players = club.GetMainSquadPlayers().Snapshot().Where(p => p != null && p.MainRole == deal.Player.MainRole).ToList();
         Fact(deal.Player.MainRole == PlayerMainRole.AWPer ? T("AWPers in their main team") : T("Riflers in their main team"), players.Count == 0 ? "-" : Names(players));
         var moves = Deal.LastMoves(club, sold: !deal.IsSelling);

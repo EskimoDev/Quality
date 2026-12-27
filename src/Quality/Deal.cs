@@ -63,7 +63,7 @@ internal sealed class Deal
 
     internal static int? ReadSum(string text) => int.TryParse(string.Concat(text.Where(char.IsDigit)), out var sum) ? sum : null;
 
-    internal static string Money(long sum) => T($"${sum:N0}");
+    internal static string Money(long sum) => sum < 0 ? T($"-${-sum:N0}") : T($"${sum:N0}");
 
     /// <summary>A typed sum with separators, or as it is if it isn't a number.</summary>
     internal static string Grouped(string text) => ReadSum(text) is { } sum ? T($"{sum:N0}") : text;

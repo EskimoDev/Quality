@@ -20,7 +20,29 @@ public static class AcademyRules
     }
     private static Func<bool>? _anyAge;
 
+    /// <summary>
+    /// Return true for a player who may have a contract at the user's academy at any age. Only the age limit in contract offers changes. The button on
+    /// Squad and the players a search finds for the academy stay as they are.
+    /// </summary>
+    public static event Func<DataPlayer, bool>? MayJoin
+    {
+        add
+        {
+            Plugin.Need(Mark("academy at any age"), typeof(AcademyOfferPatch), typeof(AcademyRefusalPatch));
+            _mayJoin += value;
+        }
+        remove => _mayJoin -= value;
+    }
+    private static Func<DataPlayer, bool>? _mayJoin;
+
+    /// <summary>
+    /// The question the button on Squad asks before the academy, which names the promises a move there cancels. Call it before you move someone
+    /// yourself. True if it is open now, and then your action runs after Yes. False if there is nothing to ask, so go on at once.
+    /// </summary>
+    public static bool AskAboutPromises(DataPlayer player, Action move) => AcademyPromises.Ask(player, move);
+
     internal static bool AllowsAnyAge => Ask.Any(_anyAge);
+    internal static bool Allows(DataPlayer player) => AllowsAnyAge || Ask.Any(_mayJoin, player);
 }
 
 /// <summary>CanSendToAcademy is inlined in all three places. Only the age read for this card changes.
@@ -112,7 +134,7 @@ internal static class AcademyOfferPatch
     private static void Prefix(out bool __state)
     {
         __state = Answering;
-        Answering = AcademyRules.AllowsAnyAge;
+        Answering = true;
     }
 
     private static void Finalizer(bool __state) => Answering = __state;
@@ -121,8 +143,8 @@ internal static class AcademyOfferPatch
 [HarmonyPatch(typeof(WillingnessCalculator), nameof(WillingnessCalculator.RefusesAcademyOutright))]
 internal static class AcademyRefusalPatch
 {
-    private static void Postfix(ref bool __result)
+    private static void Postfix(DataPlayer player, ref bool __result)
     {
-        if (AcademyOfferPatch.Answering) __result = false;
+        if (__result && AcademyOfferPatch.Answering && player != null && AcademyRules.Allows(player)) __result = false;
     }
 }

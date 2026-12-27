@@ -14,7 +14,7 @@ using static QualityLib.TestTools.Tests;
 
 namespace QualityLib.TestTools;
 
-/// <summary>Quality's page for an offer, through its own buttons, with the result looked up in the game. Also the market value on the player's page.</summary>
+/// <summary>Quality's page for an offer, through its own buttons, with the result looked up in the game.</summary>
 internal static class DealPageTests
 {
     private const string Mod = "eskimodev.quality", PageName = "eskimodev.quality.offer";
@@ -46,7 +46,6 @@ internal static class DealPageTests
         Add("loan", Loan);
         Add("no scout", NoScout);
         Add("nobody else in the role", NobodyElse);
-        Add("market value on the player's pages", Value);
         Add("a second offer from its email", SecondEmail);
         Add("a second offer from the right-click menu", SecondRightClick);
         Add("the command twice", CommandTwice);
@@ -118,7 +117,7 @@ internal static class DealPageTests
     private static string[] Texts(Component? of) => of == null ? Array.Empty<string>() : of.GetComponentsInChildren<TMP_Text>().Select(t => Regex.Replace(t.text ?? "", "<[^>]+>", "")).ToArray();
     private static bool Says(string text) => Texts(Page).Any(t => t.Contains(text));
     private static void MustSay(string text, string what) => Check(Says(text), $"{what} isn't on the page as \"{text}\": {string.Join(" | ", Texts(Page))}");
-    private static RectTransform? Part(string name) => Page?.GetComponentsInChildren<RectTransform>().FirstOrDefault(r => r.name == name);
+    internal static RectTransform? Part(string name) => Page?.GetComponentsInChildren<RectTransform>().FirstOrDefault(r => r.name == name);
     private static TMP_InputField Fee => Part("Offer fee")?.GetComponent<TMP_InputField>() ?? throw new TestFailed("there is no field for the fee");
     private static OfferWindow Form => OfferWindow.Current ?? throw new TestFailed("no form is open behind the page");
     private static string Money(long sum) => "$" + sum.ToString("N0", Translations.Culture);
@@ -148,7 +147,7 @@ internal static class DealPageTests
 
     private static bool Has(string? names, DataPlayer player) => names?.Split(", ").Contains(player.Nick) == true;
 
-    private static Wait Opened() => Wait.Until(() => ModPages.IsShown && GamePages.Current == PageName && OfferWindow.Current is { Ready: true } && Part("Offer fee") != null, "the page for the offer", 10f);
+    internal static Wait Opened() => Wait.Until(() => ModPages.IsShown && GamePages.Current == PageName && OfferWindow.Current is { Ready: true } && Part("Offer fee") != null, "the page for the offer", 10f);
 
     /// <summary>What the green button of the email does.</summary>
     private static IEnumerable<Wait> Show(PendingOffer offer)
@@ -159,7 +158,7 @@ internal static class DealPageTests
     }
 
     /// <summary>Presses Send, and Yes if the game asks about breaking up the main team.</summary>
-    private static IEnumerable<Wait> Send()
+    internal static IEnumerable<Wait> Send()
     {
         Click("Send");
         if (CoreBreakWarning.IsOpen)
@@ -308,7 +307,7 @@ internal static class DealPageTests
         Same(0, Situation.OpenChats, "open chats after the rule");
     }
 
-    private static IEnumerable<Wait> FromProfile(DataPlayer player)
+    internal static IEnumerable<Wait> FromProfile(DataPlayer player)
     {
         foreach (var wait in PlayerCareerTests.OpenProfile(player)) yield return wait;
         var page = Active<Player>().First(p => p._player?.Id == player.Id);
@@ -747,7 +746,7 @@ internal static class DealPageTests
     private static DataPlayer LoanTarget() => Targets().First(p => p.Contract.EndDate.Ticks > GlobalValues.CurrentDate.AddYears(1).Ticks);
 
     /// <summary>A new offer from the player's page, with Loan chosen.</summary>
-    private static IEnumerable<Wait> ShowLoan(DataPlayer player)
+    internal static IEnumerable<Wait> ShowLoan(DataPlayer player)
     {
         foreach (var wait in FromProfile(player)) yield return wait;
         yield return Opened();
@@ -931,103 +930,5 @@ internal static class DealPageTests
         foreach (var other in mine) other.MainRole = other.Id == player.Id ? PlayerMainRole.Rifler : PlayerMainRole.AWPer;
         foreach (var wait in Show(bid)) yield return wait;
         MustSay("You have no other rifler on the bench or in the academy.", "that nobody else plays the role");
-    }
-
-    // The market value on the player's own pages
-
-    private static IEnumerable<Wait> Value()
-    {
-        // Your own, one the scout can judge, and one they can't, if there is one.
-        var others = Experiments.Players().Where(p => !p.Retired && !p.WillRetire).ToList();
-        var players = new[] { GlobalValues.DataTeam.GetMainSquadPlayers().Snapshot().First(), others.FirstOrDefault(p => MarketValue.Of(p) != null), others.FirstOrDefault(p => MarketValue.Of(p) == null) };
-        foreach (var player in players.Where(p => p != null).Select(p => p!))
-        {
-            foreach (var wait in PlayerCareerTests.OpenProfile(player)) yield return wait;
-            var line = Line(player);
-            var page = PageOf(player);
-            page._transferButton.GetComponentInChildren<Button>(true).onClick.Invoke();
-            yield return Wait.Pause(0.3f);
-            var price = page._transfer.Cast<PlayerTransferWindow>()._priceTxt.text;
-            var expected = price.Contains('?') ? "?" : $"${price}";
-            Same($"Market value  {expected}", line, $"the line on the page of {player.Nick}, whose Transfer tab says {price}");
-            foreach (var wait in PlayerCareerTests.OpenCareer(player, "Rating")) yield return wait;
-            Same(expected, After(PlayerCareerTests.Texts(PlayerCareerTests.Parts("Profile").FirstOrDefault()), "Market value"), $"the market value at the top of the career of {player.Nick}");
-        }
-
-        // Players outside every academy, under contract, whose trophies can be made up. One the scout can judge has the longer line.
-        var fitting = others.Where(p => p.Contract is { IsContract: true } && DataTeams.Get(p.TeamId) is { IsAcademy: false } && PlayerStatsDatabase.Get(p.Id) != null).ToList();
-        SkipIf(fitting.Count == 0, "the game has no trophies of any player");
-        var late = fitting.FirstOrDefault(p => MarketValue.Of(p) != null) ?? fitting[0];
-        var farAway = fitting.OrderByDescending(p => p.Country?.Length ?? 0).First();
-
-        // The page shows the Academy badge for a player under contract whose team is an academy.
-        var cases = (from academy in new[] { false, true }
-                     from retires in new[] { false, true }
-                     from honoured in new[] { false, true }
-                     select (Player: late, academy, retires, honoured)).Append((Player: farAway, academy: true, retires: true, honoured: true));
-        foreach (var (player, academy, retires, honoured) in cases)
-        {
-            var (team, stats) = (DataTeams.Get(player.TeamId), PlayerStatsDatabase.Get(player.Id));
-            var (wasRetiring, honours) = (player.WillRetire, stats._careerHonours);
-            try
-            {
-                team.IsAcademy = academy;
-                player.WillRetire = retires;
-                stats._careerHonours = new();
-                if (honoured) stats._careerHonours.Add(new CareerHonour { TournamentId = "test", TournamentName = "Test Major", LogoKey = "", Year = Seasons.ThisYear, Tier = TournamentType.Major, Place = 1 });
-                foreach (var wait in PlayerCareerTests.OpenProfile(player)) yield return wait;
-                yield return Wait.Pause(0.5f);
-                CheckPlace(player, academy, retires, honoured);
-            }
-            finally
-            {
-                team.IsAcademy = false;
-                player.WillRetire = wasRetiring;
-                stats._careerHonours = honours;
-            }
-        }
-
-        Set(Mod, "MarketValue", false);
-        foreach (var wait in PlayerCareerTests.OpenProfile(late)) yield return wait;
-        Same("", Line(late), "the line with the option off");
-
-        static void CheckPlace(DataPlayer player, bool academy, bool retires, bool honoured)
-        {
-            var (tab, when) = (Tab(player), $"{(retires ? "with" : "without")} the line about retiring, {(honoured ? "with" : "without")} a trophy and {(academy ? "with" : "without")} the Academy badge, for {player.Nick} from {player.Country}");
-            Same(academy, tab._academy.activeInHierarchy, $"whether the game shows the Academy badge {when}");
-            Check(!honoured || tab._honours.gameObject.activeInHierarchy, $"the game shows no trophies {when}");
-            var notice = tab._nowStaffText;
-            var says = notice.isActiveAndEnabled ? notice.text : "";
-            Check(retires ? says.StartsWith("Has announced retirement") && !says.Contains('\n') : says == "", $"the game's label on the page {when} says \"{says}\"");
-            var labels = tab.GetComponentsInChildren<TMP_Text>(true).Where(t => t.name == MarketValue.Name).ToList();
-            Same(1, labels.Count, $"labels for the market value {when}");
-            var words = Written(labels[0]);
-            Check(labels[0].isActiveAndEnabled && words.width > 0f, $"the market value isn't shown {when}");
-            foreach (var other in tab.GetComponentsInChildren<TMP_Text>().Where(t => t.Pointer != labels[0].Pointer && !string.IsNullOrWhiteSpace(t.text)))
-                Check(!words.Overlaps(Written(other)), $"the market value is over \"{other.text}\" {when}");
-            foreach (var gauge in new[] { tab._formImage, tab._healthImage, tab._prImage })
-            {
-                var (low, high) = (gauge.transform.TransformPoint(gauge.rectTransform.rect.min).y, gauge.transform.TransformPoint(gauge.rectTransform.rect.max).y);
-                Check(words.yMax <= low || words.yMin >= high, $"the market value is over {gauge.name} {when}");
-            }
-            // The line across the page is 69 above the middle of the list with the roles, on a screen 1920 wide.
-            var roles = tab._mainRoleDropdown.GetComponent<RectTransform>();
-            Check(words.yMin > roles.TransformPoint(roles.rect.center).y + 72f * roles.lossyScale.y, $"the market value is on the line below it {when}");
-        }
-
-        static Player PageOf(DataPlayer player) => Active<Player>().First(p => p._player?.Id == player.Id);
-
-        static PlayerOverview Tab(DataPlayer player) => PageOf(player)._overview.Cast<PlayerOverview>();
-
-        // Where the letters are on the screen, not the box around them.
-        static Rect Written(TMP_Text text)
-        {
-            text.ForceMeshUpdate();
-            var bounds = text.textBounds;
-            var (low, high) = (text.transform.TransformPoint(bounds.min), text.transform.TransformPoint(bounds.max));
-            return Rect.MinMaxRect(low.x, low.y, high.x, high.y);
-        }
-
-        static string Line(DataPlayer player) => string.Join(" | ", Tab(player).GetComponentsInChildren<TMP_Text>().Where(t => t.name == MarketValue.Name).Select(t => Regex.Replace(t.text, "<[^>]+>", "")));
     }
 }

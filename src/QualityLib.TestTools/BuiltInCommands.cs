@@ -258,8 +258,28 @@ internal static class BuiltInCommands
         }
     }
 
-    private static IEnumerable<Wait> Until(DateTime date)
+    internal static IEnumerable<Wait> Until(DateTime date)
     {
+        var day = DayAdvance.Today;
+        var since = Time.realtimeSinceStartup;
+
+        bool Finished()
+        {
+            var today = DayAdvance.Today;
+            if (today != day) (day, since) = (today, Time.realtimeSinceStartup);
+            else if (Time.realtimeSinceStartup - since >= 180f)
+            {
+                try
+                {
+                    NewYearFacts.Show();
+                    if (!CalendarController.Instance.IsDayInProgress) State();
+                }
+                catch (Exception e) { Print($"Could not read the whole state: {e.Message}"); }
+                Fail($"the date hasn't moved for three minutes on {GlobalValues.CurrentDate.ToString("dd MMM yyyy")}");
+            }
+            return !CalendarController.Instance.IsDayInProgress;
+        }
+
         while (GlobalValues.CurrentDate.Ticks < date.Ticks)
         {
             if (Active<PopupStartDebugMatch>().FirstOrDefault() is { } match)
@@ -273,7 +293,7 @@ internal static class BuiltInCommands
             Situation.Clear();
             Press("LoopContinue"); // On a match day this only opens the match.
             yield return Wait.Pause(0.3f);
-            yield return Wait.Until(() => !CalendarController.Instance.IsDayInProgress, "the day to finish", 600f);
+            yield return Wait.Until(Finished, "the day to finish", 600f);
             if (GlobalValues.CurrentDate.Day == 1) Print(GlobalValues.CurrentDate.ToString("dd MMM yyyy"));
         }
     }

@@ -51,7 +51,7 @@ public static class Hotkeys
             if (MenuWindow.Current is { } menu)
             {
                 _escapeFrame = Time.frameCount;
-                if (IsTyping() || menu.CloseList()) return;
+                if (IsTyping() || menu.CloseList() || menu.CloseFeedback()) return;
                 if (_listener == null) { menu.Close(); return; }
             }
             else if (!IsTyping() && (HomeEditor.Escape() || ModPages.GoBack() || MailWindow.Escape())) { _escapeFrame = Time.frameCount; return; }

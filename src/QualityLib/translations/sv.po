@@ -91,6 +91,10 @@ msgstr "Avsluta utan att spara"
 msgid "You lose everything since the last save that worked."
 msgstr "Du förlorar allt sedan den senaste gången det gick att spara."
 
+#: BuyoutPages.cs
+msgid "roster buyouts on their own page"
+msgstr "trupputköp på en egen sida"
+
 #: Career.cs
 msgid "ranking points"
 msgstr "rankingpoäng"
@@ -98,6 +102,11 @@ msgstr "rankingpoäng"
 #: Career.cs
 msgid "invitations to every tournament"
 msgstr "inbjudningar till alla turneringar"
+
+#. {0} = kept
+#: CareerData.cs
+msgid "A mod's data in this career could not be read, so it starts empty. The old file is kept as {0}."
+msgstr "En mods data i den här karriären kunde inte läsas, så den börjar tom. Den gamla filen sparas som {0}."
 
 #. {0} = file
 #: CareerData.cs
@@ -314,6 +323,10 @@ msgstr "Ditt bud på {0} har förfallit"
 msgid "The contract of {0} ended before the club answered your offer. The offer is closed, and the player is a free agent now."
 msgstr "Kontraktet för {0} gick ut innan klubben svarade på ditt bud. Budet har förfallit och spelaren är nu klubblös."
 
+#: ContractForm.cs
+msgid "contract talks on their own page"
+msgstr "kontraktsförhandlingar på en egen sida"
+
 #: ContractRenewals.cs
 msgid "Player"
 msgstr "Spelare"
@@ -442,6 +455,61 @@ msgstr "transfernyheter en gång i veckan"
 #: Emails.cs
 msgid "transfer news about chosen clubs"
 msgstr "transfernyheter om valda klubbar"
+
+#. Explanation under an option
+#: Feedback.cs MenuWindow.cs
+msgid "Send feedback"
+msgstr "Skicka feedback"
+
+#: Feedback.cs
+msgid "What works well, and what doesn't?"
+msgstr "Vad funkar bra, och vad funkar inte?"
+
+#: Feedback.cs
+msgid "Quality's thread on Discord"
+msgstr "Qualitys tråd på Discord"
+
+#: Feedback.cs
+msgid "In the mods section of the official Esports Manager 2026 Discord."
+msgstr "I moddavdelningen på den officiella Discorden för Esports Manager 2026."
+
+#: Feedback.cs
+msgid "Open thread"
+msgstr "Öppna tråden"
+
+#: Feedback.cs
+msgid "Not on that Discord yet?"
+msgstr "Inte med i den Discorden än?"
+
+#: Feedback.cs
+msgid "Join first, then open the thread."
+msgstr "Gå med först och öppna sedan tråden."
+
+#: Feedback.cs
+msgid "Join the Discord"
+msgstr "Gå med i Discord"
+
+#: Feedback.cs
+msgid "Nexus Mods"
+msgstr "Nexus Mods"
+
+#: Feedback.cs
+msgid "No Discord? Leave a comment on Quality's page."
+msgstr "Har du inte Discord? Lämna en kommentar på Qualitys sida."
+
+#: Feedback.cs
+msgid "Open Nexus"
+msgstr "Öppna Nexus"
+
+#. Explanation under an option
+#: Feedback.cs
+msgid "Opens in your browser. Nothing is sent from the game."
+msgstr "Öppnas i din webbläsare. Spelet skickar ingenting."
+
+#. Explanation under an option
+#: Feedback.cs MenuWindow.cs
+msgid "Close"
+msgstr "Stäng"
 
 #. {0} = string.Join(T(" and "), mods), {1} = Plugin.Version
 #: GameCheck.cs
@@ -777,6 +845,10 @@ msgstr "Anmälde huvudlaget till {0}"
 msgid "exact contract dates after loans"
 msgstr "exakta kontraktsdatum efter lån"
 
+#: LoanEnds.cs
+msgid "the last day of a loan"
+msgstr "sista dagen på ett lån"
+
 #: MailBadge.cs
 msgid "the mail badge"
 msgstr "siffran vid ”Mejl”"
@@ -1049,11 +1121,6 @@ msgstr "markeringen i vänstermenyn"
 
 #. Explanation under an option
 #: MenuWindow.cs
-msgid "Close"
-msgstr "Stäng"
-
-#. Explanation under an option
-#: MenuWindow.cs
 msgid "Reset page"
 msgstr "Återställ sidan"
 
@@ -1237,8 +1304,24 @@ msgid "offers always accepted"
 msgstr "erbjudanden accepteras alltid"
 
 #: Negotiations.cs
+msgid "binding transfer prices"
+msgstr "bindande transferpriser"
+
+#: Negotiations.cs
 msgid "sponsors always sign"
 msgstr "sponsorer skriver alltid på"
+
+#: Negotiations.cs
+msgid "extra terms in contract talks"
+msgstr "extra villkor i kontraktsförhandlingar"
+
+#: Negotiations.cs
+msgid "players who turn down a contract"
+msgstr "spelare som tackar nej till ett kontrakt"
+
+#: Negotiations.cs
+msgid "the scout's advice before a bid"
+msgstr "scoutens råd före ett bud"
 
 #: NewsEmails.cs
 msgid "news as articles"
@@ -1251,6 +1334,14 @@ msgstr "erbjudanden på egen sida"
 #: Offers.cs
 msgid "transfers and contracts"
 msgstr "transfers och kontrakt"
+
+#: Offers.cs
+msgid "answers to your bids"
+msgstr "svar på dina bud"
+
+#: Offers.cs
+msgid "incoming transfer bids"
+msgstr "inkommande transferbud"
 
 #. {0} = offer.Price, {1} = name
 #: Offers.cs
@@ -1489,6 +1580,10 @@ msgstr "Har meddelat sitt karriärslut, slutar den {0}"
 #: RetiringNotice.cs
 msgid "Has announced retirement"
 msgstr "Har meddelat sitt karriärslut"
+
+#: RosterBuyouts.cs
+msgid "roster buyouts"
+msgstr "trupputköp"
 
 #: ScoutReports.cs
 msgid "what the scout reports on"

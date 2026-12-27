@@ -120,16 +120,25 @@ internal static class LoanContractDates
 [HarmonyPatch(typeof(LoanEngine), nameof(LoanEngine.ProcessLoanReturn))]
 internal static class LoanContractReturnPatch
 {
-    private static void Prefix(DataUser? user, out LoanContractDates.Note? __state)
+    // A new contract at the parent club is only a return inside ProcessLoanReturn. Independent of the date fix.
+    [ThreadStatic] internal static IntPtr Returning;
+
+    private static void Prefix(DataUser? user, out (IntPtr Outer, LoanContractDates.Note? Note) __state)
     {
-        __state = null;
-        try { if (LoanContractDates.Active) __state = LoanContractDates.FindReturnNote(user); }
+        __state = (Returning, null);
+        try
+        {
+            Returning = user?.Pointer ?? IntPtr.Zero;
+            if (LoanContractDates.Active) __state.Note = LoanContractDates.FindReturnNote(user);
+        }
         catch (Exception e) { LoanContractDates.Warn(e.Message); }
     }
 
-    private static void Postfix(DataUser user, bool __runOriginal, bool __result, LoanContractDates.Note? __state)
+    private static void Finalizer((IntPtr Outer, LoanContractDates.Note? Note) __state) => Returning = __state.Outer;
+
+    private static void Postfix(DataUser user, bool __runOriginal, bool __result, (IntPtr Outer, LoanContractDates.Note? Note) __state)
     {
-        if (!__runOriginal || __state is not { } note) return;
+        if (!__runOriginal || __state.Note is not { } note) return;
         try
         {
             if (!LoanContractDates.Active) return;

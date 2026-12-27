@@ -58,6 +58,8 @@ DayAdvance.After("my.mod.id", () =>
 
 Events arrive on the next frame, on the main thread, when the game has finished with them. It is safe to change things then. Any events your handler causes wait for the following frame. A day can finish many matches, so keep `MatchFinished` quick.
 
+One event runs sooner. `GameEvents.ContractStarted` runs inside the signing, before a save in the same frame. It can run on the day thread. Only update your own records there. `PreviousStart` and `PreviousOfferId` describe the old contract. On a loan return, `IsLoanReturn` is true and `From` can be empty. After subscribing to `Left` and `Retired`, check `GameEvents.CanTrackContracts` to see if the hooks for contracts, days and saving are in place.
+
 ## Keep data with each career
 
 ```csharp
@@ -80,7 +82,9 @@ Saved.Value.Wins++;
 - **Keep ids, not game objects.** The data is stored as JSON, so save `player.Id` rather than the player.
 - **Make one per mod**, when your mod loads. Ids that differ only in capital letters count as the same id. `Value` throws in the main menu, because no career is open there.
 
-If you rename or remove a property later, old careers still load. Missing values keep their defaults.
+If you rename or remove a property later, old careers still load. Missing values keep their defaults. If a file can't be read at all, the player gets a message, the data starts empty and the old file is kept with `.unreadable` after its name.
+
+Check `GameEvents.IsCareerOpen` before reading `Saved.Value` from a menu. Set `Saved.SaveChanges = false` to leave the file alone even after reading it. This choice lasts until you change it again. The value in memory lasts until the career closes.
 
 ## Do something on a later day
 

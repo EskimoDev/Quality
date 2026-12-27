@@ -91,6 +91,10 @@ msgstr "저장하지 않고 종료"
 msgid "You lose everything since the last save that worked."
 msgstr "마지막으로 성공한 저장 이후의 모든 내용을 잃게 됩니다."
 
+#: BuyoutPages.cs
+msgid "roster buyouts on their own page"
+msgstr "전용 페이지의 로스터 일괄 영입"
+
 #: Career.cs
 msgid "ranking points"
 msgstr "랭킹 포인트"
@@ -98,6 +102,11 @@ msgstr "랭킹 포인트"
 #: Career.cs
 msgid "invitations to every tournament"
 msgstr "모든 대회 초대"
+
+#. {0} = kept
+#: CareerData.cs
+msgid "A mod's data in this career could not be read, so it starts empty. The old file is kept as {0}."
+msgstr "이 커리어에 저장된 모드 데이터를 읽지 못해 빈 상태로 시작합니다. 이전 파일의 보관 이름: {0}"
 
 #. {0} = file
 #: CareerData.cs
@@ -314,6 +323,10 @@ msgstr "{0} 선수에 대한 제안이 종료되었습니다"
 msgid "The contract of {0} ended before the club answered your offer. The offer is closed, and the player is a free agent now."
 msgstr "클럽이 제안에 답하기 전에 {0} 선수의 계약이 끝났습니다. 제안은 종료되었으며, 이 선수는 이제 자유계약 선수입니다."
 
+#: ContractForm.cs
+msgid "contract talks on their own page"
+msgstr "전용 페이지의 계약 협상"
+
 #: ContractRenewals.cs
 msgid "Player"
 msgstr "선수"
@@ -442,6 +455,61 @@ msgstr "주 1회 이적 소식"
 #: Emails.cs
 msgid "transfer news about chosen clubs"
 msgstr "선택한 클럽의 이적 소식"
+
+#. Explanation under an option
+#: Feedback.cs MenuWindow.cs
+msgid "Send feedback"
+msgstr "의견 보내기"
+
+#: Feedback.cs
+msgid "What works well, and what doesn't?"
+msgstr "어떤 점이 좋고, 어떤 점이 아쉬운가요?"
+
+#: Feedback.cs
+msgid "Quality's thread on Discord"
+msgstr "Discord의 Quality 스레드"
+
+#: Feedback.cs
+msgid "In the mods section of the official Esports Manager 2026 Discord."
+msgstr "Esports Manager 2026 공식 Discord의 모드 섹션에 있습니다."
+
+#: Feedback.cs
+msgid "Open thread"
+msgstr "스레드 열기"
+
+#: Feedback.cs
+msgid "Not on that Discord yet?"
+msgstr "아직 그 Discord에 없으신가요?"
+
+#: Feedback.cs
+msgid "Join first, then open the thread."
+msgstr "먼저 참가한 다음 스레드를 여세요."
+
+#: Feedback.cs
+msgid "Join the Discord"
+msgstr "Discord 참가"
+
+#: Feedback.cs
+msgid "Nexus Mods"
+msgstr "Nexus Mods"
+
+#: Feedback.cs
+msgid "No Discord? Leave a comment on Quality's page."
+msgstr "Discord를 안 쓰시나요? Quality 페이지에 댓글을 남겨 주세요."
+
+#: Feedback.cs
+msgid "Open Nexus"
+msgstr "Nexus 열기"
+
+#. Explanation under an option
+#: Feedback.cs
+msgid "Opens in your browser. Nothing is sent from the game."
+msgstr "브라우저에서 열립니다. 게임에서는 아무것도 전송되지 않습니다."
+
+#. Explanation under an option
+#: Feedback.cs MenuWindow.cs
+msgid "Close"
+msgstr "닫기"
 
 #. {0} = string.Join(T(" and "), mods), {1} = Plugin.Version
 #: GameCheck.cs
@@ -775,6 +843,10 @@ msgstr "주전 팀 대회 참가 등록: {0}"
 msgid "exact contract dates after loans"
 msgstr "임대 후 정확한 계약 날짜"
 
+#: LoanEnds.cs
+msgid "the last day of a loan"
+msgstr "임대 마지막 날"
+
 #: MailBadge.cs
 msgid "the mail badge"
 msgstr "메일 배지"
@@ -1044,11 +1116,6 @@ msgstr "왼쪽 메뉴의 강조 표시"
 
 #. Explanation under an option
 #: MenuWindow.cs
-msgid "Close"
-msgstr "닫기"
-
-#. Explanation under an option
-#: MenuWindow.cs
 msgid "Reset page"
 msgstr "페이지 초기화"
 
@@ -1231,8 +1298,24 @@ msgid "offers always accepted"
 msgstr "제안 항상 수락"
 
 #: Negotiations.cs
+msgid "binding transfer prices"
+msgstr "구속력 있는 이적 가격"
+
+#: Negotiations.cs
 msgid "sponsors always sign"
 msgstr "스폰서 항상 계약"
+
+#: Negotiations.cs
+msgid "extra terms in contract talks"
+msgstr "계약 협상의 추가 조건"
+
+#: Negotiations.cs
+msgid "players who turn down a contract"
+msgstr "계약을 거절하는 선수"
+
+#: Negotiations.cs
+msgid "the scout's advice before a bid"
+msgstr "제안 전 스카우트의 조언"
 
 #: NewsEmails.cs
 msgid "news as articles"
@@ -1245,6 +1328,14 @@ msgstr "제안 전용 페이지"
 #: Offers.cs
 msgid "transfers and contracts"
 msgstr "이적 및 계약"
+
+#: Offers.cs
+msgid "answers to your bids"
+msgstr "내 제안에 대한 답변"
+
+#: Offers.cs
+msgid "incoming transfer bids"
+msgstr "들어오는 이적 제안"
 
 #. {0} = offer.Price, {1} = name
 #: Offers.cs
@@ -1483,6 +1574,10 @@ msgstr "은퇴를 발표함, {0} 은퇴 예정"
 #: RetiringNotice.cs
 msgid "Has announced retirement"
 msgstr "은퇴를 발표함"
+
+#: RosterBuyouts.cs
+msgid "roster buyouts"
+msgstr "로스터 일괄 영입"
 
 #: ScoutReports.cs
 msgid "what the scout reports on"

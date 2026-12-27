@@ -10,8 +10,8 @@ internal static class LoanContractDateTests
 {
     internal static void Register()
     {
-        Tests.BuiltIn("native: loans restore exact dates after reload", QualityLib.Plugin.Id, () => WithCleanCareer(ExactDates), fresh: true);
-        Tests.BuiltIn("native: loans keep the game's date outside the fix", QualityLib.Plugin.Id, () => WithCleanCareer(GameDates), fresh: true);
+        Tests.BuiltIn("native: loans restore exact dates after reload", QualityLib.Plugin.Id, () => WithCleanCareer(() => Plain(ExactDates)), fresh: true);
+        Tests.BuiltIn("native: loans keep the game's date outside the fix", QualityLib.Plugin.Id, () => WithCleanCareer(() => Plain(GameDates)), fresh: true);
     }
 
     internal static IEnumerable<Wait> WithCleanCareer(Func<IEnumerable<Wait>> run)
@@ -22,6 +22,18 @@ internal static class LoanContractDateTests
         foreach (var wait in Fresh(null)) yield return wait;
         if (test.Failure is { } failure) throw new TestFailed(failure);
         if (test.Skipped is { } reason) throw new TestSkipped(reason);
+    }
+
+    /// <summary>
+    /// Opens the career once more with Quality Plus off. These tests are about the library, so Quality's own settings stay as they are in this copy.
+    /// They turn the calendar back a few days, and with QP Personality on the career would save characters from the future.
+    /// </summary>
+    private static IEnumerable<Wait> Plain(Func<IEnumerable<Wait>> run)
+    {
+        const string quality = "eskimodev.quality";
+        if (BepInEx.Unity.IL2CPP.IL2CPPChainloader.Instance.Plugins.ContainsKey(quality)) Set(quality, "QualityPlus", false);
+        foreach (var wait in Fresh(null)) yield return wait;
+        foreach (var wait in run()) yield return wait;
     }
 
     private static DateTime LoanDay()

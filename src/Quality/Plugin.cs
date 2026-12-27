@@ -24,7 +24,7 @@ public sealed class Plugin : BasePlugin
         _ = new Modes(Config, () => cheats?.RefreshPoints()); // Before the other pages, so that it is the first in the list.
         TrainingAuto.Bind(Config);
         var options = new Options(Config);
-        options.AddPage(new Welcome(answered, options).AddRow);
+        options.AddPage(new Welcome(answered, Welcome.BindPlusSeen(Config), options).AddRow);
         new ScoutWishes(Config).AddRows();
         new StopSkip(Config).AddRows();
         new Summary(Config).AddRows();
@@ -94,6 +94,7 @@ public sealed class Plugin : BasePlugin
 
         FixChoices();
         Config.ConfigReloaded += (_, _) => FixChoices();
+        QualityPlus.Load(Config);
         OptionTable.Build(Config);
     }
 

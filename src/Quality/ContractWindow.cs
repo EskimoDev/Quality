@@ -33,15 +33,18 @@ internal sealed class ContractWindow
     }
 
     /// <summary>Why this person can't be ticked, as in the window itself.</summary>
-    private static string? WhyNot(DataUser person)
+    internal static string? WhyNot(DataUser person) => WhyNot(person, false);
+
+    /// <param name="alone">For an offer to this person on the page for one, instead of the window.</param>
+    internal static string? WhyNot(DataUser person, bool alone)
     {
         if (GamePages.IsCovered() || Read() is not { } renewals) return NotNow;
         var member = renewals.Members.FirstOrDefault(m => m.Id == person.Id);
-        return member == null ? T("Not on the payroll") : member.Blocked;
+        return member == null ? T("Not on the payroll") : alone ? renewals.WhyNotAlone(member) : member.Blocked;
     }
 
     /// <summary>Squad and Staff show other clubs as well, and the window is only about yours.</summary>
-    private static bool IsOwnTeam()
+    internal static bool IsOwnTeam()
     {
         var page = MainWindows._instance._currentWindow;
         var team = page?.TryCast<SquadWindow>()?._team ?? page?.TryCast<SquadStaffWindow>()?._team;
