@@ -223,6 +223,20 @@ ModMenu.Page("me.mymod", "My mod")
 - **Fix a translation.** They were made by a machine, so there will be mistakes. [It takes a minute and no programming.](https://eskimodev.github.io/Quality/correct-a-translation)
 - **Change the code.** Read [how it works](https://eskimodev.github.io/Quality/how-it-works) and [how to build it](https://eskimodev.github.io/Quality/agents#build). Coding agents start with [AGENTS.md](AGENTS.md).
 
+### 🇷🇺 Играете с Quality на русском?
+
+Нам нужна ваша помощь с переводом! Если вы заметили в моде ошибку, странную фразу или текст, который не помещается на экране, напишите нам. Подойдёт и предложение, как сказать лучше: иногда носителю языка сразу видно то, что мы пропустили.
+
+Что прислать:
+
+- скриншот или сам текст
+- где вы его увидели
+- как, по-вашему, было бы лучше (если есть идея)
+
+[Напишите нам на GitHub](https://github.com/EskimoDev/Quality/issues/new) или нажмите кнопку отправки отзыва в меню Quality.
+
+Если хотите помочь с переводом больше, будем только рады. Большое спасибо всем, кто поможет!
+
 ## Licence
 
 [MIT](LICENSE), so you can use it in your own mods as long as you keep the copyright notice. This is an unofficial fan project, not affiliated with the game's developer, and contains none of the game's code or data files.
