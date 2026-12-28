@@ -142,16 +142,16 @@ internal static class IglWindow
         Person(next, next.MainRole == PlayerMainRole.AWPer ? T("AWPer") : T("Rifler"), 396f);
         Fill(box, CardParts.Line, 24f, 128f, 732f, 2f);
 
-        NativeUi.Say(box, DataStaffs.GetMyStaffByRole(StaffRole.CEO), T($"I'd like {next.Nick} to be IGL from now on."), ours: true).Place(242f, 154f);
+        NativeUi.Say(box, DataStaffs.GetMyStaffByRole(StaffRole.CEO), T($"I'd like {next.Nick} to be IGL from now on."), ours: true).Place(242f, 166f);
         var (sees, hears) = (PersonCharacter.Visible(next.Id), PersonCharacter.Visible(old.Id));
         if (sees)
-            NativeUi.Say(box, next, terms.NewVoice switch { > 0 => T("I'd like that."), 0 => T("I'd do it."), _ => T("I'd do it for 90 days.") }).Place(42f, 254f);
+            NativeUi.Say(box, next, terms.NewVoice switch { > 0 => T("I'd like that."), 0 => T("I'd do it."), _ => T("I'd do it for 90 days.") }).Place(42f, 266f);
         if (hears)
             NativeUi.Say(box, old, terms.Covered || terms.OldVoice < 0 ? T("That's fine. From tomorrow.")
                 : terms.OldVoice > 0 ? T("I'd like to keep the role. If it changes, then in two weeks and for one month's wage.")
-                : T("All right. Give me a week to hand it over."), height: 126f).Place(42f, 354f);
+                : T("All right. Give me a week to hand it over."), height: 126f).Place(42f, 343f);
         if (!sees || !hears)
-            Words(box, terms.Fee > 0 ? T($"Terms: from {from:d MMMM yyyy}, ${terms.Fee:N0}.") : T($"Terms: from {from:d MMMM yyyy}."), 20f, 42f, hears ? 254f : 354f, 696f, 80f);
+            Words(box, terms.Fee > 0 ? T($"Terms: from {from:d MMMM yyyy}, ${terms.Fee:N0}.") : T($"Terms: from {from:d MMMM yyyy}."), 20f, 42f, hears ? 266f : 366f, 696f, 80f);
 
         NativeUi.Answer(box, T("Leave it as it is"), T("Nothing changes."), window.Close, ButtonColor.Red).Place(812f, 244f);
         NativeUi.Answer(box, T("Agree"), terms.Fee > 0 ? T($"From {from:d MMMM yyyy}. ${terms.Fee:N0} on the day of the change.") : T($"From {from:d MMMM yyyy}. Nothing to pay."), () =>

@@ -52,7 +52,7 @@ internal static class TranslationTests
         TestCommands.Print($"the game is in {Translations.Language}");
     }
 
-    private static IEnumerable<Wait> Choose(string code)
+    internal static IEnumerable<Wait> Choose(string code)
     {
         var locales = LocalizationSettings.AvailableLocales.Locales;
         for (var i = 0; i < locales.Count; i++)

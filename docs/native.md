@@ -67,7 +67,7 @@ In the examples below, `box` is the room you get from `Panel.Box`. Names such as
 | [`Tick`](#rows-with-parts-of-your-own) | A tick box without words | 24 x 24 |
 | [`Face`](#rows-with-parts-of-your-own) | Someone's face, with the game's menu on a right-click | The side you give it |
 | `RoundFace` | Someone's face in a circle, with the same menu | The side you give it |
-| `Say` | What somebody says, in the bubble of the game's Talk page with their face beside it. Give the size when you make it. `ours` puts the face on the right | 496 x 80 |
+| `Say` | What somebody says, in the bubble of the game's Talk page with their face beside it. `ours` puts the face on the right. The size you give is the most it takes: the bubble is as wide and high as its text needs (at least 120 x 54), in the middle of that height. A text too long for it gets smaller letters, down to 14, and after that ends in dots | up to 496 x 80 |
 | `Answer` | The large button for an answer in a talk, with a second line for what it leads to. Red, yellow, green or blue | 408 x 120 |
 | `Portrait` | The whole photo of a player or member of staff, with the same menu | 60 x 60 |
 | [`SkillMark`](#rows-with-parts-of-your-own) | The teal mark behind a skill in a training plan | 236 x 38 |

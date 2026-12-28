@@ -2,8 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using BepInEx.Unity.IL2CPP;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Localization.Settings;
 using UnityEngine.UI;
 using static QualityLib.TestTools.BuiltInCommands;
 using static QualityLib.TestTools.PersonTalkTests;
@@ -38,6 +40,12 @@ internal static class PersonTalkWindowTests
         Test("another wage behind the talk", OtherTerms);
         Test("another refusal behind the question", OtherRefusal);
         Test("a price once the setting is on", PriceLater);
+        foreach (var style in new[] { MenuStyle.EM26, MenuStyle.System })
+        {
+            var kind = style == MenuStyle.EM26 ? "native" : "replacement";
+            Tests.BuiltIn($"native: talk bubble sizes, {kind}", QualityLib.Plugin.Id, () => BubbleSizes(style), opens: true);
+            Tests.BuiltIn($"native: talk bubble in every language, {kind}", QualityLib.Plugin.Id, () => BubbleLanguages(style), opens: true);
+        }
         TestCommands.Register("talkshots", "talkshots: saves pictures of the windows and letters around an IGL change in BepInEx/shots, from a fresh test career.", _ => LoanContractDateTests.WithCleanCareer(Shoot));
 
         static void Test(string name, Func<IEnumerable<Wait>> run) =>
@@ -543,11 +551,147 @@ internal static class PersonTalkWindowTests
         Check(!OnCard("sign with you"), "the letter still says no with the setting off");
     }
 
+    // The speech bubbles
+
+    private const float BubbleWidth = 496f;
+
+    private static TalkWindow GameTalk => MainWindows._instance._talk.TryCast<TalkWindow>() ?? throw new TestFailed("there is no Talk page");
+
+    /// <summary>Which of the game's own layouts are on in the row its Talk page copies from.</summary>
+    private static string GameRow() => string.Join(" ", GameTalk._content._chatRowPrefab.GetComponentsInChildren<LayoutGroup>(true).Select(g => $"{g.name}:{g.enabled}:{g.transform.parent?.name}"));
+
+    private static NativePart Say(NativeWindow window, DataUser person, string text, bool ours, float height, MenuStyle style)
+    {
+        var part = NativeUi.Say(window.Content, person, text, ours, BubbleWidth, height).Place(20f, 20f);
+        Same(style == MenuStyle.EM26, part.IsNative, "whether the bubble is the game's");
+        return part;
+    }
+
+    private static IEnumerable<Wait> BubbleSizes(MenuStyle style)
+    {
+        foreach (var wait in Fresh(null)) yield return wait;
+        Set(Mod, "Look:Style", style);
+        var person = DataStaffs.GetMyStaffByRole(StaffRole.CEO) ?? throw new TestFailed("no CEO");
+        const string brief = "I'd do it.", two = "I'd like to keep the role. If it changes, then in two weeks and for one month's wage.";
+        var before = GameRow();
+        var window = NativeUi.Window("Bubbles", 700f, 400f);
+        try
+        {
+            foreach (var ours in new[] { false, true })
+            {
+                var (wide, high) = (new List<float>(), new List<float>());
+                foreach (var (text, height) in new[] { (brief, 80f), (two, 126f), ($"{two} {two}", 126f) })
+                {
+                    var part = Say(window, person, text, ours, height, style);
+                    yield return Wait.Pause(.3f); // A layout of the game's would move things back by now.
+                    var (bubble, size) = Fits(part, height, ours, $"{text.Length} letters, {(ours ? "ours" : "theirs")}");
+                    wide.Add(bubble.width);
+                    high.Add(bubble.height);
+                    if (text.Length > 200) Check(size < 19f, $"the letters of a very long text didn't get smaller: {size}");
+                    part.Remove();
+                }
+                Check(wide[0] < 200f && wide[1] > wide[0] + 150f && Mathf.Abs(wide[2] - wide[1]) < 2f, $"other widths than the texts need: {string.Join(", ", wide)}");
+                Check(high[1] > high[0] + 10f && high[2] > high[1], $"the height doesn't follow the text: {string.Join(", ", high)}");
+            }
+            Same(before, GameRow(), "the layouts of the game's own row");
+        }
+        finally { window.Close(); }
+    }
+
+    /// <summary>Every bubble of the talk about the IGL, in each language Quality has a file for.</summary>
+    private static IEnumerable<Wait> BubbleLanguages(MenuStyle style)
+    {
+        foreach (var wait in Fresh(null)) yield return wait;
+        Set(Mod, "Look:Style", style);
+        var person = DataStaffs.GetMyStaffByRole(StaffRole.CEO) ?? throw new TestFailed("no CEO");
+        var folder = Path.Combine(Path.GetDirectoryName(IL2CPPChainloader.Instance.Plugins[Mod].Location)!, "translations");
+        var languages = Directory.GetFiles(folder, "*.po").Select(f => Path.GetFileNameWithoutExtension(f)).ToList();
+        Check(languages.Count >= 10, $"only {languages.Count} translations in {folder}");
+        var (before, words) = (Translations.Language, Translations.Of(Mod));
+        var window = NativeUi.Window("Bubbles", 700f, 400f);
+        try
+        {
+            yield return Wait.Pause(.3f);
+            var wrong = new List<string>();
+            // Nothing waits in here, so the game can't put its own language back in between.
+            foreach (var language in languages)
+            {
+                Translations.Language = language;
+                var nick = "Wwwwwwwwwwwwww";
+                var texts = new (string Text, bool Ours, float Height)[]
+                {
+                    (words.Text($"I'd like {nick} to be IGL from now on."), true, 80f),
+                    (words.Text("I'd like that."), false, 80f), (words.Text("I'd do it."), false, 80f), (words.Text("I'd do it for 90 days."), false, 80f),
+                    (words.Text("That's fine. From tomorrow."), false, 126f),
+                    (words.Text("I'd like to keep the role. If it changes, then in two weeks and for one month's wage."), false, 126f),
+                    (words.Text("All right. Give me a week to hand it over."), false, 126f),
+                };
+                foreach (var (text, ours, height) in texts)
+                {
+                    var part = Say(window, person, text, ours, height, style);
+                    try { Fits(part, height, ours, $"{language}: {text}"); }
+                    catch (TestFailed e) { wrong.Add(e.Message); }
+                    part.Remove();
+                }
+            }
+            Check(wrong.Count == 0, string.Join(" | ", wrong));
+        }
+        finally
+        {
+            Translations.Language = before;
+            window.Close();
+        }
+    }
+
+    /// <summary>Measures what is on screen: the words in the bubble, the bubble beside the face, all of it in the size that was given.</summary>
+    private static (Rect Bubble, float Letters) Fits(NativePart part, float height, bool ours, string what)
+    {
+        var row = part.Rect;
+        RectTransform Part(string name) => row.Find(name)?.GetComponent<RectTransform>() ?? throw new TestFailed($"{what}: there is no {name}");
+        Rect InRow(Transform of, Vector3 low, Vector3 high)
+        {
+            Vector3 from = row.InverseTransformPoint(of.TransformPoint(low)), to = row.InverseTransformPoint(of.TransformPoint(high));
+            return Rect.MinMaxRect(from.x, from.y, to.x, to.y);
+        }
+        Rect Of(RectTransform rect) => InRow(rect, new Vector3(rect.rect.xMin, rect.rect.yMin, 0f), new Vector3(rect.rect.xMax, rect.rect.yMax, 0f));
+
+        var (bubblePart, face) = (Part("Bubble"), Part("Face"));
+        var words = bubblePart.GetComponentInChildren<TMP_Text>() ?? throw new TestFailed($"{what}: no words in the bubble");
+        words.ForceMeshUpdate();
+        var letters = words.textBounds;
+        var (room, bubble, text) = (row.rect, Of(bubblePart), InRow(words.transform, letters.min, letters.max));
+        // The picture of the game's bubble has 14 around the bubble itself.
+        if (part.IsNative) bubble = Rect.MinMaxRect(bubble.xMin + 14f, bubble.yMin + 14f, bubble.xMax - 14f, bubble.yMax - 14f);
+        // The circle, not the box around it.
+        var circle = Of(face.GetComponentsInChildren<Mask>(true).FirstOrDefault()?.GetComponent<RectTransform>() ?? face);
+
+        var (above, below) = (bubble.yMax - text.yMax, text.yMin - bubble.yMin);
+        Check(above >= 0f && below >= 0f && Mathf.Abs(above - below) <= 2f, $"{what}: {above:0.0} above the words and {below:0.0} below");
+        Check(text.xMin >= bubble.xMin && text.xMax <= bubble.xMax, $"{what}: the words leave the bubble at a side");
+        var needed = words.GetPreferredValues(words.text, words.rectTransform.rect.width, 0f).y;
+        Check(needed <= words.rectTransform.rect.height + 1f && words.fontSize >= 14f, $"{what}: cut off, {needed} high in {words.rectTransform.rect.height} at {words.fontSize}");
+        Check(Mathf.Abs(circle.center.y - bubble.center.y) <= 2f, $"{what}: the face's centre is at {circle.center.y}, the bubble's at {bubble.center.y}");
+        Check(ours ? bubble.xMax <= circle.xMin + .5f : circle.xMax <= bubble.xMin + .5f, $"{what}: the face and the bubble overlap or are on the wrong sides");
+        Check(bubble.width >= 119.5f && bubble.height >= 53.5f && bubble.height <= height + .5f, $"{what}: a bubble of {bubble.width} by {bubble.height}");
+        foreach (var box in new[] { bubble, circle })
+            Check(box.xMin >= room.xMin - .5f && box.xMax <= room.xMin + BubbleWidth + .5f && box.yMin >= room.yMin - .5f && box.yMax <= room.yMax + .5f, $"{what}: outside the size given");
+        return (bubble, words.fontSize);
+    }
+
     // Pictures
+
+    private static void Hierarchy(Transform at, int depth)
+    {
+        var rect = at.GetComponent<RectTransform>();
+        var parts = at.GetComponents<Component>().Select(c => c.GetIl2CppType().Name + (c.TryCast<Behaviour>() is { } b && !b.enabled ? " (off)" : ""));
+        TestCommands.Print($"{new string(' ', depth * 2)}{at.name}{(at.gameObject.activeSelf ? "" : " (hidden)")}: {rect?.rect.width:0}x{rect?.rect.height:0}, {string.Join(", ", parts)}");
+        for (var i = 0; i < at.childCount; i++) Hierarchy(at.GetChild(i), depth + 1);
+    }
 
     private static IEnumerable<Wait> Shoot()
     {
         using var settings = new Tests.Settings();
+        var (language, game) = (Translations.Language, LocalizationSettings.SelectedLocale);
         Directory.CreateDirectory(Shots.Folder);
         foreach (var file in Directory.GetFiles(Shots.Folder, "*plus-talk-*.png")) File.Delete(file);
         var count = 0;
@@ -567,6 +711,7 @@ internal static class PersonTalkWindowTests
             var five = Start();
             foreach (var wait in Question(five[1], "question")) yield return wait;
             foreach (var wait in Click(Speak).Concat(Shot("talk"))) yield return wait;
+            if (Window?.Content.Find("TalkRow") is { } row) Hierarchy(row, 0);
             Ask(Store, "Hide", five[0], true);
             foreach (var wait in Shot("talk-hidden")) yield return wait;
             Ask(Store, "Hide", five[0], false);
@@ -603,9 +748,29 @@ internal static class PersonTalkWindowTests
             foreach (var wait in Click("Close")) yield return wait;
             foreach (var wait in Open(P(five[0]).Nick + Had).Concat(Shot("letter-broken"))) yield return wait;
             foreach (var wait in OpenPage(P(five[0])).Concat(Shot("player-page"))) yield return wait;
+
+            // "I'd do it for 90 days." and "That's fine. From tomorrow."
+            foreach (var wait in Fresh(null)) yield return wait;
+            five = Start(old: -1, next: -1);
+            foreach (var wait in Appoint(five[1]).Concat(Click(Speak)).Concat(Shot("talk-short"))) yield return wait;
+            PersonRoleTests.CloseQuestions();
+
+            foreach (var code in new[] { "de", "ru", "ja" })
+            {
+                foreach (var wait in TranslationTests.Choose(code)) yield return wait;
+                foreach (var wait in Fresh(null)) yield return wait;
+                five = Start();
+                Ask(Store, "Appoint", P(five[1]));
+                yield return Wait.Pause(.3f);
+                // A button is named as its caption reads.
+                foreach (var wait in Click(Translations.Of(Mod).Text(Speak)).Concat(Shot($"talk-{code}"))) yield return wait;
+                PersonRoleTests.CloseQuestions();
+            }
         }
         finally
         {
+            if (LocalizationSettings.SelectedLocale != game) LocalizationSettings.SelectedLocale = game;
+            Translations.Language = language;
             UnityEngine.Rendering.OnDemandRendering.renderFrameInterval = Runner.TestName == null ? 1 : 6;
             PersonRoleTests.CloseQuestions();
         }

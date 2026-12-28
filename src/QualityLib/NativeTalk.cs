@@ -21,10 +21,15 @@ public static partial class NativeUi
         return new(frame, true);
     }
 
-    /// <summary>What somebody says, in the game's bubble with their face beside it. Give the size here, <see cref="Place{T}"/> only moves it.</summary>
+    /// <summary>
+    /// What somebody says, in the game's bubble with their face beside it. Give the room it may take here, <see cref="Place{T}"/> only moves it.
+    /// The bubble is as wide and high as the text needs, at least 120 by 54, stays beside the face and is in the middle of the height, and so is
+    /// the face. A text too long for the room gets smaller letters, down to 14, and only after that ends in dots.
+    /// </summary>
     /// <param name="person">Null shows only the bubble.</param>
     /// <param name="ours">With the face on the right, as for what you say yourself.</param>
-    /// <param name="width">Of the bubble and the face together.</param>
+    /// <param name="width">The most for the bubble and the face together.</param>
+    /// <param name="height">The most for the bubble. The part itself always has this height.</param>
     public static NativePart Say(Transform into, DataUser? person, string text, bool ours = false, float width = 496f, float height = 80f)
     {
         Ready();
@@ -40,12 +45,15 @@ public static partial class NativeUi
         }, nameof(ImageLoader));
         if (rect != null)
         {
-            Native.Inside(rect, "Words").GetComponent<TMP_Text>().text = text;
+            var said = Native.Inside(rect, "Words").GetComponent<TMP_Text>();
+            said.text = text;
             var (theirs, own) = (Native.Inside(rect, "Their photo"), Native.Inside(rect, "Our photo"));
-            (Named(rect, "Theirs") ?? theirs).gameObject.SetActive(!ours && person != null);
-            (Named(rect, "Ours") ?? own).gameObject.SetActive(ours && person != null);
+            var (theirPlace, ourPlace) = (Named(rect, "Theirs") ?? theirs, Named(rect, "Ours") ?? own);
+            theirPlace.gameObject.SetActive(!ours && person != null);
+            ourPlace.gameObject.SetActive(ours && person != null);
             Native.Size(rect, width, height);
             LayoutRebuilder.ForceRebuildLayoutImmediate(rect);
+            Arrange(rect, person == null ? null : ours ? ourPlace : theirPlace, said, ours, width, height);
             if (person != null)
             {
                 var photo = (ours ? own : theirs).GetComponent<ImageLoader>();
@@ -55,18 +63,84 @@ public static partial class NativeUi
             return new(rect, true);
         }
 
-        const float side = 54f, gap = 6f, pad = 22f;
         rect = Ui.Empty(into, "TalkRow");
         Native.Size(rect, width, height);
-        if (person != null) RoundFace(rect, person, side).Place(ours ? width - side : 0f, height - side - 2f);
+        var face = person == null ? null : RoundFace(rect, person, FaceSide).Rect;
+        if (face != null) face.name = "Face";
         var bubble = Ui.Layer(rect, "Bubble", Look.Rounded(16), Look.C(0x20252F));
-        Ui.Place(bubble, ours ? 0f : side + gap, 0f, width - side - gap, height);
         var words = Ui.Text(bubble, text, 20f, Look.C(0xCCCCCC));
         words.name = "Words";
-        words.textWrappingMode = TextWrappingModes.Normal;
-        (words.fontSizeMax, words.fontSizeMin, words.enableAutoSizing) = (20f, 14f, true);
-        Ui.Fill(words.rectTransform, pad, 4f);
+        Measure(face, bubble, words, ours, width, height);
         return new(rect, false);
+    }
+
+    private const float FaceSide = 54f;
+    private static bool _noBubble;
+
+    /// <summary>
+    /// Takes the face, the bubble and the words of the game's row out of its layout and places them, as the row has its date under the words.
+    /// There the bubble and both faces hang on the words, and stand out over the size of the row. Without a bubble the row stays as the game lays it out.
+    /// </summary>
+    private static void Arrange(RectTransform row, RectTransform? place, TMP_Text words, bool ours, float width, float height)
+    {
+        RectTransform? bubble = null;
+        for (var i = 0; bubble == null && i < words.transform.childCount; i++)
+            if (words.transform.GetChild(i) is var part && part.GetComponent<Image>() != null && part.GetComponent<Mask>() == null && part.GetComponent<ImageLoader>() == null)
+                bubble = part.GetComponent<RectTransform>();
+        if (bubble == null)
+        {
+            if (!_noBubble) Plugin.Logger.LogWarning("The game's talk row has no picture behind its words, so its bubbles keep the game's layout.");
+            _noBubble = true;
+            return;
+        }
+        // What is inside the face's place stays as it is.
+        foreach (var layout in row.GetComponentsInChildren<LayoutGroup>(true))
+            if (place == null || !layout.transform.IsChildOf(place)) layout.enabled = false;
+        foreach (var fitter in row.GetComponentsInChildren<ContentSizeFitter>(true))
+            if (place == null || !fitter.transform.IsChildOf(place)) fitter.enabled = false;
+        bubble.SetParent(row, false);
+        bubble.name = "Bubble";
+        if (place != null)
+        {
+            // Around its own middle, as the game moves the photo inside from there.
+            place.SetParent(row, false);
+            place.name = "Face";
+            var side = place.rect.width is >= 20f and <= 100f ? place.rect.width : FaceSide;
+            place.sizeDelta = new Vector2(side, side);
+        }
+        words.transform.SetParent(bubble, false);
+        Measure(place, bubble, words, ours, width, height, 14f);
+    }
+
+    /// <summary>Sizes the bubble to its words and puts it beside the face, both in the middle of the height.</summary>
+    /// <param name="glow">What the bubble's picture has around the bubble itself. It isn't part of any measure here.</param>
+    private static void Measure(RectTransform? face, RectTransform bubble, TMP_Text words, bool ours, float width, float height, float glow = 0f)
+    {
+        const float gap = 8f, side = 14f, top = 12f, narrowest = 120f, lowest = 54f, smallest = 14f;
+        var (across, down) = face == null ? (FaceSide, FaceSide) : (face.sizeDelta.x, face.sizeDelta.y);
+        var most = width - across - gap;
+        var size = words.enableAutoSizing ? words.fontSizeMax : words.fontSize;
+        words.enableAutoSizing = false;
+        (words.textWrappingMode, words.overflowMode, words.margin) = (TextWrappingModes.Normal, TextOverflowModes.Ellipsis, Vector4.zero);
+        words.alignment = TextAlignmentOptions.Center; // In the middle both ways.
+        float wide, high;
+        while (true)
+        {
+            words.fontSize = size;
+            wide = Mathf.Clamp(Mathf.Ceil(words.GetPreferredValues(words.text, 10000f, 0f).x) + 1f + 2f * side, Mathf.Min(narrowest, most), most);
+            high = Mathf.Ceil(words.GetPreferredValues(words.text, wide - 2f * side, 0f).y) + 2f * top;
+            if (high <= height || size <= smallest) break;
+            size = Mathf.Max(smallest, size - 1f);
+        }
+        high = Mathf.Clamp(high, Mathf.Min(lowest, height), height);
+        Ui.Place(bubble, (ours ? width - across - gap - wide : across + gap) - glow, (height - high) / 2f - glow, wide + 2f * glow, high + 2f * glow);
+        if (face != null)
+        {
+            face.anchorMin = face.anchorMax = new Vector2(0f, 1f);
+            face.anchoredPosition = new Vector2((ours ? width - across : 0f) + across * face.pivot.x, -height / 2f + down * (face.pivot.y - .5f));
+        }
+        // The words are in the middle, so a low bubble can give them a smaller margin.
+        Ui.Fill(words.rectTransform, side + glow, Mathf.Min(top, high / 6f) + glow);
     }
 
     /// <summary>The game's large button for an answer in a talk, with a second line for what it leads to. 408 by 120, and <see cref="Place{T}"/> only moves it.</summary>

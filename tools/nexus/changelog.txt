@@ -1,16 +1,4 @@
-0.21.0-beta
+0.21.1-beta
 
-New: the game's report emails show as one card with pictures: the end of a tournament, your analyst's report before a match, the monthly and finance reports, transfer news, changes in reputation, sticker money and the new club ratings. Turn it off with Detailed reports on the Mail page.
-New: Best unlocked in the shop fills the cart with the best gear your basecamp allows and shows what each item replaces. Nothing is bought until you press Purchase.
-Shop: Fit to budget takes gear out until the money is enough, categories open at the best page, better items get their Auto-install tick, and after a new basecamp Quality offers the better gear. Four options are on a new page, Shop.
-While one of these shop options is on, the order also takes out items you already own.
-Fixed: with Selected maps, changing the selection while one of its maps is banned no longer drops that map. It is practised again after the ban.
-Quality Plus: each career asks once whether to use it, also careers that already do. Trying it in one career no longer changes the others. In this career in its settings changes the answer.
-Quality Plus: new option Payment plans, off at the start. Pay a part of the fee for a player or a core now and the rest over 12, 24 or 36 months. Clubs like cash better.
-Quality Plus: a payment 14 days late costs 5% more, and from 60 days you can't bid with a fee. Agreed terms shows every plan and can pay one off early.
-Quality Plus: while a career has a payment plan, also on a bid that is still out, an older Quality can't read its Quality Plus file. Contract terms rest there until you are back on 0.21.0 or newer.
-Quality Plus: withdraw a bid for a core with a payment plan before you remove Quality or go back to an older version, or the game takes the whole price.
-Quality Plus: a player's email with a question now counts as one to answer. A new one shows with their picture left of the date. Skips stop until you answer or an offer is under way. Not now is shown as your answer.
-Quality Plus: you can talk to both players before a change of IGL. Agree on a date and make the change then, and nobody loses morale.
-Quality Plus: a change of IGL now costs morale once the day is over, instead of starting a notice. Breaking an agreement costs more. A new option, After a broken agreement, sets whether that player may then refuse to sign with you again.
-For modders: new parts in QualityLib for the shop, the start of a match, emails that need an answer, pictures in menus and talk bubbles. The list "What stays stable" in the documentation has them all.
+Quality Plus, fixed: the speech bubbles in the talk before a change of IGL fit their words and stay inside the window.
+For modders: the size you give NativeUi.Say is now the most it takes. The bubble is as large as its text needs.
