@@ -419,6 +419,10 @@ msgstr "početak dana"
 msgid "cards in emails"
 msgstr "kartice u e-porukama"
 
+#: EmailCards.cs
+msgid "emails to answer"
+msgstr "e-poruke koje čekaju odgovor"
+
 #: Emails.cs
 msgid "emails"
 msgstr "e-poruke"
@@ -559,6 +563,10 @@ msgstr "događaji ozljeda za modove"
 #: GameEvents.cs
 msgid "tournament events for mods"
 msgstr "turnirski događaji za modove"
+
+#: GameEvents.cs Plugin.cs
+msgid "match events for mods"
+msgstr "događaji utakmica za modove"
 
 #: GamePages.cs
 msgid "Home"
@@ -1314,6 +1322,10 @@ msgid "binding transfer prices"
 msgstr "obvezujuće cijene transfera"
 
 #: Negotiations.cs
+msgid "bids that count as another sum"
+msgstr "ponude koje se računaju kao drugi iznos"
+
+#: Negotiations.cs
 msgid "sponsors always sign"
 msgstr "sponzori uvijek potpisuju"
 
@@ -1340,6 +1352,10 @@ msgstr "ponude na vlastitoj stranici"
 #: Offers.cs
 msgid "transfers and contracts"
 msgstr "transferi i ugovori"
+
+#: Offers.cs
+msgid "bids with a fee"
+msgstr "ponude s odštetom"
 
 #: Offers.cs
 msgid "answers to your bids"
@@ -1490,10 +1506,6 @@ msgid "hotkeys and screen buttons"
 msgstr "prečaci i gumbi na zaslonu"
 
 #: Plugin.cs
-msgid "match events for mods"
-msgstr "događaji utakmica za modove"
-
-#: Plugin.cs
 msgid "signing events for mods"
 msgstr "događaji potpisivanja za modove"
 
@@ -1574,6 +1586,10 @@ msgstr "Kopirano. Sada ga možeš zalijepiti."
 msgid "RATING {0}"
 msgstr "OCJENA {0}"
 
+#: ReportEmails.cs
+msgid "the cards in the game's report emails"
+msgstr "kartice u e-porukama s izvještajima igre"
+
 #: RetiringNotice.cs
 msgid "the line about players who retire"
 msgstr "redak o igračima koji odlaze u mirovinu"
@@ -1590,6 +1606,10 @@ msgstr "Najavljen odlazak u mirovinu"
 #: RosterBuyouts.cs
 msgid "roster buyouts"
 msgstr "otkup sastava"
+
+#: RosterBuyouts.cs
+msgid "The payment could not be checked. Nobody has moved."
+msgstr "Ratu nije bilo moguće provjeriti. Nitko nije prešao."
 
 #: ScoutReports.cs
 msgid "what the scout reports on"
@@ -1610,6 +1630,112 @@ msgstr "besplatna trgovina"
 #: Shop.cs
 msgid "unlocking the shop"
 msgstr "otključavanje trgovine"
+
+#: Shop.cs
+msgid "shop shortcuts"
+msgstr "prečaci u trgovini"
+
+#: Shop.cs
+msgid "shop categories"
+msgstr "kategorije u trgovini"
+
+#: Shop.cs
+msgid "auto-install in the shop"
+msgstr "automatska instalacija u trgovini"
+
+#: Shop.cs
+msgid "basecamp offers"
+msgstr "ponude uz novi bazni kamp"
+
+#: ShopCart.cs
+msgid "Nothing better is unlocked."
+msgstr "Ništa bolje nije otključano."
+
+#: ShopCart.cs
+msgid "Best unlocked"
+msgstr "Najbolje dostupno"
+
+#: ShopOffer.cs
+msgid "NEW BASECAMP"
+msgstr "NOVI BAZNI KAMP"
+
+#. {0} = count
+#: ShopOffer.cs
+msgid "Better items for 1 category"
+msgid_plural "Better items for {0} categories"
+msgstr[0] "Bolji artikli za {0} kategoriju"
+msgstr[1] "Bolji artikli za {0} kategorije"
+msgstr[2] "Bolji artikli za {0} kategorija"
+
+#. {0} = count
+#: ShopOffer.cs
+msgid "One item"
+msgid_plural "All {0} items"
+msgstr[0] "Svi artikli: {0}"
+msgstr[1] "Sva {0} artikla"
+msgstr[2] "Svih {0} artikala"
+
+#: ShopOffer.cs
+msgid "Nothing is bought until you press Purchase."
+msgstr "Ništa se ne kupuje dok ne pritisneš „Kupi”."
+
+#: ShopOffer.cs
+msgid "Ask after every new basecamp"
+msgstr "Pitaj nakon svakog novog baznog kampa"
+
+#: ShopOffer.cs
+msgid "Show items"
+msgstr "Prikaži artikle"
+
+#: ShopOffer.cs
+msgid "Not now"
+msgstr "Ne sada"
+
+#. {0} = CreatorDataEmails.Emails.ShopItemModel(old)
+#: ShopOrder.cs
+msgid "replaces {0}"
+msgstr "zamjenjuje: {0}"
+
+#: ShopOrder.cs
+msgid "Auto-install all"
+msgstr "Automatski instaliraj sve"
+
+#. {0} = count
+#: ShopOrder.cs
+msgid "1 item"
+msgid_plural "{0} items"
+msgstr[0] "{0} artikl"
+msgstr[1] "{0} artikla"
+msgstr[2] "{0} artikala"
+
+#. {0} = Names(plan.Installed)
+#: ShopOrder.cs
+msgid "Already the best you can use: {0}"
+msgstr "Već imaš najbolje što možeš koristiti: {0}"
+
+#. {0} = Names(plan.Owned)
+#: ShopOrder.cs
+msgid "Already owned, not installed: {0}"
+msgstr "Već u vlasništvu, nije instalirano: {0}"
+
+#. {0} = Money(budget)
+#: ShopOrder.cs
+msgid "Operating budget: {0}"
+msgstr "Operativni proračun: {0}"
+
+#. {0} = Money((long)budget - total)
+#: ShopOrder.cs
+msgid "Left afterwards: {0}"
+msgstr "Ostaje nakon kupnje: {0}"
+
+#. {0} = Money((long)total - budget)
+#: ShopOrder.cs
+msgid "{0} short"
+msgstr "Nedostaje {0}"
+
+#: ShopOrder.cs
+msgid "Fit to budget"
+msgstr "Uklopi u proračun"
 
 #: Skips.cs
 msgid "someone"

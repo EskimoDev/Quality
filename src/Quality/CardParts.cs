@@ -53,11 +53,11 @@ internal static class CardParts
     /// <summary>Never larger than the picture itself, as that gets blurry.</summary>
     /// <param name="bottom">Where it stands.</param>
     /// <param name="scale">How much the whole card is scaled.</param>
-    /// <param name="open">Opens the player's page on a click.</param>
+    /// <param name="open">Opens the person's page on a click.</param>
     /// <param name="nobody">The colour of the silhouette for a player without a photo. The game's own if you leave it out.</param>
-    internal static void DrawPhoto(Transform stage, DataPlayer player, float centre, float bottom, float height, float scale, bool open = true, Color? nobody = null)
+    internal static void DrawPhoto(Transform stage, DataUser person, float centre, float bottom, float height, float scale, bool open = true, Color? nobody = null)
     {
-        var photo = NativeUi.Photo(stage, player, open);
+        var photo = PhotoOf(stage, person, open);
         var sprite = photo.Rect.GetComponent<Image>().sprite;
         if (sprite == null) { photo.Remove(); return; }
         var size = sprite.rect.size;
@@ -70,6 +70,14 @@ internal static class CardParts
         if (!photo.Rect.GetComponent<ImageLoader>().loadedDefault) return;
         if (nobody is { } color) photo.Rect.GetComponent<Image>().color = color;
         for (var i = 0; i < 3; i++) Icon(photo.Rect, sprite, 0f, 0f, width, height).color = nobody ?? Color.white;
+    }
+
+    /// <summary>The photo of a player or a member of staff, to place yourself.</summary>
+    internal static NativePart PhotoOf(Transform into, DataUser person, bool open = true)
+    {
+        if (person.TryCast<DataPlayer>() is { } player) return NativeUi.Photo(into, player, open);
+        var photo = NativeUi.Portrait(into, person);
+        return open ? photo.Clickable(() => ComingUp.OpenPerson(person)) : photo;
     }
 
     /// <summary>A player in front of the art of one of the first three places. What goes over the edge is cut off.</summary>
@@ -209,6 +217,36 @@ internal static class CardParts
             if (i > 0) Fill(stage, between ?? Line, left, y + 4f, 1f, size + label);
             Write(stage, numbers[i].Value, size, i == 0 ? ink : White, left, y, each, size * 1.08f, TextAlignmentOptions.Midline, bold: true, spacing: -3f);
             Write(stage, numbers[i].Label, label, Hex(0xe2e6ed), left + 4f, y + size * 1.08f, each - 8f, label * 1.4f, TextAlignmentOptions.Midline);
+        }
+    }
+
+    /// <summary>How high <see cref="DrawNumberBar"/> is.</summary>
+    internal const float NumberBar = 64f;
+
+    /// <summary>Numbers on a dark band with a thin line above and below.</summary>
+    /// <param name="ink">The colour of the first.</param>
+    internal static void DrawNumberBar(Transform stage, IReadOnlyList<(string Value, string Label)> numbers, Color ink, float x, float y, float width)
+    {
+        Fill(stage, Hex(0x060a12, 0.65f), x, y, width, NumberBar);
+        foreach (var line in new[] { y, y + NumberBar - 1f }) Fill(stage, Line, x, line, width, 1f);
+        var each = width / numbers.Count;
+        var words = numbers.Select(n => Label(stage, n.Label, Least, Hex(0xe2e6ed))).ToList();
+        if (words.All(w => WidthOf(w) <= each - 8f))
+        {
+            foreach (var word in words) word.Remove();
+            DrawNumbers(stage, numbers, ink, x, y + 6f, width, 28f, 14f);
+            return;
+        }
+        // One of the labels needs two lines, so all numbers are a little smaller to leave room for it.
+        for (var i = 0; i < numbers.Count; i++)
+        {
+            const float size = 21f, top = 3f, tall = 24f, room = NumberBar - top - tall - 2f;
+            var left = x + i * each;
+            if (i > 0) Fill(stage, Line, left, y + 10f, 1f, NumberBar - 20f);
+            Write(stage, numbers[i].Value, size, i == 0 ? ink : White, left, y + top, each, tall, TextAlignmentOptions.Midline, bold: true, spacing: -2f);
+            var high = Shrink(words[i], each - 8f, room);
+            Tmp(words[i]).alignment = TextAlignmentOptions.Midline;
+            words[i].Place(left + 4f, y + top + tall + (room - high) / 2f, each - 8f, high);
         }
     }
 

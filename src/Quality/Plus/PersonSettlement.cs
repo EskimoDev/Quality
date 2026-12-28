@@ -42,14 +42,15 @@ internal static partial class PersonCharacter
         if (offer.ToAcademy || terms?.Academy == true || offer.DurationMonth < NegotiationEngine.GetMinAcceptableContractMonths(player)) return false;
         var place = PlusPlaces.IsOn && terms?.Promise.Place is PlusPlace.Starter or PlusPlace.Rotation
             ? terms.Promise.Place : PlusCharacter.PlaceAt(player, GlobalValues.DataTeam);
-        return place >= m.Place && offer.Salary >= PlusCharacter.StayWage(player, m.Wage, offer.DurationMonth);
+        return m.Wage > 0 && place >= m.Place && offer.Salary >= PlusCharacter.StayWage(player, m.Wage, offer.DurationMonth);
     }
 
-    // Only renewals. The same rule is asked about incoming transfers and the day of a sale.
+    // Only renewals, except after a broken agreement. The same rule is asked about incoming transfers and the day of a sale.
     private static bool? RenewalAnswer(ContractOffer offer)
     {
         lock (Gate)
         {
+            if (DataTeam.IsOwnedByUser(offer.TeamInput) && Refuses(offer.UserId)) return false;
             if (LeadAnswer(offer) is { } leads) return leads && !Final(offer.UserId);
             if (!Active || Cheats.Loyal || offer.TypeContract != TypeContract.FULLTIME || offer.TransferPrice != 0
                 || !DataTeam.IsOwnedByUser(offer.TeamInput) || Live(offer.UserId) is not { } m
@@ -65,16 +66,24 @@ internal static partial class PersonCharacter
     {
         try
         {
-            if (offer == null || !Final(offer.UserId) || RenewalAnswer(offer) != false) return true;
-            Messages.Show(T($"No new contract at {GlobalValues.DataTeam.Name}"));
+            if (offer == null || !Final(offer.UserId) && !Refuses(offer.UserId) || RenewalAnswer(offer) != false) return true;
+            Messages.Show(NoContract);
             return false;
         }
+        catch (Exception e) { Plugin.Logger.LogError(e); return true; }
+    }
+
+    // A yes from before the break. Stopped here, the letter stays open. The game would close it although nothing was booked.
+    private static bool ConfirmTerms(ContractEmailActions __instance)
+    {
+        try { return __instance.Content?.ContractData is not { _isActiveNegolations: true } offer || !Refuses(offer.UserId) || BeforeDeal(offer); }
         catch (Exception e) { Plugin.Logger.LogError(e); return true; }
     }
 
     private static void Signed(Signing signing) => Change(book =>
     {
         var id = signing.Person.Id;
+        if (!signing.IsRenewal) EndPrice(book.Sections?.Break?.List.Find(b => b.Person == id)); // Also if they are back on the same day.
         if (signing.Person.TryCast<DataPlayer>() is not { } p || Find(id) is not { } member) return;
         if (signing.IsLoanReturn)
         {
@@ -146,6 +155,7 @@ internal static partial class PersonCharacter
 
     private static bool CanChoose(DataPlayer p, Matter m, Choice choice)
     {
+        if (choice is Choice.Leave or Choice.Maps && m.Answer == choice.ToString()) return false; // Chosen already.
         if (choice is Choice.Leave or Choice.Profile) return true;
         if (m.State is not (Stage.Notice or Stage.Remedy or Stage.Final)) return false;
         if (m.Row == 3 && choice is not (Choice.Price or Choice.Start)) return false;
@@ -196,6 +206,7 @@ internal static partial class PersonCharacter
                 GlobalValues.DataTeam.SetIGL(p.Id);
                 if (!p.IsIGL) break;
                 SettleIgl(Here(book)); // Agreed, so taking the role away again today is a new matter.
+                RoleGiven(book, p);
                 Close(p, m);
                 break;
             case Choice.Price:
@@ -296,23 +307,36 @@ internal static partial class PersonCharacter
 
     private static void PriceBid(PendingOffer pending) => Change(_ =>
     {
+        var id = pending.Offer.UserId;
+        if (Live(id) is { State: Stage.Price } m && Today <= m.Until) SellAt(pending, m.Price, m.Accepted, offer => m.Accepted = offer);
+        else if (Current?.Sections?.Break?.List.Find(b => b.Person == id && IsPriced(b)) is { } broke)
+            SellAt(pending, broke.Price, broke.Accepted, offer => broke.Accepted = offer);
+    });
+
+    /// <param name="accepted">The bid that was accepted at this price before, or empty.</param>
+    private static void SellAt(PendingOffer pending, int wanted, string accepted, Action<string> accept)
+    {
         var offer = pending.Offer;
-        if (Live(offer.UserId) is not { State: Stage.Price } m) return;
         // The game can call off an agreed sale. Then the price is open for the next bid.
-        if (m.Accepted != "" && !DataOffers.ContractTransfers.Snapshot().Any(o => o.Id == m.Accepted && o._isActiveNegolations)) m.Accepted = "";
-        if (Today > m.Until || m.Accepted != "" || !offer._isActiveNegolations || pending.Person.TryCast<DataPlayer>() is not { } player
+        if (accepted != "" && DataOffers.ContractTransfers.Snapshot().Any(o => o.Id == accepted && o._isActiveNegolations)) return;
+        accept("");
+        if (!offer._isActiveNegolations || pending.Person.TryCast<DataPlayer>() is not { } player
             || offer.TeamOutput != player.TeamId || !DataTeam.IsOwnedByUser(player.TeamId)) return;
         var price = offer.CounterOffer > 0 ? offer.CounterOffer : pending.Price;
         // You decide yourself about someone you promised to keep.
-        if (price < m.Price || DataOffers.ReturnIsUserInTransfers(player) || Named(player.Id) != null) return;
+        if (price < wanted || DataOffers.ReturnIsUserInTransfers(player) || Named(player.Id) != null) return;
         var previous = offer.TransferPrice;
-        m.Accepted = offer.Id;
+        accept(offer.Id);
         offer.TransferPrice = price;
         try { ContractEngine.Instance.AddToTransfer(offer); }
         finally
         {
             if (DataOffers.ContractTransfers.Contains(offer)) DataEmails.Deactivate(pending.Email);
-            else (m.Accepted, offer.TransferPrice) = ("", previous);
+            else
+            {
+                accept("");
+                offer.TransferPrice = previous;
+            }
         }
-    });
+    }
 }

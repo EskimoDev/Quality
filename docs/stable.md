@@ -47,7 +47,7 @@ Not covered: the game's own types, such as `DataTeam`, what a game update breaks
 **[Prompts and days](prompts)**
 - `Chats`, `ChatQuestion` and `ChatReply`: everything
 - `Emails` and `EmailReply`: everything
-- `Offers`, `PendingOffer`, `OfferKind` and `OfferReply`: everything
+- `Offers`, `PendingOffer`, `OfferKind` and `OfferReply`: everything except what is listed for `Offers` under [only there for Quality](#only-there-for-quality)
 - `Invitations`, `Invitation` and `InviteReply`: everything except `BothTeamsMayEnter`
 - `Money`: everything except `NameOf`
 - `SponsorGoals`: everything
@@ -55,10 +55,11 @@ Not covered: the game's own types, such as `DataTeam`, what a game update breaks
 - `Fact`, `Facts.Budgets` and `Conditions.Read`
 - `DayAdvance` and `DayAdvancing`: everything
 - `Skips`, `SkipReport` and `JournalEntry`: everything
-- `OtherMods`: everything
+- `OtherMods`: everything except `HasReplaced`
 
 **[Changing the career](career)**
-- `Career`, `Matches`, `MatchOutcome`, `People`, `Shop` and `AcademyRules`: everything except `People.AskToLeave`, `AcademyRules.MayJoin` and `AcademyRules.AskAboutPromises`
+- `Career`, `Matches`, `MatchOutcome`, `People` and `AcademyRules`: everything except `People.AskToLeave`, `AcademyRules.MayJoin` and `AcademyRules.AskAboutPromises`
+- `Shop` includes `Free`, `Unlocked`, `BestUnlocked`, `BestPage`, `AutoInstall` and `AfterBasecamp`
 - `Negotiations`: `AlwaysAccepted` and `SponsorAlwaysSigns`
 - `Training`: `SetPlan`, `PlanFor`, `SkillsFor` and `Fill`
 - `Trigger`: everything
@@ -82,16 +83,16 @@ Not covered: the game's own types, such as `DataTeam`, what a game update breaks
 These are new, or Quality doesn't use them itself, so they are less proven. You can use them, but expect to adjust your mod.
 
 - **Pages of your own:** `ModPages` and `ModPage`
-- **[The game's own parts](native):** `NativeUi`, `PageButtons` and `ButtonColor`, with `NativePart`, `NativeButton`, `NativeText`, `NativeControl`, `NativeTable`, `TableOptions`, `NativePages`, `NativeScroll` and `NativeWindow`. Newest are `NativeUi.Tick`, `Face`, `Portrait`, `SkillMark`, `Lock` and `MapPicture`, `NativeTable.EmptyRow`, `TableOptions.TitleHeight` and `ButtonColor.Grey`
+- **[The game's own parts](native):** `NativeUi`, `PageButtons` and `ButtonColor`, with `NativePart`, `NativeButton`, `NativeText`, `NativeControl`, `NativeTable`, `TableOptions`, `NativePages`, `NativeScroll` and `NativeWindow`. Newest are `NativeUi.Say`, `Answer` and `RoundFace`, and before them `Tick`, `Face`, `Portrait`, `SkillMark`, `Lock` and `MapPicture`, `NativeTable.EmptyRow`, `TableOptions.TitleHeight` and `ButtonColor.Grey`
 - **Past seasons:** `Seasons`, `PlayerSeason`, `Rankings.LongHistory`, `Rankings.LineUps` and `RankingMonth.IsExact`
 - **The last days:** `Ratings.InLastDays`
 - **Maps, sides and clutches:** `InDepth`, `PlayerDepth` and `Tally`
 - **Accolades:** `Honours`, `Honour`, `HonourKind` and `Placing`
 - **Buttons on the game's pages:** `TeamButtons`, `PlayerTabs`, and `TopPlayerEmails` except `Draw` and `ShowRating`
 - **Mail** includes `MailPage` (snapshots, `GroupOf`, `RegisterCard`, `ContractReminder`, `MarkRead` and `AskDelete`), `MailItem`, `MailPeriod` and `MailGroup`. The switches for the page, badge and tracking belong to Quality.
-- **[Cards in emails](stats#a-card-in-an-email):** `EmailCards` and `EmailCard`. Newest are `EmailCards.RegisterFor`, `EmailCards.Attach`, `EmailCard.HidesLetter` and `NativeUi.Sender`
+- **[Cards in emails](stats#a-card-in-an-email):** `EmailCards` and `EmailCard`. Newest are `EmailCards.QueueRefresh`, `EmailCards.RegisterQuestion`, `Emails.Open`, `EmailCards.RegisterFor`, `EmailCards.Attach`, `EmailCard.HidesLetter` and `NativeUi.Sender`
 - **[Entries in the menu on a person](menu#the-menu-on-a-player-or-staff-member):** `PersonMenu.Add`
-- **Newer events:** `GameEvents.Left`, `Listed`, `Retired`, `Injured` and `TournamentFinished`, with `Departure`
+- **Newer events:** `GameEvents.Left`, `Listed`, `Retired`, `Injured` and `TournamentFinished`, with `Departure`. Newest is `MatchStarting`, which runs once per series in the open career, immediately and sometimes on the day thread
 - **Following contracts:** `GameEvents.IsCareerOpen`, `CanTrackContracts` and `ContractStarted`. This last event runs immediately on the thread that made the signing. Only update your own records there. `CanTrackContracts` only answers whether all of this works in the present game. What it looks at can change in any version.
 - **Options:** `ModMenu.Page(modId, title, translationsFrom)` for another entry using the same translations, and `MenuPage.ConfirmReset` to ask before a reset
 - **[One player at your academy](career):** `AcademyRules.MayJoin` and `AcademyRules.AskAboutPromises`
@@ -99,7 +100,7 @@ These are new, or Quality doesn't use them itself, so they are less proven. You 
 - **[Key events on Home](events#add-a-line-to-key-events-on-home)** `KeyEvents.Add`
 - **[Sizes on Home](stats#sizes-on-a-home-that-players-arrange):** `HomePanels.Add` with sizes, `HomePanels.Room` and `HomeSize`
 - **[Waiting for a free page](menu#hotkeys-and-screen-buttons):** `GamePages.WhenFree`
-- **Panels in the menu, and newer parts of a window:** `MenuPage.Panel`, `WindowAction`, `StatusWithTone`, `Choices`, `LastButton`, `OnOpened`, and `Toggle` for a value you store yourself
+- **Panels in the menu, and newer parts of a window:** `MenuPage.Picture`, `MenuPage.Panel`, `WindowAction`, `StatusWithTone`, `Choices`, `LastButton`, `OnOpened`, and `Toggle` for a value you store yourself
 - **[The scout's report](career#overriding-the-games-decisions):** `ScoutReports.LeftOut`
 - **Newer parts of a panel:** `SortedTable`, `Sorting`, `Cell.Number`, `BarChart`, `Rows`, `CheckRow`, `Buttons`, `Graph` with `GraphPoint`, `StatBars` and `StatLines` with `StatBar`, `Timeline` with `TimelineRow`, `TimelineBar` and `TimelineLegend`, `Profile`, `Trophies`, `Photos`, `Faces`, `Tabs`, `Results` with `MatchResult`, `Dropdown`, `Dropdowns`, `Card`, `Columns`, `Scroll`, `ScrollingTable`, `LongTable` with `LongRow`, `Tiles`, `Versus` with `VersusBar`, `Box`, `DrawIn`, `Cell.Flag`, `Cell.TournamentLogo`, `Cell.Honour`, `Cell.Below` and `Cell.Ink`
 - **[Your own part in a game page](stats#in-place-of-a-part-of-the-games-pages):** `GameParts`, `GamePart` with `Training`, `PlayerAttributes` and `PlayerContract`, `FilledPart` with `AskedFor`, and `GamePages.OpenPlayerStatistics`
@@ -112,7 +113,7 @@ These are new, or Quality doesn't use them itself, so they are less proven. You 
 - **[Finding players](career#find-players-the-fair-way)** `PlayerSearch`, `PlayerQuestion`, `PlayersFound`, `FoundPlayer`, `PlayerRoles` and `PlayerOrder`
 - **[Other languages](translations):** `Translations` and `Phrase`
 - **[More for Reset page to put back](menu#rows-that-come-and-go):** `MenuPage.OnReset`
-- **Stepping aside for another mod:** `Conflict` and `MenuPage.OffWhile`
+- **Stepping aside for another mod:** `Conflict`, `MenuPage.OffWhile`, and `OtherMods.HasReplaced` to ask before a hook of your own
 - **Small parts the guides don't cover:** `Training.PlanSize`, `Training.Roles`, `OnlyIf.IsReadable`, `MenuPage.ModId`, `MenuPage.Title`, and `PlayerStats.Of` for one of the game's totals
 
 ## Only there for Quality
@@ -120,13 +121,15 @@ These are new, or Quality doesn't use them itself, so they are less proven. You 
 Quality uses only what is public, so a few things are public just for that. They can change in any version. Leave them alone in your own mod.
 
 - Quality sets `MailPage.NewPage`, `MailPage.GroupTabs`, `MailPage.Highlights` and `MailPage.Badge` with `MailBadge`, and enables `MailPage.TrackKinds` to keep sender facts in the career.
-- **Switches Quality sets from its own pages:** everything in `Speed`, `GameFixes.On`, `Ratings.OnGamePages`, `Negotiations.FillCounterOffers`, `TransferNews` except `Keep`, `TopPlayerEmails.Draw` with `TopPlayerCard`, `TopPlayerEmails.ShowRating`, `Hotkeys.TabBetweenFields`, and changing `Look.Style`. There is one of each for the whole game, so two mods would undo each other's choice
+- **Switches Quality sets from its own pages:** everything in `Speed`, `GameFixes.On`, `Ratings.OnGamePages`, `Negotiations.FillCounterOffers`, `TransferNews` except `Keep`, `TopPlayerEmails.Draw` with `TopPlayerCard`, `TopPlayerEmails.ShowRating`, `ReportEmails.Draw` with `ReportEmail`, `Hotkeys.TabBetweenFields`, and changing `Look.Style`. There is one of each for the whole game, so two mods would undo each other's choice
 - **News as articles:** `NewsEmails.Read` and `Hold` with `NewsEmail` and `NewsKind`, and `TransferNews.Keep`. Only one mod can read them or choose which arrive
 - **The Contracts window:** `ContractRenewals` and everything in it
 - **Offers on their own page:** `OfferPages`, also with `Sent` and `CanWatchSent`, and `OfferWindow` with `Result` and `Card`. Only one mod can open its page in place of the game's window
 - **Loans with an option to buy:** `LoanEnds` with `Ending` and `CanKeep`, and `LoanBidReceived`, `BidAnswered` and `CanWatchAnswers` in `Offers`. All of these events can run on the day thread. Only one mod can keep a player whose loan ends
-- **The game's roster buyout:** `RosterBuyouts` with `WhyNot`, `Sent`, `Confirming`, `Refused`, `Bought`, `TurnedDown` (the club's own no, which can run on the day thread), `CanWatch`, `Quote`, `Chance`, `Sponsors`, `GameSays` (for players, or for a bid that is out) and `Send` (also with a chance of your own, for a bid above twice the value), `RosterPurchase`, and `BuyoutPages` with `Use`, `AddButton` and `AskToWithdraw`. Only decide in `WhyNot` and `Confirming`. Only one mod can open its page in place of the game's window
+- **The game's roster buyout:** `RosterBuyouts` with `WhyNot`, `Sent`, `Confirming`, `PaysNow` (the part of the price that is due at the sale, if your mod collects the rest; an error there stops the sale), `Refused`, `Bought`, `TurnedDown` (the club's own no, which can run on the day thread), `CanWatch`, `Quote`, `Chance`, `Sponsors`, `GameSays` (for players, or for a bid that is out) and `Send` (also with a chance of your own, for a bid above twice the value), `RosterPurchase`, and `BuyoutPages` with `Use`, `AddButton` and `AskToWithdraw`. Only decide in `WhyNot`, `Confirming` and `PaysNow`. Only one mod can open its page in place of the game's window
 - **Contract talks on their own page:** `ContractPages` and `ContractForm`, and `AsksLess`, `AskedWage`, `WindowOpened`, `Sending`, `CanWatchWindow`, `ContractAgreed` and `CanAddTerms` in `Negotiations`. Only one mod can open its page in place of the game's window
+- **Bids that count as another sum:** `CountsAs` and `CanCountAs` in `Negotiations`, for a bid that is paid in parts. It can run on the day thread, so only decide. The first answer counts, and other handlers see that sum in the offer while the club answers
+- **Stopping bids with a fee:** `WhyNoFee` and `CanStopFees` in `Offers`, for the game's own transfer window. Give a reason or null, and only decide. The first reason counts, and it is only asked about a bid the game would allow. Check `CanStopFees` after subscribing
 - **Players with a will of their own:** `Refuses`, `CanRefuse` and `ScoutAdds` in `Negotiations`, and `People.AskToLeave`
 - **Binding transfer prices** use `Negotiations.MeetsPrice`, `PriceAgreed` and `CanBindPrice`. `Offers.ClosedToBids` covers new bids including loans. `BidReceived` and `CanWatchBids` cover full-time bids, including replies to your price. In a reply use `Offer.CounterOffer` for the buyer's bid. These can run on the day thread. Only decide in `MeetsPrice` and `ClosedToBids`
 - **Market value** includes `MarketValue.OnPlayerPages`, `Of` and `TextOf`. `MarketValue.Beside` adds one short public fact below the value on Attributes, and a line break in it splits a heading from its number

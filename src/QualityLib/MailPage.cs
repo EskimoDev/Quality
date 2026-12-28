@@ -85,7 +85,9 @@ public sealed class MailPage
             .GroupBy(i => new DateTime(i.Day.Year, i.Day.Month, 1)).Select(g => new MailPeriod(g.Key, g, above)).ToArray();
     }
 
-    public static MailGroup GroupOf(DataEmail email) => email.IsActive ? MailGroup.ToAnswer : KindOf(email) switch
+    internal static bool NeedsAnswer(DataEmail email) => email.IsActive || EmailCards.NeedsAnswer(email);
+
+    public static MailGroup GroupOf(DataEmail email) => NeedsAnswer(email) ? MailGroup.ToAnswer : KindOf(email) switch
     {
         Kind.Match or Kind.Opponent or Kind.Monthly => MailGroup.Matches,
         Kind.Money or Kind.Finance => MailGroup.ClubAndMoney,

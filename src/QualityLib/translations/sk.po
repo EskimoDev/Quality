@@ -419,6 +419,10 @@ msgstr "začiatok dňa"
 msgid "cards in emails"
 msgstr "karty v emailoch"
 
+#: EmailCards.cs
+msgid "emails to answer"
+msgstr "emaily čakajúce na odpoveď"
+
 #: Emails.cs
 msgid "emails"
 msgstr "emaily"
@@ -559,6 +563,10 @@ msgstr "udalosti o zraneniach pre mody"
 #: GameEvents.cs
 msgid "tournament events for mods"
 msgstr "turnajové udalosti pre mody"
+
+#: GameEvents.cs Plugin.cs
+msgid "match events for mods"
+msgstr "zápasové udalosti pre mody"
 
 #: GamePages.cs
 msgid "Home"
@@ -1314,6 +1322,10 @@ msgid "binding transfer prices"
 msgstr "záväzné prestupové ceny"
 
 #: Negotiations.cs
+msgid "bids that count as another sum"
+msgstr "ponuky počítané ako iná suma"
+
+#: Negotiations.cs
 msgid "sponsors always sign"
 msgstr "sponzori vždy podpíšu"
 
@@ -1340,6 +1352,10 @@ msgstr "ponuky na vlastnej stránke"
 #: Offers.cs
 msgid "transfers and contracts"
 msgstr "prestupy a zmluvy"
+
+#: Offers.cs
+msgid "bids with a fee"
+msgstr "ponuky s prestupovým poplatkom"
 
 #: Offers.cs
 msgid "answers to your bids"
@@ -1490,10 +1506,6 @@ msgid "hotkeys and screen buttons"
 msgstr "klávesové skratky a tlačidlá na obrazovke"
 
 #: Plugin.cs
-msgid "match events for mods"
-msgstr "zápasové udalosti pre mody"
-
-#: Plugin.cs
 msgid "signing events for mods"
 msgstr "udalosti o podpisoch pre mody"
 
@@ -1574,6 +1586,10 @@ msgstr "Skopírované. Teraz ho môžeš vložiť."
 msgid "RATING {0}"
 msgstr "HODNOTENIE {0}"
 
+#: ReportEmails.cs
+msgid "the cards in the game's report emails"
+msgstr "karty v emailoch so správami hry"
+
 #: RetiringNotice.cs
 msgid "the line about players who retire"
 msgstr "riadok o hráčoch, ktorí odchádzajú na dôchodok"
@@ -1590,6 +1606,10 @@ msgstr "Oznámený odchod na dôchodok"
 #: RosterBuyouts.cs
 msgid "roster buyouts"
 msgstr "odkúpenia súpisky"
+
+#: RosterBuyouts.cs
+msgid "The payment could not be checked. Nobody has moved."
+msgstr "Splátku sa nepodarilo skontrolovať. Nikto nezmenil klub."
 
 #: ScoutReports.cs
 msgid "what the scout reports on"
@@ -1610,6 +1630,112 @@ msgstr "obchod zadarmo"
 #: Shop.cs
 msgid "unlocking the shop"
 msgstr "odomknutie obchodu"
+
+#: Shop.cs
+msgid "shop shortcuts"
+msgstr "skratky v obchode"
+
+#: Shop.cs
+msgid "shop categories"
+msgstr "kategórie obchodu"
+
+#: Shop.cs
+msgid "auto-install in the shop"
+msgstr "automatická inštalácia v obchode"
+
+#: Shop.cs
+msgid "basecamp offers"
+msgstr "ponuky pri novom basecampe"
+
+#: ShopCart.cs
+msgid "Nothing better is unlocked."
+msgstr "Nič lepšie nie je odomknuté."
+
+#: ShopCart.cs
+msgid "Best unlocked"
+msgstr "Najlepšie dostupné"
+
+#: ShopOffer.cs
+msgid "NEW BASECAMP"
+msgstr "NOVÝ BASECAMP"
+
+#. {0} = count
+#: ShopOffer.cs
+msgid "Better items for 1 category"
+msgid_plural "Better items for {0} categories"
+msgstr[0] "Lepšie predmety v {0} kategórii"
+msgstr[1] "Lepšie predmety v {0} kategóriách"
+msgstr[2] "Lepšie predmety v {0} kategóriách"
+
+#. {0} = count
+#: ShopOffer.cs
+msgid "One item"
+msgid_plural "All {0} items"
+msgstr[0] "{0} predmet"
+msgstr[1] "Všetky {0} predmety"
+msgstr[2] "Všetky: {0} ks"
+
+#: ShopOffer.cs
+msgid "Nothing is bought until you press Purchase."
+msgstr "Nič sa nekúpi, kým nestlačíš „Kúpiť“."
+
+#: ShopOffer.cs
+msgid "Ask after every new basecamp"
+msgstr "Pýtať sa po každom novom basecampe"
+
+#: ShopOffer.cs
+msgid "Show items"
+msgstr "Ukázať predmety"
+
+#: ShopOffer.cs
+msgid "Not now"
+msgstr "Teraz nie"
+
+#. {0} = CreatorDataEmails.Emails.ShopItemModel(old)
+#: ShopOrder.cs
+msgid "replaces {0}"
+msgstr "nahradí: {0}"
+
+#: ShopOrder.cs
+msgid "Auto-install all"
+msgstr "Auto. inštalácia všetkého"
+
+#. {0} = count
+#: ShopOrder.cs
+msgid "1 item"
+msgid_plural "{0} items"
+msgstr[0] "{0} predmet"
+msgstr[1] "{0} predmety"
+msgstr[2] "{0} predmetov"
+
+#. {0} = Names(plan.Installed)
+#: ShopOrder.cs
+msgid "Already the best you can use: {0}"
+msgstr "Už máš to najlepšie, čo môžeš použiť: {0}"
+
+#. {0} = Names(plan.Owned)
+#: ShopOrder.cs
+msgid "Already owned, not installed: {0}"
+msgstr "Už vlastníš, ale nemáš nainštalované: {0}"
+
+#. {0} = Money(budget)
+#: ShopOrder.cs
+msgid "Operating budget: {0}"
+msgstr "Prevádzkový rozpočet: {0}"
+
+#. {0} = Money((long)budget - total)
+#: ShopOrder.cs
+msgid "Left afterwards: {0}"
+msgstr "Zostane po kúpe: {0}"
+
+#. {0} = Money((long)total - budget)
+#: ShopOrder.cs
+msgid "{0} short"
+msgstr "Chýba {0}"
+
+#: ShopOrder.cs
+msgid "Fit to budget"
+msgstr "Prispôsobiť rozpočtu"
 
 #: Skips.cs
 msgid "someone"

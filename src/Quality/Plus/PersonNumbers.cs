@@ -15,6 +15,16 @@ internal static class PersonNumbers
     internal const decimal LeadWage = .90m; // Share of today's wage.
     internal const int TalentDays = 16 * Week; // Without enough maps before a notice, for the one a leader looks after.
 
+    // The talk before an IGL change
+    internal const int LongNotice = 14, ShortNotice = 7, NextDay = 1; // Days from the talk to the first day of the change: someone who wants to keep the role, someone who doesn't mind, everybody else.
+    internal const int DealDays = 28; // From that day to the last one.
+    internal const int ReturnDays = 28; // From the day after a change, to give the role back, answer the letter or win.
+    internal const int WinsToSettle = 2, MoraleFloor = 4; // Won official series, and the state nobody is taken below: Nervous.
+    internal const int OneStep = 1, TwoSteps = 2, ThreeSteps = 3; // What a change costs in the game's steps of morale. PersonIgl.Costs says whom.
+    internal const int HoldDays = 28, LongHoldDays = 56; // From the day after a change, without the game's own recovery of morale. The long one is for an IGL who loses three steps.
+    internal const int BreakMonths = 12;
+    internal const int KeptChanges = 10, KeptSeries = 10, KeptMonths = 24, FewestTogether = 10; // How much the record keeps, and the series two players need to stay in it once they have parted.
+
     internal const int Rule = 1;
     internal const double DistanceWeight = .8, DrawWeight = .6, Lean = .55, Limit = 2.5, Ceiling = 19;
 

@@ -82,6 +82,13 @@ public static class Emails
             Subject = subject, Greetings = "", BodyBeforeContent = body, BodyAfterContent = "", Closing = "", IsActive = false, IsRead = false,
         };
 
+    /// <summary>Opens an email as a click on its row does, on the new Mail page and on the game's own. Does nothing while a day is passing.</summary>
+    public static void Open(DataEmail email)
+    {
+        if (CalendarController.Instance is { IsDayInProgress: true }) return; // The day may be adding emails right now.
+        if (GamePages.Current == "inbox" || GamePages.Open("inbox")) MainWindows._instance._currentWindow?.TryCast<InboxWindow>()?.ClickEmail(email);
+    }
+
     /// <summary>A name the player can click in an email.</summary>
     public static string Link(DataUser person) => LinkFormatter.Format(person, default);
 

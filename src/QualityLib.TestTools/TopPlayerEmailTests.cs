@@ -84,7 +84,7 @@ internal static class TopPlayerEmailTests
             Has($"{score.KD:0.00}");
             Has(score.Maps == 1 ? "1 map" : $"{score.Maps} maps");
             if (score.TournamentMvps == 0) Has("No MVP awards");
-            if (place == 4 && card.Find("Frame").GetComponent<Image>().color is var frame) Check(frame.b > frame.r + 0.3f, $"the frame of #4 isn't blue but {frame}");
+            if (place == 4 && card.Find("Whole/Frame").GetComponent<Image>().color is var frame) Check(frame.b > frame.r + 0.3f, $"the frame of #4 isn't blue but {frame}");
             if (Seasons.Of(id, engine._frozenYear) is { All.Rounds: > 0 } season) Has($"{season.All.Rating:0.00}");
             var matches = score.TopMatches?.Count ?? 0;
             Same(matches, matches == 0 ? 0 : texts.Count(t => score.TopMatches!.Snapshot().Any(m => t == $"{m.Kills}-{m.Deaths}")), $"matches on the card of #{place}");

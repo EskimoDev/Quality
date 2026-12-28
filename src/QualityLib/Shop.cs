@@ -23,6 +23,46 @@ public static class Shop
     }
     private static Func<bool>? _unlocked;
 
+    /// <summary>Show Best unlocked and the extra controls in the game's order window.</summary>
+    public static event Func<bool>? BestUnlocked
+    {
+        add { NeedCart(); Plugin.Need(Mark("shop shortcuts"), typeof(PurchasePatch)); _best += value; }
+        remove => _best -= value;
+    }
+    private static Func<bool>? _best;
+    internal static bool ShowBest => _best != null && !GlobalValues.IsTutorial && Ask.Any(_best);
+
+    /// <summary>Start each shop category on the page with the best unlocked item.</summary>
+    public static event Func<bool>? BestPage
+    {
+        add { NeedCart(); Plugin.Need(Mark("shop categories"), typeof(ShopPagePatch)); _page += value; }
+        remove => _page -= value;
+    }
+    private static Func<bool>? _page;
+    internal static bool Jump => !GlobalValues.IsTutorial && Ask.Any(_page);
+
+    /// <summary>Tick a better item, basecamps included, when it is added on a shop card. The player can still untick it.</summary>
+    public static event Func<bool>? AutoInstall
+    {
+        add { NeedCart(); Plugin.Need(Mark("auto-install in the shop"), typeof(ShopCardPatch)); _auto += value; }
+        remove => _auto -= value;
+    }
+    private static Func<bool>? _auto;
+    internal static bool TickUpgrades => !GlobalValues.IsTutorial && Ask.Any(_auto);
+
+    /// <summary>Offer better gear after a new basecamp. Return the setter for the offer's tick, or null to stay off.</summary>
+    public static event Func<Action<bool>?>? AfterBasecamp
+    {
+        add { NeedCart(); Plugin.Need(Mark("basecamp offers"), typeof(PurchasePatch)); _offer += value; }
+        remove => _offer -= value;
+    }
+    private static Func<Action<bool>?>? _offer;
+    internal static Action<bool>? Offer => GlobalValues.IsTutorial ? null : Ask.First(_offer, one => one(), (Action<bool>?)null);
+
+    /// <summary>True while any shortcut is on. The cart is only kept in order then.</summary>
+    internal static bool IsOn => !GlobalValues.IsTutorial && (Ask.Any(_best) || Ask.Any(_page) || Ask.Any(_auto) || Offer != null);
+    private static void NeedCart() => Plugin.Need(Mark("shop shortcuts"), typeof(OrderPatch), typeof(CartAddPatch), typeof(ClearCartPatch), typeof(RowTickPatch));
+
     internal static bool IsFree => Ask.Any(_free);
     internal static bool IsUnlocked => Ask.Any(_unlocked);
     internal static bool Buying;
@@ -76,7 +116,20 @@ internal static class CartTotalPatch
 [HarmonyPatch(typeof(ShopEngine), nameof(ShopEngine.BuyBucket))]
 internal static class PurchasePatch
 {
-    private static void Prefix() => Shop.Buying = Shop.IsFree;
+    private static void Prefix(out DataShopItem? __state)
+    {
+        __state = null;
+        Shop.Buying = Shop.IsFree;
+        try { __state = ShopOffer.NewCamp(); }
+        catch (Exception e) { Plugin.Logger.LogError($"Could not check the basecamp purchase: {e}"); }
+    }
+
+    private static void Postfix(DataShopItem? __state)
+    {
+        ShopCart.Purchased();
+        if (__state != null) Ui.Safely("checking the new basecamp", () => ShopOffer.Bought(__state));
+    }
+
     private static void Finalizer() => Shop.Buying = false;
 }
 

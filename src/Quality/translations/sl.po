@@ -54,7 +54,7 @@ msgstr "KAST"
 #. Column title, at most 7 letters
 #. Below a number, keep it short
 #. Column title, at most 8 letters
-#: Averages.cs CareerCard.cs HallOfFame.cs Home.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs TopPlayerCards.cs
+#: Averages.cs CareerCard.cs HallOfFame.cs Home.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs TopPlayerCards.cs TournamentEndCard.cs
 msgid "K/D"
 msgstr "K/D"
 
@@ -335,7 +335,7 @@ msgstr "Nazivi MVP"
 #. Column title, at most 6 letters
 #. Heading
 #. Column title, at most 8 letters
-#: CareerCard.cs HallOfFame.cs Home.cs MatchReport.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs TrainingOverview.cs TrainingPage.cs TrainingPlayers.cs
+#: CareerCard.cs HallOfFame.cs Home.cs MatchReport.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs TournamentEndCard.cs TrainingOverview.cs TrainingPage.cs TrainingPlayers.cs
 msgid "Maps"
 msgstr "Mape"
 
@@ -384,11 +384,11 @@ msgstr "Raven 1: {0}"
 msgid "{0} tier 2"
 msgstr "Raven 2: {0}"
 
-#: CareerCard.cs HallOfFame.cs HallPlayer.cs
+#: CareerCard.cs HallOfFame.cs HallPlayer.cs TournamentEndCard.cs
 msgid "2nd"
 msgstr "2."
 
-#: CareerCard.cs TopPlayerCards.cs
+#: CareerCard.cs TopPlayerCards.cs TournamentEndCard.cs
 msgid "3rd"
 msgstr "3."
 
@@ -574,7 +574,7 @@ msgstr "Odpre in zapre to stran. Na vrhu zaslona je tudi gumb »Goljufije«."
 
 #. Heading
 #. Column title, at most 25 letters
-#: Cheats.cs LoanWatch.cs PlayerCareer.cs PlayerStatisticsTab.cs Summary.cs TeamPage.cs WinRecord.cs
+#: Cheats.cs LoanWatch.cs PlayerCareer.cs PlayerStatisticsTab.cs StickerCard.cs Summary.cs TeamPage.cs WinRecord.cs
 msgid "Matches"
 msgstr "Tekme"
 
@@ -1003,7 +1003,7 @@ msgid "Skip to date isn't a date the mod can read. Write it like 2026-08-31."
 msgstr "Mod ne prepozna datuma pri »Preskoči do datuma«. Zapiši ga kot 2026-08-31."
 
 #. Choice in the options menu, at most 28 letters
-#: Cheats.cs Mail.cs Modes.cs OptionTable.cs TrainingPlayers.cs
+#: Cheats.cs Mail.cs Modes.cs OptionTable.cs PersonSettings.cs TrainingPlayers.cs
 msgid "Off"
 msgstr "Izklopljeno"
 
@@ -1583,6 +1583,12 @@ msgstr "Dosedanje ponudbe"
 msgid "None yet. This is the first one."
 msgstr "Še ni nobene. Ta je prva."
 
+#. {0} = step.Months
+#. {0} = n
+#: CorePage.cs DealPage.cs PlanDeals.cs
+msgid "Over {0} months"
+msgstr "V {0} mesecih"
+
 #: CorePage.cs DealPage.cs
 msgid "Your offer"
 msgstr "Tvoja ponudba"
@@ -1626,6 +1632,11 @@ msgstr "Kupec, mesto {0}"
 msgid "Seller, ranked #{0}"
 msgstr "Prodajalec, mesto {0}"
 
+#. {0} = club
+#: DealPage.cs
+msgid "{0} ask, in cash"
+msgstr "{0}: cena v gotovini"
+
 #: DealPage.cs
 msgid "Your offer, loan fee"
 msgstr "Tvoja ponudba, posoja"
@@ -1643,10 +1654,12 @@ msgstr "Plačano leta {0}"
 msgid "Your last offer"
 msgstr "Tvoja zadnja ponudba"
 
+#. Option in the menu
 #: DealPage.cs
 msgid "You have no scout."
 msgstr "Nimaš skavta."
 
+#. Option in the menu
 #: DealPage.cs
 msgid "You have no CFO."
 msgstr "Nimaš CFO-ja."
@@ -1685,6 +1698,10 @@ msgid "Joins"
 msgstr "Pridruži se"
 
 #: DealPage.cs
+msgid "A payment plan is only for players of the main team."
+msgstr "Plačilni načrt je mogoč samo za igralce prve ekipe."
+
+#: DealPage.cs
 msgid "Full time"
 msgstr "Polni delovni čas"
 
@@ -1700,7 +1717,7 @@ msgstr "Za sprejem klikni »Pošlji« z nespremenjeno odškodnino."
 msgid "Change the fee to make a counter-offer."
 msgstr "Spremeni odškodnino za nasprotno ponudbo."
 
-#: DealPage.cs
+#: DealPage.cs PlanDeals.cs
 msgid "Type a fee."
 msgstr "Vpiši odškodnino"
 
@@ -1727,7 +1744,7 @@ msgstr "${0} nad njihovo ponudbo. »Pošlji« pošlje nasprotno ponudbo."
 msgid "${0} below their offer. Send makes a counter-offer."
 msgstr "${0} pod njihovo ponudbo. »Pošlji« pošlje nasprotno ponudbo."
 
-#: DealPage.cs
+#: DealPage.cs PlanDeals.cs
 msgid "This is their price."
 msgstr "To je njihova cena."
 
@@ -1755,7 +1772,8 @@ msgstr "${0} nad tvojo zadnjo ponudbo."
 msgid "${0} below your last offer."
 msgstr "${0} pod tvojo zadnjo ponudbo."
 
-#: ContractPage.cs CorePage.cs DealSides.cs
+#. Column title, at most 16 letters
+#: AgreedPage.cs ContractPage.cs CorePage.cs DealSides.cs
 msgid "Club"
 msgstr "Klub"
 
@@ -1847,7 +1865,7 @@ msgstr "Če zavrneš"
 msgid "as today"
 msgstr "kot danes"
 
-#: ContractPage.cs CorePage.cs DealSides.cs
+#: AgreedPage.cs ContractPage.cs CorePage.cs DealSides.cs
 msgid "Transfer budget"
 msgstr "Proračun za prestope"
 
@@ -1946,6 +1964,11 @@ msgstr "Konec pogajanj"
 #: DealSides.cs
 msgid "this offer is closed"
 msgstr "ta ponudba je zaključena"
+
+#. {0} = Deal.Money(part)
+#: DealSides.cs
+msgid "after {0} now"
+msgstr "po plačilu {0} zdaj"
 
 #: DealSides.cs
 msgid "no fee yet"
@@ -2361,6 +2384,10 @@ msgstr "Popravki za igro"
 msgid "Puts right the money when an academy closes, the sponsor goal for a tournament MVP, contract dates after a loan, and notices the game leaves out."
 msgstr "Popravi denar ob zaprtju akademije, cilj sponzorja za MVP turnirja, datume pogodb po posoji in obvestila, ki jih igra izpusti."
 
+#: FinanceCard.cs ScoutWishes.cs
+msgid "Other"
+msgstr "Drugo"
+
 #. {0} = year
 #. {0} = d.Year
 #: HallOfFame.cs TopPlayerCards.cs
@@ -2385,7 +2412,7 @@ msgstr "novo"
 msgid "back"
 msgstr "spet"
 
-#: HallOfFame.cs HallPlayer.cs
+#: HallOfFame.cs HallPlayer.cs TournamentEndCard.cs
 msgid "1st"
 msgstr "1."
 
@@ -2522,10 +2549,8 @@ msgid "Top 20 places"
 msgstr "Mesta v top 20"
 
 #. {0} = year
-#. {0} = seller.Name
-#. {0} = mine.Name
-#: CorePage.cs HallPlayer.cs
-msgid "Results of {0}"
+#: HallPlayer.cs
+msgid "Results in {0}"
 msgstr "Rezultati leta {0}"
 
 #. Column title
@@ -2959,7 +2984,9 @@ msgid "The loan had already begun, so this counts from a later day: {0}."
 msgstr "Posoja se je že začela, zato se šteje od poznejšega dne ({0})."
 
 #. {0} = l.Player.Nick, {1} = l.Note.From
-#: LoanWatch.cs
+#. Explanation
+#. {0} = Who(plan), {1} = Club(plan)
+#: AgreedPage.cs LoanWatch.cs
 msgid "{0} from {1}"
 msgstr "{0} od {1}"
 
@@ -3106,6 +3133,16 @@ msgstr "Majorji, raven 1 in moji"
 #: Mail.cs
 msgid "An email about the MVP when a tournament ends, with every map they played there. Mine are those your main team or academy takes part in, in any tier."
 msgstr "E-sporočilo o MVP ob koncu turnirja, z vsako mapo, ki jo je ta igralec tam odigral. »Moji« so tisti, na katerih sodeluje tvoja prva ekipa ali akademija, na kateri koli ravni."
+
+#. Option in the menu
+#: Mail.cs
+msgid "Detailed reports"
+msgstr "Podrobna poročila"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "The game's reports show as one card with pictures: the end of a tournament, your analyst's report before a match, the monthly report, the finance report, the transfer news, the changes in reputation, the sticker money and the new club ratings. Off shows the game's own."
+msgstr "Vsako poročilo igre je prikazano kot ena kartica s slikami: konec turnirja, poročilo tvojega analitika pred tekmo, mesečno poročilo, finančno poročilo, novice o prestopih, spremembe ugleda, denar od nalepk in novi ratingi klubov. Če je izklopljeno, so prikazana izvirna poročila igre."
 
 #. Option in the menu
 #: Mail.cs
@@ -3420,7 +3457,7 @@ msgid "In use"
 msgstr "V uporabi"
 
 #. Button, at most 28 letters
-#: Modes.cs
+#: Modes.cs PlanDeals.cs
 msgid "Choose"
 msgstr "Izberi"
 
@@ -3528,7 +3565,7 @@ msgstr "To lahko razveljaviš na strani »Načini«."
 msgid "Apply"
 msgstr "Uporabi"
 
-#: Modes.cs PersonMail.cs PlusLoans.cs PlusPlaces.cs QualityPlus.cs
+#: AgreedPage.cs IglWindow.cs Modes.cs PersonMail.cs PlusLoans.cs PlusPlaces.cs QualityPlus.cs
 msgid "Cancel"
 msgstr "Prekliči"
 
@@ -3544,7 +3581,7 @@ msgstr "Možnost"
 
 #. Column title, at most 28 letters
 #. Column title, at most 27 letters
-#: ContractPage.cs Modes.cs TrainingOverview.cs TrainingPage.cs
+#: ContractPage.cs Modes.cs PlanDeals.cs TrainingOverview.cs TrainingPage.cs
 msgid "Now"
 msgstr "Zdaj"
 
@@ -3827,6 +3864,19 @@ msgstr "Drsni stolpci"
 msgid "One screen"
 msgstr "En zaslon"
 
+#. {0} = r.Matches.Count
+#: MonthlyCard.cs
+msgid "in 1 match"
+msgid_plural "in {0} matches"
+msgstr[0] "v {0} tekmi"
+msgstr[1] "v {0} tekmah"
+msgstr[2] "v {0} tekmah"
+msgstr[3] "v {0} tekmah"
+
+#: MonthlyCard.cs
+msgid "Kills–deaths–assists"
+msgstr "Uboji–smrti–asistence"
+
 #: MvpCard.cs
 msgid "M"
 msgstr "M"
@@ -3887,7 +3937,7 @@ msgstr "Mapa"
 msgid "Rounds"
 msgstr "Runde"
 
-#: MvpCard.cs
+#: MvpCard.cs TournamentEndCard.cs
 msgid "Kills–deaths"
 msgstr "Uboji–smrti"
 
@@ -4447,7 +4497,7 @@ msgstr "{0} brez: {1}"
 msgid "{0} after the move"
 msgstr "{0} po prestopu"
 
-#: NewsTexts.cs ScoutWishes.cs TrainingPage.cs
+#: IglWindow.cs NewsTexts.cs ScoutWishes.cs TrainingPage.cs
 msgid "AWPer"
 msgstr "AWPer"
 
@@ -4459,11 +4509,11 @@ msgstr "Support"
 msgid "Lurker"
 msgstr "Lurker"
 
-#: NewsTexts.cs ScoutWishes.cs TrainingPage.cs
+#: IglWindow.cs NewsTexts.cs ScoutWishes.cs TrainingPage.cs
 msgid "Rifler"
 msgstr "Rifler"
 
-#: NewsTexts.cs TrainingPage.cs
+#: IglWindow.cs NewsTexts.cs TrainingPage.cs
 msgid "IGL"
 msgstr "IGL"
 
@@ -5083,7 +5133,7 @@ msgstr "Ekipe"
 msgid "Big events"
 msgstr "Veliki turn."
 
-#: PlayerCareer.cs
+#: PlanDeals.cs PlayerCareer.cs
 msgid "Total"
 msgstr "Skupaj"
 
@@ -5409,6 +5459,20 @@ msgstr "Če izgubiš"
 msgid "Agreed terms"
 msgstr "Dogovorjeno"
 
+#. {0} = Deal.Money(PlanRules.Owed(plan) - plan.Left)
+#: AgreedPage.cs
+msgid "<b>Late payment</b> of {0}."
+msgstr "<b>Zamujeni obrok</b>: {0}."
+
+#. {0} = PlanRules.FeePercent, {1} = Day(FeeDay(late))
+#: AgreedPage.cs
+msgid "{0}% more from {1}."
+msgstr "Od {1}: {0}% več."
+
+#: AgreedPage.cs
+msgid "Late"
+msgstr "Zamuja"
+
 #. {0} = bid.To?.Name ?? T("Another club")
 #: AgreedPage.cs
 msgid "{0} asks for an <b>option to buy</b>."
@@ -5422,7 +5486,7 @@ msgstr "Drug klub"
 msgid "Loan bid"
 msgstr "Ponudba posoje"
 
-#: AgreedPage.cs PersonMail.cs
+#: AgreedPage.cs PersonIglMail.cs
 msgid "Open email"
 msgstr "Odpri e-sporočilo"
 
@@ -5478,6 +5542,11 @@ msgstr "Nizka kl."
 
 #. Explanation
 #: AgreedPage.cs
+msgid "Quality Plus is off in this career. What was agreed rests until you switch it on."
+msgstr "Quality Plus je v tej karieri izklopljen. Kar je bilo dogovorjeno, miruje, dokler ga ne vklopiš."
+
+#. Explanation
+#: AgreedPage.cs
 msgid "QP Contracts is off. What was agreed rests until you switch it on again."
 msgstr "QP Pogodbe so izklopljene. Dogovorjeno miruje, dokler jih spet ne vklopiš."
 
@@ -5508,6 +5577,16 @@ msgstr "Ponudba: {0}"
 #: AgreedPage.cs
 msgid "Option on {0}"
 msgstr "Opcija: {0}"
+
+#. {0} = Who(plan)
+#: AgreedPage.cs
+msgid "Late fee for {0}"
+msgstr "Strošek zamude: {0}"
+
+#. {0} = Deal.Money(sum)
+#: AgreedPage.cs
+msgid "Payments, {0}"
+msgstr "Obroki: {0}"
 
 #. {0} = dates.Count - MostDates
 #: AgreedPage.cs
@@ -5567,6 +5646,109 @@ msgstr "{0} od {1} map"
 #: AgreedPage.cs
 msgid "value {0}"
 msgstr "vrednost {0}"
+
+#: AgreedPage.cs PaymentPlans.cs
+msgid "Former player"
+msgstr "Nekdanji igralec"
+
+#: AgreedPage.cs
+msgid "Former club"
+msgstr "Nekdanji klub"
+
+#: AgreedPage.cs
+msgid "Due now"
+msgstr "Zapade zdaj"
+
+#. {0} = Deal.Money(monthly)
+#: AgreedPage.cs
+msgid "{0} a month"
+msgstr "{0} na mesec"
+
+#. Column title, at most 16 letters
+#: AgreedPage.cs PlanDeals.cs
+msgid "Each month"
+msgstr "Vsak mesec"
+
+#. Column title, at most 16 letters
+#: AgreedPage.cs
+msgid "Still owed"
+msgstr "Še dolguješ"
+
+#. Column title, at most 16 letters
+#: AgreedPage.cs
+msgid "Last payment"
+msgstr "Zadnji obrok"
+
+#. Column title, at most 12 letters
+#: AgreedPage.cs CorePage.cs
+msgid "State"
+msgstr "Stanje"
+
+#: AgreedPage.cs
+msgid "Core"
+msgstr "Jedro"
+
+#: AgreedPage.cs
+msgid "On time"
+msgstr "Pravočasno"
+
+#. Button, at most 28 letters
+#: AgreedPage.cs
+msgid "Pay off"
+msgstr "Odplačaj"
+
+#. {0} = who, {1} = Deal.Money(sum), {2} = Deal.Money(available)
+#: AgreedPage.cs
+msgid "Pay off for {0}: {1}. Available: {2}."
+msgstr "Odplačilo – {0}: {1}. Na voljo: {2}."
+
+#: AgreedPage.cs
+msgid "Unallocated"
+msgstr "Nerazporejeno"
+
+#: AgreedPage.cs
+msgid "Available"
+msgstr "Na voljo"
+
+#. Title of a window
+#: AgreedPage.cs
+msgid "Payment plan"
+msgstr "Plačilni načrt"
+
+#. Explanation
+#. {0} = Deal.Money(sum), {1} = Deal.Money(saving)
+#: AgreedPage.cs
+msgid "Pay {0} now and the plan is over. You save {1}."
+msgstr "Plačaj {0} zdaj in načrta je konec. Prihraniš {1}."
+
+#: AgreedPage.cs
+msgid "The plan could not be paid off."
+msgstr "Načrta ni bilo mogoče odplačati."
+
+#: AgreedPage.cs
+msgid "Bought from"
+msgstr "Kupljeno od"
+
+#: AgreedPage.cs
+msgid "Total price"
+msgstr "Skupna cena"
+
+#: AgreedPage.cs
+msgid "Paid towards price"
+msgstr "Plačano od cene"
+
+#: AgreedPage.cs
+msgid "Short by"
+msgstr "Manjka"
+
+#. {0} = Day(next)
+#: AgreedPage.cs
+msgid "Due on {0}"
+msgstr "Zapade {0}"
+
+#: AgreedPage.cs
+msgid "Pay off now"
+msgstr "Odplačilo zdaj"
 
 #. {0} = club.Name
 #: AgreedPage.cs
@@ -5709,6 +5891,10 @@ msgstr "{0} mes."
 msgid "Agreed fee"
 msgstr "Dogovorjena odškodnina"
 
+#: ContractPage.cs CorePage.cs
+msgid "Payments"
+msgstr "Plačilo"
+
 #: ContractPage.cs
 msgid "Wage per month"
 msgstr "Plača na mesec"
@@ -5732,7 +5918,7 @@ msgstr "Pogoji"
 msgid "No"
 msgstr "Ne"
 
-#: ContractPage.cs CorePage.cs PlusLoans.cs
+#: ContractPage.cs CorePage.cs IglWindow.cs PlusLoans.cs
 msgid "Yes"
 msgstr "Da"
 
@@ -6011,6 +6197,10 @@ msgstr "Izplačani bonusi za prestop: ${0}."
 msgid "Moving bonus for {0}"
 msgstr "Bonus za prestop: {0}"
 
+#: CoreCharacter.cs
+msgid "won't sign with you"
+msgstr "s tabo ne podpiše"
+
 #. {0} = player.Nick, {1} = GlobalValues.DataTeam.ERS, {2} = seller.ERS
 #: CoreCharacter.cs
 msgid "{0} doesn't want to join a club of our rank: {1} ranking points against {2}."
@@ -6075,6 +6265,34 @@ msgstr "Cena"
 msgid "{0}, {1} times their value"
 msgstr "{0}, {1}× tržna vrednost"
 
+#. Button, at most 28 letters
+#: CorePage.cs PlanDeals.cs PlusPlaces.cs
+msgid "Pay"
+msgstr "Plačaj"
+
+#: CorePage.cs PlanDeals.cs
+msgid "At once"
+msgstr "Naenkrat"
+
+#. {0} = n
+#: CorePage.cs PlanDeals.cs
+msgid "{0}% now"
+msgstr "{0}% zdaj"
+
+#. {0} = Deal.Money(sums.Worth)
+#. {0} = Deal.Money(card.Worth)
+#: CorePage.cs PlanDeals.cs
+msgid "Worth {0} to them"
+msgstr "Vrednost za njih: {0}"
+
+#: CorePage.cs PlanDeals.cs
+msgid "Money that comes later counts less."
+msgstr "Denar, ki pride pozneje, šteje manj."
+
+#: CorePage.cs
+msgid "All of it when they come"
+msgstr "Vse ob prihodu"
+
 #: CorePage.cs
 msgid "Moving bonuses"
 msgstr "Bonusi za prestop"
@@ -6107,6 +6325,11 @@ msgstr "Cena znaša ${0}, v proračunu za prestope pa je le ${1}."
 msgid "Will {0} sell?"
 msgstr "Bo klub {0} prodal?"
 
+#. {0} = percent, {1} = CoreBuyouts.ChanceFor(_seller, players, _multiplier)
+#: CorePage.cs
+msgid "{0}% with this plan, {1}% in cash"
+msgstr "{0}% s tem načrtom, {1}% v gotovini"
+
 #. {0} = RosterBuyoutWillingness.MaxMultiplier
 #: CorePage.cs
 msgid "Price above {0} times their value"
@@ -6133,10 +6356,6 @@ msgstr "{0}: odgovor pride čez {1} do {2} dni, pred sklenitvijo posla pa bodo i
 #: CorePage.cs
 msgid "Your bid"
 msgstr "Tvoja ponudba"
-
-#: CorePage.cs
-msgid "State"
-msgstr "Stanje"
 
 #: CorePage.cs
 msgid "They said yes. Their letter waits in your mail."
@@ -6183,6 +6402,12 @@ msgstr "točke: okoli {0}"
 msgid "What happens to the results"
 msgstr "Kaj se zgodi z rezultati"
 
+#. {0} = seller.Name
+#. {0} = mine.Name
+#: CorePage.cs
+msgid "Results of {0}"
+msgstr "Rezultati: {0}"
+
 #. {0} = mine.Name
 #: CorePage.cs
 msgid "All go to {0}"
@@ -6205,6 +6430,10 @@ msgstr "#{0}, točke: {1}"
 #: CorePage.cs
 msgid "With them"
 msgstr "Z njimi"
+
+#: CorePage.cs
+msgid "Payment plans a month"
+msgstr "Plačilni načrti na mesec"
 
 #: CorePage.cs
 msgid "Promised starts"
@@ -6236,6 +6465,398 @@ msgstr[1] "in še {0} sponzorja"
 msgstr[2] "in še {0} sponzorji"
 msgstr[3] "in še {0} sponzorjev"
 
+#. {0} = next.Nick
+#. {0} = player.Nick
+#: IglWindow.cs PersonRoles.cs
+msgid "Make {0} IGL?"
+msgstr "Dati vlogo IGL: {0}?"
+
+#: IglWindow.cs
+msgid "Speak to them first"
+msgstr "Najprej pogovor z njima"
+
+#: IglWindow.cs
+msgid "Change now"
+msgstr "Zamenjaj zdaj"
+
+#: IglWindow.cs
+msgid "Break the agreement"
+msgstr "Prelomi dogovor"
+
+#. {0} = next.Nick
+#: IglWindow.cs
+msgid "{0} gets the role back. Nobody loses morale."
+msgstr "{0} spet dobi vlogo. Nihče ne izgubi morale."
+
+#. {0} = deal!.Old.Nick
+#: IglWindow.cs
+msgid "Agreed with {0}. Nobody loses morale."
+msgstr "Dogovorjeno: {0}. Nihče ne izgubi morale."
+
+#. {0} = deal.Fee
+#: IglWindow.cs
+msgid "${0} is paid when the day ends."
+msgstr "Izplačilo ${0} ob koncu dneva."
+
+#. {0} = deal.Fee
+#: IglWindow.cs
+msgid "You need ${0}."
+msgstr "Potrebuješ ${0}."
+
+#. {0} = deal.Old.Nick, {1} = deal.From
+#: IglWindow.cs
+msgid "{0} has your word until {1}. If you break it:"
+msgstr "{0} ima tvojo besedo do {1}. Če jo prelomiš:"
+
+#. {0} = deal.New.Nick, {1} = deal.Until
+#: IglWindow.cs
+msgid "You agreed on {0} until {1}. If you break it:"
+msgstr "Dogovor do {1}, novi IGL: {0}. Če ga prelomiš:"
+
+#: IglWindow.cs
+msgid "The rest of the five: up to two steps each."
+msgstr "Ostali v peterki: vsak do dve stopnji."
+
+#: IglWindow.cs
+msgid "The rest of the five: up to one step each."
+msgstr "Ostali v peterki: vsak največ eno stopnjo."
+
+#: IglWindow.cs
+msgid "Nobody has agreed to this yet. If you change now, morale falls after today:"
+msgstr "V to še nihče ni privolil. Če zdaj opraviš menjavo, morala po današnjem dnevu pade:"
+
+#. {0} = name
+#: IglWindow.cs
+msgid "{0}: up to two steps."
+msgstr "{0}: do dve stopnji."
+
+#. {0} = name
+#: IglWindow.cs
+msgid "{0} doesn't mind."
+msgstr "{0} nima nič proti."
+
+#. {0} = name
+#: IglWindow.cs
+msgid "{0}: one step."
+msgstr "{0}: ena stopnja."
+
+#. {0} = name
+#: IglWindow.cs
+msgid "{0}: two steps."
+msgstr "{0}: dve stopnji."
+
+#. {0} = names
+#: IglWindow.cs
+msgid "Doesn't mind: {0}."
+msgstr "Nič proti: {0}."
+
+#. {0} = next.Nick, {1} = end
+#: IglWindow.cs
+msgid "{0} would lead until {1}."
+msgstr "Vloga IGL do {1}: {0}."
+
+#. {0} = name
+#: IglWindow.cs
+msgid "{0} goes down three steps, won't sign with you again and asks to leave."
+msgstr "{0}: morala pade za tri stopnje, s tabo ne podpiše več in zahteva odhod."
+
+#. {0} = name
+#: IglWindow.cs
+msgid "{0} goes down three steps and won't sign with you for 12 months."
+msgstr "{0}: morala pade za tri stopnje in 12 mesecev s tabo ne podpiše."
+
+#. {0} = name
+#: IglWindow.cs
+msgid "{0} goes down three steps."
+msgstr "{0}: morala pade za tri stopnje."
+
+#. {0} = name
+#: IglWindow.cs
+msgid "{0} goes down two steps."
+msgstr "{0}: morala pade za dve stopnji."
+
+#. {0} = name
+#: IglWindow.cs
+msgid "{0} goes down two steps and won't sign with you for 12 months."
+msgstr "{0}: morala pade za dve stopnji in 12 mesecev s tabo ne podpiše."
+
+#. {0} = name
+#: IglWindow.cs
+msgid "{0} goes down one step."
+msgstr "{0}: morala pade za eno stopnjo."
+
+#: IglWindow.cs
+msgid "Talk | IGL"
+msgstr "Pogovor | IGL"
+
+#. {0} = next.Nick
+#: IglWindow.cs
+msgid "I'd like {0} to be IGL from now on."
+msgstr "Želim, da je odslej IGL {0}."
+
+#: IglWindow.cs
+msgid "I'd like that."
+msgstr "To bi mi bilo všeč."
+
+#: IglWindow.cs
+msgid "I'd do it."
+msgstr "Lahko to prevzamem."
+
+#: IglWindow.cs
+msgid "I'd do it for 90 days."
+msgstr "Lahko to prevzamem za 90 dni."
+
+#: IglWindow.cs
+msgid "That's fine. From tomorrow."
+msgstr "V redu. Od jutri."
+
+#: IglWindow.cs
+msgid "I'd like to keep the role. If it changes, then in two weeks and for one month's wage."
+msgstr "Želim obdržati vlogo. Če se zamenja, pa čez dva tedna in za eno mesečno plačo."
+
+#: IglWindow.cs
+msgid "All right. Give me a week to hand it over."
+msgstr "Prav. Daj mi en teden za predajo."
+
+#. {0} = from, {1} = terms.Fee
+#: IglWindow.cs
+msgid "Terms: from {0}, ${1}."
+msgstr "Pogoji: od {0}, ${1}."
+
+#. {0} = from
+#: IglWindow.cs
+msgid "Terms: from {0}."
+msgstr "Pogoji: od {0}."
+
+#. Option in the menu
+#: IglWindow.cs Welcome.cs
+msgid "Leave it as it is"
+msgstr "Pusti tako, kot je"
+
+#: IglWindow.cs PersonIglMail.cs
+msgid "Nothing changes."
+msgstr "Nič se ne spremeni."
+
+#: IglWindow.cs PersonRoles.cs
+msgid "Agree"
+msgstr "Strinjaj se"
+
+#. {0} = from, {1} = terms.Fee
+#: IglWindow.cs
+msgid "From {0}. ${1} on the day of the change."
+msgstr "Od {0}. ${1} na dan menjave."
+
+#. {0} = from
+#: IglWindow.cs
+msgid "From {0}. Nothing to pay."
+msgstr "Od {0}. Plačati ni treba nič."
+
+#. {0} = terms.Until, {1} = from
+#: IglWindow.cs
+msgid "You make the change on the Squad page, by {0}. Before {1} you'd be breaking your word."
+msgstr "Menjavo opraviš na strani »Postava«, najpozneje {0}. Pred {1} bi to pomenilo, da je tvoja beseda prelomljena."
+
+#: IglWindow.cs
+msgid "The IGL agreement: who minded"
+msgstr "Dogovor o IGL: koga je motilo"
+
+#: IglWindow.cs
+msgid "The IGL change: who minded"
+msgstr "Menjava IGL: koga je motilo"
+
+#: IglWindow.cs
+msgid "Close"
+msgstr "Zapri"
+
+#: IglWindow.cs
+msgid "Was told they would lead."
+msgstr "Napovedana vloga IGL."
+
+#: IglWindow.cs
+msgid "You broke your word."
+msgstr "Tvoja beseda je prelomljena."
+
+#: IglWindow.cs
+msgid "Fine with it."
+msgstr "Nima nič proti."
+
+#: IglWindow.cs
+msgid "Would have kept the role."
+msgstr "Želja: obdržati vlogo."
+
+#: IglWindow.cs
+msgid "Would have liked a week."
+msgstr "Želja: en teden več."
+
+#: IglWindow.cs
+msgid "Likes the role."
+msgstr "Uživa v tej vlogi."
+
+#. {0} = day
+#: IglWindow.cs
+msgid "Had agreed on {0}."
+msgstr "Bil je dogovor za {0}."
+
+#: IglWindow.cs
+msgid "Would have liked to be asked."
+msgstr "Želja: da najprej vprašaš."
+
+#: IglWindow.cs
+msgid "Would have liked to hear it first. Two won series settle it."
+msgstr "Želja: to najprej izvedeti. Dve dobljeni seriji to uredita."
+
+#: IglWindow.cs
+msgid "Doesn't mind. The IGL is your decision."
+msgstr "Nima nič proti. IGL je tvoja odločitev."
+
+#. {0} = old
+#: IglWindow.cs
+msgid "Stands by {0}."
+msgstr "Na strani: {0}."
+
+#. {0} = old
+#: IglWindow.cs
+msgid "{0} is fine with it, so it's fine."
+msgstr "{0} nima nič proti, zato je v redu."
+
+#: IglWindow.cs
+msgid "No change"
+msgstr "Brez spremembe"
+
+#: IglWindow.cs
+msgid "Already low: nothing lost"
+msgstr "Že prej nizka: brez izgube"
+
+#: IglWindow.cs
+msgid "Stayed calm: nothing lost"
+msgstr "Mirna kri: brez izgube"
+
+#: IglWindow.cs
+msgid "Down one step"
+msgstr "Stopnjo nižje"
+
+#: IglWindow.cs
+msgid "Down two steps"
+msgstr "Dve stopnji nižje"
+
+#: IglWindow.cs
+msgid "Down three steps"
+msgstr "Tri stopnje nižje"
+
+#. {0} = PlanRules.StopDays
+#: PaymentPlans.cs
+msgid "A payment is at least {0} days late. Pay it before bidding with a fee."
+msgstr "En obrok zamuja najmanj {0} dni. Plačaj ga, preden daš ponudbo z odškodnino."
+
+#. {0} = owed, {1} = who
+#: PaymentPlans.cs
+msgid "{0} is still owed for {1}."
+msgstr "{1}: še dolguješ {0}."
+
+#. {0} = Deal.Money(plan.First), {1} = who, {2} = owed
+#: PaymentPlans.cs
+msgid "You agreed to pay {0} for {1} on arrival and {2} later."
+msgstr "{1}: dogovorjeno je {0} ob prihodu in {2} pozneje."
+
+#. {0} = who, {1} = Deal.Money(plan.First), {2} = owed
+#: PaymentPlans.cs
+msgid "Your bid for {0} includes {1} up front and {2} later."
+msgstr "{0}: tvoja ponudba vključuje {1} vnaprej in {2} pozneje."
+
+#: PaymentPlans.cs
+msgid "Running plans and bids for one player continue. You can't make new plans."
+msgstr "Tekoči načrti in ponudbe za enega igralca se nadaljujejo. Novih načrtov ne moreš skleniti."
+
+#: PaymentPlans.cs
+msgid "Payments wait until you use Quality Plus in this career again."
+msgstr "Obroki čakajo, dokler v tej karieri spet ne začneš uporabljati Quality Plus."
+
+#: PaymentPlans.cs
+msgid "Payments wait until Quality Plus and QP Contracts are both on."
+msgstr "Obroki čakajo, dokler nista vklopljena tako Quality Plus kot QP Contracts."
+
+#: PaymentPlans.cs
+msgid "Until then you can't confirm the core bid."
+msgstr "Do takrat ne moreš potrditi ponudbe za jedro."
+
+#: PaymentPlans.cs
+msgid "You can only confirm the core bid with Payment plans on."
+msgstr "Ponudbo za jedro lahko potrdiš samo, ko so »Plačilni načrti« vklopljeni."
+
+#. {0} = who
+#. {0} = NamesOf(plan, player => player.Nick)
+#: PaymentPlans.cs
+msgid "Transfer payment for {0}"
+msgstr "Obrok za prestop: {0}"
+
+#. Email
+#. {0} = who
+#: PaymentPlans.cs
+msgid "A payment for {0} is late"
+msgstr "Obrok zamuja: {0}"
+
+#. Email
+#. {0} = Deal.Money(todo.Sum), {1} = link, {2} = Deal.Money(todo.Missing), {3} = todo.Day!.Value, {4} = PlanRules.FeePercent
+#: PaymentPlans.cs
+msgid "{0} for {1} was due today, and {2} is missing. Nothing was taken. It is tried again every day. From {3} it costs {4}% more."
+msgstr "{1}: danes je zapadel obrok {0}, manjka pa {2}. Nič ni bilo odtegnjeno. Poskus se ponovi vsak dan. Od {3} stane {4}% več."
+
+#. Email
+#. {0} = who
+#: PaymentPlans.cs
+msgid "Late payment for {0}"
+msgstr "Zamujeni obrok: {0}"
+
+#. Email
+#. {0} = link, {1} = Deal.Money(todo.Sum), {2} = PlanRules.LateMonths
+#: PaymentPlans.cs
+msgid "The payment for {0} now costs {1} more. You can't agree new plans until it is paid. For {2} months clubs count your plans for less."
+msgstr "{0}: obrok zdaj stane {1} več. Novih načrtov ne moreš skleniti, dokler ni plačan. Klubi {2} mesecev tvoje načrte štejejo za manj vredne."
+
+#. Email
+#: PaymentPlans.cs
+msgid "No more transfer fees for now"
+msgstr "Za zdaj nič več odškodnin za prestope"
+
+#. Email
+#. {0} = link, {1} = PlanRules.StopDays
+#: PaymentPlans.cs
+msgid "A payment for {0} is {1} days late. You can't bid with a fee until it is paid."
+msgstr "{0}: obrok zamuja {1} dni. Ponudbe z odškodnino ne moreš dati, dokler ni plačan."
+
+#. {0} = Deal.Money(sum), {1} = link, {2} = Emails.Link(club)
+#: PaymentPlans.cs
+msgid "{0} of the fee for {1} went to {2} for your payment plan."
+msgstr "{1}: od odškodnine je šlo {0} klubu {2} za tvoj plačilni načrt."
+
+#. {0} = Deal.Money(sum), {1} = link
+#: PaymentPlans.cs
+msgid "{0} of the fee for {1} went towards your payment plan."
+msgstr "{1}: od odškodnine je šlo {0} za tvoj plačilni načrt."
+
+#. Email
+#. {0} = who
+#: PaymentPlans.cs
+msgid "Paid off: {0}"
+msgstr "Odplačano: {0}"
+
+#. Email
+#. {0} = who
+#: PaymentPlans.cs
+msgid "Payment from the sale of {0}"
+msgstr "Obrok iz prodaje: {0}"
+
+#. Email
+#. {0} = Deal.Money(sum), {1} = link
+#: PaymentPlans.cs
+msgid "You paid {0} for {1}. Your payment plan is over."
+msgstr "{1}: plačano je {0}. Tvojega plačilnega načrta je konec."
+
+#. {0} = GlobalValues.DataTeam.Name
+#: PersonBreak.cs PersonMail.cs
+msgid "No new contract at {0}"
+msgstr "V klubu {0} nikoli več nove pogodbe"
+
 #: PersonData.cs
 msgid "The dates of this save and its characters differ. QP Personality is resting and its file is unchanged."
 msgstr "Datumi te shranjene igre in njenih značajev se ne ujemajo. QP Osebnost miruje in njena datoteka je nespremenjena."
@@ -6262,6 +6883,184 @@ msgstr "Dogovorjeno: obljuba preklicana, plačano ${0}."
 #: PersonDates.cs PersonSettlement.cs
 msgid "Agreed: a new contract."
 msgstr "Dogovorjeno: nova pogodba."
+
+#. {0} = DataPlayers.Get(id)?.Nick
+#. {0} = p.Nick
+#. {0} = player.Nick
+#: PersonIgl.cs PersonSettlement.cs PlusPlaces.cs
+msgid "Promised place settled with {0}"
+msgstr "Poravnava za obljubljeno mesto: {0}"
+
+#: PersonIglMail.cs PlusLoans.cs PlusPlaces.cs StopSkip.cs
+msgid "Skip stopped"
+msgstr "Preskok ustavljen"
+
+#. {0} = old.Nick
+#: PersonIglMail.cs
+msgid "{0}: ready to hand over"
+msgstr "{0}: vloga je pripravljena za predajo"
+
+#: PersonIglMail.cs
+msgid "IGL change"
+msgstr "Menjava IGL"
+
+#. Email
+#. {0} = next.Nick, {1} = Date(deal.Until)
+#: PersonIglMail.cs
+msgid "{0} can take over from today. The agreement holds until {1}."
+msgstr "{0} lahko prevzame od danes. Dogovor velja do {1}."
+
+#. {0} = player.Nick, {1} = until
+#. {0} = p.Nick, {1} = Date(m.Until)
+#: PersonIglMail.cs PersonMail.cs
+msgid "{0}: let's settle this by {1}"
+msgstr "{0}: uredimo to do {1}"
+
+#. {0} = until
+#: PersonIglMail.cs
+msgid "IGL change: settle by {0}"
+msgstr "Menjava IGL: uredi do {0}"
+
+#. {0} = until
+#. {0} = Date(m.Until)
+#: PersonIglMail.cs PersonMail.cs
+msgid "There is something to settle by {0}."
+msgstr "Nekaj je treba urediti do {0}."
+
+#. {0} = player.Nick
+#: PersonIglMail.cs
+msgid "{0}: we had an agreement"
+msgstr "{0}: med nama je bil dogovor"
+
+#: PersonIglMail.cs
+msgid "This is about the change of IGL."
+msgstr "Gre za menjavo IGL."
+
+#. Explanation
+#: PersonIglMail.cs PersonMail.cs
+msgid "There is nothing left to answer here."
+msgstr "Tukaj ni več ničesar, na kar bi bilo treba odgovoriti."
+
+#. Explanation
+#. {0} = until
+#: PersonIglMail.cs
+msgid "I was IGL, and it changed without an agreement. We can settle this until {0}."
+msgstr "Vloga IGL je bila moja in se je zamenjala brez dogovora. To lahko uredimo do {0}."
+
+#. Explanation
+#. {0} = change.Fee
+#. {0} = wage
+#: PersonIglMail.cs PersonSettlement.cs
+msgid "Agreed: ${0} paid."
+msgstr "Dogovorjeno: plačano ${0}."
+
+#. Explanation
+#. {0} = player.Nick
+#. {0} = p.Nick
+#: PersonIglMail.cs PersonSettlement.cs
+msgid "Agreed: {0} is IGL again."
+msgstr "Dogovorjeno: {0} je spet IGL."
+
+#. Explanation
+#: PersonIglMail.cs PersonMail.cs
+msgid "The deadline has passed."
+msgstr "Rok je potekel."
+
+#. Button, at most 28 letters
+#: PersonIglMail.cs PersonMail.cs Welcome.cs
+msgid "Not now"
+msgstr "Ne zdaj"
+
+#. {0} = until
+#. Explanation under an option
+#. {0} = Date(m.Until)
+#: PersonIglMail.cs PersonMail.cs
+msgid "You can still answer until {0}."
+msgstr "Odgovoriš lahko še do {0}."
+
+#: PersonIglMail.cs PersonMail.cs
+msgid "One month's wage"
+msgstr "Enomesečna plača"
+
+#. {0} = wage
+#. {0} = p.Salary
+#. Explanation under an option
+#. {0} = way.Value.Price
+#: PersonIglMail.cs PersonMail.cs
+msgid "${0} now."
+msgstr "${0} zdaj."
+
+#: PersonIglMail.cs
+msgid "The role back"
+msgstr "Vloga nazaj"
+
+#: PersonIglMail.cs
+msgid "I'm IGL again from today."
+msgstr "Od danes sem spet IGL."
+
+#: PersonIglMail.cs
+msgid "One step of morale comes back."
+msgstr "Vrne se ena stopnja morale."
+
+#. {0} = string.Join(", ", names)
+#: PersonIglMail.cs
+msgid "One step comes back for: {0}."
+msgstr "Ena stopnja se vrne za: {0}."
+
+#: PersonIglMail.cs
+msgid "I won't sign with you again, and I'd like to leave."
+msgstr "S tabo ne podpišem več in želim oditi."
+
+#. {0} = Date(broke.End)
+#: PersonIglMail.cs
+msgid "I won't talk about a new contract until {0}."
+msgstr "O novi pogodbi se do {0} ne pogovarjam."
+
+#. {0} = Date(broke.From)
+#: PersonIglMail.cs
+msgid "We had agreed on {0}. You didn't wait."
+msgstr "Najin dogovor je bil za {0}. Čakanja s tvoje strani ni bilo."
+
+#. {0} = DataPlayers.Get(broke.Agreed)?.Nick
+#: PersonIglMail.cs
+msgid "We had agreed on {0}. You chose somebody else."
+msgstr "Najin dogovor je bil: {0}. Tvoja izbira je padla na nekoga drugega."
+
+#. Explanation
+#. {0} = broke.Price, {1} = Date(broke.PriceUntil)
+#. {0} = m.Price, {1} = Date(m.Until)
+#: PersonIglMail.cs PersonMail.cs
+msgid "Agreed: a price of ${0} until {1}."
+msgstr "Dogovorjeno: cena ${0} do {1}."
+
+#. Button, at most 28 letters
+#: PersonIglMail.cs PersonMail.cs PersonPage.cs
+msgid "Agree a price"
+msgstr "Dogovori ceno"
+
+#. {0} = price, {1} = AgreementDays / Week
+#: PersonIglMail.cs
+msgid "The first bid of ${0} or more is accepted, for {1} weeks."
+msgstr "Sprejeta bo prva ponudba v višini ${0} ali več. Toliko tednov to velja: {1}."
+
+#. {0} = end
+#: PersonIglMail.cs
+msgid "Won't sign with you until {0}."
+msgstr "S tabo ne podpiše do {0}."
+
+#: PersonIglMail.cs
+msgid "Won't sign with you again."
+msgstr "S tabo ne podpiše več."
+
+#. {0} = since
+#: PersonIglMail.cs
+msgid "You broke an agreement on {0}."
+msgstr "Tvoja kršitev dogovora: {0}."
+
+#. {0} = Date(lapsed.Day), {1} = igl.Nick
+#: PersonIglMail.cs
+msgid "Agreement ended on {0}. {1} stays IGL."
+msgstr "Konec dogovora: {0}. {1} ostaja IGL."
 
 #. {0} = limit
 #. {0} = _player.TransferCost * PersonNumbers.ClauseLimit
@@ -6356,10 +7155,6 @@ msgstr "Rotacija ohranjena 26 tednov"
 msgid "Helps you once if you miss a deadline"
 msgstr "Enkrat pomaga, če zamudiš rok"
 
-#: PersonMail.cs PlusLoans.cs PlusPlaces.cs StopSkip.cs
-msgid "Skip stopped"
-msgstr "Preskok ustavljen"
-
 #. {0} = m.Played, {1} = m.Maps, {2} = m.Required
 #: PersonMail.cs
 msgid "Starting place not given: {0} of {1} maps, {2} promised"
@@ -6393,11 +7188,6 @@ msgstr "Dogovorjeno: {0}"
 msgid "Transfer request"
 msgstr "Prošnja za prestop"
 
-#. {0} = GlobalValues.DataTeam.Name
-#: PersonMail.cs PersonSettlement.cs
-msgid "No new contract at {0}"
-msgstr "V klubu {0} nikoli več nove pogodbe"
-
 #. {0} = Date(m.Until)
 #: PersonMail.cs
 msgid "Offer open until {0}."
@@ -6407,10 +7197,6 @@ msgstr "Ponudba velja do {0}."
 #: PersonMail.cs
 msgid "${0} now, ${1} a month."
 msgstr "${0} zdaj, ${1} na mesec."
-
-#: PersonMail.cs
-msgid "One month's wage"
-msgstr "Enomesečna plača"
 
 #: PersonMail.cs
 msgid "The agreement was a starting place, and I don't have one."
@@ -6479,10 +7265,6 @@ msgid "My release clause would fall to ${0}."
 msgstr "Moja odkupna klavzula bi padla na ${0}."
 
 #: PersonMail.cs
-msgid "The deadline has passed."
-msgstr "Rok je potekel."
-
-#: PersonMail.cs
 msgid "I won't sign a new contract here."
 msgstr "Tukaj ne podpišem nove pogodbe."
 
@@ -6505,16 +7287,6 @@ msgstr "Od takrat bi bila moja plača ${0} na mesec."
 #: PersonMail.cs
 msgid "My release clause is now ${0}, down from ${1}."
 msgstr "Moja odkupna klavzula je zdaj ${0}, prej ${1}."
-
-#. {0} = Date(m.Until)
-#: PersonMail.cs
-msgid "There is something to settle by {0}."
-msgstr "Nekaj je treba urediti do {0}."
-
-#. {0} = p.Nick, {1} = Date(m.Until)
-#: PersonMail.cs
-msgid "{0}: let's settle this by {1}"
-msgstr "{0}: uredimo to do {1}"
 
 #. {0} = p.Nick, {1} = Date(deadline)
 #: PersonMail.cs
@@ -6598,23 +7370,10 @@ msgstr "{0}% map v naslednjem obdobju (tedni: {1})."
 msgid "{0}% of the maps by {1}."
 msgstr "{0}% map do {1}."
 
-#. {0} = p.Salary
-#. {0} = wage
-#. Explanation under an option
-#. {0} = way.Value.Price
-#: PersonMail.cs
-msgid "${0} now."
-msgstr "${0} zdaj."
-
 #. {0} = PlusNumbers.StarterMaps
 #: PersonMail.cs
 msgid "{0}% of the maps. Nothing to pay."
 msgstr "{0}% map. Nič ni treba plačati."
-
-#. {0} = m.Price, {1} = Date(m.Until)
-#: PersonMail.cs
-msgid "Agreed: a price of ${0} until {1}."
-msgstr "Dogovorjeno: cena ${0} do {1}."
 
 #. {0} = DataPlayers.Get(m.Mate)?.Nick, {1} = Date(m.Until)
 #: PersonMail.cs
@@ -6631,6 +7390,11 @@ msgstr "Dogovorjeno: rotacija, preverjanje {0}."
 msgid "Agreed: a starting place, checked on {0}."
 msgstr "Dogovorjeno: mesto v začetni peterki, preverjanje {0}."
 
+#. {0} = T("Not now")
+#: PersonMail.cs
+msgid "Your answer: {0}."
+msgstr "Tvoj odgovor: {0}."
+
 #. Explanation
 #. {0} = LoanWatch.DateOf(p.Contract.EndDate)
 #: PersonMail.cs
@@ -6642,22 +7406,11 @@ msgstr "Dogovorjeno: pogodba se izteče {0}."
 msgid "Keep the contract"
 msgstr "Obdrži pogodbo"
 
-#. Button, at most 28 letters
-#: PersonMail.cs Welcome.cs
-msgid "Not now"
-msgstr "Ne zdaj"
-
 #. Explanation under an option
 #. {0} = LoanWatch.DateOf(p.Contract.EndDate)
 #: PersonMail.cs
 msgid "It ends on {0}, without a new one."
 msgstr "Pogodba se izteče {0}, nove ne bo."
-
-#. Explanation under an option
-#. {0} = Date(m.Until)
-#: PersonMail.cs
-msgid "You can still answer until {0}."
-msgstr "Odgovoriš lahko še do {0}."
 
 #. Button, at most 28 letters
 #: PersonMail.cs
@@ -6776,11 +7529,6 @@ msgstr "Drugi pogoji"
 msgid "See the other choices."
 msgstr "Oglej si druge možnosti."
 
-#. Button, at most 28 letters
-#: PersonMail.cs
-msgid "Agree a price"
-msgstr "Dogovori ceno"
-
 #. Explanation under an option
 #. {0} = price, {1} = p.Nick, {2} = until
 #: PersonMail.cs
@@ -6793,7 +7541,8 @@ msgstr "${0}. Prva vsaj tolikšna ponudba do {2} (za: {1}) bo sprejeta."
 msgid "${0} now. Then {1}% of the maps."
 msgstr "Zdaj ${0}. Potem {1}% map."
 
-#: PersonPage.cs
+#. Option in the menu
+#: PersonPage.cs QualityPlus.cs
 msgid "In this career"
 msgstr "V tej karieri"
 
@@ -6929,11 +7678,6 @@ msgstr "90 dni v vlogi IGL je mimo. Vlogo ima: {0}."
 #: PersonRoles.cs
 msgid "{0}: agreed role, {1}"
 msgstr "{0}: dogovorjena vloga, {1}"
-
-#. {0} = player.Nick
-#: PersonRoles.cs
-msgid "Make {0} IGL?"
-msgstr "Dati vlogo IGL: {0}?"
 
 #. {0} = day
 #: PersonRoles.cs
@@ -7092,10 +7836,6 @@ msgstr "{0}: plača ostane enaka, dokler {1} ostaja v klubu."
 msgid "Same wage, while {0} stays."
 msgstr "Enaka plača, dokler {0} ostaja v klubu."
 
-#: PersonRoles.cs
-msgid "Agree"
-msgstr "Strinjaj se"
-
 #. {0} = talent.Nick
 #: PersonRoles.cs
 msgid "Rotation, so that {0} starts?"
@@ -7110,7 +7850,7 @@ msgid "For 25% more wage."
 msgstr "Za 25 % višjo plačo."
 
 #. Name of a page in the menu, at most 22 letters
-#: PersonSettings.cs
+#: PersonSettings.cs QualityPlus.cs
 msgid "QP Personality"
 msgstr "QP Osebnost"
 
@@ -7153,6 +7893,26 @@ msgstr "Nekaterih ni mogoče pridobiti nazaj"
 msgid "Off: nobody rules out a new contract for good."
 msgstr "Izklopljeno: nihče ne izključi nove pogodbe za vedno."
 
+#. Option in the menu
+#: PersonSettings.cs
+msgid "After a broken agreement"
+msgstr "Po prelomljenem dogovoru"
+
+#. Choice in the options menu, at most 28 letters
+#: PersonSettings.cs
+msgid "Never signs again"
+msgstr "Nikoli več ne podpiše"
+
+#. Choice in the options menu, at most 28 letters
+#: PersonSettings.cs
+msgid "12 months"
+msgstr "12 mesecev"
+
+#. Explanation under an option
+#: PersonSettings.cs
+msgid "How long somebody who looks out for the team refuses to sign with you after you break a date."
+msgstr "Kako dolgo nekdo, ki mu je mar za ekipo, noče podpisati s tabo, če prelomiš dogovorjeni datum."
+
 #: PersonSettings.cs
 msgid "Show texts about players"
 msgstr "Prikaži besedila o igralcih"
@@ -7168,22 +7928,6 @@ msgstr "QP Osebnost bo mirovala. Značaji in tvoja spoznanja ostanejo v tej kari
 #: PersonSettlement.cs
 msgid "Agreed: a loan as a starter."
 msgstr "Dogovorjeno: posoja v začetno peterko."
-
-#. {0} = p.Nick
-#. {0} = player.Nick
-#: PersonSettlement.cs PlusPlaces.cs
-msgid "Promised place settled with {0}"
-msgstr "Poravnava za obljubljeno mesto: {0}"
-
-#. {0} = wage
-#: PersonSettlement.cs
-msgid "Agreed: ${0} paid."
-msgstr "Dogovorjeno: plačano ${0}."
-
-#. {0} = p.Nick
-#: PersonSettlement.cs
-msgid "Agreed: {0} is IGL again."
-msgstr "Dogovorjeno: {0} je spet IGL."
 
 #: PersonSettlement.cs
 msgid "Agreed: rotation."
@@ -7242,6 +7986,169 @@ msgstr "{0}  +{1}  ${2} na mesec"
 #: PersonWindow.cs
 msgid "{0}  ${1} a month"
 msgstr "{0}  ${1} na mesec"
+
+#: PlanBids.cs
+msgid "Payment plans"
+msgstr "Plačilni načrti"
+
+#: PlanBids.cs
+msgid "Pay a part of a transfer fee now and the rest over 1 to 3 years. Clubs like cash better, so a plan has to be worth more. Payments leave the transfer budget on the 25th. What you pay now is taken when the player arrives, without another check of the budget, as the game does for every transfer."
+msgstr "Del odškodnine plačaj zdaj, preostanek pa v 1 do 3 letih. Klubi imajo raje gotovino, zato mora biti načrt vreden več. Obroki se odštejejo od proračuna za prestope 25. v mesecu. Kar plačaš zdaj, se odtegne ob prihodu igralca, brez ponovnega preverjanja proračuna, kot igra to počne pri vsakem prestopu."
+
+#: PlanBids.cs
+msgid "The price is too small for a payment plan."
+msgstr "Cena je prenizka za plačilni načrt."
+
+#. {0} = PlanRules.MostPlans
+#: PlanBids.cs
+msgid "You can have {0} plans at once."
+msgstr "Število načrtov, ki jih lahko imaš hkrati: {0}."
+
+#: PlanBids.cs
+msgid "Plans need one full month of income first."
+msgstr "Za načrte je najprej potreben en cel mesec prihodkov."
+
+#. {0} = Deal.Money(sums.Value)
+#: PlanBids.cs
+msgid "The club wants a plan that is worth at least the market value, {0}."
+msgstr "Klub želi načrt, vreden vsaj toliko, kot je tržna vrednost: {0}."
+
+#: PlanBids.cs
+msgid "This plan is worth too little to them. Offer more, pay more now, or pay over fewer months."
+msgstr "Ta načrt je zanje vreden premalo. Ponudi več, plačaj več zdaj ali plačaj v manj mesecih."
+
+#. {0} = Deal.Money(PlanRules.Limit(income, standing.Wages + wages)), {1} = Deal.Money(standing.Monthly + sums.Monthly)
+#: PlanBids.cs
+msgid "You can pay at most {0} a month for plans. This makes {1}."
+msgstr "Za načrte lahko plačuješ največ {0} na mesec. Tako to znese {1}."
+
+#. {0} = Deal.Money(PlanRules.LeastTotal)
+#: PlanBids.cs PlanDeals.cs
+msgid "Plans start at {0}."
+msgstr "Načrti se začnejo pri {0}."
+
+#: PlanBids.cs
+msgid "Pay what is late first."
+msgstr "Najprej plačaj, kar zamuja."
+
+#. {0} = Deal.Money((long)first + monthly)
+#: PlanBids.cs
+msgid "The transfer budget needs {0} for what you pay now and the first payment."
+msgstr "V proračunu za prestope mora biti {0} za to, kar plačaš zdaj, in za prvi obrok."
+
+#. {0} = Deal.Money((long)first + monthly), {1} = Deal.Money(Math.Max(0L, MostNow(others)))
+#: PlanBids.cs
+msgid "What you pay now and the first payment need {0}, and all five budgets together have only {1} for them."
+msgstr "Za to, kar plačaš zdaj, in za prvi obrok je potrebnih {0}, vseh pet proračunov skupaj pa ima za to samo {1}."
+
+#. {0} = Deal.Money(first), {1} = months, {2} = Deal.Money(monthly)
+#: PlanBids.cs
+msgid "{0} now, then {1} x {2}"
+msgstr "{0} zdaj, nato {1} x {2}"
+
+#: PlanBids.cs PlanDeals.cs
+msgid "The payment plan could not be saved, so your bid has ended. Nothing is paid."
+msgstr "Plačilnega načrta ni bilo mogoče shraniti, zato se je tvoja ponudba končala. Nič se ne plača."
+
+#: PlanBids.cs
+msgid "The payment plan of this bid could not be checked. Nobody has moved."
+msgstr "Plačilnega načrta te ponudbe ni bilo mogoče preveriti. Nihče ni prestopil."
+
+#: PlanBids.cs
+msgid "This bid has a payment plan, and payment plans are off. Switch them on to buy."
+msgstr "Ta ponudba ima plačilni načrt, »Plačilni načrti« pa so izklopljeni. Za nakup jih vklopi."
+
+#: PlanBids.cs
+msgid "This bid has a payment plan, and Quality Plus is off in this career. Switch it on to buy."
+msgstr "Ta ponudba ima načrt odplačevanja, Quality Plus pa je v tej karieri izklopljen. Za nakup ga vklopi."
+
+#: PlanBids.cs
+msgid "This bid has a payment plan, and Quality Plus or QP Contracts is off. Switch them on to buy."
+msgstr "Ta ponudba ima plačilni načrt, Quality Plus ali QP Contracts pa je izklopljen. Za nakup ju vklopi."
+
+#: PlanBids.cs
+msgid "This bid has a payment plan. Switch on Buying a core to buy."
+msgstr "Ta ponudba ima plačilni načrt. Za nakup vklopi »Nakup jedra«."
+
+#: PlanBids.cs
+msgid "This isn't the bid the payment plan was made for. Nobody has moved."
+msgstr "To ni ponudba, za katero je bil narejen plačilni načrt. Nihče ni prestopil."
+
+#: PlanBids.cs
+msgid "Your bid with a payment plan has ended, because Quality can't look after the payments now. Nobody moves and nothing is paid."
+msgstr "Tvoja ponudba s plačilnim načrtom se je končala, ker Quality zdaj ne more skrbeti za obroke. Nihče ne prestopi in nič se ne plača."
+
+#. {0} = Deal.Money(plan.Total), {1} = Words(plan.First, plan.Months, plan.Monthly)
+#: PlanDeals.cs
+msgid "You offered {0} with a payment plan: {1}."
+msgstr "Tvoja ponudba: {0} s plačilnim načrtom: {1}."
+
+#: PlanDeals.cs
+msgid "The price they name is for cash."
+msgstr "Cena, ki jo navajajo, velja za gotovino."
+
+#. {0} = Deal.Money(plan.First), {1} = plan.Months, {2} = Deal.Money(plan.Monthly), {3} = plan.Next!.Value
+#: PlanDeals.cs
+msgid "You paid {0} now. The first of {1} payments of {2} is due on {3}."
+msgstr "Zdaj je plačano {0}. Prvi od {1} obrokov po {2} zapade {3}."
+
+#. {0} = plan.Months, {1} = Deal.Money(plan.Monthly), {2} = plan.Next!.Value
+#: PlanDeals.cs
+msgid "Your payment plan has begun. The first of {0} payments of {1} is due on {2}."
+msgstr "Tvoj plačilni načrt se je začel. Prvi od {0} obrokov po {1} zapade {2}."
+
+#: PlanDeals.cs
+msgid "Part now"
+msgstr "Del zdaj"
+
+#. {0} = draft.Months
+#: PlanDeals.cs
+msgid "Each month, {0} x"
+msgstr "Vsak mesec, {0} x"
+
+#: PlanDeals.cs
+msgid "Worth to them"
+msgstr "Vrednost za njih"
+
+#. {0} = Deal.Money(price)
+#: PlanDeals.cs
+msgid "That is at least the {0} they want in cash."
+msgstr "To je vsaj toliko, kot hočejo v gotovini: {0}."
+
+#: PlanDeals.cs
+msgid "Cash"
+msgstr "Gotovina"
+
+#: PlanDeals.cs
+msgid "More now"
+msgstr "Več zdaj"
+
+#: PlanDeals.cs
+msgid "Shorter"
+msgstr "Krajše"
+
+#: PlanDeals.cs
+msgid "Higher total"
+msgstr "Skupaj več"
+
+#. {0} = Deal.Money(card.First)
+#: PlanDeals.cs
+msgid "{0} now"
+msgstr "{0} zdaj"
+
+#: PlanDeals.cs
+msgid "nothing later"
+msgstr "nič pozneje"
+
+#. {0} = card.Months, {1} = Deal.Money(card.Monthly)
+#: PlanDeals.cs
+msgid "{0} x {1}"
+msgstr "{0} x {1}"
+
+#. {0} = Deal.Money(card.Total)
+#: PlanDeals.cs
+msgid "Total {0}"
+msgstr "Skupaj {0}"
 
 #. {0} = player.Nick
 #: PlusBids.cs
@@ -7692,11 +8599,6 @@ msgstr "Plačaš ${0} iz operativnega proračuna. To je mogoče enkrat na pogodb
 msgid "That is one month's wage, or what the lower place would have cost for the months left if that is more."
 msgstr "To je enomesečna plača ali to, kar bi nižje mesto stalo za preostale mesece, če je to več."
 
-#. Button, at most 28 letters
-#: PlusPlaces.cs
-msgid "Pay"
-msgstr "Plačaj"
-
 #: PlusPlaces.cs
 msgid "The operating budget can't pay this."
 msgstr "Operativni proračun tega ne more plačati."
@@ -7758,6 +8660,7 @@ msgstr "Bonus za naslov: {0}, {1}"
 msgid "{0} won. Title bonuses paid: ${1}."
 msgstr "Osvojen turnir: {0}. Izplačani bonusi za naslov: ${1}."
 
+#. Title of a window
 #: QualityPlus.cs
 msgid "Quality Plus"
 msgstr "Quality Plus"
@@ -7771,6 +8674,11 @@ msgstr "Nastavitve"
 #: QualityPlus.cs
 msgid "Quality Plus changes how a career plays. Choose the parts you want on their own pages."
 msgstr "Quality Plus spremeni, kako se igra kariera. Želene dele izberi na njihovih straneh."
+
+#. Explanation
+#: QualityPlus.cs
+msgid "Each career asks you once whether to use it."
+msgstr "Vsaka kariera te enkrat vpraša, ali ga želiš uporabljati."
 
 #. Name of a page in the menu, at most 22 letters
 #: QualityPlus.cs
@@ -7800,15 +8708,45 @@ msgstr "Quality Plus je zaradi napake izklopljen do ponovnega zagona igre. Sprem
 msgid "Quality Plus is off until you restart the game. A game function it needs is unavailable. Your data is safe."
 msgstr "Quality Plus je izklopljen do ponovnega zagona igre. Funkcija igre, ki jo potrebuje, ni na voljo. Tvoji podatki so varni."
 
-#. Explanation
+#. Heading
 #: QualityPlus.cs
-msgid "From today, new contracts can have extra terms. Contracts you already have stay as they are."
-msgstr "Od danes imajo lahko nove pogodbe dodatne pogoje. Pogodbe, ki jih že imaš, ostanejo, kakršne so."
+msgid "Use Quality Plus in this career?"
+msgstr "Uporabljati Quality Plus v tej karieri?"
+
+#. Explanation
+#. {0} = parts
+#: QualityPlus.cs
+msgid "It changes how a career plays. On in your settings: {0}"
+msgstr "Spreminja, kako se kariera igra. V tvojih nastavitvah je vklopljeno: {0}"
+
+#: QualityPlus.cs
+msgid "This save is a copy of a career that uses Quality Plus."
+msgstr "Ta shranjena igra je kopija kariere, ki uporablja Quality Plus."
 
 #. Explanation
 #: QualityPlus.cs
-msgid "Choose the terms you want to offer on the page QP Contracts."
-msgstr "Pogoje, ki jih želiš ponujati, izberi na strani »QP Pogodbe«."
+msgid "This career already has something from Quality Plus. If you choose \"Not here\":"
+msgstr "V tej karieri je že nekaj iz moda Quality Plus. Če izbereš »Ne tukaj«:"
+
+#. Explanation
+#. {0} = Deal.Money(owed)
+#: QualityPlus.cs
+msgid "{0} is still owed for payment plans. Payments wait."
+msgstr "Po načrtih odplačevanja dolg še znaša {0}. Obroki čakajo."
+
+#. Explanation
+#: QualityPlus.cs
+msgid "Your answer counts only for this career. You can change it in the settings under Quality Plus."
+msgstr "Tvoj odgovor velja samo za to kariero. Spremeniš ga lahko v nastavitvah pod Quality Plus."
+
+#. Button, at most 28 letters
+#: QualityPlus.cs
+msgid "Use it here"
+msgstr "Uporabljaj tukaj"
+
+#: QualityPlus.cs
+msgid "Not here"
+msgstr "Ne tukaj"
 
 #. Explanation
 #. {0} = count
@@ -7835,6 +8773,16 @@ msgstr[1] "{0} posoji imata opcijo odkupa. Opcija propade, če se posoja konča,
 msgstr[2] "{0} posoje imajo opcijo odkupa. Opcija propade, če se posoja konča, ko je to izklopljeno, ali če odškodnina zanjo ni plačana v 2 dneh od prvega dne posoje."
 msgstr[3] "{0} posoj ima opcijo odkupa. Opcija propade, če se posoja konča, ko je to izklopljeno, ali če odškodnina zanjo ni plačana v 2 dneh od prvega dne posoje."
 
+#. Explanation
+#: QualityPlus.cs
+msgid "From today, new contracts can have extra terms. Contracts you already have stay as they are."
+msgstr "Od danes imajo lahko nove pogodbe dodatne pogoje. Pogodbe, ki jih že imaš, ostanejo, kakršne so."
+
+#. Explanation
+#: QualityPlus.cs
+msgid "Choose the terms you want to offer on the page QP Contracts."
+msgstr "Pogoje, ki jih želiš ponujati, izberi na strani »QP Pogodbe«."
+
 #. Button, at most 28 letters
 #: QualityPlus.cs
 msgid "Switch on"
@@ -7844,6 +8792,28 @@ msgstr "Vklopi"
 #: QualityPlus.cs
 msgid "Switch off"
 msgstr "Izklopi"
+
+#: PreMatchCard.cs
+msgid "Not scouted"
+msgstr "Ni skavtirana"
+
+#. {0} = r.Played
+#: PreMatchCard.cs
+msgid "on 1 map"
+msgid_plural "on {0} maps"
+msgstr[0] "na {0} mapi"
+msgstr[1] "na {0} mapah"
+msgstr[2] "na {0} mapah"
+msgstr[3] "na {0} mapah"
+
+#. {0} = unknown
+#: PreMatchCard.cs
+msgid "1 more map is not scouted"
+msgid_plural "{0} more maps are not scouted"
+msgstr[0] "Še {0} mapa ni skavtirana"
+msgstr[1] "Še {0} mapi nista skavtirani"
+msgstr[2] "Še {0} mape niso skavtirane"
+msgstr[3] "Še {0} map ni skavtiranih"
 
 #. Explanation
 #: Roster.cs
@@ -8057,10 +9027,6 @@ msgid "Middle East and North Africa (MENA)"
 msgstr "Bližnji vzhod in Severna Afrika (MENA)"
 
 #: ScoutWishes.cs
-msgid "Other"
-msgstr "Drugo"
-
-#: ScoutWishes.cs
 msgid "In-game leader"
 msgstr "In-game leader"
 
@@ -8108,6 +9074,51 @@ msgstr "Starost do"
 msgid "Roles. One of them is enough. Leave them all off for every role."
 msgstr "Vloge. Ena od njih zadošča. Za vse vloge pusti vse izklopljene."
 
+#. Name of a page in the menu, at most 22 letters
+#: ShopShortcuts.cs
+msgid "Shop"
+msgstr "Trgovina"
+
+#. Option in the menu
+#: ShopShortcuts.cs
+msgid "Best unlocked button"
+msgstr "Gumb »Najboljše na voljo«"
+
+#. Explanation under an option
+#: ShopShortcuts.cs
+msgid "Fill the cart with better gear and see what it replaces. Nothing is bought until you press Purchase."
+msgstr "Napolni košarico z boljšo opremo in poglej, kaj zamenja. Nič ni kupljeno, dokler ne pritisneš »Nakup«."
+
+#. Option in the menu
+#: ShopShortcuts.cs
+msgid "Open categories at the best page"
+msgstr "Odpri kategorije na najboljši strani"
+
+#. Explanation under an option
+#: ShopShortcuts.cs
+msgid "Start on the page of the best unlocked item. All and Favorites stay as they are."
+msgstr "Začni na strani najboljšega predmeta, ki je na voljo. »Vse« in »Priljubljeni« ostanejo, kot so."
+
+#. Option in the menu
+#: ShopShortcuts.cs
+msgid "Auto-install from the start"
+msgstr "Samodejna namestitev od začetka"
+
+#. Explanation under an option
+#: ShopShortcuts.cs
+msgid "Tick items you add by hand if their level is higher than what you have installed. You can still untick them."
+msgstr "Ročno dodani predmeti se označijo, če je njihova raven višja od ravni tega, kar imaš nameščeno. Še vedno jih lahko odznačiš."
+
+#. Option in the menu
+#: ShopShortcuts.cs
+msgid "Ask after a new basecamp"
+msgstr "Vprašaj po novem baznem taboru"
+
+#. Explanation under an option
+#: ShopShortcuts.cs
+msgid "Offer to show better gear when a new basecamp unlocks it."
+msgstr "Ponudi prikaz boljše opreme, ko jo odklene nov bazni tabor."
+
 #: StatFilters.cs
 msgid "Majors and tier 1"
 msgstr "Majorji in raven 1"
@@ -8136,7 +9147,7 @@ msgstr "Zadnjih 6 mesecev"
 msgid "LAN and online"
 msgstr "LAN in splet"
 
-#: StatFilters.cs
+#: StatFilters.cs TournamentEndCard.cs
 msgid "LAN"
 msgstr "LAN"
 
@@ -8320,6 +9331,23 @@ msgstr[3] "Nekdo tukaj ima manj kot {0} map, zato te številke še ne povedo vel
 #: StatisticsPage.cs
 msgid "Search for a player"
 msgstr "Išči igralca"
+
+#. {0} = share.PrRating
+#: StickerCard.cs
+msgid "PR {0}"
+msgstr "PR {0}"
+
+#: StickerCard.cs
+msgid "From the final sale"
+msgstr "Od zaključne prodaje"
+
+#: StickerCard.cs
+msgid "In the first month"
+msgstr "V prvem mesecu"
+
+#: StickerCard.cs
+msgid "Earned in total"
+msgstr "Skupaj zasluženo"
 
 #. Title of a window
 #: StopSkip.cs
@@ -8725,7 +9753,7 @@ msgstr[3] "{0} od {1} mesecev"
 msgid "{0} so far"
 msgstr "doslej {0}"
 
-#: TeamPage.cs
+#: TeamPage.cs TournamentEndCard.cs
 msgid "World rank"
 msgstr "Mesto na svetu"
 
@@ -8861,6 +9889,49 @@ msgstr "Nasprotnik"
 #: TopPlayerCards.cs
 msgid "Kills and deaths"
 msgstr "Uboji in smrti"
+
+#: TournamentEndCard.cs
+msgid "4th"
+msgstr "4."
+
+#. {0} = count
+#: TournamentEndCard.cs
+msgid "of 1 team"
+msgid_plural "of {0} teams"
+msgstr[0] "od {0} ekipe"
+msgstr[1] "od {0} ekip"
+msgstr[2] "od {0} ekip"
+msgstr[3] "od {0} ekip"
+
+#: TournamentEndCard.cs
+msgid "Wins–losses"
+msgstr "Zmage–porazi"
+
+#: TournamentEndCard.cs
+msgid "No prize money"
+msgstr "Brez denarne nagrade"
+
+#: TournamentEndCard.cs
+msgid "ERS points"
+msgstr "Točke ERS"
+
+#: TournamentEndCard.cs
+msgid "Runner-up"
+msgstr "Drugo mesto"
+
+#. {0} = count
+#: TournamentEndCard.cs
+msgid "1 place with prize money"
+msgid_plural "{0} places with prize money"
+msgstr[0] "{0} mesto z denarno nagrado"
+msgstr[1] "{0} mesti z denarno nagrado"
+msgstr[2] "{0} mesta z denarno nagrado"
+msgstr[3] "{0} mest z denarno nagrado"
+
+#. {0} = amount
+#: TournamentEndCard.cs
+msgid "{0} each"
+msgstr "po {0}"
 
 #. Explanation
 #: Tournaments.cs
@@ -10221,11 +11292,6 @@ msgstr "Lastna izbira"
 #: Welcome.cs
 msgid "Opens Quality's options."
 msgstr "Odpre možnosti za Quality."
-
-#. Option in the menu
-#: Welcome.cs
-msgid "Leave it as it is"
-msgstr "Pusti tako, kot je"
 
 #. Button, at most 28 letters
 #: Welcome.cs

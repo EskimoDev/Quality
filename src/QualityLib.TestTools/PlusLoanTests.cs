@@ -156,7 +156,7 @@ internal static partial class PlusLoanTests
     }
 
     /// <summary>One of your players at a club, for a little less than their value under a full contract. On a loan's last day TransferCost is far lower.</summary>
-    private static (DataPlayer Player, DataTeam Borrower, int Price) LentOut()
+    internal static (DataPlayer Player, DataTeam Borrower, int Price) LentOut()
     {
         On(Options);
         var borrower = Experiments.Rivals().First(t => !t.IsAcademy && !t.IsDisbanded && t.GetAllPlayers().Count <= 8);

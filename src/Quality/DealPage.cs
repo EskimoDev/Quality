@@ -53,6 +53,7 @@ internal sealed class DealPage
     private TMP_InputField? _fee, _months;
     private bool _isTyping;
     private float _cardHigh; // Both cards. During one offer they only grow, so that nothing below jumps back while the player types.
+    private bool _isTight; // With a payment plan the two cards are beside each other, which leaves the room for the plan.
     private (OfferWindow.Card Scout, OfferWindow.Card Cfo, string Warning) _seen;
 
     internal DealPage(ConfigFile file)
@@ -83,6 +84,7 @@ internal sealed class DealPage
         }
         if (_deal?.Form != form) (_deal, _cardHigh, _isTyping) = (new Deal(player, form), 0f, false);
         var deal = _deal;
+        PaymentPlans.Begin(deal);
         panel.Box(980f, box =>
         {
             DealSides.DrawPlayer(Column(box, 0f, LeftWide), deal, LeftWide);
@@ -122,10 +124,11 @@ internal sealed class DealPage
             return true;
         }
         _isTyping = _fee != null && _fee.isFocused;
+        PaymentPlans.Settle(deal); // The field takes nothing in its first frame, nor while a question of the game's is open.
         if (Time.frameCount % 5 != 0 || !deal.Form.Ready) return true;
         var now = (deal.Form.Scout, deal.Form.Cfo, deal.Form.Warning);
         if (now == _seen || Input.GetMouseButton(0) || Input.GetMouseButtonUp(0)) return true; // A button that is drawn again while it is pressed loses the click.
-        if (_cards != null && CardHeight(_cards.Into, deal) > _cardHigh)
+        if (_cards != null && !_isTight && CardHeight(_cards.Into, deal) > _cardHigh)
         {
             // What follows them has to move. Months that are being typed would be lost, so that waits until the field is left.
             if (_months == null || !_months.isFocused) _page.Refresh();
@@ -158,13 +161,15 @@ internal sealed class DealPage
         Title(into, T("Offers so far"), Pad, 280f, Room);
         if (steps.Count == 0) Lines(into, T("None yet. This is the first one."), 15f, Muted, Pad, 318f, Room, 28f);
         var y = 318f;
-        foreach (var step in steps.TakeLast(3))
+        _isTight = PaymentPlans.IsShown(deal);
+        foreach (var step in steps.TakeLast(_isTight ? 2 : 3)) // Your last bid and their answer. The plan needs the room below.
         {
             const float date = 104f, name = 190f, until = 130f, row = 28f;
             OneLine(into, step.Day is { } on ? T($"{on:d MMM yyyy}") : "", 14f, Muted, Pad, y, date, row, least: Least);
             var by = DealSides.Short(into, step.By?.Name ?? "", 16f, LinkBlue, Pad + date, y, name, row);
             if (step.By is { } team) AsLink(by, () => GamePages.OpenTeam(team));
             if (step.Until is { } end) OneLine(into, T($"until {end:d MMMM}"), 14f, Muted, Pad + date + name, y, until, row, least: Least);
+            else if (step.Months > 0 && PaymentPlans.IsOn) OneLine(into, T($"Over {step.Months} months"), 14f, Muted, Pad + date + name, y, until, row, least: Least).Rect.name = "Bid plan";
             OneLine(into, Deal.Money(step.Sum), 16f, White, Pad + Room - 100f, y, 100f, row, TextAlignmentOptions.MidlineRight, bold: true, least: Least);
             y += row;
         }
@@ -174,11 +179,18 @@ internal sealed class DealPage
         var tall = _cardHigh;
         _cards = new(into, Pad, y, Room, 1f, area =>
         {
+            if (_isTight)
+            {
+                DrawSmallCard(area, StaffRole.Scout, deal.Form.Scout, 0f);
+                DrawSmallCard(area, StaffRole.CFO, deal.Form.Cfo, SmallWide + 10f);
+                return;
+            }
             DrawCard(area, StaffRole.Scout, deal.Form.Scout, 0f, tall);
             DrawCard(area, StaffRole.CFO, deal.Form.Cfo, tall + 10f, tall);
         });
 
-        y += 2f * tall + 10f + 12f;
+        // With a plan, at most: 386 here, 118 for the cards, 12, 38 for the title, 120 for two lines of fields and 232 for the plan. That is 906, and the glow of the buttons starts there.
+        y += (_isTight ? SmallHigh : 2f * tall + 10f) + 12f;
         Title(into, deal.Offer == null ? T("Your offer") : T("Your answer"), Pad, y, Room);
         y = DrawAnswer(into, deal, y + 38f);
         _hint = new(into, Pad, y, Room, 1f, area => DrawHint(area, deal));
@@ -208,7 +220,7 @@ internal sealed class DealPage
         const float large = 84f, small = 62f, gap = 8f;
         Fill(into, Dim, 0f, 0f, Room, large);
         var (club, sum) = (deal.Other?.Name ?? "", deal.Price ?? deal.Fee);
-        var label = deal.Offer != null ? Deal.LabelOf(club, deal.IsSelling, deal.IsLoan) : deal.IsLoan ? T("Your offer, loan fee") : T("Your offer");
+        var label = deal.Offer != null && PaymentPlans.IsChosen(deal) ? T($"{club} ask, in cash") : deal.Offer != null ? Deal.LabelOf(club, deal.IsSelling, deal.IsLoan) : deal.IsLoan ? T("Your offer, loan fee") : T("Your offer");
         OneLine(into, label, 15f, Muted, 14f, 6f, Room - 28f, 24f, least: Least);
         OneLine(into, sum is { } fee ? Deal.Money(fee) : "-", 36f, White, 14f, 30f, 222f, 48f, bold: true);
         OneLine(into, Deal.Compare(sum, deal.Value, deal.IsLoan), 16f, Ink, 240f, 30f, Room - 254f, 48f, TextAlignmentOptions.MidlineRight, least: Least);
@@ -217,7 +229,7 @@ internal sealed class DealPage
         if (!deal.IsLoan) tiles.Add((T("Market value"), deal.Value is { } value ? Deal.Money(value) : "?"));
         if (Deal.EstimateIn(deal.Form.Scout.Summary) is { Length: > 0 } estimate) tiles.Add((T("Scout's estimate"), estimate));
         if (deal.IsSelling && Deal.PaidFor(deal.Player) is { } paid) tiles.Add((T($"You paid in {paid.Day.Year}"), Deal.Money(paid.Fee)));
-        if (!deal.IsSelling && deal.Offer is { } answer) tiles.Add((T("Your last offer"), Deal.Money(answer.Price)));
+        if (!deal.IsSelling && deal.Offer is { } answer) tiles.Add((T("Your last offer"), Deal.Money(PaymentPlans.OfferedIn(answer.Offer))));
         for (var i = 0; i < tiles.Count; i++)
         {
             var width = (Room - gap * (tiles.Count - 1)) / tiles.Count;
@@ -273,9 +285,43 @@ internal sealed class DealPage
         if (advice > 0f) Lines(into, card.Advice, 14f, Muted, x, y + NameHigh + summary, CardWords, advice);
     }
 
+    private const float SmallWide = (Room - 10f) / 2f, SmallHigh = 118f;
+
+    /// <summary>The same card in half the width, always as high. The words have room for four lines below the face and the name.</summary>
+    private static void DrawSmallCard(RectTransform into, StaffRole role, OfferWindow.Card card, float x)
+    {
+        const float pad = 8f, face = 34f, top = 6f, words = top + face + 2f, width = SmallWide - 2f * pad, height = SmallHigh - words - 4f;
+        Fill(into, Dim, x, 0f, SmallWide, SmallHigh);
+        x += pad;
+        if (DataStaffs.GetMyStaffByRole(role) is not { } person || card.NoStaff != "")
+        {
+            const float find = 160f, button = 32f;
+            Text(card.NoStaff != "" ? card.NoStaff : role == StaffRole.Scout ? T("You have no scout.") : T("You have no CFO."), Ink, top, SmallHigh - button - pad - top - 4f);
+            SmallButton(into, card.Search != "" ? card.Search : T("Find one"), () => GamePages.FindStaff(role), ButtonColor.Cyan, x, SmallHigh - button - pad, button, 14f, find);
+            return;
+        }
+        NativeUi.Face(into, person, face).Place(x, top);
+        DealSides.Short(into, FullName(person), 15f, White, x + face + pad, top, width - face - pad, 18f, bold: true);
+        OneLine(into, role == StaffRole.Scout ? T("Scout") : T("CFO"), 14f, Muted, x + face + pad, top + 18f, width - face - pad, 16f, least: Least);
+        var said = card.Summary == "" ? card.Advice : card.Advice == "" ? $"<b>{card.Summary}</b>" : $"<b>{card.Summary}</b>\n{Tag(Muted)}{card.Advice}</color>";
+        if (said != "") Text(said, White, words, height);
+
+        // What still doesn't fit ends in dots, and is in the tooltip.
+        void Text(string text, Color color, float y, float high)
+        {
+            var part = Lines(into, text, 14f, color, x, y, width, high);
+            if (HeightOf(part, width) <= high) return;
+            Tmp(part).overflowMode = TextOverflowModes.Ellipsis;
+            part.Tooltip(text);
+        }
+    }
+
     // Your answer
 
-    /// <summary>The fields one after the other, four in a line. More can follow the last one without moving the others.</summary>
+    /// <summary>
+    /// The fields one after the other, four in a line. More can follow the last one without moving the others. With a payment plan its two fields have
+    /// the second line to themselves.
+    /// </summary>
     /// <returns>Where they end.</returns>
     private float DrawAnswer(RectTransform into, Deal deal, float y)
     {
@@ -300,18 +346,24 @@ internal sealed class DealPage
             field.Rect.name = "Offer months";
             _months = field.Rect.GetComponent<TMP_InputField>();
         }));
-        if (form.CanChooseDestination) fields.Add((T("Joins"), (box, width) =>
+        if (form.CanChooseDestination && PaymentPlans.IsChosen(deal)) fields.Add((T("Joins"), (box, width) =>
+            OneLine(box, T("Main team"), 17f, White, 0f, 0f, width, 34f, least: Least).Tooltip(T("A payment plan is only for players of the main team."))));
+        else if (form.CanChooseDestination) fields.Add((T("Joins"), (box, width) =>
             SmallList(box, new[] { T("Main team"), T("Academy") }, form.Academy ? 1 : 0, i => Set(() => form.Academy = i == 1), 0f, 0f, width, 34f).Rect.name = "Offer destination"));
 
         PlusClauses.AddRow(deal, fields);
         PlusLoans.AddRows(deal, fields);
         var widths = new[] { 120f, 150f, 112f, 114f }; // With the gaps as wide as the column.
+        // There is no third line then. "Joins" is fixed to the main team, so it gives way to a release clause.
+        if (_isTight && fields.Count > widths.Length) fields.RemoveAt(widths.Length - 1);
+        var plan = _isTight ? fields.Count : int.MaxValue; // The first field of the plan.
+        PaymentPlans.AddRows(deal, fields);
         var x = Pad;
         for (var i = 0; i < fields.Count; i++)
         {
-            if (i > 0 && i % widths.Length == 0) (x, y) = (Pad, y + each);
-            var width = widths[i % widths.Length];
-            if (i == fields.Count - 1) width = Mathf.Clamp(Pad + Room - x, width, 180f); // The words are longer in other languages.
+            if (i == plan || i > 0 && i < plan && i % widths.Length == 0) (x, y) = (Pad, y + each);
+            var width = i >= plan ? (Room - gap) / 2f : widths[i % widths.Length];
+            if (i < plan && i == fields.Count - 1) width = Mathf.Clamp(Pad + Room - x, width, 180f); // The words are longer in other languages.
             OneLine(into, fields[i].Label, 14f, Muted, x, y, width, label, least: Least);
             fields[i].Draw(Fill(into, Color.clear, x, y + label, width, 34f).Rect, width);
             x += width + gap;
@@ -324,13 +376,13 @@ internal sealed class DealPage
     private void DrawFee(RectTransform box, Deal deal, float width)
     {
         Write(box, "$", 18f, Muted, 0f, 0f, 16f, 34f);
-        var field = NativeUi.TextBox(box, _isTyping ? deal.Form.Fee : Deal.Grouped(deal.Form.Fee), _ => { }).Place(14f, 0f, width - 14f, 34f); // Each key counts, see below.
+        var field = NativeUi.TextBox(box, _isTyping ? deal.FeeText : Deal.Grouped(deal.FeeText), _ => { }).Place(14f, 0f, width - 14f, 34f); // Each key counts, see below.
         field.Rect.name = "Offer fee";
         var input = field.Rect.GetComponent<TMP_InputField>();
         (input.contentType, input.characterLimit) = (TMP_InputField.ContentType.IntegerNumber, 10);
         input.characterValidation = TMP_InputField.CharacterValidation.Digit; // No minus.
         // The separators are only there while nobody types.
-        input.onSelect.AddListener((UnityAction<string>)(Action<string>)(_ => input.SetTextWithoutNotify(deal.Form.Fee)));
+        input.onSelect.AddListener((UnityAction<string>)(Action<string>)(_ => input.SetTextWithoutNotify(deal.FeeText)));
         input.onEndEdit.AddListener((UnityAction<string>)(Action<string>)(_ => input.SetTextWithoutNotify(Deal.Grouped(input.text))));
         input.onValueChanged.AddListener((UnityAction<string>)(Action<string>)(fee =>
         {
@@ -343,7 +395,8 @@ internal sealed class DealPage
     private void Typed(Deal deal, string fee)
     {
         if (!deal.Form.Ready) return;
-        deal.Form.Fee = string.Concat(fee.Where(char.IsDigit));
+        var digits = string.Concat(fee.Where(char.IsDigit));
+        if (!PaymentPlans.Typed(deal, digits)) deal.Form.Fee = digits;
         FollowDate(deal);
         _sums?.Draw();
         _budget?.Draw();
@@ -392,6 +445,7 @@ internal sealed class DealPage
     private void Set(Action change)
     {
         change();
+        if (_deal is { } deal) PaymentPlans.Settle(deal); // There are no plans for a loan, so the typed sum goes back into the game's field.
         _page.Refresh();
     }
 
@@ -408,6 +462,16 @@ internal sealed class DealPage
 
     private void DrawHint(RectTransform into, Deal deal)
     {
+        if (PaymentPlans.DealStop(deal) is { } why)
+        {
+            Lines(into, why, 15f, Mid, 0f, 0f, Room, 42f).Rect.name = "Why not";
+            return;
+        }
+        if (PaymentPlans.IsShown(deal))
+        {
+            PaymentPlans.DrawHint(into, deal, Room, deal.Form.Warning);
+            return;
+        }
         var hint = Hint(deal);
         var canFill = !deal.IsSelling && deal.Price is > 0 && deal.Fee != deal.Price;
         var y = Needed(into, hint, 15f, false, Room, 42f);
@@ -430,14 +494,16 @@ internal sealed class DealPage
         var apart = Math.Abs((long)fee - price);
         if (deal.IsSelling) return fee == price ? T("Send makes a counter-offer.") : fee > price ? T($"${apart:N0} above their offer. Send makes a counter-offer.") : T($"${apart:N0} below their offer. Send makes a counter-offer.");
         var toPrice = fee == price ? T("This is their price.") : fee < price ? T($"${apart:N0} below their price.") : T($"${apart:N0} above their price.");
-        var last = (long)fee - deal.Offer.Price;
+        var last = (long)fee - PaymentPlans.OfferedIn(deal.Offer.Offer);
         return toPrice + " " + (last == 0 ? T("The same as your last offer.") : last > 0 ? T($"${last:N0} above your last offer.") : T($"${-last:N0} below your last offer."));
     }
 
     /// <summary>The game checks everything itself. If it refuses, its own message is over the page and the page stays.</summary>
     private void Send()
     {
-        if (_deal is { } deal && deal.Form.Ready) deal.Form.Send();
+        if (_deal is not { } deal || !deal.Form.Ready) return;
+        if (PaymentPlans.DealStop(deal) != null) { _hint?.Draw(); return; }
+        if (PaymentPlans.Prepare(deal)) deal.Form.Send();
     }
 
     private void Decline() => _deal?.Form.Decline();

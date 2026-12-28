@@ -31,6 +31,8 @@ internal static class CorePage
     private static readonly Dictionary<string, PlusCharacter.CoreAnswer> _answers = new(); // Asked once for each drawing. Empty for a bid that is the game's alone.
     private static bool _asks; // Whether the players decide too. Not for a bid from before this was on.
     private static bool _askFailed;
+    private static int _percent = 50, _months; // The payment plan. 0 months is all at once.
+    private static PaymentPlans.Standing? _standing; // Asked once for each drawing. Null while payment plans are off, and then nothing about them is on the page.
 
     internal static void Attach(ConfigFile file)
     {
@@ -63,6 +65,7 @@ internal static class CorePage
             return;
         }
         _seller = seller;
+        _standing = PaymentPlans.Stand();
         var offer = RosterBuyout.Pending() is { } open && open.SellerTeamId == seller.Id ? open : null;
         var five = RosterBuyout.GetStarters(seller).Snapshot();
         // Someone in the bid can have lost their place since then.
@@ -95,7 +98,7 @@ internal static class CorePage
         }
         else if (_for != seller.Id)
         {
-            (_for, _multiplier) = (seller.Id, RosterBuyout.PriceMultiplier);
+            (_for, _multiplier, _percent, _months) = (seller.Id, RosterBuyout.PriceMultiplier, 50, 0);
             _chosen.Clear();
             _chosen.UnionWith(five.OrderBy(p => RefusalOf(p) != null).Take(RosterBuyout.MinPlayers).Select(p => p.Id));
         }
@@ -193,23 +196,84 @@ internal static class CorePage
         bar.Rect.name = "Core price";
         Fill(into, Line, Pad, first + Row - 1f, Room, 1f);
         var y = first + Row;
+        var pay = y;
+        if (_standing != null)
+        {
+            DrawPay(into, y);
+            y += 2f * Row; // The choice, and what it comes to.
+        }
         DrawCosts(into, players, ref y);
 
         // None of this depends on the price, so it isn't asked again while the slider moves.
         var block = Block(players);
+        var together = _standing == null ? 0L : PaymentPlans.ValueOf(players);
         const float button = 260f;
         var send = SmallButton(into, T("Send"), Send, ButtonColor.Green, Pad + Room - button, Buttons, 38f, 17f, button);
         _byPrice.Add(new(into, area =>
         {
             var quote = RosterBuyouts.Quote(players, _multiplier);
             OneLine(area, T($"{Deal.Money(quote.Price)}, {_multiplier:0.00} times their value"), 16f, White, Pad + names + slider + 16f, first, Room - names - slider - 16f, Row, TextAlignmentOptions.MidlineRight, least: Least).Rect.name = "Price";
-            if (players.Count >= RosterBuyout.MinPlayers) DrawChance(area, players, y + 6f);
-            var why = block ?? OverBudget(quote);
+            var sums = PlanFor(quote.Price, together);
+            if (_standing != null) DrawSums(area, sums, pay);
+            if (players.Count >= RosterBuyout.MinPlayers) DrawChance(area, players, y + (_standing == null ? 6f : 2f), sums);
+            var why = block ?? Against(quote, sums, players);
             send.Enabled = why == null;
             if (why != null) DrawNotice(area, why, true);
             else if (Warnings(quote, false) is { Length: > 0 } warnings) DrawNotice(area, warnings, false);
         }));
     }
+
+    // How to pay
+
+    private const float PayNames = 190f, LengthWide = 170f, PartWide = 120f;
+
+    /// <summary>The two lists. What follows from them is drawn again with the price.</summary>
+    private static void DrawPay(RectTransform into, float y)
+    {
+        var lengths = PlanRules.Lengths.Prepend(0).ToArray();
+        var parts = Enumerable.Range(0, (PlanRules.MostPercent - PlanRules.LeastPercent) / PlanRules.PercentStep + 1).Select(i => PlanRules.LeastPercent + i * PlanRules.PercentStep).ToArray();
+        OneLine(into, T("Pay"), 15f, Muted, Pad, y, PayNames, Row, least: Least);
+        NativeControl<int>? part = null;
+        SmallList(into, lengths.Select(n => n == 0 ? T("At once") : T($"Over {n} months")).ToArray(), Math.Max(0, Array.IndexOf(lengths, _months)), at =>
+        {
+            _months = lengths[at];
+            if (part != null) part.Enabled = _months > 0;
+            Again();
+        }, Pad + PayNames, y + 1f, LengthWide, Row - 3f).Rect.name = "Pay over";
+        part = SmallList(into, parts.Select(n => T($"{n}% now")).ToArray(), Math.Max(0, Array.IndexOf(parts, _percent)), at =>
+        {
+            _percent = parts[at];
+            Again();
+        }, Pad + PayNames + LengthWide + 8f, y + 1f, PartWide, Row - 3f);
+        part.Rect.name = "Pay now";
+        part.Enabled = _months > 0;
+        Fill(into, Line, Pad, y + Row - 1f, Room, 1f);
+
+        static void Again()
+        {
+            foreach (var drawn in _byPrice) drawn.Draw();
+        }
+    }
+
+    /// <summary>What the club makes of the plan beside the lists, and the payments below them.</summary>
+    private static void DrawSums(RectTransform into, PaymentPlans.Sums? sums, float y)
+    {
+        const float left = PayNames + LengthWide + PartWide + 8f + 16f;
+        if (sums != null)
+            OneLine(into, T($"Worth {Deal.Money(sums.Worth)} to them"), 16f, White, Pad + left, y, Room - left, Row, TextAlignmentOptions.MidlineRight, least: Least)
+                .Tooltip(T("Money that comes later counts less.")).Rect.name = "Worth";
+        y += Row;
+        var words = sums != null ? PaymentPlans.Words(sums.First, sums.Months, sums.Monthly) : _months > 0 ? "-" : T("All of it when they come");
+        Fact(into, T("Payments"), words, Pad, ref y, Room).Rect.name = "Payments";
+    }
+
+    /// <summary>The chosen plan at this price, or null for cash and for a price too small to be split.</summary>
+    private static PaymentPlans.Sums? PlanFor(int price, long value) =>
+        _months > 0 && _standing is { } standing ? PaymentPlans.Measure(standing, price, value, new(_percent, _months)) : null;
+
+    /// <summary>Why the money for this bid isn't there, or why there can't be this plan.</summary>
+    private static string? Against(RosterBuyoutQuote.Estimate quote, PaymentPlans.Sums? sums, List<DataPlayer> players) =>
+        _months == 0 || _standing is not { } standing ? OverBudget(quote) : sums == null ? PaymentPlans.TooSmall : PaymentPlans.WhyNot(standing, sums, players, quote);
 
     /// <summary>What comes on top of the price.</summary>
     private static void DrawCosts(RectTransform into, List<DataPlayer> players, ref float y)
@@ -225,7 +289,7 @@ internal static class CorePage
         if (_askFailed) return CoreBuyouts.NotAsked;
         if (RosterBuyout.HasPending()) return CreatorDataEmails.Emails.RosterBuyoutWindowPending;
         if (players.Count < RosterBuyout.MinPlayers) return T($"Choose at least {RosterBuyout.MinPlayers} players.");
-        return InWords(RosterBuyouts.GameSays(_seller, players) ?? WhyNot(players) ?? (RosterBuyout.CanBid(_seller) ? null : ""));
+        return InWords(RosterBuyouts.GameSays(_seller, players) ?? PaymentPlans.CoreStop(players) ?? WhyNot(players) ?? (RosterBuyout.CanBid(_seller) ? null : ""));
     }
 
     /// <summary>The game has no words for some of its reasons.</summary>
@@ -247,13 +311,18 @@ internal static class CorePage
     private static string Nicks(IEnumerable<DataPlayer> players) => string.Join(", ", players.Select(p => p.Nick));
 
     /// <summary>The chance for a yes with all it is made of, and the scout's summary. Above the game's highest price one line of ours comes on top.</summary>
-    private static void DrawChance(RectTransform into, List<DataPlayer> players, float y)
+    /// <param name="plan">Counts like a bid in cash of its worth.</param>
+    private static void DrawChance(RectTransform into, List<DataPlayer> players, float y, PaymentPlans.Sums? plan)
     {
-        const float row = 26f, card = 70f, face = 54f;
-        var (texts, chance) = (CreatorDataEmails.Emails, CoreBuyouts.GameChance(_seller, players, _multiplier));
-        var percent = CoreBuyouts.ChanceAt(chance.Percent, _multiplier);
+        const float card = 70f, face = 54f;
+        var times = plan?.Times ?? _multiplier;
+        var (texts, chance) = (CreatorDataEmails.Emails, CoreBuyouts.GameChance(_seller, players, times));
+        var percent = CoreBuyouts.ChanceAt(chance.Percent, times);
         var word = percent < 30 ? texts.RosterBuyoutWindowWillLow : percent < 60 ? texts.RosterBuyoutWindowWillMid : texts.RosterBuyoutWindowWillHigh;
-        Title(into, T($"Will {_seller.Name} sell?"), Pad, y, Room, $"{percent}%, {word}");
+        // With a long name there may be too little room beside it. The whole text is then in the tooltip.
+        var beside = Title(into, T($"Will {_seller.Name} sell?"), Pad, y, Room) + 16f;
+        DealSides.Short(into, plan == null ? $"{percent}%, {word}" : T($"{percent}% with this plan, {CoreBuyouts.ChanceFor(_seller, players, _multiplier)}% in cash"),
+            15f, Muted, beside, y, Pad + Room - beside, 36f, align: TextAlignmentOptions.MidlineRight);
         y += 38f;
 
         // The game rounds the sum after each step, so that the points add up.
@@ -274,6 +343,8 @@ internal static class CorePage
         points.Add((T($"Price above {RosterBuyoutWillingness.MaxMultiplier:0} times their value"), percent - chance.Percent));
         points.RemoveAll(p => p.Points == 0);
         const float half = (Room - 24f) / 2f;
+        // The two rows about payments leave less room above the card. Without them it is always 26.
+        var row = Mathf.Min(26f, (Buttons - 56f - card - 4f - y) / Mathf.Max(1, (points.Count + 1) / 2));
         for (var i = 0; i < points.Count; i++)
         {
             var (x, at) = (Pad + i % 2 * (half + 24f), y + i / 2 * row);
@@ -313,6 +384,11 @@ internal static class CorePage
         _page.Refresh(); // Also if it is refused, as the reason is new then.
         if (_askFailed || !CoreBuyouts.IsOn || _for != _seller.Id) return;
         var players = RosterBuyout.GetStarters(_seller).Snapshot().Where(p => _chosen.Contains(p.Id)).ToList();
+        if (_months > 0 && _standing != null)
+        {
+            CoreBuyouts.Send(_seller, players, _multiplier, new(_percent, _months)); // It checks the plan and the budget again.
+            return;
+        }
         if (OverBudget(RosterBuyouts.Quote(players, _multiplier)) != null) return; // The budget can have shrunk since the page was drawn.
         CoreBuyouts.Send(_seller, players, _multiplier);
     }
@@ -324,14 +400,16 @@ internal static class CorePage
         Title(into, T("Your bid"), Pad, Offer, Room);
         var y = Offer + 40f;
         Fact(into, T("Price"), Deal.Money(offer.Price), Pad, ref y, Room);
+        var plan = PaymentPlans.OfBid(offer);
+        if (plan != null) Fact(into, T("Payments"), PaymentPlans.Words(plan.First, plan.Months, plan.Monthly), Pad, ref y, Room).Rect.name = "Payments";
         DrawCosts(into, players, ref y);
         Fact(into, T("State"), RosterBuyout.HasLiveLetter(offer) ? T("They said yes. Their letter waits in your mail.") : offer.IsAnswered ? T("Answered") : T("Waiting for their answer"), Pad, ref y, Room).Rect.name = "State";
         if (!RosterBuyout.HasLiveLetter(offer)) Lines(into, T($"They answer {RosterBuyout.ReplyMinDays} to {RosterBuyout.ReplyMaxDaysExclusive - 1} days after the bid."), 15f, Muted, Pad, y + 4f, Room, 30f);
         if (!_asks) Lines(into, T("This bid went out without asking the players, so it is the game's own. Nobody gets a bonus or a promise."), 15f, Muted, Pad, y + 36f, Room, 40f).Rect.name = "Game's own";
-        var why = string.Join(" ", new[] { InWords(RosterBuyouts.GameSays(offer)), _askFailed ? T("Not asked") : _asks ? WhyNot(players) : null }.Where(reason => reason != null));
+        var why = string.Join(" ", new[] { InWords(RosterBuyouts.GameSays(offer)), _askFailed ? T("Not asked") : _asks ? WhyNot(players) : null, PaymentPlans.Objection(offer) }.Where(reason => reason != null));
         if (why != "") DrawNotice(into, why, true);
         // Only the wages are read from it, so the slider's price for the next bid makes no difference.
-        else if (Warnings(RosterBuyouts.Quote(players, RosterBuyoutWillingness.MinMultiplier), DataFinances.TransferBudget < offer.Price) is { Length: > 0 } warnings) DrawNotice(into, warnings, false);
+        else if (Warnings(RosterBuyouts.Quote(players, RosterBuyoutWillingness.MinMultiplier), plan == null && DataFinances.TransferBudget < offer.Price) is { Length: > 0 } warnings) DrawNotice(into, warnings, false);
         const float button = 260f;
         SmallButton(into, CreatorDataEmails.Emails.RosterBuyoutWithdrawBtn, BuyoutPages.AskToWithdraw, ButtonColor.Red, Pad + Room - button, Buttons, 38f, 17f, button).Rect.name = "Withdraw";
     }
@@ -361,9 +439,15 @@ internal static class CorePage
         Title(into, T($"What changes at {mine.Name}"), Pad, y, SideRoom);
         y += 38f;
         var top = y;
-        if (offer != null) DrawChanges(into, players, offer.Price, top);
-        else _byPrice.Add(new(into, area => DrawChanges(area, players, null, top)));
-        y += 8f * Row + 10f;
+        var plan = offer == null ? null : PaymentPlans.OfBid(offer);
+        var value = offer != null || _standing == null ? 0L : PaymentPlans.ValueOf(players);
+        if (offer != null) DrawChanges(into, players, offer.Price, plan == null ? null : (plan.First, plan.Monthly), top);
+        else _byPrice.Add(new(into, area =>
+        {
+            var price = RosterBuyouts.Quote(players, _multiplier).Price;
+            DrawChanges(area, players, price, PlanFor(price, value) is { } sums ? (sums.First, sums.Monthly) : null, top);
+        }));
+        y += (_standing == null && plan == null ? 8f : 9f) * Row + 10f;
         if (players.Count >= RosterBuyout.MinPlayers) DrawSponsors(into, players.Count, offer, y);
 
         void Club(DataTeam team, int after, string then)
@@ -378,16 +462,22 @@ internal static class CorePage
         }
     }
 
-    /// <param name="price">Of a bid that is out, or null for the price on the slider.</param>
-    private static void DrawChanges(RectTransform into, List<DataPlayer> players, int? price, float y)
+    /// <param name="price">Of the bid that is out, or on the slider.</param>
+    /// <param name="plan">What is due with the sale and each month, or null for cash.</param>
+    private static void DrawChanges(RectTransform into, List<DataPlayer> players, int price, (int First, int Monthly)? plan, float y)
     {
         const float first = 270f, half = (SideRoom - first) / 2f;
         var (mine, quote) = (GlobalValues.DataTeam, RosterBuyouts.Quote(players, _multiplier));
         var (budget, operating, wages, squad) = (DataFinances.TransferBudget, DataFinances.Club.OperationalBudget - PlusContracts.Promised(""), SkipDeals.Wages(mine), mine.FullSquad.Count); // Without the signing bonuses already offered.
         Both("", T("Today"), T("With them"), Muted);
-        Both(T("Transfer budget"), Deal.Money(budget), Deal.Money((long)budget - (price ?? quote.Price)), White);
+        Both(T("Transfer budget"), Deal.Money(budget), Deal.Money((long)budget - (plan?.First ?? price)), White);
         Both(T("Operating budget"), Deal.Money(operating), Deal.Money(operating - (_asks ? CoreBuyouts.Bonuses(players) : 0L) - quote.Severance), White);
         Both(T("Monthly wages"), Deal.Money(wages), Deal.Money(wages + quote.WageDelta), White);
+        if (_standing != null || plan != null)
+        {
+            var monthly = _standing?.Monthly ?? PaymentPlans.MonthlyNow();
+            Both(T("Payment plans a month"), Deal.Money(monthly), Deal.Money(monthly + (plan?.Monthly ?? 0)), White);
+        }
         Both(T("Squad"), T($"{squad} of {AiMarketRules.MaxFullSquadSize}"), T($"{squad + players.Count - quote.Released.Count} of {AiMarketRules.MaxFullSquadSize}"), White);
         if (_asks && PlusPlaces.IsOn)
         {

@@ -92,10 +92,10 @@ Almost every part has its own option under **Settings → Quality**. Nothing is 
 
 ## Quality Plus
 
-An optional second mod inside Quality that changes how a career plays. **All of it is off at the start.** Without it, Quality stays the light mod it was, and careers don't change. Turn it on under **Settings → Quality → Quality Plus**, with a main switch and one for each part. Use a career you don't mind experimenting with, or make a backup first.
+An optional second mod inside Quality that changes how a career plays. **All of it is off at the start.** Without it, Quality stays the light mod it was, and careers don't change. Turn it on under **Settings → Quality → Quality Plus**, with a main switch and one for each part. Each career then asks you once whether to use it. Use a career you don't mind experimenting with, or make a backup first.
 
-- **QP Contracts:** contract talks with a player on their own page, with signing and title bonuses, release clauses, loans with an option to buy, promised places in the team, stars who turn down a much weaker club, and buying the core of another club.
-- **QP Personality:** each player gets a made-up character of their own for this career, and you find it out step by step. They write when a promise isn't kept, and some only cover as IGL for 90 days.
+- **QP Contracts:** contract talks with a player on their own page, with signing and title bonuses, release clauses, loans with an option to buy, promised places in the team, stars who turn down a much weaker club, buying the core of another club, and payment plans over 12, 24 or 36 months.
+- **QP Personality:** each player gets a made-up character of their own for this career, and you find it out step by step. They write when a promise isn't kept, you can talk to both players before a change of IGL, and some only cover as IGL for 90 days.
 
 You can keep playing and saving with it off, or with Quality removed. [What it does, and what happens when you switch it off](https://eskimodev.github.io/Quality/players#quality-plus)
 
@@ -106,6 +106,8 @@ You can keep playing and saving with it off, or with Quality removed. [What it d
 **There's more:**
 
 - **A new Mail page:** emails that wait for an answer first, then your emails by day, with tabs for matches, your team, transfer news and more. The game's own page is one option away.
+- **Reports as cards:** tournament ends, the analyst's, monthly and finance reports, transfer news and more, each as one card with pictures.
+- **Better gear in the shop:** one button fills the cart with the best your basecamp allows and shows what it replaces. Nothing is bought until you press Purchase.
 - **Transfer offers on their own page:** the talks so far, the market value, your scout's estimate and what the deal changes.
 - **Market value on player pages:** also on the Attributes tab, beside Potential, and at the top of Career.
 - **Send feedback:** a button in Quality's options that opens Discord or Nexus Mods in your browser. The game sends nothing.

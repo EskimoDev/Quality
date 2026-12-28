@@ -33,6 +33,7 @@ public sealed class Plugin : BasePlugin
         tournaments.AddPage();
         Invitations.Register(Id, tournaments.Answer);
 
+        ShopShortcuts.AddPage(Config);
         cheats = new Cheats(Config);
         cheats.AddPage();
         DayAdvance.After(Id, cheats.KeepCondition);

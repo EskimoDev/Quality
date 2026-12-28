@@ -25,7 +25,7 @@ internal static class WinRecordTests
 
     private static string Sorted(IEnumerable<string> rows) => string.Join("; ", rows.OrderBy(r => r, StringComparer.Ordinal));
 
-    private static IEnumerable<Wait> Record()
+    internal static IEnumerable<Wait> Record()
     {
         var opened = new DateTime(GlobalValues.CurrentDate.Ticks);
         DataTournament tournament = null!;

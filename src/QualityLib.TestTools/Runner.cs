@@ -139,9 +139,10 @@ internal static class Errors
     internal static void Watch()
     {
         BepInEx.Logging.Logger.Listeners.Add(new Listener());
-        Application.add_logMessageReceived((Application.LogCallback)(Action<string, string, LogType>)((message, _, type) =>
+        Application.add_logMessageReceived((Application.LogCallback)(Action<string, string, LogType>)((message, stack, type) =>
         {
-            if (type is LogType.Exception or LogType.Assert || (type == LogType.Error && (message.Contains("[Event Error]") || message.Contains("[AutoSave]")))) Add("game: " + message.Split('\n')[0]);
+            var where = type == LogType.Exception && !string.IsNullOrWhiteSpace(stack) ? " / " + stack.Trim().Split('\n')[0].Trim() : "";
+            if (type is LogType.Exception or LogType.Assert || (type == LogType.Error && (message.Contains("[Event Error]") || message.Contains("[AutoSave]")))) Add("game: " + message.Split('\n')[0] + where);
         }));
     }
 

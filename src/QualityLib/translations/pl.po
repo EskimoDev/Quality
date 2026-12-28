@@ -419,6 +419,10 @@ msgstr "początek dnia"
 msgid "cards in emails"
 msgstr "karty w e-mailach"
 
+#: EmailCards.cs
+msgid "emails to answer"
+msgstr "e-maile czekające na odpowiedź"
+
 #: Emails.cs
 msgid "emails"
 msgstr "e-maile"
@@ -559,6 +563,10 @@ msgstr "powiadomienia dla modów o kontuzjach"
 #: GameEvents.cs
 msgid "tournament events for mods"
 msgstr "powiadomienia dla modów o turniejach"
+
+#: GameEvents.cs Plugin.cs
+msgid "match events for mods"
+msgstr "powiadomienia dla modów o meczach"
 
 #: GamePages.cs
 msgid "Home"
@@ -1314,6 +1322,10 @@ msgid "binding transfer prices"
 msgstr "wiążące ceny transferowe"
 
 #: Negotiations.cs
+msgid "bids that count as another sum"
+msgstr "oferty liczone jako inna kwota"
+
+#: Negotiations.cs
 msgid "sponsors always sign"
 msgstr "sponsorzy zawsze podpisują umowy"
 
@@ -1340,6 +1352,10 @@ msgstr "oferty na osobnej stronie"
 #: Offers.cs
 msgid "transfers and contracts"
 msgstr "transfery i kontrakty"
+
+#: Offers.cs
+msgid "bids with a fee"
+msgstr "oferty z opłatą transferową"
 
 #: Offers.cs
 msgid "answers to your bids"
@@ -1490,10 +1506,6 @@ msgid "hotkeys and screen buttons"
 msgstr "skróty klawiszowe i przyciski na ekranie"
 
 #: Plugin.cs
-msgid "match events for mods"
-msgstr "powiadomienia dla modów o meczach"
-
-#: Plugin.cs
 msgid "signing events for mods"
 msgstr "powiadomienia dla modów o podpisaniu kontraktu"
 
@@ -1574,6 +1586,10 @@ msgstr "Skopiowano. Możesz już wkleić raport."
 msgid "RATING {0}"
 msgstr "OCENA {0}"
 
+#: ReportEmails.cs
+msgid "the cards in the game's report emails"
+msgstr "karty w e-mailach z raportami gry"
+
 #: RetiringNotice.cs
 msgid "the line about players who retire"
 msgstr "wiersz o graczach kończących karierę"
@@ -1590,6 +1606,10 @@ msgstr "Ogłoszony koniec kariery"
 #: RosterBuyouts.cs
 msgid "roster buyouts"
 msgstr "wykupy składu"
+
+#: RosterBuyouts.cs
+msgid "The payment could not be checked. Nobody has moved."
+msgstr "Nie udało się sprawdzić raty. Nikt nie zmienił klubu."
 
 #: ScoutReports.cs
 msgid "what the scout reports on"
@@ -1610,6 +1630,112 @@ msgstr "darmowe zakupy"
 #: Shop.cs
 msgid "unlocking the shop"
 msgstr "odblokowanie sklepu"
+
+#: Shop.cs
+msgid "shop shortcuts"
+msgstr "skróty w sklepie"
+
+#: Shop.cs
+msgid "shop categories"
+msgstr "kategorie sklepu"
+
+#: Shop.cs
+msgid "auto-install in the shop"
+msgstr "autoinstalacja w sklepie"
+
+#: Shop.cs
+msgid "basecamp offers"
+msgstr "oferty po nowej bazie"
+
+#: ShopCart.cs
+msgid "Nothing better is unlocked."
+msgstr "Nie odblokowano nic lepszego."
+
+#: ShopCart.cs
+msgid "Best unlocked"
+msgstr "Najlepsze dostępne"
+
+#: ShopOffer.cs
+msgid "NEW BASECAMP"
+msgstr "NOWA BAZA"
+
+#. {0} = count
+#: ShopOffer.cs
+msgid "Better items for 1 category"
+msgid_plural "Better items for {0} categories"
+msgstr[0] "Lepsze przedmioty w {0} kategorii"
+msgstr[1] "Lepsze przedmioty w {0} kategoriach"
+msgstr[2] "Lepsze przedmioty w {0} kategoriach"
+
+#. {0} = count
+#: ShopOffer.cs
+msgid "One item"
+msgid_plural "All {0} items"
+msgstr[0] "{0} przedmiot"
+msgstr[1] "Wszystkie: {0} szt."
+msgstr[2] "Wszystkie: {0} szt."
+
+#: ShopOffer.cs
+msgid "Nothing is bought until you press Purchase."
+msgstr "Nic nie zostanie kupione, dopóki nie naciśniesz „Zakup”."
+
+#: ShopOffer.cs
+msgid "Ask after every new basecamp"
+msgstr "Pytaj po każdej nowej bazie"
+
+#: ShopOffer.cs
+msgid "Show items"
+msgstr "Pokaż przedmioty"
+
+#: ShopOffer.cs
+msgid "Not now"
+msgstr "Nie teraz"
+
+#. {0} = CreatorDataEmails.Emails.ShopItemModel(old)
+#: ShopOrder.cs
+msgid "replaces {0}"
+msgstr "zastępuje: {0}"
+
+#: ShopOrder.cs
+msgid "Auto-install all"
+msgstr "Autoinstalacja wszystkich"
+
+#. {0} = count
+#: ShopOrder.cs
+msgid "1 item"
+msgid_plural "{0} items"
+msgstr[0] "{0} przedmiot"
+msgstr[1] "{0} przedmioty"
+msgstr[2] "{0} przedmiotów"
+
+#. {0} = Names(plan.Installed)
+#: ShopOrder.cs
+msgid "Already the best you can use: {0}"
+msgstr "Masz już najlepsze, jakich możesz użyć: {0}"
+
+#. {0} = Names(plan.Owned)
+#: ShopOrder.cs
+msgid "Already owned, not installed: {0}"
+msgstr "Już posiadane, niezainstalowane: {0}"
+
+#. {0} = Money(budget)
+#: ShopOrder.cs
+msgid "Operating budget: {0}"
+msgstr "Budżet operacyjny: {0}"
+
+#. {0} = Money((long)budget - total)
+#: ShopOrder.cs
+msgid "Left afterwards: {0}"
+msgstr "Zostanie po zakupie: {0}"
+
+#. {0} = Money((long)total - budget)
+#: ShopOrder.cs
+msgid "{0} short"
+msgstr "Brakuje {0}"
+
+#: ShopOrder.cs
+msgid "Fit to budget"
+msgstr "Dopasuj do budżetu"
 
 #: Skips.cs
 msgid "someone"

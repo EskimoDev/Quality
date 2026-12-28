@@ -419,6 +419,10 @@ msgstr "början av en dag"
 msgid "cards in emails"
 msgstr "kort i mejl"
 
+#: EmailCards.cs
+msgid "emails to answer"
+msgstr "mejl att svara på"
+
 #: Emails.cs
 msgid "emails"
 msgstr "mejl"
@@ -559,6 +563,10 @@ msgstr "skadehändelser för moddar"
 #: GameEvents.cs
 msgid "tournament events for mods"
 msgstr "turneringshändelser för moddar"
+
+#: GameEvents.cs Plugin.cs
+msgid "match events for mods"
+msgstr "matchhändelser för moddar"
 
 #: GamePages.cs
 msgid "Home"
@@ -1308,6 +1316,10 @@ msgid "binding transfer prices"
 msgstr "bindande transferpriser"
 
 #: Negotiations.cs
+msgid "bids that count as another sum"
+msgstr "bud som räknas som en annan summa"
+
+#: Negotiations.cs
 msgid "sponsors always sign"
 msgstr "sponsorer skriver alltid på"
 
@@ -1334,6 +1346,10 @@ msgstr "erbjudanden på egen sida"
 #: Offers.cs
 msgid "transfers and contracts"
 msgstr "transfers och kontrakt"
+
+#: Offers.cs
+msgid "bids with a fee"
+msgstr "bud med transferavgift"
 
 #: Offers.cs
 msgid "answers to your bids"
@@ -1484,10 +1500,6 @@ msgid "hotkeys and screen buttons"
 msgstr "kortkommandon och knappar på skärmen"
 
 #: Plugin.cs
-msgid "match events for mods"
-msgstr "matchhändelser för moddar"
-
-#: Plugin.cs
 msgid "signing events for mods"
 msgstr "värvningshändelser för moddar"
 
@@ -1568,6 +1580,10 @@ msgstr "Kopierat. Nu kan du klistra in rapporten."
 msgid "RATING {0}"
 msgstr "BETYG {0}"
 
+#: ReportEmails.cs
+msgid "the cards in the game's report emails"
+msgstr "korten i spelets rapportmejl"
+
 #: RetiringNotice.cs
 msgid "the line about players who retire"
 msgstr "raden om spelare som avslutar karriären"
@@ -1584,6 +1600,10 @@ msgstr "Har meddelat sitt karriärslut"
 #: RosterBuyouts.cs
 msgid "roster buyouts"
 msgstr "trupputköp"
+
+#: RosterBuyouts.cs
+msgid "The payment could not be checked. Nobody has moved."
+msgstr "Betalningen kunde inte kontrolleras. Ingen har bytt klubb."
 
 #: ScoutReports.cs
 msgid "what the scout reports on"
@@ -1604,6 +1624,109 @@ msgstr "gratis butik"
 #: Shop.cs
 msgid "unlocking the shop"
 msgstr "upplåsning av butiken"
+
+#: Shop.cs
+msgid "shop shortcuts"
+msgstr "genvägar i butiken"
+
+#: Shop.cs
+msgid "shop categories"
+msgstr "butikens kategorier"
+
+#: Shop.cs
+msgid "auto-install in the shop"
+msgstr "autoinstall i butiken"
+
+#: Shop.cs
+msgid "basecamp offers"
+msgstr "erbjudanden vid nytt basläger"
+
+#: ShopCart.cs
+msgid "Nothing better is unlocked."
+msgstr "Inget bättre är upplåst."
+
+#: ShopCart.cs
+msgid "Best unlocked"
+msgstr "Bästa upplåsta"
+
+#: ShopOffer.cs
+msgid "NEW BASECAMP"
+msgstr "NYTT BASLÄGER"
+
+#. {0} = count
+#: ShopOffer.cs
+msgid "Better items for 1 category"
+msgid_plural "Better items for {0} categories"
+msgstr[0] "Bättre varor i {0} kategori"
+msgstr[1] "Bättre varor i {0} kategorier"
+
+#. {0} = count
+#: ShopOffer.cs
+msgid "One item"
+msgid_plural "All {0} items"
+msgstr[0] "{0} vara"
+msgstr[1] "Alla {0} varor"
+
+#: ShopOffer.cs
+msgid "Nothing is bought until you press Purchase."
+msgstr "Inget köps förrän du trycker på ”Köp”."
+
+#: ShopOffer.cs
+msgid "Ask after every new basecamp"
+msgstr "Fråga vid varje nytt basläger"
+
+#: ShopOffer.cs
+msgid "Show items"
+msgstr "Visa varorna"
+
+#: ShopOffer.cs
+msgid "Not now"
+msgstr "Inte nu"
+
+#. {0} = CreatorDataEmails.Emails.ShopItemModel(old)
+#: ShopOrder.cs
+msgid "replaces {0}"
+msgstr "ersätter: {0}"
+
+#: ShopOrder.cs
+msgid "Auto-install all"
+msgstr "Autoinstall på allt"
+
+#. {0} = count
+#: ShopOrder.cs
+msgid "1 item"
+msgid_plural "{0} items"
+msgstr[0] "{0} vara"
+msgstr[1] "{0} varor"
+
+#. {0} = Names(plan.Installed)
+#: ShopOrder.cs
+msgid "Already the best you can use: {0}"
+msgstr "Redan det bästa du kan använda: {0}"
+
+#. {0} = Names(plan.Owned)
+#: ShopOrder.cs
+msgid "Already owned, not installed: {0}"
+msgstr "Ägs redan, inte installerat: {0}"
+
+#. {0} = Money(budget)
+#: ShopOrder.cs
+msgid "Operating budget: {0}"
+msgstr "Driftsbudget: {0}"
+
+#. {0} = Money((long)budget - total)
+#: ShopOrder.cs
+msgid "Left afterwards: {0}"
+msgstr "Kvar efteråt: {0}"
+
+#. {0} = Money((long)total - budget)
+#: ShopOrder.cs
+msgid "{0} short"
+msgstr "{0} saknas"
+
+#: ShopOrder.cs
+msgid "Fit to budget"
+msgstr "Anpassa till budget"
 
 #: Skips.cs
 msgid "someone"

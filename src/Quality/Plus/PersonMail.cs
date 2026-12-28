@@ -12,19 +12,59 @@ internal static partial class PersonCharacter
 
     private static void AttachMail()
     {
+        AttachIglMail();
         EmailCards.Register(Plugin.Id, Card, DrawLetter);
-        DayAdvance.Before(Plugin.Id, day => Change(book =>
+        EmailCards.RegisterQuestion(Plugin.Id, Card, card => { lock (Gate) return Questions().Any(m => Key(m) == card.Data && Matches(card.Email, m)); });
+        DayAdvance.Before(Plugin.Id, day => Change(_ =>
         {
-            var letters = Here(book).Members.Values.Where(p => !p.Away && p.Open is { Stop: true }).Select(p => p.Open!).ToList();
-            if (letters.Count == 0) return;
+            var letters = Questions();
+            var changes = IglQuestions();
+            var isNew = letters.Any(m => m.Stop && LetterOf(m) is { IsRead: false });
             foreach (var m in letters) m.Stop = false;
-            if (!Skips.IsSkipping) return;
+            foreach (var c in changes) isNew |= IsNewNow(c);
+            if (!Skips.IsSkipping || letters.Count + changes.Count == 0) return;
             day.Stop();
-            Messages.Show(T("Skip stopped") + "\n" + letters[0].Subject, 20f, T("Open email"), () => OpenLetter(letters[0]));
+            // The game's bubble shows a new one. Later the player has to see what stops the skip, but not on a visit to this page days later.
+            var today = Today;
+            if (!isNew) GamePages.WhenFree(GamePages.Current ?? "home", () =>
+            {
+                if (Today != today) return;
+                if (letters.Count == 0)
+                {
+                    if (IglQuestions().Contains(changes[0])) OpenIglQuestion(changes[0]);
+                }
+                else if (Questions().Contains(letters[0])) OpenLetter(letters[0]);
+            });
         }));
     }
 
-    private static bool Visible(string id) => PersonSettings.Texts.Value && !Hidden(id);
+    /// <summary>"Not now" is an answer too. A final decision has no date, so it asks until there is an answer.</summary>
+    private static bool Asks(Matter m) => m.State is Stage.Notice or Stage.Remedy or Stage.Final && string.IsNullOrEmpty(m.Answer) && (m.Row == 3 || Today <= m.Until);
+
+    /// <summary>A contract offered since the matter began, or the loan chosen in the letter, is the answer for as long as it runs.</summary>
+    private static bool InTalks(DataPlayer p, Matter m)
+    {
+        var contract = ContractMatter(m);
+        if (contract && PlusClauses.BidFor(p)?.Answer != null) return true; // Kept there until the player compares the two offers.
+        return DataOffers.HasActiveNegotiations(p) && DataOffers.ContractOffers.Snapshot().Concat(DataOffers.TransferOffers.Snapshot())
+            .Concat(DataOffers.ContractTransfers.Snapshot()).Any(o => o._isActiveNegolations && o.UserId == p.Id && (o.Id == m.Loan
+                || contract && DataTeam.IsOwnedByUser(o.TeamInput) && o.CreateDate.Date.Ticks >= Date(m.Began).Ticks));
+    }
+
+    // Someone released today is still in the record until the day is over.
+    private static List<Matter> Questions()
+    {
+        lock (Gate) return Current?.Clubs.GetValueOrDefault(GlobalValues.TeamId)?.Members.Keys.Select(id => Live(id) is { } m && Asks(m)
+            && DataPlayers.Get(id) is { } p && DataTeam.IsOwnedByUser(p.TeamId) && !InTalks(p, m) ? m : null).OfType<Matter>().ToList() ?? new();
+    }
+
+    // The game sends no email about an offer that goes out, so nothing else would count the questions again.
+    private static void OfferSent()
+    {
+        if (Active) EmailCards.Refresh();
+    }
+
+    internal static bool Visible(string id) => PersonSettings.Texts.Value && !Hidden(id);
 
     private static string Event(Matter m) => m.Cause switch
     {
@@ -99,7 +139,7 @@ internal static partial class PersonCharacter
     {
         m.Subject = m.Row == 0 ? T($"{p.Nick}: let's settle this by {Date(m.Until):d MMMM yyyy}")
             : T($"{p.Nick}: the deadline passed on {Date(deadline):d MMMM yyyy}");
-        m.Sent = Today;
+        (m.Sent, m.SentTicks) = (Today, 0); // The game counts the new one before Send returns.
         var body = Visible(p.Id) ? Happened(m) + "\n\n" + Consequences(p, m) : HiddenNotice(m);
         var mail = EmailCards.Send(Plugin.Id, Card, Key(m), m.Subject, body + "\n\n" + Emails.Link(p), EmailAuthorFactory.Create(p));
         m.SentTicks = mail.Date.Ticks;
@@ -135,8 +175,10 @@ internal static partial class PersonCharacter
     {
         lock (Gate)
         {
-            var matters = Current?.Clubs.GetValueOrDefault(GlobalValues.TeamId)?.Members.Keys.Select(Live).Where(m => m != null).ToList();
-            return matters is not { Count: > 0 } ? new() : DataEmails.Emails.Snapshot().Where(e => e != null && matters.Any(m => Matches(e, m!))).Select(e => e.Pointer).ToHashSet();
+            var matters = Current?.Clubs.GetValueOrDefault(GlobalValues.TeamId)?.Members.Keys.Select(Live).Where(m => m != null).ToList() ?? new();
+            var changes = OpenIglLetters().ToHashSet();
+            return matters.Count + changes.Count == 0 ? new() : DataEmails.Emails.Snapshot()
+                .Where(e => e != null && (matters.Any(m => Matches(e, m!)) || changes.Contains((e.Subject, e.Date.Ticks)))).Select(e => e.Pointer).ToHashSet();
         }
     }
 
@@ -151,6 +193,8 @@ internal static partial class PersonCharacter
                     && DataPlayers.Get(id) is { } player)
                     list.Add((player, m.State == Stage.Notice ? T("let's settle this") : m.State == Stage.Remedy ? T("the deadline passed") : T("Agreed terms"),
                         Date(m.Until), () => OpenLetter(m)));
+            foreach (var change in OpenSwaps(Current.Sections).Where(c => Visible(c.Old)))
+                list.Add((DataPlayers.Get(change.Old), T("let's settle this"), Date(change.Until), () => OpenIglLetter(change)));
             if (Igl(GlobalValues.DataTeam) is { } igl && Covers(club, igl) && CoverEnd(club, igl) is var end && end >= Today)
                 list.Add((igl, T("covers as IGL until then"), Date(end), () => GamePages.Open("squad")));
         }
@@ -242,6 +286,11 @@ internal static partial class PersonCharacter
         if (letters.LastOrDefault(e => Matches(e, m)) is { } letter) club.Receipts[MailKey(letter)] = text;
     }
 
+    private static string NotNow => T($"Your answer: {T("Not now")}.");
+
+    /// <summary>The last line on a letter whose date has passed. Call it before the answer is cleared.</summary>
+    private static void Expired(Matter m) => Receipt(m, (m.Answer == nameof(Choice.Leave) ? NotNow + " " : "") + T("The deadline has passed."));
+
     private static void DrawLetter(Panel panel, EmailCard card)
     {
         lock (Gate)
@@ -250,11 +299,11 @@ internal static partial class PersonCharacter
             var id = club.Members.FirstOrDefault(pair => pair.Value.Open is { } open && Key(open) == card.Data).Key;
             if (id == null || Live(id) is not { } m || !Matches(card.Email, m) || DataPlayers.Get(id) is not { } p)
             {
-                if (club.Receipts.TryGetValue(MailKey(card.Email), out var receipt))
-                {
-                    card.HidesLetter = !Visible(card.Email.Author.AuthorId);
-                    panel.Note(receipt);
-                }
+                var waits = club.Members.Values.Any(member => member.Later is { } later && Key(later) == card.Data); // It can still come back.
+                var end = club.Receipts.GetValueOrDefault(MailKey(card.Email)) ?? (id == null && !waits ? T("There is nothing left to answer here.") : null);
+                if (end == null) return;
+                card.HidesLetter = !Visible(card.Email.Author.AuthorId);
+                panel.Note(end);
                 return;
             }
             var key = Key(m);
@@ -266,7 +315,7 @@ internal static partial class PersonCharacter
             }
             if (card.HidesLetter) panel.Note(HiddenNotice(m));
             if (m.Answer == nameof(Choice.Maps)) panel.Note(Agreement(m));
-            if (m.Row == 3 && m.Answer == nameof(Choice.Leave)) panel.Note(T($"Agreed: the contract ends on {LoanWatch.DateOf(p.Contract.EndDate):d MMMM yyyy}."));
+            if (m.Answer == nameof(Choice.Leave)) panel.Note(m.Row == 3 ? T($"Agreed: the contract ends on {LoanWatch.DateOf(p.Contract.EndDate):d MMMM yyyy}.") : NotNow);
             var wage = p.Salary;
             var price = p.TransferCost;
             var until = Date(Today + AgreementDays);
@@ -329,24 +378,23 @@ internal static partial class PersonCharacter
             void Rotate(ButtonColor color) => Button(Choice.Rotate, T("Rotation"),
                 T($"${wage:N0} now. Then {PlusNumbers.RotationMaps}% of the maps."), color);
 
-            void Button(Choice choice, string label, string detail, ButtonColor color, string mate = "")
+            void Button(Choice choice, string label, string detail, ButtonColor color, string mate = "") => AnswerRow(panel, label, detail, color, CanChoose(p, m, choice), () =>
             {
-                var enabled = CanChoose(p, m, choice);
-                panel.Box(58f, box =>
-                {
-                    var button = NativeUi.Button(box, label, () =>
-                    {
-                        if (p.Salary == wage) Choose(p, key, choice, mate, price);
-                        else EmailCards.Refresh();
-                    }, color).Place(4f, 5f, 260f, 44f);
-                    button.Enabled = enabled;
-                    var caption = button.Rect.GetComponentInChildren<TMPro.TMP_Text>(true);
-                    (caption.fontSizeMax, caption.fontSizeMin, caption.enableAutoSizing) = (caption.fontSize, 12f, true);
-                    var words = NativeUi.Text(box, detail, 16f).Place(279f, 0f, box.rect.width - 285f, 54f).Rect.GetComponent<TMPro.TMP_Text>();
-                    words.alignment = TMPro.TextAlignmentOptions.Left;
-                    (words.fontSizeMax, words.fontSizeMin, words.enableAutoSizing) = (16f, 12f, true);
-                });
-            }
+                if (p.Salary == wage) Choose(p, key, choice, mate, price);
+                else EmailCards.Refresh();
+            });
         }
     }
+
+    /// <summary>An answer on a letter's card: the button, and beside it what it leads to.</summary>
+    private static void AnswerRow(Panel panel, string label, string detail, ButtonColor color, bool enabled, Action click) => panel.Box(58f, box =>
+    {
+        var button = NativeUi.Button(box, label, click, color).Place(4f, 5f, 260f, 44f);
+        button.Enabled = enabled;
+        var caption = button.Rect.GetComponentInChildren<TMPro.TMP_Text>(true);
+        (caption.fontSizeMax, caption.fontSizeMin, caption.enableAutoSizing) = (caption.fontSize, 12f, true);
+        var words = NativeUi.Text(box, detail, 16f).Place(279f, 0f, box.rect.width - 285f, 54f).Rect.GetComponent<TMPro.TMP_Text>();
+        words.alignment = TMPro.TextAlignmentOptions.Left;
+        (words.fontSizeMax, words.fontSizeMin, words.enableAutoSizing) = (16f, 12f, true);
+    });
 }

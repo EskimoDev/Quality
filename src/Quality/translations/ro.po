@@ -54,7 +54,7 @@ msgstr "KAST"
 #. Column title, at most 7 letters
 #. Below a number, keep it short
 #. Column title, at most 8 letters
-#: Averages.cs CareerCard.cs HallOfFame.cs Home.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs TopPlayerCards.cs
+#: Averages.cs CareerCard.cs HallOfFame.cs Home.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs TopPlayerCards.cs TournamentEndCard.cs
 msgid "K/D"
 msgstr "K/D"
 
@@ -323,7 +323,7 @@ msgstr "Premii MVP"
 #. Column title, at most 6 letters
 #. Heading
 #. Column title, at most 8 letters
-#: CareerCard.cs HallOfFame.cs Home.cs MatchReport.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs TrainingOverview.cs TrainingPage.cs TrainingPlayers.cs
+#: CareerCard.cs HallOfFame.cs Home.cs MatchReport.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs TournamentEndCard.cs TrainingOverview.cs TrainingPage.cs TrainingPlayers.cs
 msgid "Maps"
 msgstr "Hărți"
 
@@ -371,11 +371,11 @@ msgstr "{0} Tier 1"
 msgid "{0} tier 2"
 msgstr "{0} Tier 2"
 
-#: CareerCard.cs HallOfFame.cs HallPlayer.cs
+#: CareerCard.cs HallOfFame.cs HallPlayer.cs TournamentEndCard.cs
 msgid "2nd"
 msgstr "Locul 2"
 
-#: CareerCard.cs TopPlayerCards.cs
+#: CareerCard.cs TopPlayerCards.cs TournamentEndCard.cs
 msgid "3rd"
 msgstr "Locul 3"
 
@@ -558,7 +558,7 @@ msgstr "Deschide și închide această pagină. Există și un buton „Cheat-ur
 
 #. Heading
 #. Column title, at most 25 letters
-#: Cheats.cs LoanWatch.cs PlayerCareer.cs PlayerStatisticsTab.cs Summary.cs TeamPage.cs WinRecord.cs
+#: Cheats.cs LoanWatch.cs PlayerCareer.cs PlayerStatisticsTab.cs StickerCard.cs Summary.cs TeamPage.cs WinRecord.cs
 msgid "Matches"
 msgstr "Jocuri"
 
@@ -982,7 +982,7 @@ msgid "Skip to date isn't a date the mod can read. Write it like 2026-08-31."
 msgstr "„Sari până la data” nu conține o dată pe care mod-ul o poate citi. Scrie-o ca 2026-08-31."
 
 #. Choice in the options menu, at most 28 letters
-#: Cheats.cs Mail.cs Modes.cs OptionTable.cs TrainingPlayers.cs
+#: Cheats.cs Mail.cs Modes.cs OptionTable.cs PersonSettings.cs TrainingPlayers.cs
 msgid "Off"
 msgstr "Oprit"
 
@@ -1558,6 +1558,12 @@ msgstr "Ofertele de până acum"
 msgid "None yet. This is the first one."
 msgstr "Niciuna încă. Aceasta este prima."
 
+#. {0} = step.Months
+#. {0} = n
+#: CorePage.cs DealPage.cs PlanDeals.cs
+msgid "Over {0} months"
+msgstr "Eșalonat, luni: {0}"
+
 #: CorePage.cs DealPage.cs
 msgid "Your offer"
 msgstr "Oferta ta"
@@ -1601,6 +1607,11 @@ msgstr "Cumpărător, locul {0}"
 msgid "Seller, ranked #{0}"
 msgstr "Vânzător, locul {0}"
 
+#. {0} = club
+#: DealPage.cs
+msgid "{0} ask, in cash"
+msgstr "{0} cere, cash"
+
 #: DealPage.cs
 msgid "Your offer, loan fee"
 msgstr "Taxa ta de împrumut"
@@ -1618,10 +1629,12 @@ msgstr "Ai plătit în {0}"
 msgid "Your last offer"
 msgstr "Ultima ta ofertă"
 
+#. Option in the menu
 #: DealPage.cs
 msgid "You have no scout."
 msgstr "Nu ai scouter."
 
+#. Option in the menu
 #: DealPage.cs
 msgid "You have no CFO."
 msgstr "Nu ai CFO."
@@ -1660,6 +1673,10 @@ msgid "Joins"
 msgstr "Intră în"
 
 #: DealPage.cs
+msgid "A payment plan is only for players of the main team."
+msgstr "Un plan de plată este doar pentru jucătorii din echipa principală."
+
+#: DealPage.cs
 msgid "Full time"
 msgstr "Normă întreagă"
 
@@ -1675,7 +1692,7 @@ msgstr "Apasă „Trimite” fără să schimbi taxa pentru a accepta."
 msgid "Change the fee to make a counter-offer."
 msgstr "Schimbă taxa pentru a face o contraofertă."
 
-#: DealPage.cs
+#: DealPage.cs PlanDeals.cs
 msgid "Type a fee."
 msgstr "Scrie o taxă."
 
@@ -1702,7 +1719,7 @@ msgstr "Cu ${0} peste oferta lor. „Trimite” face o contraofertă."
 msgid "${0} below their offer. Send makes a counter-offer."
 msgstr "Cu ${0} sub oferta lor. „Trimite” face o contraofertă."
 
-#: DealPage.cs
+#: DealPage.cs PlanDeals.cs
 msgid "This is their price."
 msgstr "Acesta este prețul lor."
 
@@ -1730,7 +1747,8 @@ msgstr "${0} peste ultima ta ofertă."
 msgid "${0} below your last offer."
 msgstr "${0} sub ultima ta ofertă."
 
-#: ContractPage.cs CorePage.cs DealSides.cs
+#. Column title, at most 16 letters
+#: AgreedPage.cs ContractPage.cs CorePage.cs DealSides.cs
 msgid "Club"
 msgstr "Club"
 
@@ -1822,7 +1840,7 @@ msgstr "Dacă refuzi"
 msgid "as today"
 msgstr "ca azi"
 
-#: ContractPage.cs CorePage.cs DealSides.cs
+#: AgreedPage.cs ContractPage.cs CorePage.cs DealSides.cs
 msgid "Transfer budget"
 msgstr "Bugetul de transferuri"
 
@@ -1921,6 +1939,11 @@ msgstr "Negocierile se încheie"
 #: DealSides.cs
 msgid "this offer is closed"
 msgstr "această ofertă e închisă"
+
+#. {0} = Deal.Money(part)
+#: DealSides.cs
+msgid "after {0} now"
+msgstr "după plata de {0} acum"
 
 #: DealSides.cs
 msgid "no fee yet"
@@ -2333,6 +2356,10 @@ msgstr "Remedieri pentru joc"
 msgid "Puts right the money when an academy closes, the sponsor goal for a tournament MVP, contract dates after a loan, and notices the game leaves out."
 msgstr "Corectează banii la închiderea unei academii, obiectivul de sponsor pentru MVP-ul unui turneu, datele contractelor după un împrumut și anunțurile pe care jocul le omite."
 
+#: FinanceCard.cs ScoutWishes.cs
+msgid "Other"
+msgstr "Altele"
+
 #. {0} = year
 #. {0} = d.Year
 #: HallOfFame.cs TopPlayerCards.cs
@@ -2357,7 +2384,7 @@ msgstr "nou"
 msgid "back"
 msgstr "revine"
 
-#: HallOfFame.cs HallPlayer.cs
+#: HallOfFame.cs HallPlayer.cs TournamentEndCard.cs
 msgid "1st"
 msgstr "Locul 1"
 
@@ -2493,10 +2520,8 @@ msgid "Top 20 places"
 msgstr "Locuri în top 20"
 
 #. {0} = year
-#. {0} = seller.Name
-#. {0} = mine.Name
-#: CorePage.cs HallPlayer.cs
-msgid "Results of {0}"
+#: HallPlayer.cs
+msgid "Results in {0}"
 msgstr "Rezultate în {0}"
 
 #. Column title
@@ -2924,7 +2949,9 @@ msgid "The loan had already begun, so this counts from a later day: {0}."
 msgstr "Împrumutul începuse deja, așa că se numără de la o dată ulterioară: {0}."
 
 #. {0} = l.Player.Nick, {1} = l.Note.From
-#: LoanWatch.cs
+#. Explanation
+#. {0} = Who(plan), {1} = Club(plan)
+#: AgreedPage.cs LoanWatch.cs
 msgid "{0} from {1}"
 msgstr "{0} din {1}"
 
@@ -3071,6 +3098,16 @@ msgstr "Majoruri, Tier 1 și ale mele"
 #: Mail.cs
 msgid "An email about the MVP when a tournament ends, with every map they played there. Mine are those your main team or academy takes part in, in any tier."
 msgstr "Un email despre MVP când se încheie un turneu, cu fiecare hartă pe care a jucat-o acolo. „Ale mele” sunt cele la care participă echipa ta principală sau academia, indiferent de tier."
+
+#. Option in the menu
+#: Mail.cs
+msgid "Detailed reports"
+msgstr "Rapoarte detaliate"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "The game's reports show as one card with pictures: the end of a tournament, your analyst's report before a match, the monthly report, the finance report, the transfer news, the changes in reputation, the sticker money and the new club ratings. Off shows the game's own."
+msgstr "Rapoartele jocului apar fiecare ca un singur card cu imagini: finalul unui turneu, raportul analistului tău înainte de meci, raportul lunar, raportul financiar, știrile despre transferuri, schimbările de reputație, banii din stickere și noile ratinguri ale cluburilor. Cu „Oprit” apar cele ale jocului."
 
 #. Option in the menu
 #: Mail.cs
@@ -3383,7 +3420,7 @@ msgid "In use"
 msgstr "În uz"
 
 #. Button, at most 28 letters
-#: Modes.cs
+#: Modes.cs PlanDeals.cs
 msgid "Choose"
 msgstr "Alege"
 
@@ -3488,7 +3525,7 @@ msgstr "Poți anula asta pe pagina „Moduri”."
 msgid "Apply"
 msgstr "Aplică"
 
-#: Modes.cs PersonMail.cs PlusLoans.cs PlusPlaces.cs QualityPlus.cs
+#: AgreedPage.cs IglWindow.cs Modes.cs PersonMail.cs PlusLoans.cs PlusPlaces.cs QualityPlus.cs
 msgid "Cancel"
 msgstr "Anulează"
 
@@ -3504,7 +3541,7 @@ msgstr "Opțiune"
 
 #. Column title, at most 28 letters
 #. Column title, at most 27 letters
-#: ContractPage.cs Modes.cs TrainingOverview.cs TrainingPage.cs
+#: ContractPage.cs Modes.cs PlanDeals.cs TrainingOverview.cs TrainingPage.cs
 msgid "Now"
 msgstr "Acum"
 
@@ -3782,6 +3819,18 @@ msgstr "Cu derulare"
 msgid "One screen"
 msgstr "Un ecran"
 
+#. {0} = r.Matches.Count
+#: MonthlyCard.cs
+msgid "in 1 match"
+msgid_plural "in {0} matches"
+msgstr[0] "în {0} meci"
+msgstr[1] "în {0} meciuri"
+msgstr[2] "în {0} de meciuri"
+
+#: MonthlyCard.cs
+msgid "Kills–deaths–assists"
+msgstr "Kill-uri–morți–assist-uri"
+
 #: MvpCard.cs
 msgid "M"
 msgstr "M"
@@ -3840,7 +3889,7 @@ msgstr "Hartă"
 msgid "Rounds"
 msgstr "Runde"
 
-#: MvpCard.cs
+#: MvpCard.cs TournamentEndCard.cs
 msgid "Kills–deaths"
 msgstr "Kill-uri–morți"
 
@@ -4393,7 +4442,7 @@ msgstr "{0} fără {1}"
 msgid "{0} after the move"
 msgstr "{0} după mutare"
 
-#: NewsTexts.cs ScoutWishes.cs TrainingPage.cs
+#: IglWindow.cs NewsTexts.cs ScoutWishes.cs TrainingPage.cs
 msgid "AWPer"
 msgstr "AWPer"
 
@@ -4405,11 +4454,11 @@ msgstr "Support"
 msgid "Lurker"
 msgstr "Lurker"
 
-#: NewsTexts.cs ScoutWishes.cs TrainingPage.cs
+#: IglWindow.cs NewsTexts.cs ScoutWishes.cs TrainingPage.cs
 msgid "Rifler"
 msgstr "Rifler"
 
-#: NewsTexts.cs TrainingPage.cs
+#: IglWindow.cs NewsTexts.cs TrainingPage.cs
 msgid "IGL"
 msgstr "IGL"
 
@@ -5029,7 +5078,7 @@ msgstr "Echipe"
 msgid "Big events"
 msgstr "Turnee mari"
 
-#: PlayerCareer.cs
+#: PlanDeals.cs PlayerCareer.cs
 msgid "Total"
 msgstr "Total"
 
@@ -5353,6 +5402,20 @@ msgstr "Dacă pierzi"
 msgid "Agreed terms"
 msgstr "Înțelegeri"
 
+#. {0} = Deal.Money(PlanRules.Owed(plan) - plan.Left)
+#: AgreedPage.cs
+msgid "<b>Late payment</b> of {0}."
+msgstr "<b>Plată întârziată</b> de {0}."
+
+#. {0} = PlanRules.FeePercent, {1} = Day(FeeDay(late))
+#: AgreedPage.cs
+msgid "{0}% more from {1}."
+msgstr "Cu {0}% mai mult din {1}."
+
+#: AgreedPage.cs
+msgid "Late"
+msgstr "Întârziată"
+
 #. {0} = bid.To?.Name ?? T("Another club")
 #: AgreedPage.cs
 msgid "{0} asks for an <b>option to buy</b>."
@@ -5366,7 +5429,7 @@ msgstr "Alt club"
 msgid "Loan bid"
 msgstr "Cere împrumut"
 
-#: AgreedPage.cs PersonMail.cs
+#: AgreedPage.cs PersonIglMail.cs
 msgid "Open email"
 msgstr "Deschide emailul"
 
@@ -5421,6 +5484,11 @@ msgstr "Cl. mică"
 
 #. Explanation
 #: AgreedPage.cs
+msgid "Quality Plus is off in this career. What was agreed rests until you switch it on."
+msgstr "Quality Plus este oprit în această carieră. Ce s-a convenit așteaptă până îl pornești."
+
+#. Explanation
+#: AgreedPage.cs
 msgid "QP Contracts is off. What was agreed rests until you switch it on again."
 msgstr "QP Contracte este oprit. Ce s-a convenit stă în pauză până îl pornești din nou."
 
@@ -5451,6 +5519,16 @@ msgstr "Ofertă: {0}"
 #: AgreedPage.cs
 msgid "Option on {0}"
 msgstr "Opțiune: {0}"
+
+#. {0} = Who(plan)
+#: AgreedPage.cs
+msgid "Late fee for {0}"
+msgstr "Taxă de întârziere: {0}"
+
+#. {0} = Deal.Money(sum)
+#: AgreedPage.cs
+msgid "Payments, {0}"
+msgstr "Plăți: {0}"
 
 #. {0} = dates.Count - MostDates
 #: AgreedPage.cs
@@ -5509,6 +5587,109 @@ msgstr "Hărți: {0} din {1}"
 #: AgreedPage.cs
 msgid "value {0}"
 msgstr "valoare {0}"
+
+#: AgreedPage.cs PaymentPlans.cs
+msgid "Former player"
+msgstr "Fost jucător"
+
+#: AgreedPage.cs
+msgid "Former club"
+msgstr "Fostul club"
+
+#: AgreedPage.cs
+msgid "Due now"
+msgstr "Scadentă acum"
+
+#. {0} = Deal.Money(monthly)
+#: AgreedPage.cs
+msgid "{0} a month"
+msgstr "{0} pe lună"
+
+#. Column title, at most 16 letters
+#: AgreedPage.cs PlanDeals.cs
+msgid "Each month"
+msgstr "Pe lună"
+
+#. Column title, at most 16 letters
+#: AgreedPage.cs
+msgid "Still owed"
+msgstr "Rest de plată"
+
+#. Column title, at most 16 letters
+#: AgreedPage.cs
+msgid "Last payment"
+msgstr "Ultima plată"
+
+#. Column title, at most 12 letters
+#: AgreedPage.cs CorePage.cs
+msgid "State"
+msgstr "Stare"
+
+#: AgreedPage.cs
+msgid "Core"
+msgstr "Nucleu"
+
+#: AgreedPage.cs
+msgid "On time"
+msgstr "La zi"
+
+#. Button, at most 28 letters
+#: AgreedPage.cs
+msgid "Pay off"
+msgstr "Achită tot"
+
+#. {0} = who, {1} = Deal.Money(sum), {2} = Deal.Money(available)
+#: AgreedPage.cs
+msgid "Pay off for {0}: {1}. Available: {2}."
+msgstr "Achitare integrală pentru {0}: {1}. Disponibil: {2}."
+
+#: AgreedPage.cs
+msgid "Unallocated"
+msgstr "Nealocat"
+
+#: AgreedPage.cs
+msgid "Available"
+msgstr "Disponibil"
+
+#. Title of a window
+#: AgreedPage.cs
+msgid "Payment plan"
+msgstr "Plan de plată"
+
+#. Explanation
+#. {0} = Deal.Money(sum), {1} = Deal.Money(saving)
+#: AgreedPage.cs
+msgid "Pay {0} now and the plan is over. You save {1}."
+msgstr "Plătește {0} acum și planul se încheie. Economisești {1}."
+
+#: AgreedPage.cs
+msgid "The plan could not be paid off."
+msgstr "Planul nu a putut fi achitat integral."
+
+#: AgreedPage.cs
+msgid "Bought from"
+msgstr "Club vânzător"
+
+#: AgreedPage.cs
+msgid "Total price"
+msgstr "Preț total"
+
+#: AgreedPage.cs
+msgid "Paid towards price"
+msgstr "Plătit din preț"
+
+#: AgreedPage.cs
+msgid "Short by"
+msgstr "Suma care lipsește"
+
+#. {0} = Day(next)
+#: AgreedPage.cs
+msgid "Due on {0}"
+msgstr "De plată pe {0}"
+
+#: AgreedPage.cs
+msgid "Pay off now"
+msgstr "Achitare acum"
 
 #. {0} = club.Name
 #: AgreedPage.cs
@@ -5651,6 +5832,10 @@ msgstr "Luni: {0}"
 msgid "Agreed fee"
 msgstr "Taxă convenită"
 
+#: ContractPage.cs CorePage.cs
+msgid "Payments"
+msgstr "Plăți"
+
 #: ContractPage.cs
 msgid "Wage per month"
 msgstr "Salariu pe lună"
@@ -5674,7 +5859,7 @@ msgstr "Termeni"
 msgid "No"
 msgstr "Nu"
 
-#: ContractPage.cs CorePage.cs PlusLoans.cs
+#: ContractPage.cs CorePage.cs IglWindow.cs PlusLoans.cs
 msgid "Yes"
 msgstr "Da"
 
@@ -5952,6 +6137,10 @@ msgstr "Bonusuri de mutare plătite: ${0}."
 msgid "Moving bonus for {0}"
 msgstr "Bonus de mutare: {0}"
 
+#: CoreCharacter.cs
+msgid "won't sign with you"
+msgstr "nu semnează cu tine"
+
 #. {0} = player.Nick, {1} = GlobalValues.DataTeam.ERS, {2} = seller.ERS
 #: CoreCharacter.cs
 msgid "{0} doesn't want to join a club of our rank: {1} ranking points against {2}."
@@ -6016,6 +6205,34 @@ msgstr "Preț"
 msgid "{0}, {1} times their value"
 msgstr "{0}, de {1} ori valoarea lor"
 
+#. Button, at most 28 letters
+#: CorePage.cs PlanDeals.cs PlusPlaces.cs
+msgid "Pay"
+msgstr "Plătește"
+
+#: CorePage.cs PlanDeals.cs
+msgid "At once"
+msgstr "Tot deodată"
+
+#. {0} = n
+#: CorePage.cs PlanDeals.cs
+msgid "{0}% now"
+msgstr "{0}% acum"
+
+#. {0} = Deal.Money(sums.Worth)
+#. {0} = Deal.Money(card.Worth)
+#: CorePage.cs PlanDeals.cs
+msgid "Worth {0} to them"
+msgstr "Pentru ei valorează {0}"
+
+#: CorePage.cs PlanDeals.cs
+msgid "Money that comes later counts less."
+msgstr "Banii care vin mai târziu valorează mai puțin."
+
+#: CorePage.cs
+msgid "All of it when they come"
+msgstr "Tot la sosire"
+
 #: CorePage.cs
 msgid "Moving bonuses"
 msgstr "Bonusuri de mutare"
@@ -6048,6 +6265,11 @@ msgstr "Prețul este de ${0}, iar bugetul de transferuri are doar ${1}."
 msgid "Will {0} sell?"
 msgstr "{0}: va vinde?"
 
+#. {0} = percent, {1} = CoreBuyouts.ChanceFor(_seller, players, _multiplier)
+#: CorePage.cs
+msgid "{0}% with this plan, {1}% in cash"
+msgstr "{0}% cu acest plan, {1}% cash"
+
 #. {0} = RosterBuyoutWillingness.MaxMultiplier
 #: CorePage.cs
 msgid "Price above {0} times their value"
@@ -6073,10 +6295,6 @@ msgstr "Zile până răspunde {0}: {1}–{2}. Jucătorii sunt întrebați din no
 #: CorePage.cs
 msgid "Your bid"
 msgstr "Oferta ta"
-
-#: CorePage.cs
-msgid "State"
-msgstr "Stare"
 
 #: CorePage.cs
 msgid "They said yes. Their letter waits in your mail."
@@ -6123,6 +6341,12 @@ msgstr "puncte: circa {0}"
 msgid "What happens to the results"
 msgstr "Ce se întâmplă cu rezultatele"
 
+#. {0} = seller.Name
+#. {0} = mine.Name
+#: CorePage.cs
+msgid "Results of {0}"
+msgstr "Rezultate: {0}"
+
 #. {0} = mine.Name
 #: CorePage.cs
 msgid "All go to {0}"
@@ -6145,6 +6369,10 @@ msgstr "#{0}, puncte: {1}"
 #: CorePage.cs
 msgid "With them"
 msgstr "Cu ei"
+
+#: CorePage.cs
+msgid "Payment plans a month"
+msgstr "Planuri de plată pe lună"
 
 #: CorePage.cs
 msgid "Promised starts"
@@ -6175,6 +6403,398 @@ msgstr[0] "și încă {0} sponsor"
 msgstr[1] "și încă {0} sponsori"
 msgstr[2] "și încă {0} de sponsori"
 
+#. {0} = next.Nick
+#. {0} = player.Nick
+#: IglWindow.cs PersonRoles.cs
+msgid "Make {0} IGL?"
+msgstr "Îi dai rolul de IGL lui {0}?"
+
+#: IglWindow.cs
+msgid "Speak to them first"
+msgstr "Discută mai întâi"
+
+#: IglWindow.cs
+msgid "Change now"
+msgstr "Schimbă acum"
+
+#: IglWindow.cs
+msgid "Break the agreement"
+msgstr "Încalcă acordul"
+
+#. {0} = next.Nick
+#: IglWindow.cs
+msgid "{0} gets the role back. Nobody loses morale."
+msgstr "{0} primește rolul înapoi. Nimeni nu pierde moral."
+
+#. {0} = deal!.Old.Nick
+#: IglWindow.cs
+msgid "Agreed with {0}. Nobody loses morale."
+msgstr "Acord încheiat cu {0}. Nimeni nu pierde moral."
+
+#. {0} = deal.Fee
+#: IglWindow.cs
+msgid "${0} is paid when the day ends."
+msgstr "${0} se plătește la sfârșitul zilei."
+
+#. {0} = deal.Fee
+#: IglWindow.cs
+msgid "You need ${0}."
+msgstr "Ai nevoie de ${0}."
+
+#. {0} = deal.Old.Nick, {1} = deal.From
+#: IglWindow.cs
+msgid "{0} has your word until {1}. If you break it:"
+msgstr "{0} are cuvântul tău până la {1}. Dacă ți-l încalci:"
+
+#. {0} = deal.New.Nick, {1} = deal.Until
+#: IglWindow.cs
+msgid "You agreed on {0} until {1}. If you break it:"
+msgstr "Acordul ca {0} să fie IGL este valabil până la {1}. Dacă îl încalci:"
+
+#: IglWindow.cs
+msgid "The rest of the five: up to two steps each."
+msgstr "Restul celor cinci: până la două trepte fiecare."
+
+#: IglWindow.cs
+msgid "The rest of the five: up to one step each."
+msgstr "Restul celor cinci: până la o treaptă fiecare."
+
+#: IglWindow.cs
+msgid "Nobody has agreed to this yet. If you change now, morale falls after today:"
+msgstr "Încă nu s-a convenit nimic cu nimeni. Dacă schimbi acum, moralul scade după ziua de azi:"
+
+#. {0} = name
+#: IglWindow.cs
+msgid "{0}: up to two steps."
+msgstr "{0}: până la două trepte."
+
+#. {0} = name
+#: IglWindow.cs
+msgid "{0} doesn't mind."
+msgstr "{0} n-are nimic împotrivă."
+
+#. {0} = name
+#: IglWindow.cs
+msgid "{0}: one step."
+msgstr "{0}: o treaptă."
+
+#. {0} = name
+#: IglWindow.cs
+msgid "{0}: two steps."
+msgstr "{0}: două trepte."
+
+#. {0} = names
+#: IglWindow.cs
+msgid "Doesn't mind: {0}."
+msgstr "Fără obiecții: {0}."
+
+#. {0} = next.Nick, {1} = end
+#: IglWindow.cs
+msgid "{0} would lead until {1}."
+msgstr "{0} ar conduce până la {1}."
+
+#. {0} = name
+#: IglWindow.cs
+msgid "{0} goes down three steps, won't sign with you again and asks to leave."
+msgstr "{0}: moralul scade cu trei trepte, nu mai semnează cu tine și cere să plece."
+
+#. {0} = name
+#: IglWindow.cs
+msgid "{0} goes down three steps and won't sign with you for 12 months."
+msgstr "{0}: moralul scade cu trei trepte și nu semnează cu tine timp de 12 luni."
+
+#. {0} = name
+#: IglWindow.cs
+msgid "{0} goes down three steps."
+msgstr "{0}: moralul scade cu trei trepte."
+
+#. {0} = name
+#: IglWindow.cs
+msgid "{0} goes down two steps."
+msgstr "{0}: moralul scade cu două trepte."
+
+#. {0} = name
+#: IglWindow.cs
+msgid "{0} goes down two steps and won't sign with you for 12 months."
+msgstr "{0}: moralul scade cu două trepte și nu semnează cu tine timp de 12 luni."
+
+#. {0} = name
+#: IglWindow.cs
+msgid "{0} goes down one step."
+msgstr "{0}: moralul scade cu o treaptă."
+
+#: IglWindow.cs
+msgid "Talk | IGL"
+msgstr "Discută | IGL"
+
+#. {0} = next.Nick
+#: IglWindow.cs
+msgid "I'd like {0} to be IGL from now on."
+msgstr "Aș vrea ca de acum {0} să fie IGL."
+
+#: IglWindow.cs
+msgid "I'd like that."
+msgstr "Mi-ar plăcea."
+
+#: IglWindow.cs
+msgid "I'd do it."
+msgstr "Aș face-o."
+
+#: IglWindow.cs
+msgid "I'd do it for 90 days."
+msgstr "Aș face-o timp de 90 de zile."
+
+#: IglWindow.cs
+msgid "That's fine. From tomorrow."
+msgstr "E în regulă. De mâine."
+
+#: IglWindow.cs
+msgid "I'd like to keep the role. If it changes, then in two weeks and for one month's wage."
+msgstr "Aș vrea să păstrez rolul. Dacă se schimbă, atunci peste două săptămâni și contra salariului meu pe o lună."
+
+#: IglWindow.cs
+msgid "All right. Give me a week to hand it over."
+msgstr "Bine. Dă-mi o săptămână să predau rolul."
+
+#. {0} = from, {1} = terms.Fee
+#: IglWindow.cs
+msgid "Terms: from {0}, ${1}."
+msgstr "Termeni: de la {0}, ${1}."
+
+#. {0} = from
+#: IglWindow.cs
+msgid "Terms: from {0}."
+msgstr "Termeni: de la {0}."
+
+#. Option in the menu
+#: IglWindow.cs Welcome.cs
+msgid "Leave it as it is"
+msgstr "Lasă totul așa cum este"
+
+#: IglWindow.cs PersonIglMail.cs
+msgid "Nothing changes."
+msgstr "Nu se schimbă nimic."
+
+#: IglWindow.cs PersonRoles.cs
+msgid "Agree"
+msgstr "De acord"
+
+#. {0} = from, {1} = terms.Fee
+#: IglWindow.cs
+msgid "From {0}. ${1} on the day of the change."
+msgstr "De la {0}. ${1} în ziua schimbării."
+
+#. {0} = from
+#: IglWindow.cs
+msgid "From {0}. Nothing to pay."
+msgstr "De la {0}. Nimic de plătit."
+
+#. {0} = terms.Until, {1} = from
+#: IglWindow.cs
+msgid "You make the change on the Squad page, by {0}. Before {1} you'd be breaking your word."
+msgstr "Faci schimbarea pe pagina „Lot”, până la {0}. Înainte de {1} ți-ai încălca cuvântul."
+
+#: IglWindow.cs
+msgid "The IGL agreement: who minded"
+msgstr "Acordul privind IGL: pe cine a deranjat"
+
+#: IglWindow.cs
+msgid "The IGL change: who minded"
+msgstr "Schimbarea de IGL: pe cine a deranjat"
+
+#: IglWindow.cs
+msgid "Close"
+msgstr "Închide"
+
+#: IglWindow.cs
+msgid "Was told they would lead."
+msgstr "I s-a spus că va conduce."
+
+#: IglWindow.cs
+msgid "You broke your word."
+msgstr "Ți-ai încălcat cuvântul."
+
+#: IglWindow.cs
+msgid "Fine with it."
+msgstr "Nu are nicio problemă cu asta."
+
+#: IglWindow.cs
+msgid "Would have kept the role."
+msgstr "Ar fi păstrat rolul."
+
+#: IglWindow.cs
+msgid "Would have liked a week."
+msgstr "Ar fi vrut încă o săptămână."
+
+#: IglWindow.cs
+msgid "Likes the role."
+msgstr "Îi place rolul."
+
+#. {0} = day
+#: IglWindow.cs
+msgid "Had agreed on {0}."
+msgstr "Convenise data de {0}."
+
+#: IglWindow.cs
+msgid "Would have liked to be asked."
+msgstr "Ar fi vrut să i se ceară părerea."
+
+#: IglWindow.cs
+msgid "Would have liked to hear it first. Two won series settle it."
+msgstr "Ar fi vrut să audă asta înainte. Două serii câștigate rezolvă problema."
+
+#: IglWindow.cs
+msgid "Doesn't mind. The IGL is your decision."
+msgstr "N-are nimic împotrivă. Cine e IGL decizi tu."
+
+#. {0} = old
+#: IglWindow.cs
+msgid "Stands by {0}."
+msgstr "Ține cu {0}."
+
+#. {0} = old
+#: IglWindow.cs
+msgid "{0} is fine with it, so it's fine."
+msgstr "{0} n-are nimic împotrivă, deci e în regulă."
+
+#: IglWindow.cs
+msgid "No change"
+msgstr "Nicio schimbare"
+
+#: IglWindow.cs
+msgid "Already low: nothing lost"
+msgstr "Deja scăzut: nu s-a pierdut nimic"
+
+#: IglWindow.cs
+msgid "Stayed calm: nothing lost"
+msgstr "Și-a păstrat calmul: nicio pierdere"
+
+#: IglWindow.cs
+msgid "Down one step"
+msgstr "A scăzut o treaptă"
+
+#: IglWindow.cs
+msgid "Down two steps"
+msgstr "A scăzut două trepte"
+
+#: IglWindow.cs
+msgid "Down three steps"
+msgstr "A scăzut trei trepte"
+
+#. {0} = PlanRules.StopDays
+#: PaymentPlans.cs
+msgid "A payment is at least {0} days late. Pay it before bidding with a fee."
+msgstr "O plată întârzie de cel puțin {0} de zile. Plătește-o înainte de a face oferte cu taxă."
+
+#. {0} = owed, {1} = who
+#: PaymentPlans.cs
+msgid "{0} is still owed for {1}."
+msgstr "Mai este de plată {0} pentru {1}."
+
+#. {0} = Deal.Money(plan.First), {1} = who, {2} = owed
+#: PaymentPlans.cs
+msgid "You agreed to pay {0} for {1} on arrival and {2} later."
+msgstr "Ai fost de acord să plătești pentru {1}: {0} la sosire și {2} mai târziu."
+
+#. {0} = who, {1} = Deal.Money(plan.First), {2} = owed
+#: PaymentPlans.cs
+msgid "Your bid for {0} includes {1} up front and {2} later."
+msgstr "Oferta ta pentru {0} include {1} acum și {2} mai târziu."
+
+#: PaymentPlans.cs
+msgid "Running plans and bids for one player continue. You can't make new plans."
+msgstr "Planurile în derulare și ofertele pentru un singur jucător continuă. Nu poți face planuri noi."
+
+#: PaymentPlans.cs
+msgid "Payments wait until you use Quality Plus in this career again."
+msgstr "Plățile așteaptă până când folosești din nou Quality Plus în această carieră."
+
+#: PaymentPlans.cs
+msgid "Payments wait until Quality Plus and QP Contracts are both on."
+msgstr "Plățile așteaptă până când Quality Plus și QP Contracts sunt ambele pornite."
+
+#: PaymentPlans.cs
+msgid "Until then you can't confirm the core bid."
+msgstr "Până atunci nu poți confirma oferta pentru nucleu."
+
+#: PaymentPlans.cs
+msgid "You can only confirm the core bid with Payment plans on."
+msgstr "Poți confirma oferta pentru nucleu doar cu „Planuri de plată” pornit."
+
+#. {0} = who
+#. {0} = NamesOf(plan, player => player.Nick)
+#: PaymentPlans.cs
+msgid "Transfer payment for {0}"
+msgstr "Plată de transfer: {0}"
+
+#. Email
+#. {0} = who
+#: PaymentPlans.cs
+msgid "A payment for {0} is late"
+msgstr "O plată pentru {0} întârzie"
+
+#. Email
+#. {0} = Deal.Money(todo.Sum), {1} = link, {2} = Deal.Money(todo.Missing), {3} = todo.Day!.Value, {4} = PlanRules.FeePercent
+#: PaymentPlans.cs
+msgid "{0} for {1} was due today, and {2} is missing. Nothing was taken. It is tried again every day. From {3} it costs {4}% more."
+msgstr "Azi era scadentă o plată de {0} pentru {1}, iar suma care lipsește este de {2}. Nu s-a luat nimic. Se încearcă din nou în fiecare zi. Din {3} costă cu {4}% mai mult."
+
+#. Email
+#. {0} = who
+#: PaymentPlans.cs
+msgid "Late payment for {0}"
+msgstr "Plată întârziată pentru {0}"
+
+#. Email
+#. {0} = link, {1} = Deal.Money(todo.Sum), {2} = PlanRules.LateMonths
+#: PaymentPlans.cs
+msgid "The payment for {0} now costs {1} more. You can't agree new plans until it is paid. For {2} months clubs count your plans for less."
+msgstr "Plata pentru {0} costă acum cu {1} mai mult. Nu poți face planuri noi până nu este plătită. Timp de {2} luni, cluburile vor socoti că planurile tale valorează mai puțin."
+
+#. Email
+#: PaymentPlans.cs
+msgid "No more transfer fees for now"
+msgstr "Deocamdată fără taxe de transfer"
+
+#. Email
+#. {0} = link, {1} = PlanRules.StopDays
+#: PaymentPlans.cs
+msgid "A payment for {0} is {1} days late. You can't bid with a fee until it is paid."
+msgstr "O plată pentru {0} întârzie de {1} de zile. Nu poți face oferte cu taxă până nu este plătită."
+
+#. {0} = Deal.Money(sum), {1} = link, {2} = Emails.Link(club)
+#: PaymentPlans.cs
+msgid "{0} of the fee for {1} went to {2} for your payment plan."
+msgstr "Din taxa pentru {1}, suma de {0} a ajuns la {2} pentru planul tău de plată."
+
+#. {0} = Deal.Money(sum), {1} = link
+#: PaymentPlans.cs
+msgid "{0} of the fee for {1} went towards your payment plan."
+msgstr "Din taxa pentru {1}, suma de {0} a mers către planul tău de plată."
+
+#. Email
+#. {0} = who
+#: PaymentPlans.cs
+msgid "Paid off: {0}"
+msgstr "Achitat integral: {0}"
+
+#. Email
+#. {0} = who
+#: PaymentPlans.cs
+msgid "Payment from the sale of {0}"
+msgstr "Plată din vânzare: {0}"
+
+#. Email
+#. {0} = Deal.Money(sum), {1} = link
+#: PaymentPlans.cs
+msgid "You paid {0} for {1}. Your payment plan is over."
+msgstr "Ai plătit {0} pentru {1}. Planul tău de plată s-a încheiat."
+
+#. {0} = GlobalValues.DataTeam.Name
+#: PersonBreak.cs PersonMail.cs
+msgid "No new contract at {0}"
+msgstr "Niciun contract nou la {0}"
+
 #: PersonData.cs
 msgid "The dates of this save and its characters differ. QP Personality is resting and its file is unchanged."
 msgstr "Datele acestei salvări și ale caracterelor ei diferă. QP Personalitate este în pauză, iar fișierul său este neschimbat."
@@ -6201,6 +6821,184 @@ msgstr "Convenit: promisiunea a încetat, s-au plătit ${0}."
 #: PersonDates.cs PersonSettlement.cs
 msgid "Agreed: a new contract."
 msgstr "Convenit: un contract nou."
+
+#. {0} = DataPlayers.Get(id)?.Nick
+#. {0} = p.Nick
+#. {0} = player.Nick
+#: PersonIgl.cs PersonSettlement.cs PlusPlaces.cs
+msgid "Promised place settled with {0}"
+msgstr "Loc promis rezolvat cu {0}"
+
+#: PersonIglMail.cs PlusLoans.cs PlusPlaces.cs StopSkip.cs
+msgid "Skip stopped"
+msgstr "Salt oprit"
+
+#. {0} = old.Nick
+#: PersonIglMail.cs
+msgid "{0}: ready to hand over"
+msgstr "{0}: poate preda rolul"
+
+#: PersonIglMail.cs
+msgid "IGL change"
+msgstr "Schimbarea de IGL"
+
+#. Email
+#. {0} = next.Nick, {1} = Date(deal.Until)
+#: PersonIglMail.cs
+msgid "{0} can take over from today. The agreement holds until {1}."
+msgstr "{0} poate prelua de azi. Acordul este valabil până la {1}."
+
+#. {0} = player.Nick, {1} = until
+#. {0} = p.Nick, {1} = Date(m.Until)
+#: PersonIglMail.cs PersonMail.cs
+msgid "{0}: let's settle this by {1}"
+msgstr "{0}: hai să rezolvăm asta până la {1}"
+
+#. {0} = until
+#: PersonIglMail.cs
+msgid "IGL change: settle by {0}"
+msgstr "Schimbarea de IGL: rezolvă până la {0}"
+
+#. {0} = until
+#. {0} = Date(m.Until)
+#: PersonIglMail.cs PersonMail.cs
+msgid "There is something to settle by {0}."
+msgstr "E ceva de rezolvat până la {0}."
+
+#. {0} = player.Nick
+#: PersonIglMail.cs
+msgid "{0}: we had an agreement"
+msgstr "{0}: aveam un acord"
+
+#: PersonIglMail.cs
+msgid "This is about the change of IGL."
+msgstr "E vorba despre schimbarea de IGL."
+
+#. Explanation
+#: PersonIglMail.cs PersonMail.cs
+msgid "There is nothing left to answer here."
+msgstr "Aici nu mai e nimic la care să răspunzi."
+
+#. Explanation
+#. {0} = until
+#: PersonIglMail.cs
+msgid "I was IGL, and it changed without an agreement. We can settle this until {0}."
+msgstr "Eram IGL și s-a făcut schimbarea fără un acord. Putem rezolva asta până la {0}."
+
+#. Explanation
+#. {0} = change.Fee
+#. {0} = wage
+#: PersonIglMail.cs PersonSettlement.cs
+msgid "Agreed: ${0} paid."
+msgstr "Convenit: s-au plătit ${0}."
+
+#. Explanation
+#. {0} = player.Nick
+#. {0} = p.Nick
+#: PersonIglMail.cs PersonSettlement.cs
+msgid "Agreed: {0} is IGL again."
+msgstr "Convenit: {0} este din nou IGL."
+
+#. Explanation
+#: PersonIglMail.cs PersonMail.cs
+msgid "The deadline has passed."
+msgstr "Termenul a trecut."
+
+#. Button, at most 28 letters
+#: PersonIglMail.cs PersonMail.cs Welcome.cs
+msgid "Not now"
+msgstr "Nu acum"
+
+#. {0} = until
+#. Explanation under an option
+#. {0} = Date(m.Until)
+#: PersonIglMail.cs PersonMail.cs
+msgid "You can still answer until {0}."
+msgstr "Mai poți răspunde până la {0}."
+
+#: PersonIglMail.cs PersonMail.cs
+msgid "One month's wage"
+msgstr "Salariul pe o lună"
+
+#. {0} = wage
+#. {0} = p.Salary
+#. Explanation under an option
+#. {0} = way.Value.Price
+#: PersonIglMail.cs PersonMail.cs
+msgid "${0} now."
+msgstr "${0} acum."
+
+#: PersonIglMail.cs
+msgid "The role back"
+msgstr "Rolul înapoi"
+
+#: PersonIglMail.cs
+msgid "I'm IGL again from today."
+msgstr "De azi sunt iar IGL."
+
+#: PersonIglMail.cs
+msgid "One step of morale comes back."
+msgstr "Revine o treaptă de moral."
+
+#. {0} = string.Join(", ", names)
+#: PersonIglMail.cs
+msgid "One step comes back for: {0}."
+msgstr "O treaptă revine pentru: {0}."
+
+#: PersonIglMail.cs
+msgid "I won't sign with you again, and I'd like to leave."
+msgstr "Nu mai semnez cu tine și aș vrea să plec."
+
+#. {0} = Date(broke.End)
+#: PersonIglMail.cs
+msgid "I won't talk about a new contract until {0}."
+msgstr "Nu discut despre un contract nou până la {0}."
+
+#. {0} = Date(broke.From)
+#: PersonIglMail.cs
+msgid "We had agreed on {0}. You didn't wait."
+msgstr "Am convenit data de {0}. N-ai așteptat."
+
+#. {0} = DataPlayers.Get(broke.Agreed)?.Nick
+#: PersonIglMail.cs
+msgid "We had agreed on {0}. You chose somebody else."
+msgstr "Am convenit ca {0} să fie IGL. Ai ales pe altcineva."
+
+#. Explanation
+#. {0} = broke.Price, {1} = Date(broke.PriceUntil)
+#. {0} = m.Price, {1} = Date(m.Until)
+#: PersonIglMail.cs PersonMail.cs
+msgid "Agreed: a price of ${0} until {1}."
+msgstr "Convenit: un preț de ${0} până la {1}."
+
+#. Button, at most 28 letters
+#: PersonIglMail.cs PersonMail.cs PersonPage.cs
+msgid "Agree a price"
+msgstr "Convino un preț"
+
+#. {0} = price, {1} = AgreementDays / Week
+#: PersonIglMail.cs
+msgid "The first bid of ${0} or more is accepted, for {1} weeks."
+msgstr "Prima ofertă de cel puțin ${0} este acceptată. Valabil (săptămâni): {1}."
+
+#. {0} = end
+#: PersonIglMail.cs
+msgid "Won't sign with you until {0}."
+msgstr "Nu semnează cu tine până la {0}."
+
+#: PersonIglMail.cs
+msgid "Won't sign with you again."
+msgstr "Nu mai semnează cu tine."
+
+#. {0} = since
+#: PersonIglMail.cs
+msgid "You broke an agreement on {0}."
+msgstr "Ai încălcat un acord la data de {0}."
+
+#. {0} = Date(lapsed.Day), {1} = igl.Nick
+#: PersonIglMail.cs
+msgid "Agreement ended on {0}. {1} stays IGL."
+msgstr "Acordul a expirat la data de {0}. {1} rămâne IGL."
 
 #. {0} = limit
 #. {0} = _player.TransferCost * PersonNumbers.ClauseLimit
@@ -6295,10 +7093,6 @@ msgstr "Rotație respectată 26 de săptămâni"
 msgid "Helps you once if you miss a deadline"
 msgstr "Ajută o dată la un termen ratat"
 
-#: PersonMail.cs PlusLoans.cs PlusPlaces.cs StopSkip.cs
-msgid "Skip stopped"
-msgstr "Salt oprit"
-
 #. {0} = m.Played, {1} = m.Maps, {2} = m.Required
 #: PersonMail.cs
 msgid "Starting place not given: {0} of {1} maps, {2} promised"
@@ -6332,11 +7126,6 @@ msgstr "Înțelegeri: {0}"
 msgid "Transfer request"
 msgstr "Cerere de transfer"
 
-#. {0} = GlobalValues.DataTeam.Name
-#: PersonMail.cs PersonSettlement.cs
-msgid "No new contract at {0}"
-msgstr "Niciun contract nou la {0}"
-
 #. {0} = Date(m.Until)
 #: PersonMail.cs
 msgid "Offer open until {0}."
@@ -6346,10 +7135,6 @@ msgstr "Ofertă deschisă până la {0}."
 #: PersonMail.cs
 msgid "${0} now, ${1} a month."
 msgstr "${0} acum, ${1} pe lună."
-
-#: PersonMail.cs
-msgid "One month's wage"
-msgstr "Salariul pe o lună"
 
 #: PersonMail.cs
 msgid "The agreement was a starting place, and I don't have one."
@@ -6418,10 +7203,6 @@ msgid "My release clause would fall to ${0}."
 msgstr "Clauza mea de reziliere ar scădea la ${0}."
 
 #: PersonMail.cs
-msgid "The deadline has passed."
-msgstr "Termenul a trecut."
-
-#: PersonMail.cs
 msgid "I won't sign a new contract here."
 msgstr "Nu voi semna un contract nou aici."
 
@@ -6444,16 +7225,6 @@ msgstr "De atunci, salariul meu ar fi de ${0} pe lună."
 #: PersonMail.cs
 msgid "My release clause is now ${0}, down from ${1}."
 msgstr "Clauza mea de reziliere este acum de ${0}, față de ${1} înainte."
-
-#. {0} = Date(m.Until)
-#: PersonMail.cs
-msgid "There is something to settle by {0}."
-msgstr "E ceva de rezolvat până la {0}."
-
-#. {0} = p.Nick, {1} = Date(m.Until)
-#: PersonMail.cs
-msgid "{0}: let's settle this by {1}"
-msgstr "{0}: hai să rezolvăm asta până la {1}"
 
 #. {0} = p.Nick, {1} = Date(deadline)
 #: PersonMail.cs
@@ -6537,23 +7308,10 @@ msgstr "{0}% din hărți în perioada următoare (săptămâni: {1})."
 msgid "{0}% of the maps by {1}."
 msgstr "{0}% din hărți până la {1}."
 
-#. {0} = p.Salary
-#. {0} = wage
-#. Explanation under an option
-#. {0} = way.Value.Price
-#: PersonMail.cs
-msgid "${0} now."
-msgstr "${0} acum."
-
 #. {0} = PlusNumbers.StarterMaps
 #: PersonMail.cs
 msgid "{0}% of the maps. Nothing to pay."
 msgstr "{0}% din hărți. Nimic de plătit."
-
-#. {0} = m.Price, {1} = Date(m.Until)
-#: PersonMail.cs
-msgid "Agreed: a price of ${0} until {1}."
-msgstr "Convenit: un preț de ${0} până la {1}."
 
 #. {0} = DataPlayers.Get(m.Mate)?.Nick, {1} = Date(m.Until)
 #: PersonMail.cs
@@ -6570,6 +7328,11 @@ msgstr "Convenit: rotație, verificare la {0}."
 msgid "Agreed: a starting place, checked on {0}."
 msgstr "Convenit: loc de titular, verificare la {0}."
 
+#. {0} = T("Not now")
+#: PersonMail.cs
+msgid "Your answer: {0}."
+msgstr "Răspunsul tău: {0}."
+
 #. Explanation
 #. {0} = LoanWatch.DateOf(p.Contract.EndDate)
 #: PersonMail.cs
@@ -6581,22 +7344,11 @@ msgstr "Convenit: contractul se încheie la {0}."
 msgid "Keep the contract"
 msgstr "Păstrează contractul"
 
-#. Button, at most 28 letters
-#: PersonMail.cs Welcome.cs
-msgid "Not now"
-msgstr "Nu acum"
-
 #. Explanation under an option
 #. {0} = LoanWatch.DateOf(p.Contract.EndDate)
 #: PersonMail.cs
 msgid "It ends on {0}, without a new one."
 msgstr "Se încheie la {0}, fără unul nou."
-
-#. Explanation under an option
-#. {0} = Date(m.Until)
-#: PersonMail.cs
-msgid "You can still answer until {0}."
-msgstr "Mai poți răspunde până la {0}."
 
 #. Button, at most 28 letters
 #: PersonMail.cs
@@ -6715,11 +7467,6 @@ msgstr "Alți termeni"
 msgid "See the other choices."
 msgstr "Vezi celelalte variante."
 
-#. Button, at most 28 letters
-#: PersonMail.cs
-msgid "Agree a price"
-msgstr "Convino un preț"
-
 #. Explanation under an option
 #. {0} = price, {1} = p.Nick, {2} = until
 #: PersonMail.cs
@@ -6732,7 +7479,8 @@ msgstr "${0}. Prima ofertă la acest preț pentru {1}, făcută până la {2}, e
 msgid "${0} now. Then {1}% of the maps."
 msgstr "${0} acum. Apoi {1}% din hărți."
 
-#: PersonPage.cs
+#. Option in the menu
+#: PersonPage.cs QualityPlus.cs
 msgid "In this career"
 msgstr "În această carieră"
 
@@ -6868,11 +7616,6 @@ msgstr "Cele 90 de zile ca IGL s-au încheiat. Rolul îi revine lui {0}."
 #: PersonRoles.cs
 msgid "{0}: agreed role, {1}"
 msgstr "{0}: rol convenit, {1}"
-
-#. {0} = player.Nick
-#: PersonRoles.cs
-msgid "Make {0} IGL?"
-msgstr "Îi dai rolul de IGL lui {0}?"
 
 #. {0} = day
 #: PersonRoles.cs
@@ -7031,10 +7774,6 @@ msgstr "Salariul lui {0} rămâne același, cât timp rămâne {1}."
 msgid "Same wage, while {0} stays."
 msgstr "Același salariu, cât timp rămâne {0}."
 
-#: PersonRoles.cs
-msgid "Agree"
-msgstr "De acord"
-
 #. {0} = talent.Nick
 #: PersonRoles.cs
 msgid "Rotation, so that {0} starts?"
@@ -7049,7 +7788,7 @@ msgid "For 25% more wage."
 msgstr "Pentru un salariu cu 25% mai mare."
 
 #. Name of a page in the menu, at most 22 letters
-#: PersonSettings.cs
+#: PersonSettings.cs QualityPlus.cs
 msgid "QP Personality"
 msgstr "QP Personalitate"
 
@@ -7092,6 +7831,26 @@ msgstr "Unii nu mai pot fi recâștigați"
 msgid "Off: nobody rules out a new contract for good."
 msgstr "Oprit: nimeni nu exclude definitiv un contract nou."
 
+#. Option in the menu
+#: PersonSettings.cs
+msgid "After a broken agreement"
+msgstr "După un acord încălcat"
+
+#. Choice in the options menu, at most 28 letters
+#: PersonSettings.cs
+msgid "Never signs again"
+msgstr "Nu mai semnează niciodată"
+
+#. Choice in the options menu, at most 28 letters
+#: PersonSettings.cs
+msgid "12 months"
+msgstr "12 luni"
+
+#. Explanation under an option
+#: PersonSettings.cs
+msgid "How long somebody who looks out for the team refuses to sign with you after you break a date."
+msgstr "Cât timp refuză să semneze cu tine cineva căruia îi pasă de echipă, după ce încalci o dată convenită."
+
 #: PersonSettings.cs
 msgid "Show texts about players"
 msgstr "Arată texte despre jucători"
@@ -7107,22 +7866,6 @@ msgstr "QP Personalitate va sta în pauză. Caracterele și ce ai aflat rămân 
 #: PersonSettlement.cs
 msgid "Agreed: a loan as a starter."
 msgstr "Convenit: împrumut cu loc de titular."
-
-#. {0} = p.Nick
-#. {0} = player.Nick
-#: PersonSettlement.cs PlusPlaces.cs
-msgid "Promised place settled with {0}"
-msgstr "Loc promis rezolvat cu {0}"
-
-#. {0} = wage
-#: PersonSettlement.cs
-msgid "Agreed: ${0} paid."
-msgstr "Convenit: s-au plătit ${0}."
-
-#. {0} = p.Nick
-#: PersonSettlement.cs
-msgid "Agreed: {0} is IGL again."
-msgstr "Convenit: {0} este din nou IGL."
 
 #: PersonSettlement.cs
 msgid "Agreed: rotation."
@@ -7181,6 +7924,169 @@ msgstr "{0}  +{1}  ${2} pe lună"
 #: PersonWindow.cs
 msgid "{0}  ${1} a month"
 msgstr "{0}  ${1} pe lună"
+
+#: PlanBids.cs
+msgid "Payment plans"
+msgstr "Planuri de plată"
+
+#: PlanBids.cs
+msgid "Pay a part of a transfer fee now and the rest over 1 to 3 years. Clubs like cash better, so a plan has to be worth more. Payments leave the transfer budget on the 25th. What you pay now is taken when the player arrives, without another check of the budget, as the game does for every transfer."
+msgstr "Plătește acum o parte din taxa de transfer și restul pe parcursul a 1-3 ani. Cluburile preferă banii cash, așa că un plan trebuie să valoreze mai mult. Plățile ies din bugetul de transferuri pe 25. Ce plătești acum se ia la sosirea jucătorului, fără o nouă verificare a bugetului, așa cum face jocul la orice transfer."
+
+#: PlanBids.cs
+msgid "The price is too small for a payment plan."
+msgstr "Prețul este prea mic pentru un plan de plată."
+
+#. {0} = PlanRules.MostPlans
+#: PlanBids.cs
+msgid "You can have {0} plans at once."
+msgstr "Poți avea cel mult {0} planuri în același timp."
+
+#: PlanBids.cs
+msgid "Plans need one full month of income first."
+msgstr "Pentru planuri e nevoie mai întâi de o lună întreagă de venituri."
+
+#. {0} = Deal.Money(sums.Value)
+#: PlanBids.cs
+msgid "The club wants a plan that is worth at least the market value, {0}."
+msgstr "Clubul vrea un plan care să valoreze cel puțin cât valoarea de piață, {0}."
+
+#: PlanBids.cs
+msgid "This plan is worth too little to them. Offer more, pay more now, or pay over fewer months."
+msgstr "Planul acesta valorează prea puțin pentru ei. Oferă mai mult, plătește mai mult acum sau plătește în mai puține luni."
+
+#. {0} = Deal.Money(PlanRules.Limit(income, standing.Wages + wages)), {1} = Deal.Money(standing.Monthly + sums.Monthly)
+#: PlanBids.cs
+msgid "You can pay at most {0} a month for plans. This makes {1}."
+msgstr "Poți plăti cel mult {0} pe lună pentru planuri. Cu acesta, ajungi la {1}."
+
+#. {0} = Deal.Money(PlanRules.LeastTotal)
+#: PlanBids.cs PlanDeals.cs
+msgid "Plans start at {0}."
+msgstr "Planurile încep de la {0}."
+
+#: PlanBids.cs
+msgid "Pay what is late first."
+msgstr "Plătește mai întâi ce este întârziat."
+
+#. {0} = Deal.Money((long)first + monthly)
+#: PlanBids.cs
+msgid "The transfer budget needs {0} for what you pay now and the first payment."
+msgstr "Bugetul de transferuri are nevoie de {0} pentru ce plătești acum și pentru prima plată."
+
+#. {0} = Deal.Money((long)first + monthly), {1} = Deal.Money(Math.Max(0L, MostNow(others)))
+#: PlanBids.cs
+msgid "What you pay now and the first payment need {0}, and all five budgets together have only {1} for them."
+msgstr "Ce plătești acum și prima plată necesită {0}, iar toate cele cinci bugete la un loc au pentru ele doar {1}."
+
+#. {0} = Deal.Money(first), {1} = months, {2} = Deal.Money(monthly)
+#: PlanBids.cs
+msgid "{0} now, then {1} x {2}"
+msgstr "{0} acum, apoi {1} x {2}"
+
+#: PlanBids.cs PlanDeals.cs
+msgid "The payment plan could not be saved, so your bid has ended. Nothing is paid."
+msgstr "Planul de plată nu a putut fi salvat, așa că oferta ta s-a încheiat. Nu se plătește nimic."
+
+#: PlanBids.cs
+msgid "The payment plan of this bid could not be checked. Nobody has moved."
+msgstr "Planul de plată al acestei oferte nu a putut fi verificat. Nimeni nu s-a mutat."
+
+#: PlanBids.cs
+msgid "This bid has a payment plan, and payment plans are off. Switch them on to buy."
+msgstr "Această ofertă are un plan de plată, iar „Planuri de plată” este oprit. Pornește opțiunea ca să cumperi."
+
+#: PlanBids.cs
+msgid "This bid has a payment plan, and Quality Plus is off in this career. Switch it on to buy."
+msgstr "Această ofertă are un plan de plată, iar Quality Plus este oprit în această carieră. Pornește-l ca să cumperi."
+
+#: PlanBids.cs
+msgid "This bid has a payment plan, and Quality Plus or QP Contracts is off. Switch them on to buy."
+msgstr "Această ofertă are un plan de plată, iar Quality Plus sau QP Contracts este oprit. Pornește-le pe amândouă ca să cumperi."
+
+#: PlanBids.cs
+msgid "This bid has a payment plan. Switch on Buying a core to buy."
+msgstr "Această ofertă are un plan de plată. Pornește „Cumpărarea unui nucleu” ca să cumperi."
+
+#: PlanBids.cs
+msgid "This isn't the bid the payment plan was made for. Nobody has moved."
+msgstr "Aceasta nu este oferta pentru care a fost făcut planul de plată. Nimeni nu s-a mutat."
+
+#: PlanBids.cs
+msgid "Your bid with a payment plan has ended, because Quality can't look after the payments now. Nobody moves and nothing is paid."
+msgstr "Oferta ta cu plan de plată s-a încheiat, deoarece Quality nu se poate ocupa acum de plăți. Nimeni nu se mută și nu se plătește nimic."
+
+#. {0} = Deal.Money(plan.Total), {1} = Words(plan.First, plan.Months, plan.Monthly)
+#: PlanDeals.cs
+msgid "You offered {0} with a payment plan: {1}."
+msgstr "Ai oferit {0} cu un plan de plată: {1}."
+
+#: PlanDeals.cs
+msgid "The price they name is for cash."
+msgstr "Prețul cerut de ei este pentru plata cash."
+
+#. {0} = Deal.Money(plan.First), {1} = plan.Months, {2} = Deal.Money(plan.Monthly), {3} = plan.Next!.Value
+#: PlanDeals.cs
+msgid "You paid {0} now. The first of {1} payments of {2} is due on {3}."
+msgstr "Ai plătit {0} acum. Prima plată de {2} (din {1}) este scadentă pe {3}."
+
+#. {0} = plan.Months, {1} = Deal.Money(plan.Monthly), {2} = plan.Next!.Value
+#: PlanDeals.cs
+msgid "Your payment plan has begun. The first of {0} payments of {1} is due on {2}."
+msgstr "Planul tău de plată a început. Prima plată de {1} (din {0}) este scadentă pe {2}."
+
+#: PlanDeals.cs
+msgid "Part now"
+msgstr "Partea de acum"
+
+#. {0} = draft.Months
+#: PlanDeals.cs
+msgid "Each month, {0} x"
+msgstr "Pe lună, {0} x"
+
+#: PlanDeals.cs
+msgid "Worth to them"
+msgstr "Valoare pentru ei"
+
+#. {0} = Deal.Money(price)
+#: PlanDeals.cs
+msgid "That is at least the {0} they want in cash."
+msgstr "Asta înseamnă cel puțin suma de {0} pe care o vor cash."
+
+#: PlanDeals.cs
+msgid "Cash"
+msgstr "Cash"
+
+#: PlanDeals.cs
+msgid "More now"
+msgstr "Mai mult acum"
+
+#: PlanDeals.cs
+msgid "Shorter"
+msgstr "Mai scurt"
+
+#: PlanDeals.cs
+msgid "Higher total"
+msgstr "Total mai mare"
+
+#. {0} = Deal.Money(card.First)
+#: PlanDeals.cs
+msgid "{0} now"
+msgstr "{0} acum"
+
+#: PlanDeals.cs
+msgid "nothing later"
+msgstr "nimic mai târziu"
+
+#. {0} = card.Months, {1} = Deal.Money(card.Monthly)
+#: PlanDeals.cs
+msgid "{0} x {1}"
+msgstr "{0} x {1}"
+
+#. {0} = Deal.Money(card.Total)
+#: PlanDeals.cs
+msgid "Total {0}"
+msgstr "Total {0}"
 
 #. {0} = player.Nick
 #: PlusBids.cs
@@ -7630,11 +8536,6 @@ msgstr "Plătești ${0} din bugetul operațional. Asta merge o singură dată pe
 msgid "That is one month's wage, or what the lower place would have cost for the months left if that is more."
 msgstr "Este salariul pe o lună sau cât ar fi costat locul inferior pentru lunile rămase, dacă suma e mai mare."
 
-#. Button, at most 28 letters
-#: PlusPlaces.cs
-msgid "Pay"
-msgstr "Plătește"
-
 #: PlusPlaces.cs
 msgid "The operating budget can't pay this."
 msgstr "Bugetul operațional nu poate plăti asta."
@@ -7696,6 +8597,7 @@ msgstr "Bonus de titlu: {0}, {1}"
 msgid "{0} won. Title bonuses paid: ${1}."
 msgstr "{0}: titlu câștigat. Bonusuri de titlu plătite: ${1}."
 
+#. Title of a window
 #: QualityPlus.cs
 msgid "Quality Plus"
 msgstr "Quality Plus"
@@ -7709,6 +8611,11 @@ msgstr "Setări"
 #: QualityPlus.cs
 msgid "Quality Plus changes how a career plays. Choose the parts you want on their own pages."
 msgstr "Quality Plus schimbă felul în care se joacă o carieră. Alege componentele dorite pe paginile lor."
+
+#. Explanation
+#: QualityPlus.cs
+msgid "Each career asks you once whether to use it."
+msgstr "Fiecare carieră te întreabă o singură dată dacă vrei să-l folosești."
 
 #. Name of a page in the menu, at most 22 letters
 #: QualityPlus.cs
@@ -7738,15 +8645,45 @@ msgstr "Quality Plus este oprit până repornești jocul, din cauza unei erori. 
 msgid "Quality Plus is off until you restart the game. A game function it needs is unavailable. Your data is safe."
 msgstr "Quality Plus este oprit până repornești jocul. O funcție a jocului de care are nevoie nu este disponibilă. Datele tale sunt în siguranță."
 
-#. Explanation
+#. Heading
 #: QualityPlus.cs
-msgid "From today, new contracts can have extra terms. Contracts you already have stay as they are."
-msgstr "De azi, contractele noi pot avea termeni suplimentari. Contractele pe care le ai deja rămân cum sunt."
+msgid "Use Quality Plus in this career?"
+msgstr "Folosești Quality Plus în această carieră?"
+
+#. Explanation
+#. {0} = parts
+#: QualityPlus.cs
+msgid "It changes how a career plays. On in your settings: {0}"
+msgstr "Schimbă felul în care se joacă o carieră. Pornite în setările tale: {0}"
+
+#: QualityPlus.cs
+msgid "This save is a copy of a career that uses Quality Plus."
+msgstr "Această salvare este o copie a unei cariere care folosește Quality Plus."
 
 #. Explanation
 #: QualityPlus.cs
-msgid "Choose the terms you want to offer on the page QP Contracts."
-msgstr "Alege termenii pe care vrei să îi oferi pe pagina QP Contracte."
+msgid "This career already has something from Quality Plus. If you choose \"Not here\":"
+msgstr "Această carieră are deja ceva din Quality Plus. Dacă alegi „Nu aici”:"
+
+#. Explanation
+#. {0} = Deal.Money(owed)
+#: QualityPlus.cs
+msgid "{0} is still owed for payment plans. Payments wait."
+msgstr "Sumă încă datorată pentru planurile de plată: {0}. Plățile așteaptă."
+
+#. Explanation
+#: QualityPlus.cs
+msgid "Your answer counts only for this career. You can change it in the settings under Quality Plus."
+msgstr "Răspunsul tău este valabil doar pentru această carieră. Îl poți schimba în setări, la Quality Plus."
+
+#. Button, at most 28 letters
+#: QualityPlus.cs
+msgid "Use it here"
+msgstr "Folosește aici"
+
+#: QualityPlus.cs
+msgid "Not here"
+msgstr "Nu aici"
 
 #. Explanation
 #. {0} = count
@@ -7771,6 +8708,16 @@ msgstr[0] "{0} împrumut are o opțiune de cumpărare. Opțiunea se pierde dacă
 msgstr[1] "{0} împrumuturi au o opțiune de cumpărare. O opțiune se pierde dacă împrumutul se încheie cât timp asta e oprit sau dacă taxa ei nu e plătită în 2 zile de la prima zi a împrumutului."
 msgstr[2] "{0} de împrumuturi au o opțiune de cumpărare. O opțiune se pierde dacă împrumutul se încheie cât timp asta e oprit sau dacă taxa ei nu e plătită în 2 zile de la prima zi a împrumutului."
 
+#. Explanation
+#: QualityPlus.cs
+msgid "From today, new contracts can have extra terms. Contracts you already have stay as they are."
+msgstr "De azi, contractele noi pot avea termeni suplimentari. Contractele pe care le ai deja rămân cum sunt."
+
+#. Explanation
+#: QualityPlus.cs
+msgid "Choose the terms you want to offer on the page QP Contracts."
+msgstr "Alege termenii pe care vrei să îi oferi pe pagina QP Contracte."
+
 #. Button, at most 28 letters
 #: QualityPlus.cs
 msgid "Switch on"
@@ -7780,6 +8727,26 @@ msgstr "Pornește"
 #: QualityPlus.cs
 msgid "Switch off"
 msgstr "Oprește"
+
+#: PreMatchCard.cs
+msgid "Not scouted"
+msgstr "Neanalizată"
+
+#. {0} = r.Played
+#: PreMatchCard.cs
+msgid "on 1 map"
+msgid_plural "on {0} maps"
+msgstr[0] "pe {0} hartă"
+msgstr[1] "pe {0} hărți"
+msgstr[2] "pe {0} de hărți"
+
+#. {0} = unknown
+#: PreMatchCard.cs
+msgid "1 more map is not scouted"
+msgid_plural "{0} more maps are not scouted"
+msgstr[0] "Încă {0} hartă neanalizată"
+msgstr[1] "Încă {0} hărți neanalizate"
+msgstr[2] "Încă {0} de hărți neanalizate"
 
 #. Explanation
 #: Roster.cs
@@ -7990,10 +8957,6 @@ msgid "Middle East and North Africa (MENA)"
 msgstr "Orientul Mijlociu și Africa de Nord (MENA)"
 
 #: ScoutWishes.cs
-msgid "Other"
-msgstr "Altele"
-
-#: ScoutWishes.cs
 msgid "In-game leader"
 msgstr "IGL"
 
@@ -8041,6 +9004,51 @@ msgstr "Vârsta până la"
 msgid "Roles. One of them is enough. Leave them all off for every role."
 msgstr "Roluri. Este suficient unul dintre ele. Lasă-le pe toate oprite pentru orice rol."
 
+#. Name of a page in the menu, at most 22 letters
+#: ShopShortcuts.cs
+msgid "Shop"
+msgstr "Magazin"
+
+#. Option in the menu
+#: ShopShortcuts.cs
+msgid "Best unlocked button"
+msgstr "Butonul „Top deblocate”"
+
+#. Explanation under an option
+#: ShopShortcuts.cs
+msgid "Fill the cart with better gear and see what it replaces. Nothing is bought until you press Purchase."
+msgstr "Umple coșul cu echipament mai bun și vezi ce înlocuiește. Nimic nu se cumpără până nu apeși „Cumpără”."
+
+#. Option in the menu
+#: ShopShortcuts.cs
+msgid "Open categories at the best page"
+msgstr "Deschide categoriile la pagina optimă"
+
+#. Explanation under an option
+#: ShopShortcuts.cs
+msgid "Start on the page of the best unlocked item. All and Favorites stay as they are."
+msgstr "Pornești de la pagina celui mai bun articol deblocat. „Toate” și „Favorite” rămân cum sunt."
+
+#. Option in the menu
+#: ShopShortcuts.cs
+msgid "Auto-install from the start"
+msgstr "Instalare automată de la început"
+
+#. Explanation under an option
+#: ShopShortcuts.cs
+msgid "Tick items you add by hand if their level is higher than what you have installed. You can still untick them."
+msgstr "Bifează articolele pe care le adaugi manual dacă au un nivel mai mare decât ce ai instalat. Le poți debifa în continuare."
+
+#. Option in the menu
+#: ShopShortcuts.cs
+msgid "Ask after a new basecamp"
+msgstr "Întreabă după un basecamp nou"
+
+#. Explanation under an option
+#: ShopShortcuts.cs
+msgid "Offer to show better gear when a new basecamp unlocks it."
+msgstr "Îți propune să vezi echipament mai bun când un basecamp nou îl deblochează."
+
 #: StatFilters.cs
 msgid "Majors and tier 1"
 msgstr "Majoruri și Tier 1"
@@ -8069,7 +9077,7 @@ msgstr "Ultimele 6 luni"
 msgid "LAN and online"
 msgstr "LAN și online"
 
-#: StatFilters.cs
+#: StatFilters.cs TournamentEndCard.cs
 msgid "LAN"
 msgstr "LAN"
 
@@ -8249,6 +9257,23 @@ msgstr[2] "Cineva de aici are mai puțin de {0} de hărți, așa că cifrele ace
 #: StatisticsPage.cs
 msgid "Search for a player"
 msgstr "Caută un jucător"
+
+#. {0} = share.PrRating
+#: StickerCard.cs
+msgid "PR {0}"
+msgstr "PR {0}"
+
+#: StickerCard.cs
+msgid "From the final sale"
+msgstr "Din vânzarea finală"
+
+#: StickerCard.cs
+msgid "In the first month"
+msgstr "În prima lună"
+
+#: StickerCard.cs
+msgid "Earned in total"
+msgstr "Câștigat în total"
 
 #. Title of a window
 #: StopSkip.cs
@@ -8650,7 +9675,7 @@ msgstr[2] "{0} din {1} de luni"
 msgid "{0} so far"
 msgstr "{0} până acum"
 
-#: TeamPage.cs
+#: TeamPage.cs TournamentEndCard.cs
 msgid "World rank"
 msgstr "Loc mondial"
 
@@ -8784,6 +9809,47 @@ msgstr "Adversar"
 #: TopPlayerCards.cs
 msgid "Kills and deaths"
 msgstr "Kill-uri și morți"
+
+#: TournamentEndCard.cs
+msgid "4th"
+msgstr "Locul 4"
+
+#. {0} = count
+#: TournamentEndCard.cs
+msgid "of 1 team"
+msgid_plural "of {0} teams"
+msgstr[0] "din {0} echipă"
+msgstr[1] "din {0} echipe"
+msgstr[2] "din {0} de echipe"
+
+#: TournamentEndCard.cs
+msgid "Wins–losses"
+msgstr "Victorii–eșecuri"
+
+#: TournamentEndCard.cs
+msgid "No prize money"
+msgstr "Fără premiu în bani"
+
+#: TournamentEndCard.cs
+msgid "ERS points"
+msgstr "Puncte ERS"
+
+#: TournamentEndCard.cs
+msgid "Runner-up"
+msgstr "Vicecampion"
+
+#. {0} = count
+#: TournamentEndCard.cs
+msgid "1 place with prize money"
+msgid_plural "{0} places with prize money"
+msgstr[0] "{0} loc cu premii în bani"
+msgstr[1] "{0} locuri cu premii în bani"
+msgstr[2] "{0} de locuri cu premii în bani"
+
+#. {0} = amount
+#: TournamentEndCard.cs
+msgid "{0} each"
+msgstr "{0} fiecare"
 
 #. Explanation
 #: Tournaments.cs
@@ -10113,11 +11179,6 @@ msgstr "Aleg eu"
 #: Welcome.cs
 msgid "Opens Quality's options."
 msgstr "Deschide opțiunile Quality."
-
-#. Option in the menu
-#: Welcome.cs
-msgid "Leave it as it is"
-msgstr "Lasă totul așa cum este"
 
 #. Button, at most 28 letters
 #: Welcome.cs

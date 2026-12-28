@@ -95,7 +95,7 @@ internal static partial class PlusClauseTests
         return buyer;
     }
 
-    private static DataPlayer Ours()
+    internal static DataPlayer Ours()
     {
         On(Clauses);
         var player = Players(20).First(p => !p.WillRetire && GlobalValues.DataTeam.MainSquad.Contains(p.Id) && !DataOffers.HasActiveNegotiations(p));
@@ -110,14 +110,14 @@ internal static partial class PlusClauseTests
 
     private static bool Waiting(DataPlayer player) => Offers.Pending.Any(o => o.Kind == OfferKind.BidForYours && o.Offer.UserId == player.Id);
 
-    private static void CloseOrdinary(DataPlayer player)
+    internal static void CloseOrdinary(DataPlayer player)
     {
         var offer = Offers.Pending.Single(o => o.Kind == OfferKind.BidForYours && o.Offer.UserId == player.Id);
         ContractEngine.Instance.DeactivatedOffer(offer.Offer);
         DataEmails.Deactivate(offer.Email);
     }
 
-    private static void Finish(DataPlayer player)
+    internal static void Finish(DataPlayer player)
     {
         var deal = DataOffers.ContractTransfers.Snapshot().Single(o => o.UserId == player.Id && o._isActiveNegolations);
         GlobalValues.CurrentDate = deal.TransferDate;
@@ -150,7 +150,7 @@ internal static partial class PlusClauseTests
         Same(rank, GlobalValues.DataTeam.ERS, "ranking points after the sale");
     }
 
-    private static IEnumerable<Wait> Answer(DataPlayer player, int wage, string? rival = null)
+    internal static IEnumerable<Wait> Answer(DataPlayer player, int wage, string? rival = null)
     {
         PopupCreator.Instance.ShowOffer(player);
         yield return Opened();

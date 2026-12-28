@@ -4,19 +4,20 @@ using System.Linq;
 using BepInEx.Configuration;
 using QualityLib;
 using UnityEngine;
+using Plan = Quality.PaymentPlans.Plan;
 using static Quality.CardParts;
 using static Quality.TrainingPage;
 
 namespace Quality;
 
 /// <summary>
-/// The page with everything that is agreed with your players: what needs attention, what is due, everyone with terms, and one of them in full. It
-/// only shows what the other parts of QP Contracts know, and its one button opens what is there already.
+/// What needs attention, what is due, everyone with terms, one of them in full, and the plans still running even after someone leaves.
 /// </summary>
 internal static class AgreedPage
 {
     private const float Below = 232f; // Where the right column goes on under the player.
     private const float Head = 38f, Pad = 10f, Row = 40f, Gap = 8f, NoticeHigh = 34f;
+    private const float TableTop = 44f, Titles = 40f, TableRow = 60f, MoneyHigh = 62f;
     private const int MostCards = 3, MostDates = 5;
 
     /// <summary>Something about a player that can't wait long.</summary>
@@ -46,7 +47,8 @@ internal static class AgreedPage
         file.SettingChanged += (_, changed) => { if (changed.ChangedSetting.Definition.Section == "Quality Plus") _page.Refresh(); };
         GameEvents.CareerOpened += () => (_chosen, _scrolled) = (null, 0f);
         PageButtons.Add(Plugin.Id, "squad", T("Agreed terms"), () => Show(null), () => PlusContracts.IsActive && ContractWindow.IsOwnTeam());
-        PersonMenu.Add(Plugin.Id, T("Agreed terms"), person => Show(person), person => GamePages.IsOpen && DataTeam.IsOwnedByUser(person.TeamId) && PlusContracts.For(person) is { } terms && HasAny(terms));
+        PersonMenu.Add(Plugin.Id, T("Agreed terms"), person => Show(person), person => GamePages.IsOpen && DataTeam.IsOwnedByUser(person.TeamId)
+            && (PlusContracts.For(person) is { } terms && HasAny(terms) || Running().Exists(plan => ForPlayer(plan, person.Id))));
     }
 
     /// <summary>Opens the page, with this player on the right. Back leads to where the player was.</summary>
@@ -63,7 +65,16 @@ internal static class AgreedPage
 
     // What there is
 
-    private static List<Member> Members()
+    private static List<Plan> Running()
+    {
+        var plans = new List<Plan>();
+        PlusContracts.Run(() => plans.AddRange(PlusContracts.Plans.Where(p => p.State == PaymentPlans.PlanState.Running && !PlanRules.IsOver(p))));
+        return plans;
+    }
+
+    private static bool ForPlayer(Plan plan, string id) => plan.Players.Exists(p => p.Id == id && !p.Settled);
+
+    private static List<Member> Members(List<Plan> plans)
     {
         var asked = PlusLoans.Asked().Where(a => DataTeam.IsOwnedByUser(a.Player.TeamId)).ToList();
         var found = new List<Member>();
@@ -72,8 +83,18 @@ internal static class AgreedPage
                 found.Add(new(player, terms, asked.Find(a => a.Player.Id == player.Id).Option, new()));
         foreach (var (player, _, option) in asked)
             if (found.All(m => m.Player.Id != player.Id)) found.Add(new(player, new(), option, new()));
+        foreach (var part in plans.SelectMany(plan => plan.Players))
+            if (!part.Settled && found.All(m => m.Player.Id != part.Id) && DataPlayers.Get(part.Id) is { Retired: false, Contract: { IsContract: true } } player
+                && DataTeam.IsOwnedByUser(player.TeamId)) found.Add(new(player, new(), null, new()));
         foreach (var member in found)
         {
+            foreach (var plan in plans.Where(p => ForPlayer(p, member.Player.Id)))
+                if (plan.Late.FirstOrDefault() is { } late)
+                {
+                    var text = T($"<b>Late payment</b> of {Deal.Money(PlanRules.Owed(plan) - plan.Left)}.");
+                    if (late.Days < PlanRules.FeeDays) text += " " + T($"{PlanRules.FeePercent}% more from {Day(FeeDay(late))}.");
+                    member.Notices.Add(new(text, T("Late"), true, Today));
+                }
             member.Notices.AddRange(NoticesOf(member.Player, member.Terms));
             foreach (var (_, bid, _) in asked.Where(a => a.Player.Id == member.Player.Id))
                 member.Notices.Add(new(T($"{bid.To?.Name ?? T("Another club")} asks for an <b>option to buy</b>."), T("Loan bid"), false, Today, T("Open email"), () => OpenEmail(bid.Email)));
@@ -107,12 +128,7 @@ internal static class AgreedPage
         if (PlusClauses.IsLow(player)) yield return new(T("The clause is below the <b>market value</b>."), T("Clause low"), false, null);
     }
 
-    /// <summary>Opens an email as a click on its row does, on the new Mail page and on the game's own.</summary>
-    internal static void OpenEmail(DataEmail email)
-    {
-        if (CalendarController.Instance is { IsDayInProgress: true }) return; // The day may be adding emails right now.
-        if (GamePages.Current == "inbox" || GamePages.Open("inbox")) MainWindows._instance._currentWindow?.TryCast<InboxWindow>()?.ClickEmail(email);
-    }
+    internal static void OpenEmail(DataEmail email) => Emails.Open(email);
 
     // The page
 
@@ -120,12 +136,15 @@ internal static class AgreedPage
     {
         if (!PlusContracts.IsActive)
         {
-            panel.Note(PlusContracts.Status is { Length: > 0 } status ? status : T("QP Contracts is off. What was agreed rests until you switch it on again."));
+            panel.Note(PlusContracts.Status is { Length: > 0 } status ? status
+                : QualityPlus.IsOnlyOffHere ? T("Quality Plus is off in this career. What was agreed rests until you switch it on.")
+                : T("QP Contracts is off. What was agreed rests until you switch it on again."));
             return;
         }
         if (GlobalValues.DataTeam == null) return; // The career is closing.
-        var members = Members();
-        if (members.Count == 0)
+        var plans = Running();
+        var members = Members(plans);
+        if (members.Count == 0 && plans.Count == 0)
         {
             panel.Note(T("Nobody at your club has extra terms. You can agree on them on the page for a contract offer."));
             return;
@@ -133,9 +152,9 @@ internal static class AgreedPage
         panel.Box(High, box =>
         {
             var cards = members.Where(m => m.Notices.Count > 0).OrderBy(m => !m.Notices[0].IsUrgent).ThenBy(m => m.Notices[0].Until ?? DateTime.MaxValue).Take(MostCards).ToList();
-            var chosen = members.Find(m => m.Player.Id == _chosen) ?? cards.FirstOrDefault() ?? members[0];
-            DrawLeft(box, members, cards, chosen);
-            DrawChosen(box, chosen);
+            var chosen = members.Find(m => m.Player.Id == _chosen) ?? cards.FirstOrDefault() ?? members.FirstOrDefault();
+            DrawLeft(box, members, cards, chosen, plans);
+            if (chosen != null) DrawChosen(box, chosen, plans.Where(p => ForPlayer(p, chosen.Player.Id)).ToList());
         });
     }
 
@@ -145,9 +164,9 @@ internal static class AgreedPage
         _page.Refresh();
     }
 
-    private static void DrawLeft(RectTransform box, List<Member> members, List<Member> cards, Member chosen)
+    private static void DrawLeft(RectTransform box, List<Member> members, List<Member> cards, Member? chosen, List<Plan> plans)
     {
-        const float card = 274f, top = 44f, squad = 460f;
+        const float card = 274f, squad = 460f;
         var scale = cards.Count == MostCards ? 0.8f : 1f; // Leaves room for what is due.
         if (cards.Count > 0) NativeUi.Heading(box, T("Needs attention")).Place(0f, 0f);
         for (var i = 0; i < cards.Count; i++)
@@ -156,24 +175,31 @@ internal static class AgreedPage
             var (first, place) = (member.Notices[0], member.Terms.Promise.Place);
             (string, ButtonColor)? promised = place != PlusPlace.None && PlusPlaces.IsOn ? (PlusPlaces.NameOf(place), ButtonColor.Green) : null;
             NativeUi.PlayerCard(box, member.Player, () => Choose(member.Player), promised, (first.Badge, first.IsUrgent ? ButtonColor.Red : ButtonColor.Yellow))
-                .Place(i * card * scale, top).Rect.localScale = new Vector3(scale, scale, 1f);
+                .Place(i * card * scale, TableTop).Rect.localScale = new Vector3(scale, scale, 1f);
         }
 
         var due = cards.Count > 0 ? cards.Count * card * scale + 20f : 0f;
-        var y = Section(box, T("Coming up"), due, 0f, Wide - due, 130f, ComingRows(members));
+        var y = Section(box, T("Coming up"), due, 0f, Wide - due, 130f, ComingRows(members, plans));
         if (cards.Count > 0) y = squad;
 
         var rows = members.Where(m => cards.All(c => c.Player.Id != m.Player.Id)).ToList();
         var resting = Resting(members);
-        if (rows.Count > 0)
+        var bottom = plans.Count == 0 ? High : High - TableTop - Titles - TableRow * plans.Count - MoneyHigh - 2f * Gap;
+        if (rows.Count > 0 && chosen != null)
         {
             TrainingPage.Title(box, T("Squad"), 0f, y, Wide, resting);
-            DrawTable(box, rows, chosen, y + top);
+            DrawTable(box, rows, chosen, y + TableTop, bottom);
+            y += TableTop + Titles + rows.Count * TableRow;
         }
-        else if (resting != "") OneLine(box, resting, 15f, Muted, 0f, y, Wide, 36f, least: Least);
+        else if (resting != "")
+        {
+            OneLine(box, resting, 15f, Muted, 0f, y, Wide, 36f, least: Least);
+            y += Row;
+        }
+        if (plans.Count > 0) DrawPlans(box, plans, members, chosen, Math.Min(y, bottom) + Gap);
     }
 
-    private static List<(string Label, string Value)> ComingRows(List<Member> members)
+    private static List<(string Label, string Value)> ComingRows(List<Member> members, List<Plan> plans)
     {
         var dates = new List<(DateTime Day, string Label)>();
         foreach (var (player, terms, _, _) in members)
@@ -182,7 +208,16 @@ internal static class AgreedPage
             if (PlusClauses.Decision(player) is { } decision) dates.Add((decision, T($"Bid for {player.Nick}")));
             if (PlusLoans.Open(player) is var (_, last)) dates.Add((last, T($"Option on {player.Nick}")));
         }
-        var rows = dates.OrderBy(d => d.Day).Take(MostDates).Select(d => (d.Label, Value: Day(d.Day))).ToList();
+        foreach (var plan in plans)
+            if (plan.Late.Find(part => part.Days < PlanRules.FeeDays) is { } late)
+                dates.Add((FeeDay(late), T($"Late fee for {Who(plan)}")));
+        var coming = dates.OrderBy(d => d.Day).Take(MostDates).ToList();
+        if (plans.Count > 0 && plans.Min(plan => plan.Next) is { } next)
+        {
+            var sum = plans.Where(p => p.Next == next).Sum(p => (long)PlanRules.Due(p.Left, p.Monthly, p.Months));
+            coming.Add((next, T($"Payments, {Deal.Money(sum)}")));
+        }
+        var rows = coming.OrderBy(d => d.Day).Select(d => (d.Label, Value: Day(d.Day))).ToList();
         if (dates.Count > MostDates) rows.Add((T(dates.Count - MostDates, "and 1 more date", $"and {dates.Count - MostDates} more dates"), ""));
         // The next tournament that pays anyone a bonus.
         foreach (var (tournament, _, _) in Home.NotStarted().Where(t => t.Own).OrderBy(t => t.Start))
@@ -208,21 +243,21 @@ internal static class AgreedPage
         return parts.Count == 0 ? "" : T($"Switched off and resting: {string.Join(", ", parts)}");
     }
 
-    private static void DrawTable(RectTransform box, List<Member> members, Member chosen, float y)
+    private static void DrawTable(RectTransform box, List<Member> members, Member chosen, float y, float bottom)
     {
-        const float titles = 40f, row = 60f, last = 210f;
-        var height = titles + members.Count * row;
+        const float last = 210f;
+        var height = Titles + members.Count * TableRow;
         NativeScroll? scroll = null;
         var (into, width) = (box, Wide);
-        if (height > High - y)
+        if (height > bottom - y)
         {
-            scroll = NativeUi.Scroll(box, Wide, High - y, height).Place(0f, y);
+            scroll = NativeUi.Scroll(box, Wide, bottom - y, height).Place(0f, y);
             (into, width) = (scroll.Content, Wide - 20f); // The bar needs the rest.
         }
         var table = NativeUi.Table(into, width, new Column[]
         {
             new("", 70f), new(T("Player")) { FitText = true }, new(T("Promised place"), last, Right: true) { FitText = true }, new(T("Release clause"), last, Right: true) { FitText = true }, new(T("Contract until"), last, Right: true) { FitText = true },
-        }, new TableOptions { TitleHeight = titles, RowHeight = row, FramedRows = members.Count }).Place(0f, scroll == null ? y : 0f);
+        }, new TableOptions { TitleHeight = Titles, RowHeight = TableRow, FramedRows = members.Count }).Place(0f, scroll == null ? y : 0f);
         foreach (var member in members)
         {
             var (player, terms) = (member.Player, member.Terms);
@@ -246,9 +281,105 @@ internal static class AgreedPage
 
     private static string ValueOf(DataPlayer player) => MarketValue.Of(player) is { } value ? Deal.Money(value) : MarketValue.TextOf(player);
 
+    // Running plans belong to the club, even after the last player has left.
+
+    private static string Who(Plan plan)
+    {
+        var names = plan.Players.Select(p => DataPlayers.Get(p.Id)?.Nick).Where(n => !string.IsNullOrEmpty(n));
+        return string.Join(", ", names) is { Length: > 0 } who ? who : T("Former player");
+    }
+
+    private static string Club(Plan plan) => DataTeams.Get(plan.Seller)?.Name ?? T("Former club");
+    private static DateTime FeeDay(PlanRules.LatePart late) => Today.AddDays(PlanRules.FeeDays - late.Days);
+    private static string LastPayment(Plan plan) => plan.Next is { } next && plan.Left > 0
+        ? Day(next.AddMonths(PlanRules.Count(plan.Left, plan.Monthly, plan.Months) - 1)) : T("Due now");
+
+    private static void DrawPlans(RectTransform box, List<Plan> plans, List<Member> members, Member? chosen, float y)
+    {
+        const float button = 140f;
+        var ledger = DataFinances.Club;
+        var available = PaymentPlans.Available(ledger);
+        var monthly = plans.Where(p => p.Left > 0).Sum(p => (long)p.Monthly);
+        TrainingPage.Title(box, T(PaymentPlans.Name), 0f, y, Wide, T($"{Deal.Money(monthly)} a month"));
+        var table = NativeUi.Table(box, Wide, new Column[]
+        {
+            new(T("Player")) { FitText = true }, new(T("Club"), 150f) { FitText = true },
+            new(T("Each month"), 145f, Right: true) { FitText = true }, new(T("Still owed"), 145f, Right: true) { FitText = true },
+            new(T("Last payment"), 150f, Right: true) { FitText = true }, new(T("State"), 115f, Right: true) { FitText = true }, new("", button),
+        }, new TableOptions { TitleHeight = Titles, RowHeight = TableRow, FramedRows = plans.Count }).Place(0f, y + TableTop);
+        foreach (var plan in plans)
+        {
+            var member = members.Find(m => ForPlayer(plan, m.Player.Id));
+            var who = Who(plan);
+            var sum = PlanRules.PayOff(plan);
+            var owed = PlanRules.Owed(plan);
+            var late = owed - plan.Left;
+            table.Row(new Cell[]
+            {
+                new(who) { Below = plan.IsCore ? T("Core") : null }, Club(plan), Deal.Money(plan.Monthly),
+                Deal.Money(owed), LastPayment(plan),
+                late > 0 ? new Cell(T("Late"), Tone.Bad) { Below = Deal.Money(late) } : new Cell(T("On time")), "",
+            }, marked: chosen != null && ForPlayer(plan, chosen.Player.Id), onClick: member == null ? null : () => Choose(member.Player));
+            var pay = SmallButton(table.Rows[^1], T("Pay off"), () => AskToPayOff(plan, sum), ButtonColor.Cyan,
+                Wide - Pad - button + Gap, (TableRow - NoticeHigh) / 2f, NoticeHigh, width: button - Gap);
+            pay.Enabled = available >= sum;
+            pay.Tooltip(T($"Pay off for {who}: {Deal.Money(sum)}. Available: {Deal.Money(available)}."));
+        }
+        // The money for the payments, in boxes like those on the page for an offer.
+        var money = new[] { (T("Transfer budget"), (long)ledger.TransferBudget), (T("Unallocated"), (long)ledger.UnlocatedBudget), (T("Available"), (long)available) };
+        const float wide = (Wide - 2f * Gap) / 3f;
+        y += TableTop + table.Height + Gap;
+        for (var i = 0; i < money.Length; i++)
+        {
+            var ((label, sum), x) = (money[i], i * (wide + Gap));
+            Fill(box, Dim, x, y, wide, MoneyHigh);
+            OneLine(box, label, 14f, Muted, x + Pad, y + 5f, wide - 2f * Pad, 22f, least: Least);
+            OneLine(box, Deal.Money(sum), 20f, White, x + Pad, y + 28f, wide - 2f * Pad, 28f, bold: true, least: Least);
+        }
+    }
+
+    private static void AskToPayOff(Plan plan, int sum)
+    {
+        if (CalendarController.Instance?.IsDayInProgress != false || CalendarController.IsDayBeingComputed) return;
+        var saving = PlanRules.Owed(plan) - sum;
+        ModMenu.Open(ModMenu.Window(Plugin.Id, T("Payment plan")).Choices(380f)
+            .Note(T($"{Who(plan)} from {Club(plan)}"))
+            .Note(T($"Pay {Deal.Money(sum)} now and the plan is over. You save {Deal.Money(saving)}."))
+            .WindowAction(T("Pay off"), () =>
+            {
+                ModMenu.Close();
+                if (!PaymentPlans.PayOff(plan, sum)) Messages.Show(T("The plan could not be paid off."));
+                _page.Refresh();
+            }, () => PlusContracts.IsActive && CalendarController.Instance?.IsDayInProgress == false
+                && !CalendarController.IsDayBeingComputed && PaymentPlans.Available(DataFinances.Club) >= sum)
+            .LastButton(T("Cancel"), () => ModMenu.Close()));
+    }
+
+    private static List<(string, string)> PlanRows(Plan plan)
+    {
+        var owed = PlanRules.Owed(plan);
+        var rows = new List<(string, string)>
+        {
+            (T("Bought from"), Club(plan)), (T("Total price"), Deal.Money(plan.Total)),
+            (T("Paid towards price"), Deal.Money(plan.Total - plan.Left - plan.Late.Sum(p => (long)p.Sum))),
+            (T("Still owed"), Deal.Money(owed)),
+        };
+        if (plan.Late.Count > 0)
+        {
+            var late = owed - plan.Left;
+            var available = PaymentPlans.Available(DataFinances.Club);
+            rows.Add((T("Late"), Deal.Money(late)));
+            if (available < late) rows.Add((T("Short by"), Deal.Money(late - available)));
+        }
+        if (plan.Next is { } next) rows.Add((T($"Due on {Day(next)}"), Deal.Money(PlanRules.Due(plan.Left, plan.Monthly, plan.Months))));
+        rows.Add((T("Last payment"), LastPayment(plan)));
+        rows.Add((T("Pay off now"), Deal.Money(PlanRules.PayOff(plan))));
+        return rows;
+    }
+
     // The chosen player
 
-    private static void DrawChosen(RectTransform box, Member member)
+    private static void DrawChosen(RectTransform box, Member member, List<Plan> plans)
     {
         var (player, terms) = (member.Player, member.Terms);
         var about = member.IsAcademy ? T("Academy") : "";
@@ -259,13 +390,24 @@ internal static class AgreedPage
         {
             (T("Contract"), ContractRows(player, terms)), (T("Release clause"), ClauseRows(player, terms)), (T("Promised place"), PlaceRows(player, terms)), (T("Option to buy"), OptionRows(member)),
         };
+        sections.InsertRange(1, plans.Select(plan => (T("Payment plan"), PlanRows(plan))));
         sections.RemoveAll(s => s.Rows.Count == 0);
-        // With everything at once it is a little higher than the page, and then all of it gets smaller.
+        // Keep the usual scale for contracts alone. A plan can add a whole page of its own.
         var height = member.Notices.Count * (NoticeHigh + Pad) + sections.Sum(s => HeightOf(s.Rows.Count));
-        var scale = Mathf.Min(1f, (High - Below) / height);
-        var width = RightWide / scale;
-        var column = Fill(box, Color.clear, Right, Below, width, height).Rect;
-        column.localScale = new Vector3(scale, scale, 1f);
+        RectTransform column;
+        float width;
+        if (plans.Count > 0 && height > High - Below)
+        {
+            column = NativeUi.Scroll(box, RightWide, High - Below, height).Place(Right, Below).Content;
+            width = RightWide - 20f;
+        }
+        else
+        {
+            var scale = Mathf.Min(1f, (High - Below) / height);
+            width = RightWide / scale;
+            column = Fill(box, Color.clear, Right, Below, width, height).Rect;
+            column.localScale = new Vector3(scale, scale, 1f);
+        }
         var y = 0f;
         foreach (var notice in member.Notices)
         {

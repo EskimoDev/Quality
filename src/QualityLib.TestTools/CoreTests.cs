@@ -130,7 +130,7 @@ internal static class CoreTests
     }
 
     /// <summary>Opens the window, picks these players and presses the button. Null if no bid went out.</summary>
-    private static RosterBuyoutOffer? Send(DataTeam seller, IEnumerable<DataPlayer> players)
+    internal static RosterBuyoutOffer? Send(DataTeam seller, IEnumerable<DataPlayer> players)
     {
         RosterBuyoutWindow.Open(seller);
         RosterBuyoutWindow._chosen.Clear();

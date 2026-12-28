@@ -114,7 +114,7 @@ internal static class CoreBuyouts
     }
 
     /// <summary>What the game pays, from the same budget, to those it releases to make room.</summary>
-    private static long Severance(IEnumerable<DataPlayer> players)
+    internal static long Severance(IEnumerable<DataPlayer> players)
     {
         var ids = new Il2CppSystem.Collections.Generic.List<string>();
         foreach (var player in players) ids.Add(player.Id);
@@ -147,11 +147,19 @@ internal static class CoreBuyouts
     internal static RosterBuyoutWillingness GameChance(DataTeam seller, IReadOnlyList<DataPlayer> players, float multiplier) =>
         RosterBuyouts.Chance(seller, players, Math.Min(multiplier, RosterBuyoutWillingness.MaxMultiplier));
 
-    internal static void Send(DataTeam seller, IReadOnlyList<DataPlayer> players, float multiplier)
+    /// <summary>The chance for a yes at any price in cash.</summary>
+    internal static int ChanceFor(DataTeam seller, IReadOnlyList<DataPlayer> players, float multiplier) => ChanceAt(GameChance(seller, players, multiplier).Percent, multiplier);
+
+    /// <param name="plan">How to pay, or null for all of it at once.</param>
+    internal static void Send(DataTeam seller, IReadOnlyList<DataPlayer> players, float multiplier, PaymentPlans.Choice? plan = null)
     {
-        if (multiplier <= RosterBuyoutWillingness.MaxMultiplier) RosterBuyouts.Send(seller, players, multiplier);
-        else RosterBuyouts.Send(seller, players, multiplier, ChanceAt(GameChance(seller, players, multiplier).Percent, multiplier));
+        if (plan is { } choice) PaymentPlans.Send(seller, players, multiplier, choice);
+        else if (multiplier <= RosterBuyoutWillingness.MaxMultiplier) RosterBuyouts.Send(seller, players, multiplier);
+        else RosterBuyouts.Send(seller, players, multiplier, ChanceFor(seller, players, multiplier));
     }
+
+    /// <summary>Whether the check just before the sale came to its end for this bid, and nobody said no.</summary>
+    internal static bool HasAgreed(string offer) => _agreed?.Offer == offer;
 
     private static Dictionary<string, int> MonthsFor(DataTeam seller, IReadOnlyList<DataPlayer> players) =>
         players.ToDictionary(p => p.Id, p => PlusCharacter.JoinsCore(p, seller, players.Count).Months);
@@ -183,6 +191,7 @@ internal static class CoreBuyouts
     {
         string? why = null;
         _agreed = null;
+        if (PaymentPlans.Objection(offer) is { } no) return no; // Also while this is off.
         var failed = IsOn; // Until the check has come to its end. The sale can't be undone, so an error has to count as a no.
         PlusContracts.Run(() =>
         {
@@ -212,6 +221,7 @@ internal static class CoreBuyouts
         var months = MonthsFor(seller, players);
         PlusContracts.Cores.RemoveAll(core => core.Bought == null); // The game has one bid at a time.
         PlusContracts.Cores.Add(new() { Offer = offer.Id, Seller = seller.Id, Sent = Today, Players = months });
+        PaymentPlans.BidSent(offer, players);
 
         var words = T($"If they come, you pay ${Bonuses(players):N0} in moving bonuses from the operating budget.");
         var longer = string.Join(", ", players.Where(p => months[p.Id] > 0).Select(p => p.Nick));
@@ -253,6 +263,7 @@ internal static class CoreBuyouts
     {
         var agreed = _agreed;
         _agreed = null;
+        PaymentPlans.Bought(purchase);
         if (PlusContracts.Cores.Find(c => c.Bought == null && c.Offer == purchase.Offer) is not { } core) return;
         if (agreed is not var (offer, months) || offer != core.Offer)
         {

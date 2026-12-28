@@ -164,7 +164,12 @@ internal sealed partial class ContractPage
         if (form.NamedMonths is { } least) Fact(into, T($"{_player.Nick} wants at least"), T($"{least} months"), Pad, ref y, Room);
         if (form.Offer is { } offer)
         {
-            if (form.IsAfterTransfer) Fact(into, form.IsLoan ? T("Loan fee") : T("Agreed fee"), Deal.Money(offer.Price), Pad, ref y, Room);
+            if (form.IsAfterTransfer)
+            {
+                var plan = PaymentPlans.PlanOf(offer.Offer);
+                Fact(into, form.IsLoan ? T("Loan fee") : T("Agreed fee"), Deal.Money(plan?.Total ?? offer.Price), Pad, ref y, Room).Rect.name = "Agreed fee";
+                if (plan != null) Fact(into, T("Payments"), PaymentPlans.Words(plan.First, plan.Months, plan.Monthly), Pad, ref y, Room).Rect.name = "Payments";
+            }
             else Fact(into, T("Your last offer"), T($"${offer.Wage:N0} a month"), Pad, ref y, Room);
         }
         if (PlusClauses.Decision(_player) is { } decision) Fact(into, T("Decision"), T($"{decision:d MMMM yyyy}"), Pad, ref y, Room);
@@ -303,7 +308,7 @@ internal sealed partial class ContractPage
     /// <summary>What the game's own card in its window says.</summary>
     private static void DrawCard(RectTransform into, StaffRole role, OfferWindow.Card card, float y)
     {
-        const float face = 50f, pad = 8f, x = Pad + face + 2f * pad, words = Room - face - 3f * pad, find = 160f;
+        const float face = 70f, pad = 8f, x = Pad + face + 2f * pad, words = Room - face - 3f * pad, find = 160f;
         Fill(into, Dim, Pad, y, Room, Card);
         if (DataStaffs.GetMyStaffByRole(role) is not { } person || card.NoStaff != "")
         {
@@ -311,7 +316,8 @@ internal sealed partial class ContractPage
             SmallButton(into, card.Search != "" ? card.Search : T("Find one"), () => GamePages.FindStaff(role), ButtonColor.Cyan, Pad + Room - find - pad, y + (Card - 32f) / 2f, 32f, 14f, find);
             return;
         }
-        NativeUi.Face(into, person, face).Place(Pad + pad, y + (Card - face) / 2f);
+        // Some photos of staff only show the head, and Face would enlarge those too.
+        NativeUi.Portrait(into, person).Place(Pad + pad, y + (Card - face) / 2f, face, face);
         DealSides.Short(into, FullName(person), 16f, White, x, y + 4f, words - 90f, 22f, bold: true);
         OneLine(into, role == StaffRole.Scout ? T("Scout") : T("Lawyer"), 14f, Muted, x + words - 90f, y + 4f, 90f, 22f, TextAlignmentOptions.MidlineRight, least: Least);
         Lines(into, card.Advice == "" ? card.Summary : $"<b>{card.Summary}</b>\n{card.Advice}", 15f, White, x, y + 26f, words, Card - 30f);

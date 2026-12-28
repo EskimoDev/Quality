@@ -110,6 +110,12 @@ internal static class OptionTable
             Add($"{first}W", "Wait for a better tier", ordinary, Number("WaitDays", 0, 30, n => n == 0 ? T("Never") : Days(n)), Leave(), team);
         }
 
+        page = section = "Shop";
+        Add("UA", "Best unlocked button", ordinary, Switch("BestUnlocked"), Set(0, 1, 1, 1));
+        Add("UB", "Open categories at the best page", ordinary, Switch("BestShopPage"), Set(0, 1, 1, 1));
+        Add("UC", "Auto-install from the start", ordinary, Switch("AutoInstall"), Set(0, 1, 1, 1));
+        Add("UD", "Ask after a new basecamp", ordinary, Switch("AskAfterBasecamp"), Set(0, 1, 1, 1));
+
         page = section = "Cheats";
         Add("CA", "Cheats", cheat, Switch("Enabled"), Set(0, null, null, null));
         Add("CB", "Cheat mode", cheat, Switch("CheatMode"), Leave());
@@ -182,6 +188,7 @@ internal static class OptionTable
         Add("MC", "Fill in counter-offers", ordinary, Switch("FillCounterOffers"), Set(0, 1, 1, 1));
         Add("ME", "Detailed top 20 emails", ordinary, Switch("TopPlayerRating"), Set(0, 0, 0, 1));
         Add("MF", "MVP emails", ordinary, Pick("MvpEmails", "Never", "Tournaments I play in", "Majors, tier 1 and mine", "All from tier 2 up"), Set(0, 0, 0, 3));
+        Add("MR", "Detailed reports", ordinary, Switch("ReportCards"), Set(0, 0, 0, 1));
         Add("MG", "Career retrospectives", ordinary, Pick("CareerEmails", "Never", "My club, now or before", "Mine, saved and big names"), Set(0, 0, 0, 2));
         Add("MJ", "News as articles", ordinary, Switch("NewsAsArticles"), Set(0, 0, 0, 1));
         Add("MK", "   News about clubs in the", ordinary, Listed("NewsTop", top => T($"Top {top}")), OnlyMax(10), "News as articles");
@@ -235,9 +242,11 @@ internal static class OptionTable
         Add("QE", PlusPlaces.Name, leftOut, Switch("PromisedPlaces"), Leave());
         Add("QG", PlusStars.Name, leftOut, Switch("StarsChoose"), Leave());
         Add("QN", CoreBuyouts.Name, leftOut, Switch("BuyingACore"), Leave());
+        Add("QV", PaymentPlans.Name, leftOut, Switch("PaymentPlans"), Leave());
         Add("QJ", "Players have a character", leftOut, Switch("QPPersonality"), Leave());
         Add("QX", "Who has one", leftOut, Switch("PersonNewOnly", "Everybody", "Only players the game creates after you switch this on"), Leave());
         Add("QL", "Some can't be won back", leftOut, Switch("PersonFirm"), Leave());
+        Add("QU", "After a broken agreement", leftOut, Pick("PersonBroken", "Never signs again", "12 months", "Off"), Leave());
         Add("QM", "Show texts about players", leftOut, Switch("PersonTexts"), Leave());
         All = all;
 

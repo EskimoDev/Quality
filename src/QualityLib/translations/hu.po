@@ -419,6 +419,10 @@ msgstr "a nap kezdete"
 msgid "cards in emails"
 msgstr "kártyák a levelekben"
 
+#: EmailCards.cs
+msgid "emails to answer"
+msgstr "megválaszolandó levelek"
+
 #: Emails.cs
 msgid "emails"
 msgstr "levelek"
@@ -559,6 +563,10 @@ msgstr "sérülési események modoknak"
 #: GameEvents.cs
 msgid "tournament events for mods"
 msgstr "tornaesemények modoknak"
+
+#: GameEvents.cs Plugin.cs
+msgid "match events for mods"
+msgstr "mérkőzésesemények modoknak"
 
 #: GamePages.cs
 msgid "Home"
@@ -1308,6 +1316,10 @@ msgid "binding transfer prices"
 msgstr "kötelező átigazolási árak"
 
 #: Negotiations.cs
+msgid "bids that count as another sum"
+msgstr "más összegnek számító ajánlatok"
+
+#: Negotiations.cs
 msgid "sponsors always sign"
 msgstr "mindig aláíró szponzorok"
 
@@ -1334,6 +1346,10 @@ msgstr "ajánlatok saját oldalon"
 #: Offers.cs
 msgid "transfers and contracts"
 msgstr "átigazolások és szerződések"
+
+#: Offers.cs
+msgid "bids with a fee"
+msgstr "átigazolási díjas ajánlatok"
 
 #: Offers.cs
 msgid "answers to your bids"
@@ -1484,10 +1500,6 @@ msgid "hotkeys and screen buttons"
 msgstr "gyorsbillentyűk és képernyőgombok"
 
 #: Plugin.cs
-msgid "match events for mods"
-msgstr "mérkőzésesemények modoknak"
-
-#: Plugin.cs
 msgid "signing events for mods"
 msgstr "igazolási események modoknak"
 
@@ -1568,6 +1580,10 @@ msgstr "Másolva. Most már beillesztheted."
 msgid "RATING {0}"
 msgstr "ÉRTÉKELÉS {0}"
 
+#: ReportEmails.cs
+msgid "the cards in the game's report emails"
+msgstr "a kártyák a játék jelentéseket tartalmazó leveleiben"
+
 #: RetiringNotice.cs
 msgid "the line about players who retire"
 msgstr "a visszavonuló játékosokról szóló sor"
@@ -1584,6 +1600,10 @@ msgstr "Bejelentette visszavonulását"
 #: RosterBuyouts.cs
 msgid "roster buyouts"
 msgstr "keretkivásárlás"
+
+#: RosterBuyouts.cs
+msgid "The payment could not be checked. Nobody has moved."
+msgstr "A részletet nem sikerült ellenőrizni. Senki sem váltott klubot."
 
 #: ScoutReports.cs
 msgid "what the scout reports on"
@@ -1604,6 +1624,109 @@ msgstr "ingyenes bolt"
 #: Shop.cs
 msgid "unlocking the shop"
 msgstr "a bolt feloldása"
+
+#: Shop.cs
+msgid "shop shortcuts"
+msgstr "bolti gyorsgombok"
+
+#: Shop.cs
+msgid "shop categories"
+msgstr "a bolt kategóriái"
+
+#: Shop.cs
+msgid "auto-install in the shop"
+msgstr "automatikus telepítés a boltban"
+
+#: Shop.cs
+msgid "basecamp offers"
+msgstr "ajánlat új bázisnál"
+
+#: ShopCart.cs
+msgid "Nothing better is unlocked."
+msgstr "Nincs feloldva semmi jobb."
+
+#: ShopCart.cs
+msgid "Best unlocked"
+msgstr "Legjobb feloldott"
+
+#: ShopOffer.cs
+msgid "NEW BASECAMP"
+msgstr "ÚJ BÁZIS"
+
+#. {0} = count
+#: ShopOffer.cs
+msgid "Better items for 1 category"
+msgid_plural "Better items for {0} categories"
+msgstr[0] "Jobb árucikkek {0} kategóriában"
+msgstr[1] "Jobb árucikkek {0} kategóriában"
+
+#. {0} = count
+#: ShopOffer.cs
+msgid "One item"
+msgid_plural "All {0} items"
+msgstr[0] "{0} árucikk"
+msgstr[1] "Mind: {0} árucikk"
+
+#: ShopOffer.cs
+msgid "Nothing is bought until you press Purchase."
+msgstr "Semmit sem veszel meg, amíg meg nem nyomod a „Vásárlás” gombot."
+
+#: ShopOffer.cs
+msgid "Ask after every new basecamp"
+msgstr "Kérdés minden új bázis után"
+
+#: ShopOffer.cs
+msgid "Show items"
+msgstr "Cikkek mutatása"
+
+#: ShopOffer.cs
+msgid "Not now"
+msgstr "Most nem"
+
+#. {0} = CreatorDataEmails.Emails.ShopItemModel(old)
+#: ShopOrder.cs
+msgid "replaces {0}"
+msgstr "lecseréli: {0}"
+
+#: ShopOrder.cs
+msgid "Auto-install all"
+msgstr "Automatikus telepítés mind"
+
+#. {0} = count
+#: ShopOrder.cs
+msgid "1 item"
+msgid_plural "{0} items"
+msgstr[0] "{0} árucikk"
+msgstr[1] "{0} árucikk"
+
+#. {0} = Names(plan.Installed)
+#: ShopOrder.cs
+msgid "Already the best you can use: {0}"
+msgstr "A most elérhető legjobb már megvan: {0}"
+
+#. {0} = Names(plan.Owned)
+#: ShopOrder.cs
+msgid "Already owned, not installed: {0}"
+msgstr "Már megvan, de nincs telepítve: {0}"
+
+#. {0} = Money(budget)
+#: ShopOrder.cs
+msgid "Operating budget: {0}"
+msgstr "Működési keret: {0}"
+
+#. {0} = Money((long)budget - total)
+#: ShopOrder.cs
+msgid "Left afterwards: {0}"
+msgstr "Utána marad: {0}"
+
+#. {0} = Money((long)total - budget)
+#: ShopOrder.cs
+msgid "{0} short"
+msgstr "Hiányzik: {0}"
+
+#: ShopOrder.cs
+msgid "Fit to budget"
+msgstr "Igazítás a kerethez"
 
 #: Skips.cs
 msgid "someone"

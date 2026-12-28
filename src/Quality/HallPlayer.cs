@@ -196,7 +196,7 @@ internal static class HallPlayer
     private static void DrawResults(Transform into, HallEntry entry)
     {
         const float height = 234f, head = 34f, row = 40f, medal = 408f, last = 491f;
-        NativeUi.Heading(into, entry.Year is { } year ? T($"Results of {year}") : T("Honours")).Place(0f, 370f);
+        NativeUi.Heading(into, entry.Year is { } year ? T($"Results in {year}") : T("Honours")).Place(0f, 370f);
         var panel = NativeUi.Panel(into).Place(0f, 408f, Wide, height);
         panel.Rect.name = "HallResults";
         Fill(panel.Rect, Hex(0x2b2e36), 0f, 0f, Wide, head);

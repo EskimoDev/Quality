@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.Json.Nodes;
 using HarmonyLib;
 using TMPro;
 using UnityEngine;
@@ -40,6 +41,16 @@ internal static class PlusAgreedTests
 
         static void Test(string name, Func<IEnumerable<Wait>> run) =>
             Tests.BuiltIn("plus: agreed terms, " + name, Mod, () => LoanContractDateTests.WithCleanCareer(run), fresh: true);
+    }
+
+    internal static void RegisterPlans()
+    {
+        Test("agreed terms without other terms", PlanAlone);
+        Test("agreed terms after the player is gone", PlanWithoutPlayer);
+        Test("three plans and one chosen player", ThreePlans);
+
+        static void Test(string name, Func<IEnumerable<Wait>> run) =>
+            Tests.BuiltIn("plus: payment plans, " + name, Mod, () => LoanContractDateTests.WithCleanCareer(run), fresh: true);
     }
 
     private static IEnumerable<Wait> Command(string[] words)
@@ -124,6 +135,91 @@ internal static class PlusAgreedTests
     }
 
     private static string Date(Il2CppSystem.DateTime date) => $"{new DateTime(date.Ticks):d MMM yyyy}";
+
+    // Payment plans
+
+    private static DataTeam PreparePlans(int transfer, int unallocated)
+    {
+        Enable();
+        Set(Mod, "PaymentPlans", false); // Existing plans continue.
+        (DataFinances.TransferBudget, DataFinances.UnlocatedBudget, DataFinances.Club.OperationalBudget) = (transfer, unallocated, 1_000_000);
+        return Experiments.Rivals().First(t => !t.IsAcademy && !t.IsDisbanded && !DataTeam.IsOwnedByUser(t));
+    }
+
+    private static void AddPlan(DataTeam seller, string id, string offer, int left, bool late = false)
+    {
+        var plan = MadeUpPlan(offer);
+        plan["Players"]![0]!["Id"] = id;
+        (plan["Seller"], plan["Left"], plan["Sales"]) = (seller.Id, left, new JsonObject());
+        var today = new DateTime(GlobalValues.CurrentDate.Ticks).Date;
+        (plan["Started"], plan["Seen"], plan["Next"]) = (today.AddMonths(-12), today, today.AddDays(18));
+        if (!late) plan["Late"] = new JsonArray();
+        if (left == 0) plan["Next"] = null;
+        var real = Real(plan);
+        Check(Read<bool>(real, "Valid"), "invalid plan for the page");
+        Plans().Add(real);
+    }
+
+    private static IEnumerable<Wait> PlanAlone()
+    {
+        var seller = PreparePlans(41_000, 12_000);
+        var player = Players(1).Single();
+        AddPlan(seller, player.Id, "only", 900_000, late: true);
+        var next = GlobalValues.CurrentDate.AddDays(18);
+        foreach (var wait in Open(null)) yield return wait;
+        Check(!Says(Nobody) && Says("Payment plans") && Says("Needs attention"), "the plan or its warning is missing");
+        Check(Says("Late payment") && Says("5% more"), "no notice of the late payment and its fee");
+        Same(Date(GlobalValues.CurrentDate.AddDays(1)), Value($"Late fee for {player.Nick}"), "the day of the fee");
+        Same(Date(next), Value("Payments, $75,000"), "the next payment");
+        Same(seller.Name, Value("Bought from"), "the seller");
+        Same(("$2,400,000", "$1,425,000", "$975,000"), (Value("Total price"), Value("Paid towards price"), Value("Still owed")), "the price, paid and owed");
+        Same(("$75,000", "$22,000", "$885,000"), (Value("Late"), Value("Short by"), Value("Pay off now")), "the late payment, shortage and payoff");
+        Same(Date(next.AddMonths(11)), Value("Last payment"), "the last of twelve payments");
+        Check(Find("Pay off", Page) is { interactable: false }, "can pay off with too little");
+        foreach (var (label, sum) in new[] { ("Transfer budget", "$41,000"), ("Unallocated", "$12,000"), ("Available", "$53,000") })
+            Check(Texts().Any(t => t.text == label) && Texts().Any(t => t.text == sum), $"no box for {label} with {sum}");
+        PlusPlaceTests.Days(1);
+        yield return Wait.Until(() => Value("Pay off now") == "$888,750", "the fee on the page", 5f);
+        Same(("$978,750", "$25,750"), (Value("Still owed"), Value("Short by")), "the debt and shortage with the fee");
+        Check(!Says("5% more"), "the notice still promises a fee in the future");
+    }
+
+    private static IEnumerable<Wait> PlanWithoutPlayer()
+    {
+        var seller = PreparePlans(900_000, 0);
+        var theirs = seller.TransferBudget;
+        AddPlan(seller, "no-such-player", "gone", 900_000, late: true);
+        foreach (var wait in Open(null)) yield return wait;
+        Check(Says("Former player") && Says(seller.Name) && Says("$975,000") && !Says(Nobody), "the row for a former player is missing");
+        Same(null, Value("Wage a month"), "a contract for a missing player");
+        foreach (var wait in Click("Pay off")) yield return wait;
+        Check(ModMenu.IsOpen && Visible("Pay $885,000 now") == 1 && Visible("You save $90,000") == 1, "the question doesn't show price and saving");
+        ModesTests.Click("Close"); // Cancel.
+        Same((1, 900_000, theirs), (Plans().Count, DataFinances.TransferBudget, seller.TransferBudget), "plans and budgets after Cancel");
+        foreach (var wait in Click("Pay off")) yield return wait;
+        ModesTests.Click("Pay off");
+        yield return Wait.Until(() => Says(Nobody), "the empty page after paying off", 5f);
+        Same((0, 15_000, theirs + 885_000), (Plans().Count, DataFinances.TransferBudget, seller.TransferBudget), "plans and budgets after confirming");
+        Same(1, PlusPlaceTests.Mails($"Paid off: {seller.Name}"), "letters about the former player");
+        Check(!Says("Payment plans") && Find("Pay off", Page) == null, "the old plan is still on the page");
+    }
+
+    private static IEnumerable<Wait> ThreePlans()
+    {
+        var seller = PreparePlans(1_000_000, 0);
+        var players = Players(3);
+        AddPlan(seller, players[0].Id, "first", 900_000);
+        AddPlan(seller, players[1].Id, "last", 75_020);
+        AddPlan(seller, players[2].Id, "late", 0, late: true);
+        foreach (var wait in Open(players[1])) yield return wait;
+        Same(3, Page!.GetComponentsInChildren<Button>().Count(b => b.name == "Pay off"), "buttons in the table");
+        Same(Date(GlobalValues.CurrentDate.AddDays(18)), Value("Payments, $150,020"), "both payments with the remainder");
+        Same(("$75,020", "$75,020"), (Value("Still owed"), Value("Pay off now")), "the chosen player alone");
+        Check(!Says("Late payment") && Says("On time") && Says("Due now"), "the warning is for someone else, or a state is missing");
+        foreach (var wait in Open(players[2])) yield return wait;
+        Same(("Due now", "$75,000"), (Value("Last payment"), Value("Pay off now")), "a plan with only a late payment");
+        Check(Says("Late payment"), "no notice after changing player");
+    }
 
     // The numbers
 

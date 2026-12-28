@@ -54,7 +54,7 @@ msgstr "KAST"
 #. Column title, at most 7 letters
 #. Below a number, keep it short
 #. Column title, at most 8 letters
-#: Averages.cs CareerCard.cs HallOfFame.cs Home.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs TopPlayerCards.cs
+#: Averages.cs CareerCard.cs HallOfFame.cs Home.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs TopPlayerCards.cs TournamentEndCard.cs
 msgid "K/D"
 msgstr "K/D"
 
@@ -299,7 +299,7 @@ msgstr "MVP次数"
 #. Column title, at most 6 letters
 #. Heading
 #. Column title, at most 8 letters
-#: CareerCard.cs HallOfFame.cs Home.cs MatchReport.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs TrainingOverview.cs TrainingPage.cs TrainingPlayers.cs
+#: CareerCard.cs HallOfFame.cs Home.cs MatchReport.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs TournamentEndCard.cs TrainingOverview.cs TrainingPage.cs TrainingPlayers.cs
 msgid "Maps"
 msgstr "地图"
 
@@ -345,11 +345,11 @@ msgstr "1 级：{0} 个"
 msgid "{0} tier 2"
 msgstr "2 级：{0} 个"
 
-#: CareerCard.cs HallOfFame.cs HallPlayer.cs
+#: CareerCard.cs HallOfFame.cs HallPlayer.cs TournamentEndCard.cs
 msgid "2nd"
 msgstr "第2名"
 
-#: CareerCard.cs TopPlayerCards.cs
+#: CareerCard.cs TopPlayerCards.cs TournamentEndCard.cs
 msgid "3rd"
 msgstr "第3名"
 
@@ -526,7 +526,7 @@ msgstr "打开或关闭本页。屏幕顶部也有“作弊”按钮。"
 
 #. Heading
 #. Column title, at most 25 letters
-#: Cheats.cs LoanWatch.cs PlayerCareer.cs PlayerStatisticsTab.cs Summary.cs TeamPage.cs WinRecord.cs
+#: Cheats.cs LoanWatch.cs PlayerCareer.cs PlayerStatisticsTab.cs StickerCard.cs Summary.cs TeamPage.cs WinRecord.cs
 msgid "Matches"
 msgstr "比赛"
 
@@ -940,7 +940,7 @@ msgid "Skip to date isn't a date the mod can read. Write it like 2026-08-31."
 msgstr "模组无法识别“跳至日期”中的日期。请按 2026-08-31 的格式填写。"
 
 #. Choice in the options menu, at most 28 letters
-#: Cheats.cs Mail.cs Modes.cs OptionTable.cs TrainingPlayers.cs
+#: Cheats.cs Mail.cs Modes.cs OptionTable.cs PersonSettings.cs TrainingPlayers.cs
 msgid "Off"
 msgstr "关闭"
 
@@ -1508,6 +1508,12 @@ msgstr "历次报价"
 msgid "None yet. This is the first one."
 msgstr "暂无，这是第一份。"
 
+#. {0} = step.Months
+#. {0} = n
+#: CorePage.cs DealPage.cs PlanDeals.cs
+msgid "Over {0} months"
+msgstr "分 {0} 个月"
+
 #: CorePage.cs DealPage.cs
 msgid "Your offer"
 msgstr "你的报价"
@@ -1551,6 +1557,11 @@ msgstr "买方，排名第{0}"
 msgid "Seller, ranked #{0}"
 msgstr "卖方，排名第{0}"
 
+#. {0} = club
+#: DealPage.cs
+msgid "{0} ask, in cash"
+msgstr "{0} 的要价（全款）"
+
 #: DealPage.cs
 msgid "Your offer, loan fee"
 msgstr "你的租借费报价"
@@ -1568,10 +1579,12 @@ msgstr "{0}年你支付了"
 msgid "Your last offer"
 msgstr "你上次的报价"
 
+#. Option in the menu
 #: DealPage.cs
 msgid "You have no scout."
 msgstr "你还没有球探。"
 
+#. Option in the menu
 #: DealPage.cs
 msgid "You have no CFO."
 msgstr "你还没有CFO。"
@@ -1610,6 +1623,10 @@ msgid "Joins"
 msgstr "加入队伍"
 
 #: DealPage.cs
+msgid "A payment plan is only for players of the main team."
+msgstr "分期付款只适用于主力队选手。"
+
+#: DealPage.cs
 msgid "Full time"
 msgstr "全职"
 
@@ -1625,7 +1642,7 @@ msgstr "费用保持不变并点击“发送”即为接受。"
 msgid "Change the fee to make a counter-offer."
 msgstr "修改费用即可还价。"
 
-#: DealPage.cs
+#: DealPage.cs PlanDeals.cs
 msgid "Type a fee."
 msgstr "请输入费用。"
 
@@ -1652,7 +1669,7 @@ msgstr "比对方报价高 ${0}。点击“发送”即为还价。"
 msgid "${0} below their offer. Send makes a counter-offer."
 msgstr "比对方报价低 ${0}。点击“发送”即为还价。"
 
-#: DealPage.cs
+#: DealPage.cs PlanDeals.cs
 msgid "This is their price."
 msgstr "这是对方的要价。"
 
@@ -1680,7 +1697,8 @@ msgstr "比上次报价高 ${0}。"
 msgid "${0} below your last offer."
 msgstr "比上次报价低 ${0}。"
 
-#: ContractPage.cs CorePage.cs DealSides.cs
+#. Column title, at most 16 letters
+#: AgreedPage.cs ContractPage.cs CorePage.cs DealSides.cs
 msgid "Club"
 msgstr "俱乐部"
 
@@ -1772,7 +1790,7 @@ msgstr "如果拒绝"
 msgid "as today"
 msgstr "与现在相同"
 
-#: ContractPage.cs CorePage.cs DealSides.cs
+#: AgreedPage.cs ContractPage.cs CorePage.cs DealSides.cs
 msgid "Transfer budget"
 msgstr "转会预算"
 
@@ -1871,6 +1889,11 @@ msgstr "谈判结束"
 #: DealSides.cs
 msgid "this offer is closed"
 msgstr "此报价已关闭"
+
+#. {0} = Deal.Money(part)
+#: DealSides.cs
+msgid "after {0} now"
+msgstr "现付 {0} 后"
 
 #: DealSides.cs
 msgid "no fee yet"
@@ -2277,6 +2300,10 @@ msgstr "游戏问题修复"
 msgid "Puts right the money when an academy closes, the sponsor goal for a tournament MVP, contract dates after a loan, and notices the game leaves out."
 msgstr "修正青训营关闭时的资金、赛事 MVP 的赞助商目标、租借后的合同日期，以及游戏遗漏的通知。"
 
+#: FinanceCard.cs ScoutWishes.cs
+msgid "Other"
+msgstr "其他"
+
 #. {0} = year
 #. {0} = d.Year
 #: HallOfFame.cs TopPlayerCards.cs
@@ -2301,7 +2328,7 @@ msgstr "新上榜"
 msgid "back"
 msgstr "回归"
 
-#: HallOfFame.cs HallPlayer.cs
+#: HallOfFame.cs HallPlayer.cs TournamentEndCard.cs
 msgid "1st"
 msgstr "第1名"
 
@@ -2435,10 +2462,8 @@ msgid "Top 20 places"
 msgstr "年度前20名排名"
 
 #. {0} = year
-#. {0} = seller.Name
-#. {0} = mine.Name
-#: CorePage.cs HallPlayer.cs
-msgid "Results of {0}"
+#: HallPlayer.cs
+msgid "Results in {0}"
 msgstr "{0} 年成绩"
 
 #. Column title
@@ -2854,7 +2879,9 @@ msgid "The loan had already begun, so this counts from a later day: {0}."
 msgstr "以下租借在开始统计前就已生效，因此从所列日期算起：{0}。"
 
 #. {0} = l.Player.Nick, {1} = l.Note.From
-#: LoanWatch.cs
+#. Explanation
+#. {0} = Who(plan), {1} = Club(plan)
+#: AgreedPage.cs LoanWatch.cs
 msgid "{0} from {1}"
 msgstr "{0} 自 {1} 起"
 
@@ -3001,6 +3028,16 @@ msgstr "Major、1 级和我的赛事"
 #: Mail.cs
 msgid "An email about the MVP when a tournament ends, with every map they played there. Mine are those your main team or academy takes part in, in any tier."
 msgstr "赛事结束时发送一封关于 MVP 的邮件，列出其在该赛事中打过的每张地图。“我的赛事”指你的主力队或青训队参加的赛事，不限级别。"
+
+#. Option in the menu
+#: Mail.cs
+msgid "Detailed reports"
+msgstr "详细报告"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "The game's reports show as one card with pictures: the end of a tournament, your analyst's report before a match, the monthly report, the finance report, the transfer news, the changes in reputation, the sticker money and the new club ratings. Off shows the game's own."
+msgstr "游戏的这些报告会以一张带图片的卡片显示：赛事结束、分析师的赛前报告、月度报告、财务报告、转会消息、声望变化、贴纸收入和新的俱乐部评分。关闭后显示游戏原版内容。"
 
 #. Option in the menu
 #: Mail.cs
@@ -3309,7 +3346,7 @@ msgid "In use"
 msgstr "使用中"
 
 #. Button, at most 28 letters
-#: Modes.cs
+#: Modes.cs PlanDeals.cs
 msgid "Choose"
 msgstr "选择"
 
@@ -3408,7 +3445,7 @@ msgstr "可以在“模式”页撤销此操作。"
 msgid "Apply"
 msgstr "应用"
 
-#: Modes.cs PersonMail.cs PlusLoans.cs PlusPlaces.cs QualityPlus.cs
+#: AgreedPage.cs IglWindow.cs Modes.cs PersonMail.cs PlusLoans.cs PlusPlaces.cs QualityPlus.cs
 msgid "Cancel"
 msgstr "取消"
 
@@ -3424,7 +3461,7 @@ msgstr "选项"
 
 #. Column title, at most 28 letters
 #. Column title, at most 27 letters
-#: ContractPage.cs Modes.cs TrainingOverview.cs TrainingPage.cs
+#: ContractPage.cs Modes.cs PlanDeals.cs TrainingOverview.cs TrainingPage.cs
 msgid "Now"
 msgstr "当前"
 
@@ -3692,6 +3729,16 @@ msgstr "分栏滚动"
 msgid "One screen"
 msgstr "单屏显示"
 
+#. {0} = r.Matches.Count
+#: MonthlyCard.cs
+msgid "in 1 match"
+msgid_plural "in {0} matches"
+msgstr[0] "共 {0} 场比赛"
+
+#: MonthlyCard.cs
+msgid "Kills–deaths–assists"
+msgstr "击杀–死亡–助攻"
+
 #: MvpCard.cs
 msgid "M"
 msgstr "M"
@@ -3746,7 +3793,7 @@ msgstr "地图"
 msgid "Rounds"
 msgstr "回合数"
 
-#: MvpCard.cs
+#: MvpCard.cs TournamentEndCard.cs
 msgid "Kills–deaths"
 msgstr "击杀–死亡"
 
@@ -4285,7 +4332,7 @@ msgstr "{0}：{1}离队后"
 msgid "{0} after the move"
 msgstr "{0}转会后"
 
-#: NewsTexts.cs ScoutWishes.cs TrainingPage.cs
+#: IglWindow.cs NewsTexts.cs ScoutWishes.cs TrainingPage.cs
 msgid "AWPer"
 msgstr "AWPer"
 
@@ -4297,11 +4344,11 @@ msgstr "Support"
 msgid "Lurker"
 msgstr "Lurker"
 
-#: NewsTexts.cs ScoutWishes.cs TrainingPage.cs
+#: IglWindow.cs NewsTexts.cs ScoutWishes.cs TrainingPage.cs
 msgid "Rifler"
 msgstr "Rifler"
 
-#: NewsTexts.cs TrainingPage.cs
+#: IglWindow.cs NewsTexts.cs TrainingPage.cs
 msgid "IGL"
 msgstr "IGL"
 
@@ -4921,7 +4968,7 @@ msgstr "战队"
 msgid "Big events"
 msgstr "大型赛事"
 
-#: PlayerCareer.cs
+#: PlanDeals.cs PlayerCareer.cs
 msgid "Total"
 msgstr "总计"
 
@@ -5241,6 +5288,20 @@ msgstr "若落败"
 msgid "Agreed terms"
 msgstr "已定条款"
 
+#. {0} = Deal.Money(PlanRules.Owed(plan) - plan.Left)
+#: AgreedPage.cs
+msgid "<b>Late payment</b> of {0}."
+msgstr "{0} 的<b>逾期款项</b>。"
+
+#. {0} = PlanRules.FeePercent, {1} = Day(FeeDay(late))
+#: AgreedPage.cs
+msgid "{0}% more from {1}."
+msgstr "自 {1} 起加收 {0}%。"
+
+#: AgreedPage.cs
+msgid "Late"
+msgstr "逾期"
+
 #. {0} = bid.To?.Name ?? T("Another club")
 #: AgreedPage.cs
 msgid "{0} asks for an <b>option to buy</b>."
@@ -5254,7 +5315,7 @@ msgstr "另一家俱乐部"
 msgid "Loan bid"
 msgstr "租借报价"
 
-#: AgreedPage.cs PersonMail.cs
+#: AgreedPage.cs PersonIglMail.cs
 msgid "Open email"
 msgstr "打开邮件"
 
@@ -5307,6 +5368,11 @@ msgstr "条款偏低"
 
 #. Explanation
 #: AgreedPage.cs
+msgid "Quality Plus is off in this career. What was agreed rests until you switch it on."
+msgstr "本生涯未开启 Quality Plus。已谈妥的内容暂停生效，直到你将它开启。"
+
+#. Explanation
+#: AgreedPage.cs
 msgid "QP Contracts is off. What was agreed rests until you switch it on again."
 msgstr "QP 合同已关闭。已谈妥的内容暂停生效，重新开启后恢复。"
 
@@ -5337,6 +5403,16 @@ msgstr "报价：{0}"
 #: AgreedPage.cs
 msgid "Option on {0}"
 msgstr "买断：{0}"
+
+#. {0} = Who(plan)
+#: AgreedPage.cs
+msgid "Late fee for {0}"
+msgstr "逾期费：{0}"
+
+#. {0} = Deal.Money(sum)
+#: AgreedPage.cs
+msgid "Payments, {0}"
+msgstr "款项：{0}"
 
 #. {0} = dates.Count - MostDates
 #: AgreedPage.cs
@@ -5393,6 +5469,109 @@ msgstr "{0}/{1} 张地图"
 #: AgreedPage.cs
 msgid "value {0}"
 msgstr "市场价格 {0}"
+
+#: AgreedPage.cs PaymentPlans.cs
+msgid "Former player"
+msgstr "原选手"
+
+#: AgreedPage.cs
+msgid "Former club"
+msgstr "原俱乐部"
+
+#: AgreedPage.cs
+msgid "Due now"
+msgstr "现应支付"
+
+#. {0} = Deal.Money(monthly)
+#: AgreedPage.cs
+msgid "{0} a month"
+msgstr "每月 {0}"
+
+#. Column title, at most 16 letters
+#: AgreedPage.cs PlanDeals.cs
+msgid "Each month"
+msgstr "每月"
+
+#. Column title, at most 16 letters
+#: AgreedPage.cs
+msgid "Still owed"
+msgstr "尚欠"
+
+#. Column title, at most 16 letters
+#: AgreedPage.cs
+msgid "Last payment"
+msgstr "最后一期"
+
+#. Column title, at most 12 letters
+#: AgreedPage.cs CorePage.cs
+msgid "State"
+msgstr "状态"
+
+#: AgreedPage.cs
+msgid "Core"
+msgstr "核心阵容"
+
+#: AgreedPage.cs
+msgid "On time"
+msgstr "按时"
+
+#. Button, at most 28 letters
+#: AgreedPage.cs
+msgid "Pay off"
+msgstr "结清"
+
+#. {0} = who, {1} = Deal.Money(sum), {2} = Deal.Money(available)
+#: AgreedPage.cs
+msgid "Pay off for {0}: {1}. Available: {2}."
+msgstr "结清分期（{0}）：{1}。可用资金：{2}。"
+
+#: AgreedPage.cs
+msgid "Unallocated"
+msgstr "未分配"
+
+#: AgreedPage.cs
+msgid "Available"
+msgstr "可用资金"
+
+#. Title of a window
+#: AgreedPage.cs
+msgid "Payment plan"
+msgstr "分期付款"
+
+#. Explanation
+#. {0} = Deal.Money(sum), {1} = Deal.Money(saving)
+#: AgreedPage.cs
+msgid "Pay {0} now and the plan is over. You save {1}."
+msgstr "现付 {0} 即可结束分期付款，节省 {1}。"
+
+#: AgreedPage.cs
+msgid "The plan could not be paid off."
+msgstr "无法结清分期付款。"
+
+#: AgreedPage.cs
+msgid "Bought from"
+msgstr "购自"
+
+#: AgreedPage.cs
+msgid "Total price"
+msgstr "总价"
+
+#: AgreedPage.cs
+msgid "Paid towards price"
+msgstr "已付价款"
+
+#: AgreedPage.cs
+msgid "Short by"
+msgstr "缺口金额"
+
+#. {0} = Day(next)
+#: AgreedPage.cs
+msgid "Due on {0}"
+msgstr "{0} 应付"
+
+#: AgreedPage.cs
+msgid "Pay off now"
+msgstr "现在结清需付"
 
 #. {0} = club.Name
 #: AgreedPage.cs
@@ -5535,6 +5714,10 @@ msgstr "{0} 个月"
 msgid "Agreed fee"
 msgstr "已谈妥的费用"
 
+#: ContractPage.cs CorePage.cs
+msgid "Payments"
+msgstr "付款"
+
 #: ContractPage.cs
 msgid "Wage per month"
 msgstr "月薪"
@@ -5558,7 +5741,7 @@ msgstr "条款"
 msgid "No"
 msgstr "否"
 
-#: ContractPage.cs CorePage.cs PlusLoans.cs
+#: ContractPage.cs CorePage.cs IglWindow.cs PlusLoans.cs
 msgid "Yes"
 msgstr "是"
 
@@ -5834,6 +6017,10 @@ msgstr "已支付转会奖金：${0}。"
 msgid "Moving bonus for {0}"
 msgstr "{0} 的转会奖金"
 
+#: CoreCharacter.cs
+msgid "won't sign with you"
+msgstr "不愿与你签约"
+
 #. {0} = player.Nick, {1} = GlobalValues.DataTeam.ERS, {2} = seller.ERS
 #: CoreCharacter.cs
 msgid "{0} doesn't want to join a club of our rank: {1} ranking points against {2}."
@@ -5898,6 +6085,34 @@ msgstr "价格"
 msgid "{0}, {1} times their value"
 msgstr "{0}，市场价格的 {1} 倍"
 
+#. Button, at most 28 letters
+#: CorePage.cs PlanDeals.cs PlusPlaces.cs
+msgid "Pay"
+msgstr "支付"
+
+#: CorePage.cs PlanDeals.cs
+msgid "At once"
+msgstr "一次付清"
+
+#. {0} = n
+#: CorePage.cs PlanDeals.cs
+msgid "{0}% now"
+msgstr "现付 {0}%"
+
+#. {0} = Deal.Money(sums.Worth)
+#. {0} = Deal.Money(card.Worth)
+#: CorePage.cs PlanDeals.cs
+msgid "Worth {0} to them"
+msgstr "对方估值 {0}"
+
+#: CorePage.cs PlanDeals.cs
+msgid "Money that comes later counts less."
+msgstr "越晚到手的钱，分量越轻。"
+
+#: CorePage.cs
+msgid "All of it when they come"
+msgstr "到队时付全款"
+
 #: CorePage.cs
 msgid "Moving bonuses"
 msgstr "转会奖金"
@@ -5930,6 +6145,11 @@ msgstr "价格为 ${0}，而转会预算只有 ${1}。"
 msgid "Will {0} sell?"
 msgstr "{0} 会卖吗？"
 
+#. {0} = percent, {1} = CoreBuyouts.ChanceFor(_seller, players, _multiplier)
+#: CorePage.cs
+msgid "{0}% with this plan, {1}% in cash"
+msgstr "分期成功率 {0}%，全款 {1}%"
+
 #. {0} = RosterBuyoutWillingness.MaxMultiplier
 #: CorePage.cs
 msgid "Price above {0} times their value"
@@ -5953,10 +6173,6 @@ msgstr "{0}：{1} 到 {2} 天内答复，成交前会再次询问选手。"
 #: CorePage.cs
 msgid "Your bid"
 msgstr "你的报价"
-
-#: CorePage.cs
-msgid "State"
-msgstr "状态"
 
 #: CorePage.cs
 msgid "They said yes. Their letter waits in your mail."
@@ -6003,6 +6219,12 @@ msgstr "约 {0} 分"
 msgid "What happens to the results"
 msgstr "比赛战绩如何处理"
 
+#. {0} = seller.Name
+#. {0} = mine.Name
+#: CorePage.cs
+msgid "Results of {0}"
+msgstr "成绩：{0}"
+
 #. {0} = mine.Name
 #: CorePage.cs
 msgid "All go to {0}"
@@ -6025,6 +6247,10 @@ msgstr "#{0}，{1} 分"
 #: CorePage.cs
 msgid "With them"
 msgstr "他们加盟后"
+
+#: CorePage.cs
+msgid "Payment plans a month"
+msgstr "每月分期付款总额"
 
 #: CorePage.cs
 msgid "Promised starts"
@@ -6053,6 +6279,398 @@ msgid "and 1 more sponsor"
 msgid_plural "and {0} more sponsors"
 msgstr[0] "还有 {0} 家赞助商"
 
+#. {0} = next.Nick
+#. {0} = player.Nick
+#: IglWindow.cs PersonRoles.cs
+msgid "Make {0} IGL?"
+msgstr "任命 {0} 为 IGL？"
+
+#: IglWindow.cs
+msgid "Speak to them first"
+msgstr "先和他们谈谈"
+
+#: IglWindow.cs
+msgid "Change now"
+msgstr "立即更换"
+
+#: IglWindow.cs
+msgid "Break the agreement"
+msgstr "违背约定"
+
+#. {0} = next.Nick
+#: IglWindow.cs
+msgid "{0} gets the role back. Nobody loses morale."
+msgstr "{0} 拿回角色。没有人的士气会下降。"
+
+#. {0} = deal!.Old.Nick
+#: IglWindow.cs
+msgid "Agreed with {0}. Nobody loses morale."
+msgstr "已与 {0} 达成约定。没有人的士气会下降。"
+
+#. {0} = deal.Fee
+#: IglWindow.cs
+msgid "${0} is paid when the day ends."
+msgstr "一天结束时支付 ${0}。"
+
+#. {0} = deal.Fee
+#: IglWindow.cs
+msgid "You need ${0}."
+msgstr "你需要 ${0}。"
+
+#. {0} = deal.Old.Nick, {1} = deal.From
+#: IglWindow.cs
+msgid "{0} has your word until {1}. If you break it:"
+msgstr "你已向 {0} 作出承诺，有效期至 {1}。若你食言："
+
+#. {0} = deal.New.Nick, {1} = deal.Until
+#: IglWindow.cs
+msgid "You agreed on {0} until {1}. If you break it:"
+msgstr "你们已约定人选：{0}，约定有效至 {1}。若你违背约定："
+
+#: IglWindow.cs
+msgid "The rest of the five: up to two steps each."
+msgstr "五人中的其余队员：每人士气最多下降两级。"
+
+#: IglWindow.cs
+msgid "The rest of the five: up to one step each."
+msgstr "五人中的其余队员：每人士气最多下降一级。"
+
+#: IglWindow.cs
+msgid "Nobody has agreed to this yet. If you change now, morale falls after today:"
+msgstr "目前还没有人就此达成约定。如果现在更换，今天过后士气将下降："
+
+#. {0} = name
+#: IglWindow.cs
+msgid "{0}: up to two steps."
+msgstr "{0}：士气最多下降两级。"
+
+#. {0} = name
+#: IglWindow.cs
+msgid "{0} doesn't mind."
+msgstr "{0} 不介意。"
+
+#. {0} = name
+#: IglWindow.cs
+msgid "{0}: one step."
+msgstr "{0}：士气下降一级。"
+
+#. {0} = name
+#: IglWindow.cs
+msgid "{0}: two steps."
+msgstr "{0}：士气下降两级。"
+
+#. {0} = names
+#: IglWindow.cs
+msgid "Doesn't mind: {0}."
+msgstr "不介意：{0}。"
+
+#. {0} = next.Nick, {1} = end
+#: IglWindow.cs
+msgid "{0} would lead until {1}."
+msgstr "{0} 将担任IGL至 {1}。"
+
+#. {0} = name
+#: IglWindow.cs
+msgid "{0} goes down three steps, won't sign with you again and asks to leave."
+msgstr "{0} 的士气下降三级，不会再与你签约，并要求离队。"
+
+#. {0} = name
+#: IglWindow.cs
+msgid "{0} goes down three steps and won't sign with you for 12 months."
+msgstr "{0} 的士气下降三级，12个月内不会与你签约。"
+
+#. {0} = name
+#: IglWindow.cs
+msgid "{0} goes down three steps."
+msgstr "{0} 的士气下降三级。"
+
+#. {0} = name
+#: IglWindow.cs
+msgid "{0} goes down two steps."
+msgstr "{0} 的士气下降两级。"
+
+#. {0} = name
+#: IglWindow.cs
+msgid "{0} goes down two steps and won't sign with you for 12 months."
+msgstr "{0} 的士气下降两级，12个月内不会与你签约。"
+
+#. {0} = name
+#: IglWindow.cs
+msgid "{0} goes down one step."
+msgstr "{0} 的士气下降一级。"
+
+#: IglWindow.cs
+msgid "Talk | IGL"
+msgstr "交谈 | IGL"
+
+#. {0} = next.Nick
+#: IglWindow.cs
+msgid "I'd like {0} to be IGL from now on."
+msgstr "从现在起，我想让 {0} 担任IGL。"
+
+#: IglWindow.cs
+msgid "I'd like that."
+msgstr "我很乐意。"
+
+#: IglWindow.cs
+msgid "I'd do it."
+msgstr "那我来吧。"
+
+#: IglWindow.cs
+msgid "I'd do it for 90 days."
+msgstr "我可以当90天。"
+
+#: IglWindow.cs
+msgid "That's fine. From tomorrow."
+msgstr "没问题。从明天开始。"
+
+#: IglWindow.cs
+msgid "I'd like to keep the role. If it changes, then in two weeks and for one month's wage."
+msgstr "我想保留这个角色。如果要换，那就两周后换，外加一个月工资。"
+
+#: IglWindow.cs
+msgid "All right. Give me a week to hand it over."
+msgstr "好吧。给我一周时间交接。"
+
+#. {0} = from, {1} = terms.Fee
+#: IglWindow.cs
+msgid "Terms: from {0}, ${1}."
+msgstr "条件：{0} 起，${1}。"
+
+#. {0} = from
+#: IglWindow.cs
+msgid "Terms: from {0}."
+msgstr "条件：{0} 起。"
+
+#. Option in the menu
+#: IglWindow.cs Welcome.cs
+msgid "Leave it as it is"
+msgstr "保持现状"
+
+#: IglWindow.cs PersonIglMail.cs
+msgid "Nothing changes."
+msgstr "一切不变。"
+
+#: IglWindow.cs PersonRoles.cs
+msgid "Agree"
+msgstr "同意"
+
+#. {0} = from, {1} = terms.Fee
+#: IglWindow.cs
+msgid "From {0}. ${1} on the day of the change."
+msgstr "{0} 起。更换当天支付 ${1}。"
+
+#. {0} = from
+#: IglWindow.cs
+msgid "From {0}. Nothing to pay."
+msgstr "{0} 起。无需支付任何费用。"
+
+#. {0} = terms.Until, {1} = from
+#: IglWindow.cs
+msgid "You make the change on the Squad page, by {0}. Before {1} you'd be breaking your word."
+msgstr "请在 {0} 前到“阵容”页进行更换。如果早于 {1}，你就食言了。"
+
+#: IglWindow.cs
+msgid "The IGL agreement: who minded"
+msgstr "IGL约定：谁有意见"
+
+#: IglWindow.cs
+msgid "The IGL change: who minded"
+msgstr "IGL更换：谁有意见"
+
+#: IglWindow.cs
+msgid "Close"
+msgstr "关闭"
+
+#: IglWindow.cs
+msgid "Was told they would lead."
+msgstr "曾被告知将担任IGL。"
+
+#: IglWindow.cs
+msgid "You broke your word."
+msgstr "你食言了。"
+
+#: IglWindow.cs
+msgid "Fine with it."
+msgstr "可以接受。"
+
+#: IglWindow.cs
+msgid "Would have kept the role."
+msgstr "本想保留这个角色。"
+
+#: IglWindow.cs
+msgid "Would have liked a week."
+msgstr "本希望能多一周时间。"
+
+#: IglWindow.cs
+msgid "Likes the role."
+msgstr "喜欢这个角色。"
+
+#. {0} = day
+#: IglWindow.cs
+msgid "Had agreed on {0}."
+msgstr "原本约定的日期是 {0}。"
+
+#: IglWindow.cs
+msgid "Would have liked to be asked."
+msgstr "本希望事先被问一声。"
+
+#: IglWindow.cs
+msgid "Would have liked to hear it first. Two won series settle it."
+msgstr "本想先听你说。赢两场系列赛即可解决。"
+
+#: IglWindow.cs
+msgid "Doesn't mind. The IGL is your decision."
+msgstr "不介意。谁当IGL由你决定。"
+
+#. {0} = old
+#: IglWindow.cs
+msgid "Stands by {0}."
+msgstr "站在 {0} 一边。"
+
+#. {0} = old
+#: IglWindow.cs
+msgid "{0} is fine with it, so it's fine."
+msgstr "{0} 能接受，那就没问题。"
+
+#: IglWindow.cs
+msgid "No change"
+msgstr "无变化"
+
+#: IglWindow.cs
+msgid "Already low: nothing lost"
+msgstr "本已低落：未下降"
+
+#: IglWindow.cs
+msgid "Stayed calm: nothing lost"
+msgstr "保持冷静：未下降"
+
+#: IglWindow.cs
+msgid "Down one step"
+msgstr "下降一级"
+
+#: IglWindow.cs
+msgid "Down two steps"
+msgstr "下降两级"
+
+#: IglWindow.cs
+msgid "Down three steps"
+msgstr "下降三级"
+
+#. {0} = PlanRules.StopDays
+#: PaymentPlans.cs
+msgid "A payment is at least {0} days late. Pay it before bidding with a fee."
+msgstr "有一笔款项已逾期至少 {0} 天。付清后才能提出含转会费的报价。"
+
+#. {0} = owed, {1} = who
+#: PaymentPlans.cs
+msgid "{0} is still owed for {1}."
+msgstr "{1} 的款项尚欠 {0}。"
+
+#. {0} = Deal.Money(plan.First), {1} = who, {2} = owed
+#: PaymentPlans.cs
+msgid "You agreed to pay {0} for {1} on arrival and {2} later."
+msgstr "你已同意为 {1} 支付：到队时付 {0}，之后再付 {2}。"
+
+#. {0} = who, {1} = Deal.Money(plan.First), {2} = owed
+#: PaymentPlans.cs
+msgid "Your bid for {0} includes {1} up front and {2} later."
+msgstr "你对 {0} 的报价包括现付 {1} 和之后支付的 {2}。"
+
+#: PaymentPlans.cs
+msgid "Running plans and bids for one player continue. You can't make new plans."
+msgstr "进行中的分期付款和针对单名选手的报价照常继续。你不能订立新的分期付款。"
+
+#: PaymentPlans.cs
+msgid "Payments wait until you use Quality Plus in this career again."
+msgstr "在本生涯中重新使用 Quality Plus 之前，付款暂停。"
+
+#: PaymentPlans.cs
+msgid "Payments wait until Quality Plus and QP Contracts are both on."
+msgstr "Quality Plus 和 QP Contracts 都开启之前，款项暂缓支付。"
+
+#: PaymentPlans.cs
+msgid "Until then you can't confirm the core bid."
+msgstr "在此之前，你无法确认核心阵容报价。"
+
+#: PaymentPlans.cs
+msgid "You can only confirm the core bid with Payment plans on."
+msgstr "只有开启“分期付款”，才能确认这份核心阵容报价。"
+
+#. {0} = who
+#. {0} = NamesOf(plan, player => player.Nick)
+#: PaymentPlans.cs
+msgid "Transfer payment for {0}"
+msgstr "转会款项：{0}"
+
+#. Email
+#. {0} = who
+#: PaymentPlans.cs
+msgid "A payment for {0} is late"
+msgstr "{0} 的一笔款项已逾期"
+
+#. Email
+#. {0} = Deal.Money(todo.Sum), {1} = link, {2} = Deal.Money(todo.Missing), {3} = todo.Day!.Value, {4} = PlanRules.FeePercent
+#: PaymentPlans.cs
+msgid "{0} for {1} was due today, and {2} is missing. Nothing was taken. It is tried again every day. From {3} it costs {4}% more."
+msgstr "今天应为 {1} 支付 {0}，还差 {2}。未扣任何款项，之后每天会再次尝试扣款。自 {3} 起加收 {4}%。"
+
+#. Email
+#. {0} = who
+#: PaymentPlans.cs
+msgid "Late payment for {0}"
+msgstr "逾期款项：{0}"
+
+#. Email
+#. {0} = link, {1} = Deal.Money(todo.Sum), {2} = PlanRules.LateMonths
+#: PaymentPlans.cs
+msgid "The payment for {0} now costs {1} more. You can't agree new plans until it is paid. For {2} months clubs count your plans for less."
+msgstr "{0} 的这笔款项现在要多付 {1}。付清之前，你不能订立新的分期付款。在 {2} 个月内，各俱乐部对你的分期付款估值会降低。"
+
+#. Email
+#: PaymentPlans.cs
+msgid "No more transfer fees for now"
+msgstr "暂时不能提出含转会费的报价"
+
+#. Email
+#. {0} = link, {1} = PlanRules.StopDays
+#: PaymentPlans.cs
+msgid "A payment for {0} is {1} days late. You can't bid with a fee until it is paid."
+msgstr "{0} 的一笔款项已逾期 {1} 天。付清之前，你不能提出含转会费的报价。"
+
+#. {0} = Deal.Money(sum), {1} = link, {2} = Emails.Link(club)
+#: PaymentPlans.cs
+msgid "{0} of the fee for {1} went to {2} for your payment plan."
+msgstr "{1} 的转会费中有 {0} 已付给 {2}，用于偿还你的分期付款。"
+
+#. {0} = Deal.Money(sum), {1} = link
+#: PaymentPlans.cs
+msgid "{0} of the fee for {1} went towards your payment plan."
+msgstr "{1} 的转会费中有 {0} 已用于偿还你的分期付款。"
+
+#. Email
+#. {0} = who
+#: PaymentPlans.cs
+msgid "Paid off: {0}"
+msgstr "已结清：{0}"
+
+#. Email
+#. {0} = who
+#: PaymentPlans.cs
+msgid "Payment from the sale of {0}"
+msgstr "用出售 {0} 所得付款"
+
+#. Email
+#. {0} = Deal.Money(sum), {1} = link
+#: PaymentPlans.cs
+msgid "You paid {0} for {1}. Your payment plan is over."
+msgstr "你为 {1} 支付了 {0}。分期付款已结束。"
+
+#. {0} = GlobalValues.DataTeam.Name
+#: PersonBreak.cs PersonMail.cs
+msgid "No new contract at {0}"
+msgstr "不会再与 {0} 签新合同"
+
 #: PersonData.cs
 msgid "The dates of this save and its characters differ. QP Personality is resting and its file is unchanged."
 msgstr "此存档与其性格数据的日期不一致。QP 性格已暂停，其文件保持不变。"
@@ -6079,6 +6697,184 @@ msgstr "已谈妥：承诺取消，已支付 ${0}。"
 #: PersonDates.cs PersonSettlement.cs
 msgid "Agreed: a new contract."
 msgstr "已谈妥：新合同。"
+
+#. {0} = DataPlayers.Get(id)?.Nick
+#. {0} = p.Nick
+#. {0} = player.Nick
+#: PersonIgl.cs PersonSettlement.cs PlusPlaces.cs
+msgid "Promised place settled with {0}"
+msgstr "与 {0} 就承诺位置达成和解"
+
+#: PersonIglMail.cs PlusLoans.cs PlusPlaces.cs StopSkip.cs
+msgid "Skip stopped"
+msgstr "已停止跳过"
+
+#. {0} = old.Nick
+#: PersonIglMail.cs
+msgid "{0}: ready to hand over"
+msgstr "{0}：可以交接了"
+
+#: PersonIglMail.cs
+msgid "IGL change"
+msgstr "IGL更换"
+
+#. Email
+#. {0} = next.Nick, {1} = Date(deal.Until)
+#: PersonIglMail.cs
+msgid "{0} can take over from today. The agreement holds until {1}."
+msgstr "{0} 从今天起可以接任。约定有效至 {1}。"
+
+#. {0} = player.Nick, {1} = until
+#. {0} = p.Nick, {1} = Date(m.Until)
+#: PersonIglMail.cs PersonMail.cs
+msgid "{0}: let's settle this by {1}"
+msgstr "{0}：{1} 之前把这事解决了吧"
+
+#. {0} = until
+#: PersonIglMail.cs
+msgid "IGL change: settle by {0}"
+msgstr "IGL更换：请在 {0} 前解决"
+
+#. {0} = until
+#. {0} = Date(m.Until)
+#: PersonIglMail.cs PersonMail.cs
+msgid "There is something to settle by {0}."
+msgstr "有件事需要在 {0} 之前解决。"
+
+#. {0} = player.Nick
+#: PersonIglMail.cs
+msgid "{0}: we had an agreement"
+msgstr "{0}：我们有过约定"
+
+#: PersonIglMail.cs
+msgid "This is about the change of IGL."
+msgstr "是关于更换IGL的事。"
+
+#. Explanation
+#: PersonIglMail.cs PersonMail.cs
+msgid "There is nothing left to answer here."
+msgstr "这里已经没有需要回复的事项了。"
+
+#. Explanation
+#. {0} = until
+#: PersonIglMail.cs
+msgid "I was IGL, and it changed without an agreement. We can settle this until {0}."
+msgstr "我原本是IGL，结果没有任何约定就换人了。{0} 之前我们还能解决这件事。"
+
+#. Explanation
+#. {0} = change.Fee
+#. {0} = wage
+#: PersonIglMail.cs PersonSettlement.cs
+msgid "Agreed: ${0} paid."
+msgstr "已谈妥：已支付 ${0}。"
+
+#. Explanation
+#. {0} = player.Nick
+#. {0} = p.Nick
+#: PersonIglMail.cs PersonSettlement.cs
+msgid "Agreed: {0} is IGL again."
+msgstr "已谈妥：{0} 重任指挥。"
+
+#. Explanation
+#: PersonIglMail.cs PersonMail.cs
+msgid "The deadline has passed."
+msgstr "期限已过。"
+
+#. Button, at most 28 letters
+#: PersonIglMail.cs PersonMail.cs Welcome.cs
+msgid "Not now"
+msgstr "暂时不用"
+
+#. {0} = until
+#. Explanation under an option
+#. {0} = Date(m.Until)
+#: PersonIglMail.cs PersonMail.cs
+msgid "You can still answer until {0}."
+msgstr "{0} 之前仍可回复。"
+
+#: PersonIglMail.cs PersonMail.cs
+msgid "One month's wage"
+msgstr "一个月工资"
+
+#. {0} = wage
+#. {0} = p.Salary
+#. Explanation under an option
+#. {0} = way.Value.Price
+#: PersonIglMail.cs PersonMail.cs
+msgid "${0} now."
+msgstr "现付 ${0}。"
+
+#: PersonIglMail.cs
+msgid "The role back"
+msgstr "归还角色"
+
+#: PersonIglMail.cs
+msgid "I'm IGL again from today."
+msgstr "从今天起我又是IGL了。"
+
+#: PersonIglMail.cs
+msgid "One step of morale comes back."
+msgstr "士气回升一级。"
+
+#. {0} = string.Join(", ", names)
+#: PersonIglMail.cs
+msgid "One step comes back for: {0}."
+msgstr "士气回升一级：{0}。"
+
+#: PersonIglMail.cs
+msgid "I won't sign with you again, and I'd like to leave."
+msgstr "我不会再和你签约了，而且我想离队。"
+
+#. {0} = Date(broke.End)
+#: PersonIglMail.cs
+msgid "I won't talk about a new contract until {0}."
+msgstr "{0} 之前，我不会谈新合同。"
+
+#. {0} = Date(broke.From)
+#: PersonIglMail.cs
+msgid "We had agreed on {0}. You didn't wait."
+msgstr "我们约定的日期是 {0}。你没有等。"
+
+#. {0} = DataPlayers.Get(broke.Agreed)?.Nick
+#: PersonIglMail.cs
+msgid "We had agreed on {0}. You chose somebody else."
+msgstr "我们约定好的人选是 {0}。你却选了别人。"
+
+#. Explanation
+#. {0} = broke.Price, {1} = Date(broke.PriceUntil)
+#. {0} = m.Price, {1} = Date(m.Until)
+#: PersonIglMail.cs PersonMail.cs
+msgid "Agreed: a price of ${0} until {1}."
+msgstr "已谈妥：{1} 之前售价为 ${0}。"
+
+#. Button, at most 28 letters
+#: PersonIglMail.cs PersonMail.cs PersonPage.cs
+msgid "Agree a price"
+msgstr "商定价格"
+
+#. {0} = price, {1} = AgreementDays / Week
+#: PersonIglMail.cs
+msgid "The first bid of ${0} or more is accepted, for {1} weeks."
+msgstr "{1} 周内，首个不低于 ${0} 的报价将被接受。"
+
+#. {0} = end
+#: PersonIglMail.cs
+msgid "Won't sign with you until {0}."
+msgstr "{0} 前不愿与你签约。"
+
+#: PersonIglMail.cs
+msgid "Won't sign with you again."
+msgstr "不会再与你签约。"
+
+#. {0} = since
+#: PersonIglMail.cs
+msgid "You broke an agreement on {0}."
+msgstr "你在 {0} 违背了约定。"
+
+#. {0} = Date(lapsed.Day), {1} = igl.Nick
+#: PersonIglMail.cs
+msgid "Agreement ended on {0}. {1} stays IGL."
+msgstr "约定已于 {0} 结束。{1} 继续担任IGL。"
 
 #. {0} = limit
 #. {0} = _player.TransferCost * PersonNumbers.ClauseLimit
@@ -6173,10 +6969,6 @@ msgstr "轮换位置已兑现 26 周"
 msgid "Helps you once if you miss a deadline"
 msgstr "逾期时可帮你一次"
 
-#: PersonMail.cs PlusLoans.cs PlusPlaces.cs StopSkip.cs
-msgid "Skip stopped"
-msgstr "已停止跳过"
-
 #. {0} = m.Played, {1} = m.Maps, {2} = m.Required
 #: PersonMail.cs
 msgid "Starting place not given: {0} of {1} maps, {2} promised"
@@ -6210,11 +7002,6 @@ msgstr "已定条款：{0}"
 msgid "Transfer request"
 msgstr "转会申请"
 
-#. {0} = GlobalValues.DataTeam.Name
-#: PersonMail.cs PersonSettlement.cs
-msgid "No new contract at {0}"
-msgstr "不会再与 {0} 签新合同"
-
 #. {0} = Date(m.Until)
 #: PersonMail.cs
 msgid "Offer open until {0}."
@@ -6224,10 +7011,6 @@ msgstr "和解提议有效期至 {0}。"
 #: PersonMail.cs
 msgid "${0} now, ${1} a month."
 msgstr "现付 ${0}，之后每月 ${1}。"
-
-#: PersonMail.cs
-msgid "One month's wage"
-msgstr "一个月工资"
 
 #: PersonMail.cs
 msgid "The agreement was a starting place, and I don't have one."
@@ -6296,10 +7079,6 @@ msgid "My release clause would fall to ${0}."
 msgstr "我的解约条款金额会降到 ${0}。"
 
 #: PersonMail.cs
-msgid "The deadline has passed."
-msgstr "期限已过。"
-
-#: PersonMail.cs
 msgid "I won't sign a new contract here."
 msgstr "我不会在这里签新合同了。"
 
@@ -6322,16 +7101,6 @@ msgstr "从那以后，我的月薪将是 ${0}。"
 #: PersonMail.cs
 msgid "My release clause is now ${0}, down from ${1}."
 msgstr "我的解约条款金额现在是 ${0}，原来是 ${1}。"
-
-#. {0} = Date(m.Until)
-#: PersonMail.cs
-msgid "There is something to settle by {0}."
-msgstr "有件事需要在 {0} 之前解决。"
-
-#. {0} = p.Nick, {1} = Date(m.Until)
-#: PersonMail.cs
-msgid "{0}: let's settle this by {1}"
-msgstr "{0}：{1} 之前把这事解决了吧"
 
 #. {0} = p.Nick, {1} = Date(deadline)
 #: PersonMail.cs
@@ -6415,23 +7184,10 @@ msgstr "接下来 {1} 周内出场 {0}% 的地图。"
 msgid "{0}% of the maps by {1}."
 msgstr "{1} 前给到 {0}% 的地图。"
 
-#. {0} = p.Salary
-#. {0} = wage
-#. Explanation under an option
-#. {0} = way.Value.Price
-#: PersonMail.cs
-msgid "${0} now."
-msgstr "现付 ${0}。"
-
 #. {0} = PlusNumbers.StarterMaps
 #: PersonMail.cs
 msgid "{0}% of the maps. Nothing to pay."
 msgstr "出场 {0}% 的地图。无需付款。"
-
-#. {0} = m.Price, {1} = Date(m.Until)
-#: PersonMail.cs
-msgid "Agreed: a price of ${0} until {1}."
-msgstr "已谈妥：{1} 之前售价为 ${0}。"
 
 #. {0} = DataPlayers.Get(m.Mate)?.Nick, {1} = Date(m.Until)
 #: PersonMail.cs
@@ -6448,6 +7204,11 @@ msgstr "已谈妥：轮换，将于 {0} 核查。"
 msgid "Agreed: a starting place, checked on {0}."
 msgstr "已谈妥：首发位置，将于 {0} 核查。"
 
+#. {0} = T("Not now")
+#: PersonMail.cs
+msgid "Your answer: {0}."
+msgstr "你的回复：{0}。"
+
 #. Explanation
 #. {0} = LoanWatch.DateOf(p.Contract.EndDate)
 #: PersonMail.cs
@@ -6459,22 +7220,11 @@ msgstr "已谈妥：合同于 {0} 到期结束。"
 msgid "Keep the contract"
 msgstr "保留现有合同"
 
-#. Button, at most 28 letters
-#: PersonMail.cs Welcome.cs
-msgid "Not now"
-msgstr "暂时不用"
-
 #. Explanation under an option
 #. {0} = LoanWatch.DateOf(p.Contract.EndDate)
 #: PersonMail.cs
 msgid "It ends on {0}, without a new one."
 msgstr "合同于 {0} 结束，之后没有新合同。"
-
-#. Explanation under an option
-#. {0} = Date(m.Until)
-#: PersonMail.cs
-msgid "You can still answer until {0}."
-msgstr "{0} 之前仍可回复。"
 
 #. Button, at most 28 letters
 #: PersonMail.cs
@@ -6593,11 +7343,6 @@ msgstr "其他条款"
 msgid "See the other choices."
 msgstr "查看其他选择。"
 
-#. Button, at most 28 letters
-#: PersonMail.cs
-msgid "Agree a price"
-msgstr "商定价格"
-
 #. Explanation under an option
 #. {0} = price, {1} = p.Nick, {2} = until
 #: PersonMail.cs
@@ -6610,7 +7355,8 @@ msgstr "${0}。{2} 之前，第一个不低于此价格求购 {1} 的报价将�
 msgid "${0} now. Then {1}% of the maps."
 msgstr "现在支付 ${0}。之后出场 {1}% 的地图。"
 
-#: PersonPage.cs
+#. Option in the menu
+#: PersonPage.cs QualityPlus.cs
 msgid "In this career"
 msgstr "本生涯中"
 
@@ -6746,11 +7492,6 @@ msgstr "代任 IGL 的 90 天已结束。现在由 {0} 担任该角色。"
 #: PersonRoles.cs
 msgid "{0}: agreed role, {1}"
 msgstr "{0}：约定角色，{1}"
-
-#. {0} = player.Nick
-#: PersonRoles.cs
-msgid "Make {0} IGL?"
-msgstr "任命 {0} 为 IGL？"
 
 #. {0} = day
 #: PersonRoles.cs
@@ -6909,10 +7650,6 @@ msgstr "只要 {1} 留队，{0} 的工资就保持不变。"
 msgid "Same wage, while {0} stays."
 msgstr "{0} 留队期间，工资不变。"
 
-#: PersonRoles.cs
-msgid "Agree"
-msgstr "同意"
-
 #. {0} = talent.Nick
 #: PersonRoles.cs
 msgid "Rotation, so that {0} starts?"
@@ -6927,7 +7664,7 @@ msgid "For 25% more wage."
 msgstr "工资提高 25% 才行。"
 
 #. Name of a page in the menu, at most 22 letters
-#: PersonSettings.cs
+#: PersonSettings.cs QualityPlus.cs
 msgid "QP Personality"
 msgstr "QP 性格"
 
@@ -6970,6 +7707,26 @@ msgstr "有些人无法挽回"
 msgid "Off: nobody rules out a new contract for good."
 msgstr "关闭时：没有人会永远拒绝新合同。"
 
+#. Option in the menu
+#: PersonSettings.cs
+msgid "After a broken agreement"
+msgstr "违背约定之后"
+
+#. Choice in the options menu, at most 28 letters
+#: PersonSettings.cs
+msgid "Never signs again"
+msgstr "永不再签约"
+
+#. Choice in the options menu, at most 28 letters
+#: PersonSettings.cs
+msgid "12 months"
+msgstr "12个月"
+
+#. Explanation under an option
+#: PersonSettings.cs
+msgid "How long somebody who looks out for the team refuses to sign with you after you break a date."
+msgstr "你违背约定的日期后，顾全团队的人会在多长时间内拒绝与你签约。"
+
 #: PersonSettings.cs
 msgid "Show texts about players"
 msgstr "显示关于选手的文字"
@@ -6985,22 +7742,6 @@ msgstr "QP 性格将暂停。性格和你已了解到的内容仍保留在本生
 #: PersonSettlement.cs
 msgid "Agreed: a loan as a starter."
 msgstr "已谈妥：租借去打首发。"
-
-#. {0} = p.Nick
-#. {0} = player.Nick
-#: PersonSettlement.cs PlusPlaces.cs
-msgid "Promised place settled with {0}"
-msgstr "与 {0} 就承诺位置达成和解"
-
-#. {0} = wage
-#: PersonSettlement.cs
-msgid "Agreed: ${0} paid."
-msgstr "已谈妥：已支付 ${0}。"
-
-#. {0} = p.Nick
-#: PersonSettlement.cs
-msgid "Agreed: {0} is IGL again."
-msgstr "已谈妥：{0} 重任指挥。"
 
 #: PersonSettlement.cs
 msgid "Agreed: rotation."
@@ -7059,6 +7800,169 @@ msgstr "{0}  +{1}  月薪 ${2}"
 #: PersonWindow.cs
 msgid "{0}  ${1} a month"
 msgstr "{0}  月薪 ${1}"
+
+#: PlanBids.cs
+msgid "Payment plans"
+msgstr "分期付款"
+
+#: PlanBids.cs
+msgid "Pay a part of a transfer fee now and the rest over 1 to 3 years. Clubs like cash better, so a plan has to be worth more. Payments leave the transfer budget on the 25th. What you pay now is taken when the player arrives, without another check of the budget, as the game does for every transfer."
+msgstr "现付一部分转会费，其余分 1 到 3 年付清。俱乐部更喜欢全款，所以分期付款必须给得更多。款项在每月 25 日从转会预算中扣除。现付部分在选手到队时扣除，且不会再次检查预算，游戏中的所有转会都是如此。"
+
+#: PlanBids.cs
+msgid "The price is too small for a payment plan."
+msgstr "价格太低，无法分期付款。"
+
+#. {0} = PlanRules.MostPlans
+#: PlanBids.cs
+msgid "You can have {0} plans at once."
+msgstr "最多可同时进行 {0} 个分期付款。"
+
+#: PlanBids.cs
+msgid "Plans need one full month of income first."
+msgstr "需先有一个完整月份的收入，才能分期付款。"
+
+#. {0} = Deal.Money(sums.Value)
+#: PlanBids.cs
+msgid "The club wants a plan that is worth at least the market value, {0}."
+msgstr "该俱乐部要求分期付款的对方估值至少达到市场价格 {0}。"
+
+#: PlanBids.cs
+msgid "This plan is worth too little to them. Offer more, pay more now, or pay over fewer months."
+msgstr "这份分期付款的对方估值太低。请提高报价、增加现付金额，或缩短分期月数。"
+
+#. {0} = Deal.Money(PlanRules.Limit(income, standing.Wages + wages)), {1} = Deal.Money(standing.Monthly + sums.Monthly)
+#: PlanBids.cs
+msgid "You can pay at most {0} a month for plans. This makes {1}."
+msgstr "分期付款每月最多支付 {0}。算上这一笔，每月为 {1}。"
+
+#. {0} = Deal.Money(PlanRules.LeastTotal)
+#: PlanBids.cs PlanDeals.cs
+msgid "Plans start at {0}."
+msgstr "分期付款的价格下限为 {0}。"
+
+#: PlanBids.cs
+msgid "Pay what is late first."
+msgstr "请先付清逾期款项。"
+
+#. {0} = Deal.Money((long)first + monthly)
+#: PlanBids.cs
+msgid "The transfer budget needs {0} for what you pay now and the first payment."
+msgstr "现付部分和首期款项需要转会预算中有 {0}。"
+
+#. {0} = Deal.Money((long)first + monthly), {1} = Deal.Money(Math.Max(0L, MostNow(others)))
+#: PlanBids.cs
+msgid "What you pay now and the first payment need {0}, and all five budgets together have only {1} for them."
+msgstr "现付部分和首期款项需要 {0}，而全部五项预算加起来只能拿出 {1}。"
+
+#. {0} = Deal.Money(first), {1} = months, {2} = Deal.Money(monthly)
+#: PlanBids.cs
+msgid "{0} now, then {1} x {2}"
+msgstr "现付 {0}，之后 {1} x {2}"
+
+#: PlanBids.cs PlanDeals.cs
+msgid "The payment plan could not be saved, so your bid has ended. Nothing is paid."
+msgstr "无法保存分期付款，因此你的报价已终止。未支付任何款项。"
+
+#: PlanBids.cs
+msgid "The payment plan of this bid could not be checked. Nobody has moved."
+msgstr "无法核实此报价的分期付款。无人转会。"
+
+#: PlanBids.cs
+msgid "This bid has a payment plan, and payment plans are off. Switch them on to buy."
+msgstr "此报价含分期付款，而“分期付款”已关闭。开启后才能买入。"
+
+#: PlanBids.cs
+msgid "This bid has a payment plan, and Quality Plus is off in this career. Switch it on to buy."
+msgstr "此报价带有分期付款计划，而本生涯未开启 Quality Plus。开启后才能买入。"
+
+#: PlanBids.cs
+msgid "This bid has a payment plan, and Quality Plus or QP Contracts is off. Switch them on to buy."
+msgstr "此报价含分期付款，而 Quality Plus 或 QP Contracts 已关闭。开启后才能买入。"
+
+#: PlanBids.cs
+msgid "This bid has a payment plan. Switch on Buying a core to buy."
+msgstr "此报价含分期付款。开启“收购核心阵容”后才能买入。"
+
+#: PlanBids.cs
+msgid "This isn't the bid the payment plan was made for. Nobody has moved."
+msgstr "这不是订立该分期付款时对应的报价。无人转会。"
+
+#: PlanBids.cs
+msgid "Your bid with a payment plan has ended, because Quality can't look after the payments now. Nobody moves and nothing is paid."
+msgstr "你的分期付款报价已终止，因为 Quality 现在无法管理这些款项。无人转会，也不支付任何款项。"
+
+#. {0} = Deal.Money(plan.Total), {1} = Words(plan.First, plan.Months, plan.Monthly)
+#: PlanDeals.cs
+msgid "You offered {0} with a payment plan: {1}."
+msgstr "你以分期付款方式报价 {0}：{1}。"
+
+#: PlanDeals.cs
+msgid "The price they name is for cash."
+msgstr "对方开出的是全款价格。"
+
+#. {0} = Deal.Money(plan.First), {1} = plan.Months, {2} = Deal.Money(plan.Monthly), {3} = plan.Next!.Value
+#: PlanDeals.cs
+msgid "You paid {0} now. The first of {1} payments of {2} is due on {3}."
+msgstr "你已现付 {0}。分期共 {1} 期、每期 {2}，首期应于 {3} 支付。"
+
+#. {0} = plan.Months, {1} = Deal.Money(plan.Monthly), {2} = plan.Next!.Value
+#: PlanDeals.cs
+msgid "Your payment plan has begun. The first of {0} payments of {1} is due on {2}."
+msgstr "分期付款已开始。共 {0} 期、每期 {1}，首期应于 {2} 支付。"
+
+#: PlanDeals.cs
+msgid "Part now"
+msgstr "现付比例"
+
+#. {0} = draft.Months
+#: PlanDeals.cs
+msgid "Each month, {0} x"
+msgstr "每月，{0} x"
+
+#: PlanDeals.cs
+msgid "Worth to them"
+msgstr "对方估值"
+
+#. {0} = Deal.Money(price)
+#: PlanDeals.cs
+msgid "That is at least the {0} they want in cash."
+msgstr "这不低于对方要求的全款价 {0}。"
+
+#: PlanDeals.cs
+msgid "Cash"
+msgstr "全款"
+
+#: PlanDeals.cs
+msgid "More now"
+msgstr "多现付"
+
+#: PlanDeals.cs
+msgid "Shorter"
+msgstr "缩短期限"
+
+#: PlanDeals.cs
+msgid "Higher total"
+msgstr "提高总额"
+
+#. {0} = Deal.Money(card.First)
+#: PlanDeals.cs
+msgid "{0} now"
+msgstr "现付 {0}"
+
+#: PlanDeals.cs
+msgid "nothing later"
+msgstr "之后无需再付"
+
+#. {0} = card.Months, {1} = Deal.Money(card.Monthly)
+#: PlanDeals.cs
+msgid "{0} x {1}"
+msgstr "{0} x {1}"
+
+#. {0} = Deal.Money(card.Total)
+#: PlanDeals.cs
+msgid "Total {0}"
+msgstr "总额 {0}"
 
 #. {0} = player.Nick
 #: PlusBids.cs
@@ -7506,11 +8410,6 @@ msgstr "你从运营预算支付 ${0}。每份合同只能用一次。"
 msgid "That is one month's wage, or what the lower place would have cost for the months left if that is more."
 msgstr "金额为一个月工资；若当初只承诺较低位置时剩余月份需多付的工资更高，则按后者计算。"
 
-#. Button, at most 28 letters
-#: PlusPlaces.cs
-msgid "Pay"
-msgstr "支付"
-
 #: PlusPlaces.cs
 msgid "The operating budget can't pay this."
 msgstr "运营预算付不起这笔钱。"
@@ -7572,6 +8471,7 @@ msgstr "{0} 的夺冠奖金，{1}"
 msgid "{0} won. Title bonuses paid: ${1}."
 msgstr "{0} 夺冠。已支付夺冠奖金：${1}。"
 
+#. Title of a window
 #: QualityPlus.cs
 msgid "Quality Plus"
 msgstr "Quality Plus"
@@ -7585,6 +8485,11 @@ msgstr "设置"
 #: QualityPlus.cs
 msgid "Quality Plus changes how a career plays. Choose the parts you want on their own pages."
 msgstr "Quality Plus 会改变生涯的玩法。请在各自的页面上选择想要的部分。"
+
+#. Explanation
+#: QualityPlus.cs
+msgid "Each career asks you once whether to use it."
+msgstr "每个生涯只会询问你一次是否使用它。"
 
 #. Name of a page in the menu, at most 22 letters
 #: QualityPlus.cs
@@ -7614,15 +8519,45 @@ msgstr "由于发生错误，Quality Plus 在你重启游戏前保持关闭。�
 msgid "Quality Plus is off until you restart the game. A game function it needs is unavailable. Your data is safe."
 msgstr "Quality Plus 在你重启游戏前保持关闭。它所需的某项游戏功能不可用。你的数据是安全的。"
 
-#. Explanation
+#. Heading
 #: QualityPlus.cs
-msgid "From today, new contracts can have extra terms. Contracts you already have stay as they are."
-msgstr "从今天起，新合同可以带附加条款。已有的合同保持不变。"
+msgid "Use Quality Plus in this career?"
+msgstr "要在本生涯中使用 Quality Plus 吗？"
+
+#. Explanation
+#. {0} = parts
+#: QualityPlus.cs
+msgid "It changes how a career plays. On in your settings: {0}"
+msgstr "它会改变生涯的玩法。你在设置中已开启：{0}"
+
+#: QualityPlus.cs
+msgid "This save is a copy of a career that uses Quality Plus."
+msgstr "此存档是一个使用 Quality Plus 的生涯的副本。"
 
 #. Explanation
 #: QualityPlus.cs
-msgid "Choose the terms you want to offer on the page QP Contracts."
-msgstr "请在“QP 合同”页面选择你想提供的条款。"
+msgid "This career already has something from Quality Plus. If you choose \"Not here\":"
+msgstr "本生涯已经有来自 Quality Plus 的内容。如果你选择“此处不用”："
+
+#. Explanation
+#. {0} = Deal.Money(owed)
+#: QualityPlus.cs
+msgid "{0} is still owed for payment plans. Payments wait."
+msgstr "分期付款计划尚欠 {0}。付款暂停。"
+
+#. Explanation
+#: QualityPlus.cs
+msgid "Your answer counts only for this career. You can change it in the settings under Quality Plus."
+msgstr "你的回答仅对本生涯有效。你可以在设置的 Quality Plus 下更改。"
+
+#. Button, at most 28 letters
+#: QualityPlus.cs
+msgid "Use it here"
+msgstr "在此使用"
+
+#: QualityPlus.cs
+msgid "Not here"
+msgstr "此处不用"
 
 #. Explanation
 #. {0} = count
@@ -7643,6 +8578,16 @@ msgid "1 loan has an option to buy. It is over if the loan ends while this is of
 msgid_plural "{0} loans have an option to buy. An option is over if the loan ends while this is off, or if its fee isn't paid within 2 days of the loan's first day."
 msgstr[0] "有 {0} 笔租借带买断选项。若租借在此功能关闭期间结束，或费用未在租借第一天起 2 天内支付，买断选项即作废。"
 
+#. Explanation
+#: QualityPlus.cs
+msgid "From today, new contracts can have extra terms. Contracts you already have stay as they are."
+msgstr "从今天起，新合同可以带附加条款。已有的合同保持不变。"
+
+#. Explanation
+#: QualityPlus.cs
+msgid "Choose the terms you want to offer on the page QP Contracts."
+msgstr "请在“QP 合同”页面选择你想提供的条款。"
+
 #. Button, at most 28 letters
 #: QualityPlus.cs
 msgid "Switch on"
@@ -7652,6 +8597,22 @@ msgstr "开启"
 #: QualityPlus.cs
 msgid "Switch off"
 msgstr "关闭"
+
+#: PreMatchCard.cs
+msgid "Not scouted"
+msgstr "未侦察"
+
+#. {0} = r.Played
+#: PreMatchCard.cs
+msgid "on 1 map"
+msgid_plural "on {0} maps"
+msgstr[0] "共 {0} 张地图"
+
+#. {0} = unknown
+#: PreMatchCard.cs
+msgid "1 more map is not scouted"
+msgid_plural "{0} more maps are not scouted"
+msgstr[0] "另有 {0} 张地图未侦察"
 
 #. Explanation
 #: Roster.cs
@@ -7856,10 +8817,6 @@ msgid "Middle East and North Africa (MENA)"
 msgstr "中东和北非（MENA）"
 
 #: ScoutWishes.cs
-msgid "Other"
-msgstr "其他"
-
-#: ScoutWishes.cs
 msgid "In-game leader"
 msgstr "指挥"
 
@@ -7907,6 +8864,51 @@ msgstr "最高年龄"
 msgid "Roles. One of them is enough. Leave them all off for every role."
 msgstr "符合任一所选角色即可。全部关闭表示不限角色。"
 
+#. Name of a page in the menu, at most 22 letters
+#: ShopShortcuts.cs
+msgid "Shop"
+msgstr "商店"
+
+#. Option in the menu
+#: ShopShortcuts.cs
+msgid "Best unlocked button"
+msgstr "“已解锁最佳”按钮"
+
+#. Explanation under an option
+#: ShopShortcuts.cs
+msgid "Fill the cart with better gear and see what it replaces. Nothing is bought until you press Purchase."
+msgstr "将更好的外设放入购物车，并查看会替换掉什么。按下“购买”之前不会买下任何东西。"
+
+#. Option in the menu
+#: ShopShortcuts.cs
+msgid "Open categories at the best page"
+msgstr "打开分类时直达最佳商品页"
+
+#. Explanation under an option
+#: ShopShortcuts.cs
+msgid "Start on the page of the best unlocked item. All and Favorites stay as they are."
+msgstr "从已解锁的最佳商品所在页开始显示。“全部”和“收藏”保持不变。"
+
+#. Option in the menu
+#: ShopShortcuts.cs
+msgid "Auto-install from the start"
+msgstr "默认开启自动安装"
+
+#. Explanation under an option
+#: ShopShortcuts.cs
+msgid "Tick items you add by hand if their level is higher than what you have installed. You can still untick them."
+msgstr "手动添加的商品如果等级高于已安装的，就为其勾选“自动安装”。你仍可取消勾选。"
+
+#. Option in the menu
+#: ShopShortcuts.cs
+msgid "Ask after a new basecamp"
+msgstr "换新基地后询问"
+
+#. Explanation under an option
+#: ShopShortcuts.cs
+msgid "Offer to show better gear when a new basecamp unlocks it."
+msgstr "新基地解锁更好的外设时，询问你是否查看。"
+
 #: StatFilters.cs
 msgid "Majors and tier 1"
 msgstr "Major 和 1 级"
@@ -7935,7 +8937,7 @@ msgstr "过去 6 个月"
 msgid "LAN and online"
 msgstr "线下和线上"
 
-#: StatFilters.cs
+#: StatFilters.cs TournamentEndCard.cs
 msgid "LAN"
 msgstr "线下赛"
 
@@ -8107,6 +9109,23 @@ msgstr[0] "这里有选手的地图数不足 {0} 张，因此这些数据的参�
 #: StatisticsPage.cs
 msgid "Search for a player"
 msgstr "搜索选手"
+
+#. {0} = share.PrRating
+#: StickerCard.cs
+msgid "PR {0}"
+msgstr "PR {0}"
+
+#: StickerCard.cs
+msgid "From the final sale"
+msgstr "最终销售所得"
+
+#: StickerCard.cs
+msgid "In the first month"
+msgstr "首月所得"
+
+#: StickerCard.cs
+msgid "Earned in total"
+msgstr "累计收入"
 
 #. Title of a window
 #: StopSkip.cs
@@ -8500,7 +9519,7 @@ msgstr[0] "{1} 个月中有 {0} 个月"
 msgid "{0} so far"
 msgstr "截至目前 {0}"
 
-#: TeamPage.cs
+#: TeamPage.cs TournamentEndCard.cs
 msgid "World rank"
 msgstr "世界排名"
 
@@ -8630,6 +9649,43 @@ msgstr "对手"
 #: TopPlayerCards.cs
 msgid "Kills and deaths"
 msgstr "击杀和死亡"
+
+#: TournamentEndCard.cs
+msgid "4th"
+msgstr "第4名"
+
+#. {0} = count
+#: TournamentEndCard.cs
+msgid "of 1 team"
+msgid_plural "of {0} teams"
+msgstr[0] "共 {0} 支战队"
+
+#: TournamentEndCard.cs
+msgid "Wins–losses"
+msgstr "胜–负"
+
+#: TournamentEndCard.cs
+msgid "No prize money"
+msgstr "无奖金"
+
+#: TournamentEndCard.cs
+msgid "ERS points"
+msgstr "ERS 积分"
+
+#: TournamentEndCard.cs
+msgid "Runner-up"
+msgstr "亚军"
+
+#. {0} = count
+#: TournamentEndCard.cs
+msgid "1 place with prize money"
+msgid_plural "{0} places with prize money"
+msgstr[0] "有奖金的名次：{0} 个"
+
+#. {0} = amount
+#: TournamentEndCard.cs
+msgid "{0} each"
+msgstr "各 {0}"
 
 #. Explanation
 #: Tournaments.cs
@@ -9897,11 +10953,6 @@ msgstr "自己选择"
 #: Welcome.cs
 msgid "Opens Quality's options."
 msgstr "打开 Quality 的选项。"
-
-#. Option in the menu
-#: Welcome.cs
-msgid "Leave it as it is"
-msgstr "保持现状"
 
 #. Button, at most 28 letters
 #: Welcome.cs

@@ -29,6 +29,7 @@ GameEvents.TournamentFinished += tournament =>
 | Event | When |
 |---|---|
 | `CareerOpened` | A career is open and ready, loaded or new. Not raised again after watching a match |
+| `MatchStarting` | A match of your main team is about to be played: skipped, with the quick result, or watched. Not for a walkover |
 | `MatchFinished` | A match has its final result, for any team |
 | `Signed` | A contract starts at any club: a signing, renewal, loan, or return from one. `From` is null for someone without a team |
 | `Left` | Someone leaves any club without a new one: the contract ran out, they were released, or they retired. `Reason` says which |
@@ -45,7 +46,7 @@ What they don't cover:
 - **`Injured`**: the academy, other clubs, recovery and vacations. The game injures nobody while the main team is playing a tournament.
 - **`TournamentFinished`**: qualifiers. `FinalList` only has the places that win a prize.
 
-These four hooks are attached when a mod listens. Events wait while a scene is loading. When a different career opens, queued events from the old career are dropped. `TournamentFinished` is only raised when the tournament first enters the finished state.
+The hooks for these four and for `MatchStarting` are attached when a mod listens. Events wait while a scene is loading. When a different career opens, queued events from the old career are dropped. `TournamentFinished` is only raised when the tournament first enters the finished state.
 
 To act before or after each day, use [`DayAdvance`](prompts). That also covers a new month, a new season and the ranking, which the game works out several times a day:
 
@@ -58,7 +59,9 @@ DayAdvance.After("my.mod.id", () =>
 
 Events arrive on the next frame, on the main thread, when the game has finished with them. It is safe to change things then. Any events your handler causes wait for the following frame. A day can finish many matches, so keep `MatchFinished` quick.
 
-One event runs sooner. `GameEvents.ContractStarted` runs inside the signing, before a save in the same frame. It can run on the day thread. Only update your own records there. `PreviousStart` and `PreviousOfferId` describe the old contract. On a loan return, `IsLoanReturn` is true and `From` can be empty. After subscribing to `Left` and `Retired`, check `GameEvents.CanTrackContracts` to see if the hooks for contracts, days and saving are in place.
+Two events run sooner. `GameEvents.MatchStarting` runs once per series in the open career, before the first map. Resuming a match doesn't raise it again. Restoring a save from before the match gives it a fresh start. Listen to this event to read who plays. Quality takes a foreign hook on the game's match functions for a mod that changes results and stops counting wins.
+
+`GameEvents.ContractStarted` runs inside the signing, before a save in the same frame. Both can run on the day thread. Only update your own records there. `PreviousStart` and `PreviousOfferId` describe the old contract. On a loan return, `IsLoanReturn` is true and `From` can be empty. After subscribing to `Left` and `Retired`, check `GameEvents.CanTrackContracts` to see if the hooks for contracts, days and saving are in place.
 
 ## Keep data with each career
 

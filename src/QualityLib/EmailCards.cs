@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using HarmonyLib;
 using UnityEngine;
 
@@ -39,7 +40,9 @@ public static class EmailCards
     private static readonly HashSet<(string, string)> Failed = new();
     private static readonly EmailCardHost Host = new("QualityEmailCard");
     private static (EmailView View, DataEmail Email, Kept Card)? _open;
-    private static bool _waiting, _hidden;
+    private static readonly Dictionary<(string ModId, string Name), Func<EmailCard, bool>> Questions = new();
+    private static bool _waiting, _hidden, _warned;
+    private static int _unanswered;
 
     /// <summary>Says how a kind of card is drawn. Call it when your mod loads.</summary>
     /// <param name="name">Is saved with each email, so don't change it later.</param>
@@ -62,6 +65,51 @@ public static class EmailCards
     {
         Register(modId, name, draw);
         Fitting[(modId, name)] = fits;
+    }
+
+    /// <summary>
+    /// Says which emails with this card still need an answer. They are shown like the game's own that do: under "To answer" on the new Mail
+    /// page, in the number beside Mail, with the ribbon on the game's page and, until they are read, as a bubble left of the date. They never
+    /// hold up the day. To stop a skip, use
+    /// <see cref="DayAdvance.Before"/>. Call <see cref="Refresh"/> after an answer.
+    /// </summary>
+    /// <param name="name">The one you registered.</param>
+    /// <param name="isOpen">Asked often, on the main thread. It must only decide.</param>
+    public static void RegisterQuestion(string modId, string name, Func<EmailCard, bool> isOpen)
+    {
+        Plugin.Need(Mark("emails to answer"), typeof(QuestionRowPatch), typeof(EmailBubblePatch));
+        if (Questions.Count == 0) DayAdvance.After(Plugin.Id, CountQuestions);
+        Questions[(modId, name)] = isOpen;
+    }
+
+    internal static bool NeedsAnswer(DataEmail email) => Questions.Count > 0 && GameEvents.IsCareerOpen
+        && LibraryData.Now.EmailCards.TryGetValue(KeyOf(email), out var card) && IsOpen(email, card);
+
+    /// <summary>The emails of mods that need an answer, oldest first.</summary>
+    internal static List<DataEmail> Unanswered()
+    {
+        if (Questions.Count == 0 || !GameEvents.IsCareerOpen || !LibraryData.Now.EmailCards.Values.Any(c => Questions.ContainsKey((c.ModId, c.Name)))) return new();
+        return DataEmails.Emails.Snapshot().Where(e => e != null && NeedsAnswer(e)).ToList();
+    }
+
+    private static bool IsOpen(DataEmail email, Kept card)
+    {
+        if (!Questions.TryGetValue((card.ModId, card.Name), out var isOpen)) return false;
+        try { return isOpen(new(email, card.Data)); }
+        catch (Exception e)
+        {
+            if (!_warned) Plugin.Logger.LogError($"{card.ModId}: could not tell whether an email with the card \"{card.Name}\" needs an answer: {e}");
+            _warned = true;
+            return false;
+        }
+    }
+
+    /// <summary>The time to answer can run out without any email changing.</summary>
+    private static void CountQuestions()
+    {
+        var open = Unanswered().Count;
+        if (open != _unanswered) DataEmails.OnChanged?.Invoke();
+        _unanswered = open;
     }
 
     /// <summary>Like <see cref="Emails.Send"/>, with a card.</summary>
@@ -98,10 +146,23 @@ public static class EmailCards
         foreach (var gone in cards.Keys.Where(key => !there.Contains(key)).ToList()) cards.Remove(gone);
     }
 
-    /// <summary>Draws the card of the open email again, after an option changed.</summary>
-    public static void Refresh() => Ui.Safely("the card in an email", Draw);
+    /// <summary>Draws the card of the open email again, after an option changed or the player answered.</summary>
+    public static void Refresh() => Ui.Safely("the card in an email", () =>
+    {
+        // Everything of the game that counts or lists emails listens to this.
+        if (Questions.Count > 0 && GameEvents.IsCareerOpen) DataEmails.OnChanged?.Invoke();
+        Draw();
+    });
 
-    /// <summary>Emails have no id. The game saves both of these and never changes them.</summary>
+    private static int _queued;
+
+    /// <summary>
+    /// The same, once, as soon as the game has finished what it is doing and no day is passing. For a change you notice while the game is still in the
+    /// middle of it. Can be called from any thread.
+    /// </summary>
+    public static void QueueRefresh() => Interlocked.Exchange(ref _queued, 1);
+
+    /// <summary>Emails have no id.The game saves both of these and never changes them.</summary>
     internal static string KeyOf(DataEmail email) => $"{email.Date.Ticks} {email.Subject}";
 
     internal static void Shown(EmailView view, DataEmail? email) => Ui.Safely("the card in an email", () =>
@@ -135,10 +196,22 @@ public static class EmailCards
     /// <summary>Runs every frame.</summary>
     internal static void Tick()
     {
+        // The day thread can add emails, so nobody may count them before it is done.
+        if (Volatile.Read(ref _queued) != 0 && CalendarController.Instance is not { IsDayInProgress: true } && Interlocked.Exchange(ref _queued, 0) != 0) Refresh();
         if (_open != null && (_waiting || Host.HasChanged())) Draw();
     }
 
+    /// <summary>Whether a card is on the screen in place of this email's letter.</summary>
+    internal static bool ReplacesLetterOf(DataEmail email) => _hidden && Host.IsShown && _open?.Email.Pointer == email.Pointer;
+
     private static void Draw()
+    {
+        DrawCard();
+        // A report's card below this one depends on it. While the email is still hidden, both are drawn later.
+        if (_open is var (_, email, _) && !_waiting) ReportEmails.CardChanged(email);
+    }
+
+    private static void DrawCard()
     {
         if (_open is not var (view, email, card)) return;
         if (view == null) { Forget(); return; }
@@ -184,4 +257,22 @@ public static class EmailCards
 internal static class EmailCardPatch
 {
     private static void Postfix(EmailView __instance, DataEmail? email) => EmailCards.Shown(__instance, email);
+}
+
+/// <summary>The game gives every email that waits for an answer the same ribbon in its list.</summary>
+[HarmonyPatch(typeof(EmailRow), nameof(EmailRow.Init))]
+internal static class QuestionRowPatch
+{
+    internal const int ToAnswer = 1;
+
+    private static void Postfix(EmailRow __instance, DataEmail? email)
+    {
+        try
+        {
+            if (email == null || !EmailCards.NeedsAnswer(email)) return;
+            var icons = __instance._icons;
+            for (var i = 0; i < icons.Length; i++) if (icons[i] != null) icons[i].SetActive(i == ToAnswer);
+        }
+        catch (Exception e) { MailFacts.Warn(e); }
+    }
 }

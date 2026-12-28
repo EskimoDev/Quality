@@ -22,6 +22,7 @@ internal static partial class PlusCharacter
     internal static CoreAnswer JoinsCore(DataPlayer player, DataTeam seller, int together)
     {
         if (Cheats.AreOffersAccepted) return new(true, false, 0, "");
+        if (PersonCharacter.Refuses(player.Id)) return new(false, true, 0, PersonCharacter.WontSign(player), T("won't sign with you"));
         if (!Joins(player, null, together >= CoreNumbers.Together).Yes)
             return new(false, together >= CoreNumbers.Together, 0, T($"{player.Nick} doesn't want to join a club of our rank: {GlobalValues.DataTeam.ERS:N0} ranking points against {seller.ERS:N0}."), T("too few points"));
         if (PersonCharacter.Trait(player.Id, PersonTrait.Roots) <= 0) return new(true, false, 0, "");

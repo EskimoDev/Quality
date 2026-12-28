@@ -48,6 +48,10 @@ internal static partial class PersonCharacter
 
         // Keep optional sections across saves.
         [JsonExtensionData] public Dictionary<string, JsonElement> Other { get; set; } = new();
+        /// <summary>The ones about IGL changes, once this part is on. Written back into Other with each save.</summary>
+        internal Sections? Sections;
+        /// <summary>The career went on without this file since it was written.</summary>
+        internal bool Unseen;
 
         internal bool Valid(int today) => Format == PersonCharacter.Format && Rule is >= 1 and <= PersonNumbers.Rule && Start > 0 && Start <= today
             && Usual is { Length: 0 or 24 } && Usual.All(double.IsFinite) && Enumerable.Range(0, Usual.Length / 3).All(i => Usual[3 * i + 2] > 0)
@@ -103,7 +107,7 @@ internal static partial class PersonCharacter
                     if (!book.Valid(Today)) throw new JsonException("Invalid character record.");
                     // Days without Quality, after an error or with a failed write. Nothing was counted, so they are a pause.
                     if (format == Format && book.Saved < Today)
-                        (book.Paused, book.Outdated) = (true, book.Outdated || Today - book.Saved > PlusNumbers.CountedDays);
+                        (book.Paused, book.Unseen, book.Outdated) = (true, true, book.Outdated || Today - book.Saved > PlusNumbers.CountedDays);
                     return new() { Book = book };
                 }
                 throw new JsonException("Incomplete character record.");
@@ -121,12 +125,16 @@ internal static partial class PersonCharacter
             lock (Gate)
             {
                 (value.Book!.Saved, value.Book.World) = (Today, GlobalValues.WorldSeed);
+                KeepSections(value.Book);
                 writer.WriteRawValue(JsonSerializer.SerializeToUtf8Bytes(value.Book), skipInputValidation: true);
             }
         }
     }
 
     private static bool Exists => File.Exists(Path.Combine(BackupStorage.GetSlotPath(SlotController.CurrentSlot), "Mods", Id + ".json"));
+
+    /// <summary>Whether the open career already has characters, also while they rest.</summary>
+    internal static bool IsKept { get { lock (Gate) return GameEvents.IsCareerOpen && Exists && !Data.Value.OtherCareer; } }
 
     /// <param name="starts">Whether a career without a record gets one.</param>
     private static Book? Open(bool starts = true)

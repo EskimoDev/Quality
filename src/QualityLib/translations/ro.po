@@ -419,6 +419,10 @@ msgstr "începutul zilei"
 msgid "cards in emails"
 msgstr "cardurile din email-uri"
 
+#: EmailCards.cs
+msgid "emails to answer"
+msgstr "email-uri care așteaptă răspuns"
+
 #: Emails.cs
 msgid "emails"
 msgstr "email-uri"
@@ -559,6 +563,10 @@ msgstr "evenimente de accidentare pentru mod-uri"
 #: GameEvents.cs
 msgid "tournament events for mods"
 msgstr "evenimente de turneu pentru mod-uri"
+
+#: GameEvents.cs Plugin.cs
+msgid "match events for mods"
+msgstr "evenimente de meci pentru mod-uri"
 
 #: GamePages.cs
 msgid "Home"
@@ -1314,6 +1322,10 @@ msgid "binding transfer prices"
 msgstr "prețuri de transfer obligatorii"
 
 #: Negotiations.cs
+msgid "bids that count as another sum"
+msgstr "oferte care contează ca altă sumă"
+
+#: Negotiations.cs
 msgid "sponsors always sign"
 msgstr "sponsorii semnează mereu"
 
@@ -1340,6 +1352,10 @@ msgstr "oferte pe o pagină proprie"
 #: Offers.cs
 msgid "transfers and contracts"
 msgstr "transferuri și contracte"
+
+#: Offers.cs
+msgid "bids with a fee"
+msgstr "oferte cu taxă"
 
 #: Offers.cs
 msgid "answers to your bids"
@@ -1490,10 +1506,6 @@ msgid "hotkeys and screen buttons"
 msgstr "taste rapide și butoane pe ecran"
 
 #: Plugin.cs
-msgid "match events for mods"
-msgstr "evenimente de meci pentru mod-uri"
-
-#: Plugin.cs
 msgid "signing events for mods"
 msgstr "evenimente de semnare pentru mod-uri"
 
@@ -1574,6 +1586,10 @@ msgstr "Copiat. Acum îl poți lipi."
 msgid "RATING {0}"
 msgstr "RATING {0}"
 
+#: ReportEmails.cs
+msgid "the cards in the game's report emails"
+msgstr "cardurile din email-urile cu rapoarte ale jocului"
+
 #: RetiringNotice.cs
 msgid "the line about players who retire"
 msgstr "linia despre jucătorii care se retrag"
@@ -1590,6 +1606,10 @@ msgstr "Și-a anunțat retragerea"
 #: RosterBuyouts.cs
 msgid "roster buyouts"
 msgstr "cumpărările de lot"
+
+#: RosterBuyouts.cs
+msgid "The payment could not be checked. Nobody has moved."
+msgstr "Plata nu a putut fi verificată. Nimeni nu s-a mutat."
 
 #: ScoutReports.cs
 msgid "what the scout reports on"
@@ -1610,6 +1630,112 @@ msgstr "magazin gratuit"
 #: Shop.cs
 msgid "unlocking the shop"
 msgstr "deblocarea magazinului"
+
+#: Shop.cs
+msgid "shop shortcuts"
+msgstr "scurtături în magazin"
+
+#: Shop.cs
+msgid "shop categories"
+msgstr "categoriile magazinului"
+
+#: Shop.cs
+msgid "auto-install in the shop"
+msgstr "instalarea automată în magazin"
+
+#: Shop.cs
+msgid "basecamp offers"
+msgstr "oferte la basecamp nou"
+
+#: ShopCart.cs
+msgid "Nothing better is unlocked."
+msgstr "Nu este deblocat nimic mai bun."
+
+#: ShopCart.cs
+msgid "Best unlocked"
+msgstr "Top deblocate"
+
+#: ShopOffer.cs
+msgid "NEW BASECAMP"
+msgstr "BASECAMP NOU"
+
+#. {0} = count
+#: ShopOffer.cs
+msgid "Better items for 1 category"
+msgid_plural "Better items for {0} categories"
+msgstr[0] "Articole mai bune pentru {0} categorie"
+msgstr[1] "Articole mai bune pentru {0} categorii"
+msgstr[2] "Articole mai bune pentru {0} de categorii"
+
+#. {0} = count
+#: ShopOffer.cs
+msgid "One item"
+msgid_plural "All {0} items"
+msgstr[0] "{0} articol"
+msgstr[1] "Toate: {0} articole"
+msgstr[2] "Toate cele {0}"
+
+#: ShopOffer.cs
+msgid "Nothing is bought until you press Purchase."
+msgstr "Nimic nu se cumpără până nu apeși „Cumpără”."
+
+#: ShopOffer.cs
+msgid "Ask after every new basecamp"
+msgstr "Întreabă după fiecare basecamp nou"
+
+#: ShopOffer.cs
+msgid "Show items"
+msgstr "Arată articolele"
+
+#: ShopOffer.cs
+msgid "Not now"
+msgstr "Nu acum"
+
+#. {0} = CreatorDataEmails.Emails.ShopItemModel(old)
+#: ShopOrder.cs
+msgid "replaces {0}"
+msgstr "înlocuiește: {0}"
+
+#: ShopOrder.cs
+msgid "Auto-install all"
+msgstr "Instalare automată: tot"
+
+#. {0} = count
+#: ShopOrder.cs
+msgid "1 item"
+msgid_plural "{0} items"
+msgstr[0] "{0} articol"
+msgstr[1] "{0} articole"
+msgstr[2] "{0} de articole"
+
+#. {0} = Names(plan.Installed)
+#: ShopOrder.cs
+msgid "Already the best you can use: {0}"
+msgstr "Ai deja cele mai bune pe care le poți folosi: {0}"
+
+#. {0} = Names(plan.Owned)
+#: ShopOrder.cs
+msgid "Already owned, not installed: {0}"
+msgstr "Le ai deja, dar nu sunt instalate: {0}"
+
+#. {0} = Money(budget)
+#: ShopOrder.cs
+msgid "Operating budget: {0}"
+msgstr "Bugetul operațional: {0}"
+
+#. {0} = Money((long)budget - total)
+#: ShopOrder.cs
+msgid "Left afterwards: {0}"
+msgstr "Rămas după cumpărare: {0}"
+
+#. {0} = Money((long)total - budget)
+#: ShopOrder.cs
+msgid "{0} short"
+msgstr "Lipsă: {0}"
+
+#: ShopOrder.cs
+msgid "Fit to budget"
+msgstr "Încadrează în buget"
 
 #: Skips.cs
 msgid "someone"

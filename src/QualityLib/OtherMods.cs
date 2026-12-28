@@ -24,6 +24,12 @@ public static class OtherMods
         return line?[(key.Length + 2)..].Trim();
     }
 
+    /// <summary>
+    /// True if another mod has replaced this game function with code of its own, outside Harmony. A hook on it too would crash the game, so leave it
+    /// alone. The log then says that <paramref name="part"/> is off.
+    /// </summary>
+    public static bool HasReplaced(System.Reflection.MethodBase method, string part) => Hooks.IsTaken(method, part);
+
     /// <summary>What the player knows a mod by: the title of its menu page, or else its plugin name.</summary>
     internal static string NameOf(string id) => ModMenu.Pages.Find(p => p.ModId == id)?.Title
         ?? (IL2CPPChainloader.Instance.Plugins.TryGetValue(id, out var mod) ? mod.Metadata.Name : id);

@@ -213,14 +213,19 @@ internal static class PersonMatterTests
         Lean(first, 3, 1);
         Lean(other, 3, 0);
         var before = PlusPlaceTests.Mails(PersonMailTests.Notice);
-        team.SetIGL(other.Id);
-        DayAdvance.HasBegun();
-        Same(before + 1, PlusPlaceTests.Mails(PersonMailTests.Notice), "no notice about the tick");
+        // A change starts no such notice any more. One from 0.20 still ends by its old rule.
+        void Open(string otherwise)
+        {
+            team.SetIGL(other.Id);
+            DayAdvance.HasBegun();
+            var club = Ask("PersonCharacter", "Here", Ask("PersonCharacter", "get_Current"));
+            Ask("PersonCharacter", "Begin", first, Ask("PersonCharacter", "Queue", club, first, Choice("PersonCharacter+Cause", "Role")) ?? throw new TestFailed(otherwise));
+        }
+        Open("another matter is open already");
         team.SetIGL(first.Id);
         PlusPlaceTests.Days(8);
-        team.SetIGL(other.Id);
-        DayAdvance.HasBegun();
-        Same(before + 2, PlusPlaceTests.Mails(PersonMailTests.Notice), "giving the role back didn't close the matter");
+        Open("giving the role back didn't close the matter");
+        Same(before + 2, PlusPlaceTests.Mails(PersonMailTests.Notice), "notices about the role");
         DataFinances.Club.OperationalBudget = 1000000;
         SaveNow();
         var key = Key(first);

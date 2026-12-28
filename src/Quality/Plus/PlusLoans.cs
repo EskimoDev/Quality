@@ -156,6 +156,9 @@ internal static class PlusLoans
         _draft = null;
     }
 
+    /// <summary>Whether an option to buy is chosen for your bid. Without a price the club names one, so it always comes to a fee.</summary>
+    internal static bool WantsOption(Deal deal) => IsOn && deal.IsLoan && !deal.IsSelling && _draft is { Yes: true } draft && draft.Form == deal.Form;
+
     /// <summary>The rows on the page for an offer.</summary>
     internal static void AddRows(Deal deal, List<(string Label, Action<RectTransform, float> Draw)> fields)
     {
@@ -331,6 +334,11 @@ internal static class PlusLoans
     internal static void AskToBuy(DataPlayer player, Action? after = null)
     {
         if (Open(player) is not var (terms, end) || DataTeams.Get(player.TeamId) is not { } team) return;
+        if (PersonCharacter.Refuses(player.Id))
+        {
+            Messages.Show(PersonCharacter.WontSign(player));
+            return;
+        }
         var price = terms.Option.Price;
         ModMenu.Open(ModMenu.Window(Plugin.Id, T("Option to buy")).Choices(380f)
             .Note(T($"You pay ${price:N0} for {player.Nick} on the last day of the loan, {end:d MMMM yyyy}."))
@@ -372,6 +380,7 @@ internal static class PlusLoans
 
         var why = ClubsOf(player) is not var (borrower, owner) ? T("One of the two clubs no longer exists.")
             : player.WillRetire || player.Retired ? T("The player is retiring.")
+            : isOurs && PersonCharacter.Refuses(player.Id) ? PersonCharacter.WontSign(player)
             : AiMarketRules.CommittedSquadSize(borrower, 0) > AiMarketRules.MaxFullSquadSize ? T("The squad has no room.")
             : (isOurs ? DataFinances.LedgerOfUserSquad(borrower)?.TransferBudget ?? 0 : borrower.TransferBudget) < option.Price ? T("The transfer budget is too small.")
             : isOurs || Wants(borrower, player, option.Price) ? Buy(player, terms, borrower, owner, isOurs) : T("They decided against it.");
@@ -404,7 +413,11 @@ internal static class PlusLoans
         // The loan's entry has ended with it, but keeps its receipts.
         if (PlusContracts.TryPay(terms, PriceId, tag => FinancesEventEngine.Instance.FinanceOperation(isOurs ? -price : price, FinanceType.TRANSFER,
                 $"{(isOurs ? T($"{player.Nick} bought after the loan") : T($"{player.Nick} sold after the loan"))} {tag}", ledger)))
+        {
             Settle(player, borrower, owner, price, isOurs);
+            if (!isOurs && PlusContracts.Plans.Count > 0 && ledger.Pointer == DataFinances.Club.Pointer)
+                PaymentPlans.SoldAfterLoan(player.Id, price);
+        }
         else Plugin.Logger.LogError($"{player.Nick} was bought after a loan, but the payment isn't in the books.");
         Mails.Enqueue(isOurs
             ? (T($"{player.Nick} stays with you"), T($"You bought {Emails.Link(player)} from {Emails.Link(owner)} for ${price:N0}. The new contract runs {PlusNumbers.OptionMonths} months at ${player.Contract.Salary:N0} a month."))

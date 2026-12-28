@@ -291,6 +291,7 @@ internal static class BuiltInCommands
             foreach (var member in GlobalValues.DataTeam.GetAllMembers().Snapshot().Concat(GlobalValues.DataTeam.GetAcademyTeam()?.GetAllMembers().Snapshot() ?? new()))
                 if (member.Contract is { } contract) contract.EndDate = GlobalValues.CurrentDate.AddYears(2);
             Situation.Clear();
+            LettersTests.AnswerAll(); // An open letter stops every skip.
             Press("LoopContinue"); // On a match day this only opens the match.
             yield return Wait.Pause(0.3f);
             yield return Wait.Until(Finished, "the day to finish", 600f);
@@ -319,10 +320,17 @@ internal static class BuiltInCommands
         var (source, target) = (CareerFolder(from, slot), CareerFolder(to, slot));
         if (!Directory.Exists(source)) Fail($"there is no career in {source}");
         if (Directory.Exists(target)) Directory.Delete(target, true);
+        CopyFolder(source, target);
+    }
+
+    internal static void CopyFolder(string source, string target)
+    {
+        Directory.CreateDirectory(target);
+        foreach (var folder in Directory.GetDirectories(source, "*", SearchOption.AllDirectories))
+            Directory.CreateDirectory(Path.Combine(target, Path.GetRelativePath(source, folder)));
         foreach (var file in Directory.GetFiles(source, "*", SearchOption.AllDirectories))
         {
             var copy = Path.Combine(target, Path.GetRelativePath(source, file));
-            Directory.CreateDirectory(Path.GetDirectoryName(copy)!);
             File.Copy(file, copy);
         }
     }

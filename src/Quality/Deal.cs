@@ -12,7 +12,8 @@ namespace Quality;
 internal sealed class Deal
 {
     /// <summary>A price someone named. The day is null if the email about it is gone.</summary>
-    internal sealed record Step(DateTime? Day, DataTeam? By, int Sum, DateTime? Until);
+    /// <param name="Months">How long the payment plan of your bid is, or 0 for cash.</param>
+    internal sealed record Step(DateTime? Day, DataTeam? By, int Sum, DateTime? Until, int Months = 0);
 
     /// <summary>A finished transfer of a club.</summary>
     internal sealed record Move(DataPlayer Player, int Fee);
@@ -50,7 +51,9 @@ internal sealed class Deal
     internal DateTime MoveDay => IsSelling ? Date.AddDays(ContractEngine.UserDealTransferDelayDays) : Date;
 
     internal bool IsLoan => Form.Type == TypeContract.LOAN;
-    internal int? Fee => ReadSum(Form.Fee);
+    /// <summary>What was typed. With a payment plan that is the whole price, and the game's field holds what the plan is worth.</summary>
+    internal string FeeText => PaymentPlans.TotalIn(this) ?? Form.Fee;
+    internal int? Fee => ReadSum(FeeText);
 
     /// <summary>Whether Send accepts their bid. The game then keeps the day in it, whatever the form says.</summary>
     internal bool Accepts => IsSelling && Fee == Price && (!IsLoan || Form.LoanMonths == Months);
@@ -117,7 +120,8 @@ internal sealed class Deal
         {
             // A bid for your player that has a price before it is your own counter-offer.
             var isMine = !IsSelling || offer.PrevTransferPrice > 0;
-            steps.Add(new(days.TryGetValue(offer.Id, out var day) ? day : null, isMine ? mine : other, offer.TransferPrice, null));
+            var plan = IsSelling ? null : PaymentPlans.PlanOf(offer);
+            steps.Add(new(days.TryGetValue(offer.Id, out var day) ? day : null, isMine ? mine : other, plan?.Total ?? offer.TransferPrice, null, plan?.Months ?? 0));
             if (offer.CounterOffer <= 0) continue;
             DateTime? answered = offer.CounterOfferDate.Year > 1 ? LoanWatch.DateOf(offer.CounterOfferDate) : null;
             var stands = !IsSelling && offer.Id == Offer?.Offer.Id;

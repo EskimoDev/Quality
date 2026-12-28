@@ -54,7 +54,7 @@ msgstr "KAST"
 #. Column title, at most 7 letters
 #. Below a number, keep it short
 #. Column title, at most 8 letters
-#: Averages.cs CareerCard.cs HallOfFame.cs Home.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs TopPlayerCards.cs
+#: Averages.cs CareerCard.cs HallOfFame.cs Home.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs TopPlayerCards.cs TournamentEndCard.cs
 msgid "K/D"
 msgstr "K/D"
 
@@ -323,7 +323,7 @@ msgstr "Nagrody MVP"
 #. Column title, at most 6 letters
 #. Heading
 #. Column title, at most 8 letters
-#: CareerCard.cs HallOfFame.cs Home.cs MatchReport.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs TrainingOverview.cs TrainingPage.cs TrainingPlayers.cs
+#: CareerCard.cs HallOfFame.cs Home.cs MatchReport.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs TournamentEndCard.cs TrainingOverview.cs TrainingPage.cs TrainingPlayers.cs
 msgid "Maps"
 msgstr "Mapy"
 
@@ -371,11 +371,11 @@ msgstr "{0} Tier 1"
 msgid "{0} tier 2"
 msgstr "{0} Tier 2"
 
-#: CareerCard.cs HallOfFame.cs HallPlayer.cs
+#: CareerCard.cs HallOfFame.cs HallPlayer.cs TournamentEndCard.cs
 msgid "2nd"
 msgstr "2."
 
-#: CareerCard.cs TopPlayerCards.cs
+#: CareerCard.cs TopPlayerCards.cs TournamentEndCard.cs
 msgid "3rd"
 msgstr "3."
 
@@ -558,7 +558,7 @@ msgstr "Otwiera i zamyka tę stronę. U góry ekranu znajdziesz też przycisk �
 
 #. Heading
 #. Column title, at most 25 letters
-#: Cheats.cs LoanWatch.cs PlayerCareer.cs PlayerStatisticsTab.cs Summary.cs TeamPage.cs WinRecord.cs
+#: Cheats.cs LoanWatch.cs PlayerCareer.cs PlayerStatisticsTab.cs StickerCard.cs Summary.cs TeamPage.cs WinRecord.cs
 msgid "Matches"
 msgstr "Mecze"
 
@@ -982,7 +982,7 @@ msgid "Skip to date isn't a date the mod can read. Write it like 2026-08-31."
 msgstr "Mod nie rozpoznaje daty w polu „Pomiń dni do daty”. Wpisz ją w formacie 2026-08-31."
 
 #. Choice in the options menu, at most 28 letters
-#: Cheats.cs Mail.cs Modes.cs OptionTable.cs TrainingPlayers.cs
+#: Cheats.cs Mail.cs Modes.cs OptionTable.cs PersonSettings.cs TrainingPlayers.cs
 msgid "Off"
 msgstr "Wyłączone"
 
@@ -1558,6 +1558,12 @@ msgstr "Dotychczasowe oferty"
 msgid "None yet. This is the first one."
 msgstr "Jeszcze żadnej. Ta jest pierwsza."
 
+#. {0} = step.Months
+#. {0} = n
+#: CorePage.cs DealPage.cs PlanDeals.cs
+msgid "Over {0} months"
+msgstr "Okres: {0} mies."
+
 #: CorePage.cs DealPage.cs
 msgid "Your offer"
 msgstr "Twoja oferta"
@@ -1601,6 +1607,11 @@ msgstr "Kupujący, rank. #{0}"
 msgid "Seller, ranked #{0}"
 msgstr "Sprzedający, rank. #{0}"
 
+#. {0} = club
+#: DealPage.cs
+msgid "{0} ask, in cash"
+msgstr "{0}: żądanie w gotówce"
+
 #: DealPage.cs
 msgid "Your offer, loan fee"
 msgstr "Twoja oferta za wypoż."
@@ -1618,10 +1629,12 @@ msgstr "Zapłacono w {0} r."
 msgid "Your last offer"
 msgstr "Twoja ostatnia oferta"
 
+#. Option in the menu
 #: DealPage.cs
 msgid "You have no scout."
 msgstr "Nie masz skauta."
 
+#. Option in the menu
 #: DealPage.cs
 msgid "You have no CFO."
 msgstr "Nie masz CFO."
@@ -1660,6 +1673,10 @@ msgid "Joins"
 msgstr "Nowa drużyna"
 
 #: DealPage.cs
+msgid "A payment plan is only for players of the main team."
+msgstr "Plan ratalny jest tylko dla graczy głównej drużyny."
+
+#: DealPage.cs
 msgid "Full time"
 msgstr "Pełny etat"
 
@@ -1675,7 +1692,7 @@ msgstr "Aby przyjąć, kliknij „Wyślij” bez zmiany opłaty."
 msgid "Change the fee to make a counter-offer."
 msgstr "Zmień opłatę, aby złożyć kontrofertę."
 
-#: DealPage.cs
+#: DealPage.cs PlanDeals.cs
 msgid "Type a fee."
 msgstr "Wpisz opłatę."
 
@@ -1702,7 +1719,7 @@ msgstr "${0} powyżej ich oferty. „Wyślij” składa kontrofertę."
 msgid "${0} below their offer. Send makes a counter-offer."
 msgstr "${0} poniżej ich oferty. „Wyślij” składa kontrofertę."
 
-#: DealPage.cs
+#: DealPage.cs PlanDeals.cs
 msgid "This is their price."
 msgstr "To ich cena."
 
@@ -1730,7 +1747,8 @@ msgstr "${0} ponad ostatnią ofertę."
 msgid "${0} below your last offer."
 msgstr "${0} poniżej ostatniej oferty."
 
-#: ContractPage.cs CorePage.cs DealSides.cs
+#. Column title, at most 16 letters
+#: AgreedPage.cs ContractPage.cs CorePage.cs DealSides.cs
 msgid "Club"
 msgstr "Klub"
 
@@ -1822,7 +1840,7 @@ msgstr "Jeśli odrzucisz"
 msgid "as today"
 msgstr "jak dziś"
 
-#: ContractPage.cs CorePage.cs DealSides.cs
+#: AgreedPage.cs ContractPage.cs CorePage.cs DealSides.cs
 msgid "Transfer budget"
 msgstr "Budżet transferowy"
 
@@ -1921,6 +1939,11 @@ msgstr "Koniec rozmów"
 #: DealSides.cs
 msgid "this offer is closed"
 msgstr "ta oferta jest zamknięta"
+
+#. {0} = Deal.Money(part)
+#: DealSides.cs
+msgid "after {0} now"
+msgstr "po zapłaceniu {0} teraz"
 
 #: DealSides.cs
 msgid "no fee yet"
@@ -2333,6 +2356,10 @@ msgstr "Poprawki do gry"
 msgid "Puts right the money when an academy closes, the sponsor goal for a tournament MVP, contract dates after a loan, and notices the game leaves out."
 msgstr "Naprawia pieniądze przy zamykaniu akademii, cel sponsora dotyczący MVP turnieju, daty kontraktów po wypożyczeniu i powiadomienia pomijane przez grę."
 
+#: FinanceCard.cs ScoutWishes.cs
+msgid "Other"
+msgstr "Inne"
+
 #. {0} = year
 #. {0} = d.Year
 #: HallOfFame.cs TopPlayerCards.cs
@@ -2357,7 +2384,7 @@ msgstr "debiut"
 msgid "back"
 msgstr "powrót"
 
-#: HallOfFame.cs HallPlayer.cs
+#: HallOfFame.cs HallPlayer.cs TournamentEndCard.cs
 msgid "1st"
 msgstr "1."
 
@@ -2493,10 +2520,8 @@ msgid "Top 20 places"
 msgstr "Miejsca w Top 20"
 
 #. {0} = year
-#. {0} = seller.Name
-#. {0} = mine.Name
-#: CorePage.cs HallPlayer.cs
-msgid "Results of {0}"
+#: HallPlayer.cs
+msgid "Results in {0}"
 msgstr "Wyniki z {0} roku"
 
 #. Column title
@@ -2924,7 +2949,9 @@ msgid "The loan had already begun, so this counts from a later day: {0}."
 msgstr "Wypożyczenie już trwało, więc dane są liczone od późniejszej daty: {0}."
 
 #. {0} = l.Player.Nick, {1} = l.Note.From
-#: LoanWatch.cs
+#. Explanation
+#. {0} = Who(plan), {1} = Club(plan)
+#: AgreedPage.cs LoanWatch.cs
 msgid "{0} from {1}"
 msgstr "{0} od {1}"
 
@@ -3071,6 +3098,16 @@ msgstr "Majory, Tier 1 i moje"
 #: Mail.cs
 msgid "An email about the MVP when a tournament ends, with every map they played there. Mine are those your main team or academy takes part in, in any tier."
 msgstr "E-mail o MVP po zakończeniu turnieju, z każdą mapą rozegraną tam przez tego gracza. „Moje” to turnieje dowolnego tieru, w których gra twoja główna drużyna lub akademia."
+
+#. Option in the menu
+#: Mail.cs
+msgid "Detailed reports"
+msgstr "Szczegółowe raporty"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "The game's reports show as one card with pictures: the end of a tournament, your analyst's report before a match, the monthly report, the finance report, the transfer news, the changes in reputation, the sticker money and the new club ratings. Off shows the game's own."
+msgstr "Każdy raport gry to jedna karta z obrazkami: zakończenie turnieju, raport analityka przed meczem, raport miesięczny, raport finansowy, wiadomości transferowe, zmiany reputacji, pieniądze z naklejek i nowe ratingi klubów. Przy ustawieniu „Wyłączone” widzisz raporty samej gry."
 
 #. Option in the menu
 #: Mail.cs
@@ -3383,7 +3420,7 @@ msgid "In use"
 msgstr "W użyciu"
 
 #. Button, at most 28 letters
-#: Modes.cs
+#: Modes.cs PlanDeals.cs
 msgid "Choose"
 msgstr "Wybierz"
 
@@ -3488,7 +3525,7 @@ msgstr "Możesz to cofnąć na stronie „Tryby”."
 msgid "Apply"
 msgstr "Zastosuj"
 
-#: Modes.cs PersonMail.cs PlusLoans.cs PlusPlaces.cs QualityPlus.cs
+#: AgreedPage.cs IglWindow.cs Modes.cs PersonMail.cs PlusLoans.cs PlusPlaces.cs QualityPlus.cs
 msgid "Cancel"
 msgstr "Anuluj"
 
@@ -3504,7 +3541,7 @@ msgstr "Opcja"
 
 #. Column title, at most 28 letters
 #. Column title, at most 27 letters
-#: ContractPage.cs Modes.cs TrainingOverview.cs TrainingPage.cs
+#: ContractPage.cs Modes.cs PlanDeals.cs TrainingOverview.cs TrainingPage.cs
 msgid "Now"
 msgstr "Teraz"
 
@@ -3782,6 +3819,18 @@ msgstr "Przewijanie"
 msgid "One screen"
 msgstr "Jeden ekran"
 
+#. {0} = r.Matches.Count
+#: MonthlyCard.cs
+msgid "in 1 match"
+msgid_plural "in {0} matches"
+msgstr[0] "w {0} meczu"
+msgstr[1] "w {0} meczach"
+msgstr[2] "w {0} meczach"
+
+#: MonthlyCard.cs
+msgid "Kills–deaths–assists"
+msgstr "Zabójstwa–zgony–asysty"
+
 #: MvpCard.cs
 msgid "M"
 msgstr "M"
@@ -3840,7 +3889,7 @@ msgstr "Mapa"
 msgid "Rounds"
 msgstr "Rundy"
 
-#: MvpCard.cs
+#: MvpCard.cs TournamentEndCard.cs
 msgid "Kills–deaths"
 msgstr "Zabójstwa–zgony"
 
@@ -4393,7 +4442,7 @@ msgstr "{0} bez: {1}"
 msgid "{0} after the move"
 msgstr "{0} po transferze"
 
-#: NewsTexts.cs ScoutWishes.cs TrainingPage.cs
+#: IglWindow.cs NewsTexts.cs ScoutWishes.cs TrainingPage.cs
 msgid "AWPer"
 msgstr "AWPer"
 
@@ -4405,11 +4454,11 @@ msgstr "Support"
 msgid "Lurker"
 msgstr "Lurker"
 
-#: NewsTexts.cs ScoutWishes.cs TrainingPage.cs
+#: IglWindow.cs NewsTexts.cs ScoutWishes.cs TrainingPage.cs
 msgid "Rifler"
 msgstr "Rifler"
 
-#: NewsTexts.cs TrainingPage.cs
+#: IglWindow.cs NewsTexts.cs TrainingPage.cs
 msgid "IGL"
 msgstr "IGL"
 
@@ -5029,7 +5078,7 @@ msgstr "Drużyny"
 msgid "Big events"
 msgstr "Duże turn."
 
-#: PlayerCareer.cs
+#: PlanDeals.cs PlayerCareer.cs
 msgid "Total"
 msgstr "Łącznie"
 
@@ -5353,6 +5402,20 @@ msgstr "Jeśli przegrasz"
 msgid "Agreed terms"
 msgstr "Ustalenia"
 
+#. {0} = Deal.Money(PlanRules.Owed(plan) - plan.Left)
+#: AgreedPage.cs
+msgid "<b>Late payment</b> of {0}."
+msgstr "<b>Rata po terminie</b>: {0}."
+
+#. {0} = PlanRules.FeePercent, {1} = Day(FeeDay(late))
+#: AgreedPage.cs
+msgid "{0}% more from {1}."
+msgstr "Od {1}: {0}% więcej."
+
+#: AgreedPage.cs
+msgid "Late"
+msgstr "Po terminie"
+
 #. {0} = bid.To?.Name ?? T("Another club")
 #: AgreedPage.cs
 msgid "{0} asks for an <b>option to buy</b>."
@@ -5366,7 +5429,7 @@ msgstr "Inny klub"
 msgid "Loan bid"
 msgstr "Oferta wyp."
 
-#: AgreedPage.cs PersonMail.cs
+#: AgreedPage.cs PersonIglMail.cs
 msgid "Open email"
 msgstr "Otwórz e-mail"
 
@@ -5421,6 +5484,11 @@ msgstr "Niska kl."
 
 #. Explanation
 #: AgreedPage.cs
+msgid "Quality Plus is off in this career. What was agreed rests until you switch it on."
+msgstr "Quality Plus jest w tej karierze wyłączony. To, co uzgodniono, jest zawieszone, dopóki go nie włączysz."
+
+#. Explanation
+#: AgreedPage.cs
 msgid "QP Contracts is off. What was agreed rests until you switch it on again."
 msgstr "QP Kontrakty są wyłączone. Ustalenia są wstrzymane do ponownego włączenia."
 
@@ -5451,6 +5519,16 @@ msgstr "Oferta: {0}"
 #: AgreedPage.cs
 msgid "Option on {0}"
 msgstr "Opcja: {0}"
+
+#. {0} = Who(plan)
+#: AgreedPage.cs
+msgid "Late fee for {0}"
+msgstr "Opłata za zwłokę: {0}"
+
+#. {0} = Deal.Money(sum)
+#: AgreedPage.cs
+msgid "Payments, {0}"
+msgstr "Raty: {0}"
 
 #. {0} = dates.Count - MostDates
 #: AgreedPage.cs
@@ -5509,6 +5587,109 @@ msgstr "Mapy: {0} z {1}"
 #: AgreedPage.cs
 msgid "value {0}"
 msgstr "wartość {0}"
+
+#: AgreedPage.cs PaymentPlans.cs
+msgid "Former player"
+msgstr "Były gracz"
+
+#: AgreedPage.cs
+msgid "Former club"
+msgstr "Były klub"
+
+#: AgreedPage.cs
+msgid "Due now"
+msgstr "Płatne teraz"
+
+#. {0} = Deal.Money(monthly)
+#: AgreedPage.cs
+msgid "{0} a month"
+msgstr "{0} miesięcznie"
+
+#. Column title, at most 16 letters
+#: AgreedPage.cs PlanDeals.cs
+msgid "Each month"
+msgstr "Co miesiąc"
+
+#. Column title, at most 16 letters
+#: AgreedPage.cs
+msgid "Still owed"
+msgstr "Do spłaty"
+
+#. Column title, at most 16 letters
+#: AgreedPage.cs
+msgid "Last payment"
+msgstr "Ostatnia rata"
+
+#. Column title, at most 12 letters
+#: AgreedPage.cs CorePage.cs
+msgid "State"
+msgstr "Status"
+
+#: AgreedPage.cs
+msgid "Core"
+msgstr "Trzon"
+
+#: AgreedPage.cs
+msgid "On time"
+msgstr "W terminie"
+
+#. Button, at most 28 letters
+#: AgreedPage.cs
+msgid "Pay off"
+msgstr "Spłać"
+
+#. {0} = who, {1} = Deal.Money(sum), {2} = Deal.Money(available)
+#: AgreedPage.cs
+msgid "Pay off for {0}: {1}. Available: {2}."
+msgstr "Spłata całości ({0}): {1}. Dostępne: {2}."
+
+#: AgreedPage.cs
+msgid "Unallocated"
+msgstr "Nierozdysponowane"
+
+#: AgreedPage.cs
+msgid "Available"
+msgstr "Dostępne środki"
+
+#. Title of a window
+#: AgreedPage.cs
+msgid "Payment plan"
+msgstr "Plan ratalny"
+
+#. Explanation
+#. {0} = Deal.Money(sum), {1} = Deal.Money(saving)
+#: AgreedPage.cs
+msgid "Pay {0} now and the plan is over. You save {1}."
+msgstr "Zapłać teraz {0}, a plan się zakończy. Oszczędzasz {1}."
+
+#: AgreedPage.cs
+msgid "The plan could not be paid off."
+msgstr "Nie udało się spłacić planu."
+
+#: AgreedPage.cs
+msgid "Bought from"
+msgstr "Kupiono od"
+
+#: AgreedPage.cs
+msgid "Total price"
+msgstr "Cena całkowita"
+
+#: AgreedPage.cs
+msgid "Paid towards price"
+msgstr "Spłacono z ceny"
+
+#: AgreedPage.cs
+msgid "Short by"
+msgstr "Brakuje"
+
+#. {0} = Day(next)
+#: AgreedPage.cs
+msgid "Due on {0}"
+msgstr "Płatne {0}"
+
+#: AgreedPage.cs
+msgid "Pay off now"
+msgstr "Spłata teraz"
 
 #. {0} = club.Name
 #: AgreedPage.cs
@@ -5651,6 +5832,10 @@ msgstr "{0} mies."
 msgid "Agreed fee"
 msgstr "Uzgodniona opłata"
 
+#: ContractPage.cs CorePage.cs
+msgid "Payments"
+msgstr "Raty"
+
 #: ContractPage.cs
 msgid "Wage per month"
 msgstr "Pensja miesięczna"
@@ -5674,7 +5859,7 @@ msgstr "Warunki"
 msgid "No"
 msgstr "Nie"
 
-#: ContractPage.cs CorePage.cs PlusLoans.cs
+#: ContractPage.cs CorePage.cs IglWindow.cs PlusLoans.cs
 msgid "Yes"
 msgstr "Tak"
 
@@ -5952,6 +6137,10 @@ msgstr "Wypłacone premie za przejście: ${0}."
 msgid "Moving bonus for {0}"
 msgstr "Premia za przejście: {0}"
 
+#: CoreCharacter.cs
+msgid "won't sign with you"
+msgstr "nie podpisze z tobą"
+
 #. {0} = player.Nick, {1} = GlobalValues.DataTeam.ERS, {2} = seller.ERS
 #: CoreCharacter.cs
 msgid "{0} doesn't want to join a club of our rank: {1} ranking points against {2}."
@@ -6016,6 +6205,34 @@ msgstr "Cena"
 msgid "{0}, {1} times their value"
 msgstr "{0}, {1} × ich wartość rynkowa"
 
+#. Button, at most 28 letters
+#: CorePage.cs PlanDeals.cs PlusPlaces.cs
+msgid "Pay"
+msgstr "Zapłać"
+
+#: CorePage.cs PlanDeals.cs
+msgid "At once"
+msgstr "Od razu"
+
+#. {0} = n
+#: CorePage.cs PlanDeals.cs
+msgid "{0}% now"
+msgstr "{0}% teraz"
+
+#. {0} = Deal.Money(sums.Worth)
+#. {0} = Deal.Money(card.Worth)
+#: CorePage.cs PlanDeals.cs
+msgid "Worth {0} to them"
+msgstr "Dla nich warte {0}"
+
+#: CorePage.cs PlanDeals.cs
+msgid "Money that comes later counts less."
+msgstr "Pieniądze płacone później liczą się mniej."
+
+#: CorePage.cs
+msgid "All of it when they come"
+msgstr "Całość, gdy przyjdą"
+
 #: CorePage.cs
 msgid "Moving bonuses"
 msgstr "Premie za przejście"
@@ -6048,6 +6265,11 @@ msgstr "Cena wynosi ${0}, a w budżecie transferowym jest tylko ${1}."
 msgid "Will {0} sell?"
 msgstr "Czy klub {0} sprzeda?"
 
+#. {0} = percent, {1} = CoreBuyouts.ChanceFor(_seller, players, _multiplier)
+#: CorePage.cs
+msgid "{0}% with this plan, {1}% in cash"
+msgstr "{0}% z tym planem, {1}% za gotówkę"
+
 #. {0} = RosterBuyoutWillingness.MaxMultiplier
 #: CorePage.cs
 msgid "Price above {0} times their value"
@@ -6073,10 +6295,6 @@ msgstr "Klub {0} odpowie w ciągu od {1} do {2} dni, a przed sfinalizowaniem tra
 #: CorePage.cs
 msgid "Your bid"
 msgstr "Twoja oferta"
-
-#: CorePage.cs
-msgid "State"
-msgstr "Status"
 
 #: CorePage.cs
 msgid "They said yes. Their letter waits in your mail."
@@ -6123,6 +6341,12 @@ msgstr "ok. {0} pkt"
 msgid "What happens to the results"
 msgstr "Co się stanie z wynikami"
 
+#. {0} = seller.Name
+#. {0} = mine.Name
+#: CorePage.cs
+msgid "Results of {0}"
+msgstr "Wyniki: {0}"
+
 #. {0} = mine.Name
 #: CorePage.cs
 msgid "All go to {0}"
@@ -6145,6 +6369,10 @@ msgstr "#{0}, {1} pkt"
 #: CorePage.cs
 msgid "With them"
 msgstr "Z nimi"
+
+#: CorePage.cs
+msgid "Payment plans a month"
+msgstr "Raty planów na miesiąc"
 
 #: CorePage.cs
 msgid "Promised starts"
@@ -6175,6 +6403,398 @@ msgstr[0] "i jeszcze {0} sponsor"
 msgstr[1] "i jeszcze {0} sponsorów"
 msgstr[2] "i jeszcze {0} sponsorów"
 
+#. {0} = next.Nick
+#. {0} = player.Nick
+#: IglWindow.cs PersonRoles.cs
+msgid "Make {0} IGL?"
+msgstr "Nowy IGL: {0}?"
+
+#: IglWindow.cs
+msgid "Speak to them first"
+msgstr "Wpierw porozmawiaj z nimi"
+
+#: IglWindow.cs
+msgid "Change now"
+msgstr "Zmień teraz"
+
+#: IglWindow.cs
+msgid "Break the agreement"
+msgstr "Złam porozumienie"
+
+#. {0} = next.Nick
+#: IglWindow.cs
+msgid "{0} gets the role back. Nobody loses morale."
+msgstr "{0} odzyskuje rolę. Nikt nie traci morale."
+
+#. {0} = deal!.Old.Nick
+#: IglWindow.cs
+msgid "Agreed with {0}. Nobody loses morale."
+msgstr "Porozumienie zawarte: {0}. Nikt nie traci morale."
+
+#. {0} = deal.Fee
+#: IglWindow.cs
+msgid "${0} is paid when the day ends."
+msgstr "Wypłata ${0} nastąpi na koniec dnia."
+
+#. {0} = deal.Fee
+#: IglWindow.cs
+msgid "You need ${0}."
+msgstr "Potrzebujesz ${0}."
+
+#. {0} = deal.Old.Nick, {1} = deal.From
+#: IglWindow.cs
+msgid "{0} has your word until {1}. If you break it:"
+msgstr "{0} ma twoje słowo do {1}. Jeśli je złamiesz:"
+
+#. {0} = deal.New.Nick, {1} = deal.Until
+#: IglWindow.cs
+msgid "You agreed on {0} until {1}. If you break it:"
+msgstr "Porozumienie w sprawie: {0}, do {1}. Jeśli je złamiesz:"
+
+#: IglWindow.cs
+msgid "The rest of the five: up to two steps each."
+msgstr "Reszta piątki: u każdej osoby do dwóch poziomów w dół."
+
+#: IglWindow.cs
+msgid "The rest of the five: up to one step each."
+msgstr "Reszta piątki: u każdej osoby do jednego poziomu w dół."
+
+#: IglWindow.cs
+msgid "Nobody has agreed to this yet. If you change now, morale falls after today:"
+msgstr "W tej sprawie nie ma jeszcze z nikim porozumienia. Jeśli zmienisz teraz, po dzisiejszym dniu morale spadnie:"
+
+#. {0} = name
+#: IglWindow.cs
+msgid "{0}: up to two steps."
+msgstr "{0}: do dwóch poziomów w dół."
+
+#. {0} = name
+#: IglWindow.cs
+msgid "{0} doesn't mind."
+msgstr "{0} nie ma nic przeciwko."
+
+#. {0} = name
+#: IglWindow.cs
+msgid "{0}: one step."
+msgstr "{0}: o jeden poziom w dół."
+
+#. {0} = name
+#: IglWindow.cs
+msgid "{0}: two steps."
+msgstr "{0}: o dwa poziomy w dół."
+
+#. {0} = names
+#: IglWindow.cs
+msgid "Doesn't mind: {0}."
+msgstr "Bez zastrzeżeń: {0}."
+
+#. {0} = next.Nick, {1} = end
+#: IglWindow.cs
+msgid "{0} would lead until {1}."
+msgstr "{0}: rola IGL do {1}."
+
+#. {0} = name
+#: IglWindow.cs
+msgid "{0} goes down three steps, won't sign with you again and asks to leave."
+msgstr "{0} traci trzy poziomy morale, już nigdy nie podpisze z tobą i prosi o odejście."
+
+#. {0} = name
+#: IglWindow.cs
+msgid "{0} goes down three steps and won't sign with you for 12 months."
+msgstr "{0} traci trzy poziomy morale i przez 12 miesięcy nie podpisze z tobą."
+
+#. {0} = name
+#: IglWindow.cs
+msgid "{0} goes down three steps."
+msgstr "{0} traci trzy poziomy morale."
+
+#. {0} = name
+#: IglWindow.cs
+msgid "{0} goes down two steps."
+msgstr "{0} traci dwa poziomy morale."
+
+#. {0} = name
+#: IglWindow.cs
+msgid "{0} goes down two steps and won't sign with you for 12 months."
+msgstr "{0} traci dwa poziomy morale i przez 12 miesięcy nie podpisze z tobą."
+
+#. {0} = name
+#: IglWindow.cs
+msgid "{0} goes down one step."
+msgstr "{0} traci jeden poziom morale."
+
+#: IglWindow.cs
+msgid "Talk | IGL"
+msgstr "Rozmawiaj | IGL"
+
+#. {0} = next.Nick
+#: IglWindow.cs
+msgid "I'd like {0} to be IGL from now on."
+msgstr "Chcę od teraz widzieć w roli IGL: {0}."
+
+#: IglWindow.cs
+msgid "I'd like that."
+msgstr "Bardzo chętnie."
+
+#: IglWindow.cs
+msgid "I'd do it."
+msgstr "Mogę się tego podjąć."
+
+#: IglWindow.cs
+msgid "I'd do it for 90 days."
+msgstr "Mogę się tego podjąć na 90 dni."
+
+#: IglWindow.cs
+msgid "That's fine. From tomorrow."
+msgstr "Pasuje mi. Od jutra."
+
+#: IglWindow.cs
+msgid "I'd like to keep the role. If it changes, then in two weeks and for one month's wage."
+msgstr "Chcę zachować rolę. Jeśli ma się to zmienić, to za dwa tygodnie i za moją miesięczną pensję."
+
+#: IglWindow.cs
+msgid "All right. Give me a week to hand it over."
+msgstr "Dobrze. Daj mi tydzień na przekazanie roli."
+
+#. {0} = from, {1} = terms.Fee
+#: IglWindow.cs
+msgid "Terms: from {0}, ${1}."
+msgstr "Warunki: od {0}, ${1}."
+
+#. {0} = from
+#: IglWindow.cs
+msgid "Terms: from {0}."
+msgstr "Warunki: od {0}."
+
+#. Option in the menu
+#: IglWindow.cs Welcome.cs
+msgid "Leave it as it is"
+msgstr "Zostaw tak, jak jest"
+
+#: IglWindow.cs PersonIglMail.cs
+msgid "Nothing changes."
+msgstr "Nic się nie zmienia."
+
+#: IglWindow.cs PersonRoles.cs
+msgid "Agree"
+msgstr "Zgoda"
+
+#. {0} = from, {1} = terms.Fee
+#: IglWindow.cs
+msgid "From {0}. ${1} on the day of the change."
+msgstr "Od {0}. ${1} w dniu zmiany."
+
+#. {0} = from
+#: IglWindow.cs
+msgid "From {0}. Nothing to pay."
+msgstr "Od {0}. Nic do zapłaty."
+
+#. {0} = terms.Until, {1} = from
+#: IglWindow.cs
+msgid "You make the change on the Squad page, by {0}. Before {1} you'd be breaking your word."
+msgstr "Zmiany dokonasz na stronie „Skład”, najpóźniej {0}. Przed {1} byłoby to złamanie słowa."
+
+#: IglWindow.cs
+msgid "The IGL agreement: who minded"
+msgstr "Porozumienie w sprawie IGL: komu to przeszkadzało"
+
+#: IglWindow.cs
+msgid "The IGL change: who minded"
+msgstr "Zmiana IGL: komu to przeszkadzało"
+
+#: IglWindow.cs
+msgid "Close"
+msgstr "Zamknij"
+
+#: IglWindow.cs
+msgid "Was told they would lead."
+msgstr "Była mowa, że będzie prowadzić drużynę."
+
+#: IglWindow.cs
+msgid "You broke your word."
+msgstr "Złamane słowo z twojej strony."
+
+#: IglWindow.cs
+msgid "Fine with it."
+msgstr "Nie ma nic przeciwko."
+
+#: IglWindow.cs
+msgid "Would have kept the role."
+msgstr "Życzenie: zachować rolę."
+
+#: IglWindow.cs
+msgid "Would have liked a week."
+msgstr "Życzenie: jeszcze tydzień."
+
+#: IglWindow.cs
+msgid "Likes the role."
+msgstr "Cieszy się z tej roli."
+
+#. {0} = day
+#: IglWindow.cs
+msgid "Had agreed on {0}."
+msgstr "Było porozumienie: {0}."
+
+#: IglWindow.cs
+msgid "Would have liked to be asked."
+msgstr "Zabrakło pytania o zdanie."
+
+#: IglWindow.cs
+msgid "Would have liked to hear it first. Two won series settle it."
+msgstr "Zabrakło wcześniejszej informacji. Dwie wygrane serie załatwią sprawę."
+
+#: IglWindow.cs
+msgid "Doesn't mind. The IGL is your decision."
+msgstr "Nie ma nic przeciwko. IGL to twoja decyzja."
+
+#. {0} = old
+#: IglWindow.cs
+msgid "Stands by {0}."
+msgstr "Trzyma stronę: {0}."
+
+#. {0} = old
+#: IglWindow.cs
+msgid "{0} is fine with it, so it's fine."
+msgstr "{0} nie ma nic przeciwko, więc jest w porządku."
+
+#: IglWindow.cs
+msgid "No change"
+msgstr "Bez zmian"
+
+#: IglWindow.cs
+msgid "Already low: nothing lost"
+msgstr "Już niskie: bez strat"
+
+#: IglWindow.cs
+msgid "Stayed calm: nothing lost"
+msgstr "Zachowany spokój: bez strat"
+
+#: IglWindow.cs
+msgid "Down one step"
+msgstr "O jeden poziom w dół"
+
+#: IglWindow.cs
+msgid "Down two steps"
+msgstr "O dwa poziomy w dół"
+
+#: IglWindow.cs
+msgid "Down three steps"
+msgstr "O trzy poziomy w dół"
+
+#. {0} = PlanRules.StopDays
+#: PaymentPlans.cs
+msgid "A payment is at least {0} days late. Pay it before bidding with a fee."
+msgstr "Rata jest po terminie od co najmniej {0} dni. Zapłać ją, zanim złożysz ofertę z opłatą transferową."
+
+#. {0} = owed, {1} = who
+#: PaymentPlans.cs
+msgid "{0} is still owed for {1}."
+msgstr "Do spłaty ({1}): {0}."
+
+#. {0} = Deal.Money(plan.First), {1} = who, {2} = owed
+#: PaymentPlans.cs
+msgid "You agreed to pay {0} for {1} on arrival and {2} later."
+msgstr "Zgodnie z umową płacisz {0} przy przyjściu i {2} później. Gracz: {1}."
+
+#. {0} = who, {1} = Deal.Money(plan.First), {2} = owed
+#: PaymentPlans.cs
+msgid "Your bid for {0} includes {1} up front and {2} later."
+msgstr "Twoja oferta ({0}) obejmuje {1} z góry i {2} później."
+
+#: PaymentPlans.cs
+msgid "Running plans and bids for one player continue. You can't make new plans."
+msgstr "Trwające plany i oferty za jednego gracza są kontynuowane. Nie możesz tworzyć nowych planów."
+
+#: PaymentPlans.cs
+msgid "Payments wait until you use Quality Plus in this career again."
+msgstr "Płatności czekają, aż znów zaczniesz używać Quality Plus w tej karierze."
+
+#: PaymentPlans.cs
+msgid "Payments wait until Quality Plus and QP Contracts are both on."
+msgstr "Raty czekają, aż włączone będą i Quality Plus, i QP Contracts."
+
+#: PaymentPlans.cs
+msgid "Until then you can't confirm the core bid."
+msgstr "Do tego czasu nie możesz potwierdzić oferty za trzon."
+
+#: PaymentPlans.cs
+msgid "You can only confirm the core bid with Payment plans on."
+msgstr "Ofertę za trzon możesz potwierdzić tylko przy włączonej opcji „Plany ratalne”."
+
+#. {0} = who
+#. {0} = NamesOf(plan, player => player.Nick)
+#: PaymentPlans.cs
+msgid "Transfer payment for {0}"
+msgstr "Rata transferowa: {0}"
+
+#. Email
+#. {0} = who
+#: PaymentPlans.cs
+msgid "A payment for {0} is late"
+msgstr "Rata jest po terminie: {0}"
+
+#. Email
+#. {0} = Deal.Money(todo.Sum), {1} = link, {2} = Deal.Money(todo.Missing), {3} = todo.Day!.Value, {4} = PlanRules.FeePercent
+#: PaymentPlans.cs
+msgid "{0} for {1} was due today, and {2} is missing. Nothing was taken. It is tried again every day. From {3} it costs {4}% more."
+msgstr "Dziś przypadała rata {0} ({1}), a brakuje {2}. Nic nie pobrano. Próba jest ponawiana codziennie. Od {3} rata będzie o {4}% wyższa."
+
+#. Email
+#. {0} = who
+#: PaymentPlans.cs
+msgid "Late payment for {0}"
+msgstr "Rata po terminie: {0}"
+
+#. Email
+#. {0} = link, {1} = Deal.Money(todo.Sum), {2} = PlanRules.LateMonths
+#: PaymentPlans.cs
+msgid "The payment for {0} now costs {1} more. You can't agree new plans until it is paid. For {2} months clubs count your plans for less."
+msgstr "Rata ({0}) kosztuje teraz o {1} więcej. Nie możesz uzgadniać nowych planów, dopóki jej nie zapłacisz. Przez {2} miesięcy twoje plany są dla klubów mniej warte."
+
+#. Email
+#: PaymentPlans.cs
+msgid "No more transfer fees for now"
+msgstr "Na razie koniec z opłatami transferowymi"
+
+#. Email
+#. {0} = link, {1} = PlanRules.StopDays
+#: PaymentPlans.cs
+msgid "A payment for {0} is {1} days late. You can't bid with a fee until it is paid."
+msgstr "Rata ({0}) jest po terminie od {1} dni. Nie możesz składać ofert z opłatą transferową, dopóki jej nie zapłacisz."
+
+#. {0} = Deal.Money(sum), {1} = link, {2} = Emails.Link(club)
+#: PaymentPlans.cs
+msgid "{0} of the fee for {1} went to {2} for your payment plan."
+msgstr "Z opłaty transferowej (sprzedaż: {1}) kwota {0} trafiła do klubu {2} na poczet twojego planu ratalnego."
+
+#. {0} = Deal.Money(sum), {1} = link
+#: PaymentPlans.cs
+msgid "{0} of the fee for {1} went towards your payment plan."
+msgstr "Z opłaty transferowej (sprzedaż: {1}) kwota {0} trafiła na poczet twojego planu ratalnego."
+
+#. Email
+#. {0} = who
+#: PaymentPlans.cs
+msgid "Paid off: {0}"
+msgstr "Spłacono: {0}"
+
+#. Email
+#. {0} = who
+#: PaymentPlans.cs
+msgid "Payment from the sale of {0}"
+msgstr "Rata ze sprzedaży: {0}"
+
+#. Email
+#. {0} = Deal.Money(sum), {1} = link
+#: PaymentPlans.cs
+msgid "You paid {0} for {1}. Your payment plan is over."
+msgstr "Twoja wpłata: {0} ({1}). Twój plan ratalny się zakończył."
+
+#. {0} = GlobalValues.DataTeam.Name
+#: PersonBreak.cs PersonMail.cs
+msgid "No new contract at {0}"
+msgstr "Już nigdy nowego kontraktu w klubie {0}"
+
 #: PersonData.cs
 msgid "The dates of this save and its characters differ. QP Personality is resting and its file is unchanged."
 msgstr "Daty tego zapisu i jego charakterów się różnią. QP Osobowość jest wstrzymana, a jej plik pozostaje bez zmian."
@@ -6201,6 +6821,184 @@ msgstr "Uzgodniono: koniec obietnicy, zapłacono ${0}."
 #: PersonDates.cs PersonSettlement.cs
 msgid "Agreed: a new contract."
 msgstr "Uzgodniono: nowy kontrakt."
+
+#. {0} = DataPlayers.Get(id)?.Nick
+#. {0} = p.Nick
+#. {0} = player.Nick
+#: PersonIgl.cs PersonSettlement.cs PlusPlaces.cs
+msgid "Promised place settled with {0}"
+msgstr "Ugoda o obiecane miejsce: {0}"
+
+#: PersonIglMail.cs PlusLoans.cs PlusPlaces.cs StopSkip.cs
+msgid "Skip stopped"
+msgstr "Przerwano pomijanie dni"
+
+#. {0} = old.Nick
+#: PersonIglMail.cs
+msgid "{0}: ready to hand over"
+msgstr "{0}: można przekazać rolę"
+
+#: PersonIglMail.cs
+msgid "IGL change"
+msgstr "Zmiana IGL"
+
+#. Email
+#. {0} = next.Nick, {1} = Date(deal.Until)
+#: PersonIglMail.cs
+msgid "{0} can take over from today. The agreement holds until {1}."
+msgstr "{0} może przejąć rolę od dziś. Porozumienie obowiązuje do {1}."
+
+#. {0} = player.Nick, {1} = until
+#. {0} = p.Nick, {1} = Date(m.Until)
+#: PersonIglMail.cs PersonMail.cs
+msgid "{0}: let's settle this by {1}"
+msgstr "{0}: załatwmy to do {1}"
+
+#. {0} = until
+#: PersonIglMail.cs
+msgid "IGL change: settle by {0}"
+msgstr "Zmiana IGL: załatw to do {0}"
+
+#. {0} = until
+#. {0} = Date(m.Until)
+#: PersonIglMail.cs PersonMail.cs
+msgid "There is something to settle by {0}."
+msgstr "Jest sprawa do załatwienia do {0}."
+
+#. {0} = player.Nick
+#: PersonIglMail.cs
+msgid "{0}: we had an agreement"
+msgstr "{0}: mieliśmy porozumienie"
+
+#: PersonIglMail.cs
+msgid "This is about the change of IGL."
+msgstr "Chodzi o zmianę IGL."
+
+#. Explanation
+#: PersonIglMail.cs PersonMail.cs
+msgid "There is nothing left to answer here."
+msgstr "Nie ma tu już na co odpowiadać."
+
+#. Explanation
+#. {0} = until
+#: PersonIglMail.cs
+msgid "I was IGL, and it changed without an agreement. We can settle this until {0}."
+msgstr "Rola IGL była moja i zmieniło się to bez porozumienia. Możemy to załatwić do {0}."
+
+#. Explanation
+#. {0} = change.Fee
+#. {0} = wage
+#: PersonIglMail.cs PersonSettlement.cs
+msgid "Agreed: ${0} paid."
+msgstr "Uzgodniono: zapłacono ${0}."
+
+#. Explanation
+#. {0} = player.Nick
+#. {0} = p.Nick
+#: PersonIglMail.cs PersonSettlement.cs
+msgid "Agreed: {0} is IGL again."
+msgstr "Uzgodniono: {0} ponownie w roli IGL."
+
+#. Explanation
+#: PersonIglMail.cs PersonMail.cs
+msgid "The deadline has passed."
+msgstr "Termin minął."
+
+#. Button, at most 28 letters
+#: PersonIglMail.cs PersonMail.cs Welcome.cs
+msgid "Not now"
+msgstr "Nie teraz"
+
+#. {0} = until
+#. Explanation under an option
+#. {0} = Date(m.Until)
+#: PersonIglMail.cs PersonMail.cs
+msgid "You can still answer until {0}."
+msgstr "Możesz jeszcze odpowiedzieć do {0}."
+
+#: PersonIglMail.cs PersonMail.cs
+msgid "One month's wage"
+msgstr "Pensja za miesiąc"
+
+#. {0} = wage
+#. {0} = p.Salary
+#. Explanation under an option
+#. {0} = way.Value.Price
+#: PersonIglMail.cs PersonMail.cs
+msgid "${0} now."
+msgstr "${0} teraz."
+
+#: PersonIglMail.cs
+msgid "The role back"
+msgstr "Rola z powrotem"
+
+#: PersonIglMail.cs
+msgid "I'm IGL again from today."
+msgstr "Od dziś znów mam rolę IGL."
+
+#: PersonIglMail.cs
+msgid "One step of morale comes back."
+msgstr "Wraca jeden poziom morale."
+
+#. {0} = string.Join(", ", names)
+#: PersonIglMail.cs
+msgid "One step comes back for: {0}."
+msgstr "Jeden poziom wraca dla: {0}."
+
+#: PersonIglMail.cs
+msgid "I won't sign with you again, and I'd like to leave."
+msgstr "Już nigdy nie podpiszę z tobą kontraktu i chcę odejść."
+
+#. {0} = Date(broke.End)
+#: PersonIglMail.cs
+msgid "I won't talk about a new contract until {0}."
+msgstr "Do {0} nie rozmawiam o nowym kontrakcie."
+
+#. {0} = Date(broke.From)
+#: PersonIglMail.cs
+msgid "We had agreed on {0}. You didn't wait."
+msgstr "Mieliśmy porozumienie: {0}. Nie było czekania na ten termin."
+
+#. {0} = DataPlayers.Get(broke.Agreed)?.Nick
+#: PersonIglMail.cs
+msgid "We had agreed on {0}. You chose somebody else."
+msgstr "Mieliśmy porozumienie co do: {0}. Wybór padł na kogoś innego."
+
+#. Explanation
+#. {0} = broke.Price, {1} = Date(broke.PriceUntil)
+#. {0} = m.Price, {1} = Date(m.Until)
+#: PersonIglMail.cs PersonMail.cs
+msgid "Agreed: a price of ${0} until {1}."
+msgstr "Uzgodniono: cena ${0} do {1}."
+
+#. Button, at most 28 letters
+#: PersonIglMail.cs PersonMail.cs PersonPage.cs
+msgid "Agree a price"
+msgstr "Uzgodnij cenę"
+
+#. {0} = price, {1} = AgreementDays / Week
+#: PersonIglMail.cs
+msgid "The first bid of ${0} or more is accepted, for {1} weeks."
+msgstr "Pierwsza oferta od ${0} wzwyż zostanie przyjęta, przez {1} tyg."
+
+#. {0} = end
+#: PersonIglMail.cs
+msgid "Won't sign with you until {0}."
+msgstr "Nie podpisze z tobą do {0}."
+
+#: PersonIglMail.cs
+msgid "Won't sign with you again."
+msgstr "Już nigdy nie podpisze z tobą."
+
+#. {0} = since
+#: PersonIglMail.cs
+msgid "You broke an agreement on {0}."
+msgstr "Złamane porozumienie z twojej strony: {0}."
+
+#. {0} = Date(lapsed.Day), {1} = igl.Nick
+#: PersonIglMail.cs
+msgid "Agreement ended on {0}. {1} stays IGL."
+msgstr "Porozumienie zakończone {0}. {1} pozostaje IGL."
 
 #. {0} = limit
 #. {0} = _player.TransferCost * PersonNumbers.ClauseLimit
@@ -6295,10 +7093,6 @@ msgstr "Rotacja dotrzymana przez 26 tygodni"
 msgid "Helps you once if you miss a deadline"
 msgstr "Raz pomoże, gdy przegapisz termin"
 
-#: PersonMail.cs PlusLoans.cs PlusPlaces.cs StopSkip.cs
-msgid "Skip stopped"
-msgstr "Przerwano pomijanie dni"
-
 #. {0} = m.Played, {1} = m.Maps, {2} = m.Required
 #: PersonMail.cs
 msgid "Starting place not given: {0} of {1} maps, {2} promised"
@@ -6332,11 +7126,6 @@ msgstr "Ustalenia: {0}"
 msgid "Transfer request"
 msgstr "Prośba o transfer"
 
-#. {0} = GlobalValues.DataTeam.Name
-#: PersonMail.cs PersonSettlement.cs
-msgid "No new contract at {0}"
-msgstr "Już nigdy nowego kontraktu w klubie {0}"
-
 #. {0} = Date(m.Until)
 #: PersonMail.cs
 msgid "Offer open until {0}."
@@ -6346,10 +7135,6 @@ msgstr "Propozycja ważna do {0}."
 #: PersonMail.cs
 msgid "${0} now, ${1} a month."
 msgstr "${0} teraz, ${1} na miesiąc."
-
-#: PersonMail.cs
-msgid "One month's wage"
-msgstr "Pensja za miesiąc"
 
 #: PersonMail.cs
 msgid "The agreement was a starting place, and I don't have one."
@@ -6418,10 +7203,6 @@ msgid "My release clause would fall to ${0}."
 msgstr "Moja klauzula odstępnego spadłaby do ${0}."
 
 #: PersonMail.cs
-msgid "The deadline has passed."
-msgstr "Termin minął."
-
-#: PersonMail.cs
 msgid "I won't sign a new contract here."
 msgstr "Nie podpiszę tu nowego kontraktu."
 
@@ -6444,16 +7225,6 @@ msgstr "Od tego momentu moja pensja wynosiłaby ${0} miesięcznie."
 #: PersonMail.cs
 msgid "My release clause is now ${0}, down from ${1}."
 msgstr "Moja klauzula odstępnego wynosi teraz ${0}, wcześniej ${1}."
-
-#. {0} = Date(m.Until)
-#: PersonMail.cs
-msgid "There is something to settle by {0}."
-msgstr "Jest sprawa do załatwienia do {0}."
-
-#. {0} = p.Nick, {1} = Date(m.Until)
-#: PersonMail.cs
-msgid "{0}: let's settle this by {1}"
-msgstr "{0}: załatwmy to do {1}"
 
 #. {0} = p.Nick, {1} = Date(deadline)
 #: PersonMail.cs
@@ -6537,23 +7308,10 @@ msgstr "{0}% map w ciągu najbliższych tygodni ({1})."
 msgid "{0}% of the maps by {1}."
 msgstr "{0}% map do {1}."
 
-#. {0} = p.Salary
-#. {0} = wage
-#. Explanation under an option
-#. {0} = way.Value.Price
-#: PersonMail.cs
-msgid "${0} now."
-msgstr "${0} teraz."
-
 #. {0} = PlusNumbers.StarterMaps
 #: PersonMail.cs
 msgid "{0}% of the maps. Nothing to pay."
 msgstr "{0}% map. Nic do zapłacenia."
-
-#. {0} = m.Price, {1} = Date(m.Until)
-#: PersonMail.cs
-msgid "Agreed: a price of ${0} until {1}."
-msgstr "Uzgodniono: cena ${0} do {1}."
 
 #. {0} = DataPlayers.Get(m.Mate)?.Nick, {1} = Date(m.Until)
 #: PersonMail.cs
@@ -6570,6 +7328,11 @@ msgstr "Uzgodniono: rotacja, kontrola {0}."
 msgid "Agreed: a starting place, checked on {0}."
 msgstr "Uzgodniono: miejsce w podstawowej piątce, kontrola {0}."
 
+#. {0} = T("Not now")
+#: PersonMail.cs
+msgid "Your answer: {0}."
+msgstr "Twoja odpowiedź: {0}."
+
 #. Explanation
 #. {0} = LoanWatch.DateOf(p.Contract.EndDate)
 #: PersonMail.cs
@@ -6581,22 +7344,11 @@ msgstr "Uzgodniono: kontrakt kończy się {0}."
 msgid "Keep the contract"
 msgstr "Zachowaj kontrakt"
 
-#. Button, at most 28 letters
-#: PersonMail.cs Welcome.cs
-msgid "Not now"
-msgstr "Nie teraz"
-
 #. Explanation under an option
 #. {0} = LoanWatch.DateOf(p.Contract.EndDate)
 #: PersonMail.cs
 msgid "It ends on {0}, without a new one."
 msgstr "Kończy się {0}, bez nowego."
-
-#. Explanation under an option
-#. {0} = Date(m.Until)
-#: PersonMail.cs
-msgid "You can still answer until {0}."
-msgstr "Możesz jeszcze odpowiedzieć do {0}."
 
 #. Button, at most 28 letters
 #: PersonMail.cs
@@ -6715,11 +7467,6 @@ msgstr "Inne warunki"
 msgid "See the other choices."
 msgstr "Zobacz inne możliwości."
 
-#. Button, at most 28 letters
-#: PersonMail.cs
-msgid "Agree a price"
-msgstr "Uzgodnij cenę"
-
 #. Explanation under an option
 #. {0} = price, {1} = p.Nick, {2} = until
 #: PersonMail.cs
@@ -6732,7 +7479,8 @@ msgstr "${0}. Pierwsza oferta w tej cenie złożona do {2} zostanie przyjęta. D
 msgid "${0} now. Then {1}% of the maps."
 msgstr "Teraz ${0}. Potem {1}% map."
 
-#: PersonPage.cs
+#. Option in the menu
+#: PersonPage.cs QualityPlus.cs
 msgid "In this career"
 msgstr "W tej karierze"
 
@@ -6868,11 +7616,6 @@ msgstr "90 dni w roli IGL minęło. Tę rolę ma {0}."
 #: PersonRoles.cs
 msgid "{0}: agreed role, {1}"
 msgstr "{0}: uzgodniona rola, {1}"
-
-#. {0} = player.Nick
-#: PersonRoles.cs
-msgid "Make {0} IGL?"
-msgstr "Nowy IGL: {0}?"
 
 #. {0} = day
 #: PersonRoles.cs
@@ -7031,10 +7774,6 @@ msgstr "{0}: pensja bez zmian, dopóki {1} zostaje."
 msgid "Same wage, while {0} stays."
 msgstr "Ta sama pensja, dopóki {0} zostaje."
 
-#: PersonRoles.cs
-msgid "Agree"
-msgstr "Zgoda"
-
 #. {0} = talent.Nick
 #: PersonRoles.cs
 msgid "Rotation, so that {0} starts?"
@@ -7049,7 +7788,7 @@ msgid "For 25% more wage."
 msgstr "Za pensję wyższą o 25%."
 
 #. Name of a page in the menu, at most 22 letters
-#: PersonSettings.cs
+#: PersonSettings.cs QualityPlus.cs
 msgid "QP Personality"
 msgstr "QP Osobowość"
 
@@ -7092,6 +7831,26 @@ msgstr "Niektórych nie da się odzyskać"
 msgid "Off: nobody rules out a new contract for good."
 msgstr "Wyłączone: nikt nie wyklucza nowego kontraktu na zawsze."
 
+#. Option in the menu
+#: PersonSettings.cs
+msgid "After a broken agreement"
+msgstr "Po złamanym porozumieniu"
+
+#. Choice in the options menu, at most 28 letters
+#: PersonSettings.cs
+msgid "Never signs again"
+msgstr "Nigdy więcej nie podpisze"
+
+#. Choice in the options menu, at most 28 letters
+#: PersonSettings.cs
+msgid "12 months"
+msgstr "12 miesięcy"
+
+#. Explanation under an option
+#: PersonSettings.cs
+msgid "How long somebody who looks out for the team refuses to sign with you after you break a date."
+msgstr "Jak długo osoba dbająca o drużynę odmawia podpisania z tobą kontraktu po tym, jak nie dotrzymasz terminu."
+
 #: PersonSettings.cs
 msgid "Show texts about players"
 msgstr "Pokazuj teksty o graczach"
@@ -7107,22 +7866,6 @@ msgstr "QP Osobowość zostanie wstrzymana. Charaktery i twoja wiedza o nich zos
 #: PersonSettlement.cs
 msgid "Agreed: a loan as a starter."
 msgstr "Uzgodniono: wypożyczenie, podstawowa piątka."
-
-#. {0} = p.Nick
-#. {0} = player.Nick
-#: PersonSettlement.cs PlusPlaces.cs
-msgid "Promised place settled with {0}"
-msgstr "Ugoda o obiecane miejsce: {0}"
-
-#. {0} = wage
-#: PersonSettlement.cs
-msgid "Agreed: ${0} paid."
-msgstr "Uzgodniono: zapłacono ${0}."
-
-#. {0} = p.Nick
-#: PersonSettlement.cs
-msgid "Agreed: {0} is IGL again."
-msgstr "Uzgodniono: {0} ponownie w roli IGL."
 
 #: PersonSettlement.cs
 msgid "Agreed: rotation."
@@ -7181,6 +7924,169 @@ msgstr "{0}  +{1}  ${2} na miesiąc"
 #: PersonWindow.cs
 msgid "{0}  ${1} a month"
 msgstr "{0}  ${1} na miesiąc"
+
+#: PlanBids.cs
+msgid "Payment plans"
+msgstr "Plany ratalne"
+
+#: PlanBids.cs
+msgid "Pay a part of a transfer fee now and the rest over 1 to 3 years. Clubs like cash better, so a plan has to be worth more. Payments leave the transfer budget on the 25th. What you pay now is taken when the player arrives, without another check of the budget, as the game does for every transfer."
+msgstr "Zapłać teraz część opłaty transferowej, a resztę w ciągu od 1 do 3 lat. Kluby wolą gotówkę, więc plan musi być wart więcej. Raty są pobierane z budżetu transferowego 25. dnia miesiąca. To, co płacisz teraz, jest pobierane po przyjściu gracza, bez ponownego sprawdzania budżetu, tak jak gra robi przy każdym transferze."
+
+#: PlanBids.cs
+msgid "The price is too small for a payment plan."
+msgstr "Cena jest zbyt niska na plan ratalny."
+
+#. {0} = PlanRules.MostPlans
+#: PlanBids.cs
+msgid "You can have {0} plans at once."
+msgstr "Limit planów naraz: {0}."
+
+#: PlanBids.cs
+msgid "Plans need one full month of income first."
+msgstr "Plany wymagają najpierw pełnego miesiąca przychodów."
+
+#. {0} = Deal.Money(sums.Value)
+#: PlanBids.cs
+msgid "The club wants a plan that is worth at least the market value, {0}."
+msgstr "Klub chce planu wartego co najmniej tyle, ile wynosi wartość rynkowa: {0}."
+
+#: PlanBids.cs
+msgid "This plan is worth too little to them. Offer more, pay more now, or pay over fewer months."
+msgstr "Ten plan jest dla nich wart za mało. Zaoferuj więcej, zapłać więcej teraz albo płać przez mniej miesięcy."
+
+#. {0} = Deal.Money(PlanRules.Limit(income, standing.Wages + wages)), {1} = Deal.Money(standing.Monthly + sums.Monthly)
+#: PlanBids.cs
+msgid "You can pay at most {0} a month for plans. This makes {1}."
+msgstr "Na plany możesz płacić najwyżej {0} miesięcznie. Z tym planem wychodzi {1}."
+
+#. {0} = Deal.Money(PlanRules.LeastTotal)
+#: PlanBids.cs PlanDeals.cs
+msgid "Plans start at {0}."
+msgstr "Plany zaczynają się od {0}."
+
+#: PlanBids.cs
+msgid "Pay what is late first."
+msgstr "Najpierw zapłać to, co jest po terminie."
+
+#. {0} = Deal.Money((long)first + monthly)
+#: PlanBids.cs
+msgid "The transfer budget needs {0} for what you pay now and the first payment."
+msgstr "W budżecie transferowym potrzeba {0} na to, co płacisz teraz, i na pierwszą ratę."
+
+#. {0} = Deal.Money((long)first + monthly), {1} = Deal.Money(Math.Max(0L, MostNow(others)))
+#: PlanBids.cs
+msgid "What you pay now and the first payment need {0}, and all five budgets together have only {1} for them."
+msgstr "To, co płacisz teraz, i pierwsza rata wymagają {0}, a wszystkie pięć budżetów razem ma na to tylko {1}."
+
+#. {0} = Deal.Money(first), {1} = months, {2} = Deal.Money(monthly)
+#: PlanBids.cs
+msgid "{0} now, then {1} x {2}"
+msgstr "{0} teraz, potem {1} x {2}"
+
+#: PlanBids.cs PlanDeals.cs
+msgid "The payment plan could not be saved, so your bid has ended. Nothing is paid."
+msgstr "Nie udało się zapisać planu ratalnego, więc twoja oferta wygasła. Nic nie zostaje zapłacone."
+
+#: PlanBids.cs
+msgid "The payment plan of this bid could not be checked. Nobody has moved."
+msgstr "Nie udało się sprawdzić planu ratalnego tej oferty. Nikt nie zmienił klubu."
+
+#: PlanBids.cs
+msgid "This bid has a payment plan, and payment plans are off. Switch them on to buy."
+msgstr "Ta oferta ma plan ratalny, a plany ratalne są wyłączone. Włącz je, aby kupić."
+
+#: PlanBids.cs
+msgid "This bid has a payment plan, and Quality Plus is off in this career. Switch it on to buy."
+msgstr "Ta oferta ma plan płatności, a Quality Plus jest w tej karierze wyłączony. Włącz go, aby kupić."
+
+#: PlanBids.cs
+msgid "This bid has a payment plan, and Quality Plus or QP Contracts is off. Switch them on to buy."
+msgstr "Ta oferta ma plan ratalny, a Quality Plus lub QP Contracts jest wyłączone. Włącz je, aby kupić."
+
+#: PlanBids.cs
+msgid "This bid has a payment plan. Switch on Buying a core to buy."
+msgstr "Ta oferta ma plan ratalny. Włącz opcję „Kupno trzonu”, aby kupić."
+
+#: PlanBids.cs
+msgid "This isn't the bid the payment plan was made for. Nobody has moved."
+msgstr "To nie jest oferta, dla której powstał ten plan ratalny. Nikt nie zmienił klubu."
+
+#: PlanBids.cs
+msgid "Your bid with a payment plan has ended, because Quality can't look after the payments now. Nobody moves and nothing is paid."
+msgstr "Twoja oferta z planem ratalnym wygasła, bo Quality nie może teraz pilnować rat. Nikt nie zmienia klubu i nic nie zostaje zapłacone."
+
+#. {0} = Deal.Money(plan.Total), {1} = Words(plan.First, plan.Months, plan.Monthly)
+#: PlanDeals.cs
+msgid "You offered {0} with a payment plan: {1}."
+msgstr "Twoja oferta z planem ratalnym: {0} ({1})."
+
+#: PlanDeals.cs
+msgid "The price they name is for cash."
+msgstr "Podana przez nich cena dotyczy płatności gotówką."
+
+#. {0} = Deal.Money(plan.First), {1} = plan.Months, {2} = Deal.Money(plan.Monthly), {3} = plan.Next!.Value
+#: PlanDeals.cs
+msgid "You paid {0} now. The first of {1} payments of {2} is due on {3}."
+msgstr "Zapłacono teraz {0}. Termin pierwszej z {1} rat po {2}: {3}."
+
+#. {0} = plan.Months, {1} = Deal.Money(plan.Monthly), {2} = plan.Next!.Value
+#: PlanDeals.cs
+msgid "Your payment plan has begun. The first of {0} payments of {1} is due on {2}."
+msgstr "Twój plan ratalny się rozpoczął. Termin pierwszej z {0} rat po {1}: {2}."
+
+#: PlanDeals.cs
+msgid "Part now"
+msgstr "Część teraz"
+
+#. {0} = draft.Months
+#: PlanDeals.cs
+msgid "Each month, {0} x"
+msgstr "Co miesiąc, {0} x"
+
+#: PlanDeals.cs
+msgid "Worth to them"
+msgstr "Wartość dla nich"
+
+#. {0} = Deal.Money(price)
+#: PlanDeals.cs
+msgid "That is at least the {0} they want in cash."
+msgstr "To co najmniej tyle, ile chcą w gotówce: {0}."
+
+#: PlanDeals.cs
+msgid "Cash"
+msgstr "Gotówka"
+
+#: PlanDeals.cs
+msgid "More now"
+msgstr "Więcej teraz"
+
+#: PlanDeals.cs
+msgid "Shorter"
+msgstr "Krócej"
+
+#: PlanDeals.cs
+msgid "Higher total"
+msgstr "Wyższa suma"
+
+#. {0} = Deal.Money(card.First)
+#: PlanDeals.cs
+msgid "{0} now"
+msgstr "{0} teraz"
+
+#: PlanDeals.cs
+msgid "nothing later"
+msgstr "potem nic"
+
+#. {0} = card.Months, {1} = Deal.Money(card.Monthly)
+#: PlanDeals.cs
+msgid "{0} x {1}"
+msgstr "{0} x {1}"
+
+#. {0} = Deal.Money(card.Total)
+#: PlanDeals.cs
+msgid "Total {0}"
+msgstr "Razem {0}"
 
 #. {0} = player.Nick
 #: PlusBids.cs
@@ -7630,11 +8536,6 @@ msgstr "Płacisz ${0} z budżetu operacyjnego. To działa raz na kontrakt."
 msgid "That is one month's wage, or what the lower place would have cost for the months left if that is more."
 msgstr "To pensja za miesiąc albo, jeśli to więcej, tyle, ile niższe miejsce kosztowałoby przez pozostałe miesiące."
 
-#. Button, at most 28 letters
-#: PlusPlaces.cs
-msgid "Pay"
-msgstr "Zapłać"
-
 #: PlusPlaces.cs
 msgid "The operating budget can't pay this."
 msgstr "Budżet operacyjny na to nie wystarcza."
@@ -7696,6 +8597,7 @@ msgstr "Premia za tytuł: {0}, {1}"
 msgid "{0} won. Title bonuses paid: ${1}."
 msgstr "Wygrany turniej: {0}. Wypłacone premie za tytuł: ${1}."
 
+#. Title of a window
 #: QualityPlus.cs
 msgid "Quality Plus"
 msgstr "Quality Plus"
@@ -7709,6 +8611,11 @@ msgstr "Ustawienia"
 #: QualityPlus.cs
 msgid "Quality Plus changes how a career plays. Choose the parts you want on their own pages."
 msgstr "Quality Plus zmienia przebieg kariery. Wybierz elementy, które chcesz, na ich stronach."
+
+#. Explanation
+#: QualityPlus.cs
+msgid "Each career asks you once whether to use it."
+msgstr "Każda kariera pyta cię raz, czy go używać."
 
 #. Name of a page in the menu, at most 22 letters
 #: QualityPlus.cs
@@ -7738,15 +8645,45 @@ msgstr "Quality Plus jest wyłączony do ponownego uruchomienia gry z powodu bł
 msgid "Quality Plus is off until you restart the game. A game function it needs is unavailable. Your data is safe."
 msgstr "Quality Plus jest wyłączony do ponownego uruchomienia gry. Potrzebna mu funkcja gry jest niedostępna. Twoje dane są bezpieczne."
 
-#. Explanation
+#. Heading
 #: QualityPlus.cs
-msgid "From today, new contracts can have extra terms. Contracts you already have stay as they are."
-msgstr "Od dzisiaj nowe kontrakty mogą mieć dodatkowe warunki. Obecne kontrakty pozostają bez zmian."
+msgid "Use Quality Plus in this career?"
+msgstr "Używać Quality Plus w tej karierze?"
+
+#. Explanation
+#. {0} = parts
+#: QualityPlus.cs
+msgid "It changes how a career plays. On in your settings: {0}"
+msgstr "Zmienia on przebieg kariery. Włączone w twoich ustawieniach: {0}"
+
+#: QualityPlus.cs
+msgid "This save is a copy of a career that uses Quality Plus."
+msgstr "Ten zapis gry to kopia kariery, która używa Quality Plus."
 
 #. Explanation
 #: QualityPlus.cs
-msgid "Choose the terms you want to offer on the page QP Contracts."
-msgstr "Wybierz warunki, które chcesz oferować, na stronie QP Kontrakty."
+msgid "This career already has something from Quality Plus. If you choose \"Not here\":"
+msgstr "W tej karierze jest już coś z Quality Plus. Jeśli wybierzesz „Nie tutaj”:"
+
+#. Explanation
+#. {0} = Deal.Money(owed)
+#: QualityPlus.cs
+msgid "{0} is still owed for payment plans. Payments wait."
+msgstr "Z planów płatności wciąż jest do zapłaty {0}. Płatności czekają."
+
+#. Explanation
+#: QualityPlus.cs
+msgid "Your answer counts only for this career. You can change it in the settings under Quality Plus."
+msgstr "Twoja odpowiedź dotyczy tylko tej kariery. Możesz ją zmienić w ustawieniach w sekcji Quality Plus."
+
+#. Button, at most 28 letters
+#: QualityPlus.cs
+msgid "Use it here"
+msgstr "Używaj tutaj"
+
+#: QualityPlus.cs
+msgid "Not here"
+msgstr "Nie tutaj"
 
 #. Explanation
 #. {0} = count
@@ -7771,6 +8708,16 @@ msgstr[0] "{0} wypożyczenie ma opcję wykupu. Opcja przepada, jeśli wypożycze
 msgstr[1] "{0} wypożyczenia mają opcję wykupu. Opcja przepada, jeśli wypożyczenie skończy się, gdy to jest wyłączone, albo jeśli opłata za nią nie wpłynie w ciągu 2 dni od pierwszego dnia wypożyczenia."
 msgstr[2] "{0} wypożyczeń ma opcję wykupu. Opcja przepada, jeśli wypożyczenie skończy się, gdy to jest wyłączone, albo jeśli opłata za nią nie wpłynie w ciągu 2 dni od pierwszego dnia wypożyczenia."
 
+#. Explanation
+#: QualityPlus.cs
+msgid "From today, new contracts can have extra terms. Contracts you already have stay as they are."
+msgstr "Od dzisiaj nowe kontrakty mogą mieć dodatkowe warunki. Obecne kontrakty pozostają bez zmian."
+
+#. Explanation
+#: QualityPlus.cs
+msgid "Choose the terms you want to offer on the page QP Contracts."
+msgstr "Wybierz warunki, które chcesz oferować, na stronie QP Kontrakty."
+
 #. Button, at most 28 letters
 #: QualityPlus.cs
 msgid "Switch on"
@@ -7780,6 +8727,26 @@ msgstr "Włącz"
 #: QualityPlus.cs
 msgid "Switch off"
 msgstr "Wyłącz"
+
+#: PreMatchCard.cs
+msgid "Not scouted"
+msgstr "Brak rozpoznania"
+
+#. {0} = r.Played
+#: PreMatchCard.cs
+msgid "on 1 map"
+msgid_plural "on {0} maps"
+msgstr[0] "na {0} mapie"
+msgstr[1] "na {0} mapach"
+msgstr[2] "na {0} mapach"
+
+#. {0} = unknown
+#: PreMatchCard.cs
+msgid "1 more map is not scouted"
+msgid_plural "{0} more maps are not scouted"
+msgstr[0] "Jeszcze {0} mapa bez rozpoznania"
+msgstr[1] "Jeszcze {0} mapy bez rozpoznania"
+msgstr[2] "Jeszcze {0} map bez rozpoznania"
 
 #. Explanation
 #: Roster.cs
@@ -7990,10 +8957,6 @@ msgid "Middle East and North Africa (MENA)"
 msgstr "Bliski Wschód i Afryka Północna (MENA)"
 
 #: ScoutWishes.cs
-msgid "Other"
-msgstr "Inne"
-
-#: ScoutWishes.cs
 msgid "In-game leader"
 msgstr "Prowadzący (IGL)"
 
@@ -8041,6 +9004,51 @@ msgstr "Wiek do"
 msgid "Roles. One of them is enough. Leave them all off for every role."
 msgstr "Role. Wystarczy jedna z zaznaczonych. Nie zaznaczaj żadnej, aby uwzględnić wszystkie."
 
+#. Name of a page in the menu, at most 22 letters
+#: ShopShortcuts.cs
+msgid "Shop"
+msgstr "Sklep"
+
+#. Option in the menu
+#: ShopShortcuts.cs
+msgid "Best unlocked button"
+msgstr "Przycisk „Najlepsze dostępne”"
+
+#. Explanation under an option
+#: ShopShortcuts.cs
+msgid "Fill the cart with better gear and see what it replaces. Nothing is bought until you press Purchase."
+msgstr "Zapełnij koszyk lepszym sprzętem i zobacz, co zastąpi. Nic nie zostanie kupione, dopóki nie naciśniesz „Zakup”."
+
+#. Option in the menu
+#: ShopShortcuts.cs
+msgid "Open categories at the best page"
+msgstr "Kategorie: start na najlepszej stronie"
+
+#. Explanation under an option
+#: ShopShortcuts.cs
+msgid "Start on the page of the best unlocked item. All and Favorites stay as they are."
+msgstr "Zaczynaj od strony z najlepszym odblokowanym przedmiotem. Strony „Wszystkie” i „Ulubione” pozostają bez zmian."
+
+#. Option in the menu
+#: ShopShortcuts.cs
+msgid "Auto-install from the start"
+msgstr "Autoinstalacja od początku"
+
+#. Explanation under an option
+#: ShopShortcuts.cs
+msgid "Tick items you add by hand if their level is higher than what you have installed. You can still untick them."
+msgstr "Zaznacza przedmioty dodane ręcznie, jeśli mają wyższy poziom niż to, co masz zainstalowane. Nadal możesz je odznaczyć."
+
+#. Option in the menu
+#: ShopShortcuts.cs
+msgid "Ask after a new basecamp"
+msgstr "Pytaj po nowej bazie"
+
+#. Explanation under an option
+#: ShopShortcuts.cs
+msgid "Offer to show better gear when a new basecamp unlocks it."
+msgstr "Proponuje pokazanie lepszego sprzętu, gdy nowa baza go odblokuje."
+
 #: StatFilters.cs
 msgid "Majors and tier 1"
 msgstr "Majory i Tier 1"
@@ -8069,7 +9077,7 @@ msgstr "Ostatnie 6 miesięcy"
 msgid "LAN and online"
 msgstr "LAN i online"
 
-#: StatFilters.cs
+#: StatFilters.cs TournamentEndCard.cs
 msgid "LAN"
 msgstr "LAN"
 
@@ -8249,6 +9257,23 @@ msgstr[2] "Ktoś tutaj ma mniej niż {0} map, więc te liczby niewiele jeszcze z
 #: StatisticsPage.cs
 msgid "Search for a player"
 msgstr "Szukaj gracza"
+
+#. {0} = share.PrRating
+#: StickerCard.cs
+msgid "PR {0}"
+msgstr "PR {0}"
+
+#: StickerCard.cs
+msgid "From the final sale"
+msgstr "Z końcowej sprzedaży"
+
+#: StickerCard.cs
+msgid "In the first month"
+msgstr "W pierwszym miesiącu"
+
+#: StickerCard.cs
+msgid "Earned in total"
+msgstr "Łącznie zarobione"
 
 #. Title of a window
 #: StopSkip.cs
@@ -8650,7 +9675,7 @@ msgstr[2] "{0} z {1} miesięcy"
 msgid "{0} so far"
 msgstr "jak dotąd {0}"
 
-#: TeamPage.cs
+#: TeamPage.cs TournamentEndCard.cs
 msgid "World rank"
 msgstr "Miejsce na świecie"
 
@@ -8784,6 +9809,47 @@ msgstr "Przeciwnik"
 #: TopPlayerCards.cs
 msgid "Kills and deaths"
 msgstr "Zabójstwa i zgony"
+
+#: TournamentEndCard.cs
+msgid "4th"
+msgstr "4."
+
+#. {0} = count
+#: TournamentEndCard.cs
+msgid "of 1 team"
+msgid_plural "of {0} teams"
+msgstr[0] "z {0} drużyny"
+msgstr[1] "z {0} drużyn"
+msgstr[2] "z {0} drużyn"
+
+#: TournamentEndCard.cs
+msgid "Wins–losses"
+msgstr "Wygrane–porażki"
+
+#: TournamentEndCard.cs
+msgid "No prize money"
+msgstr "Bez nagrody pieniężnej"
+
+#: TournamentEndCard.cs
+msgid "ERS points"
+msgstr "Punkty ERS"
+
+#: TournamentEndCard.cs
+msgid "Runner-up"
+msgstr "Drugie miejsce"
+
+#. {0} = count
+#: TournamentEndCard.cs
+msgid "1 place with prize money"
+msgid_plural "{0} places with prize money"
+msgstr[0] "{0} miejsce z nagrodą pieniężną"
+msgstr[1] "{0} miejsca z nagrodą pieniężną"
+msgstr[2] "{0} miejsc z nagrodą pieniężną"
+
+#. {0} = amount
+#: TournamentEndCard.cs
+msgid "{0} each"
+msgstr "po {0}"
 
 #. Explanation
 #: Tournaments.cs
@@ -10113,11 +11179,6 @@ msgstr "Wybiorę po swojemu"
 #: Welcome.cs
 msgid "Opens Quality's options."
 msgstr "Otwiera opcje Quality."
-
-#. Option in the menu
-#: Welcome.cs
-msgid "Leave it as it is"
-msgstr "Zostaw tak, jak jest"
 
 #. Button, at most 28 letters
 #: Welcome.cs

@@ -62,7 +62,7 @@ It updates the files in `translations` and must end with "No mistakes." New text
 
 ## Version
 
-The version is in `src/Directory.Build.props`, and nowhere else. `QualityLib.Plugin.Version` is filled in from there when you build. The badge in `README.md` shows the newest release by itself.
+The version is in `src/Directory.Build.props`, and nowhere else. `QualityLib.Plugin.Version` is filled in from there when you build. The version badge in `README.md` is the file `docs/assets/readme/version.svg`. Replace it with each release: `curl -o docs/assets/readme/version.svg "https://img.shields.io/badge/version-v<version>--beta-35a55c"`.
 
 The middle number goes up for new features, the last one for fixes and small additions. "-beta" is never part of the version: `-Label` only adds it to the names of the downloads. `docs/stable.md` says what each number promises to other mods. List every new public part of QualityLib there.
 

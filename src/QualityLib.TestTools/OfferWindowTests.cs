@@ -44,13 +44,17 @@ internal static class OfferWindowTests
         && !string.IsNullOrEmpty(form.Title), "the page and the game's transfer form", 5f);
 
     /// <summary>Bids for one player after another, with less each time, until a club names a price. The bids before that leave nothing behind.</summary>
-    internal static PendingOffer TheirPrice()
+    internal static PendingOffer TheirPrice() => TheirPrice(0, null);
+
+    /// <param name="least">What the player has to be worth to their club.</param>
+    /// <param name="sent">Gets each bid before the club answers.</param>
+    internal static PendingOffer TheirPrice(int least, Action<ContractOffer>? sent)
     {
         var engine = ContractEngine.Instance;
         var offers = DataOffers.TransferOffers.Snapshot().Select(o => o.Id).ToHashSet();
         var emails = DataEmails.Emails.Snapshot().Select(e => e.Pointer).ToHashSet();
         var bans = DataOffers.BanTeams.Snapshot().Concat(DataOffers.BanPlayers.Snapshot()).Select(b => b.Pointer).ToHashSet();
-        foreach (var player in Targets().Take(80))
+        foreach (var player in Targets().Where(p => least <= 0 || SellingTeamWillingnessCalculator.GetEffectiveMarketRate(p, DataTeams.Get(p.TeamId)) >= least).Take(80))
         {
             var market = SellingTeamWillingnessCalculator.GetEffectiveMarketRate(player, DataTeams.Get(player.TeamId));
             foreach (var percent in new[] { 100, 95, 90, 85 })
@@ -58,6 +62,7 @@ internal static class OfferWindowTests
                 engine.CreateTransferOffer(player, TypeContract.FULLTIME, 0, (int)(market * (long)percent / 100), GlobalValues.CurrentDate.AddDays(20), false);
                 if (Experiments.Newest(DataOffers.TransferOffers) is { } bid && bid.UserId == player.Id && !offers.Contains(bid.Id))
                 {
+                    sent?.Invoke(bid);
                     engine.CreateSigningTransferEmail(bid);
                     if (Offers.Pending.FirstOrDefault(o => o.Kind == OfferKind.Haggling && o.Offer.Id == bid.Id
                         && o.Offer.CounterOffer > 0) is { } reply) return reply;

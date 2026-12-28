@@ -5,13 +5,13 @@ nav_order: 1
 
 # Quality
 
-An all-in-one quality-of-life mod for Esports Manager 2026, in the game's own look. It adds ratings, statistics and new pages, among them a Mail overview and a page for transfer offers, shows the game's news as articles, answers routine prompts if you want it to, and makes the game faster. Ready-made [modes](players#modes) set many options at once, and a code shares them with a friend. It comes with **QualityLib**, a library other mods can use for an options menu, pages, tables, automatic answers and more.
+An all-in-one quality-of-life mod for Esports Manager 2026, in the game's own look. It adds ratings, statistics and new pages, among them a Mail overview and a page for transfer offers, shows the game's news as articles and its reports as cards, helps you pick better gear in the shop, answers routine prompts if you want it to, and makes the game faster. Ready-made [modes](players#modes) set many options at once, and a code shares them with a friend. It comes with **QualityLib**, a library other mods can use for an options menu, pages, tables, automatic answers and more.
 
 ![Quality's options](assets/menu-skip-day.png)
 
 ## Quality Plus
 
-[Quality Plus](players#quality-plus) is an optional second mod inside Quality that changes how a career plays: contract talks with new terms, buying a club's core, and players with a character of their own. **All of it is off at the start.** Without it, Quality stays the light mod it was, and careers don't change. Use a career you don't mind experimenting with, or make a backup first.
+[Quality Plus](players#quality-plus) is an optional second mod inside Quality that changes how a career plays: contract talks with new terms, buying a club's core, payment plans, and players with a character of their own. **All of it is off at the start.** Without it, Quality stays the light mod it was, and careers don't change. Each career asks you once whether to use it. Use a career you don't mind experimenting with, or make a backup first.
 
 ![A contract offer on its own page](assets/plus-contract.png)
 

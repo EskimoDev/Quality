@@ -24,6 +24,9 @@ internal static class TrainingMapsTests
         Test("without Auto", WithoutAuto);
         Test("pick and ban", PickAndBan);
         Test("a ban doesn't lose the selection", BanKeepsSelection);
+        Test("a selection of banned maps comes back", BannedAlone);
+        Test("another tick keeps a banned map selected", BannedAndAnother);
+        Test("a rule chosen while only banned maps are selected stays", BannedAndOwnRule);
         Test("the numbers come true", NumbersComeTrue);
         Test("both Auto boxes agree", BothAutos);
         Test("no coach, no analyst and too few players", NobodyThere);
@@ -196,7 +199,86 @@ internal static class TrainingMapsTests
         GamePages.Open("home");
     }
 
-    /// <summary>What the page says about a week, a month and the last month, against the levels after the game has practised that long.</summary>
+    private static bool IsTicked(MapType map) => Row(map).GetComponentsInChildren<Toggle>().Any(t => t.isOn);
+
+    private static IEnumerable<Wait> Ban(MapType map)
+    {
+        foreach (var wait in Click(map)) yield return wait;
+        foreach (var wait in Press(Part("MapBan"))) yield return wait;
+    }
+
+    private static void Shows(string rule, string when) => Check(TextOf(Part("MapsTitle")).Contains(rule), $"the page doesn't show {rule} {when}");
+
+    /// <summary>Selects the two lowest, bans the first and unticks the second, so that only a banned map is left.</summary>
+    private static IEnumerable<Wait> OnlyBannedLeft(List<MapType> pool)
+    {
+        foreach (var wait in OpenMaps()) yield return wait;
+        foreach (var wait in Tick(Row(pool[2]))) yield return wait; // The game starts with its three lowest.
+        Same(Names(pool.Take(2)), NextDay(), "the maps practised with two selected");
+        foreach (var wait in Ban(pool[0])) yield return wait;
+        Same(Names(pool.Skip(1).Take(1)), NextDay(), "the maps practised with one of the two banned");
+        foreach (var wait in Tick(Row(pool[1]))) yield return wait;
+        Shows("Lowest maps", "with only a banned map selected");
+    }
+
+    private static IEnumerable<Wait> BannedAlone()
+    {
+        var pool = PrepareMaps(i => 40 + i * 10); // Far enough apart to stay in this order.
+        foreach (var wait in OnlyBannedLeft(pool)) yield return wait;
+        Same(Names(pool.Skip(1).Take(3)), NextDay(), "the maps practised with only a banned map selected");
+        Team.MapTraining[pool[1]] = 95;
+        Same(Names(pool.Skip(2).Take(3)), NextDay(), "the maps practised once another map is among the lowest");
+
+        SwapNotes(copy: true); // As a save and a load do with them.
+        foreach (var wait in OpenMaps()) yield return wait;
+        Shows("Lowest maps", "after the notes were saved and read again");
+        foreach (var wait in Ban(pool[0])) yield return wait; // Takes it back.
+        Shows("Selected maps", "after the ban ended");
+        Same($"{pool[0]}", Names(MapPractice.All.Where(IsTicked)), "the ticked maps after the ban ended");
+        Same($"{pool[0]}", NextDay(), "the maps practised after the ban ended");
+
+        // Without any selected map there is nothing to come back.
+        foreach (var wait in Tick(Row(pool[0]))) yield return wait;
+        Shows("Lowest maps", "without a selected map");
+        foreach (var wait in Ban(pool[0])) yield return wait;
+        NextDay();
+        foreach (var wait in Ban(pool[0])) yield return wait;
+        Shows("Lowest maps", "without a selected map, after a ban came and went");
+        Same(Names(pool.OrderBy(MapPractice.LevelOf).Take(3)), NextDay(), "the maps practised without a selected map");
+        GamePages.Open("home");
+    }
+
+    private static IEnumerable<Wait> BannedAndAnother()
+    {
+        var pool = PrepareMaps(i => 40 + i * 10);
+        foreach (var wait in OnlyBannedLeft(pool)) yield return wait;
+        foreach (var wait in Tick(Row(pool[^1]))) yield return wait;
+        Shows("Selected maps", "after another map was ticked");
+        Same(Names(pool.Skip(1).Take(3)), NextDay(), "the maps practised after another map was ticked");
+        foreach (var wait in Ban(pool[0])) yield return wait;
+        Same(Names(pool.Take(4).Append(pool[^1])), Names(MapPractice.All.Where(IsTicked)), "the ticked maps after the ban ended");
+        GamePages.Open("home");
+    }
+
+    /// <summary>Also a career from 0.20.1, which saved Lowest maps where only a banned map was left.</summary>
+    private static IEnumerable<Wait> BannedAndOwnRule()
+    {
+        var pool = PrepareMaps(i => 40 + i * 10);
+        foreach (var wait in OnlyBannedLeft(pool)) yield return wait;
+        foreach (var wait in Rule(1)) yield return wait; // For my picks.
+        foreach (var wait in Ban(pool[0])) yield return wait;
+        Shows("For my picks", "after the player chose it and the ban ended");
+        foreach (var wait in Ban(pool[0])) yield return wait;
+        foreach (var wait in Rule(2)) yield return wait; // Lowest maps.
+        foreach (var wait in Ban(pool[0])) yield return wait;
+        Shows("Lowest maps", "after the player chose it and the ban ended");
+        Same(Names(pool.OrderBy(MapPractice.LevelOf).Take(3)), NextDay(), "the maps practised after the player chose Lowest maps");
+        foreach (var wait in Rule(0)) yield return wait; // Selected maps.
+        Same($"{pool[0]}", Names(MapPractice.All.Where(IsTicked)), "the ticked maps after going back to the selection");
+        GamePages.Open("home");
+    }
+
+    /// <summary>What the page says about a week,a month and the last month, against the levels after the game has practised that long.</summary>
     private static IEnumerable<Wait> NumbersComeTrue()
     {
         const int month = 30;

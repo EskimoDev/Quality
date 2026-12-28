@@ -55,7 +55,7 @@ internal static class OfferCard
         if (!offer.IsLoan && value is { } worth) bars.Add((T("Market value"), Deal.Money(worth), worth));
         if (EstimateFor(offer, player, isSelling) is { Length: > 0 } estimate && Deal.SizeOf(estimate) is > 0 and var guess) bars.Add((T("Our scout's estimate"), estimate, guess));
         if (isSelling && Deal.PaidFor(player) is { } paid) bars.Add((T($"You paid, {paid.Day:MMMM yyyy}"), Deal.Money(paid.Fee), paid.Fee));
-        if (!isSelling) bars.Add((T("Your last offer"), Deal.Money(offer.Price), offer.Price));
+        if (!isSelling && PaymentPlans.OfferedIn(offer.Offer) is var last) bars.Add((T("Your last offer"), Deal.Money(last), last));
 
         var most = bars.Max(b => b.Size);
         var (x, y) = isNarrow ? (pad, high + 4f) : (left + words + pad, (high - bars.Count * row) / 2f);

@@ -115,7 +115,7 @@ internal static class DealPageTests
 
     private static RectTransform? Page => Active<RectTransform>().FirstOrDefault(r => r.name == PageName);
     private static string[] Texts(Component? of) => of == null ? Array.Empty<string>() : of.GetComponentsInChildren<TMP_Text>().Select(t => Regex.Replace(t.text ?? "", "<[^>]+>", "")).ToArray();
-    private static bool Says(string text) => Texts(Page).Any(t => t.Contains(text));
+    internal static bool Says(string text) => Texts(Page).Any(t => t.Contains(text));
     private static void MustSay(string text, string what) => Check(Says(text), $"{what} isn't on the page as \"{text}\": {string.Join(" | ", Texts(Page))}");
     internal static RectTransform? Part(string name) => Page?.GetComponentsInChildren<RectTransform>().FirstOrDefault(r => r.name == name);
     private static TMP_InputField Fee => Part("Offer fee")?.GetComponent<TMP_InputField>() ?? throw new TestFailed("there is no field for the fee");
@@ -123,7 +123,7 @@ internal static class DealPageTests
     private static string Money(long sum) => "$" + sum.ToString("N0", Translations.Culture);
     private static TransferOfferPopup Popup => OfferWindowTests.Popup; // The game has a type of this name.
 
-    private static void Click(string caption) => NativeTests.Press(ButtonOf(caption));
+    internal static void Click(string caption) => NativeTests.Press(ButtonOf(caption));
 
     private static RectTransform ButtonOf(string caption)
     {

@@ -53,6 +53,10 @@ These events are asked each time the game is about to decide something. Return t
 | `ScoutReports.LeftOut` | `true` | This player isn't in the scout's regular report. If that leaves nobody, the game's own list is used |
 | `Shop.Free` | `true` | Everything in the shop is free |
 | `Shop.Unlocked` | `true` | Every item in the shop can be bought |
+| `Shop.BestUnlocked` | `true` | Show Best unlocked and the extra controls in the game's cart |
+| `Shop.BestPage` | `true` | Open a category on the page of its best unlocked item |
+| `Shop.AutoInstall` | `true` | Tick better gear and basecamps added by hand. Players can still change the tick before Purchase |
+| `Shop.AfterBasecamp` | An `Action<bool>` or `null` | Offer better gear after a basecamp upgrade. Return the action that changes your setting when the player clicks the tick, or `null` for no offer |
 | `DayAdvance.KeepSkipping` | `true` or `false` | Carries on past 7 days, or stops here. `null` leaves the game's limit |
 
 `Negotiations.FillCounterOffers` belongs to Quality's Mail page, so [leave it alone](stable#only-there-for-quality).
@@ -66,6 +70,7 @@ DayAdvance.KeepSkipping += days => days < 30 ? true : null;
 Negotiations.AlwaysAccepted += offer => !DataTeam.IsOwnedByUser(offer.TeamOutput) && offer.TransferPrice >= 50_000;
 ```
 
+- While `BestUnlocked`, `BestPage`, `AutoInstall` or `AfterBasecamp` is on, the order also takes out items the player already owns.
 - The library only changes the game once something subscribes, so subscribe when your feature is first turned on.
 - Keep answers quick and don't change anything in them. Some are asked hundreds of times a day, and offers can be answered away from the main thread.
 - If one throws, the library logs the error and asks the next mod.

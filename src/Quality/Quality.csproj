@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup><ProjectReference Include="../QualityLib/QualityLib.csproj" Private="false" /></ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="quality-plus.png" LogicalName="quality-plus.png" />
     <EmbeddedResource Include="hall-of-fame.png" LogicalName="hall-of-fame.png" />
     <EmbeddedResource Include="top20-gold.jpg" LogicalName="top20-gold.jpg" />
     <EmbeddedResource Include="top20-silver.jpg" LogicalName="top20-silver.jpg" />

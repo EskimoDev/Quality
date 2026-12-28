@@ -13,7 +13,7 @@ public sealed record RosterPurchase(string Offer, DataTeam Seller, IReadOnlyList
 
 /// <summary>
 /// The game's roster buyout: its window, and the letter in which the seller says yes. The game's price, chance, letter and sale stay as they are,
-/// unless a mod sends a bid with a chance of its own.
+/// unless a mod sends a bid with a chance of its own or collects a part of the price later.
 /// Everything here runs on the main thread, except <see cref="TurnedDown"/>.
 /// </summary>
 public static class RosterBuyouts
@@ -47,6 +47,18 @@ public static class RosterBuyouts
         remove => _confirming -= value;
     }
     private static Func<RosterBuyoutOffer, string?>? _confirming;
+
+    /// <summary>
+    /// Return how much of the price is due at the sale if a mod collects the rest later, or 0 for all of it. Asked after <see cref="Confirming"/>, just
+    /// before the game's sale. The game then checks the budget for this part only, books it and gives it to the seller. Afterwards the bid holds its whole
+    /// price again. An error, a part that isn't between 0 and the price, or two mods with different parts stop the sale, and nobody moves. Only decide here.
+    /// </summary>
+    public static event Func<RosterBuyoutOffer, int>? PaysNow
+    {
+        add { Watch(); _paysNow += value; }
+        remove => _paysNow -= value;
+    }
+    private static Func<RosterBuyoutOffer, int>? _paysNow;
 
     /// <summary>A sale was refused through <see cref="Confirming"/>. The page is drawn again after this.</summary>
     public static event Action<RosterBuyoutOffer>? Refused
@@ -171,6 +183,23 @@ public static class RosterBuyouts
 
     internal static string? Refusal(RosterBuyoutOffer offer) => CanWatch ? Ask.First(_confirming, ask => ask(offer), (string?)null) : null;
 
+    internal static bool AsksForParts => _paysNow != null;
+
+    /// <summary>The part of the price that is due at the sale, or 0 for all of it. Not through Ask.First, which takes an error for no answer: here it has to stop the sale.</summary>
+    internal static int DueNow(RosterBuyoutOffer offer)
+    {
+        var due = 0;
+        foreach (var ask in _paysNow?.GetInvocationList().Cast<Func<RosterBuyoutOffer, int>>() ?? Enumerable.Empty<Func<RosterBuyoutOffer, int>>())
+        {
+            var part = ask(offer);
+            if (part < 0 || part > offer.Price) throw new InvalidOperationException($"A mod wants {part} now for a roster buyout of {offer.Price}.");
+            if (part == 0) continue;
+            if (due != 0 && due != part) throw new InvalidOperationException($"Two mods want different parts now for a roster buyout: {due} and {part}.");
+            due = part;
+        }
+        return due;
+    }
+
     internal static void WasSent(RosterBuyoutOffer offer) => Tell(_sent, offer);
     internal static void WasRefused(RosterBuyoutOffer offer) => Tell(_refused, offer);
     internal static void WasBought(RosterPurchase purchase) => Tell(_bought, purchase);
@@ -251,16 +280,20 @@ internal static class BuyoutTurnedDownPatch
 [HarmonyPatch(typeof(RosterBuyoutEmailActions), nameof(RosterBuyoutEmailActions.Confirm))]
 internal static class BuyoutConfirmPatch
 {
-    internal sealed record Before(string Offer, DataTeam Seller, List<string> Players, List<DataPlayer> Starters);
+    /// <param name="Swapped">The bid, if it holds only the part that is due now. Null if the whole price is due.</param>
+    /// <param name="Total">Its whole price.</param>
+    internal sealed record Before(string Offer, DataTeam Seller, List<string> Players, List<DataPlayer> Starters, RosterBuyoutOffer? Swapped, int Total);
 
     private static bool Prefix(RosterBuyoutEmailActions __instance, out Before? __state)
     {
         __state = null;
         var refused = false;
+        var mayGo = !RosterBuyouts.AsksForParts; // With a part of the price due, the game would otherwise take all of it.
         try
         {
-            if (!__instance.IsOpen || __instance.LiveOffer is not { } offer || DataTeams.Get(offer.SellerTeamId) is not { } seller) return true;
-            if (RosterBuyouts.Refusal(offer) is { } reason)
+            if (!__instance.IsOpen || __instance.LiveOffer is not { } offer) return true; // The game does nothing then.
+            var seller = DataTeams.Get(offer.SellerTeamId);
+            if (seller != null && RosterBuyouts.Refusal(offer) is { } reason)
             {
                 refused = true; // An error after this must not let the sale go through.
                 Messages.Show(reason, 12f);
@@ -268,16 +301,30 @@ internal static class BuyoutConfirmPatch
                 GamePages.Refresh();
                 return false;
             }
-            __state = new(offer.Id, seller, offer.PlayerIds.Snapshot(), RosterBuyout.GetStarters(seller).Snapshot());
+            var (total, now) = (offer.Price, RosterBuyouts.DueNow(offer));
+            mayGo = now == 0;
+            if (seller == null) return mayGo ? true : throw new InvalidOperationException("The seller of a bid that is paid in parts is gone.");
+            var before = new Before(offer.Id, seller, offer.PlayerIds.Snapshot(), RosterBuyout.GetStarters(seller).Snapshot(), now == 0 ? null : offer, total);
+            __state = before; // Before the price changes, so that it is put back whatever happens.
+            if (now == 0) return true;
+            offer.Price = now;
+            mayGo = offer.Price == now;
+            if (!mayGo) throw new InvalidOperationException("The part that is due now could not be set.");
         }
-        catch (Exception e) { Plugin.Logger.LogError($"Could not check a roster buyout before the sale: {e}"); }
-        return !refused;
+        catch (Exception e)
+        {
+            Plugin.Logger.LogError($"Could not check a roster buyout before the sale: {e}");
+            if (!mayGo && !refused) Ui.Safely("the message about a stopped roster buyout", () => Messages.Show(T("The payment could not be checked. Nobody has moved."), 12f));
+        }
+        return mayGo && !refused;
     }
 
     // Also after an error in the game, which still closes the letter and draws the page once everyone has moved.
     private static void Finalizer(Before? __state)
     {
         if (__state is not { } before) return;
+        try { if (before.Swapped is { } swapped) swapped.Price = before.Total; } // First of all: a bid that is still out has to hold its whole price.
+        catch (Exception e) { Plugin.Logger.LogError($"Could not put the price of a roster buyout back: {e}"); }
         try
         {
             if (DataOffers.GetRosterBuyout(before.Offer) != null) return; // The game refused and the bid is still open.

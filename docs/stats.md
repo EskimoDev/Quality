@@ -222,6 +222,8 @@ EmailCards.Send(Id, "camp", "12", "Training camp", $"{Emails.Link(player)} is ba
 - `card.Frame` is the colour of the line around the card. Call `EmailCards.Refresh()` after an option behind it changes. If you draw nothing, there is no card.
 - `EmailCards.Attach` puts a card in an email that is already there, such as one of the game's. Set `card.HidesLetter` while you draw to show the card in place of the letter. `NativeUi.Sender` draws the sender's picture.
 - `EmailCards.RegisterFor` shows a card in every email that fits a check of yours, such as some of the game's. It goes between the letter and what the game has below it, and nothing is saved.
+- `EmailCards.RegisterQuestion(Id, "camp", card => IsOpen(card.Data))` says which of these emails still need an answer. They are under **To answer** on Quality's Mail page, count beside Mail, have the ribbon on the game's page and show as a bubble left of the date until they are read. They don't hold up the day. To stop a skip, use [`DayAdvance.Before`](prompts). Call `EmailCards.Refresh()` after an answer, or `EmailCards.QueueRefresh()` from a hook in the middle of something the game does, on any thread.
+- `Emails.Open(email)` opens an email on the Mail page, the game's or Quality's.
 
 ### The group of an email
 

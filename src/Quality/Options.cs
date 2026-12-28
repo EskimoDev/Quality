@@ -201,7 +201,7 @@ internal sealed class Options
     internal bool ClaimSponsorGoals => _sponsorGoals.Value == ConfirmChoice.Confirm;
 
     internal OfferReply Answer(PendingOffer offer) =>
-        _terms.Value == ConfirmChoice.Confirm && offer.Kind == OfferKind.TermsAgreed && !PersonCharacter.Final(offer.Offer.UserId) && SkipDeals.CanConfirm(offer)
+        _terms.Value == ConfirmChoice.Confirm && offer.Kind == OfferKind.TermsAgreed && !PersonCharacter.Final(offer.Offer.UserId) && !PersonCharacter.Refuses(offer.Offer.UserId) && SkipDeals.CanConfirm(offer)
             ? OfferReply.Accept : OfferReply.Leave;
 
     internal ChatReply Answer(ChatQuestion question)

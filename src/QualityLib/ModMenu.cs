@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Reflection;
 using BepInEx.Configuration;
 
 namespace QualityLib;
@@ -126,6 +127,9 @@ public sealed class MenuPage
         finally { _onlyIf = null; }
         return this;
     }
+
+    /// <summary>A picture from your mod's DLL, aligned with the text. A missing picture takes no space.</summary>
+    public MenuPage Picture(Assembly from, string name, float height) => Add(new PictureRow(from, name, height));
 
     /// <summary>A section heading.</summary>
     public MenuPage Header(string text) => Add(new HeaderRow(text));
@@ -346,6 +350,7 @@ internal abstract record MenuRow
     }
 }
 
+internal sealed record PictureRow(Assembly From, string Name, float Height) : MenuRow;
 internal sealed record HeaderRow(string Text) : MenuRow;
 internal sealed record NoteRow(Func<string> Text, bool IsPlain = false) : MenuRow;
 internal sealed record PanelRow(Action<Panel> Draw) : MenuRow

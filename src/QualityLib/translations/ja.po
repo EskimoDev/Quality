@@ -419,6 +419,10 @@ msgstr "1日の始まりの処理"
 msgid "cards in emails"
 msgstr "メール内のカード"
 
+#: EmailCards.cs
+msgid "emails to answer"
+msgstr "返答待ちのメール"
+
 #: Emails.cs
 msgid "emails"
 msgstr "メール"
@@ -559,6 +563,10 @@ msgstr "MOD向けの怪我イベント"
 #: GameEvents.cs
 msgid "tournament events for mods"
 msgstr "MOD向けの大会イベント"
+
+#: GameEvents.cs Plugin.cs
+msgid "match events for mods"
+msgstr "MOD向けの試合イベント"
 
 #: GamePages.cs
 msgid "Home"
@@ -1302,6 +1310,10 @@ msgid "binding transfer prices"
 msgstr "拘束力のある移籍価格"
 
 #: Negotiations.cs
+msgid "bids that count as another sum"
+msgstr "別の金額として扱われるオファー"
+
+#: Negotiations.cs
 msgid "sponsors always sign"
 msgstr "スポンサーが必ず契約する"
 
@@ -1328,6 +1340,10 @@ msgstr "オファー専用ページ"
 #: Offers.cs
 msgid "transfers and contracts"
 msgstr "移籍と契約"
+
+#: Offers.cs
+msgid "bids with a fee"
+msgstr "移籍金ありのオファー"
 
 #: Offers.cs
 msgid "answers to your bids"
@@ -1478,10 +1494,6 @@ msgid "hotkeys and screen buttons"
 msgstr "ホットキーと画面のボタン"
 
 #: Plugin.cs
-msgid "match events for mods"
-msgstr "MOD向けの試合イベント"
-
-#: Plugin.cs
 msgid "signing events for mods"
 msgstr "MOD向けの契約イベント"
 
@@ -1562,6 +1574,10 @@ msgstr "コピーしました。貼り付けできます。"
 msgid "RATING {0}"
 msgstr "レーティング {0}"
 
+#: ReportEmails.cs
+msgid "the cards in the game's report emails"
+msgstr "ゲームのレポートメールのカード"
+
 #: RetiringNotice.cs
 msgid "the line about players who retire"
 msgstr "引退する選手に関する行"
@@ -1578,6 +1594,10 @@ msgstr "引退を表明済み"
 #: RosterBuyouts.cs
 msgid "roster buyouts"
 msgstr "ロースター買収"
+
+#: RosterBuyouts.cs
+msgid "The payment could not be checked. Nobody has moved."
+msgstr "支払いを確認できませんでした。誰も移籍していません。"
 
 #: ScoutReports.cs
 msgid "what the scout reports on"
@@ -1598,6 +1618,106 @@ msgstr "ショップの無料化"
 #: Shop.cs
 msgid "unlocking the shop"
 msgstr "ショップの全解放"
+
+#: Shop.cs
+msgid "shop shortcuts"
+msgstr "ショップのショートカット"
+
+#: Shop.cs
+msgid "shop categories"
+msgstr "ショップのカテゴリー"
+
+#: Shop.cs
+msgid "auto-install in the shop"
+msgstr "ショップの自動インストール"
+
+#: Shop.cs
+msgid "basecamp offers"
+msgstr "新ベースキャンプの案内"
+
+#: ShopCart.cs
+msgid "Nothing better is unlocked."
+msgstr "これより良いアイテムは解放されていません。"
+
+#: ShopCart.cs
+msgid "Best unlocked"
+msgstr "解放済み最良品"
+
+#: ShopOffer.cs
+msgid "NEW BASECAMP"
+msgstr "新しいベースキャンプ"
+
+#. {0} = count
+#: ShopOffer.cs
+msgid "Better items for 1 category"
+msgid_plural "Better items for {0} categories"
+msgstr[0] "より良いアイテムがあるカテゴリー: {0}件"
+
+#. {0} = count
+#: ShopOffer.cs
+msgid "One item"
+msgid_plural "All {0} items"
+msgstr[0] "全{0}アイテム"
+
+#: ShopOffer.cs
+msgid "Nothing is bought until you press Purchase."
+msgstr "「購入」を押すまで、何も購入されません。"
+
+#: ShopOffer.cs
+msgid "Ask after every new basecamp"
+msgstr "新しいベースキャンプのたびに確認する"
+
+#: ShopOffer.cs
+msgid "Show items"
+msgstr "アイテムを表示"
+
+#: ShopOffer.cs
+msgid "Not now"
+msgstr "今はしない"
+
+#. {0} = CreatorDataEmails.Emails.ShopItemModel(old)
+#: ShopOrder.cs
+msgid "replaces {0}"
+msgstr "交換対象: {0}"
+
+#: ShopOrder.cs
+msgid "Auto-install all"
+msgstr "すべて自動インストール"
+
+#. {0} = count
+#: ShopOrder.cs
+msgid "1 item"
+msgid_plural "{0} items"
+msgstr[0] "{0}アイテム"
+
+#. {0} = Names(plan.Installed)
+#: ShopOrder.cs
+msgid "Already the best you can use: {0}"
+msgstr "すでに使える中で最良: {0}"
+
+#. {0} = Names(plan.Owned)
+#: ShopOrder.cs
+msgid "Already owned, not installed: {0}"
+msgstr "所持済み・未インストール: {0}"
+
+#. {0} = Money(budget)
+#: ShopOrder.cs
+msgid "Operating budget: {0}"
+msgstr "運営予算: {0}"
+
+#. {0} = Money((long)budget - total)
+#: ShopOrder.cs
+msgid "Left afterwards: {0}"
+msgstr "購入後の残り: {0}"
+
+#. {0} = Money((long)total - budget)
+#: ShopOrder.cs
+msgid "{0} short"
+msgstr "{0}不足"
+
+#: ShopOrder.cs
+msgid "Fit to budget"
+msgstr "予算内に調整"
 
 #: Skips.cs
 msgid "someone"

@@ -63,10 +63,10 @@ internal static class NewsEmailTests
     internal static IEnumerable<DataTeam> Clubs() => Experiments.Rivals().Where(t => !DataTeam.IsOwnedByUser(t) && !t.IsAcademy && t.PrevRank is > 0 and <= 100 && Bench(t).Count > 0)
         .Where(t => TransferMarketMath.GetTeamERSRank(t) <= 30).OrderBy(t => t.PrevRank);
 
-    private static bool HasLogo(DataTeam team) => !string.IsNullOrEmpty(team.LogoKey);
+    internal static bool HasLogo(DataTeam team) => !string.IsNullOrEmpty(team.LogoKey);
 
     /// <summary>Whether the game's own loader finds a photo. The game ships none for some players.</summary>
-    private static bool HasPhoto(DataPlayer player)
+    internal static bool HasPhoto(DataPlayer player)
     {
         var box = Ui.Empty(Overlay.Root, "Test photo");
         try
@@ -326,7 +326,19 @@ internal static class NewsEmailTests
         if (kind is "transfers" or "signing") CheckCard(kind, "Welcome", $"${Fee:N0}");
         if (kind is "transfers" or "signing") CheckCard(kind, $"Welcome to {team!.Name}, {player!.Nick}!");
         if (isSale || kind is "leave" or "retirement") CheckCard(kind, "Thank you", $"Dear {player!.Nick}, thank you for everything!");
-        if (kind == "transfers") Check(Active<EmailContentController>().Length > 0, "the game's list of deals is gone");
+        if (kind == "transfers")
+        {
+            // With the option for reports on, their card is in place of the game's list, directly below the article.
+            var (article, list) = (MvpEmailTests.Card(), ReportEmailTests.Card());
+            Check(article.parent == list.parent && list.GetSiblingIndex() == article.GetSiblingIndex() + 1, "the list of deals isn't below the article");
+            var deals = TopPlayerEmailTests.Texts(list);
+            Check(deals.Contains(EmailTransferNewsView.Money(Fee)), $"the list below the article has no fee: {string.Join(" | ", deals)}");
+            Check(!deals.Contains(CreatorDataEmails.Emails.TransferNewsRecord), "the list below the article shows the first deal in large again");
+            MvpEmailTests.CheckTexts(list, "transfers below an article");
+            Set(Mod, "ReportCards", false);
+            yield return Wait.Until(() => ReportEmailTests.Hosts().Length == 0 && Active<EmailContentController>().Length > 0, "the game's own list of deals with the option off", 5f);
+            Set(Mod, "ReportCards", true);
+        }
         CheckPost(kind, news, kind is "renew" or "rumour" or "seasonend" ? null : team);
         if (kind == "leave")
         {

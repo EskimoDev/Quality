@@ -1,20 +1,16 @@
-0.20.1-beta
+0.21.0-beta
 
-New: Quality Plus, an optional second mod inside Quality that changes how a career plays. All of it is off at the start. Find it under Settings, Quality, Quality Plus, with a main switch and a switch for each part. Use a career you don't mind experimenting with, or make a backup first.
-QP Contracts: contract talks with a player open on their own page. Each of the terms below has its own switch.
-QP Contracts: signing bonus, title bonus and release clause. A club that pays an active clause goes straight to the player, at your club too.
-QP Contracts: loans with an option to buy.
-QP Contracts: promised places in the team (starter, rotation or academy). Starter and rotation are counted in maps.
-QP Contracts: stars can turn down a much weaker club.
-QP Contracts: buy the core of another club, three to five of its starters. The players are asked too. Buy core is at the top of the club's page, and Send only works within the transfer budget. You can bid up to 6 times the players' value, and above twice the value the chance rises to at most 70%. A club that says no takes no other bid from you for 60 days.
-QP Contracts: the page Agreed terms shows what you promised and the coming dates. Open it from Squad.
-QP Personality: each player gets a character of their own for this career, which you find out step by step. It is made up for the game and says nothing about the real person.
-QP Personality: a player writes to you when something you promised doesn't happen, and you can settle it.
-QP Personality: some players only cover as IGL for 90 days, some can lead the academy team, and some can make room for a young player.
-Switching Quality Plus off or removing Quality keeps your career playable. See the description for what happens to open terms.
-The mode Off switches Quality Plus off and asks first if that stops a part in your career. The share code leaves Quality Plus out.
-The market value on a player's page now has its own heading beside Potential.
-New button Send feedback in Quality's settings. It opens Discord or Nexus Mods in your browser, and the game sends nothing.
-A short message about Quality Plus comes once.
-A sum below zero is written as -$5,000 and no longer as $-5,000.
-For modders: new parts in QualityLib for contract talks, roster buyouts, loan ends, transfer bids, contract tracking, two places on a player's page and more. The list "What stays stable" in the documentation has them all.
+New: the game's report emails show as one card with pictures: the end of a tournament, your analyst's report before a match, the monthly and finance reports, transfer news, changes in reputation, sticker money and the new club ratings. Turn it off with Detailed reports on the Mail page.
+New: Best unlocked in the shop fills the cart with the best gear your basecamp allows and shows what each item replaces. Nothing is bought until you press Purchase.
+Shop: Fit to budget takes gear out until the money is enough, categories open at the best page, better items get their Auto-install tick, and after a new basecamp Quality offers the better gear. Four options are on a new page, Shop.
+While one of these shop options is on, the order also takes out items you already own.
+Fixed: with Selected maps, changing the selection while one of its maps is banned no longer drops that map. It is practised again after the ban.
+Quality Plus: each career asks once whether to use it, also careers that already do. Trying it in one career no longer changes the others. In this career in its settings changes the answer.
+Quality Plus: new option Payment plans, off at the start. Pay a part of the fee for a player or a core now and the rest over 12, 24 or 36 months. Clubs like cash better.
+Quality Plus: a payment 14 days late costs 5% more, and from 60 days you can't bid with a fee. Agreed terms shows every plan and can pay one off early.
+Quality Plus: while a career has a payment plan, also on a bid that is still out, an older Quality can't read its Quality Plus file. Contract terms rest there until you are back on 0.21.0 or newer.
+Quality Plus: withdraw a bid for a core with a payment plan before you remove Quality or go back to an older version, or the game takes the whole price.
+Quality Plus: a player's email with a question now counts as one to answer. A new one shows with their picture left of the date. Skips stop until you answer or an offer is under way. Not now is shown as your answer.
+Quality Plus: you can talk to both players before a change of IGL. Agree on a date and make the change then, and nobody loses morale.
+Quality Plus: a change of IGL now costs morale once the day is over, instead of starting a notice. Breaking an agreement costs more. A new option, After a broken agreement, sets whether that player may then refuse to sign with you again.
+For modders: new parts in QualityLib for the shop, the start of a match, emails that need an answer, pictures in menus and talk bubbles. The list "What stays stable" in the documentation has them all.

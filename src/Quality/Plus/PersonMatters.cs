@@ -111,6 +111,10 @@ internal static partial class PersonCharacter
         public bool Filled { get; set; }
         /// <summary>The manager took the role from the IGL of the last day, whoever got it after that.</summary>
         public bool Taken { get; set; }
+        /// <summary>A roster buyout took the settled IGL out of the five, not the manager.</summary>
+        public bool Bought { get; set; }
+        /// <summary>Their Voice from the agreement this keeps, or null. Setting them to neutral since then changes nothing about it.</summary>
+        public int? Voice { get; set; }
     }
 
     private sealed class Club
@@ -130,7 +134,7 @@ internal static partial class PersonCharacter
         public int LastFall { get; set; }
 
         internal bool Valid() => Members != null && Receipts != null && Ranks != null && Matches != null && Igl != null && Before != null
-            && Next is null or { Id: not null, Day: >= 0 } && (Lead == null || !string.IsNullOrEmpty(Lead.Id) && !string.IsNullOrEmpty(Lead.Offer) && Lead.Talent != null
+            && Next is null or { Id: not null, Day: >= 0, Voice: null or >= -1 and <= 1 } && (Lead == null || !string.IsNullOrEmpty(Lead.Id) && !string.IsNullOrEmpty(Lead.Offer) && Lead.Talent != null
                 && Lead is { BenchSince: >= 0, Since: >= 0, Wage: >= 0, Promise: { Valid: true } })
             && Members.Values.All(p => p is { CoverUntil: >= 0, StepsBack: not null, GivenUp: not { Valid: false } })
             && Members.All(p => !string.IsNullOrEmpty(p.Key) && p.Value?.Wishes != null && p.Value.Open is not { Valid: false } && p.Value.Later is not { Valid: false }
@@ -185,20 +189,24 @@ internal static partial class PersonCharacter
             if (paused && club.Lead is { Since: > 0 } lead) lead.Since += gap; // Nobody could be moved in a pause.
             if (paused || team != GlobalValues.TeamId) ForgetIgl(club, team, gap);
         }
-        (book.CountedTo, book.Paused) = (Today, false);
+        (book.CountedTo, book.Paused, book.Unseen) = (Today, false, false);
     }
 
     private static void CountDay(Book book)
     {
         var elapsed = book.Paused ? 0 : Today - book.CountedTo;
+        Resume(book);
         Reconcile(book);
         if (elapsed > PlusNumbers.LongestGap) elapsed = 0;
         // A day without promised places neither counts nor starts the 26 weeks again.
         if (PlacesRest)
             foreach (var member in Here(book).Members.Values)
                 if (member is { Away: false, KeptSince: > 0 }) member.KeptSince += elapsed;
-        SettleIgl(Here(book));
-        Notices(book, elapsed);
-        CheckRoles(book);
+        SettleChanges(book, () =>
+        {
+            SettleIgl(Here(book));
+            Notices(book, elapsed);
+            CheckRoles(book);
+        });
     }
 }

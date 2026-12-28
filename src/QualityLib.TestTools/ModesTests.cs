@@ -19,7 +19,7 @@ internal static class ModesTests
     private const string Damaged = "This code is damaged", Newer = "This code needs a newer Quality";
 
     /// <summary>The columns of the table in Quality.OptionTable, and how many options each mode changes for a new player.</summary>
-    private static readonly (string Name, int? Column, int Changes)[] Modes = { ("Off", 0, 32), ("Minimal", 1, 18), ("Skip-day", 2, 23), ("Recommended", null, 0), ("Max", 3, 27) };
+    private static readonly (string Name, int? Column, int Changes)[] Modes = { ("Off", 0, 37), ("Minimal", 1, 19), ("Skip-day", 2, 24), ("Recommended", null, 0), ("Max", 3, 27) };
 
     // Never changed by a mode and never an option in a code. A new option belongs here or in Quality.OptionTable. The Home layout has a part of its own in a code.
     private static readonly string[] LeftAlone = new[]
@@ -46,6 +46,7 @@ internal static class ModesTests
         Test("modes: Undo puts everything back", UndoAll);
         Test("modes: Off switches the fixes off", Fixes);
         Test("plus: modes, Undo and share codes", Plus);
+        Test("plus: payment plans, share codes", PlanCodes);
         Test("modes: maps of the open career", CareerMaps);
         Test("modes: Undo of maps from another career", OtherCareerMaps);
         Test("modes: Skip-day and Max keep answers", KeptAnswers);
@@ -72,6 +73,12 @@ internal static class ModesTests
 
     private static void Test(string name, Action run) => Tests.BuiltIn(name, Mod, () =>
     {
+        WithClipboard(run);
+        return Enumerable.Empty<Wait>();
+    });
+
+    internal static void WithClipboard(Action run)
+    {
         try { if (!Turn.WaitOne(20000)) throw new TimeoutException("Another game kept the clipboard."); }
         catch (System.Threading.AbandonedMutexException) { } // That game was closed, and the turn is ours.
         var before = GUIUtility.systemCopyBuffer;
@@ -82,8 +89,7 @@ internal static class ModesTests
             GUIUtility.systemCopyBuffer = before;
             Turn.ReleaseMutex();
         }
-        return Enumerable.Empty<Wait>();
-    });
+    }
 
     // Quality's own table, which this project can't see
 
@@ -142,14 +148,14 @@ internal static class ModesTests
 
     private static string InUse() => string.Join(", ", Page.Rows.OfType<LineRow>().Select(r => r.Label));
 
-    private static void Paste(string code)
+    internal static void Paste(string code)
     {
         GUIUtility.systemCopyBuffer = code;
         ModMenu.Open(Page);
         Click("Use a code from a friend");
     }
 
-    private static string Code(string options, int format = 1, int list = 1)
+    internal static string Code(string options, int format = 1, int list = 1)
     {
         var text = $"QUALITY{format}-{list}-{options}";
         return $"{text}-{Ask("ShareCode", "Checksum", text)}";
@@ -320,6 +326,19 @@ internal static class ModesTests
         Unchanged(before, "after Undo");
     }
 
+    private static void PlanCodes()
+    {
+        Set(Mod, "PaymentPlans", true);
+        Check(!MyCode().Contains("QV"), "Payment plans went into a share code");
+        Paste(Code("QV0"));
+        Same(Damaged, MenuWindow.Current?.Page.Title, "a code that tries to switch plans off");
+        Paste(Code("SB1"));
+        Click("Apply");
+        Check(MenuWindow.Current?.Page == Page && ValueOf("PaymentPlans") == "true", "a code asked about plans or changed the switch");
+        Click(UndoRow);
+        Check(MenuWindow.Current?.Page == Page && ValueOf("PaymentPlans") == "true", "Undo asked about plans or changed the switch");
+    }
+
     private static void CareerMaps()
     {
         static bool Here() => (bool)Ask("TrainingAuto", "get_MapsOnHere")!;
@@ -386,7 +405,7 @@ internal static class ModesTests
 
     private static void KeptAnswers()
     {
-        foreach (var (name, changes) in new[] { ("Skip-day", 19), ("Max", 23) }) // Four fewer than without answers of one's own.
+        foreach (var (name, changes) in new[] { ("Skip-day", 20), ("Max", 23) }) // Four fewer than without answers of one's own.
         {
             var chosen = ChooseAnswers().ToDictionary(o => o, o => o.Now);
             ModMenu.Open(Page);
@@ -529,7 +548,7 @@ internal static class ModesTests
 
     private static void NewerList()
     {
-        Paste(Code("SB1ZY7ZZ12", list: 3));
+        Paste(Code("SB1ZY7ZZ12", list: 4));
         Check(Shown().Contains("2 options are newer than your Quality"), "the window doesn't say that two options were left out");
         Click("Apply");
         Same("Confirm", ValueOf("IncomeEmails"), "the option that is known");
@@ -539,15 +558,17 @@ internal static class ModesTests
     private static void OlderList()
     {
         var added = new[] { "OfferPage", "MarketValue", "NewMailPage", "GroupTabs", "GoodToKnow" };
-        foreach (var (list, value, badge) in new[] { (1, "false", "AllUnread"), (2, "true", "ToAnswer") })
+        var newest = new[] { "ReportCards", "BestUnlocked", "BestShopPage", "AutoInstall", "AskAfterBasecamp" };
+        foreach (var (list, value, badge) in new[] { (1, "false", "AllUnread"), (2, "true", "ToAnswer"), (3, "true", "ToAnswer") })
         {
-            foreach (var key in added) Set(Mod, key, false);
+            foreach (var key in added.Concat(newest)) Set(Mod, key, false);
             Set(Mod, "BadgeCounts", "AllUnread");
             Set(Mod, "IncomeEmails", "AskMe");
             Paste(Code("SB1", list: list));
             Click("Apply");
             Same("Confirm", ValueOf("IncomeEmails"), $"the option in the code with list {list}");
             foreach (var key in added) Same(value, ValueOf(key), $"{key} after a code with list {list}");
+            foreach (var key in newest) Same(list < 3 ? "false" : "true", ValueOf(key), $"{key} after a code with list {list}");
             Same(badge, ValueOf("BadgeCounts"), $"BadgeCounts after a code with list {list}");
         }
     }
@@ -565,7 +586,7 @@ internal static class ModesTests
             ("too long", Code(string.Concat(Enumerable.Repeat("SB1", 400))), Damaged), ("too long, with spaces", good + new string(' ', 1000), Damaged),
             ("wrong checksum", good[..^1] + (good[^1] == '0' ? '1' : '0'), Damaged), ("no checksum", good[..^9], Damaged), ("one part more", good + "-1", Damaged),
             ("newer format", Code("SB1", format: 2), Newer), ("format 0", Code("SB1", format: 0), Damaged), ("list 0", Code("SB1", list: 0), Damaged),
-            ("unknown letters", Code("ZZ1"), Damaged), ("unknown letters twice", Code("ZZ1ZZ1", list: 3), Damaged), ("an option twice", Code("SB1SB1"), Damaged),
+            ("unknown letters", Code("ZZ1"), Damaged), ("unknown letters twice", Code("ZZ1ZZ1", list: 4), Damaged), ("an option twice", Code("SB1SB1"), Damaged),
             ("a good option first", Code("SB1PA1001"), Damaged), ("out of range", Code("SB2"), Damaged), ("a choice this option doesn't have", Code("SO1"), Damaged),
             ("days that aren't in the list", Code("MI8"), Damaged), ("a world rank that isn't in the list", Code("MK11"), Damaged), ("a distance that isn't in the list", Code("ML1"), Damaged), ("too much money", Code("SN2000000001"), Damaged), ("negative", Code("PA-1"), Damaged),
             ("overflow", Code("PA4294967296"), Damaged), ("more digits than any number", Code("PA99999999999999999999"), Damaged), ("a zero in front", Code("SB01"), Damaged),
@@ -580,8 +601,8 @@ internal static class ModesTests
             ("place 0", "PQO110M", 1), ("a panel below the end of the page", "PQO114M", 1), ("a place far down", "SQO1201M", 1), ("a zero in front", "SQO101M", 1),
             ("a huge place", "SQO199999999999M", 1), ("a size this panel doesn't have", "PQO111S", 1), ("an unknown size", "PQO111X", 1), ("no size", "PQO111", 1), ("no place", "PQO11M", 1),
             ("a panel twice", "PQO111MQO121M", 1), ("panels over each other", "PQO111MOB112S", 1), ("panels over each other in a column", "SQO11MOB12S", 1),
-            ("an unknown panel", "PZZ111S", 1), ("an unknown panel twice", "PZZ111SZZ121S", 3), ("an unknown panel over another", "PQO111MZZ112S", 3),
-            ("too many panels", "S" + string.Concat(Enumerable.Range(0, 25).Select(i => $"Z{(char)('A' + i)}1{i + 1}S")), 3), ("a part after it", "PQO111M-1", 1),
+            ("an unknown panel", "PZZ111S", 1), ("an unknown panel twice", "PZZ111SZZ121S", 4), ("an unknown panel over another", "PQO111MZZ112S", 4),
+            ("too many panels", "S" + string.Concat(Enumerable.Range(0, 25).Select(i => $"Z{(char)('A' + i)}1{i + 1}S")), 4), ("a part after it", "PQO111M-1", 1),
         })
             bad.Add(($"a Home layout with {what}", Code($"SB1-{home}", list: list), Damaged));
         foreach (var (what, code, title) in bad)
@@ -706,7 +727,7 @@ internal static class ModesTests
         Click("Copy");
         Same(4, GUIUtility.systemCopyBuffer.Split('-').Length, "parts of a code without Home");
 
-        Paste(Code("-PZZ111SQO121M", list: 3));
+        Paste(Code("-PZZ111SQO121M", list: 4));
         Check(Shown().Contains("1 panel is newer than your Quality"), "the window doesn't say that a panel was left out");
         OnlyBox().isOn = true;
         Click("Apply");

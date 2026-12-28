@@ -133,6 +133,7 @@ internal static class FramePatch
         Ui.Safely("messages", Messages.Tick);
         Ui.Safely("keys", Hotkeys.Tick);
         Ui.Safely("shop locks", ShopLockPatch.Refresh);
+        Ui.Safely("shop shortcuts", ShopCart.Tick);
         Ui.Safely("the last matches", RecentMatches.Tick);
         Ui.Safely("Home panels", HomePanels.Tick);
         Ui.Safely("the rest of a table", Panel.DrawWaiting);
@@ -146,6 +147,7 @@ internal static class FramePatch
         Ui.Safely("past years", Seasons.Tick);
         Ui.Safely("the top 20 email", TopPlayerEmails.Tick);
         Ui.Safely("the card in an email", EmailCards.Tick);
+        Ui.Safely("the card in a report email", ReportEmails.Tick);
         Ui.Safely("the maps of a career", InDepth.Tick);
         Ui.Safely("the tournaments of a career", Statistics.Tick);
         Ui.Safely("screen buttons", ScreenButtons.Tick);

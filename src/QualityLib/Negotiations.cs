@@ -56,7 +56,39 @@ public static class Negotiations
         };
     }
 
-    /// <summary>Return true to have a sponsor sign whatever the club's rating. The game's limits on how many sponsors, and one of each kind, still apply.</summary>
+    /// <summary>
+    /// Return what a transfer or loan bid counts as while the other club answers it, and what the bid before it counted as, or 0. Return null to leave
+    /// the bid as it is. The price in the offer is put back when the answer is written. It is asked while they answer, which can be on the game's day
+    /// thread, so only decide. The first answer counts. Everything that runs during the answer sees these numbers in the offer, also
+    /// <see cref="MeetsPrice"/>, <see cref="AlwaysAccepted"/> and <c>Offers.BidAnswered</c>.
+    /// </summary>
+    public static event Func<ContractOffer, (int Now, int Before)?>? CountsAs
+    {
+        add { Plugin.Need(Mark("bids that count as another sum"), typeof(CountedBidPatch)); _countsAs += value; }
+        remove => _countsAs -= value;
+    }
+    private static Func<ContractOffer, (int Now, int Before)?>? _countsAs;
+
+    /// <summary>True if the game could be changed for <see cref="CountsAs"/>. Check after subscribing.</summary>
+    public static bool CanCountAs => Plugin.IsAttached(typeof(CountedBidPatch));
+
+    /// <summary>Puts the other sums into the offer. Returns what puts the real ones back, or null if nothing was changed.</summary>
+    internal static Action? Count(ContractOffer offer)
+    {
+        if (_countsAs == null || offer == null) return null;
+        if (Ask.First<Func<ContractOffer, (int Now, int Before)?>, (int Now, int Before)?>(_countsAs, ask => ask(offer), null) is not { Now: > 0 } sums) return null;
+        var (price, before) = (offer.TransferPrice, offer.PrevTransferPrice);
+        var earlier = Math.Max(0, sums.Before);
+        (offer.TransferPrice, offer.PrevTransferPrice) = (sums.Now, earlier);
+        return () =>
+        {
+            // Whoever wrote another number in the meantime meant it.
+            if (offer.TransferPrice == sums.Now) offer.TransferPrice = price;
+            if (offer.PrevTransferPrice == earlier) offer.PrevTransferPrice = before;
+        };
+    }
+
+    /// <summary>Return true to have a sponsor sign whatever the club's rating.The game's limits on how many sponsors, and one of each kind, still apply.</summary>
     public static event Func<DataSponsor, bool>? SponsorAlwaysSigns
     {
         add { Plugin.Need(Mark("sponsors always sign"), typeof(SponsorReplyPatch)); _sponsorAlwaysSigns += value; }
@@ -394,6 +426,29 @@ internal static class ContractTermsPatch
             if (quote > 0) wage = quote;
         }
         catch (Exception e) { Plugin.Logger.LogError($"Could not fill in a contract counter-offer: {e}"); }
+    }
+}
+
+/// <summary>
+/// Around every other patch of this method. The ones inside make the offer its own quote and compare the two afterwards, so all of them must see the
+/// same price. The finalizer also runs after an error.
+/// </summary>
+[HarmonyPatch(typeof(OfferResponseEngine), nameof(OfferResponseEngine.CreateSigningTransferEmail))]
+internal static class CountedBidPatch
+{
+    [HarmonyPriority(Priority.First + 1)]
+    private static void Prefix(ContractOffer contractOffer, out Action? __state)
+    {
+        __state = null;
+        try { __state = Negotiations.Count(contractOffer); }
+        catch (Exception e) { Plugin.Logger.LogError($"Could not count a bid as another sum: {e}"); }
+    }
+
+    [HarmonyPriority(Priority.Last)]
+    private static void Finalizer(Action? __state)
+    {
+        try { __state?.Invoke(); }
+        catch (Exception e) { Plugin.Logger.LogError($"Could not put back the price of a bid: {e}"); }
     }
 }
 

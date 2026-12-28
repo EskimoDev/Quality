@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using HarmonyLib;
 
 namespace QualityLib;
@@ -30,11 +31,12 @@ internal static class MailBadgePatch
             if (Mode == MailBadge.AllUnread) return;
             var count = 0;
             var emails = DataEmails.Emails;
+            var open = EmailCards.Unanswered().Select(e => e.Pointer).ToHashSet();
             for (var i = 0; i < emails.Count; i++)
             {
                 var email = emails[i];
                 if (email == null) continue;
-                if (email.IsActive || Mode == MailBadge.ToAnswerAndClub && email.IsIncoming && !email.IsRead
+                if (email.IsActive || open.Contains(email.Pointer) || Mode == MailBadge.ToAnswerAndClub && email.IsIncoming && !email.IsRead
                     && MailPage.GroupOf(email) is not (MailGroup.TransferNews or MailGroup.AwardsAndRankings)) count++;
             }
             __instance._count = count;

@@ -130,6 +130,8 @@ state
 | `load <slot>`, `menu` | Open a career, or go back to the main menu without saving |
 | `baseline <slot> [name]` | Keep this career as the clean one, or as an extra one under a name |
 | `save` | Save the career |
+| `plussettings` | Open Quality Plus on Settings for a picture. |
+| `careerask new`, `careerask copy` | Show the Quality Plus question for a picture in the open career, with both parts on. The copy also shows three contracts, characters and money owed for payment plans. Both buttons just close it. It changes no settings or saves. |
 | `plus sample` | With Quality Plus and QP Contracts on, add empty sets of terms to up to three players at your club and save |
 | `plus state` | List each entry beside the person's real contract. With Plus off, read the saved file |
 | `autosave-quit arm`, `autosave-quit verify` | Prepare an omitted Continue save, close the test game's window, then verify the career and mod data after restarting. Use `autosave-quit quit` in place of `arm` to ask Unity to quit from the command, or `autosave-quit match` to quit during a watched match |
@@ -166,6 +168,8 @@ state
 | `bid <fee>`, `wage <wage> <months>`, `sign`, `target` | Sign one player step by step, over several days |
 | `deals` | List open offers, agreed moves and the newest emails |
 | `sponsors <count>`, `injuries`, `sadden`, `scouted`, `shop` | Put the game in that situation and count what happens |
+| `shoppic` | Run after `fresh` on the next line. Buys a basecamp in the test career. Saves seven `shot-shop-*.png` pictures in `BepInEx` covering a category, ORDER, ORDER with a basecamp and its trade-in, a short budget, the offer, Shop settings and ORDER in German. Restores the language and settings. |
+| `test shop:` | Checks the shop controls, money, trade-ins, ownership and installation. One test saves and reloads a full cart in the test slot. |
 | `bench`, `bench days 28`, `bench load 2`, `bench save 3`, `bench pages`, `bench scouting 10`, `bench statistics`, `bench frames 30` | Measure the game's speed. `bench` alone measures frames for one second. `bench scouting` opens Scouting and changes its sort order that many times with its speed-up off, then on, and counts how often one change draws the rows. `bench statistics` opens the Statistics page and a player's Statistics tab in every way, next to some of the game's own pages, and shows what each click costs. Add a number after the days to limit frames a second |
 | `speed on`, `speed off`, `speed check`, `checked` | Turn the speed-ups on or off, or check every remembered answer |
 | `play 2026-06-01` | Skip to a date the way a player would. Matches get an instant result, and it stops at anything the mods leave open |
@@ -183,6 +187,8 @@ state
 | `mvpemail <major\|tier1\|tier2\|small> [end]` | Send and open the email about the MVP of the newest finished tournament of this size. With `end` it scrolls to the end. If no such tournament has ended this year, the newest one of tier 1 is drawn as one, and the output says so |
 | `careeremail <best\|club\|normal\|short\|full\|legend>` | Retire a fitting player and open the email about their career: the one with the most honours, one of your own, one with a few titles, or one with at most two seasons and no title. Don't save afterwards. `full` and `legend` show careers made by hand and retire nobody: one with as much as fits on the card, and a great one of nine seasons. `careeremail count` says how many players of 29 and older are big names |
 | `newsmail <leave\|renew\|rumour\|signing\|sale\|farewell\|aisigning\|aifarewell\|airumour\|light\|dark\|nophoto\|nologo\|trophies>` | Make this news email about real players and open its article. The three with `ai` are Quality's own articles about another club. The last five are `leave` with a white or nearly black club colour, without the player's photo or the club's logo, or with made-up trophies and MVP awards of every kind. `transfers`, `academysale`, `retirement` and `seasonend` work too. Don't save afterwards |
+| `endmail <third\|won\|absent\|out\|bare\|old>` | Make an email about the end of a tournament with real clubs and made-up results, and open it: your club third, winner of a Major, not there, or 9th to 12th, and an email without the details. `old` is `third` with the game's own tables, and leaves the option off. Don't save afterwards |
+| `cardmail <email> <kind> [old]` | Make one of the game's other report emails about real clubs with made-up results, and open it. `cardmail prematch full\|few` is your analyst's report before a match, with 7 known maps, a pick and a ban, or with only 2 maps. `cardmail monthly normal\|few` is the monthly report with 8 matches or 1. `cardmail digest normal\|one\|week` is the transfer news with 8 deals, 1, or 60 with "Show all". `cardmail reputation normal\|small\|none` is the reputation news with 29 players, 3, or 9 of whom none is yours. `cardmail finance month\|loss\|all` is the finance report about a good month, a month with a loss, or all time with 13 kinds of income and expenses. It also replaces the operations in the club's books. `cardmail stickers normal\|revival\|final` is the sticker money when the stickers come out, the letter about older ones that sell again, which has no card, or the final sale. `cardmail rating changed\|same` is the news that clubs are rated in a new way, with another rating for your club or the same one. `old` shows the game's own view, and leaves the option off. Don't save afterwards |
 | `mvphome <major\|tier1\|tier2\|small> [small]` | Show Home with the newest final of this size and its MVP, or a tier 1 final in its place as above. A second `small` shows the smallest panel, as in `mvphome major small`. This changes your layout of Home, and the final goes away when the game fills Home again |
 | `top20email <place> [trophies] [MVP awards]` | Open the email about this place in the newest yearly top 20. Without one yet, the game makes this year's early, so don't save afterwards. With numbers, the player's wins are replaced with that many made-up ones until you load the career again, such as `top20email 1 8 2` for a picture |
 | `accolades <place> [<place>...]` | Give the first of your main squad these top 20 places in past years, newest first, and open the Accolades of their career, such as `accolades 1 3 7 18` for a picture. Don't save afterwards |
@@ -195,6 +201,7 @@ state
 | `buttons`, `click <text>`, `slide <row> <value>`, `type <row> <word>`, `scroll <0-1>` | Use menus |
 | `shot <name>` | Save a screenshot in `BepInEx`. For pictures of the menu, first run `set eskimodev.qualitylib.testtools ShowDemoPage false` and restart, so the test tools' own page isn't listed |
 | `shots [em26, system or both] [filter]` | Save a [picture of every page](#pictures-of-every-page) |
+| `talkshots` | Save pictures of the windows and letters around an IGL change in `BepInEx/shots`. It uses a fresh test career |
 | `language <code>` | Show the game in [another language](translations#try-it), such as `language ru`, until it closes |
 | `tree <object> [depth]` | List what is inside something on screen, with sizes |
 | `point <object or tooltip>` | Put the mouse over something, named by the object or by the text of its tooltip, such as to show it |
@@ -208,6 +215,8 @@ state
 | `ignore`, `clearemails`, `add <budget> <amount>` | Clear chats, clear emails, change a budget |
 
 ### Checking Quality Plus across restarts
+
+Quality Plus asks in each career whether to use it. While tests run, `PlusAnswer` says yes in every career they open, without saving it. Tests about the question itself set `PlusAnswer.IsLeftToTest`. Outside tests the question comes as in the game.
 
 Use a test career. Run `plus sample`, switch Quality Plus off and restart. Play a few days, renew one of the contracts, save and run `plus state`. The entries should still be the old ones. Repeat with the Quality plugin removed. Keep QualityLib and the test tools installed so the copy still uses TestSaves.
 

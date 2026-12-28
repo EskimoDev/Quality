@@ -193,8 +193,8 @@ internal static class TrainingAuto
     /// </summary>
     internal static bool MapsAreAuto => MapsOn || MapPractice.IsAuto;
 
-    /// <summary>The rule for the maps as the page shows it.</summary>
-    internal static MapRule RuleForMaps => MapPractice.IsAuto && (!MapsOn || MapsRule == MapRule.Selected && SelectedMaps.Count == 0) ? MapRule.Lowest : MapsRule;
+    /// <summary>The rule for the maps as the page shows it. While every selected map is banned the game chooses, and the selection waits.</summary>
+    internal static MapRule RuleForMaps => (MapsOn ? MapsRule == MapRule.Selected && SelectedMaps.Count == 0 : MapPractice.IsAuto) ? MapRule.Lowest : MapsRule;
 
     /// <summary>The maps that take part with the rule Selected maps, without bans. Until some have been selected, those ticked in the game.</summary>
     internal static List<MapType> SelectedMaps => SavedMaps.Where(m => !MapPractice.IsBan(m)).ToList();
@@ -264,10 +264,11 @@ internal static class TrainingAuto
             return true;
         }
         var ticks = RuleForMaps == MapRule.Selected ? SavedMaps : NextMaps();
+        if (MapsRule == MapRule.Selected) ticks = ticks.Union(SavedMaps.Where(MapPractice.IsBan)).ToList(); // The game may only be choosing because these are banned.
         if (!ticks.Remove(map)) ticks.Add(map);
         SetSelected(ticks);
         var notes = Notes.Kept.Value.Training;
-        (notes.MapsOn, notes.MapsRule) = (true, ticks.Any(m => !MapPractice.IsBan(m)) ? MapRule.Selected : MapRule.Lowest); // With no tick left the game chooses.
+        (notes.MapsOn, notes.MapsRule) = (true, ticks.Count > 0 ? MapRule.Selected : MapRule.Lowest); // With no map left the game chooses.
         return true;
     }
 

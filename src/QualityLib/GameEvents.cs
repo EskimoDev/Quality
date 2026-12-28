@@ -40,7 +40,7 @@ public sealed class Departure
 }
 
 /// <summary>
-/// Tells mods what has happened in the game. Except for ContractStarted, events arrive on the next frame, when the game has finished with them, so it is safe to change
+/// Tells mods what has happened in the game. Except for ContractStarted and MatchStarting, events arrive on the next frame, when the game has finished with them, so it is safe to change
 /// things. If your code throws, that is logged under its name and the other mods still get the event.
 /// </summary>
 public static class GameEvents
@@ -108,6 +108,16 @@ public static class GameEvents
     }
     private static Action<DataTournament>? _tournamentFinished;
 
+    /// <summary>Once per series of the player's main team in the open career, skipped, with the quick result, or watched. Not raised for a walkover, a resumed match or
+    /// the window before the match. Runs immediately, which can be on the game's day thread. Only update your own records here.</summary>
+    public static event Action<DataMatch>? MatchStarting
+    {
+        add { Plugin.Need(Mark("match events for mods"), typeof(MatchSkippedPatch), typeof(MatchPlayedPatch)); _matchStarting += value; }
+        remove => _matchStarting -= value;
+    }
+    private static Action<DataMatch>? _matchStarting;
+    private static volatile ConcurrentDictionary<string, byte>? _starts;
+
     // The game, or another mod, can work out a day away from the main thread.
     private static readonly ConcurrentQueue<Action> Waiting = new();
     private static (IntPtr Club, IntPtr Teams) _open;
@@ -128,6 +138,7 @@ public static class GameEvents
         {
             if (!IsCareerOpen) return;
             _open = default;
+            _starts = null;
             Career++;
             Waiting.Clear();
             Skips.Forget();
@@ -138,6 +149,7 @@ public static class GameEvents
             PlayerTabs.Forget();
             TopPlayerEmails.Forget();
             EmailCards.Forget();
+            ReportEmails.Forget();
             Statistics.Forget();
             ForgetNumbers();
             return;
@@ -150,11 +162,13 @@ public static class GameEvents
             if (now.Club != _open.Club && now.Teams != _open.Teams)
             {
                 _open = now;
+                _starts = new();
                 Career++;
                 Waiting.Clear();
                 Skips.Forget();
                 GamePages.Forget();
                 EmailCards.Forget();
+                ReportEmails.Forget();
                 ForgetNumbers(); // Going back to a backup never passes the main menu. Statistics does this itself, as it has to know whether a career was open.
                 Raise(CareerOpened, handler => handler());
                 return;
@@ -182,6 +196,15 @@ public static class GameEvents
     {
         Changes++;
         if (IsCareerOpen && MatchFinished != null) Waiting.Enqueue(() => Raise(MatchFinished, handler => handler(match)));
+    }
+
+    internal static void IsStarting(DataMatch? match)
+    {
+        // The game sets both flags before saving a watched match. A series can also resume between maps.
+        if (_starts is not { } starts || match == null || string.IsNullOrWhiteSpace(match.Id) || match.Type == TypeMatch.TRAINING
+            || match.Team1Id != GlobalValues.TeamId && match.Team2Id != GlobalValues.TeamId) return;
+        if (!starts.TryAdd(match.Id, 0) || match.IsMatchOver || match.ByTechicalIssue || match.MapStatsIds is { Count: > 0 }) return;
+        Raise(_matchStarting, handler => handler(match));
     }
 
     internal static void Started(Signing signing)
@@ -251,6 +274,26 @@ internal static class MatchFinishedPatch
     {
         if (match != null) GameEvents.Finished(match);
     }
+}
+
+/// <summary>Only the calendar calls this, for a match of the main team that a skip passes.</summary>
+[HarmonyPatch(typeof(MatchesEngine), nameof(MatchesEngine.ResolveSeries))]
+internal static class MatchSkippedPatch
+{
+    private static void Prefix(DataMatch? match) => Ui.Safely("the start of a match", () => GameEvents.IsStarting(match));
+}
+
+/// <summary>The quick result and a watched match. Both play the current one.</summary>
+[HarmonyPatch]
+internal static class MatchPlayedPatch
+{
+    private static System.Collections.Generic.IEnumerable<System.Reflection.MethodBase> TargetMethods() => new System.Reflection.MethodBase[]
+    {
+        AccessTools.Method(typeof(MatchesEngine), nameof(MatchesEngine.FastSimulation)),
+        AccessTools.Method(typeof(PopupStartDebugMatch), nameof(PopupStartDebugMatch.StartSimulation)),
+    };
+
+    private static void Prefix() => Ui.Safely("the start of a match", () => GameEvents.IsStarting(GlobalValues.CurrentMatch));
 }
 
 [HarmonyPatch(typeof(MemberContract), nameof(MemberContract.NewContract))]

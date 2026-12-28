@@ -88,6 +88,16 @@ public static class Offers
     }
     private static Func<DataPlayer, bool>? _closed;
 
+    /// <summary>Give a reason to refuse an otherwise allowed bid with a fee in the transfer window, or null. Only decide.</summary>
+    public static event Func<DataUser, string?>? WhyNoFee
+    {
+        add { Plugin.Need(Mark("bids with a fee"), typeof(FeeBlockPatch), typeof(FeeReasonPatch)); _whyNoFee += value; }
+        remove => _whyNoFee -= value;
+    }
+    private static Func<DataUser, string?>? _whyNoFee;
+    public static bool CanStopFees => Plugin.IsAttached(typeof(FeeBlockPatch)) && Plugin.IsAttached(typeof(FeeReasonPatch));
+    internal static string? FeeReason(DataUser user) => Ask.First(_whyNoFee, ask => ask(user), "");
+
     /// <summary>A full-time bid before automatic replies. In a reply to your price the bid is Offer.CounterOffer. May run on the game's day thread.</summary>
     public static event Action<PendingOffer>? BidReceived
     {
@@ -183,6 +193,33 @@ public static class Offers
             var deal = offer.Kind == OfferKind.BidForYours ? T($"${offer.Price:N0} for {name}") : T($"deal with {name}");
             Skips.Note(mod, reply.Kind switch { OfferReply.Kinds.Ask => T($"Asked ${reply.Price:N0}: {deal}"), OfferReply.Kinds.Accept => T($"Accepted: {deal}"), _ => T($"Declined: {deal}") });
         }
+    }
+}
+
+// CreateOffer skips this check for a seller. For a buyer it asks for the words immediately after the check.
+[HarmonyPatch(typeof(TransferOfferPopup), nameof(TransferOfferPopup.ResolveSendBlock))]
+internal static class FeeBlockPatch
+{
+    internal const TransferOfferPopup.SendBlock Budget = (TransferOfferPopup.SendBlock)9;
+    [ThreadStatic] internal static string? Reason;
+
+    private static void Postfix(DataUser user, int fee, ref TransferOfferPopup.SendBlock __result)
+    {
+        Reason = null; // A real budget refusal must keep its own words.
+        if (__result != 0 || fee <= 0 || user == null || !Offers.CanStopFees || !GameEvents.IsCareerOpen) return;
+        if (Offers.FeeReason(user) is not { Length: > 0 } why) return;
+        Reason = why;
+        __result = Budget;
+    }
+}
+
+[HarmonyPatch(typeof(TransferOfferPopup), nameof(TransferOfferPopup.DescribeSendBlock))]
+internal static class FeeReasonPatch
+{
+    private static void Postfix(TransferOfferPopup.SendBlock block, ref string __result)
+    {
+        if (block == FeeBlockPatch.Budget && FeeBlockPatch.Reason is { } why) __result = why;
+        FeeBlockPatch.Reason = null;
     }
 }
 

@@ -332,14 +332,28 @@ internal sealed class MenuWindow
         y = 0f;
         _content = content;
         _shown = page.Rows.Where(r => r.IsVisible).ToList();
+        // In a question, measure the wrapped text and footer before making room for a leading picture.
+        var logo = page.IsChoice ? _shown.FirstOrDefault() as PictureRow : null;
         foreach (var row in _shown)
         {
+            if (ReferenceEquals(row, logo)) continue;
             try { y += Add(content, row, y); }
             catch (Exception e) { Plugin.Logger.LogError($"{page.ModId}: could not show {row}. {e}"); }
         }
         Ui.SetHeight(content, y);
         content.anchoredPosition = new Vector2(0f, scrolled);
         ShowStatus();
+        const float logoGap = 4f;
+        if (logo != null && y + logo.Height + logoGap <= content.parent.GetComponent<ScrollRect>().viewport.sizeDelta.y)
+            Ui.Safely(logo.Name, () =>
+            {
+                var rows = content.childCount;
+                var tall = Add(content, logo, 0f);
+                if (tall <= 0f) return;
+                for (var i = 0; i < rows; i++)
+                    content.GetChild(i).GetComponent<RectTransform>().anchoredPosition -= new Vector2(0f, tall + logoGap);
+                Ui.SetHeight(content, y + tall + logoGap);
+            });
         group.alpha = 1f;
 
         void AddTab(RectTransform side, MenuPage other, float indent, float tall)
@@ -364,6 +378,14 @@ internal sealed class MenuWindow
         var width = content.sizeDelta.x;
         switch (row)
         {
+            case PictureRow picture:
+                var part = NativeUi.Picture(content, picture.From, picture.Name);
+                var sprite = part.Rect.GetComponent<Image>().sprite;
+                if (sprite == null) { part.Remove(); return 0f; }
+                var size = sprite.rect.size;
+                var scale = Mathf.Min(width / size.x, picture.Height / size.y);
+                part.Place(0f, y, size.x * scale, size.y * scale);
+                return size.y * scale;
             case HeaderRow header:
                 var above = y > 0f ? 18f : 0f;
                 if (Look.IsGame)

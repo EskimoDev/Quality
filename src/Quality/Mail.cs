@@ -12,7 +12,7 @@ internal sealed class Mail
 
     private static readonly int[] Ages = { 0, 7, 14, 30, 60, 90 };
 
-    private readonly ConfigEntry<bool> _newPage, _groupTabs, _goodToKnow, _staff, _counterOffers, _topPlayers;
+    private readonly ConfigEntry<bool> _newPage, _groupTabs, _goodToKnow, _staff, _counterOffers, _topPlayers, _reports;
     private readonly ConfigEntry<News> _transfers;
     private readonly ConfigEntry<MailBadge> _badge;
     private readonly ConfigEntry<int> _delete;
@@ -50,6 +50,9 @@ internal sealed class Mail
         _topPlayers.SettingChanged += (_, _) => ShowCards();
         ShowCards();
         _mvps = new(file, s);
+        _reports = file.Bind(s, "ReportCards", true, "Shows the game's report emails as cards: the end of a tournament, the report before a match, the monthly report, the finance report, the transfer news, the reputation changes, the sticker money and the new club ratings.");
+        _reports.SettingChanged += (_, _) => ShowReports();
+        ShowReports();
         _careers = new(file, s);
         _articles = new(file, s);
         DayAdvance.After(Plugin.Id, NewDay);
@@ -58,6 +61,20 @@ internal sealed class Mail
     private void ShowPage() => (MailPage.GroupTabs, MailPage.Highlights, MailPage.NewPage) = (_groupTabs.Value, _goodToKnow.Value, _newPage.Value);
 
     private void ShowCards() => TopPlayerEmails.Draw = _topPlayers.Value ? _cards.Draw : null;
+
+    /// <summary>One line for each kind of report that has a card.</summary>
+    private void ShowReports()
+    {
+        var on = _reports.Value;
+        ReportEmails.Draw<TournamentFinalContent>(on ? TournamentEndCard.Draw : null);
+        ReportEmails.Draw<MapStatsReportContent>(on ? PreMatchCard.Draw : null);
+        ReportEmails.Draw<MonthlyReportContent>(on ? MonthlyCard.Draw : null);
+        ReportEmails.Draw<TransferNewsContent>(on ? TransferNewsCard.Draw : null);
+        ReportEmails.Draw<ReputationChangesContent>(on ? ReputationCard.Draw : null);
+        ReportEmails.Draw<FinanceReportContent>(on ? FinanceCard.Draw : null);
+        ReportEmails.Draw<StickerMoneyContent>(on ? StickerCard.Draw : null);
+        ReportEmails.Draw<ClubRatingRecalcContent>(on ? RatingCard.Draw : null);
+    }
 
     private void Apply() => TransferNews.Days = _transfers.Value switch { News.Weekly => 7, News.Never => 0, _ => 1 };
 
@@ -78,6 +95,7 @@ internal sealed class Mail
         {
             MvpEmails.Which.Never => T("Never"), MvpEmails.Which.Mine => T("Tournaments I play in"), MvpEmails.Which.All => T("All from tier 2 up"), _ => T("Majors, tier 1 and mine"),
         }, T("An email about the MVP when a tournament ends, with every map they played there. Mine are those your main team or academy takes part in, in any tier."))
+        .Toggle(T("Detailed reports"), _reports, T("The game's reports show as one card with pictures: the end of a tournament, your analyst's report before a match, the monthly report, the finance report, the transfer news, the changes in reputation, the sticker money and the new club ratings. Off shows the game's own."))
         .EnumChoice(T("Career retrospectives"), _careers.For, v => v switch
         {
             CareerEmails.Which.Never => T("Never"), CareerEmails.Which.Mine => T("My club, now or before"), _ => T("Mine, saved and big names"),

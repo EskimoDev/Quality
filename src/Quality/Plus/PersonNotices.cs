@@ -13,6 +13,9 @@ internal static partial class PersonCharacter
     {
         AttachMail();
         AttachRoles();
+        AttachFacts();
+        AttachBreaks();
+        AttachHold();
         GameEvents.MatchFinished += match => Change(_ => CountMatch(match));
         Negotiations.ContractAgreed += offer => Change(_ =>
         {
@@ -26,35 +29,48 @@ internal static partial class PersonCharacter
         try
         {
             var harmony = new Harmony(Id);
-            void Hook(Type type, string method, string? before, string? after = null, string? last = null) =>
-                harmony.Patch(AccessTools.Method(type, method),
+            var isReplaced = false; // By another mod. One missing hook is enough to keep all of this off.
+            void Hook(Type type, string method, string? before, string? after = null, string? last = null)
+            {
+                var target = AccessTools.Method(type, method);
+                if (OtherMods.HasReplaced(target, "QP Personality"))
+                {
+                    isReplaced = true;
+                    return;
+                }
+                harmony.Patch(target,
                     before == null ? null : new HarmonyMethod(typeof(PersonCharacter), before),
                     after == null ? null : new HarmonyMethod(typeof(PersonCharacter), after),
                     finalizer: last == null ? null : new HarmonyMethod(typeof(PersonCharacter), last));
+            }
             Hook(typeof(TransferTriggerEngine), nameof(TransferTriggerEngine.TickBenchRestlessnessWeekly), nameof(Bench), nameof(RestoreBench));
             Hook(typeof(TransferTriggerEngine), nameof(TransferTriggerEngine.CheckBenchSitting), nameof(Bench), nameof(RestoreBench));
             Hook(typeof(TalkEventEngine), nameof(TalkEventEngine.FindBenchSittingCandidate), null, nameof(Candidate));
             Hook(typeof(TransferTriggerEngine), nameof(TransferTriggerEngine.CheckTransferRequest), null, nameof(Requested));
             Hook(typeof(DataTeam), nameof(DataTeam.SetIGL), nameof(Previous), nameof(Changed));
             Hook(typeof(DataTeam), nameof(DataTeam.AssignIGLBySkill), nameof(Filling), last: nameof(Filled));
+            Hook(typeof(RosterBuyoutEmailActions), nameof(RosterBuyoutEmailActions.Confirm), nameof(Buying), last: nameof(BuyingDone));
             Hook(typeof(PlayerSquadCard), nameof(PlayerSquadCard.SetIGL), nameof(Ticked));
             Hook(typeof(PopupCreator), nameof(PopupCreator.ShowOffer), nameof(OtherOffer));
             Hook(typeof(ContractOfferPopup), nameof(ContractOfferPopup.SetupWindow), nameof(FillLead));
             Hook(typeof(ContractOfferPopup), nameof(ContractOfferPopup.CreateOffer), null, nameof(LeadSent));
+            Hook(typeof(ContractOfferPopup), nameof(ContractOfferPopup.CreateOffer), null, nameof(OfferSent));
             Hook(typeof(TransferEmailActions), nameof(TransferEmailActions.Cancel), nameof(Refusing), nameof(Refused));
             Hook(typeof(TransferEmailActions), nameof(TransferEmailActions.GetCancelState), null, nameof(DeclineText));
             Hook(typeof(TransferEmailActions), nameof(TransferEmailActions.Confirm), nameof(ConfirmSale));
             Hook(typeof(TransferOfferPopup), nameof(TransferOfferPopup.CreateOffer), nameof(SendSale));
             Hook(typeof(ContractEngine), nameof(ContractEngine.AddToTransfer), nameof(BeforeDeal));
+            Hook(typeof(ContractEmailActions), nameof(ContractEmailActions.Confirm), nameof(ConfirmTerms));
+            HooksAttached = !isReplaced;
         }
         catch (Exception e)
         {
             Plugin.Logger.LogError($"Could not watch notices. {e}");
-            _hooksFailed = true;
         }
     }
 
-    private static bool _hooksFailed;
+    internal static bool HooksAttached { get; private set; }
+
     // A mixed squad is possible with "Only players the game creates". The native check reads the weekly
     // counter directly. Leave the other players to it, then undo the weekly tick for our players only.
     private static bool Bench(DataTeam team, out List<(DataPlayer Player, int Weeks)>? __state)
@@ -128,12 +144,21 @@ internal static partial class PersonCharacter
     {
         if (__instance.Id != GlobalValues.TeamId) return;
         var club = Here(book);
+        // A letter can ask for the role again now, or have nothing left to ask. The game is still changing the squad.
+        if (_filling && OpenSwaps(book.Sections).Count > 0) EmailCards.QueueRefresh();
         if (club.Igl == "") club.Igl = __state?.Id ?? "";
         if (Igl(__instance) is not { } now || _filling && club.Next?.Id == now.Id) return;
         // SettleIgl compares once the day has passed.
         var taken = now.Id != club.Igl && (club.Next is { Taken: true } || !_filling && __state?.Id == club.Igl);
-        club.Next = new() { Id = now.Id, Day = Today, Filled = _filling, Taken = taken };
+        // Only if the settled IGL still had the role. Whoever you benched before the buyout stays benched by you.
+        var bought = _filling && (club.Next is { Bought: true }
+            || _buying && book.Sections?.Talk is { } talk && (club.Next?.Id ?? club.Igl) is var last && (last == "" || last == Holder(talk).Id)); // Empty on the first day with characters.
+        club.Next = new() { Id = now.Id, Day = Today, Filled = _filling, Taken = taken, Bought = bought, Voice = AgreedVoice(now.Id) };
     });
+
+    private static bool _buying; // The game's roster buyout is choosing the five.
+    private static void Buying() => _buying = true;
+    private static void BuyingDone() => _buying = false;
 
     private static void DeclineText(TransferEmailActions __instance, EmailActionState __result)
     {

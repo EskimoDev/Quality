@@ -32,6 +32,7 @@ ModMenu.Page(Id, "Your mod")
 | `Button(label, caption, onClick)` | None |
 | `Line(label, value)` | None. Shows a fact with its value on the right. |
 | `Panel(draw)` | None. Holds [tables, bars and graphs](#tables-and-bars). |
+| `Picture(typeof(Plugin).Assembly, "logo.png", 96f)` | None. An embedded picture at the given height, left aligned. A missing picture takes no space. As the first row of a question, it only appears if everything fits without scrolling. |
 | `Header(text)`, `Note(text)` | None |
 
 Settings are BepInEx `ConfigEntry` values, saved to your mod's own file in `BepInEx/config`. Every control takes an optional `help` text, shown under its label. Choices take an optional `name` function to turn a value into display text. Long pages and long lists scroll by themselves.

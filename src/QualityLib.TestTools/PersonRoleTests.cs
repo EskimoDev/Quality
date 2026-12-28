@@ -44,7 +44,30 @@ internal static class PersonRoleTests
     }
 
     internal static PopupYesNo Question => PopupCreator.Instance._popupYesNo;
-    internal static bool IsAsked => Question.gameObject.activeInHierarchy;
+    /// <summary>Quality's own window about the IGL, if one is open. The game's question is there when a change costs nobody anything.</summary>
+    internal static NativeWindow? IglWindow => (NativeWindow?)Ask("IglWindow", "get_Current");
+    private static Button? InWindow(params string[] names) => IglWindow?.Content.GetComponentsInChildren<Button>().FirstOrDefault(b => names.Contains(b.name));
+    internal static bool IsAsked => Question.gameObject.activeInHierarchy || InWindow("Cancel") != null;
+    internal static string Asked => IglWindow is { } window ? string.Join("\n", window.Rect.GetComponentsInChildren<TMP_Text>().Select(t => t.text)) : Question._description.text;
+
+    internal static void Yes()
+    {
+        if (InWindow("Yes", "Change now", "Break the agreement") is { } button) button.onClick.Invoke();
+        else Question.ClickButtonYes();
+    }
+
+    internal static void No()
+    {
+        if (InWindow("Cancel") is { } button) button.onClick.Invoke();
+        else Question.Close();
+    }
+
+    internal static void CloseQuestions()
+    {
+        while (IglWindow is { } window) window.Close();
+        Question.gameObject.SetActive(false);
+    }
+
     internal static ContractOfferPopup Window => PlusOfferTests.Popup;
 
     internal static (DataPlayer First, DataPlayer Other) Five()
@@ -77,15 +100,15 @@ internal static class PersonRoleTests
             Lean(other, 3, voice);
             Card(other).SetIGL();
             Check(IsAsked && first.IsIGL, "the tick didn't ask first");
-            var text = Question._description.text;
-            Same(voice < 0, text.Contains("Would cover until"), "words about 90 days");
-            Check(text.Contains(first.Nick), "the question doesn't name who gives up the role");
-            Question.Close();
+            var text = Asked;
+            Same(voice < 0, text.Contains($"{other.Nick} would lead until "), "words about 90 days");
+            Check(text.Contains($"{first.Nick}: up to two steps."), "the question doesn't name who gives up the role");
+            No();
             yield return Wait.Pause(.2f);
             Check(first.IsIGL && !other.IsIGL, "Cancel changed the IGL");
             Card(other).SetIGL();
-            Same(text, Question._description.text, "the same question again");
-            Question.ClickButtonYes();
+            Same(text, Asked, "the same question again");
+            Yes();
             yield return Wait.Pause(.2f);
             Check(other.IsIGL && !first.IsIGL, "Yes didn't appoint");
             var rating = GlobalValues.DataTeam.GetMainSquadPlayers().Snapshot().Average(p => p.Rating);
@@ -99,7 +122,7 @@ internal static class PersonRoleTests
 
             static string Shown(float rating) => rating.ToString("0.0", Translations.Culture);
         }
-        finally { Question.gameObject.SetActive(false); }
+        finally { CloseQuestions(); }
     }
 
     private static IEnumerable<Wait> Cover()
@@ -113,7 +136,7 @@ internal static class PersonRoleTests
         try
         {
             Ask(Store, "Appoint", other);
-            Question.ClickButtonYes();
+            Yes();
             yield return Wait.Pause(.2f);
             Check(other.IsIGL, "the cover didn't start");
             PlusPlaceTests.Days(40);
@@ -140,7 +163,7 @@ internal static class PersonRoleTests
         finally
         {
             CloseNotice();
-            Question.gameObject.SetActive(false);
+            CloseQuestions();
         }
     }
 
@@ -152,13 +175,18 @@ internal static class PersonRoleTests
         Lean(first, 3, 1);
         DayAdvance.HasBegun();
         var before = PlusPlaceTests.Mails(first.Nick + NoticeMail);
+        // Somebody well who is back in the five without the role is a change you made, see PersonIglTests.Benched.
+        first.PhysicalStatus.CurrentStatus = PhysicalStatusType.Injured;
         team.MainSquad.Remove(first.Id);
         first.IsIGL = false;
         team.AssignIGLBySkill();
         var cover = team.GetMainSquadPlayers().Snapshot().Single(p => p.IsIGL);
         Check(cover.Id != first.Id, "the game picked somebody outside the five");
+        Lean(cover, 3, 0); // Would have the role for good if you had given it to them. With -1 both are 90 days.
         team.MainSquad.Add(first.Id);
-        PlusPlaceTests.Days(89);
+        PlusPlaceTests.Days(1);
+        first.PhysicalStatus.CurrentStatus = PhysicalStatusType.Active;
+        PlusPlaceTests.Days(88);
         Check(cover.IsIGL, "the cover ended early");
         Same(before, PlusPlaceTests.Mails(first.Nick + NoticeMail), "a notice about a role the game filled");
         PlusPlaceTests.Days(1);

@@ -419,6 +419,10 @@ msgstr "günün başlangıcı"
 msgid "cards in emails"
 msgstr "e-postalardaki kartlar"
 
+#: EmailCards.cs
+msgid "emails to answer"
+msgstr "yanıtlanacak e-postalar"
+
 #: Emails.cs
 msgid "emails"
 msgstr "e-postalar"
@@ -559,6 +563,10 @@ msgstr "modlar için sakatlık olayları"
 #: GameEvents.cs
 msgid "tournament events for mods"
 msgstr "modlar için turnuva olayları"
+
+#: GameEvents.cs Plugin.cs
+msgid "match events for mods"
+msgstr "modlar için maç olayları"
 
 #: GamePages.cs
 msgid "Home"
@@ -1308,6 +1316,10 @@ msgid "binding transfer prices"
 msgstr "bağlayıcı transfer fiyatları"
 
 #: Negotiations.cs
+msgid "bids that count as another sum"
+msgstr "başka bir tutar sayılan teklifler"
+
+#: Negotiations.cs
 msgid "sponsors always sign"
 msgstr "her zaman imzalayan sponsorlar"
 
@@ -1334,6 +1346,10 @@ msgstr "teklifler ayrı sayfada"
 #: Offers.cs
 msgid "transfers and contracts"
 msgstr "transferler ve sözleşmeler"
+
+#: Offers.cs
+msgid "bids with a fee"
+msgstr "transfer ücretli teklifler"
 
 #: Offers.cs
 msgid "answers to your bids"
@@ -1484,10 +1500,6 @@ msgid "hotkeys and screen buttons"
 msgstr "kısayol tuşları ve ekran düğmeleri"
 
 #: Plugin.cs
-msgid "match events for mods"
-msgstr "modlar için maç olayları"
-
-#: Plugin.cs
 msgid "signing events for mods"
 msgstr "modlar için imza olayları"
 
@@ -1568,6 +1580,10 @@ msgstr "Kopyalandı. Şimdi yapıştırabilirsiniz."
 msgid "RATING {0}"
 msgstr "REYTİNG {0}"
 
+#: ReportEmails.cs
+msgid "the cards in the game's report emails"
+msgstr "oyunun rapor e-postalarındaki kartlar"
+
 #: RetiringNotice.cs
 msgid "the line about players who retire"
 msgstr "emekli olan oyuncularla ilgili satır"
@@ -1584,6 +1600,10 @@ msgstr "Emekliliğini açıkladı"
 #: RosterBuyouts.cs
 msgid "roster buyouts"
 msgstr "kadro satın alımları"
+
+#: RosterBuyouts.cs
+msgid "The payment could not be checked. Nobody has moved."
+msgstr "Ödeme kontrol edilemedi. Kimse transfer olmadı."
 
 #: ScoutReports.cs
 msgid "what the scout reports on"
@@ -1604,6 +1624,109 @@ msgstr "ücretsiz mağaza"
 #: Shop.cs
 msgid "unlocking the shop"
 msgstr "mağazanın kilidini açma"
+
+#: Shop.cs
+msgid "shop shortcuts"
+msgstr "mağaza kısayolları"
+
+#: Shop.cs
+msgid "shop categories"
+msgstr "mağaza kategorileri"
+
+#: Shop.cs
+msgid "auto-install in the shop"
+msgstr "mağazada oto-yükleme"
+
+#: Shop.cs
+msgid "basecamp offers"
+msgstr "üs teklifleri"
+
+#: ShopCart.cs
+msgid "Nothing better is unlocked."
+msgstr "Kilidi açık daha iyi bir öğe yok."
+
+#: ShopCart.cs
+msgid "Best unlocked"
+msgstr "Kilitsiz en iyiler"
+
+#: ShopOffer.cs
+msgid "NEW BASECAMP"
+msgstr "YENİ ÜS"
+
+#. {0} = count
+#: ShopOffer.cs
+msgid "Better items for 1 category"
+msgid_plural "Better items for {0} categories"
+msgstr[0] "{0} kategoride daha iyi öğeler"
+msgstr[1] "{0} kategoride daha iyi öğeler"
+
+#. {0} = count
+#: ShopOffer.cs
+msgid "One item"
+msgid_plural "All {0} items"
+msgstr[0] "Bir öğe"
+msgstr[1] "{0} öğenin tümü"
+
+#: ShopOffer.cs
+msgid "Nothing is bought until you press Purchase."
+msgstr "“Satın al” düğmesine basana kadar hiçbir şey satın alınmaz."
+
+#: ShopOffer.cs
+msgid "Ask after every new basecamp"
+msgstr "Her yeni üsten sonra sor"
+
+#: ShopOffer.cs
+msgid "Show items"
+msgstr "Öğeleri göster"
+
+#: ShopOffer.cs
+msgid "Not now"
+msgstr "Şimdi değil"
+
+#. {0} = CreatorDataEmails.Emails.ShopItemModel(old)
+#: ShopOrder.cs
+msgid "replaces {0}"
+msgstr "{0} yerine"
+
+#: ShopOrder.cs
+msgid "Auto-install all"
+msgstr "Tümünü oto-yükle"
+
+#. {0} = count
+#: ShopOrder.cs
+msgid "1 item"
+msgid_plural "{0} items"
+msgstr[0] "{0} öğe"
+msgstr[1] "{0} öğe"
+
+#. {0} = Names(plan.Installed)
+#: ShopOrder.cs
+msgid "Already the best you can use: {0}"
+msgstr "Kullanabileceğinizin en iyisi zaten sizde: {0}"
+
+#. {0} = Names(plan.Owned)
+#: ShopOrder.cs
+msgid "Already owned, not installed: {0}"
+msgstr "Zaten sizde, ama yüklü değil: {0}"
+
+#. {0} = Money(budget)
+#: ShopOrder.cs
+msgid "Operating budget: {0}"
+msgstr "İşletme bütçesi: {0}"
+
+#. {0} = Money((long)budget - total)
+#: ShopOrder.cs
+msgid "Left afterwards: {0}"
+msgstr "Sonrasında kalan: {0}"
+
+#. {0} = Money((long)total - budget)
+#: ShopOrder.cs
+msgid "{0} short"
+msgstr "{0} eksik"
+
+#: ShopOrder.cs
+msgid "Fit to budget"
+msgstr "Bütçeye uydur"
 
 #: Skips.cs
 msgid "someone"

@@ -66,6 +66,9 @@ In the examples below, `box` is the room you get from `Panel.Box`. Names such as
 | [`PlayerCard`](#pictures-and-player-cards) | As on Squad | 274 x 416 |
 | [`Tick`](#rows-with-parts-of-your-own) | A tick box without words | 24 x 24 |
 | [`Face`](#rows-with-parts-of-your-own) | Someone's face, with the game's menu on a right-click | The side you give it |
+| `RoundFace` | Someone's face in a circle, with the same menu | The side you give it |
+| `Say` | What somebody says, in the bubble of the game's Talk page with their face beside it. Give the size when you make it. `ours` puts the face on the right | 496 x 80 |
+| `Answer` | The large button for an answer in a talk, with a second line for what it leads to. Red, yellow, green or blue | 408 x 120 |
 | `Portrait` | The whole photo of a player or member of staff, with the same menu | 60 x 60 |
 | [`SkillMark`](#rows-with-parts-of-your-own) | The teal mark behind a skill in a training plan | 236 x 38 |
 | `Lock` | The game's small lock | 14 x 16 |
@@ -166,6 +169,7 @@ foreach (var player in found)
 
 - The first column starts 10 from the left.
 - A click on a button or tick box in the row doesn't count as a click on the row.
+- `Face` enlarges the photo, because most show people down to the waist. Use `Portrait` where photos of only a head are likely, such as for staff. It shows the whole photo.
 - The last number of `Face` is how far to the right the right-click works, here also over the name. A left click still goes to the row.
 - An empty `Tick` has a thin edge. With `framed: true` it keeps the edge while it is ticked, for a box that stands alone.
 - `SkillMark` belongs behind the words, so add it first.

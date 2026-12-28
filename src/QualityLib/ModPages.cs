@@ -439,7 +439,11 @@ internal static class Pictures
             var bytes = new byte[file.Length];
             for (var read = 0; read < bytes.Length;) read += file.Read(bytes, read, bytes.Length - read);
             var picture = new Texture2D(2, 2, TextureFormat.RGBA32, true) { hideFlags = HideFlags.HideAndDontSave, wrapMode = TextureWrapMode.Clamp };
-            ImageConversion.LoadImage(picture, bytes);
+            if (!ImageConversion.LoadImage(picture, bytes))
+            {
+                UnityEngine.Object.Destroy(picture);
+                throw new InvalidDataException($"Could not decode {name}");
+            }
             var sprite = Sprite.Create(picture, new Rect(0, 0, picture.width, picture.height), new Vector2(0.5f, 0.5f));
             sprite.hideFlags = HideFlags.HideAndDontSave; // Kept between scenes.
             return sprite;

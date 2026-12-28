@@ -419,6 +419,10 @@ msgstr "күннің басы"
 msgid "cards in emails"
 msgstr "хаттардағы карточкалар"
 
+#: EmailCards.cs
+msgid "emails to answer"
+msgstr "жауап күтетін хаттар"
+
 #: Emails.cs
 msgid "emails"
 msgstr "хаттар"
@@ -559,6 +563,10 @@ msgstr "модтарға арналған жарақат оқиғалары"
 #: GameEvents.cs
 msgid "tournament events for mods"
 msgstr "модтарға арналған турнир оқиғалары"
+
+#: GameEvents.cs Plugin.cs
+msgid "match events for mods"
+msgstr "модтарға арналған матч оқиғалары"
 
 #: GamePages.cs
 msgid "Home"
@@ -1308,6 +1316,10 @@ msgid "binding transfer prices"
 msgstr "міндетті трансфер бағалары"
 
 #: Negotiations.cs
+msgid "bids that count as another sum"
+msgstr "басқа сома болып есептелетін ұсыныстар"
+
+#: Negotiations.cs
 msgid "sponsors always sign"
 msgstr "демеушілер әрқашан келіседі"
 
@@ -1334,6 +1346,10 @@ msgstr "ұсыныстар бөлек бетте"
 #: Offers.cs
 msgid "transfers and contracts"
 msgstr "трансферлер мен келісімшарттар"
+
+#: Offers.cs
+msgid "bids with a fee"
+msgstr "трансфер төлемі бар ұсыныстар"
 
 #: Offers.cs
 msgid "answers to your bids"
@@ -1484,10 +1500,6 @@ msgid "hotkeys and screen buttons"
 msgstr "жылдам пернелер мен экран батырмалары"
 
 #: Plugin.cs
-msgid "match events for mods"
-msgstr "модтарға арналған матч оқиғалары"
-
-#: Plugin.cs
 msgid "signing events for mods"
 msgstr "модтарға арналған келісімшартқа қол қою оқиғалары"
 
@@ -1568,6 +1580,10 @@ msgstr "Көшірілді. Енді қоя аласың."
 msgid "RATING {0}"
 msgstr "РЕЙТИНГ {0}"
 
+#: ReportEmails.cs
+msgid "the cards in the game's report emails"
+msgstr "ойынның есеп хаттарындағы карточкалар"
+
 #: RetiringNotice.cs
 msgid "the line about players who retire"
 msgstr "мансабын аяқтайтын ойыншылар туралы жол"
@@ -1584,6 +1600,10 @@ msgstr "Мансабын аяқтайтынын айтты"
 #: RosterBuyouts.cs
 msgid "roster buyouts"
 msgstr "құрамды сатып алу"
+
+#: RosterBuyouts.cs
+msgid "The payment could not be checked. Nobody has moved."
+msgstr "Төлемді тексеру мүмкін болмады. Ешкім ауысқан жоқ."
 
 #: ScoutReports.cs
 msgid "what the scout reports on"
@@ -1604,6 +1624,109 @@ msgstr "тегін дүкен"
 #: Shop.cs
 msgid "unlocking the shop"
 msgstr "дүкеннің құлпын ашу"
+
+#: Shop.cs
+msgid "shop shortcuts"
+msgstr "дүкендегі жылдам әрекеттер"
+
+#: Shop.cs
+msgid "shop categories"
+msgstr "дүкен санаттары"
+
+#: Shop.cs
+msgid "auto-install in the shop"
+msgstr "дүкенде автоматты орнату"
+
+#: Shop.cs
+msgid "basecamp offers"
+msgstr "базалық лагерьден кейінгі ұсыныстар"
+
+#: ShopCart.cs
+msgid "Nothing better is unlocked."
+msgstr "Бұдан жақсырақ ашық зат жоқ."
+
+#: ShopCart.cs
+msgid "Best unlocked"
+msgstr "Ашық ең үздіктер"
+
+#: ShopOffer.cs
+msgid "NEW BASECAMP"
+msgstr "ЖАҢА БАЗАЛЫҚ ЛАГЕРЬ"
+
+#. {0} = count
+#: ShopOffer.cs
+msgid "Better items for 1 category"
+msgid_plural "Better items for {0} categories"
+msgstr[0] "{0} санатта жақсырақ заттар бар"
+msgstr[1] "{0} санатта жақсырақ заттар бар"
+
+#. {0} = count
+#: ShopOffer.cs
+msgid "One item"
+msgid_plural "All {0} items"
+msgstr[0] "Бір зат"
+msgstr[1] "Барлық {0} зат"
+
+#: ShopOffer.cs
+msgid "Nothing is bought until you press Purchase."
+msgstr "«Сатып алу» батырмасын баспайынша, ештеңе сатып алынбайды."
+
+#: ShopOffer.cs
+msgid "Ask after every new basecamp"
+msgstr "Әр жаңа базалық лагерьден кейін сұрау"
+
+#: ShopOffer.cs
+msgid "Show items"
+msgstr "Заттарды көру"
+
+#: ShopOffer.cs
+msgid "Not now"
+msgstr "Қазір емес"
+
+#. {0} = CreatorDataEmails.Emails.ShopItemModel(old)
+#: ShopOrder.cs
+msgid "replaces {0}"
+msgstr "{0} орнына"
+
+#: ShopOrder.cs
+msgid "Auto-install all"
+msgstr "Бәрін автоматты орнату"
+
+#. {0} = count
+#: ShopOrder.cs
+msgid "1 item"
+msgid_plural "{0} items"
+msgstr[0] "{0} зат"
+msgstr[1] "{0} зат"
+
+#. {0} = Names(plan.Installed)
+#: ShopOrder.cs
+msgid "Already the best you can use: {0}"
+msgstr "Қолдана алатыныңның ең жақсысы сенде бар: {0}"
+
+#. {0} = Names(plan.Owned)
+#: ShopOrder.cs
+msgid "Already owned, not installed: {0}"
+msgstr "Сенде бар, бірақ орнатылмаған: {0}"
+
+#. {0} = Money(budget)
+#: ShopOrder.cs
+msgid "Operating budget: {0}"
+msgstr "Операциялық бюджет: {0}"
+
+#. {0} = Money((long)budget - total)
+#: ShopOrder.cs
+msgid "Left afterwards: {0}"
+msgstr "Сатып алғаннан кейін қалады: {0}"
+
+#. {0} = Money((long)total - budget)
+#: ShopOrder.cs
+msgid "{0} short"
+msgstr "{0} жетпейді"
+
+#: ShopOrder.cs
+msgid "Fit to budget"
+msgstr "Бюджетке сыйдыру"
 
 #: Skips.cs
 msgid "someone"

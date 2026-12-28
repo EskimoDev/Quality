@@ -419,6 +419,10 @@ msgstr "一天开始时"
 msgid "cards in emails"
 msgstr "邮件中的卡片"
 
+#: EmailCards.cs
+msgid "emails to answer"
+msgstr "待回复的邮件"
+
 #: Emails.cs
 msgid "emails"
 msgstr "邮件"
@@ -559,6 +563,10 @@ msgstr "供模组使用的受伤事件"
 #: GameEvents.cs
 msgid "tournament events for mods"
 msgstr "供模组使用的赛事动态"
+
+#: GameEvents.cs Plugin.cs
+msgid "match events for mods"
+msgstr "供模组使用的比赛事件"
 
 #: GamePages.cs
 msgid "Home"
@@ -1302,6 +1310,10 @@ msgid "binding transfer prices"
 msgstr "有约束力的转会价格"
 
 #: Negotiations.cs
+msgid "bids that count as another sum"
+msgstr "按另一金额评判的报价"
+
+#: Negotiations.cs
 msgid "sponsors always sign"
 msgstr "赞助商总会签约"
 
@@ -1328,6 +1340,10 @@ msgstr "专属页面显示报价"
 #: Offers.cs
 msgid "transfers and contracts"
 msgstr "转会与合同"
+
+#: Offers.cs
+msgid "bids with a fee"
+msgstr "含转会费的报价"
 
 #: Offers.cs
 msgid "answers to your bids"
@@ -1478,10 +1494,6 @@ msgid "hotkeys and screen buttons"
 msgstr "快捷键和屏幕按钮"
 
 #: Plugin.cs
-msgid "match events for mods"
-msgstr "供模组使用的比赛事件"
-
-#: Plugin.cs
 msgid "signing events for mods"
 msgstr "供模组使用的签约事件"
 
@@ -1562,6 +1574,10 @@ msgstr "已复制，现在可以粘贴了。"
 msgid "RATING {0}"
 msgstr "{0} 年评分"
 
+#: ReportEmails.cs
+msgid "the cards in the game's report emails"
+msgstr "游戏报告邮件中的卡片"
+
 #: RetiringNotice.cs
 msgid "the line about players who retire"
 msgstr "关于选手退役的提示行"
@@ -1578,6 +1594,10 @@ msgstr "已宣布退役"
 #: RosterBuyouts.cs
 msgid "roster buyouts"
 msgstr "阵容收购"
+
+#: RosterBuyouts.cs
+msgid "The payment could not be checked. Nobody has moved."
+msgstr "无法核实这笔款项。无人转会。"
 
 #: ScoutReports.cs
 msgid "what the scout reports on"
@@ -1598,6 +1618,106 @@ msgstr "商店免费购物"
 #: Shop.cs
 msgid "unlocking the shop"
 msgstr "解锁商店"
+
+#: Shop.cs
+msgid "shop shortcuts"
+msgstr "商店快捷功能"
+
+#: Shop.cs
+msgid "shop categories"
+msgstr "商店分类"
+
+#: Shop.cs
+msgid "auto-install in the shop"
+msgstr "商店中的自动安装"
+
+#: Shop.cs
+msgid "basecamp offers"
+msgstr "新基地推荐"
+
+#: ShopCart.cs
+msgid "Nothing better is unlocked."
+msgstr "没有已解锁的更好商品。"
+
+#: ShopCart.cs
+msgid "Best unlocked"
+msgstr "已解锁最佳"
+
+#: ShopOffer.cs
+msgid "NEW BASECAMP"
+msgstr "新基地"
+
+#. {0} = count
+#: ShopOffer.cs
+msgid "Better items for 1 category"
+msgid_plural "Better items for {0} categories"
+msgstr[0] "有更好商品的分类：{0} 个"
+
+#. {0} = count
+#: ShopOffer.cs
+msgid "One item"
+msgid_plural "All {0} items"
+msgstr[0] "全部 {0} 件"
+
+#: ShopOffer.cs
+msgid "Nothing is bought until you press Purchase."
+msgstr "按下“购买”之前不会买下任何东西。"
+
+#: ShopOffer.cs
+msgid "Ask after every new basecamp"
+msgstr "每次换新基地后询问"
+
+#: ShopOffer.cs
+msgid "Show items"
+msgstr "查看商品"
+
+#: ShopOffer.cs
+msgid "Not now"
+msgstr "暂时不用"
+
+#. {0} = CreatorDataEmails.Emails.ShopItemModel(old)
+#: ShopOrder.cs
+msgid "replaces {0}"
+msgstr "替换：{0}"
+
+#: ShopOrder.cs
+msgid "Auto-install all"
+msgstr "全部自动安装"
+
+#. {0} = count
+#: ShopOrder.cs
+msgid "1 item"
+msgid_plural "{0} items"
+msgstr[0] "{0} 件商品"
+
+#. {0} = Names(plan.Installed)
+#: ShopOrder.cs
+msgid "Already the best you can use: {0}"
+msgstr "已是你能用的最佳：{0}"
+
+#. {0} = Names(plan.Owned)
+#: ShopOrder.cs
+msgid "Already owned, not installed: {0}"
+msgstr "已拥有，未安装：{0}"
+
+#. {0} = Money(budget)
+#: ShopOrder.cs
+msgid "Operating budget: {0}"
+msgstr "运营预算：{0}"
+
+#. {0} = Money((long)budget - total)
+#: ShopOrder.cs
+msgid "Left afterwards: {0}"
+msgstr "购买后剩余：{0}"
+
+#. {0} = Money((long)total - budget)
+#: ShopOrder.cs
+msgid "{0} short"
+msgstr "还差 {0}"
+
+#: ShopOrder.cs
+msgid "Fit to budget"
+msgstr "按预算调整"
 
 #: Skips.cs
 msgid "someone"

@@ -181,8 +181,9 @@ internal static class DealSides
     internal static void DrawBudget(RectTransform into, Ahead now, float width)
     {
         var (deal, fee) = (now.Deal, now.Deal.Fee);
-        var budget = fee is { } sum ? Deal.Money(now.Budget + (deal.IsSelling ? sum : -(long)sum)) : "-";
-        var about = fee is not { } typed ? T("no fee yet") : deal.IsSelling ? T($"${typed:N0} more") : typed == deal.Price ? T($"at the ${typed:N0} they ask") : T($"at the ${typed:N0} you typed");
+        var first = PaymentPlans.FirstOf(deal); // Null without a payment plan.
+        var budget = fee is { } sum ? Deal.Money(now.Budget + (deal.IsSelling ? sum : -(long)(first ?? sum))) : "-";
+        var about = first is { } part ? T($"after {Deal.Money(part)} now") : fee is not { } typed ? T("no fee yet") : deal.IsSelling ? T($"${typed:N0} more") : typed == deal.Price ? T($"at the ${typed:N0} they ask") : T($"at the ${typed:N0} you typed");
         DrawFuture(into, budget, about, 10f + First, Head, (width - First - 20f) / 2f - 8f);
     }
 

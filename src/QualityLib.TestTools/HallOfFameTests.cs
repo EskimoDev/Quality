@@ -249,7 +249,7 @@ internal static class HallOfFameTests
 
         IsChosen(players[0].Nick, 1);
         var texts = Plain(Right);
-        foreach (var text in new[] { GlobalValues.DataTeam.Name, $"Results of {year}", "A Major", "1st", "Lost final", "2nd", "Lost semi-final", "3rd-4th", "0.90", $"{0.4:P0}", "80", $"{0.7:P0}", "1.50", "1.20" })
+        foreach (var text in new[] { GlobalValues.DataTeam.Name, $"Results in {year}", "A Major", "1st", "Lost final", "2nd", "Lost semi-final", "3rd-4th", "0.90", $"{0.4:P0}", "80", $"{0.7:P0}", "1.50", "1.20" })
             Check(texts.Contains(text), $"the right part has no \"{text}\": {string.Join(" | ", texts)}");
         Check(texts.Any(t => t.EndsWith($", age {year - players[0].BirthDate.Year}")), $"the age that year is missing: {string.Join(" | ", texts)}");
         Check(!texts.Any(t => t.Contains("Tiny cup")), "a tier 3 tournament is in the results");

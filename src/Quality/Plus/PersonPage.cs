@@ -19,7 +19,14 @@ internal static class PersonPage
         PersonRolePage.Attach();
         NewOnly.SettingChanged += (_, _) => GameParts.Refresh();
         PersonSettings.Firm.SettingChanged += (_, _) => GameParts.Refresh();
-        PersonSettings.Texts.SettingChanged += (_, _) => { GameParts.Refresh(); EmailCards.Refresh(); };
+        PersonSettings.Texts.SettingChanged += Redraw;
+        PersonSettings.Broken.SettingChanged += Redraw;
+
+        static void Redraw(object? sender, EventArgs e)
+        {
+            GameParts.Refresh();
+            EmailCards.Refresh();
+        }
     }
 
     private static void Draw(FilledPart part, Panel panel)
@@ -36,11 +43,13 @@ internal static class PersonPage
         var right = Width;
         var matter = First(player);
         NativeUi.Heading(area, T("In this career"));
+        var agree = PriceLetter(id);
 
         if (Hidden(id))
         {
             Link(T("Show"), () => { Hide(id, false); part.Refresh(); });
-            Rows((T("Hidden"), ""));
+            if (agree != null) Link(T("Agree a price"), agree);
+            Rows(IglLines(id).Prepend((T("Hidden"), "")).ToArray());
             return;
         }
 
@@ -54,6 +63,7 @@ internal static class PersonPage
                 part.Refresh();
             }));
         Link(T("Hide"), () => { Hide(id, true); part.Refresh(); });
+        if (agree != null) Link(T("Agree a price"), agree);
 
         var rows = new List<(string What, string When)>();
         if (matter is { } open)
@@ -62,6 +72,7 @@ internal static class PersonPage
             rows.Add((open.Outcome, Entry(id, PersonTrait.Word).When));
             if (open.Detail != "") rows.Add((open.Detail, open.Result));
         }
+        rows.AddRange(IglLines(id));
         if (Kept(id) is { } kept) rows.Add(kept);
         if (Neutral(id)) rows.Add((T("From now on the ordinary rules apply to every new question."), ""));
         else

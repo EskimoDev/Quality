@@ -27,7 +27,8 @@ internal static class MvpCard
     private static readonly Theme Tier2 = new("mvp-tier2.jpg", Hex(0xe4eaf1), Hex(0xa7b2bf), Hex(0x2b323b), Hex(0xe4eaf1), HonourKind.Tier2);
     private static readonly Theme Lower = new("mvp-lower.jpg", Hex(0x8496a9), Hex(0x4f6072), Hex(0x1d242d), Hex(0x8496a9), null);
 
-    private static readonly Color Green = Hex(0x3be589), Red = Hex(0xff8575), Block = Hex(0x0d131c), Pale = Hex(0xd5deea);
+    internal static readonly Color Green = Hex(0x3be589), Red = Hex(0xff8575);
+    private static readonly Color Block = Hex(0x0d131c), Pale = Hex(0xd5deea);
 
     internal static Theme ThemeOf(TournamentType tier) => tier switch { TournamentType.Major => Major, TournamentType.T1 => Tier1, TournamentType.T2 => Tier2, _ => Lower };
 
@@ -91,13 +92,13 @@ internal static class MvpCard
     /// <summary>The right side: the rating, the trophy, more numbers and the MVP awards.</summary>
     private static void DrawProof(Transform stage, MvpRun run, Theme theme)
     {
-        const float x = 694f, width = 328f, lead = 135f, numbers = 64f, trophy = 108f, pad = 14f;
+        const float x = 694f, width = 328f, lead = 135f, trophy = 108f, pad = 14f;
         var won = run.Won ? theme.Trophy : null;
         var first = run.Earlier == 0;
         // Without a list of earlier awards the shorter column is in the middle.
         var gap = first ? 14f : 8f;
         var awards = first ? 40f : 85f;
-        var above = (run.Maps > 0 || won != null ? lead + gap : 0f) + (run.Maps > 0 ? numbers + gap : 0f);
+        var above = (run.Maps > 0 || won != null ? lead + gap : 0f) + (run.Maps > 0 ? NumberBar + gap : 0f);
         var y = first ? 14f + (296f - above - awards) / 2f : 14f;
 
         if (won is { } kind) DrawTrophy(stage, new Honour(kind, run.Year, 1, run.Name, run.Logo), x + width - trophy, y, trophy, lead);
@@ -106,13 +107,11 @@ internal static class MvpCard
             Write(stage, Averages.Two(run.Rating), 96f, theme.Mark, x + 10f, y + 9f, width - trophy - 14f, 94f, bold: true, spacing: -4f);
             Write(stage, T("EMTV rating"), 18f, Hex(0xe2e6ed), x + 14f, y + 103f, width - trophy - 18f, 22f);
             y += lead + gap;
-            Fill(stage, Hex(0x060a12, 0.65f), x, y, width, numbers);
-            foreach (var line in new[] { y, y + numbers - 1f }) Fill(stage, Line, x, line, width, 1f);
-            DrawNumbers(stage, new[]
+            DrawNumberBar(stage, new[]
             {
                 (Averages.Two(run.KillsToDeaths), T("K/D")), (Averages.Whole(run.Damage), T("ADR")), (Averages.Percent(run.Kast), T("KAST")), ($"{run.Maps}", T("Maps")),
-            }, White, x, y + 6f, width, 28f, 14f);
-            y += numbers + gap;
+            }, White, x, y, width);
+            y += NumberBar + gap;
         }
         else if (won != null) y += lead + gap;
 
@@ -282,7 +281,7 @@ internal static class MvpCard
     /// <summary>Where a rating is on the bar, which goes from 0.50 to 2.00.</summary>
     private static float AtRating(double rating) => Bar.X + Bar.Width * ((float)Math.Clamp(rating, 0.5, 2) - 0.5f) / 1.5f;
 
-    private static string Signed(int number) => T($"{number:+0;−0;0}");
+    internal static string Signed(int number) => T($"{number:+0;−0;0}");
 
     private static void Star(Transform into, Color color, float x, float y, float size) =>
         DrawArt(Fill(into, Color.clear, x, y, size, size).Rect, "mvp-star.png", size, size).color = color;

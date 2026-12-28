@@ -42,6 +42,7 @@ internal static class PersonTests
 
     internal static void Enable()
     {
+        PlusAnswer.Yes();
         Set(Mod, "QualityPlus", true);
         Set(Mod, "QPPersonality", true);
     }
@@ -196,8 +197,9 @@ internal static class PersonTests
         var page = ModMenu.Pages.Single(p => p.ModId == PlusTests.Plus).SubPages.Single(p => p.Title == "QP Personality");
         ModMenu.Open(page);
         var switches = page.Rows.OfType<ToggleRow>().ToArray();
-        var who = page.Rows.OfType<ChoiceRow>().Single();
-        Check(switches.Select(s => s.Get()).SequenceEqual(new[] { false, true, true }) && who.Get() == 0, "wrong defaults");
+        var who = page.Rows.OfType<ChoiceRow>().Single(r => r.Label == "Who has one");
+        var broken = page.Rows.OfType<ChoiceRow>().Single(r => r.Label == "After a broken agreement");
+        Check(switches.Select(s => s.Get()).SequenceEqual(new[] { false, true, true }) && who.Get() == 0 && broken.Get() == 0, "wrong defaults");
         switches[0].Set(true);
         ModesTests.Click("Close"); // The Cancel button.
         SaveNow();
@@ -211,11 +213,12 @@ internal static class PersonTests
         who.Set(0);
         switches[1].Set(false);
         switches[2].Set(false);
+        broken.Set(2);
         ModesTests.Click("Reset");
         Check(Answer(id, aim) != 0, "Reset switched off without asking");
         ModesTests.Click("Switch off");
         Same(0, Answer(id, aim), "Reset left characters on");
-        Check(switches[1].Get() && switches[2].Get(), "Reset missed an option");
+        Check(switches[1].Get() && switches[2].Get() && broken.Get() == 0, "Reset missed an option");
         ModMenu.Close();
         yield break;
     }

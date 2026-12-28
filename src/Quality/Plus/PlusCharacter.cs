@@ -81,7 +81,7 @@ internal static partial class PlusCharacter
 
     internal static bool Stays(DataPlayer player, PlusClauses.Renewal answer, PlusClauses.Bid bid)
     {
-        if (PersonCharacter.Final(player.Id)) return false;
+        if (PersonCharacter.Final(player.Id) || PersonCharacter.Refuses(player.Id)) return false;
         var place = PlusPlaces.IsOn && answer.Terms.Promise.Place != PlusPlace.None
             ? answer.Terms.Promise.Place : PlaceAt(player, DataTeams.Get(player.TeamId));
         return answer.Wage >= StayWage(player, bid.Wage, answer.Months) && place >= bid.Place;

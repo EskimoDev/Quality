@@ -15,7 +15,7 @@ public sealed class NativeWindow : NativePart
 
     private static readonly List<NativeWindow> Open = new();
 
-    internal NativeWindow(string title, float width, float height) : this(Take())
+    internal NativeWindow(string title, float width, float height, bool gameOnly = false) : this(Take(gameOnly: gameOnly))
     {
         var box = Native.Inside(Rect, "Box");
         box.sizeDelta = new Vector2(width, height);
@@ -62,10 +62,10 @@ public sealed class NativeWindow : NativePart
     private static bool IsAsking => Native.Question?.gameObject.activeInHierarchy == true || Native.Message?.gameObject.activeInHierarchy == true;
 
     /// <summary>An empty window over the whole screen, with a Box that has a Title and a Close button.</summary>
-    internal static (RectTransform, bool) Take(Transform? into = null)
+    internal static (RectTransform, bool) Take(Transform? into = null, bool gameOnly = false)
     {
         into ??= Native.Message?.transform.parent ?? Overlay.Root;
-        var rect = Native.Take("Window", into, () => Native.Message, model =>
+        static void Prepare(RectTransform model)
         {
             var popup = model.GetComponent<Popup>();
             Native.Drop(popup._textBody, popup._scrollView.transform, popup._actionsContainer.transform);
@@ -76,7 +76,10 @@ public sealed class NativeWindow : NativePart
             popup._title.transform.parent.parent.parent.name = "Box";
             var group = model.GetComponent<CanvasGroup>();
             (group.alpha, group.interactable, group.blocksRaycasts) = (1f, true, true);
-        }, nameof(PopupBgController));
+        }
+        var rect = gameOnly
+            ? Native.Copy(Native.Message ?? throw new InvalidOperationException("No game popup"), into, "Window", Prepare, nameof(PopupBgController))
+            : Native.Take("Window", into, () => Native.Message, Prepare, nameof(PopupBgController));
         if (rect != null)
         {
             rect.SetAsLastSibling();

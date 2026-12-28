@@ -93,9 +93,10 @@ internal static partial class PersonCharacter
     private static bool Covers(Club club, DataPlayer now)
     {
         var next = club.Next?.Id == now.Id ? club.Next : null;
-        if (club.Igl == now.Id) return club.Covering && (next == null || next.Filled || Voice(now) < 0);
+        var voice = next?.Voice ?? Voice(now);
+        if (club.Igl == now.Id) return club.Covering && (next == null || next.Filled || voice < 0);
         if (!Has(now.Id) || club.Igl == "" && club.Next == null) return false; // The first one Quality sees has the role for good.
-        return next == null || next.Filled || next.Day > 0 && Voice(now) < 0;
+        return next == null || next.Filled || next.Day > 0 && voice < 0;
     }
 
     /// <summary>The last day for an IGL who only covers. It counts from the day they got the role.</summary>
@@ -113,8 +114,6 @@ internal static partial class PersonCharacter
         var (covers, until) = (Covers(club, now), CoverEnd(club, now));
         if (club.Igl != now.Id)
         {
-            // Giving back a role that was only covered takes nothing away.
-            if (club.Next is { Taken: true } && !club.Covering && DataPlayers.Get(club.Igl) is { } p && Own(p) && Voice(p) > 0) Queue(club, p, Cause.Role);
             if (!club.Covering) club.Before = club.Igl;
             club.Igl = now.Id;
             if (covers && club.For(now.Id) is var member && member.CoverUntil != until) (member.CoverUntil, member.Reminded) = (until, false);
@@ -167,9 +166,11 @@ internal static partial class PersonCharacter
     /// <summary>The last day they would do it, or the first day they can be asked again. Both are null for someone who does it for good.</summary>
     private static (DateTime? Until, DateTime? Again) Cover(DataPlayer player)
     {
-        if (Voice(player) >= 0) return (null, null);
+        var (voice, agreed) = (Voice(player), AgreedVoice(player.Id));
+        if (voice >= 0 && !(agreed < 0)) return (null, null);
         var until = Find(player.Id)?.CoverUntil ?? 0;
-        return Today < until ? (Date(until), null) : until > 0 && Today < until + CoverDays ? (null, Date(until + CoverDays)) : (Date(Today + CoverDays), null);
+        if (until > 0 && Today >= until && Today < until + CoverDays) return (null, Date(until + CoverDays));
+        return agreed >= 0 ? (null, null) : (Date(Today < until ? until : Today + CoverDays), null);
     }
 
     internal static void Appoint(DataPlayer player)
@@ -184,17 +185,32 @@ internal static partial class PersonCharacter
         }
         var (now, then, changes) = TeamRating(player);
         var text = T($"Team rating {now:0.0} to {then:0.0}.") + changes + "\n";
+        var question = AskIgl(player);
+        if (question.How != null)
+        {
+            IglWindow.Question(player, question, text, until, () => Give(player, question));
+            return;
+        }
         if (until is { } end) text += " " + T($"Would cover until {end:d MMMM yyyy}.");
         if (Igl(GlobalValues.DataTeam) is { } before && before.Id != player.Id) text += " " + T($"{before.Nick} gives up the role.");
-        NativeUi.Ask(title, text, () =>
+        NativeUi.Ask(title, text, () => Give(player, question));
+    }
+
+    /// <param name="asked">What the question said.</param>
+    private static void Give(DataPlayer player, IglQuestion asked)
+    {
+        // The day or the squad can have changed behind the question.
+        if (!Active || !Own(player) || !Starts(player) || Cover(player).Again != null) return;
+        if (AskIgl(player) is var now && (Said(now) != Said(asked) || !now.CanPay))
         {
-            // The day or the squad can have changed behind the question.
-            if (!Active || !Own(player) || !Starts(player) || Cover(player).Again != null) return;
-            GlobalValues.DataTeam.SetIGL(player.Id);
-            // The game only moves the tick. The cards would show the old ratings until Squad is opened again.
-            if (MainWindows._instance?._currentWindow?.TryCast<SquadWindow>() is { } squad) squad.Renew();
-            GameParts.Refresh();
-        });
+            Appoint(player);
+            return;
+        }
+        GlobalValues.DataTeam.SetIGL(player.Id);
+        // The game only moves the tick. The cards would show the old ratings until Squad is opened again.
+        if (MainWindows._instance?._currentWindow?.TryCast<SquadWindow>() is { } squad) squad.Renew();
+        GameParts.Refresh();
+        EmailCards.Refresh(); // A letter that asked for the role back has nothing left to ask.
     }
 
     /// <summary>

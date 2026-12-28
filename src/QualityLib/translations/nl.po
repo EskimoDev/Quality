@@ -419,6 +419,10 @@ msgstr "het begin van een dag"
 msgid "cards in emails"
 msgstr "kaarten in e-mails"
 
+#: EmailCards.cs
+msgid "emails to answer"
+msgstr "te beantwoorden e-mails"
+
 #: Emails.cs
 msgid "emails"
 msgstr "e-mails"
@@ -559,6 +563,10 @@ msgstr "gebeurtenissen voor mods bij blessures"
 #: GameEvents.cs
 msgid "tournament events for mods"
 msgstr "gebeurtenissen voor mods bij toernooien"
+
+#: GameEvents.cs Plugin.cs
+msgid "match events for mods"
+msgstr "gebeurtenissen voor mods bij wedstrijden"
 
 #: GamePages.cs
 msgid "Home"
@@ -1308,6 +1316,10 @@ msgid "binding transfer prices"
 msgstr "bindende transferprijzen"
 
 #: Negotiations.cs
+msgid "bids that count as another sum"
+msgstr "biedingen die als een ander bedrag tellen"
+
+#: Negotiations.cs
 msgid "sponsors always sign"
 msgstr "sponsors tekenen altijd"
 
@@ -1334,6 +1346,10 @@ msgstr "biedingen op een eigen pagina"
 #: Offers.cs
 msgid "transfers and contracts"
 msgstr "transfers en contracten"
+
+#: Offers.cs
+msgid "bids with a fee"
+msgstr "biedingen met een transfersom"
 
 #: Offers.cs
 msgid "answers to your bids"
@@ -1484,10 +1500,6 @@ msgid "hotkeys and screen buttons"
 msgstr "sneltoetsen en schermknoppen"
 
 #: Plugin.cs
-msgid "match events for mods"
-msgstr "gebeurtenissen voor mods bij wedstrijden"
-
-#: Plugin.cs
 msgid "signing events for mods"
 msgstr "gebeurtenissen voor mods bij contracten"
 
@@ -1568,6 +1580,10 @@ msgstr "Gekopieerd. Je kunt het nu plakken."
 msgid "RATING {0}"
 msgstr "RATING {0}"
 
+#: ReportEmails.cs
+msgid "the cards in the game's report emails"
+msgstr "de kaarten in de rapport-e-mails van het spel"
+
 #: RetiringNotice.cs
 msgid "the line about players who retire"
 msgstr "de regel over spelers die stoppen"
@@ -1584,6 +1600,10 @@ msgstr "Heeft afscheid aangekondigd"
 #: RosterBuyouts.cs
 msgid "roster buyouts"
 msgstr "selectie-buyouts"
+
+#: RosterBuyouts.cs
+msgid "The payment could not be checked. Nobody has moved."
+msgstr "De betaling kon niet worden gecontroleerd. Niemand is van club veranderd."
 
 #: ScoutReports.cs
 msgid "what the scout reports on"
@@ -1604,6 +1624,109 @@ msgstr "gratis winkel"
 #: Shop.cs
 msgid "unlocking the shop"
 msgstr "de winkel ontgrendelen"
+
+#: Shop.cs
+msgid "shop shortcuts"
+msgstr "snelkoppelingen in de winkel"
+
+#: Shop.cs
+msgid "shop categories"
+msgstr "categorieën in de winkel"
+
+#: Shop.cs
+msgid "auto-install in the shop"
+msgstr "automatisch installeren in de winkel"
+
+#: Shop.cs
+msgid "basecamp offers"
+msgstr "aanbiedingen bij een basiskamp"
+
+#: ShopCart.cs
+msgid "Nothing better is unlocked."
+msgstr "Er is niets beters ontgrendeld."
+
+#: ShopCart.cs
+msgid "Best unlocked"
+msgstr "Beste ontgrendelde"
+
+#: ShopOffer.cs
+msgid "NEW BASECAMP"
+msgstr "NIEUW BASISKAMP"
+
+#. {0} = count
+#: ShopOffer.cs
+msgid "Better items for 1 category"
+msgid_plural "Better items for {0} categories"
+msgstr[0] "Betere artikelen voor {0} categorie"
+msgstr[1] "Betere artikelen voor {0} categorieën"
+
+#. {0} = count
+#: ShopOffer.cs
+msgid "One item"
+msgid_plural "All {0} items"
+msgstr[0] "{0} artikel"
+msgstr[1] "Alle {0} artikelen"
+
+#: ShopOffer.cs
+msgid "Nothing is bought until you press Purchase."
+msgstr "Er wordt niets gekocht tot je op “Kopen” drukt."
+
+#: ShopOffer.cs
+msgid "Ask after every new basecamp"
+msgstr "Na elk nieuw basiskamp vragen"
+
+#: ShopOffer.cs
+msgid "Show items"
+msgstr "Artikelen tonen"
+
+#: ShopOffer.cs
+msgid "Not now"
+msgstr "Niet nu"
+
+#. {0} = CreatorDataEmails.Emails.ShopItemModel(old)
+#: ShopOrder.cs
+msgid "replaces {0}"
+msgstr "vervangt: {0}"
+
+#: ShopOrder.cs
+msgid "Auto-install all"
+msgstr "Alles autom. installeren"
+
+#. {0} = count
+#: ShopOrder.cs
+msgid "1 item"
+msgid_plural "{0} items"
+msgstr[0] "{0} artikel"
+msgstr[1] "{0} artikelen"
+
+#. {0} = Names(plan.Installed)
+#: ShopOrder.cs
+msgid "Already the best you can use: {0}"
+msgstr "Het beste dat je kunt gebruiken heb je al: {0}"
+
+#. {0} = Names(plan.Owned)
+#: ShopOrder.cs
+msgid "Already owned, not installed: {0}"
+msgstr "Al in bezit, niet geïnstalleerd: {0}"
+
+#. {0} = Money(budget)
+#: ShopOrder.cs
+msgid "Operating budget: {0}"
+msgstr "Bedrijfsbudget: {0}"
+
+#. {0} = Money((long)budget - total)
+#: ShopOrder.cs
+msgid "Left afterwards: {0}"
+msgstr "Daarna over: {0}"
+
+#. {0} = Money((long)total - budget)
+#: ShopOrder.cs
+msgid "{0} short"
+msgstr "{0} te weinig"
+
+#: ShopOrder.cs
+msgid "Fit to budget"
+msgstr "Aanpassen aan budget"
 
 #: Skips.cs
 msgid "someone"

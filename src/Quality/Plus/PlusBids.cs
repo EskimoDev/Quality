@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using QualityLib;
 
@@ -26,7 +27,7 @@ internal static partial class PlusClauses
         GameEvents.CareerOpened += () => _stop = null;
         Switch.SettingChanged += (_, _) =>
         {
-            if (!Switch.Value) Rest();
+            if (!Switch.Value) PlusContracts.RestBids();
             GamePages.Refresh();
         };
         DayAdvance.After(Plugin.Id, () => { if (IsOn) PlusContracts.Run(DayDone); });
@@ -46,7 +47,8 @@ internal static partial class PlusClauses
     private static bool MeetsPrice(ContractOffer offer) =>
         IsOn && offer.TypeContract == TypeContract.FULLTIME && DataTeam.IsOwnedByUser(offer.TeamInput)
         && offer.User?.TryCast<DataPlayer>() is { } player && player.TeamId == offer.TeamOutput && !DataTeam.IsOwnedByUser(player.TeamId)
-        && Ready(player, GlobalValues.TeamId) is { } terms && offer.TransferPrice >= terms.Clause.Amount;
+        && Ready(player, GlobalValues.TeamId) is { } terms && offer.TransferPrice >= terms.Clause.Amount
+        && PaymentPlans.PlanOf(offer) == null; // A clause is paid at once. With a plan the offer holds what the plan is worth now, not what is paid.
 
     // Both the weekly search and the game's own bids end here, after the game has written the email.
     private static void TheirBid(PendingOffer pending)
@@ -212,18 +214,18 @@ internal static partial class PlusClauses
             sent = DataOffers.ContractOffers.Snapshot().LastOrDefault(o => o.UserId == player.Id && o._isActiveNegolations);
         }
         if (sent == null) return false;
-        PlusContracts.Offered(sent, answer.Terms, null);
+        PlusContracts.KeepOffer(sent, answer.Terms, null);
         return true;
     }
 
     // With the switch off, put the unanswered business back in the game's hands. A confirmed move stays in the game.
-    internal static void Rest() => PlusContracts.Run(() =>
+    internal static void Rest(List<(DataUser Person, PlusContracts.Terms Terms)> bids)
     {
         _stop = null;
         _restoring = true;
         try
         {
-            foreach (var (person, terms) in PlusContracts.InUse())
+            foreach (var (person, terms) in bids)
             {
                 if (terms.Bid is not { } bid) continue;
                 terms.Bid = null;
@@ -234,5 +236,5 @@ internal static partial class PlusClauses
             }
         }
         finally { _restoring = false; }
-    });
+    }
 }

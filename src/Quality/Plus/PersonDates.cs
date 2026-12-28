@@ -120,6 +120,7 @@ internal static partial class PersonCharacter
             {
                 if (m.Cause == Cause.Role)
                 {
+                    Expired(m);
                     member.Open = null;
                     player.ApplyMentalShift(-Step, MentalChangeReason.PromiseFailed);
                     continue;
@@ -164,6 +165,7 @@ internal static partial class PersonCharacter
                 // Nothing is final then. The wish stands, and there is more time to settle.
                 if (m.Longer) { (member.Open, member.WishEnd) = (null, 0); continue; }
                 var deadline = m.Until;
+                Expired(m);
                 (m.Longer, m.State, m.Answer, m.Until) = (true, Stage.Remedy, "", Today + LongerDays);
                 if (IsOurWish(member, player))
                 {
@@ -175,6 +177,7 @@ internal static partial class PersonCharacter
                 continue;
             }
             if (FinalElsewhere(club, m)) { m.Until = Today; continue; }
+            Expired(m);
             (m.Row, m.State, m.Answer) = (3, Stage.Final, "");
             EndTalks(player);
             Letter(player, m, m.Until);
@@ -219,6 +222,7 @@ internal static partial class PersonCharacter
     private static void Miss(Club club, Member member, DataPlayer player, Matter m, PlusContracts.Terms? terms)
     {
         var deadline = m.Until;
+        Expired(m);
         var row = MissedRow(club, member, player, m);
         member.Wishes.RemoveAll(d => !Recent(d, Year));
         var promise = m.Cause == Cause.Promise;
@@ -261,7 +265,7 @@ internal static partial class PersonCharacter
     // An offer the player hasn't answered yet gets the game's own refusal.
     private static void EndTalks(DataPlayer player)
     {
-        if (!Final(player.Id)) return;
+        if (!Final(player.Id) && !Refuses(player.Id)) return;
         foreach (var talk in Offers.Pending.Where(o => o.Kind != OfferKind.BidForYours && o.Offer.UserId == player.Id).ToList())
         {
             ContractEngine.Instance.DeactivatedOffer(talk.Offer);
@@ -298,9 +302,11 @@ internal static partial class PersonCharacter
     // Our file can be one save behind the game's on the same day. Their mood history still knows the step then.
     private static void Reward(DataPlayer player, MentalChangeReason reason)
     {
-        if (!player.MentalStatus._history.Snapshot().Any(c => c.Reason == reason && c.IsRising && c.Date.Date.Ticks == Date(Today).Ticks))
-            player.ApplyMentalShift(Step, reason);
+        if (StepsToday(player, reason) == 0) player.ApplyMentalShift(Step, reason);
     }
+
+    private static int StepsToday(DataPlayer player, MentalChangeReason reason, bool rising = true) =>
+        player.MentalStatus._history.Snapshot().Count(c => c.Reason == reason && c.IsRising == rising && c.Date.Date.Ticks == Date(Today).Ticks);
 
     private static void Close(DataPlayer player, Matter m, Stage? agreement = null) => Close(Find(player.Id)!, player, m, agreement);
 

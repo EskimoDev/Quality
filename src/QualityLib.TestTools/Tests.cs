@@ -126,6 +126,7 @@ public static class Tests
         if (chosen.Count == 0) throw new TestFailed($"no test starts with \"{wanted}\". There are: {string.Join(", ", All.Select(t => t.Name))}");
 
         using var before = new Settings();
+        using var answer = new PlusAnswer();
         foreach (var id in chosen.Select(t => t.ModId).Distinct()) before.Remember(ConfigOf(id));
         // Everything still happens every frame, but only one in six is drawn. Nobody is looking, and other games may be testing too.
         UnityEngine.Rendering.OnDemandRendering.renderFrameInterval = 6;

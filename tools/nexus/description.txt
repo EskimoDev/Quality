@@ -7,7 +7,7 @@ Arrange your own Home page, see who the best players are, check one before you s
 [b]This is a public beta[/b] for game version 1.1.4.8. Back up any career you care about.
 
 [size=4][b]Quality Plus: change how a career plays[/b][/size]
-Quality Plus is an optional second mod inside Quality. [b]All of it is off at the start.[/b] Without it, Quality stays the light mod it was, and careers don't change. Open [b]Settings[/b], [b]Quality[/b], then [b]Quality Plus[/b]. It has a main switch, and each part has its own. Use a career you don't mind experimenting with, or make a backup first.
+Quality Plus is an optional second mod inside Quality. [b]All of it is off at the start.[/b] Without it, Quality stays the light mod it was, and careers don't change. Open [b]Settings[/b], [b]Quality[/b], then [b]Quality Plus[/b]. It has a main switch, and each part has its own. Each career then asks you once whether to use it, so trying it in one career doesn't change the others. [b]In this career[/b] in its settings changes the answer. Use a career you don't mind experimenting with, or make a backup first.
 
 [b]QP Contracts[/b]: contract talks with a player open on their own page, with the player, your offer, what it changes and what the player thinks of it. Each of these has its own switch:
 [list]
@@ -16,20 +16,23 @@ Quality Plus is an optional second mod inside Quality. [b]All of it is off at th
 [*][b]Loan options[/b]: a loan with a fixed price to buy the player at the end.
 [*][b]Promised places[/b]: starter, rotation or academy. Starter and rotation are counted in maps.
 [*][b]Stars choose their club[/b]: one of the world's best players can turn down a much weaker club.
+[*][b]Payment plans[/b]: pay 20% to 80% of the fee for a player or a core now and the rest over 12, 24 or 36 months. Clubs like cash better, so a plan has to be worth more. You can have three plans at once, and their monthly payments can't pass half of what is left of your regular income after wages. A payment 14 days late costs 5% more, and from 60 days you can't bid with a fee. For one player, the price has to be at least $250,000.
 [/list]
-The page [b]Agreed terms[/b] shows what you promised and the coming dates. Open it from [b]Squad[/b].
+The page [b]Agreed terms[/b] shows what you promised, your payment plans and the coming dates, and can pay a plan off early. Open it from [b]Squad[/b].
 
 [center][img]https://raw.githubusercontent.com/EskimoDev/Quality/main/docs/assets/plus-contract.png[/img][/center]
 
-[b]Buying a core[/b]: buy three to five starters of another club, and the players are asked too. Click [b]Buy core[/b] at the top of the club's page. You see each player's answer and the club's chance to say yes. [b]Send[/b] only works within your transfer budget. You can bid up to 6 times the players' value, which raises the chance but never makes it certain. A club that says no takes no other bid from you for 60 days.
+[b]Buying a core[/b]: buy three to five starters of another club, and the players are asked too. Click [b]Buy core[/b] at the top of the club's page. You see each player's answer and the club's chance to say yes. [b]Send[/b] only works if your transfer budget covers the price, or with a payment plan the part you pay now and the first monthly payment. You can bid up to 6 times the players' value, which raises the chance but never makes it certain. A club that says no takes no other bid from you for 60 days.
 
 [center][img]https://raw.githubusercontent.com/EskimoDev/Quality/main/docs/assets/plus-core.png[/img][/center]
 
-[b]QP Personality[/b]: each player gets a character of their own for this career, and you find it out step by step. It is made up for the game and says nothing about the real person. A player writes to you when something you promised doesn't happen, and you can settle it. Some only cover as IGL for 90 days. Only who has the role at the end of the day counts, and the question shows the five's rating now and with the new IGL. Some players from 29 can lead the academy team or make room for a young player.
+[b]QP Personality[/b]: each player gets a character of their own for this career, and you find it out step by step. It is made up for the game and says nothing about the real person. A player writes to you when something you promised doesn't happen, and you can settle it. A new letter with a question shows with the player's picture left of the date, and skips stop until you answer or an offer is under way. [b]Not now[/b] is an answer too.
+
+Changing the IGL now costs morale once the day is over. Before the change you can talk to both players, agree on a date and change then, and nobody loses morale. Breaking that agreement costs more, and at the start the player you broke your word to may never sign with you again. Some only cover as IGL for 90 days, and the question shows the five's rating now and with the new IGL. Some players from 29 can lead the academy team or make room for a young player.
 
 [center][img]https://raw.githubusercontent.com/EskimoDev/Quality/main/docs/assets/plus-character.png[/img][/center]
 
-[b]Switching it off[/b]: you can keep playing and saving with Quality Plus off or Quality removed. With Quality Plus or QP Contracts off, all terms rest. Titles won meanwhile are never paid, a signing bonus you still owe is paid once both are on again, and an option to buy can run out. With QP Personality off, open matters pause. After more than eight weeks without Quality, they end without a penalty. A player who leads your academy team stays there until the contract ends, and without Quality the game won't renew them there.
+[b]Switching it off[/b]: you can keep playing and saving with Quality Plus off or Quality removed. With Quality Plus, QP Contracts or In this career off, all terms rest. Titles won meanwhile are never paid, a signing bonus you still owe is paid once both are on again, and an option to buy can run out. With QP Personality off, open matters pause. After more than eight weeks without Quality, they end without a penalty. A player who leads your academy team stays there until the contract ends, and without Quality the game won't renew them there. Payments of a plan wait while Quality Plus, QP Contracts or In this career is off. Withdraw a bid for a core with a plan before you remove Quality or go back to an older version, or the game takes the whole price. While a career has a payment plan, also on a bid that is still out, an older version can't read its Quality Plus file, so the contract terms rest until you are back on 0.21.0 or newer.
 
 [size=4][b]Arrange your own Home page[/b][/size]
 Put what you care about where you want it. Click [b]Edit Home[/b] at the top of Home and drag a panel to another place. [b]S[/b], [b]M[/b] and [b]L[/b] change its size, and the minus takes it off. The game's own parts move too, such as Today's Matches and the ranking. In the bar at the top are more panels to add: contracts that run out, players on loan, the next events, your record on each map and how long your money lasts. Keep Home on one screen, with a second page for the rest, or let the columns scroll. To move a panel to the other page, turn the mouse wheel while you drag it. [b]Reset[/b] brings back the first layout or the game's own page.
@@ -77,6 +80,12 @@ A bid for your player, a club's price for your bid and a new offer from a player
 
 [center][img]https://raw.githubusercontent.com/EskimoDev/Quality/main/docs/assets/transfer-offer.png[/img][/center]
 
+[size=4][b]Reports as cards[/b][/size]
+The game's report emails show as one card with pictures: the end of a tournament, your analyst's report before a match, the monthly and finance reports, the transfer news, changes in reputation, sticker money and the new club ratings. To get the game's own back, turn off [b]Detailed reports[/b] on the [b]Mail[/b] page of Quality's options.
+
+[size=4][b]Better gear without the search[/b][/size]
+[b]Best unlocked[/b] in the shop fills the cart with the best gear your basecamp allows and shows what each item replaces. Nothing is bought until you press [b]Purchase[/b]. [b]Fit to budget[/b] takes gear out until the money is enough. Categories open at the best page, better items get their Auto-install tick, and after a new basecamp Quality offers the better gear. You find four options on the [b]Shop[/b] page of Quality's options.
+
 [size=4][b]Read about the best players in your Mail[/b][/size]
 In January, the game sends emails about the 20 best players of the year. With Quality they show the player's whole season: rating, trophies, MVP awards, the team's results and their best rankings. Each of the first three places has a card of its own. Click the 20 bars to open that year in the Hall of fame.
 
@@ -111,7 +120,7 @@ Sponsor income, a hotel offer, a sick player: you choose the answer once, and th
 [center][img]https://raw.githubusercontent.com/EskimoDev/Quality/main/docs/assets/skip-summary.png[/img][/center]
 
 [size=4][b]Set many options at once[/b][/size]
-The [b]Modes[/b] page has [b]Off[/b], [b]Minimal[/b], [b]Skip-day[/b], [b]Recommended[/b] and [b]Max[/b]. You see every change in a list before you press [b]Apply[/b], and [b]Undo[/b] takes it back. [b]Max[/b] turns the extras on, but leaves cheats and answers that cost money alone. [b]Off[/b], [b]Minimal[/b] and [b]Skip-day[/b] use the game's own Mail page and offer window. [b]Off[/b] also switches Quality Plus off, and asks first if that stops a part in your career.
+The [b]Modes[/b] page has [b]Off[/b], [b]Minimal[/b], [b]Skip-day[/b], [b]Recommended[/b] and [b]Max[/b]. You see every change in a list before you press [b]Apply[/b], and [b]Undo[/b] takes it back. [b]Max[/b] turns the extras on, but leaves cheats and answers that cost money alone. [b]Off[/b], [b]Minimal[/b] and [b]Skip-day[/b] use the game's own Mail page, offer window and report emails. [b]Off[/b] also turns the shop options off and switches Quality Plus off, and asks first if that stops a part in your career.
 
 [b]Create a code[/b] puts the options you changed into a short text for a friend, with your Home layout if you want it. Quality Plus is never in a code. With [b]Paste a code[/b] your friend sees every change first. Cheats and answers that cost money only count with a tick.
 
@@ -131,9 +140,9 @@ In a long career, 28 days took 38 seconds instead of 61, with the default settin
 [/list]
 
 [size=4][b]What is on at the start[/b][/size]
-[b]On:[/b] the Home you can arrange, the Training page, the Mail page with its tabs and Good to know, offers on their own page, market value on player pages, the other pages and emails above, the ratings and the faster pages. The number beside Mail counts emails that wait for an answer. News shows as articles, about your own club, the top 10 and clubs within 10 ranks of yours. [b]Career retrospectives[/b] in Quality's options sends the email about a career for anyone who ever played for your club, players you starred in Scouting and at most three big names a month.
-[b]Off:[/b] all of Quality Plus, farewell articles, automatic training, cheats, the match report and page hotkeys. Automatic answers start on "Ask me", so nothing is decided for you.
-When you first open a career, a message offers [b]Quick setup[/b]. It confirms income emails, claims sponsor rewards and acknowledges sick or injured players. That costs nothing. [b]Show me[/b] in the same message opens Quality Plus, which stays off until you switch it on. If you had Quality before, a short message tells you about it once.
+[b]On:[/b] the Home you can arrange, the Training page, the Mail page with its tabs and Good to know, offers on their own page, market value on player pages, report cards, the four shop options, the other pages and emails above, the ratings and the faster pages. The number beside Mail counts emails that wait for an answer. News shows as articles, about your own club, the top 10 and clubs within 10 ranks of yours. [b]Career retrospectives[/b] in Quality's options sends the email about a career for anyone who ever played for your club, players you starred in Scouting and at most three big names a month.
+[b]Off:[/b] all of Quality Plus, with its payment plans, farewell articles, automatic training, cheats, the match report and page hotkeys. Automatic answers start on "Ask me", so nothing is decided for you.
+When you first open a career, a message offers [b]Quick setup[/b]. It confirms income emails, claims sponsor rewards and acknowledges sick or injured players. That costs nothing. [b]Show me[/b] in the same message opens Quality Plus, which stays off until you switch it on. If you had Quality before Quality Plus, a short message tells you about it once.
 
 [size=4][b]How to install[/b][/size]
 [b]Use Quality or the iamgri mod, not both.[/b] They do many of the same things, and using them together isn't supported.
@@ -181,7 +190,7 @@ EM26 ModKit by ItsNeverFall loads this mod. Both build on BepInEx, Il2CppInterop
 [b]Это публичная бета[/b] для версии игры 1.1.4.8. Сделайте копию карьеры, которой дорожите.
 
 [size=4][b]Quality Plus: другой ход карьеры[/b][/size]
-Quality Plus: второй, необязательный мод внутри Quality. [b]Сначала всё в нём выключено.[/b] Без него Quality остаётся таким же лёгким модом, и карьера не меняется. Откройте [b]«Настройки»[/b], [b]Quality[/b], затем [b]Quality Plus[/b]. Там есть общий переключатель и отдельный для каждой части. Берите карьеру, с которой не жалко экспериментировать, или сначала сделайте копию.
+Quality Plus: второй, необязательный мод внутри Quality. [b]Сначала всё в нём выключено.[/b] Без него Quality остаётся таким же лёгким модом, и карьера не меняется. Откройте [b]«Настройки»[/b], [b]Quality[/b], затем [b]Quality Plus[/b]. Там есть общий переключатель и отдельный для каждой части. После этого каждая карьера один раз спрашивает, использовать ли его, поэтому проба в одной карьере не меняет остальные. Ответ меняется в настройках параметром [b]«В этой карьере»[/b]. Берите карьеру, с которой не жалко экспериментировать, или сначала сделайте копию.
 
 [b]QP Контракты[/b]: переговоры о контракте с игроком открываются на отдельной странице: игрок, ваше предложение, что оно изменит и что об этом думает игрок. Каждая из этих частей включается отдельно:
 [list]
@@ -190,20 +199,23 @@ Quality Plus: второй, необязательный мод внутри Qua
 [*][b]Опции в аренде[/b]: аренда с заранее назначенной ценой выкупа в конце.
 [*][b]Обещанные места[/b]: «Стартер», «Ротация» или «Академия». Для стартера и ротации считаются карты.
 [*][b]Звёзды выбирают клуб[/b]: один из лучших игроков мира может отказать клубу намного слабее.
+[*][b]Рассрочки[/b]: от 20% до 80% суммы за игрока или костяк вы платите сейчас, остальное за 12, 24 или 36 месяцев. Клубам приятнее деньги сразу, поэтому рассрочка должна стоить дороже. Одновременно можно иметь три рассрочки, а платежи за месяц не могут превышать половину того, что остаётся от регулярного дохода после зарплат. Платёж с опозданием на 14 дней дорожает на 5%, а после 60 дней нельзя делать платные предложения. Для одного игрока цена должна быть не меньше $250,000.
 [/list]
-На странице [b]«Договорено»[/b] видно, что вы обещали, и ближайшие даты. Она открывается из [b]«Состава»[/b].
+На странице [b]«Договорено»[/b] видно, что вы обещали, ваши рассрочки и ближайшие даты. Там же рассрочку можно погасить досрочно. Страница открывается из [b]«Состава»[/b].
 
 [center][img]https://raw.githubusercontent.com/EskimoDev/Quality/main/docs/assets/plus-contract.png[/img][/center]
 
-[b]Покупка костяка[/b]: можно купить от трёх до пяти стартеров другого клуба, и игроков тоже спрашивают. Нажмите [b]«Купить костяк»[/b] вверху страницы клуба. Видны ответ каждого игрока и шанс, что клуб согласится. [b]«Отправить»[/b] работает только в пределах трансферного бюджета. Предложить можно до 6 рыночных цен игроков: шанс вырастет, но согласие не гарантировано. Если клуб отказал, новое предложение он примет только через 60 дней.
+[b]Покупка костяка[/b]: можно купить от трёх до пяти стартеров другого клуба, и игроков тоже спрашивают. Нажмите [b]«Купить костяк»[/b] вверху страницы клуба. Видны ответ каждого игрока и шанс, что клуб согласится. [b]«Отправить»[/b] работает, только если трансферного бюджета хватает на всю цену, а с рассрочкой на платёж сейчас и первый ежемесячный. Предложить можно до 6 рыночных цен игроков: шанс вырастет, но согласие не гарантировано. Если клуб отказал, новое предложение он примет только через 60 дней.
 
 [center][img]https://raw.githubusercontent.com/EskimoDev/Quality/main/docs/assets/plus-core.png[/img][/center]
 
-[b]QP Характеры[/b]: у каждого игрока в этой карьере свой характер, и узнаёте вы его постепенно. Он выдуман для игры и ничего не говорит о настоящем человеке. Если обещанное не выполняется, игрок напишет, и это можно уладить. Некоторые согласны только подменять капитана (IGL) 90 дней. Считается лишь тот, у кого эта роль, когда день прошёл, а в вопросе виден рейтинг пятёрки сейчас и с новым капитаном. Некоторые игроки от 29 лет могут возглавить академию или уступить место молодому.
+[b]QP Характеры[/b]: у каждого игрока в этой карьере свой характер, и узнаёте вы его постепенно. Он выдуман для игры и ничего не говорит о настоящем человеке. Если обещанное не выполняется, игрок напишет, и это можно уладить. Новое письмо с вопросом видно по фото игрока слева от даты, а пропуск дней останавливается, пока вы не ответите или не сделаете предложение. [b]«Не сейчас»[/b] тоже считается ответом.
+
+Смена капитана (IGL) теперь стоит морали, когда день закончится. До смены можно поговорить с обоими игроками, договориться о дате и сменить капитана тогда: мораль никто не потеряет. Нарушить договорённость обойдётся дороже, и сначала настроено так, что обманутый игрок может больше никогда не подписать с вами контракт. Некоторые согласны только подменять капитана 90 дней, а в вопросе виден рейтинг пятёрки сейчас и с новым капитаном. Некоторые игроки от 29 лет могут возглавить академию или уступить место молодому.
 
 [center][img]https://raw.githubusercontent.com/EskimoDev/Quality/main/docs/assets/plus-character.png[/img][/center]
 
-[b]Если выключить[/b]: можно играть и сохраняться с выключенным Quality Plus или вовсе без Quality. Когда выключен Quality Plus или QP Контракты, все условия на паузе. Титулы, взятые в это время, не оплачиваются, долг по бонусу за подпись выплачивается, когда обе части снова включены, а опция выкупа может сгореть. С выключенными QP Характерами открытые вопросы на паузе. Если играть без Quality дольше восьми недель, они закрываются без штрафа. Игрок, возглавивший академию, остаётся там до конца контракта, а без Quality игра не продлит его там.
+[b]Если выключить[/b]: можно играть и сохраняться с выключенным Quality Plus или вовсе без Quality. Когда выключен Quality Plus, QP Контракты или «В этой карьере», все условия на паузе. Титулы, взятые в это время, не оплачиваются, долг по бонусу за подпись выплачивается, когда обе части снова включены, а опция выкупа может сгореть. С выключенными QP Характерами открытые вопросы на паузе. Если играть без Quality дольше восьми недель, они закрываются без штрафа. Игрок, возглавивший академию, остаётся там до конца контракта, а без Quality игра не продлит его там. Платежи по рассрочке ждут, пока выключен Quality Plus, QP Контракты или «В этой карьере». Перед удалением Quality или возвратом на старую версию отзовите предложение за костяк с рассрочкой, иначе игра спишет всю сумму. Пока в карьере есть рассрочка, даже в ещё не принятом предложении, старая версия не читает файл Quality Plus этой карьеры: условия контрактов на паузе, пока вы не вернётесь на 0.21.0 или новее.
 
 [size=4][b]Соберите свою Главную[/b][/size]
 Самое важное будет там, где вам удобно. Нажмите [b]«Изменить Главную»[/b] вверху Главной и перетащите панель на другое место. Кнопки [b]S[/b], [b]M[/b] и [b]L[/b] меняют её размер, а минус убирает её. Части самой игры тоже можно двигать, например «Сегодняшние матчи» и рейтинг. На полосе вверху есть панели, которые можно добавить: контракты, которые скоро закончатся, игроки в аренде, ближайшие турниры, ваши результаты на каждой карте и на сколько хватит денег. Главное можно уместить на одном экране, а остальное убрать на вторую страницу. Или включите прокрутку колонок. Чтобы перенести панель на другую страницу, крутите колесо мыши, пока её тащите. [b]«Сбросить»[/b] вернёт первую раскладку или страницу самой игры.
@@ -238,6 +250,12 @@ Quality Plus: второй, необязательный мод внутри Qua
 
 [center][img]https://raw.githubusercontent.com/EskimoDev/Quality/main/docs/assets/transfer-offer.png[/img][/center]
 
+[size=4][b]Отчёты карточками[/b][/size]
+Отчёты игры показываются одной карточкой с картинками: итоги турнира, отчёт аналитика перед матчем, ежемесячный и финансовый отчёты, трансфер-новости, изменения репутации, деньги за наклейки и новые рейтинги клубов. Чтобы вернуть вид самой игры, выключите [b]«Подробные отчёты»[/b] в настройках Quality, на странице [b]«Почта»[/b].
+
+[size=4][b]Снаряжение получше без поисков[/b][/size]
+Кнопка [b]«Лучшее доступное»[/b] в магазине кладёт в корзину лучшее снаряжение, которое позволяет ваша база, и показывает, что заменит каждый предмет. Ничего не покупается, пока вы не нажмёте [b]«Купить»[/b]. [b]«Уложить в бюджет»[/b] убирает снаряжение, пока денег не хватит. Категории открываются на лучшей странице, у предметов получше стоит отметка «Автоустановка», а после новой базы Quality предложит снаряжение получше. Четыре параметра собраны в настройках Quality, на странице [b]«Магазин»[/b].
+
 [size=4][b]Письма о лучших игроках[/b][/size]
 В январе игра присылает письма о 20 лучших игроках года. С Quality в них виден весь сезон игрока: рейтинг, трофеи, награды MVP, результаты команды и показатели, в которых он был среди лучших. У каждого из первых трёх мест своя карточка. Нажмите на 20 полосок, и этот год откроется в Зале славы.
 
@@ -259,7 +277,7 @@ Quality Plus: второй, необязательный мод внутри Qua
 Доход от спонсора, предложение отеля, заболевший игрок: вы один раз выбираете ответ, и игра больше не спрашивает об этом каждый раз. Ответы настраиваются в Quality на странице [b]«Пропуск дней»[/b], и мод даёт их, когда вы нажимаете «Продолжить» или пропускаете дни. Можно задать предел, например платить штраф, только если он не больше $50K. На странице [b]«Турниры»[/b] так же настраиваются ответы на приглашения. После пропуска нажмите [b]«Показать итоги»[/b], чтобы увидеть, что сделано за вас.
 
 [size=4][b]Много параметров сразу[/b][/size]
-На странице [b]«Режимы»[/b] есть [b]«Выкл»[/b], [b]«Минимум»[/b], [b]«Пропуск дней»[/b], [b]«Рекомендуемый»[/b] и [b]«Макс»[/b]. До нажатия [b]«Применить»[/b] вы видите список всех изменений, а кнопка [b]«Отменить»[/b] вернёт всё назад. [b]«Макс»[/b] включает дополнения, но не трогает читы и ответы, которые стоят денег. [b]«Выкл»[/b], [b]«Минимум»[/b] и [b]«Пропуск дней»[/b] оставляют страницу почты и окно предложения самой игры. [b]«Выкл»[/b] также выключает Quality Plus и сначала спрашивает, если это остановит какую-то часть в вашей карьере.
+На странице [b]«Режимы»[/b] есть [b]«Выкл»[/b], [b]«Минимум»[/b], [b]«Пропуск дней»[/b], [b]«Рекомендуемый»[/b] и [b]«Макс»[/b]. До нажатия [b]«Применить»[/b] вы видите список всех изменений, а кнопка [b]«Отменить»[/b] вернёт всё назад. [b]«Макс»[/b] включает дополнения, но не трогает читы и ответы, которые стоят денег. [b]«Выкл»[/b], [b]«Минимум»[/b] и [b]«Пропуск дней»[/b] оставляют страницу почты, окно предложения и отчёты самой игры. [b]«Выкл»[/b] также выключает параметры магазина и Quality Plus и сначала спрашивает, если это остановит какую-то часть в вашей карьере.
 
 Кнопка [b]«Создать код»[/b] складывает изменённые вами параметры в короткий текст для друга, а если хотите, то и макет Главной. Quality Plus в код не попадает. Друг нажимает [b]«Вставить код»[/b] и сначала видит все изменения. Читы и платные ответы действуют, только если он их отметит.
 
@@ -277,9 +295,9 @@ Quality Plus: второй, необязательный мод внутри Qua
 [/list]
 
 [size=4][b]Что включено сразу[/b][/size]
-[b]Включено:[/b] настраиваемая Главная, страница «Тренировка», страница почты с вкладками и «Полезно знать», предложения на отдельной странице, рыночная цена на странице игрока, другие страницы и письма, о которых сказано выше, рейтинги и ускорение страниц. Число у «Почты» показывает письма, ждущие ответа. Новости показываются статьями: о вашем клубе, о топ-10 и о клубах не дальше 10 мест от вашего. Параметр [b]«Итоги карьеры»[/b] в настройках Quality отвечает за письма о завершении карьеры. Они приходят обо всех, кто когда-либо играл за ваш клуб, об игроках, которых вы отметили звездой в Скаутинге, и об известных игроках, но не больше чем о трёх в месяц.
-[b]Выключено:[/b] весь Quality Plus, статьи о прощаниях, автоматическая тренировка, читы, отчёт перед матчем и горячие клавиши страниц. Автоматические ответы сначала стоят на «Спросить меня», поэтому без вас ничего не решается.
-Когда вы впервые откроете карьеру, сообщение предложит [b]«Быструю настройку»[/b]. Она подтверждает письма о доходах, забирает награды спонсоров и принимает к сведению болезни и травмы игроков. Это ничего не стоит. Кнопка [b]«Показать»[/b] в том же сообщении открывает Quality Plus, он остаётся выключенным, пока вы его не включите. Если Quality уже стоял у вас раньше, о нём один раз расскажет короткое сообщение.
+[b]Включено:[/b] настраиваемая Главная, страница «Тренировка», страница почты с вкладками и «Полезно знать», предложения на отдельной странице, рыночная цена на странице игрока, отчёты карточками, четыре параметра магазина, другие страницы и письма, о которых сказано выше, рейтинги и ускорение страниц. Число у «Почты» показывает письма, ждущие ответа. Новости показываются статьями: о вашем клубе, о топ-10 и о клубах не дальше 10 мест от вашего. Параметр [b]«Итоги карьеры»[/b] в настройках Quality отвечает за письма о завершении карьеры. Они приходят обо всех, кто когда-либо играл за ваш клуб, об игроках, которых вы отметили звездой в Скаутинге, и об известных игроках, но не больше чем о трёх в месяц.
+[b]Выключено:[/b] весь Quality Plus вместе с рассрочками, статьи о прощаниях, автоматическая тренировка, читы, отчёт перед матчем и горячие клавиши страниц. Автоматические ответы сначала стоят на «Спросить меня», поэтому без вас ничего не решается.
+Когда вы впервые откроете карьеру, сообщение предложит [b]«Быструю настройку»[/b]. Она подтверждает письма о доходах, забирает награды спонсоров и принимает к сведению болезни и травмы игроков. Это ничего не стоит. Кнопка [b]«Показать»[/b] в том же сообщении открывает Quality Plus, он остаётся выключенным, пока вы его не включите. Если Quality стоял у вас ещё до появления Quality Plus, о нём один раз расскажет короткое сообщение.
 
 [size=4][b]Как установить[/b][/size]
 [b]Выберите что-то одно: Quality или мод iamgri.[/b] Во многом они делают одно и то же, и вместе они не поддерживаются.

@@ -47,7 +47,7 @@ internal static class PersonIglTests
             finally
             {
                 CloseNotice();
-                Question.gameObject.SetActive(false);
+                CloseQuestions();
             }
         }
     }
@@ -65,7 +65,9 @@ internal static class PersonIglTests
     }
 
     private static bool IsIgl(string id) => DataPlayers.Get(id).IsIGL;
-    private static int Notices(string id) => PlusPlaceTests.Mails(DataPlayers.Get(id).Nick + NoticeMail);
+    /// <summary>The letter about a change has the same subject, but not these words.</summary>
+    private static int Notices(string id) => DataEmails.Emails.Snapshot()
+        .Count(e => e.Subject?.Contains(DataPlayers.Get(id).Nick + NoticeMail) == true && e.BodyBeforeContent?.Contains("I was the IGL") == true);
     private static string In90Days => new DateTime(GlobalValues.CurrentDate.Ticks).AddDays(90).ToString("d MMMM yyyy", Translations.Culture);
     private static void Tick(string id) => Active<PlayerSquadCard>().First(c => c._content.activeSelf && c._player?.Id == id).SetIGL();
 
@@ -73,7 +75,7 @@ internal static class PersonIglTests
     {
         Tick(id);
         Check(IsAsked, "the tick didn't ask");
-        Question.ClickButtonYes();
+        Yes();
         yield return Wait.Pause(.2f);
         Check(IsIgl(id), "Yes didn't appoint");
     }
@@ -102,10 +104,9 @@ internal static class PersonIglTests
         foreach (var wait in Give(c)) yield return wait;
         foreach (var wait in Between(between)) yield return wait;
         PlusPlaceTests.Days(1);
-        Same(before + 1, Notices(a), "notices from the one who lost the role");
         PlusPlaceTests.Days(88);
         Check(IsIgl(c), "the cover ended early");
-        Same(before + 1, Notices(a), "notices from the one who lost the role, 89 days later");
+        Same(before, Notices(a), "notices from the one who lost the role"); // PersonTalkTests has what a change costs.
         Same(middle, Notices(b), "notices from the one in between");
         PlusPlaceTests.Days(1);
         Check(IsIgl(a) && !IsIgl(c), "the role didn't go back to the first one 90 days after the tick");
@@ -122,8 +123,8 @@ internal static class PersonIglTests
         {
             Tick(b);
             Check(IsAsked, $"not asked again after {day} days");
-            Check(Question._description.text.Contains($"Would cover until {In90Days}."), $"another date after {day} days: {Question._description.text}");
-            Question.Close();
+            Check(Asked.Contains($"would lead until {In90Days}."), $"another date after {day} days: {Asked}");
+            No();
             yield return Wait.Pause(.2f);
             PlusPlaceTests.Days(1);
         }
@@ -150,10 +151,10 @@ internal static class PersonIglTests
         var (first, second) = (Notices(a), Notices(b));
         foreach (var wait in Give(b)) yield return wait;
         PlusPlaceTests.Days(1);
-        Same(first + 1, Notices(a), "notices after the first day");
         foreach (var wait in Give(c)) yield return wait;
-        PlusPlaceTests.Days(8); // At most one notice a week.
-        Same((first + 1, second + 1), (Notices(a), Notices(b)), "notices after the second change");
+        PlusPlaceTests.Days(8);
+        Check(IsIgl(c), "the role moved by itself");
+        Same((first, second), (Notices(a), Notices(b)), "notices after two changes");
     }
 
     private static IEnumerable<Wait> Benched()
@@ -188,7 +189,7 @@ internal static class PersonIglTests
         GlobalValues.DataTeam.RemovePlayerFromMainSquad(b);
         Check(IsIgl(c), "the game picked somebody else");
         PlusPlaceTests.Days(1);
-        Same((first + 1, middle), (Notices(a), Notices(b)), "notices");
+        Same((first, middle), (Notices(a), Notices(b)), "notices");
         PlusPlaceTests.Days(88);
         Check(IsIgl(c), "the cover ended early");
         PlusPlaceTests.Days(1);

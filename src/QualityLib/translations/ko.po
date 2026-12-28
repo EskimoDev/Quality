@@ -419,6 +419,10 @@ msgstr "하루의 시작"
 msgid "cards in emails"
 msgstr "이메일의 카드"
 
+#: EmailCards.cs
+msgid "emails to answer"
+msgstr "답변할 이메일"
+
 #: Emails.cs
 msgid "emails"
 msgstr "이메일"
@@ -559,6 +563,10 @@ msgstr "모드용 부상 이벤트"
 #: GameEvents.cs
 msgid "tournament events for mods"
 msgstr "모드용 대회 이벤트"
+
+#: GameEvents.cs Plugin.cs
+msgid "match events for mods"
+msgstr "모드용 경기 이벤트"
 
 #: GamePages.cs
 msgid "Home"
@@ -1302,6 +1310,10 @@ msgid "binding transfer prices"
 msgstr "구속력 있는 이적 가격"
 
 #: Negotiations.cs
+msgid "bids that count as another sum"
+msgstr "다른 금액으로 평가되는 제안"
+
+#: Negotiations.cs
 msgid "sponsors always sign"
 msgstr "스폰서 항상 계약"
 
@@ -1328,6 +1340,10 @@ msgstr "제안 전용 페이지"
 #: Offers.cs
 msgid "transfers and contracts"
 msgstr "이적 및 계약"
+
+#: Offers.cs
+msgid "bids with a fee"
+msgstr "이적료가 있는 제안"
 
 #: Offers.cs
 msgid "answers to your bids"
@@ -1478,10 +1494,6 @@ msgid "hotkeys and screen buttons"
 msgstr "단축키와 화면 버튼"
 
 #: Plugin.cs
-msgid "match events for mods"
-msgstr "모드용 경기 이벤트"
-
-#: Plugin.cs
 msgid "signing events for mods"
 msgstr "모드용 영입 이벤트"
 
@@ -1562,6 +1574,10 @@ msgstr "복사했습니다. 이제 붙여 넣을 수 있습니다."
 msgid "RATING {0}"
 msgstr "{0}년 레이팅"
 
+#: ReportEmails.cs
+msgid "the cards in the game's report emails"
+msgstr "게임 보고서 이메일의 카드"
+
 #: RetiringNotice.cs
 msgid "the line about players who retire"
 msgstr "은퇴하는 선수에 관한 문구"
@@ -1578,6 +1594,10 @@ msgstr "은퇴를 발표함"
 #: RosterBuyouts.cs
 msgid "roster buyouts"
 msgstr "로스터 일괄 영입"
+
+#: RosterBuyouts.cs
+msgid "The payment could not be checked. Nobody has moved."
+msgstr "납부를 확인하지 못했습니다. 아무도 이적하지 않았습니다."
 
 #: ScoutReports.cs
 msgid "what the scout reports on"
@@ -1598,6 +1618,106 @@ msgstr "무료 상점"
 #: Shop.cs
 msgid "unlocking the shop"
 msgstr "상점 잠금 해제"
+
+#: Shop.cs
+msgid "shop shortcuts"
+msgstr "상점 바로가기 기능"
+
+#: Shop.cs
+msgid "shop categories"
+msgstr "상점 카테고리"
+
+#: Shop.cs
+msgid "auto-install in the shop"
+msgstr "상점의 자동 설치"
+
+#: Shop.cs
+msgid "basecamp offers"
+msgstr "베이스캠프 안내"
+
+#: ShopCart.cs
+msgid "Nothing better is unlocked."
+msgstr "더 좋은 아이템은 잠금 해제되어 있지 않습니다."
+
+#: ShopCart.cs
+msgid "Best unlocked"
+msgstr "잠금 해제된 최고품"
+
+#: ShopOffer.cs
+msgid "NEW BASECAMP"
+msgstr "새 베이스캠프"
+
+#. {0} = count
+#: ShopOffer.cs
+msgid "Better items for 1 category"
+msgid_plural "Better items for {0} categories"
+msgstr[0] "더 좋은 아이템이 있는 카테고리: {0}개"
+
+#. {0} = count
+#: ShopOffer.cs
+msgid "One item"
+msgid_plural "All {0} items"
+msgstr[0] "전체 {0}개"
+
+#: ShopOffer.cs
+msgid "Nothing is bought until you press Purchase."
+msgstr "'구매'를 누르기 전에는 아무것도 구매되지 않습니다."
+
+#: ShopOffer.cs
+msgid "Ask after every new basecamp"
+msgstr "새 베이스캠프마다 묻기"
+
+#: ShopOffer.cs
+msgid "Show items"
+msgstr "아이템 보기"
+
+#: ShopOffer.cs
+msgid "Not now"
+msgstr "나중에"
+
+#. {0} = CreatorDataEmails.Emails.ShopItemModel(old)
+#: ShopOrder.cs
+msgid "replaces {0}"
+msgstr "교체 대상: {0}"
+
+#: ShopOrder.cs
+msgid "Auto-install all"
+msgstr "모두 자동 설치"
+
+#. {0} = count
+#: ShopOrder.cs
+msgid "1 item"
+msgid_plural "{0} items"
+msgstr[0] "아이템 {0}개"
+
+#. {0} = Names(plan.Installed)
+#: ShopOrder.cs
+msgid "Already the best you can use: {0}"
+msgstr "이미 최고품을 갖춘 항목: {0}"
+
+#. {0} = Names(plan.Owned)
+#: ShopOrder.cs
+msgid "Already owned, not installed: {0}"
+msgstr "보유 중, 미설치: {0}"
+
+#. {0} = Money(budget)
+#: ShopOrder.cs
+msgid "Operating budget: {0}"
+msgstr "운영 예산: {0}"
+
+#. {0} = Money((long)budget - total)
+#: ShopOrder.cs
+msgid "Left afterwards: {0}"
+msgstr "구매 후 잔액: {0}"
+
+#. {0} = Money((long)total - budget)
+#: ShopOrder.cs
+msgid "{0} short"
+msgstr "{0} 부족"
+
+#: ShopOrder.cs
+msgid "Fit to budget"
+msgstr "예산에 맞추기"
 
 #: Skips.cs
 msgid "someone"

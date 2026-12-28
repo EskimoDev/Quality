@@ -54,7 +54,7 @@ msgstr "KAST"
 #. Column title, at most 7 letters
 #. Below a number, keep it short
 #. Column title, at most 8 letters
-#: Averages.cs CareerCard.cs HallOfFame.cs Home.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs TopPlayerCards.cs
+#: Averages.cs CareerCard.cs HallOfFame.cs Home.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs TopPlayerCards.cs TournamentEndCard.cs
 msgid "K/D"
 msgstr "K/D"
 
@@ -299,7 +299,7 @@ msgstr "MVP受賞"
 #. Column title, at most 6 letters
 #. Heading
 #. Column title, at most 8 letters
-#: CareerCard.cs HallOfFame.cs Home.cs MatchReport.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs TrainingOverview.cs TrainingPage.cs TrainingPlayers.cs
+#: CareerCard.cs HallOfFame.cs Home.cs MatchReport.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs TournamentEndCard.cs TrainingOverview.cs TrainingPage.cs TrainingPlayers.cs
 msgid "Maps"
 msgstr "マップ"
 
@@ -345,11 +345,11 @@ msgstr "ティア1: {0}"
 msgid "{0} tier 2"
 msgstr "ティア2: {0}"
 
-#: CareerCard.cs HallOfFame.cs HallPlayer.cs
+#: CareerCard.cs HallOfFame.cs HallPlayer.cs TournamentEndCard.cs
 msgid "2nd"
 msgstr "2位"
 
-#: CareerCard.cs TopPlayerCards.cs
+#: CareerCard.cs TopPlayerCards.cs TournamentEndCard.cs
 msgid "3rd"
 msgstr "3位"
 
@@ -526,7 +526,7 @@ msgstr "このページを開閉します。画面上部にも「チート」ボ
 
 #. Heading
 #. Column title, at most 25 letters
-#: Cheats.cs LoanWatch.cs PlayerCareer.cs PlayerStatisticsTab.cs Summary.cs TeamPage.cs WinRecord.cs
+#: Cheats.cs LoanWatch.cs PlayerCareer.cs PlayerStatisticsTab.cs StickerCard.cs Summary.cs TeamPage.cs WinRecord.cs
 msgid "Matches"
 msgstr "試合"
 
@@ -940,7 +940,7 @@ msgid "Skip to date isn't a date the mod can read. Write it like 2026-08-31."
 msgstr "「指定日までスキップ」の日付を読み取れません。2026-08-31のように入力してください。"
 
 #. Choice in the options menu, at most 28 letters
-#: Cheats.cs Mail.cs Modes.cs OptionTable.cs TrainingPlayers.cs
+#: Cheats.cs Mail.cs Modes.cs OptionTable.cs PersonSettings.cs TrainingPlayers.cs
 msgid "Off"
 msgstr "オフ"
 
@@ -1508,6 +1508,12 @@ msgstr "これまでのオファー"
 msgid "None yet. This is the first one."
 msgstr "まだありません。これが最初です。"
 
+#. {0} = step.Months
+#. {0} = n
+#: CorePage.cs DealPage.cs PlanDeals.cs
+msgid "Over {0} months"
+msgstr "{0}か月払い"
+
 #: CorePage.cs DealPage.cs
 msgid "Your offer"
 msgstr "自分のオファー"
@@ -1551,6 +1557,11 @@ msgstr "買い手・{0}位"
 msgid "Seller, ranked #{0}"
 msgstr "売り手・{0}位"
 
+#. {0} = club
+#: DealPage.cs
+msgid "{0} ask, in cash"
+msgstr "{0}の希望額（一括払い）"
+
 #: DealPage.cs
 msgid "Your offer, loan fee"
 msgstr "自分の提示レンタル料"
@@ -1568,10 +1579,12 @@ msgstr "{0}年の支払額"
 msgid "Your last offer"
 msgstr "前回のオファー"
 
+#. Option in the menu
 #: DealPage.cs
 msgid "You have no scout."
 msgstr "スカウトがいません。"
 
+#. Option in the menu
 #: DealPage.cs
 msgid "You have no CFO."
 msgstr "CFOがいません。"
@@ -1610,6 +1623,10 @@ msgid "Joins"
 msgstr "加入先"
 
 #: DealPage.cs
+msgid "A payment plan is only for players of the main team."
+msgstr "分割払いはメインスカッドの選手のみが対象です。"
+
+#: DealPage.cs
 msgid "Full time"
 msgstr "フルタイム"
 
@@ -1625,7 +1642,7 @@ msgstr "移籍金を変えずに「送信」すると承諾になります。"
 msgid "Change the fee to make a counter-offer."
 msgstr "移籍金を変えると逆オファーになります。"
 
-#: DealPage.cs
+#: DealPage.cs PlanDeals.cs
 msgid "Type a fee."
 msgstr "移籍金を入力。"
 
@@ -1652,7 +1669,7 @@ msgstr "相手のオファーより${0}高い金額です。「送信」で逆�
 msgid "${0} below their offer. Send makes a counter-offer."
 msgstr "相手のオファーより${0}低い金額です。「送信」で逆オファーになります。"
 
-#: DealPage.cs
+#: DealPage.cs PlanDeals.cs
 msgid "This is their price."
 msgstr "これが相手の希望額です。"
 
@@ -1680,7 +1697,8 @@ msgstr "前回オファーより${0}高い"
 msgid "${0} below your last offer."
 msgstr "前回オファーより${0}低い"
 
-#: ContractPage.cs CorePage.cs DealSides.cs
+#. Column title, at most 16 letters
+#: AgreedPage.cs ContractPage.cs CorePage.cs DealSides.cs
 msgid "Club"
 msgstr "クラブ"
 
@@ -1772,7 +1790,7 @@ msgstr "辞退した場合"
 msgid "as today"
 msgstr "現状のまま"
 
-#: ContractPage.cs CorePage.cs DealSides.cs
+#: AgreedPage.cs ContractPage.cs CorePage.cs DealSides.cs
 msgid "Transfer budget"
 msgstr "移籍予算"
 
@@ -1871,6 +1889,11 @@ msgstr "交渉終了"
 #: DealSides.cs
 msgid "this offer is closed"
 msgstr "このオファーは終了"
+
+#. {0} = Deal.Money(part)
+#: DealSides.cs
+msgid "after {0} now"
+msgstr "今{0}を払った後"
 
 #: DealSides.cs
 msgid "no fee yet"
@@ -2277,6 +2300,10 @@ msgstr "ゲームの不具合修正"
 msgid "Puts right the money when an academy closes, the sponsor goal for a tournament MVP, contract dates after a loan, and notices the game leaves out."
 msgstr "アカデミー閉鎖時のお金、大会MVPのスポンサー目標、レンタル後の契約日、ゲームが出さないお知らせを直します。"
 
+#: FinanceCard.cs ScoutWishes.cs
+msgid "Other"
+msgstr "その他"
+
 #. {0} = year
 #. {0} = d.Year
 #: HallOfFame.cs TopPlayerCards.cs
@@ -2301,7 +2328,7 @@ msgstr "新規"
 msgid "back"
 msgstr "復帰"
 
-#: HallOfFame.cs HallPlayer.cs
+#: HallOfFame.cs HallPlayer.cs TournamentEndCard.cs
 msgid "1st"
 msgstr "1位"
 
@@ -2435,10 +2462,8 @@ msgid "Top 20 places"
 msgstr "トップ20の順位"
 
 #. {0} = year
-#. {0} = seller.Name
-#. {0} = mine.Name
-#: CorePage.cs HallPlayer.cs
-msgid "Results of {0}"
+#: HallPlayer.cs
+msgid "Results in {0}"
 msgstr "{0}年の結果"
 
 #. Column title
@@ -2854,7 +2879,9 @@ msgid "The loan had already begun, so this counts from a later day: {0}."
 msgstr "レンタルがすでに始まっていたため、途中の日から集計しています: {0}。"
 
 #. {0} = l.Player.Nick, {1} = l.Note.From
-#: LoanWatch.cs
+#. Explanation
+#. {0} = Who(plan), {1} = Club(plan)
+#: AgreedPage.cs LoanWatch.cs
 msgid "{0} from {1}"
 msgstr "{0}は{1}から"
 
@@ -3001,6 +3028,16 @@ msgstr "メジャー、ティア1、自チーム"
 #: Mail.cs
 msgid "An email about the MVP when a tournament ends, with every map they played there. Mine are those your main team or academy takes part in, in any tier."
 msgstr "大会が終わると、MVPについてのメールが届きます。MVPがその大会でプレイした全マップも載っています。「自チーム」は、メインスカッドまたはアカデミーが出場する大会のことで、ティアは問いません。"
+
+#. Option in the menu
+#: Mail.cs
+msgid "Detailed reports"
+msgstr "詳細レポート"
+
+#. Explanation under an option
+#: Mail.cs
+msgid "The game's reports show as one card with pictures: the end of a tournament, your analyst's report before a match, the monthly report, the finance report, the transfer news, the changes in reputation, the sticker money and the new club ratings. Off shows the game's own."
+msgstr "ゲームの次のレポートを、画像付きの1枚のカードで表示します: 大会の終了、アナリストによる試合前のレポート、月次レポート、財務レポート、移籍ニュース、評判の変化、ステッカー収入、新しいクラブ評価。オフにすると、ゲーム本来の表示になります。"
 
 #. Option in the menu
 #: Mail.cs
@@ -3309,7 +3346,7 @@ msgid "In use"
 msgstr "使用中"
 
 #. Button, at most 28 letters
-#: Modes.cs
+#: Modes.cs PlanDeals.cs
 msgid "Choose"
 msgstr "選ぶ"
 
@@ -3408,7 +3445,7 @@ msgstr "「モード」ページで元に戻せます。"
 msgid "Apply"
 msgstr "適用"
 
-#: Modes.cs PersonMail.cs PlusLoans.cs PlusPlaces.cs QualityPlus.cs
+#: AgreedPage.cs IglWindow.cs Modes.cs PersonMail.cs PlusLoans.cs PlusPlaces.cs QualityPlus.cs
 msgid "Cancel"
 msgstr "キャンセル"
 
@@ -3424,7 +3461,7 @@ msgstr "オプション"
 
 #. Column title, at most 28 letters
 #. Column title, at most 27 letters
-#: ContractPage.cs Modes.cs TrainingOverview.cs TrainingPage.cs
+#: ContractPage.cs Modes.cs PlanDeals.cs TrainingOverview.cs TrainingPage.cs
 msgid "Now"
 msgstr "現在"
 
@@ -3692,6 +3729,16 @@ msgstr "列スクロール"
 msgid "One screen"
 msgstr "1画面"
 
+#. {0} = r.Matches.Count
+#: MonthlyCard.cs
+msgid "in 1 match"
+msgid_plural "in {0} matches"
+msgstr[0] "全{0}試合"
+
+#: MonthlyCard.cs
+msgid "Kills–deaths–assists"
+msgstr "キル–デス–アシスト"
+
 #: MvpCard.cs
 msgid "M"
 msgstr "M"
@@ -3746,7 +3793,7 @@ msgstr "マップ"
 msgid "Rounds"
 msgstr "ラウンド"
 
-#: MvpCard.cs
+#: MvpCard.cs TournamentEndCard.cs
 msgid "Kills–deaths"
 msgstr "キル–デス"
 
@@ -4285,7 +4332,7 @@ msgstr "{1}が抜けた{0}"
 msgid "{0} after the move"
 msgstr "移籍後の{0}"
 
-#: NewsTexts.cs ScoutWishes.cs TrainingPage.cs
+#: IglWindow.cs NewsTexts.cs ScoutWishes.cs TrainingPage.cs
 msgid "AWPer"
 msgstr "AWPer"
 
@@ -4297,11 +4344,11 @@ msgstr "Support"
 msgid "Lurker"
 msgstr "Lurker"
 
-#: NewsTexts.cs ScoutWishes.cs TrainingPage.cs
+#: IglWindow.cs NewsTexts.cs ScoutWishes.cs TrainingPage.cs
 msgid "Rifler"
 msgstr "Rifler"
 
-#: NewsTexts.cs TrainingPage.cs
+#: IglWindow.cs NewsTexts.cs TrainingPage.cs
 msgid "IGL"
 msgstr "IGL"
 
@@ -4921,7 +4968,7 @@ msgstr "チーム"
 msgid "Big events"
 msgstr "主要大会"
 
-#: PlayerCareer.cs
+#: PlanDeals.cs PlayerCareer.cs
 msgid "Total"
 msgstr "合計"
 
@@ -5241,6 +5288,20 @@ msgstr "負けた場合"
 msgid "Agreed terms"
 msgstr "合意条件"
 
+#. {0} = Deal.Money(PlanRules.Owed(plan) - plan.Left)
+#: AgreedPage.cs
+msgid "<b>Late payment</b> of {0}."
+msgstr "{0}の<b>支払いの延滞</b>。"
+
+#. {0} = PlanRules.FeePercent, {1} = Day(FeeDay(late))
+#: AgreedPage.cs
+msgid "{0}% more from {1}."
+msgstr "{1}からは{0}%増しになります。"
+
+#: AgreedPage.cs
+msgid "Late"
+msgstr "延滞"
+
 #. {0} = bid.To?.Name ?? T("Another club")
 #: AgreedPage.cs
 msgid "{0} asks for an <b>option to buy</b>."
@@ -5254,7 +5315,7 @@ msgstr "別のクラブ"
 msgid "Loan bid"
 msgstr "レンタルオファー"
 
-#: AgreedPage.cs PersonMail.cs
+#: AgreedPage.cs PersonIglMail.cs
 msgid "Open email"
 msgstr "メールを開く"
 
@@ -5307,6 +5368,11 @@ msgstr "条項が低い"
 
 #. Explanation
 #: AgreedPage.cs
+msgid "Quality Plus is off in this career. What was agreed rests until you switch it on."
+msgstr "このキャリアではQuality Plusがオフです。オンにするまで、合意した内容は保留されます。"
+
+#. Explanation
+#: AgreedPage.cs
 msgid "QP Contracts is off. What was agreed rests until you switch it on again."
 msgstr "QP 契約はオフです。合意した内容は、再びオンにするまで停止します。"
 
@@ -5337,6 +5403,16 @@ msgstr "オファー: {0}"
 #: AgreedPage.cs
 msgid "Option on {0}"
 msgstr "買い取り: {0}"
+
+#. {0} = Who(plan)
+#: AgreedPage.cs
+msgid "Late fee for {0}"
+msgstr "延滞料: {0}"
+
+#. {0} = Deal.Money(sum)
+#: AgreedPage.cs
+msgid "Payments, {0}"
+msgstr "支払い: {0}"
 
 #. {0} = dates.Count - MostDates
 #: AgreedPage.cs
@@ -5393,6 +5469,109 @@ msgstr "{1}マップ中{0}マップ"
 #: AgreedPage.cs
 msgid "value {0}"
 msgstr "市場価格 {0}"
+
+#: AgreedPage.cs PaymentPlans.cs
+msgid "Former player"
+msgstr "以前の選手"
+
+#: AgreedPage.cs
+msgid "Former club"
+msgstr "以前のクラブ"
+
+#: AgreedPage.cs
+msgid "Due now"
+msgstr "要支払い"
+
+#. {0} = Deal.Money(monthly)
+#: AgreedPage.cs
+msgid "{0} a month"
+msgstr "月々{0}"
+
+#. Column title, at most 16 letters
+#: AgreedPage.cs PlanDeals.cs
+msgid "Each month"
+msgstr "毎月"
+
+#. Column title, at most 16 letters
+#: AgreedPage.cs
+msgid "Still owed"
+msgstr "未払い残高"
+
+#. Column title, at most 16 letters
+#: AgreedPage.cs
+msgid "Last payment"
+msgstr "最終支払い"
+
+#. Column title, at most 12 letters
+#: AgreedPage.cs CorePage.cs
+msgid "State"
+msgstr "状況"
+
+#: AgreedPage.cs
+msgid "Core"
+msgstr "コア"
+
+#: AgreedPage.cs
+msgid "On time"
+msgstr "期日どおり"
+
+#. Button, at most 28 letters
+#: AgreedPage.cs
+msgid "Pay off"
+msgstr "完済する"
+
+#. {0} = who, {1} = Deal.Money(sum), {2} = Deal.Money(available)
+#: AgreedPage.cs
+msgid "Pay off for {0}: {1}. Available: {2}."
+msgstr "完済（{0}）: {1}。利用可能額: {2}。"
+
+#: AgreedPage.cs
+msgid "Unallocated"
+msgstr "未割り当て"
+
+#: AgreedPage.cs
+msgid "Available"
+msgstr "利用可能額"
+
+#. Title of a window
+#: AgreedPage.cs
+msgid "Payment plan"
+msgstr "分割払い"
+
+#. Explanation
+#. {0} = Deal.Money(sum), {1} = Deal.Money(saving)
+#: AgreedPage.cs
+msgid "Pay {0} now and the plan is over. You save {1}."
+msgstr "今{0}を払えば分割払いは終了し、{1}の節約になります。"
+
+#: AgreedPage.cs
+msgid "The plan could not be paid off."
+msgstr "分割払いを完済できませんでした。"
+
+#: AgreedPage.cs
+msgid "Bought from"
+msgstr "獲得元"
+
+#: AgreedPage.cs
+msgid "Total price"
+msgstr "総額"
+
+#: AgreedPage.cs
+msgid "Paid towards price"
+msgstr "支払い済みの額"
+
+#: AgreedPage.cs
+msgid "Short by"
+msgstr "不足額"
+
+#. {0} = Day(next)
+#: AgreedPage.cs
+msgid "Due on {0}"
+msgstr "{0}の支払い"
+
+#: AgreedPage.cs
+msgid "Pay off now"
+msgstr "今完済する場合"
 
 #. {0} = club.Name
 #: AgreedPage.cs
@@ -5535,6 +5714,10 @@ msgstr "{0}か月"
 msgid "Agreed fee"
 msgstr "合意済みの移籍金"
 
+#: ContractPage.cs CorePage.cs
+msgid "Payments"
+msgstr "支払い"
+
 #: ContractPage.cs
 msgid "Wage per month"
 msgstr "月給"
@@ -5558,7 +5741,7 @@ msgstr "条件"
 msgid "No"
 msgstr "いいえ"
 
-#: ContractPage.cs CorePage.cs PlusLoans.cs
+#: ContractPage.cs CorePage.cs IglWindow.cs PlusLoans.cs
 msgid "Yes"
 msgstr "はい"
 
@@ -5834,6 +6017,10 @@ msgstr "支払った移籍ボーナス: ${0}。"
 msgid "Moving bonus for {0}"
 msgstr "{0}の移籍ボーナス"
 
+#: CoreCharacter.cs
+msgid "won't sign with you"
+msgstr "契約を拒否"
+
 #. {0} = player.Nick, {1} = GlobalValues.DataTeam.ERS, {2} = seller.ERS
 #: CoreCharacter.cs
 msgid "{0} doesn't want to join a club of our rank: {1} ranking points against {2}."
@@ -5898,6 +6085,34 @@ msgstr "価格"
 msgid "{0}, {1} times their value"
 msgstr "{0}（市場価格の{1}倍）"
 
+#. Button, at most 28 letters
+#: CorePage.cs PlanDeals.cs PlusPlaces.cs
+msgid "Pay"
+msgstr "支払う"
+
+#: CorePage.cs PlanDeals.cs
+msgid "At once"
+msgstr "一括払い"
+
+#. {0} = n
+#: CorePage.cs PlanDeals.cs
+msgid "{0}% now"
+msgstr "今{0}%"
+
+#. {0} = Deal.Money(sums.Worth)
+#. {0} = Deal.Money(card.Worth)
+#: CorePage.cs PlanDeals.cs
+msgid "Worth {0} to them"
+msgstr "相手の評価額 {0}"
+
+#: CorePage.cs PlanDeals.cs
+msgid "Money that comes later counts less."
+msgstr "後で入るお金ほど、低く評価されます。"
+
+#: CorePage.cs
+msgid "All of it when they come"
+msgstr "加入時に全額払い"
+
 #: CorePage.cs
 msgid "Moving bonuses"
 msgstr "移籍ボーナス"
@@ -5930,6 +6145,11 @@ msgstr "価格は${0}ですが、移籍予算は${1}しかありません。"
 msgid "Will {0} sell?"
 msgstr "{0}は売却に応じる？"
 
+#. {0} = percent, {1} = CoreBuyouts.ChanceFor(_seller, players, _multiplier)
+#: CorePage.cs
+msgid "{0}% with this plan, {1}% in cash"
+msgstr "この分割で{0}%、一括払いで{1}%"
+
 #. {0} = RosterBuyoutWillingness.MaxMultiplier
 #: CorePage.cs
 msgid "Price above {0} times their value"
@@ -5953,10 +6173,6 @@ msgstr "{0}は{1}～{2}日で返答します。取引成立の前に、選手に
 #: CorePage.cs
 msgid "Your bid"
 msgstr "あなたのオファー"
-
-#: CorePage.cs
-msgid "State"
-msgstr "状況"
 
 #: CorePage.cs
 msgid "They said yes. Their letter waits in your mail."
@@ -6003,6 +6219,12 @@ msgstr "約{0}ポイント"
 msgid "What happens to the results"
 msgstr "過去の戦績の扱い"
 
+#. {0} = seller.Name
+#. {0} = mine.Name
+#: CorePage.cs
+msgid "Results of {0}"
+msgstr "結果：{0}"
+
 #. {0} = mine.Name
 #: CorePage.cs
 msgid "All go to {0}"
@@ -6025,6 +6247,10 @@ msgstr "#{0}、{1}ポイント"
 #: CorePage.cs
 msgid "With them"
 msgstr "獲得後"
+
+#: CorePage.cs
+msgid "Payment plans a month"
+msgstr "毎月の分割払い合計"
 
 #: CorePage.cs
 msgid "Promised starts"
@@ -6053,6 +6279,398 @@ msgid "and 1 more sponsor"
 msgid_plural "and {0} more sponsors"
 msgstr[0] "ほか{0}社のスポンサー"
 
+#. {0} = next.Nick
+#. {0} = player.Nick
+#: IglWindow.cs PersonRoles.cs
+msgid "Make {0} IGL?"
+msgstr "{0}をIGLにしますか？"
+
+#: IglWindow.cs
+msgid "Speak to them first"
+msgstr "先に本人たちと話す"
+
+#: IglWindow.cs
+msgid "Change now"
+msgstr "今すぐ交代"
+
+#: IglWindow.cs
+msgid "Break the agreement"
+msgstr "合意を破る"
+
+#. {0} = next.Nick
+#: IglWindow.cs
+msgid "{0} gets the role back. Nobody loses morale."
+msgstr "{0}がロールに戻ります。誰の士気も下がりません。"
+
+#. {0} = deal!.Old.Nick
+#: IglWindow.cs
+msgid "Agreed with {0}. Nobody loses morale."
+msgstr "{0}と合意しました。誰の士気も下がりません。"
+
+#. {0} = deal.Fee
+#: IglWindow.cs
+msgid "${0} is paid when the day ends."
+msgstr "1日の終わりに${0}が支払われます。"
+
+#. {0} = deal.Fee
+#: IglWindow.cs
+msgid "You need ${0}."
+msgstr "${0}が必要です。"
+
+#. {0} = deal.Old.Nick, {1} = deal.From
+#: IglWindow.cs
+msgid "{0} has your word until {1}. If you break it:"
+msgstr "{0}に{1}まで約束しています。約束を破った場合:"
+
+#. {0} = deal.New.Nick, {1} = deal.Until
+#: IglWindow.cs
+msgid "You agreed on {0} until {1}. If you break it:"
+msgstr "{1}まで、{0}にすることで合意しています。合意を破った場合:"
+
+#: IglWindow.cs
+msgid "The rest of the five: up to two steps each."
+msgstr "5人のうち残りの選手: 士気はそれぞれ最大2段階低下。"
+
+#: IglWindow.cs
+msgid "The rest of the five: up to one step each."
+msgstr "5人のうち残りの選手: 士気はそれぞれ最大1段階低下。"
+
+#: IglWindow.cs
+msgid "Nobody has agreed to this yet. If you change now, morale falls after today:"
+msgstr "この件にはまだ誰も合意していません。今交代すると、今日が終わった後に士気が下がります:"
+
+#. {0} = name
+#: IglWindow.cs
+msgid "{0}: up to two steps."
+msgstr "{0}: 士気が最大2段階低下。"
+
+#. {0} = name
+#: IglWindow.cs
+msgid "{0} doesn't mind."
+msgstr "{0}は気にしません。"
+
+#. {0} = name
+#: IglWindow.cs
+msgid "{0}: one step."
+msgstr "{0}: 士気が1段階低下。"
+
+#. {0} = name
+#: IglWindow.cs
+msgid "{0}: two steps."
+msgstr "{0}: 士気が2段階低下。"
+
+#. {0} = names
+#: IglWindow.cs
+msgid "Doesn't mind: {0}."
+msgstr "気にしない選手: {0}。"
+
+#. {0} = next.Nick, {1} = end
+#: IglWindow.cs
+msgid "{0} would lead until {1}."
+msgstr "{0}が{1}までIGLを務めます。"
+
+#. {0} = name
+#: IglWindow.cs
+msgid "{0} goes down three steps, won't sign with you again and asks to leave."
+msgstr "{0}の士気が3段階下がり、今後あなたとは契約せず、移籍を希望します。"
+
+#. {0} = name
+#: IglWindow.cs
+msgid "{0} goes down three steps and won't sign with you for 12 months."
+msgstr "{0}の士気が3段階下がり、12か月間あなたとは契約しません。"
+
+#. {0} = name
+#: IglWindow.cs
+msgid "{0} goes down three steps."
+msgstr "{0}の士気が3段階下がります。"
+
+#. {0} = name
+#: IglWindow.cs
+msgid "{0} goes down two steps."
+msgstr "{0}の士気が2段階下がります。"
+
+#. {0} = name
+#: IglWindow.cs
+msgid "{0} goes down two steps and won't sign with you for 12 months."
+msgstr "{0}の士気が2段階下がり、12か月間あなたとは契約しません。"
+
+#. {0} = name
+#: IglWindow.cs
+msgid "{0} goes down one step."
+msgstr "{0}の士気が1段階下がります。"
+
+#: IglWindow.cs
+msgid "Talk | IGL"
+msgstr "会話 | IGL"
+
+#. {0} = next.Nick
+#: IglWindow.cs
+msgid "I'd like {0} to be IGL from now on."
+msgstr "これからは{0}にIGLを任せたいと思っています。"
+
+#: IglWindow.cs
+msgid "I'd like that."
+msgstr "ぜひやりたいです。"
+
+#: IglWindow.cs
+msgid "I'd do it."
+msgstr "やれと言うなら、やります。"
+
+#: IglWindow.cs
+msgid "I'd do it for 90 days."
+msgstr "90日間ならやります。"
+
+#: IglWindow.cs
+msgid "That's fine. From tomorrow."
+msgstr "大丈夫です。明日からで。"
+
+#: IglWindow.cs
+msgid "I'd like to keep the role. If it changes, then in two weeks and for one month's wage."
+msgstr "このロールは続けたいです。交代するなら、2週間後に、給料1か月分でお願いします。"
+
+#: IglWindow.cs
+msgid "All right. Give me a week to hand it over."
+msgstr "わかりました。引き継ぎに1週間ください。"
+
+#. {0} = from, {1} = terms.Fee
+#: IglWindow.cs
+msgid "Terms: from {0}, ${1}."
+msgstr "条件: {0}から、${1}。"
+
+#. {0} = from
+#: IglWindow.cs
+msgid "Terms: from {0}."
+msgstr "条件: {0}から。"
+
+#. Option in the menu
+#: IglWindow.cs Welcome.cs
+msgid "Leave it as it is"
+msgstr "今のままにする"
+
+#: IglWindow.cs PersonIglMail.cs
+msgid "Nothing changes."
+msgstr "何も変わりません。"
+
+#: IglWindow.cs PersonRoles.cs
+msgid "Agree"
+msgstr "同意する"
+
+#. {0} = from, {1} = terms.Fee
+#: IglWindow.cs
+msgid "From {0}. ${1} on the day of the change."
+msgstr "{0}から。交代の日に${1}を支払います。"
+
+#. {0} = from
+#: IglWindow.cs
+msgid "From {0}. Nothing to pay."
+msgstr "{0}から。支払いはありません。"
+
+#. {0} = terms.Until, {1} = from
+#: IglWindow.cs
+msgid "You make the change on the Squad page, by {0}. Before {1} you'd be breaking your word."
+msgstr "{0}までに「スカッド」で交代してください。{1}より前に交代すると、約束を破ることになります。"
+
+#: IglWindow.cs
+msgid "The IGL agreement: who minded"
+msgstr "IGLの合意: 不満を持った人"
+
+#: IglWindow.cs
+msgid "The IGL change: who minded"
+msgstr "IGL交代: 不満を持った人"
+
+#: IglWindow.cs
+msgid "Close"
+msgstr "閉じる"
+
+#: IglWindow.cs
+msgid "Was told they would lead."
+msgstr "IGLを任せると言われていました。"
+
+#: IglWindow.cs
+msgid "You broke your word."
+msgstr "あなたは約束を破りました。"
+
+#: IglWindow.cs
+msgid "Fine with it."
+msgstr "問題ないようです。"
+
+#: IglWindow.cs
+msgid "Would have kept the role."
+msgstr "ロールを続けたいと思っていました。"
+
+#: IglWindow.cs
+msgid "Would have liked a week."
+msgstr "もう1週間ほしいと思っていました。"
+
+#: IglWindow.cs
+msgid "Likes the role."
+msgstr "このロールを気に入っています。"
+
+#. {0} = day
+#: IglWindow.cs
+msgid "Had agreed on {0}."
+msgstr "合意していた日付: {0}。"
+
+#: IglWindow.cs
+msgid "Would have liked to be asked."
+msgstr "事前に相談してほしかったようです。"
+
+#: IglWindow.cs
+msgid "Would have liked to hear it first. Two won series settle it."
+msgstr "先に聞きたかったようです。シリーズ2勝で解決します。"
+
+#: IglWindow.cs
+msgid "Doesn't mind. The IGL is your decision."
+msgstr "気にしません。IGLを決めるのはあなたです。"
+
+#. {0} = old
+#: IglWindow.cs
+msgid "Stands by {0}."
+msgstr "{0}の味方です。"
+
+#. {0} = old
+#: IglWindow.cs
+msgid "{0} is fine with it, so it's fine."
+msgstr "{0}がいいなら、それでいいそうです。"
+
+#: IglWindow.cs
+msgid "No change"
+msgstr "変化なし"
+
+#: IglWindow.cs
+msgid "Already low: nothing lost"
+msgstr "もともと低く、低下なし"
+
+#: IglWindow.cs
+msgid "Stayed calm: nothing lost"
+msgstr "冷静で、低下なし"
+
+#: IglWindow.cs
+msgid "Down one step"
+msgstr "1段階低下"
+
+#: IglWindow.cs
+msgid "Down two steps"
+msgstr "2段階低下"
+
+#: IglWindow.cs
+msgid "Down three steps"
+msgstr "3段階低下"
+
+#. {0} = PlanRules.StopDays
+#: PaymentPlans.cs
+msgid "A payment is at least {0} days late. Pay it before bidding with a fee."
+msgstr "{0}日以上延滞している支払いがあります。移籍金ありのオファーを出す前に支払ってください。"
+
+#. {0} = owed, {1} = who
+#: PaymentPlans.cs
+msgid "{0} is still owed for {1}."
+msgstr "{1}の未払い残高は{0}です。"
+
+#. {0} = Deal.Money(plan.First), {1} = who, {2} = owed
+#: PaymentPlans.cs
+msgid "You agreed to pay {0} for {1} on arrival and {2} later."
+msgstr "{1}について、加入時に{0}、その後{2}を支払うことに合意しました。"
+
+#. {0} = who, {1} = Deal.Money(plan.First), {2} = owed
+#: PaymentPlans.cs
+msgid "Your bid for {0} includes {1} up front and {2} later."
+msgstr "{0}へのオファーには、今払う{1}と後で払う{2}が含まれます。"
+
+#: PaymentPlans.cs
+msgid "Running plans and bids for one player continue. You can't make new plans."
+msgstr "進行中の分割払いと、選手1人へのオファーは継続します。新しい分割払いは組めません。"
+
+#: PaymentPlans.cs
+msgid "Payments wait until you use Quality Plus in this career again."
+msgstr "このキャリアで再びQuality Plusを使うまで、支払いは保留されます。"
+
+#: PaymentPlans.cs
+msgid "Payments wait until Quality Plus and QP Contracts are both on."
+msgstr "Quality PlusとQP Contractsの両方がオンになるまで、支払いは保留されます。"
+
+#: PaymentPlans.cs
+msgid "Until then you can't confirm the core bid."
+msgstr "それまで、コアへのオファーは確定できません。"
+
+#: PaymentPlans.cs
+msgid "You can only confirm the core bid with Payment plans on."
+msgstr "「分割払い」がオンでないと、コアへのオファーは確定できません。"
+
+#. {0} = who
+#. {0} = NamesOf(plan, player => player.Nick)
+#: PaymentPlans.cs
+msgid "Transfer payment for {0}"
+msgstr "移籍金の支払い: {0}"
+
+#. Email
+#. {0} = who
+#: PaymentPlans.cs
+msgid "A payment for {0} is late"
+msgstr "{0}の支払いが延滞しています"
+
+#. Email
+#. {0} = Deal.Money(todo.Sum), {1} = link, {2} = Deal.Money(todo.Missing), {3} = todo.Day!.Value, {4} = PlanRules.FeePercent
+#: PaymentPlans.cs
+msgid "{0} for {1} was due today, and {2} is missing. Nothing was taken. It is tried again every day. From {3} it costs {4}% more."
+msgstr "{1}の支払い{0}は今日が期日でしたが、{2}不足しています。何も引き落とされていません。毎日あらためて引き落としを試みます。{3}からは{4}%増しになります。"
+
+#. Email
+#. {0} = who
+#: PaymentPlans.cs
+msgid "Late payment for {0}"
+msgstr "延滞中の支払い: {0}"
+
+#. Email
+#. {0} = link, {1} = Deal.Money(todo.Sum), {2} = PlanRules.LateMonths
+#: PaymentPlans.cs
+msgid "The payment for {0} now costs {1} more. You can't agree new plans until it is paid. For {2} months clubs count your plans for less."
+msgstr "{0}の支払いは{1}増しになりました。支払うまで新しい分割払いには合意できません。今後{2}か月間、各クラブはあなたの分割払いを低く評価します。"
+
+#. Email
+#: PaymentPlans.cs
+msgid "No more transfer fees for now"
+msgstr "当面、移籍金ありのオファーはできません"
+
+#. Email
+#. {0} = link, {1} = PlanRules.StopDays
+#: PaymentPlans.cs
+msgid "A payment for {0} is {1} days late. You can't bid with a fee until it is paid."
+msgstr "{0}の支払いが{1}日延滞しています。支払うまで移籍金ありのオファーは出せません。"
+
+#. {0} = Deal.Money(sum), {1} = link, {2} = Emails.Link(club)
+#: PaymentPlans.cs
+msgid "{0} of the fee for {1} went to {2} for your payment plan."
+msgstr "{1}の移籍金のうち{0}は、分割払いの分として{2}に支払われました。"
+
+#. {0} = Deal.Money(sum), {1} = link
+#: PaymentPlans.cs
+msgid "{0} of the fee for {1} went towards your payment plan."
+msgstr "{1}の移籍金のうち{0}は、分割払いの支払いに充てられました。"
+
+#. Email
+#. {0} = who
+#: PaymentPlans.cs
+msgid "Paid off: {0}"
+msgstr "完済: {0}"
+
+#. Email
+#. {0} = who
+#: PaymentPlans.cs
+msgid "Payment from the sale of {0}"
+msgstr "{0}の売却代金からの支払い"
+
+#. Email
+#. {0} = Deal.Money(sum), {1} = link
+#: PaymentPlans.cs
+msgid "You paid {0} for {1}. Your payment plan is over."
+msgstr "{1}の分として{0}を支払いました。分割払いは終了しました。"
+
+#. {0} = GlobalValues.DataTeam.Name
+#: PersonBreak.cs PersonMail.cs
+msgid "No new contract at {0}"
+msgstr "{0}とは二度と新契約を結ばない"
+
 #: PersonData.cs
 msgid "The dates of this save and its characters differ. QP Personality is resting and its file is unchanged."
 msgstr "このセーブと性格データの日付が一致しません。QP 性格は停止中で、ファイルは変更されていません。"
@@ -6079,6 +6697,184 @@ msgstr "合意: 約束を終了、${0}を支払い。"
 #: PersonDates.cs PersonSettlement.cs
 msgid "Agreed: a new contract."
 msgstr "合意: 新しい契約。"
+
+#. {0} = DataPlayers.Get(id)?.Nick
+#. {0} = p.Nick
+#. {0} = player.Nick
+#: PersonIgl.cs PersonSettlement.cs PlusPlaces.cs
+msgid "Promised place settled with {0}"
+msgstr "{0}と約束の起用枠を清算"
+
+#: PersonIglMail.cs PlusLoans.cs PlusPlaces.cs StopSkip.cs
+msgid "Skip stopped"
+msgstr "スキップを停止しました"
+
+#. {0} = old.Nick
+#: PersonIglMail.cs
+msgid "{0}: ready to hand over"
+msgstr "{0}: 引き継ぎできます"
+
+#: PersonIglMail.cs
+msgid "IGL change"
+msgstr "IGL交代"
+
+#. Email
+#. {0} = next.Nick, {1} = Date(deal.Until)
+#: PersonIglMail.cs
+msgid "{0} can take over from today. The agreement holds until {1}."
+msgstr "{0}は今日から引き継げます。合意は{1}まで有効です。"
+
+#. {0} = player.Nick, {1} = until
+#. {0} = p.Nick, {1} = Date(m.Until)
+#: PersonIglMail.cs PersonMail.cs
+msgid "{0}: let's settle this by {1}"
+msgstr "{0}: {1}までに解決しましょう"
+
+#. {0} = until
+#: PersonIglMail.cs
+msgid "IGL change: settle by {0}"
+msgstr "IGL交代: {0}までに解決"
+
+#. {0} = until
+#. {0} = Date(m.Until)
+#: PersonIglMail.cs PersonMail.cs
+msgid "There is something to settle by {0}."
+msgstr "{0}までに解決すべきことがあります。"
+
+#. {0} = player.Nick
+#: PersonIglMail.cs
+msgid "{0}: we had an agreement"
+msgstr "{0}: 合意していましたよね"
+
+#: PersonIglMail.cs
+msgid "This is about the change of IGL."
+msgstr "IGL交代の件です。"
+
+#. Explanation
+#: PersonIglMail.cs PersonMail.cs
+msgid "There is nothing left to answer here."
+msgstr "ここで回答することはもうありません。"
+
+#. Explanation
+#. {0} = until
+#: PersonIglMail.cs
+msgid "I was IGL, and it changed without an agreement. We can settle this until {0}."
+msgstr "IGLだったのに、合意なしで交代になりました。{0}までなら解決できます。"
+
+#. Explanation
+#. {0} = change.Fee
+#. {0} = wage
+#: PersonIglMail.cs PersonSettlement.cs
+msgid "Agreed: ${0} paid."
+msgstr "合意: ${0}を支払い。"
+
+#. Explanation
+#. {0} = player.Nick
+#. {0} = p.Nick
+#: PersonIglMail.cs PersonSettlement.cs
+msgid "Agreed: {0} is IGL again."
+msgstr "合意: {0}がIGLに復帰。"
+
+#. Explanation
+#: PersonIglMail.cs PersonMail.cs
+msgid "The deadline has passed."
+msgstr "期限は過ぎました。"
+
+#. Button, at most 28 letters
+#: PersonIglMail.cs PersonMail.cs Welcome.cs
+msgid "Not now"
+msgstr "今はしない"
+
+#. {0} = until
+#. Explanation under an option
+#. {0} = Date(m.Until)
+#: PersonIglMail.cs PersonMail.cs
+msgid "You can still answer until {0}."
+msgstr "{0}まではまだ回答できます。"
+
+#: PersonIglMail.cs PersonMail.cs
+msgid "One month's wage"
+msgstr "給料1か月分"
+
+#. {0} = wage
+#. {0} = p.Salary
+#. Explanation under an option
+#. {0} = way.Value.Price
+#: PersonIglMail.cs PersonMail.cs
+msgid "${0} now."
+msgstr "今すぐ${0}。"
+
+#: PersonIglMail.cs
+msgid "The role back"
+msgstr "ロールを戻す"
+
+#: PersonIglMail.cs
+msgid "I'm IGL again from today."
+msgstr "今日からまた自分がIGLです。"
+
+#: PersonIglMail.cs
+msgid "One step of morale comes back."
+msgstr "士気が1段階戻ります。"
+
+#. {0} = string.Join(", ", names)
+#: PersonIglMail.cs
+msgid "One step comes back for: {0}."
+msgstr "士気が1段階戻る選手: {0}。"
+
+#: PersonIglMail.cs
+msgid "I won't sign with you again, and I'd like to leave."
+msgstr "もうあなたとは契約しません。それに、移籍したいです。"
+
+#. {0} = Date(broke.End)
+#: PersonIglMail.cs
+msgid "I won't talk about a new contract until {0}."
+msgstr "{0}までは、新しい契約の話はしません。"
+
+#. {0} = Date(broke.From)
+#: PersonIglMail.cs
+msgid "We had agreed on {0}. You didn't wait."
+msgstr "合意した日付は{0}でした。待ってくれませんでしたね。"
+
+#. {0} = DataPlayers.Get(broke.Agreed)?.Nick
+#: PersonIglMail.cs
+msgid "We had agreed on {0}. You chose somebody else."
+msgstr "{0}にすると合意していましたよね。なのに、別の人を選びましたね。"
+
+#. Explanation
+#. {0} = broke.Price, {1} = Date(broke.PriceUntil)
+#. {0} = m.Price, {1} = Date(m.Until)
+#: PersonIglMail.cs PersonMail.cs
+msgid "Agreed: a price of ${0} until {1}."
+msgstr "合意: {1}まで価格は${0}。"
+
+#. Button, at most 28 letters
+#: PersonIglMail.cs PersonMail.cs PersonPage.cs
+msgid "Agree a price"
+msgstr "価格に合意する"
+
+#. {0} = price, {1} = AgreementDays / Week
+#: PersonIglMail.cs
+msgid "The first bid of ${0} or more is accepted, for {1} weeks."
+msgstr "{1}週間、${0}以上の最初のオファーは承諾されます。"
+
+#. {0} = end
+#: PersonIglMail.cs
+msgid "Won't sign with you until {0}."
+msgstr "{0}まで契約を拒否。"
+
+#: PersonIglMail.cs
+msgid "Won't sign with you again."
+msgstr "今後あなたとは契約しません。"
+
+#. {0} = since
+#: PersonIglMail.cs
+msgid "You broke an agreement on {0}."
+msgstr "{0}にあなたが合意を破りました。"
+
+#. {0} = Date(lapsed.Day), {1} = igl.Nick
+#: PersonIglMail.cs
+msgid "Agreement ended on {0}. {1} stays IGL."
+msgstr "合意は{0}に終了しました。{1}が引き続きIGLです。"
 
 #. {0} = limit
 #. {0} = _player.TransferCost * PersonNumbers.ClauseLimit
@@ -6173,10 +6969,6 @@ msgstr "ローテ枠を26週間守った"
 msgid "Helps you once if you miss a deadline"
 msgstr "期限を過ぎても一度は有利に"
 
-#: PersonMail.cs PlusLoans.cs PlusPlaces.cs StopSkip.cs
-msgid "Skip stopped"
-msgstr "スキップを停止しました"
-
 #. {0} = m.Played, {1} = m.Maps, {2} = m.Required
 #: PersonMail.cs
 msgid "Starting place not given: {0} of {1} maps, {2} promised"
@@ -6210,11 +7002,6 @@ msgstr "合意条件: {0}"
 msgid "Transfer request"
 msgstr "移籍の要望"
 
-#. {0} = GlobalValues.DataTeam.Name
-#: PersonMail.cs PersonSettlement.cs
-msgid "No new contract at {0}"
-msgstr "{0}とは二度と新契約を結ばない"
-
 #. {0} = Date(m.Until)
 #: PersonMail.cs
 msgid "Offer open until {0}."
@@ -6224,10 +7011,6 @@ msgstr "清算の提案は{0}まで有効です。"
 #: PersonMail.cs
 msgid "${0} now, ${1} a month."
 msgstr "今${0}、以後は月${1}。"
-
-#: PersonMail.cs
-msgid "One month's wage"
-msgstr "給料1か月分"
 
 #: PersonMail.cs
 msgid "The agreement was a starting place, and I don't have one."
@@ -6296,10 +7079,6 @@ msgid "My release clause would fall to ${0}."
 msgstr "私の契約解除条項の金額は${0}に下がります。"
 
 #: PersonMail.cs
-msgid "The deadline has passed."
-msgstr "期限は過ぎました。"
-
-#: PersonMail.cs
 msgid "I won't sign a new contract here."
 msgstr "ここで新しい契約は結びません。"
 
@@ -6322,16 +7101,6 @@ msgstr "それ以降、私の給料は月${0}になります。"
 #: PersonMail.cs
 msgid "My release clause is now ${0}, down from ${1}."
 msgstr "私の契約解除条項の金額は、${1}から下がって${0}になりました。"
-
-#. {0} = Date(m.Until)
-#: PersonMail.cs
-msgid "There is something to settle by {0}."
-msgstr "{0}までに解決すべきことがあります。"
-
-#. {0} = p.Nick, {1} = Date(m.Until)
-#: PersonMail.cs
-msgid "{0}: let's settle this by {1}"
-msgstr "{0}: {1}までに解決しましょう"
 
 #. {0} = p.Nick, {1} = Date(deadline)
 #: PersonMail.cs
@@ -6415,23 +7184,10 @@ msgstr "今後{1}週間、マップの{0}%に出場。"
 msgid "{0}% of the maps by {1}."
 msgstr "{1}までにマップの{0}%。"
 
-#. {0} = p.Salary
-#. {0} = wage
-#. Explanation under an option
-#. {0} = way.Value.Price
-#: PersonMail.cs
-msgid "${0} now."
-msgstr "今すぐ${0}。"
-
 #. {0} = PlusNumbers.StarterMaps
 #: PersonMail.cs
 msgid "{0}% of the maps. Nothing to pay."
 msgstr "マップの{0}%に出場。支払いはありません。"
-
-#. {0} = m.Price, {1} = Date(m.Until)
-#: PersonMail.cs
-msgid "Agreed: a price of ${0} until {1}."
-msgstr "合意: {1}まで価格は${0}。"
 
 #. {0} = DataPlayers.Get(m.Mate)?.Nick, {1} = Date(m.Until)
 #: PersonMail.cs
@@ -6448,6 +7204,11 @@ msgstr "合意: ローテーション、{0}に確認。"
 msgid "Agreed: a starting place, checked on {0}."
 msgstr "合意: スタメンの座、{0}に確認。"
 
+#. {0} = T("Not now")
+#: PersonMail.cs
+msgid "Your answer: {0}."
+msgstr "あなたの回答: {0}。"
+
 #. Explanation
 #. {0} = LoanWatch.DateOf(p.Contract.EndDate)
 #: PersonMail.cs
@@ -6459,22 +7220,11 @@ msgstr "合意: 契約は{0}に満了。"
 msgid "Keep the contract"
 msgstr "契約はそのまま"
 
-#. Button, at most 28 letters
-#: PersonMail.cs Welcome.cs
-msgid "Not now"
-msgstr "今はしない"
-
 #. Explanation under an option
 #. {0} = LoanWatch.DateOf(p.Contract.EndDate)
 #: PersonMail.cs
 msgid "It ends on {0}, without a new one."
 msgstr "{0}に満了し、新しい契約はありません。"
-
-#. Explanation under an option
-#. {0} = Date(m.Until)
-#: PersonMail.cs
-msgid "You can still answer until {0}."
-msgstr "{0}まではまだ回答できます。"
 
 #. Button, at most 28 letters
 #: PersonMail.cs
@@ -6593,11 +7343,6 @@ msgstr "その他の条件"
 msgid "See the other choices."
 msgstr "ほかの選択肢を表示します。"
 
-#. Button, at most 28 letters
-#: PersonMail.cs
-msgid "Agree a price"
-msgstr "価格に合意する"
-
 #. Explanation under an option
 #. {0} = price, {1} = p.Nick, {2} = until
 #: PersonMail.cs
@@ -6610,7 +7355,8 @@ msgstr "${0}。{2}までに届いた、この価格以上での{1}への最初�
 msgid "${0} now. Then {1}% of the maps."
 msgstr "今${0}を支払います。その後はマップの{1}%です。"
 
-#: PersonPage.cs
+#. Option in the menu
+#: PersonPage.cs QualityPlus.cs
 msgid "In this career"
 msgstr "このキャリアでは"
 
@@ -6746,11 +7492,6 @@ msgstr "IGLを務める90日間が終わりました。このロールは{0}が�
 #: PersonRoles.cs
 msgid "{0}: agreed role, {1}"
 msgstr "{0}: 合意したロール、{1}"
-
-#. {0} = player.Nick
-#: PersonRoles.cs
-msgid "Make {0} IGL?"
-msgstr "{0}をIGLにしますか？"
 
 #. {0} = day
 #: PersonRoles.cs
@@ -6909,10 +7650,6 @@ msgstr "{1}がいる限り、{0}の給料は変わりません。"
 msgid "Same wage, while {0} stays."
 msgstr "{0}がいる間、給料は同じです。"
 
-#: PersonRoles.cs
-msgid "Agree"
-msgstr "同意する"
-
 #. {0} = talent.Nick
 #: PersonRoles.cs
 msgid "Rotation, so that {0} starts?"
@@ -6927,7 +7664,7 @@ msgid "For 25% more wage."
 msgstr "給料が25%上がるなら応じます。"
 
 #. Name of a page in the menu, at most 22 letters
-#: PersonSettings.cs
+#: PersonSettings.cs QualityPlus.cs
 msgid "QP Personality"
 msgstr "QP 性格"
 
@@ -6970,6 +7707,26 @@ msgstr "引き止められない選手もいる"
 msgid "Off: nobody rules out a new contract for good."
 msgstr "オフの場合: 新契約を永久に拒む人はいません。"
 
+#. Option in the menu
+#: PersonSettings.cs
+msgid "After a broken agreement"
+msgstr "合意を破った後"
+
+#. Choice in the options menu, at most 28 letters
+#: PersonSettings.cs
+msgid "Never signs again"
+msgstr "二度と契約しない"
+
+#. Choice in the options menu, at most 28 letters
+#: PersonSettings.cs
+msgid "12 months"
+msgstr "12か月"
+
+#. Explanation under an option
+#: PersonSettings.cs
+msgid "How long somebody who looks out for the team refuses to sign with you after you break a date."
+msgstr "合意した日付を破ったあと、チーム思いの人があなたとの契約を拒否する期間です。"
+
 #: PersonSettings.cs
 msgid "Show texts about players"
 msgstr "選手についての文章を表示"
@@ -6985,22 +7742,6 @@ msgstr "QP 性格は停止します。性格と判明した内容は、このキ
 #: PersonSettlement.cs
 msgid "Agreed: a loan as a starter."
 msgstr "合意: スタメンとしてレンタル。"
-
-#. {0} = p.Nick
-#. {0} = player.Nick
-#: PersonSettlement.cs PlusPlaces.cs
-msgid "Promised place settled with {0}"
-msgstr "{0}と約束の起用枠を清算"
-
-#. {0} = wage
-#: PersonSettlement.cs
-msgid "Agreed: ${0} paid."
-msgstr "合意: ${0}を支払い。"
-
-#. {0} = p.Nick
-#: PersonSettlement.cs
-msgid "Agreed: {0} is IGL again."
-msgstr "合意: {0}がIGLに復帰。"
 
 #: PersonSettlement.cs
 msgid "Agreed: rotation."
@@ -7059,6 +7800,169 @@ msgstr "{0}  +{1}  月給${2}"
 #: PersonWindow.cs
 msgid "{0}  ${1} a month"
 msgstr "{0}  月給${1}"
+
+#: PlanBids.cs
+msgid "Payment plans"
+msgstr "分割払い"
+
+#: PlanBids.cs
+msgid "Pay a part of a transfer fee now and the rest over 1 to 3 years. Clubs like cash better, so a plan has to be worth more. Payments leave the transfer budget on the 25th. What you pay now is taken when the player arrives, without another check of the budget, as the game does for every transfer."
+msgstr "移籍金の一部を今払い、残りを1～3年かけて支払います。クラブは一括払いを好むため、分割払いはその分高くする必要があります。支払いは25日に移籍予算から引かれます。今払う分は選手の加入時に引き落とされます。ゲームのすべての移籍と同じく、予算の再確認はありません。"
+
+#: PlanBids.cs
+msgid "The price is too small for a payment plan."
+msgstr "金額が小さすぎて、分割払いはできません。"
+
+#. {0} = PlanRules.MostPlans
+#: PlanBids.cs
+msgid "You can have {0} plans at once."
+msgstr "分割払いは同時に{0}件までです。"
+
+#: PlanBids.cs
+msgid "Plans need one full month of income first."
+msgstr "分割払いには、まず丸1か月分の収入が必要です。"
+
+#. {0} = Deal.Money(sums.Value)
+#: PlanBids.cs
+msgid "The club wants a plan that is worth at least the market value, {0}."
+msgstr "クラブは、相手の評価額が市場価格（{0}）以上になる分割払いを求めています。"
+
+#: PlanBids.cs
+msgid "This plan is worth too little to them. Offer more, pay more now, or pay over fewer months."
+msgstr "この分割払いは相手の評価額が低すぎます。オファーを増やすか、今払う額を増やすか、支払い月数を減らしてください。"
+
+#. {0} = Deal.Money(PlanRules.Limit(income, standing.Wages + wages)), {1} = Deal.Money(standing.Monthly + sums.Monthly)
+#: PlanBids.cs
+msgid "You can pay at most {0} a month for plans. This makes {1}."
+msgstr "分割払いに毎月払えるのは{0}までです。今回を合わせると{1}になります。"
+
+#. {0} = Deal.Money(PlanRules.LeastTotal)
+#: PlanBids.cs PlanDeals.cs
+msgid "Plans start at {0}."
+msgstr "分割払いは{0}から利用できます。"
+
+#: PlanBids.cs
+msgid "Pay what is late first."
+msgstr "先に延滞分を支払ってください。"
+
+#. {0} = Deal.Money((long)first + monthly)
+#: PlanBids.cs
+msgid "The transfer budget needs {0} for what you pay now and the first payment."
+msgstr "今払う分と初回の支払いには、移籍予算に{0}が必要です。"
+
+#. {0} = Deal.Money((long)first + monthly), {1} = Deal.Money(Math.Max(0L, MostNow(others)))
+#: PlanBids.cs
+msgid "What you pay now and the first payment need {0}, and all five budgets together have only {1} for them."
+msgstr "今払う分と初回の支払いには{0}が必要ですが、5つの予算をすべて合わせても充てられるのは{1}だけです。"
+
+#. {0} = Deal.Money(first), {1} = months, {2} = Deal.Money(monthly)
+#: PlanBids.cs
+msgid "{0} now, then {1} x {2}"
+msgstr "今{0}、その後{1} x {2}"
+
+#: PlanBids.cs PlanDeals.cs
+msgid "The payment plan could not be saved, so your bid has ended. Nothing is paid."
+msgstr "分割払いを保存できなかったため、オファーは終了しました。何も支払われていません。"
+
+#: PlanBids.cs
+msgid "The payment plan of this bid could not be checked. Nobody has moved."
+msgstr "このオファーの分割払いを確認できませんでした。誰も移籍していません。"
+
+#: PlanBids.cs
+msgid "This bid has a payment plan, and payment plans are off. Switch them on to buy."
+msgstr "このオファーには分割払いがありますが、「分割払い」がオフです。獲得するにはオンにしてください。"
+
+#: PlanBids.cs
+msgid "This bid has a payment plan, and Quality Plus is off in this career. Switch it on to buy."
+msgstr "このオファーには分割払いプランがありますが、このキャリアではQuality Plusがオフです。獲得するにはオンにしてください。"
+
+#: PlanBids.cs
+msgid "This bid has a payment plan, and Quality Plus or QP Contracts is off. Switch them on to buy."
+msgstr "このオファーには分割払いがありますが、Quality PlusかQP Contractsがオフです。獲得するにはオンにしてください。"
+
+#: PlanBids.cs
+msgid "This bid has a payment plan. Switch on Buying a core to buy."
+msgstr "このオファーには分割払いがあります。獲得するには「コアの獲得」をオンにしてください。"
+
+#: PlanBids.cs
+msgid "This isn't the bid the payment plan was made for. Nobody has moved."
+msgstr "これは、その分割払いを組んだオファーではありません。誰も移籍していません。"
+
+#: PlanBids.cs
+msgid "Your bid with a payment plan has ended, because Quality can't look after the payments now. Nobody moves and nothing is paid."
+msgstr "Qualityが今は支払いを管理できないため、分割払い付きのオファーは終了しました。誰も移籍せず、何も支払われません。"
+
+#. {0} = Deal.Money(plan.Total), {1} = Words(plan.First, plan.Months, plan.Monthly)
+#: PlanDeals.cs
+msgid "You offered {0} with a payment plan: {1}."
+msgstr "分割払いで{0}をオファーしました: {1}。"
+
+#: PlanDeals.cs
+msgid "The price they name is for cash."
+msgstr "相手の提示額は一括払いの場合の金額です。"
+
+#. {0} = Deal.Money(plan.First), {1} = plan.Months, {2} = Deal.Money(plan.Monthly), {3} = plan.Next!.Value
+#: PlanDeals.cs
+msgid "You paid {0} now. The first of {1} payments of {2} is due on {3}."
+msgstr "今回{0}を支払いました。全{1}回、各{2}の支払いで、初回の期日は{3}です。"
+
+#. {0} = plan.Months, {1} = Deal.Money(plan.Monthly), {2} = plan.Next!.Value
+#: PlanDeals.cs
+msgid "Your payment plan has begun. The first of {0} payments of {1} is due on {2}."
+msgstr "分割払いが始まりました。全{0}回、各{1}の支払いで、初回の期日は{2}です。"
+
+#: PlanDeals.cs
+msgid "Part now"
+msgstr "今払う割合"
+
+#. {0} = draft.Months
+#: PlanDeals.cs
+msgid "Each month, {0} x"
+msgstr "毎月、{0} x"
+
+#: PlanDeals.cs
+msgid "Worth to them"
+msgstr "相手の評価額"
+
+#. {0} = Deal.Money(price)
+#: PlanDeals.cs
+msgid "That is at least the {0} they want in cash."
+msgstr "相手が一括払いで求める{0}以上です。"
+
+#: PlanDeals.cs
+msgid "Cash"
+msgstr "一括払い"
+
+#: PlanDeals.cs
+msgid "More now"
+msgstr "今多く払う"
+
+#: PlanDeals.cs
+msgid "Shorter"
+msgstr "期間を短く"
+
+#: PlanDeals.cs
+msgid "Higher total"
+msgstr "総額を上げる"
+
+#. {0} = Deal.Money(card.First)
+#: PlanDeals.cs
+msgid "{0} now"
+msgstr "今{0}"
+
+#: PlanDeals.cs
+msgid "nothing later"
+msgstr "後払いなし"
+
+#. {0} = card.Months, {1} = Deal.Money(card.Monthly)
+#: PlanDeals.cs
+msgid "{0} x {1}"
+msgstr "{0} x {1}"
+
+#. {0} = Deal.Money(card.Total)
+#: PlanDeals.cs
+msgid "Total {0}"
+msgstr "総額 {0}"
 
 #. {0} = player.Nick
 #: PlusBids.cs
@@ -7506,11 +8410,6 @@ msgstr "運営予算から${0}を支払います。これは契約ごとに一�
 msgid "That is one month's wage, or what the lower place would have cost for the months left if that is more."
 msgstr "金額は給料1か月分です。より低い起用枠にした場合の残り期間の差額のほうが大きければ、その額になります。"
 
-#. Button, at most 28 letters
-#: PlusPlaces.cs
-msgid "Pay"
-msgstr "支払う"
-
 #: PlusPlaces.cs
 msgid "The operating budget can't pay this."
 msgstr "運営予算では支払えません。"
@@ -7572,6 +8471,7 @@ msgstr "{0}の優勝ボーナス、{1}"
 msgid "{0} won. Title bonuses paid: ${1}."
 msgstr "{0}で優勝しました。支払った優勝ボーナス: ${1}。"
 
+#. Title of a window
 #: QualityPlus.cs
 msgid "Quality Plus"
 msgstr "Quality Plus"
@@ -7585,6 +8485,11 @@ msgstr "設定"
 #: QualityPlus.cs
 msgid "Quality Plus changes how a career plays. Choose the parts you want on their own pages."
 msgstr "Quality Plusはキャリアの遊び方を変えます。使いたい機能は、それぞれのページで選んでください。"
+
+#. Explanation
+#: QualityPlus.cs
+msgid "Each career asks you once whether to use it."
+msgstr "使うかどうかは、キャリアごとに一度だけ確認します。"
 
 #. Name of a page in the menu, at most 22 letters
 #: QualityPlus.cs
@@ -7614,15 +8519,45 @@ msgstr "エラーが発生したため、ゲームを再起動するまでQualit
 msgid "Quality Plus is off until you restart the game. A game function it needs is unavailable. Your data is safe."
 msgstr "ゲームを再起動するまでQuality Plusはオフです。必要なゲームの機能が利用できません。データは安全です。"
 
-#. Explanation
+#. Heading
 #: QualityPlus.cs
-msgid "From today, new contracts can have extra terms. Contracts you already have stay as they are."
-msgstr "今日から、新しい契約に追加条件を付けられます。すでにある契約は変わりません。"
+msgid "Use Quality Plus in this career?"
+msgstr "このキャリアでQuality Plusを使いますか？"
+
+#. Explanation
+#. {0} = parts
+#: QualityPlus.cs
+msgid "It changes how a career plays. On in your settings: {0}"
+msgstr "キャリアの遊び方が変わります。設定でオンになっている項目: {0}"
+
+#: QualityPlus.cs
+msgid "This save is a copy of a career that uses Quality Plus."
+msgstr "このセーブデータは、Quality Plusを使っているキャリアのコピーです。"
 
 #. Explanation
 #: QualityPlus.cs
-msgid "Choose the terms you want to offer on the page QP Contracts."
-msgstr "提示したい条件は「QP 契約」ページで選んでください。"
+msgid "This career already has something from Quality Plus. If you choose \"Not here\":"
+msgstr "このキャリアには、すでにQuality Plusによる内容があります。「ここでは使わない」を選んだ場合:"
+
+#. Explanation
+#. {0} = Deal.Money(owed)
+#: QualityPlus.cs
+msgid "{0} is still owed for payment plans. Payments wait."
+msgstr "分割払いプランの未払い額は、まだ{0}あります。支払いは保留されます。"
+
+#. Explanation
+#: QualityPlus.cs
+msgid "Your answer counts only for this career. You can change it in the settings under Quality Plus."
+msgstr "回答はこのキャリアにのみ適用されます。設定のQuality Plusで変更できます。"
+
+#. Button, at most 28 letters
+#: QualityPlus.cs
+msgid "Use it here"
+msgstr "ここで使う"
+
+#: QualityPlus.cs
+msgid "Not here"
+msgstr "ここでは使わない"
 
 #. Explanation
 #. {0} = count
@@ -7643,6 +8578,16 @@ msgid "1 loan has an option to buy. It is over if the loan ends while this is of
 msgid_plural "{0} loans have an option to buy. An option is over if the loan ends while this is off, or if its fee isn't paid within 2 days of the loan's first day."
 msgstr[0] "買い取りオプションのあるレンタルが{0}件あります。オフの間にレンタルが終了するか、オプション料がレンタル初日から2日以内に支払われないと、オプションは失われます。"
 
+#. Explanation
+#: QualityPlus.cs
+msgid "From today, new contracts can have extra terms. Contracts you already have stay as they are."
+msgstr "今日から、新しい契約に追加条件を付けられます。すでにある契約は変わりません。"
+
+#. Explanation
+#: QualityPlus.cs
+msgid "Choose the terms you want to offer on the page QP Contracts."
+msgstr "提示したい条件は「QP 契約」ページで選んでください。"
+
 #. Button, at most 28 letters
 #: QualityPlus.cs
 msgid "Switch on"
@@ -7652,6 +8597,22 @@ msgstr "オンにする"
 #: QualityPlus.cs
 msgid "Switch off"
 msgstr "オフにする"
+
+#: PreMatchCard.cs
+msgid "Not scouted"
+msgstr "未調査"
+
+#. {0} = r.Played
+#: PreMatchCard.cs
+msgid "on 1 map"
+msgid_plural "on {0} maps"
+msgstr[0] "{0}マップ"
+
+#. {0} = unknown
+#: PreMatchCard.cs
+msgid "1 more map is not scouted"
+msgid_plural "{0} more maps are not scouted"
+msgstr[0] "ほか{0}マップが未調査"
 
 #. Explanation
 #: Roster.cs
@@ -7856,10 +8817,6 @@ msgid "Middle East and North Africa (MENA)"
 msgstr "中東・北アフリカ (MENA)"
 
 #: ScoutWishes.cs
-msgid "Other"
-msgstr "その他"
-
-#: ScoutWishes.cs
 msgid "In-game leader"
 msgstr "IGL"
 
@@ -7907,6 +8864,51 @@ msgstr "年齢の上限"
 msgid "Roles. One of them is enough. Leave them all off for every role."
 msgstr "ロールは、どれか1つに当てはまれば対象になります。すべてオフにすると、全ロールが対象になります。"
 
+#. Name of a page in the menu, at most 22 letters
+#: ShopShortcuts.cs
+msgid "Shop"
+msgstr "ショップ"
+
+#. Option in the menu
+#: ShopShortcuts.cs
+msgid "Best unlocked button"
+msgstr "「解放済み最良品」ボタン"
+
+#. Explanation under an option
+#: ShopShortcuts.cs
+msgid "Fill the cart with better gear and see what it replaces. Nothing is bought until you press Purchase."
+msgstr "より良いギアをカートに入れて、何と交換されるかを確認できます。「購入」を押すまで、何も購入されません。"
+
+#. Option in the menu
+#: ShopShortcuts.cs
+msgid "Open categories at the best page"
+msgstr "カテゴリーを最良品のページで開く"
+
+#. Explanation under an option
+#: ShopShortcuts.cs
+msgid "Start on the page of the best unlocked item. All and Favorites stay as they are."
+msgstr "解放済みの最良アイテムがあるページから表示します。「すべて」と「お気に入り」はそのままです。"
+
+#. Option in the menu
+#: ShopShortcuts.cs
+msgid "Auto-install from the start"
+msgstr "最初から自動インストール"
+
+#. Explanation under an option
+#: ShopShortcuts.cs
+msgid "Tick items you add by hand if their level is higher than what you have installed. You can still untick them."
+msgstr "手動で追加したアイテムのレベルがインストール済みのものより高い場合、「自動インストール」にチェックを入れます。チェックは外すこともできます。"
+
+#. Option in the menu
+#: ShopShortcuts.cs
+msgid "Ask after a new basecamp"
+msgstr "新しいベースキャンプの購入後に確認"
+
+#. Explanation under an option
+#: ShopShortcuts.cs
+msgid "Offer to show better gear when a new basecamp unlocks it."
+msgstr "新しいベースキャンプでより良いギアが解放されたら、表示するかどうかを確認します。"
+
 #: StatFilters.cs
 msgid "Majors and tier 1"
 msgstr "メジャーとティア1"
@@ -7935,7 +8937,7 @@ msgstr "過去6か月"
 msgid "LAN and online"
 msgstr "LANとオンライン"
 
-#: StatFilters.cs
+#: StatFilters.cs TournamentEndCard.cs
 msgid "LAN"
 msgstr "LAN"
 
@@ -8107,6 +9109,23 @@ msgstr[0] "プレイしたマップが{0}未満の選手がいるため、これ
 #: StatisticsPage.cs
 msgid "Search for a player"
 msgstr "選手を検索"
+
+#. {0} = share.PrRating
+#: StickerCard.cs
+msgid "PR {0}"
+msgstr "PR {0}"
+
+#: StickerCard.cs
+msgid "From the final sale"
+msgstr "最終販売の収入"
+
+#: StickerCard.cs
+msgid "In the first month"
+msgstr "最初の1か月の収入"
+
+#: StickerCard.cs
+msgid "Earned in total"
+msgstr "累計収入"
 
 #. Title of a window
 #: StopSkip.cs
@@ -8500,7 +9519,7 @@ msgstr[0] "{0}か月（{1}か月中）"
 msgid "{0} so far"
 msgstr "これまで{0}"
 
-#: TeamPage.cs
+#: TeamPage.cs TournamentEndCard.cs
 msgid "World rank"
 msgstr "世界順位"
 
@@ -8630,6 +9649,43 @@ msgstr "相手"
 #: TopPlayerCards.cs
 msgid "Kills and deaths"
 msgstr "キルとデス"
+
+#: TournamentEndCard.cs
+msgid "4th"
+msgstr "4位"
+
+#. {0} = count
+#: TournamentEndCard.cs
+msgid "of 1 team"
+msgid_plural "of {0} teams"
+msgstr[0] "全{0}チーム中"
+
+#: TournamentEndCard.cs
+msgid "Wins–losses"
+msgstr "勝敗"
+
+#: TournamentEndCard.cs
+msgid "No prize money"
+msgstr "賞金なし"
+
+#: TournamentEndCard.cs
+msgid "ERS points"
+msgstr "ERSポイント"
+
+#: TournamentEndCard.cs
+msgid "Runner-up"
+msgstr "準優勝"
+
+#. {0} = count
+#: TournamentEndCard.cs
+msgid "1 place with prize money"
+msgid_plural "{0} places with prize money"
+msgstr[0] "賞金が出る順位: {0}枠"
+
+#. {0} = amount
+#: TournamentEndCard.cs
+msgid "{0} each"
+msgstr "各{0}"
 
 #. Explanation
 #: Tournaments.cs
@@ -9897,11 +10953,6 @@ msgstr "自分で選ぶ"
 #: Welcome.cs
 msgid "Opens Quality's options."
 msgstr "Qualityのオプションを開きます。"
-
-#. Option in the menu
-#: Welcome.cs
-msgid "Leave it as it is"
-msgstr "今のままにする"
 
 #. Button, at most 28 letters
 #: Welcome.cs

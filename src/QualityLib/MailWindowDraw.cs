@@ -128,21 +128,21 @@ internal static partial class MailWindow
     /// <summary>The next email down the page, or up. From one that needs an answer, the others that still do come first.</summary>
     private static int? Neighbour(bool forward)
     {
-        bool Waits(int i) => _order[i].Group == MailGroup.ToAnswer && IsThere(_order[i]) && _order[i].Email.IsActive;
+        bool Waits(int i) => _order[i].Group == MailGroup.ToAnswer && IsThere(_order[i]) && MailPage.NeedsAnswer(_order[i].Email);
         if (forward && _order[_at].Group == MailGroup.ToAnswer)
         {
             for (var i = _at + 1; i < _order.Count; i++) if (Waits(i)) return i;
-            if (!_order[_at].Email.IsActive)
+            if (!MailPage.NeedsAnswer(_order[_at].Email))
                 for (var i = 0; i < _at; i++) if (Waits(i)) return i;
         }
         for (var i = _at + (forward ? 1 : -1); i >= 0 && i < _order.Count; i += forward ? 1 : -1)
-            if (IsThere(_order[i]) && !(forward && _order[i].Group == MailGroup.ToAnswer && !_order[i].Email.IsActive)) return i;
+            if (IsThere(_order[i]) && !(forward && _order[i].Group == MailGroup.ToAnswer && !MailPage.NeedsAnswer(_order[i].Email))) return i;
         return null;
     }
 
     // ---- What is on the page ----
 
-    private static int Recent => Emails.AreWaiting ? 4 : 6; // Days before the months begin. There is more room without the answers.
+    private static int Recent => Emails.AreWaiting || EmailCards.Unanswered().Count > 0 ? 4 : 6; // Days before the months begin. There is more room without the answers.
 
     private static MailPage PageOf(Tab tab) => new(tab.Group, tab.Incoming, _window, Recent, _highlights);
 
@@ -184,6 +184,7 @@ internal static partial class MailWindow
             hash.Add(email.Pointer);
             hash.Add((email.IsRead ? 1 : 0) + (email.IsActive ? 2 : 0));
         }
+        foreach (var email in EmailCards.Unanswered()) hash.Add(email.Pointer);
         hash.Add((_tab, _start, _isMonth, _reading, _reading ? _at : 0));
         hash.Add((_groupTabs, _highlights, _window!._quickSearch.Text, Translations.Language, Look.Style));
         hash.Add(Today);
@@ -509,7 +510,8 @@ internal static partial class MailWindow
     {
         const float gap = 15f;
         Heading(_parts!, T("To answer"), $"{items.Count}", 0f, y);
-        Write(_parts!, T("The next day starts once these are answered"), 15f, Look.Soft, _width - 800f, y, 800f, 36f, right: true);
+        // Those of mods don't hold up the day.
+        if (items.All(i => i.Email.IsActive)) Write(_parts!, T("The next day starts once these are answered"), 15f, Look.Soft, _width - 800f, y, 800f, 36f, right: true);
         y += 40f;
         var columns = Math.Min(items.Count, 3);
         var high = items.Count is 2 or 3 ? 140f : 92f;
@@ -719,7 +721,7 @@ internal static partial class MailWindow
             else
             {
                 var target = _order[at];
-                var isAnswer = target.Email.IsActive && target.Group == MailGroup.ToAnswer;
+                var isAnswer = target.Group == MailGroup.ToAnswer && MailPage.NeedsAnswer(target.Email);
                 var label = isAnswer ? T("Next to answer") : target.Day != item.Day && target.Day < item.Day && item.Group != MailGroup.ToAnswer ? DayName(target.Day) : name;
                 words.text = $"{(isAnswer && step != _next ? name : label)}  <b><color=#FFFFFF>{Plain(target.Email)}</color></b>";
             }

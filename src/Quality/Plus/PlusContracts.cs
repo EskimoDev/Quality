@@ -10,7 +10,8 @@ namespace Quality;
 /// <summary>One file for the career. Only this class matches a set of terms to a contract.</summary>
 internal static class PlusContracts
 {
-    private const int Format = 1;
+    private const int Format = 2; // In memory always this one.
+    private const int FormatWithoutPlans = 1; // What the file says while there are no payment plans, so that Quality 0.20 can still read it.
     private static CareerData<Book> Data { get; } = new(QualityPlus.Id) { SaveChanges = false };
     internal static readonly object Gate = new(); // Contracts also start on the game's day thread.
     private static bool _active;
@@ -19,7 +20,8 @@ internal static class PlusContracts
     internal static string Status => !GameEvents.IsCareerOpen || _format == Format ? "" : _format > Format
         ? T("This career needs a newer Quality. Quality Plus is resting and its file is unchanged.")
         : T("The extra terms in this career are damaged. Quality Plus is resting and its file is unchanged.");
-    internal static int Count { get { lock (Gate) return Active ? Data.Value.Entries.Count(e => e.State != State.Ended) : 0; } }
+    /// <summary>How many contracts have terms, also while they rest.</summary>
+    internal static int Count { get { lock (Gate) return GameEvents.IsCareerOpen ? Data.Value.Entries.Count(e => e.State != State.Ended) : 0; } }
 
     internal static bool IsActive { get { lock (Gate) return Active; } }
 
@@ -132,6 +134,11 @@ internal static class PlusContracts
         public List<CountedMatch> Matches { get; set; } = new();
         /// <summary>The last day that was counted.</summary>
         public DateTime CountedTo { get; set; }
+        public List<PaymentPlans.Plan> Plans { get; set; } = new();
+        /// <summary>Clubs count payment plans for less until this day, after a payment that was very late.</summary>
+        public DateTime? PlanLateUntil { get; set; }
+        /// <summary>The plans of a damaged or newer file as they stand there, or "". They can't be used, but a bid named in them has one. Never saved, as such a file isn't touched.</summary>
+        internal string UnreadPlans { get; init; } = "";
     }
 
     // Check the version before trying to read even one entry. A newer version can change their shape completely.
@@ -146,7 +153,7 @@ internal static class PlusContracts
             {
                 var root = json.RootElement;
                 var book = new Book { Format = root.GetProperty("Format").GetInt32() };
-                if (book.Format > Format) return book;
+                if (book.Format > Format) return new Book { Format = book.Format, UnreadPlans = PlansIn(root) };
                 book.Entries = root.GetProperty("Entries").Deserialize<List<Entry>>(options) ?? throw new JsonException("No entries.");
                 if (root.TryGetProperty("Uses", out var uses)) book.Uses = uses.Deserialize<List<PlusClauses.Use>>(options) ?? new();
                 if (book.Uses.Exists(use => use is not { Buyer: not null, Seller: not null, Player: not null })) throw new JsonException("Incomplete bid.");
@@ -159,19 +166,48 @@ internal static class PlusContracts
                 if (root.TryGetProperty("Matches", out var matches)) book.Matches = matches.Deserialize<List<CountedMatch>>(options) ?? new();
                 if (root.TryGetProperty("CountedTo", out var day)) book.CountedTo = day.GetDateTime();
                 if (book.Matches.Exists(match => match is not { Id: not null, Played: not null })) throw new JsonException("Incomplete match.");
-                if (book.Format != Format || book.Entries.Exists(entry => entry is not { Valid: true }) || book.Offers.Values.Any(terms => terms is not { Valid: true })) throw new JsonException("Incomplete contract entry.");
+                if (root.TryGetProperty("Plans", out var plans)) book.Plans = plans.Deserialize<List<PaymentPlans.Plan>>(options) ?? new();
+                if (root.TryGetProperty("PlanLateUntil", out var until)) book.PlanLateUntil = until.Deserialize<DateTime?>(options);
+                if (book.Plans.Count > PlanRules.MostPlans || book.Plans.Exists(plan => plan is not { Valid: true })
+                    || book.Plans.Select(plan => plan.Offer).Distinct().Count() != book.Plans.Count) throw new JsonException("Incomplete payment plan.");
+                if (book.Format is not (Format or FormatWithoutPlans) || book.Entries.Exists(entry => entry is not { Valid: true }) || book.Offers.Values.Any(terms => terms is not { Valid: true })) throw new JsonException("Incomplete contract entry.");
+                book.Format = Format;
                 return book;
             }
             catch (Exception e)
             {
                 Plugin.Logger.LogError($"The extra terms in this career are damaged. Quality Plus rests and leaves the file alone. {e.Message}");
-                return new Book { Format = 0 };
+                return new Book { Format = 0, UnreadPlans = PlansIn(json.RootElement) };
             }
         }
 
+        private static string PlansIn(JsonElement root) => root.ValueKind == JsonValueKind.Object && root.TryGetProperty("Plans", out var plans) ? plans.GetRawText() : "";
+
         public override void Write(Utf8JsonWriter writer, Book value, JsonSerializerOptions options)
         {
-            lock (Gate) JsonSerializer.Serialize(writer, new { value.Format, value.Entries, value.Away, value.Uses, value.Cores, value.CoreRefusals, value.Offers, value.Matches, value.CountedTo }, options);
+            // Everything the book holds has to be named here, or it's lost. The last two are left out while empty: the file is then the one Quality 0.20.1 writes.
+            lock (Gate)
+            {
+                writer.WriteStartObject();
+                Put("Format", value.Plans.Count > 0 ? Format : FormatWithoutPlans);
+                Put("Entries", value.Entries);
+                Put("Away", value.Away);
+                Put("Uses", value.Uses);
+                Put("Cores", value.Cores);
+                Put("CoreRefusals", value.CoreRefusals);
+                Put("Offers", value.Offers);
+                Put("Matches", value.Matches);
+                Put("CountedTo", value.CountedTo);
+                if (value.Plans.Count > 0) Put("Plans", value.Plans);
+                if (value.PlanLateUntil is { } until) Put("PlanLateUntil", until);
+                writer.WriteEndObject();
+            }
+
+            void Put<T>(string name, T content)
+            {
+                writer.WritePropertyName(name);
+                JsonSerializer.Serialize(writer, content, options);
+            }
         }
     }
 
@@ -194,6 +230,23 @@ internal static class PlusContracts
     /// <summary>Nothing changes the book from here on. If it was in use, saves keep writing it as it was at this moment.</summary>
     internal static void Rest() { lock (Gate) _active = false; }
 
+    // "Not here" can return a bid before the book has ever been opened. Keep it inactive even for
+    // handlers called by the game as it takes the offers back. Only a returned bid needs a save.
+    internal static void RestBids(bool fromFile = false)
+    {
+        try
+        {
+            lock (Gate)
+            {
+                if (!GameEvents.IsCareerOpen || (!_active && !fromFile) || Data.Value.Format != Format) return;
+                var bids = Matching(Data.Value.Entries.Where(e => e.Terms.Bid != null));
+                PlusClauses.Rest(bids);
+                if (bids.Count > 0 && QualityPlus.Available) Data.SaveChanges = true;
+            }
+        }
+        catch (Exception e) { QualityPlus.Stop(e); }
+    }
+
     /// <summary>After an error the book can be half changed, so the file stays as the last save left it.</summary>
     internal static void Drop() { lock (Gate) _active = Data.SaveChanges = false; }
 
@@ -213,6 +266,8 @@ internal static class PlusContracts
 
                 var ended = IsDayPassing ? 0 : Compare().Select(e => e.Person).Distinct().Count();
                 _active = Data.SaveChanges = true;
+                PaymentPlans.Repair();
+                PaymentPlans.Recover();
                 if (ended > 0) Messages.Show(T(ended, "Terms of 1 player ended while Quality was off.", $"Terms of {ended} players ended while Quality was off."), 12f);
             }
         }
@@ -238,7 +293,10 @@ internal static class PlusContracts
     }
 
     /// <summary>Keeps the terms of an offer that was just sent, in place of those of the one before it in the same talks.</summary>
-    internal static void Offered(ContractOffer offer, Terms terms, string? before) => Run(() =>
+    internal static void Offered(ContractOffer offer, Terms terms, string? before) => Run(() => KeepOffer(offer, terms, before));
+
+    // Also used inside RestBids under the same lock.
+    internal static void KeepOffer(ContractOffer offer, Terms terms, string? before)
     {
         if (before != null) Data.Value.Offers.Remove(before);
         if ((terms.Reference > 0 || !terms.IsEmpty) && !string.IsNullOrEmpty(offer.Id))
@@ -247,7 +305,7 @@ internal static class PlusContracts
             (copy.Reference, copy.Ordinary) = (terms.Reference, terms.Ordinary);
             Data.Value.Offers[offer.Id] = copy;
         }
-    });
+    }
 
     /// <summary>The terms of an offer that is still open, or null.</summary>
     internal static Terms? OpenTerms(ContractOffer offer)
@@ -304,16 +362,18 @@ internal static class PlusContracts
         lock (Gate) return Active && Data.Value.Entries.Find(e => e.State == State.Waiting && e.Key.IsFor(Deal(deal)))?.Terms.Option is { Agreed: true } option ? option.Fee : 0;
     }
 
-    /// <summary>How many loans have an option to buy, for the question before they rest.</summary>
-    internal static int Options { get { lock (Gate) return Active ? Data.Value.Entries.Count(e => e.State is State.Running or State.Waiting && e.Terms.Option.Agreed) : 0; } }
+    /// <summary>How many loans have an option to buy, for the question before they rest. Also counts those that rest already.</summary>
+    internal static int Options { get { lock (Gate) return GameEvents.IsCareerOpen ? Data.Value.Entries.Count(e => e.State is State.Running or State.Waiting && e.Terms.Option.Agreed) : 0; } }
 
     /// <summary>Everyone whose contract has terms in use now, or had them on a day before, even if the contract has ended or rests since.</summary>
     internal static List<(DataUser Person, Terms Terms)> InUse(DateTime? before = null)
     {
-        lock (Gate)
-            return !Active ? new() : Data.Value.Entries.Where(e => before is { } day ? e.WasInUse(day) : e.State == State.Running && Running(DataUsers.Get(e.Key.Person)) == e)
-                .Select(e => (Person: DataUsers.Get(e.Key.Person), e.Terms)).Where(e => e.Person != null).ToList();
+        lock (Gate) return Active ? Matching(Data.Value.Entries, before) : new();
     }
+
+    private static List<(DataUser Person, Terms Terms)> Matching(IEnumerable<Entry> entries, DateTime? before = null) =>
+        entries.Where(e => before is { } day ? e.WasInUse(day) : e.State == State.Running && Running(DataUsers.Get(e.Key.Person)) == e)
+            .Select(e => (Person: DataUsers.Get(e.Key.Person), e.Terms)).Where(e => e.Person != null).ToList();
 
     internal static List<PlusClauses.Use> Uses => Data.Value.Uses;
     internal static bool AnyUse(Func<PlusClauses.Use, bool> test) { lock (Gate) return Active && Uses.Any(test); }
@@ -321,6 +381,25 @@ internal static class PlusContracts
     /// <summary>Only use it inside <see cref="Run"/>.</summary>
     internal static Dictionary<string, DateTime> CoreRefusals => Data.Value.CoreRefusals;
     internal static bool AnyCore(Func<CoreBuyouts.Core, bool> test) { lock (Gate) return Active && Cores.Any(test); }
+
+    /// <summary>The payment plans, and the day until which clubs count them for less. Only use these two inside <see cref="Run"/>.</summary>
+    internal static List<PaymentPlans.Plan> Plans => Data.Value.Plans;
+    internal static DateTime? PlanLateUntil { get => Data.Value.PlanLateUntil; set => Data.Value.PlanLateUntil = value; }
+
+    /// <summary>
+    /// The payment plan of a bid that is out, or null for a cash bid. Also while Quality Plus is off or has stopped, as the game would then take the
+    /// whole price. Throws if the bid has a plan that can't be read.
+    /// </summary>
+    internal static PaymentPlans.Plan? BidPlan(string offer)
+    {
+        lock (Gate)
+        {
+            if (!GameEvents.IsCareerOpen || string.IsNullOrEmpty(offer)) return null;
+            var book = Data.Value;
+            if (book.UnreadPlans.Contains(offer, StringComparison.Ordinal)) throw new InvalidOperationException("The payment plan of this bid can't be read.");
+            return book.Plans.Find(plan => plan.State == PaymentPlans.PlanState.Open && plan.Offer == offer);
+        }
+    }
 
     /// <summary>What promised places are counted from. Only use these three inside <see cref="Run"/>.</summary>
     internal static List<CountedMatch> Matches => Data.Value.Matches;
@@ -361,14 +440,15 @@ internal static class PlusContracts
         return added.Terms;
     }
 
-    private static Entry? Running(DataUser? person) => Active && Current(person) is { } key
+    private static Entry? Running(DataUser? person) => Current(person) is { } key
         ? Data.Value.Entries.Find(e => e.State == State.Running && e.Key.Matches(key)) : null;
 
     internal static Terms? For(DataUser person)
     {
         lock (Gate)
         {
-            if (Active && Data.Value.Away.TryGetValue(person.Id, out var away) && away.State == State.Running
+            if (!Active) return null;
+            if (Data.Value.Away.TryGetValue(person.Id, out var away) && away.State == State.Running
                 && Current(person) is { } now && away.Key.Matches(now)) return away.Terms;
             return Running(person)?.Terms;
         }

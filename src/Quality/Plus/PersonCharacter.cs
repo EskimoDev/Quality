@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.Json;
 using BepInEx.Configuration;
 using QualityLib;
 using static Quality.PersonNumbers;
@@ -13,7 +14,6 @@ internal enum PersonTrait { Roots, Aim, Word, Voice }
 internal static partial class PersonCharacter
 {
     internal static ConfigEntry<bool> Enabled = null!, NewOnly = null!;
-    private static ConfigEntry<bool> _plus = null!;
     // A contract asks about a matter and a matter can change the contract, on either game thread.
     private static readonly object Gate = PlusContracts.Gate;
     private static Book? _open;
@@ -21,22 +21,27 @@ internal static partial class PersonCharacter
 
     internal static void Load(ConfigFile file, ConfigEntry<bool> plus)
     {
-        _plus = plus;
         Enabled = file.Bind("Quality Plus", "QPPersonality", false, "Keep a character for each player in this career.");
         NewOnly = file.Bind("Quality Plus", "PersonNewOnly", false, "Only for players first seen after the first day with characters.");
         AttachTalks();
         AttachNotices();
-        plus.SettingChanged += (_, _) => Refresh();
+        plus.SettingChanged += (_, _) =>
+        {
+            Refresh();
+            EmailCards.Refresh();
+        };
         Enabled.SettingChanged += (_, _) =>
         {
             Refresh();
             CloseOutdated();
+            EmailCards.Refresh();
         };
         GameEvents.CareerOpened += PlusCharacter.ClearMaps;
         GameEvents.CareerOpened += () =>
         {
             lock (Gate) (_open, Data.SaveChanges, _format) = (null, false, Format);
             Refresh(opening: true);
+            EmailCards.Refresh(); // The game counted the emails before the record was open.
         };
         GameEvents.Retired += player => Change(book => DropRetired(book, player));
         GameEvents.Left += left => Change(book =>
@@ -48,7 +53,11 @@ internal static partial class PersonCharacter
             FindNew(book);
             ForgetClosed(book);
             Watch(book);
+            // With the role back during the day, the question is gone before this and only the letter ends here.
+            var (open, changes, letters) = (Questions(), IglQuestions(), OpenIglLetters().ToList());
             CountDay(book);
+            // A matter can end here without an email, after the library has counted.
+            if (!Questions().SequenceEqual(open) || !IglQuestions().SequenceEqual(changes) || !OpenIglLetters().SequenceEqual(letters)) EmailCards.Refresh();
         }));
     }
 
@@ -57,22 +66,31 @@ internal static partial class PersonCharacter
     internal static bool Active { get { lock (Gate) return Current != null; } }
     internal static bool Has(string id) { lock (Gate) return Row(id) != null; }
 
-    private static void Refresh(bool opening = false)
+    internal static void Refresh(bool opening = false)
     {
         ClearTalk();
         lock (Gate)
         {
             if (_open != null || Enabled.Value) GameParts.Refresh();
-            if (_open != null) _open.Paused = true;
+            if (_open != null)
+            {
+                _open.Paused = true;
+                if (GameEvents.IsCareerOpen) WithSections(_open, sections => DropWishes(sections.Break));
+            }
             _open = null;
-            if (_hooksFailed || !QualityPlus.Available || !GameEvents.CanTrackContracts || !GameEvents.IsCareerOpen || _format != Format) return;
+            if (!HooksAttached || !QualityPlus.Available || !GameEvents.CanTrackContracts || !GameEvents.IsCareerOpen || _format != Format) return;
             try
             {
                 // Stamp an existing file even through a career played with the switch off.
-                if (!_plus.Value || !Enabled.Value)
+                if (!QualityPlus.IsOnHere || !Enabled.Value)
                 {
                     if (opening && Exists && Open(starts: false) is { } sleeping)
                     {
+                        if (ReadSection<BreakSection>(sleeping, BreakName) is { } breaks && breaks.List.Exists(b => b.Wish != 0))
+                        {
+                            DropWishes(breaks);
+                            sleeping.Other[BreakName] = JsonSerializer.SerializeToElement(breaks);
+                        }
                         sleeping.Paused = true;
                         Data.SaveChanges = true;
                     }
@@ -80,13 +98,18 @@ internal static partial class PersonCharacter
                 }
                 if (Open() is not { } book) return;
                 _count = 0;
-                if (CalendarController.Instance is not { IsDayInProgress: true })
+                book.Sections ??= ReadSections(book);
+                var between = CalendarController.Instance is not { IsDayInProgress: true };
+                if (between)
                 {
                     FindNew(book);
+                    Resume(book);
                     Reconcile(book);
                 }
                 _open = book;
                 Data.SaveChanges = true;
+                // The game saves a day before mods hear that it is over.
+                if (between) SettleChanges(book);
             }
             catch (Exception e) { Stop(e); }
         }
@@ -126,6 +149,7 @@ internal static partial class PersonCharacter
         foreach (var club in book.Clubs.Values)
             if (club.Members.Remove(id, out var member)) ClearWish(member, player);
         foreach (var club in book.Known.Values) club.Remove(id);
+        book.Sections?.Break?.List.RemoveAll(b => b.Person == id);
     }
 
     // New players can take the place of players removed at career start.
@@ -256,17 +280,25 @@ internal static partial class PersonCharacter
     internal static bool Hidden(string id) { lock (Gate) return Current?.Hidden.Contains(id) == true; }
     internal static bool Neutral(string id) { lock (Gate) return Current?.Neutral.Contains(id) == true; }
 
-    internal static void Hide(string id, bool hide) => Change(book =>
+    internal static void Hide(string id, bool hide)
     {
-        if (Row(id) == null) return;
-        if (hide) book.Hidden.Add(id); else book.Hidden.Remove(id);
-    });
+        Change(book =>
+        {
+            if (Row(id) == null) return;
+            if (hide) book.Hidden.Add(id); else book.Hidden.Remove(id);
+        });
+        IglWindow.Refresh();
+    }
 
-    internal static void SetNeutral(string id, bool neutral) => Change(book =>
+    internal static void SetNeutral(string id, bool neutral)
     {
-        if (Row(id) == null) return;
-        if (neutral) book.Neutral.Add(id); else book.Neutral.Remove(id);
-    });
+        Change(book =>
+        {
+            if (Row(id) == null) return;
+            if (neutral) book.Neutral.Add(id); else book.Neutral.Remove(id);
+        });
+        IglWindow.Refresh();
+    }
 
     internal static DateTime? Known(string id, PersonTrait trait)
     {

@@ -419,6 +419,10 @@ msgstr "початок дня"
 msgid "cards in emails"
 msgstr "картки в листах"
 
+#: EmailCards.cs
+msgid "emails to answer"
+msgstr "листи, що чекають на відповідь"
+
 #: Emails.cs
 msgid "emails"
 msgstr "листи"
@@ -559,6 +563,10 @@ msgstr "події для модів: травми"
 #: GameEvents.cs
 msgid "tournament events for mods"
 msgstr "події для модів: турніри"
+
+#: GameEvents.cs Plugin.cs
+msgid "match events for mods"
+msgstr "події для модів: матчі"
 
 #: GamePages.cs
 msgid "Home"
@@ -1314,6 +1322,10 @@ msgid "binding transfer prices"
 msgstr "обов'язкові трансферні ціни"
 
 #: Negotiations.cs
+msgid "bids that count as another sum"
+msgstr "пропозиції, що рахуються іншою сумою"
+
+#: Negotiations.cs
 msgid "sponsors always sign"
 msgstr "спонсори завжди підписують"
 
@@ -1340,6 +1352,10 @@ msgstr "пропозиції на окремій сторінці"
 #: Offers.cs
 msgid "transfers and contracts"
 msgstr "трансфери та контракти"
+
+#: Offers.cs
+msgid "bids with a fee"
+msgstr "пропозиції з платним трансфером"
 
 #: Offers.cs
 msgid "answers to your bids"
@@ -1490,10 +1506,6 @@ msgid "hotkeys and screen buttons"
 msgstr "гарячі клавіші та кнопки на екрані"
 
 #: Plugin.cs
-msgid "match events for mods"
-msgstr "події для модів: матчі"
-
-#: Plugin.cs
 msgid "signing events for mods"
 msgstr "події для модів: підписання"
 
@@ -1574,6 +1586,10 @@ msgstr "Скопійовано. Тепер можна вставити."
 msgid "RATING {0}"
 msgstr "РЕЙТИНГ {0}"
 
+#: ReportEmails.cs
+msgid "the cards in the game's report emails"
+msgstr "картки в листах гри зі звітами"
+
 #: RetiringNotice.cs
 msgid "the line about players who retire"
 msgstr "рядок про гравців, які завершують кар'єру"
@@ -1590,6 +1606,10 @@ msgstr "Оголошено кінець кар'єри"
 #: RosterBuyouts.cs
 msgid "roster buyouts"
 msgstr "викуп складу"
+
+#: RosterBuyouts.cs
+msgid "The payment could not be checked. Nobody has moved."
+msgstr "Не вдалося перевірити платіж. Жодних переходів не відбулося."
 
 #: ScoutReports.cs
 msgid "what the scout reports on"
@@ -1610,6 +1630,112 @@ msgstr "безкоштовний магазин"
 #: Shop.cs
 msgid "unlocking the shop"
 msgstr "відкриття всього магазину"
+
+#: Shop.cs
+msgid "shop shortcuts"
+msgstr "швидкі дії в магазині"
+
+#: Shop.cs
+msgid "shop categories"
+msgstr "категорії магазину"
+
+#: Shop.cs
+msgid "auto-install in the shop"
+msgstr "автовстановлення в магазині"
+
+#: Shop.cs
+msgid "basecamp offers"
+msgstr "пропозиції після нової бази"
+
+#: ShopCart.cs
+msgid "Nothing better is unlocked."
+msgstr "Нічого кращого поки не доступно."
+
+#: ShopCart.cs
+msgid "Best unlocked"
+msgstr "Найкраще доступне"
+
+#: ShopOffer.cs
+msgid "NEW BASECAMP"
+msgstr "НОВА БАЗА"
+
+#. {0} = count
+#: ShopOffer.cs
+msgid "Better items for 1 category"
+msgid_plural "Better items for {0} categories"
+msgstr[0] "Кращі предмети для {0} категорії"
+msgstr[1] "Кращі предмети для {0} категорій"
+msgstr[2] "Кращі предмети для {0} категорій"
+
+#. {0} = count
+#: ShopOffer.cs
+msgid "One item"
+msgid_plural "All {0} items"
+msgstr[0] "Усі: {0} предмет"
+msgstr[1] "Усі {0} предмети"
+msgstr[2] "Усі {0} предметів"
+
+#: ShopOffer.cs
+msgid "Nothing is bought until you press Purchase."
+msgstr "Нічого не купується, доки ви не натиснете «Купити»."
+
+#: ShopOffer.cs
+msgid "Ask after every new basecamp"
+msgstr "Питати після кожної нової бази"
+
+#: ShopOffer.cs
+msgid "Show items"
+msgstr "До предметів"
+
+#: ShopOffer.cs
+msgid "Not now"
+msgstr "Не зараз"
+
+#. {0} = CreatorDataEmails.Emails.ShopItemModel(old)
+#: ShopOrder.cs
+msgid "replaces {0}"
+msgstr "замість: {0}"
+
+#: ShopOrder.cs
+msgid "Auto-install all"
+msgstr "Автовстановлення для всіх"
+
+#. {0} = count
+#: ShopOrder.cs
+msgid "1 item"
+msgid_plural "{0} items"
+msgstr[0] "{0} предмет"
+msgstr[1] "{0} предмети"
+msgstr[2] "{0} предметів"
+
+#. {0} = Names(plan.Installed)
+#: ShopOrder.cs
+msgid "Already the best you can use: {0}"
+msgstr "У вас уже найкраще з доступного: {0}"
+
+#. {0} = Names(plan.Owned)
+#: ShopOrder.cs
+msgid "Already owned, not installed: {0}"
+msgstr "Уже куплено, але не встановлено: {0}"
+
+#. {0} = Money(budget)
+#: ShopOrder.cs
+msgid "Operating budget: {0}"
+msgstr "Операційний бюджет: {0}"
+
+#. {0} = Money((long)budget - total)
+#: ShopOrder.cs
+msgid "Left afterwards: {0}"
+msgstr "Залишиться після покупки: {0}"
+
+#. {0} = Money((long)total - budget)
+#: ShopOrder.cs
+msgid "{0} short"
+msgstr "Бракує {0}"
+
+#: ShopOrder.cs
+msgid "Fit to budget"
+msgstr "Вкластися в бюджет"
 
 #: Skips.cs
 msgid "someone"
