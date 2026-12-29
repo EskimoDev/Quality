@@ -2,7 +2,13 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using BepInEx.Configuration;
+using HarmonyLib;
 using QualityLib;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+using static Quality.CardParts;
+using static Quality.TrainingPage;
 
 namespace Quality;
 
@@ -34,6 +40,13 @@ internal static class PlusPlaces
         };
         GameEvents.CareerOpened += New.Clear;
         _switch.SettingChanged += (_, _) => PlusContracts.Run(() => PlusContracts.CountedTo = default); // The next day starts a new count.
+        _switch.SettingChanged += (_, _) => RedrawCards();
+        try
+        {
+            new Harmony($"{Plugin.Id}.places").Patch(AccessTools.Method(typeof(PlayerSquadCard), nameof(PlayerSquadCard.Init)),
+                postfix: new HarmonyMethod(typeof(PlusPlaces), nameof(CardDrawn)));
+        }
+        catch (Exception e) { Plugin.Logger.LogError($"Could not put promised places on the Squad page: {e}"); }
         DayAdvance.After(Plugin.Id, () => PlusContracts.Run(DayDone));
         DayAdvance.Before(Plugin.Id, StopSkip);
         EmailCards.Register(Plugin.Id, Card, DrawCard);
@@ -59,6 +72,50 @@ internal static class PlusPlaces
 
     internal static bool Refuses(ContractOffer offer) =>
         IsOn && PlusContracts.OpenTerms(offer) is { } terms && PlusCharacter.Refuses(terms.Promise.Place, terms.Promise.Expected);
+
+    // The mark on the cards of the Squad page
+
+    /// <summary>The name of the mark on a card. QualityLib's copies of a card leave it out by this name.</summary>
+    private const string CardMark = "Quality card mark";
+
+    /// <summary>The game draws a card again when a switch changes what its mark says.</summary>
+    internal static void RedrawCards()
+    {
+        try
+        {
+            if (MainWindows._instance?._currentWindow?.TryCast<SquadWindow>() is { } squad) squad.Renew();
+        }
+        catch (Exception e) { Plugin.Logger.LogError($"Could not draw the Squad page again: {e}"); }
+    }
+
+    /// <summary>Cards are used again for other players, so each time the old mark goes first.</summary>
+    private static void CardDrawn(PlayerSquadCard __instance, DataPlayer? player)
+    {
+        try
+        {
+            var content = __instance._content.transform;
+            if (content.Find(CardMark) is { } old && old != null) UnityEngine.Object.DestroyImmediate(old.gameObject);
+            if (player == null || !IsOn || !PlusContracts.IsActive || !DataTeam.IsOwnedByUser(player.TeamId ?? "")
+                || PlusContracts.For(player) is not { } terms || ShareOf(terms.Promise.Place) == 0) return;
+
+            // The first line stands level with the role words, inside the card's frame. The maps come below the role words, beside the flag.
+            const float width = 130f, line = 17f, right = 20f, top = 32f;
+            var mark = Fill(content, Color.clear, 0f, 0f, width, 2f * line).Rect;
+            mark.name = CardMark;
+            mark.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            (mark.anchorMin, mark.anchorMax, mark.pivot) = (Vector2.one, Vector2.one, Vector2.one);
+            mark.anchoredPosition = new Vector2(-right, -top);
+
+            var maps = MapsOf(player);
+            var missing = MapsFor(terms.Promise.Place, maps.Of) - maps.Played;
+            var (words, color) = maps.Of == 0 ? (T("no maps yet"), Muted)
+                : missing > 0 ? (T($"{maps.Played} of {maps.Of}, {missing} short"), Mid)
+                : (T($"{maps.Played} of {maps.Of} maps"), Good);
+            OneLine(mark, NameOf(terms.Promise.Place).ToUpper(), 13f, White, 0f, 0f, width, line, TextAlignmentOptions.MidlineRight, bold: true);
+            OneLine(mark, words, 13f, color, 0f, line, width, line, TextAlignmentOptions.MidlineRight);
+        }
+        catch (Exception e) { Plugin.Logger.LogError($"Could not mark a promised place: {e}"); }
+    }
 
     // Counting
 

@@ -172,6 +172,7 @@ internal static class ContractRenewalTests
 
     private static IEnumerable<Wait> Renewals()
     {
+        Set(Mod, "OfferPage", false); // The game's own window.
         var club = GlobalValues.DataTeam;
         var academy = Experiments.Academy();
         var moved = club.GetAllPlayers().Snapshot().Last(p => p.Contract is { IsContract: true } && !ContractEngine.IsContractOfferBlocked(p));

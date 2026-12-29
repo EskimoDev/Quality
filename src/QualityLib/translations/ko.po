@@ -323,6 +323,15 @@ msgstr "{0} 선수에 대한 제안이 종료되었습니다"
 msgid "The contract of {0} ended before the club answered your offer. The offer is closed, and the player is a free agent now."
 msgstr "클럽이 제안에 답하기 전에 {0} 선수의 계약이 끝났습니다. 제안은 종료되었으며, 이 선수는 이제 자유계약 선수입니다."
 
+#: ContinueTooltip.cs
+msgid "the tooltip on Continue"
+msgstr "계속 버튼 툴팁"
+
+#. {0} = more
+#: ContinueTooltip.cs
+msgid "and {0} more"
+msgstr "외 {0}건"
+
 #: ContractForm.cs
 msgid "contract talks on their own page"
 msgstr "전용 페이지의 계약 협상"
@@ -1612,6 +1621,10 @@ msgid "faster Scouting"
 msgstr "스카우팅 속도 향상"
 
 #: Shop.cs
+msgid "turning the shop off"
+msgstr "상점 끄기"
+
+#: Shop.cs
 msgid "free shop"
 msgstr "무료 상점"
 
@@ -1642,6 +1655,20 @@ msgstr "더 좋은 아이템은 잠금 해제되어 있지 않습니다."
 #: ShopCart.cs
 msgid "Best unlocked"
 msgstr "잠금 해제된 최고품"
+
+#: ShopOff.cs
+msgid "Shop turned off"
+msgstr "상점 꺼짐"
+
+#. Explanation under an option
+#: ShopOff.cs
+msgid "The shop is turned off in Quality's settings."
+msgstr "Quality의 설정에서 상점이 꺼져 있습니다."
+
+#. Explanation under an option
+#: ShopOff.cs
+msgid "Nothing you own is lost. It all works again when you turn the shop back on."
+msgstr "가진 것은 하나도 잃지 않습니다. 상점을 다시 켜면 모두 다시 작동합니다."
 
 #: ShopOffer.cs
 msgid "NEW BASECAMP"

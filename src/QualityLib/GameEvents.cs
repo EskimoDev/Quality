@@ -124,6 +124,13 @@ public static class GameEvents
 
     public static bool IsCareerOpen => _open.Club != IntPtr.Zero;
 
+    /// <summary>
+    /// The open career's team list once it is all there, or zero. <see cref="IsCareerOpen"/> stays true while another save loads over it.
+    /// </summary>
+    internal static IntPtr LoadedTeams => IsCareerOpen && !WorldHandover.InProgress
+        && SceneController.Instance?.CurrentState is not (null or GameState.Loading)
+        && DataTeams.List is { } teams && teams.Pointer == _open.Teams ? _open.Teams : default;
+
     /// <summary>Goes up whenever a career is opened or closed.</summary>
     internal static int Career { get; private set; }
 

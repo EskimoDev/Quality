@@ -323,6 +323,15 @@ msgstr "Вашу пропозицію закрито: {0}"
 msgid "The contract of {0} ended before the club answered your offer. The offer is closed, and the player is a free agent now."
 msgstr "Контракт гравця ({0}) закінчився, перш ніж клуб відповів на вашу пропозицію. Пропозицію закрито, і тепер гравець — вільний агент."
 
+#: ContinueTooltip.cs
+msgid "the tooltip on Continue"
+msgstr "підказка «Продовжити»"
+
+#. {0} = more
+#: ContinueTooltip.cs
+msgid "and {0} more"
+msgstr "і ще {0}"
+
 #: ContractForm.cs
 msgid "contract talks on their own page"
 msgstr "переговори щодо контракту на окремій сторінці"
@@ -1624,6 +1633,10 @@ msgid "faster Scouting"
 msgstr "швидший Скаутинг"
 
 #: Shop.cs
+msgid "turning the shop off"
+msgstr "вимикання магазину"
+
+#: Shop.cs
 msgid "free shop"
 msgstr "безкоштовний магазин"
 
@@ -1654,6 +1667,20 @@ msgstr "Нічого кращого поки не доступно."
 #: ShopCart.cs
 msgid "Best unlocked"
 msgstr "Найкраще доступне"
+
+#: ShopOff.cs
+msgid "Shop turned off"
+msgstr "Магазин вимкнено"
+
+#. Explanation under an option
+#: ShopOff.cs
+msgid "The shop is turned off in Quality's settings."
+msgstr "Магазин вимкнено в налаштуваннях Quality."
+
+#. Explanation under an option
+#: ShopOff.cs
+msgid "Nothing you own is lost. It all works again when you turn the shop back on."
+msgstr "Нічого з того, що у вас є, не зникне. Усе знову запрацює, коли ви знову ввімкнете магазин."
 
 #: ShopOffer.cs
 msgid "NEW BASECAMP"

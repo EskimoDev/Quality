@@ -323,6 +323,15 @@ msgstr "你对 {0} 的报价已关闭"
 msgid "The contract of {0} ended before the club answered your offer. The offer is closed, and the player is a free agent now."
 msgstr "{0} 的合同在俱乐部答复你的报价之前已到期。报价已关闭，该选手现在是自由球员。"
 
+#: ContinueTooltip.cs
+msgid "the tooltip on Continue"
+msgstr "“继续”的提示"
+
+#. {0} = more
+#: ContinueTooltip.cs
+msgid "and {0} more"
+msgstr "另有{0}个"
+
 #: ContractForm.cs
 msgid "contract talks on their own page"
 msgstr "独立页面上的合同谈判"
@@ -1612,6 +1621,10 @@ msgid "faster Scouting"
 msgstr "加快“球探”页加载"
 
 #: Shop.cs
+msgid "turning the shop off"
+msgstr "关闭商店"
+
+#: Shop.cs
 msgid "free shop"
 msgstr "商店免费购物"
 
@@ -1642,6 +1655,20 @@ msgstr "没有已解锁的更好商品。"
 #: ShopCart.cs
 msgid "Best unlocked"
 msgstr "已解锁最佳"
+
+#: ShopOff.cs
+msgid "Shop turned off"
+msgstr "商店已关闭"
+
+#. Explanation under an option
+#: ShopOff.cs
+msgid "The shop is turned off in Quality's settings."
+msgstr "商店已在 Quality 的设置中关闭。"
+
+#. Explanation under an option
+#: ShopOff.cs
+msgid "Nothing you own is lost. It all works again when you turn the shop back on."
+msgstr "你拥有的东西都不会丢失。重新开启商店后，它们会再次起作用。"
 
 #: ShopOffer.cs
 msgid "NEW BASECAMP"

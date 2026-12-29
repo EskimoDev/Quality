@@ -19,9 +19,15 @@ public static class MatchPanels
     /// <param name="order">Panels with a lower number come first.</param>
     public static void Add(string modId, Func<bool> isShown, Action<DataMatch, Panel> draw, int order = 0)
     {
-        Plugin.Need(Mark("panels before a match"), typeof(MatchWindowPatch));
+        Plugin.Need(Mark("panels before a match"), typeof(MatchWindowPatch), typeof(MatchOddsPatch));
         All.Add(new(modId, isShown, draw, order));
     }
+
+    /// <summary>
+    /// True while the window before a match shows the odds. The game's VS is higher up then, so there is less room. The panels are drawn again
+    /// each time the odds are shown or hidden, so <c>isShown</c> and <c>draw</c> run more than once for one opening.
+    /// </summary>
+    public static bool ShowsOdds => _match != null && _match._quickMatchWindowCg != null && _match._quickMatchWindowCg.gameObject.activeSelf;
 
     private static RectTransform? _box;
     private static TMP_Text? _versus;
@@ -70,22 +76,42 @@ internal static class MatchWindowPatch
         try
         {
             MatchPanels.Opened(__instance);
-            var window = __instance._holderCg.transform;
-            for (var i = window.childCount - 1; i >= 0; i--)
-                if (window.GetChild(i).name == Mark) UnityEngine.Object.DestroyImmediate(window.GetChild(i).gameObject);
-            if (__instance._currentMatch is not { } match) return;
-            Ui.Font ??= __instance._text1.font;
-
-            var box = Ui.Empty(window, Mark);
-            box.anchorMin = box.anchorMax = new Vector2(0.5f, 0.5f);
-            box.pivot = new Vector2(0.5f, 1f);
-            var panel = new Panel(box, Width);
-            foreach (var entry in MatchPanels.All.OrderBy(e => e.Order))
-                Ui.Safely($"{entry.ModId}'s part of the match window", () => { if (entry.IsShown()) entry.Draw(match, panel); });
-            box.sizeDelta = new Vector2(Width, panel.Height);
-            box.anchoredPosition = new Vector2(0f, Middle - Top);
-            MatchPanels.Follow(box, __instance._vsRt);
+            Draw(__instance);
         }
         catch (Exception e) { Plugin.Logger.LogError($"Could not add to the match window: {e}"); }
+    }
+
+    internal static void Draw(PopupStartDebugMatch shown)
+    {
+        var window = shown._holderCg.transform;
+        // Drawn again for the odds, it is still the same box, so whoever holds on to it still has it.
+        var old = window.Find(Mark);
+        if (shown._currentMatch is not { } match)
+        {
+            if (old != null) UnityEngine.Object.DestroyImmediate(old.gameObject);
+            return;
+        }
+        Ui.Font ??= shown._text1.font;
+
+        var box = old != null ? old.GetComponent<RectTransform>() : Ui.Empty(window, Mark);
+        for (var i = box.childCount - 1; i >= 0; i--) UnityEngine.Object.DestroyImmediate(box.GetChild(i).gameObject);
+        box.anchorMin = box.anchorMax = new Vector2(0.5f, 0.5f);
+        box.pivot = new Vector2(0.5f, 1f);
+        var panel = new Panel(box, Width);
+        foreach (var entry in MatchPanels.All.OrderBy(e => e.Order))
+            Ui.Safely($"{entry.ModId}'s part of the match window", () => { if (entry.IsShown()) entry.Draw(match, panel); });
+        box.sizeDelta = new Vector2(Width, panel.Height);
+        box.anchoredPosition = new Vector2(0f, Middle - Top);
+        MatchPanels.Follow(box, shown._vsRt);
+    }
+}
+
+[HarmonyPatch(typeof(PopupStartDebugMatch), nameof(PopupStartDebugMatch.ClickQuickMatch))]
+internal static class MatchOddsPatch
+{
+    private static void Postfix(PopupStartDebugMatch __instance)
+    {
+        try { MatchWindowPatch.Draw(__instance); }
+        catch (Exception e) { Plugin.Logger.LogError($"Could not draw the match window again: {e}"); }
     }
 }

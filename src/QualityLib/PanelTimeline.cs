@@ -24,6 +24,9 @@ public readonly record struct TimelineBar(DateTime Start, DateTime End)
 
     public Tone Tone { get; init; }
 
+    /// <summary>Draws the bar in a second colour, for time of another kind, such as in another team. A <see cref="Tone"/> goes before it.</summary>
+    public bool Other { get; init; }
+
     /// <summary>Shown while the mouse is over the bar, on as many lines as you like.</summary>
     public string? Tip { get; init; }
 }
@@ -32,7 +35,11 @@ public readonly record struct TimelineBar(DateTime Start, DateTime End)
 /// <param name="Full">A bar without anything special.</param>
 /// <param name="Thin">See <see cref="TimelineBar.Thin"/>.</param>
 /// <param name="Faint">See <see cref="TimelineBar.Faint"/>.</param>
-public sealed record TimelineLegend(string Full = "", string Thin = "", string Faint = "");
+public sealed record TimelineLegend(string Full = "", string Thin = "", string Faint = "")
+{
+    /// <summary>See <see cref="TimelineBar.Other"/>.</summary>
+    public string Other { get; init; } = "";
+}
 
 /// <summary>One row of <see cref="Panel.Timeline(IReadOnlyList{TimelineRow}, DateTime, DateTime)"/>: a picture, a name and any number of bars.</summary>
 /// <param name="Picture">Such as <see cref="Cell.Player"/>. An empty text leaves it out.</param>
@@ -66,7 +73,7 @@ public sealed partial class Panel
 
         // The texts under the mouse come last, so that they are above every row.
         var tips = new List<(RectTransform Reach, string Tip, float Middle, float Top)>();
-        var (hasFull, hasThin, hasFaint) = (false, false, false);
+        var (hasFull, hasThin, hasFaint, hasOther) = (false, false, false, false);
         for (var i = 0; i < rows.Count; i++) DrawRow(rows[i], i);
         var bottom = tall;
         DrawLegend();
@@ -118,9 +125,9 @@ public sealed partial class Panel
                 if (openStart && !openEnd) start = end - wide;
                 start = Mathf.Clamp(start, left, left + width - wide);
 
-                var stay = Ui.Empty(row, "Bar");
+                var stay = Ui.Empty(row, bar.Other ? "Other bar" : "Bar");
                 Ui.Place(stay, start, (line - thick) / 2f, wide, thick);
-                var color = bar.Tone == Tone.Normal ? Look.Bar : Color(bar.Tone);
+                var color = bar.Tone != Tone.Normal ? Color(bar.Tone) : bar.Other ? Look.OtherBar : Look.Bar;
                 if (bar.Faint) color.a *= paler;
                 var pieces = Pieces(bar, start, wide);
                 for (var i = 0; i < pieces.Count; i++)
@@ -139,10 +146,11 @@ public sealed partial class Panel
                     var shape = openStart || openEnd || pieces.Count > 1 || thin ? null! : Look.Box(4);
                     if (size - before - after > 0f) Ui.Place(Ui.Layer(stay, thin ? "Thin" : "Full", shape, color), at + before, y, size - before - after, high);
                     if (closes) Ui.Place(Ui.Layer(stay, "Open end", Look.FadeRight, color), at + size - fade, y, fade, high);
-                    hasThin |= thin;
-                    hasFull |= !thin && !bar.Faint;
+                    hasThin |= thin && !bar.Other;
+                    hasFull |= !thin && !bar.Faint && !bar.Other;
                 }
                 hasFaint |= bar.Faint;
+                hasOther |= bar.Other;
 
                 if (string.IsNullOrEmpty(bar.Tip)) continue;
                 var reach = Ui.Empty(row, "Reach"); // Inside the row, so that a click on it still reaches the row.
@@ -179,11 +187,12 @@ public sealed partial class Panel
             const float foot = 28f, sample = 28f;
             if (legend == null) return;
             var x = left;
-            foreach (var (shown, label, thin, faint) in new[] { (hasFull, legend.Full, false, false), (hasThin, legend.Thin, true, false), (hasFaint, legend.Faint, false, true) })
+            foreach (var (shown, label, thin, faint, other) in new[] { (hasFull, legend.Full, false, false, false), (hasThin, legend.Thin, true, false, false),
+                (hasFaint, legend.Faint, false, true, false), (hasOther, legend.Other, false, false, true) })
             {
                 if (!shown || label == "") continue;
                 var high = thin ? slim : thick;
-                var color = Look.Bar;
+                var color = other ? Look.OtherBar : Look.Bar;
                 if (faint) color.a *= paler;
                 Ui.Place(Ui.Layer(area, "Sample", thin ? null! : Look.Box(4), color), x, tall + (foot - high) / 2f, sample, high);
                 var text = Ui.Text(area, label, 14f, Look.Soft);

@@ -7,6 +7,34 @@ namespace QualityLib;
 /// <summary>The shop, which sells basecamps, gear and furniture.</summary>
 public static class Shop
 {
+    /// <summary>
+    /// Return true to turn the shop off. The club's gear and basecamp stay owned and installed but add nothing, nothing can be bought,
+    /// sold or installed, the Shop and Basecamp pages only say so, and nobody asks for new peripherals or a better office. Chats and
+    /// promises about those two that are still open are dropped without a penalty. The new-career tutorial keeps the shop.
+    /// </summary>
+    public static event Func<bool>? TurnedOff
+    {
+        add
+        {
+            Plugin.Need(Mark("turning the shop off"), OffPatches);
+            _off += value;
+        }
+        remove => _off -= value;
+    }
+    private static Func<bool>? _off;
+    private static readonly Type[] OffPatches =
+    {
+        typeof(GearOffPatch), typeof(ShopClosedPatch), typeof(GearChatPatch), typeof(GearDialogPatch), typeof(GearPromisePatch),
+        typeof(GearWaitingPatch), typeof(GearLoadPatch),
+    };
+
+    /// <summary>
+    /// True while a mod has turned the shop off. Always false during the tutorial, and where the game can't be patched for all of it:
+    /// half of it would drop requests while the gear still counted.
+    /// </summary>
+    public static bool IsOff => _off != null && !GlobalValues.IsTutorial && Plugin.IsAttached(typeof(FramePatch))
+        && Array.TrueForAll(OffPatches, Plugin.IsAttached) && Ask.Any(_off);
+
     /// <summary>Return true to make everything in the shop free.</summary>
     public static event Func<bool>? Free
     {
@@ -30,7 +58,7 @@ public static class Shop
         remove => _best -= value;
     }
     private static Func<bool>? _best;
-    internal static bool ShowBest => _best != null && !GlobalValues.IsTutorial && Ask.Any(_best);
+    internal static bool ShowBest => _best != null && !GlobalValues.IsTutorial && !IsOff && Ask.Any(_best);
 
     /// <summary>Start each shop category on the page with the best unlocked item.</summary>
     public static event Func<bool>? BestPage
@@ -39,7 +67,7 @@ public static class Shop
         remove => _page -= value;
     }
     private static Func<bool>? _page;
-    internal static bool Jump => !GlobalValues.IsTutorial && Ask.Any(_page);
+    internal static bool Jump => !GlobalValues.IsTutorial && !IsOff && Ask.Any(_page);
 
     /// <summary>Tick a better item, basecamps included, when it is added on a shop card. The player can still untick it.</summary>
     public static event Func<bool>? AutoInstall
@@ -48,7 +76,7 @@ public static class Shop
         remove => _auto -= value;
     }
     private static Func<bool>? _auto;
-    internal static bool TickUpgrades => !GlobalValues.IsTutorial && Ask.Any(_auto);
+    internal static bool TickUpgrades => !GlobalValues.IsTutorial && !IsOff && Ask.Any(_auto);
 
     /// <summary>Offer better gear after a new basecamp. Return the setter for the offer's tick, or null to stay off.</summary>
     public static event Func<Action<bool>?>? AfterBasecamp
@@ -57,14 +85,14 @@ public static class Shop
         remove => _offer -= value;
     }
     private static Func<Action<bool>?>? _offer;
-    internal static Action<bool>? Offer => GlobalValues.IsTutorial ? null : Ask.First(_offer, one => one(), (Action<bool>?)null);
+    internal static Action<bool>? Offer => GlobalValues.IsTutorial || IsOff ? null :Ask.First(_offer, one => one(), (Action<bool>?)null);
 
     /// <summary>True while any shortcut is on. The cart is only kept in order then.</summary>
-    internal static bool IsOn => !GlobalValues.IsTutorial && (Ask.Any(_best) || Ask.Any(_page) || Ask.Any(_auto) || Offer != null);
+    internal static bool IsOn => !GlobalValues.IsTutorial && !IsOff && (Ask.Any(_best) || Ask.Any(_page) || Ask.Any(_auto) || Offer != null);
     private static void NeedCart() => Plugin.Need(Mark("shop shortcuts"), typeof(OrderPatch), typeof(CartAddPatch), typeof(ClearCartPatch), typeof(RowTickPatch));
 
     internal static bool IsFree => Ask.Any(_free);
-    internal static bool IsUnlocked => Ask.Any(_unlocked);
+    internal static bool IsUnlocked => !IsOff && Ask.Any(_unlocked);
     internal static bool Buying;
 }
 

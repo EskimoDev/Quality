@@ -364,13 +364,32 @@ internal static partial class PaymentPlans
     }
 
     /// <summary>
-    /// Your own plan in a box, below it the cards, and then why it can't be sent. Each has its place, 224 high together, so nothing moves while the player
-    /// types. A new bid has no cards, so there the reason comes right after the box.
+    /// What all plans take a month now, and with this contract. Null if no plan is running and this contract comes with none. The plan of this contract
+    /// is in <see cref="MonthlyNow"/> already, so it is taken out of "now" and never added.
+    /// </summary>
+    internal static (long Now, long With)? MonthlyWith(ContractOffer? offer, string player, bool isAfterTransfer)
+    {
+        var own = offer == null ? null : PlanOf(offer);
+        var hasRunning = false;
+        PlusContracts.Run(() =>
+        {
+            // An offer in the contract talks has an id of its own.
+            own ??= PlusContracts.Plans.Find(plan => isAfterTransfer ? IsWaiting(plan) && plan.Players[0].Id == player : offer != null && IsTalk(plan, offer));
+            hasRunning = PlusContracts.Plans.Exists(plan => plan.State == PlanState.Running);
+        });
+        if (own == null && !hasRunning) return null;
+        var all = MonthlyNow();
+        return (all - (own?.Monthly ?? 0), all);
+    }
+
+    /// <summary>
+    /// Your own plan in a box, below it the cards, then what all plans take a month, and why it can't be sent. Each has its place, 232 high together, so
+    /// nothing moves while the player types. A new bid has no cards, so there the rest comes right after the box.
     /// </summary>
     /// <param name="warning">The game's own. It is shown while there is no reason.</param>
     internal static void DrawHint(RectTransform into, Deal deal, float width, string warning)
     {
-        const float box = 62f, high = 118f, gap = 8f;
+        const float box = 62f, high = 108f, gap = 6f, below = 4f, line = 18f;
         if (!IsShown(deal) || _draft is not { } draft) return;
         var isCash = draft.Months == 0;
         var (sums, why) = isCash ? (null, null) : (SumsOf(deal, draft), WhyNot(deal, draft));
@@ -397,16 +416,27 @@ internal static partial class PaymentPlans
             for (var i = 0; i < cards.Count; i++) DrawCard(into, deal, cards[i], draft.Picked?.Way == cards[i].Way, i * (wide + gap), y, wide, high);
             if (cards.Count == 0 && sums != null && why == null)
                 OneLine(into, T($"That is at least the {Deal.Money(price)} they want in cash."), 14f, Ink, 0f, y, width, 22f, least: Least).Rect.name = "Enough";
-            y += high + gap;
+            y += high + below;
         }
-        if (why != null) Lines(into, why, 14f, Mid, 0f, y, width, 36f).Rect.name = "Why not";
-        else if (warning != "") Lines(into, warning, 14f, Mid, 0f, y, width, 36f);
+        if (why != null)
+        {
+            Lines(into, why, 14f, Mid, 0f, y, width, 36f).Rect.name = "Why not";
+            return;
+        }
+        if (sums != null)
+        {
+            var month = draft.Standing.Monthly + sums.Monthly;
+            var most = PlanRules.Limit(draft.Standing.Income ?? 0, draft.Standing.Wages);
+            OneLine(into, T($"All plans a month with this one: {Deal.Money(month)}. You can pay at most {Deal.Money(most)}."), 14f, Ink, 0f, y, width, line, least: Least).Rect.name = "Plan month";
+            y += line;
+        }
+        if (warning != "") Lines(into, warning, 14f, Mid, 0f, y, width, 34f);
     }
 
     /// <summary>One way to give the club what it wants. The picked one is marked like the chosen row of a table.</summary>
     private static void DrawCard(RectTransform into, Deal deal, Card card, bool isPicked, float x, float y, float width, float height)
     {
-        const float pad = 8f, row = 17f, button = 30f;
+        const float pad = 8f, row = 16f, button = 30f;
         var room = width - 2f * pad;
         var box = Fill(into, Dim, x, y, width, height).Tooltip(card.Way == Way.Cash ? T("This is their price.") : T($"Worth {Deal.Money(card.Worth)} to them"));
         box.Rect.name = $"Plan {card.Way}";
@@ -419,8 +449,8 @@ internal static partial class PaymentPlans
         DealSides.Short(box.Rect, name, 15f, White, pad, 4f, room, 20f, bold: true);
         var lines = card.Way == Way.Cash ? new[] { T($"{Deal.Money(card.First)} now"), T("nothing later") }
             : new[] { T($"{Deal.Money(card.First)} now"), T($"{card.Months} x {Deal.Money(card.Monthly)}"), T($"Total {Deal.Money(card.Total)}") };
-        for (var i = 0; i < lines.Length; i++) DealSides.Short(box.Rect, lines[i], 14f, Ink, pad, 24f + i * row, room, row);
-        var pick = SmallButton(box.Rect, T("Choose"), () => Pick(deal, card), ButtonColor.Cyan, pad, height - pad - button, button, 14f, Mathf.Min(room, 160f));
+        for (var i = 0; i < lines.Length; i++) DealSides.Short(box.Rect, lines[i], 14f, Ink, pad, 22f + i * row, room, row);
+        var pick = SmallButton(box.Rect, T("Choose"), () => Pick(deal, card), ButtonColor.Cyan, pad, height - 6f - button, button, 14f, Mathf.Min(room, 160f));
         if (isPicked) pick.Enabled = false;
     }
 

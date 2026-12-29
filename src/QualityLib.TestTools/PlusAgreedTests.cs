@@ -97,7 +97,7 @@ internal static class PlusAgreedTests
     private static object? Bid(DataPlayer player) => Ask("PlusClauses", "BidFor", player);
 
     /// <summary>Gives terms that aren't in use yet a sum.</summary>
-    private static void Put(object terms, string name, int amount)
+    internal static void Put(object terms, string name, int amount)
     {
         var property = terms.GetType().GetProperty(name)!;
         property.SetValue(terms, Activator.CreateInstance(property.PropertyType, amount, 0d));

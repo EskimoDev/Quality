@@ -8,9 +8,9 @@ namespace Quality;
 internal static partial class PersonCharacter
 {
     private enum Cause { Promise, Bench, Rank, Bid, Request, Role, Mate }
-    private enum Stage { Waiting, Notice, Remedy, Final, Price, Keep, Start }
+    private enum Stage { Waiting, Notice, Remedy, Final, Price, Keep, Start, Academy } // Saved as numbers, so new ones go last.
 
-    private sealed class Matter
+    private sealed class Matter : Question
     {
         public string Id { get; set; } = "";
         public Cause Cause { get; set; }
@@ -37,16 +37,14 @@ internal static partial class PersonCharacter
         public string Accepted { get; set; } = "";
         public string Loan { get; set; } = "";
         public string Renewal { get; set; } = "";
-        public string Subject { get; set; } = "";
         /// <summary>The day a start was promised to settle it, or 0.</summary>
         public int Started { get; set; }
         /// <summary>With nothing final, the eight weeks are over and the longer time runs.</summary>
         public bool Longer { get; set; }
-        public int Sent { get; set; }
-        public long SentTicks { get; set; }
-        public bool Stop { get; set; }
         public bool Paid { get; set; }
         public bool Rewarded { get; set; }
+
+        internal override void Open() => OpenLetter(this);
 
         internal bool Valid => !string.IsNullOrEmpty(Id) && Enum.IsDefined(Cause) && Enum.IsDefined(State)
             && Enum.IsDefined(Place) && Row is >= 0 and <= 3 && Began > 0 && Until >= Began

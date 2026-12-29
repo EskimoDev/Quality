@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using HarmonyLib;
 using UnityEngine;
 using UnityEngine.UI;
@@ -23,6 +24,12 @@ public enum GamePart
     PlayerAttributes,
     /// <summary>The empty space below Wage history on the Contract tab of a player's page, 913 by 233. The game's own tab stays visible.</summary>
     PlayerContract,
+    /// <summary>
+    /// The empty space right of the Contract box on the Contract tab of a player's page, 440 wide, from the top of the box's heading to the bottom
+    /// of the box. If the window has less room, everything gets smaller. The game's own tab stays visible. It is drawn each time the tab opens,
+    /// because terms can change on other pages.
+    /// </summary>
+    PlayerContractBeside,
 }
 
 /// <summary>A part of a game page while a mod fills it.</summary>
@@ -71,6 +78,7 @@ public static class GameParts
         internal FilledPart? Part;
         internal (IntPtr Player, (long Day, int Career, int Changes, int Watched) Now, string Language) DrawnFor;
         internal Vector2 Size;
+        internal readonly PageSize Resized = new(); // While it is open.
         internal bool Stale, Unfinished; // Unfinished if more was still being read.
 
         internal TrainingWindow? Training;
@@ -83,18 +91,18 @@ public static class GameParts
 
     internal static readonly List<FilledPart> All = new();
     private static readonly Dictionary<GamePart, Place> Places = new();
-    private static (GamePart Part, IntPtr Player)? _open;
-    private static FilledPart? _shown;
-    private static readonly PageSize Size = new(); // Of the open one.
-    private static bool _changed; // An option may have, so ask again whether Statistics will be covered. The game wants to know before it opens.
+    // The Contract tab has two parts, so several can be open.
+    private static readonly Dictionary<GamePart, IntPtr> _open = new(); // With the player each one is about.
+    private static readonly HashSet<GamePart> _shown = new(); // Those of them that a mod fills.
+    private static int _changed; // An option may have, so ask again whether Statistics will be covered. The game wants to know before it opens.
 
     /// <summary>
     /// Fills a part of a game page. Call it when your mod loads. It is drawn when the page or tab opens for the first time, for another player,
     /// after each day, match and signing, and when more has been read of what it shows. If none of that happened since, it is still there when the
-    /// player comes back. Only <see cref="GamePart.Training"/> is drawn each time it opens. If it shows anything else that can change, call
+    /// player comes back. Only <see cref="GamePart.Training"/> and <see cref="GamePart.PlayerContractBeside"/> are drawn each time they open. If it shows anything else that can change, call
     /// <see cref="FilledPart.Refresh"/> then.
     /// </summary>
-    /// <param name="isShown">Return false to leave the game's own there. Call <see cref="Refresh"/> after an option behind it changes. If several mods fill the same part, the first one that says true does.</param>
+    /// <param name="isShown">Return false to leave the game's own there. Call <see cref="Refresh()"/> after an option behind it changes. If several mods fill the same part, the first one that says true does.</param>
     /// <param name="draw">Fills the part. If it throws, the game's own comes back.</param>
     public static void Fill(string modId, GamePart part, Func<bool> isShown, Action<FilledPart, Panel> draw)
     {
@@ -106,11 +114,7 @@ public static class GameParts
     }
 
     /// <summary>Draws every part again, or gives it back to the game, after an option changed: the open one on the next frame, the others when they open.</summary>
-    public static void Refresh()
-    {
-        foreach (var place in Places.Values) place.Stale = true;
-        _changed = true;
-    }
+    public static void Refresh() => Interlocked.Exchange(ref _changed, 1);
 
     internal static void Refresh(GamePart part)
     {
@@ -120,15 +124,17 @@ public static class GameParts
     /// <summary>More has been read. A part that isn't on screen and was waiting for it is drawn again when it opens.</summary>
     internal static void ReadMore()
     {
-        if (_open is { } open) Refresh(open.Part);
+        foreach (var part in _open.Keys) Refresh(part);
     }
 
-    internal static bool IsShown => _shown != null && GamePages.IsOpen;
+    internal static bool IsShown => _shown.Count > 0 && GamePages.IsOpen;
 
     internal static void Forget()
     {
         Places.Clear();
-        (_open, _shown, _changed) = (null, null, true);
+        _open.Clear();
+        _shown.Clear();
+        Refresh();
         foreach (var part in All) part.Player = null;
     }
 
@@ -137,60 +143,79 @@ public static class GameParts
         if (All.Count == 0) return;
         // While a career closes or loads, its pages can still be there for some frames, but the club is gone. Nothing can be drawn then.
         var shown = GamePages.IsOpen && GlobalValues.DataTeam != null ? Open() : null;
-        if (_changed && GamePages.IsOpen)
+        if (GamePages.IsOpen && Interlocked.Exchange(ref _changed, 0) != 0)
         {
-            _changed = false;
+            foreach (var place in Places.Values) place.Stale = true;
             CoveredLists.Covered = Wanted(GamePart.Statistics) != null;
             CoveredHistory.Covered = Wanted(GamePart.PlayerStatistics) != null;
         }
         CoveredLists.Tick(shown?.Part == GamePart.Statistics);
         MakeAhead();
-        if (shown is not { } open || All.All(p => p.Part != open.Part))
+        var beside = shown?.Part == GamePart.PlayerContract;
+        foreach (var gone in _open.Keys.Where(k => k != shown?.Part && !(beside && k == GamePart.PlayerContractBeside)).ToList()) Close(gone);
+        if (shown is not { } open) return;
+        Tick(open.Part, open.Window, open.Player);
+        if (beside) Tick(GamePart.PlayerContractBeside, open.Window, open.Player);
+    }
+
+    private static void Close(GamePart part)
+    {
+        _open.Remove(part);
+        _shown.Remove(part);
+    }
+
+    /// <summary>One part of the open page.</summary>
+    private static void Tick(GamePart at, RectTransform window, DataPlayer? player)
+    {
+        if (All.All(p => p.Part != at)) return;
+        var now = player?.Pointer ?? IntPtr.Zero;
+        var isNew = !Places.TryGetValue(at, out var place) || place.Window != window;
+        var opened = isNew || !_open.TryGetValue(at, out var before) || before != now;
+        if (isNew)
         {
-            (_open, _shown) = (null, null);
-            return;
-        }
-        var now = (open.Part, open.Player?.Pointer ?? IntPtr.Zero);
-        var opened = _open != now;
-        if (!Places.TryGetValue(open.Part, out var place) || place.Window != open.Window)
-        {
-            Places[open.Part] = place = new() { Window = open.Window, Tab = open.Window.GetComponent<PlayerStatsView>() };
-            if (open.Part == GamePart.Training && open.Window.GetComponent<TrainingWindow>() is { } training) (place.Training, place.GameTab) = (training, training._trainingType);
+            if (place != null) Restore(place);
+            Places[at] = place = new() { Window = window, Tab = window.GetComponent<PlayerStatsView>() };
+            if (at == GamePart.Training && window.GetComponent<TrainingWindow>() is { } training) (place.Training, place.GameTab) = (training, training._trainingType);
         }
         // The buttons for the game's tabs are hidden, so if this changes, something else has sent the player there.
-        if (place.Training != null && place.Training._trainingType is var tab && tab != place.GameTab) (place.GameTab, place.AskedFor, place.Stale) = (tab, tab, true);
-        if (Size.HasChanged(open.Window, opened)) place.Stale = true;
-        var drawnFor = (now.Item2, ModPages.Now, Translations.Language);
+        if (place!.Training != null && place.Training._trainingType is var tab && tab != place.GameTab) (place.GameTab, place.AskedFor, place.Stale) = (tab, tab, true);
+        if (place.Resized.HasChanged(window, opened || isNew)) place.Stale = true;
+        var drawnFor = (now, ModPages.Now, Translations.Language);
         var changed = place.Stale || drawnFor != place.DrawnFor;
         if (!opened && (Skips.IsSkipping || !changed)) return;
 
-        var part = Wanted(open.Part);
-        Cover(open.Part, part != null);
-        // Roles, picks and bans are changed on other pages, so Training is drawn whenever it opens.
-        var isKept = open.Part != GamePart.Training && !changed && !place.Unfinished && part != null && place.Part == part && place.Root != null && place.Size == open.Window.rect.size;
-        (_open, _shown) = (now, part);
+        var part = Wanted(at);
+        Cover(at, part != null);
+        // Roles, picks and bans are changed on other pages, so Training is drawn whenever it opens. So are the terms beside the Contract box.
+        var isKept = at is not (GamePart.Training or GamePart.PlayerContractBeside) && !changed && !place.Unfinished && part != null && place.Part == part && place.Root != null
+            && place.Size == window.rect.size;
+        _open[at] = now;
+        if (part == null) _shown.Remove(at);
+        else _shown.Add(at);
         (place.Stale, place.DrawnFor) = (false, drawnFor);
         if (part == null) { Restore(place); return; }
-        (part.Player, part.AskedFor, place.AskedFor) = (open.Player, place.AskedFor, null);
+        (part.Player, part.AskedFor, place.AskedFor) = (player, place.AskedFor, null);
         if (isKept)
         {
-            if (open.Part is not (GamePart.PlayerAttributes or GamePart.PlayerContract)) Hide(place, open.Window); // The game can have added something.
+            if (CoversTab(at)) Hide(place, window); // The game can have added something.
             return;
         }
         try
         {
             ModPages.GetReady();
             Draw(part, place, keepScroll: !opened);
-            (place.Part, place.Size, place.Unfinished) = (part, open.Window.rect.size, ModPages.IsReading);
+            (place.Part, place.Size, place.Unfinished) = (part, window.rect.size, ModPages.IsReading);
         }
         catch (Exception e)
         {
             Plugin.Logger.LogError($"{part.ModId}: its part of {part.Part} failed: {e}");
-            _shown = null;
-            Cover(open.Part, false);
+            _shown.Remove(at);
+            Cover(at, false);
             Restore(place);
         }
     }
+
+    private static bool CoversTab(GamePart part) => part is not (GamePart.PlayerAttributes or GamePart.PlayerContract or GamePart.PlayerContractBeside);
 
     // The game's own interface parts in the filters, tabs, lists and buttons of these pages. The first copy of each takes the longest.
     private static readonly Action<RectTransform>[] Copies =
@@ -268,7 +293,23 @@ public static class GameParts
             place.Content = ModPages.Fill(root, new Vector2(913f, part.Height), panel => part.Draw(part, panel));
             return;
         }
-        Hide(place, window);
+        if (part.Part == GamePart.PlayerContractBeside)
+        {
+            // The box is three above any of its values: value, "Container", row, box.
+            var box = window.GetComponent<UserContractWindow>()._typeContract.transform.parent.parent.parent.Cast<RectTransform>();
+            Vector3 In(RectTransform from, float x, float y) => window.InverseTransformPoint(from.TransformPoint(new Vector3(x, y)));
+            var corner = In(box, box.rect.xMin, box.rect.yMax);
+            var heading = box.parent.Find("Title_v2")?.TryCast<RectTransform>();
+            var top = heading != null ? In(heading, heading.rect.xMin, heading.rect.yMax).y : corner.y + 42f;
+            var (x, height) = (corner.x + 473f, top - In(box, box.rect.xMin, box.rect.yMin).y);
+            var width = Mathf.Min(440f, window.rect.xMax - x);
+            if (width <= 0 || height <= 0) { Restore(place); return; }
+            Ui.Place(root, x - window.rect.xMin, window.rect.yMax - top, width, height);
+            part.Height = height;
+            place.Content = ModPages.Fill(root, new Vector2(440f, height), panel => part.Draw(part, panel));
+            return;
+        }
+        if (CoversTab(part.Part)) Hide(place, window);
         place.HasOverview = false;
         if (part.Part == GamePart.Statistics)
         {

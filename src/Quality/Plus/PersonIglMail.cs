@@ -33,20 +33,27 @@ internal static partial class PersonCharacter
         }));
     }
 
+    private static IEnumerable<Swap> LettersDue(List<Swap> news) => news.Where(c => c is { Letter: Reply.Open, Subject: "" });
+
+    private static IEnumerable<Broke> BreaksDue(Sections sections) => (sections.Break?.List ?? new())
+        .Where(b => b.Subject == "" && b.Day == Today - 1 && Refusal(b) != "" && IsOwn(b.Person));
+
+    private static Accord? ReminderDue(Sections sections) =>
+        sections.Talk?.Agreement is { Subject: "" } deal && deal.From == Today ? deal : null;
+
     /// <summary>Runs once the day is settled, and again after loading. Everything has a mark, so it comes once.</summary>
     private static void Announce(Sections sections)
     {
         if (Cheats.Loyal) return;
         var news = JustSettled(sections.Change);
-        foreach (var change in news.Where(c => c is { Letter: Reply.Open, Subject: "" })) SendLetter(change);
+        foreach (var change in LettersDue(news)) SendLetter(change);
         var lists = news.Where(c => !c.Shown && IsSeen(c)).ToList();
         foreach (var change in lists) change.Stop = true;
         if (lists.Count > 0) WaitForPage();
 
-        foreach (var broke in sections.Break?.List.Where(b => b.Subject == "" && b.Day == Today - 1).ToList() ?? new())
-            if (Refusal(broke) != "" && DataPlayers.Get(broke.Person) is { } player && Own(player)) SendBreak(broke, player);
+        foreach (var broke in BreaksDue(sections).ToList()) SendBreak(broke, DataPlayers.Get(broke.Person));
 
-        if (sections.Talk?.Agreement is { Subject: "" } deal && deal.From == Today && DataPlayers.Get(deal.Old) is { } old && DataPlayers.Get(deal.New) is { } next)
+        if (ReminderDue(sections) is { } deal && DataPlayers.Get(deal.Old) is { } old && DataPlayers.Get(deal.New) is { } next)
         {
             deal.Subject = Visible(old.Id) ? T($"{old.Nick}: ready to hand over") : T("IGL change");
             deal.SentTicks = Emails.Send(deal.Subject, T($"{next.Nick} can take over from today. The agreement holds until {Date(deal.Until):d MMMM yyyy}."),
@@ -57,7 +64,8 @@ internal static partial class PersonCharacter
 
     // The list
 
-    private static bool IsSeen(Swap change) => change.Losses.Any(l => Visible(l.Id) && DataPlayers.Get(l.Id) != null);
+    private static bool IsSeen(Swap change) => change.Losses.Any(l => Visible(l.Id) && DataPlayers.Get(l.Id) != null)
+        || SpeakerOf(change) is { } speaker && Visible(speaker.Id);
 
     /// <summary>The page the player is on now, or Home, whichever is free first. The day may not be over yet.</summary>
     private static void WaitForPage()

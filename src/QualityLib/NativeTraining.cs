@@ -131,21 +131,25 @@ public static partial class NativeUi
     }
 
     /// <summary>
-    /// The face of a player or member of staff in a square, for a row in a table. A right-click opens the game's menu on this person. A left
+    /// The face of a player or member of staff in a square, for a row in a table. The photo of a player or coach is enlarged, as it shows them down
+    /// to the waist. That of other staff is shown whole, as it often shows only the head. A right-click opens the game's menu on this person. A left
     /// click still goes to the row.
     /// </summary>
     /// <param name="width">How far to the right the right-click works, such as over the name beside it.</param>
     public static NativePart Face(Transform into, DataUser person, float side, float width = 0f)
     {
-        var kind = person.TryCast<DataStaff>() != null ? ImageLoaderType.STAFF : ImageLoaderType.PLAYER;
+        var staff = person.TryCast<DataStaff>();
+        var kind = staff != null ? ImageLoaderType.STAFF : ImageLoaderType.PLAYER;
         var rect = Ui.Empty(into, "Face");
         Native.Size(rect, Mathf.Max(side, width), side);
         var frame = Ui.Empty(rect, "Picture");
         Ui.Place(frame, 0f, 0f, side, side);
         frame.gameObject.AddComponent<RectMask2D>();
         var photo = Ui.Empty(frame, "Photo");
-        Ui.Place(photo, -side * 0.6f, 0f, side * 2.2f, side * 2.2f); // Photos show people down to the waist.
-        Show(photo.gameObject.AddComponent<Image>(), kind, person.Id, null);
+        // A coach's photo shows the jersey down to the waist, like a player's.
+        var zoom = staff == null || staff.Role == StaffRole.Coach ? 2.2f : 1f;
+        Ui.Place(photo, side * (1f - zoom) / 2f, 0f, side * zoom, side * zoom);
+        Show(photo.gameObject.AddComponent<Image>(), kind, person.Id, null); // It keeps the photo's shape.
         // The game's menu looks for a picture of someone below the mouse. This one is the same, but see-through.
         var catcher = Ui.Empty(rect, "Person");
         Ui.Fill(catcher, 0f);

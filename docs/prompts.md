@@ -101,6 +101,15 @@ Also available: `Money.Unallocated`, `Money.Allocate(budget)`, `Money.CanAfford(
 
 `Money.Allocate` returns the amount moved. Anything above the budget limit of $2,147,483,647 stays unallocated.
 
+## Say why Continue is greyed out
+
+```csharp
+ContinueTooltip.Register(Id, () => Chats.Waiting.Any(c => c.Subject == DialogSubject.vacation)
+    ? new[] { "A vacation request is left to you" } : Array.Empty<string>());
+```
+
+The lines go below the game's tooltip on Continue and skip while they are greyed out. At most four are shown, then how many more there are. The rule runs each time the tooltip is shown, so it must only read. `Chats.Waiting` gives the question of every open chat.
+
 ## Before and after each day
 
 ```csharp

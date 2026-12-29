@@ -215,7 +215,8 @@ panel.Timeline(new[]
 - `Timeline` draws a row for each person or thing, with a picture and a name on the left and a line at each new year. The two dates at the end are the left and right side. Bars are cut off there.
 - `OpenStart` and `OpenEnd` let a bar fade out where a date isn't known. `Faint` makes it paler, for dates that are less exact. `Tone` changes its colour.
 - `Thin` lists the times in which the bar is only a thin line in the middle of the row. Each one, and what is between them, stays at least 4 pixels wide unless the bar is too short for that. It works together with the others.
-- `TimelineLegend` adds a line below the bars with your words for full, thin and paler bars, in the normal colour. It lists only what is drawn. Leave it out for no legend.
+- `Other` draws a bar in a second colour, for time of another kind. The Roster tab uses it for time in the academy.
+- `TimelineLegend` adds a line below the bars with your words for full, thin and paler bars, in the normal colour, and with `Other` for bars in the second one. It lists only what is drawn. Leave it out for no legend.
 - `Tip` is your text under the mouse, on as many lines as you like. `OnClick` works on the whole row.
 - About twenty rows fit. It needs the width of a [page](stats#a-page-of-your-own), and is too wide for Home.
 
@@ -429,7 +430,7 @@ Messages.Show("Three players are out of contract soon.", 8f, "Show me", ShowRepo
 
 Messages appear in the bottom right corner. They go away by themselves, when clicked, and when the player moves on: to the next day, another page or window, or a match. One that you show while a skip is going on goes when the skip carries on to another day. The button is optional.
 
-For a message that must stay its full time, give all five arguments: `Messages.Show("Saved.", 8f, null, null, stay: true)`.
+For a message that must stay its full time, give all five arguments: `Messages.Show("Saved.", 8f, null, null, stay: true)`. For one that is only true for a while, give a check instead: `Messages.Show("A bid waits.", 20f, null, null, () => bidWaits)`. It then also stays when the player moves on, but goes as soon as the check says false. The check runs every frame, so keep it cheap.
 
 You can call this from any thread, and more than four messages at once wait their turn.
 

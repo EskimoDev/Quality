@@ -10,11 +10,21 @@ internal static partial class PersonCharacter
 {
     private const string Card = "person-date";
 
+    private abstract class Question
+    {
+        public string Subject { get; set; } = "";
+        public int Sent { get; set; }
+        public long SentTicks { get; set; }
+        public bool Stop { get; set; }
+        internal abstract void Open();
+    }
+
     private static void AttachMail()
     {
         AttachIglMail();
+        EmailCards.Register(Plugin.Id, WordCard, DrawWordLetter);
         EmailCards.Register(Plugin.Id, Card, DrawLetter);
-        EmailCards.RegisterQuestion(Plugin.Id, Card, card => { lock (Gate) return Questions().Any(m => Key(m) == card.Data && Matches(card.Email, m)); });
+        EmailCards.RegisterQuestion(Plugin.Id, Card, card => { lock (Gate) return Questions().OfType<Matter>().Any(m => Key(m) == card.Data && Matches(card.Email, m)); });
         DayAdvance.Before(Plugin.Id, day => Change(_ =>
         {
             var letters = Questions();
@@ -33,7 +43,7 @@ internal static partial class PersonCharacter
                 {
                     if (IglQuestions().Contains(changes[0])) OpenIglQuestion(changes[0]);
                 }
-                else if (Questions().Contains(letters[0])) OpenLetter(letters[0]);
+                else if (Questions().Contains(letters[0])) letters[0].Open();
             });
         }));
     }
@@ -52,10 +62,20 @@ internal static partial class PersonCharacter
     }
 
     // Someone released today is still in the record until the day is over.
-    private static List<Matter> Questions()
+    private static List<Question> Questions()
     {
-        lock (Gate) return Current?.Clubs.GetValueOrDefault(GlobalValues.TeamId)?.Members.Keys.Select(id => Live(id) is { } m && Asks(m)
-            && DataPlayers.Get(id) is { } p && DataTeam.IsOwnedByUser(p.TeamId) && !InTalks(p, m) ? m : null).OfType<Matter>().ToList() ?? new();
+        lock (Gate)
+        {
+            if (Current is not { } book) return new();
+            var list = book.Clubs.GetValueOrDefault(GlobalValues.TeamId)?.Members.Keys.Select(id => Live(id) is { } m && Asks(m)
+                && DataPlayers.Get(id) is { } p && DataTeam.IsOwnedByUser(p.TeamId) && !InTalks(p, m) ? m : null).OfType<Question>().ToList() ?? new();
+            WithPart(book, RequestName, _ => list.AddRange(RequestQuestions()));
+            WithPart(book, DuoName, _ => list.AddRange(DuoQuestions()));
+            WithPart(book, MoveName, _ => list.AddRange(MoveQuestions()));
+            WithPart(book, AcademyName, _ => list.AddRange(AcademyQuestions()));
+            WithPart(book, RivalName, _ => list.AddRange(RivalQuestions()));
+            return list;
+        }
     }
 
     // The game sends no email about an offer that goes out, so nothing else would count the questions again.
@@ -66,7 +86,7 @@ internal static partial class PersonCharacter
 
     internal static bool Visible(string id) => PersonSettings.Texts.Value && !Hidden(id);
 
-    private static string Event(Matter m) => m.Cause switch
+    private static string Event(Matter m) => OwnNotice(m)?.Event ?? m.Cause switch
     {
         Cause.Promise when m.Maps == 0 => T("A promised starting place"), // Someone stepped back for a player who has left.
         Cause.Promise when m.Place == PlusPlace.Starter => T($"Starting place not given: {m.Played} of {m.Maps} maps, {m.Required} promised"),
@@ -88,7 +108,7 @@ internal static partial class PersonCharacter
         _ => PersonPage.Missed(p.Id)
     };
 
-    private static string Happened(Matter m) => m.Cause switch
+    private static string Happened(Matter m) => OwnNotice(m)?.Happened ?? m.Cause switch
     {
         Cause.Promise when m.Maps == 0 => T("The agreement was a starting place, and I don't have one."),
         Cause.Promise when m.Place == PlusPlace.Starter => T($"The agreement was a starting place. I could have played {m.Maps} maps, and I played {m.Played}. It should be {m.Required}."),
@@ -140,17 +160,17 @@ internal static partial class PersonCharacter
         m.Subject = m.Row == 0 ? T($"{p.Nick}: let's settle this by {Date(m.Until):d MMMM yyyy}")
             : T($"{p.Nick}: the deadline passed on {Date(deadline):d MMMM yyyy}");
         (m.Sent, m.SentTicks) = (Today, 0); // The game counts the new one before Send returns.
-        var body = Visible(p.Id) ? Happened(m) + "\n\n" + Consequences(p, m) : HiddenNotice(m);
+        var body = Visible(p.Id) && m is not { Cause: Cause.Bench, Maps: 0 } ? Happened(m) + "\n\n" + Consequences(p, m) : HiddenNotice(m);
         var mail = EmailCards.Send(Plugin.Id, Card, Key(m), m.Subject, body + "\n\n" + Emails.Link(p), EmailAuthorFactory.Create(p));
         m.SentTicks = mail.Date.Ticks;
         m.Stop = true;
     }
 
     // EmailCards distinguishes even identical subjects on the same day. Older saves kept just the day.
-    private static bool Matches(DataEmail e, Matter m) => e.Subject == m.Subject &&
+    private static bool Matches(DataEmail e, Question m) => e.Subject == m.Subject &&
         (m.SentTicks != 0 ? e.Date.Ticks == m.SentTicks : e.Date.Date.Ticks == Date(m.Sent).Ticks);
 
-    private static DataEmail? LetterOf(Matter m) => DataEmails.Emails.Snapshot().LastOrDefault(e => e != null && Matches(e, m));
+    private static DataEmail? LetterOf(Question m) => DataEmails.Emails.Snapshot().LastOrDefault(e => e != null && Matches(e, m));
 
     /// <summary>The answers are on the letter's card, so a letter that was deleted is sent again.</summary>
     private static void OpenLetter(Matter m)
@@ -177,8 +197,9 @@ internal static partial class PersonCharacter
         {
             var matters = Current?.Clubs.GetValueOrDefault(GlobalValues.TeamId)?.Members.Keys.Select(Live).Where(m => m != null).ToList() ?? new();
             var changes = OpenIglLetters().ToHashSet();
-            return matters.Count + changes.Count == 0 ? new() : DataEmails.Emails.Snapshot()
-                .Where(e => e != null && (matters.Any(m => Matches(e, m!)) || changes.Contains((e.Subject, e.Date.Ticks)))).Select(e => e.Pointer).ToHashSet();
+            var questions = Questions(); // Those of the other parts too.
+            return matters.Count + changes.Count + questions.Count == 0 ? new() : DataEmails.Emails.Snapshot()
+                .Where(e => e != null && (matters.Any(m => Matches(e, m!)) || questions.Any(q => Matches(e, q)) || changes.Contains((e.Subject, e.Date.Ticks)))).Select(e => e.Pointer).ToHashSet();
         }
     }
 
@@ -189,7 +210,7 @@ internal static partial class PersonCharacter
         {
             if (Current?.Clubs.GetValueOrDefault(GlobalValues.TeamId) is not { } club) return list;
             foreach (var (id, person) in club.Members)
-                if (Visible(id) && Live(id) is { State: Stage.Notice or Stage.Remedy or Stage.Start or Stage.Price or Stage.Keep } m
+                if (Visible(id) && Live(id) is { State: Stage.Notice or Stage.Remedy or Stage.Start or Stage.Price or Stage.Keep or Stage.Academy } m
                     && DataPlayers.Get(id) is { } player)
                     list.Add((player, m.State == Stage.Notice ? T("let's settle this") : m.State == Stage.Remedy ? T("the deadline passed") : T("Agreed terms"),
                         Date(m.Until), () => OpenLetter(m)));
@@ -221,6 +242,7 @@ internal static partial class PersonCharacter
                 Stage.Price => T($"Agree a price: ${m.Price:N0}"),
                 Stage.Keep => DataPlayers.Get(m.Mate)?.Nick ?? T("Starter"),
                 Stage.Start => T("Starter"),
+                Stage.Academy => T("Academy"),
                 _ => Event(m)
             };
             var detail = m.Clause > 0 && m.State is Stage.Final or Stage.Remedy or Stage.Start
@@ -245,7 +267,7 @@ internal static partial class PersonCharacter
                 if (wage == p.Salary) Choose(p, key, choice, other, price);
             }, () => true);
         }
-        Add(Choice.Rotate, T("Rotation"));
+        if (m.Cause != Cause.Bench) Add(Choice.Rotate, T("Rotation")); // The letter has it already.
         Add(Choice.Price, T($"${price:N0} until {Date(Today + AgreementDays):d MMMM yyyy}."));
         if (PlusCharacter.ToKeep(p) is { } mate)
             Add(Choice.Keep, T($"{mate.Nick} until {Date(Today + AgreementDays):d MMMM yyyy}."), mate.Id);
@@ -266,8 +288,10 @@ internal static partial class PersonCharacter
         };
     }
 
-    private static string Agreement(Matter m) => m.State switch
+    private static string Agreement(DataPlayer p, Matter m) => m.State switch
     {
+        Stage.Academy => PlacesRest ? T("Agreed: a move to the academy.")
+            : T($"Agreed: the academy. Called up before {Date(m.Until):d MMMM yyyy}, {p.Nick} gets the rotation."),
         Stage.Price => T($"Agreed: a price of ${m.Price:N0} until {Date(m.Until):d MMMM yyyy}."),
         Stage.Keep => T($"Agreed: {DataPlayers.Get(m.Mate)?.Nick} stays until {Date(m.Until):d MMMM yyyy}."),
         _ when m.Place == PlusPlace.Rotation && m.State != Stage.Start => T($"Agreed: rotation, checked on {Date(m.Until):d MMMM yyyy}."),
@@ -308,13 +332,18 @@ internal static partial class PersonCharacter
             }
             var key = Key(m);
             card.HidesLetter = !Visible(id);
-            if (m.State is Stage.Price or Stage.Keep or Stage.Start)
+            if (m.State is Stage.Price or Stage.Keep or Stage.Start or Stage.Academy)
             {
-                panel.Note(Agreement(m));
+                panel.Note(Agreement(p, m));
                 return;
             }
-            if (card.HidesLetter) panel.Note(HiddenNotice(m));
-            if (m.Answer == nameof(Choice.Maps)) panel.Note(Agreement(m));
+            if (OwnNotice(m) is { } own)
+            {
+                card.HidesLetter = true;
+                panel.Note(Visible(id) ? own.Happened + "\n\n" + Consequences(p, m) : HiddenNotice(m));
+            }
+            else if (card.HidesLetter) panel.Note(HiddenNotice(m));
+            if (m.Answer == nameof(Choice.Maps)) panel.Note(Agreement(p, m));
             if (m.Answer == nameof(Choice.Leave)) panel.Note(m.Row == 3 ? T($"Agreed: the contract ends on {LoanWatch.DateOf(p.Contract.EndDate):d MMMM yyyy}.") : NotNow);
             var wage = p.Salary;
             var price = p.TransferCost;
@@ -356,9 +385,19 @@ internal static partial class PersonCharacter
                     Button(Choice.Keep, mate == null ? T("Keep a team-mate") : T($"{mate.Nick} stays"),
                         mate == null ? T("No team-mate is available.") : cost + T($"Not sold until {until:d MMMM yyyy}."), ButtonColor.Yellow, mate?.Id ?? "");
                 }
+                // Too little playing time has two answers of its own. A refused one says why.
+                if (m.Cause == Cause.Bench && m.Row != 3)
+                {
+                    if (!PlacesRest)
+                        Own(Choice.Rotate, T("Rotation"), m.Row == 1 ? T($"${wage:N0} now. Then {PlusNumbers.RotationMaps}% of the maps.")
+                            : T($"{PlusNumbers.RotationMaps}% of the maps. Nothing to pay."));
+                    if (ShowsAcademy(p))
+                        Own(Choice.Academy, T("Move to the academy"), cost + (PlacesRest ? T("Moves today, same wage.")
+                            : T($"Moves today, same wage. Called up within {PlusNumbers.CountedDays / Week} weeks: {PlusNumbers.RotationMaps}% of the maps.")));
+                }
                 if (m.Row != 3 && (aim == 0 || m.Row == 1 && aim < 0)) Price(Choice.Terms);
                 else if (m.Row == 3 || aim < 0) Price(Choice.Price);
-                else if (m.Row == 1) Rotate(ButtonColor.Green);
+                else if (m.Row == 1 && m.Cause != Cause.Bench) Rotate(ButtonColor.Green);
                 else
                 {
                     var loan = StarterLoan(p);
@@ -366,6 +405,9 @@ internal static partial class PersonCharacter
                         ButtonColor.Green, loan?.Offer.Id ?? "");
                 }
             }
+
+            void Own(Choice choice, string label, string detail) =>
+                Button(choice, label, WhyRefused(p, m, choice) ?? detail, ButtonColor.Yellow);
 
             void Price(Choice choice)
             {

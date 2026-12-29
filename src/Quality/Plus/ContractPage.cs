@@ -12,7 +12,8 @@ namespace Quality;
 
 /// <summary>
 /// The page for a contract offer to a player: the player, the offer with its terms, and what it changes. The offer goes through the game's own
-/// window, and the page itself changes nothing. While the player types, only what depends on it is drawn again.
+/// window, and the page itself changes nothing. While the player types, only what depends on it is drawn again. With QP Contracts off the page has
+/// only what the game has, and what QP Personality adds to the game's window.
 /// </summary>
 internal sealed partial class ContractPage
 {
@@ -48,28 +49,35 @@ internal sealed partial class ContractPage
     private DataPlayer _player = null!;
     private PlusContracts.Terms _terms = new();
     private (OfferWindow.Card Scout, OfferWindow.Card Lawyer) _seen;
+    private bool _isPlus; // Whether it was drawn with QP Contracts.
+    private bool _withCharacter;
+
+    // Asked for new openings only. The tutorial's first offer points at the game's own Send.
+    private static bool IsUsed => PlusContracts.IsActive || DealPage.Switch.Value && !GlobalValues.IsTutorial;
 
     internal ContractPage()
     {
         _page = ModPages.Add(Plugin.Id, "contract", page => page.Player is { } player ? T($"Contract offer for {player.Nick}") : T("Contract offer"), Draw);
         (_page.Canvas, _page.Work) = (new Vector2(1617f, 980f), Follow);
-        ContractPages.Use(_page, () => PlusContracts.IsActive);
-        foreach (var part in PlusTerms.All.Select(t => t.Switch).Append(PlusPlaces.Switch).Append(PlusStars.Switch).Append(PlusClauses.Switch).Append(PlusLoans.Switch).Append(PersonCharacter.Enabled).Append(PersonCharacter.NewOnly).Append(PersonSettings.Firm)) part.SettingChanged += (_, _) => _page.Refresh();
+        ContractPages.Use(_page, () => IsUsed);
+        foreach (var part in PlusTerms.All.Select(t => t.Switch).Append(PlusPlaces.Switch).Append(PlusStars.Switch).Append(PlusClauses.Switch).Append(PlusLoans.Switch).Append(PersonCharacter.Enabled).Append(PersonCharacter.NewOnly).Append(PersonSettings.Firm).Append(DealPage.Switch)) part.SettingChanged += (_, _) => _page.Refresh();
         GameEvents.CareerOpened += () => _form = null;
     }
 
     private void Draw(ModPage page, Panel panel)
     {
         _redrawn.Clear();
-        if (!PlusContracts.IsActive || page.Player is not { } player || ContractPages.For(page) is not { } form)
+        // The window holds what was filled in with or without QP Contracts, so after a switch it is opened afresh.
+        if (_isPlus != PlusContracts.IsActive) _form?.Dispose();
+        if (page.Player is not { } player || ContractPages.For(page) is not { } form)
         {
             _form = null;
             panel.Note(T("There is no open contract offer here now."));
             return;
         }
-        if (_form != form)
+        if (_form != form || _isPlus != PlusContracts.IsActive)
         {
-            (_form, _player) = (form, player);
+            (_form, _player, _isPlus) = (form, player, PlusContracts.IsActive);
             OpenTalks(form);
             // An answer keeps the terms of the last offer, and a renewal starts with those in use.
             _terms = ((form.Offer != null ? PlusContracts.OpenTerms(form.Offer.Offer) : IsMine ? PlusContracts.For(player) : null)?.Copy()) ?? new();
@@ -77,6 +85,7 @@ internal sealed partial class ContractPage
             if (_terms.Promise.Place is not (PlusPlace.Starter or PlusPlace.Rotation))
                 _terms.Promise = new(PlusCharacter.Expects(player) == PlusPlace.Starter ? PlusPlace.Starter : PlusPlace.Rotation);
         }
+        else if (_withCharacter != PersonCharacter.Has(player.Id)) OpenTalks(form);
         panel.Box(980f, box =>
         {
             DrawPlayer(Column(box, 0f, LeftWide), form);
@@ -95,12 +104,17 @@ internal sealed partial class ContractPage
     /// <summary>Runs every frame while the page is open. The game fills in its cards a moment later.</summary>
     private bool Follow()
     {
-        if (_form is not { IsOpen: true } form || !PlusContracts.IsActive)
+        if (_form is not { IsOpen: true } form || _isPlus != PlusContracts.IsActive)
         {
-            if (_form != null || PlusContracts.IsActive && ContractPages.For(_page) != null) _page.Refresh();
+            if (_form != null || ContractPages.For(_page) != null) _page.Refresh();
             return true;
         }
         if (Time.frameCount % 5 != 0 || !form.Ready || Input.GetMouseButton(0) || Input.GetMouseButtonUp(0)) return true; // A button that is drawn again while it is pressed loses the click.
+        if (_withCharacter != PersonCharacter.Has(_player.Id))
+        {
+            _page.Refresh();
+            return true;
+        }
         if ((form.Scout, form.Lawyer) != _seen) Redraw();
         return true;
     }
@@ -160,7 +174,7 @@ internal sealed partial class ContractPage
         Title(into, form.Offer != null && !form.IsAfterTransfer ? T("Their answer") : T("The contract"), Pad, 10f, Room);
         var y = 52f;
         var asks = y; // Drawn below, as it changes with the terms.
-        if (Reference > 0 || form.NamedWage != null) y += Row;
+        if (Reference > 0 || form.NamedWage != null || Wants(form) != null) y += Row; // Also the wage to lead the academy team.
         if (form.NamedMonths is { } least) Fact(into, T($"{_player.Nick} wants at least"), T($"{least} months"), Pad, ref y, Room);
         if (form.Offer is { } offer)
         {
@@ -298,7 +312,7 @@ internal sealed partial class ContractPage
 
     /// <summary>The terms that can be offered now. The game settles a loan's wage without the talks they would change.</summary>
     private static List<PlusTerm> On(ContractForm form) => CanAdd(form) ? PlusTerms.All.Where(t => t.IsOn).ToList() : new();
-    private static bool CanAdd(ContractForm form) => !form.IsLoan && Negotiations.CanAddTerms;
+    private static bool CanAdd(ContractForm form) => PlusContracts.IsActive && !form.IsLoan && Negotiations.CanAddTerms;
     private static bool HasPlace(ContractForm form) => PlusPlaces.IsOn && CanAdd(form);
     private static bool HasClause(ContractForm form) => PlusClauses.IsOn && CanAdd(form);
     /// <summary>Whether the owner has named a price to buy the player after this loan.</summary>
@@ -316,8 +330,7 @@ internal sealed partial class ContractPage
             SmallButton(into, card.Search != "" ? card.Search : T("Find one"), () => GamePages.FindStaff(role), ButtonColor.Cyan, Pad + Room - find - pad, y + (Card - 32f) / 2f, 32f, 14f, find);
             return;
         }
-        // Some photos of staff only show the head, and Face would enlarge those too.
-        NativeUi.Portrait(into, person).Place(Pad + pad, y + (Card - face) / 2f, face, face);
+        NativeUi.Face(into, person, face).Place(Pad + pad, y + (Card - face) / 2f);
         DealSides.Short(into, FullName(person), 16f, White, x, y + 4f, words - 90f, 22f, bold: true);
         OneLine(into, role == StaffRole.Scout ? T("Scout") : T("Lawyer"), 14f, Muted, x + words - 90f, y + 4f, 90f, 22f, TextAlignmentOptions.MidlineRight, least: Least);
         Lines(into, card.Advice == "" ? card.Summary : $"<b>{card.Summary}</b>\n{card.Advice}", 15f, White, x, y + 26f, words, Card - 30f);
@@ -373,6 +386,7 @@ internal sealed partial class ContractPage
     private int? Wants(ContractForm form)
     {
         if (form.Offer == null && PersonCharacter.LeadWageFor(_player) is { } lead) return lead;
+        if (!PlusContracts.IsActive) return form.NamedWage;
         if (Reference > 0 && PlusClauses.BidFor(_player) is { } rival) return PlusCharacter.StayWage(_player, rival.Wage, MonthsOf(form));
         if (form.NamedWage is not { } named) return Reference > 0 ? PlusCharacter.Price(_player, Now(form), MonthsOf(form))?.Wage : null;
         return form.Offer!.Offer.CounterOffer is > 0 and var without ? (int)Math.Round(without * (1d - Share(Now(form), MonthsOf(form)))) : named;
@@ -420,7 +434,14 @@ internal sealed partial class ContractPage
 
     private void Send()
     {
-        if (_form is not { Ready: true } form || !PlusContracts.IsActive) return;
+        if (_form is not { Ready: true } form || _isPlus != PlusContracts.IsActive) return;
+        if (!PlusContracts.IsActive)
+        {
+            // The game's own Send. Only what a player said about the length counts, as in the game's window.
+            var (length, basis) = (MonthsOf(form), LengthWish(form) != null ? _lengthBasis : null);
+            if (form.Send() is { } offer && basis is { } from) PersonCharacter.SentWithLength(offer, length, from);
+            return;
+        }
         if (Problem(form) is { Length: > 0 } problem)
         {
             Messages.Show(problem);
@@ -452,8 +473,13 @@ internal sealed partial class ContractPage
             Three(T("Transfer budget"), Deal.Money(left), Deal.Money(left - bid.Price - OptionFee(form)), White);
         var on = On(form);
         var (signing, title) = (on.Count > 0 && PlusTerms.HasSigning ? _terms.Signing.Amount : 0, on.Count > 0 && PlusTerms.HasTitle ? _terms.Title.Amount : 0);
-        var budget = PlusTerms.Budget(_player);
-        Three(T("Operating budget"), Deal.Money(budget), Deal.Money(budget - signing), White);
+        if (PlusContracts.IsActive) // It is there for the signing bonus.
+        {
+            var budget = PlusTerms.Budget(_player);
+            Three(T("Operating budget"), Deal.Money(budget), Deal.Money(budget - signing), White);
+        }
+        if (PaymentPlans.MonthlyWith(form.Offer?.Offer, _player.Id, form.IsAfterTransfer) is { } plans)
+            Three(T("Payment plans a month"), Deal.Money(plans.Now), Deal.Money(plans.With), White);
         y += 10f;
         if (wage is { } each && months > 0)
             Fact(into, signing > 0 ? T($"{months} months of wages and the signing bonus") : T($"{months} months of wages"), Deal.Money((long)each * months + signing), Pad, ref y, SideRoom);
@@ -477,6 +503,12 @@ internal sealed partial class ContractPage
         y += 42f;
         if (Reference > 0) { DrawRequest(into, form, y); return; }
         if (Wants(form) is { } wants) Fact(into, T("Wage"), T($"wants ${wants:N0} a month"), Pad, ref y, SideRoom);
+        if (LengthWish(form) is var (close, wish))
+        {
+            var high = close == null ? 28f : 48f;
+            Lines(into, close == null ? wish : close + "\n" + wish, 15f, Ink, Pad, y + 2f, SideRoom, high).Rect.name = "Length wish";
+            y += high + 4f;
+        }
         var terms = Now(form);
         if (HasPlace(form)) DrawPlace(into, terms, wage ?? 0, months, ref y);
         var hidden = HasClause(form) && _terms.Clause.Amount > 0 && MarketValue.Of(_player) == null;

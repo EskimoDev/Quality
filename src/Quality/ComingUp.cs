@@ -37,7 +37,7 @@ internal sealed class ComingUp
         .Slider(T("   Days ahead for contracts"), _contractDays, 7, 365, v => T(v, "1 day", $"{v} days"))
         .Toggle(T("   Loans"), _loans, T("Players and staff you have on loan, and yours at other clubs."))
         .Toggle(T("   Promises"), _promises)
-        .Toggle(T("   Tournaments"), _tournaments, T("Only those your main team or academy is in."))
+        .Toggle(T("   Tournaments"), _tournaments, T("Those your main team or academy is in, and the World Cup and Nations Masters if you play them."))
         .Slider(T("   Days ahead for the rest"), _days, 7, 365, v => T(v, "1 day", $"{v} days"));
 
     internal static string DaysLeft(int days) => days < 0 ? T("overdue") : days == 0 ? T("today") : T(days, "1 day", $"{days} days");
@@ -115,6 +115,8 @@ internal sealed class ComingUp
         if (_tournaments.Value)
             foreach (var (tournament, start, _) in Home.NotStarted().Where(t => t.Own && IsNear(t.Start, _days.Value)))
                 items.Add(new(tournament.Name, tournament.IsParticipant ? T("starts") : T("starts for the academy"), start, () => GamePages.OpenTournament(tournament)));
+        if (_tournaments.Value && CupLists.Near(_days.Value) is { } national)
+            items.Add(new(national.Name, national.First < Home.Today.Date ? T("On now") : T("starts"), national.First < Home.Today.Date ? Home.Today.Date : national.First, national.Open));
         return items.OrderBy(i => i.Date).ThenBy(i => i.Name).ToList();
 
         void Add(DataUser person, string what, DateTime date, int ahead, Func<string>? inFull = null)

@@ -13,7 +13,7 @@ namespace QualityLib;
 /// </summary>
 public static class Messages
 {
-    private sealed record Message(string Text, float Seconds, string? Button, Action? OnClick, bool Stay, long Asked);
+    private sealed record Message(string Text, float Seconds, string? Button, Action? OnClick, bool Stay, long Asked, Func<bool>? Applies = null);
 
     /// <summary>What the player is looking at. Null while a day is passing or something is loading.</summary>
     private readonly record struct Place(GameState State, string Page, bool Covered, long Day);
@@ -23,6 +23,7 @@ public static class Messages
         internal RectTransform Box = null!;
         internal float Shown, Until;
         internal bool Stay;
+        internal Func<bool>? Applies;
         internal Place? Place;
         internal long Day;
     }
@@ -46,6 +47,21 @@ public static class Messages
         Waiting.Enqueue(new(text, seconds, onClick == null ? null : button, onClick, stay, Environment.TickCount64));
     }
 
+    /// <inheritdoc cref="Show(string, float, string?, Action?)"/>
+    /// <param name="applies">Keeps the message when the player moves on, but only while this is true. Asked every frame, on the game's main thread.</param>
+    public static void Show(string text, float seconds, string? button, Action? onClick, Func<bool> applies)
+    {
+        if (string.IsNullOrWhiteSpace(text)) return;
+        Waiting.Enqueue(new(text, seconds, onClick == null ? null : button, onClick, true, Environment.TickCount64, applies));
+    }
+
+    /// <summary>One that can't tell stays for its time, as it may be a warning.</summary>
+    private static bool StillApplies(Func<bool>? applies)
+    {
+        try { return applies == null || applies(); }
+        catch (Exception) { return true; }
+    }
+
     internal static int Count => Shown.Count;
 
     internal static void Tick()
@@ -59,7 +75,7 @@ public static class Messages
             var toast = Shown[i];
             var left = toast.Box != null && !toast.Stay && Left(toast, here);
             movedOn |= left;
-            if (toast.Box != null && !left && Time.unscaledTime < toast.Until) continue;
+            if (toast.Box != null && !left && Time.unscaledTime < toast.Until && StillApplies(toast.Applies)) continue;
             Ui.Remove(toast.Box);
             Shown.RemoveAt(i);
             changed = true;
@@ -67,7 +83,8 @@ public static class Messages
         if (movedOn) DropOld();
         while (Shown.Count < Most && !Waiting.IsEmpty && Overlay.HasFont() && Waiting.TryDequeue(out var next))
         {
-            Shown.Add(new() { Box = Draw(next), Shown = Time.unscaledTime, Until = Time.unscaledTime + next.Seconds, Stay = next.Stay, Day = DayAdvance.Day });
+            if (!StillApplies(next.Applies)) continue;
+            Shown.Add(new() { Box = Draw(next), Shown = Time.unscaledTime, Until = Time.unscaledTime + next.Seconds, Stay = next.Stay, Applies = next.Applies, Day = DayAdvance.Day });
             changed = true;
         }
         if (!changed) return;

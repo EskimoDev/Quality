@@ -568,31 +568,41 @@ public sealed partial class Panel
     /// <summary>The top of a page about one player or team: a large picture, a name, and a few facts beside each other.</summary>
     /// <param name="picture">Such as <see cref="Cell.Player"/>.</param>
     /// <param name="facts">What it is, and the fact. A picture can have a text next to it: <c>Cell.Team(team.Id) with { Text = team.Name }</c>.</param>
-    public Panel Profile(Cell picture, string name, params (string Label, Cell Value)[] facts)
+    public Panel Profile(Cell picture, string name, params (string Label, Cell Value)[] facts) => Profile(picture, name, facts.Length, facts);
+
+    /// <summary>A profile with up to the given number of facts on each line.</summary>
+    public Panel Profile(Cell picture, string name, int factsPerRow, params (string Label, Cell Value)[] facts)
     {
-        const float side = 130f, pad = 20f, icon = 26f;
+        const float side = 130f, pad = 20f, icon = 26f, row = 57f;
+        var columns = Math.Max(1, Math.Min(factsPerRow, facts.Length));
+        var height = side + Gap + row * Math.Max(0, (facts.Length - 1) / columns);
         var box = Ui.Layer(_box, "Profile", Look.Box(6), Look.Tile);
-        Ui.Place(box, 0f, Height, _width, side + Gap);
+        Ui.Place(box, 0f, Height, _width, height);
         Picture(box, picture, Gap, Gap / 2f, side, whole: true);
         var left = side + Gap + pad;
         var title = Ui.Text(box, name, 28f, Look.Text);
         title.fontStyle = FontStyles.Bold;
         Ui.Place(title.rectTransform, left, 16f, _width - left - pad, 36f);
-        var step = (_width - left - pad) / Math.Max(1, facts.Length);
+        var step = (_width - left - pad) / columns;
+        var gutter = Math.Min(pad, step / 8f);
         for (var i = 0; i < facts.Length; i++)
         {
             var (label, value) = facts[i];
-            var x = left + i * step;
-            Ui.Place(Ui.Text(box, label, 14f, Look.Soft).rectTransform, x, 66f, step - pad, 20f);
+            var (x, y) = (left + i % columns * step, i / columns * row);
+            var caption = Ui.Text(box, label, 14f, Look.Soft);
+            caption.overflowMode = TextOverflowModes.Ellipsis;
+            caption.textWrappingMode = TextWrappingModes.Normal;
+            FitText(caption, 14f);
+            Ui.Place(caption.rectTransform, x, y + 59f, step - gutter, 29f);
             var from = value.HasPicture ? icon + 8f : 0f;
-            if (value.HasPicture) Picture(box, value, x, 90f, icon);
+            if (value.HasPicture) Picture(box, value, x, y + 90f, icon);
             var text = Ui.Text(box, value.Text, 18f, Color(value.Tone));
             text.overflowMode = TextOverflowModes.Ellipsis;
             text.textWrappingMode = TextWrappingModes.NoWrap;
-            Ui.Shrink(text);
-            Ui.Place(text.rectTransform, x + from, 88f, step - pad - from, 30f);
+            FitText(text, 18f);
+            Ui.Place(text.rectTransform, x + from, y + 88f, step - gutter - from, 30f);
         }
-        Advance(side + Gap, Gap);
+        Advance(height, Gap);
         return this;
     }
 

@@ -12,6 +12,13 @@ namespace QualityLib;
 /// <summary>The colours the game has buttons and badges in. Grey is for buttons that matter less, such as one in every row of a list.</summary>
 public enum ButtonColor { Green, Cyan, Red, Yellow, Orange, Purple, Blue, Grey }
 
+/// <summary>The icons of the rows in the game's Contract box.</summary>
+public enum ContractIcon { Document, Coins, Calendar, Envelope }
+
+/// <summary>A row of <see cref="NativeUi.ContractBox"/>.</summary>
+/// <param name="Color">The colour of the value, or null for the game's.</param>
+public sealed record ContractLine(ContractIcon Icon, string Label, string Value, Color? Color = null);
+
 /// <summary>Something made with <see cref="NativeUi"/>.</summary>
 public class NativePart
 {
@@ -808,6 +815,8 @@ public static partial class NativeUi
                 (view.name, face.name, words.textWrappingMode) = (name, "Face", TextWrappingModes.NoWrap);
             }
             Native.Drop(card._emptyPlaceholder.transform, card._secondaryRole, card._IGLMarker.transform, card._squadBtns.transform, card._addToAcademy.transform, card._kdaLabel.transform.parent);
+            // A copied card has its own badges.
+            Native.Drop(card._content.transform.Find("Quality card mark"), card.transform.Find("Cup duty"));
             card._content.SetActive(true);
             foreach (var button in model.GetComponentsInChildren<Button>(true).Where(b => b.transform != card._avatar.transform).ToList()) Native.Drop(button);
             card._avatar.GetComponent<Button>().onClick = new Button.ButtonClickedEvent();
@@ -864,6 +873,112 @@ public static partial class NativeUi
             text.name = part;
             Ui.Place(text.rectTransform, x, y, width, height);
             return text;
+        }
+    }
+
+    private const float ContractWide = 440f, ContractHigh = 225f, ContractRowHigh = 40f, ContractRowTop = 13f;
+
+    /// <summary>
+    /// A box like the game's Contract box on the Contract tab of a player's page, 440 by 225, with up to five rows like its rows. Without rows it
+    /// is empty, with one line in the middle and a smaller grey one below it.
+    /// </summary>
+    /// <param name="empty">The line in an empty box.</param>
+    /// <param name="hint">The grey line below it, or nothing.</param>
+    public static NativePart ContractBox(Transform into, IReadOnlyList<ContractLine> rows, string empty = "", string hint = "")
+    {
+        Ready();
+        var rect = Native.Take("ContractBox", into, () => Native.Find<UserContractWindow>() is { } window ? window._typeContract.transform.parent.parent.parent : null, PrepareContractBox);
+        var native = rect != null;
+        if (rect == null)
+        {
+            rect = Panel(into).Place(0f, 0f, ContractWide, ContractHigh).Rect;
+            rect.name = "ContractBox";
+        }
+        var count = Math.Min(5, rows.Count);
+        if (native)
+        {
+            var all = Enumerable.Range(0, 5).Select(i => Native.Inside(rect, $"Row {i}")).ToArray();
+            // Taken before any of them is changed.
+            var icons = all.Select(row => Native.Inside(row, "icon").GetComponent<Image>().sprite).ToArray();
+            for (var i = 0; i < all.Length; i++)
+            {
+                all[i].gameObject.SetActive(i < count);
+                if (i >= count) continue;
+                var row = rows[i];
+                Native.Inside(all[i], "icon").GetComponent<Image>().sprite = icons[row.Icon switch { ContractIcon.Document => 0, ContractIcon.Coins => 1, ContractIcon.Calendar => 2, _ => 4 }];
+                var (label, value) = (Native.Inside(all[i], "Label").GetComponent<TMP_Text>(), Native.Inside(all[i], "Value").GetComponent<TMP_Text>());
+                (label.text, value.text) = (row.Label, row.Value);
+                Fit(label);
+                Fit(value);
+                if (row.Color is { } color) value.color = color;
+            }
+        }
+        else
+        {
+            // Without the game's part there are no icons.
+            for (var i = 0; i < count; i++)
+            {
+                var (row, at) = (rows[i], Ui.Empty(rect, $"Row {i}"));
+                Ui.Place(at, 0f, ContractRowTop + i * ContractRowHigh, ContractWide, ContractRowHigh);
+                Words(at, "Label", row.Label, 16f, Look.Soft, TextAlignmentOptions.MidlineLeft, 20f, 0f, 200f, ContractRowHigh);
+                Words(at, "Value", row.Value, 16f, row.Color ?? Look.Text, TextAlignmentOptions.MidlineRight, 228f, 0f, 192f, ContractRowHigh);
+            }
+        }
+        if (count == 0)
+        {
+            Words(rect, "Empty", empty, 18f, Look.Text, TextAlignmentOptions.Center, 20f, hint == "" ? 97f : 84f, ContractWide - 40f, 30f);
+            if (hint != "") Words(rect, "Hint", hint, 15f, Look.Soft, TextAlignmentOptions.Center, 20f, 117f, ContractWide - 40f, 24f);
+        }
+        return new NativePart(rect, native).Place(0f, 0f, ContractWide, ContractHigh);
+
+        static void Words(RectTransform into, string name, string words, float size, Color color, TextAlignmentOptions align, float x, float y, float width, float height)
+        {
+            var text = Ui.Text(into, words, size, color, align);
+            text.name = name;
+            Ui.Place(text.rectTransform, x, y, width, height);
+            Fit(text);
+        }
+
+        // Other languages are longer.
+        static void Fit(TMP_Text text)
+        {
+            (text.fontSizeMax, text.fontSizeMin, text.enableAutoSizing) = (text.fontSize, 10f, true);
+            (text.textWrappingMode, text.overflowMode) = (TextWrappingModes.NoWrap, TextOverflowModes.Ellipsis);
+        }
+    }
+
+    /// <summary>Makes the game's box narrower and names its parts. Its LocalizeStringEvents go with its other components, so our words stay.</summary>
+    private static void PrepareContractBox(RectTransform model)
+    {
+        var rows = Enumerable.Range(0, model.childCount).Select(i => model.GetChild(i).Cast<RectTransform>()).Where(child => child.Find("Container") != null)
+            .OrderByDescending(child => model.InverseTransformPoint(child.TransformPoint(child.rect.center)).y).ToList();
+        if (rows.Count != 5) throw new InvalidOperationException($"the contract box has {rows.Count} rows");
+        var narrower = ContractWide - model.rect.width;
+        foreach (var layout in model.GetComponents<LayoutGroup>()) UnityEngine.Object.DestroyImmediate(layout);
+        foreach (var fitter in model.GetComponents<ContentSizeFitter>()) UnityEngine.Object.DestroyImmediate(fitter);
+        // A background with a width of its own gets as narrow as the box.
+        for (var i = 0; i < model.childCount; i++)
+            if (model.GetChild(i).Cast<RectTransform>() is var back && !rows.Any(r => r.name == back.name) && back.anchorMin.x == back.anchorMax.x && back.rect.width > ContractWide)
+                back.sizeDelta += new Vector2(narrower, 0f);
+        Native.Size(model, ContractWide, ContractHigh);
+        for (var i = 0; i < rows.Count; i++)
+        {
+            var row = rows[i];
+            var icon = row.Find("icon").Cast<RectTransform>();
+            var label = row.Find("Type label").Cast<RectTransform>();
+            var value = row.Find("Container").Cast<RectTransform>();
+            // Measured before the row changes.
+            float Left(RectTransform part) => row.InverseTransformPoint(part.TransformPoint(part.rect.min)).x - row.rect.xMin;
+            var (iconAt, iconSize, labelAt) = (Left(icon), icon.rect.size, Left(label));
+            foreach (var layout in row.GetComponents<LayoutGroup>()) UnityEngine.Object.DestroyImmediate(layout);
+            Ui.Place(row, 0f, ContractRowTop + i * ContractRowHigh, ContractWide, ContractRowHigh);
+            (icon.anchorMin, icon.anchorMax, icon.pivot) = (new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f));
+            (icon.anchoredPosition, icon.sizeDelta) = (new Vector2(iconAt, 0f), iconSize);
+            (value.anchorMin, value.anchorMax, value.pivot) = (new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(1f, 0.5f));
+            (value.anchoredPosition, value.sizeDelta) = (new Vector2(-20f, 0f), new Vector2(172f, 36f));
+            (label.anchorMin, label.anchorMax, label.offsetMin, label.offsetMax) = (Vector2.zero, Vector2.one, new Vector2(labelAt, 0f), new Vector2(-200f, 0f));
+            (row.name, label.name) = ($"Row {i}", "Label");
+            value.Find("Text").name = "Value";
         }
     }
 

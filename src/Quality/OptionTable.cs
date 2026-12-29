@@ -115,6 +115,7 @@ internal static class OptionTable
         Add("UB", "Open categories at the best page", ordinary, Switch("BestShopPage"), Set(0, 1, 1, 1));
         Add("UC", "Auto-install from the start", ordinary, Switch("AutoInstall"), Set(0, 1, 1, 1));
         Add("UD", "Ask after a new basecamp", ordinary, Switch("AskAfterBasecamp"), Set(0, 1, 1, 1));
+        Add("UE", "Turn off the shop", ordinary, Switch("TurnOff"), Leave());
 
         page = section = "Cheats";
         Add("CA", "Cheats", cheat, Switch("Enabled"), Set(0, null, null, null));
@@ -139,6 +140,9 @@ internal static class OptionTable
         Add("CT", "Invite main team to everything", cheat, Switch("MainTeamAlwaysInvited"), Leave());
         Add("CU", "Invite academy to everything", cheat, Switch("AcademyAlwaysInvited"), Leave());
         Add("CV", "Both teams in one tournament", cheat, Switch("BothTeamsTogether"), Leave());
+        Add("CW", "Choose partners", cheat, Switch("ChoosePartners"), Leave());
+        Add("CX", "Set players to neutral", cheat, Switch("SetNeutral"), Leave());
+        Add("CY", "Choose rivals", cheat, Switch("ChooseRivals"), Leave());
 
         (page, section) = ("Hotkeys", "Page hotkeys");
         Add("KA", "Tab between text boxes", ordinary, Switch("TabBetweenFields"), Set(0, 1, 1, 1));
@@ -210,6 +214,7 @@ internal static class OptionTable
         Add("RD", "New Statistics page", ordinary, Switch("StatisticsPage"), Set(0, 0, 0, 1));
         Add("RE", "New Statistics tab", ordinary, Switch("PlayerStatisticsTab"), Set(0, 0, 0, 1));
         Add("RL", "Points before a match", ordinary, Switch("PointsPreview"), Set(0, 1, 1, 1));
+        Add("RN", "Head to head before a match", ordinary, Switch("HeadToHead"), Set(0, 1, 1, 1));
         Add("RF", "ERS history", ordinary, Switch("ErsHistory"), Set(0, 0, 0, 1));
         Add("RG", "Team overview", ordinary, Switch("TeamPage"), Set(0, 0, 0, 1));
         Add("RH", "Report before a match", ordinary, Switch("MatchReport"), Set(0, 0, 0, 1));
@@ -240,6 +245,7 @@ internal static class OptionTable
         Add("QH", PlusClauses.Name, leftOut, Switch("ReleaseClauses"), Set(0, null, null, null));
         Add("QI", PlusLoans.Name, leftOut, Switch("LoanOptions"), Set(0, null, null, null));
         Add("QE", PlusPlaces.Name, leftOut, Switch("PromisedPlaces"), Leave());
+        Add("VB", CoreReminder.Name, leftOut, Switch("CoreReminder"), Leave());
         Add("QG", PlusStars.Name, leftOut, Switch("StarsChoose"), Leave());
         Add("QN", CoreBuyouts.Name, leftOut, Switch("BuyingACore"), Leave());
         Add("QV", PaymentPlans.Name, leftOut, Switch("PaymentPlans"), Leave());
@@ -248,6 +254,12 @@ internal static class OptionTable
         Add("QL", "Some can't be won back", leftOut, Switch("PersonFirm"), Leave());
         Add("QU", "After a broken agreement", leftOut, Pick("PersonBroken", "Never signs again", "12 months", "Off"), Leave());
         Add("QM", "Show texts about players", leftOut, Switch("PersonTexts"), Leave());
+        Add("QP", "Starting pairs", leftOut, Switch("PersonPairs"), Leave());
+        Add("QY", "Academy chances", leftOut, Switch("PersonAcademyChances"), Leave());
+        Add("QS", "Rivalries", leftOut, Switch("PersonRivals"), Leave());
+        Add("QW", "Counter-Strike World Cup", leftOut, Switch("QPWorldCup"), Leave());
+        Add("QZ", "Nations Masters", leftOut, Switch("QPMasters"), Leave());
+        Add("VA", "Skips don't stop for my national matches", leftOut, Switch("SkipWorldCup"), Leave());
         All = all;
 
         void Add(string id, string name, OptionGroup group, Kind kind, long?[] sets, string prefix = "", (string, long)? under = null, bool keeps = false) =>

@@ -16,6 +16,10 @@ internal static partial class PersonCharacter
         AttachFacts();
         AttachBreaks();
         AttachHold();
+        AttachRequests();
+        AttachDuos();
+        AttachAcademy();
+        AttachRivals();
         GameEvents.MatchFinished += match => Change(_ => CountMatch(match));
         Negotiations.ContractAgreed += offer => Change(_ =>
         {
@@ -118,6 +122,12 @@ internal static partial class PersonCharacter
         Change(book =>
         {
             if (!Own(player)) return;
+            // With enough series written down, a request after bad results takes its place.
+            if (reason == TransferRequestReason.BadStreak && book.Sections is { Requests: not null, Facts: { } facts } && facts.Series.Count >= KeptSeries)
+            {
+                held = true;
+                return;
+            }
             var club = Here(book);
             if (!Recent(club.LastRequest, HalfYear) && !club.Members.Values.Any(m => m.Open?.Cause == Cause.Request || m.Later?.Cause == Cause.Request))
             {
@@ -202,7 +212,7 @@ internal static partial class PersonCharacter
             var person = book.Clubs.GetValueOrDefault(GlobalValues.TeamId)?.Members.GetValueOrDefault(player.Id);
             var place = TeamPage.PlaceOf(buyer);
             return person?.Open == null && !Recent(person?.LastBid ?? 0, HalfYear)
-                && place > 0 && (place <= Top || place < TeamPage.PlaceOf(GlobalValues.DataTeam));
+                && place > 0 && (place <= Top || place < TeamPage.PlaceOf(GlobalValues.DataTeam)) && !HasFriendHere(player);
         }
     }
 
@@ -262,7 +272,8 @@ internal static partial class PersonCharacter
         var member = Here(book).For(player.Id);
         member.KeptSince = 0;
         if (member.Open is { State: not Stage.Waiting }) return;
-        Begin(player, Promised(member, terms, maps));
+        var warning = Promised(member, terms, maps);
+        if (!Busy(player.Id)) Begin(player, warning);
     });
 
     private static Matter Promised(Member member, PlusContracts.Terms terms, (int Played, int Of) maps)
@@ -288,6 +299,7 @@ internal static partial class PersonCharacter
 
     private static void Begin(DataPlayer player, Matter matter)
     {
+        Asked(Here(Current!));
         (matter.State, matter.Began, matter.Until) = (Stage.Notice, Today, Today + PlusNumbers.WarnedDays);
         if (matter.Cause == Cause.Promise && PlusContracts.For(player) is { } terms) terms.Warned ??= Date(Today); // The way out needs it.
         Learn(player.Id, PersonTrait.Word);
@@ -345,9 +357,10 @@ internal static partial class PersonCharacter
             }
             if (!fallen) club.LastFall = 0;
         }
-        if (Today - club.LastNotice < Week) return;
+        if (!MayAsk(club)) return;
         foreach (var p in squad.OrderBy(p => club.Members.GetValueOrDefault(p.Id)?.Open?.Began ?? int.MaxValue))
         {
+            if (Busy(p.Id)) continue;
             var member = club.For(p.Id);
             if (member.Open == null) (member.Open, member.Later) = (member.Later, null);
             if (member.Open == null && TooFew(book, club, p) is var (maps, played) && !WaitsLonger(club, p.Id)
@@ -362,7 +375,6 @@ internal static partial class PersonCharacter
                 waiting.Place = PlusCharacter.PlaceAt(p, team);
             }
             if (waiting.Cause == Cause.Bid) member.LastBid = Today;
-            club.LastNotice = Today;
             Begin(p, waiting);
             break;
         }

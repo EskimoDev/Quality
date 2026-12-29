@@ -20,6 +20,7 @@ internal static class HomeMatchesTests
     {
         Tests.BuiltIn("home: today's matches in their place", Mod, TodaysMatches, fresh: true);
         Tests.BuiltIn("home: the last results in their place", Mod, LastResults, fresh: true);
+        Tests.BuiltIn("home: each final in the results has its MVP", Mod, EveryFinal, fresh: true);
         Tests.BuiltIn("home: nothing is higher than its place", Mod, Fits, fresh: true);
         Tests.BuiltIn("home: arranging is off with its options", Mod, Off, fresh: true);
     }
@@ -147,6 +148,48 @@ internal static class HomeMatchesTests
             Same(Math.Min(20, Page.recentMatchesList.Count), rows.Length, $"results at {size}");
             var both = Math.Min(rows.Length, game.Length);
             Same(string.Join("\n", game.Take(both)), string.Join("\n", rows.Take(both)), $"the first results at {size}");
+        }
+    }
+
+    /// <summary>Two finals with a match between them that is none, without the game's news about an MVP.</summary>
+    private static IEnumerable<Wait> EveryFinal()
+    {
+        Set(Mod, "Home:Arranged", false);
+        foreach (var wait in ReopenHome()) yield return wait;
+        var teams = Experiments.Rivals().Take(2).ToList();
+        var players = Experiments.Players().Take(2).ToList();
+        SkipIf(teams.Count < 2 || players.Count < 2, "the career has too few teams or players");
+
+        var (list, news) = (Page.recentMatchesList, Page.newsMvp.gameObject);
+        var (before, shown) = (list.Snapshot(), news.activeSelf);
+        var (older, newer) = (Tournament("Older"), Tournament("Newer"));
+        try
+        {
+            (older.MVPId, newer.MVPId) = (players[0].Id, players[1].Id);
+            list.Clear();
+            // The game draws its list from the end.
+            foreach (var (tournament, type) in new[] { (older, TypeMatch.FINAL), (older, TypeMatch.GROUP), (newer, TypeMatch.UB_GRAND_FINAL) })
+                list.Add(new DataMatch(teams[0], teams[1], tournament, type, SeriesType.Bo3, GlobalValues.CurrentDate) { Id = $"quality-home-{Guid.NewGuid():N}", IsMatchOver = true });
+            news.SetActive(false);
+
+            foreach (var size in Sizes)
+                Drawn(p => HomeMatches.DrawResults(p, size), (box, _) =>
+                {
+                    HomeListTests.ToEnd(box);
+                    var rows = Parts(box, "Row");
+                    Same("True, False, True", string.Join(", ", rows.Select(r => r.parent.name == "TallRow")), $"results with an MVP at {size}");
+                    foreach (var (row, player) in new[] { (rows[0], players[1]), (rows[2], players[0]) })
+                        Check(row.parent.GetComponentsInChildren<TMP_Text>(true).Any(t => t.text.Contains(player.Nick)), $"{player.Nick} isn't below their final at {size}");
+                    return true;
+                });
+        }
+        finally
+        {
+            list.Clear();
+            foreach (var match in before) list.Add(match);
+            news.SetActive(shown);
+            DataTournaments.Remove(older.Id);
+            DataTournaments.Remove(newer.Id);
         }
     }
 

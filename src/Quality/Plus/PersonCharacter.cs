@@ -71,7 +71,7 @@ internal static partial class PersonCharacter
         ClearTalk();
         lock (Gate)
         {
-            if (_open != null || Enabled.Value) GameParts.Refresh();
+            if (_open != null || Enabled.Value) PersonTab.Redraw();
             if (_open != null)
             {
                 _open.Paused = true;
@@ -109,7 +109,9 @@ internal static partial class PersonCharacter
                 _open = book;
                 Data.SaveChanges = true;
                 // The game saves a day before mods hear that it is over.
-                if (between) SettleChanges(book);
+                if (!between) return;
+                SettleChanges(book);
+                WithPart(book, DuoName, sections => sections.Duos!.Partings.ForEach(CatchUp)); // Also on a day that is settled already.
             }
             catch (Exception e) { Stop(e); }
         }
@@ -150,6 +152,10 @@ internal static partial class PersonCharacter
             if (club.Members.Remove(id, out var member)) ClearWish(member, player);
         foreach (var club in book.Known.Values) club.Remove(id);
         book.Sections?.Break?.List.RemoveAll(b => b.Person == id);
+        if (book.Sections?.Words is { } words)
+            foreach (var people in words.Clubs.Values) people.Remove(id);
+        DropFriend(book, id);
+        DropFeuds(book, id);
     }
 
     // New players can take the place of players removed at career start.
@@ -177,6 +183,14 @@ internal static partial class PersonCharacter
     {
         foreach (var c in id) start = unchecked((start ^ c) * 16777619);
         return start;
+    }
+
+    internal static bool WantsMasters(string id, int year)
+    {
+        // Word doesn't change with time. Only a few players who put themselves first sit out.
+        if (TraitOn(id, PersonTrait.Word, 0) >= 0) return true;
+        var draw = (ulong)(uint)year << 32 | (uint)Seed(17, id);
+        return Next(ref draw) >= 0.1;
     }
 
     // Four scores and four draws in hundredths, a bit for each blocked lean, days since switching on.
@@ -269,12 +283,7 @@ internal static partial class PersonCharacter
 
     internal static int Trait(string id, PersonTrait trait)
     {
-        lock (Gate)
-        {
-            var i = (int)trait;
-            if (Row(id) is not { } row || _open!.Neutral.Contains(id) || (row[Blocked] & (1 << i)) != 0) return 0;
-            return Math.Sign(row[i]);
-        }
+        lock (Gate) return Current == null ? 0 : TraitOn(id, trait, Today);
     }
 
     internal static bool Hidden(string id) { lock (Gate) return Current?.Hidden.Contains(id) == true; }
@@ -288,6 +297,7 @@ internal static partial class PersonCharacter
             if (hide) book.Hidden.Add(id); else book.Hidden.Remove(id);
         });
         IglWindow.Refresh();
+        EmailCards.QueueRefresh();
     }
 
     internal static void SetNeutral(string id, bool neutral)
@@ -298,6 +308,7 @@ internal static partial class PersonCharacter
             if (neutral) book.Neutral.Add(id); else book.Neutral.Remove(id);
         });
         IglWindow.Refresh();
+        EmailCards.QueueRefresh();
     }
 
     internal static DateTime? Known(string id, PersonTrait trait)
@@ -337,6 +348,8 @@ internal static partial class PersonCharacter
         var club = GlobalValues.TeamId;
         if (!book.Known.TryGetValue(club, out var people)) book.Known.Add(club, people = new());
         if (!people.TryGetValue(id, out var dates)) people.Add(id, dates = new());
-        if (dates.TryAdd(trait, LoanWatch.DateOf(GlobalValues.CurrentDate))) GameParts.Refresh();
+        if (dates.ContainsKey(trait) && !IsOutdated(id, trait)) return;
+        dates[trait] = LoanWatch.DateOf(GlobalValues.CurrentDate);
+        PersonTab.Redraw();
     });
 }

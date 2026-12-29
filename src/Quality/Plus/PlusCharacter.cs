@@ -119,6 +119,6 @@ internal static partial class PlusCharacter
         || DaysBenched(player, club) >= PlusNumbers.BenchedDays || CoreBuyouts.IsLeftBehind(player);
 
     /// <summary>How long someone has been on the bench, or null if they aren't or the game doesn't know.</summary>
-    private static int? DaysBenched(DataPlayer player, DataTeam club) =>
+    internal static int? DaysBenched(DataPlayer player, DataTeam club) =>
         DataPlayer.IsOnBench(club, player) && LoanWatch.DateOf(player.BenchedSinceDate) is { Year: > 1 } since ? (LoanWatch.DateOf(GlobalValues.CurrentDate) - since).Days : null;
 }

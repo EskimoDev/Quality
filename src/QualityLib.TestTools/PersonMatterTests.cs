@@ -153,6 +153,7 @@ internal static class PersonMatterTests
         var email = Offers.Pending.Single(o => o.Person.Id == player.Id).Email;
         var actions = email.Content.Actions;
         var ordinary = actions.GetCancelState().Text;
+        DataStandings.Ledger.Matches.Clear(); // A friend from the career's own results would keep the notice away.
         Enable();
         Check(actions.GetCancelState().Text.Contains("4 weeks to fix it"), "no notice before declining");
         Set(Mod, "QPPersonality", false);

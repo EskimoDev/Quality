@@ -100,6 +100,7 @@ internal static class PageRegressionTests
     {
         Set(Mod, "Ratings:PointsPreview", true);
         Set(Mod, "Ratings:MatchReport", true);
+        Set(Mod, "Ratings:HeadToHead", false); // With its table too, the panels can be a little smaller. "head to head" checks that they stay clear.
         DataTournament tournament = null!;
         foreach (var wait in StatsTests.Played(t => tournament = t)) yield return wait;
         var rival = DataTeams.ERSTable().Snapshot().First(t => t.Id != GlobalValues.TeamId);

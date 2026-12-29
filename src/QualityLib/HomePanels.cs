@@ -16,6 +16,15 @@ public enum HomeColumn { Left, Middle, Right }
 /// <param name="Title">Empty for the game's own parts, and for a panel whose mod isn't there.</param>
 public sealed record HomePlace(string Id, string Title, int Page, int Column, int Place, HomeSize Size);
 
+/// <summary>One of your own results among the recent ones on an arranged Home, see <see cref="HomePanels.AddResults"/>.</summary>
+/// <param name="Name">The event, in bold.</param>
+/// <param name="Stage">What kind of match it was, after the name.</param>
+/// <param name="One">The first side, such as <see cref="Cell.Flag"/> or <see cref="Cell.Team"/>.</param>
+/// <param name="Score">As it is to be read, such as "2 : 1".</param>
+/// <param name="OnClick">Runs when the player clicks the row.</param>
+/// <param name="Own">Marks the row like one of the club's matches.</param>
+public sealed record HomeResult(DateTime Date, string Name, string Stage, Cell One, string Score, Cell Two, Action OnClick, bool Own = false);
+
 /// <summary>Adds panels to the game's Home page, between its own ones and in the same look.</summary>
 public static class HomePanels
 {
@@ -137,13 +146,38 @@ public static class HomePanels
     internal static (Func<HomeFinal, float> Height, Action<RectTransform, HomeFinal> Draw)? FinalDrawing { get; private set; }
 
     /// <summary>
-    /// Draws the MVP of a tournament below its final, in the final's own place in the recent results of an arranged Home. A click on the
-    /// final opens the match, and one below it the player. Without this, the game's news about the MVP is above the results. Only one mod
-    /// can do this.
+    /// Draws the MVP of a tournament below its final, in the final's own place in the recent results of an arranged Home, for every final
+    /// there. A click on the final opens the match, and one below it the player. Without this, the game's news about the MVP is above the
+    /// results. Only one mod can do this.
     /// </summary>
     /// <param name="height">How much room you need below the final's row, or 0 to leave the row as it is.</param>
     /// <param name="draw">Gets the place with the row in it, which is <see cref="HomeFinal.RowHeight"/> higher than that. Its size is in <c>sizeDelta</c>.</param>
     public static void DrawFinal(Func<HomeFinal, float> height, Action<RectTransform, HomeFinal> draw) => FinalDrawing = (height, draw);
+
+    private static readonly List<(string ModId, Func<IReadOnlyList<HomeResult>> Read)> MoreResults = new();
+
+    /// <summary>
+    /// Adds matches the game doesn't know to the recent results of an arranged Home, sorted in by date. Give only those of the last days.
+    /// Where Home isn't arranged, the results are the game's own list, and this changes nothing.
+    /// </summary>
+    /// <param name="results">Asked each time Home opens or is drawn, so it should be quick.</param>
+    public static void AddResults(string modId, Func<IReadOnlyList<HomeResult>> results)
+    {
+        Plugin.Need(Mark("panels on the Home page"), typeof(HomePatch));
+        MoreResults.Add((modId, results));
+    }
+
+    /// <summary>What the mods add, newest first.</summary>
+    internal static List<HomeResult> ReadResults()
+    {
+        var all = new List<HomeResult>();
+        foreach (var (modId, read) in MoreResults)
+        {
+            try { all.AddRange(read()); }
+            catch (Exception e) { Plugin.Logger.LogError($"{modId}: could not read the results for Home: {e}"); }
+        }
+        return all.OrderByDescending(r => r.Date).ToList();
+    }
 
     /// <summary>True while an arranged Home is on screen and isn't being edited yet, for a button that calls <see cref="Edit"/>.</summary>
     public static bool CanEdit => GamePages.Current == "home" && HomeGrid.Layer != null && !HomeEditor.IsOpen;

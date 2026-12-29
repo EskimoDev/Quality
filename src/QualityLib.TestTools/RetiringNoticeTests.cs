@@ -106,6 +106,8 @@ internal static class RetiringNoticeTests
         var (early, other) = (players[0], players[1]);
         var free = DataPlayers.List.Cast<Il2CppSystem.Collections.Generic.List<DataPlayer>>().Snapshot().FirstOrDefault(p => string.IsNullOrEmpty(p.TeamId) && !p.Retired && !p.WillRetire);
         SkipIf(free == null, "there is no player without a club");
+        if (BepInEx.Unity.IL2CPP.IL2CPPChainloader.Instance.Plugins.ContainsKey("eskimodev.quality"))
+            Set("eskimodev.quality", "OfferPage", false); // Quality's page would take the game's window.
         Announce(early, early: true);
         Announce(free!, early: false);
         Announce(Own(), early: true);

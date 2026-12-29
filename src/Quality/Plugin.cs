@@ -44,6 +44,7 @@ public sealed class Plugin : BasePlugin
         var team = new TeamPage(Config); // After the history, so that its button comes second.
         new Home(Config, history, isNew).AddPage();
         var career = new PlayerCareer(Config);
+        International.Attach(); // Both buttons follow Tournaments, in registration order.
         var hall = new HallOfFame(Config, career);
         new Mail(Config, hall).AddPage();
         ContractWindow.Add(Config);
@@ -69,7 +70,8 @@ public sealed class Plugin : BasePlugin
         ModMenu.Page(Id, "Quality").SubPage(T("Ratings"))
             .Header(T("World ranking"))
             .Toggle(T("Points before a match"), preview, T("Shows what a win or a loss would do to your points and place, in the window before a match."));
-        MatchPanels.Add(Id, () => preview.Value, DrawPreview);
+        MatchPanels.Add(Id, () => preview.Value && !CupLive.IsPreview, DrawPreview);
+        HeadToHead.Add(Config);
         history.AddRow();
         team.AddRow();
         new MatchReport(Config).AddRows();
@@ -89,6 +91,7 @@ public sealed class Plugin : BasePlugin
         Chats.Register(Id, options.Answer);
         Offers.Register(Id, options.Answer);
         Emails.Register(Id, options.Answer);
+        ContinueTooltip.Register(Id, options.LeftForMoney);
         Money.RegisterAllocation(Id, () => options.FundsTarget);
         SponsorGoals.Register(Id, () => options.ClaimSponsorGoals);
         DayAdvance.Before(Id, _ => TrainingAuto.Run());
@@ -96,6 +99,7 @@ public sealed class Plugin : BasePlugin
         FixChoices();
         Config.ConfigReloaded += (_, _) => FixChoices();
         QualityPlus.Load(Config);
+        SquadMoves.Watch(); // After everything that can move a player at the start or end of a day.
         OptionTable.Build(Config);
     }
 

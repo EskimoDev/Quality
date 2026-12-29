@@ -91,5 +91,5 @@ public static class Ratings
 
     /// <summary>Whether <see cref="Tournaments"/> has this one in a period with this end, if it didn't end before the period.</summary>
     internal static bool HadBegun(DataTournament tournament, DateTime to) =>
-        tournament.DateQualification.Ticks <= to.Ticks && tournament.DateEnd.Ticks <= to.AddDays(Longest).Ticks;
+        tournament.DateEnd.Ticks <= to.AddDays(Longest).Ticks && tournament.DateQualification.Ticks <= to.Ticks;
 }

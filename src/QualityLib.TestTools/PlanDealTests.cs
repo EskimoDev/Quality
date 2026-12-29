@@ -58,7 +58,7 @@ internal static class PlanDealTests
     private static string Payments(int first, int months, int monthly) => $"{Dollars(first)} now, then {months} x {Dollars(monthly)}";
 
     /// <summary>Three full months with more income than any plan needs, and nothing owed in the other budgets.</summary>
-    private static void Ready(int transfer)
+    internal static void Ready(int transfer)
     {
         On(PlanSwitch);
         var month = new DateTime(Today.Year, Today.Month, 1);
@@ -68,7 +68,7 @@ internal static class PlanDealTests
     }
 
     /// <summary>Someone worth less than the plan of example B, whose club can let them go now.</summary>
-    private static DataPlayer Target() => OfferWindowTests.Targets().FirstOrDefault(p => !p.WillRetire && p.TransferCost is > 100_000 and < 1_200_000 && !ContractEngine.IsOnLoan(p)
+    internal static DataPlayer Target() => OfferWindowTests.Targets().FirstOrDefault(p => !p.WillRetire && p.TransferCost is > 100_000 and < 1_200_000 && !ContractEngine.IsOnLoan(p)
         && DataTeams.Get(p.TeamId) is { IsAcademy: false, IsDisbanded: false } club && club.GetAllPlayers().Count > 5
         && MarketBook.MayDealWhilePlaying(club.Id) == MarketVerdict.Allowed && MarketBook.MayLoseRiflerCover(club, p) == MarketVerdict.Allowed
         && MarketBook.MayLoseAfterTitle(club) == MarketVerdict.Allowed && MarketBook.MayLeaveBeforeMajor(club, null) == MarketVerdict.Allowed
@@ -80,7 +80,7 @@ internal static class PlanDealTests
     private static int Rule(string name, params object?[] values) => (int)Ask("PlanRules", name, values)!;
 
     /// <summary>Makes a bid that is out already one with a plan, as the page does.</summary>
-    private static object WithPlan(ContractOffer bid, int total)
+    internal static object WithPlan(ContractOffer bid, int total)
     {
         var first = Rule("First", total, Percent);
         var plan = MadeUpPlan(bid.Id);
@@ -101,7 +101,7 @@ internal static class PlanDealTests
     private static ContractOffer BidFor(DataPlayer player) => DataOffers.TransferOffers.Snapshot().Single(o => o.UserId == player.Id && o._isActiveNegolations);
 
     /// <summary>A bid without the page.</summary>
-    private static ContractOffer SendDirectly(DataPlayer player, int price)
+    internal static ContractOffer SendDirectly(DataPlayer player, int price)
     {
         ContractEngine.Instance.CreateTransferOffer(player, TypeContract.FULLTIME, 0, price, GlobalValues.CurrentDate.AddDays(20), false);
         return BidFor(player);
@@ -140,7 +140,7 @@ internal static class PlanDealTests
         yield return Wait.Pause(0.3f);
     }
 
-    private static IEnumerable<Wait> OpenFor(DataPlayer player)
+    internal static IEnumerable<Wait> OpenFor(DataPlayer player)
     {
         foreach (var wait in DealPageTests.FromProfile(player)) yield return wait;
         yield return DealPageTests.Opened();
@@ -160,7 +160,7 @@ internal static class PlanDealTests
         yield return Wait.Pause(0.3f);
     }
 
-    private static IEnumerable<Wait> ChoosePlan(int total)
+    internal static IEnumerable<Wait> ChoosePlan(int total)
     {
         Fee.text = $"{total}";
         foreach (var wait in Choose("Pay over", 2)) yield return wait; // 24 months.
@@ -187,7 +187,7 @@ internal static class PlanDealTests
 
     /// <summary>The club agrees.</summary>
     /// <returns>Its answer, and the two prices other mods saw in the bid meanwhile.</returns>
-    private static (PendingOffer Answer, (int Now, int Before) Seen) Agree(ContractOffer bid)
+    internal static (PendingOffer Answer, (int Now, int Before) Seen) Agree(ContractOffer bid)
     {
         var seen = new List<(int, int)>();
         Action<PendingOffer> look = answer => { if (answer.Offer.Id == bid.Id) seen.Add((answer.Offer.TransferPrice, answer.Offer.PrevTransferPrice)); };
@@ -277,6 +277,7 @@ internal static class PlanDealTests
         })) yield return wait;
         Days(1);
         Same((1, "Open"), (Plans().Count, StateOf(plan)), "the plan during the contract talks");
+        Same((0L, (long)Monthly), ((long, long)?)Ask("PaymentPlans", "MonthlyWith", Terms(player.Id), player.Id, false) ?? default, "what plans take a month, now and with this contract, for a later reply");
         var deal = AgreeTerms(player.Id);
         Same((First, deal.Id, "Agreed"), (deal.TransferPrice, Read<string>(plan, "Offer"), StateOf(plan)), "the agreed deal and its plan");
         Same((budget, theirs), (DataFinances.TransferBudget, seller.TransferBudget), "both transfer budgets before the first day");

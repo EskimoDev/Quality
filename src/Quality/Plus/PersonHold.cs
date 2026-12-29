@@ -39,9 +39,12 @@ internal static partial class PersonCharacter
     {
         lock (Gate)
         {
-            if (Cheats.Loyal || Current?.Sections?.Change is not { } changes) return false;
-            return changes.List.Where(c => c.Done).SelectMany(c => c.Losses).Any(l => l.HeldUntil >= Today && l.Lost > 0 && !l.Returned && (int)status.CurrentStatus >= l.After
-                && DataPlayers.Get(l.Id) is { } player && Own(player) && player.MentalStatus?.Pointer == status.Pointer);
+            if (Cheats.Loyal || Current?.Sections is not { } sections) return false;
+            return sections.Change?.List.Where(c => c.Done).SelectMany(c => c.Losses).Any(Held) == true
+                || StepParts(sections).Any(p => (p != sections.Academy || AcademyActive) && (p != sections.Rivals || RivalsActive) && p.Steps.Exists(l => l.Done && Held(l)));
+
+            bool Held(Loss l) => l.HeldUntil >= Today && l.Lost > 0 && !l.Returned && (int)status.CurrentStatus >= l.After
+                && DataPlayers.Get(l.Id) is { } player && (l is StepLoss ? Ours(player) : Own(player)) && player.MentalStatus?.Pointer == status.Pointer;
         }
     }
 

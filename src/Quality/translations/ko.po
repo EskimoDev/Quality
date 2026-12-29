@@ -47,7 +47,7 @@ msgid "Damage per round"
 msgstr "라운드당 피해량"
 
 #. Column title, at most 8 letters
-#: Averages.cs MvpCard.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs
+#: Averages.cs CupMatch.cs MvpCard.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs
 msgid "KAST"
 msgstr "KAST"
 
@@ -176,7 +176,9 @@ msgid "Last day: {0}"
 msgstr "마지막 날: {0}"
 
 #. {0} = first
-#: CareerCard.cs
+#. {0} = Date(friend.Since)
+#. {0} = Date(f.Since)
+#: CareerCard.cs PersonBonds.cs PersonRivals.cs
 msgid "Since {0}"
 msgstr "{0}년부터"
 
@@ -222,8 +224,10 @@ msgstr[0] "임대 {0}회"
 
 #. {0} = text, {1} = lent
 #. {0} = string.Join(", ", facts.SkipLast(1)), {1} = facts[^1]
+#. {0} = string.Join(", ", nicks.Take(nicks.Count - 1)), {1} = nicks[^1]
+#. {0} = DataPlayers.Get(n.A)?.Nick, {1} = DataPlayers.Get(n.B)?.Nick
 #. {0} = string.Join(", ", names.Take(names.Count - 1)), {1} = names[^1]
-#: CareerCard.cs CareerEmails.cs TrainingPage.cs
+#: CareerCard.cs CareerEmails.cs CoreReminder.cs PersonBonds.cs TrainingPage.cs
 msgid "{0} and {1}"
 msgstr "{0} 및 {1}"
 
@@ -279,7 +283,7 @@ msgstr "{0}까지"
 msgid "from {0}"
 msgstr "{0}부터"
 
-#: CareerCard.cs ContractPage.cs PlayerCareer.cs StatisticsPage.cs
+#: CareerCard.cs ContractPage.cs CupPage.cs PersonTab.cs PlayerCareer.cs StatisticsPage.cs
 msgid "Free agent"
 msgstr "자유계약 선수"
 
@@ -299,7 +303,7 @@ msgstr "MVP 수상"
 #. Column title, at most 6 letters
 #. Heading
 #. Column title, at most 8 letters
-#: CareerCard.cs HallOfFame.cs Home.cs MatchReport.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs TournamentEndCard.cs TrainingOverview.cs TrainingPage.cs TrainingPlayers.cs
+#: CareerCard.cs CupMatch.cs HallOfFame.cs HeadToHead.cs Home.cs MatchReport.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs TournamentEndCard.cs TrainingOverview.cs TrainingPage.cs TrainingPlayers.cs
 msgid "Maps"
 msgstr "맵"
 
@@ -319,11 +323,12 @@ msgstr[0] "{1}에서 {0}시즌"
 #. {0} = squad + players.Count - quote.Released.Count, {1} = AiMarketRules.MaxFullSquadSize
 #. {0} = starters, {1} = PlusNumbers.MostStarters
 #. {0} = starters + players.Count, {1} = PlusNumbers.MostStarters
+#. {0} = mine.Count(h => h.Met), {1} = mine.Count
 #. {0} = m.Value.Won, {1} = m.Value.Played
 #. {0} = (double)part.Won / part.Played, {1} = part.Played
 #. {0} = _open + 1, {1} = pages
 #. {0} = plan.Count, {1} = Training.PlanSize
-#: AgreedPage.cs CareerCard.cs CorePage.cs DealSides.cs Home.cs MatchReport.cs StatisticsPage.cs TacticResults.cs TrainingPlayers.cs
+#: AgreedPage.cs CareerCard.cs CorePage.cs CupRanking.cs DealSides.cs Home.cs MatchReport.cs PersonTab.cs StatisticsPage.cs TacticResults.cs TrainingPlayers.cs
 msgid "{0} of {1}"
 msgstr "{0} / {1}"
 
@@ -498,6 +503,36 @@ msgstr "앞으로 분석가로 활동합니다."
 msgid "Cheats"
 msgstr "치트"
 
+#: Cheats.cs
+msgid "Choose a country for the World Cup in December or on 1 January, or for the Nations Masters from 1 November until its squads lock."
+msgstr "12월이나 1월 1일에 월드컵 국가를 고르거나, 11월 1일부터 로스터 잠금까지 국가마스터스 국가를 고르세요."
+
+#: Cheats.cs
+msgid "Choose a country in December or on 1 January with the World Cup on."
+msgstr "월드컵이 켜져 있으면 12월이나 1월 1일에 국가를 고르세요."
+
+#. Title of a window
+#: Cheats.cs
+msgid "Choose a country for the Nations Masters"
+msgstr "국가마스터스 국가 선택"
+
+#. Title of a window
+#. Button, at most 28 letters
+#: Cheats.cs
+msgid "Choose a country"
+msgstr "국가 선택"
+
+#. Button, at most 28 letters
+#: Cheats.cs NewsCard.cs TeamPage.cs TrainingMaps.cs TrainingPage.cs
+msgid "Coach"
+msgstr "코치"
+
+#. {0} = CupPage.NameOf(team.Country)
+#. {0} = NameOf(cup.Coach)
+#: Cheats.cs CupMatchDay.cs CupOverview.cs
+msgid "You coach {0}"
+msgstr "{0} 코치"
+
 #. Explanation under an option
 #. Explanation
 #: Cheats.cs Modes.cs
@@ -544,6 +579,16 @@ msgstr "건너뛴 경기와 관전한 경기 모두에 적용됩니다."
 #: Cheats.cs
 msgid "Academy matches"
 msgstr "아카데미 경기"
+
+#. Option in the menu
+#: Cheats.cs CupHome.cs CupPage.cs CupRanking.cs
+msgid "World Cup"
+msgstr "월드컵"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Choose from the provisional field before the squads lock. The Nations Masters counts too."
+msgstr "로스터 잠금 전에 예비 명단에서 고르세요. 국가마스터스에도 적용됩니다."
 
 #. Heading
 #: Cheats.cs
@@ -685,6 +730,36 @@ msgstr "충성스러운 선수"
 msgid "Nobody asks to leave, for more playing time or for a higher wage."
 msgstr "아무도 이적, 출전 시간 증가, 급여 인상을 요구하지 않습니다."
 
+#. Option in the menu
+#: Cheats.cs
+msgid "Choose partners"
+msgstr "파트너 선택"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Name, change or remove a player's partner on their page. Needs QP Personality."
+msgstr "선수 페이지에서 파트너를 지정하거나 바꾸거나 지울 수 있습니다. QP Personality가 필요합니다."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Choose rivals"
+msgstr "라이벌 선택"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Name or remove a rival on a player's page. Needs Rivalries."
+msgstr "선수 페이지에서 라이벌을 지정하거나 지울 수 있습니다. Rivalries가 필요합니다."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Set players to neutral"
+msgstr "선수를 중립으로 설정"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Adds Set to neutral to the player page. The ordinary rules then apply to that player. Needs QP Personality."
+msgstr "선수 페이지에 중립으로 설정을 넣습니다. 그러면 그 선수에게는 일반 규칙이 적용됩니다. QP Personality가 필요합니다."
+
 #. Heading
 #: Cheats.cs
 msgid "Longer skips"
@@ -817,7 +892,7 @@ msgstr "주전 팀"
 
 #. Choice in the options menu, at most 28 letters
 #. Button, at most 28 letters
-#: AgreedPage.cs Cheats.cs ContractPage.cs ContractWindow.cs DealPage.cs DealSides.cs PlusPlaces.cs Tournaments.cs TrainingPlayers.cs
+#: AgreedPage.cs Cheats.cs ContractPage.cs ContractWindow.cs DealPage.cs DealSides.cs PersonMail.cs PlusPlaces.cs Tournaments.cs TrainingPlayers.cs
 msgid "Academy"
 msgstr "아카데미"
 
@@ -1079,8 +1154,8 @@ msgstr "대회"
 
 #. Explanation under an option
 #: ComingUp.cs
-msgid "Only those your main team or academy is in."
-msgstr "주전 팀이나 아카데미가 참가하는 대회만 표시합니다."
+msgid "Those your main team or academy is in, and the World Cup and Nations Masters if you play them."
+msgstr "주전 팀이나 아카데미가 참가하는 대회입니다. 내가 출전하면 월드컵과 국가마스터스도 포함됩니다."
 
 #. Option in the menu
 #: ComingUp.cs
@@ -1166,6 +1241,10 @@ msgstr "시작"
 #: ComingUp.cs
 msgid "starts for the academy"
 msgstr "시작 (아카데미)"
+
+#: ComingUp.cs CupLists.cs
+msgid "On now"
+msgstr "진행 중"
 
 #: ComingUp.cs
 msgid "their club"
@@ -1278,7 +1357,7 @@ msgid "Group"
 msgstr "구분"
 
 #. Column title, at most 16 letters
-#: ContractWindow.cs PlayerCareer.cs StatisticsPage.cs
+#: ContractWindow.cs CupSquadTab.cs PlayerCareer.cs StatisticsPage.cs
 msgid "Role"
 msgstr "역할"
 
@@ -1359,7 +1438,7 @@ msgid "Back"
 msgstr "뒤로"
 
 #. Heading
-#: ContractWindow.cs
+#: ContractWindow.cs CupSquadTab.cs
 msgid "Left out"
 msgstr "제외됨"
 
@@ -1461,6 +1540,11 @@ msgstr "제안 전용 페이지"
 msgid "Transfer emails and the button on a player's page open a page with the player, the talks and what the deal changes. The email compares the sum with the market value. Turn it off to get the game's own window and email back."
 msgstr "이적 이메일과 선수 페이지의 버튼을 누르면 선수, 지금까지의 협상, 거래로 달라지는 점을 보여 주는 페이지가 열립니다. 이메일은 금액을 시장 가치와 비교합니다. 끄면 게임의 기존 창과 이메일로 돌아갑니다."
 
+#. Explanation under an option
+#: DealPage.cs
+msgid "Contract offers to players open on a page too. With QP Contracts on they always do."
+msgstr "선수 계약 제안도 페이지에서 열립니다. QP 계약이 켜져 있으면 항상 열립니다."
+
 #: DealPage.cs
 msgid "Transfer offer"
 msgstr "이적 제안"
@@ -1530,7 +1614,8 @@ msgstr "보내기"
 msgid "Decline: 4 weeks to fix it"
 msgstr "거절: 4주 안에 해결"
 
-#: ContractPage.cs DealPage.cs Options.cs
+#. Button, at most 28 letters
+#: ContractPage.cs CupMatchDay.cs DealPage.cs Options.cs
 msgid "Decline"
 msgstr "거절"
 
@@ -1698,7 +1783,7 @@ msgid "${0} below your last offer."
 msgstr "지난 제안보다 ${0} 낮음"
 
 #. Column title, at most 16 letters
-#: AgreedPage.cs ContractPage.cs CorePage.cs DealSides.cs
+#: AgreedPage.cs ContractPage.cs CorePage.cs CupSquadTab.cs DealSides.cs
 msgid "Club"
 msgstr "클럽"
 
@@ -1731,7 +1816,7 @@ msgstr "급여"
 #. {0} = rival.Wage
 #. {0} = stay
 #. {0} = lead
-#. {0} = basis
+#. {0} = full
 #. {0} = asked
 #: ContractPage.cs DealSides.cs PersonTalks.cs
 msgid "${0} a month"
@@ -1755,13 +1840,20 @@ msgstr "커리어"
 msgid "Career earnings"
 msgstr "통산 상금"
 
-#: DealSides.cs
+#: DealSides.cs PlayerCareer.cs
 msgid "still reading"
 msgstr "불러오는 중"
 
 #: DealSides.cs
 msgid "No maps yet"
 msgstr "출전 맵 없음"
+
+#. {0} = facts.ErsAfter
+#. {0} = seller.ERS
+#. {0} = team.ERS
+#: CorePage.cs DealSides.cs
+msgid "{0} points"
+msgstr "{0}포인트"
 
 #. {0} = nick
 #: DealSides.cs
@@ -1890,6 +1982,26 @@ msgstr "협상 종료"
 msgid "this offer is closed"
 msgstr "이 제안은 종료됨"
 
+#. Heading
+#. Column title
+#: CorePage.cs DealSides.cs International.cs Plugin.cs TeamPage.cs
+msgid "World ranking"
+msgstr "세계 랭킹"
+
+#. {0} = PlaceText(facts.PlaceAfter), {1} = facts.ErsAfter
+#. {0} = place, {1} = ers
+#: DealSides.cs
+msgid "{0}, {1} points"
+msgstr "{0}, {1}포인트"
+
+#: DealSides.cs
+msgid "your core breaks"
+msgstr "내 코어 와해"
+
+#: AgreedPage.cs DealSides.cs ErsHistory.cs
+msgid "no change"
+msgstr "변동 없음"
+
 #. {0} = Deal.Money(part)
 #: DealSides.cs
 msgid "after {0} now"
@@ -1976,7 +2088,7 @@ msgid "Player"
 msgstr "선수"
 
 #. Column title, at most 5 letters
-#: DealSides.cs PlayerCareer.cs StatisticsPage.cs
+#: CupSquadTab.cs DealSides.cs PlayerCareer.cs StatisticsPage.cs
 msgid "Age"
 msgstr "나이"
 
@@ -1990,12 +2102,6 @@ msgstr "{0}년 레이팅"
 #: DealSides.cs TrainingPage.cs TrainingPlayers.cs
 msgid "Value"
 msgstr "수치"
-
-#. Heading
-#. Column title
-#: CorePage.cs DealSides.cs Plugin.cs TeamPage.cs
-msgid "World ranking"
-msgstr "세계 랭킹"
 
 #. {0} = place, {1} = before
 #: DealSides.cs
@@ -2047,7 +2153,7 @@ msgid "{0}: ERS history"
 msgstr "{0}: ERS 기록"
 
 #. Name of a page in the menu, at most 22 letters
-#: ErsHistory.cs HallOfFame.cs MatchReport.cs PlayerCareer.cs PlayerStatisticsTab.cs Plugin.cs StatisticsPage.cs TacticResults.cs TeamPage.cs
+#: ErsHistory.cs HallOfFame.cs HeadToHead.cs MatchReport.cs PlayerCareer.cs PlayerStatisticsTab.cs Plugin.cs StatisticsPage.cs TacticResults.cs TeamPage.cs
 msgid "Ratings"
 msgstr "레이팅"
 
@@ -2148,10 +2254,6 @@ msgstr "{0} 상승"
 #: ErsHistory.cs
 msgid "down {0}"
 msgstr "{0} 하락"
-
-#: ErsHistory.cs
-msgid "no change"
-msgstr "변동 없음"
 
 #. Name of a page in the menu, at most 22 letters
 #: Faster.cs
@@ -2371,7 +2473,7 @@ msgstr "레이팅"
 
 #. Choice in the options menu, at most 28 letters
 #. Column title, at most 10 letters
-#: HallOfFame.cs Home.cs Plugin.cs
+#: CupRanking.cs CupRoad.cs HallOfFame.cs Home.cs International.cs Plugin.cs
 msgid "Points"
 msgstr "포인트"
 
@@ -2390,7 +2492,7 @@ msgstr "연간 톱 20 최고 순위"
 #. Column title, at most 8 letters
 #. Column title, at most 10 letters
 #. Below a number, keep it short
-#: CorePage.cs HallOfFame.cs Home.cs LoanWatch.cs MatchReport.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
+#: CorePage.cs CupMatch.cs HallOfFame.cs Home.cs LoanWatch.cs MatchReport.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
 msgid "Rating"
 msgstr "레이팅"
 
@@ -2471,7 +2573,7 @@ msgstr "{0}년 결과"
 msgid "Tournament"
 msgstr "대회"
 
-#. Column title, at most 8 letters
+#. Column title, at most 15 letters
 #. Column title, at most 10 letters
 #: HallPlayer.cs PlayerCareer.cs PlayerStatisticsTab.cs
 msgid "Year"
@@ -2519,6 +2621,74 @@ msgstr "이 연도의 데이터가 없습니다."
 #: HallPlayer.cs TopPlayerCards.cs
 msgid "{0} average"
 msgstr "{0}년 평균"
+
+#. Option in the menu
+#: HeadToHead.cs
+msgid "Head to head before a match"
+msgstr "경기 전 상대 전적"
+
+#. Explanation under an option
+#: HeadToHead.cs
+msgid "Shows your record against the other team's line-up in the window before a match, and lists your meetings with them first in the side panels."
+msgstr "경기 전 창에서 상대 팀 라인업과의 전적을 보여 주고, 옆 패널에서는 그 상대와의 맞대결을 맨 앞에 나열합니다."
+
+#. {0} = last.Score, {1} = last.RivalScore
+#: HeadToHead.cs
+msgid "Last {0} : {1}"
+msgstr "직전 {0} : {1}"
+
+#: HeadToHead.cs
+msgid "First meeting"
+msgstr "첫 맞대결"
+
+#. Column title
+#. {0} = year
+#: HeadToHead.cs
+msgid "Head to head · {0}"
+msgstr "상대 전적·{0}"
+
+#. Column title
+#: HeadToHead.cs
+msgid "Head to head"
+msgstr "상대 전적"
+
+#: HeadToHead.cs
+msgid "First meeting with this line-up"
+msgstr "이 라인업과 첫 맞대결"
+
+#: HeadToHead.cs
+msgid "No meetings yet this year"
+msgstr "올해 맞대결 없음"
+
+#. {0} = last.Date
+#: HeadToHead.cs
+msgid "Last meeting, {0}"
+msgstr "직전 맞대결 {0}"
+
+#. Column title, at most 10 letters
+#. Column title, at most 11 letters
+#. Column title, at most 8 letters
+#. Column title, at most 25 letters
+#: HeadToHead.cs PlayerInDepth.cs StatisticsPage.cs TacticResults.cs WinRecord.cs
+msgid "Won"
+msgstr "승리"
+
+#. Column title, at most 10 letters
+#: HeadToHead.cs
+msgid "Lost"
+msgstr "패배"
+
+#: HeadToHead.cs
+msgid "Series"
+msgstr "시리즈"
+
+#: HeadToHead.cs
+msgid "Against this line-up"
+msgstr "이 라인업 상대"
+
+#: HeadToHead.cs
+msgid "Other matches"
+msgstr "다른 경기"
 
 #: Home.cs
 msgid "Stage 3"
@@ -2747,7 +2917,7 @@ msgstr[0] "우승"
 #. Column title, at most 7 letters
 #. Below a number, keep it short
 #. Column title, at most 8 letters
-#: Home.cs MvpCard.cs PlayerCareer.cs PlayerStatisticsTab.cs StatisticsPage.cs
+#: CupMatch.cs Home.cs MvpCard.cs PlayerCareer.cs PlayerStatisticsTab.cs StatisticsPage.cs
 msgid "ADR"
 msgstr "ADR"
 
@@ -3346,7 +3516,7 @@ msgid "In use"
 msgstr "사용 중"
 
 #. Button, at most 28 letters
-#: Modes.cs PlanDeals.cs
+#: Modes.cs PersonDuoWindow.cs PlanDeals.cs
 msgid "Choose"
 msgstr "선택"
 
@@ -3422,9 +3592,8 @@ msgid "1 option changes. Everything else stays as it is, also the keys you chose
 msgid_plural "{0} options change. Everything else stays as it is, also the keys you chose and your Home layout."
 msgstr[0] "옵션 {0}개가 바뀝니다. 직접 지정한 키와 홈 레이아웃을 포함해 나머지는 그대로입니다."
 
-#. Heading
 #. Name of a page in the menu, at most 22 letters
-#: Modes.cs Options.cs TrainingPage.cs
+#: Modes.cs TrainingPage.cs
 msgid "Training"
 msgstr "훈련"
 
@@ -3445,7 +3614,7 @@ msgstr "'모드' 페이지에서 실행 취소할 수 있습니다."
 msgid "Apply"
 msgstr "적용"
 
-#: AgreedPage.cs IglWindow.cs Modes.cs PersonMail.cs PlusLoans.cs PlusPlaces.cs QualityPlus.cs
+#: AgreedPage.cs IglWindow.cs Modes.cs PersonDuoWindow.cs PersonMail.cs PersonRelease.cs PlusLoans.cs PlusPlaces.cs QualityPlus.cs
 msgid "Cancel"
 msgstr "취소"
 
@@ -3868,7 +4037,7 @@ msgstr[0] "답글 {0}개 보기"
 msgid "Time at {0}"
 msgstr "{0} 재적 기간"
 
-#: CorePage.cs NewsCard.cs TrainingPlayers.cs
+#: CorePage.cs International.cs NewsCard.cs TrainingPlayers.cs
 msgid "Today"
 msgstr "오늘"
 
@@ -3937,10 +4106,6 @@ msgstr "입단 후 MVP 수상"
 #: NewsCard.cs
 msgid "New"
 msgstr "신입"
-
-#: NewsCard.cs TeamPage.cs TrainingMaps.cs TrainingPage.cs
-msgid "Coach"
-msgstr "코치"
 
 #: NewsCard.cs Roster.cs
 msgid "On the bench"
@@ -4332,7 +4497,7 @@ msgstr "{1} 없는 {0}"
 msgid "{0} after the move"
 msgstr "이적 후 {0}"
 
-#: IglWindow.cs NewsTexts.cs ScoutWishes.cs TrainingPage.cs
+#: IglWindow.cs NewsTexts.cs PersonDuoWindow.cs ScoutWishes.cs TrainingPage.cs
 msgid "AWPer"
 msgstr "AWPer"
 
@@ -4344,11 +4509,11 @@ msgstr "Support"
 msgid "Lurker"
 msgstr "Lurker"
 
-#: IglWindow.cs NewsTexts.cs ScoutWishes.cs TrainingPage.cs
+#: IglWindow.cs NewsTexts.cs PersonDuoWindow.cs ScoutWishes.cs TrainingPage.cs
 msgid "Rifler"
 msgstr "Rifler"
 
-#: IglWindow.cs NewsTexts.cs TrainingPage.cs
+#: CupMatchDay.cs CupSquadTab.cs IglWindow.cs NewsTexts.cs PersonDuoWindow.cs TrainingPage.cs
 msgid "IGL"
 msgstr "IGL"
 
@@ -4368,7 +4533,7 @@ msgstr "해당 러커"
 msgid "the rifler"
 msgstr "해당 라이플러"
 
-#: NewsTexts.cs
+#: NewsTexts.cs PersonDuoMail.cs
 msgid "the player"
 msgstr "해당 선수"
 
@@ -4451,7 +4616,8 @@ msgstr "사무실 업그레이드 비용"
 msgid "The fine"
 msgstr "벌금"
 
-#: Options.cs
+#. Button, at most 28 letters
+#: CupMatchDay.cs Options.cs
 msgid "Accept"
 msgstr "수락"
 
@@ -4776,14 +4942,44 @@ msgstr "현재 사무실 유지"
 msgid "You still have to equip a higher-level office. Quality checks the cost against the shop budget. A broken promise hurts morale."
 msgstr "더 높은 등급의 사무실을 적용하는 일은 직접 해야 합니다. Quality가 비용을 상점 예산과 비교합니다. 약속을 어기면 사기가 떨어집니다."
 
-#. {0} = TrainingAuto.Trainers.Count(t => t.On.Value), {1} = TrainingAuto.Trainers.Count
-#: Options.cs
-msgid "Training plans: now on the Training page, under Automatic training. {0} of {1} trainers on."
-msgstr "훈련 계획: 이제 훈련 페이지의 '자동 훈련'에 있습니다. 트레이너 {1}명 중 {0}명 켜짐."
-
 #: Options.cs
 msgid "Defer the decision"
 msgstr "결정 미루기"
+
+#. {0} = account
+#: Options.cs
+msgid "Business-class flights left to you: not enough in {0}"
+msgstr "비즈니스석 항공은 직접 처리하세요. {0} 잔액이 부족합니다."
+
+#. {0} = account
+#: Options.cs
+msgid "Five-star hotels left to you: not enough in {0}"
+msgstr "5성급 호텔은 직접 처리하세요. {0} 잔액이 부족합니다."
+
+#. {0} = name, {1} = account
+#: Options.cs
+msgid "Pay raise for {0} left to you: not enough in {1}"
+msgstr "{0}의 급여 인상은 직접 처리하세요. {1} 잔액이 부족합니다."
+
+#. {0} = account
+#: Options.cs
+msgid "Office upgrade left to you: not enough in {0}"
+msgstr "사무실 업그레이드는 직접 처리하세요. {0} 잔액이 부족합니다."
+
+#. {0} = name, {1} = account
+#: Options.cs
+msgid "{0}'s renewal left to you: not enough in {1}"
+msgstr "{0}의 재계약은 직접 처리하세요. {1} 잔액이 부족합니다."
+
+#. {0} = Money.NameOf(budget)
+#: Options.cs
+msgid "Legal fine left to you: not enough in {0}"
+msgstr "법적 벌금은 직접 처리하세요. {0} 잔액이 부족합니다."
+
+#. {0} = PersonName(offer.Person), {1} = Money.NameOf(budget)
+#: Options.cs
+msgid "{0}'s contract left to you: not enough in {1}"
+msgstr "{0}의 계약은 직접 처리하세요. {1} 잔액이 부족합니다."
 
 #. Name of a page in the menu, at most 22 letters
 #: PageKeys.cs
@@ -4865,14 +5061,23 @@ msgstr "아직 수상 기록이 없습니다. 이 페이지에는 연간 톱 20 
 msgid "Retired"
 msgstr "은퇴"
 
-#: PlayerCareer.cs TeamPage.cs
+#: CupRanking.cs International.cs PlayerCareer.cs TeamPage.cs
 msgid "Country"
 msgstr "국가"
 
+#. Column title, at most 17 letters
+#: PlayerCareer.cs
+msgid "Prize money"
+msgstr "상금"
+
 #. Column title
-#: AgreedPage.cs ContractPage.cs PersonJoin.cs PersonPage.cs PersonTalks.cs PlayerCareer.cs PlusBids.cs
+#: AgreedPage.cs ContractPage.cs ContractTerms.cs PersonJoin.cs PersonPage.cs PersonTalks.cs PlayerCareer.cs PlusBids.cs
 msgid "Release clause"
 msgstr "바이아웃 조항"
+
+#: PlayerCareer.cs
+msgid "Incomplete"
+msgstr "미완료"
 
 #: PlayerCareer.cs
 msgid ", in-game leader"
@@ -4968,14 +5173,27 @@ msgstr "팀"
 msgid "Big events"
 msgstr "주요 대회"
 
+#. {0} = first
+#: PlayerCareer.cs
+msgid "Before {0}"
+msgstr "{0} 이전"
+
 #: PlanDeals.cs PlayerCareer.cs
 msgid "Total"
 msgstr "합계"
 
-#. Explanation
 #: PlayerCareer.cs
 msgid "Big events are tier 1 tournaments and Majors, with the rating in those only. Qualifiers and scrims are left out everywhere."
 msgstr "주요 대회는 1티어 대회와 메이저이며, 레이팅도 이 대회들만 기준으로 합니다. 예선과 스크림은 모든 항목에서 제외됩니다."
+
+#: PlayerCareer.cs
+msgid "Prize money is one fifth of the team prize for each finished tournament in which the player played a main-event map."
+msgstr "상금은 선수가 본선 맵을 뛴, 완료된 대회마다 팀 상금의 5분의 1입니다."
+
+#. {0} = first
+#: PlayerCareer.cs
+msgid "Before {0} is the earnings figure from the game's own player database."
+msgstr "{0} 이전은 게임 자체 선수 데이터베이스의 수입 수치입니다."
 
 #. {0} = LastMatches.Most, {1} = player.Nick
 #: PlayerCareer.cs
@@ -5079,13 +5297,6 @@ msgstr "각 선의 표시는 평균입니다. 양 끝은 해당 라운드를 {0}
 #: PlayerInDepth.cs
 msgid "Few rounds"
 msgstr "적은 라운드"
-
-#. Column title, at most 11 letters
-#. Column title, at most 8 letters
-#. Column title, at most 25 letters
-#: PlayerInDepth.cs StatisticsPage.cs TacticResults.cs WinRecord.cs
-msgid "Won"
-msgstr "승리"
 
 #. Column title, at most 11 letters
 #. Column title, at most 10 letters
@@ -5235,7 +5446,7 @@ msgid "Look"
 msgstr "외형"
 
 #. Option in the menu
-#: Plugin.cs
+#: CupMatchDay.cs Plugin.cs
 msgid "Style"
 msgstr "스타일"
 
@@ -5284,7 +5495,7 @@ msgid "If you lose"
 msgstr "패배 시"
 
 #. Title of a window
-#: AgreedPage.cs PersonMail.cs PersonSettlement.cs
+#: AgreedPage.cs ContractTerms.cs PersonMail.cs PersonSettlement.cs
 msgid "Agreed terms"
 msgstr "합의 조건"
 
@@ -5315,7 +5526,7 @@ msgstr "다른 클럽"
 msgid "Loan bid"
 msgstr "임대 제안"
 
-#: AgreedPage.cs PersonIglMail.cs
+#: AgreedPage.cs PersonBench.cs PersonIglMail.cs
 msgid "Open email"
 msgstr "이메일 열기"
 
@@ -5326,7 +5537,8 @@ msgid_plural "<b>{0} maps</b> short of the promise."
 msgstr[0] "약속까지 <b>맵 {0}개</b>가 모자랍니다."
 
 #. {0} = Day(end)
-#: AgreedPage.cs
+#. {0} = end
+#: AgreedPage.cs PersonTab.cs
 msgid "Warned about the <b>promised place</b>. Decision on {0}."
 msgstr "<b>약속한 자리</b>에 대한 경고를 받았습니다. {0}에 결정됩니다."
 
@@ -5385,7 +5597,7 @@ msgstr "클럽에 추가 조건이 있는 사람이 없습니다. 계약 제안 
 msgid "Needs attention"
 msgstr "확인 필요"
 
-#: AgreedPage.cs CorePage.cs
+#: AgreedPage.cs CorePage.cs CupPage.cs
 msgid "Squad"
 msgstr "로스터"
 
@@ -5436,7 +5648,7 @@ msgstr "꺼져서 중지됨: {0}"
 
 #. Column title
 #. Title of a window
-#: AgreedPage.cs ContractPage.cs CorePage.cs PersonTalks.cs PlusPlaces.cs
+#: AgreedPage.cs ContractPage.cs ContractTerms.cs CorePage.cs PersonTalks.cs PlusPlaces.cs
 msgid "Promised place"
 msgstr "약속한 자리"
 
@@ -5455,13 +5667,13 @@ msgstr "{0}, 임대 중"
 msgid "{0}, academy"
 msgstr "{0}, 아카데미"
 
-#: AgreedPage.cs
+#: AgreedPage.cs ContractTerms.cs
 msgid "resting"
 msgstr "중지 중"
 
 #. {0} = maps.Played, {1} = maps.Of
 #. {0} = m.Played, {1} = m.Maps
-#: AgreedPage.cs PersonMail.cs
+#: AgreedPage.cs ContractTerms.cs PersonMail.cs PlusPlaces.cs
 msgid "{0} of {1} maps"
 msgstr "맵 {1}개 중 {0}개"
 
@@ -5474,7 +5686,7 @@ msgstr "시장 가치 {0}"
 msgid "Former player"
 msgstr "이전 선수"
 
-#: AgreedPage.cs
+#: AgreedPage.cs ContractTerms.cs
 msgid "Former club"
 msgstr "이전 클럽"
 
@@ -5483,7 +5695,8 @@ msgid "Due now"
 msgstr "납부 필요"
 
 #. {0} = Deal.Money(monthly)
-#: AgreedPage.cs
+#. {0} = Deal.Money(plan.Monthly)
+#: AgreedPage.cs ContractTerms.cs
 msgid "{0} a month"
 msgstr "월 {0}"
 
@@ -5493,7 +5706,7 @@ msgid "Each month"
 msgstr "매월"
 
 #. Column title, at most 16 letters
-#: AgreedPage.cs
+#: AgreedPage.cs ContractTerms.cs
 msgid "Still owed"
 msgstr "잔액"
 
@@ -5534,7 +5747,7 @@ msgid "Available"
 msgstr "사용 가능 금액"
 
 #. Title of a window
-#: AgreedPage.cs
+#: AgreedPage.cs ContractTerms.cs
 msgid "Payment plan"
 msgstr "분할 납부"
 
@@ -5583,7 +5796,7 @@ msgid "Contract"
 msgstr "계약"
 
 #. Title of a window
-#: AgreedPage.cs ContractPage.cs PlusLoans.cs
+#: AgreedPage.cs ContractPage.cs ContractTerms.cs PlusLoans.cs
 msgid "Option to buy"
 msgstr "완전 영입 옵션"
 
@@ -5601,17 +5814,25 @@ msgstr "새 계약"
 msgid "Wage a month"
 msgstr "월 급여"
 
-#: AgreedPage.cs
+#: AgreedPage.cs ContractTerms.cs
 msgid "Signing bonus, paid"
 msgstr "지급한 사이닝 보너스"
 
-#: AgreedPage.cs PlusTerms.cs
+#: AgreedPage.cs ContractTerms.cs PlusTerms.cs
 msgid "Signing bonus"
 msgstr "사이닝 보너스"
 
-#: AgreedPage.cs PlusTerms.cs
+#: AgreedPage.cs ContractTerms.cs PlusTerms.cs
 msgid "Title bonus, tier 1 win"
 msgstr "1티어 우승 보너스"
+
+#: AgreedPage.cs ContractTerms.cs
+msgid "Came in a core from"
+msgstr "코어 영입처"
+
+#: AgreedPage.cs ContractTerms.cs
+msgid "Can't be sold until"
+msgstr "매각 불가 기한"
 
 #: AgreedPage.cs
 msgid "Switched off"
@@ -5622,6 +5843,10 @@ msgid "Decision"
 msgstr "결정일"
 
 #: AgreedPage.cs
+msgid "World ranking if they go"
+msgstr "이탈 시 세계 순위"
+
+#: AgreedPage.cs ContractTerms.cs
 msgid "Usable from"
 msgstr "사용 가능 예정일"
 
@@ -5633,7 +5858,7 @@ msgstr "사용 가능 시작일"
 msgid "Maps since the warning"
 msgstr "경고 이후 맵"
 
-#: AgreedPage.cs
+#: AgreedPage.cs ContractTerms.cs
 msgid "Maps, last 8 weeks"
 msgstr "최근 8주 맵"
 
@@ -5727,8 +5952,9 @@ msgid "Length in months"
 msgstr "계약 기간 (개월)"
 
 #. {0} = form.MinMonths, {1} = form.MaxMonths
+#. {0} = now.First, {1} = now.Last
 #. {0} = Amount(before), {1} = Amount(after)
-#: ContractPage.cs Summary.cs
+#: ContractPage.cs CupRanking.cs Summary.cs
 msgid "{0} to {1}"
 msgstr "{0} ~ {1}"
 
@@ -5737,7 +5963,7 @@ msgstr "{0} ~ {1}"
 msgid "Terms"
 msgstr "조건"
 
-#: ContractPage.cs CorePage.cs PlusLoans.cs
+#: ContractPage.cs CorePage.cs PersonDuoMail.cs PlusLoans.cs
 msgid "No"
 msgstr "아니요"
 
@@ -5817,6 +6043,10 @@ msgstr "이적 예산으로는 임대료와 ${0}의 완전 영입 옵션료를 �
 #: ContractPage.cs
 msgid "With this contract"
 msgstr "이 계약 시"
+
+#: ContractPage.cs CorePage.cs
+msgid "Payment plans a month"
+msgstr "월 분할 납부 합계"
 
 #. {0} = months
 #: ContractPage.cs
@@ -5916,6 +6146,39 @@ msgstr "\"제 자리는 제가 따내야 한다는 걸 압니다.\""
 #: ContractPage.cs
 msgid "\"An academy is fine for me.\""
 msgstr "\"저는 아카데미도 괜찮습니다.\""
+
+#: ContractTerms.cs
+msgid "Terms rest during the loan"
+msgstr "임대 중 조건 중지"
+
+#: ContractTerms.cs
+msgid "No extra terms"
+msgstr "추가 조건 없음"
+
+#: ContractTerms.cs
+msgid "Add them in a new contract offer"
+msgstr "새 계약 제안에서 추가"
+
+#. Button, at most 28 letters
+#: ContractTerms.cs
+msgid "All terms"
+msgstr "모든 조건"
+
+#: ContractTerms.cs
+msgid "Decision on"
+msgstr "결정일"
+
+#: ContractTerms.cs
+msgid "Clause met, decide by"
+msgstr "조항 충족, 결정 기한"
+
+#: ContractTerms.cs
+msgid "Late payment"
+msgstr "지급 지연"
+
+#: ContractTerms.cs
+msgid "Core payment plan"
+msgstr "코어 지급 계획"
 
 #: CoreBuyouts.cs
 msgid "Buying a core"
@@ -6204,12 +6467,6 @@ msgstr "거래 후"
 msgid "about #{0}, {1} points"
 msgstr "약 #{0}, {1}포인트"
 
-#. {0} = seller.ERS
-#. {0} = team.ERS
-#: CorePage.cs
-msgid "{0} points"
-msgstr "{0}포인트"
-
 #. {0} = DataTeam.MinERS
 #: CorePage.cs
 msgid "about {0} points"
@@ -6249,10 +6506,6 @@ msgid "With them"
 msgstr "영입 후"
 
 #: CorePage.cs
-msgid "Payment plans a month"
-msgstr "월 분할 납부 합계"
-
-#: CorePage.cs
 msgid "Promised starts"
 msgstr "선발 약속"
 
@@ -6279,11 +6532,49 @@ msgid "and 1 more sponsor"
 msgid_plural "and {0} more sponsors"
 msgstr[0] "외 스폰서 {0}곳"
 
-#. {0} = next.Nick
-#. {0} = player.Nick
-#: IglWindow.cs PersonRoles.cs
-msgid "Make {0} IGL?"
-msgstr "{0} 선수를 IGL로 지정할까요?"
+#: CoreReminder.cs
+msgid "Core reminder"
+msgstr "코어 알림"
+
+#: CoreReminder.cs
+msgid "An email before contracts that end would leave fewer than three of your ranking core."
+msgstr "계약이 끝나면 랭킹 코어가 3명 미만이 되는 경우, 그 전에 보내는 이메일입니다."
+
+#. {0} = names, {1} = day, {2} = before
+#: CoreReminder.cs
+msgid "{0} is out of contract by {1}. Without them fewer than three of the five who earned our points are left, and we would lose our place at {2}."
+msgstr "{0} 선수는 {1}에 계약이 만료됩니다. 이 선수가 없으면 우리 랭킹 포인트를 얻은 5명 중 3명이 채 남지 않아, {2} 자리를 잃습니다."
+
+#. {0} = names, {1} = day, {2} = before
+#: CoreReminder.cs
+msgid "{0} are out of contract by {1}. Without them fewer than three of the five who earned our points are left, and we would lose our place at {2}."
+msgstr "{0} 선수들은 {1}에 계약이 만료됩니다. 이 선수들이 없으면 우리 랭킹 포인트를 얻은 5명 중 3명이 채 남지 않아, {2} 자리를 잃습니다."
+
+#. {0} = names, {1} = day, {2} = after, {3} = before
+#: CoreReminder.cs
+msgid "{0} is out of contract by {1}. Without them fewer than three of the five who earned our points are left: about {2} instead of {3}."
+msgstr "{0} 선수는 {1}에 계약이 만료됩니다. 이 선수가 없으면 우리 랭킹 포인트를 얻은 5명 중 3명이 채 남지 않습니다. 그러면 {3} 대신 약 {2} 수준이 됩니다."
+
+#. {0} = names, {1} = day, {2} = after, {3} = before
+#: CoreReminder.cs
+msgid "{0} are out of contract by {1}. Without them fewer than three of the five who earned our points are left: about {2} instead of {3}."
+msgstr "{0} 선수들은 {1}에 계약이 만료됩니다. 이 선수들이 없으면 우리 랭킹 포인트를 얻은 5명 중 3명이 채 남지 않습니다. 그러면 {3} 대신 약 {2} 수준이 됩니다."
+
+#. Email
+#: CoreReminder.cs
+msgid "Our ranking core is at risk"
+msgstr "랭킹 코어가 위험합니다"
+
+#. Button, at most 28 letters
+#: CoreReminder.cs
+msgid "NEW CONTRACT"
+msgstr "새 계약"
+
+#. Explanation under an option
+#. {0} = player.Nick, {1} = end
+#: CoreReminder.cs
+msgid "{0}, ends {1}"
+msgstr "{0}, {1} 종료"
 
 #: IglWindow.cs
 msgid "Speak to them first"
@@ -6298,14 +6589,29 @@ msgid "Break the agreement"
 msgstr "합의 깨기"
 
 #. {0} = next.Nick
+#. {0} = player.Nick
+#: IglWindow.cs PersonRoles.cs
+msgid "Make {0} IGL?"
+msgstr "{0} 선수를 IGL로 지정할까요?"
+
+#. {0} = next.Nick
 #: IglWindow.cs
 msgid "{0} gets the role back. Nobody loses morale."
 msgstr "{0} 선수가 역할을 되찾습니다. 아무도 사기가 떨어지지 않습니다."
 
-#. {0} = deal!.Old.Nick
+#. {0} = deal.Old.Nick
 #: IglWindow.cs
 msgid "Agreed with {0}. Nobody loses morale."
 msgstr "{0} 선수와 합의했습니다. 아무도 사기가 떨어지지 않습니다."
+
+#. {0} = deal.Old.Nick, {1} = deal.Old.Nick
+#: IglWindow.cs
+msgid "Agreed with {0}, as the team asked for it. {1} goes down one step."
+msgstr "{0} 선수와 합의했습니다. 팀이 요청한 일입니다. {1} 선수의 사기가 한 단계 내려갑니다."
+
+#: IglWindow.cs
+msgid "The team asked for it."
+msgstr "팀이 요청했습니다."
 
 #. {0} = deal.Fee
 #: IglWindow.cs
@@ -6313,7 +6619,8 @@ msgid "${0} is paid when the day ends."
 msgstr "하루가 끝날 때 ${0}의 금액이 지급됩니다."
 
 #. {0} = deal.Fee
-#: IglWindow.cs
+#. {0} = wage
+#: IglWindow.cs PersonDuoMail.cs
 msgid "You need ${0}."
 msgstr "필요한 금액: ${0}."
 
@@ -6345,7 +6652,8 @@ msgid "{0}: up to two steps."
 msgstr "{0}: 사기 최대 2단계 하락."
 
 #. {0} = name
-#: IglWindow.cs
+#. {0} = igl
+#: IglWindow.cs PersonRequestMail.cs
 msgid "{0} doesn't mind."
 msgstr "{0} 선수는 개의치 않습니다."
 
@@ -6425,6 +6733,10 @@ msgid "That's fine. From tomorrow."
 msgstr "괜찮아요. 내일부터요."
 
 #: IglWindow.cs
+msgid "I'd like to keep the role. But the team asked, so give me a week."
+msgstr "역할은 지키고 싶습니다. 하지만 팀이 요청했으니, 일주일만 주세요."
+
+#: IglWindow.cs
 msgid "I'd like to keep the role. If it changes, then in two weeks and for one month's wage."
 msgstr "이 역할은 계속 맡고 싶어요. 바꾼다면 2주 뒤에, 한 달 치 급여를 받는 조건으로요."
 
@@ -6441,6 +6753,10 @@ msgstr "조건: {0}부터, ${1}."
 #: IglWindow.cs
 msgid "Terms: from {0}."
 msgstr "조건: {0}부터."
+
+#: IglWindow.cs
+msgid "Who takes over"
+msgstr "맡을 사람"
 
 #. Option in the menu
 #: IglWindow.cs Welcome.cs
@@ -6479,8 +6795,16 @@ msgid "The IGL change: who minded"
 msgstr "IGL 교체: 불만이 있던 사람"
 
 #: IglWindow.cs
+msgid "A notice follows"
+msgstr "통보가 따릅니다."
+
+#: IglWindow.cs
 msgid "Close"
 msgstr "닫기"
+
+#: IglWindow.cs
+msgid "Asked for it, and it didn't happen."
+msgstr "요청은 했으나 이루어지지 않았습니다."
 
 #: IglWindow.cs
 msgid "Was told they would lead."
@@ -6666,6 +6990,285 @@ msgstr "{0} 매각 대금에서 납부"
 msgid "You paid {0} for {1}. Your payment plan is over."
 msgstr "{1} 대금으로 {0}만큼 납부했습니다. 분할 납부가 끝났습니다."
 
+#: PersonAcademy.cs
+msgid "There is no room in the first team."
+msgstr "주전 팀에 자리가 없습니다."
+
+#: PersonAcademy.cs
+msgid "A LAN event is holding up the move."
+msgstr "LAN 대회 때문에 이동이 보류 중입니다."
+
+#. {0} = Nick(row.Writer)
+#: PersonAcademyMail.cs
+msgid "{0}: can I have a chance?"
+msgstr "{0}: 기회 주세요"
+
+#. {0} = until
+#: PersonAcademyMail.cs
+msgid "Academy decision by {0}"
+msgstr "{0}까지 아카데미 결정"
+
+#. Explanation
+#: PersonAcademyMail.cs PersonDuoMail.cs PersonIglMail.cs PersonMail.cs PersonRequestMail.cs PersonRivalMail.cs
+msgid "There is nothing left to answer here."
+msgstr "여기에는 더 이상 답변할 것이 없습니다."
+
+#. {0} = until
+#. Explanation
+#: PersonAcademyMail.cs PersonRivalMail.cs
+msgid "Please answer by {0}."
+msgstr "{0}까지 답해주세요."
+
+#. {0} = until
+#: PersonAcademyMail.cs
+msgid "Answer by {0} after the break."
+msgstr "휴식 후 {0}까지 답변"
+
+#. Explanation
+#. {0} = Nick(row.Target), {1} = row.Rating / 100d
+#: PersonAcademyMail.cs
+msgid "I've watched the last ten series. {0} has been rated last in the five, at {1}."
+msgstr "최근 시리즈 10개를 봤습니다. {0} 선수는 5명 중 레이팅이 가장 낮았고, 수치는 {1}입니다."
+
+#. Explanation
+#: PersonAcademyMail.cs
+msgid "I play the same role and I think I'm ready. Can I have a chance?"
+msgstr "저는 같은 역할이고, 준비됐다고 생각합니다. 기회를 주실 수 있나요?"
+
+#: PersonAcademyMail.cs
+msgid "A trial"
+msgstr "시범 출전"
+
+#. {0} = TrialStarts, {1} = TrialSeries
+#: PersonAcademyMail.cs
+msgid "I start {0} of the next {1} series. If that promise is broken, I may give notice."
+msgstr "다음 {1}개 시리즈 중 {0}번은 선발로 뛰는 겁니다. 그 약속이 깨지면 통보할 수 있습니다."
+
+#: PersonAcademyMail.cs
+msgid "Later"
+msgstr "나중에"
+
+#. {0} = StartDays / Week
+#: PersonAcademyMail.cs
+msgid "One start within {0} weeks. I may lose a step of morale until then, and give notice without it."
+msgstr "{0}주 안에 선발 1회입니다. 그때까지 사기가 한 단계 떨어질 수 있고, 그 선발이 없으면 통보할 수 있습니다."
+
+#: PersonAcademyMail.cs
+msgid "Not yet"
+msgstr "아직 아님"
+
+#: PersonAcademyMail.cs
+msgid "I may lose a step of morale. You promise nothing."
+msgstr "사기가 한 단계 떨어질 수 있습니다. 약속은 없습니다."
+
+#. Explanation
+#. {0} = row.Count
+#: PersonAcademyMail.cs
+msgid "Quality rating over {0} starts. Pick the team yourself on Squad."
+msgstr "선발 {0}회 동안의 Quality 레이팅입니다. 팀은 로스터 페이지에서 직접 고르세요."
+
+#. Explanation
+#: PersonAcademyMail.cs PersonRivalMail.cs
+msgid "The question is closed."
+msgstr "이 건은 마감됐습니다."
+
+#. Explanation
+#: PersonAcademyMail.cs PersonRivalMail.cs
+msgid "A notice is due."
+msgstr "통보할 때가 됐습니다."
+
+#: PersonAcademyMail.cs
+msgid "The player got a chance in the first team."
+msgstr "선수가 주전 팀에서 기회를 받았습니다."
+
+#: PersonAcademyMail.cs
+msgid "The promise was kept."
+msgstr "약속을 지켰습니다."
+
+#: PersonAcademyMail.cs
+msgid "No start was promised."
+msgstr "선발 약속 없음."
+
+#: PersonAcademyMail.cs
+msgid "The promise ended without a penalty."
+msgstr "불이익 없이 약속이 끝났습니다."
+
+#. {0} = Date(row.NoticeDay)
+#. Explanation
+#: PersonAcademyMail.cs PersonRivalMail.cs
+msgid "Notice given on {0}."
+msgstr "{0}에 통보했습니다."
+
+#: PersonAcademyMail.cs
+msgid "The time to give notice has passed."
+msgstr "통보 기한이 지났습니다."
+
+#: PersonAcademyMail.cs
+msgid "One step of morale came back."
+msgstr "사기 한 단계 회복."
+
+#. {0} = due
+#: PersonAcademyMail.cs
+msgid "One start by {0}"
+msgstr "{0}까지 선발 1회"
+
+#. {0} = row.Starts, {1} = TrialStarts, {2} = TrialSeries - row.Series.Count
+#: PersonAcademyMail.cs
+msgid "{0} of {1} starts, {2} series left"
+msgstr "선발 {0}/{1}, 남은 시리즈 {2}개"
+
+#. {0} = due
+#: PersonAcademyMail.cs
+msgid "Trial starts required by {0}"
+msgstr "{0}까지 시범 선발 필요"
+
+#. {0} = Date(row.From)
+#: PersonAcademyMail.cs
+msgid "Starts count from {0}."
+msgstr "{0}부터 선발 집계."
+
+#: PersonAcademyMail.cs
+msgid "A promised trial"
+msgstr "약속한 시범 출전"
+
+#. {0} = TrialStarts, {1} = TrialSeries
+#: PersonAcademyMail.cs
+msgid "I didn't get {0} starts in the first {1} series."
+msgstr "처음 {1}개 시리즈에서 선발 {0}회를 받지 못했습니다."
+
+#: PersonAcademyMail.cs
+msgid "A promised start"
+msgstr "선발 약속"
+
+#. {0} = Date(row.Due)
+#: PersonAcademyMail.cs
+msgid "I didn't start by {0}."
+msgstr "{0}까지 선발 없음"
+
+#: PersonAcademyMail.cs
+msgid "A chance in the first team"
+msgstr "주전 팀 기회"
+
+#. {0} = Date(row.Until)
+#: PersonAcademyMail.cs
+msgid "Answer by {0}"
+msgstr "{0}까지 답변"
+
+#: PersonBench.cs PersonIglMail.cs PlusLoans.cs PlusPlaces.cs StopSkip.cs
+msgid "Skip stopped"
+msgstr "건너뛰기 멈춤"
+
+#. {0} = Nick(news[0].Id)
+#. {0} = bench
+#: PersonBench.cs Roster.cs
+msgid "On the bench: {0}"
+msgstr "후보: {0}"
+
+#: PersonBench.cs
+msgid "News about the bench"
+msgstr "후보 소식"
+
+#: PersonBench.cs PersonRivalMail.cs
+msgid "There is news about the first team."
+msgstr "주전 팀 소식이 있습니다."
+
+#. Explanation
+#. {0} = nick, {1} = Date(row.From)
+#: PersonBench.cs
+msgid "{0} has been on the bench since {1}."
+msgstr "{0} 선수는 {1}부터 후보입니다."
+
+#. Explanation
+#. {0} = Date(row.Cost > 0 ? row.Cost : row.Due), {1} = BenchNames(row)
+#: PersonBench.cs
+msgid "Still there on {0}, these friends can lose one step of morale: {1}."
+msgstr "{0}에도 후보로 남아 있으면, 이 친구들은 사기가 한 단계 떨어질 수 있습니다: {1}."
+
+#. Explanation
+#. {0} = nick
+#: PersonBench.cs
+msgid "The step comes back if {0} starts again within four weeks of that."
+msgstr "그때부터 4주 안에 {0} 선수가 다시 선발되면, 그 단계는 돌아옵니다."
+
+#. {0} = mate.Nick
+#: PersonBonds.cs
+msgid "Best friend here: {0}"
+msgstr "팀 내 절친: {0}"
+
+#. {0} = mate.Nick
+#: PersonBonds.cs
+msgid "Friend here: {0}"
+msgstr "팀 내 친구: {0}"
+
+#. {0} = mate.Nick
+#: PersonBonds.cs
+msgid "Rival here: {0}"
+msgstr "팀 내 라이벌: {0}"
+
+#. {0} = mate.Nick
+#: PersonBonds.cs
+msgid "Nemesis here: {0}"
+msgstr "팀 내 숙적: {0}"
+
+#: PersonBonds.cs
+msgid "In the same team"
+msgstr "같은 팀"
+
+#. {0} = Date(bond[BondApart])
+#: PersonBonds.cs
+msgid "Apart since {0}"
+msgstr "{0}부터 헤어짐"
+
+#: PersonBonds.cs
+msgid "Publicly known duo"
+msgstr "알려진 듀오"
+
+#: PersonBonds.cs
+msgid "Comes with Quality"
+msgstr "Quality 제공"
+
+#: PersonBonds.cs PersonRivals.cs
+msgid "Chosen by you"
+msgstr "직접 선택"
+
+#. {0} = series
+#: PersonBonds.cs
+msgid "{0} series together"
+msgstr "함께 {0}시리즈"
+
+#. {0} = series, {1} = titles
+#: PersonBonds.cs
+msgid "{0} series and 1 title together"
+msgid_plural "{0} series and {1} titles together"
+msgstr[0] "함께 {0}시리즈·{1}우승"
+
+#. {0} = made
+#: PersonBonds.cs
+msgid "New friends: {0}."
+msgstr "새 친구: {0}."
+
+#. {0} = best
+#: PersonBonds.cs
+msgid "New best friends: {0}."
+msgstr "새 절친: {0}."
+
+#. {0} = lost
+#: PersonBonds.cs
+msgid "Lost touch: {0}."
+msgstr "멀어짐: {0}."
+
+#: PersonBonds.cs
+msgid "A neutral player has no partner."
+msgstr "중립 선수는 파트너가 없습니다."
+
+#: PersonBonds.cs PersonRivals.cs
+msgid "Nobody in this team is free."
+msgstr "팀원 모두 파트너가 있음."
+
+#: PersonBonds.cs
+msgid "A deal or letter about one of them is open."
+msgstr "한 명에 대한 거래나 편지가 열려 있습니다."
+
 #. {0} = GlobalValues.DataTeam.Name
 #: PersonBreak.cs PersonMail.cs
 msgid "No new contract at {0}"
@@ -6698,16 +7301,390 @@ msgstr "합의: 약속 종료, ${0} 지급."
 msgid "Agreed: a new contract."
 msgstr "합의: 새 계약."
 
+#. Email
+#. {0} = player.Nick
+#: PersonDates.cs
+msgid "{0}: back in the main team"
+msgstr "{0}: 주전 팀 복귀"
+
+#. Email
+#. {0} = PlusNumbers.RotationMaps
+#: PersonDates.cs
+msgid "You called me up. From today the agreement is a place in the rotation, {0}% of the maps."
+msgstr "불러 주셨습니다. 오늘부터 합의는 로테이션 자리, 맵의 {0}%입니다."
+
+#. {0} = Nick(row.Stays), {1} = Nick(row.Left)
+#: PersonDuoMail.cs
+msgid "{0}: I'd like to follow {1}"
+msgstr "{0}: {1} 따라가고 싶습니다"
+
+#. {0} = Date(until)
+#: PersonDuoMail.cs
+msgid "A player wants to follow a friend: answer by {0}"
+msgstr "선수가 친구를 따르려 합니다. 답변 기한: {0}."
+
+#. {0} = Date(row.Until)
+#. {0} = until
+#. {0} = Date(m.Until)
+#. {0} = day
+#: PersonDuoMail.cs PersonIglMail.cs PersonMail.cs PersonRequestMail.cs
+msgid "There is something to settle by {0}."
+msgstr "{0}까지 해결해야 할 일이 있습니다."
+
+#. {0} = ClubName(row.Club), {1} = Nick(row.Stays)
+#. Explanation
+#. {0} = ClubName(row.Club), {1} = player.Nick
+#: PersonDuoMail.cs
+msgid "{0} may now buy {1}"
+msgstr "{0}, 이제 {1} 영입 가능"
+
+#: PersonDuoMail.cs
+msgid "The 26 weeks for a player are over"
+msgstr "한 선수의 26주가 끝났습니다."
+
+#: PersonDuoMail.cs
+msgid "There is news about your answer."
+msgstr "내 답변에 대한 소식이 있습니다."
+
+#: PersonDuoMail.cs
+msgid "A player follows a friend"
+msgstr "친구를 따르는 선수"
+
+#: PersonDuoMail.cs
+msgid "A player stays"
+msgstr "선수 잔류"
+
+#. {0} = Nick(row.Stays), {1} = Nick(row.Left)
+#. Explanation
+#. {0} = player.Nick, {1} = DataPlayers.Get(row.Left).Nick
+#: PersonDuoMail.cs
+msgid "{0} follows {1}"
+msgstr "{0}, {1} 따라감"
+
+#. {0} = Nick(row.Stays)
+#. Explanation
+#. {0} = player.Nick
+#. Button, at most 28 letters
+#. {0} = mate.Nick
+#: PersonDuoMail.cs PersonMail.cs
+msgid "{0} stays"
+msgstr "{0} 잔류"
+
+#. {0} = Nick(row.Friend), {1} = Nick(row.Mine)
+#: PersonDuoMail.cs
+msgid "{0}: I'd like to join {1}"
+msgstr "{0}: {1} 합류 원함"
+
+#. {0} = Date(row.Until)
+#: PersonDuoMail.cs
+msgid "A player would like to join a friend: until {0}"
+msgstr "선수가 친구에게 합류하고 싶어 합니다. 기한: {0}."
+
+#. Explanation
+#. {0} = ClubName(row.Club), {1} = Date(row.Until), {2} = row.Price
+#: PersonDuoMail.cs
+msgid "The 26 weeks are over. {0} has until {1}, for ${2}."
+msgstr "26주가 끝났습니다. {0} 클럽의 기한은 {1}, 금액은 ${2}입니다."
+
+#. Explanation
+#. {0} = DataPlayers.Get(row.Left).Nick, {1} = club
+#: PersonDuoMail.cs
+msgid "I'd like to follow {0} to {1}."
+msgstr "{0} 선수를 따라 {1} 클럽으로 가고 싶습니다."
+
+#. Explanation
+#. {0} = player.Nick, {1} = DataPlayers.Get(row.Left).Nick, {2} = club
+#: PersonDuoMail.cs
+msgid "{0}: I'd like to follow {1} to {2}."
+msgstr "{0}: {1} 선수를 따라 {2} 클럽으로 가고 싶습니다."
+
+#. Explanation
+#. {0} = Date(row.Until)
+#: PersonDuoMail.cs
+msgid "Answer by {0}. No answer counts as no."
+msgstr "{0}까지 답하세요. 답이 없으면 거절입니다."
+
+#: PersonDuoMail.cs PersonRivalMail.cs
+msgid "The player"
+msgstr "해당 선수"
+
+#: PersonDuoMail.cs
+msgid "Let the clubs talk"
+msgstr "클럽끼리 협상"
+
+#. {0} = club, {1} = price, {2} = Date(Today + SearchDays)
+#: PersonDuoMail.cs
+msgid "Only {0} may buy, for ${1}, until {2}. If they agree, the move is settled at once."
+msgstr "{0} 클럽만 영입할 수 있습니다. 금액 ${1}, 기한 {2}. 합의되면 이적은 즉시 확정됩니다."
+
+#: PersonDuoMail.cs
+msgid "Ask for time"
+msgstr "시간 요청"
+
+#. {0} = wage, {1} = who, {2} = Date(Today + AgreementDays), {3} = club
+#: PersonDuoMail.cs
+msgid "${0} now. {1} stays until {2}, then {3} may buy at that day's price."
+msgstr "지금 급여 ${0}. {1} 선수는 {2}까지 남고, 그 뒤 {3} 클럽이 그날 가격으로 영입할 수 있습니다."
+
+#. {0} = who
+#: PersonDuoMail.cs
+msgid "{0} won't like it."
+msgstr "{0}: 달가워하지 않음"
+
+#: PersonDuoMail.cs
+msgid "A notice follows, with four weeks to settle it."
+msgstr "통보가 이어지고, 해결할 시간은 4주입니다."
+
+#: PersonDuoMail.cs
+msgid "Nothing more follows."
+msgstr "더 이상의 일은 없습니다."
+
+#. {0} = who
+#: PersonDuoMail.cs
+msgid "Down one more step. {0} stays."
+msgstr "사기 한 단계 추가 하락. {0} 잔류"
+
+#. {0} = club, {1} = whom, {2} = row.Price
+#: PersonDuoMail.cs
+msgid "{0} bought {1} for ${2}."
+msgstr "{0}, {1} ${2}에 영입"
+
+#: PersonDuoMail.cs
+msgid "They play together again."
+msgstr "다시 함께 뜁니다."
+
+#. {0} = club, {1} = Date(row.Until)
+#: PersonDuoMail.cs
+msgid "{0} has until {1}. You'll hear how it went."
+msgstr "{0} 클럽의 기한은 {1}입니다. 결과를 알려 드립니다."
+
+#. {0} = who, {1} = Date(row.Until)
+#: PersonDuoMail.cs
+msgid "Agreed. {0} stays until {1}."
+msgstr "합의: {0}, {1}까지 잔류"
+
+#: PersonDuoMail.cs
+msgid "You said no."
+msgstr "거절하셨습니다."
+
+#. Explanation
+#: PersonDuoMail.cs PersonIglMail.cs PersonMail.cs
+msgid "The deadline has passed."
+msgstr "기한이 지났습니다."
+
+#. {0} = row.Price
+#: PersonDuoMail.cs
+msgid "They can't pay ${0}."
+msgstr "${0} 지불 불가."
+
+#: PersonDuoMail.cs
+msgid "Their squad is full."
+msgstr "상대 로스터가 가득 참."
+
+#. {0} = whom
+#: PersonDuoMail.cs
+msgid "They have no place for {0}'s role."
+msgstr "{0} 역할 자리 없음"
+
+#: PersonDuoMail.cs
+msgid "It would leave you with fewer than five players."
+msgstr "그렇게 하면 보유 선수가 5명 미만이 됩니다."
+
+#. {0} = who
+#: PersonDuoMail.cs
+msgid "{0} isn't the level they look for."
+msgstr "찾는 수준 아님: {0}"
+
+#: PersonDuoMail.cs
+msgid "The deal fell through."
+msgstr "거래가 무산됐습니다."
+
+#. {0} = (shown ? DataPlayers.Get(row.Left).Nick : T("The other player")), {1} = club
+#: PersonDuoMail.cs
+msgid "{0} has left {1}."
+msgstr "{0}, {1}에서 나감"
+
+#: PersonDuoMail.cs PersonRivalMail.cs
+msgid "The other player"
+msgstr "다른 선수"
+
+#: PersonDuoMail.cs
+msgid "They can't deal right now."
+msgstr "지금은 거래할 수 없습니다."
+
+#. {0} = club
+#: PersonDuoMail.cs
+msgid "{0} didn't buy."
+msgstr "{0}, 영입 안 함"
+
+#: PersonDuoMail.cs PersonIglMail.cs
+msgid "One step of morale comes back."
+msgstr "사기가 1단계 회복됩니다."
+
+#. Explanation
+#. {0} = player.Nick, {1} = DataPlayers.Get(row.Mine).Nick, {2} = GlobalValues.DataTeam.Name, {3} = ClubName(PlusContracts.ClubOf(player.TeamId))
+#: PersonDuoMail.cs
+msgid "{0}: I'd like to join {1} at {2}. {3} still wants its price."
+msgstr "{0}: {2}의 {1} 선수에게 합류하고 싶습니다. {3} 클럽은 아직 그 가격을 원합니다."
+
+#. {0} = (shown ? player.Nick : T("the player"))
+#: PersonDuoMail.cs
+msgid "Show {0}"
+msgstr "{0} 보기"
+
+#. {0} = Date(row.Until)
+#: PersonDuoMail.cs
+msgid "Easier to convince until {0}. The price stays the same."
+msgstr "{0}까지는 설득이 더 쉽습니다. 가격은 그대로입니다."
+
+#: PersonDuoWindow.cs
+msgid "They are best friends from today."
+msgstr "오늘부터 절친입니다."
+
+#. {0} = player.Nick, {1} = before.Nick
+#: PersonDuoWindow.cs
+msgid "{0} and {1} are no longer friends."
+msgstr "{0}, {1}: 이제 친구 아님"
+
+#. {0} = player.Nick
+#: PersonDuoWindow.cs
+msgid "Name a partner for {0}"
+msgstr "{0}의 파트너 지정"
+
+#. {0} = player.Nick
+#: PersonDuoWindow.cs
+msgid "Change the partner of {0}"
+msgstr "{0}의 파트너 변경"
+
+#. {0} = player.Nick
+#: PersonDuoWindow.cs
+msgid "Name a rival for {0}"
+msgstr "{0}의 라이벌 지정"
+
+#: PersonDuoWindow.cs
+msgid "They are rivals from today. It can cool off like any other rivalry."
+msgstr "오늘부터 라이벌입니다. 다른 라이벌 관계처럼 식을 수 있습니다."
+
+#. {0} = mate.Taken
+#: PersonDuoWindow.cs
+msgid "Has a partner: {0}"
+msgstr "파트너 있음: {0}"
+
+#. {0} = mate.Series
+#: PersonDuoWindow.cs
+msgid "1 series together"
+msgid_plural "{0} series together"
+msgstr[0] "함께 {0}시리즈"
+
+#. {0} = friend.Nick, {1} = player.Nick
+#: PersonDuoWindow.cs
+msgid "Remove {0} as the partner of {1}?"
+msgstr "{1}의 파트너 {0} 해제?"
+
+#. {0} = friend.Nick, {1} = player.Nick
+#: PersonDuoWindow.cs
+msgid "Remove {0} as a friend of {1}?"
+msgstr "{1}의 친구 {0} 해제?"
+
+#: PersonDuoWindow.cs
+msgid "They are no longer friends, and won't become friends again by themselves."
+msgstr "더 이상 친구가 아니며, 저절로 다시 친구가 되지는 않습니다."
+
+#. {0} = rival.Nick, {1} = player.Nick
+#: PersonDuoWindow.cs
+msgid "Remove {0} as a rival of {1}?"
+msgstr "{1}의 라이벌 {0} 해제?"
+
+#: PersonDuoWindow.cs
+msgid "They won't become rivals again by themselves."
+msgstr "저절로 다시 라이벌이 되지는 않습니다."
+
+#. {0} = player.Nick, {1} = rival.Nick
+#: PersonDuoWindow.cs
+msgid "Talk to {0} and {1}?"
+msgstr "{0}·{1}: 대화할까요?"
+
+#. {0} = player.Nick
+#: PersonDuos.cs
+msgid "More time agreed with {0}"
+msgstr "기간 연장 합의: {0}"
+
+#. {0} = DataPlayers.Get(row.Stays).Nick, {1} = DataPlayers.Get(row.Left).Nick
+#: PersonDuos.cs
+msgid "You said no to {0} following {1}."
+msgstr "{0}의 {1} 따라가기를 거절함"
+
+#. {0} = names
+#: PersonDuos.cs
+msgid "Friends who stay: {0}. Each can lose one step of morale."
+msgstr "남는 친구: {0}. 각자 사기가 한 단계 떨어질 수 있습니다."
+
+#. {0} = friend.Nick, {1} = player.Nick
+#: PersonDuos.cs
+msgid "{0} stays without {1}: down one step."
+msgstr "{0} 선수는 {1} 선수 없이 잔류합니다. 사기 한 단계 하락."
+
+#. {0} = friend.Nick, {1} = player.Nick
+#: PersonDuos.cs
+msgid "{0} stays without {1}: down one step, and will want to follow."
+msgstr "{0} 선수는 {1} 선수 없이 잔류합니다. 사기 한 단계 하락, 따라가려고 합니다."
+
+#. {0} = friend.Nick, {1} = player.Nick
+#: PersonDuos.cs
+msgid "{0} stays without {1}: down one step, and stays for the starting place."
+msgstr "{0} 선수는 {1} 선수 없이 잔류합니다. 사기 한 단계 하락, 선발 자리 때문에 남습니다."
+
+#. {0} = friend.Nick, {1} = player.Nick
+#: PersonDuos.cs
+msgid "{0} stays without {1}: down one step, and may want to follow."
+msgstr "{0} 선수는 {1} 선수 없이 잔류합니다. 사기 한 단계 하락, 따라가고 싶어할 수 있습니다."
+
+#. {0} = friend.Nick
+#: PersonDuos.cs
+msgid "Comes alone, and would like {0} to follow."
+msgstr "혼자 옵니다. {0}도 따라오길 원합니다."
+
+#. {0} = friend.Nick
+#: PersonDuos.cs
+msgid "Friends with {0}. Comes alone."
+msgstr "친구: {0}. 혼자 옵니다."
+
+#. {0} = mate.Nick, {1} = BestLess
+#: PersonDuos.cs
+msgid "Best friend of {0}: asks {1} less."
+msgstr "절친 {0}: {1} 덜 요구"
+
+#. {0} = mate.Nick, {1} = FriendLess
+#: PersonDuos.cs
+msgid "Friend of {0}: asks {1} less."
+msgstr "친구 {0}: {1} 덜 요구"
+
+#. {0} = mate.Nick
+#: PersonDuos.cs
+msgid "Rival of {0}. Defeats together cost morale."
+msgstr "{0} 선수의 라이벌. 함께 패배하면 사기가 깎입니다."
+
+#. {0} = mate.Nick, {1} = RivalMore
+#: PersonDuos.cs
+msgid "Rival of {0}: asks {1} more, and defeats together cost morale."
+msgstr "{0} 선수의 라이벌: 요구가 {1} 더 높고, 함께 패배하면 사기가 깎입니다."
+
+#. {0} = mate.Nick
+#: PersonDuos.cs
+msgid "Nemesis of {0}. Defeats together cost morale."
+msgstr "{0} 선수의 숙적. 함께 패배하면 사기가 깎입니다."
+
+#. {0} = mate.Nick, {1} = mate.Nick
+#: PersonDuos.cs
+msgid "Nemesis of {0}: won't sign while {1} is with you."
+msgstr "{0} 선수의 숙적: {1} 선수가 함께 있는 동안은 계약하지 않습니다."
+
 #. {0} = DataPlayers.Get(id)?.Nick
 #. {0} = p.Nick
 #. {0} = player.Nick
 #: PersonIgl.cs PersonSettlement.cs PlusPlaces.cs
 msgid "Promised place settled with {0}"
 msgstr "약속한 자리 정산: {0}"
-
-#: PersonIglMail.cs PlusLoans.cs PlusPlaces.cs StopSkip.cs
-msgid "Skip stopped"
-msgstr "건너뛰기 멈춤"
 
 #. {0} = old.Nick
 #: PersonIglMail.cs
@@ -6735,12 +7712,6 @@ msgstr "{0}: {1}까지 해결합시다"
 msgid "IGL change: settle by {0}"
 msgstr "IGL 교체: {0}까지 해결"
 
-#. {0} = until
-#. {0} = Date(m.Until)
-#: PersonIglMail.cs PersonMail.cs
-msgid "There is something to settle by {0}."
-msgstr "{0}까지 해결해야 할 일이 있습니다."
-
 #. {0} = player.Nick
 #: PersonIglMail.cs
 msgid "{0}: we had an agreement"
@@ -6749,11 +7720,6 @@ msgstr "{0}: 우리 합의했었잖아요"
 #: PersonIglMail.cs
 msgid "This is about the change of IGL."
 msgstr "IGL 교체 건이에요."
-
-#. Explanation
-#: PersonIglMail.cs PersonMail.cs
-msgid "There is nothing left to answer here."
-msgstr "여기에는 더 이상 답변할 것이 없습니다."
 
 #. Explanation
 #. {0} = until
@@ -6774,11 +7740,6 @@ msgstr "합의: ${0} 지급."
 #: PersonIglMail.cs PersonSettlement.cs
 msgid "Agreed: {0} is IGL again."
 msgstr "합의: {0} 선수 IGL 복귀."
-
-#. Explanation
-#: PersonIglMail.cs PersonMail.cs
-msgid "The deadline has passed."
-msgstr "기한이 지났습니다."
 
 #. Button, at most 28 letters
 #: PersonIglMail.cs PersonMail.cs Welcome.cs
@@ -6812,10 +7773,6 @@ msgstr "역할 돌려주기"
 msgid "I'm IGL again from today."
 msgstr "오늘부터 다시 제가 IGL이에요."
 
-#: PersonIglMail.cs
-msgid "One step of morale comes back."
-msgstr "사기가 1단계 회복됩니다."
-
 #. {0} = string.Join(", ", names)
 #: PersonIglMail.cs
 msgid "One step comes back for: {0}."
@@ -6848,7 +7805,7 @@ msgid "Agreed: a price of ${0} until {1}."
 msgstr "합의: {1}까지 가격 ${0}."
 
 #. Button, at most 28 letters
-#: PersonIglMail.cs PersonMail.cs PersonPage.cs
+#: PersonIglMail.cs PersonMail.cs PersonTab.cs
 msgid "Agree a price"
 msgstr "가격 합의"
 
@@ -6858,7 +7815,8 @@ msgid "The first bid of ${0} or more is accepted, for {1} weeks."
 msgstr "{1}주 동안 ${0} 이상의 첫 제안은 수락됩니다."
 
 #. {0} = end
-#: PersonIglMail.cs
+#. {0} = Date(refusal.End)
+#: PersonIglMail.cs PersonRequestMail.cs
 msgid "Won't sign with you until {0}."
 msgstr "{0}까지 계약 거부."
 
@@ -6891,7 +7849,7 @@ msgstr "{0} 선수가 선발"
 msgid "A promised starting place"
 msgstr "선발 자리 약속"
 
-#: PersonJoin.cs PersonTalks.cs
+#: PersonJoin.cs PersonTalks.cs PersonWindow.cs
 msgid "The full wage"
 msgstr "전액 급여"
 
@@ -7185,9 +8143,19 @@ msgid "{0}% of the maps by {1}."
 msgstr "{1}까지 맵의 {0}%."
 
 #. {0} = PlusNumbers.StarterMaps
+#. {0} = PlusNumbers.RotationMaps
 #: PersonMail.cs
 msgid "{0}% of the maps. Nothing to pay."
 msgstr "맵의 {0}% 출전. 지급할 금액 없음."
+
+#: PersonMail.cs
+msgid "Agreed: a move to the academy."
+msgstr "합의: 아카데미로 이동."
+
+#. {0} = Date(m.Until), {1} = p.Nick
+#: PersonMail.cs
+msgid "Agreed: the academy. Called up before {0}, {1} gets the rotation."
+msgstr "합의: 아카데미. {0} 전에 불러오면 {1} 선수에게 로테이션."
 
 #. {0} = DataPlayers.Get(m.Mate)?.Nick, {1} = Date(m.Until)
 #: PersonMail.cs
@@ -7300,12 +8268,6 @@ msgstr "선발로 기용할게"
 msgid "Keep a team-mate"
 msgstr "팀 동료 잔류"
 
-#. Button, at most 28 letters
-#. {0} = mate.Nick
-#: PersonMail.cs
-msgid "{0} stays"
-msgstr "{0} 잔류"
-
 #. Explanation under an option
 #: PersonMail.cs
 msgid "No team-mate is available."
@@ -7316,6 +8278,25 @@ msgstr "대상이 될 팀 동료가 없습니다."
 #: PersonMail.cs
 msgid "Not sold until {0}."
 msgstr "{0}까지 판매하지 않습니다."
+
+#. {0} = wage, {1} = PlusNumbers.RotationMaps
+#. Explanation under an option
+#: PersonMail.cs
+msgid "${0} now. Then {1}% of the maps."
+msgstr "지금 ${0} 지급. 이후에는 맵의 {1}%입니다."
+
+#: PersonMail.cs
+msgid "Move to the academy"
+msgstr "아카데미로 이동"
+
+#: PersonMail.cs
+msgid "Moves today, same wage."
+msgstr "오늘 이동, 급여 동일."
+
+#. {0} = PlusNumbers.CountedDays / Week, {1} = PlusNumbers.RotationMaps
+#: PersonMail.cs
+msgid "Moves today, same wage. Called up within {0} weeks: {1}% of the maps."
+msgstr "오늘 이동, 급여 동일. {0}주 안에 불러오면 맵의 {1}%."
 
 #. Button, at most 28 letters
 #: PersonMail.cs
@@ -7349,54 +8330,83 @@ msgstr "다른 선택지를 봅니다."
 msgid "${0}. The first bid at that price for {1} by {2} is accepted."
 msgstr "${0}. {2}까지 {1} 선수에 대해 이 금액 이상으로 들어온 첫 제안은 수락됩니다."
 
-#. Explanation under an option
-#. {0} = wage, {1} = PlusNumbers.RotationMaps
-#: PersonMail.cs
-msgid "${0} now. Then {1}% of the maps."
-msgstr "지금 ${0} 지급. 이후에는 맵의 {1}%입니다."
+#: PersonMoves.cs
+msgid "Two titles in 12 months"
+msgstr "12개월 우승 2회"
 
-#. Option in the menu
-#: PersonPage.cs QualityPlus.cs
-msgid "In this career"
-msgstr "이 커리어에서"
+#. {0} = mate.Nick, {1} = since
+#: PersonMoves.cs
+msgid "{0} has the highest rating in the five since {1}"
+msgstr "{0} 선수는 {1} 이후 5명 중 레이팅이 가장 높습니다."
+
+#. {0} = player.Nick, {1} = what
+#: PersonMoves.cs
+msgid "{0} may be about to change: {1}."
+msgstr "{0} 변동 가능성: {1}"
+
+#: PersonPage.cs PersonTab.cs
+msgid "Personality"
+msgstr "성격"
 
 #: PersonPage.cs
-msgid "Show"
-msgstr "보이기"
+msgid "Open Personality"
+msgstr "성격 열기"
 
-#: PersonPage.cs
+#: PersonPage.cs PersonTab.cs
+msgid "Remove"
+msgstr "제거"
+
+#: PersonPage.cs PersonTab.cs TrainingPlayers.cs
+msgid "Change"
+msgstr "변화"
+
+#: PersonPage.cs PersonTab.cs
 msgid "Hidden"
 msgstr "숨김"
 
-#: PersonPage.cs
-msgid "Undo neutral"
-msgstr "중립 해제"
-
-#: PersonPage.cs
-msgid "Set to neutral"
-msgstr "중립으로 설정"
-
-#. {0} = player.Nick
-#: PersonPage.cs
-msgid "Set {0} to neutral?"
-msgstr "{0} 선수를 중립으로 설정할까요?"
-
-#: PersonPage.cs
+#: PersonPage.cs PersonTab.cs
 msgid "From now on the ordinary rules apply to every new question."
 msgstr "이제부터 새로 생기는 모든 문제에는 일반 규칙이 적용됩니다."
 
-#. {0} = date
 #: PersonPage.cs
-msgid "The answer of {0} stays until this matter is closed."
-msgstr "{0}에 정해진 결과는 이 문제가 마무리될 때까지 유지됩니다."
+msgid "Type"
+msgstr "유형"
+
+#: PersonPage.cs PersonTab.cs PersonWords.cs
+msgid "may have changed"
+msgstr "바뀌었을 수 있음"
+
+#: PersonPage.cs PersonTab.cs
+msgid "Type not known yet"
+msgstr "유형 아직 모름"
 
 #: PersonPage.cs
-msgid "Hide"
-msgstr "숨기기"
+msgid "Friends"
+msgstr "친구"
+
+#: PersonPage.cs PersonTab.cs
+msgid "Best friend"
+msgstr "절친"
+
+#. {0} = name, {1} = more
+#: PersonPage.cs
+msgid "{0} and 1 more friend"
+msgid_plural "{0} and {1} more friends"
+msgstr[0] "{0} 외 친구 {1}명"
 
 #: PersonPage.cs
-msgid "All entries"
-msgstr "모든 항목"
+msgid "Rivals"
+msgstr "라이벌"
+
+#: PersonPage.cs PersonTab.cs
+msgid "Nemesis"
+msgstr "숙적"
+
+#. {0} = name, {1} = more
+#: PersonPage.cs
+msgid "{0} and 1 more rival"
+msgid_plural "{0} and {1} more rivals"
+msgstr[0] "{0} 외 라이벌 {1}명"
 
 #: PersonPage.cs
 msgid "Terms: not known yet"
@@ -7458,6 +8468,493 @@ msgstr "역할: 일반 규칙"
 #: PersonPage.cs
 msgid "Known since {0}"
 msgstr "{0}부터 알고 있음"
+
+#: PersonRelease.cs
+msgid "Not during a match."
+msgstr "경기 중에는 불가."
+
+#: PersonRelease.cs
+msgid "A deal for this player is open."
+msgstr "이 선수에 대한 거래가 진행 중입니다."
+
+#: PersonRelease.cs PersonSettlement.cs PlusPlaces.cs
+msgid "The operating budget can't pay this."
+msgstr "운영 예산으로 지급할 수 없습니다."
+
+#. {0} = player.Nick, {1} = Date(RefusalEnd(Today))
+#: PersonRelease.cs
+msgid "{0} leaves today and can't sign with you until {1}."
+msgstr "{0} 선수는 오늘 떠나며, {1}까지 영입할 수 없습니다."
+
+#. {0} = player.Nick
+#: PersonRelease.cs
+msgid "{0} may retire."
+msgstr "{0} 은퇴 가능."
+
+#. {0} = player.Nick, {1} = half
+#: PersonRelease.cs
+msgid "Release {0} for ${1}?"
+msgstr "{0} 방출: ${1}?"
+
+#: PersonRelease.cs
+msgid "Release"
+msgstr "방출"
+
+#. {0} = speaker.Nick
+#: PersonRequestMail.cs
+msgid "{0}: we have to talk about results"
+msgstr "{0}: 성적 얘기를 해야 합니다"
+
+#. {0} = day
+#: PersonRequestMail.cs
+msgid "Results: answer by {0}"
+msgstr "성적: {0}까지 답변"
+
+#: PersonRequestMail.cs
+msgid "Results: answer before the next series"
+msgstr "성적: 다음 시리즈 전에 답변"
+
+#: PersonRequestMail.cs
+msgid "There is something to settle before your next series."
+msgstr "다음 시리즈 전에 해결할 일이 있습니다."
+
+#: PersonRequestMail.cs
+msgid "Results: settled"
+msgstr "성적: 해결됨"
+
+#. {0} = igl.Nick
+#: PersonRequestMail.cs
+msgid "{0}: thanks for backing us"
+msgstr "{0}: 저희를 지지해 주셔서 감사해요"
+
+#. {0} = igl.Nick
+#: PersonRequestMail.cs
+msgid "{0}: thanks for backing me"
+msgstr "{0}: 저를 지지해 주셔서 감사해요"
+
+#. Email
+#. {0} = plea.Wins, {1} = plea.Played
+#: PersonRequestMail.cs
+msgid "{0} wins from {1} series. That settles it."
+msgstr "{1}개 시리즈 중 {0}승. 이것으로 해결됐습니다."
+
+#. {0} = player.Nick
+#: PersonRequestMail.cs
+msgid "{0}: I'd like to go early"
+msgstr "{0}: 일찍 떠나고 싶어요"
+
+#. {0} = until
+#: PersonRequestMail.cs
+msgid "Contract: answer by {0}"
+msgstr "계약: {0}까지 답변"
+
+#. Explanation
+#. {0} = NameOf(won.Speaker)
+#: PersonRequestMail.cs
+msgid "{0} gets one step of morale back."
+msgstr "{0} 선수는 사기를 한 단계 회복합니다."
+
+#: PersonRequestMail.cs
+msgid "I'd like to lead the team."
+msgstr "제가 팀을 이끌고 싶습니다."
+
+#: PersonRequestMail.cs
+msgid "I think we need somebody new in the five."
+msgstr "선발 5명에 새 선수가 필요한 것 같습니다."
+
+#. {0} = NameOf(plea.Igl)
+#: PersonRequestMail.cs
+msgid "I think I should be IGL instead of {0}."
+msgstr "{0} 대신 제가 IGL을 하는 게 좋겠습니다."
+
+#. {0} = NameOf(plea.Next), {1} = NameOf(plea.Igl)
+#: PersonRequestMail.cs
+msgid "I think {0} should be IGL instead of {1}."
+msgstr "{1} 대신 {0} 선수가 IGL을 하는 게 좋겠습니다."
+
+#. Explanation
+#. {0} = plea.Count - plea.Won, {1} = plea.Count, {2} = plea.Expected, {3} = plea.Won
+#: PersonRequestMail.cs
+msgid "We lost {0} of our last {1}. The odds said about {2} wins, and we have {3}."
+msgstr "최근 {1}개 시리즈 중 {0}개를 졌습니다. 예상 승수는 약 {2}승인데, 우리는 {3}승입니다."
+
+#. Explanation
+#: PersonRequestMail.cs
+msgid "This is about the results."
+msgstr "성적에 관한 일입니다."
+
+#: PersonRequestMail.cs
+msgid "A new starter"
+msgstr "새 선발"
+
+#. {0} = RegularStarts, {1} = KeptSeries, {2} = RegularStarts, {3} = StarterSeries
+#: PersonRequestMail.cs
+msgid "Somebody who started fewer than {0} of the last {1} series starts {2} of the next {3}. You choose who makes room."
+msgstr "최근 {1}개 시리즈 중 선발이 {0}회 미만인 선수가, 다음 {3}개 중 {2}회 선발됩니다. 자리를 내줄 사람은 직접 정합니다."
+
+#. {0} = igl
+#: PersonRequestMail.cs
+msgid "{0} goes down one step on the day of the change."
+msgstr "{0} 선수는 변경 당일 사기가 한 단계 내려갑니다."
+
+#: PersonRequestMail.cs
+msgid "Speak to the IGL"
+msgstr "IGL과 대화"
+
+#: PersonRequestMail.cs
+msgid "No wage to pay, a week at most."
+msgstr "낼 급여 없음, 최대 1주."
+
+#: PersonRequestMail.cs
+msgid "Back the five"
+msgstr "선발 5명 지지"
+
+#. {0} = igl
+#: PersonRequestMail.cs
+msgid "Back {0}"
+msgstr "{0} 지지"
+
+#: PersonRequestMail.cs
+msgid "Back the IGL"
+msgstr "IGL 지지"
+
+#. {0} = plea.Target, {1} = NameOf(plea.Speaker)
+#: PersonRequestMail.cs
+msgid "Win {0} of the next five series. {1} goes down one step until then."
+msgstr "다음 시리즈 5개 중 {0}승. 그때까지 {1} 선수는 사기가 한 단계 내려갑니다."
+
+#. {0} = plea.Target
+#: PersonRequestMail.cs
+msgid "Win {0} of the next five series."
+msgstr "다음 시리즈 5개 중 {0}승."
+
+#. Explanation
+#. {0} = day
+#: PersonRequestMail.cs
+msgid "Your next series starts on {0}."
+msgstr "다음 시리즈는 {0}에 시작합니다."
+
+#. Explanation
+#: PersonRequestMail.cs
+msgid "Without an answer by then, you back the five."
+msgstr "그때까지 답이 없으면 선발 5명을 지지한 것이 됩니다."
+
+#. Explanation
+#. {0} = igl
+#: PersonRequestMail.cs
+msgid "Without an answer by then, you back {0}."
+msgstr "그때까지 답이 없으면 {0} 선수를 지지한 것이 됩니다."
+
+#. Explanation
+#: PersonRequestMail.cs
+msgid "Without an answer by then, you back the IGL."
+msgstr "그때까지 답이 없으면 IGL을 지지한 것이 됩니다."
+
+#. Explanation
+#: PersonRequestMail.cs
+msgid "Without an answer before your next series, you back the five."
+msgstr "다음 시리즈 전에 답이 없으면 선발 5명을 지지한 것이 됩니다."
+
+#. Explanation
+#. {0} = igl
+#: PersonRequestMail.cs
+msgid "Without an answer before your next series, you back {0}."
+msgstr "다음 시리즈 전에 답이 없으면 {0} 선수를 지지한 것이 됩니다."
+
+#. Explanation
+#: PersonRequestMail.cs
+msgid "Without an answer before your next series, you back the IGL."
+msgstr "다음 시리즈 전에 답이 없으면 IGL을 지지한 것이 됩니다."
+
+#. {0} = plea.Wins, {1} = plea.Target, {2} = left
+#: PersonRequestMail.cs
+msgid "You backed the five: {0} of {1} wins, {2} series left."
+msgstr "선발 5명 지지: {1} 중 {0}승, 시리즈 {2}개 남음."
+
+#. {0} = igl, {1} = plea.Wins, {2} = plea.Target, {3} = left
+#: PersonRequestMail.cs
+msgid "You backed {0}: {1} of {2} wins, {3} series left."
+msgstr "{0} 지지: {2} 중 {1}승, 시리즈 {3}개 남음."
+
+#. {0} = plea.Wins, {1} = plea.Target, {2} = left
+#: PersonRequestMail.cs
+msgid "You backed the IGL: {0} of {1} wins, {2} series left."
+msgstr "IGL 지지: {1} 중 {0}승, 시리즈 {2}개 남음."
+
+#. {0} = NewStarts(plea), {1} = RegularStarts, {2} = StarterSeries - plea.Series.Count
+#: PersonRequestMail.cs
+msgid "{0} of {1} starts, {2} series left."
+msgstr "선발 {1}회 중 {0}회, 시리즈 {2}개 남음."
+
+#. {0} = igl, {1} = Date(deal.From)
+#: PersonRequestMail.cs
+msgid "Agreed with {0} for {1}."
+msgstr "{0} 선수와 합의, {1}부터."
+
+#. {0} = Date(deal.From)
+#: PersonRequestMail.cs
+msgid "Agreed for {0}."
+msgstr "합의: {0}부터."
+
+#: PersonRequestMail.cs
+msgid "The change of IGL we agreed on didn't happen."
+msgstr "합의한 IGL 교체는 일어나지 않았습니다."
+
+#. {0} = RegularStarts, {1} = StarterSeries
+#: PersonRequestMail.cs
+msgid "Nobody new started {0} of the {1} series."
+msgstr "{1}개 시리즈 중 {0}개를 뛴 새 선수는 없습니다."
+
+#. {0} = plea.Wins, {1} = plea.Played
+#: PersonRequestMail.cs
+msgid "You backed the five, and we won {0} of {1}."
+msgstr "선발 5명을 지지해 주셨고, {1}개 중 {0}승을 거뒀습니다."
+
+#. {0} = NameOf(plea.Igl), {1} = plea.Wins, {2} = plea.Played
+#: PersonRequestMail.cs
+msgid "You backed {0}, and we won {1} of {2}."
+msgstr "{0} 선수를 지지해 주셨고, {2}개 중 {1}승을 거뒀습니다."
+
+#. {0} = plea.Wins, {1} = plea.Played
+#: PersonRequestMail.cs
+msgid "You backed the IGL, and we won {0} of {1}."
+msgstr "IGL을 지지해 주셨고, {1}개 중 {0}승을 거뒀습니다."
+
+#. Explanation
+#. {0} = ends
+#: PersonRequestMail.cs
+msgid "My contract ends on {0}, and the results haven't turned. I'd like to go now."
+msgstr "제 계약은 {0}에 끝납니다. 성적은 아직 안 뒤집혔고요. 지금 떠나고 싶습니다."
+
+#. Explanation
+#: PersonRequestMail.cs
+msgid "This is about the contract."
+msgstr "계약에 관한 일입니다."
+
+#. Explanation
+#. {0} = player.Nick, {1} = Date(exit.Left), {2} = exit.Sum
+#: PersonRequestMail.cs
+msgid "{0} left on {1} for ${2}."
+msgstr "{0} 선수는 {1}에 ${2}로 떠났습니다."
+
+#. Explanation
+#: PersonRequestMail.cs
+msgid "The contract stands."
+msgstr "계약은 유지됩니다."
+
+#. {0} = player.Nick
+#: PersonRequestMail.cs
+msgid "Release {0}"
+msgstr "{0} 방출"
+
+#. {0} = price, {1} = full, {2} = player.Nick, {3} = Date(RefusalEnd(Today))
+#: PersonRequestMail.cs
+msgid "${0} instead of ${1}. You can't sign {2} again until {3}."
+msgstr "${1} 대신 ${0}. {3}까지 {2} 선수를 다시 영입할 수 없습니다."
+
+#. {0} = full
+#: PersonRequestMail.cs
+msgid "${0}. The game's own release window opens."
+msgstr "${0}. 게임 자체의 방출 창이 열립니다."
+
+#: PersonRequestMail.cs
+msgid "The contract stands"
+msgstr "계약 유지"
+
+#. {0} = player.Nick, {1} = ends
+#: PersonRequestMail.cs
+msgid "{0} stays until {1} and goes down one step."
+msgstr "{0} 선수는 {1}까지 남고, 사기가 한 단계 내려갑니다."
+
+#. Explanation
+#. {0} = until
+#: PersonRequestMail.cs
+msgid "Answer by {0}. No answer: the contract stands."
+msgstr "{0}까지 답해야 합니다. 답이 없으면 계약은 유지됩니다."
+
+#. {0} = RegularStarts
+#: PersonRequestMail.cs
+msgid "Also settled by a new starter with {0} starts."
+msgstr "선발 {0}회를 채운 새 선발로도 해결됩니다."
+
+#: PersonRequestMail.cs
+msgid "Also settled by another IGL for good."
+msgstr "다른 IGL로 완전히 바뀌어도 해결됩니다."
+
+#: PersonRequestMail.cs
+msgid "Asked to lead"
+msgstr "IGL 역할 요청"
+
+#: PersonRequestMail.cs
+msgid "Asked for another IGL"
+msgstr "다른 IGL 요청"
+
+#: PersonRequestMail.cs
+msgid "Asked for a new starter"
+msgstr "새 선발 요청"
+
+#. {0} = Date(refusal.Day)
+#: PersonRequestMail.cs
+msgid "Released early on {0}."
+msgstr "{0}에 조기 방출됨."
+
+#: PersonRequests.cs
+msgid "Settled by a new starter."
+msgstr "새 선발로 해결됨."
+
+#: PersonRequests.cs
+msgid "Settled by another IGL."
+msgstr "다른 IGL로 해결됨."
+
+#. {0} = Nick(one), {1} = Nick(other)
+#: PersonRivalMail.cs
+msgid "{0} and {1} are nemeses"
+msgstr "{0}, {1}: 숙적"
+
+#. {0} = Nick(one), {1} = Nick(other)
+#: PersonRivalMail.cs
+msgid "{0} and {1} are rivals"
+msgstr "{0}, {1}: 라이벌"
+
+#: PersonRivalMail.cs
+msgid "First team update"
+msgstr "주전 팀 소식"
+
+#. Explanation
+#. {0} = Nick(one), {1} = Nick(other)
+#: PersonRivalMail.cs
+msgid "{0} and {1} are no longer rivals."
+msgstr "{0} 선수와 {1} 선수는 더 이상 라이벌이 아닙니다."
+
+#. Explanation
+#. {0} = WaitOf(level) / Week
+#: PersonRivalMail.cs
+msgid "Each defeat with both in the five can cost both one step of morale, at most once in {0} weeks."
+msgstr "둘 다 선발 5명으로 뛴 패배마다 둘의 사기가 한 단계씩 내려갈 수 있으며, {0}주에 한 번이 한도입니다."
+
+#. Explanation
+#: PersonRivalMail.cs
+msgid "The next contract of each costs more while the other is with you."
+msgstr "상대가 내 팀에 있는 동안, 각자의 다음 계약은 더 비싸집니다."
+
+#. Explanation
+#. {0} = Date(talk)
+#. {0} = Date(row.Talked)
+#: PersonRivalMail.cs
+msgid "You talked to both on {0}."
+msgstr "{0}에 둘 다와 대화했습니다."
+
+#: PersonRivalMail.cs PersonTab.cs
+msgid "Talk to both"
+msgstr "둘 다와 대화"
+
+#. {0} = Nick(row.Writer), {1} = Nick(row.Target)
+#: PersonRivalMail.cs
+msgid "{0}: it's {1} or me"
+msgstr "{0}: {1} 아니면 저예요"
+
+#. {0} = until
+#: PersonRivalMail.cs
+msgid "First team: a decision by {0}"
+msgstr "주전 팀: {0}까지 결정"
+
+#: PersonRivalMail.cs
+msgid "Settled: they are no longer nemeses."
+msgstr "해결: 둘은 더 이상 숙적이 아닙니다."
+
+#: PersonRivalMail.cs
+msgid "Settled: the other player has left."
+msgstr "해결: 다른 선수가 떠났습니다."
+
+#. {0} = Nick(row.Target), {1} = Nick(row.Target)
+#: PersonRivalMail.cs
+msgid "I can't play with {0} any more. We lose, we blame each other, and it isn't getting better. It's {1} or me."
+msgstr "{0} 선수와는 더 이상 못 뛰겠습니다. 지면 서로 탓하고, 나아지질 않아요. {1} 아니면 저입니다."
+
+#. {0} = Nick(row.Writer), {1} = Nick(row.Target), {2} = Nick(row.Writer)
+#: PersonRivalMail.cs
+msgid "{0} and {1} are nemeses. {2} asks you to settle it, or to let one of the two go."
+msgstr "{0} 선수와 {1} 선수는 숙적입니다. {2} 선수가 해결하거나, 둘 중 한 명을 내보내 달라고 합니다."
+
+#: PersonRivalMail.cs
+msgid "Review release"
+msgstr "방출 검토"
+
+#. {0} = (shown ? target.Nick : T("The other player")), {1} = price
+#: PersonRivalMail.cs
+msgid "{0} would leave for ${1}, the full price. Nothing happens until you confirm."
+msgstr "{0}: 전액 ${1}에 떠납니다. 확인하기 전에는 아무 일도 없습니다."
+
+#: PersonRivalMail.cs
+msgid "Both stay"
+msgstr "둘 다 잔류"
+
+#: PersonRivalMail.cs
+msgid "Then I'd like to leave. You get four weeks to settle it. No answer means the same."
+msgstr "그러면 떠나고 싶습니다. 해결하실 시간은 4주입니다. 답이 없어도 마찬가지입니다."
+
+#. {0} = (shown ? Nick(row.Writer) : T("The player"))
+#: PersonRivalMail.cs
+msgid "{0} gives notice, with four weeks to settle it. No answer means the same."
+msgstr "{0}: 통보했습니다. 해결 기한은 4주이며, 답이 없어도 마찬가지입니다."
+
+#. {0} = Nick(row.Writer), {1} = Nick(row.Target)
+#: PersonRivalMail.cs
+msgid "{0} and {1} are nemeses, and both stayed."
+msgstr "{0} 선수와 {1} 선수는 숙적이고, 둘 다 남았습니다."
+
+#: PersonRivalMail.cs
+msgid "Also settled once one of them has left, or they are no longer nemeses."
+msgstr "한 명이 떠나거나 더 이상 숙적이 아니면, 역시 해결됩니다."
+
+#: PersonRivals.cs
+msgid "They become rivals again. Each can lose one step of morale."
+msgstr "다시 라이벌이 됩니다. 각자 사기가 한 단계 내려갈 수 있습니다."
+
+#: PersonRivals.cs
+msgid "It ends the rivalry. Each can lose one step of morale."
+msgstr "라이벌 관계가 끝납니다. 각자 사기가 한 단계 내려갈 수 있습니다."
+
+#. {0} = Date(talk).AddMonths(Year)
+#: PersonRivals.cs
+msgid "Next talk from {0}."
+msgstr "{0}부터 다음 대화"
+
+#: PersonRivals.cs
+msgid "After a run of defeats"
+msgstr "연패 이후"
+
+#: PersonRivals.cs
+msgid "Competing for one place"
+msgstr "한 자리 경쟁"
+
+#: PersonRivals.cs
+msgid "After a change of IGL"
+msgstr "IGL 교체 후"
+
+#. {0} = lost, {1} = mate
+#: PersonRivals.cs
+msgid "Lost a final to {0}"
+msgid_plural "Lost the last {0} finals to {1}"
+msgstr[0] "{1}에게 결승 {0}패"
+
+#. {0} = lost, {1} = mate
+#: PersonRivals.cs
+msgid "Won a final against {0}"
+msgid_plural "Won the last {0} finals against {1}"
+msgstr[0] "{1} 상대 결승 {0}승"
+
+#: PersonRivals.cs
+msgid "Getting worse"
+msgstr "악화 중"
+
+#: PersonRivals.cs
+msgid "Cooling off"
+msgstr "진정 중"
+
+#: PersonRivals.cs
+msgid "Steady"
+msgstr "안정"
 
 #: PersonRolePage.cs
 msgid "Roles"
@@ -7522,7 +9019,7 @@ msgstr "{0}: {1} → {2}"
 msgid "Not in this career."
 msgstr "이번 커리어에서는 불가능합니다."
 
-#: PersonRoles.cs
+#: PersonRoles.cs PersonSettlement.cs
 msgid "There is no academy team."
 msgstr "아카데미 팀이 없습니다."
 
@@ -7535,7 +9032,7 @@ msgstr "{0} 선수가 이 역할을 맡고 있습니다."
 msgid "The agreed terms come first."
 msgstr "합의한 조건을 먼저 해결해야 합니다."
 
-#: PersonRoles.cs
+#: PersonRoles.cs PersonSettlement.cs
 msgid "Not during a loan."
 msgstr "임대 중에는 불가능합니다."
 
@@ -7543,7 +9040,7 @@ msgstr "임대 중에는 불가능합니다."
 msgid "Only after 30 days on the bench or with 6 months left."
 msgstr "벤치 생활 30일 후이거나 계약이 6개월 이하로 남았을 때만 가능합니다."
 
-#: PersonRoles.cs
+#: PersonRoles.cs PersonSettlement.cs
 msgid "The academy team is full."
 msgstr "아카데미 팀이 가득 찼습니다."
 
@@ -7731,6 +9228,36 @@ msgstr "합의한 날짜를 어긴 뒤, 팀을 생각하는 사람이 계약을 
 msgid "Show texts about players"
 msgstr "선수에 관한 글 표시"
 
+#. Option in the menu
+#: PersonSettings.cs
+msgid "Starting pairs"
+msgstr "시작 단짝"
+
+#. Explanation under an option
+#: PersonSettings.cs
+msgid "Three publicly known duos are best friends from the start."
+msgstr "널리 알려진 듀오 3쌍은 처음부터 절친입니다."
+
+#. Option in the menu
+#: PersonSettings.cs
+msgid "Academy chances"
+msgstr "아카데미 기회"
+
+#. Explanation under an option
+#: PersonSettings.cs
+msgid "An academy player can ask for a start after a poor run in the first team."
+msgstr "주전 팀이 부진하면 아카데미 선수가 선발을 요청할 수 있습니다."
+
+#. Option in the menu
+#: PersonSettings.cs
+msgid "Rivalries"
+msgstr "라이벌 관계"
+
+#. Explanation under an option
+#: PersonSettings.cs
+msgid "Players can become rivals after defeats, over one place or in big finals."
+msgstr "선수는 연패 이후, 한 자리를 두고, 또는 큰 결승에서 라이벌이 될 수 있습니다."
+
 #: PersonSettings.cs
 msgid "QP Personality keeps the same characters in this career. Players can ask for different terms."
 msgstr "QP 성격은 이 커리어에서 같은 성격을 유지합니다. 선수가 다른 조건을 요구할 수 있습니다."
@@ -7742,6 +9269,40 @@ msgstr "QP 성격이 중지됩니다. 성격과 알아낸 내용은 이 커리�
 #: PersonSettlement.cs
 msgid "Agreed: a loan as a starter."
 msgstr "합의: 선발로 임대."
+
+#. {0} = p.Nick
+#: PersonSettlement.cs
+msgid "{0} won't agree to this."
+msgstr "{0}: 동의하지 않음"
+
+#. {0} = p.Nick
+#: PersonSettlement.cs
+msgid "{0} wants a starting place."
+msgstr "{0}: 선발 자리를 원함"
+
+#. {0} = p.Nick
+#: PersonSettlement.cs
+msgid "{0} is one of your five best."
+msgstr "{0}: 최고 5명에 속함"
+
+#. {0} = p.Age, {1} = p.Nick
+#: PersonSettlement.cs
+msgid "At {0}, {1} won't go to the academy."
+msgstr "{0}세인 {1} 선수는 아카데미로 가지 않습니다."
+
+#. {0} = p.Nick
+#: PersonSettlement.cs
+msgid "{0} is on holiday or at an event."
+msgstr "{0}: 휴가 또는 행사 중"
+
+#: PersonSettlement.cs
+msgid "Not during a LAN event."
+msgstr "LAN 행사 중에는 불가."
+
+#. {0} = p.Nick
+#: PersonSettlement.cs
+msgid "{0} is the IGL."
+msgstr "{0}: IGL"
 
 #: PersonSettlement.cs
 msgid "Agreed: rotation."
@@ -7760,6 +9321,151 @@ msgstr "합의: 선발 자리."
 #: PersonSettlement.cs
 msgid "You promised {0} that {1} stays until {2}."
 msgstr "{0} 선수에게 {1} 선수가 {2}까지 남는다고 약속했습니다."
+
+#. {0} = offer.User.Nick
+#: PersonSettlement.cs
+msgid "Sell {0}?"
+msgstr "{0} 판매?"
+
+#: PersonSteps.cs
+msgid "Something to settle"
+msgstr "해결할 일"
+
+#. {0} = player.Nick
+#: PersonTab.cs
+msgid "{0} · Personality"
+msgstr "{0} · 성격"
+
+#: PersonTab.cs
+msgid "Show"
+msgstr "보이기"
+
+#: PersonTab.cs
+msgid "Undo neutral"
+msgstr "중립 해제"
+
+#: PersonTab.cs
+msgid "Set to neutral"
+msgstr "중립으로 설정"
+
+#. {0} = player.Nick
+#: PersonTab.cs
+msgid "Set {0} to neutral?"
+msgstr "{0} 선수를 중립으로 설정할까요?"
+
+#. {0} = date
+#: PersonTab.cs
+msgid "The answer of {0} stays until this matter is closed."
+msgstr "{0}에 정해진 결과는 이 문제가 마무리될 때까지 유지됩니다."
+
+#: PersonTab.cs
+msgid "Hide"
+msgstr "숨기기"
+
+#: PersonTab.cs
+msgid "Name a partner"
+msgstr "파트너 지정"
+
+#: PersonTab.cs
+msgid "Name a rival"
+msgstr "라이벌 지정"
+
+#: PersonTab.cs
+msgid "Friend"
+msgstr "친구"
+
+#: PersonTab.cs
+msgid "Rival"
+msgstr "라이벌"
+
+#. Explanation
+#: PersonTab.cs
+msgid "No findings yet."
+msgstr "아직 소견이 없습니다."
+
+#. Column title
+#: PersonTab.cs
+msgid "History"
+msgstr "기록"
+
+#: PersonTab.cs
+msgid "The psychologist reports on the squad and academy."
+msgstr "심리학자가 스쿼드와 아카데미에 대해 보고합니다."
+
+#: PersonTab.cs
+msgid "At the club"
+msgstr "클럽 소속"
+
+#: PersonTab.cs
+msgid "Friends and rivals"
+msgstr "친구와 라이벌"
+
+#: PersonTab.cs
+msgid "Promise in Talk"
+msgstr "‘대화’에서 한 약속"
+
+#. {0} = LoanWatch.DateOf(promise.FinishDate)
+#: PersonTab.cs
+msgid "By {0}"
+msgstr "{0}까지"
+
+#: PersonTab.cs
+msgid "Nothing open."
+msgstr "진행 중인 일 없음."
+
+#. Column title
+#: PersonTab.cs
+msgid "Requests and promises"
+msgstr "요청과 약속"
+
+#. Column title
+#: PersonTab.cs
+msgid "Contract wishes"
+msgstr "계약 희망"
+
+#. {0} = day
+#: PersonTab.cs
+msgid "Morale rose after a win on {0}."
+msgstr "{0} 승리 후 사기 상승."
+
+#. {0} = day
+#: PersonTab.cs
+msgid "Morale fell after a loss on {0}."
+msgstr "{0} 패배 후 사기 하락."
+
+#. {0} = day
+#: PersonTab.cs
+msgid "Morale rose on {0}."
+msgstr "{0}에 사기 상승."
+
+#. {0} = day
+#: PersonTab.cs
+msgid "Morale fell on {0}."
+msgstr "{0}에 사기 하락."
+
+#: PersonTab.cs
+msgid "No transfer request."
+msgstr "이적 요청 없음."
+
+#. {0} = until
+#: PersonTab.cs
+msgid "Wants a transfer after a run of defeats. Until {0}."
+msgstr "연패 후 이적을 원합니다. {0}까지."
+
+#. {0} = until
+#: PersonTab.cs
+msgid "Wants a transfer after a drop in prestige. Until {0}."
+msgstr "명성 하락 후 이적을 원합니다. {0}까지."
+
+#. {0} = until
+#: PersonTab.cs
+msgid "Wants a transfer after a collapse of morale. Until {0}."
+msgstr "사기 붕괴 후 이적을 원합니다. {0}까지."
+
+#. {0} = until
+#: PersonTab.cs
+msgid "Wants a transfer. Until {0}."
+msgstr "이적을 원합니다. {0}까지."
 
 #. {0} = share
 #: PersonTalks.cs
@@ -7800,6 +9506,88 @@ msgstr "{0}  +{1}  월 ${2}"
 #: PersonWindow.cs
 msgid "{0}  ${1} a month"
 msgstr "{0}  월 ${1}"
+
+#: PersonWords.cs
+msgid "Player preferences"
+msgstr "선수 선호"
+
+#. Email
+#: PersonWords.cs
+msgid "The latest findings are on the players' Attributes pages."
+msgstr "최신 소견은 선수들의 속성 페이지에 있습니다."
+
+#: PersonWords.cs
+msgid "Builder"
+msgstr "설계자"
+
+#: PersonWords.cs
+msgid "Competitor"
+msgstr "승부사"
+
+#: PersonWords.cs
+msgid "Planner"
+msgstr "계획가"
+
+#: PersonWords.cs
+msgid "Explorer"
+msgstr "탐험가"
+
+#: PersonWords.cs
+msgid "Guide"
+msgstr "조력자"
+
+#: PersonWords.cs
+msgid "Specialist"
+msgstr "전문가"
+
+#: PersonWords.cs
+msgid "No strong preference found"
+msgstr "뚜렷한 선호 없음"
+
+#. {0} = f.By, {1} = Date(f.Day)
+#: PersonWords.cs
+msgid "{0}, as of {1}"
+msgstr "{0}, {1} 기준"
+
+#: PersonWords.cs
+msgid "Asks who else plays, and for a release clause."
+msgstr "누가 함께 뛰는지 묻고, 바이아웃 조항을 요구합니다."
+
+#: PersonWords.cs
+msgid "Wants the starting place in writing."
+msgstr "선발 자리를 서면으로 원합니다."
+
+#: PersonWords.cs
+msgid "Prefers 24 months or more."
+msgstr "24개월 이상을 선호."
+
+#: PersonWords.cs
+msgid "Prefers 18 months or less."
+msgstr "18개월 이하를 선호."
+
+#: PersonWords.cs
+msgid "Takes on roles for others: IGL, academy."
+msgstr "남을 위해 역할을 맡습니다: IGL, 아카데미."
+
+#: PersonWords.cs
+msgid "Keeps to their own role. Leads for 90 days at most."
+msgstr "자기 역할만 지킵니다. IGL은 최대 90일까지 맡습니다."
+
+#: PersonWords.cs
+msgid "The ordinary rules apply."
+msgstr "일반 규칙이 적용됩니다."
+
+#. Explanation
+#. {0} = SecondLevel
+#: PersonWords.cs
+msgid "A second word needs a psychologist of level {0}."
+msgstr "두 번째 평가에는 레벨 {0} 심리학자가 필요합니다."
+
+#. Explanation
+#. {0} = Date(Today + WordDays - DaysPerLevel * level)
+#: PersonWords.cs
+msgid "A second word takes until around {0}."
+msgstr "두 번째 평가는 {0}쯤까지 걸립니다."
 
 #: PlanBids.cs
 msgid "Payment plans"
@@ -7928,6 +9716,11 @@ msgstr "상대 평가액"
 #: PlanDeals.cs
 msgid "That is at least the {0} they want in cash."
 msgstr "상대가 일시불로 원하는 {0} 이상입니다."
+
+#. {0} = Deal.Money(month), {1} = Deal.Money(most)
+#: PlanDeals.cs
+msgid "All plans a month with this one: {0}. You can pay at most {1}."
+msgstr "이 계획까지 넣으면 한 달 합계는 {0}입니다. 최대 {1}까지 낼 수 있습니다."
 
 #: PlanDeals.cs
 msgid "Cash"
@@ -8313,6 +10106,15 @@ msgid "No promise"
 msgstr "약속 없음"
 
 #: PlusPlaces.cs
+msgid "no maps yet"
+msgstr "출전 맵 없음"
+
+#. {0} = maps.Played, {1} = maps.Of, {2} = missing
+#: PlusPlaces.cs
+msgid "{0} of {1}, {2} short"
+msgstr "{1} 중 {0}, {2} 부족"
+
+#: PlusPlaces.cs
 msgid "a place in the starting five"
 msgstr "선발 5인의 자리"
 
@@ -8410,10 +10212,6 @@ msgstr "운영 예산에서 ${0}의 금액을 지급합니다. 계약당 한 번
 msgid "That is one month's wage, or what the lower place would have cost for the months left if that is more."
 msgstr "금액은 한 달 급여이며, 더 낮은 자리였다면 남은 기간 동안 더 지급했을 차액이 더 크면 그 금액입니다."
 
-#: PlusPlaces.cs
-msgid "The operating budget can't pay this."
-msgstr "운영 예산으로 지급할 수 없습니다."
-
 #: PlusStars.cs
 msgid "Stars choose their club"
 msgstr "스타는 클럽을 고른다"
@@ -8481,6 +10279,11 @@ msgstr "Quality Plus"
 msgid "Settings"
 msgstr "설정"
 
+#. Option in the menu
+#: QualityPlus.cs
+msgid "In this career"
+msgstr "이 커리어에서"
+
 #. Explanation
 #: QualityPlus.cs
 msgid "Quality Plus changes how a career plays. Choose the parts you want on their own pages."
@@ -8510,6 +10313,40 @@ msgstr "누가 입단하는가"
 #: QualityPlus.cs
 msgid "A part you switch off rests, and the game's contracts and wages go on. Bonuses already offered or agreed are still paid, and agreed options to buy go on."
 msgstr "끈 기능은 중지되고, 게임의 기본 계약과 급여는 그대로 진행됩니다. 이미 제안했거나 합의한 보너스는 지급되며, 합의한 완전 영입 옵션도 유지됩니다."
+
+#. Name of a page in the menu, at most 22 letters
+#: QualityPlus.cs
+msgid "QP World Cup"
+msgstr "QP 월드컵"
+
+#: CupPage.cs QualityPlus.cs
+msgid "Counter-Strike World Cup"
+msgstr "카운터스트라이크 월드컵"
+
+#. Explanation
+#: QualityPlus.cs
+msgid "National teams play every other January. Your club keeps its players."
+msgstr "국가대표 팀은 격년 1월에 뜁니다. 소속 클럽은 선수를 유지합니다."
+
+#. Option in the menu
+#: CupHome.cs CupPage.cs QualityPlus.cs
+msgid "Nations Masters"
+msgstr "국가마스터스"
+
+#. Explanation under an option
+#: QualityPlus.cs
+msgid "Every year, the eight best countries of the ranking play three days in late November or early December. Needs the World Cup on."
+msgstr "매년 랭킹 상위 8개 국가가 11월 말이나 12월 초에 3일간 뜁니다. 월드컵이 켜져 있어야 합니다."
+
+#. Option in the menu
+#: QualityPlus.cs
+msgid "Skips don't stop for my national matches"
+msgstr "내 국가대표 경기에는 건너뛰기가 멈추지 않음"
+
+#. Explanation under an option
+#: QualityPlus.cs
+msgid "Only about skipping days. With this on, a skip goes past your national team's match days and calculates those matches with your game plan. Continue always stops for them. Counts for the World Cup and the Nations Masters."
+msgstr "날짜 건너뛰기에만 적용됩니다. 켜 두면 건너뛰기가 내 국가대표팀 경기일을 지나가고, 그 경기를 내 작전으로 계산합니다. '계속'은 항상 그 경기일에는 멈춥니다. 월드컵과 국가마스터스에 적용됩니다."
 
 #: QualityPlus.cs
 msgid "Quality Plus is off until you restart the game, because of an error. Changes to extra terms since your last save are lost."
@@ -8588,6 +10425,21 @@ msgstr "오늘부터 새 계약에 추가 조건을 넣을 수 있습니다. 기
 msgid "Choose the terms you want to offer on the page QP Contracts."
 msgstr "제시할 조건은 QP 계약 페이지에서 선택하세요."
 
+#. Explanation
+#: QualityPlus.cs
+msgid "The World Cup runs every other January. Your club keeps its players."
+msgstr "월드컵은 격년 1월에 열립니다. 소속 클럽은 선수를 유지합니다."
+
+#. Explanation
+#: QualityPlus.cs
+msgid "The World Cup will rest in this career."
+msgstr "이 커리어에서 월드컵은 휴식합니다."
+
+#. Explanation
+#: QualityPlus.cs
+msgid "This year's Nations Masters will rest. If it is still off when the squads lock or after the last day, it is cancelled. A national job and results are lost then."
+msgstr "올해 국가마스터스는 휴식합니다. 스쿼드가 잠기거나 마지막 날이 지났을 때도 꺼져 있으면 취소됩니다. 그러면 국가대표직과 결과는 사라집니다."
+
 #. Button, at most 28 letters
 #: QualityPlus.cs
 msgid "Switch on"
@@ -8597,6 +10449,1030 @@ msgstr "켜기"
 #: QualityPlus.cs
 msgid "Switch off"
 msgstr "끄기"
+
+#. {0} = cup.Last
+#: CupDuty.cs
+msgid "Nations Masters until {0}"
+msgstr "국가마스터스 {0}까지"
+
+#: CupDuty.cs
+msgid "On national duty until 8 January"
+msgstr "1월 8일까지 국가대표 차출"
+
+#. {0} = (one.First - today).Days
+#: CupLists.cs
+msgid "Starts in 1 day"
+msgid_plural "Starts in {0} days"
+msgstr[0] "{0}일 후 시작"
+
+#: CupLive.cs
+msgid "The career or World Cup could not be saved. Check the save folder and try again."
+msgstr "커리어나 월드컵을 저장하지 못했습니다. 저장 폴더를 확인하고 다시 시도하세요."
+
+#: CupLive.cs
+msgid "The match can't start now. You can still calculate the result."
+msgstr "지금은 경기를 시작할 수 없습니다. 결과는 계산할 수 있습니다."
+
+#: CupLive.cs
+msgid "The match has no result. You can play it again or calculate the result."
+msgstr "경기에 결과가 없습니다. 다시 플레이하거나 결과를 계산할 수 있습니다."
+
+#: CupLive.cs
+msgid "Saving is blocked because World Cup match data remains. Retry cleanup or restore a career backup from before the match."
+msgstr "월드컵 경기 데이터가 남아 저장이 막혀 있습니다. 정리를 다시 하거나, 경기 전 커리어 백업으로 복원하세요."
+
+#: CupLive.cs
+msgid "Retry"
+msgstr "재시도"
+
+#. Button, at most 28 letters
+#: CupMail.cs International.cs
+msgid "International"
+msgstr "국제"
+
+#: CupMail.cs
+msgid "Reach the semi-finals"
+msgstr "4강 진출"
+
+#: CupMail.cs
+msgid "Reach the quarter-finals"
+msgstr "8강 진출"
+
+#: CupMail.cs
+msgid "Win a map"
+msgstr "맵 승리"
+
+#: CupMail.cs
+msgid "Win a group match"
+msgstr "조별 경기 승리"
+
+#. {0} = name, {1} = cup.First, {2} = cup.Last
+#: CupMail.cs
+msgid "Will you coach {0} at the Nations Masters from {1} to {2}?"
+msgstr "{1}부터 {2}까지 국가마스터스에서 {0} 대표팀을 코치할까요?"
+
+#. {0} = name, {1} = cup.Year
+#: CupMail.cs
+msgid "Will you coach {0} at the World Cup from 2 to 8 January {1}?"
+msgstr "{1}년 1월 2일부터 8일까지 월드컵에서 {0} 대표팀을 코치할까요?"
+
+#. {0} = cup.Lock
+#: CupMail.cs
+msgid "You keep your club job. There is no pay. Please reply before {0}."
+msgstr "클럽 자리는 유지됩니다. 급여는 없습니다. {0} 전에 회신해 주세요."
+
+#: CupMail.cs
+msgid "You keep your club job. There is no pay. Please reply before 2 January."
+msgstr "클럽 자리는 유지됩니다. 급여는 없습니다. 1월 2일 전에 회신해 주세요."
+
+#. {0} = name, {1} = cup.Year
+#: CupMail.cs
+msgid "{0} won the {1} Nations Masters."
+msgstr "{0}, {1}년 국가마스터스 우승"
+
+#. {0} = name, {1} = cup.Year
+#: CupMail.cs
+msgid "{0} won the {1} World Cup."
+msgstr "{0}, {1}년 월드컵 우승"
+
+#. {0} = cup.Year
+#: CupMail.cs
+msgid "{0} Nations Masters cancelled"
+msgstr "{0}년 국가마스터스 취소"
+
+#. {0} = cup.Year
+#: CupMail.cs
+msgid "{0} World Cup cancelled"
+msgstr "{0}년 월드컵 취소"
+
+#. {0} = cup.DateOf(day)
+#: CupMail.cs
+msgid "Nations Masters, {0}"
+msgstr "국가마스터스, {0}"
+
+#. {0} = cup.DateOf(day)
+#: CupMail.cs
+msgid "World Cup, {0}"
+msgstr "월드컵, {0}"
+
+#. {0} = names
+#: CupMail.cs
+msgid "Today's Nations Masters winners were {0}."
+msgstr "오늘 국가마스터스 승자: {0}."
+
+#. {0} = names
+#: CupMail.cs
+msgid "Today's World Cup winners were {0}."
+msgstr "오늘 월드컵 승자: {0}."
+
+#: CupMail.cs
+msgid "The squads are locked."
+msgstr "로스터가 잠겼습니다."
+
+#: CupMail.cs CupOverview.cs
+msgid "Day off"
+msgstr "휴일"
+
+#. {0} = name
+#: CupMail.cs
+msgid "Nations Masters offer from {0}"
+msgstr "{0}의 국가마스터스 제안"
+
+#. {0} = name
+#: CupMail.cs
+msgid "World Cup offer from {0}"
+msgstr "{0}의 월드컵 제안"
+
+#. {0} = Goal(cup.Goal)
+#. {0} = CupMail.Goal(cup.Goal)
+#: CupMail.cs CupMatchDay.cs International.cs
+msgid "Target: {0}."
+msgstr "목표: {0}."
+
+#. {0} = string.Join(", ", team.Five.Select(p => NickOf(p.Id)))
+#: CupMail.cs
+msgid "Provisional five: {0}."
+msgstr "예비 5인: {0}."
+
+#. {0} = name
+#: CupMail.cs International.cs
+msgid "{0} Esports Federation"
+msgstr "{0} e스포츠 연맹"
+
+#: CupMail.cs CupTournaments.cs International.cs
+msgid "National teams"
+msgstr "국가대표팀"
+
+#. {0} = NameOf(final.One), {1} = CupOverview.ScoreOf(final), {2} = NameOf(final.Two)
+#: CupMail.cs
+msgid "Final: {0} {1} {2}."
+msgstr "결승: {0} {1} {2}."
+
+#. {0} = NickOf(cup.Mvp)
+#. {0} = NickOf(map.Mvp)
+#: CupMail.cs CupMatch.cs CupOverview.cs CupRanking.cs
+msgid "MVP: {0}"
+msgstr "MVP: {0}"
+
+#. {0} = NameOf(g.One.Country), {1} = NameOf(g.Two.Country)
+#: CupMail.cs
+msgid "{0} v {1}"
+msgstr "{0} 대 {1}"
+
+#. {0} = string.Join(", ", pairs)
+#: CupMail.cs
+msgid "Tomorrow's quarter-finals: {0}."
+msgstr "내일 8강: {0}."
+
+#. {0} = lost
+#: CupMail.cs
+msgid "Out: {0}."
+msgstr "탈락: {0}."
+
+#. {0} = NickOf(best.Id), {1} = NameOf(best.Country), {2} = best.Rating
+#: CupMail.cs
+msgid "Star: {0} ({1}), rating {2}."
+msgstr "스타: {0}({1}), 레이팅 {2}."
+
+#. {0} = NickOf(p.Id), {1} = p.Kills, {2} = p.Deaths, {3} = p.Rating
+#: CupMail.cs
+msgid "{0} {1}/{2}, rating {3}"
+msgstr "{0} {1}/{2}, 레이팅 {3}"
+
+#. {0} = string.Join(" · ", ours)
+#: CupMail.cs
+msgid "Your club: {0}."
+msgstr "내 클럽: {0}."
+
+#. {0} = friends
+#. {0} = string.Join(", ", friends)
+#: CupMail.cs WorldCup.cs
+msgid "Playing together helped {0}."
+msgstr "함께 뛴 것이 {0}에게 도움이 됐습니다."
+
+#. {0} = CupPage.NameOf(match.Loser)
+#: CupMatch.cs
+msgid "{0} left the match and lost the whole series with a technical loss."
+msgstr "{0}: 경기에서 나가 몰수패로 시리즈 전체를 졌습니다."
+
+#: CupMatch.cs
+msgid "No map was played. A country that can't field five players loses, and if neither can, the higher seed goes through."
+msgstr "진행된 맵이 없습니다. 5인을 구성하지 못한 국가는 패배하고, 양쪽 다 구성하지 못하면 시드가 더 높은 국가가 진출합니다."
+
+#: CupMatch.cs
+msgid "These figures are for the whole Nations Masters. Those of single maps are only kept until it is over."
+msgstr "이 수치는 국가마스터스 전체 기록입니다. 개별 맵 수치는 대회가 끝날 때까지만 남습니다."
+
+#: CupMatch.cs
+msgid "These figures are for the whole World Cup. Those of single maps are only kept until it is over."
+msgstr "이 수치는 월드컵 전체 기록입니다. 개별 맵 수치는 대회가 끝날 때까지만 남습니다."
+
+#: CupMatch.cs TacticResults.cs
+msgid "All maps"
+msgstr "모든 맵"
+
+#: CupMatch.cs
+msgid "K–D"
+msgstr "K–D"
+
+#: CupMatch.cs
+msgid "Assists"
+msgstr "어시스트"
+
+#: CupMatchDay.cs CupPopup.cs
+msgid "One map"
+msgstr "단판"
+
+#: CupMatchDay.cs CupPopup.cs
+msgid "Best of three"
+msgstr "3판 2선승"
+
+#: CupMatchDay.cs International.cs
+msgid "Offer declined."
+msgstr "제안 거절됨."
+
+#. Button, at most 28 letters
+#: CupMatchDay.cs CupPopup.cs
+msgid "Watch and coach"
+msgstr "관전하고 코치"
+
+#. Button, at most 28 letters
+#: CupMatchDay.cs CupPopup.cs
+msgid "Calculate the result"
+msgstr "결과 계산"
+
+#: CupMatchDay.cs International.cs
+msgid "You have no national match coming up."
+msgstr "예정된 국가대표 경기가 없습니다."
+
+#. {0} = NameOf(cup.Coach), {1} = cup.Lock
+#: CupMatchDay.cs
+msgid "You coach {0}. The squads lock on {1}."
+msgstr "{0} 대표팀을 코치합니다. 로스터는 {1}에 잠깁니다."
+
+#: CupMatchDay.cs
+msgid "Your Nations Masters is over."
+msgstr "국가마스터스가 끝났습니다."
+
+#. {0} = NameOf(cup.Coach)
+#: CupMatchDay.cs
+msgid "You coach {0}. The draw is on 2 January."
+msgstr "{0} 대표팀을 코치합니다. 추첨은 1월 2일입니다."
+
+#: CupMatchDay.cs
+msgid "Your World Cup is over."
+msgstr "월드컵이 끝났습니다."
+
+#: CupMatchDay.cs CupPage.cs CupPopup.cs International.cs WorldCup.cs
+msgid "Match day"
+msgstr "경기일"
+
+#: CupMatchDay.cs
+msgid "Map training at squad lock"
+msgstr "로스터 잠금 시 맵 훈련"
+
+#: CupMatchDay.cs
+msgid "National team game plan"
+msgstr "국가대표 작전"
+
+#: CupMatchDay.cs
+msgid "Your club's tactics stay as they are."
+msgstr "클럽의 전술은 그대로입니다."
+
+#: CupMatchDay.cs ScoutWishes.cs
+msgid "In-game leader"
+msgstr "IGL"
+
+#: CupMatchDay.cs
+msgid "Automatic"
+msgstr "자동"
+
+#: CupMatchDay.cs
+msgid "Map bans"
+msgstr "맵 밴"
+
+#: CupMatchDay.cs
+msgid "Map picks"
+msgstr "맵 픽"
+
+#: CupMatchDay.cs
+msgid "Balanced"
+msgstr "균형"
+
+#: CupMatchDay.cs
+msgid "Cautious"
+msgstr "신중"
+
+#: CupMatchDay.cs
+msgid "Aggressive"
+msgstr "공격적"
+
+#: CupMatchDay.cs
+msgid "Watch one match. The others are calculated when it ends."
+msgstr "한 경기를 관전합니다. 나머지 경기는 그 경기가 끝나면 계산됩니다."
+
+#. Button, at most 28 letters
+#: CupMatchDay.cs
+msgid "Watch"
+msgstr "관전"
+
+#. Button, at most 28 letters
+#: CupMatchDay.cs
+msgid "Calculate all results"
+msgstr "모든 결과 계산"
+
+#. {0} = year
+#: CupOverview.cs
+msgid "2–8 January {0}     /     Every two years     /     No prize money"
+msgstr "{0}년 1월 2-8일     /     2년마다     /     상금 없음"
+
+#. {0} = cup.First, {1} = cup.Last
+#: CupOverview.cs
+msgid "{0} to {1}     /     Every year     /     No prize money"
+msgstr "{0} ~ {1}     /     매년     /     상금 없음"
+
+#. {0} = year
+#: CupOverview.cs
+msgid "Late November or early December {0}     /     Every year     /     No prize money"
+msgstr "{0}년 11월 말 또는 12월 초     /     매년     /     상금 없음"
+
+#. {0} = cup.Year
+#: CupOverview.cs
+msgid "The {0} Nations Masters is cancelled. Fewer than eight countries could field five players."
+msgstr "{0}년 국가마스터스는 취소되었습니다. 5인을 구성할 수 있는 국가가 8개국 미만이었습니다."
+
+#. {0} = cup.Year
+#: CupOverview.cs
+msgid "There was no {0} Nations Masters, because the club tournaments left no three free days in late November or early December."
+msgstr "{0}년 국가마스터스는 열리지 않았습니다. 클럽 대회 일정 때문에 11월 말이나 12월 초에 빈 사흘이 없었기 때문입니다."
+
+#. {0} = cup.Year
+#: CupOverview.cs
+msgid "There was no {0} Nations Masters, because the club tournaments had no dates yet."
+msgstr "{0}년 국가마스터스는 열리지 않았습니다. 클럽 대회 날짜가 아직 없었기 때문입니다."
+
+#. {0} = cup.Year
+#: CupOverview.cs
+msgid "There was no {0} Nations Masters. It was off when the squads locked, or it couldn't be finished."
+msgstr "{0}년 국가마스터스는 열리지 않았습니다. 로스터가 잠길 때 꺼져 있었거나, 끝까지 마치지 못했기 때문입니다."
+
+#. {0} = cup.Year
+#: CupOverview.cs
+msgid "The {0} World Cup is cancelled. Fewer than 16 countries could field five players."
+msgstr "{0}년 월드컵은 취소되었습니다. 5인을 구성할 수 있는 국가가 16개국 미만이었습니다."
+
+#. {0} = cup.Year
+#: CupOverview.cs
+msgid "There was no {0} World Cup, because a club tournament needed the same days."
+msgstr "{0}년 월드컵은 열리지 않았습니다. 클럽 대회가 같은 날을 써야 했기 때문입니다."
+
+#. {0} = cup.Year
+#: CupOverview.cs
+msgid "There was no {0} World Cup, because the club tournaments had no dates yet."
+msgstr "{0}년 월드컵은 열리지 않았습니다. 클럽 대회 날짜가 아직 없었기 때문입니다."
+
+#. {0} = cup.Year
+#: CupOverview.cs
+msgid "There was no {0} World Cup. It was off on 2 January, or it couldn't be finished."
+msgstr "{0}년 월드컵은 열리지 않았습니다. 1월 2일에 꺼져 있었거나, 끝까지 마치지 못했기 때문입니다."
+
+#: CupOverview.cs
+msgid "In the Nations Masters as of today"
+msgstr "오늘 기준 국가마스터스 출전국"
+
+#: CupOverview.cs
+msgid "In the World Cup as of today"
+msgstr "오늘 기준 월드컵 출전국"
+
+#: CupOverview.cs CupRanking.cs CupSquadTab.cs International.cs
+msgid "No country can field five players."
+msgstr "5인을 구성할 국가가 없습니다."
+
+#. {0} = teams.Count
+#: CupOverview.cs
+msgid "Only {0} countries can field five players now. The Nations Masters needs eight."
+msgstr "지금 5인을 구성할 수 있는 국가는 {0}개국뿐입니다. 국가마스터스는 8개국이 필요합니다."
+
+#: CupOverview.cs
+msgid "Transfers, ratings and injuries can still change this. The squads lock the day before the first match."
+msgstr "이적, 레이팅, 부상에 따라 아직 바뀔 수 있습니다. 로스터는 첫 경기 전날에 잠깁니다."
+
+#. {0} = teams.Count
+#: CupOverview.cs
+msgid "Only {0} countries can field five players now. The World Cup needs 16."
+msgstr "지금 5인을 구성할 수 있는 국가는 {0}개국뿐입니다. 월드컵은 16개국이 필요합니다."
+
+#: CupOverview.cs
+msgid "Transfers, ratings and injuries can still change this. The squads lock on 2 January."
+msgstr "이적, 레이팅, 부상에 따라 아직 바뀔 수 있습니다. 로스터는 1월 2일에 잠깁니다."
+
+#: CupOverview.cs
+msgid "What happens when"
+msgstr "진행 일정"
+
+#: CupOverview.cs
+msgid "1 November"
+msgstr "11월 1일"
+
+#: CupOverview.cs
+msgid "The dates are set and job offers go out"
+msgstr "날짜가 정해지고 코치 제안이 나갑니다."
+
+#: CupOverview.cs
+msgid "Day before"
+msgstr "전날"
+
+#: CupOverview.cs
+msgid "Squads lock"
+msgstr "로스터 잠금"
+
+#: CupOverview.cs
+msgid "First day"
+msgstr "첫째 날"
+
+#: CupOverview.cs
+msgid "Quarter-finals, best of three"
+msgstr "8강, 3판 2선승"
+
+#: CupOverview.cs
+msgid "Second day"
+msgstr "둘째 날"
+
+#: CupOverview.cs
+msgid "Semi-finals, best of three"
+msgstr "4강, 3판 2선승"
+
+#: CupOverview.cs
+msgid "Third day"
+msgstr "셋째 날"
+
+#: CupOverview.cs
+msgid "Final, best of three"
+msgstr "결승, 3판 2선승"
+
+#: CupOverview.cs
+msgid "Squads lock and the groups are drawn"
+msgstr "로스터가 잠기고 조가 추첨됩니다."
+
+#: CupOverview.cs
+msgid "2–4 January"
+msgstr "1월 2-4일"
+
+#: CupOverview.cs
+msgid "Group stage, one map a match"
+msgstr "조별리그, 경기당 단판"
+
+#: CupOverview.cs
+msgid "Knockout stage"
+msgstr "토너먼트"
+
+#. {0} = GroupName(p.Item1)
+#: CupOverview.cs
+msgid "1st in {0}"
+msgstr "{0} 1위"
+
+#. {0} = GroupName(p.Item2)
+#: CupOverview.cs
+msgid "2nd in {0}"
+msgstr "{0} 2위"
+
+#: CupOverview.cs
+msgid "Quarter-final winner"
+msgstr "8강 승리 팀"
+
+#: CupOverview.cs
+msgid "Semi-final winner"
+msgstr "4강 승리 팀"
+
+#. {0} = letter
+#: CupOverview.cs
+msgid "Group {0}"
+msgstr "{0}조"
+
+#: CupOverview.cs
+msgid "Quarter-final"
+msgstr "8강"
+
+#: CupOverview.cs
+msgid "Semi-final"
+msgstr "4강"
+
+#: CupOverview.cs CupTournaments.cs
+msgid "Final"
+msgstr "결승"
+
+#: CupOverview.cs
+msgid "W"
+msgstr "승"
+
+#: CupOverview.cs
+msgid "L"
+msgstr "패"
+
+#. {0} = date, {1} = NameOf(one.Country), {2} = NameOf(two.Country)
+#: CupOverview.cs
+msgid "{0}: {1} against {2}. Click for the figures."
+msgstr "{0}: {1} 대 {2}. 클릭하면 수치를 봅니다."
+
+#. {0} = date, {1} = NameOf(one.Country), {2} = NameOf(two.Country)
+#: CupOverview.cs
+msgid "{0}: {1} against {2}"
+msgstr "{0}: {1} 대 {2}"
+
+#: CupOverview.cs
+msgid "No match"
+msgstr "경기 없음"
+
+#: CupOverview.cs CupRanking.cs
+msgid "Quarter-finals"
+msgstr "8강"
+
+#: CupOverview.cs CupRanking.cs
+msgid "Semi-finals"
+msgstr "4강"
+
+#: CupOverview.cs
+msgid "Through"
+msgstr "진출"
+
+#: CupOverview.cs
+msgid "Nations Masters champions"
+msgstr "국가마스터스 챔피언"
+
+#: CupOverview.cs
+msgid "World champions"
+msgstr "월드컵 챔피언"
+
+#. Explanation
+#: CupPage.cs International.cs
+msgid "There is no World Cup in this career now. You can switch it on in the settings of Quality Plus."
+msgstr "이 커리어에는 지금 월드컵이 없습니다. Quality Plus 설정에서 켤 수 있습니다."
+
+#: CupPage.cs StatisticsPage.cs TeamPage.cs TrainingPage.cs
+msgid "Overview"
+msgstr "개요"
+
+#: CupPage.cs CupRoad.cs
+msgid "Road to the Cup"
+msgstr "월드컵까지의 길"
+
+#: CupPage.cs
+msgid "Ranking and history"
+msgstr "랭킹과 기록"
+
+#: CupPage.cs
+msgid "Unknown player"
+msgstr "알 수 없는 선수"
+
+#. {0} = NameOf(cup.Coach)
+#: CupPopup.cs
+msgid "{0} plays in the Nations Masters today."
+msgstr "{0}: 오늘 국가마스터스에 출전합니다."
+
+#. {0} = NameOf(cup.Coach)
+#: CupPopup.cs
+msgid "{0} plays in the World Cup today."
+msgstr "{0}: 오늘 월드컵에 출전합니다."
+
+#: CupPopup.cs
+msgid "No earlier matches at this event."
+msgstr "이 대회에는 이전 경기가 없습니다."
+
+#: CupRanking.cs
+msgid "International ranking"
+msgstr "국제 랭킹"
+
+#: CupRanking.cs International.cs
+msgid "As of today"
+msgstr "오늘 기준"
+
+#. {0} = next.Year
+#: CupRanking.cs
+msgid "Before the {0} Nations Masters"
+msgstr "{0}년 국가마스터스 이전"
+
+#. {0} = next.Year
+#: CupRanking.cs
+msgid "Before the {0} World Cup"
+msgstr "{0}년 월드컵 이전"
+
+#: CupRanking.cs
+msgid "Past winners"
+msgstr "역대 우승"
+
+#: CupRanking.cs
+msgid "Your record as national manager"
+msgstr "내 국가대표 코치 기록"
+
+#: CupRanking.cs International.cs
+msgid "Pos."
+msgstr "순위"
+
+#: CupRanking.cs International.cs
+msgid "Last World Cup"
+msgstr "지난 월드컵"
+
+#: CupRanking.cs
+msgid "Last Masters"
+msgstr "지난 국가마스터스"
+
+#: CupRanking.cs
+msgid "Winners"
+msgstr "우승"
+
+#: CupRanking.cs
+msgid "Runners-up"
+msgstr "준우승"
+
+#: CupRanking.cs
+msgid "Group stage"
+msgstr "조별리그"
+
+#: CupRanking.cs
+msgid "Nothing has been played yet."
+msgstr "아직 치른 경기가 없습니다."
+
+#: CupRanking.cs International.cs
+msgid "There hasn't been a World Cup yet."
+msgstr "아직 월드컵이 한 번도 없었습니다."
+
+#: CupRanking.cs
+msgid "Masters"
+msgstr "국가마스터스"
+
+#: CupRanking.cs
+msgid "Not played"
+msgstr "미출전"
+
+#. {0} = NickOf(cup.Mvp), {1} = figures.Rating
+#: CupRanking.cs
+msgid "MVP: {0}, rating {1}"
+msgstr "MVP: {0}, 레이팅 {1}"
+
+#. {0} = NameOfPlace(Reached(best, best.Coach)), {1} = NameOf(best.Coach), {2} = best.Year
+#: CupRanking.cs
+msgid "{0}, {1}, Masters {2}"
+msgstr "{0}, {1}, 마스터스 {2}"
+
+#: CupRanking.cs
+msgid "World Cups / Masters coached"
+msgstr "코치한 월드컵/국가마스터스"
+
+#: CupRanking.cs
+msgid "World Cups coached"
+msgstr "코치한 월드컵"
+
+#: CupRanking.cs International.cs
+msgid "Best result"
+msgstr "최고 성적"
+
+#: CupRanking.cs
+msgid "Matches won and lost"
+msgstr "경기 승패"
+
+#: CupRanking.cs
+msgid "Targets met"
+msgstr "달성한 목표"
+
+#: CupRanking.cs
+msgid "You coach now"
+msgstr "현재 코치 중"
+
+#: CupRanking.cs CupRoad.cs
+msgid "No country"
+msgstr "국가 없음"
+
+#: CupRanking.cs
+msgid "Next World Cup"
+msgstr "다음 월드컵"
+
+#. {0} = YearOf(CupEvent.WorldCup)
+#: CupRanking.cs
+msgid "2–8 January {0}"
+msgstr "{0}년 1월 2-8일"
+
+#: CupRanking.cs
+msgid "Next Nations Masters"
+msgstr "다음 국가마스터스"
+
+#. {0} = YearOf(CupEvent.Masters)
+#: CupRanking.cs
+msgid "End of {0}"
+msgstr "{0}년 말"
+
+#: CupRoad.cs
+msgid "Road to the Masters"
+msgstr "국가마스터스까지의 길"
+
+#: CupRoad.cs
+msgid "The squads are locked. Countries outside the Masters are as of today."
+msgstr "로스터가 잠겼습니다. 국가마스터스에 나가지 않는 국가는 오늘 기준입니다."
+
+#: CupRoad.cs
+msgid "The squads are locked. Countries outside the Cup are as of today."
+msgstr "로스터가 잠겼습니다. 월드컵에 나가지 않는 국가는 오늘 기준입니다."
+
+#: CupRoad.cs
+msgid "As of today. The dates are set on 1 November."
+msgstr "오늘 기준. 날짜는 11월 1일에 정해집니다."
+
+#. {0} = on
+#: CupRoad.cs
+msgid "As of today. The squads lock on {0}."
+msgstr "오늘 기준. 로스터는 {0}에 잠깁니다."
+
+#: CupRoad.cs
+msgid "The best eight of the ranking that can field five get in. Results count in full for two years and fade over the next four. If points are equal, the stronger five is ahead."
+msgstr "5인을 구성할 수 있는 랭킹 상위 8개국이 진출합니다. 성적은 2년간 전부 반영되고, 이후 4년에 걸쳐 줄어듭니다. 랭킹 포인트가 같으면 더 강한 5인이 앞섭니다."
+
+#: CupRoad.cs
+msgid "The eight strongest fives get in, because no country has ranking points yet."
+msgstr "아직 랭킹 포인트가 있는 국가가 없어, 5인 전력이 가장 강한 8개국이 진출합니다."
+
+#: CupRoad.cs
+msgid "The 16 strongest fives get in, and ranking points decide the seeds. Results count in full for two years and fade over the next four. If points are equal, the stronger five is ahead."
+msgstr "5인 전력이 가장 강한 16개국이 진출하고, 시드는 랭킹 포인트로 정해집니다. 성적은 2년간 전부 반영되고, 이후 4년에 걸쳐 줄어듭니다. 랭킹 포인트가 같으면 더 강한 5인이 앞섭니다."
+
+#: CupRoad.cs
+msgid "The 16 strongest fives get in. No country has ranking points yet, so their strength also decides the seeds."
+msgstr "5인 전력이 가장 강한 16개국이 진출합니다. 아직 랭킹 포인트가 있는 국가가 없어, 전력으로 시드도 정해집니다."
+
+#: CupRoad.cs
+msgid "Seed"
+msgstr "시드"
+
+#: CupRoad.cs
+msgid "Can field five"
+msgstr "5인 구성 가능"
+
+#: CupRoad.cs
+msgid "Five together"
+msgstr "5명 함께"
+
+#: CupRoad.cs
+msgid "Not among the best eight"
+msgstr "상위 8팀 밖"
+
+#: CupRoad.cs
+msgid "Not among the 16 strongest"
+msgstr "상위 16팀 밖"
+
+#: CupRoad.cs
+msgid "One player short"
+msgstr "1명 부족"
+
+#: CupRoad.cs
+msgid "Two or more short"
+msgstr "2명 이상 부족"
+
+#: CupRoad.cs
+msgid "Too many from one club"
+msgstr "한 클럽 인원 초과"
+
+#. {0} = can, {1} = away
+#: CupRoad.cs
+msgid "{0} can play, 1 is injured or ill"
+msgid_plural "{0} can play, {1} are injured or ill"
+msgstr[0] "{0}명 가능, {1}명 부상·병"
+
+#. {0} = can
+#: CupRoad.cs
+msgid "1 can play"
+msgid_plural "{0} can play"
+msgstr[0] "{0}명 가능"
+
+#: CupSquadTab.cs
+msgid "Nations Masters squad"
+msgstr "국가마스터스 스쿼드"
+
+#: CupSquadTab.cs
+msgid "World Cup squad"
+msgstr "월드컵 스쿼드"
+
+#. {0} = year
+#: CupSquadTab.cs
+msgid "Locked for the {0} Nations Masters     /     Up to three players per club"
+msgstr "{0}년 국가마스터스 명단 확정     /     클럽당 최대 3명"
+
+#. {0} = year
+#: CupSquadTab.cs
+msgid "Locked for the {0} World Cup     /     Up to three players per club"
+msgstr "{0}년 월드컵 명단 확정     /     클럽당 최대 3명"
+
+#: CupSquadTab.cs
+msgid "As of today     /     Up to three players per club"
+msgstr "오늘 기준     /     클럽당 최대 3명"
+
+#. {0} = RankedOn(ev)
+#: CupSquadTab.cs
+msgid "Provisional until {0}     /     Up to three players per club"
+msgstr "{0}까지 잠정     /     클럽당 최대 3명"
+
+#: CupSquadTab.cs
+msgid "Ability"
+msgstr "능력"
+
+#. {0} = NameOf(team.Country)
+#: CupSquadTab.cs
+msgid "{0} can't field five players now."
+msgstr "{0}: 지금 5명 구성 불가."
+
+#: CupSquadTab.cs
+msgid "Rivals won't share a team. Choose who stays, or the stronger five plays."
+msgstr "라이벌은 한 팀에 함께할 수 없습니다. 누구를 남길지 고르세요. 고르지 않으면 더 강한 5명이 출전합니다."
+
+#: CupSquadTab.cs
+msgid "Friends play better together. Rivals won't share a team."
+msgstr "친구는 함께 뛰면 더 잘합니다. 라이벌은 한 팀에 함께하지 않습니다."
+
+#: CupSquadTab.cs
+msgid "No other players available."
+msgstr "다른 가용 선수 없음."
+
+#. Button, at most 28 letters
+#: CupSquadTab.cs
+msgid "Swap"
+msgstr "교체"
+
+#. {0} = NickOf(player.Id), {1} = NickOf(player.Rival)
+#: CupSquadTab.cs
+msgid "{0} plays, and {1} stays out"
+msgstr "{0} 출전, {1} 제외"
+
+#: CupSquadTab.cs
+msgid "Would be the fourth from one club"
+msgstr "같은 클럽 4번째"
+
+#. {0} = NickOf(player.Rival)
+#: CupSquadTab.cs
+msgid "Won't play with {0}"
+msgstr "함께 불가: {0}"
+
+#: CupSquadTab.cs
+msgid "Injured or ill"
+msgstr "부상·질병"
+
+#: CupSquadTab.cs
+msgid "Doesn't want to play this time"
+msgstr "이번 출전 거부"
+
+#: CupSquadTab.cs
+msgid "There aren't five who can play together"
+msgstr "함께 뛸 수 있는 5명이 없습니다."
+
+#. {0} = NickOf(keep)
+#: CupSquadTab.cs
+msgid "Out because you chose {0}"
+msgstr "{0} 선택 때문에 제외"
+
+#: CupSquadTab.cs
+msgid "Rated the same as the last of the five"
+msgstr "5명 중 마지막 선수와 레이팅이 같습니다."
+
+#: CupSquadTab.cs
+msgid "Rated the same, but two friends go first"
+msgstr "레이팅은 같지만, 친구 2명이 우선입니다."
+
+#: CupSquadTab.cs
+msgid "Rated lower"
+msgstr "레이팅 낮음"
+
+#: CupSquadTab.cs
+msgid "This can't be changed any more."
+msgstr "더 이상 바꿀 수 없습니다."
+
+#: CupTournaments.cs
+msgid "Nov/Dec"
+msgstr "11/12월"
+
+#: CupTournaments.cs
+msgid "Start"
+msgstr "시작"
+
+#: International.cs
+msgid "Next match"
+msgstr "다음 경기"
+
+#: International.cs
+msgid "vs"
+msgstr "대"
+
+#. {0} = place
+#: International.cs
+msgid "World ranking {0}"
+msgstr "세계 {0}위"
+
+#: International.cs
+msgid "Your squad"
+msgstr "내 스쿼드"
+
+#: International.cs
+msgid "Open squad"
+msgstr "스쿼드 열기"
+
+#: International.cs
+msgid "National event"
+msgstr "국가대항전"
+
+#: International.cs
+msgid "Next national event"
+msgstr "다음 국가대항전"
+
+#: International.cs
+msgid "The dates are set on 1 November."
+msgstr "날짜는 11월 1일에 정해집니다."
+
+#: International.cs
+msgid "Who takes part"
+msgstr "참가 팀"
+
+#: International.cs
+msgid "8 countries, by world ranking"
+msgstr "세계 랭킹순 8개국"
+
+#: International.cs
+msgid "The 16 strongest fives"
+msgstr "최강 5인 팀 16곳"
+
+#: International.cs
+msgid "You coach no country"
+msgstr "코치 중인 국가 없음"
+
+#: International.cs
+msgid "Offers arrive by mail before an event"
+msgstr "대회 전에 제안이 이메일로 도착합니다"
+
+#: International.cs
+msgid "Federations can invite you in November for the Nations Masters and in December before a World Cup. You keep your club job."
+msgstr "연맹들은 11월에는 국가마스터스 코치로, 12월에는 월드컵 전에 코치로 초대할 수 있습니다. 클럽 자리는 유지됩니다."
+
+#: International.cs
+msgid "A federation can invite you in December before a World Cup. You keep your club job."
+msgstr "연맹은 12월에 월드컵을 앞두고 코치로 초대할 수 있습니다. 클럽 자리는 유지됩니다."
+
+#: International.cs
+msgid "National events"
+msgstr "국가대항전"
+
+#: International.cs
+msgid "Finished"
+msgstr "종료"
+
+#: International.cs
+msgid "Running"
+msgstr "진행 중"
+
+#: International.cs
+msgid "Upcoming"
+msgstr "예정"
+
+#. {0} = one.Year
+#: International.cs
+msgid "Nov/Dec {0}"
+msgstr "{0}년 11/12월"
+
+#: International.cs
+msgid "8 countries   /   Every year"
+msgstr "8개국   /   매년"
+
+#: International.cs
+msgid "16 countries   /   Every two years"
+msgstr "16개국   /   2년마다"
+
+#. Button, at most 28 letters
+#: International.cs
+msgid "Details"
+msgstr "상세"
+
+#: International.cs
+msgid "Open full ranking"
+msgstr "전체 랭킹 열기"
+
+#: International.cs
+msgid "Past World Cup winners"
+msgstr "역대 월드컵 우승"
+
+#: WorldCup.cs
+msgid "World Cup results are missing from this save. The Cup is paused. Restore a career backup with matching results and mail."
+msgstr "이 세이브에는 월드컵 결과가 없습니다. 컵은 일시 중지됐습니다. 결과와 메일이 맞는 커리어 백업을 복원하세요."
+
+#: WorldCup.cs
+msgid "The match could not be played. Try again."
+msgstr "경기를 진행하지 못했습니다. 다시 시도하세요."
+
+#: WorldCup.cs
+msgid "Something went wrong with today's national match. Press Continue again to go on without it, or restore a backup."
+msgstr "오늘 국가대표 경기에 문제가 생겼습니다. '계속'을 다시 눌러 그 경기 없이 진행하거나, 백업을 복원하세요."
+
+#. {0} = cup.Year, {1} = CupBook.Following(cup.Event, Today)
+#: WorldCup.cs
+msgid "The {0} Nations Masters will not go ahead. The next one is in {1}."
+msgstr "{0}년 국가마스터스는 열리지 않습니다. 다음은 {1}입니다."
+
+#. {0} = cup.Year, {1} = CupBook.Next(Today)
+#: WorldCup.cs
+msgid "The {0} World Cup will not go ahead. The next one is in {1}."
+msgstr "{0}년 월드컵은 열리지 않습니다. 다음은 {1}입니다."
 
 #: PreMatchCard.cs
 msgid "Not scouted"
@@ -8613,6 +11489,14 @@ msgstr[0] "맵 {0}개"
 msgid "1 more map is not scouted"
 msgid_plural "{0} more maps are not scouted"
 msgstr[0] "그 외 맵 {0}개 미분석"
+
+#: Roster.cs
+msgid "In the first team"
+msgstr "주전 팀에 있음"
+
+#: Roster.cs
+msgid "In the academy"
+msgstr "아카데미에 있음"
 
 #. Explanation
 #: Roster.cs
@@ -8654,6 +11538,12 @@ msgstr "모두 보기 ({0})"
 msgid "A bar that fades out has a start or end that isn't known or was before the career, and a paler bar comes from the monthly line-ups, so it is only right to the month."
 msgstr "흐려지는 막대는 시작이나 끝을 알 수 없거나 커리어 이전인 경우입니다. 더 옅은 막대는 월별 라인업을 바탕으로 하므로 월 단위까지만 정확합니다."
 
+#. Explanation
+#. {0} = since
+#: Roster.cs
+msgid "The game doesn't note moves between a team and its academy. Quality notes them from {0} on."
+msgstr "게임은 팀과 그 아카데미 사이의 이동을 기록하지 않습니다. Quality는 {0}부터 기록합니다."
+
 #: Roster.cs
 msgid "From:"
 msgstr "시작:"
@@ -8686,15 +11576,26 @@ msgstr "최소 {0}"
 msgid "In the five: {0}"
 msgstr "선발 5인: {0}"
 
-#. {0} = bench
-#: Roster.cs
-msgid "On the bench: {0}"
-msgstr "후보: {0}"
-
 #. {0} = unknown
 #: Roster.cs
 msgid "Not known: {0}"
 msgstr "알 수 없음: {0}"
+
+#: Roster.cs
+msgid "Came from the first team"
+msgstr "주전 팀에서 이동"
+
+#: Roster.cs
+msgid "Came from the academy"
+msgstr "아카데미에서 이동"
+
+#: Roster.cs
+msgid "Moved to the first team"
+msgstr "주전 팀으로 이동"
+
+#: Roster.cs
+msgid "Moved to the academy"
+msgstr "아카데미로 이동"
 
 #. {0} = club
 #: Roster.cs
@@ -8817,10 +11718,6 @@ msgid "Middle East and North Africa (MENA)"
 msgstr "중동 및 북아프리카 (MENA)"
 
 #: ScoutWishes.cs
-msgid "In-game leader"
-msgstr "IGL"
-
-#: ScoutWishes.cs
 msgid "Sniper"
 msgstr "Sniper"
 
@@ -8868,6 +11765,16 @@ msgstr "역할입니다. 하나만 맞아도 됩니다. 모든 역할을 원하�
 #: ShopShortcuts.cs
 msgid "Shop"
 msgstr "상점"
+
+#. Option in the menu
+#: ShopShortcuts.cs
+msgid "Turn off the shop"
+msgstr "상점 끄기"
+
+#. Explanation under an option
+#: ShopShortcuts.cs
+msgid "Nothing to buy and no requests for gear or a better office. Your gear adds nothing while this is on, but you keep all of it."
+msgstr "구매할 것이 없고, 장비나 더 좋은 사무실 요청도 없습니다. 켜져 있는 동안 장비는 아무것도 더하지 않지만, 가진 장비는 모두 유지됩니다."
 
 #. Option in the menu
 #: ShopShortcuts.cs
@@ -8949,10 +11856,6 @@ msgstr "온라인"
 #: StatFilters.cs
 msgid "Automatic ({0})"
 msgstr "자동 ({0})"
-
-#: StatisticsPage.cs TeamPage.cs TrainingPage.cs
-msgid "Overview"
-msgstr "개요"
 
 #. Button, at most 28 letters
 #: StatisticsPage.cs
@@ -9432,10 +12335,6 @@ msgstr "각 전술의 라운드 승률을 맵, 진영, 상대의 구매 유형�
 #: TacticResults.cs
 msgid "Still counting rounds."
 msgstr "라운드를 아직 집계하는 중입니다."
-
-#: TacticResults.cs
-msgid "All maps"
-msgstr "모든 맵"
 
 #. Explanation
 #: TacticResults.cs
@@ -10889,10 +13788,6 @@ msgstr "능력치"
 #: TrainingPlayers.cs
 msgid "Then"
 msgstr "당시"
-
-#: TrainingPlayers.cs
-msgid "Change"
-msgstr "변화"
 
 #. Title of a window
 #: Welcome.cs

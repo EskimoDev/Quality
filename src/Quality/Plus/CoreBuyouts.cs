@@ -56,10 +56,14 @@ internal static class CoreBuyouts
         RosterBuyouts.Bought += purchase => PlusContracts.Run(() => Bought(purchase));
         RosterBuyouts.TurnedDown += offer => PlusContracts.Run(() => TurnedDown(offer));
         _attached = RosterBuyouts.CanWatch;
-        Offers.ClosedToBids += player => PlusContracts.AnyCore(core => core.IsWithin(CoreNumbers.KeptDays) && core.Players.ContainsKey(player.Id));
+        Offers.ClosedToBids += IsKept;
         GameEvents.CareerOpened += () => _agreed = null;
         DayAdvance.After(Plugin.Id, () => PlusContracts.Run(Look));
     }
+
+    /// <summary>Whether a player came with a core not long ago, so you can't sell them yet.</summary>
+    internal static bool IsKept(DataPlayer player) =>
+        PlusContracts.AnyCore(core => core.IsWithin(CoreNumbers.KeptDays) && core.Players.ContainsKey(player.Id));
 
     /// <summary>Whether a player lost their team-mates in a buyout not long ago and is still at that club.</summary>
     internal static bool IsLeftBehind(DataPlayer player) =>

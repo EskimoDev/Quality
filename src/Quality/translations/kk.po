@@ -47,7 +47,7 @@ msgid "Damage per round"
 msgstr "Раунд сайынғы зақым"
 
 #. Column title, at most 8 letters
-#: Averages.cs MvpCard.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs
+#: Averages.cs CupMatch.cs MvpCard.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs
 msgid "KAST"
 msgstr "KAST"
 
@@ -184,7 +184,9 @@ msgid "Last day: {0}"
 msgstr "Соңғы күн: {0}"
 
 #. {0} = first
-#: CareerCard.cs
+#. {0} = Date(friend.Since)
+#. {0} = Date(f.Since)
+#: CareerCard.cs PersonBonds.cs PersonRivals.cs
 msgid "Since {0}"
 msgstr "{0} жылдан"
 
@@ -234,8 +236,10 @@ msgstr[1] "{0} жалдау"
 
 #. {0} = text, {1} = lent
 #. {0} = string.Join(", ", facts.SkipLast(1)), {1} = facts[^1]
+#. {0} = string.Join(", ", nicks.Take(nicks.Count - 1)), {1} = nicks[^1]
+#. {0} = DataPlayers.Get(n.A)?.Nick, {1} = DataPlayers.Get(n.B)?.Nick
 #. {0} = string.Join(", ", names.Take(names.Count - 1)), {1} = names[^1]
-#: CareerCard.cs CareerEmails.cs TrainingPage.cs
+#: CareerCard.cs CareerEmails.cs CoreReminder.cs PersonBonds.cs TrainingPage.cs
 msgid "{0} and {1}"
 msgstr "{0} және {1}"
 
@@ -291,7 +295,7 @@ msgstr "соңы: {0}"
 msgid "from {0}"
 msgstr "басы: {0}"
 
-#: CareerCard.cs ContractPage.cs PlayerCareer.cs StatisticsPage.cs
+#: CareerCard.cs ContractPage.cs CupPage.cs PersonTab.cs PlayerCareer.cs StatisticsPage.cs
 msgid "Free agent"
 msgstr "Еркін агент"
 
@@ -311,7 +315,7 @@ msgstr "MVP марапаты"
 #. Column title, at most 6 letters
 #. Heading
 #. Column title, at most 8 letters
-#: CareerCard.cs HallOfFame.cs Home.cs MatchReport.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs TournamentEndCard.cs TrainingOverview.cs TrainingPage.cs TrainingPlayers.cs
+#: CareerCard.cs CupMatch.cs HallOfFame.cs HeadToHead.cs Home.cs MatchReport.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs TournamentEndCard.cs TrainingOverview.cs TrainingPage.cs TrainingPlayers.cs
 msgid "Maps"
 msgstr "Карта"
 
@@ -332,11 +336,12 @@ msgstr[1] "{1}: {0} маусым"
 #. {0} = squad + players.Count - quote.Released.Count, {1} = AiMarketRules.MaxFullSquadSize
 #. {0} = starters, {1} = PlusNumbers.MostStarters
 #. {0} = starters + players.Count, {1} = PlusNumbers.MostStarters
+#. {0} = mine.Count(h => h.Met), {1} = mine.Count
 #. {0} = m.Value.Won, {1} = m.Value.Played
 #. {0} = (double)part.Won / part.Played, {1} = part.Played
 #. {0} = _open + 1, {1} = pages
 #. {0} = plan.Count, {1} = Training.PlanSize
-#: AgreedPage.cs CareerCard.cs CorePage.cs DealSides.cs Home.cs MatchReport.cs StatisticsPage.cs TacticResults.cs TrainingPlayers.cs
+#: AgreedPage.cs CareerCard.cs CorePage.cs CupRanking.cs DealSides.cs Home.cs MatchReport.cs PersonTab.cs StatisticsPage.cs TacticResults.cs TrainingPlayers.cs
 msgid "{0} of {1}"
 msgstr "{1} ішінен {0}"
 
@@ -514,6 +519,36 @@ msgstr "Енді аналитик болады."
 msgid "Cheats"
 msgstr "Читтер"
 
+#: Cheats.cs
+msgid "Choose a country for the World Cup in December or on 1 January, or for the Nations Masters from 1 November until its squads lock."
+msgstr "Желтоқсанда немесе 1 қаңтарда Әлем кубогы үшін, не 1 қарашадан құрамдар бекітілгенге дейін Ұлттар Мастерсі үшін ел таңда."
+
+#: Cheats.cs
+msgid "Choose a country in December or on 1 January with the World Cup on."
+msgstr "Әлем кубогы қосулы кезде желтоқсанда немесе 1 қаңтарда ел таңда."
+
+#. Title of a window
+#: Cheats.cs
+msgid "Choose a country for the Nations Masters"
+msgstr "Ұлттар Мастерсі үшін ел таңдау"
+
+#. Title of a window
+#. Button, at most 28 letters
+#: Cheats.cs
+msgid "Choose a country"
+msgstr "Ел таңдау"
+
+#. Button, at most 28 letters
+#: Cheats.cs NewsCard.cs TeamPage.cs TrainingMaps.cs TrainingPage.cs
+msgid "Coach"
+msgstr "Жаттықтырушы"
+
+#. {0} = CupPage.NameOf(team.Country)
+#. {0} = NameOf(cup.Coach)
+#: Cheats.cs CupMatchDay.cs CupOverview.cs
+msgid "You coach {0}"
+msgstr "Жаттықтыру: {0}"
+
 #. Explanation under an option
 #. Explanation
 #: Cheats.cs Modes.cs
@@ -560,6 +595,16 @@ msgstr "Өткізіп жіберілген матчтарға да, көрге�
 #: Cheats.cs
 msgid "Academy matches"
 msgstr "Академия матчтары"
+
+#. Option in the menu
+#: Cheats.cs CupHome.cs CupPage.cs CupRanking.cs
+msgid "World Cup"
+msgstr "Әлем кубогы"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Choose from the provisional field before the squads lock. The Nations Masters counts too."
+msgstr "Құрамдар бекітілгенге дейін уақытша тізімнен таңда. Бұл Ұлттар Мастерсіне де қатысты."
 
 #. Heading
 #: Cheats.cs
@@ -701,6 +746,36 @@ msgstr "Адал ойыншылар"
 msgid "Nobody asks to leave, for more playing time or for a higher wage."
 msgstr "Ешкім кетуді, көбірек ойнауды немесе жоғары жалақыны сұрамайды."
 
+#. Option in the menu
+#: Cheats.cs
+msgid "Choose partners"
+msgstr "Серік таңдау"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Name, change or remove a player's partner on their page. Needs QP Personality."
+msgstr "Ойыншы бетінде серігін қой, өзгерт не алып таста. QP Personality керек."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Choose rivals"
+msgstr "Бақталас таңдау"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Name or remove a rival on a player's page. Needs Rivalries."
+msgstr "Ойыншы бетінде бақталасты қой не алып таста. «Бақталастық» керек."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Set players to neutral"
+msgstr "Ойыншыны бейтарап ету"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Adds Set to neutral to the player page. The ordinary rules then apply to that player. Needs QP Personality."
+msgstr "Ойыншы бетіне «Бейтарап ету» қосылады. Содан соң сол ойыншыға әдеттегі ережелер жүреді. QP Personality керек."
+
 #. Heading
 #: Cheats.cs
 msgid "Longer skips"
@@ -834,7 +909,7 @@ msgstr "Негізгі құрам"
 
 #. Choice in the options menu, at most 28 letters
 #. Button, at most 28 letters
-#: AgreedPage.cs Cheats.cs ContractPage.cs ContractWindow.cs DealPage.cs DealSides.cs PlusPlaces.cs Tournaments.cs TrainingPlayers.cs
+#: AgreedPage.cs Cheats.cs ContractPage.cs ContractWindow.cs DealPage.cs DealSides.cs PersonMail.cs PlusPlaces.cs Tournaments.cs TrainingPlayers.cs
 msgid "Academy"
 msgstr "Академия"
 
@@ -1101,8 +1176,8 @@ msgstr "Турнирлер"
 
 #. Explanation under an option
 #: ComingUp.cs
-msgid "Only those your main team or academy is in."
-msgstr "Негізгі құрамың немесе академияң қатысатындар ғана."
+msgid "Those your main team or academy is in, and the World Cup and Nations Masters if you play them."
+msgstr "Негізгі құрамың немесе академияң қатысатындар, сондай-ақ ойнасаң, Әлем кубогы мен Ұлттар Мастерсі."
 
 #. Option in the menu
 #: ComingUp.cs
@@ -1188,6 +1263,10 @@ msgstr "басталады"
 #: ComingUp.cs
 msgid "starts for the academy"
 msgstr "академия үшін басталады"
+
+#: ComingUp.cs CupLists.cs
+msgid "On now"
+msgstr "Қазір өтуде"
 
 #: ComingUp.cs
 msgid "their club"
@@ -1301,7 +1380,7 @@ msgid "Group"
 msgstr "Топ"
 
 #. Column title, at most 16 letters
-#: ContractWindow.cs PlayerCareer.cs StatisticsPage.cs
+#: ContractWindow.cs CupSquadTab.cs PlayerCareer.cs StatisticsPage.cs
 msgid "Role"
 msgstr "Рөл"
 
@@ -1384,7 +1463,7 @@ msgid "Back"
 msgstr "Артқа"
 
 #. Heading
-#: ContractWindow.cs
+#: ContractWindow.cs CupSquadTab.cs
 msgid "Left out"
 msgstr "Енбей қалғандар"
 
@@ -1486,6 +1565,11 @@ msgstr "Ұсыныстар бөлек бетте"
 msgid "Transfer emails and the button on a player's page open a page with the player, the talks and what the deal changes. The email compares the sum with the market value. Turn it off to get the game's own window and email back."
 msgstr "Трансфер хаттары мен ойыншы бетіндегі батырма ойыншы, келіссөздер және мәміле нені өзгертетіні көрсетілген бетті ашады. Хат соманы нарықтық бағамен салыстырады. Ойынның өз терезесі мен хатын қайтару үшін өшір."
 
+#. Explanation under an option
+#: DealPage.cs
+msgid "Contract offers to players open on a page too. With QP Contracts on they always do."
+msgstr "Ойыншыларға келісімшарт ұсыныстары бетте де ашылады. QP Келісімшарттар қосулы болса, олар әрқашан ашылады."
+
 #: DealPage.cs
 msgid "Transfer offer"
 msgstr "Трансфер ұсынысы"
@@ -1555,7 +1639,8 @@ msgstr "Жіберу"
 msgid "Decline: 4 weeks to fix it"
 msgstr "Бас тарту: түзетуге 4 апта"
 
-#: ContractPage.cs DealPage.cs Options.cs
+#. Button, at most 28 letters
+#: ContractPage.cs CupMatchDay.cs DealPage.cs Options.cs
 msgid "Decline"
 msgstr "Бас тарту"
 
@@ -1723,7 +1808,7 @@ msgid "${0} below your last offer."
 msgstr "Соңғы ұсынысыңнан ${0} төмен."
 
 #. Column title, at most 16 letters
-#: AgreedPage.cs ContractPage.cs CorePage.cs DealSides.cs
+#: AgreedPage.cs ContractPage.cs CorePage.cs CupSquadTab.cs DealSides.cs
 msgid "Club"
 msgstr "Клуб"
 
@@ -1756,7 +1841,7 @@ msgstr "Жалақы"
 #. {0} = rival.Wage
 #. {0} = stay
 #. {0} = lead
-#. {0} = basis
+#. {0} = full
 #. {0} = asked
 #: ContractPage.cs DealSides.cs PersonTalks.cs
 msgid "${0} a month"
@@ -1780,13 +1865,20 @@ msgstr "Мансап"
 msgid "Career earnings"
 msgstr "Мансаптағы табыс"
 
-#: DealSides.cs
+#: DealSides.cs PlayerCareer.cs
 msgid "still reading"
 msgstr "әлі оқылып жатыр"
 
 #: DealSides.cs
 msgid "No maps yet"
 msgstr "Карта жоқ"
+
+#. {0} = facts.ErsAfter
+#. {0} = seller.ERS
+#. {0} = team.ERS
+#: CorePage.cs DealSides.cs
+msgid "{0} points"
+msgstr "{0} ұпай"
 
 #. {0} = nick
 #: DealSides.cs
@@ -1915,6 +2007,26 @@ msgstr "Келіссөздер бітеді"
 msgid "this offer is closed"
 msgstr "бұл ұсыныс жабылады"
 
+#. Heading
+#. Column title
+#: CorePage.cs DealSides.cs International.cs Plugin.cs TeamPage.cs
+msgid "World ranking"
+msgstr "Әлемдік рейтинг"
+
+#. {0} = PlaceText(facts.PlaceAfter), {1} = facts.ErsAfter
+#. {0} = place, {1} = ers
+#: DealSides.cs
+msgid "{0}, {1} points"
+msgstr "{0}, {1} ұпай"
+
+#: DealSides.cs
+msgid "your core breaks"
+msgstr "өзегің ыдырайды"
+
+#: AgreedPage.cs DealSides.cs ErsHistory.cs
+msgid "no change"
+msgstr "өзгеріссіз"
+
 #. {0} = Deal.Money(part)
 #: DealSides.cs
 msgid "after {0} now"
@@ -2001,7 +2113,7 @@ msgid "Player"
 msgstr "Ойыншы"
 
 #. Column title, at most 5 letters
-#: DealSides.cs PlayerCareer.cs StatisticsPage.cs
+#: CupSquadTab.cs DealSides.cs PlayerCareer.cs StatisticsPage.cs
 msgid "Age"
 msgstr "Жасы"
 
@@ -2015,12 +2127,6 @@ msgstr "{0} рейтингі"
 #: DealSides.cs TrainingPage.cs TrainingPlayers.cs
 msgid "Value"
 msgstr "Мәні"
-
-#. Heading
-#. Column title
-#: CorePage.cs DealSides.cs Plugin.cs TeamPage.cs
-msgid "World ranking"
-msgstr "Әлемдік рейтинг"
 
 #. {0} = place, {1} = before
 #: DealSides.cs
@@ -2073,7 +2179,7 @@ msgid "{0}: ERS history"
 msgstr "{0}: ERS тарихы"
 
 #. Name of a page in the menu, at most 22 letters
-#: ErsHistory.cs HallOfFame.cs MatchReport.cs PlayerCareer.cs PlayerStatisticsTab.cs Plugin.cs StatisticsPage.cs TacticResults.cs TeamPage.cs
+#: ErsHistory.cs HallOfFame.cs HeadToHead.cs MatchReport.cs PlayerCareer.cs PlayerStatisticsTab.cs Plugin.cs StatisticsPage.cs TacticResults.cs TeamPage.cs
 msgid "Ratings"
 msgstr "Рейтингтер"
 
@@ -2176,10 +2282,6 @@ msgstr "{0} жоғары"
 #: ErsHistory.cs
 msgid "down {0}"
 msgstr "{0} төмен"
-
-#: ErsHistory.cs
-msgid "no change"
-msgstr "өзгеріссіз"
 
 #. Name of a page in the menu, at most 22 letters
 #: Faster.cs
@@ -2400,7 +2502,7 @@ msgstr "рейтинг"
 
 #. Choice in the options menu, at most 28 letters
 #. Column title, at most 10 letters
-#: HallOfFame.cs Home.cs Plugin.cs
+#: CupRanking.cs CupRoad.cs HallOfFame.cs Home.cs International.cs Plugin.cs
 msgid "Points"
 msgstr "Ұпай"
 
@@ -2419,7 +2521,7 @@ msgstr "Жылдық топ-20-дағы үздік орны"
 #. Column title, at most 8 letters
 #. Column title, at most 10 letters
 #. Below a number, keep it short
-#: CorePage.cs HallOfFame.cs Home.cs LoanWatch.cs MatchReport.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
+#: CorePage.cs CupMatch.cs HallOfFame.cs Home.cs LoanWatch.cs MatchReport.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
 msgid "Rating"
 msgstr "Рейтинг"
 
@@ -2500,7 +2602,7 @@ msgstr "{0} нәтижелері"
 msgid "Tournament"
 msgstr "Турнир"
 
-#. Column title, at most 8 letters
+#. Column title, at most 15 letters
 #. Column title, at most 10 letters
 #: HallPlayer.cs PlayerCareer.cs PlayerStatisticsTab.cs
 msgid "Year"
@@ -2548,6 +2650,74 @@ msgstr "Бұл жыл бойынша дерек жоқ."
 #: HallPlayer.cs TopPlayerCards.cs
 msgid "{0} average"
 msgstr "{0} орташасы"
+
+#. Option in the menu
+#: HeadToHead.cs
+msgid "Head to head before a match"
+msgstr "Матч алдындағы бетпе-бет"
+
+#. Explanation under an option
+#: HeadToHead.cs
+msgid "Shows your record against the other team's line-up in the window before a match, and lists your meetings with them first in the side panels."
+msgstr "Матч алдындағы терезеде қарсы команда бестігіне қарсы есебіңді көрсетеді және бүйір панельдерде олармен кездесулеріңді тізімнің басына шығарады."
+
+#. {0} = last.Score, {1} = last.RivalScore
+#: HeadToHead.cs
+msgid "Last {0} : {1}"
+msgstr "Соңғы {0} : {1}"
+
+#: HeadToHead.cs
+msgid "First meeting"
+msgstr "Алғашқы кездесу"
+
+#. Column title
+#. {0} = year
+#: HeadToHead.cs
+msgid "Head to head · {0}"
+msgstr "Бетпе-бет · {0}"
+
+#. Column title
+#: HeadToHead.cs
+msgid "Head to head"
+msgstr "Бетпе-бет"
+
+#: HeadToHead.cs
+msgid "First meeting with this line-up"
+msgstr "Осы бестікпен алғашқы кездесу"
+
+#: HeadToHead.cs
+msgid "No meetings yet this year"
+msgstr "Биыл кездесулер әзірге жоқ"
+
+#. {0} = last.Date
+#: HeadToHead.cs
+msgid "Last meeting, {0}"
+msgstr "Соңғы кездесу, {0}"
+
+#. Column title, at most 10 letters
+#. Column title, at most 11 letters
+#. Column title, at most 8 letters
+#. Column title, at most 25 letters
+#: HeadToHead.cs PlayerInDepth.cs StatisticsPage.cs TacticResults.cs WinRecord.cs
+msgid "Won"
+msgstr "Жеңіс"
+
+#. Column title, at most 10 letters
+#: HeadToHead.cs
+msgid "Lost"
+msgstr "Жеңіліс"
+
+#: HeadToHead.cs
+msgid "Series"
+msgstr "Серия"
+
+#: HeadToHead.cs
+msgid "Against this line-up"
+msgstr "Осы бестікке қарсы"
+
+#: HeadToHead.cs
+msgid "Other matches"
+msgstr "Басқа матчтар"
 
 #: Home.cs
 msgid "Stage 3"
@@ -2779,7 +2949,7 @@ msgstr[1] "титул"
 #. Column title, at most 7 letters
 #. Below a number, keep it short
 #. Column title, at most 8 letters
-#: Home.cs MvpCard.cs PlayerCareer.cs PlayerStatisticsTab.cs StatisticsPage.cs
+#: CupMatch.cs Home.cs MvpCard.cs PlayerCareer.cs PlayerStatisticsTab.cs StatisticsPage.cs
 msgid "ADR"
 msgstr "ADR"
 
@@ -3383,7 +3553,7 @@ msgid "In use"
 msgstr "Қолданыста"
 
 #. Button, at most 28 letters
-#: Modes.cs PlanDeals.cs
+#: Modes.cs PersonDuoWindow.cs PlanDeals.cs
 msgid "Choose"
 msgstr "Таңдау"
 
@@ -3462,9 +3632,8 @@ msgid_plural "{0} options change. Everything else stays as it is, also the keys 
 msgstr[0] "1 опция өзгереді. Қалғанының бәрі, соның ішінде өзің таңдаған пернелер мен басты бет орналасуы, сол күйінде қалады."
 msgstr[1] "{0} опция өзгереді. Қалғанының бәрі, соның ішінде өзің таңдаған пернелер мен басты бет орналасуы, сол күйінде қалады."
 
-#. Heading
 #. Name of a page in the menu, at most 22 letters
-#: Modes.cs Options.cs TrainingPage.cs
+#: Modes.cs TrainingPage.cs
 msgid "Training"
 msgstr "Жаттығу"
 
@@ -3485,7 +3654,7 @@ msgstr "Мұны «Режимдер» бетінде болдырмауға бо
 msgid "Apply"
 msgstr "Қолдану"
 
-#: AgreedPage.cs IglWindow.cs Modes.cs PersonMail.cs PlusLoans.cs PlusPlaces.cs QualityPlus.cs
+#: AgreedPage.cs IglWindow.cs Modes.cs PersonDuoWindow.cs PersonMail.cs PersonRelease.cs PlusLoans.cs PlusPlaces.cs QualityPlus.cs
 msgid "Cancel"
 msgstr "Бас тарту"
 
@@ -3920,7 +4089,7 @@ msgstr[1] "{0} жауапты оқу"
 msgid "Time at {0}"
 msgstr "{0}: өткізген уақыты"
 
-#: CorePage.cs NewsCard.cs TrainingPlayers.cs
+#: CorePage.cs International.cs NewsCard.cs TrainingPlayers.cs
 msgid "Today"
 msgstr "Бүгін"
 
@@ -3989,10 +4158,6 @@ msgstr "Келгелі алған MVP марапаттары"
 #: NewsCard.cs
 msgid "New"
 msgstr "Жаңа"
-
-#: NewsCard.cs TeamPage.cs TrainingMaps.cs TrainingPage.cs
-msgid "Coach"
-msgstr "Жаттықтырушы"
 
 #: NewsCard.cs Roster.cs
 msgid "On the bench"
@@ -4387,7 +4552,7 @@ msgstr "{0}: {1} жоқ құрам"
 msgid "{0} after the move"
 msgstr "{0}: ауысудан кейінгі құрам"
 
-#: IglWindow.cs NewsTexts.cs ScoutWishes.cs TrainingPage.cs
+#: IglWindow.cs NewsTexts.cs PersonDuoWindow.cs ScoutWishes.cs TrainingPage.cs
 msgid "AWPer"
 msgstr "AWPer"
 
@@ -4399,11 +4564,11 @@ msgstr "Support"
 msgid "Lurker"
 msgstr "Lurker"
 
-#: IglWindow.cs NewsTexts.cs ScoutWishes.cs TrainingPage.cs
+#: IglWindow.cs NewsTexts.cs PersonDuoWindow.cs ScoutWishes.cs TrainingPage.cs
 msgid "Rifler"
 msgstr "Rifler"
 
-#: IglWindow.cs NewsTexts.cs TrainingPage.cs
+#: CupMatchDay.cs CupSquadTab.cs IglWindow.cs NewsTexts.cs PersonDuoWindow.cs TrainingPage.cs
 msgid "IGL"
 msgstr "IGL"
 
@@ -4423,7 +4588,7 @@ msgstr "луркерді"
 msgid "the rifler"
 msgstr "рифлерді"
 
-#: NewsTexts.cs
+#: NewsTexts.cs PersonDuoMail.cs
 msgid "the player"
 msgstr "ойыншыны"
 
@@ -4506,7 +4671,8 @@ msgstr "Кеңсені жақсарту құны"
 msgid "The fine"
 msgstr "Айыппұл"
 
-#: Options.cs
+#. Button, at most 28 letters
+#: CupMatchDay.cs Options.cs
 msgid "Accept"
 msgstr "Қабылдау"
 
@@ -4831,14 +4997,44 @@ msgstr "Кеңсені қалдыру"
 msgid "You still have to equip a higher-level office. Quality checks the cost against the shop budget. A broken promise hurts morale."
 msgstr "Деңгейі жоғарырақ кеңсені жабдықтау бәрібір өзіңнен. Quality құнын дүкен бюджетімен салыстырады. Орындалмаған уәде рухты түсіреді."
 
-#. {0} = TrainingAuto.Trainers.Count(t => t.On.Value), {1} = TrainingAuto.Trainers.Count
-#: Options.cs
-msgid "Training plans: now on the Training page, under Automatic training. {0} of {1} trainers on."
-msgstr "Жаттығу жоспарлары: енді «Жаттығу» бетінде, «Автоматты жаттығу» бөлімінде. Қосулы жаттықтырушы: {0}/{1}."
-
 #: Options.cs
 msgid "Defer the decision"
 msgstr "Шешімді кейінге қалдыру"
+
+#. {0} = account
+#: Options.cs
+msgid "Business-class flights left to you: not enough in {0}"
+msgstr "Бизнес-класс ұшулары саған қалды: {0} ішінде жетпейді"
+
+#. {0} = account
+#: Options.cs
+msgid "Five-star hotels left to you: not enough in {0}"
+msgstr "Бес жұлдызды қонақүйлер саған қалды: {0} ішінде жетпейді"
+
+#. {0} = name, {1} = account
+#: Options.cs
+msgid "Pay raise for {0} left to you: not enough in {1}"
+msgstr "{0} үшін жалақы өсімі саған қалды: {1} ішінде жетпейді"
+
+#. {0} = account
+#: Options.cs
+msgid "Office upgrade left to you: not enough in {0}"
+msgstr "Кеңсе жаңартуы саған қалды: {0} ішінде жетпейді"
+
+#. {0} = name, {1} = account
+#: Options.cs
+msgid "{0}'s renewal left to you: not enough in {1}"
+msgstr "{0}: ұзарту саған қалды, {1} ішінде жетпейді"
+
+#. {0} = Money.NameOf(budget)
+#: Options.cs
+msgid "Legal fine left to you: not enough in {0}"
+msgstr "Заңды айыппұл саған қалды: {0} ішінде жетпейді"
+
+#. {0} = PersonName(offer.Person), {1} = Money.NameOf(budget)
+#: Options.cs
+msgid "{0}'s contract left to you: not enough in {1}"
+msgstr "{0}: келісімшарт саған қалды, {1} ішінде жетпейді"
 
 #. Name of a page in the menu, at most 22 letters
 #: PageKeys.cs
@@ -4920,14 +5116,23 @@ msgstr "Әзірге ештеңе жеңбеген. Бұл бетте жылды
 msgid "Retired"
 msgstr "Мансабын аяқтаған"
 
-#: PlayerCareer.cs TeamPage.cs
+#: CupRanking.cs International.cs PlayerCareer.cs TeamPage.cs
 msgid "Country"
 msgstr "Ел"
 
+#. Column title, at most 17 letters
+#: PlayerCareer.cs
+msgid "Prize money"
+msgstr "Жүлде ақшасы"
+
 #. Column title
-#: AgreedPage.cs ContractPage.cs PersonJoin.cs PersonPage.cs PersonTalks.cs PlayerCareer.cs PlusBids.cs
+#: AgreedPage.cs ContractPage.cs ContractTerms.cs PersonJoin.cs PersonPage.cs PersonTalks.cs PlayerCareer.cs PlusBids.cs
 msgid "Release clause"
 msgstr "Босату тармағы"
+
+#: PlayerCareer.cs
+msgid "Incomplete"
+msgstr "Аяқталмаған"
 
 #: PlayerCareer.cs
 msgid ", in-game leader"
@@ -5023,14 +5228,27 @@ msgstr "Командалар"
 msgid "Big events"
 msgstr "Ірі турнир"
 
+#. {0} = first
+#: PlayerCareer.cs
+msgid "Before {0}"
+msgstr "{0} ж. дейін"
+
 #: PlanDeals.cs PlayerCareer.cs
 msgid "Total"
 msgstr "Барлығы"
 
-#. Explanation
 #: PlayerCareer.cs
 msgid "Big events are tier 1 tournaments and Majors, with the rating in those only. Qualifiers and scrims are left out everywhere."
 msgstr "Ірі турнирлер – 1-деңгей турнирлері мен Major, рейтинг тек солар бойынша берілген. Іріктеулер мен скримдер еш жерде есептелмейді."
+
+#: PlayerCareer.cs
+msgid "Prize money is one fifth of the team prize for each finished tournament in which the player played a main-event map."
+msgstr "Жүлде ақшасы – ойыншы негізгі кезеңде карта ойнаған әр аяқталған турнир үшін команда жүлдесінің бестен бірі."
+
+#. {0} = first
+#: PlayerCareer.cs
+msgid "Before {0} is the earnings figure from the game's own player database."
+msgstr "{0} жылға дейінгі сан – ойынның өз ойыншы дерекқорындағы табыс көрсеткіші."
 
 #. {0} = LastMatches.Most, {1} = player.Nick
 #: PlayerCareer.cs
@@ -5134,13 +5352,6 @@ msgstr "Әр сызықтағы белгі – орташа мән. Шеттер
 #: PlayerInDepth.cs
 msgid "Few rounds"
 msgstr "Раунд аз"
-
-#. Column title, at most 11 letters
-#. Column title, at most 8 letters
-#. Column title, at most 25 letters
-#: PlayerInDepth.cs StatisticsPage.cs TacticResults.cs WinRecord.cs
-msgid "Won"
-msgstr "Жеңіс"
 
 #. Column title, at most 11 letters
 #. Column title, at most 10 letters
@@ -5292,7 +5503,7 @@ msgid "Look"
 msgstr "Көрініс"
 
 #. Option in the menu
-#: Plugin.cs
+#: CupMatchDay.cs Plugin.cs
 msgid "Style"
 msgstr "Стиль"
 
@@ -5341,7 +5552,7 @@ msgid "If you lose"
 msgstr "Жеңілсең"
 
 #. Title of a window
-#: AgreedPage.cs PersonMail.cs PersonSettlement.cs
+#: AgreedPage.cs ContractTerms.cs PersonMail.cs PersonSettlement.cs
 msgid "Agreed terms"
 msgstr "Келісілген талаптар"
 
@@ -5372,7 +5583,7 @@ msgstr "Басқа клуб"
 msgid "Loan bid"
 msgstr "Жалдау ұсынысы"
 
-#: AgreedPage.cs PersonIglMail.cs
+#: AgreedPage.cs PersonBench.cs PersonIglMail.cs
 msgid "Open email"
 msgstr "Хатты ашу"
 
@@ -5384,7 +5595,8 @@ msgstr[0] "Уәдеге <b>1 карта</b> жетпейді."
 msgstr[1] "Уәдеге <b>{0} карта</b> жетпейді."
 
 #. {0} = Day(end)
-#: AgreedPage.cs
+#. {0} = end
+#: AgreedPage.cs PersonTab.cs
 msgid "Warned about the <b>promised place</b>. Decision on {0}."
 msgstr "<b>Уәде етілген орын</b> бойынша ескерту жасалды. Шешім күні: {0}."
 
@@ -5443,7 +5655,7 @@ msgstr "Клубыңда қосымша талаптары бар ешкім ж�
 msgid "Needs attention"
 msgstr "Назар керек"
 
-#: AgreedPage.cs CorePage.cs
+#: AgreedPage.cs CorePage.cs CupPage.cs
 msgid "Squad"
 msgstr "Құрам"
 
@@ -5495,7 +5707,7 @@ msgstr "Өшірулі, тоқтап тұр: {0}"
 
 #. Column title
 #. Title of a window
-#: AgreedPage.cs ContractPage.cs CorePage.cs PersonTalks.cs PlusPlaces.cs
+#: AgreedPage.cs ContractPage.cs ContractTerms.cs CorePage.cs PersonTalks.cs PlusPlaces.cs
 msgid "Promised place"
 msgstr "Уәде етілген орын"
 
@@ -5514,13 +5726,13 @@ msgstr "{0}, жалдауда"
 msgid "{0}, academy"
 msgstr "{0}, академия"
 
-#: AgreedPage.cs
+#: AgreedPage.cs ContractTerms.cs
 msgid "resting"
 msgstr "тоқтап тұр"
 
 #. {0} = maps.Played, {1} = maps.Of
 #. {0} = m.Played, {1} = m.Maps
-#: AgreedPage.cs PersonMail.cs
+#: AgreedPage.cs ContractTerms.cs PersonMail.cs PlusPlaces.cs
 msgid "{0} of {1} maps"
 msgstr "{0}/{1} карта"
 
@@ -5533,7 +5745,7 @@ msgstr "бағасы {0}"
 msgid "Former player"
 msgstr "Бұрынғы ойыншы"
 
-#: AgreedPage.cs
+#: AgreedPage.cs ContractTerms.cs
 msgid "Former club"
 msgstr "Бұрынғы клуб"
 
@@ -5542,7 +5754,8 @@ msgid "Due now"
 msgstr "Мерзімі келді"
 
 #. {0} = Deal.Money(monthly)
-#: AgreedPage.cs
+#. {0} = Deal.Money(plan.Monthly)
+#: AgreedPage.cs ContractTerms.cs
 msgid "{0} a month"
 msgstr "Айына {0}"
 
@@ -5552,7 +5765,7 @@ msgid "Each month"
 msgstr "Ай сайын"
 
 #. Column title, at most 16 letters
-#: AgreedPage.cs
+#: AgreedPage.cs ContractTerms.cs
 msgid "Still owed"
 msgstr "Қалған қарыз"
 
@@ -5593,7 +5806,7 @@ msgid "Available"
 msgstr "Қолжетімді"
 
 #. Title of a window
-#: AgreedPage.cs
+#: AgreedPage.cs ContractTerms.cs
 msgid "Payment plan"
 msgstr "Төлем жоспары"
 
@@ -5642,7 +5855,7 @@ msgid "Contract"
 msgstr "Келісімшарт"
 
 #. Title of a window
-#: AgreedPage.cs ContractPage.cs PlusLoans.cs
+#: AgreedPage.cs ContractPage.cs ContractTerms.cs PlusLoans.cs
 msgid "Option to buy"
 msgstr "Сатып алу опционы"
 
@@ -5660,17 +5873,25 @@ msgstr "Жаңа келісімшарт"
 msgid "Wage a month"
 msgstr "Айлық жалақы"
 
-#: AgreedPage.cs
+#: AgreedPage.cs ContractTerms.cs
 msgid "Signing bonus, paid"
 msgstr "Төленген қол қою бонусы"
 
-#: AgreedPage.cs PlusTerms.cs
+#: AgreedPage.cs ContractTerms.cs PlusTerms.cs
 msgid "Signing bonus"
 msgstr "Қол қою бонусы"
 
-#: AgreedPage.cs PlusTerms.cs
+#: AgreedPage.cs ContractTerms.cs PlusTerms.cs
 msgid "Title bonus, tier 1 win"
 msgstr "Tier 1 чемпиондық бонусы"
+
+#: AgreedPage.cs ContractTerms.cs
+msgid "Came in a core from"
+msgstr "Өзекпен келген клубы"
+
+#: AgreedPage.cs ContractTerms.cs
+msgid "Can't be sold until"
+msgstr "Сатуға тыйым соңы"
 
 #: AgreedPage.cs
 msgid "Switched off"
@@ -5681,6 +5902,10 @@ msgid "Decision"
 msgstr "Шешім"
 
 #: AgreedPage.cs
+msgid "World ranking if they go"
+msgstr "Кетсе, әлемдік рейтинг"
+
+#: AgreedPage.cs ContractTerms.cs
 msgid "Usable from"
 msgstr "Қолдануға ашылатын күн"
 
@@ -5692,7 +5917,7 @@ msgstr "Қолдануға ашылған күн"
 msgid "Maps since the warning"
 msgstr "Ескертуден бергі карта"
 
-#: AgreedPage.cs
+#: AgreedPage.cs ContractTerms.cs
 msgid "Maps, last 8 weeks"
 msgstr "Карта, соңғы 8 апта"
 
@@ -5786,8 +6011,9 @@ msgid "Length in months"
 msgstr "Мерзімі (ай)"
 
 #. {0} = form.MinMonths, {1} = form.MaxMonths
+#. {0} = now.First, {1} = now.Last
 #. {0} = Amount(before), {1} = Amount(after)
-#: ContractPage.cs Summary.cs
+#: ContractPage.cs CupRanking.cs Summary.cs
 msgid "{0} to {1}"
 msgstr "{0} – {1}"
 
@@ -5796,7 +6022,7 @@ msgstr "{0} – {1}"
 msgid "Terms"
 msgstr "Талаптар"
 
-#: ContractPage.cs CorePage.cs PlusLoans.cs
+#: ContractPage.cs CorePage.cs PersonDuoMail.cs PlusLoans.cs
 msgid "No"
 msgstr "Жоқ"
 
@@ -5877,6 +6103,10 @@ msgstr "Трансфер бюджеті жалдау төлемі мен сат�
 #: ContractPage.cs
 msgid "With this contract"
 msgstr "Осы келісімшартпен"
+
+#: ContractPage.cs CorePage.cs
+msgid "Payment plans a month"
+msgstr "Жоспарлардың айлық төлемі"
 
 #. {0} = months
 #: ContractPage.cs
@@ -5976,6 +6206,39 @@ msgstr "\"Орнымды өзім дәлелдеуім керек екенін �
 #: ContractPage.cs
 msgid "\"An academy is fine for me.\""
 msgstr "\"Маған академия да жарайды.\""
+
+#: ContractTerms.cs
+msgid "Terms rest during the loan"
+msgstr "Талаптар жалдауда тоқтайды"
+
+#: ContractTerms.cs
+msgid "No extra terms"
+msgstr "Қосымша талап жоқ"
+
+#: ContractTerms.cs
+msgid "Add them in a new contract offer"
+msgstr "Жаңа келісімшарт ұсынысына қос"
+
+#. Button, at most 28 letters
+#: ContractTerms.cs
+msgid "All terms"
+msgstr "Барлық талаптар"
+
+#: ContractTerms.cs
+msgid "Decision on"
+msgstr "Шешім күні"
+
+#: ContractTerms.cs
+msgid "Clause met, decide by"
+msgstr "Тармақ орындалды, мерзім:"
+
+#: ContractTerms.cs
+msgid "Late payment"
+msgstr "Кешіккен төлем"
+
+#: ContractTerms.cs
+msgid "Core payment plan"
+msgstr "Өзекке төлем жоспары"
 
 #: CoreBuyouts.cs
 msgid "Buying a core"
@@ -6265,12 +6528,6 @@ msgstr "Мәміледен кейін"
 msgid "about #{0}, {1} points"
 msgstr "шамамен #{0}, {1} ұпай"
 
-#. {0} = seller.ERS
-#. {0} = team.ERS
-#: CorePage.cs
-msgid "{0} points"
-msgstr "{0} ұпай"
-
 #. {0} = DataTeam.MinERS
 #: CorePage.cs
 msgid "about {0} points"
@@ -6310,10 +6567,6 @@ msgid "With them"
 msgstr "Олармен"
 
 #: CorePage.cs
-msgid "Payment plans a month"
-msgstr "Жоспарлардың айлық төлемі"
-
-#: CorePage.cs
 msgid "Promised starts"
 msgstr "Бестіктегі орын уәделері"
 
@@ -6341,11 +6594,49 @@ msgid_plural "and {0} more sponsors"
 msgstr[0] "және тағы {0} демеуші"
 msgstr[1] "және тағы {0} демеуші"
 
-#. {0} = next.Nick
-#. {0} = player.Nick
-#: IglWindow.cs PersonRoles.cs
-msgid "Make {0} IGL?"
-msgstr "{0} IGL болсын ба?"
+#: CoreReminder.cs
+msgid "Core reminder"
+msgstr "Өзек ескертуі"
+
+#: CoreReminder.cs
+msgid "An email before contracts that end would leave fewer than three of your ranking core."
+msgstr "Келісімшарт біткенде рейтинг өзегіңде үшеуден аз қалатын болса, алдын ала хат."
+
+#. {0} = names, {1} = day, {2} = before
+#: CoreReminder.cs
+msgid "{0} is out of contract by {1}. Without them fewer than three of the five who earned our points are left, and we would lose our place at {2}."
+msgstr "{0}: келісімшарт {1} күніне дейін бітеді. Онсыз ұпайымызды жинаған бес ойыншының үшеуінен азы қалады да, {2} орнынан айырыламыз."
+
+#. {0} = names, {1} = day, {2} = before
+#: CoreReminder.cs
+msgid "{0} are out of contract by {1}. Without them fewer than three of the five who earned our points are left, and we would lose our place at {2}."
+msgstr "{0}: келісімшарт {1} күніне дейін бітеді. Оларсыз ұпайымызды жинаған бес ойыншының үшеуінен азы қалады да, {2} орнынан айырыламыз."
+
+#. {0} = names, {1} = day, {2} = after, {3} = before
+#: CoreReminder.cs
+msgid "{0} is out of contract by {1}. Without them fewer than three of the five who earned our points are left: about {2} instead of {3}."
+msgstr "{0}: келісімшарт {1} күніне дейін бітеді. Онсыз ұпайымызды жинаған бес ойыншының үшеуінен азы қалады: {3} орнына шамамен {2}."
+
+#. {0} = names, {1} = day, {2} = after, {3} = before
+#: CoreReminder.cs
+msgid "{0} are out of contract by {1}. Without them fewer than three of the five who earned our points are left: about {2} instead of {3}."
+msgstr "{0}: келісімшарт {1} күніне дейін бітеді. Оларсыз ұпайымызды жинаған бес ойыншының үшеуінен азы қалады: {3} орнына шамамен {2}."
+
+#. Email
+#: CoreReminder.cs
+msgid "Our ranking core is at risk"
+msgstr "Рейтинг өзегіміз қауіпте"
+
+#. Button, at most 28 letters
+#: CoreReminder.cs
+msgid "NEW CONTRACT"
+msgstr "ЖАҢА КЕЛІСІМШАРТ"
+
+#. Explanation under an option
+#. {0} = player.Nick, {1} = end
+#: CoreReminder.cs
+msgid "{0}, ends {1}"
+msgstr "{0}, бітеді: {1}"
 
 #: IglWindow.cs
 msgid "Speak to them first"
@@ -6360,14 +6651,29 @@ msgid "Break the agreement"
 msgstr "Келісімді бұзу"
 
 #. {0} = next.Nick
+#. {0} = player.Nick
+#: IglWindow.cs PersonRoles.cs
+msgid "Make {0} IGL?"
+msgstr "{0} IGL болсын ба?"
+
+#. {0} = next.Nick
 #: IglWindow.cs
 msgid "{0} gets the role back. Nobody loses morale."
 msgstr "{0}: рөл қайтарылады. Ешкімнің рухы түспейді."
 
-#. {0} = deal!.Old.Nick
+#. {0} = deal.Old.Nick
 #: IglWindow.cs
 msgid "Agreed with {0}. Nobody loses morale."
 msgstr "Келісілді: {0}. Ешкімнің рухы түспейді."
+
+#. {0} = deal.Old.Nick, {1} = deal.Old.Nick
+#: IglWindow.cs
+msgid "Agreed with {0}, as the team asked for it. {1} goes down one step."
+msgstr "{0} келісті: команда солай сұрады. {1} бір саты төмендейді."
+
+#: IglWindow.cs
+msgid "The team asked for it."
+msgstr "Команда солай сұрады."
 
 #. {0} = deal.Fee
 #: IglWindow.cs
@@ -6375,7 +6681,8 @@ msgid "${0} is paid when the day ends."
 msgstr "${0} күн аяқталғанда төленеді."
 
 #. {0} = deal.Fee
-#: IglWindow.cs
+#. {0} = wage
+#: IglWindow.cs PersonDuoMail.cs
 msgid "You need ${0}."
 msgstr "Саған ${0} керек."
 
@@ -6407,7 +6714,8 @@ msgid "{0}: up to two steps."
 msgstr "{0}: ең көбі екі саты."
 
 #. {0} = name
-#: IglWindow.cs
+#. {0} = igl
+#: IglWindow.cs PersonRequestMail.cs
 msgid "{0} doesn't mind."
 msgstr "{0} қарсы емес."
 
@@ -6487,6 +6795,10 @@ msgid "That's fine. From tomorrow."
 msgstr "Жақсы. Ертеңнен бастап."
 
 #: IglWindow.cs
+msgid "I'd like to keep the role. But the team asked, so give me a week."
+msgstr "Рөлді сақтағым келеді. Бірақ команда сұрады, маған бір апта бер."
+
+#: IglWindow.cs
 msgid "I'd like to keep the role. If it changes, then in two weeks and for one month's wage."
 msgstr "Рөлді өзімде қалдырғым келеді. Ауысатын болса, онда екі аптадан кейін және бір айлық жалақым төленсін."
 
@@ -6503,6 +6815,10 @@ msgstr "Талаптар: {0} күнінен бастап, ${1}."
 #: IglWindow.cs
 msgid "Terms: from {0}."
 msgstr "Талаптар: {0} күнінен бастап."
+
+#: IglWindow.cs
+msgid "Who takes over"
+msgstr "Кім орнын басады"
 
 #. Option in the menu
 #: IglWindow.cs Welcome.cs
@@ -6541,8 +6857,16 @@ msgid "The IGL change: who minded"
 msgstr "IGL ауысуы: кімге ұнамады"
 
 #: IglWindow.cs
+msgid "A notice follows"
+msgstr "Хабарлама келеді"
+
+#: IglWindow.cs
 msgid "Close"
 msgstr "Жабу"
+
+#: IglWindow.cs
+msgid "Asked for it, and it didn't happen."
+msgstr "Мұны сұрады, бірақ болмады."
 
 #: IglWindow.cs
 msgid "Was told they would lead."
@@ -6728,6 +7052,286 @@ msgstr "Сатудан түскен төлем: {0}"
 msgid "You paid {0} for {1}. Your payment plan is over."
 msgstr "{1} үшін {0} төледің. Төлем жоспарың аяқталды."
 
+#: PersonAcademy.cs
+msgid "There is no room in the first team."
+msgstr "Негізгі құрамда орын жоқ."
+
+#: PersonAcademy.cs
+msgid "A LAN event is holding up the move."
+msgstr "LAN турнирі ауысуды кідіртіп тұр."
+
+#. {0} = Nick(row.Writer)
+#: PersonAcademyMail.cs
+msgid "{0}: can I have a chance?"
+msgstr "{0}: мүмкіндік бересің бе?"
+
+#. {0} = until
+#: PersonAcademyMail.cs
+msgid "Academy decision by {0}"
+msgstr "Академия шешімі, соңы: {0}"
+
+#. Explanation
+#: PersonAcademyMail.cs PersonDuoMail.cs PersonIglMail.cs PersonMail.cs PersonRequestMail.cs PersonRivalMail.cs
+msgid "There is nothing left to answer here."
+msgstr "Мұнда жауап беретін ештеңе қалмады."
+
+#. {0} = until
+#. Explanation
+#: PersonAcademyMail.cs PersonRivalMail.cs
+msgid "Please answer by {0}."
+msgstr "Жауап мерзімі: {0}."
+
+#. {0} = until
+#: PersonAcademyMail.cs
+msgid "Answer by {0} after the break."
+msgstr "Үзілістен кейін жауап, соңы: {0}."
+
+#. Explanation
+#. {0} = Nick(row.Target), {1} = row.Rating / 100d
+#: PersonAcademyMail.cs
+msgid "I've watched the last ten series. {0} has been rated last in the five, at {1}."
+msgstr "Соңғы он серияны көрдім. {0} бестікте соңғы болды, рейтингі: {1}."
+
+#. Explanation
+#: PersonAcademyMail.cs
+msgid "I play the same role and I think I'm ready. Can I have a chance?"
+msgstr "Мен де сол рөлде ойнаймын және дайынмын. Маған мүмкіндік бар ма?"
+
+#: PersonAcademyMail.cs
+msgid "A trial"
+msgstr "Сынақ"
+
+#. {0} = TrialStarts, {1} = TrialSeries
+#: PersonAcademyMail.cs
+msgid "I start {0} of the next {1} series. If that promise is broken, I may give notice."
+msgstr "Келесі {1} серияда {0} рет старт аламын. Уәде бұзылса, хабарлама беруім мүмкін."
+
+#: PersonAcademyMail.cs
+msgid "Later"
+msgstr "Кейін"
+
+#. {0} = StartDays / Week
+#: PersonAcademyMail.cs
+msgid "One start within {0} weeks. I may lose a step of morale until then, and give notice without it."
+msgstr "{0} апта ішінде бір старт. Соған дейін рухым бір сатыға түсуі мүмкін, ал стартсыз хабарлама беремін."
+
+#: PersonAcademyMail.cs
+msgid "Not yet"
+msgstr "Әзірге емес"
+
+#: PersonAcademyMail.cs
+msgid "I may lose a step of morale. You promise nothing."
+msgstr "Рухым бір сатыға түсуі мүмкін. Ештеңе уәде етпейсің."
+
+#. Explanation
+#. {0} = row.Count
+#: PersonAcademyMail.cs
+msgid "Quality rating over {0} starts. Pick the team yourself on Squad."
+msgstr "{0} старт бойынша Quality рейтингі. Команданы «Құрам» бетінде өзің таңда."
+
+#. Explanation
+#: PersonAcademyMail.cs PersonRivalMail.cs
+msgid "The question is closed."
+msgstr "Сұрақ жабылды."
+
+#. Explanation
+#: PersonAcademyMail.cs PersonRivalMail.cs
+msgid "A notice is due."
+msgstr "Хабарламаның мерзімі келді."
+
+#: PersonAcademyMail.cs
+msgid "The player got a chance in the first team."
+msgstr "Ойыншы негізгі құрамда мүмкіндік алды."
+
+#: PersonAcademyMail.cs
+msgid "The promise was kept."
+msgstr "Уәде орындалды."
+
+#: PersonAcademyMail.cs
+msgid "No start was promised."
+msgstr "Старт уәде етілмеді."
+
+#: PersonAcademyMail.cs
+msgid "The promise ended without a penalty."
+msgstr "Уәде айыппұлсыз аяқталды."
+
+#. {0} = Date(row.NoticeDay)
+#. Explanation
+#: PersonAcademyMail.cs PersonRivalMail.cs
+msgid "Notice given on {0}."
+msgstr "Хабарлама берілді: {0}."
+
+#: PersonAcademyMail.cs
+msgid "The time to give notice has passed."
+msgstr "Хабарлама беру уақыты өтті."
+
+#: PersonAcademyMail.cs
+msgid "One step of morale came back."
+msgstr "Рух бір сатыға оралды."
+
+#. {0} = due
+#: PersonAcademyMail.cs
+msgid "One start by {0}"
+msgstr "Бір старт, соңы: {0}"
+
+#. {0} = row.Starts, {1} = TrialStarts, {2} = TrialSeries - row.Series.Count
+#: PersonAcademyMail.cs
+msgid "{0} of {1} starts, {2} series left"
+msgstr "{0}/{1} старт, {2} серия қалды"
+
+#. {0} = due
+#: PersonAcademyMail.cs
+msgid "Trial starts required by {0}"
+msgstr "Сынақ старттары керек, соңы: {0}"
+
+#. {0} = Date(row.From)
+#: PersonAcademyMail.cs
+msgid "Starts count from {0}."
+msgstr "Старт есебі {0} күнінен."
+
+#: PersonAcademyMail.cs
+msgid "A promised trial"
+msgstr "Уәде етілген сынақ"
+
+#. {0} = TrialStarts, {1} = TrialSeries
+#: PersonAcademyMail.cs
+msgid "I didn't get {0} starts in the first {1} series."
+msgstr "Алғашқы {1} серияда {0} старт алмадым."
+
+#: PersonAcademyMail.cs
+msgid "A promised start"
+msgstr "Уәде етілген старт"
+
+#. {0} = Date(row.Due)
+#: PersonAcademyMail.cs
+msgid "I didn't start by {0}."
+msgstr "Соңы {0}: старт болмады."
+
+#: PersonAcademyMail.cs
+msgid "A chance in the first team"
+msgstr "Негізгі құрамдағы мүмкіндік"
+
+#. {0} = Date(row.Until)
+#: PersonAcademyMail.cs
+msgid "Answer by {0}"
+msgstr "Соңғы күн: {0}"
+
+#: PersonBench.cs PersonIglMail.cs PlusLoans.cs PlusPlaces.cs StopSkip.cs
+msgid "Skip stopped"
+msgstr "Өткізіп жіберу тоқтады"
+
+#. {0} = Nick(news[0].Id)
+#. {0} = bench
+#: PersonBench.cs Roster.cs
+msgid "On the bench: {0}"
+msgstr "Қосалқы құрамда: {0}"
+
+#: PersonBench.cs
+msgid "News about the bench"
+msgstr "Қосалқылар жаңалығы"
+
+#: PersonBench.cs PersonRivalMail.cs
+msgid "There is news about the first team."
+msgstr "Негізгі құрам туралы жаңалық бар."
+
+#. Explanation
+#. {0} = nick, {1} = Date(row.From)
+#: PersonBench.cs
+msgid "{0} has been on the bench since {1}."
+msgstr "{0} қосалқы құрамда: {1} күнінен бері."
+
+#. Explanation
+#. {0} = Date(row.Cost > 0 ? row.Cost : row.Due), {1} = BenchNames(row)
+#: PersonBench.cs
+msgid "Still there on {0}, these friends can lose one step of morale: {1}."
+msgstr "{0} күні әлі қосалқы құрамда. Мына достардың рухы бір сатыға түсуі мүмкін: {1}."
+
+#. Explanation
+#. {0} = nick
+#: PersonBench.cs
+msgid "The step comes back if {0} starts again within four weeks of that."
+msgstr "Егер {0} сол күннен кейін төрт апта ішінде қайта старт алса, саты оралады."
+
+#. {0} = mate.Nick
+#: PersonBonds.cs
+msgid "Best friend here: {0}"
+msgstr "Мұнда ең жақын дос: {0}"
+
+#. {0} = mate.Nick
+#: PersonBonds.cs
+msgid "Friend here: {0}"
+msgstr "Мұнда дос: {0}"
+
+#. {0} = mate.Nick
+#: PersonBonds.cs
+msgid "Rival here: {0}"
+msgstr "Мұнда бақталас: {0}"
+
+#. {0} = mate.Nick
+#: PersonBonds.cs
+msgid "Nemesis here: {0}"
+msgstr "Мұнда қас жау: {0}"
+
+#: PersonBonds.cs
+msgid "In the same team"
+msgstr "Бір командада"
+
+#. {0} = Date(bond[BondApart])
+#: PersonBonds.cs
+msgid "Apart since {0}"
+msgstr "{0} күнінен бөлек"
+
+#: PersonBonds.cs
+msgid "Publicly known duo"
+msgstr "Көпке белгілі жұп"
+
+#: PersonBonds.cs
+msgid "Comes with Quality"
+msgstr "Quality-мен келеді"
+
+#: PersonBonds.cs PersonRivals.cs
+msgid "Chosen by you"
+msgstr "Сенің таңдауың"
+
+#. {0} = series
+#: PersonBonds.cs
+msgid "{0} series together"
+msgstr "{0} серия бірге"
+
+#. {0} = series, {1} = titles
+#: PersonBonds.cs
+msgid "{0} series and 1 title together"
+msgid_plural "{0} series and {1} titles together"
+msgstr[0] "{0} серия, {1} титул бірге"
+msgstr[1] "{0} серия, {1} титул бірге"
+
+#. {0} = made
+#: PersonBonds.cs
+msgid "New friends: {0}."
+msgstr "Жаңа достар: {0}."
+
+#. {0} = best
+#: PersonBonds.cs
+msgid "New best friends: {0}."
+msgstr "Жаңа ең жақын достар: {0}."
+
+#. {0} = lost
+#: PersonBonds.cs
+msgid "Lost touch: {0}."
+msgstr "Байланыс үзілді: {0}"
+
+#: PersonBonds.cs
+msgid "A neutral player has no partner."
+msgstr "Бейтарап ойыншының серігі жоқ."
+
+#: PersonBonds.cs PersonRivals.cs
+msgid "Nobody in this team is free."
+msgstr "Бұл командада бос ешкім жоқ."
+
+#: PersonBonds.cs
+msgid "A deal or letter about one of them is open."
+msgstr "Біреуі туралы мәміле не хат ашық."
+
 #. {0} = GlobalValues.DataTeam.Name
 #: PersonBreak.cs PersonMail.cs
 msgid "No new contract at {0}"
@@ -6760,16 +7364,391 @@ msgstr "Келісілді: уәде тоқтатылды, ${0} төленді."
 msgid "Agreed: a new contract."
 msgstr "Келісілді: жаңа келісімшарт."
 
+#. Email
+#. {0} = player.Nick
+#: PersonDates.cs
+msgid "{0}: back in the main team"
+msgstr "{0}: негізгі құрамға оралды"
+
+#. Email
+#. {0} = PlusNumbers.RotationMaps
+#: PersonDates.cs
+msgid "You called me up. From today the agreement is a place in the rotation, {0}% of the maps."
+msgstr "Мені шақырдың. Бүгіннен бастап келісім – ротациядағы орын, карталардың {0}%."
+
+#. {0} = Nick(row.Stays), {1} = Nick(row.Left)
+#: PersonDuoMail.cs
+msgid "{0}: I'd like to follow {1}"
+msgstr "{0}: {1} соңынан ергім келеді"
+
+#. {0} = Date(until)
+#: PersonDuoMail.cs
+msgid "A player wants to follow a friend: answer by {0}"
+msgstr "Ойыншы досының соңынан ергісі келеді: жауап {0} күніне дейін"
+
+#. {0} = Date(row.Until)
+#. {0} = until
+#. {0} = Date(m.Until)
+#. {0} = day
+#: PersonDuoMail.cs PersonIglMail.cs PersonMail.cs PersonRequestMail.cs
+msgid "There is something to settle by {0}."
+msgstr "Шешуді қажет ететін мәселе бар, соңғы күні: {0}."
+
+#. {0} = ClubName(row.Club), {1} = Nick(row.Stays)
+#. Explanation
+#. {0} = ClubName(row.Club), {1} = player.Nick
+#: PersonDuoMail.cs
+msgid "{0} may now buy {1}"
+msgstr "{0} алады: {1}"
+
+#: PersonDuoMail.cs
+msgid "The 26 weeks for a player are over"
+msgstr "Ойыншыға берілген 26 апта бітті"
+
+#: PersonDuoMail.cs
+msgid "There is news about your answer."
+msgstr "Жауабың туралы жаңалық бар."
+
+#: PersonDuoMail.cs
+msgid "A player follows a friend"
+msgstr "Ойыншы досының соңынан ереді"
+
+#: PersonDuoMail.cs
+msgid "A player stays"
+msgstr "Ойыншы қалады"
+
+#. {0} = Nick(row.Stays), {1} = Nick(row.Left)
+#. Explanation
+#. {0} = player.Nick, {1} = DataPlayers.Get(row.Left).Nick
+#: PersonDuoMail.cs
+msgid "{0} follows {1}"
+msgstr "{0} ереді: {1}"
+
+#. {0} = Nick(row.Stays)
+#. Explanation
+#. {0} = player.Nick
+#. Button, at most 28 letters
+#. {0} = mate.Nick
+#: PersonDuoMail.cs PersonMail.cs
+msgid "{0} stays"
+msgstr "{0} қалады"
+
+#. {0} = Nick(row.Friend), {1} = Nick(row.Mine)
+#: PersonDuoMail.cs
+msgid "{0}: I'd like to join {1}"
+msgstr "{0}: {1} қасына өткім келеді"
+
+#. {0} = Date(row.Until)
+#: PersonDuoMail.cs
+msgid "A player would like to join a friend: until {0}"
+msgstr "Ойыншы досының қасына өткісі келеді: {0} күніне дейін"
+
+#. Explanation
+#. {0} = ClubName(row.Club), {1} = Date(row.Until), {2} = row.Price
+#: PersonDuoMail.cs
+msgid "The 26 weeks are over. {0} has until {1}, for ${2}."
+msgstr "26 апта бітті. {0} үшін мерзім: {1}, бағасы ${2}."
+
+#. Explanation
+#. {0} = DataPlayers.Get(row.Left).Nick, {1} = club
+#: PersonDuoMail.cs
+msgid "I'd like to follow {0} to {1}."
+msgstr "{0} соңынан {1} клубына ергім келеді."
+
+#. Explanation
+#. {0} = player.Nick, {1} = DataPlayers.Get(row.Left).Nick, {2} = club
+#: PersonDuoMail.cs
+msgid "{0}: I'd like to follow {1} to {2}."
+msgstr "{0}: {1} соңынан {2} клубына ергім келеді."
+
+#. Explanation
+#. {0} = Date(row.Until)
+#: PersonDuoMail.cs
+msgid "Answer by {0}. No answer counts as no."
+msgstr "{0} күніне дейін жауап бер. Жауап болмаса, жоқ деп саналады."
+
+#: PersonDuoMail.cs PersonRivalMail.cs
+msgid "The player"
+msgstr "Ойыншы"
+
+#: PersonDuoMail.cs
+msgid "Let the clubs talk"
+msgstr "Клубтар сөйлессін"
+
+#. {0} = club, {1} = price, {2} = Date(Today + SearchDays)
+#: PersonDuoMail.cs
+msgid "Only {0} may buy, for ${1}, until {2}. If they agree, the move is settled at once."
+msgstr "Тек {0} сатып ала алады, бағасы ${1}, {2} күніне дейін. Келіссе, ауысу бірден бекітіледі."
+
+#: PersonDuoMail.cs
+msgid "Ask for time"
+msgstr "Уақыт сұра"
+
+#. {0} = wage, {1} = who, {2} = Date(Today + AgreementDays), {3} = club
+#: PersonDuoMail.cs
+msgid "${0} now. {1} stays until {2}, then {3} may buy at that day's price."
+msgstr "Қазір ${0}. {1} {2} күніне дейін қалады, сосын {3} сол күнгі бағамен ала алады."
+
+#. {0} = who
+#: PersonDuoMail.cs
+msgid "{0} won't like it."
+msgstr "{0} мұны ұнатпайды."
+
+#: PersonDuoMail.cs
+msgid "A notice follows, with four weeks to settle it."
+msgstr "Хабарлама келеді, оны реттеуге төрт апта бар."
+
+#: PersonDuoMail.cs
+msgid "Nothing more follows."
+msgstr "Бұдан әрі ештеңе жоқ."
+
+#. {0} = who
+#: PersonDuoMail.cs
+msgid "Down one more step. {0} stays."
+msgstr "Тағы бір саты төмен. {0} қалады."
+
+#. {0} = club, {1} = whom, {2} = row.Price
+#: PersonDuoMail.cs
+msgid "{0} bought {1} for ${2}."
+msgstr "{0} сатып алды: {1}, ${2}."
+
+#: PersonDuoMail.cs
+msgid "They play together again."
+msgstr "Олар қайта бірге ойнайды."
+
+#. {0} = club, {1} = Date(row.Until)
+#: PersonDuoMail.cs
+msgid "{0} has until {1}. You'll hear how it went."
+msgstr "{0} үшін мерзім: {1}. Нәтижесін естисің."
+
+#. {0} = who, {1} = Date(row.Until)
+#: PersonDuoMail.cs
+msgid "Agreed. {0} stays until {1}."
+msgstr "Келісім. {0} қалады, соңы: {1}."
+
+#: PersonDuoMail.cs
+msgid "You said no."
+msgstr "Сен жоқ дедің."
+
+#. Explanation
+#: PersonDuoMail.cs PersonIglMail.cs PersonMail.cs
+msgid "The deadline has passed."
+msgstr "Белгіленген мерзім өтіп кетті."
+
+#. {0} = row.Price
+#: PersonDuoMail.cs
+msgid "They can't pay ${0}."
+msgstr "Төлей алмайды: ${0}."
+
+#: PersonDuoMail.cs
+msgid "Their squad is full."
+msgstr "Олардың құрамы толық."
+
+#. {0} = whom
+#: PersonDuoMail.cs
+msgid "They have no place for {0}'s role."
+msgstr "Оларда {0} ойнайтын рөлге орын жоқ."
+
+#: PersonDuoMail.cs
+msgid "It would leave you with fewer than five players."
+msgstr "Сонда сенде бес ойыншыдан аз қалады."
+
+#. {0} = who
+#: PersonDuoMail.cs
+msgid "{0} isn't the level they look for."
+msgstr "{0} олар іздеген деңгей емес."
+
+#: PersonDuoMail.cs
+msgid "The deal fell through."
+msgstr "Мәміле іске аспады."
+
+#. {0} = (shown ? DataPlayers.Get(row.Left).Nick : T("The other player")), {1} = club
+#: PersonDuoMail.cs
+msgid "{0} has left {1}."
+msgstr "{0} ({1}) кетті."
+
+#: PersonDuoMail.cs PersonRivalMail.cs
+msgid "The other player"
+msgstr "Басқа ойыншы"
+
+#: PersonDuoMail.cs
+msgid "They can't deal right now."
+msgstr "Қазір мәміле жасалмайды."
+
+#. {0} = club
+#: PersonDuoMail.cs
+msgid "{0} didn't buy."
+msgstr "{0} сатып алмады."
+
+#: PersonDuoMail.cs PersonIglMail.cs
+msgid "One step of morale comes back."
+msgstr "Рух бір саты қайтады."
+
+#. Explanation
+#. {0} = player.Nick, {1} = DataPlayers.Get(row.Mine).Nick, {2} = GlobalValues.DataTeam.Name, {3} = ClubName(PlusContracts.ClubOf(player.TeamId))
+#: PersonDuoMail.cs
+msgid "{0}: I'd like to join {1} at {2}. {3} still wants its price."
+msgstr "{0}: {1} қасына, {2} клубына өткім келеді. {3} әлі өз бағасын сұрайды."
+
+#. {0} = (shown ? player.Nick : T("the player"))
+#: PersonDuoMail.cs
+msgid "Show {0}"
+msgstr "Көрсету: {0}"
+
+#. {0} = Date(row.Until)
+#: PersonDuoMail.cs
+msgid "Easier to convince until {0}. The price stays the same."
+msgstr "{0} күніне дейін көндіру оңайырақ. Баға сол күйінде қалады."
+
+#: PersonDuoWindow.cs
+msgid "They are best friends from today."
+msgstr "Бүгіннен бастап ең жақын достар."
+
+#. {0} = player.Nick, {1} = before.Nick
+#: PersonDuoWindow.cs
+msgid "{0} and {1} are no longer friends."
+msgstr "{0} мен {1} енді дос емес."
+
+#. {0} = player.Nick
+#: PersonDuoWindow.cs
+msgid "Name a partner for {0}"
+msgstr "{0} серігін таңда"
+
+#. {0} = player.Nick
+#: PersonDuoWindow.cs
+msgid "Change the partner of {0}"
+msgstr "{0} серігін ауыстыр"
+
+#. {0} = player.Nick
+#: PersonDuoWindow.cs
+msgid "Name a rival for {0}"
+msgstr "{0} бақталасын таңда"
+
+#: PersonDuoWindow.cs
+msgid "They are rivals from today. It can cool off like any other rivalry."
+msgstr "Бүгіннен олар бақталас. Кез келген бақталастық сияқты суынуы мүмкін."
+
+#. {0} = mate.Taken
+#: PersonDuoWindow.cs
+msgid "Has a partner: {0}"
+msgstr "Серігі бар: {0}"
+
+#. {0} = mate.Series
+#: PersonDuoWindow.cs
+msgid "1 series together"
+msgid_plural "{0} series together"
+msgstr[0] "{0} серия бірге"
+msgstr[1] "{0} серия бірге"
+
+#. {0} = friend.Nick, {1} = player.Nick
+#: PersonDuoWindow.cs
+msgid "Remove {0} as the partner of {1}?"
+msgstr "{1}: {0} серігі жойылсын ба?"
+
+#. {0} = friend.Nick, {1} = player.Nick
+#: PersonDuoWindow.cs
+msgid "Remove {0} as a friend of {1}?"
+msgstr "{1}: {0} досы жойылсын ба?"
+
+#: PersonDuoWindow.cs
+msgid "They are no longer friends, and won't become friends again by themselves."
+msgstr "Олар енді дос емес және өздігінен қайта дос болмайды."
+
+#. {0} = rival.Nick, {1} = player.Nick
+#: PersonDuoWindow.cs
+msgid "Remove {0} as a rival of {1}?"
+msgstr "{1}: {0} бақталасы жойылсын ба?"
+
+#: PersonDuoWindow.cs
+msgid "They won't become rivals again by themselves."
+msgstr "Өздігінен қайта бақталас болмайды."
+
+#. {0} = player.Nick, {1} = rival.Nick
+#: PersonDuoWindow.cs
+msgid "Talk to {0} and {1}?"
+msgstr "{0}, {1}: сөйлесесің бе?"
+
+#. {0} = player.Nick
+#: PersonDuos.cs
+msgid "More time agreed with {0}"
+msgstr "Қосымша уақыт келісілді: {0}"
+
+#. {0} = DataPlayers.Get(row.Stays).Nick, {1} = DataPlayers.Get(row.Left).Nick
+#: PersonDuos.cs
+msgid "You said no to {0} following {1}."
+msgstr "{0} {1} соңынан ермейді: жоқ дедің."
+
+#. {0} = names
+#: PersonDuos.cs
+msgid "Friends who stay: {0}. Each can lose one step of morale."
+msgstr "Қалатын достар: {0}. Әрқайсысының рухы бір сатыға түсуі мүмкін."
+
+#. {0} = friend.Nick, {1} = player.Nick
+#: PersonDuos.cs
+msgid "{0} stays without {1}: down one step."
+msgstr "{0} қалады, {1} жоқ: бір саты төмен."
+
+#. {0} = friend.Nick, {1} = player.Nick
+#: PersonDuos.cs
+msgid "{0} stays without {1}: down one step, and will want to follow."
+msgstr "{0} қалады, {1} жоқ: бір саты төмен, соңынан ергісі келеді."
+
+#. {0} = friend.Nick, {1} = player.Nick
+#: PersonDuos.cs
+msgid "{0} stays without {1}: down one step, and stays for the starting place."
+msgstr "{0} қалады, {1} жоқ: бір саты төмен, негізгі орын үшін қалады."
+
+#. {0} = friend.Nick, {1} = player.Nick
+#: PersonDuos.cs
+msgid "{0} stays without {1}: down one step, and may want to follow."
+msgstr "{0} қалады, {1} жоқ: бір саты төмен, соңынан еруі мүмкін."
+
+#. {0} = friend.Nick
+#: PersonDuos.cs
+msgid "Comes alone, and would like {0} to follow."
+msgstr "Жалғыз келеді, {0} соңынан ергенін қалайды."
+
+#. {0} = friend.Nick
+#: PersonDuos.cs
+msgid "Friends with {0}. Comes alone."
+msgstr "{0} досы. Жалғыз келеді."
+
+#. {0} = mate.Nick, {1} = BestLess
+#: PersonDuos.cs
+msgid "Best friend of {0}: asks {1} less."
+msgstr "{0} ең жақын досы: {1} кем сұрайды."
+
+#. {0} = mate.Nick, {1} = FriendLess
+#: PersonDuos.cs
+msgid "Friend of {0}: asks {1} less."
+msgstr "{0} досы: {1} кем сұрайды."
+
+#. {0} = mate.Nick
+#: PersonDuos.cs
+msgid "Rival of {0}. Defeats together cost morale."
+msgstr "{0} бақталасы. Бірге жеңіліс рухты төмендетеді."
+
+#. {0} = mate.Nick, {1} = RivalMore
+#: PersonDuos.cs
+msgid "Rival of {0}: asks {1} more, and defeats together cost morale."
+msgstr "{0} бақталасы: {1} артық сұрайды, бірге жеңіліс рухты төмендетеді."
+
+#. {0} = mate.Nick
+#: PersonDuos.cs
+msgid "Nemesis of {0}. Defeats together cost morale."
+msgstr "{0} қас жауы. Бірге жеңіліс рухты төмендетеді."
+
+#. {0} = mate.Nick, {1} = mate.Nick
+#: PersonDuos.cs
+msgid "Nemesis of {0}: won't sign while {1} is with you."
+msgstr "{0} қас жауы: {1} сенде жүргенде қол қоймайды."
+
 #. {0} = DataPlayers.Get(id)?.Nick
 #. {0} = p.Nick
 #. {0} = player.Nick
 #: PersonIgl.cs PersonSettlement.cs PlusPlaces.cs
 msgid "Promised place settled with {0}"
 msgstr "Уәде етілген орын реттелді: {0}"
-
-#: PersonIglMail.cs PlusLoans.cs PlusPlaces.cs StopSkip.cs
-msgid "Skip stopped"
-msgstr "Өткізіп жіберу тоқтады"
 
 #. {0} = old.Nick
 #: PersonIglMail.cs
@@ -6797,12 +7776,6 @@ msgstr "{0}: мұны шешейік, соңғы күні: {1}"
 msgid "IGL change: settle by {0}"
 msgstr "IGL ауысуы: {0} күніне дейін реттеу керек"
 
-#. {0} = until
-#. {0} = Date(m.Until)
-#: PersonIglMail.cs PersonMail.cs
-msgid "There is something to settle by {0}."
-msgstr "Шешуді қажет ететін мәселе бар, соңғы күні: {0}."
-
 #. {0} = player.Nick
 #: PersonIglMail.cs
 msgid "{0}: we had an agreement"
@@ -6811,11 +7784,6 @@ msgstr "{0}: бізде келісім болған"
 #: PersonIglMail.cs
 msgid "This is about the change of IGL."
 msgstr "Бұл IGL ауысуы туралы."
-
-#. Explanation
-#: PersonIglMail.cs PersonMail.cs
-msgid "There is nothing left to answer here."
-msgstr "Мұнда жауап беретін ештеңе қалмады."
 
 #. Explanation
 #. {0} = until
@@ -6836,11 +7804,6 @@ msgstr "Келісілді: ${0} төленді."
 #: PersonIglMail.cs PersonSettlement.cs
 msgid "Agreed: {0} is IGL again."
 msgstr "Келісілді: {0} қайта IGL."
-
-#. Explanation
-#: PersonIglMail.cs PersonMail.cs
-msgid "The deadline has passed."
-msgstr "Белгіленген мерзім өтіп кетті."
 
 #. Button, at most 28 letters
 #: PersonIglMail.cs PersonMail.cs Welcome.cs
@@ -6874,10 +7837,6 @@ msgstr "Рөлді қайтару"
 msgid "I'm IGL again from today."
 msgstr "Бүгіннен бастап IGL қайтадан менмін."
 
-#: PersonIglMail.cs
-msgid "One step of morale comes back."
-msgstr "Рух бір саты қайтады."
-
 #. {0} = string.Join(", ", names)
 #: PersonIglMail.cs
 msgid "One step comes back for: {0}."
@@ -6910,7 +7869,7 @@ msgid "Agreed: a price of ${0} until {1}."
 msgstr "Келісілді: баға ${0}, жарамдылық мерзімі: {1}."
 
 #. Button, at most 28 letters
-#: PersonIglMail.cs PersonMail.cs PersonPage.cs
+#: PersonIglMail.cs PersonMail.cs PersonTab.cs
 msgid "Agree a price"
 msgstr "Бағаны келісу"
 
@@ -6920,7 +7879,8 @@ msgid "The first bid of ${0} or more is accepted, for {1} weeks."
 msgstr "${0} не одан жоғары алғашқы ұсыныс {1} апта бойы қабылданады."
 
 #. {0} = end
-#: PersonIglMail.cs
+#. {0} = Date(refusal.End)
+#: PersonIglMail.cs PersonRequestMail.cs
 msgid "Won't sign with you until {0}."
 msgstr "{0} күніне дейін сенімен қол қоймайды."
 
@@ -6953,7 +7913,7 @@ msgstr "{0} негізгі бестікте"
 msgid "A promised starting place"
 msgstr "Уәде етілген негізгі орын"
 
-#: PersonJoin.cs PersonTalks.cs
+#: PersonJoin.cs PersonTalks.cs PersonWindow.cs
 msgid "The full wage"
 msgstr "Толық жалақы"
 
@@ -7247,9 +8207,19 @@ msgid "{0}% of the maps by {1}."
 msgstr "{1} күніне дейін карталардың {0}%."
 
 #. {0} = PlusNumbers.StarterMaps
+#. {0} = PlusNumbers.RotationMaps
 #: PersonMail.cs
 msgid "{0}% of the maps. Nothing to pay."
 msgstr "Карталардың {0}%-ы. Ештеңе төленбейді."
+
+#: PersonMail.cs
+msgid "Agreed: a move to the academy."
+msgstr "Келісілді: академияға ауыстыру."
+
+#. {0} = Date(m.Until), {1} = p.Nick
+#: PersonMail.cs
+msgid "Agreed: the academy. Called up before {0}, {1} gets the rotation."
+msgstr "Келісілді: академия. {0} күніне дейін шақырылса, {1} ротацияда орын алады."
 
 #. {0} = DataPlayers.Get(m.Mate)?.Nick, {1} = Date(m.Until)
 #: PersonMail.cs
@@ -7362,12 +8332,6 @@ msgstr "Негізгі бестікте боласың"
 msgid "Keep a team-mate"
 msgstr "Командаласты сақтау"
 
-#. Button, at most 28 letters
-#. {0} = mate.Nick
-#: PersonMail.cs
-msgid "{0} stays"
-msgstr "{0} қалады"
-
 #. Explanation under an option
 #: PersonMail.cs
 msgid "No team-mate is available."
@@ -7378,6 +8342,25 @@ msgstr "Қолжетімді командалас жоқ."
 #: PersonMail.cs
 msgid "Not sold until {0}."
 msgstr "Мына күнге дейін сатылмайды: {0}."
+
+#. {0} = wage, {1} = PlusNumbers.RotationMaps
+#. Explanation under an option
+#: PersonMail.cs
+msgid "${0} now. Then {1}% of the maps."
+msgstr "Қазір ${0}. Кейін карталардың {1}%-ы."
+
+#: PersonMail.cs
+msgid "Move to the academy"
+msgstr "Академияға ауыстыру"
+
+#: PersonMail.cs
+msgid "Moves today, same wage."
+msgstr "Бүгін ауысады, жалақы сол."
+
+#. {0} = PlusNumbers.CountedDays / Week, {1} = PlusNumbers.RotationMaps
+#: PersonMail.cs
+msgid "Moves today, same wage. Called up within {0} weeks: {1}% of the maps."
+msgstr "Бүгін ауысады, жалақы сол. {0} апта ішінде шақырылса: карталардың {1}%."
 
 #. Button, at most 28 letters
 #: PersonMail.cs
@@ -7411,54 +8394,85 @@ msgstr "Басқа нұсқаларды қара."
 msgid "${0}. The first bid at that price for {1} by {2} is accepted."
 msgstr "${0}. {1} үшін осы бағадан кем емес алғашқы ұсыныс мына күнге дейін түссе, қабылданады: {2}."
 
-#. Explanation under an option
-#. {0} = wage, {1} = PlusNumbers.RotationMaps
-#: PersonMail.cs
-msgid "${0} now. Then {1}% of the maps."
-msgstr "Қазір ${0}. Кейін карталардың {1}%-ы."
+#: PersonMoves.cs
+msgid "Two titles in 12 months"
+msgstr "12 айда екі титул"
 
-#. Option in the menu
-#: PersonPage.cs QualityPlus.cs
-msgid "In this career"
-msgstr "Осы мансапта"
+#. {0} = mate.Nick, {1} = since
+#: PersonMoves.cs
+msgid "{0} has the highest rating in the five since {1}"
+msgstr "{0}: бестікте ең жоғары рейтинг, {1} күнінен бері."
+
+#. {0} = player.Nick, {1} = what
+#: PersonMoves.cs
+msgid "{0} may be about to change: {1}."
+msgstr "{0} жақында өзгеруі мүмкін: {1}."
+
+#: PersonPage.cs PersonTab.cs
+msgid "Personality"
+msgstr "Мінез"
 
 #: PersonPage.cs
-msgid "Show"
-msgstr "Көрсету"
+msgid "Open Personality"
+msgstr "Мінезді ашу"
 
-#: PersonPage.cs
+#: PersonPage.cs PersonTab.cs
+msgid "Remove"
+msgstr "Алып тастау"
+
+#: PersonPage.cs PersonTab.cs TrainingPlayers.cs
+msgid "Change"
+msgstr "Өзгеріс"
+
+#: PersonPage.cs PersonTab.cs
 msgid "Hidden"
 msgstr "Жасырылған"
 
-#: PersonPage.cs
-msgid "Undo neutral"
-msgstr "Бейтарапты болдырмау"
-
-#: PersonPage.cs
-msgid "Set to neutral"
-msgstr "Бейтарап ету"
-
-#. {0} = player.Nick
-#: PersonPage.cs
-msgid "Set {0} to neutral?"
-msgstr "{0} бейтарап етілсін бе?"
-
-#: PersonPage.cs
+#: PersonPage.cs PersonTab.cs
 msgid "From now on the ordinary rules apply to every new question."
 msgstr "Бұдан былай әр жаңа мәселеде әдеттегі ережелер қолданылады."
 
-#. {0} = date
 #: PersonPage.cs
-msgid "The answer of {0} stays until this matter is closed."
-msgstr "{0} күнгі жауап бұл мәселе жабылғанша күшінде қалады."
+msgid "Type"
+msgstr "Түрі"
+
+#: PersonPage.cs PersonTab.cs PersonWords.cs
+msgid "may have changed"
+msgstr "өзгерген болуы мүмкін"
+
+#: PersonPage.cs PersonTab.cs
+msgid "Type not known yet"
+msgstr "Түрі әзірге белгісіз"
 
 #: PersonPage.cs
-msgid "Hide"
-msgstr "Жасыру"
+msgid "Friends"
+msgstr "Достар"
+
+#: PersonPage.cs PersonTab.cs
+msgid "Best friend"
+msgstr "Ең жақын дос"
+
+#. {0} = name, {1} = more
+#: PersonPage.cs
+msgid "{0} and 1 more friend"
+msgid_plural "{0} and {1} more friends"
+msgstr[0] "{0} және тағы {1} дос"
+msgstr[1] "{0} және тағы {1} дос"
 
 #: PersonPage.cs
-msgid "All entries"
-msgstr "Барлық жазба"
+msgid "Rivals"
+msgstr "Бақталастар"
+
+#: PersonPage.cs PersonTab.cs
+msgid "Nemesis"
+msgstr "Қас жау"
+
+#. {0} = name, {1} = more
+#: PersonPage.cs
+msgid "{0} and 1 more rival"
+msgid_plural "{0} and {1} more rivals"
+msgstr[0] "{0}, тағы {1} бақталас"
+msgstr[1] "{0}, тағы {1} бақталас"
 
 #: PersonPage.cs
 msgid "Terms: not known yet"
@@ -7520,6 +8534,495 @@ msgstr "Рөлдер: әдеттегі ережелер"
 #: PersonPage.cs
 msgid "Known since {0}"
 msgstr "Белгілі болған күні: {0}"
+
+#: PersonRelease.cs
+msgid "Not during a match."
+msgstr "Матч кезінде болмайды."
+
+#: PersonRelease.cs
+msgid "A deal for this player is open."
+msgstr "Осы ойыншы бойынша мәміле ашық."
+
+#: PersonRelease.cs PersonSettlement.cs PlusPlaces.cs
+msgid "The operating budget can't pay this."
+msgstr "Операциялық бюджет мұны көтере алмайды."
+
+#. {0} = player.Nick, {1} = Date(RefusalEnd(Today))
+#: PersonRelease.cs
+msgid "{0} leaves today and can't sign with you until {1}."
+msgstr "{0} бүгін кетеді және {1} күніне дейін сенімен қол қоя алмайды."
+
+#. {0} = player.Nick
+#: PersonRelease.cs
+msgid "{0} may retire."
+msgstr "{0}: мансап соңы?"
+
+#. {0} = player.Nick, {1} = half
+#: PersonRelease.cs
+msgid "Release {0} for ${1}?"
+msgstr "Босату: {0}, ${1}?"
+
+#: PersonRelease.cs
+msgid "Release"
+msgstr "Босату"
+
+#. {0} = speaker.Nick
+#: PersonRequestMail.cs
+msgid "{0}: we have to talk about results"
+msgstr "{0}: нәтиже туралы сөйлесуіміз керек"
+
+#. {0} = day
+#: PersonRequestMail.cs
+msgid "Results: answer by {0}"
+msgstr "Нәтиже: жауап, соңы {0}"
+
+#: PersonRequestMail.cs
+msgid "Results: answer before the next series"
+msgstr "Нәтиже: келесі серия алдында жауап"
+
+#: PersonRequestMail.cs
+msgid "There is something to settle before your next series."
+msgstr "Келесі серияң алдында шешетін мәселе бар."
+
+#: PersonRequestMail.cs
+msgid "Results: settled"
+msgstr "Нәтиже: шешілді"
+
+#. {0} = igl.Nick
+#: PersonRequestMail.cs
+msgid "{0}: thanks for backing us"
+msgstr "{0}: бізді жақтағаныңа рақмет"
+
+#. {0} = igl.Nick
+#: PersonRequestMail.cs
+msgid "{0}: thanks for backing me"
+msgstr "{0}: мені жақтағаныңа рақмет"
+
+#. Email
+#. {0} = plea.Wins, {1} = plea.Played
+#: PersonRequestMail.cs
+msgid "{0} wins from {1} series. That settles it."
+msgstr "{1} сериядан {0} жеңіс. Осымен шешілді."
+
+#. {0} = player.Nick
+#: PersonRequestMail.cs
+msgid "{0}: I'd like to go early"
+msgstr "{0}: ертерек кеткім келеді"
+
+#. {0} = until
+#: PersonRequestMail.cs
+msgid "Contract: answer by {0}"
+msgstr "Келісімшартқа жауап: {0}"
+
+#. Explanation
+#. {0} = NameOf(won.Speaker)
+#: PersonRequestMail.cs
+msgid "{0} gets one step of morale back."
+msgstr "{0}: рух бір сатыға қайтады."
+
+#: PersonRequestMail.cs
+msgid "I'd like to lead the team."
+msgstr "Команданы басқарғым келеді."
+
+#: PersonRequestMail.cs
+msgid "I think we need somebody new in the five."
+msgstr "Бестікке жаңа ойыншы керек деп ойлаймын."
+
+#. {0} = NameOf(plea.Igl)
+#: PersonRequestMail.cs
+msgid "I think I should be IGL instead of {0}."
+msgstr "{0} орнына мен IGL болғаным жөн деп ойлаймын."
+
+#. {0} = NameOf(plea.Next), {1} = NameOf(plea.Igl)
+#: PersonRequestMail.cs
+msgid "I think {0} should be IGL instead of {1}."
+msgstr "{1} орнына {0} IGL болғаны жөн деп ойлаймын."
+
+#. Explanation
+#. {0} = plea.Count - plea.Won, {1} = plea.Count, {2} = plea.Expected, {3} = plea.Won
+#: PersonRequestMail.cs
+msgid "We lost {0} of our last {1}. The odds said about {2} wins, and we have {3}."
+msgstr "Соңғы {1} ішінде {0} ұтылыс. Болжам шамамен {2} жеңіс деді, бізде {3}."
+
+#. Explanation
+#: PersonRequestMail.cs
+msgid "This is about the results."
+msgstr "Бұл нәтиже туралы."
+
+#: PersonRequestMail.cs
+msgid "A new starter"
+msgstr "Жаңа негізгі"
+
+#. {0} = RegularStarts, {1} = KeptSeries, {2} = RegularStarts, {3} = StarterSeries
+#: PersonRequestMail.cs
+msgid "Somebody who started fewer than {0} of the last {1} series starts {2} of the next {3}. You choose who makes room."
+msgstr "Соңғы {1} серияда {0} реттен аз старт алған ойыншы келесі {3} серияда {2} рет старт алады. Орынды кім босататынын сен таңдайсың."
+
+#. {0} = igl
+#: PersonRequestMail.cs
+msgid "{0} goes down one step on the day of the change."
+msgstr "{0}: ауысқан күні бір саты түседі."
+
+#: PersonRequestMail.cs
+msgid "Speak to the IGL"
+msgstr "IGL-мен сөйлесу"
+
+#: PersonRequestMail.cs
+msgid "No wage to pay, a week at most."
+msgstr "Жалақы төленбейді, ең көбі бір апта."
+
+#: PersonRequestMail.cs
+msgid "Back the five"
+msgstr "Бестікті жақтау"
+
+#. {0} = igl
+#: PersonRequestMail.cs
+msgid "Back {0}"
+msgstr "Жақта: {0}"
+
+#: PersonRequestMail.cs
+msgid "Back the IGL"
+msgstr "IGL-ді жақтау"
+
+#. {0} = plea.Target, {1} = NameOf(plea.Speaker)
+#: PersonRequestMail.cs
+msgid "Win {0} of the next five series. {1} goes down one step until then."
+msgstr "Келесі бес сериядан {0} жеңіс ал. {1} соған дейін бір саты түседі."
+
+#. {0} = plea.Target
+#: PersonRequestMail.cs
+msgid "Win {0} of the next five series."
+msgstr "Келесі бес сериядан {0} жеңіс ал."
+
+#. Explanation
+#. {0} = day
+#: PersonRequestMail.cs
+msgid "Your next series starts on {0}."
+msgstr "Келесі серияң {0} күні басталады."
+
+#. Explanation
+#: PersonRequestMail.cs
+msgid "Without an answer by then, you back the five."
+msgstr "Соған дейін жауап болмаса, бестікті жақтайсың."
+
+#. Explanation
+#. {0} = igl
+#: PersonRequestMail.cs
+msgid "Without an answer by then, you back {0}."
+msgstr "Соған дейін жауап болмаса, жақтайсың: {0}."
+
+#. Explanation
+#: PersonRequestMail.cs
+msgid "Without an answer by then, you back the IGL."
+msgstr "Соған дейін жауап болмаса, IGL-ді жақтайсың."
+
+#. Explanation
+#: PersonRequestMail.cs
+msgid "Without an answer before your next series, you back the five."
+msgstr "Келесі серияң алдында жауап болмаса, бестікті жақтайсың."
+
+#. Explanation
+#. {0} = igl
+#: PersonRequestMail.cs
+msgid "Without an answer before your next series, you back {0}."
+msgstr "Келесі серияң алдында жауап болмаса, жақтайсың: {0}."
+
+#. Explanation
+#: PersonRequestMail.cs
+msgid "Without an answer before your next series, you back the IGL."
+msgstr "Келесі серияң алдында жауап болмаса, IGL-ді жақтайсың."
+
+#. {0} = plea.Wins, {1} = plea.Target, {2} = left
+#: PersonRequestMail.cs
+msgid "You backed the five: {0} of {1} wins, {2} series left."
+msgstr "Бестікті жақтадың: {0}/{1} жеңіс, {2} серия қалды."
+
+#. {0} = igl, {1} = plea.Wins, {2} = plea.Target, {3} = left
+#: PersonRequestMail.cs
+msgid "You backed {0}: {1} of {2} wins, {3} series left."
+msgstr "Жақтадың: {0}. {1}/{2} жеңіс, {3} серия қалды."
+
+#. {0} = plea.Wins, {1} = plea.Target, {2} = left
+#: PersonRequestMail.cs
+msgid "You backed the IGL: {0} of {1} wins, {2} series left."
+msgstr "IGL-ді жақтадың: {0}/{1} жеңіс, {2} серия қалды."
+
+#. {0} = NewStarts(plea), {1} = RegularStarts, {2} = StarterSeries - plea.Series.Count
+#: PersonRequestMail.cs
+msgid "{0} of {1} starts, {2} series left."
+msgstr "{0}/{1} старт, {2} серия қалды."
+
+#. {0} = igl, {1} = Date(deal.From)
+#: PersonRequestMail.cs
+msgid "Agreed with {0} for {1}."
+msgstr "{0}: келісілді, {1}."
+
+#. {0} = Date(deal.From)
+#: PersonRequestMail.cs
+msgid "Agreed for {0}."
+msgstr "Келісілді: {0}."
+
+#: PersonRequestMail.cs
+msgid "The change of IGL we agreed on didn't happen."
+msgstr "Келісілген IGL ауысуы болмай қалды."
+
+#. {0} = RegularStarts, {1} = StarterSeries
+#: PersonRequestMail.cs
+msgid "Nobody new started {0} of the {1} series."
+msgstr "Бірде-бір жаңа ойыншы {1} серияда {0} рет старт алмады."
+
+#. {0} = plea.Wins, {1} = plea.Played
+#: PersonRequestMail.cs
+msgid "You backed the five, and we won {0} of {1}."
+msgstr "Бестікті жақтадың және {0}/{1} жеңдік."
+
+#. {0} = NameOf(plea.Igl), {1} = plea.Wins, {2} = plea.Played
+#: PersonRequestMail.cs
+msgid "You backed {0}, and we won {1} of {2}."
+msgstr "Жақтадың: {0}, {1}/{2} жеңдік."
+
+#. {0} = plea.Wins, {1} = plea.Played
+#: PersonRequestMail.cs
+msgid "You backed the IGL, and we won {0} of {1}."
+msgstr "IGL-ді жақтадың және {0}/{1} жеңдік."
+
+#. Explanation
+#. {0} = ends
+#: PersonRequestMail.cs
+msgid "My contract ends on {0}, and the results haven't turned. I'd like to go now."
+msgstr "Келісімшартым {0} күні бітеді, нәтиже оңалмады. Қазір кеткім келеді."
+
+#. Explanation
+#: PersonRequestMail.cs
+msgid "This is about the contract."
+msgstr "Бұл келісімшарт туралы."
+
+#. Explanation
+#. {0} = player.Nick, {1} = Date(exit.Left), {2} = exit.Sum
+#: PersonRequestMail.cs
+msgid "{0} left on {1} for ${2}."
+msgstr "{0} {1} күні кетті: ${2}."
+
+#. Explanation
+#: PersonRequestMail.cs
+msgid "The contract stands."
+msgstr "Келісімшарт күшінде."
+
+#. {0} = player.Nick
+#: PersonRequestMail.cs
+msgid "Release {0}"
+msgstr "{0}: босату"
+
+#. {0} = price, {1} = full, {2} = player.Nick, {3} = Date(RefusalEnd(Today))
+#: PersonRequestMail.cs
+msgid "${0} instead of ${1}. You can't sign {2} again until {3}."
+msgstr "${1} орнына ${0}. {2} ойыншысымен {3} күніне дейін қайта келісімшартқа отыра алмайсың."
+
+#. {0} = full
+#: PersonRequestMail.cs
+msgid "${0}. The game's own release window opens."
+msgstr "${0}. Ойынның өз босату терезесі ашылады."
+
+#: PersonRequestMail.cs
+msgid "The contract stands"
+msgstr "Келісімшарт күшінде"
+
+#. {0} = player.Nick, {1} = ends
+#: PersonRequestMail.cs
+msgid "{0} stays until {1} and goes down one step."
+msgstr "{0} {1} күніне дейін қалады және бір саты түседі."
+
+#. Explanation
+#. {0} = until
+#: PersonRequestMail.cs
+msgid "Answer by {0}. No answer: the contract stands."
+msgstr "{0} күніне дейін жауап бер. Жауап жоқ: келісімшарт күшінде."
+
+#. {0} = RegularStarts
+#: PersonRequestMail.cs
+msgid "Also settled by a new starter with {0} starts."
+msgstr "Сонымен қатар, жаңа негізгі ойыншы {0} рет старт алса шешіледі."
+
+#: PersonRequestMail.cs
+msgid "Also settled by another IGL for good."
+msgstr "Сонымен қатар, басқа IGL біржола қойылса шешіледі."
+
+#: PersonRequestMail.cs
+msgid "Asked to lead"
+msgstr "Басқарғысы келді"
+
+#: PersonRequestMail.cs
+msgid "Asked for another IGL"
+msgstr "Басқа IGL сұралды"
+
+#: PersonRequestMail.cs
+msgid "Asked for a new starter"
+msgstr "Жаңа негізгі сұралды"
+
+#. {0} = Date(refusal.Day)
+#: PersonRequestMail.cs
+msgid "Released early on {0}."
+msgstr "Ерте босатылды: {0}."
+
+#: PersonRequests.cs
+msgid "Settled by a new starter."
+msgstr "Жаңа негізгімен шешілді."
+
+#: PersonRequests.cs
+msgid "Settled by another IGL."
+msgstr "Басқа IGL-мен шешілді."
+
+#. {0} = Nick(one), {1} = Nick(other)
+#: PersonRivalMail.cs
+msgid "{0} and {1} are nemeses"
+msgstr "{0} және {1} – қас жау"
+
+#. {0} = Nick(one), {1} = Nick(other)
+#: PersonRivalMail.cs
+msgid "{0} and {1} are rivals"
+msgstr "{0} және {1} – бақталас"
+
+#: PersonRivalMail.cs
+msgid "First team update"
+msgstr "Негізгі құрам жаңалығы"
+
+#. Explanation
+#. {0} = Nick(one), {1} = Nick(other)
+#: PersonRivalMail.cs
+msgid "{0} and {1} are no longer rivals."
+msgstr "{0} және {1} енді бақталас емес."
+
+#. Explanation
+#. {0} = WaitOf(level) / Week
+#: PersonRivalMail.cs
+msgid "Each defeat with both in the five can cost both one step of morale, at most once in {0} weeks."
+msgstr "Екеуі де бестікте болған әр ұтылыс екеуінің рухын бір сатыға түсіруі мүмкін. {0} аптада ең көбі бір рет."
+
+#. Explanation
+#: PersonRivalMail.cs
+msgid "The next contract of each costs more while the other is with you."
+msgstr "Екіншісі сенде жүргенде әрқайсысының келесі келісімшарты қымбаттайды."
+
+#. Explanation
+#. {0} = Date(talk)
+#. {0} = Date(row.Talked)
+#: PersonRivalMail.cs
+msgid "You talked to both on {0}."
+msgstr "Екеуімен {0} күні сөйлестің."
+
+#: PersonRivalMail.cs PersonTab.cs
+msgid "Talk to both"
+msgstr "Екеуімен сөйлесу"
+
+#. {0} = Nick(row.Writer), {1} = Nick(row.Target)
+#: PersonRivalMail.cs
+msgid "{0}: it's {1} or me"
+msgstr "{0}: не {1}, не мен"
+
+#. {0} = until
+#: PersonRivalMail.cs
+msgid "First team: a decision by {0}"
+msgstr "Негізгі құрам: шешім мерзімі {0}"
+
+#: PersonRivalMail.cs
+msgid "Settled: they are no longer nemeses."
+msgstr "Шешілді: олар енді қас жау емес."
+
+#: PersonRivalMail.cs
+msgid "Settled: the other player has left."
+msgstr "Шешілді: екінші ойыншы кетті."
+
+#. {0} = Nick(row.Target), {1} = Nick(row.Target)
+#: PersonRivalMail.cs
+msgid "I can't play with {0} any more. We lose, we blame each other, and it isn't getting better. It's {1} or me."
+msgstr "{0} қасында енді ойнай алмаймын. Ұтылсақ, бірін-бірімізді кінәлаймыз, жақсармай тұр. Не {1}, не мен."
+
+#. {0} = Nick(row.Writer), {1} = Nick(row.Target), {2} = Nick(row.Writer)
+#: PersonRivalMail.cs
+msgid "{0} and {1} are nemeses. {2} asks you to settle it, or to let one of the two go."
+msgstr "{0} және {1} – қас жау. {2} сенен мұны шешуді не біреуін босатуды сұрайды."
+
+#: PersonRivalMail.cs
+msgid "Review release"
+msgstr "Босатуды қарау"
+
+#. {0} = (shown ? target.Nick : T("The other player")), {1} = price
+#: PersonRivalMail.cs
+msgid "{0} would leave for ${1}, the full price. Nothing happens until you confirm."
+msgstr "{0} кетеді, толық баға: ${1}. Растамайынша ештеңе болмайды."
+
+#: PersonRivalMail.cs
+msgid "Both stay"
+msgstr "Екеуі қалады"
+
+#: PersonRivalMail.cs
+msgid "Then I'd like to leave. You get four weeks to settle it. No answer means the same."
+msgstr "Онда кеткім келеді. Шешуге төрт аптаң бар. Жауап болмаса, солай болады."
+
+#. {0} = (shown ? Nick(row.Writer) : T("The player"))
+#: PersonRivalMail.cs
+msgid "{0} gives notice, with four weeks to settle it. No answer means the same."
+msgstr "{0} кететінін хабарлайды: шешуге төрт апта бар. Жауап болмаса, солай болады."
+
+#. {0} = Nick(row.Writer), {1} = Nick(row.Target)
+#: PersonRivalMail.cs
+msgid "{0} and {1} are nemeses, and both stayed."
+msgstr "{0} және {1} – қас жау, екеуі де қалды."
+
+#: PersonRivalMail.cs
+msgid "Also settled once one of them has left, or they are no longer nemeses."
+msgstr "Біреуі кетсе не қас жау болмай қалса да шешіледі."
+
+#: PersonRivals.cs
+msgid "They become rivals again. Each can lose one step of morale."
+msgstr "Олар қайта бақталас болады. Әрқайсысы бір саты рух жоғалтуы мүмкін."
+
+#: PersonRivals.cs
+msgid "It ends the rivalry. Each can lose one step of morale."
+msgstr "Бақталастық бітеді. Әрқайсысы бір саты рух жоғалтуы мүмкін."
+
+#. {0} = Date(talk).AddMonths(Year)
+#: PersonRivals.cs
+msgid "Next talk from {0}."
+msgstr "Келесі сөйлесу: {0}."
+
+#: PersonRivals.cs
+msgid "After a run of defeats"
+msgstr "Ұтылыстар тізбегінен кейін"
+
+#: PersonRivals.cs
+msgid "Competing for one place"
+msgstr "Бір орын үшін бақталастық"
+
+#: PersonRivals.cs
+msgid "After a change of IGL"
+msgstr "IGL ауысқаннан кейін"
+
+#. {0} = lost, {1} = mate
+#: PersonRivals.cs
+msgid "Lost a final to {0}"
+msgid_plural "Lost the last {0} finals to {1}"
+msgstr[0] "{0} финал: {1} ұтты"
+msgstr[1] "{0} финал: {1} ұтты"
+
+#. {0} = lost, {1} = mate
+#: PersonRivals.cs
+msgid "Won a final against {0}"
+msgid_plural "Won the last {0} finals against {1}"
+msgstr[0] "{0} финал: {1} ұтылды"
+msgstr[1] "{0} финал: {1} ұтылды"
+
+#: PersonRivals.cs
+msgid "Getting worse"
+msgstr "Нашарлауда"
+
+#: PersonRivals.cs
+msgid "Cooling off"
+msgstr "Саябырлауда"
+
+#: PersonRivals.cs
+msgid "Steady"
+msgstr "Тұрақты"
 
 #: PersonRolePage.cs
 msgid "Roles"
@@ -7584,7 +9087,7 @@ msgstr "{0}: {1} → {2}"
 msgid "Not in this career."
 msgstr "Бұл мансапта болмайды."
 
-#: PersonRoles.cs
+#: PersonRoles.cs PersonSettlement.cs
 msgid "There is no academy team."
 msgstr "Академия құрамы жоқ."
 
@@ -7597,7 +9100,7 @@ msgstr "Бұл рөл мына ойыншыда: {0}."
 msgid "The agreed terms come first."
 msgstr "Алдымен келісілген талаптар."
 
-#: PersonRoles.cs
+#: PersonRoles.cs PersonSettlement.cs
 msgid "Not during a loan."
 msgstr "Жалға берілген кезде болмайды."
 
@@ -7605,7 +9108,7 @@ msgstr "Жалға берілген кезде болмайды."
 msgid "Only after 30 days on the bench or with 6 months left."
 msgstr "Тек қосалқы құрамда 30 күн болғанда немесе келісімшартта 6 ай не одан аз қалғанда."
 
-#: PersonRoles.cs
+#: PersonRoles.cs PersonSettlement.cs
 msgid "The academy team is full."
 msgstr "Академия құрамы толы."
 
@@ -7793,6 +9296,36 @@ msgstr "Келісілген күнге қатысты сөзіңде тұрма
 msgid "Show texts about players"
 msgstr "Ойыншылар туралы мәтіндерді көрсету"
 
+#. Option in the menu
+#: PersonSettings.cs
+msgid "Starting pairs"
+msgstr "Бастапқы жұптар"
+
+#. Explanation under an option
+#: PersonSettings.cs
+msgid "Three publicly known duos are best friends from the start."
+msgstr "Жұртқа белгілі үш жұп басынан ең жақын дос болады."
+
+#. Option in the menu
+#: PersonSettings.cs
+msgid "Academy chances"
+msgstr "Академия мүмкіндігі"
+
+#. Explanation under an option
+#: PersonSettings.cs
+msgid "An academy player can ask for a start after a poor run in the first team."
+msgstr "Академия ойыншысы негізгі құрамның нашар сериясынан кейін негізгіге шығуды сұрай алады."
+
+#. Option in the menu
+#: PersonSettings.cs
+msgid "Rivalries"
+msgstr "Бақталастық"
+
+#. Explanation under an option
+#: PersonSettings.cs
+msgid "Players can become rivals after defeats, over one place or in big finals."
+msgstr "Ойыншылар ұтылыстан кейін, бір орын үшін не ірі финалда бақталас бола алады."
+
 #: PersonSettings.cs
 msgid "QP Personality keeps the same characters in this career. Players can ask for different terms."
 msgstr "QP Мінез осы мансапта сол мінездерді сақтайды. Ойыншылар басқа талаптар сұрауы мүмкін."
@@ -7804,6 +9337,40 @@ msgstr "QP Мінез тоқтап тұрады. Мінездер мен біл�
 #: PersonSettlement.cs
 msgid "Agreed: a loan as a starter."
 msgstr "Келісілді: негізгі бестікке жалға беру."
+
+#. {0} = p.Nick
+#: PersonSettlement.cs
+msgid "{0} won't agree to this."
+msgstr "{0} бұған келіспейді."
+
+#. {0} = p.Nick
+#: PersonSettlement.cs
+msgid "{0} wants a starting place."
+msgstr "{0} негізгі орын қалайды."
+
+#. {0} = p.Nick
+#: PersonSettlement.cs
+msgid "{0} is one of your five best."
+msgstr "{0} үздік бестігіңе кіреді."
+
+#. {0} = p.Age, {1} = p.Nick
+#: PersonSettlement.cs
+msgid "At {0}, {1} won't go to the academy."
+msgstr "{0} жаста {1} академияға бармайды."
+
+#. {0} = p.Nick
+#: PersonSettlement.cs
+msgid "{0} is on holiday or at an event."
+msgstr "{0} демалыста не іс-шарада."
+
+#: PersonSettlement.cs
+msgid "Not during a LAN event."
+msgstr "LAN кезінде болмайды."
+
+#. {0} = p.Nick
+#: PersonSettlement.cs
+msgid "{0} is the IGL."
+msgstr "{0}: IGL."
 
 #: PersonSettlement.cs
 msgid "Agreed: rotation."
@@ -7822,6 +9389,151 @@ msgstr "Келісілді: негізгі бестіктегі орын."
 #: PersonSettlement.cs
 msgid "You promised {0} that {1} stays until {2}."
 msgstr "Сен мына ойыншыға уәде бердің: {0}. Уәде бойынша {1} {2} күніне дейін клубта қалады."
+
+#. {0} = offer.User.Nick
+#: PersonSettlement.cs
+msgid "Sell {0}?"
+msgstr "Сату: {0}?"
+
+#: PersonSteps.cs
+msgid "Something to settle"
+msgstr "Шешетін мәселе"
+
+#. {0} = player.Nick
+#: PersonTab.cs
+msgid "{0} · Personality"
+msgstr "{0} · Мінез"
+
+#: PersonTab.cs
+msgid "Show"
+msgstr "Көрсету"
+
+#: PersonTab.cs
+msgid "Undo neutral"
+msgstr "Бейтарапты болдырмау"
+
+#: PersonTab.cs
+msgid "Set to neutral"
+msgstr "Бейтарап ету"
+
+#. {0} = player.Nick
+#: PersonTab.cs
+msgid "Set {0} to neutral?"
+msgstr "{0} бейтарап етілсін бе?"
+
+#. {0} = date
+#: PersonTab.cs
+msgid "The answer of {0} stays until this matter is closed."
+msgstr "{0} күнгі жауап бұл мәселе жабылғанша күшінде қалады."
+
+#: PersonTab.cs
+msgid "Hide"
+msgstr "Жасыру"
+
+#: PersonTab.cs
+msgid "Name a partner"
+msgstr "Серік таңдау"
+
+#: PersonTab.cs
+msgid "Name a rival"
+msgstr "Бақталас таңдау"
+
+#: PersonTab.cs
+msgid "Friend"
+msgstr "Дос"
+
+#: PersonTab.cs
+msgid "Rival"
+msgstr "Бақталас"
+
+#. Explanation
+#: PersonTab.cs
+msgid "No findings yet."
+msgstr "Әзірге қорытынды жоқ."
+
+#. Column title
+#: PersonTab.cs
+msgid "History"
+msgstr "Тарих"
+
+#: PersonTab.cs
+msgid "The psychologist reports on the squad and academy."
+msgstr "Психолог құрам мен академия туралы хабарлайды."
+
+#: PersonTab.cs
+msgid "At the club"
+msgstr "Клубта"
+
+#: PersonTab.cs
+msgid "Friends and rivals"
+msgstr "Достар мен бақталастар"
+
+#: PersonTab.cs
+msgid "Promise in Talk"
+msgstr "«Сөйлесу» уәдесі"
+
+#. {0} = LoanWatch.DateOf(promise.FinishDate)
+#: PersonTab.cs
+msgid "By {0}"
+msgstr "Соңы: {0}"
+
+#: PersonTab.cs
+msgid "Nothing open."
+msgstr "Ашық ештеңе жоқ."
+
+#. Column title
+#: PersonTab.cs
+msgid "Requests and promises"
+msgstr "Сұраулар мен уәделер"
+
+#. Column title
+#: PersonTab.cs
+msgid "Contract wishes"
+msgstr "Келісімшарт тілегі"
+
+#. {0} = day
+#: PersonTab.cs
+msgid "Morale rose after a win on {0}."
+msgstr "{0} күні жеңістен кейін рух өсті."
+
+#. {0} = day
+#: PersonTab.cs
+msgid "Morale fell after a loss on {0}."
+msgstr "{0} күні ұтылыстан кейін рух түсті."
+
+#. {0} = day
+#: PersonTab.cs
+msgid "Morale rose on {0}."
+msgstr "{0} күні рух өсті."
+
+#. {0} = day
+#: PersonTab.cs
+msgid "Morale fell on {0}."
+msgstr "{0} күні рух түсті."
+
+#: PersonTab.cs
+msgid "No transfer request."
+msgstr "Трансфер сұрауы жоқ."
+
+#. {0} = until
+#: PersonTab.cs
+msgid "Wants a transfer after a run of defeats. Until {0}."
+msgstr "Ұтылыстар тізбегінен кейін трансфер қалайды. {0} күніне дейін."
+
+#. {0} = until
+#: PersonTab.cs
+msgid "Wants a transfer after a drop in prestige. Until {0}."
+msgstr "Бедел түскеннен кейін трансфер қалайды. {0} күніне дейін."
+
+#. {0} = until
+#: PersonTab.cs
+msgid "Wants a transfer after a collapse of morale. Until {0}."
+msgstr "Рух құлағаннан кейін трансфер қалайды. {0} күніне дейін."
+
+#. {0} = until
+#: PersonTab.cs
+msgid "Wants a transfer. Until {0}."
+msgstr "Трансфер қалайды. Соңы: {0}."
 
 #. {0} = share
 #: PersonTalks.cs
@@ -7862,6 +9574,88 @@ msgstr "{0}  +{1}  айына ${2}"
 #: PersonWindow.cs
 msgid "{0}  ${1} a month"
 msgstr "{0}  айына ${1}"
+
+#: PersonWords.cs
+msgid "Player preferences"
+msgstr "Ойыншы қалаулары"
+
+#. Email
+#: PersonWords.cs
+msgid "The latest findings are on the players' Attributes pages."
+msgstr "Соңғы қорытындылар ойыншылардың «Қасиеттер» беттерінде."
+
+#: PersonWords.cs
+msgid "Builder"
+msgstr "Құрылысшы"
+
+#: PersonWords.cs
+msgid "Competitor"
+msgstr "Бәсекелес"
+
+#: PersonWords.cs
+msgid "Planner"
+msgstr "Жоспаршы"
+
+#: PersonWords.cs
+msgid "Explorer"
+msgstr "Зерттеуші"
+
+#: PersonWords.cs
+msgid "Guide"
+msgstr "Жетекші"
+
+#: PersonWords.cs
+msgid "Specialist"
+msgstr "Маман"
+
+#: PersonWords.cs
+msgid "No strong preference found"
+msgstr "Күшті қалау табылмады"
+
+#. {0} = f.By, {1} = Date(f.Day)
+#: PersonWords.cs
+msgid "{0}, as of {1}"
+msgstr "{0}, {1} күні"
+
+#: PersonWords.cs
+msgid "Asks who else plays, and for a release clause."
+msgstr "Тағы кім ойнайтынын және босату тармағын сұрайды."
+
+#: PersonWords.cs
+msgid "Wants the starting place in writing."
+msgstr "Негізгі орынды жазбаша қалайды."
+
+#: PersonWords.cs
+msgid "Prefers 24 months or more."
+msgstr "24 ай не одан көп қалайды."
+
+#: PersonWords.cs
+msgid "Prefers 18 months or less."
+msgstr "18 ай не одан аз қалайды."
+
+#: PersonWords.cs
+msgid "Takes on roles for others: IGL, academy."
+msgstr "Басқалар үшін рөл алады: IGL, академия."
+
+#: PersonWords.cs
+msgid "Keeps to their own role. Leads for 90 days at most."
+msgstr "Өз рөлінде қалады. Ең көбі 90 күн басқарады."
+
+#: PersonWords.cs
+msgid "The ordinary rules apply."
+msgstr "Әдеттегі ережелер күшінде."
+
+#. Explanation
+#. {0} = SecondLevel
+#: PersonWords.cs
+msgid "A second word needs a psychologist of level {0}."
+msgstr "Екінші сөзге деңгейі {0} психолог керек."
+
+#. Explanation
+#. {0} = Date(Today + WordDays - DaysPerLevel * level)
+#: PersonWords.cs
+msgid "A second word takes until around {0}."
+msgstr "Екінші сөз шамамен {0} күніне дейін дайын болады."
 
 #: PlanBids.cs
 msgid "Payment plans"
@@ -7990,6 +9784,11 @@ msgstr "Олар үшін құны"
 #: PlanDeals.cs
 msgid "That is at least the {0} they want in cash."
 msgstr "Бұл олардың қолма-қол сұрайтын сомасынан кем емес: {0}."
+
+#. {0} = Deal.Money(month), {1} = Deal.Money(most)
+#: PlanDeals.cs
+msgid "All plans a month with this one: {0}. You can pay at most {1}."
+msgstr "Осы жоспармен бірге барлық жоспар айына: {0}. Ең көбі {1} төлей аласың."
 
 #: PlanDeals.cs
 msgid "Cash"
@@ -8376,6 +10175,15 @@ msgid "No promise"
 msgstr "Уәде жоқ"
 
 #: PlusPlaces.cs
+msgid "no maps yet"
+msgstr "әзірге карта жоқ"
+
+#. {0} = maps.Played, {1} = maps.Of, {2} = missing
+#: PlusPlaces.cs
+msgid "{0} of {1}, {2} short"
+msgstr "{0}/{1}, {2} жетпейді"
+
+#: PlusPlaces.cs
 msgid "a place in the starting five"
 msgstr "негізгі бестіктен орын"
 
@@ -8473,10 +10281,6 @@ msgstr "Операциялық бюджеттен ${0} төлейсің. Бұл 
 msgid "That is one month's wage, or what the lower place would have cost for the months left if that is more."
 msgstr "Бұл – бір айлық жалақы, немесе төменірек орынның қалған айлардағы құны көбірек болса, сол сома."
 
-#: PlusPlaces.cs
-msgid "The operating budget can't pay this."
-msgstr "Операциялық бюджет мұны көтере алмайды."
-
 #: PlusStars.cs
 msgid "Stars choose their club"
 msgstr "Жұлдыздар клубты өзі таңдайды"
@@ -8544,6 +10348,11 @@ msgstr "Quality Plus"
 msgid "Settings"
 msgstr "Баптаулар"
 
+#. Option in the menu
+#: QualityPlus.cs
+msgid "In this career"
+msgstr "Осы мансапта"
+
 #. Explanation
 #: QualityPlus.cs
 msgid "Quality Plus changes how a career plays. Choose the parts you want on their own pages."
@@ -8573,6 +10382,40 @@ msgstr "Саған кім қосылады"
 #: QualityPlus.cs
 msgid "A part you switch off rests, and the game's contracts and wages go on. Bonuses already offered or agreed are still paid, and agreed options to buy go on."
 msgstr "Өшірген бөлігің тоқтап тұрады, ал ойынның келісімшарттары мен жалақылары жалғасады. Ұсынылған не келісілген бонустар бәрібір төленеді, келісілген сатып алу опциондары күшінде қалады."
+
+#. Name of a page in the menu, at most 22 letters
+#: QualityPlus.cs
+msgid "QP World Cup"
+msgstr "QP Әлем кубогы"
+
+#: CupPage.cs QualityPlus.cs
+msgid "Counter-Strike World Cup"
+msgstr "Counter-Strike әлем кубогы"
+
+#. Explanation
+#: QualityPlus.cs
+msgid "National teams play every other January. Your club keeps its players."
+msgstr "Ұлттық командалар екі жылда бір рет, қаңтарда ойнайды. Ойыншылар клубыңда қалады."
+
+#. Option in the menu
+#: CupHome.cs CupPage.cs QualityPlus.cs
+msgid "Nations Masters"
+msgstr "Ұлттар Мастерсі"
+
+#. Explanation under an option
+#: QualityPlus.cs
+msgid "Every year, the eight best countries of the ranking play three days in late November or early December. Needs the World Cup on."
+msgstr "Жыл сайын рейтингтегі үздік сегіз ел қарашаның аяғында не желтоқсанның басында үш күн ойнайды. Әлем кубогы қосулы болуы керек."
+
+#. Option in the menu
+#: QualityPlus.cs
+msgid "Skips don't stop for my national matches"
+msgstr "Өткізіп жіберу ұлттық матчтарымда тоқтамайды"
+
+#. Explanation under an option
+#: QualityPlus.cs
+msgid "Only about skipping days. With this on, a skip goes past your national team's match days and calculates those matches with your game plan. Continue always stops for them. Counts for the World Cup and the Nations Masters."
+msgstr "Тек күндерді өткізіп жіберу туралы. Бұл қосулы болса, өткізіп жіберу ұлттық командаңның матч күндерінен өтіп кетеді және сол матчтарды ойын жоспарыңмен есептейді. «Жалғастыру» оларда әрқашан тоқтайды. Әлем кубогы мен Ұлттар Мастерсіне қатысты."
 
 #: QualityPlus.cs
 msgid "Quality Plus is off until you restart the game, because of an error. Changes to extra terms since your last save are lost."
@@ -8653,6 +10496,21 @@ msgstr "Бүгіннен бастап жаңа келісімшарттарда 
 msgid "Choose the terms you want to offer on the page QP Contracts."
 msgstr "Ұсынғың келетін талаптарды «QP Келісімшарттар» бетінде таңда."
 
+#. Explanation
+#: QualityPlus.cs
+msgid "The World Cup runs every other January. Your club keeps its players."
+msgstr "Әлем кубогы екі жылда бір рет, қаңтарда өтеді. Ойыншылар клубыңда қалады."
+
+#. Explanation
+#: QualityPlus.cs
+msgid "The World Cup will rest in this career."
+msgstr "Бұл мансапта Әлем кубогы күтеді."
+
+#. Explanation
+#: QualityPlus.cs
+msgid "This year's Nations Masters will rest. If it is still off when the squads lock or after the last day, it is cancelled. A national job and results are lost then."
+msgstr "Биылғы Ұлттар Мастерсі күтеді. Құрамдар бекігенде не соңғы күннен кейін де әлі өшірулі болса, ол өткізілмейді. Сонда ұлттық қызмет пен нәтиже жоғалады."
+
 #. Button, at most 28 letters
 #: QualityPlus.cs
 msgid "Switch on"
@@ -8662,6 +10520,1033 @@ msgstr "Қосу"
 #: QualityPlus.cs
 msgid "Switch off"
 msgstr "Өшіру"
+
+#. {0} = cup.Last
+#: CupDuty.cs
+msgid "Nations Masters until {0}"
+msgstr "Ұлттар Мастерсі, соңы: {0}"
+
+#: CupDuty.cs
+msgid "On national duty until 8 January"
+msgstr "Ұлттық міндет: 8 қаңтарға дейін"
+
+#. {0} = (one.First - today).Days
+#: CupLists.cs
+msgid "Starts in 1 day"
+msgid_plural "Starts in {0} days"
+msgstr[0] "Басталуына {0} күн"
+msgstr[1] "Басталуына {0} күн"
+
+#: CupLive.cs
+msgid "The career or World Cup could not be saved. Check the save folder and try again."
+msgstr "Мансапты не Әлем кубогын сақтау мүмкін болмады. Сақтау қалтасын тексеріп, қайтала."
+
+#: CupLive.cs
+msgid "The match can't start now. You can still calculate the result."
+msgstr "Матч қазір басталмайды. Нәтижені сонда да есептеуге болады."
+
+#: CupLive.cs
+msgid "The match has no result. You can play it again or calculate the result."
+msgstr "Матчтың нәтижесі жоқ. Оны қайта ойнауға не нәтижені есептеуге болады."
+
+#: CupLive.cs
+msgid "Saving is blocked because World Cup match data remains. Retry cleanup or restore a career backup from before the match."
+msgstr "Әлем кубогының матч деректері қалғандықтан сақтау бұғатталған. Тазалауды қайтала не матч алдындағы мансап көшірмесін қалпына келтір."
+
+#: CupLive.cs
+msgid "Retry"
+msgstr "Қайталау"
+
+#. Button, at most 28 letters
+#: CupMail.cs International.cs
+msgid "International"
+msgstr "Халықаралық"
+
+#: CupMail.cs
+msgid "Reach the semi-finals"
+msgstr "Жартылай финалға жет"
+
+#: CupMail.cs
+msgid "Reach the quarter-finals"
+msgstr "Ширек финалға жет"
+
+#: CupMail.cs
+msgid "Win a map"
+msgstr "Бір карта жең"
+
+#: CupMail.cs
+msgid "Win a group match"
+msgstr "Топтық матч жең"
+
+#. {0} = name, {1} = cup.First, {2} = cup.Last
+#: CupMail.cs
+msgid "Will you coach {0} at the Nations Masters from {1} to {2}?"
+msgstr "{1}–{2} аралығында Ұлттар Мастерсінде {0} командасын жаттықтырасың ба?"
+
+#. {0} = name, {1} = cup.Year
+#: CupMail.cs
+msgid "Will you coach {0} at the World Cup from 2 to 8 January {1}?"
+msgstr "{1} жылғы 2–8 қаңтарда Әлем кубогында {0} командасын жаттықтырасың ба?"
+
+#. {0} = cup.Lock
+#: CupMail.cs
+msgid "You keep your club job. There is no pay. Please reply before {0}."
+msgstr "Клубтағы жұмысың сақталады. Жалақы жоқ. {0} күніне дейін жауап бер."
+
+#: CupMail.cs
+msgid "You keep your club job. There is no pay. Please reply before 2 January."
+msgstr "Клубтағы жұмысың сақталады. Жалақы жоқ. 2 қаңтарға дейін жауап бер."
+
+#. {0} = name, {1} = cup.Year
+#: CupMail.cs
+msgid "{0} won the {1} Nations Masters."
+msgstr "{0}: {1} Ұлттар Мастерсі чемпионы."
+
+#. {0} = name, {1} = cup.Year
+#: CupMail.cs
+msgid "{0} won the {1} World Cup."
+msgstr "{0} {1} Әлем кубогын алды."
+
+#. {0} = cup.Year
+#: CupMail.cs
+msgid "{0} Nations Masters cancelled"
+msgstr "{0} Ұлттар Мастерсі тоқтатылды"
+
+#. {0} = cup.Year
+#: CupMail.cs
+msgid "{0} World Cup cancelled"
+msgstr "{0} Әлем кубогы тоқтатылды"
+
+#. {0} = cup.DateOf(day)
+#: CupMail.cs
+msgid "Nations Masters, {0}"
+msgstr "Ұлттар Мастерсі, {0}"
+
+#. {0} = cup.DateOf(day)
+#: CupMail.cs
+msgid "World Cup, {0}"
+msgstr "Әлем кубогы, {0}"
+
+#. {0} = names
+#: CupMail.cs
+msgid "Today's Nations Masters winners were {0}."
+msgstr "Бүгінгі Ұлттар Мастерсінің жеңімпаздары: {0}."
+
+#. {0} = names
+#: CupMail.cs
+msgid "Today's World Cup winners were {0}."
+msgstr "Бүгінгі Әлем кубогының жеңімпаздары: {0}."
+
+#: CupMail.cs
+msgid "The squads are locked."
+msgstr "Құрамдар бекітілді."
+
+#: CupMail.cs CupOverview.cs
+msgid "Day off"
+msgstr "Демалыс күні"
+
+#. {0} = name
+#: CupMail.cs
+msgid "Nations Masters offer from {0}"
+msgstr "Ұлттар Мастерсі ұсынысы: {0}"
+
+#. {0} = name
+#: CupMail.cs
+msgid "World Cup offer from {0}"
+msgstr "Әлем кубогы ұсынысы: {0}"
+
+#. {0} = Goal(cup.Goal)
+#. {0} = CupMail.Goal(cup.Goal)
+#: CupMail.cs CupMatchDay.cs International.cs
+msgid "Target: {0}."
+msgstr "Мақсат: {0}."
+
+#. {0} = string.Join(", ", team.Five.Select(p => NickOf(p.Id)))
+#: CupMail.cs
+msgid "Provisional five: {0}."
+msgstr "Уақытша бестік: {0}."
+
+#. {0} = name
+#: CupMail.cs International.cs
+msgid "{0} Esports Federation"
+msgstr "{0} киберспорт федерациясы"
+
+#: CupMail.cs CupTournaments.cs International.cs
+msgid "National teams"
+msgstr "Ұлттық командалар"
+
+#. {0} = NameOf(final.One), {1} = CupOverview.ScoreOf(final), {2} = NameOf(final.Two)
+#: CupMail.cs
+msgid "Final: {0} {1} {2}."
+msgstr "Финал: {0} {1} {2}."
+
+#. {0} = NickOf(cup.Mvp)
+#. {0} = NickOf(map.Mvp)
+#: CupMail.cs CupMatch.cs CupOverview.cs CupRanking.cs
+msgid "MVP: {0}"
+msgstr "MVP: {0}"
+
+#. {0} = NameOf(g.One.Country), {1} = NameOf(g.Two.Country)
+#: CupMail.cs
+msgid "{0} v {1}"
+msgstr "{0}–{1}"
+
+#. {0} = string.Join(", ", pairs)
+#: CupMail.cs
+msgid "Tomorrow's quarter-finals: {0}."
+msgstr "Ертеңгі ширек финалдар: {0}."
+
+#. {0} = lost
+#: CupMail.cs
+msgid "Out: {0}."
+msgstr "Ұтылды: {0}."
+
+#. {0} = NickOf(best.Id), {1} = NameOf(best.Country), {2} = best.Rating
+#: CupMail.cs
+msgid "Star: {0} ({1}), rating {2}."
+msgstr "Жұлдыз: {0} ({1}), рейтинг {2}"
+
+#. {0} = NickOf(p.Id), {1} = p.Kills, {2} = p.Deaths, {3} = p.Rating
+#: CupMail.cs
+msgid "{0} {1}/{2}, rating {3}"
+msgstr "{0} {1}/{2}, рейтинг {3}"
+
+#. {0} = string.Join(" · ", ours)
+#: CupMail.cs
+msgid "Your club: {0}."
+msgstr "Сенің клубың: {0}."
+
+#. {0} = friends
+#. {0} = string.Join(", ", friends)
+#: CupMail.cs WorldCup.cs
+msgid "Playing together helped {0}."
+msgstr "Бірге ойнау көмектесті: {0}."
+
+#. {0} = CupPage.NameOf(match.Loser)
+#: CupMatch.cs
+msgid "{0} left the match and lost the whole series with a technical loss."
+msgstr "{0} матчтан кетіп, бүкіл серияда техникалық жеңіліске ұшырады."
+
+#: CupMatch.cs
+msgid "No map was played. A country that can't field five players loses, and if neither can, the higher seed goes through."
+msgstr "Карта ойналмады. Бес ойыншы шығара алмаған ел ұтылады, ал екеуі де алмаса, жеребедегі орны жоғарысы өтеді."
+
+#: CupMatch.cs
+msgid "These figures are for the whole Nations Masters. Those of single maps are only kept until it is over."
+msgstr "Бұл сандар бүкіл Ұлттар Мастерсі үшін. Жеке карта сандары ол біткенше ғана сақталады."
+
+#: CupMatch.cs
+msgid "These figures are for the whole World Cup. Those of single maps are only kept until it is over."
+msgstr "Бұл сандар бүкіл Әлем кубогы үшін. Жеке карта сандары ол біткенше ғана сақталады."
+
+#: CupMatch.cs TacticResults.cs
+msgid "All maps"
+msgstr "Барлық карта"
+
+#: CupMatch.cs
+msgid "K–D"
+msgstr "K–D"
+
+#: CupMatch.cs
+msgid "Assists"
+msgstr "Ассист"
+
+#: CupMatchDay.cs CupPopup.cs
+msgid "One map"
+msgstr "Бір карта"
+
+#: CupMatchDay.cs CupPopup.cs
+msgid "Best of three"
+msgstr "Үштің үздігі"
+
+#: CupMatchDay.cs International.cs
+msgid "Offer declined."
+msgstr "Ұсыныс қабылданбады."
+
+#. Button, at most 28 letters
+#: CupMatchDay.cs CupPopup.cs
+msgid "Watch and coach"
+msgstr "Көру және жаттықтыру"
+
+#. Button, at most 28 letters
+#: CupMatchDay.cs CupPopup.cs
+msgid "Calculate the result"
+msgstr "Нәтижені есепте"
+
+#: CupMatchDay.cs International.cs
+msgid "You have no national match coming up."
+msgstr "Алда ұлттық матчың жоқ."
+
+#. {0} = NameOf(cup.Coach), {1} = cup.Lock
+#: CupMatchDay.cs
+msgid "You coach {0}. The squads lock on {1}."
+msgstr "Жаттықтырасың: {0}. Құрамдар {1} күні бекітіледі."
+
+#: CupMatchDay.cs
+msgid "Your Nations Masters is over."
+msgstr "Сен үшін Ұлттар Мастерсі бітті."
+
+#. {0} = NameOf(cup.Coach)
+#: CupMatchDay.cs
+msgid "You coach {0}. The draw is on 2 January."
+msgstr "Жаттықтырасың: {0}. Жеребе 2 қаңтарда."
+
+#: CupMatchDay.cs
+msgid "Your World Cup is over."
+msgstr "Әлем кубогың бітті."
+
+#: CupMatchDay.cs CupPage.cs CupPopup.cs International.cs WorldCup.cs
+msgid "Match day"
+msgstr "Матч күні"
+
+#: CupMatchDay.cs
+msgid "Map training at squad lock"
+msgstr "Карта жаттығуы: құрам бекіту"
+
+#: CupMatchDay.cs
+msgid "National team game plan"
+msgstr "Ұлттық ойын жоспары"
+
+#: CupMatchDay.cs
+msgid "Your club's tactics stay as they are."
+msgstr "Клубыңның тактикасы өзгермейді."
+
+#: CupMatchDay.cs ScoutWishes.cs
+msgid "In-game leader"
+msgstr "IGL"
+
+#: CupMatchDay.cs
+msgid "Automatic"
+msgstr "Автоматты"
+
+#: CupMatchDay.cs
+msgid "Map bans"
+msgstr "Карта баны"
+
+#: CupMatchDay.cs
+msgid "Map picks"
+msgstr "Карта таңдауы"
+
+#: CupMatchDay.cs
+msgid "Balanced"
+msgstr "Теңгерімді"
+
+#: CupMatchDay.cs
+msgid "Cautious"
+msgstr "Сақ"
+
+#: CupMatchDay.cs
+msgid "Aggressive"
+msgstr "Шабуылшыл"
+
+#: CupMatchDay.cs
+msgid "Watch one match. The others are calculated when it ends."
+msgstr "Бір матчты көр. Қалғаны ол біткенде есептеледі."
+
+#. Button, at most 28 letters
+#: CupMatchDay.cs
+msgid "Watch"
+msgstr "Көру"
+
+#. Button, at most 28 letters
+#: CupMatchDay.cs
+msgid "Calculate all results"
+msgstr "Барлық нәтижені есепте"
+
+#. {0} = year
+#: CupOverview.cs
+msgid "2–8 January {0}     /     Every two years     /     No prize money"
+msgstr "{0} жылғы 2–8 қаңтар     /     Екі жылда бір     /     Жүлде ақшасы жоқ"
+
+#. {0} = cup.First, {1} = cup.Last
+#: CupOverview.cs
+msgid "{0} to {1}     /     Every year     /     No prize money"
+msgstr "{0}–{1}     /     Жыл сайын     /     Жүлде ақшасы жоқ"
+
+#. {0} = year
+#: CupOverview.cs
+msgid "Late November or early December {0}     /     Every year     /     No prize money"
+msgstr "{0} жылғы қараша соңы немесе желтоқсан басы     /     Жыл сайын     /     Жүлде ақшасы жоқ"
+
+#. {0} = cup.Year
+#: CupOverview.cs
+msgid "The {0} Nations Masters is cancelled. Fewer than eight countries could field five players."
+msgstr "{0} Ұлттар Мастерсі тоқтатылды. Бес ойыншы шығара алған ел сегізден аз болды."
+
+#. {0} = cup.Year
+#: CupOverview.cs
+msgid "There was no {0} Nations Masters, because the club tournaments left no three free days in late November or early December."
+msgstr "{0} Ұлттар Мастерсі болған жоқ, өйткені клуб турнирлері қараша соңы мен желтоқсан басында үш бос күн қалдырмады."
+
+#. {0} = cup.Year
+#: CupOverview.cs
+msgid "There was no {0} Nations Masters, because the club tournaments had no dates yet."
+msgstr "{0} Ұлттар Мастерсі болған жоқ, өйткені клуб турнирлерінің күні әлі белгісіз еді."
+
+#. {0} = cup.Year
+#: CupOverview.cs
+msgid "There was no {0} Nations Masters. It was off when the squads locked, or it couldn't be finished."
+msgstr "{0} Ұлттар Мастерсі болған жоқ. Құрамдар бекітілгенде ол өшірулі еді, не оны аяқтау мүмкін болмады."
+
+#. {0} = cup.Year
+#: CupOverview.cs
+msgid "The {0} World Cup is cancelled. Fewer than 16 countries could field five players."
+msgstr "{0} Әлем кубогы тоқтатылды. Бес ойыншы шығара алған ел 16-дан аз болды."
+
+#. {0} = cup.Year
+#: CupOverview.cs
+msgid "There was no {0} World Cup, because a club tournament needed the same days."
+msgstr "{0} Әлем кубогы болған жоқ, өйткені клуб турниріне сол күндер керек болды."
+
+#. {0} = cup.Year
+#: CupOverview.cs
+msgid "There was no {0} World Cup, because the club tournaments had no dates yet."
+msgstr "{0} Әлем кубогы болған жоқ, өйткені клуб турнирлерінің күні әлі белгісіз еді."
+
+#. {0} = cup.Year
+#: CupOverview.cs
+msgid "There was no {0} World Cup. It was off on 2 January, or it couldn't be finished."
+msgstr "{0} Әлем кубогы болған жоқ. 2 қаңтарда ол өшірулі еді, не оны аяқтау мүмкін болмады."
+
+#: CupOverview.cs
+msgid "In the Nations Masters as of today"
+msgstr "Бүгінгі жағдаймен Ұлттар Мастерсінде"
+
+#: CupOverview.cs
+msgid "In the World Cup as of today"
+msgstr "Бүгінгі жағдаймен Әлем кубогында"
+
+#: CupOverview.cs CupRanking.cs CupSquadTab.cs International.cs
+msgid "No country can field five players."
+msgstr "Бес ойыншы шығаратын ел жоқ."
+
+#. {0} = teams.Count
+#: CupOverview.cs
+msgid "Only {0} countries can field five players now. The Nations Masters needs eight."
+msgstr "Қазір тек {0} ел бес ойыншы шығара алады. Ұлттар Мастерсіне сегіз ел керек."
+
+#: CupOverview.cs
+msgid "Transfers, ratings and injuries can still change this. The squads lock the day before the first match."
+msgstr "Трансферлер, рейтингтер және жарақаттар мұны әлі өзгерте алады. Құрамдар бірінші матчтан бір күн бұрын бекітіледі."
+
+#. {0} = teams.Count
+#: CupOverview.cs
+msgid "Only {0} countries can field five players now. The World Cup needs 16."
+msgstr "Қазір тек {0} ел бес ойыншы шығара алады. Әлем кубогына 16 ел керек."
+
+#: CupOverview.cs
+msgid "Transfers, ratings and injuries can still change this. The squads lock on 2 January."
+msgstr "Трансферлер, рейтингтер және жарақаттар мұны әлі өзгерте алады. Құрамдар 2 қаңтарда бекітіледі."
+
+#: CupOverview.cs
+msgid "What happens when"
+msgstr "Қашан не болады"
+
+#: CupOverview.cs
+msgid "1 November"
+msgstr "1 қараша"
+
+#: CupOverview.cs
+msgid "The dates are set and job offers go out"
+msgstr "Күндер белгіленіп, жұмыс ұсыныстары шығады."
+
+#: CupOverview.cs
+msgid "Day before"
+msgstr "Алдындағы күн"
+
+#: CupOverview.cs
+msgid "Squads lock"
+msgstr "Құрам бекітіледі"
+
+#: CupOverview.cs
+msgid "First day"
+msgstr "Бірінші күн"
+
+#: CupOverview.cs
+msgid "Quarter-finals, best of three"
+msgstr "Ширек финал, үштің үздігі"
+
+#: CupOverview.cs
+msgid "Second day"
+msgstr "Екінші күн"
+
+#: CupOverview.cs
+msgid "Semi-finals, best of three"
+msgstr "Жартылай финал, үштің үздігі"
+
+#: CupOverview.cs
+msgid "Third day"
+msgstr "Үшінші күн"
+
+#: CupOverview.cs
+msgid "Final, best of three"
+msgstr "Финал, үштің үздігі"
+
+#: CupOverview.cs
+msgid "Squads lock and the groups are drawn"
+msgstr "Құрамдар бекітіліп, топтар жеребеленеді."
+
+#: CupOverview.cs
+msgid "2–4 January"
+msgstr "2–4 қаңтар"
+
+#: CupOverview.cs
+msgid "Group stage, one map a match"
+msgstr "Топтық кезең, матчқа бір карта"
+
+#: CupOverview.cs
+msgid "Knockout stage"
+msgstr "Плей-офф кезеңі"
+
+#. {0} = GroupName(p.Item1)
+#: CupOverview.cs
+msgid "1st in {0}"
+msgstr "{0}: 1-орын"
+
+#. {0} = GroupName(p.Item2)
+#: CupOverview.cs
+msgid "2nd in {0}"
+msgstr "{0}: 2-орын"
+
+#: CupOverview.cs
+msgid "Quarter-final winner"
+msgstr "Ширек финал жеңгені"
+
+#: CupOverview.cs
+msgid "Semi-final winner"
+msgstr "Жартылай финал жеңгені"
+
+#. {0} = letter
+#: CupOverview.cs
+msgid "Group {0}"
+msgstr "{0} тобы"
+
+#: CupOverview.cs
+msgid "Quarter-final"
+msgstr "Ширек финал"
+
+#: CupOverview.cs
+msgid "Semi-final"
+msgstr "Жартылай финал"
+
+#: CupOverview.cs CupTournaments.cs
+msgid "Final"
+msgstr "Финал"
+
+#: CupOverview.cs
+msgid "W"
+msgstr "Ж"
+
+#: CupOverview.cs
+msgid "L"
+msgstr "Ұ"
+
+#. {0} = date, {1} = NameOf(one.Country), {2} = NameOf(two.Country)
+#: CupOverview.cs
+msgid "{0}: {1} against {2}. Click for the figures."
+msgstr "{0}: {1} – {2}. Сандарды көру үшін бас."
+
+#. {0} = date, {1} = NameOf(one.Country), {2} = NameOf(two.Country)
+#: CupOverview.cs
+msgid "{0}: {1} against {2}"
+msgstr "{0}: {1} – {2}"
+
+#: CupOverview.cs
+msgid "No match"
+msgstr "Матч жоқ"
+
+#: CupOverview.cs CupRanking.cs
+msgid "Quarter-finals"
+msgstr "Ширек финал"
+
+#: CupOverview.cs CupRanking.cs
+msgid "Semi-finals"
+msgstr "Жартылай финал"
+
+#: CupOverview.cs
+msgid "Through"
+msgstr "Өтті"
+
+#: CupOverview.cs
+msgid "Nations Masters champions"
+msgstr "Ұлттар Мастерсі чемпиондары"
+
+#: CupOverview.cs
+msgid "World champions"
+msgstr "Әлем чемпиондары"
+
+#. Explanation
+#: CupPage.cs International.cs
+msgid "There is no World Cup in this career now. You can switch it on in the settings of Quality Plus."
+msgstr "Бұл мансапта қазір Әлем кубогы жоқ. Оны Quality Plus баптауларында қосуға болады."
+
+#: CupPage.cs StatisticsPage.cs TeamPage.cs TrainingPage.cs
+msgid "Overview"
+msgstr "Шолу"
+
+#: CupPage.cs CupRoad.cs
+msgid "Road to the Cup"
+msgstr "Әлем кубогына жол"
+
+#: CupPage.cs
+msgid "Ranking and history"
+msgstr "Рейтинг және тарих"
+
+#: CupPage.cs
+msgid "Unknown player"
+msgstr "Белгісіз ойыншы"
+
+#. {0} = NameOf(cup.Coach)
+#: CupPopup.cs
+msgid "{0} plays in the Nations Masters today."
+msgstr "{0} бүгін Ұлттар Мастерсінде ойнайды."
+
+#. {0} = NameOf(cup.Coach)
+#: CupPopup.cs
+msgid "{0} plays in the World Cup today."
+msgstr "{0} бүгін Әлем кубогында ойнайды."
+
+#: CupPopup.cs
+msgid "No earlier matches at this event."
+msgstr "Бұл турнирде бұрын матч болған жоқ."
+
+#: CupRanking.cs
+msgid "International ranking"
+msgstr "Халықаралық рейтинг"
+
+#: CupRanking.cs International.cs
+msgid "As of today"
+msgstr "Бүгінгі жағдай"
+
+#. {0} = next.Year
+#: CupRanking.cs
+msgid "Before the {0} Nations Masters"
+msgstr "{0} Ұлттар Мастерсіне дейін"
+
+#. {0} = next.Year
+#: CupRanking.cs
+msgid "Before the {0} World Cup"
+msgstr "{0} Әлем кубогына дейін"
+
+#: CupRanking.cs
+msgid "Past winners"
+msgstr "Өткен жеңімпаздар"
+
+#: CupRanking.cs
+msgid "Your record as national manager"
+msgstr "Ұлттық жаттықтырушы есебің"
+
+#: CupRanking.cs International.cs
+msgid "Pos."
+msgstr "Орын"
+
+#: CupRanking.cs International.cs
+msgid "Last World Cup"
+msgstr "Соңғы Әлем кубогы"
+
+#: CupRanking.cs
+msgid "Last Masters"
+msgstr "Соңғы Мастерс"
+
+#: CupRanking.cs
+msgid "Winners"
+msgstr "Жеңімпаздар"
+
+#: CupRanking.cs
+msgid "Runners-up"
+msgstr "Екінші орын"
+
+#: CupRanking.cs
+msgid "Group stage"
+msgstr "Топтық кезең"
+
+#: CupRanking.cs
+msgid "Nothing has been played yet."
+msgstr "Әзірге ештеңе ойналмады."
+
+#: CupRanking.cs International.cs
+msgid "There hasn't been a World Cup yet."
+msgstr "Әзірге Әлем кубогы болған жоқ."
+
+#: CupRanking.cs
+msgid "Masters"
+msgstr "Мастерс"
+
+#: CupRanking.cs
+msgid "Not played"
+msgstr "Ойналмады"
+
+#. {0} = NickOf(cup.Mvp), {1} = figures.Rating
+#: CupRanking.cs
+msgid "MVP: {0}, rating {1}"
+msgstr "MVP: {0}, рейтинг {1}"
+
+#. {0} = NameOfPlace(Reached(best, best.Coach)), {1} = NameOf(best.Coach), {2} = best.Year
+#: CupRanking.cs
+msgid "{0}, {1}, Masters {2}"
+msgstr "{0}, {1}, Мастерс {2}"
+
+#: CupRanking.cs
+msgid "World Cups / Masters coached"
+msgstr "Жаттықтырған кубок / Мастерс"
+
+#: CupRanking.cs
+msgid "World Cups coached"
+msgstr "Жаттықтырған кубок"
+
+#: CupRanking.cs International.cs
+msgid "Best result"
+msgstr "Үздік нәтиже"
+
+#: CupRanking.cs
+msgid "Matches won and lost"
+msgstr "Жеңіс пен ұтылыс"
+
+#: CupRanking.cs
+msgid "Targets met"
+msgstr "Мақсат орындалды"
+
+#: CupRanking.cs
+msgid "You coach now"
+msgstr "Қазіргі командаң"
+
+#: CupRanking.cs CupRoad.cs
+msgid "No country"
+msgstr "Ел жоқ"
+
+#: CupRanking.cs
+msgid "Next World Cup"
+msgstr "Келесі Әлем кубогы"
+
+#. {0} = YearOf(CupEvent.WorldCup)
+#: CupRanking.cs
+msgid "2–8 January {0}"
+msgstr "{0} ж. 2–8 қаңтар"
+
+#: CupRanking.cs
+msgid "Next Nations Masters"
+msgstr "Келесі Ұлттар Мастерсі"
+
+#. {0} = YearOf(CupEvent.Masters)
+#: CupRanking.cs
+msgid "End of {0}"
+msgstr "{0} соңы"
+
+#: CupRoad.cs
+msgid "Road to the Masters"
+msgstr "Ұлттар Мастерсіне жол"
+
+#: CupRoad.cs
+msgid "The squads are locked. Countries outside the Masters are as of today."
+msgstr "Құрамдар бекітілді. Ұлттар Мастерсіне кірмейтін елдер бүгінгі жағдай бойынша."
+
+#: CupRoad.cs
+msgid "The squads are locked. Countries outside the Cup are as of today."
+msgstr "Құрамдар бекітілді. Әлем кубогына кірмейтін елдер бүгінгі жағдай бойынша."
+
+#: CupRoad.cs
+msgid "As of today. The dates are set on 1 November."
+msgstr "Бүгінгі жағдай. Күндер 1 қарашада белгіленеді."
+
+#. {0} = on
+#: CupRoad.cs
+msgid "As of today. The squads lock on {0}."
+msgstr "Бүгінгі жағдай. Құрамдар {0} күні бекітіледі."
+
+#: CupRoad.cs
+msgid "The best eight of the ranking that can field five get in. Results count in full for two years and fade over the next four. If points are equal, the stronger five is ahead."
+msgstr "Бес ойыншы шығара алатындардың рейтингтегі үздік сегізі кіреді. Нәтиже екі жыл толық саналады да, келесі төрт жылда сөнеді. Ұпай тең болса, күштірек бестік алда."
+
+#: CupRoad.cs
+msgid "The eight strongest fives get in, because no country has ranking points yet."
+msgstr "Әзірге еш елде рейтинг ұпайы жоқ, сондықтан ең күшті сегіз бестік кіреді."
+
+#: CupRoad.cs
+msgid "The 16 strongest fives get in, and ranking points decide the seeds. Results count in full for two years and fade over the next four. If points are equal, the stronger five is ahead."
+msgstr "Ең күшті 16 бестік кіреді, жеребедегі орынды рейтинг ұпайы белгілейді. Нәтиже екі жыл толық саналады да, келесі төрт жылда сөнеді. Ұпай тең болса, күштірек бестік алда."
+
+#: CupRoad.cs
+msgid "The 16 strongest fives get in. No country has ranking points yet, so their strength also decides the seeds."
+msgstr "Ең күшті 16 бестік кіреді. Әзірге еш елде рейтинг ұпайы жоқ, сондықтан жеребедегі орынды да олардың күші белгілейді."
+
+#: CupRoad.cs
+msgid "Seed"
+msgstr "Жеребе орны"
+
+#: CupRoad.cs
+msgid "Can field five"
+msgstr "Бестік шығара алады"
+
+#: CupRoad.cs
+msgid "Five together"
+msgstr "Бес ойыншы бірге"
+
+#: CupRoad.cs
+msgid "Not among the best eight"
+msgstr "Үздік сегіздің ішінде емес"
+
+#: CupRoad.cs
+msgid "Not among the 16 strongest"
+msgstr "16 мықтының ішінде емес"
+
+#: CupRoad.cs
+msgid "One player short"
+msgstr "Бір ойыншы кем"
+
+#: CupRoad.cs
+msgid "Two or more short"
+msgstr "Екі не көп ойыншы кем"
+
+#: CupRoad.cs
+msgid "Too many from one club"
+msgstr "Бір клубтан шамадан көп"
+
+#. {0} = can, {1} = away
+#: CupRoad.cs
+msgid "{0} can play, 1 is injured or ill"
+msgid_plural "{0} can play, {1} are injured or ill"
+msgstr[0] "{0} ойнай алады, {1} жаралы не ауру"
+msgstr[1] "{0} ойнай алады, {1} жаралы не ауру"
+
+#. {0} = can
+#: CupRoad.cs
+msgid "1 can play"
+msgid_plural "{0} can play"
+msgstr[0] "{0} ойнай алады"
+msgstr[1] "{0} ойнай алады"
+
+#: CupSquadTab.cs
+msgid "Nations Masters squad"
+msgstr "Ұлттар Мастерсі құрамы"
+
+#: CupSquadTab.cs
+msgid "World Cup squad"
+msgstr "Әлем кубогы құрамы"
+
+#. {0} = year
+#: CupSquadTab.cs
+msgid "Locked for the {0} Nations Masters     /     Up to three players per club"
+msgstr "{0} Ұлттар Мастерсі үшін бекітілді     /     Бір клубтан үш ойыншыға дейін"
+
+#. {0} = year
+#: CupSquadTab.cs
+msgid "Locked for the {0} World Cup     /     Up to three players per club"
+msgstr "{0} Әлем кубогы үшін бекітілді     /     Бір клубтан үш ойыншыға дейін"
+
+#: CupSquadTab.cs
+msgid "As of today     /     Up to three players per club"
+msgstr "Бүгінгі жағдай     /     Бір клубтан үш ойыншыға дейін"
+
+#. {0} = RankedOn(ev)
+#: CupSquadTab.cs
+msgid "Provisional until {0}     /     Up to three players per club"
+msgstr "{0} күніне дейін уақытша     /     Бір клубтан үш ойыншыға дейін"
+
+#: CupSquadTab.cs
+msgid "Ability"
+msgstr "Қабілет"
+
+#. {0} = NameOf(team.Country)
+#: CupSquadTab.cs
+msgid "{0} can't field five players now."
+msgstr "{0} қазір бес ойыншы шығара алмайды."
+
+#: CupSquadTab.cs
+msgid "Rivals won't share a team. Choose who stays, or the stronger five plays."
+msgstr "Бақталастар бір командада ойнамайды. Кім қалатынын таңда, әйтпесе мықтырақ бестік ойнайды."
+
+#: CupSquadTab.cs
+msgid "Friends play better together. Rivals won't share a team."
+msgstr "Достар бірге жақсырақ ойнайды. Бақталастар бір командада ойнамайды."
+
+#: CupSquadTab.cs
+msgid "No other players available."
+msgstr "Қолжетімді басқа ойыншы жоқ."
+
+#. Button, at most 28 letters
+#: CupSquadTab.cs
+msgid "Swap"
+msgstr "Ауыстыру"
+
+#. {0} = NickOf(player.Id), {1} = NickOf(player.Rival)
+#: CupSquadTab.cs
+msgid "{0} plays, and {1} stays out"
+msgstr "{0} ойнайды, {1} сыртта қалады"
+
+#: CupSquadTab.cs
+msgid "Would be the fourth from one club"
+msgstr "Бір клубтан төртінші болар еді"
+
+#. {0} = NickOf(player.Rival)
+#: CupSquadTab.cs
+msgid "Won't play with {0}"
+msgstr "Бірге ойнамайды: {0}"
+
+#: CupSquadTab.cs
+msgid "Injured or ill"
+msgstr "Жаралы не ауру"
+
+#: CupSquadTab.cs
+msgid "Doesn't want to play this time"
+msgstr "Бұл жолы ойнағысы келмейді"
+
+#: CupSquadTab.cs
+msgid "There aren't five who can play together"
+msgstr "Бірге ойнай алатын бес ойыншы жоқ."
+
+#. {0} = NickOf(keep)
+#: CupSquadTab.cs
+msgid "Out because you chose {0}"
+msgstr "Сыртта: {0} таңдалғандықтан"
+
+#: CupSquadTab.cs
+msgid "Rated the same as the last of the five"
+msgstr "Бестіктің соңғысымен рейтинг бірдей"
+
+#: CupSquadTab.cs
+msgid "Rated the same, but two friends go first"
+msgstr "Рейтинг бірдей, бірақ екі дос алға өтеді"
+
+#: CupSquadTab.cs
+msgid "Rated lower"
+msgstr "Рейтингі төмен"
+
+#: CupSquadTab.cs
+msgid "This can't be changed any more."
+msgstr "Мұны енді өзгертуге болмайды."
+
+#: CupTournaments.cs
+msgid "Nov/Dec"
+msgstr "Қар./желт."
+
+#: CupTournaments.cs
+msgid "Start"
+msgstr "Басталуы"
+
+#: International.cs
+msgid "Next match"
+msgstr "Келесі матч"
+
+#: International.cs
+msgid "vs"
+msgstr "vs"
+
+#. {0} = place
+#: International.cs
+msgid "World ranking {0}"
+msgstr "Әлемдік рейтинг {0}"
+
+#: International.cs
+msgid "Your squad"
+msgstr "Сенің құрамың"
+
+#: International.cs
+msgid "Open squad"
+msgstr "Құрамды ашу"
+
+#: International.cs
+msgid "National event"
+msgstr "Ұлттық турнир"
+
+#: International.cs
+msgid "Next national event"
+msgstr "Келесі ұлттық турнир"
+
+#: International.cs
+msgid "The dates are set on 1 November."
+msgstr "Күндер 1 қарашада белгіленеді."
+
+#: International.cs
+msgid "Who takes part"
+msgstr "Кім қатысады"
+
+#: International.cs
+msgid "8 countries, by world ranking"
+msgstr "8 ел, әлемдік рейтинг бойынша"
+
+#: International.cs
+msgid "The 16 strongest fives"
+msgstr "Ең мықты 16 бестік"
+
+#: International.cs
+msgid "You coach no country"
+msgstr "Жаттықтыратын елің жоқ"
+
+#: International.cs
+msgid "Offers arrive by mail before an event"
+msgstr "Ұсыныстар турнир алдында хат арқылы келеді."
+
+#: International.cs
+msgid "Federations can invite you in November for the Nations Masters and in December before a World Cup. You keep your club job."
+msgstr "Федерациялар сені қарашада Ұлттар Мастерсі үшін және желтоқсанда Әлем кубогының алдында шақыра алады. Клубтағы жұмысың сақталады."
+
+#: International.cs
+msgid "A federation can invite you in December before a World Cup. You keep your club job."
+msgstr "Федерация сені желтоқсанда Әлем кубогының алдында шақыра алады. Клубтағы жұмысың сақталады."
+
+#: International.cs
+msgid "National events"
+msgstr "Ұлттық турнирлер"
+
+#: International.cs
+msgid "Finished"
+msgstr "Аяқталған"
+
+#: International.cs
+msgid "Running"
+msgstr "Жүріп жатыр"
+
+#: International.cs
+msgid "Upcoming"
+msgstr "Алдағы"
+
+#. {0} = one.Year
+#: International.cs
+msgid "Nov/Dec {0}"
+msgstr "Қар/жел {0}"
+
+#: International.cs
+msgid "8 countries   /   Every year"
+msgstr "8 ел   /   Жыл сайын"
+
+#: International.cs
+msgid "16 countries   /   Every two years"
+msgstr "16 ел   /   Екі жыл сайын"
+
+#. Button, at most 28 letters
+#: International.cs
+msgid "Details"
+msgstr "Толығырақ"
+
+#: International.cs
+msgid "Open full ranking"
+msgstr "Толық рейтингті ашу"
+
+#: International.cs
+msgid "Past World Cup winners"
+msgstr "Өткен кубок жеңімпаздары"
+
+#: WorldCup.cs
+msgid "World Cup results are missing from this save. The Cup is paused. Restore a career backup with matching results and mail."
+msgstr "Бұл сақтауда Әлем кубогының нәтижесі жоқ. Кубок тоқтап тұр. Сәйкес нәтижесі мен хаты бар мансап көшірмесін қалпына келтір."
+
+#: WorldCup.cs
+msgid "The match could not be played. Try again."
+msgstr "Матч ойнатылмады. Қайталап көр."
+
+#: WorldCup.cs
+msgid "Something went wrong with today's national match. Press Continue again to go on without it, or restore a backup."
+msgstr "Бүгінгі ұлттық матчта бірдеңе дұрыс болмады. Онсыз өту үшін «Жалғастыру» батырмасын қайта бас немесе сақтық көшірмені қалпына келтір."
+
+#. {0} = cup.Year, {1} = CupBook.Following(cup.Event, Today)
+#: WorldCup.cs
+msgid "The {0} Nations Masters will not go ahead. The next one is in {1}."
+msgstr "{0} жылғы Ұлттар Мастерсі өтпейді. Келесісі: {1}."
+
+#. {0} = cup.Year, {1} = CupBook.Next(Today)
+#: WorldCup.cs
+msgid "The {0} World Cup will not go ahead. The next one is in {1}."
+msgstr "{0} жылғы Әлем кубогы өтпейді. Келесісі: {1}."
 
 #: PreMatchCard.cs
 msgid "Not scouted"
@@ -8680,6 +11565,14 @@ msgid "1 more map is not scouted"
 msgid_plural "{0} more maps are not scouted"
 msgstr[0] "Тағы {0} картада скаутинг жоқ"
 msgstr[1] "Тағы {0} картада скаутинг жоқ"
+
+#: Roster.cs
+msgid "In the first team"
+msgstr "Негізгі құрамда"
+
+#: Roster.cs
+msgid "In the academy"
+msgstr "Академияда"
 
 #. Explanation
 #: Roster.cs
@@ -8721,6 +11614,12 @@ msgstr "Барлығын көрсету: {0}"
 msgid "A bar that fades out has a start or end that isn't known or was before the career, and a paler bar comes from the monthly line-ups, so it is only right to the month."
 msgstr "Шеті солғындайтын жолақтың басы немесе соңы белгісіз немесе мансапқа дейін болған. Бозғылт жолақ ай сайынғы құрамдардан алынған, сондықтан оның дәлдігі бір айға дейін ғана."
 
+#. Explanation
+#. {0} = since
+#: Roster.cs
+msgid "The game doesn't note moves between a team and its academy. Quality notes them from {0} on."
+msgstr "Ойын команда мен оның академиясы арасындағы ауысуды жазбайды. Quality оларды {0} күнінен бастап жазады."
+
 #: Roster.cs
 msgid "From:"
 msgstr "Басы:"
@@ -8753,15 +11652,26 @@ msgstr "кемінде {0}"
 msgid "In the five: {0}"
 msgstr "Бестікте: {0}"
 
-#. {0} = bench
-#: Roster.cs
-msgid "On the bench: {0}"
-msgstr "Қосалқы құрамда: {0}"
-
 #. {0} = unknown
 #: Roster.cs
 msgid "Not known: {0}"
 msgstr "Белгісіз: {0}"
+
+#: Roster.cs
+msgid "Came from the first team"
+msgstr "Негізгі құрамнан келді"
+
+#: Roster.cs
+msgid "Came from the academy"
+msgstr "Академиядан келді"
+
+#: Roster.cs
+msgid "Moved to the first team"
+msgstr "Негізгі құрамға ауысты"
+
+#: Roster.cs
+msgid "Moved to the academy"
+msgstr "Академияға ауысты"
 
 #. {0} = club
 #: Roster.cs
@@ -8887,10 +11797,6 @@ msgid "Middle East and North Africa (MENA)"
 msgstr "Таяу Шығыс және Солтүстік Африка (MENA)"
 
 #: ScoutWishes.cs
-msgid "In-game leader"
-msgstr "IGL"
-
-#: ScoutWishes.cs
 msgid "Sniper"
 msgstr "Sniper"
 
@@ -8938,6 +11844,16 @@ msgstr "Рөлдер. Біреуі сай келсе жеткілікті. Ба�
 #: ShopShortcuts.cs
 msgid "Shop"
 msgstr "Дүкен"
+
+#. Option in the menu
+#: ShopShortcuts.cs
+msgid "Turn off the shop"
+msgstr "Дүкенді өшіру"
+
+#. Explanation under an option
+#: ShopShortcuts.cs
+msgid "Nothing to buy and no requests for gear or a better office. Your gear adds nothing while this is on, but you keep all of it."
+msgstr "Сатып алатын зат жоқ және жабдыққа не жақсырақ кеңсеге сұрау жоқ. Бұл қосулы кезде жабдығың ештеңе қоспайды, бірақ бәрін сақтайсың."
 
 #. Option in the menu
 #: ShopShortcuts.cs
@@ -9019,10 +11935,6 @@ msgstr "Онлайн"
 #: StatFilters.cs
 msgid "Automatic ({0})"
 msgstr "Автоматты ({0})"
-
-#: StatisticsPage.cs TeamPage.cs TrainingPage.cs
-msgid "Overview"
-msgstr "Шолу"
 
 #. Button, at most 28 letters
 #: StatisticsPage.cs
@@ -9508,10 +12420,6 @@ msgstr "«Стратегиялар» астындағы бет: әр такти�
 #: TacticResults.cs
 msgid "Still counting rounds."
 msgstr "Раундтар әлі саналып жатыр."
-
-#: TacticResults.cs
-msgid "All maps"
-msgstr "Барлық карта"
 
 #. Explanation
 #: TacticResults.cs
@@ -11002,10 +13910,6 @@ msgstr "Шеберлік"
 #: TrainingPlayers.cs
 msgid "Then"
 msgstr "Бұрын"
-
-#: TrainingPlayers.cs
-msgid "Change"
-msgstr "Өзгеріс"
 
 #. Title of a window
 #: Welcome.cs

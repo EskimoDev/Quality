@@ -51,6 +51,7 @@ These events are asked each time the game is about to decide something. Return t
 | `People.FullCohesion` | `true` | Players in this team understand each other perfectly |
 | `People.FullyScouted` | `true` | Every skill of every player is shown |
 | `ScoutReports.LeftOut` | `true` | This player isn't in the scout's regular report. If that leaves nobody, the game's own list is used |
+| `Shop.TurnedOff` | `true` | No shop: gear and basecamps add nothing, nothing is bought, sold or installed, and nobody asks for them. Open chats and promises about new peripherals or the office are dropped from the save without a penalty. `Shop.IsOff` tells you whether it is off now |
 | `Shop.Free` | `true` | Everything in the shop is free |
 | `Shop.Unlocked` | `true` | Every item in the shop can be bought |
 | `Shop.BestUnlocked` | `true` | Show Best unlocked and the extra controls in the game's cart |

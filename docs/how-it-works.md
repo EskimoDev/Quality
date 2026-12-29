@@ -21,6 +21,8 @@ While a prompt waits, the game calls `CalendarController.SetButtonActive(false)`
 
 A budget change or a change to the club's or academy's squad makes QualityLib check a greyed-out Continue again on the next frame.
 
+The tooltip on a greyed-out Continue and skip is the game's own, from `ContinueBtnGetter.GetText` and `ContLoopBtnGetter.GetText`. QualityLib adds the lines of `ContinueTooltip` rules below it.
+
 ## Matches
 
 Every match that isn't watched to the end passes through `MatchesEngine.GenerateSeriesMaps` once, when its result is turned into maps and rounds. QualityLib corrects the result there if the wrong team won, and leaves it alone otherwise. Maps that were already watched stay as they were.
@@ -30,6 +32,8 @@ Every match that isn't watched to the end passes through `MatchesEngine.Generate
 `BuildPlan` there makes the percentage in the window before a match. For each map it takes the difference in `DataTeam.CalculateTeamPower`, with 5% better skills for a team at home. It adds the points for form, cohesion, the last six results, prestige, map training and the favourite map, together at most `MatchOddsConfig.MaxAdjustmentDiff` either way. `MapChance` turns that into a chance, and the chances of all maps make the one for the match. **Why this win chance** calls the function for each part. It leaves `BuildPlan` alone, because the plan holds the maps. `PrestigePoints` and the points for maps only exist as a difference between two teams.
 
 The window before a match, `PopupStartDebugMatch`, shows `GlobalValues.CurrentMatch`. The day check opens it for the main team only (`GlobalValues.TryGetTodayMatch`). Like that window, the match report takes a team's results from the game's own list, `TeamStatsDatabase.Get(id).OverAll._matchHistory`, with the oldest first and without scrims. Two teams have met in the matches that are in both lists. `MatchStorage` keeps only a few months in memory, so older matches are read from disk.
+
+The window's `ClickQuickMatch` shows and hides the odds and moves the VS up, so `MatchPanels` draws its panels again after it. `FillHistoryColumn` fills a side panel's list, only the first time the panel is opened after `Init`. It removes the old rows with `Destroy`, which waits for the end of the frame. A row asks for the logo of the tournament id it is given, and finding a tournament of a past year opens that whole year. The head to head puts its meetings into the same list and gives rows of past years no id.
 
 `Init` of that window keeps the chance it shows in `_team1SeriesChance`, seen from the first team. **How often you really win** notes it there and counts the match when `RecordMatchResults` has run. `EndMatch` saves the career before mods hear of the result, so the noted chance is kept with the career too, and a match that was over but not counted yet is counted when the career opens. `ByTechicalIssue` marks a walkover. The game also sets it while a match is being watched.
 
@@ -76,7 +80,7 @@ Bulk renewals use the same first offer as `ContractOfferPopup.CreateOffer`. Its 
 `CreateContractOffer` puts each offer in `DataOffers.ContractOffers` and writes an outgoing email carrying the offer's ID. The offer goes in first, and `EmailAuthorFactory.Create` throws if the player or their team has no `Nick`. The bulk window leaves those people out. If the email still fails, it takes the offer out again and doesn't count it as sent. `CreateContractOffer` leaves morale alone when it sends. `TickDueContractOfferReplies` checks each offer's own reply date and can answer several in one day. `OfferResponseEngine` can add a refusal to `DataOffers.BanPlayers`. It stops the game's next offer until that ban expires.
 `ContractOfferPopup.CreateOffer` starts a fresh offer for personal terms and carries over only the agreed transfer fee. It carries the last counter-offer forward only within the personal talks.
 
-`ContractPages` and `ContractForm` do for the contract window what `OfferPages` and `OfferWindow` do for the transfer window. Only QP Contracts uses them. They look at the three ways `PopupCreator` has to that window: `ShowOffer` for free agents and renewals, `ShowOfferAfterTransfer` once a bid is agreed, and `EditContractOffer` for a reply. Staff keep the game's window. `ContractFormTakenPatch` gives the window back when something else needs it.
+`ContractPages` and `ContractForm` do for the contract window what `OfferPages` and `OfferWindow` do for the transfer window. Quality's contract page uses them while QP Contracts is in use, and without it while **Offers on their own page** is on. Without QP Contracts the page shows only what the game has, its **Send** is `ContractForm.Send()` with no shares, and Quality Plus keeps nothing. The window is then hidden, so the page shows the line about the contract length that QP Personality adds to it, and counts it on Send. They look at the three ways `PopupCreator` has to that window: `ShowOffer` for free agents and renewals, `ShowOfferAfterTransfer` once a bid is agreed, and `EditContractOffer` for a reply. Staff keep the game's window. `ContractFormTakenPatch` gives the window back when something else needs it.
 
 `MemberContract.NewContract` saves whole months and overwrites the old end date when a loan starts. For a new loan from your club or academy, QualityLib keeps the old end date and the loan's start day with the career through `CareerData`. `LoanEngine.ProcessLoanReturn` handles both scheduled and early returns. After it restores the parent contract, QualityLib puts back the days that were left, keeping the game's date if those days would give less than a month. Returns, sales, releases and retirements clear the note. An extension or a loan of a loan uses the game's dates because it replaces the loan and its parent details.
 
@@ -166,7 +170,7 @@ With a payment plan the game's offer holds the whole price all the time, and `Wi
 
 For one player it is the other way round: the game's bid holds only the part up front, so the game itself checks and books just that. While the club answers, `Negotiations.CountsAs` puts the plan's worth into `TransferPrice`, and that of the bid before into `PrevTransferPrice`. `CountedBidPatch` is the outermost patch of `CreateSigningTransferEmail`, and its finalizer puts both numbers back, also after an error. Each offer in the contract talks has a new id, so `PaymentPlans` finds them by player, club and part up front until `ContractAgreed` gives the id of the deal. In `ContractStarted` the part up front is paid. Then the whole price goes into the same offer for the history, and the plan starts. If Quality Plus was off on that day, `FollowDeals` finds the deal in the player's history later. For an open bid it stops at the player's last move to the seller, as you may have bought them from that club before. On the page the cards are worked out from the plan you made yourself, which is kept while one of them is picked. Without Quality the player simply comes for the part up front.
 
-`NewContract` sets `TransferLockUntil` to 180 days, but the game ignores that lock with 6 months or less on the contract. `Offers.ClosedToBids` covers those.
+`NewContract` sets `TransferLockUntil` to 180 days, but the game ignores that lock with 6 months or less on the contract. `Offers.ClosedToBids` covers those. A sale to a friend's club is no bid, so `PlusSale` asks `CoreBuyouts.IsKept` itself.
 
 ### Which contract a set of terms belongs to
 
@@ -186,7 +190,9 @@ Switching off during a career freezes the entries, and saves keep writing them a
 
 ### Whether a career uses Quality Plus
 
-`QualityPlus.IsOnHere` is the one place that decides: the main switch and a yes for the open career. It opens `PlusContracts` and `PersonCharacter`, and everything else only acts while one of them is open. New parts have to ask one of these too, not only their own switch. So for a payment plan a career without a yes is the same as Quality Plus switched off. `IsOnlyOffHere` is only for texts that say why something rests. `PaymentPlans.OwedNow` has the sum for the question and reads the plans without starting them.
+`QualityPlus.IsOnHere` requires the main switch and a yes for the open career. QP Contracts, QP Personality and the World Cup each also check their own switch. The Nations Masters requires the World Cup. `IsOnlyOffHere` is only for texts that say why something rests. `PaymentPlans.OwedNow` has the sum for the question and reads the plans without starting them.
+
+Cup squad selection reads the current relationships under Personality's lock. For the Nations Masters, the player ID and edition year give a repeatable draw. About one in ten players with a self-leaning Word trait declines, and the squad page gives the same short reason for all of them.
 
 `PlusCareer` keeps the answer in `Mods/eskimodev.quality.plus.career.json`, with the slot and the `WorldSeed` it was given for. It only counts if both match the open career, and a seed of 0 never does. The file is written once there is an answer. A newer one is never written over, so an answer given over it only counts until the career closes.
 
@@ -243,7 +249,7 @@ A portrait (`HomeTeamMember`) gets a red or yellow ring from its player's line, 
 - **Today** is `GlobalValues.TodayMatches`. The game only makes rows for the ones that aren't over. Quality keeps those that are and shows their score. Names come from the game's `Abbreviate`, and stages from `EmailsDatabase.GetMatchTypeName`.
 - **The featured match** is the main team's first match that isn't over, or else the one with the most ERS points of both teams together. The academy doesn't count for this. Without one, Quality looks for the club's next match in the brackets, because the game only makes a match on its day.
 - **The results** are `recentMatchesList`, which the game has already filled with the last days and draws from the end. So nothing goes through the matches of the whole career.
-- **The MVP** belongs to the last final or grand final in that list whose tournament is over and has an MVP (`HomeMvp.ResolveBannerMvpId`). `SetupMatches` gives that match to `HomeMvp.Setup` and moves it to the end of the list, so while `newsMvp` is on, it is the first result. Quality draws the player in its row through `HomePanels.DrawFinal`. The numbers are the game's total for the tournament (`PlayersStats`), read once for each final. The game's own page keeps its news, because the final's row is in another part there, and `SetupMatches` works out how many results fit from the height of the news.
+- **The MVP** is in the row of every final or grand final in that list whose tournament is over and has an MVP. `HomeMvp.ResolveBannerMvpId` reads `DataTournament.MVPId`, which stays with the tournament, but answers for each of its matches, so Quality only asks for `FINAL` and `UB_GRAND_FINAL`, as `SetupMatches` does. A tournament has one of them: the grand final is never played again. Quality draws the players through `HomePanels.DrawFinal`. The numbers are the game's total for the tournament (`PlayersStats`), read once for each final. The game's own page keeps its news about one final, because the final's row is in another part there, and `SetupMatches` works out how many results fit from the height of the news. Without `HomePanels.DrawFinal`, that news is above the results: `SetupMatches` moves its final to the end of the list, so it is the first result.
 
 The camera sign is only there if `MatchWatch.CanWatch` says so, and calls `MatchWatch.Start`.
 
@@ -305,6 +311,14 @@ The game books the full fee to the academy. Before `SweepAcademyPurseIntoClub`, 
 - `AcademyRules.MayJoin` lifts only the refusal in those offer calls, for one player at a time.
 - `ContractEngine.AddToTransfer` drops a contract that would take someone from your main team to your academy, because both teams are yours. QP Personality therefore sends an ordinary renewal. After it starts, it calls `DataTeam.RemoveUser`, `DataTeam.AddUser` and `DataOffers.MoveSellerSide`, as `MovePlayerToAcademy` does. Contracts start on the day thread while the rest of the day still works with the squads, so the move waits until the day is over. `PlayerSquadCard.TryAdd` brings someone back from the academy with the same three steps and no contract.
 
+## The psychologist
+
+QP Personality keeps a separate `Words` section in the characters' file. It checks the version, club and last day as for the IGL. On opening it can finish one pending day. Days before the update, in an older Quality or with Personality off add nothing.
+
+`GetAllPlayersAndAcademy` includes the bench. `DataStaffs.GetMyStaffByRole(StaffRole.Psychologist, true)` leaves out anyone unable to work. Each day adds one share of the time at today's Psychology level. All 21 durations divide the same whole number, so changing staff costs no rounding days.
+
+`PersonCharacter.Trait` rules out blocked preferences. Of Aim, Roots and Voice, the largest score in absolute hundredths comes first. Ties follow that order. Word only decides what happens after a missed date. Each finding keeps its own word, date and psychologist. The email card draws just that day's findings for the club, with the player's face and what the word means. It checks Hide and neutral again when opened.
+
 ## The IGL
 
 - The tick on Squad is `PlayerSquadCard.SetIGL`, which calls `DataTeam.SetIGL`. When the role is empty, `NormalizeIGL` calls `AssignIGLBySkill`, and that ends in `DataTeam.SetIGL` too. A hook on `AssignIGLBySkill` tells the two apart. A roster buyout chooses the five anew and can bench the IGL. A hook on `RosterBuyoutEmailActions.Confirm` tells that from a benching by the manager, so nobody complains about it.
@@ -312,14 +326,65 @@ The game books the full fee to the academy. Before `SweepAcademyPurseIntoClub`, 
 - A series of yours starts in one of three places: `MatchesEngine.ResolveSeries` when it is skipped, `MatchesEngine.FastSimulation` for the quick result and `PopupStartDebugMatch.StartSimulation` when you watch. QualityLib hooks all three for `GameEvents.MatchStarting`, and QP Personality writes down there who leads and which agreement holds, once for each match. A walkover uses none of them. With hooks of its own in Quality, the win report would take it for another mod that changes results and stop counting.
 - After each day it compares the IGL of the last day with those leaders and with the IGL of the evening. The evening is written down in `DayAdvance.Before`, as the game heals and injures people before mods hear that the day is over. The game also saves before that, so a save opened later can still have its last day to settle.
 - Falls in morale go through `DataUser.ApplyMentalShift`, where `StressResistance` can cancel all of one. Each change is saved as begun before the first fall and as done after the last. If a file says begun, nothing more is done for that change: no answer, no step back and no hold.
-- A wage in the club's transactions closes its letter. Paying a new one gives each player at most one step, up to their old level, even after a good chat. Only when settling a pending day on load does Quality check today's `MentalStatus` history for steps already given or taken. A matching fall is skipped with one warning.
-- An agreed price belongs to the club and the player's `JoinDate`. If either is missing or different, the price ends. Opening with Personality off clears a wish to leave only when its reason and expiry still match.
+- A wage in the club's transactions closes its letter. Paying a new one gives each player at most one step, up to their old level, even after a good chat. A save with a day still to settle counts today's falls in `MentalStatus` by player and reason. On loading, a fall is skipped only if that count has gone up. An older save without counts treats any matching fall as already taken.
+- An agreed price belongs to the club and the player's `JoinDate`. If either is missing or different, the price ends. Changing **Who has one** leaves it in place. Opening with Personality off clears a wish to leave only when its reason and expiry still match.
 - All of this is in four sections of the characters' file: `IglTalk`, `IglBreak`, `IglSwitch` and `IglFacts`. Each is checked alone. A damaged or newer one rests and stays in the file as it is.
 - The game lifts low morale by itself: `UserEventEngine.ApplyMoraleDrift` calls `MentalStatus.ShiftStatus` with one step and the reason `MoraleRecovery`. A hook there skips that step for someone who is at the level a change left them at. Every other reason goes through.
 - Someone whose agreement was broken is refused through `Negotiations.Refuses`, `ContractEngine.AddToTransfer` and both kinds of roster buyout, where the game asks no player. They are asked again at `ContractEmailActions.Confirm`, as a yes can be older than the break, and on the last day of a loan with an option to buy.
 - The talk window uses copies of the parts of the game's Talk page. Nothing is added to a real chat. The letters save only a plain sentence, and their card draws what somebody thinks, so **Hide** works at once.
 - The list opens once the page the player is on, or Home, is free. A skip stops through `DayAdvance.Before` the morning after, once for the list and once for the reminder. The letters that ask something are registered with `EmailCards.RegisterQuestion` and stop every skip together with the other letters of players, until `Answer` in their section is filled.
 - The wage for an agreed change is booked once the day is over, before payment plans look at the budgets. Until then `PaymentPlans` counts all five budgets without it, so paying off a plan on that day can't spend it.
+
+## Shared work in QP Personality
+
+Who played together comes from the ledger behind the game's ranking, `DataStandings.Ledger`, for every club. It holds the line-ups of the last 180 days. The first count reads all of them. Each weekly count then starts where the last one stopped, up to yesterday, and skips older rows by their date. No match is opened. Series that 0.21 had counted are taken over once.
+
+A title needs an entry in `Ledger.Events` and the first place in the tournament's `FinalList`, so a qualifier is none. It goes to the line-up of the champion's last win there.
+
+`Duos` keeps five numbers for each pair: series, wins, titles, draws so far and the day they were first seen apart. Pairs apart with under 10 series are dropped, others after 24 months. A friendship is a row of its own with a level, friend or best friend, and the first day of that level. A row without a level reads as best friends. How many friends somebody may have is checked when one is made, not when the file is read. The weekly count fades first, then makes best friends, then new friends. One index from player to rows serves every lookup. The draw comes from the career's seed, both ids and the number of the draw, so loading again gives the same answer. An open follow or join matter between those two players can delay fading. Ordinary deals still lock the partner cheat during talks. The starting pairs need the game's id and the birth date to fit. They aren't saved, only their removal is.
+
+`Requests`, `Duos`, `Rivals`, `AcademyChances` and `Moves` each keep their own version, club and last day in the characters' file. They run in that order after the IGL is settled and before the letters go out. A save from earlier that morning can still have a day to settle. A pause moves open dates on. A gap ends open questions. A damaged or newer section stays unread. An error keeps the work so far and stops just that part until the career is opened again.
+
+A step of morale belongs to the part that took it. Requests, Duos, Rivals and AcademyChances share one try per player a day through `ApplyMentalShift`, including a handover made on request. The same hook as for the IGL holds off ordinary recovery for four weeks. A return ends the hold and gives back at most one step, up to the earlier level. Counts of falls and rises on the day of the save let a replayed departure claim a fall already in the game once.
+
+### Requests and release
+
+- A request reads the last ten rows of `IglFacts`, each with the chance to win from before the first map. It keeps its own list of the series that count for it, as `IglFacts` holds only ten. The first series that starts after the day of the letter ends the time to answer.
+- The hook that turns the game's requests to leave into notices holds back `BadStreak` while ten series are on record. Other reasons go on as before.
+- An agreement made during a request keeps the request's id in `Asked`. It has no fee and waits a week at most, and the one step of the old IGL is booked with the change.
+- `ContractEngine.FirePlayer` asks `MemberContract.ReturnPenaltyAmountSum` for the price, books it and ends the contract. A hook there halves the result only for that contract, on that thread, while Quality's own call runs. Quality books nothing itself. If the hook is missing or gives another sum, the letter opens the game's own release window.
+- Before that call the 12 months without a contract are saved as begun, and after it as done. Afterwards Quality checks that the player has left and what was paid. If something is wrong, it writes one error to the log and never tries again. If a file says begun on loading, a player who is gone was released. One who is still there wasn't, and the letter stays open unless the money was booked.
+- `Negotiations.Refuses` and the other places that ask about a broken agreement also ask about those 12 months.
+
+### A friend who leaves or wants to join
+
+`Duos` keeps who was with you on the last day and compares the next morning. A hook on `MemberContract.AddDeparture` records each player released during `RosterBuyoutEmailActions.Confirm`. A clause sale stores the id of the booked offer and checks the player's new contract for that id. A failed bid leaves the ordinary release rules in place. The new squad list is stored before anything is judged. After a gap the list starts anew.
+
+During follow talks, `Offers.ClosedToBids` keeps other clubs from bidding, including the weekly clause search. Each attempt checks for existing commitments. A sale makes a `ContractOffer` and hands it to `ContractEngine.AddToTransfer`. It counts once the offer is in `DataOffers.ContractTransfers`. Then `CommitSellerSideAgreement` reserves the player. The game moves the player on the day of the deal and books the fee for both clubs. The section says "booked" before the attempt. On recovery it looks for a full-time transfer to the friend's club, and checks the contract when the player arrives. The decision after a release clause uses the same booking function.
+
+The follow letter and the wage for more time use the same id, from the club, both players and the morning of the departure. On loading and before taking an answer, the game transactions and pending deals can settle an older copy of the question. The 26 weeks run from the payment day. The friend must still be at the club when time is bought and on each morning while it lasts. An open join letter keeps its own deadline independently of the pair setting.
+
+The player is the sender when both friends are visible. Otherwise the board sends a generic subject and the card checks visibility each time it is drawn. The line before a release is added after `ContractFirePopup.Init` and also in the half-price confirmation.
+
+Only one player at your club counts for a contract: a rival before a friend, then the level, the rating and the id. The wage and the star bar read that one. A postfix on `WillingnessCalculator.Calculate` raises the answer for your own team, and leaves a refusal of the game's alone. The game calls it for every club, so it returns early for the others.
+
+A benching is read from the game's `BenchedSinceDate`. `Duos` keeps a row with that day, the friends the letter named and the day of the step. The letter is saved as sent, and the step's day is written before the step, so neither happens twice.
+
+### Rivals and nemeses
+
+`Rivals` gets its results from the weekly count of `Duos`, so the ledger is read once. It counts from its own first day and never looks back, and that day is written before the points, so an error can lose a week but never counts one twice. For each pair it keeps six numbers: points, the day of the last rise, its cause, finals lost in a row, who lost them, and the day of the last talk. Whether a pair can clash at all is drawn from the career's seed and both ids. A final is the champion's last win in a tournament that has an entry in `Ledger.Events` with the tier Major or T1, against the team in second place in `FinalList`.
+
+The day of a defeat's cost, of a letter and of a talk is each written before the step, so loading can't take a second one. A nemesis is refused through `Negotiations.Refuses`, only for a full contract with your team and only by somebody who isn't yours yet.
+
+The demand of a nemesis keeps its own date, and its notice is an ordinary one afterwards. **Review release** only calls `PopupCreator.ShowFirePopup`. The game books the price and ends the contract itself after its own Confirm, and Quality writes nothing down for it. The next morning finds the player gone and ends the question.
+
+### Academy chances
+
+`AcademyChances` keeps the ratings of the last ten official series itself, as `IglFacts` holds none. They come from `PlayerStats` over all maps of a series, in hundredths, and are written down on the morning it is counted. A starter who misses a map or a record has no rating for that series, which isn't a poor one. Nothing is worked out for the time before, so the first letter needs ten new series. A pause or a day with the setting off starts the ten anew.
+
+Two players have the same role if both `MainRole` and `RatingEngine.ResolveRole` agree. Whether the writer could play is noted in `GameEvents.MatchStarting`, because the next morning can heal somebody. Each promise keeps the ids of the series that counted, so none counts twice.
+
+`PlayerSquadCard.TryAdd` would move a player right away, so the answers only ask what it asks: `LanHoldingTheMove` and the ten places in a team. The step of morale and the notice go through the same functions as those of `Requests`. Once the notice is out, it is an ordinary one, and only its text comes from here.
 
 ## Quality's own screen layer
 
@@ -444,7 +509,7 @@ The button itself doesn't check the squad or the money. `TickDueTransfers` check
 - `MemberContract.History` gets an entry when someone changes clubs, not for a renewal. `Departures` gets one when they leave without a new club. `TransferDate` is the day it happened in both, and `TeamOutput` the club they left. The end of a loan is an entry in `History` too.
 - The contracts a career starts with aren't in `History`, and their start dates are made up.
 - A signing for the academy has `ToAcademy` set and the club in `TeamInput`. `ResolveDestinationTeamId` looks up the academy the club has now, and answers with the club itself if it has none. After an academy closes, the Roster tab goes by the team they left instead.
-- A move between a club and its academy isn't noted anywhere. The Roster tab then only has the monthly line-ups to go by.
+- A move between a club and its academy isn't noted anywhere: `PlayerSquadCard.MovePlayerToAcademy` and `TryAdd` only call `DataTeam.RemoveUser` and `AddUser`, and so does the AI. `SquadMoves` compares who is in each academy and its club with the last look, before and after each day, when a career opens and when the Roster tab is drawn. A contract move since that look says where someone should be. The moves are kept with the career. After more than a day without a look, nothing is noted. For moves it missed, the Roster tab only has the monthly line-ups to go by.
 - The game doesn't note who was benched either. The Roster tab takes that from the same line-ups, and from `MainSquad` for the current month. In the month someone came or left, a line-up without them says nothing, because the tournament can have been before or after.
 
 ### Requests in Talk
@@ -472,6 +537,8 @@ The game keeps old tournaments on disk and takes about half a second to open a y
 
 Asking for history during the first season still leaves that season to be read after New Year.
 The game keeps only one past year open at a time (`GetMaxColdChunks`), so a question that crosses New Year opens two and closes them again. `Seasons` takes everything from a year in one go, then works through its tournaments for at most 4 milliseconds a frame. Opening a year is a single call and still holds up one frame. The game keeps no old line-ups. They come from `PlayersStats` of each tournament, which has every player's team and maps.
+
+The same scan adds prize shares from finished tournaments. It matches the team in each player's tournament stats to the saved final payouts and gives a fifth of the payout to each player with a main-event map for that team. The year comes from the tournament's end date. Older season summaries get their prize data the next time a page needs it and keep their existing statistics, rankings and line-ups. If a tournament with a past end date finishes late, its year's prize summary is read again. The Career and offer pages add the player's starting earnings to the complete sum for display. Prize summaries are stored in the QualityLib sidecar.
 
 `Statistics` keeps every tournament of a finished year in `Mods/eskimodev.qualitylib.statistics.json`, with the numbers of its players and teams, so it doesn't have to open that year again. Last year is read behind the loading screen when a career is opened from the main menu, or at the end of a day. That takes about a second, once a year. Older years are read when a page asks for them. This year is added up ahead for at most 2 milliseconds a frame, but not while a day passes. Listing its tournaments is a single call and can take longer.
 

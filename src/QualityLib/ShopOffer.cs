@@ -10,6 +10,16 @@ internal static class ShopOffer
 {
     private static (int Career, DataShopItem Camp)? _waiting;
 
+    private static NativeWindow? _open;
+
+    /// <summary>Closes an offer that is still on screen, and forgets one that was about to be shown.</summary>
+    internal static void Close()
+    {
+        _waiting = null;
+        if (_open is { IsOpen: true } window) window.Close();
+        _open = null;
+    }
+
     internal static DataShopItem? NewCamp()
     {
         _waiting = null;
@@ -45,6 +55,7 @@ internal static class ShopOffer
         var window = new NativeWindow(T("NEW BASECAMP"), 600f, 350f, gameOnly: true);
         try { Show(window, order, pending.Camp, upgrades.Count, total, setAsk); }
         catch { window.Close(); throw; }
+        _open = window;
     }
 
     private static void Show(NativeWindow window, PopupOrder order, DataShopItem camp, int count, int total, Action<bool> setAsk)

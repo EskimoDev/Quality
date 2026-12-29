@@ -21,7 +21,8 @@ internal static partial class PlusCharacter
     internal static Ways? ToJoin(DataPlayer player, bool academy)
     {
         if (!PersonCharacter.Has(player.Id) || !PlusStars.IsAsked(player, TypeContract.FULLTIME)
-            || PlayerPersonalWillingnessCalculator.IsFreeAgent(player) || Standing(player) is not { } star || star.Share >= star.Bar) return null;
+            || PlayerPersonalWillingnessCalculator.IsFreeAgent(player) || Standing(player) is not { } star || star.Share >= star.Bar
+            || star.Share >= Needed(star.Normal, 0, false, false, false, PersonCharacter.JoinCut(player))) return null;
         var aim = AimOf(player);
         var clause = aim <= 0 && PlusClauses.IsOn && player.TransferCost > 0;
         var start = aim >= 0 && !academy && PlusPlaces.IsOn && MayPromiseStarter(PlusContracts.Starters(player.Id));

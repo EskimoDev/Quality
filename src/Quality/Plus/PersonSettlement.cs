@@ -22,7 +22,7 @@ internal static partial class PlusCharacter
 
 internal static partial class PersonCharacter
 {
-    private enum Choice { Leave, Maps, Lower, Start, Rotate, Price, Keep, Renew, Pay, Role, Loan, Terms, Profile }
+    private enum Choice { Leave, Maps, Lower, Start, Rotate, Price, Keep, Renew, Pay, Role, Loan, Terms, Profile, Academy }
 
     private static bool ContractMatter(Matter m) => m.Cause is Cause.Bid or Cause.Request;
 
@@ -51,6 +51,7 @@ internal static partial class PersonCharacter
         lock (Gate)
         {
             if (DataTeam.IsOwnedByUser(offer.TeamInput) && Refuses(offer.UserId)) return false;
+            if (offer.TypeContract == TypeContract.FULLTIME && DataTeam.IsOwnedByUser(offer.TeamInput) && DataPlayers.Get(offer.UserId) is { } other && WontJoin(other)) return false;
             if (LeadAnswer(offer) is { } leads) return leads && !Final(offer.UserId);
             if (!Active || Cheats.Loyal || offer.TypeContract != TypeContract.FULLTIME || offer.TransferPrice != 0
                 || !DataTeam.IsOwnedByUser(offer.TeamInput) || Live(offer.UserId) is not { } m
@@ -130,7 +131,44 @@ internal static partial class PersonCharacter
 
     private static bool Allowed(DataPlayer p, Matter m, PlusPlace place) =>
         place == PlusPlace.Starter ? Trait(p.Id, PersonTrait.Aim) >= 0 :
-        place == PlusPlace.Rotation && (Trait(p.Id, PersonTrait.Aim) == 0 || m.Row == 1);
+        place == PlusPlace.Rotation && (Trait(p.Id, PersonTrait.Aim) == 0 || m.Row == 1
+            // Over playing time a Builder takes it too, unless they are older and one of your five best.
+            || m.Cause == Cause.Bench && Trait(p.Id, PersonTrait.Aim) < 0 && (p.Age <= TalentAge || !FiveBest(p)));
+
+    private static bool FiveBest(DataPlayer p) => PlusCharacter.PlaceAt(p, GlobalValues.DataTeam) == PlusPlace.Starter;
+
+    /// <summary>Whether a letter about playing time has the academy row at all. The answer on it can still be refused.</summary>
+    private static bool ShowsAcademy(DataPlayer p)
+    {
+        if (p.TeamId != GlobalValues.TeamId || GlobalValues.DataTeam.GetAcademyTeam() is not { } academy) return false;
+        // The game's button also says no to a full team, which is shown greyed here. Its age limit follows the cheat.
+        return HasSeat(academy) ? PlayerSquadCard.CanSendToAcademy(p, academy, true) : p.Age <= BuilderAcademyAge;
+    }
+
+    /// <summary>Why a player won't take the rotation or the academy over playing time, or null. The first that fits.</summary>
+    private static string? WhyRefused(DataPlayer p, Matter m, Choice choice)
+    {
+        var aim = Trait(p.Id, PersonTrait.Aim);
+        var down = choice == Choice.Academy;
+        // After a missed deadline everybody takes the rotation for a month's wage.
+        var asks = down || m.Row != 1;
+        var shown = Visible(p.Id) && TraitShown(p.Id, PersonTrait.Aim);
+        var no = T($"{p.Nick} won't agree to this.");
+        if (asks && aim > 0) return shown ? T($"{p.Nick} wants a starting place.") : no;
+        if (FiveBest(p) && (down || asks && aim < 0 && p.Age > TalentAge)) return T($"{p.Nick} is one of your five best.");
+        if (down)
+        {
+            if (p.Age > (aim < 0 ? BuilderAcademyAge : TalentAge)) return shown ? T($"At {p.Age}, {p.Nick} won't go to the academy.") : no;
+            var team = GlobalValues.DataTeam;
+            if (team.GetAcademyTeam() is not { } academy) return T("There is no academy team.");
+            if (!HasSeat(academy)) return T("The academy team is full.");
+            if (p.PhysicalStatus is { CurrentStatus: PhysicalStatusType.Vacation or PhysicalStatusType.OnEvent }) return T($"{p.Nick} is on holiday or at an event.");
+            if (IsLanHolding(team, academy)) return T("Not during a LAN event.");
+            if (ContractEngine.IsOnLoan(p)) return T("Not during a loan.");
+            if (p.IsIGL) return T($"{p.Nick} is the IGL.");
+        }
+        return m.Row == 1 && !m.Paid && DataFinances.Club.OperationalBudget < p.Salary ? T("The operating budget can't pay this.") : null;
+    }
 
     /// <param name="home">The wage at your club, once a loan has begun and the contract is the borrower's.</param>
     private static bool Pay(DataPlayer p, Matter m, int home = 0)
@@ -163,8 +201,10 @@ internal static partial class PersonCharacter
         if (m is { Cause: Cause.Promise, Row: 0 }) return choice == Choice.Maps || choice == Choice.Lower && PlusPlaces.CanSettle(p);
         if (m.Row == 1 && !m.Paid && DataFinances.Club.OperationalBudget < p.Salary) return false;
         if (choice == Choice.Rotate && m.Row == 1) return PlusPlaces.IsOn && PlusContracts.IsActive;
+        if (choice == Choice.Academy) return m.Cause == Cause.Bench && ShowsAcademy(p) && WhyRefused(p, m, choice) == null;
         if (m.Row != 3 && ContractMatter(m)) return choice == Choice.Renew;
-        if (choice == Choice.Terms) return true;
+        // Over playing time the rotation has a row of its own on the letter, so these two are what "Other terms" is for.
+        if (choice == Choice.Terms) return m.Cause != Cause.Bench || CanChoose(p, m, Choice.Keep) || CanChoose(p, m, Choice.Loan);
         return choice switch
         {
             Choice.Price => (m.Row == 3 || Trait(p.Id, PersonTrait.Aim) <= 0) && p.TransferCost > 0 && Offers.CanWatchBids,
@@ -200,6 +240,11 @@ internal static partial class PersonCharacter
                 return;
             case Choice.Profile:
                 GamePages.OpenPlayer(p);
+                return;
+            case Choice.Academy:
+                // The move ends the game's own promises to the player, so that question comes first.
+                Action move = () => MoveDown(p, key);
+                if (!AcademyRules.AskAboutPromises(p, move)) move();
                 return;
             case Choice.Role:
                 if (p.TeamId != GlobalValues.TeamId) return;
@@ -247,7 +292,7 @@ internal static partial class PersonCharacter
                 break;
         }
         m.Answer = choice.ToString();
-        if (m.State is Stage.Price or Stage.Keep or Stage.Start || choice == Choice.Maps) Receipt(m, Agreement(m));
+        if (m.State is Stage.Price or Stage.Keep or Stage.Start || choice == Choice.Maps) Receipt(m, Agreement(p, m));
         else if (choice == Choice.Pay) Receipt(m, T($"Agreed: ${wage:N0} paid."));
         else if (choice == Choice.Role && p.IsIGL) Receipt(m, T($"Agreed: {p.Nick} is IGL again."));
         else if (choice == Choice.Rotate) Receipt(m, m.Paid ? T($"Agreed: rotation, ${wage:N0} paid.") : T("Agreed: rotation."));
@@ -257,6 +302,29 @@ internal static partial class PersonCharacter
     });
 
     private static string Key(Matter m) => $"{m.Id}-{m.Row}";
+
+    /// <summary>The academy answer to a letter about playing time. It can run after a question, so everything is checked again.</summary>
+    private static void MoveDown(DataPlayer p, string key) => Change(book =>
+    {
+        if (CalendarController.Instance is { IsDayInProgress: true } || DataPlayers.Get(p.Id)?.Pointer != p.Pointer
+            || Live(p.Id) is not { } m || Key(m) != key || !CanChoose(p, m, Choice.Academy)
+            || GlobalValues.DataTeam.GetAcademyTeam() is not { } academy || !Pay(p, m)) return;
+        SendDown(p, GlobalValues.DataTeam, academy);
+        // Maps from before the move count against nobody.
+        PlusContracts.Run(() => PlusContracts.Recount(p.Id));
+        Uncount(Here(book), p.Id);
+        Close(p, m, Stage.Academy);
+        m.Until = Today + PlusNumbers.CountedDays; // The time to call them up.
+        m.Answer = nameof(Choice.Academy);
+        Receipt(m, Agreement(p, m));
+        EmailCards.Refresh();
+        GameParts.Refresh();
+    });
+
+    private static void Uncount(Club club, string id)
+    {
+        foreach (var match in club.Matches) match.Played.Remove(id);
+    }
 
     private static bool _confirmed;
 
@@ -284,11 +352,14 @@ internal static partial class PersonCharacter
     {
         lock (Gate)
         {
-            if (_confirmed || offer is not { _isActiveNegolations: true } || !DataTeam.IsOwnedByUser(offer.TeamOutput)
-                || Named(offer.UserId) is not var (player, agreement)) return true;
-            NativeUi.Ask(T("Agreed terms"), T($"You promised {player.Nick} that {offer.User.Nick} stays until {Date(agreement.Until):d MMMM yyyy}."), () =>
+            if (_confirmed || offer is not { _isActiveNegolations: true } || !DataTeam.IsOwnedByUser(offer.TeamOutput)) return true;
+            var named = Named(offer.UserId);
+            var friend = offer.TypeContract == TypeContract.FULLTIME ? DuoWarning(offer.UserId, false) : null;
+            if (named == null && friend == null) return true;
+            var promise = named is var (player, agreement) ? T($"You promised {player.Nick} that {offer.User.Nick} stays until {Date(agreement.Until):d MMMM yyyy}.") : null;
+            NativeUi.Ask(promise != null ? T("Agreed terms") : T($"Sell {offer.User.Nick}?"), string.Join("\n\n", new[] { promise, friend }.Where(line => line != null)), () =>
             {
-                lock (Gate) if (Live(player.Id) != agreement || !offer._isActiveNegolations) return;
+                lock (Gate) if (named is { } kept && Live(kept.Player.Id) != kept.Agreement || !offer._isActiveNegolations) return;
                 _confirmed = true;
                 try { send(); }
                 finally { _confirmed = false; }

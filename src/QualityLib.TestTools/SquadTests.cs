@@ -128,6 +128,7 @@ internal static class SquadTests
     private static IEnumerable<Wait> FeeStaysAFee()
     {
         Set(Mod, "FillCounterOffers", true);
+        Set(Mod, "OfferPage", false); // The game's own window.
         var person = Experiments.Players().First(p => MarketBook.MayAcquire(p) == MarketVerdict.Allowed && MarketBook.MayManagerSignForeigner(p) == MarketVerdict.Allowed);
         var popup = PopupCreator.Instance._popupContractOffer;
         var transfer = new ContractOffer(GlobalValues.CurrentDate.AddDays(5), 24, person, GlobalValues.TeamId, 0, 900_000, TypeContract.FULLTIME, 0) { CounterOffer = 950_000, RoundNumber = 2 };
@@ -155,6 +156,7 @@ internal static class SquadTests
 
     private static IEnumerable<Wait> Terms()
     {
+        Set(Mod, "OfferPage", false); // The game's own window.
         var team = GlobalValues.DataTeam;
         var player = team.GetMainSquadPlayers()[0];
         var staff = team.GetAllStaffs()[0];

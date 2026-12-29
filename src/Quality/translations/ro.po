@@ -47,7 +47,7 @@ msgid "Damage per round"
 msgstr "Daune pe rundă"
 
 #. Column title, at most 8 letters
-#: Averages.cs MvpCard.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs
+#: Averages.cs CupMatch.cs MvpCard.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs
 msgid "KAST"
 msgstr "KAST"
 
@@ -192,7 +192,9 @@ msgid "Last day: {0}"
 msgstr "Ultima zi: {0}"
 
 #. {0} = first
-#: CareerCard.cs
+#. {0} = Date(friend.Since)
+#. {0} = Date(f.Since)
+#: CareerCard.cs PersonBonds.cs PersonRivals.cs
 msgid "Since {0}"
 msgstr "Din {0}"
 
@@ -246,8 +248,10 @@ msgstr[2] "{0} împrum."
 
 #. {0} = text, {1} = lent
 #. {0} = string.Join(", ", facts.SkipLast(1)), {1} = facts[^1]
+#. {0} = string.Join(", ", nicks.Take(nicks.Count - 1)), {1} = nicks[^1]
+#. {0} = DataPlayers.Get(n.A)?.Nick, {1} = DataPlayers.Get(n.B)?.Nick
 #. {0} = string.Join(", ", names.Take(names.Count - 1)), {1} = names[^1]
-#: CareerCard.cs CareerEmails.cs TrainingPage.cs
+#: CareerCard.cs CareerEmails.cs CoreReminder.cs PersonBonds.cs TrainingPage.cs
 msgid "{0} and {1}"
 msgstr "{0} și {1}"
 
@@ -303,7 +307,7 @@ msgstr "până în {0}"
 msgid "from {0}"
 msgstr "din {0}"
 
-#: CareerCard.cs ContractPage.cs PlayerCareer.cs StatisticsPage.cs
+#: CareerCard.cs ContractPage.cs CupPage.cs PersonTab.cs PlayerCareer.cs StatisticsPage.cs
 msgid "Free agent"
 msgstr "Jucător liber"
 
@@ -323,7 +327,7 @@ msgstr "Premii MVP"
 #. Column title, at most 6 letters
 #. Heading
 #. Column title, at most 8 letters
-#: CareerCard.cs HallOfFame.cs Home.cs MatchReport.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs TournamentEndCard.cs TrainingOverview.cs TrainingPage.cs TrainingPlayers.cs
+#: CareerCard.cs CupMatch.cs HallOfFame.cs HeadToHead.cs Home.cs MatchReport.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs TournamentEndCard.cs TrainingOverview.cs TrainingPage.cs TrainingPlayers.cs
 msgid "Maps"
 msgstr "Hărți"
 
@@ -345,11 +349,12 @@ msgstr[2] "Sezoane la {1}: {0}"
 #. {0} = squad + players.Count - quote.Released.Count, {1} = AiMarketRules.MaxFullSquadSize
 #. {0} = starters, {1} = PlusNumbers.MostStarters
 #. {0} = starters + players.Count, {1} = PlusNumbers.MostStarters
+#. {0} = mine.Count(h => h.Met), {1} = mine.Count
 #. {0} = m.Value.Won, {1} = m.Value.Played
 #. {0} = (double)part.Won / part.Played, {1} = part.Played
 #. {0} = _open + 1, {1} = pages
 #. {0} = plan.Count, {1} = Training.PlanSize
-#: AgreedPage.cs CareerCard.cs CorePage.cs DealSides.cs Home.cs MatchReport.cs StatisticsPage.cs TacticResults.cs TrainingPlayers.cs
+#: AgreedPage.cs CareerCard.cs CorePage.cs CupRanking.cs DealSides.cs Home.cs MatchReport.cs PersonTab.cs StatisticsPage.cs TacticResults.cs TrainingPlayers.cs
 msgid "{0} of {1}"
 msgstr "{0} din {1}"
 
@@ -530,6 +535,36 @@ msgstr "Își continuă cariera în analiza de joc."
 msgid "Cheats"
 msgstr "Cheat-uri"
 
+#: Cheats.cs
+msgid "Choose a country for the World Cup in December or on 1 January, or for the Nations Masters from 1 November until its squads lock."
+msgstr "Alege o țară pentru Mondial în decembrie sau pe 1 ianuarie, sau pentru Nations Masters de la 1 noiembrie până se blochează loturile."
+
+#: Cheats.cs
+msgid "Choose a country in December or on 1 January with the World Cup on."
+msgstr "Alege o țară în decembrie sau pe 1 ianuarie, cu Mondialul pornit."
+
+#. Title of a window
+#: Cheats.cs
+msgid "Choose a country for the Nations Masters"
+msgstr "Alege o țară pentru Nations Masters"
+
+#. Title of a window
+#. Button, at most 28 letters
+#: Cheats.cs
+msgid "Choose a country"
+msgstr "Alege o țară"
+
+#. Button, at most 28 letters
+#: Cheats.cs NewsCard.cs TeamPage.cs TrainingMaps.cs TrainingPage.cs
+msgid "Coach"
+msgstr "Antrenor"
+
+#. {0} = CupPage.NameOf(team.Country)
+#. {0} = NameOf(cup.Coach)
+#: Cheats.cs CupMatchDay.cs CupOverview.cs
+msgid "You coach {0}"
+msgstr "Antrenezi {0}"
+
 #. Explanation under an option
 #. Explanation
 #: Cheats.cs Modes.cs
@@ -576,6 +611,16 @@ msgstr "Funcționează pentru meciurile sărite și pentru cele urmărite."
 #: Cheats.cs
 msgid "Academy matches"
 msgstr "Meciurile academiei"
+
+#. Option in the menu
+#: Cheats.cs CupHome.cs CupPage.cs CupRanking.cs
+msgid "World Cup"
+msgstr "Mondial"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Choose from the provisional field before the squads lock. The Nations Masters counts too."
+msgstr "Alege din lotul provizoriu înainte să se blocheze loturile. Contează și Nations Masters."
 
 #. Heading
 #: Cheats.cs
@@ -717,6 +762,36 @@ msgstr "Jucători loiali"
 msgid "Nobody asks to leave, for more playing time or for a higher wage."
 msgstr "Nimeni nu cere să plece, mai mult timp de joc sau un salariu mai mare."
 
+#. Option in the menu
+#: Cheats.cs
+msgid "Choose partners"
+msgstr "Alege parteneri"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Name, change or remove a player's partner on their page. Needs QP Personality."
+msgstr "Stabilește, schimbă sau scoate un partener pe pagina jucătorului. Ai nevoie de QP Personality."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Choose rivals"
+msgstr "Alege rivali"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Name or remove a rival on a player's page. Needs Rivalries."
+msgstr "Stabilește sau scoate un rival pe pagina jucătorului. Ai nevoie de Rivalități."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Set players to neutral"
+msgstr "Pune jucătorii pe neutru"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Adds Set to neutral to the player page. The ordinary rules then apply to that player. Needs QP Personality."
+msgstr "Adaugă „Pune pe neutru” pe pagina jucătorului. De atunci se aplică regulile obișnuite. Ai nevoie de QP Personality."
+
 #. Heading
 #: Cheats.cs
 msgid "Longer skips"
@@ -851,7 +926,7 @@ msgstr "Principală"
 
 #. Choice in the options menu, at most 28 letters
 #. Button, at most 28 letters
-#: AgreedPage.cs Cheats.cs ContractPage.cs ContractWindow.cs DealPage.cs DealSides.cs PlusPlaces.cs Tournaments.cs TrainingPlayers.cs
+#: AgreedPage.cs Cheats.cs ContractPage.cs ContractWindow.cs DealPage.cs DealSides.cs PersonMail.cs PlusPlaces.cs Tournaments.cs TrainingPlayers.cs
 msgid "Academy"
 msgstr "Academie"
 
@@ -1123,8 +1198,8 @@ msgstr "Turnee"
 
 #. Explanation under an option
 #: ComingUp.cs
-msgid "Only those your main team or academy is in."
-msgstr "Doar cele care privesc echipa ta principală sau academia."
+msgid "Those your main team or academy is in, and the World Cup and Nations Masters if you play them."
+msgstr "Cele în care joacă echipa ta principală sau academia, plus Mondialul și Nations Masters dacă le joci."
 
 #. Option in the menu
 #: ComingUp.cs
@@ -1210,6 +1285,10 @@ msgstr "începe"
 #: ComingUp.cs
 msgid "starts for the academy"
 msgstr "începe pentru academie"
+
+#: ComingUp.cs CupLists.cs
+msgid "On now"
+msgstr "În curs"
 
 #: ComingUp.cs
 msgid "their club"
@@ -1324,7 +1403,7 @@ msgid "Group"
 msgstr "Grup"
 
 #. Column title, at most 16 letters
-#: ContractWindow.cs PlayerCareer.cs StatisticsPage.cs
+#: ContractWindow.cs CupSquadTab.cs PlayerCareer.cs StatisticsPage.cs
 msgid "Role"
 msgstr "Rol"
 
@@ -1409,7 +1488,7 @@ msgid "Back"
 msgstr "Înapoi"
 
 #. Heading
-#: ContractWindow.cs
+#: ContractWindow.cs CupSquadTab.cs
 msgid "Left out"
 msgstr "Omiși"
 
@@ -1511,6 +1590,11 @@ msgstr "Oferte pe o pagină proprie"
 msgid "Transfer emails and the button on a player's page open a page with the player, the talks and what the deal changes. The email compares the sum with the market value. Turn it off to get the game's own window and email back."
 msgstr "Email-urile despre transferuri și butonul de pe pagina unui jucător deschid o pagină cu jucătorul, negocierile și ce schimbă acordul. Email-ul compară suma cu valoarea de piață. Dezactivează pentru a primi înapoi fereastra și email-ul jocului."
 
+#. Explanation under an option
+#: DealPage.cs
+msgid "Contract offers to players open on a page too. With QP Contracts on they always do."
+msgstr "Ofertele de contract pentru jucători se deschid și pe o pagină. Cu QP Contracte pornite, se deschid mereu."
+
 #: DealPage.cs
 msgid "Transfer offer"
 msgstr "Ofertă de transfer"
@@ -1580,7 +1664,8 @@ msgstr "Trimite"
 msgid "Decline: 4 weeks to fix it"
 msgstr "Refuză: rezolvi în 4 săpt."
 
-#: ContractPage.cs DealPage.cs Options.cs
+#. Button, at most 28 letters
+#: ContractPage.cs CupMatchDay.cs DealPage.cs Options.cs
 msgid "Decline"
 msgstr "Refuză"
 
@@ -1748,7 +1833,7 @@ msgid "${0} below your last offer."
 msgstr "${0} sub ultima ta ofertă."
 
 #. Column title, at most 16 letters
-#: AgreedPage.cs ContractPage.cs CorePage.cs DealSides.cs
+#: AgreedPage.cs ContractPage.cs CorePage.cs CupSquadTab.cs DealSides.cs
 msgid "Club"
 msgstr "Club"
 
@@ -1781,7 +1866,7 @@ msgstr "Salariu"
 #. {0} = rival.Wage
 #. {0} = stay
 #. {0} = lead
-#. {0} = basis
+#. {0} = full
 #. {0} = asked
 #: ContractPage.cs DealSides.cs PersonTalks.cs
 msgid "${0} a month"
@@ -1805,13 +1890,20 @@ msgstr "Carieră"
 msgid "Career earnings"
 msgstr "Câștiguri din carieră"
 
-#: DealSides.cs
+#: DealSides.cs PlayerCareer.cs
 msgid "still reading"
 msgstr "se citește încă"
 
 #: DealSides.cs
 msgid "No maps yet"
 msgstr "Nicio hartă"
+
+#. {0} = facts.ErsAfter
+#. {0} = seller.ERS
+#. {0} = team.ERS
+#: CorePage.cs DealSides.cs
+msgid "{0} points"
+msgstr "puncte: {0}"
 
 #. {0} = nick
 #: DealSides.cs
@@ -1940,6 +2032,26 @@ msgstr "Negocierile se încheie"
 msgid "this offer is closed"
 msgstr "această ofertă e închisă"
 
+#. Heading
+#. Column title
+#: CorePage.cs DealSides.cs International.cs Plugin.cs TeamPage.cs
+msgid "World ranking"
+msgstr "Clasament mondial"
+
+#. {0} = PlaceText(facts.PlaceAfter), {1} = facts.ErsAfter
+#. {0} = place, {1} = ers
+#: DealSides.cs
+msgid "{0}, {1} points"
+msgstr "{0}, puncte: {1}"
+
+#: DealSides.cs
+msgid "your core breaks"
+msgstr "nucleul tău se rupe"
+
+#: AgreedPage.cs DealSides.cs ErsHistory.cs
+msgid "no change"
+msgstr "neschimbat"
+
 #. {0} = Deal.Money(part)
 #: DealSides.cs
 msgid "after {0} now"
@@ -2026,7 +2138,7 @@ msgid "Player"
 msgstr "Jucător"
 
 #. Column title, at most 5 letters
-#: DealSides.cs PlayerCareer.cs StatisticsPage.cs
+#: CupSquadTab.cs DealSides.cs PlayerCareer.cs StatisticsPage.cs
 msgid "Age"
 msgstr "Vârstă"
 
@@ -2040,12 +2152,6 @@ msgstr "Rating {0}"
 #: DealSides.cs TrainingPage.cs TrainingPlayers.cs
 msgid "Value"
 msgstr "Valoare"
-
-#. Heading
-#. Column title
-#: CorePage.cs DealSides.cs Plugin.cs TeamPage.cs
-msgid "World ranking"
-msgstr "Clasament mondial"
 
 #. {0} = place, {1} = before
 #: DealSides.cs
@@ -2099,7 +2205,7 @@ msgid "{0}: ERS history"
 msgstr "{0}: istoric ERS"
 
 #. Name of a page in the menu, at most 22 letters
-#: ErsHistory.cs HallOfFame.cs MatchReport.cs PlayerCareer.cs PlayerStatisticsTab.cs Plugin.cs StatisticsPage.cs TacticResults.cs TeamPage.cs
+#: ErsHistory.cs HallOfFame.cs HeadToHead.cs MatchReport.cs PlayerCareer.cs PlayerStatisticsTab.cs Plugin.cs StatisticsPage.cs TacticResults.cs TeamPage.cs
 msgid "Ratings"
 msgstr "Ratinguri"
 
@@ -2204,10 +2310,6 @@ msgstr "cu {0} mai sus"
 #: ErsHistory.cs
 msgid "down {0}"
 msgstr "cu {0} mai jos"
-
-#: ErsHistory.cs
-msgid "no change"
-msgstr "neschimbat"
 
 #. Name of a page in the menu, at most 22 letters
 #: Faster.cs
@@ -2429,7 +2531,7 @@ msgstr "rating"
 
 #. Choice in the options menu, at most 28 letters
 #. Column title, at most 10 letters
-#: HallOfFame.cs Home.cs Plugin.cs
+#: CupRanking.cs CupRoad.cs HallOfFame.cs Home.cs International.cs Plugin.cs
 msgid "Points"
 msgstr "Puncte"
 
@@ -2448,7 +2550,7 @@ msgstr "Cel mai bun loc în Top 20 anual"
 #. Column title, at most 8 letters
 #. Column title, at most 10 letters
 #. Below a number, keep it short
-#: CorePage.cs HallOfFame.cs Home.cs LoanWatch.cs MatchReport.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
+#: CorePage.cs CupMatch.cs HallOfFame.cs Home.cs LoanWatch.cs MatchReport.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
 msgid "Rating"
 msgstr "Rating"
 
@@ -2529,7 +2631,7 @@ msgstr "Rezultate în {0}"
 msgid "Tournament"
 msgstr "Turneu"
 
-#. Column title, at most 8 letters
+#. Column title, at most 15 letters
 #. Column title, at most 10 letters
 #: HallPlayer.cs PlayerCareer.cs PlayerStatisticsTab.cs
 msgid "Year"
@@ -2577,6 +2679,74 @@ msgstr "Nu există date pentru acest an."
 #: HallPlayer.cs TopPlayerCards.cs
 msgid "{0} average"
 msgstr "Media din {0}"
+
+#. Option in the menu
+#: HeadToHead.cs
+msgid "Head to head before a match"
+msgstr "Față în față înainte de meci"
+
+#. Explanation under an option
+#: HeadToHead.cs
+msgid "Shows your record against the other team's line-up in the window before a match, and lists your meetings with them first in the side panels."
+msgstr "Arată bilanțul tău contra formulei celeilalte echipe în fereastra dinaintea meciului și listează întâi întâlnirile cu ea în panourile laterale."
+
+#. {0} = last.Score, {1} = last.RivalScore
+#: HeadToHead.cs
+msgid "Last {0} : {1}"
+msgstr "Ultima {0} : {1}"
+
+#: HeadToHead.cs
+msgid "First meeting"
+msgstr "Prima întâlnire"
+
+#. Column title
+#. {0} = year
+#: HeadToHead.cs
+msgid "Head to head · {0}"
+msgstr "Față în față · {0}"
+
+#. Column title
+#: HeadToHead.cs
+msgid "Head to head"
+msgstr "Față în față"
+
+#: HeadToHead.cs
+msgid "First meeting with this line-up"
+msgstr "Prima întâlnire cu această formulă"
+
+#: HeadToHead.cs
+msgid "No meetings yet this year"
+msgstr "Nicio întâlnire anul acesta"
+
+#. {0} = last.Date
+#: HeadToHead.cs
+msgid "Last meeting, {0}"
+msgstr "Ultima întâlnire, {0}"
+
+#. Column title, at most 10 letters
+#. Column title, at most 11 letters
+#. Column title, at most 8 letters
+#. Column title, at most 25 letters
+#: HeadToHead.cs PlayerInDepth.cs StatisticsPage.cs TacticResults.cs WinRecord.cs
+msgid "Won"
+msgstr "Câștig."
+
+#. Column title, at most 10 letters
+#: HeadToHead.cs
+msgid "Lost"
+msgstr "Înfrângeri"
+
+#: HeadToHead.cs
+msgid "Series"
+msgstr "Serii"
+
+#: HeadToHead.cs
+msgid "Against this line-up"
+msgstr "Contra acestei formule"
+
+#: HeadToHead.cs
+msgid "Other matches"
+msgstr "Alte meciuri"
 
 #: Home.cs
 msgid "Stage 3"
@@ -2811,7 +2981,7 @@ msgstr[2] "titluri"
 #. Column title, at most 7 letters
 #. Below a number, keep it short
 #. Column title, at most 8 letters
-#: Home.cs MvpCard.cs PlayerCareer.cs PlayerStatisticsTab.cs StatisticsPage.cs
+#: CupMatch.cs Home.cs MvpCard.cs PlayerCareer.cs PlayerStatisticsTab.cs StatisticsPage.cs
 msgid "ADR"
 msgstr "ADR"
 
@@ -3420,7 +3590,7 @@ msgid "In use"
 msgstr "În uz"
 
 #. Button, at most 28 letters
-#: Modes.cs PlanDeals.cs
+#: Modes.cs PersonDuoWindow.cs PlanDeals.cs
 msgid "Choose"
 msgstr "Alege"
 
@@ -3502,9 +3672,8 @@ msgstr[0] "Se schimbă {0} opțiune. Restul rămâne cum este, inclusiv tastele 
 msgstr[1] "Se schimbă {0} opțiuni. Restul rămâne cum este, inclusiv tastele alese de tine și aranjarea paginii „Acasă”."
 msgstr[2] "Se schimbă {0} de opțiuni. Restul rămâne cum este, inclusiv tastele alese de tine și aranjarea paginii „Acasă”."
 
-#. Heading
 #. Name of a page in the menu, at most 22 letters
-#: Modes.cs Options.cs TrainingPage.cs
+#: Modes.cs TrainingPage.cs
 msgid "Training"
 msgstr "Antrenament"
 
@@ -3525,7 +3694,7 @@ msgstr "Poți anula asta pe pagina „Moduri”."
 msgid "Apply"
 msgstr "Aplică"
 
-#: AgreedPage.cs IglWindow.cs Modes.cs PersonMail.cs PlusLoans.cs PlusPlaces.cs QualityPlus.cs
+#: AgreedPage.cs IglWindow.cs Modes.cs PersonDuoWindow.cs PersonMail.cs PersonRelease.cs PlusLoans.cs PlusPlaces.cs QualityPlus.cs
 msgid "Cancel"
 msgstr "Anulează"
 
@@ -3972,7 +4141,7 @@ msgstr[2] "Citește {0} de răspunsuri"
 msgid "Time at {0}"
 msgstr "Perioada la {0}"
 
-#: CorePage.cs NewsCard.cs TrainingPlayers.cs
+#: CorePage.cs International.cs NewsCard.cs TrainingPlayers.cs
 msgid "Today"
 msgstr "Azi"
 
@@ -4041,10 +4210,6 @@ msgstr "Premii MVP câștigate de la sosire"
 #: NewsCard.cs
 msgid "New"
 msgstr "Recent"
-
-#: NewsCard.cs TeamPage.cs TrainingMaps.cs TrainingPage.cs
-msgid "Coach"
-msgstr "Antrenor"
 
 #: NewsCard.cs Roster.cs
 msgid "On the bench"
@@ -4442,7 +4607,7 @@ msgstr "{0} fără {1}"
 msgid "{0} after the move"
 msgstr "{0} după mutare"
 
-#: IglWindow.cs NewsTexts.cs ScoutWishes.cs TrainingPage.cs
+#: IglWindow.cs NewsTexts.cs PersonDuoWindow.cs ScoutWishes.cs TrainingPage.cs
 msgid "AWPer"
 msgstr "AWPer"
 
@@ -4454,11 +4619,11 @@ msgstr "Support"
 msgid "Lurker"
 msgstr "Lurker"
 
-#: IglWindow.cs NewsTexts.cs ScoutWishes.cs TrainingPage.cs
+#: IglWindow.cs NewsTexts.cs PersonDuoWindow.cs ScoutWishes.cs TrainingPage.cs
 msgid "Rifler"
 msgstr "Rifler"
 
-#: IglWindow.cs NewsTexts.cs TrainingPage.cs
+#: CupMatchDay.cs CupSquadTab.cs IglWindow.cs NewsTexts.cs PersonDuoWindow.cs TrainingPage.cs
 msgid "IGL"
 msgstr "IGL"
 
@@ -4478,7 +4643,7 @@ msgstr "lurkerul"
 msgid "the rifler"
 msgstr "riflerul"
 
-#: NewsTexts.cs
+#: NewsTexts.cs PersonDuoMail.cs
 msgid "the player"
 msgstr "jucătorul"
 
@@ -4561,7 +4726,8 @@ msgstr "Costul îmbunătățirii biroului"
 msgid "The fine"
 msgstr "Amenda"
 
-#: Options.cs
+#. Button, at most 28 letters
+#: CupMatchDay.cs Options.cs
 msgid "Accept"
 msgstr "Acceptă"
 
@@ -4886,14 +5052,44 @@ msgstr "Păstrează biroul"
 msgid "You still have to equip a higher-level office. Quality checks the cost against the shop budget. A broken promise hurts morale."
 msgstr "Trebuie totuși să echipezi un birou de nivel superior. Quality compară costul cu bugetul pentru magazin. O promisiune încălcată scade moralul."
 
-#. {0} = TrainingAuto.Trainers.Count(t => t.On.Value), {1} = TrainingAuto.Trainers.Count
-#: Options.cs
-msgid "Training plans: now on the Training page, under Automatic training. {0} of {1} trainers on."
-msgstr "Planuri de antrenament: acum pe pagina Antrenament, la „Antrenament automat”. Antrenori activi: {0} din {1}."
-
 #: Options.cs
 msgid "Defer the decision"
 msgstr "Amână decizia"
+
+#. {0} = account
+#: Options.cs
+msgid "Business-class flights left to you: not enough in {0}"
+msgstr "Zboruri la clasa business rămase la tine: nu sunt bani destui în {0}"
+
+#. {0} = account
+#: Options.cs
+msgid "Five-star hotels left to you: not enough in {0}"
+msgstr "Hoteluri de cinci stele rămase la tine: nu sunt bani destui în {0}"
+
+#. {0} = name, {1} = account
+#: Options.cs
+msgid "Pay raise for {0} left to you: not enough in {1}"
+msgstr "Mărirea de salariu pentru {0} rămâne la tine: nu sunt bani destui în {1}"
+
+#. {0} = account
+#: Options.cs
+msgid "Office upgrade left to you: not enough in {0}"
+msgstr "Îmbunătățirea biroului rămâne la tine: nu sunt bani destui în {0}"
+
+#. {0} = name, {1} = account
+#: Options.cs
+msgid "{0}'s renewal left to you: not enough in {1}"
+msgstr "Prelungirea pentru {0} rămâne la tine: nu sunt bani destui în {1}"
+
+#. {0} = Money.NameOf(budget)
+#: Options.cs
+msgid "Legal fine left to you: not enough in {0}"
+msgstr "Amenda legală rămâne la tine: nu sunt bani destui în {0}"
+
+#. {0} = PersonName(offer.Person), {1} = Money.NameOf(budget)
+#: Options.cs
+msgid "{0}'s contract left to you: not enough in {1}"
+msgstr "Contractul pentru {0} rămâne la tine: nu sunt bani destui în {1}"
 
 #. Name of a page in the menu, at most 22 letters
 #: PageKeys.cs
@@ -4975,14 +5171,23 @@ msgstr "Nimic câștigat încă. Această pagină arată locurile în top 20 anu
 msgid "Retired"
 msgstr "Retras"
 
-#: PlayerCareer.cs TeamPage.cs
+#: CupRanking.cs International.cs PlayerCareer.cs TeamPage.cs
 msgid "Country"
 msgstr "Țară"
 
+#. Column title, at most 17 letters
+#: PlayerCareer.cs
+msgid "Prize money"
+msgstr "Premii în bani"
+
 #. Column title
-#: AgreedPage.cs ContractPage.cs PersonJoin.cs PersonPage.cs PersonTalks.cs PlayerCareer.cs PlusBids.cs
+#: AgreedPage.cs ContractPage.cs ContractTerms.cs PersonJoin.cs PersonPage.cs PersonTalks.cs PlayerCareer.cs PlusBids.cs
 msgid "Release clause"
 msgstr "Clauză de reziliere"
+
+#: PlayerCareer.cs
+msgid "Incomplete"
+msgstr "Incomplet"
 
 #: PlayerCareer.cs
 msgid ", in-game leader"
@@ -5078,14 +5283,27 @@ msgstr "Echipe"
 msgid "Big events"
 msgstr "Turnee mari"
 
+#. {0} = first
+#: PlayerCareer.cs
+msgid "Before {0}"
+msgstr "Înainte de {0}"
+
 #: PlanDeals.cs PlayerCareer.cs
 msgid "Total"
 msgstr "Total"
 
-#. Explanation
 #: PlayerCareer.cs
 msgid "Big events are tier 1 tournaments and Majors, with the rating in those only. Qualifiers and scrims are left out everywhere."
 msgstr "Turneele mari sunt cele Tier 1 și Majorurile, iar ratingul este doar din acestea. Calificările și scrim-urile nu sunt incluse nicăieri."
+
+#: PlayerCareer.cs
+msgid "Prize money is one fifth of the team prize for each finished tournament in which the player played a main-event map."
+msgstr "Premiile în bani sunt o cincime din premiul echipei pentru fiecare turneu terminat în care jucătorul a jucat o hartă în faza principală."
+
+#. {0} = first
+#: PlayerCareer.cs
+msgid "Before {0} is the earnings figure from the game's own player database."
+msgstr "Înainte de {0} e cifra de câștiguri din baza proprie de jucători a jocului."
 
 #. {0} = LastMatches.Most, {1} = player.Nick
 #: PlayerCareer.cs
@@ -5189,13 +5407,6 @@ msgstr "Marcajul de pe fiecare linie este media. Capetele arată cea mai mică �
 #: PlayerInDepth.cs
 msgid "Few rounds"
 msgstr "Puține runde"
-
-#. Column title, at most 11 letters
-#. Column title, at most 8 letters
-#. Column title, at most 25 letters
-#: PlayerInDepth.cs StatisticsPage.cs TacticResults.cs WinRecord.cs
-msgid "Won"
-msgstr "Câștig."
 
 #. Column title, at most 11 letters
 #. Column title, at most 10 letters
@@ -5349,7 +5560,7 @@ msgid "Look"
 msgstr "Aspect"
 
 #. Option in the menu
-#: Plugin.cs
+#: CupMatchDay.cs Plugin.cs
 msgid "Style"
 msgstr "Stil"
 
@@ -5398,7 +5609,7 @@ msgid "If you lose"
 msgstr "Dacă pierzi"
 
 #. Title of a window
-#: AgreedPage.cs PersonMail.cs PersonSettlement.cs
+#: AgreedPage.cs ContractTerms.cs PersonMail.cs PersonSettlement.cs
 msgid "Agreed terms"
 msgstr "Înțelegeri"
 
@@ -5429,7 +5640,7 @@ msgstr "Alt club"
 msgid "Loan bid"
 msgstr "Cere împrumut"
 
-#: AgreedPage.cs PersonIglMail.cs
+#: AgreedPage.cs PersonBench.cs PersonIglMail.cs
 msgid "Open email"
 msgstr "Deschide emailul"
 
@@ -5442,7 +5653,8 @@ msgstr[1] "Mai e nevoie de <b>{0} hărți</b> pentru promisiune."
 msgstr[2] "Mai e nevoie de <b>{0} de hărți</b> pentru promisiune."
 
 #. {0} = Day(end)
-#: AgreedPage.cs
+#. {0} = end
+#: AgreedPage.cs PersonTab.cs
 msgid "Warned about the <b>promised place</b>. Decision on {0}."
 msgstr "Avertisment pentru <b>locul promis</b>. Decizie pe {0}."
 
@@ -5501,7 +5713,7 @@ msgstr "Nimeni din clubul tău nu are termeni suplimentari. Îi poți conveni pe
 msgid "Needs attention"
 msgstr "Necesită atenție"
 
-#: AgreedPage.cs CorePage.cs
+#: AgreedPage.cs CorePage.cs CupPage.cs
 msgid "Squad"
 msgstr "Lot"
 
@@ -5554,7 +5766,7 @@ msgstr "Oprite și în pauză: {0}"
 
 #. Column title
 #. Title of a window
-#: AgreedPage.cs ContractPage.cs CorePage.cs PersonTalks.cs PlusPlaces.cs
+#: AgreedPage.cs ContractPage.cs ContractTerms.cs CorePage.cs PersonTalks.cs PlusPlaces.cs
 msgid "Promised place"
 msgstr "Loc promis"
 
@@ -5573,13 +5785,13 @@ msgstr "{0}, cu împrumut"
 msgid "{0}, academy"
 msgstr "{0}, academie"
 
-#: AgreedPage.cs
+#: AgreedPage.cs ContractTerms.cs
 msgid "resting"
 msgstr "în pauză"
 
 #. {0} = maps.Played, {1} = maps.Of
 #. {0} = m.Played, {1} = m.Maps
-#: AgreedPage.cs PersonMail.cs
+#: AgreedPage.cs ContractTerms.cs PersonMail.cs PlusPlaces.cs
 msgid "{0} of {1} maps"
 msgstr "Hărți: {0} din {1}"
 
@@ -5592,7 +5804,7 @@ msgstr "valoare {0}"
 msgid "Former player"
 msgstr "Fost jucător"
 
-#: AgreedPage.cs
+#: AgreedPage.cs ContractTerms.cs
 msgid "Former club"
 msgstr "Fostul club"
 
@@ -5601,7 +5813,8 @@ msgid "Due now"
 msgstr "Scadentă acum"
 
 #. {0} = Deal.Money(monthly)
-#: AgreedPage.cs
+#. {0} = Deal.Money(plan.Monthly)
+#: AgreedPage.cs ContractTerms.cs
 msgid "{0} a month"
 msgstr "{0} pe lună"
 
@@ -5611,7 +5824,7 @@ msgid "Each month"
 msgstr "Pe lună"
 
 #. Column title, at most 16 letters
-#: AgreedPage.cs
+#: AgreedPage.cs ContractTerms.cs
 msgid "Still owed"
 msgstr "Rest de plată"
 
@@ -5652,7 +5865,7 @@ msgid "Available"
 msgstr "Disponibil"
 
 #. Title of a window
-#: AgreedPage.cs
+#: AgreedPage.cs ContractTerms.cs
 msgid "Payment plan"
 msgstr "Plan de plată"
 
@@ -5701,7 +5914,7 @@ msgid "Contract"
 msgstr "Contract"
 
 #. Title of a window
-#: AgreedPage.cs ContractPage.cs PlusLoans.cs
+#: AgreedPage.cs ContractPage.cs ContractTerms.cs PlusLoans.cs
 msgid "Option to buy"
 msgstr "Opțiune de cumpărare"
 
@@ -5719,17 +5932,25 @@ msgstr "Contract nou"
 msgid "Wage a month"
 msgstr "Salariu pe lună"
 
-#: AgreedPage.cs
+#: AgreedPage.cs ContractTerms.cs
 msgid "Signing bonus, paid"
 msgstr "Bonus la semnare, plătit"
 
-#: AgreedPage.cs PlusTerms.cs
+#: AgreedPage.cs ContractTerms.cs PlusTerms.cs
 msgid "Signing bonus"
 msgstr "Bonus la semnare"
 
-#: AgreedPage.cs PlusTerms.cs
+#: AgreedPage.cs ContractTerms.cs PlusTerms.cs
 msgid "Title bonus, tier 1 win"
 msgstr "Bonus de titlu, tier 1"
+
+#: AgreedPage.cs ContractTerms.cs
+msgid "Came in a core from"
+msgstr "A venit în nucleu de la"
+
+#: AgreedPage.cs ContractTerms.cs
+msgid "Can't be sold until"
+msgstr "Nu se poate vinde până"
 
 #: AgreedPage.cs
 msgid "Switched off"
@@ -5740,6 +5961,10 @@ msgid "Decision"
 msgstr "Decizie"
 
 #: AgreedPage.cs
+msgid "World ranking if they go"
+msgstr "Clasament mondial dacă pleacă"
+
+#: AgreedPage.cs ContractTerms.cs
 msgid "Usable from"
 msgstr "Utilizabilă de la"
 
@@ -5751,7 +5976,7 @@ msgstr "Utilizabilă din"
 msgid "Maps since the warning"
 msgstr "Hărți de la avertisment"
 
-#: AgreedPage.cs
+#: AgreedPage.cs ContractTerms.cs
 msgid "Maps, last 8 weeks"
 msgstr "Hărți, ultimele 8 săpt."
 
@@ -5845,8 +6070,9 @@ msgid "Length in months"
 msgstr "Durata în luni"
 
 #. {0} = form.MinMonths, {1} = form.MaxMonths
+#. {0} = now.First, {1} = now.Last
 #. {0} = Amount(before), {1} = Amount(after)
-#: ContractPage.cs Summary.cs
+#: ContractPage.cs CupRanking.cs Summary.cs
 msgid "{0} to {1}"
 msgstr "de la {0} la {1}"
 
@@ -5855,7 +6081,7 @@ msgstr "de la {0} la {1}"
 msgid "Terms"
 msgstr "Termeni"
 
-#: ContractPage.cs CorePage.cs PlusLoans.cs
+#: ContractPage.cs CorePage.cs PersonDuoMail.cs PlusLoans.cs
 msgid "No"
 msgstr "Nu"
 
@@ -5937,6 +6163,10 @@ msgstr "Bugetul de transferuri nu poate plăti taxa de împrumut și ${0} pentru
 #: ContractPage.cs
 msgid "With this contract"
 msgstr "Cu acest contract"
+
+#: ContractPage.cs CorePage.cs
+msgid "Payment plans a month"
+msgstr "Planuri de plată pe lună"
 
 #. {0} = months
 #: ContractPage.cs
@@ -6036,6 +6266,39 @@ msgstr "„Știu că ar trebui să-mi câștig locul.”"
 #: ContractPage.cs
 msgid "\"An academy is fine for me.\""
 msgstr "„Academia e în regulă pentru mine.”"
+
+#: ContractTerms.cs
+msgid "Terms rest during the loan"
+msgstr "Termeni în pauză la împrumut"
+
+#: ContractTerms.cs
+msgid "No extra terms"
+msgstr "Fără alți termeni"
+
+#: ContractTerms.cs
+msgid "Add them in a new contract offer"
+msgstr "Adaugă-i la o ofertă nouă de contract"
+
+#. Button, at most 28 letters
+#: ContractTerms.cs
+msgid "All terms"
+msgstr "Toți termenii"
+
+#: ContractTerms.cs
+msgid "Decision on"
+msgstr "Decizie pe"
+
+#: ContractTerms.cs
+msgid "Clause met, decide by"
+msgstr "Clauza atinsă, decide până"
+
+#: ContractTerms.cs
+msgid "Late payment"
+msgstr "Plată întârziată"
+
+#: ContractTerms.cs
+msgid "Core payment plan"
+msgstr "Plan de plată: nucleu"
 
 #: CoreBuyouts.cs
 msgid "Buying a core"
@@ -6326,12 +6589,6 @@ msgstr "După tranzacție"
 msgid "about #{0}, {1} points"
 msgstr "cca #{0}, puncte: {1}"
 
-#. {0} = seller.ERS
-#. {0} = team.ERS
-#: CorePage.cs
-msgid "{0} points"
-msgstr "puncte: {0}"
-
 #. {0} = DataTeam.MinERS
 #: CorePage.cs
 msgid "about {0} points"
@@ -6371,10 +6628,6 @@ msgid "With them"
 msgstr "Cu ei"
 
 #: CorePage.cs
-msgid "Payment plans a month"
-msgstr "Planuri de plată pe lună"
-
-#: CorePage.cs
 msgid "Promised starts"
 msgstr "Locuri de titular promise"
 
@@ -6403,11 +6656,49 @@ msgstr[0] "și încă {0} sponsor"
 msgstr[1] "și încă {0} sponsori"
 msgstr[2] "și încă {0} de sponsori"
 
-#. {0} = next.Nick
-#. {0} = player.Nick
-#: IglWindow.cs PersonRoles.cs
-msgid "Make {0} IGL?"
-msgstr "Îi dai rolul de IGL lui {0}?"
+#: CoreReminder.cs
+msgid "Core reminder"
+msgstr "Reamintire nucleu"
+
+#: CoreReminder.cs
+msgid "An email before contracts that end would leave fewer than three of your ranking core."
+msgstr "Un email înainte de expirarea contractelor care ar lăsa mai puțin de trei din nucleul tău de clasament."
+
+#. {0} = names, {1} = day, {2} = before
+#: CoreReminder.cs
+msgid "{0} is out of contract by {1}. Without them fewer than three of the five who earned our points are left, and we would lose our place at {2}."
+msgstr "Până pe {1}, {0} rămâne fără contract. Dacă pleacă, din cei cinci care ne-au adus punctele rămân mai puțini de trei și am pierde locul {2}."
+
+#. {0} = names, {1} = day, {2} = before
+#: CoreReminder.cs
+msgid "{0} are out of contract by {1}. Without them fewer than three of the five who earned our points are left, and we would lose our place at {2}."
+msgstr "Până pe {1}, {0} rămân fără contract. Dacă pleacă, din cei cinci care ne-au adus punctele rămân mai puțini de trei și am pierde locul {2}."
+
+#. {0} = names, {1} = day, {2} = after, {3} = before
+#: CoreReminder.cs
+msgid "{0} is out of contract by {1}. Without them fewer than three of the five who earned our points are left: about {2} instead of {3}."
+msgstr "Până pe {1}, {0} rămâne fără contract. Dacă pleacă, din cei cinci care ne-au adus punctele rămân mai puțini de trei: circa {2} în loc de {3}."
+
+#. {0} = names, {1} = day, {2} = after, {3} = before
+#: CoreReminder.cs
+msgid "{0} are out of contract by {1}. Without them fewer than three of the five who earned our points are left: about {2} instead of {3}."
+msgstr "Până pe {1}, {0} rămân fără contract. Dacă pleacă, din cei cinci care ne-au adus punctele rămân mai puțini de trei: circa {2} în loc de {3}."
+
+#. Email
+#: CoreReminder.cs
+msgid "Our ranking core is at risk"
+msgstr "Nucleul nostru de clasament e în pericol"
+
+#. Button, at most 28 letters
+#: CoreReminder.cs
+msgid "NEW CONTRACT"
+msgstr "CONTRACT NOU"
+
+#. Explanation under an option
+#. {0} = player.Nick, {1} = end
+#: CoreReminder.cs
+msgid "{0}, ends {1}"
+msgstr "{0}, se încheie pe {1}"
 
 #: IglWindow.cs
 msgid "Speak to them first"
@@ -6422,14 +6713,29 @@ msgid "Break the agreement"
 msgstr "Încalcă acordul"
 
 #. {0} = next.Nick
+#. {0} = player.Nick
+#: IglWindow.cs PersonRoles.cs
+msgid "Make {0} IGL?"
+msgstr "Îi dai rolul de IGL lui {0}?"
+
+#. {0} = next.Nick
 #: IglWindow.cs
 msgid "{0} gets the role back. Nobody loses morale."
 msgstr "{0} primește rolul înapoi. Nimeni nu pierde moral."
 
-#. {0} = deal!.Old.Nick
+#. {0} = deal.Old.Nick
 #: IglWindow.cs
 msgid "Agreed with {0}. Nobody loses morale."
 msgstr "Acord încheiat cu {0}. Nimeni nu pierde moral."
+
+#. {0} = deal.Old.Nick, {1} = deal.Old.Nick
+#: IglWindow.cs
+msgid "Agreed with {0}, as the team asked for it. {1} goes down one step."
+msgstr "Convenit cu {0}, fiindcă a cerut echipa. {1} coboară o treaptă."
+
+#: IglWindow.cs
+msgid "The team asked for it."
+msgstr "Echipa a cerut asta."
 
 #. {0} = deal.Fee
 #: IglWindow.cs
@@ -6437,7 +6743,8 @@ msgid "${0} is paid when the day ends."
 msgstr "${0} se plătește la sfârșitul zilei."
 
 #. {0} = deal.Fee
-#: IglWindow.cs
+#. {0} = wage
+#: IglWindow.cs PersonDuoMail.cs
 msgid "You need ${0}."
 msgstr "Ai nevoie de ${0}."
 
@@ -6469,7 +6776,8 @@ msgid "{0}: up to two steps."
 msgstr "{0}: până la două trepte."
 
 #. {0} = name
-#: IglWindow.cs
+#. {0} = igl
+#: IglWindow.cs PersonRequestMail.cs
 msgid "{0} doesn't mind."
 msgstr "{0} n-are nimic împotrivă."
 
@@ -6549,6 +6857,10 @@ msgid "That's fine. From tomorrow."
 msgstr "E în regulă. De mâine."
 
 #: IglWindow.cs
+msgid "I'd like to keep the role. But the team asked, so give me a week."
+msgstr "Aș vrea să păstrez rolul. Dar a cerut echipa, așa că dă-mi o săptămână."
+
+#: IglWindow.cs
 msgid "I'd like to keep the role. If it changes, then in two weeks and for one month's wage."
 msgstr "Aș vrea să păstrez rolul. Dacă se schimbă, atunci peste două săptămâni și contra salariului meu pe o lună."
 
@@ -6565,6 +6877,10 @@ msgstr "Termeni: de la {0}, ${1}."
 #: IglWindow.cs
 msgid "Terms: from {0}."
 msgstr "Termeni: de la {0}."
+
+#: IglWindow.cs
+msgid "Who takes over"
+msgstr "Cine preia rolul"
 
 #. Option in the menu
 #: IglWindow.cs Welcome.cs
@@ -6603,8 +6919,16 @@ msgid "The IGL change: who minded"
 msgstr "Schimbarea de IGL: pe cine a deranjat"
 
 #: IglWindow.cs
+msgid "A notice follows"
+msgstr "Urmează un preaviz"
+
+#: IglWindow.cs
 msgid "Close"
 msgstr "Închide"
+
+#: IglWindow.cs
+msgid "Asked for it, and it didn't happen."
+msgstr "S-a cerut și nu s-a întâmplat."
 
 #: IglWindow.cs
 msgid "Was told they would lead."
@@ -6790,6 +7114,287 @@ msgstr "Plată din vânzare: {0}"
 msgid "You paid {0} for {1}. Your payment plan is over."
 msgstr "Ai plătit {0} pentru {1}. Planul tău de plată s-a încheiat."
 
+#: PersonAcademy.cs
+msgid "There is no room in the first team."
+msgstr "Nu este loc în echipa principală."
+
+#: PersonAcademy.cs
+msgid "A LAN event is holding up the move."
+msgstr "Un eveniment LAN amână mutarea."
+
+#. {0} = Nick(row.Writer)
+#: PersonAcademyMail.cs
+msgid "{0}: can I have a chance?"
+msgstr "{0}: pot primi o șansă?"
+
+#. {0} = until
+#: PersonAcademyMail.cs
+msgid "Academy decision by {0}"
+msgstr "Decizie academie până {0}"
+
+#. Explanation
+#: PersonAcademyMail.cs PersonDuoMail.cs PersonIglMail.cs PersonMail.cs PersonRequestMail.cs PersonRivalMail.cs
+msgid "There is nothing left to answer here."
+msgstr "Aici nu mai e nimic la care să răspunzi."
+
+#. {0} = until
+#. Explanation
+#: PersonAcademyMail.cs PersonRivalMail.cs
+msgid "Please answer by {0}."
+msgstr "Răspunde până la {0}."
+
+#. {0} = until
+#: PersonAcademyMail.cs
+msgid "Answer by {0} after the break."
+msgstr "Răspunde până la {0}, după pauză."
+
+#. Explanation
+#. {0} = Nick(row.Target), {1} = row.Rating / 100d
+#: PersonAcademyMail.cs
+msgid "I've watched the last ten series. {0} has been rated last in the five, at {1}."
+msgstr "Am urmărit ultimele zece serii. {0} a fost pe ultimul loc din cei cinci, cu rating {1}."
+
+#. Explanation
+#: PersonAcademyMail.cs
+msgid "I play the same role and I think I'm ready. Can I have a chance?"
+msgstr "Joc același rol și cred că sunt gata. Pot primi o șansă?"
+
+#: PersonAcademyMail.cs
+msgid "A trial"
+msgstr "O probă"
+
+#. {0} = TrialStarts, {1} = TrialSeries
+#: PersonAcademyMail.cs
+msgid "I start {0} of the next {1} series. If that promise is broken, I may give notice."
+msgstr "Sunt titular în {0} din următoarele {1} serii. Dacă promisiunea se încalcă, pot da preaviz."
+
+#: PersonAcademyMail.cs
+msgid "Later"
+msgstr "Mai târziu"
+
+#. {0} = StartDays / Week
+#: PersonAcademyMail.cs
+msgid "One start within {0} weeks. I may lose a step of morale until then, and give notice without it."
+msgstr "Un loc de titular în {0} săptămâni. Pot pierde o treaptă de moral până atunci și da preaviz dacă nu îl primesc."
+
+#: PersonAcademyMail.cs
+msgid "Not yet"
+msgstr "Nu încă"
+
+#: PersonAcademyMail.cs
+msgid "I may lose a step of morale. You promise nothing."
+msgstr "Pot pierde o treaptă de moral. Nu promiți nimic."
+
+#. Explanation
+#. {0} = row.Count
+#: PersonAcademyMail.cs
+msgid "Quality rating over {0} starts. Pick the team yourself on Squad."
+msgstr "Ratingul Quality pe {0} meciuri de titular. Alegi tu echipa pe pagina „Lot”."
+
+#. Explanation
+#: PersonAcademyMail.cs PersonRivalMail.cs
+msgid "The question is closed."
+msgstr "Întrebarea e închisă."
+
+#. Explanation
+#: PersonAcademyMail.cs PersonRivalMail.cs
+msgid "A notice is due."
+msgstr "Preavizul trebuie dat."
+
+#: PersonAcademyMail.cs
+msgid "The player got a chance in the first team."
+msgstr "Jucătorul a primit o șansă în echipa principală."
+
+#: PersonAcademyMail.cs
+msgid "The promise was kept."
+msgstr "Promisiunea a fost ținută."
+
+#: PersonAcademyMail.cs
+msgid "No start was promised."
+msgstr "Fără loc de titular promis."
+
+#: PersonAcademyMail.cs
+msgid "The promise ended without a penalty."
+msgstr "Promisiunea s-a încheiat fără penalizare."
+
+#. {0} = Date(row.NoticeDay)
+#. Explanation
+#: PersonAcademyMail.cs PersonRivalMail.cs
+msgid "Notice given on {0}."
+msgstr "Preaviz dat pe {0}."
+
+#: PersonAcademyMail.cs
+msgid "The time to give notice has passed."
+msgstr "Timpul pentru preaviz a trecut."
+
+#: PersonAcademyMail.cs
+msgid "One step of morale came back."
+msgstr "O treaptă de moral a revenit."
+
+#. {0} = due
+#: PersonAcademyMail.cs
+msgid "One start by {0}"
+msgstr "Titular până la {0}"
+
+#. {0} = row.Starts, {1} = TrialStarts, {2} = TrialSeries - row.Series.Count
+#: PersonAcademyMail.cs
+msgid "{0} of {1} starts, {2} series left"
+msgstr "Titular: {0}/{1}, serii rămase: {2}"
+
+#. {0} = due
+#: PersonAcademyMail.cs
+msgid "Trial starts required by {0}"
+msgstr "Probă: titular până la {0}"
+
+#. {0} = Date(row.From)
+#: PersonAcademyMail.cs
+msgid "Starts count from {0}."
+msgstr "Titularizări din {0}."
+
+#: PersonAcademyMail.cs
+msgid "A promised trial"
+msgstr "O probă promisă"
+
+#. {0} = TrialStarts, {1} = TrialSeries
+#: PersonAcademyMail.cs
+msgid "I didn't get {0} starts in the first {1} series."
+msgstr "N-am apucat să fiu titular de {0} ori în primele {1} serii."
+
+#: PersonAcademyMail.cs
+msgid "A promised start"
+msgstr "Loc de titular promis"
+
+#. {0} = Date(row.Due)
+#: PersonAcademyMail.cs
+msgid "I didn't start by {0}."
+msgstr "N-am jucat până la {0}."
+
+#: PersonAcademyMail.cs
+msgid "A chance in the first team"
+msgstr "O șansă în echipa principală"
+
+#. {0} = Date(row.Until)
+#: PersonAcademyMail.cs
+msgid "Answer by {0}"
+msgstr "Termen: {0}"
+
+#: PersonBench.cs PersonIglMail.cs PlusLoans.cs PlusPlaces.cs StopSkip.cs
+msgid "Skip stopped"
+msgstr "Salt oprit"
+
+#. {0} = Nick(news[0].Id)
+#. {0} = bench
+#: PersonBench.cs Roster.cs
+msgid "On the bench: {0}"
+msgstr "Pe bancă: {0}"
+
+#: PersonBench.cs
+msgid "News about the bench"
+msgstr "Știri de pe bancă"
+
+#: PersonBench.cs PersonRivalMail.cs
+msgid "There is news about the first team."
+msgstr "Sunt știri despre echipa principală."
+
+#. Explanation
+#. {0} = nick, {1} = Date(row.From)
+#: PersonBench.cs
+msgid "{0} has been on the bench since {1}."
+msgstr "{0} stă pe bancă din {1}."
+
+#. Explanation
+#. {0} = Date(row.Cost > 0 ? row.Cost : row.Due), {1} = BenchNames(row)
+#: PersonBench.cs
+msgid "Still there on {0}, these friends can lose one step of morale: {1}."
+msgstr "Dacă e tot acolo pe {0}, acești prieteni pot pierde o treaptă de moral: {1}."
+
+#. Explanation
+#. {0} = nick
+#: PersonBench.cs
+msgid "The step comes back if {0} starts again within four weeks of that."
+msgstr "Treapta revine dacă {0} e din nou titular în patru săptămâni de atunci."
+
+#. {0} = mate.Nick
+#: PersonBonds.cs
+msgid "Best friend here: {0}"
+msgstr "Amic de suflet aici: {0}"
+
+#. {0} = mate.Nick
+#: PersonBonds.cs
+msgid "Friend here: {0}"
+msgstr "Prieten aici: {0}"
+
+#. {0} = mate.Nick
+#: PersonBonds.cs
+msgid "Rival here: {0}"
+msgstr "Rival aici: {0}"
+
+#. {0} = mate.Nick
+#: PersonBonds.cs
+msgid "Nemesis here: {0}"
+msgstr "Nemezis aici: {0}"
+
+#: PersonBonds.cs
+msgid "In the same team"
+msgstr "În aceeași echipă"
+
+#. {0} = Date(bond[BondApart])
+#: PersonBonds.cs
+msgid "Apart since {0}"
+msgstr "Despărțiți din {0}"
+
+#: PersonBonds.cs
+msgid "Publicly known duo"
+msgstr "Duo cunoscut public"
+
+#: PersonBonds.cs
+msgid "Comes with Quality"
+msgstr "Vine cu Quality"
+
+#: PersonBonds.cs PersonRivals.cs
+msgid "Chosen by you"
+msgstr "Alegerea ta"
+
+#. {0} = series
+#: PersonBonds.cs
+msgid "{0} series together"
+msgstr "{0} serii împreună"
+
+#. {0} = series, {1} = titles
+#: PersonBonds.cs
+msgid "{0} series and 1 title together"
+msgid_plural "{0} series and {1} titles together"
+msgstr[0] "{0} serii, {1} titlu împreună"
+msgstr[1] "{0} serii, {1} titluri împreună"
+msgstr[2] "{0} serii, {1} de titluri împreună"
+
+#. {0} = made
+#: PersonBonds.cs
+msgid "New friends: {0}."
+msgstr "Prieteni noi: {0}."
+
+#. {0} = best
+#: PersonBonds.cs
+msgid "New best friends: {0}."
+msgstr "Noi amici de suflet: {0}."
+
+#. {0} = lost
+#: PersonBonds.cs
+msgid "Lost touch: {0}."
+msgstr "Contact rupt: {0}."
+
+#: PersonBonds.cs
+msgid "A neutral player has no partner."
+msgstr "Un jucător neutru nu are partener."
+
+#: PersonBonds.cs PersonRivals.cs
+msgid "Nobody in this team is free."
+msgstr "Nu e nimeni liber în echipă."
+
+#: PersonBonds.cs
+msgid "A deal or letter about one of them is open."
+msgstr "E deschisă o ofertă sau o scrisoare despre cineva dintre ei."
+
 #. {0} = GlobalValues.DataTeam.Name
 #: PersonBreak.cs PersonMail.cs
 msgid "No new contract at {0}"
@@ -6822,16 +7427,392 @@ msgstr "Convenit: promisiunea a încetat, s-au plătit ${0}."
 msgid "Agreed: a new contract."
 msgstr "Convenit: un contract nou."
 
+#. Email
+#. {0} = player.Nick
+#: PersonDates.cs
+msgid "{0}: back in the main team"
+msgstr "{0}: înapoi în echipa principală"
+
+#. Email
+#. {0} = PlusNumbers.RotationMaps
+#: PersonDates.cs
+msgid "You called me up. From today the agreement is a place in the rotation, {0}% of the maps."
+msgstr "M-ai promovat. De azi, înțelegerea e un loc în rotație, {0}% din hărți."
+
+#. {0} = Nick(row.Stays), {1} = Nick(row.Left)
+#: PersonDuoMail.cs
+msgid "{0}: I'd like to follow {1}"
+msgstr "{0}: aș vrea să-l urmez pe {1}"
+
+#. {0} = Date(until)
+#: PersonDuoMail.cs
+msgid "A player wants to follow a friend: answer by {0}"
+msgstr "Un jucător vrea să urmeze un prieten: răspunde până la {0}"
+
+#. {0} = Date(row.Until)
+#. {0} = until
+#. {0} = Date(m.Until)
+#. {0} = day
+#: PersonDuoMail.cs PersonIglMail.cs PersonMail.cs PersonRequestMail.cs
+msgid "There is something to settle by {0}."
+msgstr "E ceva de rezolvat până la {0}."
+
+#. {0} = ClubName(row.Club), {1} = Nick(row.Stays)
+#. Explanation
+#. {0} = ClubName(row.Club), {1} = player.Nick
+#: PersonDuoMail.cs
+msgid "{0} may now buy {1}"
+msgstr "{0} poate cumpăra {1}"
+
+#: PersonDuoMail.cs
+msgid "The 26 weeks for a player are over"
+msgstr "Jucător: cele 26 de săptămâni au trecut"
+
+#: PersonDuoMail.cs
+msgid "There is news about your answer."
+msgstr "Sunt știri despre răspunsul tău."
+
+#: PersonDuoMail.cs
+msgid "A player follows a friend"
+msgstr "Un jucător urmează un prieten"
+
+#: PersonDuoMail.cs
+msgid "A player stays"
+msgstr "Un jucător rămâne"
+
+#. {0} = Nick(row.Stays), {1} = Nick(row.Left)
+#. Explanation
+#. {0} = player.Nick, {1} = DataPlayers.Get(row.Left).Nick
+#: PersonDuoMail.cs
+msgid "{0} follows {1}"
+msgstr "{0} merge după {1}"
+
+#. {0} = Nick(row.Stays)
+#. Explanation
+#. {0} = player.Nick
+#. Button, at most 28 letters
+#. {0} = mate.Nick
+#: PersonDuoMail.cs PersonMail.cs
+msgid "{0} stays"
+msgstr "{0} rămâne"
+
+#. {0} = Nick(row.Friend), {1} = Nick(row.Mine)
+#: PersonDuoMail.cs
+msgid "{0}: I'd like to join {1}"
+msgstr "{0}: aș vrea să fiu cu {1}"
+
+#. {0} = Date(row.Until)
+#: PersonDuoMail.cs
+msgid "A player would like to join a friend: until {0}"
+msgstr "Un jucător ar vrea să ajungă la un prieten: până la {0}"
+
+#. Explanation
+#. {0} = ClubName(row.Club), {1} = Date(row.Until), {2} = row.Price
+#: PersonDuoMail.cs
+msgid "The 26 weeks are over. {0} has until {1}, for ${2}."
+msgstr "Cele 26 de săptămâni s-au încheiat. {0} are termen până la {1}, pentru ${2}."
+
+#. Explanation
+#. {0} = DataPlayers.Get(row.Left).Nick, {1} = club
+#: PersonDuoMail.cs
+msgid "I'd like to follow {0} to {1}."
+msgstr "Aș vrea să-l urmez pe {0} la {1}."
+
+#. Explanation
+#. {0} = player.Nick, {1} = DataPlayers.Get(row.Left).Nick, {2} = club
+#: PersonDuoMail.cs
+msgid "{0}: I'd like to follow {1} to {2}."
+msgstr "{0}: aș vrea să-l urmez pe {1} la {2}."
+
+#. Explanation
+#. {0} = Date(row.Until)
+#: PersonDuoMail.cs
+msgid "Answer by {0}. No answer counts as no."
+msgstr "Răspunde până la {0}. Dacă nu răspunzi, e nu."
+
+#: PersonDuoMail.cs PersonRivalMail.cs
+msgid "The player"
+msgstr "Jucătorul"
+
+#: PersonDuoMail.cs
+msgid "Let the clubs talk"
+msgstr "Să discute cluburile"
+
+#. {0} = club, {1} = price, {2} = Date(Today + SearchDays)
+#: PersonDuoMail.cs
+msgid "Only {0} may buy, for ${1}, until {2}. If they agree, the move is settled at once."
+msgstr "Doar {0} poate cumpăra, cu ${1}, până la {2}. Dacă acceptă, mutarea se face imediat."
+
+#: PersonDuoMail.cs
+msgid "Ask for time"
+msgstr "Cere timp"
+
+#. {0} = wage, {1} = who, {2} = Date(Today + AgreementDays), {3} = club
+#: PersonDuoMail.cs
+msgid "${0} now. {1} stays until {2}, then {3} may buy at that day's price."
+msgstr "${0} acum. {1} rămâne până la {2}, apoi {3} poate cumpăra la prețul zilei."
+
+#. {0} = who
+#: PersonDuoMail.cs
+msgid "{0} won't like it."
+msgstr "{0} nu o să vrea asta."
+
+#: PersonDuoMail.cs
+msgid "A notice follows, with four weeks to settle it."
+msgstr "Urmează un preaviz, cu patru săptămâni ca să se rezolve."
+
+#: PersonDuoMail.cs
+msgid "Nothing more follows."
+msgstr "Nu mai urmează nimic."
+
+#. {0} = who
+#: PersonDuoMail.cs
+msgid "Down one more step. {0} stays."
+msgstr "Încă o treaptă jos. {0} rămâne."
+
+#. {0} = club, {1} = whom, {2} = row.Price
+#: PersonDuoMail.cs
+msgid "{0} bought {1} for ${2}."
+msgstr "{0} l-a luat pe {1}: ${2}."
+
+#: PersonDuoMail.cs
+msgid "They play together again."
+msgstr "Joacă din nou împreună."
+
+#. {0} = club, {1} = Date(row.Until)
+#: PersonDuoMail.cs
+msgid "{0} has until {1}. You'll hear how it went."
+msgstr "{0} are până la {1}. Vei afla cum a ieșit."
+
+#. {0} = who, {1} = Date(row.Until)
+#: PersonDuoMail.cs
+msgid "Agreed. {0} stays until {1}."
+msgstr "Convenit. {0} stă până la {1}."
+
+#: PersonDuoMail.cs
+msgid "You said no."
+msgstr "Ai spus nu."
+
+#. Explanation
+#: PersonDuoMail.cs PersonIglMail.cs PersonMail.cs
+msgid "The deadline has passed."
+msgstr "Termenul a trecut."
+
+#. {0} = row.Price
+#: PersonDuoMail.cs
+msgid "They can't pay ${0}."
+msgstr "Nu pot plăti ${0}."
+
+#: PersonDuoMail.cs
+msgid "Their squad is full."
+msgstr "Lotul lor e plin."
+
+#. {0} = whom
+#: PersonDuoMail.cs
+msgid "They have no place for {0}'s role."
+msgstr "Nu au loc pentru rolul lui {0}."
+
+#: PersonDuoMail.cs
+msgid "It would leave you with fewer than five players."
+msgstr "Te-ar lăsa cu mai puțin de cinci jucători."
+
+#. {0} = who
+#: PersonDuoMail.cs
+msgid "{0} isn't the level they look for."
+msgstr "{0} nu e nivelul căutat de ei."
+
+#: PersonDuoMail.cs
+msgid "The deal fell through."
+msgstr "Înțelegerea a picat."
+
+#. {0} = (shown ? DataPlayers.Get(row.Left).Nick : T("The other player")), {1} = club
+#: PersonDuoMail.cs
+msgid "{0} has left {1}."
+msgstr "{0} a părăsit {1}."
+
+#: PersonDuoMail.cs PersonRivalMail.cs
+msgid "The other player"
+msgstr "Celălalt jucător"
+
+#: PersonDuoMail.cs
+msgid "They can't deal right now."
+msgstr "Nu pot face înțelegerea acum."
+
+#. {0} = club
+#: PersonDuoMail.cs
+msgid "{0} didn't buy."
+msgstr "{0} n-a cumpărat."
+
+#: PersonDuoMail.cs PersonIglMail.cs
+msgid "One step of morale comes back."
+msgstr "Revine o treaptă de moral."
+
+#. Explanation
+#. {0} = player.Nick, {1} = DataPlayers.Get(row.Mine).Nick, {2} = GlobalValues.DataTeam.Name, {3} = ClubName(PlusContracts.ClubOf(player.TeamId))
+#: PersonDuoMail.cs
+msgid "{0}: I'd like to join {1} at {2}. {3} still wants its price."
+msgstr "{0}: aș vrea să fiu cu {1} la {2}. {3} încă își cere prețul."
+
+#. {0} = (shown ? player.Nick : T("the player"))
+#: PersonDuoMail.cs
+msgid "Show {0}"
+msgstr "Arată {0}"
+
+#. {0} = Date(row.Until)
+#: PersonDuoMail.cs
+msgid "Easier to convince until {0}. The price stays the same."
+msgstr "Mai ușor de convins până la {0}. Prețul rămâne același."
+
+#: PersonDuoWindow.cs
+msgid "They are best friends from today."
+msgstr "De azi sunt prieteni de suflet."
+
+#. {0} = player.Nick, {1} = before.Nick
+#: PersonDuoWindow.cs
+msgid "{0} and {1} are no longer friends."
+msgstr "{0} și {1} nu mai sunt prieteni."
+
+#. {0} = player.Nick
+#: PersonDuoWindow.cs
+msgid "Name a partner for {0}"
+msgstr "Numește un partener: {0}"
+
+#. {0} = player.Nick
+#: PersonDuoWindow.cs
+msgid "Change the partner of {0}"
+msgstr "Schimbă partenerul: {0}"
+
+#. {0} = player.Nick
+#: PersonDuoWindow.cs
+msgid "Name a rival for {0}"
+msgstr "Numește un rival: {0}"
+
+#: PersonDuoWindow.cs
+msgid "They are rivals from today. It can cool off like any other rivalry."
+msgstr "De azi sunt rivali. Se poate stinge, ca orice altă rivalitate."
+
+#. {0} = mate.Taken
+#: PersonDuoWindow.cs
+msgid "Has a partner: {0}"
+msgstr "Are partener: {0}"
+
+#. {0} = mate.Series
+#: PersonDuoWindow.cs
+msgid "1 series together"
+msgid_plural "{0} series together"
+msgstr[0] "{0} serie împreună"
+msgstr[1] "{0} serii împreună"
+msgstr[2] "{0} de serii împreună"
+
+#. {0} = friend.Nick, {1} = player.Nick
+#: PersonDuoWindow.cs
+msgid "Remove {0} as the partner of {1}?"
+msgstr "Îl scoți pe {0}, partenerul lui {1}?"
+
+#. {0} = friend.Nick, {1} = player.Nick
+#: PersonDuoWindow.cs
+msgid "Remove {0} as a friend of {1}?"
+msgstr "Rupi prietenia {0} – {1}?"
+
+#: PersonDuoWindow.cs
+msgid "They are no longer friends, and won't become friends again by themselves."
+msgstr "Nu mai sunt prieteni și nu redevin prieteni de la sine."
+
+#. {0} = rival.Nick, {1} = player.Nick
+#: PersonDuoWindow.cs
+msgid "Remove {0} as a rival of {1}?"
+msgstr "Închei rivalitatea {0} – {1}?"
+
+#: PersonDuoWindow.cs
+msgid "They won't become rivals again by themselves."
+msgstr "Nu redevin rivali de la sine."
+
+#. {0} = player.Nick, {1} = rival.Nick
+#: PersonDuoWindow.cs
+msgid "Talk to {0} and {1}?"
+msgstr "Vorbești cu {0} și {1}?"
+
+#. {0} = player.Nick
+#: PersonDuos.cs
+msgid "More time agreed with {0}"
+msgstr "Mai mult timp convenit cu {0}"
+
+#. {0} = DataPlayers.Get(row.Stays).Nick, {1} = DataPlayers.Get(row.Left).Nick
+#: PersonDuos.cs
+msgid "You said no to {0} following {1}."
+msgstr "N-ai vrut ca {0} să-l urmeze pe {1}."
+
+#. {0} = names
+#: PersonDuos.cs
+msgid "Friends who stay: {0}. Each can lose one step of morale."
+msgstr "Prieteni care rămân: {0}. Fiecare poate pierde o treaptă de moral."
+
+#. {0} = friend.Nick, {1} = player.Nick
+#: PersonDuos.cs
+msgid "{0} stays without {1}: down one step."
+msgstr "{0} rămâne fără {1}: coboară o treaptă."
+
+#. {0} = friend.Nick, {1} = player.Nick
+#: PersonDuos.cs
+msgid "{0} stays without {1}: down one step, and will want to follow."
+msgstr "{0} rămâne fără {1}: coboară o treaptă și va vrea să-l urmeze."
+
+#. {0} = friend.Nick, {1} = player.Nick
+#: PersonDuos.cs
+msgid "{0} stays without {1}: down one step, and stays for the starting place."
+msgstr "{0} rămâne fără {1}: coboară o treaptă și rămâne pentru locul de titular."
+
+#. {0} = friend.Nick, {1} = player.Nick
+#: PersonDuos.cs
+msgid "{0} stays without {1}: down one step, and may want to follow."
+msgstr "{0} rămâne fără {1}: coboară o treaptă și poate vrea să-l urmeze."
+
+#. {0} = friend.Nick
+#: PersonDuos.cs
+msgid "Comes alone, and would like {0} to follow."
+msgstr "Vine singur și ar vrea ca {0} să-l urmeze."
+
+#. {0} = friend.Nick
+#: PersonDuos.cs
+msgid "Friends with {0}. Comes alone."
+msgstr "Prieten cu {0}. Vine singur."
+
+#. {0} = mate.Nick, {1} = BestLess
+#: PersonDuos.cs
+msgid "Best friend of {0}: asks {1} less."
+msgstr "De suflet cu {0}: cere {1} mai puțin."
+
+#. {0} = mate.Nick, {1} = FriendLess
+#: PersonDuos.cs
+msgid "Friend of {0}: asks {1} less."
+msgstr "{0}, amic: cere {1} mai puțin."
+
+#. {0} = mate.Nick
+#: PersonDuos.cs
+msgid "Rival of {0}. Defeats together cost morale."
+msgstr "Rivalul lui {0}. Înfrângerile împreună costă moral."
+
+#. {0} = mate.Nick, {1} = RivalMore
+#: PersonDuos.cs
+msgid "Rival of {0}: asks {1} more, and defeats together cost morale."
+msgstr "Rivalul lui {0}: cere {1} mai mult, iar înfrângerile împreună costă moral."
+
+#. {0} = mate.Nick
+#: PersonDuos.cs
+msgid "Nemesis of {0}. Defeats together cost morale."
+msgstr "Nemezisul lui {0}. Înfrângerile împreună costă moral."
+
+#. {0} = mate.Nick, {1} = mate.Nick
+#: PersonDuos.cs
+msgid "Nemesis of {0}: won't sign while {1} is with you."
+msgstr "Nemezisul lui {0}: nu semnează cât timp {1} e cu tine."
+
 #. {0} = DataPlayers.Get(id)?.Nick
 #. {0} = p.Nick
 #. {0} = player.Nick
 #: PersonIgl.cs PersonSettlement.cs PlusPlaces.cs
 msgid "Promised place settled with {0}"
 msgstr "Loc promis rezolvat cu {0}"
-
-#: PersonIglMail.cs PlusLoans.cs PlusPlaces.cs StopSkip.cs
-msgid "Skip stopped"
-msgstr "Salt oprit"
 
 #. {0} = old.Nick
 #: PersonIglMail.cs
@@ -6859,12 +7840,6 @@ msgstr "{0}: hai să rezolvăm asta până la {1}"
 msgid "IGL change: settle by {0}"
 msgstr "Schimbarea de IGL: rezolvă până la {0}"
 
-#. {0} = until
-#. {0} = Date(m.Until)
-#: PersonIglMail.cs PersonMail.cs
-msgid "There is something to settle by {0}."
-msgstr "E ceva de rezolvat până la {0}."
-
 #. {0} = player.Nick
 #: PersonIglMail.cs
 msgid "{0}: we had an agreement"
@@ -6873,11 +7848,6 @@ msgstr "{0}: aveam un acord"
 #: PersonIglMail.cs
 msgid "This is about the change of IGL."
 msgstr "E vorba despre schimbarea de IGL."
-
-#. Explanation
-#: PersonIglMail.cs PersonMail.cs
-msgid "There is nothing left to answer here."
-msgstr "Aici nu mai e nimic la care să răspunzi."
 
 #. Explanation
 #. {0} = until
@@ -6898,11 +7868,6 @@ msgstr "Convenit: s-au plătit ${0}."
 #: PersonIglMail.cs PersonSettlement.cs
 msgid "Agreed: {0} is IGL again."
 msgstr "Convenit: {0} este din nou IGL."
-
-#. Explanation
-#: PersonIglMail.cs PersonMail.cs
-msgid "The deadline has passed."
-msgstr "Termenul a trecut."
 
 #. Button, at most 28 letters
 #: PersonIglMail.cs PersonMail.cs Welcome.cs
@@ -6936,10 +7901,6 @@ msgstr "Rolul înapoi"
 msgid "I'm IGL again from today."
 msgstr "De azi sunt iar IGL."
 
-#: PersonIglMail.cs
-msgid "One step of morale comes back."
-msgstr "Revine o treaptă de moral."
-
 #. {0} = string.Join(", ", names)
 #: PersonIglMail.cs
 msgid "One step comes back for: {0}."
@@ -6972,7 +7933,7 @@ msgid "Agreed: a price of ${0} until {1}."
 msgstr "Convenit: un preț de ${0} până la {1}."
 
 #. Button, at most 28 letters
-#: PersonIglMail.cs PersonMail.cs PersonPage.cs
+#: PersonIglMail.cs PersonMail.cs PersonTab.cs
 msgid "Agree a price"
 msgstr "Convino un preț"
 
@@ -6982,7 +7943,8 @@ msgid "The first bid of ${0} or more is accepted, for {1} weeks."
 msgstr "Prima ofertă de cel puțin ${0} este acceptată. Valabil (săptămâni): {1}."
 
 #. {0} = end
-#: PersonIglMail.cs
+#. {0} = Date(refusal.End)
+#: PersonIglMail.cs PersonRequestMail.cs
 msgid "Won't sign with you until {0}."
 msgstr "Nu semnează cu tine până la {0}."
 
@@ -7015,7 +7977,7 @@ msgstr "{0} ca titular"
 msgid "A promised starting place"
 msgstr "Un loc de titular promis"
 
-#: PersonJoin.cs PersonTalks.cs
+#: PersonJoin.cs PersonTalks.cs PersonWindow.cs
 msgid "The full wage"
 msgstr "Salariul întreg"
 
@@ -7309,9 +8271,19 @@ msgid "{0}% of the maps by {1}."
 msgstr "{0}% din hărți până la {1}."
 
 #. {0} = PlusNumbers.StarterMaps
+#. {0} = PlusNumbers.RotationMaps
 #: PersonMail.cs
 msgid "{0}% of the maps. Nothing to pay."
 msgstr "{0}% din hărți. Nimic de plătit."
+
+#: PersonMail.cs
+msgid "Agreed: a move to the academy."
+msgstr "Convenit: mutare la academie."
+
+#. {0} = Date(m.Until), {1} = p.Nick
+#: PersonMail.cs
+msgid "Agreed: the academy. Called up before {0}, {1} gets the rotation."
+msgstr "Convenit: academie. Dacă revine înainte de {0}, {1} primește rotația."
 
 #. {0} = DataPlayers.Get(m.Mate)?.Nick, {1} = Date(m.Until)
 #: PersonMail.cs
@@ -7424,12 +8396,6 @@ msgstr "Vei juca din start"
 msgid "Keep a team-mate"
 msgstr "Păstrează un coechipier"
 
-#. Button, at most 28 letters
-#. {0} = mate.Nick
-#: PersonMail.cs
-msgid "{0} stays"
-msgstr "{0} rămâne"
-
 #. Explanation under an option
 #: PersonMail.cs
 msgid "No team-mate is available."
@@ -7440,6 +8406,25 @@ msgstr "Niciun coechipier disponibil."
 #: PersonMail.cs
 msgid "Not sold until {0}."
 msgstr "Nu se vinde până la {0}."
+
+#. {0} = wage, {1} = PlusNumbers.RotationMaps
+#. Explanation under an option
+#: PersonMail.cs
+msgid "${0} now. Then {1}% of the maps."
+msgstr "${0} acum. Apoi {1}% din hărți."
+
+#: PersonMail.cs
+msgid "Move to the academy"
+msgstr "Mutare la academie"
+
+#: PersonMail.cs
+msgid "Moves today, same wage."
+msgstr "Mutare azi, același salariu."
+
+#. {0} = PlusNumbers.CountedDays / Week, {1} = PlusNumbers.RotationMaps
+#: PersonMail.cs
+msgid "Moves today, same wage. Called up within {0} weeks: {1}% of the maps."
+msgstr "Mutare azi, același salariu. Dacă îl chemi în cel mult {0} săptămâni: {1}% din hărți."
 
 #. Button, at most 28 letters
 #: PersonMail.cs
@@ -7473,54 +8458,87 @@ msgstr "Vezi celelalte variante."
 msgid "${0}. The first bid at that price for {1} by {2} is accepted."
 msgstr "${0}. Prima ofertă la acest preț pentru {1}, făcută până la {2}, este acceptată."
 
-#. Explanation under an option
-#. {0} = wage, {1} = PlusNumbers.RotationMaps
-#: PersonMail.cs
-msgid "${0} now. Then {1}% of the maps."
-msgstr "${0} acum. Apoi {1}% din hărți."
+#: PersonMoves.cs
+msgid "Two titles in 12 months"
+msgstr "Două titluri în 12 luni"
 
-#. Option in the menu
-#: PersonPage.cs QualityPlus.cs
-msgid "In this career"
-msgstr "În această carieră"
+#. {0} = mate.Nick, {1} = since
+#: PersonMoves.cs
+msgid "{0} has the highest rating in the five since {1}"
+msgstr "Din {1}, {0} are cel mai mare rating din cei cinci"
+
+#. {0} = player.Nick, {1} = what
+#: PersonMoves.cs
+msgid "{0} may be about to change: {1}."
+msgstr "{0} ar putea să se schimbe: {1}."
+
+#: PersonPage.cs PersonTab.cs
+msgid "Personality"
+msgstr "Personalitate"
 
 #: PersonPage.cs
-msgid "Show"
-msgstr "Arată"
+msgid "Open Personality"
+msgstr "Vezi Personalitate"
 
-#: PersonPage.cs
+#: PersonPage.cs PersonTab.cs
+msgid "Remove"
+msgstr "Scoate"
+
+#: PersonPage.cs PersonTab.cs TrainingPlayers.cs
+msgid "Change"
+msgstr "Schimbare"
+
+#: PersonPage.cs PersonTab.cs
 msgid "Hidden"
 msgstr "Ascuns"
 
-#: PersonPage.cs
-msgid "Undo neutral"
-msgstr "Anulează neutru"
-
-#: PersonPage.cs
-msgid "Set to neutral"
-msgstr "Setează ca neutru"
-
-#. {0} = player.Nick
-#: PersonPage.cs
-msgid "Set {0} to neutral?"
-msgstr "Setezi {0} ca neutru?"
-
-#: PersonPage.cs
+#: PersonPage.cs PersonTab.cs
 msgid "From now on the ordinary rules apply to every new question."
 msgstr "De acum, regulile obișnuite se aplică fiecărei întrebări noi."
 
-#. {0} = date
 #: PersonPage.cs
-msgid "The answer of {0} stays until this matter is closed."
-msgstr "Răspunsul dat pe {0} rămâne până se închide acest subiect."
+msgid "Type"
+msgstr "Tip"
+
+#: PersonPage.cs PersonTab.cs PersonWords.cs
+msgid "may have changed"
+msgstr "poate s-a schimbat"
+
+#: PersonPage.cs PersonTab.cs
+msgid "Type not known yet"
+msgstr "Tip încă necunoscut"
 
 #: PersonPage.cs
-msgid "Hide"
-msgstr "Ascunde"
+msgid "Friends"
+msgstr "Prieteni"
+
+#: PersonPage.cs PersonTab.cs
+msgid "Best friend"
+msgstr "Amic de suflet"
+
+#. {0} = name, {1} = more
+#: PersonPage.cs
+msgid "{0} and 1 more friend"
+msgid_plural "{0} and {1} more friends"
+msgstr[0] "{0}, încă {1} prieten"
+msgstr[1] "{0}, încă {1} prieteni"
+msgstr[2] "{0}, încă {1} de prieteni"
 
 #: PersonPage.cs
-msgid "All entries"
-msgstr "Toate intrările"
+msgid "Rivals"
+msgstr "Rivali"
+
+#: PersonPage.cs PersonTab.cs
+msgid "Nemesis"
+msgstr "Nemezis"
+
+#. {0} = name, {1} = more
+#: PersonPage.cs
+msgid "{0} and 1 more rival"
+msgid_plural "{0} and {1} more rivals"
+msgstr[0] "{0}, încă {1} rival"
+msgstr[1] "{0}, încă {1} rivali"
+msgstr[2] "{0}, încă {1} de rivali"
 
 #: PersonPage.cs
 msgid "Terms: not known yet"
@@ -7582,6 +8600,497 @@ msgstr "Roluri: reguli obișnuite"
 #: PersonPage.cs
 msgid "Known since {0}"
 msgstr "Se știe din {0}"
+
+#: PersonRelease.cs
+msgid "Not during a match."
+msgstr "Nu în timpul unui meci."
+
+#: PersonRelease.cs
+msgid "A deal for this player is open."
+msgstr "Înțelegere deschisă pentru jucător."
+
+#: PersonRelease.cs PersonSettlement.cs PlusPlaces.cs
+msgid "The operating budget can't pay this."
+msgstr "Bugetul operațional nu poate plăti asta."
+
+#. {0} = player.Nick, {1} = Date(RefusalEnd(Today))
+#: PersonRelease.cs
+msgid "{0} leaves today and can't sign with you until {1}."
+msgstr "{0} pleacă azi și nu poate semna cu tine până la {1}."
+
+#. {0} = player.Nick
+#: PersonRelease.cs
+msgid "{0} may retire."
+msgstr "{0}: se retrage?"
+
+#. {0} = player.Nick, {1} = half
+#: PersonRelease.cs
+msgid "Release {0} for ${1}?"
+msgstr "Reziliezi cu {0}: ${1}?"
+
+#: PersonRelease.cs
+msgid "Release"
+msgstr "Reziliază"
+
+#. {0} = speaker.Nick
+#: PersonRequestMail.cs
+msgid "{0}: we have to talk about results"
+msgstr "{0}: trebuie să vorbim de rezultate"
+
+#. {0} = day
+#: PersonRequestMail.cs
+msgid "Results: answer by {0}"
+msgstr "Rezultate: termen {0}"
+
+#: PersonRequestMail.cs
+msgid "Results: answer before the next series"
+msgstr "Rezultate: răspuns înainte de seria următoare"
+
+#: PersonRequestMail.cs
+msgid "There is something to settle before your next series."
+msgstr "E ceva de rezolvat înainte de seria ta următoare."
+
+#: PersonRequestMail.cs
+msgid "Results: settled"
+msgstr "Rezultate: rezolvat"
+
+#. {0} = igl.Nick
+#: PersonRequestMail.cs
+msgid "{0}: thanks for backing us"
+msgstr "{0}: mersi că ești cu noi"
+
+#. {0} = igl.Nick
+#: PersonRequestMail.cs
+msgid "{0}: thanks for backing me"
+msgstr "{0}: mersi că ești cu mine"
+
+#. Email
+#. {0} = plea.Wins, {1} = plea.Played
+#: PersonRequestMail.cs
+msgid "{0} wins from {1} series. That settles it."
+msgstr "{0} victorii din {1} serii. Cu asta s-a rezolvat."
+
+#. {0} = player.Nick
+#: PersonRequestMail.cs
+msgid "{0}: I'd like to go early"
+msgstr "{0}: aș pleca mai devreme"
+
+#. {0} = until
+#: PersonRequestMail.cs
+msgid "Contract: answer by {0}"
+msgstr "Contract: termen {0}"
+
+#. Explanation
+#. {0} = NameOf(won.Speaker)
+#: PersonRequestMail.cs
+msgid "{0} gets one step of morale back."
+msgstr "{0} recuperează o treaptă de moral."
+
+#: PersonRequestMail.cs
+msgid "I'd like to lead the team."
+msgstr "Aș vrea să conduc echipa."
+
+#: PersonRequestMail.cs
+msgid "I think we need somebody new in the five."
+msgstr "Cred că ne trebuie cineva nou în cei cinci."
+
+#. {0} = NameOf(plea.Igl)
+#: PersonRequestMail.cs
+msgid "I think I should be IGL instead of {0}."
+msgstr "Cred că ar trebui să fiu eu IGL, nu {0}."
+
+#. {0} = NameOf(plea.Next), {1} = NameOf(plea.Igl)
+#: PersonRequestMail.cs
+msgid "I think {0} should be IGL instead of {1}."
+msgstr "Cred că {0} ar trebui să fie IGL, nu {1}."
+
+#. Explanation
+#. {0} = plea.Count - plea.Won, {1} = plea.Count, {2} = plea.Expected, {3} = plea.Won
+#: PersonRequestMail.cs
+msgid "We lost {0} of our last {1}. The odds said about {2} wins, and we have {3}."
+msgstr "Am pierdut {0} din ultimele {1}. Șansele spuneau cam {2} victorii, iar noi avem {3}."
+
+#. Explanation
+#: PersonRequestMail.cs
+msgid "This is about the results."
+msgstr "E vorba de rezultate."
+
+#: PersonRequestMail.cs
+msgid "A new starter"
+msgstr "Titular nou"
+
+#. {0} = RegularStarts, {1} = KeptSeries, {2} = RegularStarts, {3} = StarterSeries
+#: PersonRequestMail.cs
+msgid "Somebody who started fewer than {0} of the last {1} series starts {2} of the next {3}. You choose who makes room."
+msgstr "Cineva care a fost titular în mai puțin de {0} din ultimele {1} serii va fi titular în {2} din următoarele {3}. Tu alegi cine face loc."
+
+#. {0} = igl
+#: PersonRequestMail.cs
+msgid "{0} goes down one step on the day of the change."
+msgstr "{0} coboară o treaptă în ziua schimbării."
+
+#: PersonRequestMail.cs
+msgid "Speak to the IGL"
+msgstr "Vorbește cu IGL-ul"
+
+#: PersonRequestMail.cs
+msgid "No wage to pay, a week at most."
+msgstr "Fără salariu, max. o săptămână."
+
+#: PersonRequestMail.cs
+msgid "Back the five"
+msgstr "Ține cu cei cinci"
+
+#. {0} = igl
+#: PersonRequestMail.cs
+msgid "Back {0}"
+msgstr "Ține cu {0}"
+
+#: PersonRequestMail.cs
+msgid "Back the IGL"
+msgstr "Ține cu IGL-ul"
+
+#. {0} = plea.Target, {1} = NameOf(plea.Speaker)
+#: PersonRequestMail.cs
+msgid "Win {0} of the next five series. {1} goes down one step until then."
+msgstr "Câștigă {0} din următoarele cinci serii. {1} coboară o treaptă până atunci."
+
+#. {0} = plea.Target
+#: PersonRequestMail.cs
+msgid "Win {0} of the next five series."
+msgstr "Câștigă {0} din următoarele 5 serii."
+
+#. Explanation
+#. {0} = day
+#: PersonRequestMail.cs
+msgid "Your next series starts on {0}."
+msgstr "Următoarea ta serie începe pe {0}."
+
+#. Explanation
+#: PersonRequestMail.cs
+msgid "Without an answer by then, you back the five."
+msgstr "Fără răspuns până atunci, ții cu cei cinci."
+
+#. Explanation
+#. {0} = igl
+#: PersonRequestMail.cs
+msgid "Without an answer by then, you back {0}."
+msgstr "Fără răspuns până atunci, ții cu {0}."
+
+#. Explanation
+#: PersonRequestMail.cs
+msgid "Without an answer by then, you back the IGL."
+msgstr "Fără răspuns până atunci, ții cu IGL-ul."
+
+#. Explanation
+#: PersonRequestMail.cs
+msgid "Without an answer before your next series, you back the five."
+msgstr "Fără răspuns înainte de seria ta următoare, ții cu cei cinci."
+
+#. Explanation
+#. {0} = igl
+#: PersonRequestMail.cs
+msgid "Without an answer before your next series, you back {0}."
+msgstr "Fără răspuns înainte de seria ta următoare, ții cu {0}."
+
+#. Explanation
+#: PersonRequestMail.cs
+msgid "Without an answer before your next series, you back the IGL."
+msgstr "Fără răspuns înainte de seria ta următoare, ții cu IGL-ul."
+
+#. {0} = plea.Wins, {1} = plea.Target, {2} = left
+#: PersonRequestMail.cs
+msgid "You backed the five: {0} of {1} wins, {2} series left."
+msgstr "Ai ținut cu cei cinci: {0} din {1} victorii, {2} serii rămase."
+
+#. {0} = igl, {1} = plea.Wins, {2} = plea.Target, {3} = left
+#: PersonRequestMail.cs
+msgid "You backed {0}: {1} of {2} wins, {3} series left."
+msgstr "Ai ținut cu {0}: {1} din {2} victorii, {3} serii rămase."
+
+#. {0} = plea.Wins, {1} = plea.Target, {2} = left
+#: PersonRequestMail.cs
+msgid "You backed the IGL: {0} of {1} wins, {2} series left."
+msgstr "Ai ținut cu IGL-ul: {0} din {1} victorii, {2} serii rămase."
+
+#. {0} = NewStarts(plea), {1} = RegularStarts, {2} = StarterSeries - plea.Series.Count
+#: PersonRequestMail.cs
+msgid "{0} of {1} starts, {2} series left."
+msgstr "Titular: {0}/{1}, serii rămase: {2}."
+
+#. {0} = igl, {1} = Date(deal.From)
+#: PersonRequestMail.cs
+msgid "Agreed with {0} for {1}."
+msgstr "Convenit cu {0} din {1}."
+
+#. {0} = Date(deal.From)
+#: PersonRequestMail.cs
+msgid "Agreed for {0}."
+msgstr "Convenit din {0}."
+
+#: PersonRequestMail.cs
+msgid "The change of IGL we agreed on didn't happen."
+msgstr "Schimbarea de IGL convenită nu a avut loc."
+
+#. {0} = RegularStarts, {1} = StarterSeries
+#: PersonRequestMail.cs
+msgid "Nobody new started {0} of the {1} series."
+msgstr "Nimeni nou n-a fost titular în {0} din cele {1} serii."
+
+#. {0} = plea.Wins, {1} = plea.Played
+#: PersonRequestMail.cs
+msgid "You backed the five, and we won {0} of {1}."
+msgstr "Ai ținut cu cei cinci, și am câștigat {0} din {1}."
+
+#. {0} = NameOf(plea.Igl), {1} = plea.Wins, {2} = plea.Played
+#: PersonRequestMail.cs
+msgid "You backed {0}, and we won {1} of {2}."
+msgstr "Ai ținut cu {0}, și am câștigat {1} din {2}."
+
+#. {0} = plea.Wins, {1} = plea.Played
+#: PersonRequestMail.cs
+msgid "You backed the IGL, and we won {0} of {1}."
+msgstr "Ai ținut cu IGL-ul, și am câștigat {0} din {1}."
+
+#. Explanation
+#. {0} = ends
+#: PersonRequestMail.cs
+msgid "My contract ends on {0}, and the results haven't turned. I'd like to go now."
+msgstr "Contractul meu se încheie pe {0}, iar rezultatele nu și-au revenit. Aș vrea să plec acum."
+
+#. Explanation
+#: PersonRequestMail.cs
+msgid "This is about the contract."
+msgstr "E vorba de contract."
+
+#. Explanation
+#. {0} = player.Nick, {1} = Date(exit.Left), {2} = exit.Sum
+#: PersonRequestMail.cs
+msgid "{0} left on {1} for ${2}."
+msgstr "{0} a plecat pe {1} pentru ${2}."
+
+#. Explanation
+#: PersonRequestMail.cs
+msgid "The contract stands."
+msgstr "Contractul rămâne."
+
+#. {0} = player.Nick
+#: PersonRequestMail.cs
+msgid "Release {0}"
+msgstr "Reziliază: {0}"
+
+#. {0} = price, {1} = full, {2} = player.Nick, {3} = Date(RefusalEnd(Today))
+#: PersonRequestMail.cs
+msgid "${0} instead of ${1}. You can't sign {2} again until {3}."
+msgstr "${0} în loc de ${1}. Nu poți semna din nou cu {2} până la {3}."
+
+#. {0} = full
+#: PersonRequestMail.cs
+msgid "${0}. The game's own release window opens."
+msgstr "${0}. Se deschide fereastra de reziliere a jocului."
+
+#: PersonRequestMail.cs
+msgid "The contract stands"
+msgstr "Contractul rămâne"
+
+#. {0} = player.Nick, {1} = ends
+#: PersonRequestMail.cs
+msgid "{0} stays until {1} and goes down one step."
+msgstr "{0} rămâne până la {1} și coboară o treaptă."
+
+#. Explanation
+#. {0} = until
+#: PersonRequestMail.cs
+msgid "Answer by {0}. No answer: the contract stands."
+msgstr "Răspunde până pe {0}. Fără răspuns: contractul rămâne."
+
+#. {0} = RegularStarts
+#: PersonRequestMail.cs
+msgid "Also settled by a new starter with {0} starts."
+msgstr "Se rezolvă și printr-un titular nou cu {0} titularizări."
+
+#: PersonRequestMail.cs
+msgid "Also settled by another IGL for good."
+msgstr "Se rezolvă și cu un alt IGL, definitiv."
+
+#: PersonRequestMail.cs
+msgid "Asked to lead"
+msgstr "A cerut să conducă"
+
+#: PersonRequestMail.cs
+msgid "Asked for another IGL"
+msgstr "A cerut alt IGL"
+
+#: PersonRequestMail.cs
+msgid "Asked for a new starter"
+msgstr "A cerut un titular nou"
+
+#. {0} = Date(refusal.Day)
+#: PersonRequestMail.cs
+msgid "Released early on {0}."
+msgstr "Reziliat devreme pe {0}."
+
+#: PersonRequests.cs
+msgid "Settled by a new starter."
+msgstr "Rezolvat cu un titular nou."
+
+#: PersonRequests.cs
+msgid "Settled by another IGL."
+msgstr "Rezolvat cu un alt IGL."
+
+#. {0} = Nick(one), {1} = Nick(other)
+#: PersonRivalMail.cs
+msgid "{0} and {1} are nemeses"
+msgstr "{0} și {1} sunt nemezis"
+
+#. {0} = Nick(one), {1} = Nick(other)
+#: PersonRivalMail.cs
+msgid "{0} and {1} are rivals"
+msgstr "{0} și {1} sunt rivali"
+
+#: PersonRivalMail.cs
+msgid "First team update"
+msgstr "Noutăți la principală"
+
+#. Explanation
+#. {0} = Nick(one), {1} = Nick(other)
+#: PersonRivalMail.cs
+msgid "{0} and {1} are no longer rivals."
+msgstr "{0} și {1} nu mai sunt rivali."
+
+#. Explanation
+#. {0} = WaitOf(level) / Week
+#: PersonRivalMail.cs
+msgid "Each defeat with both in the five can cost both one step of morale, at most once in {0} weeks."
+msgstr "Fiecare înfrângere cu amândoi în cei cinci îi poate costa pe amândoi câte o treaptă de moral, cel mult o dată în {0} săptămâni."
+
+#. Explanation
+#: PersonRivalMail.cs
+msgid "The next contract of each costs more while the other is with you."
+msgstr "Următorul contract al fiecăruia costă mai mult cât timp celălalt e la tine."
+
+#. Explanation
+#. {0} = Date(talk)
+#. {0} = Date(row.Talked)
+#: PersonRivalMail.cs
+msgid "You talked to both on {0}."
+msgstr "Ai vorbit cu amândoi pe {0}."
+
+#: PersonRivalMail.cs PersonTab.cs
+msgid "Talk to both"
+msgstr "Discută cu ambii"
+
+#. {0} = Nick(row.Writer), {1} = Nick(row.Target)
+#: PersonRivalMail.cs
+msgid "{0}: it's {1} or me"
+msgstr "{0}: {1} sau eu"
+
+#. {0} = until
+#: PersonRivalMail.cs
+msgid "First team: a decision by {0}"
+msgstr "Echipa principală: termen {0}"
+
+#: PersonRivalMail.cs
+msgid "Settled: they are no longer nemeses."
+msgstr "Rezolvat: nu mai sunt nemezis."
+
+#: PersonRivalMail.cs
+msgid "Settled: the other player has left."
+msgstr "Rezolvat: celălalt jucător a plecat."
+
+#. {0} = Nick(row.Target), {1} = Nick(row.Target)
+#: PersonRivalMail.cs
+msgid "I can't play with {0} any more. We lose, we blame each other, and it isn't getting better. It's {1} or me."
+msgstr "Nu mai pot juca cu {0}. Pierdem, dăm vina unul pe altul și nu se îndreaptă. Ori {1}, ori eu."
+
+#. {0} = Nick(row.Writer), {1} = Nick(row.Target), {2} = Nick(row.Writer)
+#: PersonRivalMail.cs
+msgid "{0} and {1} are nemeses. {2} asks you to settle it, or to let one of the two go."
+msgstr "{0} și {1} sunt nemezis. {2} îți cere să rezolvi sau să lași unul din cei doi să plece."
+
+#: PersonRivalMail.cs
+msgid "Review release"
+msgstr "Verifică rezilierea"
+
+#. {0} = (shown ? target.Nick : T("The other player")), {1} = price
+#: PersonRivalMail.cs
+msgid "{0} would leave for ${1}, the full price. Nothing happens until you confirm."
+msgstr "{0} ar pleca pentru ${1}, prețul întreg. Nu se întâmplă nimic până confirmi."
+
+#: PersonRivalMail.cs
+msgid "Both stay"
+msgstr "Rămân amândoi"
+
+#: PersonRivalMail.cs
+msgid "Then I'd like to leave. You get four weeks to settle it. No answer means the same."
+msgstr "Atunci aș vrea să plec. Ai patru săptămâni să rezolvi. Fără răspuns înseamnă la fel."
+
+#. {0} = (shown ? Nick(row.Writer) : T("The player"))
+#: PersonRivalMail.cs
+msgid "{0} gives notice, with four weeks to settle it. No answer means the same."
+msgstr "{0} își dă preavizul, cu patru săptămâni ca să rezolvi. Fără răspuns înseamnă la fel."
+
+#. {0} = Nick(row.Writer), {1} = Nick(row.Target)
+#: PersonRivalMail.cs
+msgid "{0} and {1} are nemeses, and both stayed."
+msgstr "{0} și {1} sunt nemezis și au rămas amândoi."
+
+#: PersonRivalMail.cs
+msgid "Also settled once one of them has left, or they are no longer nemeses."
+msgstr "Se rezolvă și după ce unul a plecat, sau dacă nu mai sunt nemezis."
+
+#: PersonRivals.cs
+msgid "They become rivals again. Each can lose one step of morale."
+msgstr "Devin din nou rivali. Fiecare poate pierde o treaptă de moral."
+
+#: PersonRivals.cs
+msgid "It ends the rivalry. Each can lose one step of morale."
+msgstr "Se încheie rivalitatea. Fiecare poate pierde o treaptă de moral."
+
+#. {0} = Date(talk).AddMonths(Year)
+#: PersonRivals.cs
+msgid "Next talk from {0}."
+msgstr "Discuție nouă din {0}."
+
+#: PersonRivals.cs
+msgid "After a run of defeats"
+msgstr "După un șir de înfrângeri"
+
+#: PersonRivals.cs
+msgid "Competing for one place"
+msgstr "Concurență pentru un loc"
+
+#: PersonRivals.cs
+msgid "After a change of IGL"
+msgstr "După o schimbare de IGL"
+
+#. {0} = lost, {1} = mate
+#: PersonRivals.cs
+msgid "Lost a final to {0}"
+msgid_plural "Lost the last {0} finals to {1}"
+msgstr[0] "Pierdut {0} finală: {1}"
+msgstr[1] "Pierdut {0} finale: {1}"
+msgstr[2] "Pierdut {0} de finale: {1}"
+
+#. {0} = lost, {1} = mate
+#: PersonRivals.cs
+msgid "Won a final against {0}"
+msgid_plural "Won the last {0} finals against {1}"
+msgstr[0] "Câștigat {0} finală: {1}"
+msgstr[1] "Câștigat {0} finale: {1}"
+msgstr[2] "Câștigat {0} de finale: {1}"
+
+#: PersonRivals.cs
+msgid "Getting worse"
+msgstr "Se înrăutățește"
+
+#: PersonRivals.cs
+msgid "Cooling off"
+msgstr "Se calmează"
+
+#: PersonRivals.cs
+msgid "Steady"
+msgstr "Stabil"
 
 #: PersonRolePage.cs
 msgid "Roles"
@@ -7646,7 +9155,7 @@ msgstr "{0}: de la {1} la {2}"
 msgid "Not in this career."
 msgstr "Nu în această carieră."
 
-#: PersonRoles.cs
+#: PersonRoles.cs PersonSettlement.cs
 msgid "There is no academy team."
 msgstr "Nu există echipă de academie."
 
@@ -7659,7 +9168,7 @@ msgstr "Rolul acesta îl are {0}."
 msgid "The agreed terms come first."
 msgstr "Întâi termenii conveniți."
 
-#: PersonRoles.cs
+#: PersonRoles.cs PersonSettlement.cs
 msgid "Not during a loan."
 msgstr "Nu în timpul unui împrumut."
 
@@ -7667,7 +9176,7 @@ msgstr "Nu în timpul unui împrumut."
 msgid "Only after 30 days on the bench or with 6 months left."
 msgstr "Doar după 30 de zile pe bancă sau când mai sunt 6 luni de contract."
 
-#: PersonRoles.cs
+#: PersonRoles.cs PersonSettlement.cs
 msgid "The academy team is full."
 msgstr "Echipa academiei este completă."
 
@@ -7855,6 +9364,36 @@ msgstr "Cât timp refuză să semneze cu tine cineva căruia îi pasă de echip�
 msgid "Show texts about players"
 msgstr "Arată texte despre jucători"
 
+#. Option in the menu
+#: PersonSettings.cs
+msgid "Starting pairs"
+msgstr "Perechi inițiale"
+
+#. Explanation under an option
+#: PersonSettings.cs
+msgid "Three publicly known duos are best friends from the start."
+msgstr "Trei perechi cunoscute public sunt prieteni de suflet de la început."
+
+#. Option in the menu
+#: PersonSettings.cs
+msgid "Academy chances"
+msgstr "Șanse la academie"
+
+#. Explanation under an option
+#: PersonSettings.cs
+msgid "An academy player can ask for a start after a poor run in the first team."
+msgstr "Un jucător de la academie poate cere un loc de titular după un șir slab la echipa principală."
+
+#. Option in the menu
+#: PersonSettings.cs
+msgid "Rivalries"
+msgstr "Rivalități"
+
+#. Explanation under an option
+#: PersonSettings.cs
+msgid "Players can become rivals after defeats, over one place or in big finals."
+msgstr "Jucătorii pot deveni rivali după înfrângeri, pentru un loc sau în finale mari."
+
 #: PersonSettings.cs
 msgid "QP Personality keeps the same characters in this career. Players can ask for different terms."
 msgstr "QP Personalitate păstrează aceleași caractere în această carieră. Jucătorii pot cere termeni diferiți."
@@ -7866,6 +9405,40 @@ msgstr "QP Personalitate va sta în pauză. Caracterele și ce ai aflat rămân 
 #: PersonSettlement.cs
 msgid "Agreed: a loan as a starter."
 msgstr "Convenit: împrumut cu loc de titular."
+
+#. {0} = p.Nick
+#: PersonSettlement.cs
+msgid "{0} won't agree to this."
+msgstr "{0} nu e de acord cu asta."
+
+#. {0} = p.Nick
+#: PersonSettlement.cs
+msgid "{0} wants a starting place."
+msgstr "{0} vrea loc de titular."
+
+#. {0} = p.Nick
+#: PersonSettlement.cs
+msgid "{0} is one of your five best."
+msgstr "{0} e între primii tăi 5."
+
+#. {0} = p.Age, {1} = p.Nick
+#: PersonSettlement.cs
+msgid "At {0}, {1} won't go to the academy."
+msgstr "La vârsta de {0}, {1} nu se mută la academie."
+
+#. {0} = p.Nick
+#: PersonSettlement.cs
+msgid "{0} is on holiday or at an event."
+msgstr "{0} e în vacanță sau la un eveniment."
+
+#: PersonSettlement.cs
+msgid "Not during a LAN event."
+msgstr "Nu în timpul unui LAN."
+
+#. {0} = p.Nick
+#: PersonSettlement.cs
+msgid "{0} is the IGL."
+msgstr "{0} e IGL."
 
 #: PersonSettlement.cs
 msgid "Agreed: rotation."
@@ -7884,6 +9457,151 @@ msgstr "Convenit: loc de titular."
 #: PersonSettlement.cs
 msgid "You promised {0} that {1} stays until {2}."
 msgstr "I-ai promis lui {0} că {1} rămâne până la {2}."
+
+#. {0} = offer.User.Nick
+#: PersonSettlement.cs
+msgid "Sell {0}?"
+msgstr "Vinzi {0}?"
+
+#: PersonSteps.cs
+msgid "Something to settle"
+msgstr "Ceva de rezolvat"
+
+#. {0} = player.Nick
+#: PersonTab.cs
+msgid "{0} · Personality"
+msgstr "{0} · Personalitate"
+
+#: PersonTab.cs
+msgid "Show"
+msgstr "Arată"
+
+#: PersonTab.cs
+msgid "Undo neutral"
+msgstr "Anulează neutru"
+
+#: PersonTab.cs
+msgid "Set to neutral"
+msgstr "Setează ca neutru"
+
+#. {0} = player.Nick
+#: PersonTab.cs
+msgid "Set {0} to neutral?"
+msgstr "Setezi {0} ca neutru?"
+
+#. {0} = date
+#: PersonTab.cs
+msgid "The answer of {0} stays until this matter is closed."
+msgstr "Răspunsul dat pe {0} rămâne până se închide acest subiect."
+
+#: PersonTab.cs
+msgid "Hide"
+msgstr "Ascunde"
+
+#: PersonTab.cs
+msgid "Name a partner"
+msgstr "Numește partener"
+
+#: PersonTab.cs
+msgid "Name a rival"
+msgstr "Numește un rival"
+
+#: PersonTab.cs
+msgid "Friend"
+msgstr "Prieten"
+
+#: PersonTab.cs
+msgid "Rival"
+msgstr "Rival"
+
+#. Explanation
+#: PersonTab.cs
+msgid "No findings yet."
+msgstr "Încă nicio constatare."
+
+#. Column title
+#: PersonTab.cs
+msgid "History"
+msgstr "Istoric"
+
+#: PersonTab.cs
+msgid "The psychologist reports on the squad and academy."
+msgstr "Psihologul raportează despre lot și academie."
+
+#: PersonTab.cs
+msgid "At the club"
+msgstr "La club"
+
+#: PersonTab.cs
+msgid "Friends and rivals"
+msgstr "Prieteni și rivali"
+
+#: PersonTab.cs
+msgid "Promise in Talk"
+msgstr "Promis în „Discută”"
+
+#. {0} = LoanWatch.DateOf(promise.FinishDate)
+#: PersonTab.cs
+msgid "By {0}"
+msgstr "Până la {0}"
+
+#: PersonTab.cs
+msgid "Nothing open."
+msgstr "Nimic deschis."
+
+#. Column title
+#: PersonTab.cs
+msgid "Requests and promises"
+msgstr "Cereri și promisiuni"
+
+#. Column title
+#: PersonTab.cs
+msgid "Contract wishes"
+msgstr "Dorințe de contract"
+
+#. {0} = day
+#: PersonTab.cs
+msgid "Morale rose after a win on {0}."
+msgstr "Moral crescut după victoria din {0}."
+
+#. {0} = day
+#: PersonTab.cs
+msgid "Morale fell after a loss on {0}."
+msgstr "Moral scăzut după înfrângerea din {0}."
+
+#. {0} = day
+#: PersonTab.cs
+msgid "Morale rose on {0}."
+msgstr "Moral crescut pe {0}."
+
+#. {0} = day
+#: PersonTab.cs
+msgid "Morale fell on {0}."
+msgstr "Moral scăzut pe {0}."
+
+#: PersonTab.cs
+msgid "No transfer request."
+msgstr "Nicio cerere de transfer."
+
+#. {0} = until
+#: PersonTab.cs
+msgid "Wants a transfer after a run of defeats. Until {0}."
+msgstr "Vrea un transfer după un șir de înfrângeri. Până la {0}."
+
+#. {0} = until
+#: PersonTab.cs
+msgid "Wants a transfer after a drop in prestige. Until {0}."
+msgstr "Vrea un transfer după o scădere de prestigiu. Până la {0}."
+
+#. {0} = until
+#: PersonTab.cs
+msgid "Wants a transfer after a collapse of morale. Until {0}."
+msgstr "Vrea un transfer după o prăbușire de moral. Până la {0}."
+
+#. {0} = until
+#: PersonTab.cs
+msgid "Wants a transfer. Until {0}."
+msgstr "Vrea un transfer. Până la {0}."
 
 #. {0} = share
 #: PersonTalks.cs
@@ -7924,6 +9642,88 @@ msgstr "{0}  +{1}  ${2} pe lună"
 #: PersonWindow.cs
 msgid "{0}  ${1} a month"
 msgstr "{0}  ${1} pe lună"
+
+#: PersonWords.cs
+msgid "Player preferences"
+msgstr "Preferințe jucător"
+
+#. Email
+#: PersonWords.cs
+msgid "The latest findings are on the players' Attributes pages."
+msgstr "Ultimele constatări sunt pe paginile Atribute ale jucătorilor."
+
+#: PersonWords.cs
+msgid "Builder"
+msgstr "Constructor"
+
+#: PersonWords.cs
+msgid "Competitor"
+msgstr "Concurent"
+
+#: PersonWords.cs
+msgid "Planner"
+msgstr "Planificator"
+
+#: PersonWords.cs
+msgid "Explorer"
+msgstr "Explorator"
+
+#: PersonWords.cs
+msgid "Guide"
+msgstr "Ghid"
+
+#: PersonWords.cs
+msgid "Specialist"
+msgstr "Specialist"
+
+#: PersonWords.cs
+msgid "No strong preference found"
+msgstr "Nicio preferință puternică."
+
+#. {0} = f.By, {1} = Date(f.Day)
+#: PersonWords.cs
+msgid "{0}, as of {1}"
+msgstr "{0}, pe {1}"
+
+#: PersonWords.cs
+msgid "Asks who else plays, and for a release clause."
+msgstr "Întreabă cine mai joacă și cere o clauză de reziliere."
+
+#: PersonWords.cs
+msgid "Wants the starting place in writing."
+msgstr "Vrea locul de titular în scris."
+
+#: PersonWords.cs
+msgid "Prefers 24 months or more."
+msgstr "Preferă cel puțin 24 de luni."
+
+#: PersonWords.cs
+msgid "Prefers 18 months or less."
+msgstr "Preferă cel mult 18 luni."
+
+#: PersonWords.cs
+msgid "Takes on roles for others: IGL, academy."
+msgstr "Preia roluri pentru alții: IGL, academie."
+
+#: PersonWords.cs
+msgid "Keeps to their own role. Leads for 90 days at most."
+msgstr "Rămâne la rolul propriu. Conduce cel mult 90 de zile."
+
+#: PersonWords.cs
+msgid "The ordinary rules apply."
+msgstr "Se aplică regulile obișnuite."
+
+#. Explanation
+#. {0} = SecondLevel
+#: PersonWords.cs
+msgid "A second word needs a psychologist of level {0}."
+msgstr "O a doua părere cere un psiholog de nivel {0}."
+
+#. Explanation
+#. {0} = Date(Today + WordDays - DaysPerLevel * level)
+#: PersonWords.cs
+msgid "A second word takes until around {0}."
+msgstr "O a doua părere durează până pe la {0}."
 
 #: PlanBids.cs
 msgid "Payment plans"
@@ -8052,6 +9852,11 @@ msgstr "Valoare pentru ei"
 #: PlanDeals.cs
 msgid "That is at least the {0} they want in cash."
 msgstr "Asta înseamnă cel puțin suma de {0} pe care o vor cash."
+
+#. {0} = Deal.Money(month), {1} = Deal.Money(most)
+#: PlanDeals.cs
+msgid "All plans a month with this one: {0}. You can pay at most {1}."
+msgstr "Toate planurile pe lună cu acesta: {0}. Poți plăti cel mult {1}."
 
 #: PlanDeals.cs
 msgid "Cash"
@@ -8439,6 +10244,15 @@ msgid "No promise"
 msgstr "Fără promisiune"
 
 #: PlusPlaces.cs
+msgid "no maps yet"
+msgstr "încă nicio hartă"
+
+#. {0} = maps.Played, {1} = maps.Of, {2} = missing
+#: PlusPlaces.cs
+msgid "{0} of {1}, {2} short"
+msgstr "{0} din {1}, lipsă {2}"
+
+#: PlusPlaces.cs
 msgid "a place in the starting five"
 msgstr "un loc în primul cinci"
 
@@ -8536,10 +10350,6 @@ msgstr "Plătești ${0} din bugetul operațional. Asta merge o singură dată pe
 msgid "That is one month's wage, or what the lower place would have cost for the months left if that is more."
 msgstr "Este salariul pe o lună sau cât ar fi costat locul inferior pentru lunile rămase, dacă suma e mai mare."
 
-#: PlusPlaces.cs
-msgid "The operating budget can't pay this."
-msgstr "Bugetul operațional nu poate plăti asta."
-
 #: PlusStars.cs
 msgid "Stars choose their club"
 msgstr "Staruri care își aleg clubul"
@@ -8607,6 +10417,11 @@ msgstr "Quality Plus"
 msgid "Settings"
 msgstr "Setări"
 
+#. Option in the menu
+#: QualityPlus.cs
+msgid "In this career"
+msgstr "În această carieră"
+
 #. Explanation
 #: QualityPlus.cs
 msgid "Quality Plus changes how a career plays. Choose the parts you want on their own pages."
@@ -8636,6 +10451,40 @@ msgstr "Cine vine la tine"
 #: QualityPlus.cs
 msgid "A part you switch off rests, and the game's contracts and wages go on. Bonuses already offered or agreed are still paid, and agreed options to buy go on."
 msgstr "O componentă pe care o oprești stă în pauză, iar contractele și salariile jocului continuă. Bonusurile deja oferite sau convenite se plătesc în continuare, iar opțiunile de cumpărare convenite rămân valabile."
+
+#. Name of a page in the menu, at most 22 letters
+#: QualityPlus.cs
+msgid "QP World Cup"
+msgstr "QP Mondial"
+
+#: CupPage.cs QualityPlus.cs
+msgid "Counter-Strike World Cup"
+msgstr "Mondialul de Counter-Strike"
+
+#. Explanation
+#: QualityPlus.cs
+msgid "National teams play every other January. Your club keeps its players."
+msgstr "Echipele naționale joacă o dată la doi ani, în ianuarie. Clubul tău își păstrează jucătorii."
+
+#. Option in the menu
+#: CupHome.cs CupPage.cs QualityPlus.cs
+msgid "Nations Masters"
+msgstr "Nations Masters"
+
+#. Explanation under an option
+#: QualityPlus.cs
+msgid "Every year, the eight best countries of the ranking play three days in late November or early December. Needs the World Cup on."
+msgstr "În fiecare an, cele mai bune opt țări din clasament joacă trei zile la sfârșit de noiembrie sau la început de decembrie. Mondialul trebuie să fie pornit."
+
+#. Option in the menu
+#: QualityPlus.cs
+msgid "Skips don't stop for my national matches"
+msgstr "Salturile nu se opresc la meciurile naționalei mele"
+
+#. Explanation under an option
+#: QualityPlus.cs
+msgid "Only about skipping days. With this on, a skip goes past your national team's match days and calculates those matches with your game plan. Continue always stops for them. Counts for the World Cup and the Nations Masters."
+msgstr "Privește doar săritul zilelor. Cu opțiunea pornită, un salt trece peste zilele de meci ale naționalei tale și calculează acele meciuri cu planul tău de joc. „Continuă” se oprește mereu la ele. Se aplică la Mondial și la Nations Masters."
 
 #: QualityPlus.cs
 msgid "Quality Plus is off until you restart the game, because of an error. Changes to extra terms since your last save are lost."
@@ -8718,6 +10567,21 @@ msgstr "De azi, contractele noi pot avea termeni suplimentari. Contractele pe ca
 msgid "Choose the terms you want to offer on the page QP Contracts."
 msgstr "Alege termenii pe care vrei să îi oferi pe pagina QP Contracte."
 
+#. Explanation
+#: QualityPlus.cs
+msgid "The World Cup runs every other January. Your club keeps its players."
+msgstr "Mondialul se ține în ianuarie, o dată la doi ani. Clubul tău își păstrează jucătorii."
+
+#. Explanation
+#: QualityPlus.cs
+msgid "The World Cup will rest in this career."
+msgstr "Mondialul va fi în pauză în această carieră."
+
+#. Explanation
+#: QualityPlus.cs
+msgid "This year's Nations Masters will rest. If it is still off when the squads lock or after the last day, it is cancelled. A national job and results are lost then."
+msgstr "Nations Masters din anul acesta va fi în pauză. Dacă rămâne oprit când se blochează loturile sau după ultima zi, se anulează. Atunci se pierde postul la națională, împreună cu rezultatele."
+
 #. Button, at most 28 letters
 #: QualityPlus.cs
 msgid "Switch on"
@@ -8727,6 +10591,1036 @@ msgstr "Pornește"
 #: QualityPlus.cs
 msgid "Switch off"
 msgstr "Oprește"
+
+#. {0} = cup.Last
+#: CupDuty.cs
+msgid "Nations Masters until {0}"
+msgstr "Nations Masters până la {0}"
+
+#: CupDuty.cs
+msgid "On national duty until 8 January"
+msgstr "La națională până pe 8 ianuarie"
+
+#. {0} = (one.First - today).Days
+#: CupLists.cs
+msgid "Starts in 1 day"
+msgid_plural "Starts in {0} days"
+msgstr[0] "Începe în {0} zi"
+msgstr[1] "Începe în {0} zile"
+msgstr[2] "Începe în {0} de zile"
+
+#: CupLive.cs
+msgid "The career or World Cup could not be saved. Check the save folder and try again."
+msgstr "Cariera sau Mondialul nu s-a putut salva. Verifică dosarul de salvare și încearcă din nou."
+
+#: CupLive.cs
+msgid "The match can't start now. You can still calculate the result."
+msgstr "Meciul nu poate începe acum. Poți totuși calcula rezultatul."
+
+#: CupLive.cs
+msgid "The match has no result. You can play it again or calculate the result."
+msgstr "Meciul nu are rezultat. Poți să îl joci din nou sau să calculezi rezultatul."
+
+#: CupLive.cs
+msgid "Saving is blocked because World Cup match data remains. Retry cleanup or restore a career backup from before the match."
+msgstr "Salvarea e blocată, fiindcă au rămas date de meci de la Mondial. Reîncearcă curățarea sau restaurează o copie de rezervă a carierei dinaintea meciului."
+
+#: CupLive.cs
+msgid "Retry"
+msgstr "Reîncearcă"
+
+#. Button, at most 28 letters
+#: CupMail.cs International.cs
+msgid "International"
+msgstr "Internațional"
+
+#: CupMail.cs
+msgid "Reach the semi-finals"
+msgstr "Ajunge în semifinale"
+
+#: CupMail.cs
+msgid "Reach the quarter-finals"
+msgstr "Ajunge în sferturi"
+
+#: CupMail.cs
+msgid "Win a map"
+msgstr "Ia o hartă"
+
+#: CupMail.cs
+msgid "Win a group match"
+msgstr "Ia un meci în grupă"
+
+#. {0} = name, {1} = cup.First, {2} = cup.Last
+#: CupMail.cs
+msgid "Will you coach {0} at the Nations Masters from {1} to {2}?"
+msgstr "Vrei să antrenezi {0} la Nations Masters, din {1} până în {2}?"
+
+#. {0} = name, {1} = cup.Year
+#: CupMail.cs
+msgid "Will you coach {0} at the World Cup from 2 to 8 January {1}?"
+msgstr "Vrei să antrenezi {0} la Mondial, din 2 până în 8 ianuarie {1}?"
+
+#. {0} = cup.Lock
+#: CupMail.cs
+msgid "You keep your club job. There is no pay. Please reply before {0}."
+msgstr "Îți păstrezi postul la club. Fără plată. Te rog să răspunzi înainte de {0}."
+
+#: CupMail.cs
+msgid "You keep your club job. There is no pay. Please reply before 2 January."
+msgstr "Îți păstrezi postul la club. Fără plată. Te rog să răspunzi înainte de 2 ianuarie."
+
+#. {0} = name, {1} = cup.Year
+#: CupMail.cs
+msgid "{0} won the {1} Nations Masters."
+msgstr "{0} a câștigat Nations Masters {1}."
+
+#. {0} = name, {1} = cup.Year
+#: CupMail.cs
+msgid "{0} won the {1} World Cup."
+msgstr "{0} a câștigat Mondialul {1}."
+
+#. {0} = cup.Year
+#: CupMail.cs
+msgid "{0} Nations Masters cancelled"
+msgstr "{0}: Nations Masters anulat"
+
+#. {0} = cup.Year
+#: CupMail.cs
+msgid "{0} World Cup cancelled"
+msgstr "{0}: Mondialul anulat"
+
+#. {0} = cup.DateOf(day)
+#: CupMail.cs
+msgid "Nations Masters, {0}"
+msgstr "Nations Masters, {0}"
+
+#. {0} = cup.DateOf(day)
+#: CupMail.cs
+msgid "World Cup, {0}"
+msgstr "Mondialul, {0}"
+
+#. {0} = names
+#: CupMail.cs
+msgid "Today's Nations Masters winners were {0}."
+msgstr "Câștigătorii Nations Masters de azi au fost {0}."
+
+#. {0} = names
+#: CupMail.cs
+msgid "Today's World Cup winners were {0}."
+msgstr "Câștigătorii Mondialului de azi au fost {0}."
+
+#: CupMail.cs
+msgid "The squads are locked."
+msgstr "Loturile sunt blocate."
+
+#: CupMail.cs CupOverview.cs
+msgid "Day off"
+msgstr "Zi liberă"
+
+#. {0} = name
+#: CupMail.cs
+msgid "Nations Masters offer from {0}"
+msgstr "Ofertă Nations Masters de la {0}"
+
+#. {0} = name
+#: CupMail.cs
+msgid "World Cup offer from {0}"
+msgstr "Ofertă de Mondial de la {0}"
+
+#. {0} = Goal(cup.Goal)
+#. {0} = CupMail.Goal(cup.Goal)
+#: CupMail.cs CupMatchDay.cs International.cs
+msgid "Target: {0}."
+msgstr "Țintă: {0}."
+
+#. {0} = string.Join(", ", team.Five.Select(p => NickOf(p.Id)))
+#: CupMail.cs
+msgid "Provisional five: {0}."
+msgstr "Cinci provizorii: {0}."
+
+#. {0} = name
+#: CupMail.cs International.cs
+msgid "{0} Esports Federation"
+msgstr "Federația Esports {0}"
+
+#: CupMail.cs CupTournaments.cs International.cs
+msgid "National teams"
+msgstr "Echipe naționale"
+
+#. {0} = NameOf(final.One), {1} = CupOverview.ScoreOf(final), {2} = NameOf(final.Two)
+#: CupMail.cs
+msgid "Final: {0} {1} {2}."
+msgstr "Finală: {0} {1} {2}."
+
+#. {0} = NickOf(cup.Mvp)
+#. {0} = NickOf(map.Mvp)
+#: CupMail.cs CupMatch.cs CupOverview.cs CupRanking.cs
+msgid "MVP: {0}"
+msgstr "MVP: {0}"
+
+#. {0} = NameOf(g.One.Country), {1} = NameOf(g.Two.Country)
+#: CupMail.cs
+msgid "{0} v {1}"
+msgstr "{0} vs {1}"
+
+#. {0} = string.Join(", ", pairs)
+#: CupMail.cs
+msgid "Tomorrow's quarter-finals: {0}."
+msgstr "Sferturile de mâine: {0}."
+
+#. {0} = lost
+#: CupMail.cs
+msgid "Out: {0}."
+msgstr "Afară: {0}."
+
+#. {0} = NickOf(best.Id), {1} = NameOf(best.Country), {2} = best.Rating
+#: CupMail.cs
+msgid "Star: {0} ({1}), rating {2}."
+msgstr "Vedetă: {0} ({1}), rating {2}."
+
+#. {0} = NickOf(p.Id), {1} = p.Kills, {2} = p.Deaths, {3} = p.Rating
+#: CupMail.cs
+msgid "{0} {1}/{2}, rating {3}"
+msgstr "{0} {1}/{2}, rating {3}"
+
+#. {0} = string.Join(" · ", ours)
+#: CupMail.cs
+msgid "Your club: {0}."
+msgstr "Clubul tău: {0}."
+
+#. {0} = friends
+#. {0} = string.Join(", ", friends)
+#: CupMail.cs WorldCup.cs
+msgid "Playing together helped {0}."
+msgstr "Jocul împreună a ajutat {0}."
+
+#. {0} = CupPage.NameOf(match.Loser)
+#: CupMatch.cs
+msgid "{0} left the match and lost the whole series with a technical loss."
+msgstr "{0} a părăsit meciul și a pierdut întreaga serie prin înfrângere tehnică."
+
+#: CupMatch.cs
+msgid "No map was played. A country that can't field five players loses, and if neither can, the higher seed goes through."
+msgstr "Nu s-a jucat nicio hartă. O țară care nu poate alinia cinci jucători pierde, iar dacă nu poate niciuna, capul de serie mai bun trece mai departe."
+
+#: CupMatch.cs
+msgid "These figures are for the whole Nations Masters. Those of single maps are only kept until it is over."
+msgstr "Aceste cifre sunt pentru tot Nations Masters. Cele ale unei hărți se păstrează doar până se termină."
+
+#: CupMatch.cs
+msgid "These figures are for the whole World Cup. Those of single maps are only kept until it is over."
+msgstr "Aceste cifre sunt pentru tot Mondialul. Cele ale unei hărți se păstrează doar până se termină."
+
+#: CupMatch.cs TacticResults.cs
+msgid "All maps"
+msgstr "Toate hărțile"
+
+#: CupMatch.cs
+msgid "K–D"
+msgstr "K–D"
+
+#: CupMatch.cs
+msgid "Assists"
+msgstr "Assisturi"
+
+#: CupMatchDay.cs CupPopup.cs
+msgid "One map"
+msgstr "O hartă"
+
+#: CupMatchDay.cs CupPopup.cs
+msgid "Best of three"
+msgstr "Cel mai bun din 3"
+
+#: CupMatchDay.cs International.cs
+msgid "Offer declined."
+msgstr "Ofertă refuzată."
+
+#. Button, at most 28 letters
+#: CupMatchDay.cs CupPopup.cs
+msgid "Watch and coach"
+msgstr "Urmărește și antrenează"
+
+#. Button, at most 28 letters
+#: CupMatchDay.cs CupPopup.cs
+msgid "Calculate the result"
+msgstr "Calculează rezultatul"
+
+#: CupMatchDay.cs International.cs
+msgid "You have no national match coming up."
+msgstr "Nu urmează niciun meci la națională."
+
+#. {0} = NameOf(cup.Coach), {1} = cup.Lock
+#: CupMatchDay.cs
+msgid "You coach {0}. The squads lock on {1}."
+msgstr "Antrenezi {0}. Loturile se blochează pe {1}."
+
+#: CupMatchDay.cs
+msgid "Your Nations Masters is over."
+msgstr "Ți s-a terminat Nations Masters."
+
+#. {0} = NameOf(cup.Coach)
+#: CupMatchDay.cs
+msgid "You coach {0}. The draw is on 2 January."
+msgstr "Antrenezi {0}. Tragerea la sorți e pe 2 ianuarie."
+
+#: CupMatchDay.cs
+msgid "Your World Cup is over."
+msgstr "Ți s-a terminat Mondialul."
+
+#: CupMatchDay.cs CupPage.cs CupPopup.cs International.cs WorldCup.cs
+msgid "Match day"
+msgstr "Zi de meci"
+
+#: CupMatchDay.cs
+msgid "Map training at squad lock"
+msgstr "Antr. hartă la blocare loturi"
+
+#: CupMatchDay.cs
+msgid "National team game plan"
+msgstr "Plan de joc național"
+
+#: CupMatchDay.cs
+msgid "Your club's tactics stay as they are."
+msgstr "Tacticile clubului tău rămân cum sunt."
+
+#: CupMatchDay.cs ScoutWishes.cs
+msgid "In-game leader"
+msgstr "IGL"
+
+#: CupMatchDay.cs
+msgid "Automatic"
+msgstr "Automat"
+
+#: CupMatchDay.cs
+msgid "Map bans"
+msgstr "Banuri hărți"
+
+#: CupMatchDay.cs
+msgid "Map picks"
+msgstr "Alegeri hărți"
+
+#: CupMatchDay.cs
+msgid "Balanced"
+msgstr "Echilibrat"
+
+#: CupMatchDay.cs
+msgid "Cautious"
+msgstr "Precaut"
+
+#: CupMatchDay.cs
+msgid "Aggressive"
+msgstr "Agresiv"
+
+#: CupMatchDay.cs
+msgid "Watch one match. The others are calculated when it ends."
+msgstr "Urmărește un meci. Celelalte se calculează când se termină acesta."
+
+#. Button, at most 28 letters
+#: CupMatchDay.cs
+msgid "Watch"
+msgstr "Urmărește"
+
+#. Button, at most 28 letters
+#: CupMatchDay.cs
+msgid "Calculate all results"
+msgstr "Calculează toate rezultatele"
+
+#. {0} = year
+#: CupOverview.cs
+msgid "2–8 January {0}     /     Every two years     /     No prize money"
+msgstr "2–8 ianuarie {0}     /     La fiecare doi ani     /     Fără premii în bani"
+
+#. {0} = cup.First, {1} = cup.Last
+#: CupOverview.cs
+msgid "{0} to {1}     /     Every year     /     No prize money"
+msgstr "{0} până la {1}     /     În fiecare an     /     Fără premii în bani"
+
+#. {0} = year
+#: CupOverview.cs
+msgid "Late November or early December {0}     /     Every year     /     No prize money"
+msgstr "Sfârșit de noiembrie sau început de decembrie {0}     /     În fiecare an     /     Fără premii în bani"
+
+#. {0} = cup.Year
+#: CupOverview.cs
+msgid "The {0} Nations Masters is cancelled. Fewer than eight countries could field five players."
+msgstr "Nations Masters {0} e anulat. Mai puțin de opt țări au putut alinia cinci jucători."
+
+#. {0} = cup.Year
+#: CupOverview.cs
+msgid "There was no {0} Nations Masters, because the club tournaments left no three free days in late November or early December."
+msgstr "Nu a fost Nations Masters {0}, pentru că turneele de club nu au lăsat trei zile libere la sfârșit de noiembrie sau început de decembrie."
+
+#. {0} = cup.Year
+#: CupOverview.cs
+msgid "There was no {0} Nations Masters, because the club tournaments had no dates yet."
+msgstr "Nu a fost Nations Masters {0}, pentru că turneele de club nu aveau încă date."
+
+#. {0} = cup.Year
+#: CupOverview.cs
+msgid "There was no {0} Nations Masters. It was off when the squads locked, or it couldn't be finished."
+msgstr "Nu a fost Nations Masters {0}. Era oprit când s-au blocat loturile sau nu s-a putut termina."
+
+#. {0} = cup.Year
+#: CupOverview.cs
+msgid "The {0} World Cup is cancelled. Fewer than 16 countries could field five players."
+msgstr "Mondialul {0} e anulat. Mai puțin de 16 țări au putut alinia cinci jucători."
+
+#. {0} = cup.Year
+#: CupOverview.cs
+msgid "There was no {0} World Cup, because a club tournament needed the same days."
+msgstr "Nu a fost Mondialul {0}, pentru că un turneu de club avea nevoie de aceleași zile."
+
+#. {0} = cup.Year
+#: CupOverview.cs
+msgid "There was no {0} World Cup, because the club tournaments had no dates yet."
+msgstr "Nu a fost Mondialul {0}, pentru că turneele de club nu aveau încă date."
+
+#. {0} = cup.Year
+#: CupOverview.cs
+msgid "There was no {0} World Cup. It was off on 2 January, or it couldn't be finished."
+msgstr "Nu a fost Mondialul {0}. Era oprit pe 2 ianuarie sau nu s-a putut termina."
+
+#: CupOverview.cs
+msgid "In the Nations Masters as of today"
+msgstr "În Nations Masters, la data de azi"
+
+#: CupOverview.cs
+msgid "In the World Cup as of today"
+msgstr "În Mondial, la data de azi"
+
+#: CupOverview.cs CupRanking.cs CupSquadTab.cs International.cs
+msgid "No country can field five players."
+msgstr "Nicio țară nu poate alinia cinci."
+
+#. {0} = teams.Count
+#: CupOverview.cs
+msgid "Only {0} countries can field five players now. The Nations Masters needs eight."
+msgstr "Doar {0} țări pot alinia cinci jucători acum. Nations Masters are nevoie de opt."
+
+#: CupOverview.cs
+msgid "Transfers, ratings and injuries can still change this. The squads lock the day before the first match."
+msgstr "Transferurile, ratingurile și accidentările mai pot schimba asta. Loturile se blochează cu o zi înainte de primul meci."
+
+#. {0} = teams.Count
+#: CupOverview.cs
+msgid "Only {0} countries can field five players now. The World Cup needs 16."
+msgstr "Doar {0} țări pot alinia cinci jucători acum. Mondialul are nevoie de 16."
+
+#: CupOverview.cs
+msgid "Transfers, ratings and injuries can still change this. The squads lock on 2 January."
+msgstr "Transferurile, ratingurile și accidentările mai pot schimba asta. Loturile se blochează pe 2 ianuarie."
+
+#: CupOverview.cs
+msgid "What happens when"
+msgstr "Ce se întâmplă când"
+
+#: CupOverview.cs
+msgid "1 November"
+msgstr "1 noiembrie"
+
+#: CupOverview.cs
+msgid "The dates are set and job offers go out"
+msgstr "Se stabilesc datele și se trimit ofertele de antrenor"
+
+#: CupOverview.cs
+msgid "Day before"
+msgstr "Cu o zi înainte"
+
+#: CupOverview.cs
+msgid "Squads lock"
+msgstr "Blocare loturi"
+
+#: CupOverview.cs
+msgid "First day"
+msgstr "Prima zi"
+
+#: CupOverview.cs
+msgid "Quarter-finals, best of three"
+msgstr "Sferturi, cel mai bun din 3"
+
+#: CupOverview.cs
+msgid "Second day"
+msgstr "A doua zi"
+
+#: CupOverview.cs
+msgid "Semi-finals, best of three"
+msgstr "Semifinale, cel mai bun din 3"
+
+#: CupOverview.cs
+msgid "Third day"
+msgstr "A treia zi"
+
+#: CupOverview.cs
+msgid "Final, best of three"
+msgstr "Finală, cel mai bun din 3"
+
+#: CupOverview.cs
+msgid "Squads lock and the groups are drawn"
+msgstr "Loturile se blochează și se trag grupele"
+
+#: CupOverview.cs
+msgid "2–4 January"
+msgstr "2–4 ianuarie"
+
+#: CupOverview.cs
+msgid "Group stage, one map a match"
+msgstr "Faza grupelor, o hartă pe meci"
+
+#: CupOverview.cs
+msgid "Knockout stage"
+msgstr "Faza eliminatorie"
+
+#. {0} = GroupName(p.Item1)
+#: CupOverview.cs
+msgid "1st in {0}"
+msgstr "Locul 1 în {0}"
+
+#. {0} = GroupName(p.Item2)
+#: CupOverview.cs
+msgid "2nd in {0}"
+msgstr "Locul 2 în {0}"
+
+#: CupOverview.cs
+msgid "Quarter-final winner"
+msgstr "Câștigător sferturi"
+
+#: CupOverview.cs
+msgid "Semi-final winner"
+msgstr "Câștigător semifinală"
+
+#. {0} = letter
+#: CupOverview.cs
+msgid "Group {0}"
+msgstr "Grupa {0}"
+
+#: CupOverview.cs
+msgid "Quarter-final"
+msgstr "Sfert"
+
+#: CupOverview.cs
+msgid "Semi-final"
+msgstr "Semifinală"
+
+#: CupOverview.cs CupTournaments.cs
+msgid "Final"
+msgstr "Finală"
+
+#: CupOverview.cs
+msgid "W"
+msgstr "V"
+
+#: CupOverview.cs
+msgid "L"
+msgstr "Î"
+
+#. {0} = date, {1} = NameOf(one.Country), {2} = NameOf(two.Country)
+#: CupOverview.cs
+msgid "{0}: {1} against {2}. Click for the figures."
+msgstr "{0}: {1} contra {2}. Clic pentru cifre."
+
+#. {0} = date, {1} = NameOf(one.Country), {2} = NameOf(two.Country)
+#: CupOverview.cs
+msgid "{0}: {1} against {2}"
+msgstr "{0}: {1} contra {2}"
+
+#: CupOverview.cs
+msgid "No match"
+msgstr "Niciun meci"
+
+#: CupOverview.cs CupRanking.cs
+msgid "Quarter-finals"
+msgstr "Sferturi"
+
+#: CupOverview.cs CupRanking.cs
+msgid "Semi-finals"
+msgstr "Semifinale"
+
+#: CupOverview.cs
+msgid "Through"
+msgstr "Calificată"
+
+#: CupOverview.cs
+msgid "Nations Masters champions"
+msgstr "Campioană Nations Masters"
+
+#: CupOverview.cs
+msgid "World champions"
+msgstr "Campioană mondială"
+
+#. Explanation
+#: CupPage.cs International.cs
+msgid "There is no World Cup in this career now. You can switch it on in the settings of Quality Plus."
+msgstr "În această carieră nu există Mondial acum. Îl poți porni din setările Quality Plus."
+
+#: CupPage.cs StatisticsPage.cs TeamPage.cs TrainingPage.cs
+msgid "Overview"
+msgstr "Prezentare"
+
+#: CupPage.cs CupRoad.cs
+msgid "Road to the Cup"
+msgstr "Drumul spre Mondial"
+
+#: CupPage.cs
+msgid "Ranking and history"
+msgstr "Clasament și istoric"
+
+#: CupPage.cs
+msgid "Unknown player"
+msgstr "Jucător necunoscut"
+
+#. {0} = NameOf(cup.Coach)
+#: CupPopup.cs
+msgid "{0} plays in the Nations Masters today."
+msgstr "{0} joacă azi la Nations Masters."
+
+#. {0} = NameOf(cup.Coach)
+#: CupPopup.cs
+msgid "{0} plays in the World Cup today."
+msgstr "{0} joacă azi la Mondial."
+
+#: CupPopup.cs
+msgid "No earlier matches at this event."
+msgstr "Aici nu sunt meciuri anterioare."
+
+#: CupRanking.cs
+msgid "International ranking"
+msgstr "Clasament internațional"
+
+#: CupRanking.cs International.cs
+msgid "As of today"
+msgstr "La data de azi"
+
+#. {0} = next.Year
+#: CupRanking.cs
+msgid "Before the {0} Nations Masters"
+msgstr "Înainte de Nations Masters {0}"
+
+#. {0} = next.Year
+#: CupRanking.cs
+msgid "Before the {0} World Cup"
+msgstr "Înainte de Mondialul {0}"
+
+#: CupRanking.cs
+msgid "Past winners"
+msgstr "Foști câștigători"
+
+#: CupRanking.cs
+msgid "Your record as national manager"
+msgstr "Bilanțul tău ca antrenor național"
+
+#: CupRanking.cs International.cs
+msgid "Pos."
+msgstr "Loc"
+
+#: CupRanking.cs International.cs
+msgid "Last World Cup"
+msgstr "Ultimul Mondial"
+
+#: CupRanking.cs
+msgid "Last Masters"
+msgstr "Ultimul Masters"
+
+#: CupRanking.cs
+msgid "Winners"
+msgstr "Câștigători"
+
+#: CupRanking.cs
+msgid "Runners-up"
+msgstr "Vicecampioni"
+
+#: CupRanking.cs
+msgid "Group stage"
+msgstr "Faza grupelor"
+
+#: CupRanking.cs
+msgid "Nothing has been played yet."
+msgstr "Încă nu s-a jucat nimic."
+
+#: CupRanking.cs International.cs
+msgid "There hasn't been a World Cup yet."
+msgstr "Încă nu a fost niciun Mondial."
+
+#: CupRanking.cs
+msgid "Masters"
+msgstr "Masters"
+
+#: CupRanking.cs
+msgid "Not played"
+msgstr "Nu s-a jucat"
+
+#. {0} = NickOf(cup.Mvp), {1} = figures.Rating
+#: CupRanking.cs
+msgid "MVP: {0}, rating {1}"
+msgstr "MVP: {0}, rating {1}"
+
+#. {0} = NameOfPlace(Reached(best, best.Coach)), {1} = NameOf(best.Coach), {2} = best.Year
+#: CupRanking.cs
+msgid "{0}, {1}, Masters {2}"
+msgstr "{0}, {1}, Masters {2}"
+
+#: CupRanking.cs
+msgid "World Cups / Masters coached"
+msgstr "Mondialuri / Masters ca antrenor"
+
+#: CupRanking.cs
+msgid "World Cups coached"
+msgstr "Mondialuri ca antrenor"
+
+#: CupRanking.cs International.cs
+msgid "Best result"
+msgstr "Rezultat maxim"
+
+#: CupRanking.cs
+msgid "Matches won and lost"
+msgstr "Victorii și înfrângeri"
+
+#: CupRanking.cs
+msgid "Targets met"
+msgstr "Ținte atinse"
+
+#: CupRanking.cs
+msgid "You coach now"
+msgstr "Antrenezi acum"
+
+#: CupRanking.cs CupRoad.cs
+msgid "No country"
+msgstr "Nicio țară"
+
+#: CupRanking.cs
+msgid "Next World Cup"
+msgstr "Următorul Mondial"
+
+#. {0} = YearOf(CupEvent.WorldCup)
+#: CupRanking.cs
+msgid "2–8 January {0}"
+msgstr "2–8 ianuarie {0}"
+
+#: CupRanking.cs
+msgid "Next Nations Masters"
+msgstr "Următorul Nations Masters"
+
+#. {0} = YearOf(CupEvent.Masters)
+#: CupRanking.cs
+msgid "End of {0}"
+msgstr "Sfârșit de {0}"
+
+#: CupRoad.cs
+msgid "Road to the Masters"
+msgstr "Drumul spre Masters"
+
+#: CupRoad.cs
+msgid "The squads are locked. Countries outside the Masters are as of today."
+msgstr "Loturile sunt blocate. Pentru țările din afara Masters, datele sunt cele de azi."
+
+#: CupRoad.cs
+msgid "The squads are locked. Countries outside the Cup are as of today."
+msgstr "Loturile sunt blocate. Pentru țările din afara Mondialului, datele sunt cele de azi."
+
+#: CupRoad.cs
+msgid "As of today. The dates are set on 1 November."
+msgstr "La data de azi. Datele se stabilesc pe 1 noiembrie."
+
+#. {0} = on
+#: CupRoad.cs
+msgid "As of today. The squads lock on {0}."
+msgstr "La data de azi. Loturile se blochează pe {0}."
+
+#: CupRoad.cs
+msgid "The best eight of the ranking that can field five get in. Results count in full for two years and fade over the next four. If points are equal, the stronger five is ahead."
+msgstr "Intră primele opt din clasament care pot alinia cinci. Rezultatele contează integral doi ani și scad treptat în următorii patru. La puncte egale, formația de cinci mai puternică e în față."
+
+#: CupRoad.cs
+msgid "The eight strongest fives get in, because no country has ranking points yet."
+msgstr "Intră cele mai puternice opt formații de cinci, pentru că nicio țară nu are încă puncte în clasament."
+
+#: CupRoad.cs
+msgid "The 16 strongest fives get in, and ranking points decide the seeds. Results count in full for two years and fade over the next four. If points are equal, the stronger five is ahead."
+msgstr "Intră cele mai puternice 16 formații de cinci, iar punctele în clasament decid capii de serie. Rezultatele contează integral doi ani și scad treptat în următorii patru. La puncte egale, formația de cinci mai puternică e în față."
+
+#: CupRoad.cs
+msgid "The 16 strongest fives get in. No country has ranking points yet, so their strength also decides the seeds."
+msgstr "Intră cele mai puternice 16 formații de cinci. Nicio țară nu are încă puncte în clasament, așa că puterea lor stabilește și capii de serie."
+
+#: CupRoad.cs
+msgid "Seed"
+msgstr "Cap de serie"
+
+#: CupRoad.cs
+msgid "Can field five"
+msgstr "Poate alinia cinci"
+
+#: CupRoad.cs
+msgid "Five together"
+msgstr "Cinci împreună"
+
+#: CupRoad.cs
+msgid "Not among the best eight"
+msgstr "Nu e între primele opt"
+
+#: CupRoad.cs
+msgid "Not among the 16 strongest"
+msgstr "Nu e între cele mai tari 16"
+
+#: CupRoad.cs
+msgid "One player short"
+msgstr "Lipsește un jucător"
+
+#: CupRoad.cs
+msgid "Two or more short"
+msgstr "Lipsesc cel puțin doi"
+
+#: CupRoad.cs
+msgid "Too many from one club"
+msgstr "Prea mulți de la un club"
+
+#. {0} = can, {1} = away
+#: CupRoad.cs
+msgid "{0} can play, 1 is injured or ill"
+msgid_plural "{0} can play, {1} are injured or ill"
+msgstr[0] "Apți: {0}, bolnavi/accidentați: {1}"
+msgstr[1] "Apți: {0}, bolnavi/accidentați: {1}"
+msgstr[2] "Apți: {0}, bolnavi/accidentați: {1}"
+
+#. {0} = can
+#: CupRoad.cs
+msgid "1 can play"
+msgid_plural "{0} can play"
+msgstr[0] "{0} poate juca"
+msgstr[1] "{0} pot juca"
+msgstr[2] "{0} pot juca"
+
+#: CupSquadTab.cs
+msgid "Nations Masters squad"
+msgstr "Lotul Nations Masters"
+
+#: CupSquadTab.cs
+msgid "World Cup squad"
+msgstr "Lotul de Mondial"
+
+#. {0} = year
+#: CupSquadTab.cs
+msgid "Locked for the {0} Nations Masters     /     Up to three players per club"
+msgstr "Blocat pentru Nations Masters {0}     /     Cel mult trei jucători pe club"
+
+#. {0} = year
+#: CupSquadTab.cs
+msgid "Locked for the {0} World Cup     /     Up to three players per club"
+msgstr "Blocat pentru Mondialul {0}     /     Cel mult trei jucători pe club"
+
+#: CupSquadTab.cs
+msgid "As of today     /     Up to three players per club"
+msgstr "Situația de azi     /     Cel mult trei jucători pe club"
+
+#. {0} = RankedOn(ev)
+#: CupSquadTab.cs
+msgid "Provisional until {0}     /     Up to three players per club"
+msgstr "Provizoriu până la {0}     /     Cel mult trei jucători pe club"
+
+#: CupSquadTab.cs
+msgid "Ability"
+msgstr "Abilitate"
+
+#. {0} = NameOf(team.Country)
+#: CupSquadTab.cs
+msgid "{0} can't field five players now."
+msgstr "{0}: nu poate alinia 5 jucători acum."
+
+#: CupSquadTab.cs
+msgid "Rivals won't share a team. Choose who stays, or the stronger five plays."
+msgstr "Rivalii nu pot fi în aceeași echipă. Alege cine rămâne, altfel joacă cei cinci mai puternici."
+
+#: CupSquadTab.cs
+msgid "Friends play better together. Rivals won't share a team."
+msgstr "Prietenii joacă mai bine împreună. Rivalii nu pot fi în aceeași echipă."
+
+#: CupSquadTab.cs
+msgid "No other players available."
+msgstr "Niciun alt jucător disponibil."
+
+#. Button, at most 28 letters
+#: CupSquadTab.cs
+msgid "Swap"
+msgstr "Schimbă"
+
+#. {0} = NickOf(player.Id), {1} = NickOf(player.Rival)
+#: CupSquadTab.cs
+msgid "{0} plays, and {1} stays out"
+msgstr "{0} joacă, iar {1} stă afară"
+
+#: CupSquadTab.cs
+msgid "Would be the fourth from one club"
+msgstr "Ar fi al patrulea de la același club"
+
+#. {0} = NickOf(player.Rival)
+#: CupSquadTab.cs
+msgid "Won't play with {0}"
+msgstr "Nu vrea să joace cu {0}"
+
+#: CupSquadTab.cs
+msgid "Injured or ill"
+msgstr "Boală/accidentare"
+
+#: CupSquadTab.cs
+msgid "Doesn't want to play this time"
+msgstr "Nu vrea să joace de data aceasta"
+
+#: CupSquadTab.cs
+msgid "There aren't five who can play together"
+msgstr "Nu sunt cinci care pot juca împreună"
+
+#. {0} = NickOf(keep)
+#: CupSquadTab.cs
+msgid "Out because you chose {0}"
+msgstr "Afară pentru că ai ales {0}"
+
+#: CupSquadTab.cs
+msgid "Rated the same as the last of the five"
+msgstr "Rating egal cu ultimul din cei cinci"
+
+#: CupSquadTab.cs
+msgid "Rated the same, but two friends go first"
+msgstr "Rating egal, dar doi prieteni intră înainte"
+
+#: CupSquadTab.cs
+msgid "Rated lower"
+msgstr "Rating mai mic"
+
+#: CupSquadTab.cs
+msgid "This can't be changed any more."
+msgstr "Nu se mai poate schimba."
+
+#: CupTournaments.cs
+msgid "Nov/Dec"
+msgstr "Noi/Dec"
+
+#: CupTournaments.cs
+msgid "Start"
+msgstr "Început"
+
+#: International.cs
+msgid "Next match"
+msgstr "Meciul următor"
+
+#: International.cs
+msgid "vs"
+msgstr "contra"
+
+#. {0} = place
+#: International.cs
+msgid "World ranking {0}"
+msgstr "Clasament mondial {0}"
+
+#: International.cs
+msgid "Your squad"
+msgstr "Lotul tău"
+
+#: International.cs
+msgid "Open squad"
+msgstr "Deschide lotul"
+
+#: International.cs
+msgid "National event"
+msgstr "Eveniment național"
+
+#: International.cs
+msgid "Next national event"
+msgstr "Urm. eveniment național"
+
+#: International.cs
+msgid "The dates are set on 1 November."
+msgstr "Se stabilesc datele pe 1 noiembrie."
+
+#: International.cs
+msgid "Who takes part"
+msgstr "Cine participă"
+
+#: International.cs
+msgid "8 countries, by world ranking"
+msgstr "8 țări, după clasamentul mondial"
+
+#: International.cs
+msgid "The 16 strongest fives"
+msgstr "Cele mai bune 16 cvintete"
+
+#: International.cs
+msgid "You coach no country"
+msgstr "Nu antrenezi nicio țară"
+
+#: International.cs
+msgid "Offers arrive by mail before an event"
+msgstr "Ofertele ajung prin email înainte de un eveniment"
+
+#: International.cs
+msgid "Federations can invite you in November for the Nations Masters and in December before a World Cup. You keep your club job."
+msgstr "Federațiile te pot invita în noiembrie pentru Nations Masters și în decembrie înainte de un Mondial. Îți păstrezi postul la club."
+
+#: International.cs
+msgid "A federation can invite you in December before a World Cup. You keep your club job."
+msgstr "O federație te poate invita în decembrie înainte de un Mondial. Îți păstrezi postul la club."
+
+#: International.cs
+msgid "National events"
+msgstr "Evenimente naționale"
+
+#: International.cs
+msgid "Finished"
+msgstr "Încheiate"
+
+#: International.cs
+msgid "Running"
+msgstr "În curs"
+
+#: International.cs
+msgid "Upcoming"
+msgstr "Viitoare"
+
+#. {0} = one.Year
+#: International.cs
+msgid "Nov/Dec {0}"
+msgstr "nov/dec {0}"
+
+#: International.cs
+msgid "8 countries   /   Every year"
+msgstr "8 țări   /   În fiecare an"
+
+#: International.cs
+msgid "16 countries   /   Every two years"
+msgstr "16 țări   /   Din doi în doi ani"
+
+#. Button, at most 28 letters
+#: International.cs
+msgid "Details"
+msgstr "Detalii"
+
+#: International.cs
+msgid "Open full ranking"
+msgstr "Vezi tot clasamentul"
+
+#: International.cs
+msgid "Past World Cup winners"
+msgstr "Foști câștigători: Mondial"
+
+#: WorldCup.cs
+msgid "World Cup results are missing from this save. The Cup is paused. Restore a career backup with matching results and mail."
+msgstr "Rezultatele Mondialului lipsesc din această salvare. Mondialul e oprit. Restaurează o copie de siguranță a carierei, cu rezultate și mesaje potrivite."
+
+#: WorldCup.cs
+msgid "The match could not be played. Try again."
+msgstr "Meciul nu a putut fi jucat. Încearcă din nou."
+
+#: WorldCup.cs
+msgid "Something went wrong with today's national match. Press Continue again to go on without it, or restore a backup."
+msgstr "Ceva nu a mers bine cu meciul de azi al naționalei. Apasă din nou „Continuă” ca să mergi mai departe fără el, sau restaurează o copie de rezervă."
+
+#. {0} = cup.Year, {1} = CupBook.Following(cup.Event, Today)
+#: WorldCup.cs
+msgid "The {0} Nations Masters will not go ahead. The next one is in {1}."
+msgstr "Nations Masters {0} nu va avea loc. Următorul e în {1}."
+
+#. {0} = cup.Year, {1} = CupBook.Next(Today)
+#: WorldCup.cs
+msgid "The {0} World Cup will not go ahead. The next one is in {1}."
+msgstr "Mondialul {0} nu va avea loc. Următorul e în {1}."
 
 #: PreMatchCard.cs
 msgid "Not scouted"
@@ -8747,6 +11641,14 @@ msgid_plural "{0} more maps are not scouted"
 msgstr[0] "Încă {0} hartă neanalizată"
 msgstr[1] "Încă {0} hărți neanalizate"
 msgstr[2] "Încă {0} de hărți neanalizate"
+
+#: Roster.cs
+msgid "In the first team"
+msgstr "În echipa principală"
+
+#: Roster.cs
+msgid "In the academy"
+msgstr "În academie"
 
 #. Explanation
 #: Roster.cs
@@ -8788,6 +11690,12 @@ msgstr "Arată toți ({0})"
 msgid "A bar that fades out has a start or end that isn't known or was before the career, and a paler bar comes from the monthly line-ups, so it is only right to the month."
 msgstr "O bară care se estompează are un început sau un sfârșit necunoscut ori dinaintea carierei, iar o bară mai palidă provine din formațiile lunare, deci este exactă doar la nivel de lună."
 
+#. Explanation
+#. {0} = since
+#: Roster.cs
+msgid "The game doesn't note moves between a team and its academy. Quality notes them from {0} on."
+msgstr "Jocul nu notează mutările dintre o echipă și academia ei. Quality le notează de la {0} încoace."
+
 #: Roster.cs
 msgid "From:"
 msgstr "De la:"
@@ -8820,15 +11728,26 @@ msgstr "cel puțin {0}"
 msgid "In the five: {0}"
 msgstr "Titular: {0}"
 
-#. {0} = bench
-#: Roster.cs
-msgid "On the bench: {0}"
-msgstr "Pe bancă: {0}"
-
 #. {0} = unknown
 #: Roster.cs
 msgid "Not known: {0}"
 msgstr "Necunoscut: {0}"
+
+#: Roster.cs
+msgid "Came from the first team"
+msgstr "A venit din echipa principală"
+
+#: Roster.cs
+msgid "Came from the academy"
+msgstr "A venit din academie"
+
+#: Roster.cs
+msgid "Moved to the first team"
+msgstr "Mutare la echipa principală"
+
+#: Roster.cs
+msgid "Moved to the academy"
+msgstr "Mutare la academie"
 
 #. {0} = club
 #: Roster.cs
@@ -8957,10 +11876,6 @@ msgid "Middle East and North Africa (MENA)"
 msgstr "Orientul Mijlociu și Africa de Nord (MENA)"
 
 #: ScoutWishes.cs
-msgid "In-game leader"
-msgstr "IGL"
-
-#: ScoutWishes.cs
 msgid "Sniper"
 msgstr "Sniper"
 
@@ -9008,6 +11923,16 @@ msgstr "Roluri. Este suficient unul dintre ele. Lasă-le pe toate oprite pentru 
 #: ShopShortcuts.cs
 msgid "Shop"
 msgstr "Magazin"
+
+#. Option in the menu
+#: ShopShortcuts.cs
+msgid "Turn off the shop"
+msgstr "Oprește magazinul"
+
+#. Explanation under an option
+#: ShopShortcuts.cs
+msgid "Nothing to buy and no requests for gear or a better office. Your gear adds nothing while this is on, but you keep all of it."
+msgstr "Nimic de cumpărat și nicio cerere de echipament sau de birou mai bun. Echipamentul tău nu adaugă nimic cât timp asta e pornită, dar îl păstrezi pe tot."
 
 #. Option in the menu
 #: ShopShortcuts.cs
@@ -9089,10 +12014,6 @@ msgstr "Online"
 #: StatFilters.cs
 msgid "Automatic ({0})"
 msgstr "Automat ({0})"
-
-#: StatisticsPage.cs TeamPage.cs TrainingPage.cs
-msgid "Overview"
-msgstr "Prezentare"
 
 #. Button, at most 28 letters
 #: StatisticsPage.cs
@@ -9584,10 +12505,6 @@ msgstr "O pagină sub „Strategii” care arată cât de des câștigă runde f
 #: TacticResults.cs
 msgid "Still counting rounds."
 msgstr "Se numără încă rundele."
-
-#: TacticResults.cs
-msgid "All maps"
-msgstr "Toate hărțile"
 
 #. Explanation
 #: TacticResults.cs
@@ -11115,10 +14032,6 @@ msgstr "Abilitate"
 #: TrainingPlayers.cs
 msgid "Then"
 msgstr "Atunci"
-
-#: TrainingPlayers.cs
-msgid "Change"
-msgstr "Schimbare"
 
 #. Title of a window
 #: Welcome.cs

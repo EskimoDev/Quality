@@ -954,12 +954,12 @@ internal static class PersonTalkTests
 
     // After the review
 
-    /// <summary>The report has a test of its own, which is skipped if another mod changes the results. A hook of ours outside the library looks like one.</summary>
+    /// <summary>The report has a test of its own, which is skipped if another mod changes the results. A hook of ours outside the library looks like one. Start makes no result.</summary>
     private static IEnumerable<Wait> Report(bool on)
     {
         Enable();
         Set(Mod, "QPPersonality", on);
-        var ours = HarmonyLib.AccessTools.GetDeclaredMethods(typeof(MatchesEngine)).Where(m => HarmonyLib.Harmony.GetPatchInfo(m)?.Owners.Any(o => o == Mod || o.StartsWith(Mod + ".")) == true);
+        var ours = HarmonyLib.AccessTools.GetDeclaredMethods(typeof(MatchesEngine)).Where(m => m.Name != "Start" && HarmonyLib.Harmony.GetPatchInfo(m)?.Owners.Any(o => o == Mod || o.StartsWith(Mod + ".")) == true);
         Same("", string.Join(", ", ours.Select(m => m.Name)), "functions for results with a hook of Quality's own");
         foreach (var wait in WinRecordTests.Record()) yield return wait;
     }

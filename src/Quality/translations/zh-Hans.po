@@ -47,7 +47,7 @@ msgid "Damage per round"
 msgstr "每回合伤害"
 
 #. Column title, at most 8 letters
-#: Averages.cs MvpCard.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs
+#: Averages.cs CupMatch.cs MvpCard.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs
 msgid "KAST"
 msgstr "KAST"
 
@@ -176,7 +176,9 @@ msgid "Last day: {0}"
 msgstr "最后一天：{0}"
 
 #. {0} = first
-#: CareerCard.cs
+#. {0} = Date(friend.Since)
+#. {0} = Date(f.Since)
+#: CareerCard.cs PersonBonds.cs PersonRivals.cs
 msgid "Since {0}"
 msgstr "自 {0} 年起"
 
@@ -222,8 +224,10 @@ msgstr[0] "{0} 次租借"
 
 #. {0} = text, {1} = lent
 #. {0} = string.Join(", ", facts.SkipLast(1)), {1} = facts[^1]
+#. {0} = string.Join(", ", nicks.Take(nicks.Count - 1)), {1} = nicks[^1]
+#. {0} = DataPlayers.Get(n.A)?.Nick, {1} = DataPlayers.Get(n.B)?.Nick
 #. {0} = string.Join(", ", names.Take(names.Count - 1)), {1} = names[^1]
-#: CareerCard.cs CareerEmails.cs TrainingPage.cs
+#: CareerCard.cs CareerEmails.cs CoreReminder.cs PersonBonds.cs TrainingPage.cs
 msgid "{0} and {1}"
 msgstr "{0}和{1}"
 
@@ -279,7 +283,7 @@ msgstr "至 {0}"
 msgid "from {0}"
 msgstr "自 {0} 起"
 
-#: CareerCard.cs ContractPage.cs PlayerCareer.cs StatisticsPage.cs
+#: CareerCard.cs ContractPage.cs CupPage.cs PersonTab.cs PlayerCareer.cs StatisticsPage.cs
 msgid "Free agent"
 msgstr "自由球员"
 
@@ -299,7 +303,7 @@ msgstr "MVP次数"
 #. Column title, at most 6 letters
 #. Heading
 #. Column title, at most 8 letters
-#: CareerCard.cs HallOfFame.cs Home.cs MatchReport.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs TournamentEndCard.cs TrainingOverview.cs TrainingPage.cs TrainingPlayers.cs
+#: CareerCard.cs CupMatch.cs HallOfFame.cs HeadToHead.cs Home.cs MatchReport.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs TournamentEndCard.cs TrainingOverview.cs TrainingPage.cs TrainingPlayers.cs
 msgid "Maps"
 msgstr "地图"
 
@@ -319,11 +323,12 @@ msgstr[0] "{1}：{0} 个赛季"
 #. {0} = squad + players.Count - quote.Released.Count, {1} = AiMarketRules.MaxFullSquadSize
 #. {0} = starters, {1} = PlusNumbers.MostStarters
 #. {0} = starters + players.Count, {1} = PlusNumbers.MostStarters
+#. {0} = mine.Count(h => h.Met), {1} = mine.Count
 #. {0} = m.Value.Won, {1} = m.Value.Played
 #. {0} = (double)part.Won / part.Played, {1} = part.Played
 #. {0} = _open + 1, {1} = pages
 #. {0} = plan.Count, {1} = Training.PlanSize
-#: AgreedPage.cs CareerCard.cs CorePage.cs DealSides.cs Home.cs MatchReport.cs StatisticsPage.cs TacticResults.cs TrainingPlayers.cs
+#: AgreedPage.cs CareerCard.cs CorePage.cs CupRanking.cs DealSides.cs Home.cs MatchReport.cs PersonTab.cs StatisticsPage.cs TacticResults.cs TrainingPlayers.cs
 msgid "{0} of {1}"
 msgstr "{1} 项中的 {0} 项"
 
@@ -498,6 +503,36 @@ msgstr "今后将担任分析师。"
 msgid "Cheats"
 msgstr "作弊"
 
+#: Cheats.cs
+msgid "Choose a country for the World Cup in December or on 1 January, or for the Nations Masters from 1 November until its squads lock."
+msgstr "可在十二月或1月1日为世界杯选择一个国家，或从11月1日起至阵容锁定前，为国家大师赛选择一个国家。"
+
+#: Cheats.cs
+msgid "Choose a country in December or on 1 January with the World Cup on."
+msgstr "世界杯开启时，可在十二月或1月1日选择一个国家。"
+
+#. Title of a window
+#: Cheats.cs
+msgid "Choose a country for the Nations Masters"
+msgstr "为国家大师赛选择国家"
+
+#. Title of a window
+#. Button, at most 28 letters
+#: Cheats.cs
+msgid "Choose a country"
+msgstr "选择国家"
+
+#. Button, at most 28 letters
+#: Cheats.cs NewsCard.cs TeamPage.cs TrainingMaps.cs TrainingPage.cs
+msgid "Coach"
+msgstr "教练"
+
+#. {0} = CupPage.NameOf(team.Country)
+#. {0} = NameOf(cup.Coach)
+#: Cheats.cs CupMatchDay.cs CupOverview.cs
+msgid "You coach {0}"
+msgstr "你执教{0}"
+
 #. Explanation under an option
 #. Explanation
 #: Cheats.cs Modes.cs
@@ -544,6 +579,16 @@ msgstr "无论跳过还是观看比赛都有效。"
 #: Cheats.cs
 msgid "Academy matches"
 msgstr "青训队比赛"
+
+#. Option in the menu
+#: Cheats.cs CupHome.cs CupPage.cs CupRanking.cs
+msgid "World Cup"
+msgstr "世界杯"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Choose from the provisional field before the squads lock. The Nations Masters counts too."
+msgstr "阵容锁定前，从暂定名单中选择。国家大师赛同样适用。"
 
 #. Heading
 #: Cheats.cs
@@ -685,6 +730,36 @@ msgstr "选手忠诚"
 msgid "Nobody asks to leave, for more playing time or for a higher wage."
 msgstr "没人会要求离队、增加上场时间或加薪。"
 
+#. Option in the menu
+#: Cheats.cs
+msgid "Choose partners"
+msgstr "选择搭档"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Name, change or remove a player's partner on their page. Needs QP Personality."
+msgstr "在选手页面指定、更改或移除其搭档。需要 QP Personality。"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Choose rivals"
+msgstr "选择冤家"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Name or remove a rival on a player's page. Needs Rivalries."
+msgstr "在选手页面指定或移除一名冤家。需要 Rivalries。"
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Set players to neutral"
+msgstr "将选手设为中立"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Adds Set to neutral to the player page. The ordinary rules then apply to that player. Needs QP Personality."
+msgstr "在选手页面添加“设为中立”。之后该选手适用常规规则。需要 QP Personality。"
+
 #. Heading
 #: Cheats.cs
 msgid "Longer skips"
@@ -817,7 +892,7 @@ msgstr "主力队"
 
 #. Choice in the options menu, at most 28 letters
 #. Button, at most 28 letters
-#: AgreedPage.cs Cheats.cs ContractPage.cs ContractWindow.cs DealPage.cs DealSides.cs PlusPlaces.cs Tournaments.cs TrainingPlayers.cs
+#: AgreedPage.cs Cheats.cs ContractPage.cs ContractWindow.cs DealPage.cs DealSides.cs PersonMail.cs PlusPlaces.cs Tournaments.cs TrainingPlayers.cs
 msgid "Academy"
 msgstr "青训营"
 
@@ -1079,8 +1154,8 @@ msgstr "赛事"
 
 #. Explanation under an option
 #: ComingUp.cs
-msgid "Only those your main team or academy is in."
-msgstr "仅显示主力队或青训队参与的事项。"
+msgid "Those your main team or academy is in, and the World Cup and Nations Masters if you play them."
+msgstr "主力队或青训队参与的事项，你若参加，也包括世界杯和国家大师赛。"
 
 #. Option in the menu
 #: ComingUp.cs
@@ -1166,6 +1241,10 @@ msgstr "开始"
 #: ComingUp.cs
 msgid "starts for the academy"
 msgstr "青训队参赛"
+
+#: ComingUp.cs CupLists.cs
+msgid "On now"
+msgstr "进行中"
 
 #: ComingUp.cs
 msgid "their club"
@@ -1278,7 +1357,7 @@ msgid "Group"
 msgstr "分组"
 
 #. Column title, at most 16 letters
-#: ContractWindow.cs PlayerCareer.cs StatisticsPage.cs
+#: ContractWindow.cs CupSquadTab.cs PlayerCareer.cs StatisticsPage.cs
 msgid "Role"
 msgstr "角色"
 
@@ -1359,7 +1438,7 @@ msgid "Back"
 msgstr "返回"
 
 #. Heading
-#: ContractWindow.cs
+#: ContractWindow.cs CupSquadTab.cs
 msgid "Left out"
 msgstr "已排除"
 
@@ -1461,6 +1540,11 @@ msgstr "专属页面显示报价"
 msgid "Transfer emails and the button on a player's page open a page with the player, the talks and what the deal changes. The email compares the sum with the market value. Turn it off to get the game's own window and email back."
 msgstr "转会邮件和选手页面上的按钮会打开一个页面，显示选手、谈判情况以及交易带来的变化。邮件会将金额与市场价格作比较。关闭后恢复游戏自带的窗口和邮件。"
 
+#. Explanation under an option
+#: DealPage.cs
+msgid "Contract offers to players open on a page too. With QP Contracts on they always do."
+msgstr "给选手的合同报价也会在页面上打开。开启 QP 合同后始终如此。"
+
 #: DealPage.cs
 msgid "Transfer offer"
 msgstr "转会报价"
@@ -1530,7 +1614,8 @@ msgstr "发送"
 msgid "Decline: 4 weeks to fix it"
 msgstr "拒绝：4 周内解决"
 
-#: ContractPage.cs DealPage.cs Options.cs
+#. Button, at most 28 letters
+#: ContractPage.cs CupMatchDay.cs DealPage.cs Options.cs
 msgid "Decline"
 msgstr "拒绝"
 
@@ -1698,7 +1783,7 @@ msgid "${0} below your last offer."
 msgstr "比上次报价低 ${0}。"
 
 #. Column title, at most 16 letters
-#: AgreedPage.cs ContractPage.cs CorePage.cs DealSides.cs
+#: AgreedPage.cs ContractPage.cs CorePage.cs CupSquadTab.cs DealSides.cs
 msgid "Club"
 msgstr "俱乐部"
 
@@ -1731,7 +1816,7 @@ msgstr "工资"
 #. {0} = rival.Wage
 #. {0} = stay
 #. {0} = lead
-#. {0} = basis
+#. {0} = full
 #. {0} = asked
 #: ContractPage.cs DealSides.cs PersonTalks.cs
 msgid "${0} a month"
@@ -1755,13 +1840,20 @@ msgstr "生涯"
 msgid "Career earnings"
 msgstr "生涯总奖金"
 
-#: DealSides.cs
+#: DealSides.cs PlayerCareer.cs
 msgid "still reading"
 msgstr "读取中"
 
 #: DealSides.cs
 msgid "No maps yet"
 msgstr "暂无地图记录"
+
+#. {0} = facts.ErsAfter
+#. {0} = seller.ERS
+#. {0} = team.ERS
+#: CorePage.cs DealSides.cs
+msgid "{0} points"
+msgstr "{0} 分"
 
 #. {0} = nick
 #: DealSides.cs
@@ -1890,6 +1982,26 @@ msgstr "谈判结束"
 msgid "this offer is closed"
 msgstr "此报价已关闭"
 
+#. Heading
+#. Column title
+#: CorePage.cs DealSides.cs International.cs Plugin.cs TeamPage.cs
+msgid "World ranking"
+msgstr "世界排名"
+
+#. {0} = PlaceText(facts.PlaceAfter), {1} = facts.ErsAfter
+#. {0} = place, {1} = ers
+#: DealSides.cs
+msgid "{0}, {1} points"
+msgstr "{0}，{1}积分"
+
+#: DealSides.cs
+msgid "your core breaks"
+msgstr "你的核心阵容会散"
+
+#: AgreedPage.cs DealSides.cs ErsHistory.cs
+msgid "no change"
+msgstr "未变化"
+
 #. {0} = Deal.Money(part)
 #: DealSides.cs
 msgid "after {0} now"
@@ -1976,7 +2088,7 @@ msgid "Player"
 msgstr "选手"
 
 #. Column title, at most 5 letters
-#: DealSides.cs PlayerCareer.cs StatisticsPage.cs
+#: CupSquadTab.cs DealSides.cs PlayerCareer.cs StatisticsPage.cs
 msgid "Age"
 msgstr "年龄"
 
@@ -1990,12 +2102,6 @@ msgstr "{0}年评分"
 #: DealSides.cs TrainingPage.cs TrainingPlayers.cs
 msgid "Value"
 msgstr "数值"
-
-#. Heading
-#. Column title
-#: CorePage.cs DealSides.cs Plugin.cs TeamPage.cs
-msgid "World ranking"
-msgstr "世界排名"
 
 #. {0} = place, {1} = before
 #: DealSides.cs
@@ -2047,7 +2153,7 @@ msgid "{0}: ERS history"
 msgstr "{0}：ERS 历史"
 
 #. Name of a page in the menu, at most 22 letters
-#: ErsHistory.cs HallOfFame.cs MatchReport.cs PlayerCareer.cs PlayerStatisticsTab.cs Plugin.cs StatisticsPage.cs TacticResults.cs TeamPage.cs
+#: ErsHistory.cs HallOfFame.cs HeadToHead.cs MatchReport.cs PlayerCareer.cs PlayerStatisticsTab.cs Plugin.cs StatisticsPage.cs TacticResults.cs TeamPage.cs
 msgid "Ratings"
 msgstr "评分"
 
@@ -2148,10 +2254,6 @@ msgstr "上升 {0}"
 #: ErsHistory.cs
 msgid "down {0}"
 msgstr "下降 {0}"
-
-#: ErsHistory.cs
-msgid "no change"
-msgstr "未变化"
 
 #. Name of a page in the menu, at most 22 letters
 #: Faster.cs
@@ -2371,7 +2473,7 @@ msgstr "评分"
 
 #. Choice in the options menu, at most 28 letters
 #. Column title, at most 10 letters
-#: HallOfFame.cs Home.cs Plugin.cs
+#: CupRanking.cs CupRoad.cs HallOfFame.cs Home.cs International.cs Plugin.cs
 msgid "Points"
 msgstr "积分"
 
@@ -2390,7 +2492,7 @@ msgstr "年度前 20 名中的最高名次"
 #. Column title, at most 8 letters
 #. Column title, at most 10 letters
 #. Below a number, keep it short
-#: CorePage.cs HallOfFame.cs Home.cs LoanWatch.cs MatchReport.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
+#: CorePage.cs CupMatch.cs HallOfFame.cs Home.cs LoanWatch.cs MatchReport.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
 msgid "Rating"
 msgstr "评分"
 
@@ -2471,7 +2573,7 @@ msgstr "{0} 年成绩"
 msgid "Tournament"
 msgstr "赛事"
 
-#. Column title, at most 8 letters
+#. Column title, at most 15 letters
 #. Column title, at most 10 letters
 #: HallPlayer.cs PlayerCareer.cs PlayerStatisticsTab.cs
 msgid "Year"
@@ -2519,6 +2621,74 @@ msgstr "该年暂无数据。"
 #: HallPlayer.cs TopPlayerCards.cs
 msgid "{0} average"
 msgstr "{0} 年平均"
+
+#. Option in the menu
+#: HeadToHead.cs
+msgid "Head to head before a match"
+msgstr "赛前交锋记录"
+
+#. Explanation under an option
+#: HeadToHead.cs
+msgid "Shows your record against the other team's line-up in the window before a match, and lists your meetings with them first in the side panels."
+msgstr "在赛前窗口显示你对对方阵容的交锋记录，并在侧栏优先列出与他们的交锋。"
+
+#. {0} = last.Score, {1} = last.RivalScore
+#: HeadToHead.cs
+msgid "Last {0} : {1}"
+msgstr "上次{0} : {1}"
+
+#: HeadToHead.cs
+msgid "First meeting"
+msgstr "首次交锋"
+
+#. Column title
+#. {0} = year
+#: HeadToHead.cs
+msgid "Head to head · {0}"
+msgstr "交锋记录·{0}"
+
+#. Column title
+#: HeadToHead.cs
+msgid "Head to head"
+msgstr "交锋记录"
+
+#: HeadToHead.cs
+msgid "First meeting with this line-up"
+msgstr "与此阵容首次交锋"
+
+#: HeadToHead.cs
+msgid "No meetings yet this year"
+msgstr "今年尚无交锋"
+
+#. {0} = last.Date
+#: HeadToHead.cs
+msgid "Last meeting, {0}"
+msgstr "上次交锋，{0}"
+
+#. Column title, at most 10 letters
+#. Column title, at most 11 letters
+#. Column title, at most 8 letters
+#. Column title, at most 25 letters
+#: HeadToHead.cs PlayerInDepth.cs StatisticsPage.cs TacticResults.cs WinRecord.cs
+msgid "Won"
+msgstr "胜"
+
+#. Column title, at most 10 letters
+#: HeadToHead.cs
+msgid "Lost"
+msgstr "负"
+
+#: HeadToHead.cs
+msgid "Series"
+msgstr "系列赛"
+
+#: HeadToHead.cs
+msgid "Against this line-up"
+msgstr "对这一阵容"
+
+#: HeadToHead.cs
+msgid "Other matches"
+msgstr "其他比赛"
 
 #: Home.cs
 msgid "Stage 3"
@@ -2747,7 +2917,7 @@ msgstr[0] "冠军"
 #. Column title, at most 7 letters
 #. Below a number, keep it short
 #. Column title, at most 8 letters
-#: Home.cs MvpCard.cs PlayerCareer.cs PlayerStatisticsTab.cs StatisticsPage.cs
+#: CupMatch.cs Home.cs MvpCard.cs PlayerCareer.cs PlayerStatisticsTab.cs StatisticsPage.cs
 msgid "ADR"
 msgstr "ADR"
 
@@ -3346,7 +3516,7 @@ msgid "In use"
 msgstr "使用中"
 
 #. Button, at most 28 letters
-#: Modes.cs PlanDeals.cs
+#: Modes.cs PersonDuoWindow.cs PlanDeals.cs
 msgid "Choose"
 msgstr "选择"
 
@@ -3422,9 +3592,8 @@ msgid "1 option changes. Everything else stays as it is, also the keys you chose
 msgid_plural "{0} options change. Everything else stays as it is, also the keys you chose and your Home layout."
 msgstr[0] "{0} 个选项将改变。其他一切保持不变，包括你选的按键和你的首页布局。"
 
-#. Heading
 #. Name of a page in the menu, at most 22 letters
-#: Modes.cs Options.cs TrainingPage.cs
+#: Modes.cs TrainingPage.cs
 msgid "Training"
 msgstr "训练"
 
@@ -3445,7 +3614,7 @@ msgstr "可以在“模式”页撤销此操作。"
 msgid "Apply"
 msgstr "应用"
 
-#: AgreedPage.cs IglWindow.cs Modes.cs PersonMail.cs PlusLoans.cs PlusPlaces.cs QualityPlus.cs
+#: AgreedPage.cs IglWindow.cs Modes.cs PersonDuoWindow.cs PersonMail.cs PersonRelease.cs PlusLoans.cs PlusPlaces.cs QualityPlus.cs
 msgid "Cancel"
 msgstr "取消"
 
@@ -3868,7 +4037,7 @@ msgstr[0] "查看 {0} 条回复"
 msgid "Time at {0}"
 msgstr "效力{0}时长"
 
-#: CorePage.cs NewsCard.cs TrainingPlayers.cs
+#: CorePage.cs International.cs NewsCard.cs TrainingPlayers.cs
 msgid "Today"
 msgstr "今天"
 
@@ -3937,10 +4106,6 @@ msgstr "加盟后获得的 MVP"
 #: NewsCard.cs
 msgid "New"
 msgstr "新援"
-
-#: NewsCard.cs TeamPage.cs TrainingMaps.cs TrainingPage.cs
-msgid "Coach"
-msgstr "教练"
 
 #: NewsCard.cs Roster.cs
 msgid "On the bench"
@@ -4332,7 +4497,7 @@ msgstr "{0}：{1}离队后"
 msgid "{0} after the move"
 msgstr "{0}转会后"
 
-#: IglWindow.cs NewsTexts.cs ScoutWishes.cs TrainingPage.cs
+#: IglWindow.cs NewsTexts.cs PersonDuoWindow.cs ScoutWishes.cs TrainingPage.cs
 msgid "AWPer"
 msgstr "AWPer"
 
@@ -4344,11 +4509,11 @@ msgstr "Support"
 msgid "Lurker"
 msgstr "Lurker"
 
-#: IglWindow.cs NewsTexts.cs ScoutWishes.cs TrainingPage.cs
+#: IglWindow.cs NewsTexts.cs PersonDuoWindow.cs ScoutWishes.cs TrainingPage.cs
 msgid "Rifler"
 msgstr "Rifler"
 
-#: IglWindow.cs NewsTexts.cs TrainingPage.cs
+#: CupMatchDay.cs CupSquadTab.cs IglWindow.cs NewsTexts.cs PersonDuoWindow.cs TrainingPage.cs
 msgid "IGL"
 msgstr "IGL"
 
@@ -4368,7 +4533,7 @@ msgstr "这名自由人"
 msgid "the rifler"
 msgstr "这名步枪手"
 
-#: NewsTexts.cs
+#: NewsTexts.cs PersonDuoMail.cs
 msgid "the player"
 msgstr "这名选手"
 
@@ -4451,7 +4616,8 @@ msgstr "办公室升级费用"
 msgid "The fine"
 msgstr "罚款"
 
-#: Options.cs
+#. Button, at most 28 letters
+#: CupMatchDay.cs Options.cs
 msgid "Accept"
 msgstr "接受"
 
@@ -4776,14 +4942,44 @@ msgstr "保留现有办公室"
 msgid "You still have to equip a higher-level office. Quality checks the cost against the shop budget. A broken promise hurts morale."
 msgstr "你仍需配备更高级的办公室。Quality 会核对商店预算是否足够。失信会降低士气。"
 
-#. {0} = TrainingAuto.Trainers.Count(t => t.On.Value), {1} = TrainingAuto.Trainers.Count
-#: Options.cs
-msgid "Training plans: now on the Training page, under Automatic training. {0} of {1} trainers on."
-msgstr "训练计划：现位于“训练”页面的“自动训练”下。已开启 {0}/{1} 名教练组成员。"
-
 #: Options.cs
 msgid "Defer the decision"
 msgstr "推迟决定"
+
+#. {0} = account
+#: Options.cs
+msgid "Business-class flights left to you: not enough in {0}"
+msgstr "商务舱机票交给你处理：{0}余额不足"
+
+#. {0} = account
+#: Options.cs
+msgid "Five-star hotels left to you: not enough in {0}"
+msgstr "五星级酒店交给你处理：{0}余额不足"
+
+#. {0} = name, {1} = account
+#: Options.cs
+msgid "Pay raise for {0} left to you: not enough in {1}"
+msgstr "{0}的加薪交给你处理：{1}余额不足"
+
+#. {0} = account
+#: Options.cs
+msgid "Office upgrade left to you: not enough in {0}"
+msgstr "办公室升级交给你处理：{0}余额不足"
+
+#. {0} = name, {1} = account
+#: Options.cs
+msgid "{0}'s renewal left to you: not enough in {1}"
+msgstr "{0}的续约交给你处理：{1}余额不足"
+
+#. {0} = Money.NameOf(budget)
+#: Options.cs
+msgid "Legal fine left to you: not enough in {0}"
+msgstr "法律罚款交给你处理：{0}余额不足"
+
+#. {0} = PersonName(offer.Person), {1} = Money.NameOf(budget)
+#: Options.cs
+msgid "{0}'s contract left to you: not enough in {1}"
+msgstr "{0}的合同交给你处理：{1}余额不足"
 
 #. Name of a page in the menu, at most 22 letters
 #: PageKeys.cs
@@ -4865,14 +5061,23 @@ msgstr "暂无获奖记录。这里列出年度前 20 名的名次、MVP 奖项�
 msgid "Retired"
 msgstr "已退役"
 
-#: PlayerCareer.cs TeamPage.cs
+#: CupRanking.cs International.cs PlayerCareer.cs TeamPage.cs
 msgid "Country"
 msgstr "国家"
 
+#. Column title, at most 17 letters
+#: PlayerCareer.cs
+msgid "Prize money"
+msgstr "奖金"
+
 #. Column title
-#: AgreedPage.cs ContractPage.cs PersonJoin.cs PersonPage.cs PersonTalks.cs PlayerCareer.cs PlusBids.cs
+#: AgreedPage.cs ContractPage.cs ContractTerms.cs PersonJoin.cs PersonPage.cs PersonTalks.cs PlayerCareer.cs PlusBids.cs
 msgid "Release clause"
 msgstr "解约条款"
+
+#: PlayerCareer.cs
+msgid "Incomplete"
+msgstr "不完整"
 
 #: PlayerCareer.cs
 msgid ", in-game leader"
@@ -4968,14 +5173,27 @@ msgstr "战队"
 msgid "Big events"
 msgstr "大型赛事"
 
+#. {0} = first
+#: PlayerCareer.cs
+msgid "Before {0}"
+msgstr "{0}之前"
+
 #: PlanDeals.cs PlayerCareer.cs
 msgid "Total"
 msgstr "总计"
 
-#. Explanation
 #: PlayerCareer.cs
 msgid "Big events are tier 1 tournaments and Majors, with the rating in those only. Qualifiers and scrims are left out everywhere."
 msgstr "大型赛事包括 1 级赛事和 Major，该栏评分只统计这些赛事。所有数据均不含预选赛和练习赛。"
+
+#: PlayerCareer.cs
+msgid "Prize money is one fifth of the team prize for each finished tournament in which the player played a main-event map."
+msgstr "选手只要在某项已结束的赛事中打过一张正赛地图，就记入战队奖金的五分之一作为其奖金。"
+
+#. {0} = first
+#: PlayerCareer.cs
+msgid "Before {0} is the earnings figure from the game's own player database."
+msgstr "“{0}之前”是游戏自带选手数据库里的收入数字。"
 
 #. {0} = LastMatches.Most, {1} = player.Nick
 #: PlayerCareer.cs
@@ -5079,13 +5297,6 @@ msgstr "每条线上的标记表示平均值。两端分别为打满 {0} 个此�
 #: PlayerInDepth.cs
 msgid "Few rounds"
 msgstr "回合数较少"
-
-#. Column title, at most 11 letters
-#. Column title, at most 8 letters
-#. Column title, at most 25 letters
-#: PlayerInDepth.cs StatisticsPage.cs TacticResults.cs WinRecord.cs
-msgid "Won"
-msgstr "胜"
 
 #. Column title, at most 11 letters
 #. Column title, at most 10 letters
@@ -5235,7 +5446,7 @@ msgid "Look"
 msgstr "外观"
 
 #. Option in the menu
-#: Plugin.cs
+#: CupMatchDay.cs Plugin.cs
 msgid "Style"
 msgstr "风格"
 
@@ -5284,7 +5495,7 @@ msgid "If you lose"
 msgstr "若落败"
 
 #. Title of a window
-#: AgreedPage.cs PersonMail.cs PersonSettlement.cs
+#: AgreedPage.cs ContractTerms.cs PersonMail.cs PersonSettlement.cs
 msgid "Agreed terms"
 msgstr "已定条款"
 
@@ -5315,7 +5526,7 @@ msgstr "另一家俱乐部"
 msgid "Loan bid"
 msgstr "租借报价"
 
-#: AgreedPage.cs PersonIglMail.cs
+#: AgreedPage.cs PersonBench.cs PersonIglMail.cs
 msgid "Open email"
 msgstr "打开邮件"
 
@@ -5326,7 +5537,8 @@ msgid_plural "<b>{0} maps</b> short of the promise."
 msgstr[0] "距兑现承诺还差 <b>{0} 张地图</b>。"
 
 #. {0} = Day(end)
-#: AgreedPage.cs
+#. {0} = end
+#: AgreedPage.cs PersonTab.cs
 msgid "Warned about the <b>promised place</b>. Decision on {0}."
 msgstr "已就<b>承诺位置</b>发出警告。{0} 决定。"
 
@@ -5385,7 +5597,7 @@ msgstr "你的俱乐部中还没有人有附加条款。可以在合同报价页
 msgid "Needs attention"
 msgstr "需要处理"
 
-#: AgreedPage.cs CorePage.cs
+#: AgreedPage.cs CorePage.cs CupPage.cs
 msgid "Squad"
 msgstr "阵容"
 
@@ -5436,7 +5648,7 @@ msgstr "已关闭并暂停：{0}"
 
 #. Column title
 #. Title of a window
-#: AgreedPage.cs ContractPage.cs CorePage.cs PersonTalks.cs PlusPlaces.cs
+#: AgreedPage.cs ContractPage.cs ContractTerms.cs CorePage.cs PersonTalks.cs PlusPlaces.cs
 msgid "Promised place"
 msgstr "承诺位置"
 
@@ -5455,13 +5667,13 @@ msgstr "{0}，租借中"
 msgid "{0}, academy"
 msgstr "{0}，青训营"
 
-#: AgreedPage.cs
+#: AgreedPage.cs ContractTerms.cs
 msgid "resting"
 msgstr "暂停"
 
 #. {0} = maps.Played, {1} = maps.Of
 #. {0} = m.Played, {1} = m.Maps
-#: AgreedPage.cs PersonMail.cs
+#: AgreedPage.cs ContractTerms.cs PersonMail.cs PlusPlaces.cs
 msgid "{0} of {1} maps"
 msgstr "{0}/{1} 张地图"
 
@@ -5474,7 +5686,7 @@ msgstr "市场价格 {0}"
 msgid "Former player"
 msgstr "原选手"
 
-#: AgreedPage.cs
+#: AgreedPage.cs ContractTerms.cs
 msgid "Former club"
 msgstr "原俱乐部"
 
@@ -5483,7 +5695,8 @@ msgid "Due now"
 msgstr "现应支付"
 
 #. {0} = Deal.Money(monthly)
-#: AgreedPage.cs
+#. {0} = Deal.Money(plan.Monthly)
+#: AgreedPage.cs ContractTerms.cs
 msgid "{0} a month"
 msgstr "每月 {0}"
 
@@ -5493,7 +5706,7 @@ msgid "Each month"
 msgstr "每月"
 
 #. Column title, at most 16 letters
-#: AgreedPage.cs
+#: AgreedPage.cs ContractTerms.cs
 msgid "Still owed"
 msgstr "尚欠"
 
@@ -5534,7 +5747,7 @@ msgid "Available"
 msgstr "可用资金"
 
 #. Title of a window
-#: AgreedPage.cs
+#: AgreedPage.cs ContractTerms.cs
 msgid "Payment plan"
 msgstr "分期付款"
 
@@ -5583,7 +5796,7 @@ msgid "Contract"
 msgstr "合同"
 
 #. Title of a window
-#: AgreedPage.cs ContractPage.cs PlusLoans.cs
+#: AgreedPage.cs ContractPage.cs ContractTerms.cs PlusLoans.cs
 msgid "Option to buy"
 msgstr "买断选项"
 
@@ -5601,17 +5814,25 @@ msgstr "新合同"
 msgid "Wage a month"
 msgstr "每月工资"
 
-#: AgreedPage.cs
+#: AgreedPage.cs ContractTerms.cs
 msgid "Signing bonus, paid"
 msgstr "已付签约奖金"
 
-#: AgreedPage.cs PlusTerms.cs
+#: AgreedPage.cs ContractTerms.cs PlusTerms.cs
 msgid "Signing bonus"
 msgstr "签约奖金"
 
-#: AgreedPage.cs PlusTerms.cs
+#: AgreedPage.cs ContractTerms.cs PlusTerms.cs
 msgid "Title bonus, tier 1 win"
 msgstr "一级赛事夺冠奖金"
+
+#: AgreedPage.cs ContractTerms.cs
+msgid "Came in a core from"
+msgstr "随核心阵容来自"
+
+#: AgreedPage.cs ContractTerms.cs
+msgid "Can't be sold until"
+msgstr "不可出售直到"
 
 #: AgreedPage.cs
 msgid "Switched off"
@@ -5622,6 +5843,10 @@ msgid "Decision"
 msgstr "决定日"
 
 #: AgreedPage.cs
+msgid "World ranking if they go"
+msgstr "离队后的世界排名"
+
+#: AgreedPage.cs ContractTerms.cs
 msgid "Usable from"
 msgstr "将于此日起可用"
 
@@ -5633,7 +5858,7 @@ msgstr "已于此日起可用"
 msgid "Maps since the warning"
 msgstr "警告后的地图"
 
-#: AgreedPage.cs
+#: AgreedPage.cs ContractTerms.cs
 msgid "Maps, last 8 weeks"
 msgstr "近 8 周地图"
 
@@ -5727,8 +5952,9 @@ msgid "Length in months"
 msgstr "期限（月）"
 
 #. {0} = form.MinMonths, {1} = form.MaxMonths
+#. {0} = now.First, {1} = now.Last
 #. {0} = Amount(before), {1} = Amount(after)
-#: ContractPage.cs Summary.cs
+#: ContractPage.cs CupRanking.cs Summary.cs
 msgid "{0} to {1}"
 msgstr "{0} 至 {1}"
 
@@ -5737,7 +5963,7 @@ msgstr "{0} 至 {1}"
 msgid "Terms"
 msgstr "条款"
 
-#: ContractPage.cs CorePage.cs PlusLoans.cs
+#: ContractPage.cs CorePage.cs PersonDuoMail.cs PlusLoans.cs
 msgid "No"
 msgstr "否"
 
@@ -5817,6 +6043,10 @@ msgstr "转会预算付不起租借费以及买断选项的 ${0}。"
 #: ContractPage.cs
 msgid "With this contract"
 msgstr "签此合同后"
+
+#: ContractPage.cs CorePage.cs
+msgid "Payment plans a month"
+msgstr "每月分期付款总额"
 
 #. {0} = months
 #: ContractPage.cs
@@ -5916,6 +6146,39 @@ msgstr "“我知道位置得靠自己去争。”"
 #: ContractPage.cs
 msgid "\"An academy is fine for me.\""
 msgstr "“去青训营我没意见。”"
+
+#: ContractTerms.cs
+msgid "Terms rest during the loan"
+msgstr "租借期间条款暂停"
+
+#: ContractTerms.cs
+msgid "No extra terms"
+msgstr "无额外条款"
+
+#: ContractTerms.cs
+msgid "Add them in a new contract offer"
+msgstr "在新合同报价中添加"
+
+#. Button, at most 28 letters
+#: ContractTerms.cs
+msgid "All terms"
+msgstr "全部条款"
+
+#: ContractTerms.cs
+msgid "Decision on"
+msgstr "决定于"
+
+#: ContractTerms.cs
+msgid "Clause met, decide by"
+msgstr "条款已达成，决定截止"
+
+#: ContractTerms.cs
+msgid "Late payment"
+msgstr "逾期付款"
+
+#: ContractTerms.cs
+msgid "Core payment plan"
+msgstr "核心付款计划"
 
 #: CoreBuyouts.cs
 msgid "Buying a core"
@@ -6204,12 +6467,6 @@ msgstr "成交后"
 msgid "about #{0}, {1} points"
 msgstr "约 #{0}，{1} 分"
 
-#. {0} = seller.ERS
-#. {0} = team.ERS
-#: CorePage.cs
-msgid "{0} points"
-msgstr "{0} 分"
-
 #. {0} = DataTeam.MinERS
 #: CorePage.cs
 msgid "about {0} points"
@@ -6249,10 +6506,6 @@ msgid "With them"
 msgstr "他们加盟后"
 
 #: CorePage.cs
-msgid "Payment plans a month"
-msgstr "每月分期付款总额"
-
-#: CorePage.cs
 msgid "Promised starts"
 msgstr "首发承诺"
 
@@ -6279,11 +6532,49 @@ msgid "and 1 more sponsor"
 msgid_plural "and {0} more sponsors"
 msgstr[0] "还有 {0} 家赞助商"
 
-#. {0} = next.Nick
-#. {0} = player.Nick
-#: IglWindow.cs PersonRoles.cs
-msgid "Make {0} IGL?"
-msgstr "任命 {0} 为 IGL？"
+#: CoreReminder.cs
+msgid "Core reminder"
+msgstr "核心提醒"
+
+#: CoreReminder.cs
+msgid "An email before contracts that end would leave fewer than three of your ranking core."
+msgstr "当即将到期的合同会让你的排名核心不足三人时，事先发来的邮件。"
+
+#. {0} = names, {1} = day, {2} = before
+#: CoreReminder.cs
+msgid "{0} is out of contract by {1}. Without them fewer than three of the five who earned our points are left, and we would lose our place at {2}."
+msgstr "{0}的合同将于{1}到期。没有这名选手，为我们赢得积分的五人里剩下的将不足三人，我们会失去{2}的名次。"
+
+#. {0} = names, {1} = day, {2} = before
+#: CoreReminder.cs
+msgid "{0} are out of contract by {1}. Without them fewer than three of the five who earned our points are left, and we would lose our place at {2}."
+msgstr "{0}的合同将于{1}到期。没有这些选手，为我们赢得积分的五人里剩下的将不足三人，我们会失去{2}的名次。"
+
+#. {0} = names, {1} = day, {2} = after, {3} = before
+#: CoreReminder.cs
+msgid "{0} is out of contract by {1}. Without them fewer than three of the five who earned our points are left: about {2} instead of {3}."
+msgstr "{0}的合同将于{1}到期。没有这名选手，为我们赢得积分的五人里剩下的将不足三人：大约会是{2}，而不是{3}。"
+
+#. {0} = names, {1} = day, {2} = after, {3} = before
+#: CoreReminder.cs
+msgid "{0} are out of contract by {1}. Without them fewer than three of the five who earned our points are left: about {2} instead of {3}."
+msgstr "{0}的合同将于{1}到期。没有这些选手，为我们赢得积分的五人里剩下的将不足三人：大约会是{2}，而不是{3}。"
+
+#. Email
+#: CoreReminder.cs
+msgid "Our ranking core is at risk"
+msgstr "我们的排名核心有风险"
+
+#. Button, at most 28 letters
+#: CoreReminder.cs
+msgid "NEW CONTRACT"
+msgstr "新合同"
+
+#. Explanation under an option
+#. {0} = player.Nick, {1} = end
+#: CoreReminder.cs
+msgid "{0}, ends {1}"
+msgstr "{0}，{1}到期"
 
 #: IglWindow.cs
 msgid "Speak to them first"
@@ -6298,14 +6589,29 @@ msgid "Break the agreement"
 msgstr "违背约定"
 
 #. {0} = next.Nick
+#. {0} = player.Nick
+#: IglWindow.cs PersonRoles.cs
+msgid "Make {0} IGL?"
+msgstr "任命 {0} 为 IGL？"
+
+#. {0} = next.Nick
 #: IglWindow.cs
 msgid "{0} gets the role back. Nobody loses morale."
 msgstr "{0} 拿回角色。没有人的士气会下降。"
 
-#. {0} = deal!.Old.Nick
+#. {0} = deal.Old.Nick
 #: IglWindow.cs
 msgid "Agreed with {0}. Nobody loses morale."
 msgstr "已与 {0} 达成约定。没有人的士气会下降。"
+
+#. {0} = deal.Old.Nick, {1} = deal.Old.Nick
+#: IglWindow.cs
+msgid "Agreed with {0}, as the team asked for it. {1} goes down one step."
+msgstr "已与{0}谈妥，因为战队提出了要求。{1}降一档。"
+
+#: IglWindow.cs
+msgid "The team asked for it."
+msgstr "是战队要求的。"
 
 #. {0} = deal.Fee
 #: IglWindow.cs
@@ -6313,7 +6619,8 @@ msgid "${0} is paid when the day ends."
 msgstr "一天结束时支付 ${0}。"
 
 #. {0} = deal.Fee
-#: IglWindow.cs
+#. {0} = wage
+#: IglWindow.cs PersonDuoMail.cs
 msgid "You need ${0}."
 msgstr "你需要 ${0}。"
 
@@ -6345,7 +6652,8 @@ msgid "{0}: up to two steps."
 msgstr "{0}：士气最多下降两级。"
 
 #. {0} = name
-#: IglWindow.cs
+#. {0} = igl
+#: IglWindow.cs PersonRequestMail.cs
 msgid "{0} doesn't mind."
 msgstr "{0} 不介意。"
 
@@ -6425,6 +6733,10 @@ msgid "That's fine. From tomorrow."
 msgstr "没问题。从明天开始。"
 
 #: IglWindow.cs
+msgid "I'd like to keep the role. But the team asked, so give me a week."
+msgstr "我想继续担任指挥。但战队提出了要求，给我一周。"
+
+#: IglWindow.cs
 msgid "I'd like to keep the role. If it changes, then in two weeks and for one month's wage."
 msgstr "我想保留这个角色。如果要换，那就两周后换，外加一个月工资。"
 
@@ -6441,6 +6753,10 @@ msgstr "条件：{0} 起，${1}。"
 #: IglWindow.cs
 msgid "Terms: from {0}."
 msgstr "条件：{0} 起。"
+
+#: IglWindow.cs
+msgid "Who takes over"
+msgstr "谁来接任"
 
 #. Option in the menu
 #: IglWindow.cs Welcome.cs
@@ -6479,8 +6795,16 @@ msgid "The IGL change: who minded"
 msgstr "IGL更换：谁有意见"
 
 #: IglWindow.cs
+msgid "A notice follows"
+msgstr "随后有离队通知"
+
+#: IglWindow.cs
 msgid "Close"
 msgstr "关闭"
+
+#: IglWindow.cs
+msgid "Asked for it, and it didn't happen."
+msgstr "提出过要求，但没有兑现。"
 
 #: IglWindow.cs
 msgid "Was told they would lead."
@@ -6666,6 +6990,285 @@ msgstr "用出售 {0} 所得付款"
 msgid "You paid {0} for {1}. Your payment plan is over."
 msgstr "你为 {1} 支付了 {0}。分期付款已结束。"
 
+#: PersonAcademy.cs
+msgid "There is no room in the first team."
+msgstr "主力队没有空位。"
+
+#: PersonAcademy.cs
+msgid "A LAN event is holding up the move."
+msgstr "一场线下赛耽误了这次调动。"
+
+#. {0} = Nick(row.Writer)
+#: PersonAcademyMail.cs
+msgid "{0}: can I have a chance?"
+msgstr "{0}：能给我个机会吗？"
+
+#. {0} = until
+#: PersonAcademyMail.cs
+msgid "Academy decision by {0}"
+msgstr "青训决定截止{0}"
+
+#. Explanation
+#: PersonAcademyMail.cs PersonDuoMail.cs PersonIglMail.cs PersonMail.cs PersonRequestMail.cs PersonRivalMail.cs
+msgid "There is nothing left to answer here."
+msgstr "这里已经没有需要回复的事项了。"
+
+#. {0} = until
+#. Explanation
+#: PersonAcademyMail.cs PersonRivalMail.cs
+msgid "Please answer by {0}."
+msgstr "请于{0}前回复。"
+
+#. {0} = until
+#: PersonAcademyMail.cs
+msgid "Answer by {0} after the break."
+msgstr "休赛后于{0}前回复。"
+
+#. Explanation
+#. {0} = Nick(row.Target), {1} = row.Rating / 100d
+#: PersonAcademyMail.cs
+msgid "I've watched the last ten series. {0} has been rated last in the five, at {1}."
+msgstr "我看了最近十场系列赛。{0}在五人中评分垫底，为{1}。"
+
+#. Explanation
+#: PersonAcademyMail.cs
+msgid "I play the same role and I think I'm ready. Can I have a chance?"
+msgstr "我打同一个位置，我觉得自己准备好了。能给我个机会吗？"
+
+#: PersonAcademyMail.cs
+msgid "A trial"
+msgstr "试训"
+
+#. {0} = TrialStarts, {1} = TrialSeries
+#: PersonAcademyMail.cs
+msgid "I start {0} of the next {1} series. If that promise is broken, I may give notice."
+msgstr "接下来{1}场系列赛我首发{0}场。如果承诺未兑现，我可能会提出离队通知。"
+
+#: PersonAcademyMail.cs
+msgid "Later"
+msgstr "以后"
+
+#. {0} = StartDays / Week
+#: PersonAcademyMail.cs
+msgid "One start within {0} weeks. I may lose a step of morale until then, and give notice without it."
+msgstr "{0}周内首发一场。在此之前我可能失去一档士气；如果没有这场首发，我会提出离队通知。"
+
+#: PersonAcademyMail.cs
+msgid "Not yet"
+msgstr "暂不"
+
+#: PersonAcademyMail.cs
+msgid "I may lose a step of morale. You promise nothing."
+msgstr "我可能失去一档士气。你不作任何承诺。"
+
+#. Explanation
+#. {0} = row.Count
+#: PersonAcademyMail.cs
+msgid "Quality rating over {0} starts. Pick the team yourself on Squad."
+msgstr "按{0}次首发计算的 Quality 评分。请在“阵容”页自行选择阵容。"
+
+#. Explanation
+#: PersonAcademyMail.cs PersonRivalMail.cs
+msgid "The question is closed."
+msgstr "此事已结束。"
+
+#. Explanation
+#: PersonAcademyMail.cs PersonRivalMail.cs
+msgid "A notice is due."
+msgstr "该提出离队通知了。"
+
+#: PersonAcademyMail.cs
+msgid "The player got a chance in the first team."
+msgstr "该选手已得到主力队的机会。"
+
+#: PersonAcademyMail.cs
+msgid "The promise was kept."
+msgstr "承诺已兑现。"
+
+#: PersonAcademyMail.cs
+msgid "No start was promised."
+msgstr "未承诺首发。"
+
+#: PersonAcademyMail.cs
+msgid "The promise ended without a penalty."
+msgstr "承诺结束，没有惩罚。"
+
+#. {0} = Date(row.NoticeDay)
+#. Explanation
+#: PersonAcademyMail.cs PersonRivalMail.cs
+msgid "Notice given on {0}."
+msgstr "已于{0}提出离队通知。"
+
+#: PersonAcademyMail.cs
+msgid "The time to give notice has passed."
+msgstr "提出离队通知的时限已过。"
+
+#: PersonAcademyMail.cs
+msgid "One step of morale came back."
+msgstr "一档士气已恢复。"
+
+#. {0} = due
+#: PersonAcademyMail.cs
+msgid "One start by {0}"
+msgstr "{0}前首发一场"
+
+#. {0} = row.Starts, {1} = TrialStarts, {2} = TrialSeries - row.Series.Count
+#: PersonAcademyMail.cs
+msgid "{0} of {1} starts, {2} series left"
+msgstr "{0}/{1}首发，剩{2}场系列赛"
+
+#. {0} = due
+#: PersonAcademyMail.cs
+msgid "Trial starts required by {0}"
+msgstr "试训首发须于{0}前完成"
+
+#. {0} = Date(row.From)
+#: PersonAcademyMail.cs
+msgid "Starts count from {0}."
+msgstr "首发从{0}起算。"
+
+#: PersonAcademyMail.cs
+msgid "A promised trial"
+msgstr "已承诺的试训"
+
+#. {0} = TrialStarts, {1} = TrialSeries
+#: PersonAcademyMail.cs
+msgid "I didn't get {0} starts in the first {1} series."
+msgstr "前{1}场系列赛里，我没得到{0}次首发。"
+
+#: PersonAcademyMail.cs
+msgid "A promised start"
+msgstr "已承诺的首发"
+
+#. {0} = Date(row.Due)
+#: PersonAcademyMail.cs
+msgid "I didn't start by {0}."
+msgstr "到{0}我还没首发。"
+
+#: PersonAcademyMail.cs
+msgid "A chance in the first team"
+msgstr "主力队的一次机会"
+
+#. {0} = Date(row.Until)
+#: PersonAcademyMail.cs
+msgid "Answer by {0}"
+msgstr "{0}前回复"
+
+#: PersonBench.cs PersonIglMail.cs PlusLoans.cs PlusPlaces.cs StopSkip.cs
+msgid "Skip stopped"
+msgstr "已停止跳过"
+
+#. {0} = Nick(news[0].Id)
+#. {0} = bench
+#: PersonBench.cs Roster.cs
+msgid "On the bench: {0}"
+msgstr "替补：{0}"
+
+#: PersonBench.cs
+msgid "News about the bench"
+msgstr "替补相关消息"
+
+#: PersonBench.cs PersonRivalMail.cs
+msgid "There is news about the first team."
+msgstr "主力队有消息。"
+
+#. Explanation
+#. {0} = nick, {1} = Date(row.From)
+#: PersonBench.cs
+msgid "{0} has been on the bench since {1}."
+msgstr "{0}从{1}起一直在替补。"
+
+#. Explanation
+#. {0} = Date(row.Cost > 0 ? row.Cost : row.Due), {1} = BenchNames(row)
+#: PersonBench.cs
+msgid "Still there on {0}, these friends can lose one step of morale: {1}."
+msgstr "到{0}若仍在替补，这些朋友可能失去一档士气：{1}。"
+
+#. Explanation
+#. {0} = nick
+#: PersonBench.cs
+msgid "The step comes back if {0} starts again within four weeks of that."
+msgstr "若{0}在此后四周内再次首发，这一档士气会恢复。"
+
+#. {0} = mate.Nick
+#: PersonBonds.cs
+msgid "Best friend here: {0}"
+msgstr "本队挚友：{0}"
+
+#. {0} = mate.Nick
+#: PersonBonds.cs
+msgid "Friend here: {0}"
+msgstr "本队朋友：{0}"
+
+#. {0} = mate.Nick
+#: PersonBonds.cs
+msgid "Rival here: {0}"
+msgstr "本队冤家：{0}"
+
+#. {0} = mate.Nick
+#: PersonBonds.cs
+msgid "Nemesis here: {0}"
+msgstr "本队宿敌：{0}"
+
+#: PersonBonds.cs
+msgid "In the same team"
+msgstr "目前同队"
+
+#. {0} = Date(bond[BondApart])
+#: PersonBonds.cs
+msgid "Apart since {0}"
+msgstr "自{0}起分开"
+
+#: PersonBonds.cs
+msgid "Publicly known duo"
+msgstr "公开的搭档"
+
+#: PersonBonds.cs
+msgid "Comes with Quality"
+msgstr "Quality自带"
+
+#: PersonBonds.cs PersonRivals.cs
+msgid "Chosen by you"
+msgstr "由你选定"
+
+#. {0} = series
+#: PersonBonds.cs
+msgid "{0} series together"
+msgstr "一起{0}场系列赛"
+
+#. {0} = series, {1} = titles
+#: PersonBonds.cs
+msgid "{0} series and 1 title together"
+msgid_plural "{0} series and {1} titles together"
+msgstr[0] "一起{0}场系列赛、{1}个冠军"
+
+#. {0} = made
+#: PersonBonds.cs
+msgid "New friends: {0}."
+msgstr "新朋友：{0}。"
+
+#. {0} = best
+#: PersonBonds.cs
+msgid "New best friends: {0}."
+msgstr "新挚友：{0}。"
+
+#. {0} = lost
+#: PersonBonds.cs
+msgid "Lost touch: {0}."
+msgstr "断了联系：{0}。"
+
+#: PersonBonds.cs
+msgid "A neutral player has no partner."
+msgstr "性格中立的选手没有搭档。"
+
+#: PersonBonds.cs PersonRivals.cs
+msgid "Nobody in this team is free."
+msgstr "本队没有能配对的人。"
+
+#: PersonBonds.cs
+msgid "A deal or letter about one of them is open."
+msgstr "其中一人还有未结束的交易或信件。"
+
 #. {0} = GlobalValues.DataTeam.Name
 #: PersonBreak.cs PersonMail.cs
 msgid "No new contract at {0}"
@@ -6698,16 +7301,390 @@ msgstr "已谈妥：承诺取消，已支付 ${0}。"
 msgid "Agreed: a new contract."
 msgstr "已谈妥：新合同。"
 
+#. Email
+#. {0} = player.Nick
+#: PersonDates.cs
+msgid "{0}: back in the main team"
+msgstr "{0}：回到主力队"
+
+#. Email
+#. {0} = PlusNumbers.RotationMaps
+#: PersonDates.cs
+msgid "You called me up. From today the agreement is a place in the rotation, {0}% of the maps."
+msgstr "你征召了我。从今天起，约定是轮换位置，{0}% 的地图。"
+
+#. {0} = Nick(row.Stays), {1} = Nick(row.Left)
+#: PersonDuoMail.cs
+msgid "{0}: I'd like to follow {1}"
+msgstr "{0}：我想跟随{1}"
+
+#. {0} = Date(until)
+#: PersonDuoMail.cs
+msgid "A player wants to follow a friend: answer by {0}"
+msgstr "有选手想跟随朋友：请于{0}前回复"
+
+#. {0} = Date(row.Until)
+#. {0} = until
+#. {0} = Date(m.Until)
+#. {0} = day
+#: PersonDuoMail.cs PersonIglMail.cs PersonMail.cs PersonRequestMail.cs
+msgid "There is something to settle by {0}."
+msgstr "有件事需要在 {0} 之前解决。"
+
+#. {0} = ClubName(row.Club), {1} = Nick(row.Stays)
+#. Explanation
+#. {0} = ClubName(row.Club), {1} = player.Nick
+#: PersonDuoMail.cs
+msgid "{0} may now buy {1}"
+msgstr "{0}现可买断{1}"
+
+#: PersonDuoMail.cs
+msgid "The 26 weeks for a player are over"
+msgstr "该选手的26周已结束"
+
+#: PersonDuoMail.cs
+msgid "There is news about your answer."
+msgstr "你的回复有了新消息。"
+
+#: PersonDuoMail.cs
+msgid "A player follows a friend"
+msgstr "选手跟随朋友"
+
+#: PersonDuoMail.cs
+msgid "A player stays"
+msgstr "选手留下"
+
+#. {0} = Nick(row.Stays), {1} = Nick(row.Left)
+#. Explanation
+#. {0} = player.Nick, {1} = DataPlayers.Get(row.Left).Nick
+#: PersonDuoMail.cs
+msgid "{0} follows {1}"
+msgstr "{0}跟随{1}"
+
+#. {0} = Nick(row.Stays)
+#. Explanation
+#. {0} = player.Nick
+#. Button, at most 28 letters
+#. {0} = mate.Nick
+#: PersonDuoMail.cs PersonMail.cs
+msgid "{0} stays"
+msgstr "{0} 留队"
+
+#. {0} = Nick(row.Friend), {1} = Nick(row.Mine)
+#: PersonDuoMail.cs
+msgid "{0}: I'd like to join {1}"
+msgstr "{0}：我想加入{1}"
+
+#. {0} = Date(row.Until)
+#: PersonDuoMail.cs
+msgid "A player would like to join a friend: until {0}"
+msgstr "有选手想加入朋友处：截止{0}"
+
+#. Explanation
+#. {0} = ClubName(row.Club), {1} = Date(row.Until), {2} = row.Price
+#: PersonDuoMail.cs
+msgid "The 26 weeks are over. {0} has until {1}, for ${2}."
+msgstr "26周已结束。{0}在{1}前可以${2}买断。"
+
+#. Explanation
+#. {0} = DataPlayers.Get(row.Left).Nick, {1} = club
+#: PersonDuoMail.cs
+msgid "I'd like to follow {0} to {1}."
+msgstr "我想跟随{0}去{1}。"
+
+#. Explanation
+#. {0} = player.Nick, {1} = DataPlayers.Get(row.Left).Nick, {2} = club
+#: PersonDuoMail.cs
+msgid "{0}: I'd like to follow {1} to {2}."
+msgstr "{0}：我想跟随{1}去{2}。"
+
+#. Explanation
+#. {0} = Date(row.Until)
+#: PersonDuoMail.cs
+msgid "Answer by {0}. No answer counts as no."
+msgstr "请于{0}前回复。不回复视为拒绝。"
+
+#: PersonDuoMail.cs PersonRivalMail.cs
+msgid "The player"
+msgstr "该选手"
+
+#: PersonDuoMail.cs
+msgid "Let the clubs talk"
+msgstr "让俱乐部去谈"
+
+#. {0} = club, {1} = price, {2} = Date(Today + SearchDays)
+#: PersonDuoMail.cs
+msgid "Only {0} may buy, for ${1}, until {2}. If they agree, the move is settled at once."
+msgstr "在{2}前只有{0}能以${1}买断。若他们同意，转会立即达成。"
+
+#: PersonDuoMail.cs
+msgid "Ask for time"
+msgstr "请求宽限"
+
+#. {0} = wage, {1} = who, {2} = Date(Today + AgreementDays), {3} = club
+#: PersonDuoMail.cs
+msgid "${0} now. {1} stays until {2}, then {3} may buy at that day's price."
+msgstr "现工资${0}。{1}留到{2}，之后{3}可按当天价格买断。"
+
+#. {0} = who
+#: PersonDuoMail.cs
+msgid "{0} won't like it."
+msgstr "{0}会不高兴。"
+
+#: PersonDuoMail.cs
+msgid "A notice follows, with four weeks to settle it."
+msgstr "随后会提出离队通知，有四周时间处理。"
+
+#: PersonDuoMail.cs
+msgid "Nothing more follows."
+msgstr "不会再有后续。"
+
+#. {0} = who
+#: PersonDuoMail.cs
+msgid "Down one more step. {0} stays."
+msgstr "再降一档。{0}留下。"
+
+#. {0} = club, {1} = whom, {2} = row.Price
+#: PersonDuoMail.cs
+msgid "{0} bought {1} for ${2}."
+msgstr "{0}以${2}买断了{1}。"
+
+#: PersonDuoMail.cs
+msgid "They play together again."
+msgstr "他们又能一起打了。"
+
+#. {0} = club, {1} = Date(row.Until)
+#: PersonDuoMail.cs
+msgid "{0} has until {1}. You'll hear how it went."
+msgstr "{0}的期限到{1}。结果会告诉你。"
+
+#. {0} = who, {1} = Date(row.Until)
+#: PersonDuoMail.cs
+msgid "Agreed. {0} stays until {1}."
+msgstr "已谈妥。{0}留至{1}。"
+
+#: PersonDuoMail.cs
+msgid "You said no."
+msgstr "你拒绝了。"
+
+#. Explanation
+#: PersonDuoMail.cs PersonIglMail.cs PersonMail.cs
+msgid "The deadline has passed."
+msgstr "期限已过。"
+
+#. {0} = row.Price
+#: PersonDuoMail.cs
+msgid "They can't pay ${0}."
+msgstr "他们付不起${0}。"
+
+#: PersonDuoMail.cs
+msgid "Their squad is full."
+msgstr "他们的阵容已满。"
+
+#. {0} = whom
+#: PersonDuoMail.cs
+msgid "They have no place for {0}'s role."
+msgstr "他们没有适合{0}位置的空位。"
+
+#: PersonDuoMail.cs
+msgid "It would leave you with fewer than five players."
+msgstr "这样你的选手会少于五人。"
+
+#. {0} = who
+#: PersonDuoMail.cs
+msgid "{0} isn't the level they look for."
+msgstr "{0}达不到他们要的水平。"
+
+#: PersonDuoMail.cs
+msgid "The deal fell through."
+msgstr "交易没谈成。"
+
+#. {0} = (shown ? DataPlayers.Get(row.Left).Nick : T("The other player")), {1} = club
+#: PersonDuoMail.cs
+msgid "{0} has left {1}."
+msgstr "{0}已离开{1}。"
+
+#: PersonDuoMail.cs PersonRivalMail.cs
+msgid "The other player"
+msgstr "另一名选手"
+
+#: PersonDuoMail.cs
+msgid "They can't deal right now."
+msgstr "他们现在无法交易。"
+
+#. {0} = club
+#: PersonDuoMail.cs
+msgid "{0} didn't buy."
+msgstr "{0}没有买断。"
+
+#: PersonDuoMail.cs PersonIglMail.cs
+msgid "One step of morale comes back."
+msgstr "士气回升一级。"
+
+#. Explanation
+#. {0} = player.Nick, {1} = DataPlayers.Get(row.Mine).Nick, {2} = GlobalValues.DataTeam.Name, {3} = ClubName(PlusContracts.ClubOf(player.TeamId))
+#: PersonDuoMail.cs
+msgid "{0}: I'd like to join {1} at {2}. {3} still wants its price."
+msgstr "{0}：我想去{2}加入{1}。{3}仍然要收转会费。"
+
+#. {0} = (shown ? player.Nick : T("the player"))
+#: PersonDuoMail.cs
+msgid "Show {0}"
+msgstr "显示{0}"
+
+#. {0} = Date(row.Until)
+#: PersonDuoMail.cs
+msgid "Easier to convince until {0}. The price stays the same."
+msgstr "到{0}前更好说服。价格不变。"
+
+#: PersonDuoWindow.cs
+msgid "They are best friends from today."
+msgstr "从今天起他们是挚友。"
+
+#. {0} = player.Nick, {1} = before.Nick
+#: PersonDuoWindow.cs
+msgid "{0} and {1} are no longer friends."
+msgstr "{0}和{1}不再是朋友。"
+
+#. {0} = player.Nick
+#: PersonDuoWindow.cs
+msgid "Name a partner for {0}"
+msgstr "为{0}指定搭档"
+
+#. {0} = player.Nick
+#: PersonDuoWindow.cs
+msgid "Change the partner of {0}"
+msgstr "更换{0}的搭档"
+
+#. {0} = player.Nick
+#: PersonDuoWindow.cs
+msgid "Name a rival for {0}"
+msgstr "为{0}指定冤家"
+
+#: PersonDuoWindow.cs
+msgid "They are rivals from today. It can cool off like any other rivalry."
+msgstr "从今天起他们是冤家。这段关系可以像其他冤家一样变淡。"
+
+#. {0} = mate.Taken
+#: PersonDuoWindow.cs
+msgid "Has a partner: {0}"
+msgstr "已有搭档：{0}"
+
+#. {0} = mate.Series
+#: PersonDuoWindow.cs
+msgid "1 series together"
+msgid_plural "{0} series together"
+msgstr[0] "一起{0}场系列赛"
+
+#. {0} = friend.Nick, {1} = player.Nick
+#: PersonDuoWindow.cs
+msgid "Remove {0} as the partner of {1}?"
+msgstr "取消{0}作为{1}的搭档？"
+
+#. {0} = friend.Nick, {1} = player.Nick
+#: PersonDuoWindow.cs
+msgid "Remove {0} as a friend of {1}?"
+msgstr "取消{0}作为{1}的朋友？"
+
+#: PersonDuoWindow.cs
+msgid "They are no longer friends, and won't become friends again by themselves."
+msgstr "他们不再是朋友，也不会自行再成为朋友。"
+
+#. {0} = rival.Nick, {1} = player.Nick
+#: PersonDuoWindow.cs
+msgid "Remove {0} as a rival of {1}?"
+msgstr "取消{0}作为{1}的冤家？"
+
+#: PersonDuoWindow.cs
+msgid "They won't become rivals again by themselves."
+msgstr "他们不会自行再成为冤家。"
+
+#. {0} = player.Nick, {1} = rival.Nick
+#: PersonDuoWindow.cs
+msgid "Talk to {0} and {1}?"
+msgstr "与{0}和{1}谈谈？"
+
+#. {0} = player.Nick
+#: PersonDuos.cs
+msgid "More time agreed with {0}"
+msgstr "已与{0}谈妥宽限"
+
+#. {0} = DataPlayers.Get(row.Stays).Nick, {1} = DataPlayers.Get(row.Left).Nick
+#: PersonDuos.cs
+msgid "You said no to {0} following {1}."
+msgstr "你拒绝了{0}跟随{1}。"
+
+#. {0} = names
+#: PersonDuos.cs
+msgid "Friends who stay: {0}. Each can lose one step of morale."
+msgstr "留下的朋友：{0}。每人可能失去一档士气。"
+
+#. {0} = friend.Nick, {1} = player.Nick
+#: PersonDuos.cs
+msgid "{0} stays without {1}: down one step."
+msgstr "{1}离开后{0}留下：降一档。"
+
+#. {0} = friend.Nick, {1} = player.Nick
+#: PersonDuos.cs
+msgid "{0} stays without {1}: down one step, and will want to follow."
+msgstr "{1}离开后{0}留下：降一档，并且会想跟随。"
+
+#. {0} = friend.Nick, {1} = player.Nick
+#: PersonDuos.cs
+msgid "{0} stays without {1}: down one step, and stays for the starting place."
+msgstr "{1}离开后{0}留下：降一档，为了首发位置而留下。"
+
+#. {0} = friend.Nick, {1} = player.Nick
+#: PersonDuos.cs
+msgid "{0} stays without {1}: down one step, and may want to follow."
+msgstr "{1}离开后{0}留下：降一档，并且可能想跟随。"
+
+#. {0} = friend.Nick
+#: PersonDuos.cs
+msgid "Comes alone, and would like {0} to follow."
+msgstr "独自前来，并希望{0}跟随。"
+
+#. {0} = friend.Nick
+#: PersonDuos.cs
+msgid "Friends with {0}. Comes alone."
+msgstr "与{0}是朋友。独自前来。"
+
+#. {0} = mate.Nick, {1} = BestLess
+#: PersonDuos.cs
+msgid "Best friend of {0}: asks {1} less."
+msgstr "{0}的挚友：少要{1}。"
+
+#. {0} = mate.Nick, {1} = FriendLess
+#: PersonDuos.cs
+msgid "Friend of {0}: asks {1} less."
+msgstr "{0}的朋友：少要{1}。"
+
+#. {0} = mate.Nick
+#: PersonDuos.cs
+msgid "Rival of {0}. Defeats together cost morale."
+msgstr "{0}的冤家。一起落败会掉士气。"
+
+#. {0} = mate.Nick, {1} = RivalMore
+#: PersonDuos.cs
+msgid "Rival of {0}: asks {1} more, and defeats together cost morale."
+msgstr "{0}的冤家：多要{1}，一起落败会掉士气。"
+
+#. {0} = mate.Nick
+#: PersonDuos.cs
+msgid "Nemesis of {0}. Defeats together cost morale."
+msgstr "{0}的宿敌。一起落败会掉士气。"
+
+#. {0} = mate.Nick, {1} = mate.Nick
+#: PersonDuos.cs
+msgid "Nemesis of {0}: won't sign while {1} is with you."
+msgstr "{0}的宿敌：只要{1}还在你这里，就不会签约。"
+
 #. {0} = DataPlayers.Get(id)?.Nick
 #. {0} = p.Nick
 #. {0} = player.Nick
 #: PersonIgl.cs PersonSettlement.cs PlusPlaces.cs
 msgid "Promised place settled with {0}"
 msgstr "与 {0} 就承诺位置达成和解"
-
-#: PersonIglMail.cs PlusLoans.cs PlusPlaces.cs StopSkip.cs
-msgid "Skip stopped"
-msgstr "已停止跳过"
 
 #. {0} = old.Nick
 #: PersonIglMail.cs
@@ -6735,12 +7712,6 @@ msgstr "{0}：{1} 之前把这事解决了吧"
 msgid "IGL change: settle by {0}"
 msgstr "IGL更换：请在 {0} 前解决"
 
-#. {0} = until
-#. {0} = Date(m.Until)
-#: PersonIglMail.cs PersonMail.cs
-msgid "There is something to settle by {0}."
-msgstr "有件事需要在 {0} 之前解决。"
-
 #. {0} = player.Nick
 #: PersonIglMail.cs
 msgid "{0}: we had an agreement"
@@ -6749,11 +7720,6 @@ msgstr "{0}：我们有过约定"
 #: PersonIglMail.cs
 msgid "This is about the change of IGL."
 msgstr "是关于更换IGL的事。"
-
-#. Explanation
-#: PersonIglMail.cs PersonMail.cs
-msgid "There is nothing left to answer here."
-msgstr "这里已经没有需要回复的事项了。"
 
 #. Explanation
 #. {0} = until
@@ -6774,11 +7740,6 @@ msgstr "已谈妥：已支付 ${0}。"
 #: PersonIglMail.cs PersonSettlement.cs
 msgid "Agreed: {0} is IGL again."
 msgstr "已谈妥：{0} 重任指挥。"
-
-#. Explanation
-#: PersonIglMail.cs PersonMail.cs
-msgid "The deadline has passed."
-msgstr "期限已过。"
 
 #. Button, at most 28 letters
 #: PersonIglMail.cs PersonMail.cs Welcome.cs
@@ -6812,10 +7773,6 @@ msgstr "归还角色"
 msgid "I'm IGL again from today."
 msgstr "从今天起我又是IGL了。"
 
-#: PersonIglMail.cs
-msgid "One step of morale comes back."
-msgstr "士气回升一级。"
-
 #. {0} = string.Join(", ", names)
 #: PersonIglMail.cs
 msgid "One step comes back for: {0}."
@@ -6848,7 +7805,7 @@ msgid "Agreed: a price of ${0} until {1}."
 msgstr "已谈妥：{1} 之前售价为 ${0}。"
 
 #. Button, at most 28 letters
-#: PersonIglMail.cs PersonMail.cs PersonPage.cs
+#: PersonIglMail.cs PersonMail.cs PersonTab.cs
 msgid "Agree a price"
 msgstr "商定价格"
 
@@ -6858,7 +7815,8 @@ msgid "The first bid of ${0} or more is accepted, for {1} weeks."
 msgstr "{1} 周内，首个不低于 ${0} 的报价将被接受。"
 
 #. {0} = end
-#: PersonIglMail.cs
+#. {0} = Date(refusal.End)
+#: PersonIglMail.cs PersonRequestMail.cs
 msgid "Won't sign with you until {0}."
 msgstr "{0} 前不愿与你签约。"
 
@@ -6891,7 +7849,7 @@ msgstr "{0} 担任首发"
 msgid "A promised starting place"
 msgstr "承诺首发位置"
 
-#: PersonJoin.cs PersonTalks.cs
+#: PersonJoin.cs PersonTalks.cs PersonWindow.cs
 msgid "The full wage"
 msgstr "全额工资"
 
@@ -7185,9 +8143,19 @@ msgid "{0}% of the maps by {1}."
 msgstr "{1} 前给到 {0}% 的地图。"
 
 #. {0} = PlusNumbers.StarterMaps
+#. {0} = PlusNumbers.RotationMaps
 #: PersonMail.cs
 msgid "{0}% of the maps. Nothing to pay."
 msgstr "出场 {0}% 的地图。无需付款。"
+
+#: PersonMail.cs
+msgid "Agreed: a move to the academy."
+msgstr "已谈妥：移至青训营。"
+
+#. {0} = Date(m.Until), {1} = p.Nick
+#: PersonMail.cs
+msgid "Agreed: the academy. Called up before {0}, {1} gets the rotation."
+msgstr "已谈妥：青训营。若在{0}前被征召，{1}得到轮换。"
 
 #. {0} = DataPlayers.Get(m.Mate)?.Nick, {1} = Date(m.Until)
 #: PersonMail.cs
@@ -7300,12 +8268,6 @@ msgstr "你会首发"
 msgid "Keep a team-mate"
 msgstr "留住一名队友"
 
-#. Button, at most 28 letters
-#. {0} = mate.Nick
-#: PersonMail.cs
-msgid "{0} stays"
-msgstr "{0} 留队"
-
 #. Explanation under an option
 #: PersonMail.cs
 msgid "No team-mate is available."
@@ -7316,6 +8278,25 @@ msgstr "没有可选的队友。"
 #: PersonMail.cs
 msgid "Not sold until {0}."
 msgstr "{0} 之前不出售。"
+
+#. {0} = wage, {1} = PlusNumbers.RotationMaps
+#. Explanation under an option
+#: PersonMail.cs
+msgid "${0} now. Then {1}% of the maps."
+msgstr "现在支付 ${0}。之后出场 {1}% 的地图。"
+
+#: PersonMail.cs
+msgid "Move to the academy"
+msgstr "移至青训营"
+
+#: PersonMail.cs
+msgid "Moves today, same wage."
+msgstr "今日调动，工资不变。"
+
+#. {0} = PlusNumbers.CountedDays / Week, {1} = PlusNumbers.RotationMaps
+#: PersonMail.cs
+msgid "Moves today, same wage. Called up within {0} weeks: {1}% of the maps."
+msgstr "今日调动，工资不变。{0}周内被征召：{1}% 的地图。"
 
 #. Button, at most 28 letters
 #: PersonMail.cs
@@ -7349,54 +8330,83 @@ msgstr "查看其他选择。"
 msgid "${0}. The first bid at that price for {1} by {2} is accepted."
 msgstr "${0}。{2} 之前，第一个不低于此价格求购 {1} 的报价将被接受。"
 
-#. Explanation under an option
-#. {0} = wage, {1} = PlusNumbers.RotationMaps
-#: PersonMail.cs
-msgid "${0} now. Then {1}% of the maps."
-msgstr "现在支付 ${0}。之后出场 {1}% 的地图。"
+#: PersonMoves.cs
+msgid "Two titles in 12 months"
+msgstr "12个月内两个冠军"
 
-#. Option in the menu
-#: PersonPage.cs QualityPlus.cs
-msgid "In this career"
-msgstr "本生涯中"
+#. {0} = mate.Nick, {1} = since
+#: PersonMoves.cs
+msgid "{0} has the highest rating in the five since {1}"
+msgstr "自{1}起，{0}在五人中评分最高"
+
+#. {0} = player.Nick, {1} = what
+#: PersonMoves.cs
+msgid "{0} may be about to change: {1}."
+msgstr "{0}可能即将变化：{1}。"
+
+#: PersonPage.cs PersonTab.cs
+msgid "Personality"
+msgstr "性格"
 
 #: PersonPage.cs
-msgid "Show"
-msgstr "显示"
+msgid "Open Personality"
+msgstr "打开“性格”"
 
-#: PersonPage.cs
+#: PersonPage.cs PersonTab.cs
+msgid "Remove"
+msgstr "移除"
+
+#: PersonPage.cs PersonTab.cs TrainingPlayers.cs
+msgid "Change"
+msgstr "变化"
+
+#: PersonPage.cs PersonTab.cs
 msgid "Hidden"
 msgstr "已隐藏"
 
-#: PersonPage.cs
-msgid "Undo neutral"
-msgstr "撤销中性设置"
-
-#: PersonPage.cs
-msgid "Set to neutral"
-msgstr "设为中性"
-
-#. {0} = player.Nick
-#: PersonPage.cs
-msgid "Set {0} to neutral?"
-msgstr "将 {0} 设为中性？"
-
-#: PersonPage.cs
+#: PersonPage.cs PersonTab.cs
 msgid "From now on the ordinary rules apply to every new question."
 msgstr "从现在起，每个新的问题都按常规规则处理。"
 
-#. {0} = date
 #: PersonPage.cs
-msgid "The answer of {0} stays until this matter is closed."
-msgstr "{0} 定下的结果在此事了结前一直有效。"
+msgid "Type"
+msgstr "类型"
+
+#: PersonPage.cs PersonTab.cs PersonWords.cs
+msgid "may have changed"
+msgstr "可能已改变"
+
+#: PersonPage.cs PersonTab.cs
+msgid "Type not known yet"
+msgstr "类型尚不清楚"
 
 #: PersonPage.cs
-msgid "Hide"
-msgstr "隐藏"
+msgid "Friends"
+msgstr "朋友"
+
+#: PersonPage.cs PersonTab.cs
+msgid "Best friend"
+msgstr "挚友"
+
+#. {0} = name, {1} = more
+#: PersonPage.cs
+msgid "{0} and 1 more friend"
+msgid_plural "{0} and {1} more friends"
+msgstr[0] "{0}和另{1}位朋友"
 
 #: PersonPage.cs
-msgid "All entries"
-msgstr "全部条目"
+msgid "Rivals"
+msgstr "冤家"
+
+#: PersonPage.cs PersonTab.cs
+msgid "Nemesis"
+msgstr "宿敌"
+
+#. {0} = name, {1} = more
+#: PersonPage.cs
+msgid "{0} and 1 more rival"
+msgid_plural "{0} and {1} more rivals"
+msgstr[0] "{0}和另{1}位冤家"
 
 #: PersonPage.cs
 msgid "Terms: not known yet"
@@ -7458,6 +8468,493 @@ msgstr "角色：常规规则"
 #: PersonPage.cs
 msgid "Known since {0}"
 msgstr "{0} 起得知"
+
+#: PersonRelease.cs
+msgid "Not during a match."
+msgstr "比赛期间不行。"
+
+#: PersonRelease.cs
+msgid "A deal for this player is open."
+msgstr "该选手有进行中的交易。"
+
+#: PersonRelease.cs PersonSettlement.cs PlusPlaces.cs
+msgid "The operating budget can't pay this."
+msgstr "运营预算付不起这笔钱。"
+
+#. {0} = player.Nick, {1} = Date(RefusalEnd(Today))
+#: PersonRelease.cs
+msgid "{0} leaves today and can't sign with you until {1}."
+msgstr "{0}今天离队，{1}之前不能与你签约。"
+
+#. {0} = player.Nick
+#: PersonRelease.cs
+msgid "{0} may retire."
+msgstr "{0}可能退役。"
+
+#. {0} = player.Nick, {1} = half
+#: PersonRelease.cs
+msgid "Release {0} for ${1}?"
+msgstr "以${1}解约{0}？"
+
+#: PersonRelease.cs
+msgid "Release"
+msgstr "解约"
+
+#. {0} = speaker.Nick
+#: PersonRequestMail.cs
+msgid "{0}: we have to talk about results"
+msgstr "{0}：我们得谈谈成绩"
+
+#. {0} = day
+#: PersonRequestMail.cs
+msgid "Results: answer by {0}"
+msgstr "成绩：请于{0}前回复"
+
+#: PersonRequestMail.cs
+msgid "Results: answer before the next series"
+msgstr "成绩：下一场系列赛前回复"
+
+#: PersonRequestMail.cs
+msgid "There is something to settle before your next series."
+msgstr "你的下一场系列赛之前，有一件事要了结。"
+
+#: PersonRequestMail.cs
+msgid "Results: settled"
+msgstr "成绩：已了结"
+
+#. {0} = igl.Nick
+#: PersonRequestMail.cs
+msgid "{0}: thanks for backing us"
+msgstr "{0}：谢谢支持我们"
+
+#. {0} = igl.Nick
+#: PersonRequestMail.cs
+msgid "{0}: thanks for backing me"
+msgstr "{0}：谢谢支持我"
+
+#. Email
+#. {0} = plea.Wins, {1} = plea.Played
+#: PersonRequestMail.cs
+msgid "{0} wins from {1} series. That settles it."
+msgstr "{1}场系列赛赢了{0}场。就此了结。"
+
+#. {0} = player.Nick
+#: PersonRequestMail.cs
+msgid "{0}: I'd like to go early"
+msgstr "{0}：我想提前离开"
+
+#. {0} = until
+#: PersonRequestMail.cs
+msgid "Contract: answer by {0}"
+msgstr "合同：请于{0}前回复"
+
+#. Explanation
+#. {0} = NameOf(won.Speaker)
+#: PersonRequestMail.cs
+msgid "{0} gets one step of morale back."
+msgstr "{0}恢复一档士气。"
+
+#: PersonRequestMail.cs
+msgid "I'd like to lead the team."
+msgstr "我想担任指挥。"
+
+#: PersonRequestMail.cs
+msgid "I think we need somebody new in the five."
+msgstr "我觉得首发五人里该换个新人。"
+
+#. {0} = NameOf(plea.Igl)
+#: PersonRequestMail.cs
+msgid "I think I should be IGL instead of {0}."
+msgstr "我觉得应该由我来当指挥，而不是{0}。"
+
+#. {0} = NameOf(plea.Next), {1} = NameOf(plea.Igl)
+#: PersonRequestMail.cs
+msgid "I think {0} should be IGL instead of {1}."
+msgstr "我觉得应该由{0}来当指挥，而不是{1}。"
+
+#. Explanation
+#. {0} = plea.Count - plea.Won, {1} = plea.Count, {2} = plea.Expected, {3} = plea.Won
+#: PersonRequestMail.cs
+msgid "We lost {0} of our last {1}. The odds said about {2} wins, and we have {3}."
+msgstr "最近{1}场系列赛我们输了{0}场。按概率大约该赢{2}场，实际赢了{3}场。"
+
+#. Explanation
+#: PersonRequestMail.cs
+msgid "This is about the results."
+msgstr "这是关于成绩的。"
+
+#: PersonRequestMail.cs
+msgid "A new starter"
+msgstr "一名新首发"
+
+#. {0} = RegularStarts, {1} = KeptSeries, {2} = RegularStarts, {3} = StarterSeries
+#: PersonRequestMail.cs
+msgid "Somebody who started fewer than {0} of the last {1} series starts {2} of the next {3}. You choose who makes room."
+msgstr "最近{1}场系列赛里首发不足{0}场的人，要在接下来{3}场系列赛里首发{2}场。谁让位，由你来定。"
+
+#. {0} = igl
+#: PersonRequestMail.cs
+msgid "{0} goes down one step on the day of the change."
+msgstr "{0}会在更换当天下降一档士气。"
+
+#: PersonRequestMail.cs
+msgid "Speak to the IGL"
+msgstr "与指挥谈谈"
+
+#: PersonRequestMail.cs
+msgid "No wage to pay, a week at most."
+msgstr "不用付工资，最多一周。"
+
+#: PersonRequestMail.cs
+msgid "Back the five"
+msgstr "支持首发五人"
+
+#. {0} = igl
+#: PersonRequestMail.cs
+msgid "Back {0}"
+msgstr "支持{0}"
+
+#: PersonRequestMail.cs
+msgid "Back the IGL"
+msgstr "支持指挥"
+
+#. {0} = plea.Target, {1} = NameOf(plea.Speaker)
+#: PersonRequestMail.cs
+msgid "Win {0} of the next five series. {1} goes down one step until then."
+msgstr "接下来五场系列赛要赢{0}场。在此之前，{1}下降一档士气。"
+
+#. {0} = plea.Target
+#: PersonRequestMail.cs
+msgid "Win {0} of the next five series."
+msgstr "接下来五场系列赛赢{0}场。"
+
+#. Explanation
+#. {0} = day
+#: PersonRequestMail.cs
+msgid "Your next series starts on {0}."
+msgstr "你的下一场系列赛于{0}开始。"
+
+#. Explanation
+#: PersonRequestMail.cs
+msgid "Without an answer by then, you back the five."
+msgstr "到时不回复，就算你支持首发五人。"
+
+#. Explanation
+#. {0} = igl
+#: PersonRequestMail.cs
+msgid "Without an answer by then, you back {0}."
+msgstr "到时不回复，就算你支持{0}。"
+
+#. Explanation
+#: PersonRequestMail.cs
+msgid "Without an answer by then, you back the IGL."
+msgstr "到时不回复，就算你支持指挥。"
+
+#. Explanation
+#: PersonRequestMail.cs
+msgid "Without an answer before your next series, you back the five."
+msgstr "下一场系列赛前不回复，就算你支持首发五人。"
+
+#. Explanation
+#. {0} = igl
+#: PersonRequestMail.cs
+msgid "Without an answer before your next series, you back {0}."
+msgstr "下一场系列赛前不回复，就算你支持{0}。"
+
+#. Explanation
+#: PersonRequestMail.cs
+msgid "Without an answer before your next series, you back the IGL."
+msgstr "下一场系列赛前不回复，就算你支持指挥。"
+
+#. {0} = plea.Wins, {1} = plea.Target, {2} = left
+#: PersonRequestMail.cs
+msgid "You backed the five: {0} of {1} wins, {2} series left."
+msgstr "你支持了首发五人：{0}/{1}胜，还剩{2}场系列赛。"
+
+#. {0} = igl, {1} = plea.Wins, {2} = plea.Target, {3} = left
+#: PersonRequestMail.cs
+msgid "You backed {0}: {1} of {2} wins, {3} series left."
+msgstr "你支持了{0}：{1}/{2}胜，还剩{3}场系列赛。"
+
+#. {0} = plea.Wins, {1} = plea.Target, {2} = left
+#: PersonRequestMail.cs
+msgid "You backed the IGL: {0} of {1} wins, {2} series left."
+msgstr "你支持了指挥：{0}/{1}胜，还剩{2}场系列赛。"
+
+#. {0} = NewStarts(plea), {1} = RegularStarts, {2} = StarterSeries - plea.Series.Count
+#: PersonRequestMail.cs
+msgid "{0} of {1} starts, {2} series left."
+msgstr "已首发{0}/{1}场，还剩{2}场系列赛。"
+
+#. {0} = igl, {1} = Date(deal.From)
+#: PersonRequestMail.cs
+msgid "Agreed with {0} for {1}."
+msgstr "已与{0}谈妥，{1}生效。"
+
+#. {0} = Date(deal.From)
+#: PersonRequestMail.cs
+msgid "Agreed for {0}."
+msgstr "已谈妥，{0}生效。"
+
+#: PersonRequestMail.cs
+msgid "The change of IGL we agreed on didn't happen."
+msgstr "我们谈妥的指挥更换没有发生。"
+
+#. {0} = RegularStarts, {1} = StarterSeries
+#: PersonRequestMail.cs
+msgid "Nobody new started {0} of the {1} series."
+msgstr "没有新人在{1}场系列赛里首发满{0}场。"
+
+#. {0} = plea.Wins, {1} = plea.Played
+#: PersonRequestMail.cs
+msgid "You backed the five, and we won {0} of {1}."
+msgstr "你支持了首发五人，{1}场系列赛我们赢了{0}场。"
+
+#. {0} = NameOf(plea.Igl), {1} = plea.Wins, {2} = plea.Played
+#: PersonRequestMail.cs
+msgid "You backed {0}, and we won {1} of {2}."
+msgstr "你支持了{0}，{2}场系列赛我们赢了{1}场。"
+
+#. {0} = plea.Wins, {1} = plea.Played
+#: PersonRequestMail.cs
+msgid "You backed the IGL, and we won {0} of {1}."
+msgstr "你支持了指挥，{1}场系列赛我们赢了{0}场。"
+
+#. Explanation
+#. {0} = ends
+#: PersonRequestMail.cs
+msgid "My contract ends on {0}, and the results haven't turned. I'd like to go now."
+msgstr "我的合同于{0}到期，成绩没有好转。我想现在就走。"
+
+#. Explanation
+#: PersonRequestMail.cs
+msgid "This is about the contract."
+msgstr "这是关于合同的。"
+
+#. Explanation
+#. {0} = player.Nick, {1} = Date(exit.Left), {2} = exit.Sum
+#: PersonRequestMail.cs
+msgid "{0} left on {1} for ${2}."
+msgstr "{0}于{1}离队，费用${2}。"
+
+#. Explanation
+#: PersonRequestMail.cs
+msgid "The contract stands."
+msgstr "合同维持不变。"
+
+#. {0} = player.Nick
+#: PersonRequestMail.cs
+msgid "Release {0}"
+msgstr "解约{0}"
+
+#. {0} = price, {1} = full, {2} = player.Nick, {3} = Date(RefusalEnd(Today))
+#: PersonRequestMail.cs
+msgid "${0} instead of ${1}. You can't sign {2} again until {3}."
+msgstr "${0}，而非${1}。在{3}之前，你不能再次签下{2}。"
+
+#. {0} = full
+#: PersonRequestMail.cs
+msgid "${0}. The game's own release window opens."
+msgstr "${0}。游戏自带的解约窗口将开启。"
+
+#: PersonRequestMail.cs
+msgid "The contract stands"
+msgstr "合同维持不变"
+
+#. {0} = player.Nick, {1} = ends
+#: PersonRequestMail.cs
+msgid "{0} stays until {1} and goes down one step."
+msgstr "{0}留到{1}，士气下降一档。"
+
+#. Explanation
+#. {0} = until
+#: PersonRequestMail.cs
+msgid "Answer by {0}. No answer: the contract stands."
+msgstr "请于{0}前回复。不回复：合同维持不变。"
+
+#. {0} = RegularStarts
+#: PersonRequestMail.cs
+msgid "Also settled by a new starter with {0} starts."
+msgstr "新首发打满{0}场也会了结。"
+
+#: PersonRequestMail.cs
+msgid "Also settled by another IGL for good."
+msgstr "另一人永久接任指挥也会了结。"
+
+#: PersonRequestMail.cs
+msgid "Asked to lead"
+msgstr "请求担任指挥"
+
+#: PersonRequestMail.cs
+msgid "Asked for another IGL"
+msgstr "请求更换指挥"
+
+#: PersonRequestMail.cs
+msgid "Asked for a new starter"
+msgstr "请求一名新首发"
+
+#. {0} = Date(refusal.Day)
+#: PersonRequestMail.cs
+msgid "Released early on {0}."
+msgstr "于{0}提前解约。"
+
+#: PersonRequests.cs
+msgid "Settled by a new starter."
+msgstr "已由新首发了结。"
+
+#: PersonRequests.cs
+msgid "Settled by another IGL."
+msgstr "已由另一名指挥了结。"
+
+#. {0} = Nick(one), {1} = Nick(other)
+#: PersonRivalMail.cs
+msgid "{0} and {1} are nemeses"
+msgstr "{0}与{1}是宿敌"
+
+#. {0} = Nick(one), {1} = Nick(other)
+#: PersonRivalMail.cs
+msgid "{0} and {1} are rivals"
+msgstr "{0}与{1}是冤家"
+
+#: PersonRivalMail.cs
+msgid "First team update"
+msgstr "主力队更新"
+
+#. Explanation
+#. {0} = Nick(one), {1} = Nick(other)
+#: PersonRivalMail.cs
+msgid "{0} and {1} are no longer rivals."
+msgstr "{0}和{1}不再是冤家。"
+
+#. Explanation
+#. {0} = WaitOf(level) / Week
+#: PersonRivalMail.cs
+msgid "Each defeat with both in the five can cost both one step of morale, at most once in {0} weeks."
+msgstr "两人都在首发五人中时，每输一场都可能让双方各下降一档士气，每{0}周最多一次。"
+
+#. Explanation
+#: PersonRivalMail.cs
+msgid "The next contract of each costs more while the other is with you."
+msgstr "另一人还在你的俱乐部时，两人的下一份合同都会更贵。"
+
+#. Explanation
+#. {0} = Date(talk)
+#. {0} = Date(row.Talked)
+#: PersonRivalMail.cs
+msgid "You talked to both on {0}."
+msgstr "你于{0}与两人谈过。"
+
+#: PersonRivalMail.cs PersonTab.cs
+msgid "Talk to both"
+msgstr "与两人谈"
+
+#. {0} = Nick(row.Writer), {1} = Nick(row.Target)
+#: PersonRivalMail.cs
+msgid "{0}: it's {1} or me"
+msgstr "{0}：{1}或我"
+
+#. {0} = until
+#: PersonRivalMail.cs
+msgid "First team: a decision by {0}"
+msgstr "主力队：{0}前决定"
+
+#: PersonRivalMail.cs
+msgid "Settled: they are no longer nemeses."
+msgstr "已了结：他们不再是宿敌。"
+
+#: PersonRivalMail.cs
+msgid "Settled: the other player has left."
+msgstr "已了结：另一名选手已离开。"
+
+#. {0} = Nick(row.Target), {1} = Nick(row.Target)
+#: PersonRivalMail.cs
+msgid "I can't play with {0} any more. We lose, we blame each other, and it isn't getting better. It's {1} or me."
+msgstr "我没法再和{0}一起打了。我们一输就互相指责，而且没有好转。要么{1}，要么我。"
+
+#. {0} = Nick(row.Writer), {1} = Nick(row.Target), {2} = Nick(row.Writer)
+#: PersonRivalMail.cs
+msgid "{0} and {1} are nemeses. {2} asks you to settle it, or to let one of the two go."
+msgstr "{0}和{1}是宿敌。{2}请你了结此事，或让两人中的一人离开。"
+
+#: PersonRivalMail.cs
+msgid "Review release"
+msgstr "查看解约"
+
+#. {0} = (shown ? target.Nick : T("The other player")), {1} = price
+#: PersonRivalMail.cs
+msgid "{0} would leave for ${1}, the full price. Nothing happens until you confirm."
+msgstr "{0}会以全价${1}离开。在你确认之前，什么都不会发生。"
+
+#: PersonRivalMail.cs
+msgid "Both stay"
+msgstr "两人都留下"
+
+#: PersonRivalMail.cs
+msgid "Then I'd like to leave. You get four weeks to settle it. No answer means the same."
+msgstr "那我想离开。你有四周时间了结。不回复也一样。"
+
+#. {0} = (shown ? Nick(row.Writer) : T("The player"))
+#: PersonRivalMail.cs
+msgid "{0} gives notice, with four weeks to settle it. No answer means the same."
+msgstr "{0}提出离队通知，有四周时间了结。不回复也一样。"
+
+#. {0} = Nick(row.Writer), {1} = Nick(row.Target)
+#: PersonRivalMail.cs
+msgid "{0} and {1} are nemeses, and both stayed."
+msgstr "{0}和{1}是宿敌，而且两人都留下了。"
+
+#: PersonRivalMail.cs
+msgid "Also settled once one of them has left, or they are no longer nemeses."
+msgstr "其中一人离开，或他们不再是宿敌时，也会了结。"
+
+#: PersonRivals.cs
+msgid "They become rivals again. Each can lose one step of morale."
+msgstr "他们会再次成为冤家。每人可能下降一档士气。"
+
+#: PersonRivals.cs
+msgid "It ends the rivalry. Each can lose one step of morale."
+msgstr "这会结束冤家关系。每人可能下降一档士气。"
+
+#. {0} = Date(talk).AddMonths(Year)
+#: PersonRivals.cs
+msgid "Next talk from {0}."
+msgstr "{0}起可再谈。"
+
+#: PersonRivals.cs
+msgid "After a run of defeats"
+msgstr "连败之后"
+
+#: PersonRivals.cs
+msgid "Competing for one place"
+msgstr "争夺同一位置"
+
+#: PersonRivals.cs
+msgid "After a change of IGL"
+msgstr "指挥更换之后"
+
+#. {0} = lost, {1} = mate
+#: PersonRivals.cs
+msgid "Lost a final to {0}"
+msgid_plural "Lost the last {0} finals to {1}"
+msgstr[0] "近{0}场决赛输给{1}"
+
+#. {0} = lost, {1} = mate
+#: PersonRivals.cs
+msgid "Won a final against {0}"
+msgid_plural "Won the last {0} finals against {1}"
+msgstr[0] "近{0}场决赛赢了{1}"
+
+#: PersonRivals.cs
+msgid "Getting worse"
+msgstr "越来越糟"
+
+#: PersonRivals.cs
+msgid "Cooling off"
+msgstr "正在缓和"
+
+#: PersonRivals.cs
+msgid "Steady"
+msgstr "稳定"
 
 #: PersonRolePage.cs
 msgid "Roles"
@@ -7522,7 +9019,7 @@ msgstr "{0}：从 {1} 变为 {2}"
 msgid "Not in this career."
 msgstr "本次生涯中不可能。"
 
-#: PersonRoles.cs
+#: PersonRoles.cs PersonSettlement.cs
 msgid "There is no academy team."
 msgstr "没有青训队。"
 
@@ -7535,7 +9032,7 @@ msgstr "该角色现由 {0} 担任。"
 msgid "The agreed terms come first."
 msgstr "须先解决约定条款。"
 
-#: PersonRoles.cs
+#: PersonRoles.cs PersonSettlement.cs
 msgid "Not during a loan."
 msgstr "租借期间不行。"
 
@@ -7543,7 +9040,7 @@ msgstr "租借期间不行。"
 msgid "Only after 30 days on the bench or with 6 months left."
 msgstr "只有坐冷板凳满 30 天或合同剩余不超过 6 个月时才行。"
 
-#: PersonRoles.cs
+#: PersonRoles.cs PersonSettlement.cs
 msgid "The academy team is full."
 msgstr "青训队已满员。"
 
@@ -7731,6 +9228,36 @@ msgstr "你违背约定的日期后，顾全团队的人会在多长时间内拒
 msgid "Show texts about players"
 msgstr "显示关于选手的文字"
 
+#. Option in the menu
+#: PersonSettings.cs
+msgid "Starting pairs"
+msgstr "初始搭档"
+
+#. Explanation under an option
+#: PersonSettings.cs
+msgid "Three publicly known duos are best friends from the start."
+msgstr "三对公开的搭档从一开始就是挚友。"
+
+#. Option in the menu
+#: PersonSettings.cs
+msgid "Academy chances"
+msgstr "青训机会"
+
+#. Explanation under an option
+#: PersonSettings.cs
+msgid "An academy player can ask for a start after a poor run in the first team."
+msgstr "主力队经历一段低迷后，青训营选手可以要求首发。"
+
+#. Option in the menu
+#: PersonSettings.cs
+msgid "Rivalries"
+msgstr "冤家关系"
+
+#. Explanation under an option
+#: PersonSettings.cs
+msgid "Players can become rivals after defeats, over one place or in big finals."
+msgstr "选手可能在失利之后、争夺同一个位置时，或在重要决赛中成为冤家。"
+
 #: PersonSettings.cs
 msgid "QP Personality keeps the same characters in this career. Players can ask for different terms."
 msgstr "QP 性格在本生涯中保留同样的性格。选手可能要求不同的条款。"
@@ -7742,6 +9269,40 @@ msgstr "QP 性格将暂停。性格和你已了解到的内容仍保留在本生
 #: PersonSettlement.cs
 msgid "Agreed: a loan as a starter."
 msgstr "已谈妥：租借去打首发。"
+
+#. {0} = p.Nick
+#: PersonSettlement.cs
+msgid "{0} won't agree to this."
+msgstr "{0}不会同意此事。"
+
+#. {0} = p.Nick
+#: PersonSettlement.cs
+msgid "{0} wants a starting place."
+msgstr "{0}想要首发位置。"
+
+#. {0} = p.Nick
+#: PersonSettlement.cs
+msgid "{0} is one of your five best."
+msgstr "{0}是你最强的五人之一。"
+
+#. {0} = p.Age, {1} = p.Nick
+#: PersonSettlement.cs
+msgid "At {0}, {1} won't go to the academy."
+msgstr "{0}岁的{1}不会去青训营。"
+
+#. {0} = p.Nick
+#: PersonSettlement.cs
+msgid "{0} is on holiday or at an event."
+msgstr "{0}正在休假或参加活动。"
+
+#: PersonSettlement.cs
+msgid "Not during a LAN event."
+msgstr "线下赛期间不行。"
+
+#. {0} = p.Nick
+#: PersonSettlement.cs
+msgid "{0} is the IGL."
+msgstr "{0}是指挥。"
 
 #: PersonSettlement.cs
 msgid "Agreed: rotation."
@@ -7760,6 +9321,151 @@ msgstr "已谈妥：首发位置。"
 #: PersonSettlement.cs
 msgid "You promised {0} that {1} stays until {2}."
 msgstr "你向 {0} 承诺过，{1} 会留队到 {2}。"
+
+#. {0} = offer.User.Nick
+#: PersonSettlement.cs
+msgid "Sell {0}?"
+msgstr "出售{0}？"
+
+#: PersonSteps.cs
+msgid "Something to settle"
+msgstr "有事要了结"
+
+#. {0} = player.Nick
+#: PersonTab.cs
+msgid "{0} · Personality"
+msgstr "{0} · 性格"
+
+#: PersonTab.cs
+msgid "Show"
+msgstr "显示"
+
+#: PersonTab.cs
+msgid "Undo neutral"
+msgstr "撤销中性设置"
+
+#: PersonTab.cs
+msgid "Set to neutral"
+msgstr "设为中性"
+
+#. {0} = player.Nick
+#: PersonTab.cs
+msgid "Set {0} to neutral?"
+msgstr "将 {0} 设为中性？"
+
+#. {0} = date
+#: PersonTab.cs
+msgid "The answer of {0} stays until this matter is closed."
+msgstr "{0} 定下的结果在此事了结前一直有效。"
+
+#: PersonTab.cs
+msgid "Hide"
+msgstr "隐藏"
+
+#: PersonTab.cs
+msgid "Name a partner"
+msgstr "指定搭档"
+
+#: PersonTab.cs
+msgid "Name a rival"
+msgstr "指定冤家"
+
+#: PersonTab.cs
+msgid "Friend"
+msgstr "朋友"
+
+#: PersonTab.cs
+msgid "Rival"
+msgstr "冤家"
+
+#. Explanation
+#: PersonTab.cs
+msgid "No findings yet."
+msgstr "暂无发现。"
+
+#. Column title
+#: PersonTab.cs
+msgid "History"
+msgstr "历史"
+
+#: PersonTab.cs
+msgid "The psychologist reports on the squad and academy."
+msgstr "心理师汇报阵容和青训营的情况。"
+
+#: PersonTab.cs
+msgid "At the club"
+msgstr "在俱乐部"
+
+#: PersonTab.cs
+msgid "Friends and rivals"
+msgstr "朋友和冤家"
+
+#: PersonTab.cs
+msgid "Promise in Talk"
+msgstr "“交谈”中的承诺"
+
+#. {0} = LoanWatch.DateOf(promise.FinishDate)
+#: PersonTab.cs
+msgid "By {0}"
+msgstr "{0}前"
+
+#: PersonTab.cs
+msgid "Nothing open."
+msgstr "暂无待了结。"
+
+#. Column title
+#: PersonTab.cs
+msgid "Requests and promises"
+msgstr "请求与承诺"
+
+#. Column title
+#: PersonTab.cs
+msgid "Contract wishes"
+msgstr "合同愿望"
+
+#. {0} = day
+#: PersonTab.cs
+msgid "Morale rose after a win on {0}."
+msgstr "{0}获胜后士气上升。"
+
+#. {0} = day
+#: PersonTab.cs
+msgid "Morale fell after a loss on {0}."
+msgstr "{0}失利后士气下降。"
+
+#. {0} = day
+#: PersonTab.cs
+msgid "Morale rose on {0}."
+msgstr "{0}士气上升。"
+
+#. {0} = day
+#: PersonTab.cs
+msgid "Morale fell on {0}."
+msgstr "{0}士气下降。"
+
+#: PersonTab.cs
+msgid "No transfer request."
+msgstr "无转会申请。"
+
+#. {0} = until
+#: PersonTab.cs
+msgid "Wants a transfer after a run of defeats. Until {0}."
+msgstr "连败后希望转会。直到{0}。"
+
+#. {0} = until
+#: PersonTab.cs
+msgid "Wants a transfer after a drop in prestige. Until {0}."
+msgstr "声望下降后希望转会。直到{0}。"
+
+#. {0} = until
+#: PersonTab.cs
+msgid "Wants a transfer after a collapse of morale. Until {0}."
+msgstr "士气崩溃后希望转会。直到{0}。"
+
+#. {0} = until
+#: PersonTab.cs
+msgid "Wants a transfer. Until {0}."
+msgstr "希望转会。直到{0}。"
 
 #. {0} = share
 #: PersonTalks.cs
@@ -7800,6 +9506,88 @@ msgstr "{0}  +{1}  月薪 ${2}"
 #: PersonWindow.cs
 msgid "{0}  ${1} a month"
 msgstr "{0}  月薪 ${1}"
+
+#: PersonWords.cs
+msgid "Player preferences"
+msgstr "选手偏好"
+
+#. Email
+#: PersonWords.cs
+msgid "The latest findings are on the players' Attributes pages."
+msgstr "最新发现在各位选手的“属性”页。"
+
+#: PersonWords.cs
+msgid "Builder"
+msgstr "建设者"
+
+#: PersonWords.cs
+msgid "Competitor"
+msgstr "竞争者"
+
+#: PersonWords.cs
+msgid "Planner"
+msgstr "规划者"
+
+#: PersonWords.cs
+msgid "Explorer"
+msgstr "探索者"
+
+#: PersonWords.cs
+msgid "Guide"
+msgstr "引导者"
+
+#: PersonWords.cs
+msgid "Specialist"
+msgstr "专精者"
+
+#: PersonWords.cs
+msgid "No strong preference found"
+msgstr "未发现明显偏好"
+
+#. {0} = f.By, {1} = Date(f.Day)
+#: PersonWords.cs
+msgid "{0}, as of {1}"
+msgstr "{0}，截至{1}"
+
+#: PersonWords.cs
+msgid "Asks who else plays, and for a release clause."
+msgstr "会问还有谁上场，并要求解约条款。"
+
+#: PersonWords.cs
+msgid "Wants the starting place in writing."
+msgstr "希望书面保证首发位置。"
+
+#: PersonWords.cs
+msgid "Prefers 24 months or more."
+msgstr "偏好24个月或更长。"
+
+#: PersonWords.cs
+msgid "Prefers 18 months or less."
+msgstr "偏好18个月或更短。"
+
+#: PersonWords.cs
+msgid "Takes on roles for others: IGL, academy."
+msgstr "会为别人承担这些角色：指挥、青训营。"
+
+#: PersonWords.cs
+msgid "Keeps to their own role. Leads for 90 days at most."
+msgstr "只守自己的角色。担任指挥最多90天。"
+
+#: PersonWords.cs
+msgid "The ordinary rules apply."
+msgstr "适用常规规则。"
+
+#. Explanation
+#. {0} = SecondLevel
+#: PersonWords.cs
+msgid "A second word needs a psychologist of level {0}."
+msgstr "第二则评语需要{0}级心理师。"
+
+#. Explanation
+#. {0} = Date(Today + WordDays - DaysPerLevel * level)
+#: PersonWords.cs
+msgid "A second word takes until around {0}."
+msgstr "第二则评语大约要到{0}才出来。"
 
 #: PlanBids.cs
 msgid "Payment plans"
@@ -7928,6 +9716,11 @@ msgstr "对方估值"
 #: PlanDeals.cs
 msgid "That is at least the {0} they want in cash."
 msgstr "这不低于对方要求的全款价 {0}。"
+
+#. {0} = Deal.Money(month), {1} = Deal.Money(most)
+#: PlanDeals.cs
+msgid "All plans a month with this one: {0}. You can pay at most {1}."
+msgstr "加上这一份，所有计划每月共{0}。你最多能付{1}。"
 
 #: PlanDeals.cs
 msgid "Cash"
@@ -8313,6 +10106,15 @@ msgid "No promise"
 msgstr "无承诺"
 
 #: PlusPlaces.cs
+msgid "no maps yet"
+msgstr "暂无地图记录"
+
+#. {0} = maps.Played, {1} = maps.Of, {2} = missing
+#: PlusPlaces.cs
+msgid "{0} of {1}, {2} short"
+msgstr "{0}/{1}，缺{2}"
+
+#: PlusPlaces.cs
 msgid "a place in the starting five"
 msgstr "首发五人中的一个位置"
 
@@ -8410,10 +10212,6 @@ msgstr "你从运营预算支付 ${0}。每份合同只能用一次。"
 msgid "That is one month's wage, or what the lower place would have cost for the months left if that is more."
 msgstr "金额为一个月工资；若当初只承诺较低位置时剩余月份需多付的工资更高，则按后者计算。"
 
-#: PlusPlaces.cs
-msgid "The operating budget can't pay this."
-msgstr "运营预算付不起这笔钱。"
-
 #: PlusStars.cs
 msgid "Stars choose their club"
 msgstr "明星选手自选俱乐部"
@@ -8481,6 +10279,11 @@ msgstr "Quality Plus"
 msgid "Settings"
 msgstr "设置"
 
+#. Option in the menu
+#: QualityPlus.cs
+msgid "In this career"
+msgstr "本生涯中"
+
 #. Explanation
 #: QualityPlus.cs
 msgid "Quality Plus changes how a career plays. Choose the parts you want on their own pages."
@@ -8510,6 +10313,40 @@ msgstr "谁会加盟"
 #: QualityPlus.cs
 msgid "A part you switch off rests, and the game's contracts and wages go on. Bonuses already offered or agreed are still paid, and agreed options to buy go on."
 msgstr "关闭的部分会暂停，游戏原有的合同和工资照常进行。已提出或谈妥的奖金仍会支付，已谈妥的买断选项继续有效。"
+
+#. Name of a page in the menu, at most 22 letters
+#: QualityPlus.cs
+msgid "QP World Cup"
+msgstr "QP 世界杯"
+
+#: CupPage.cs QualityPlus.cs
+msgid "Counter-Strike World Cup"
+msgstr "反恐精英世界杯"
+
+#. Explanation
+#: QualityPlus.cs
+msgid "National teams play every other January. Your club keeps its players."
+msgstr "国家队每两年的一月出战。你的俱乐部保留自己的选手。"
+
+#. Option in the menu
+#: CupHome.cs CupPage.cs QualityPlus.cs
+msgid "Nations Masters"
+msgstr "国家大师赛"
+
+#. Explanation under an option
+#: QualityPlus.cs
+msgid "Every year, the eight best countries of the ranking play three days in late November or early December. Needs the World Cup on."
+msgstr "每年十一月下旬或十二月上旬，排名前八的国家打三天。需要开启世界杯。"
+
+#. Option in the menu
+#: QualityPlus.cs
+msgid "Skips don't stop for my national matches"
+msgstr "跳过时不因我的国家队比赛而停下"
+
+#. Explanation under an option
+#: QualityPlus.cs
+msgid "Only about skipping days. With this on, a skip goes past your national team's match days and calculates those matches with your game plan. Continue always stops for them. Counts for the World Cup and the Nations Masters."
+msgstr "仅针对跳过天数。开启后，跳过会越过你的国家队比赛日，并按你的比赛计划计算这些比赛。“继续”始终会停在这些比赛。对世界杯和国家大师赛有效。"
 
 #: QualityPlus.cs
 msgid "Quality Plus is off until you restart the game, because of an error. Changes to extra terms since your last save are lost."
@@ -8588,6 +10425,21 @@ msgstr "从今天起，新合同可以带附加条款。已有的合同保持不
 msgid "Choose the terms you want to offer on the page QP Contracts."
 msgstr "请在“QP 合同”页面选择你想提供的条款。"
 
+#. Explanation
+#: QualityPlus.cs
+msgid "The World Cup runs every other January. Your club keeps its players."
+msgstr "世界杯每两年的一月举行。你的俱乐部保留自己的选手。"
+
+#. Explanation
+#: QualityPlus.cs
+msgid "The World Cup will rest in this career."
+msgstr "本生涯中，世界杯将暂停。"
+
+#. Explanation
+#: QualityPlus.cs
+msgid "This year's Nations Masters will rest. If it is still off when the squads lock or after the last day, it is cancelled. A national job and results are lost then."
+msgstr "今年的国家大师赛将暂停。若阵容锁定时或最后一天之后它仍然关闭，本届取消。国家队工作和成绩到时都会丢失。"
+
 #. Button, at most 28 letters
 #: QualityPlus.cs
 msgid "Switch on"
@@ -8597,6 +10449,1030 @@ msgstr "开启"
 #: QualityPlus.cs
 msgid "Switch off"
 msgstr "关闭"
+
+#. {0} = cup.Last
+#: CupDuty.cs
+msgid "Nations Masters until {0}"
+msgstr "国家大师赛至{0}"
+
+#: CupDuty.cs
+msgid "On national duty until 8 January"
+msgstr "国家队任务至1月8日"
+
+#. {0} = (one.First - today).Days
+#: CupLists.cs
+msgid "Starts in 1 day"
+msgid_plural "Starts in {0} days"
+msgstr[0] "{0} 天后开始"
+
+#: CupLive.cs
+msgid "The career or World Cup could not be saved. Check the save folder and try again."
+msgstr "生涯或世界杯未能保存。请检查存档文件夹后再试。"
+
+#: CupLive.cs
+msgid "The match can't start now. You can still calculate the result."
+msgstr "比赛现在无法开始。你仍可以计算结果。"
+
+#: CupLive.cs
+msgid "The match has no result. You can play it again or calculate the result."
+msgstr "这场比赛没有结果。你可以再打一次，或计算结果。"
+
+#: CupLive.cs
+msgid "Saving is blocked because World Cup match data remains. Retry cleanup or restore a career backup from before the match."
+msgstr "世界杯比赛数据还在，因此无法存档。请重试清理，或恢复比赛前的生涯备份。"
+
+#: CupLive.cs
+msgid "Retry"
+msgstr "重试"
+
+#. Button, at most 28 letters
+#: CupMail.cs International.cs
+msgid "International"
+msgstr "国际"
+
+#: CupMail.cs
+msgid "Reach the semi-finals"
+msgstr "晋级半决赛"
+
+#: CupMail.cs
+msgid "Reach the quarter-finals"
+msgstr "晋级四分之一决赛"
+
+#: CupMail.cs
+msgid "Win a map"
+msgstr "赢一张地图"
+
+#: CupMail.cs
+msgid "Win a group match"
+msgstr "赢一场小组赛"
+
+#. {0} = name, {1} = cup.First, {2} = cup.Last
+#: CupMail.cs
+msgid "Will you coach {0} at the Nations Masters from {1} to {2}?"
+msgstr "你愿意在{1}至{2}的国家大师赛中执教{0}吗？"
+
+#. {0} = name, {1} = cup.Year
+#: CupMail.cs
+msgid "Will you coach {0} at the World Cup from 2 to 8 January {1}?"
+msgstr "你愿意在{1}年1月2日至8日的世界杯中执教{0}吗？"
+
+#. {0} = cup.Lock
+#: CupMail.cs
+msgid "You keep your club job. There is no pay. Please reply before {0}."
+msgstr "你仍保留俱乐部的工作。没有报酬。请在{0}之前回复。"
+
+#: CupMail.cs
+msgid "You keep your club job. There is no pay. Please reply before 2 January."
+msgstr "你仍保留俱乐部的工作。没有报酬。请在1月2日之前回复。"
+
+#. {0} = name, {1} = cup.Year
+#: CupMail.cs
+msgid "{0} won the {1} Nations Masters."
+msgstr "{0}夺得{1}年国家大师赛冠军。"
+
+#. {0} = name, {1} = cup.Year
+#: CupMail.cs
+msgid "{0} won the {1} World Cup."
+msgstr "{0}夺得{1}年世界杯冠军。"
+
+#. {0} = cup.Year
+#: CupMail.cs
+msgid "{0} Nations Masters cancelled"
+msgstr "{0}年国家大师赛取消"
+
+#. {0} = cup.Year
+#: CupMail.cs
+msgid "{0} World Cup cancelled"
+msgstr "{0}年世界杯取消"
+
+#. {0} = cup.DateOf(day)
+#: CupMail.cs
+msgid "Nations Masters, {0}"
+msgstr "国家大师赛，{0}"
+
+#. {0} = cup.DateOf(day)
+#: CupMail.cs
+msgid "World Cup, {0}"
+msgstr "世界杯，{0}"
+
+#. {0} = names
+#: CupMail.cs
+msgid "Today's Nations Masters winners were {0}."
+msgstr "今天国家大师赛的胜方是{0}。"
+
+#. {0} = names
+#: CupMail.cs
+msgid "Today's World Cup winners were {0}."
+msgstr "今天世界杯的胜方是{0}。"
+
+#: CupMail.cs
+msgid "The squads are locked."
+msgstr "阵容已锁定。"
+
+#: CupMail.cs CupOverview.cs
+msgid "Day off"
+msgstr "休息日"
+
+#. {0} = name
+#: CupMail.cs
+msgid "Nations Masters offer from {0}"
+msgstr "来自{0}的国家大师赛邀请"
+
+#. {0} = name
+#: CupMail.cs
+msgid "World Cup offer from {0}"
+msgstr "来自{0}的世界杯邀请"
+
+#. {0} = Goal(cup.Goal)
+#. {0} = CupMail.Goal(cup.Goal)
+#: CupMail.cs CupMatchDay.cs International.cs
+msgid "Target: {0}."
+msgstr "目标：{0}。"
+
+#. {0} = string.Join(", ", team.Five.Select(p => NickOf(p.Id)))
+#: CupMail.cs
+msgid "Provisional five: {0}."
+msgstr "暂定五人：{0}。"
+
+#. {0} = name
+#: CupMail.cs International.cs
+msgid "{0} Esports Federation"
+msgstr "{0}电子竞技联合会"
+
+#: CupMail.cs CupTournaments.cs International.cs
+msgid "National teams"
+msgstr "国家队"
+
+#. {0} = NameOf(final.One), {1} = CupOverview.ScoreOf(final), {2} = NameOf(final.Two)
+#: CupMail.cs
+msgid "Final: {0} {1} {2}."
+msgstr "决赛：{0} {1} {2}。"
+
+#. {0} = NickOf(cup.Mvp)
+#. {0} = NickOf(map.Mvp)
+#: CupMail.cs CupMatch.cs CupOverview.cs CupRanking.cs
+msgid "MVP: {0}"
+msgstr "MVP：{0}"
+
+#. {0} = NameOf(g.One.Country), {1} = NameOf(g.Two.Country)
+#: CupMail.cs
+msgid "{0} v {1}"
+msgstr "{0}对{1}"
+
+#. {0} = string.Join(", ", pairs)
+#: CupMail.cs
+msgid "Tomorrow's quarter-finals: {0}."
+msgstr "明日四分之一决赛：{0}。"
+
+#. {0} = lost
+#: CupMail.cs
+msgid "Out: {0}."
+msgstr "出局：{0}。"
+
+#. {0} = NickOf(best.Id), {1} = NameOf(best.Country), {2} = best.Rating
+#: CupMail.cs
+msgid "Star: {0} ({1}), rating {2}."
+msgstr "明星：{0}（{1}），评分 {2}。"
+
+#. {0} = NickOf(p.Id), {1} = p.Kills, {2} = p.Deaths, {3} = p.Rating
+#: CupMail.cs
+msgid "{0} {1}/{2}, rating {3}"
+msgstr "{0} {1}/{2}，评分 {3}"
+
+#. {0} = string.Join(" · ", ours)
+#: CupMail.cs
+msgid "Your club: {0}."
+msgstr "你的俱乐部：{0}。"
+
+#. {0} = friends
+#. {0} = string.Join(", ", friends)
+#: CupMail.cs WorldCup.cs
+msgid "Playing together helped {0}."
+msgstr "一起出战帮助了{0}。"
+
+#. {0} = CupPage.NameOf(match.Loser)
+#: CupMatch.cs
+msgid "{0} left the match and lost the whole series with a technical loss."
+msgstr "{0}退出了比赛，整个系列赛被判技术性告负。"
+
+#: CupMatch.cs
+msgid "No map was played. A country that can't field five players loses, and if neither can, the higher seed goes through."
+msgstr "没有进行任何地图。凑不齐五名选手的国家判负；若双方都凑不齐，种子更高的一方出线。"
+
+#: CupMatch.cs
+msgid "These figures are for the whole Nations Masters. Those of single maps are only kept until it is over."
+msgstr "这些是整届国家大师赛的数据。单张地图的数据只保留到赛事结束。"
+
+#: CupMatch.cs
+msgid "These figures are for the whole World Cup. Those of single maps are only kept until it is over."
+msgstr "这些是整届世界杯的数据。单张地图的数据只保留到赛事结束。"
+
+#: CupMatch.cs TacticResults.cs
+msgid "All maps"
+msgstr "所有地图"
+
+#: CupMatch.cs
+msgid "K–D"
+msgstr "K–D"
+
+#: CupMatch.cs
+msgid "Assists"
+msgstr "助攻"
+
+#: CupMatchDay.cs CupPopup.cs
+msgid "One map"
+msgstr "一张地图"
+
+#: CupMatchDay.cs CupPopup.cs
+msgid "Best of three"
+msgstr "三局两胜"
+
+#: CupMatchDay.cs International.cs
+msgid "Offer declined."
+msgstr "邀请已拒绝。"
+
+#. Button, at most 28 letters
+#: CupMatchDay.cs CupPopup.cs
+msgid "Watch and coach"
+msgstr "观看并执教"
+
+#. Button, at most 28 letters
+#: CupMatchDay.cs CupPopup.cs
+msgid "Calculate the result"
+msgstr "计算结果"
+
+#: CupMatchDay.cs International.cs
+msgid "You have no national match coming up."
+msgstr "你没有即将到来的国家队比赛。"
+
+#. {0} = NameOf(cup.Coach), {1} = cup.Lock
+#: CupMatchDay.cs
+msgid "You coach {0}. The squads lock on {1}."
+msgstr "你执教{0}。阵容于{1}锁定。"
+
+#: CupMatchDay.cs
+msgid "Your Nations Masters is over."
+msgstr "你的国家大师赛已结束。"
+
+#. {0} = NameOf(cup.Coach)
+#: CupMatchDay.cs
+msgid "You coach {0}. The draw is on 2 January."
+msgstr "你执教{0}。1月2日抽签。"
+
+#: CupMatchDay.cs
+msgid "Your World Cup is over."
+msgstr "你的世界杯已结束。"
+
+#: CupMatchDay.cs CupPage.cs CupPopup.cs International.cs WorldCup.cs
+msgid "Match day"
+msgstr "比赛日"
+
+#: CupMatchDay.cs
+msgid "Map training at squad lock"
+msgstr "阵容锁定时的地图练习"
+
+#: CupMatchDay.cs
+msgid "National team game plan"
+msgstr "国家队比赛计划"
+
+#: CupMatchDay.cs
+msgid "Your club's tactics stay as they are."
+msgstr "你的俱乐部战术保持原样。"
+
+#: CupMatchDay.cs ScoutWishes.cs
+msgid "In-game leader"
+msgstr "指挥"
+
+#: CupMatchDay.cs
+msgid "Automatic"
+msgstr "自动"
+
+#: CupMatchDay.cs
+msgid "Map bans"
+msgstr "地图禁用"
+
+#: CupMatchDay.cs
+msgid "Map picks"
+msgstr "地图选择"
+
+#: CupMatchDay.cs
+msgid "Balanced"
+msgstr "均衡"
+
+#: CupMatchDay.cs
+msgid "Cautious"
+msgstr "谨慎"
+
+#: CupMatchDay.cs
+msgid "Aggressive"
+msgstr "激进"
+
+#: CupMatchDay.cs
+msgid "Watch one match. The others are calculated when it ends."
+msgstr "观看一场比赛。该场结束时，其余比赛会计算结果。"
+
+#. Button, at most 28 letters
+#: CupMatchDay.cs
+msgid "Watch"
+msgstr "观看"
+
+#. Button, at most 28 letters
+#: CupMatchDay.cs
+msgid "Calculate all results"
+msgstr "计算全部结果"
+
+#. {0} = year
+#: CupOverview.cs
+msgid "2–8 January {0}     /     Every two years     /     No prize money"
+msgstr "{0}年1月2–8日     /     每两年     /     无奖金"
+
+#. {0} = cup.First, {1} = cup.Last
+#: CupOverview.cs
+msgid "{0} to {1}     /     Every year     /     No prize money"
+msgstr "{0}至{1}     /     每年     /     无奖金"
+
+#. {0} = year
+#: CupOverview.cs
+msgid "Late November or early December {0}     /     Every year     /     No prize money"
+msgstr "{0}年11月下旬或12月上旬     /     每年     /     无奖金"
+
+#. {0} = cup.Year
+#: CupOverview.cs
+msgid "The {0} Nations Masters is cancelled. Fewer than eight countries could field five players."
+msgstr "{0}年国家大师赛取消。能凑齐五名选手的国家不足八个。"
+
+#. {0} = cup.Year
+#: CupOverview.cs
+msgid "There was no {0} Nations Masters, because the club tournaments left no three free days in late November or early December."
+msgstr "没有{0}年国家大师赛，因为俱乐部赛事在11月下旬或12月上旬没有空出三天。"
+
+#. {0} = cup.Year
+#: CupOverview.cs
+msgid "There was no {0} Nations Masters, because the club tournaments had no dates yet."
+msgstr "没有{0}年国家大师赛，因为俱乐部赛事还没有日期。"
+
+#. {0} = cup.Year
+#: CupOverview.cs
+msgid "There was no {0} Nations Masters. It was off when the squads locked, or it couldn't be finished."
+msgstr "没有{0}年国家大师赛。阵容锁定时未开启，或未能完成。"
+
+#. {0} = cup.Year
+#: CupOverview.cs
+msgid "The {0} World Cup is cancelled. Fewer than 16 countries could field five players."
+msgstr "{0}年世界杯取消。能凑齐五名选手的国家不足 16 个。"
+
+#. {0} = cup.Year
+#: CupOverview.cs
+msgid "There was no {0} World Cup, because a club tournament needed the same days."
+msgstr "没有{0}年世界杯，因为有俱乐部赛事需要同样的日期。"
+
+#. {0} = cup.Year
+#: CupOverview.cs
+msgid "There was no {0} World Cup, because the club tournaments had no dates yet."
+msgstr "没有{0}年世界杯，因为俱乐部赛事还没有日期。"
+
+#. {0} = cup.Year
+#: CupOverview.cs
+msgid "There was no {0} World Cup. It was off on 2 January, or it couldn't be finished."
+msgstr "没有{0}年世界杯。1月2日时未开启，或未能完成。"
+
+#: CupOverview.cs
+msgid "In the Nations Masters as of today"
+msgstr "今日可参加国家大师赛的国家"
+
+#: CupOverview.cs
+msgid "In the World Cup as of today"
+msgstr "今日可参加世界杯的国家"
+
+#: CupOverview.cs CupRanking.cs CupSquadTab.cs International.cs
+msgid "No country can field five players."
+msgstr "没有国家能凑齐五名选手。"
+
+#. {0} = teams.Count
+#: CupOverview.cs
+msgid "Only {0} countries can field five players now. The Nations Masters needs eight."
+msgstr "目前只有{0}个国家能凑齐五名选手。国家大师赛需要八个。"
+
+#: CupOverview.cs
+msgid "Transfers, ratings and injuries can still change this. The squads lock the day before the first match."
+msgstr "转会、评分和伤病仍可能改变这一点。阵容在首场比赛前一天锁定。"
+
+#. {0} = teams.Count
+#: CupOverview.cs
+msgid "Only {0} countries can field five players now. The World Cup needs 16."
+msgstr "目前只有{0}个国家能凑齐五名选手。世界杯需要 16 个。"
+
+#: CupOverview.cs
+msgid "Transfers, ratings and injuries can still change this. The squads lock on 2 January."
+msgstr "转会、评分和伤病仍可能改变这一点。阵容于1月2日锁定。"
+
+#: CupOverview.cs
+msgid "What happens when"
+msgstr "时间安排"
+
+#: CupOverview.cs
+msgid "1 November"
+msgstr "11月1日"
+
+#: CupOverview.cs
+msgid "The dates are set and job offers go out"
+msgstr "确定日期，并发出执教邀请"
+
+#: CupOverview.cs
+msgid "Day before"
+msgstr "前一天"
+
+#: CupOverview.cs
+msgid "Squads lock"
+msgstr "阵容锁定"
+
+#: CupOverview.cs
+msgid "First day"
+msgstr "第一天"
+
+#: CupOverview.cs
+msgid "Quarter-finals, best of three"
+msgstr "四分之一决赛，三局两胜"
+
+#: CupOverview.cs
+msgid "Second day"
+msgstr "第二天"
+
+#: CupOverview.cs
+msgid "Semi-finals, best of three"
+msgstr "半决赛，三局两胜"
+
+#: CupOverview.cs
+msgid "Third day"
+msgstr "第三天"
+
+#: CupOverview.cs
+msgid "Final, best of three"
+msgstr "决赛，三局两胜"
+
+#: CupOverview.cs
+msgid "Squads lock and the groups are drawn"
+msgstr "阵容锁定，并抽取小组。"
+
+#: CupOverview.cs
+msgid "2–4 January"
+msgstr "1月2–4日"
+
+#: CupOverview.cs
+msgid "Group stage, one map a match"
+msgstr "小组赛，每场一张地图"
+
+#: CupOverview.cs
+msgid "Knockout stage"
+msgstr "淘汰赛"
+
+#. {0} = GroupName(p.Item1)
+#: CupOverview.cs
+msgid "1st in {0}"
+msgstr "{0}第一"
+
+#. {0} = GroupName(p.Item2)
+#: CupOverview.cs
+msgid "2nd in {0}"
+msgstr "{0}第二"
+
+#: CupOverview.cs
+msgid "Quarter-final winner"
+msgstr "四分之一决赛胜方"
+
+#: CupOverview.cs
+msgid "Semi-final winner"
+msgstr "半决赛胜方"
+
+#. {0} = letter
+#: CupOverview.cs
+msgid "Group {0}"
+msgstr "{0}组"
+
+#: CupOverview.cs
+msgid "Quarter-final"
+msgstr "四分之一决赛"
+
+#: CupOverview.cs
+msgid "Semi-final"
+msgstr "半决赛"
+
+#: CupOverview.cs CupTournaments.cs
+msgid "Final"
+msgstr "决赛"
+
+#: CupOverview.cs
+msgid "W"
+msgstr "胜"
+
+#: CupOverview.cs
+msgid "L"
+msgstr "负"
+
+#. {0} = date, {1} = NameOf(one.Country), {2} = NameOf(two.Country)
+#: CupOverview.cs
+msgid "{0}: {1} against {2}. Click for the figures."
+msgstr "{0}：{1}对阵{2}。点击查看数据。"
+
+#. {0} = date, {1} = NameOf(one.Country), {2} = NameOf(two.Country)
+#: CupOverview.cs
+msgid "{0}: {1} against {2}"
+msgstr "{0}：{1}对{2}"
+
+#: CupOverview.cs
+msgid "No match"
+msgstr "无比赛"
+
+#: CupOverview.cs CupRanking.cs
+msgid "Quarter-finals"
+msgstr "四分之一决赛"
+
+#: CupOverview.cs CupRanking.cs
+msgid "Semi-finals"
+msgstr "半决赛"
+
+#: CupOverview.cs
+msgid "Through"
+msgstr "出线"
+
+#: CupOverview.cs
+msgid "Nations Masters champions"
+msgstr "国家大师赛冠军"
+
+#: CupOverview.cs
+msgid "World champions"
+msgstr "世界冠军"
+
+#. Explanation
+#: CupPage.cs International.cs
+msgid "There is no World Cup in this career now. You can switch it on in the settings of Quality Plus."
+msgstr "本生涯目前没有世界杯。你可以在 Quality Plus 的设置中开启。"
+
+#: CupPage.cs StatisticsPage.cs TeamPage.cs TrainingPage.cs
+msgid "Overview"
+msgstr "概览"
+
+#: CupPage.cs CupRoad.cs
+msgid "Road to the Cup"
+msgstr "世界杯之路"
+
+#: CupPage.cs
+msgid "Ranking and history"
+msgstr "排名与历史"
+
+#: CupPage.cs
+msgid "Unknown player"
+msgstr "未知选手"
+
+#. {0} = NameOf(cup.Coach)
+#: CupPopup.cs
+msgid "{0} plays in the Nations Masters today."
+msgstr "{0}今天参加国家大师赛。"
+
+#. {0} = NameOf(cup.Coach)
+#: CupPopup.cs
+msgid "{0} plays in the World Cup today."
+msgstr "{0}今天参加世界杯。"
+
+#: CupPopup.cs
+msgid "No earlier matches at this event."
+msgstr "本赛事没有更早的比赛。"
+
+#: CupRanking.cs
+msgid "International ranking"
+msgstr "国际排名"
+
+#: CupRanking.cs International.cs
+msgid "As of today"
+msgstr "截至今天"
+
+#. {0} = next.Year
+#: CupRanking.cs
+msgid "Before the {0} Nations Masters"
+msgstr "{0}年国家大师赛之前"
+
+#. {0} = next.Year
+#: CupRanking.cs
+msgid "Before the {0} World Cup"
+msgstr "{0}年世界杯之前"
+
+#: CupRanking.cs
+msgid "Past winners"
+msgstr "历届冠军"
+
+#: CupRanking.cs
+msgid "Your record as national manager"
+msgstr "你的国家队执教战绩"
+
+#: CupRanking.cs International.cs
+msgid "Pos."
+msgstr "名次"
+
+#: CupRanking.cs International.cs
+msgid "Last World Cup"
+msgstr "上届世界杯"
+
+#: CupRanking.cs
+msgid "Last Masters"
+msgstr "上届国家大师赛"
+
+#: CupRanking.cs
+msgid "Winners"
+msgstr "冠军"
+
+#: CupRanking.cs
+msgid "Runners-up"
+msgstr "亚军"
+
+#: CupRanking.cs
+msgid "Group stage"
+msgstr "小组赛"
+
+#: CupRanking.cs
+msgid "Nothing has been played yet."
+msgstr "尚未进行任何比赛。"
+
+#: CupRanking.cs International.cs
+msgid "There hasn't been a World Cup yet."
+msgstr "还没有过世界杯。"
+
+#: CupRanking.cs
+msgid "Masters"
+msgstr "国家大师赛"
+
+#: CupRanking.cs
+msgid "Not played"
+msgstr "未参赛"
+
+#. {0} = NickOf(cup.Mvp), {1} = figures.Rating
+#: CupRanking.cs
+msgid "MVP: {0}, rating {1}"
+msgstr "MVP：{0}，评分{1}"
+
+#. {0} = NameOfPlace(Reached(best, best.Coach)), {1} = NameOf(best.Coach), {2} = best.Year
+#: CupRanking.cs
+msgid "{0}, {1}, Masters {2}"
+msgstr "{0}，{1}，{2}年大师赛"
+
+#: CupRanking.cs
+msgid "World Cups / Masters coached"
+msgstr "执教的世界杯/国家大师赛"
+
+#: CupRanking.cs
+msgid "World Cups coached"
+msgstr "执教的世界杯"
+
+#: CupRanking.cs International.cs
+msgid "Best result"
+msgstr "最佳成绩"
+
+#: CupRanking.cs
+msgid "Matches won and lost"
+msgstr "胜场与负场"
+
+#: CupRanking.cs
+msgid "Targets met"
+msgstr "已达成目标"
+
+#: CupRanking.cs
+msgid "You coach now"
+msgstr "你正在执教"
+
+#: CupRanking.cs CupRoad.cs
+msgid "No country"
+msgstr "无国家"
+
+#: CupRanking.cs
+msgid "Next World Cup"
+msgstr "下届世界杯"
+
+#. {0} = YearOf(CupEvent.WorldCup)
+#: CupRanking.cs
+msgid "2–8 January {0}"
+msgstr "{0}年1月2–8日"
+
+#: CupRanking.cs
+msgid "Next Nations Masters"
+msgstr "下届国家大师赛"
+
+#. {0} = YearOf(CupEvent.Masters)
+#: CupRanking.cs
+msgid "End of {0}"
+msgstr "{0}年末"
+
+#: CupRoad.cs
+msgid "Road to the Masters"
+msgstr "国家大师赛之路"
+
+#: CupRoad.cs
+msgid "The squads are locked. Countries outside the Masters are as of today."
+msgstr "阵容已锁定。未参加国家大师赛的国家按今天的情况显示。"
+
+#: CupRoad.cs
+msgid "The squads are locked. Countries outside the Cup are as of today."
+msgstr "阵容已锁定。未参加世界杯的国家按今天的情况显示。"
+
+#: CupRoad.cs
+msgid "As of today. The dates are set on 1 November."
+msgstr "截至今天。日期于11月1日确定。"
+
+#. {0} = on
+#: CupRoad.cs
+msgid "As of today. The squads lock on {0}."
+msgstr "截至今天。阵容于{0}锁定。"
+
+#: CupRoad.cs
+msgid "The best eight of the ranking that can field five get in. Results count in full for two years and fade over the next four. If points are equal, the stronger five is ahead."
+msgstr "排名中能凑齐五名选手的前八名入围。成绩在两年内全额计分，此后四年逐渐衰减。排名积分相同，则更强的五人组在前。"
+
+#: CupRoad.cs
+msgid "The eight strongest fives get in, because no country has ranking points yet."
+msgstr "最强的八个五人组入围，因为还没有国家有排名积分。"
+
+#: CupRoad.cs
+msgid "The 16 strongest fives get in, and ranking points decide the seeds. Results count in full for two years and fade over the next four. If points are equal, the stronger five is ahead."
+msgstr "最强的16个五人组入围，排名积分决定种子。成绩在两年内全额计分，此后四年逐渐衰减。排名积分相同，则更强的五人组在前。"
+
+#: CupRoad.cs
+msgid "The 16 strongest fives get in. No country has ranking points yet, so their strength also decides the seeds."
+msgstr "最强的16个五人组入围。还没有国家有排名积分，因此实力也决定种子。"
+
+#: CupRoad.cs
+msgid "Seed"
+msgstr "种子"
+
+#: CupRoad.cs
+msgid "Can field five"
+msgstr "能凑齐五名选手"
+
+#: CupRoad.cs
+msgid "Five together"
+msgstr "五人凑齐"
+
+#: CupRoad.cs
+msgid "Not among the best eight"
+msgstr "不在最强八队"
+
+#: CupRoad.cs
+msgid "Not among the 16 strongest"
+msgstr "不在最强十六队"
+
+#: CupRoad.cs
+msgid "One player short"
+msgstr "少一名选手"
+
+#: CupRoad.cs
+msgid "Two or more short"
+msgstr "少两名或更多"
+
+#: CupRoad.cs
+msgid "Too many from one club"
+msgstr "同一俱乐部人数过多"
+
+#. {0} = can, {1} = away
+#: CupRoad.cs
+msgid "{0} can play, 1 is injured or ill"
+msgid_plural "{0} can play, {1} are injured or ill"
+msgstr[0] "{0}人可上场，{1}人受伤或生病"
+
+#. {0} = can
+#: CupRoad.cs
+msgid "1 can play"
+msgid_plural "{0} can play"
+msgstr[0] "{0}人可上场"
+
+#: CupSquadTab.cs
+msgid "Nations Masters squad"
+msgstr "国家大师赛阵容"
+
+#: CupSquadTab.cs
+msgid "World Cup squad"
+msgstr "世界杯阵容"
+
+#. {0} = year
+#: CupSquadTab.cs
+msgid "Locked for the {0} Nations Masters     /     Up to three players per club"
+msgstr "已锁定参加{0}年国家大师赛     /     每家俱乐部最多三名选手"
+
+#. {0} = year
+#: CupSquadTab.cs
+msgid "Locked for the {0} World Cup     /     Up to three players per club"
+msgstr "已锁定参加{0}年世界杯     /     每家俱乐部最多三名选手"
+
+#: CupSquadTab.cs
+msgid "As of today     /     Up to three players per club"
+msgstr "截至今天     /     每家俱乐部最多三名选手"
+
+#. {0} = RankedOn(ev)
+#: CupSquadTab.cs
+msgid "Provisional until {0}     /     Up to three players per club"
+msgstr "临时阵容至{0}     /     每家俱乐部最多三名选手"
+
+#: CupSquadTab.cs
+msgid "Ability"
+msgstr "能力"
+
+#. {0} = NameOf(team.Country)
+#: CupSquadTab.cs
+msgid "{0} can't field five players now."
+msgstr "{0}现在派不出五名选手。"
+
+#: CupSquadTab.cs
+msgid "Rivals won't share a team. Choose who stays, or the stronger five plays."
+msgstr "冤家不愿同队。请选择谁留下，否则由更强的五人出战。"
+
+#: CupSquadTab.cs
+msgid "Friends play better together. Rivals won't share a team."
+msgstr "朋友一起打得更好。冤家不愿同队。"
+
+#: CupSquadTab.cs
+msgid "No other players available."
+msgstr "没有其他可派选手。"
+
+#. Button, at most 28 letters
+#: CupSquadTab.cs
+msgid "Swap"
+msgstr "调换"
+
+#. {0} = NickOf(player.Id), {1} = NickOf(player.Rival)
+#: CupSquadTab.cs
+msgid "{0} plays, and {1} stays out"
+msgstr "{0}出战，{1}不上场"
+
+#: CupSquadTab.cs
+msgid "Would be the fourth from one club"
+msgstr "会成为同俱乐部的第四人"
+
+#. {0} = NickOf(player.Rival)
+#: CupSquadTab.cs
+msgid "Won't play with {0}"
+msgstr "不与{0}同队"
+
+#: CupSquadTab.cs
+msgid "Injured or ill"
+msgstr "受伤或生病"
+
+#: CupSquadTab.cs
+msgid "Doesn't want to play this time"
+msgstr "这次不愿出战"
+
+#: CupSquadTab.cs
+msgid "There aren't five who can play together"
+msgstr "没有五个能一起上场的人"
+
+#. {0} = NickOf(keep)
+#: CupSquadTab.cs
+msgid "Out because you chose {0}"
+msgstr "因你选了{0}而出局"
+
+#: CupSquadTab.cs
+msgid "Rated the same as the last of the five"
+msgstr "评分与五人中最后一名相同"
+
+#: CupSquadTab.cs
+msgid "Rated the same, but two friends go first"
+msgstr "评分相同，但两位朋友优先"
+
+#: CupSquadTab.cs
+msgid "Rated lower"
+msgstr "评分更低"
+
+#: CupSquadTab.cs
+msgid "This can't be changed any more."
+msgstr "已经不能再改了。"
+
+#: CupTournaments.cs
+msgid "Nov/Dec"
+msgstr "11/12月"
+
+#: CupTournaments.cs
+msgid "Start"
+msgstr "开始"
+
+#: International.cs
+msgid "Next match"
+msgstr "下一场比赛"
+
+#: International.cs
+msgid "vs"
+msgstr "对阵"
+
+#. {0} = place
+#: International.cs
+msgid "World ranking {0}"
+msgstr "世界排名 {0}"
+
+#: International.cs
+msgid "Your squad"
+msgstr "你的阵容"
+
+#: International.cs
+msgid "Open squad"
+msgstr "打开阵容"
+
+#: International.cs
+msgid "National event"
+msgstr "国家队赛事"
+
+#: International.cs
+msgid "Next national event"
+msgstr "下次国家队赛事"
+
+#: International.cs
+msgid "The dates are set on 1 November."
+msgstr "11月1日确定日期。"
+
+#: International.cs
+msgid "Who takes part"
+msgstr "谁参加"
+
+#: International.cs
+msgid "8 countries, by world ranking"
+msgstr "8个国家，按世界排名"
+
+#: International.cs
+msgid "The 16 strongest fives"
+msgstr "16支最强五人阵容"
+
+#: International.cs
+msgid "You coach no country"
+msgstr "你未执教任何国家"
+
+#: International.cs
+msgid "Offers arrive by mail before an event"
+msgstr "邀请会在赛事开始前通过邮件送达"
+
+#: International.cs
+msgid "Federations can invite you in November for the Nations Masters and in December before a World Cup. You keep your club job."
+msgstr "各协会可在11月邀请你执教国家大师赛，并在世界杯前的12月邀请你执教。你仍保留俱乐部的工作。"
+
+#: International.cs
+msgid "A federation can invite you in December before a World Cup. You keep your club job."
+msgstr "协会可在世界杯前的12月邀请你执教。你仍保留俱乐部的工作。"
+
+#: International.cs
+msgid "National events"
+msgstr "国家队赛事"
+
+#: International.cs
+msgid "Finished"
+msgstr "已结束"
+
+#: International.cs
+msgid "Running"
+msgstr "进行中"
+
+#: International.cs
+msgid "Upcoming"
+msgstr "即将举行"
+
+#. {0} = one.Year
+#: International.cs
+msgid "Nov/Dec {0}"
+msgstr "{0}年11/12月"
+
+#: International.cs
+msgid "8 countries   /   Every year"
+msgstr "8个国家   /   每年"
+
+#: International.cs
+msgid "16 countries   /   Every two years"
+msgstr "16个国家   /   每两年"
+
+#. Button, at most 28 letters
+#: International.cs
+msgid "Details"
+msgstr "详情"
+
+#: International.cs
+msgid "Open full ranking"
+msgstr "打开完整排名"
+
+#: International.cs
+msgid "Past World Cup winners"
+msgstr "历届世界杯冠军"
+
+#: WorldCup.cs
+msgid "World Cup results are missing from this save. The Cup is paused. Restore a career backup with matching results and mail."
+msgstr "此存档缺少世界杯成绩。世界杯已暂停。请恢复一份成绩与邮件都相符的生涯备份。"
+
+#: WorldCup.cs
+msgid "The match could not be played. Try again."
+msgstr "比赛未能进行。请再试一次。"
+
+#: WorldCup.cs
+msgid "Something went wrong with today's national match. Press Continue again to go on without it, or restore a backup."
+msgstr "今天的国家队比赛出了问题。再次按“继续”即可不进行这场比赛并继续下去，或恢复备份。"
+
+#. {0} = cup.Year, {1} = CupBook.Following(cup.Event, Today)
+#: WorldCup.cs
+msgid "The {0} Nations Masters will not go ahead. The next one is in {1}."
+msgstr "{0}年的国家大师赛不会举行。下一届在{1}。"
+
+#. {0} = cup.Year, {1} = CupBook.Next(Today)
+#: WorldCup.cs
+msgid "The {0} World Cup will not go ahead. The next one is in {1}."
+msgstr "{0}年的世界杯不会举行。下一届在{1}。"
 
 #: PreMatchCard.cs
 msgid "Not scouted"
@@ -8613,6 +11489,14 @@ msgstr[0] "共 {0} 张地图"
 msgid "1 more map is not scouted"
 msgid_plural "{0} more maps are not scouted"
 msgstr[0] "另有 {0} 张地图未侦察"
+
+#: Roster.cs
+msgid "In the first team"
+msgstr "在主力队"
+
+#: Roster.cs
+msgid "In the academy"
+msgstr "在青训营"
 
 #. Explanation
 #: Roster.cs
@@ -8654,6 +11538,12 @@ msgstr "显示全部 {0} 人"
 msgid "A bar that fades out has a start or end that isn't known or was before the career, and a paler bar comes from the monthly line-ups, so it is only right to the month."
 msgstr "条形一端渐隐，表示该端的日期未知或早于生涯开始时间。浅色条形来自每月阵容记录，时间只精确到月。"
 
+#. Explanation
+#. {0} = since
+#: Roster.cs
+msgid "The game doesn't note moves between a team and its academy. Quality notes them from {0} on."
+msgstr "游戏不记录战队与其青训营之间的调动。Quality从{0}起记录。"
+
 #: Roster.cs
 msgid "From:"
 msgstr "开始："
@@ -8686,15 +11576,26 @@ msgstr "至少 {0}"
 msgid "In the five: {0}"
 msgstr "首发：{0}"
 
-#. {0} = bench
-#: Roster.cs
-msgid "On the bench: {0}"
-msgstr "替补：{0}"
-
 #. {0} = unknown
 #: Roster.cs
 msgid "Not known: {0}"
 msgstr "未知：{0}"
+
+#: Roster.cs
+msgid "Came from the first team"
+msgstr "来自主力队"
+
+#: Roster.cs
+msgid "Came from the academy"
+msgstr "来自青训营"
+
+#: Roster.cs
+msgid "Moved to the first team"
+msgstr "移至主力队"
+
+#: Roster.cs
+msgid "Moved to the academy"
+msgstr "移至青训营"
 
 #. {0} = club
 #: Roster.cs
@@ -8817,10 +11718,6 @@ msgid "Middle East and North Africa (MENA)"
 msgstr "中东和北非（MENA）"
 
 #: ScoutWishes.cs
-msgid "In-game leader"
-msgstr "指挥"
-
-#: ScoutWishes.cs
 msgid "Sniper"
 msgstr "Sniper"
 
@@ -8868,6 +11765,16 @@ msgstr "符合任一所选角色即可。全部关闭表示不限角色。"
 #: ShopShortcuts.cs
 msgid "Shop"
 msgstr "商店"
+
+#. Option in the menu
+#: ShopShortcuts.cs
+msgid "Turn off the shop"
+msgstr "关闭商店"
+
+#. Explanation under an option
+#: ShopShortcuts.cs
+msgid "Nothing to buy and no requests for gear or a better office. Your gear adds nothing while this is on, but you keep all of it."
+msgstr "没有可买的东西，也没有关于装备或更好办公室的请求。开启期间，你的装备不提供任何加成，但你仍全部保留。"
 
 #. Option in the menu
 #: ShopShortcuts.cs
@@ -8949,10 +11856,6 @@ msgstr "线上赛"
 #: StatFilters.cs
 msgid "Automatic ({0})"
 msgstr "自动（{0}）"
-
-#: StatisticsPage.cs TeamPage.cs TrainingPage.cs
-msgid "Overview"
-msgstr "概览"
 
 #. Button, at most 28 letters
 #: StatisticsPage.cs
@@ -9432,10 +12335,6 @@ msgstr "在“策略”下方新增页面，按地图、阵营和对手的购买
 #: TacticResults.cs
 msgid "Still counting rounds."
 msgstr "正在统计回合数。"
-
-#: TacticResults.cs
-msgid "All maps"
-msgstr "所有地图"
 
 #. Explanation
 #: TacticResults.cs
@@ -10889,10 +13788,6 @@ msgstr "技能"
 #: TrainingPlayers.cs
 msgid "Then"
 msgstr "当时"
-
-#: TrainingPlayers.cs
-msgid "Change"
-msgstr "变化"
 
 #. Title of a window
 #: Welcome.cs

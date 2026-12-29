@@ -40,12 +40,12 @@ Not covered: the game's own types, such as `DataTeam`, what a game update breaks
 - `ModMenu`: everything
 - `MenuPage` rows: `Header`, `Note`, `Line`, `Choice`, `EnumChoice`, `Toggle`, `Slider`, `Text`, `Key`, `Button` and `OnlyIf`
 - `MenuPage`, the rest: `SubPage`, `Group`, `Clear`, `Resets`, `Status`, `OnChanged` and `OnClosed`
-- `Messages.Show`, `Hotkeys.Register` and `ScreenButtons.Add`
+- `Messages.Show`, except the form with a check, `Hotkeys.Register` and `ScreenButtons.Add`
 - `GamePages`: `Names`, `IsOpen`, `Open`, `OpenPlayer`, `OpenStaff`, `OpenTeam` and `OpenTournament`
 - `Look.Style` and `MenuStyle`, for reading which style is on
 
 **[Prompts and days](prompts)**
-- `Chats`, `ChatQuestion` and `ChatReply`: everything
+- `Chats`, `ChatQuestion` and `ChatReply`: everything except `Chats.Waiting`
 - `Emails` and `EmailReply`: everything
 - `Offers`, `PendingOffer`, `OfferKind` and `OfferReply`: everything except what is listed for `Offers` under [only there for Quality](#only-there-for-quality)
 - `Invitations`, `Invitation` and `InviteReply`: everything except `BothTeamsMayEnter`
@@ -74,7 +74,7 @@ Not covered: the game's own types, such as `DataTeam`, what a game update breaks
 - `Ratings.InTournaments`
 - `TeamStats`: everything
 - `Rankings`: `History` and `Preview`, with `RankingMonth` and `Outlook`
-- `HomePanels`, `HomeColumn` and `MatchPanels`: everything except `HomePanels.AddInsteadOfOrganization`, `HomePanels.AddRankingTab`, `HomePanels.Arrange`, `HomePanels.DrawFinal`, `HomePanels.Edit`, `HomePanels.CanEdit`, `HomePanels.Placed`, `HomePanels.Scrolls`, `HomePanels.RefreshOnce` and what has a `HomeSize`
+- `HomePanels`, `HomeColumn` and `MatchPanels`: everything except `HomePanels.AddInsteadOfOrganization`, `HomePanels.AddRankingTab`, `HomePanels.AddResults`, `HomePanels.Arrange`, `HomePanels.DrawFinal`, `HomePanels.Edit`, `HomePanels.CanEdit`, `HomePanels.Placed`, `HomePanels.Scrolls`, `HomePanels.RefreshOnce`, `MatchPanels.ShowsOdds` and what has a `HomeSize`
 - `Panel`: `Table`, `Row`, `Numbers`, `Bars`, `Graph`, `Note`, `Button` and `Space`
 - `Column`, `Tone` and `Cell`: everything except `Cell.Number`, `Cell.Below`, `Cell.Ink`, `Cell.Flag`, `Cell.TournamentLogo`, `Cell.Honour` and `Cell.Portrait`
 
@@ -83,8 +83,10 @@ Not covered: the game's own types, such as `DataTeam`, what a game update breaks
 These are new, or Quality doesn't use them itself, so they are less proven. You can use them, but expect to adjust your mod.
 
 - **Pages of your own:** `ModPages` and `ModPage`
-- **[The game's own parts](native):** `NativeUi`, `PageButtons` and `ButtonColor`, with `NativePart`, `NativeButton`, `NativeText`, `NativeControl`, `NativeTable`, `TableOptions`, `NativePages`, `NativeScroll` and `NativeWindow`. Newest are `NativeUi.Say`, `Answer` and `RoundFace`, and before them `Tick`, `Face`, `Portrait`, `SkillMark`, `Lock` and `MapPicture`, `NativeTable.EmptyRow`, `TableOptions.TitleHeight` and `ButtonColor.Grey`
+- **[The game's own parts](native):** `NativeUi`, `PageButtons` and `ButtonColor`, with `NativePart`, `NativeButton`, `NativeText`, `NativeControl`, `NativeTable`, `TableOptions`, `NativePages`, `NativeScroll` and `NativeWindow`. Newest are `NativeUi.ContractBox` with `ContractLine` and `ContractIcon`, before it `NativeUi.Say`, `Answer` and `RoundFace`, and before them `Tick`, `Face`, `Portrait`, `SkillMark`, `Lock` and `MapPicture`, `NativeTable.EmptyRow`, `TableOptions.TitleHeight` and `ButtonColor.Grey`
+- **[Lines on the Continue tooltip](prompts#say-why-continue-is-greyed-out):** `ContinueTooltip`, and `Chats.Waiting`
 - **Past seasons:** `Seasons`, `PlayerSeason`, `Rankings.LongHistory`, `Rankings.LineUps` and `RankingMonth.IsExact`
+- **Career prize money:** `Seasons.PrizeMoneyOf`, `PlayerPrizeMoney` and the `Panel.Profile` overload with `factsPerRow`
 - **The last days:** `Ratings.InLastDays`
 - **Maps, sides and clutches:** `InDepth`, `PlayerDepth` and `Tally`
 - **Accolades:** `Honours`, `Honour`, `HonourKind` and `Placing`
@@ -94,16 +96,19 @@ These are new, or Quality doesn't use them itself, so they are less proven. You 
 - **[Entries in the menu on a person](menu#the-menu-on-a-player-or-staff-member):** `PersonMenu.Add`
 - **Newer events:** `GameEvents.Left`, `Listed`, `Retired`, `Injured` and `TournamentFinished`, with `Departure`. Newest is `MatchStarting`, which runs once per series in the open career, immediately and sometimes on the day thread
 - **Following contracts:** `GameEvents.IsCareerOpen`, `CanTrackContracts` and `ContractStarted`. This last event runs immediately on the thread that made the signing. Only update your own records there. `CanTrackContracts` only answers whether all of this works in the present game. What it looks at can change in any version.
+- **[A message that goes when it no longer applies](menu#messages-on-screen):** `Messages.Show` with `applies`
 - **Options:** `ModMenu.Page(modId, title, translationsFrom)` for another entry using the same translations, and `MenuPage.ConfirmReset` to ask before a reset
 - **[One player at your academy](career):** `AcademyRules.MayJoin` and `AcademyRules.AskAboutPromises`
+- **The odds in the window before a match:** `MatchPanels.ShowsOdds`
 - **[Calls on a later day](events#do-something-on-a-later-day)** `Later` and `LaterCall`
 - **[Key events on Home](events#add-a-line-to-key-events-on-home)** `KeyEvents.Add`
 - **[Sizes on Home](stats#sizes-on-a-home-that-players-arrange):** `HomePanels.Add` with sizes, `HomePanels.Room` and `HomeSize`
+- **Your own matches in Recent Results on an arranged Home:** `HomePanels.AddResults` with `HomeResult`
 - **[Waiting for a free page](menu#hotkeys-and-screen-buttons):** `GamePages.WhenFree`
 - **Panels in the menu, and newer parts of a window:** `MenuPage.Picture`, `MenuPage.Panel`, `WindowAction`, `StatusWithTone`, `Choices`, `LastButton`, `OnOpened`, and `Toggle` for a value you store yourself
 - **[The scout's report](career#overriding-the-games-decisions):** `ScoutReports.LeftOut`
-- **Newer parts of a panel:** `SortedTable`, `Sorting`, `Cell.Number`, `BarChart`, `Rows`, `CheckRow`, `Buttons`, `Graph` with `GraphPoint`, `StatBars` and `StatLines` with `StatBar`, `Timeline` with `TimelineRow`, `TimelineBar` and `TimelineLegend`, `Profile`, `Trophies`, `Photos`, `Faces`, `Tabs`, `Results` with `MatchResult`, `Dropdown`, `Dropdowns`, `Card`, `Columns`, `Scroll`, `ScrollingTable`, `LongTable` with `LongRow`, `Tiles`, `Versus` with `VersusBar`, `Box`, `DrawIn`, `Cell.Flag`, `Cell.TournamentLogo`, `Cell.Honour`, `Cell.Below` and `Cell.Ink`
-- **[Your own part in a game page](stats#in-place-of-a-part-of-the-games-pages):** `GameParts`, `GamePart` with `Training`, `PlayerAttributes` and `PlayerContract`, `FilledPart` with `AskedFor`, and `GamePages.OpenPlayerStatistics`
+- **Newer parts of a panel:** `SortedTable`, `Sorting`, `Cell.Number`, `BarChart`, `Rows`, `CheckRow`, `Buttons`, `Graph` with `GraphPoint`, `StatBars` and `StatLines` with `StatBar`, `Timeline` with `TimelineRow`, `TimelineBar` and `TimelineLegend` (also their `Other`, for a second colour), `Profile`, `Trophies`, `Photos`, `Faces`, `Tabs`, `Results` with `MatchResult`, `Dropdown`, `Dropdowns`, `Card`, `Columns`, `Scroll`, `ScrollingTable`, `LongTable` with `LongRow`, `Tiles`, `Versus` with `VersusBar`, `Box`, `DrawIn`, `Cell.Flag`, `Cell.TournamentLogo`, `Cell.Honour`, `Cell.Below` and `Cell.Ink`
+- **[Your own part in a game page](stats#in-place-of-a-part-of-the-games-pages):** `GameParts`, `GamePart` with `Training`, `PlayerAttributes`, `PlayerContract` and `PlayerContractBeside`, `FilledPart` with `AskedFor`, and `GamePages.OpenPlayerStatistics`
 - **The search for a new member of staff:** `GamePages.FindStaff`
 - **[Players and teams by time, tier and LAN](stats#players-and-teams-by-time-tier-and-lan):** `Statistics`, `StatsQuestion`, `StatsAnswer`, `PlayerLine`, `TeamLine`, `PlayerEvent`, `EventTiers` and `EventPlace`
 - **[Names in the menu on the left](stats#names-in-the-menu-on-the-left):** `MenuSections`
@@ -113,6 +118,7 @@ These are new, or Quality doesn't use them itself, so they are less proven. You 
 - **[Finding players](career#find-players-the-fair-way)** `PlayerSearch`, `PlayerQuestion`, `PlayersFound`, `FoundPlayer`, `PlayerRoles` and `PlayerOrder`
 - **[Other languages](translations):** `Translations` and `Phrase`
 - **[More for Reset page to put back](menu#rows-that-come-and-go):** `MenuPage.OnReset`
+- **[Turning the shop off](career#overriding-the-games-decisions):** `Shop.TurnedOff` and `Shop.IsOff`
 - **Stepping aside for another mod:** `Conflict`, `MenuPage.OffWhile`, and `OtherMods.HasReplaced` to ask before a hook of your own
 - **Small parts the guides don't cover:** `Training.PlanSize`, `Training.Roles`, `OnlyIf.IsReadable`, `MenuPage.ModId`, `MenuPage.Title`, and `PlayerStats.Of` for one of the game's totals
 

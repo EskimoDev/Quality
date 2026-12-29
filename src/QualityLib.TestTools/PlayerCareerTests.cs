@@ -18,6 +18,8 @@ internal static class PlayerCareerTests
     {
         Tests.BuiltIn("player career: opens from a player's page", Mod, Opens);
         Tests.BuiltIn("player career: every year", Mod, EveryYear);
+        Tests.BuiltIn("player career: tournament prize shares and old season cache", Mod, PrizeShares, fresh: true);
+        Tests.BuiltIn("player career: starting prize figure before any maps", Mod, StartingPrize, fresh: true);
         Tests.BuiltIn("player career: last matches", Mod, LastMatches);
         Tests.BuiltIn("player career: accolades in order", Mod, Accolades);
         Tests.Register("charts: a mark at the average", Mod, Marks);
@@ -115,11 +117,14 @@ internal static class PlayerCareerTests
         var player = GlobalValues.DataTeam.GetMainSquadPlayers().Snapshot().First();
         var team = GlobalValues.DataTeam;
         var first = Seasons.ThisYear - 2;
-        SeasonArchive.Year Year(string stats) => new() { Teams = { team.Id }, Players = { [player.Id] = $"{stats}||0" }, LineUps = new() };
+        SeasonArchive.Year Year(string stats) => new() { Teams = { team.Id }, Players = { [player.Id] = $"{stats}||0" }, LineUps = new(), Prizes = new() };
         var kept = SeasonArchive.Now;
         var (oldFirst, oldYears) = (kept.First, kept.Years);
+        var (start, earnings) = (GlobalValues.StartGameDate, player.CareerEarnings);
         try
         {
+            GlobalValues.StartGameDate = new(new DateTime(first, 1, 1).Ticks);
+            player.CareerEarnings = 0;
             kept.First = first;
             kept.Years = new()
             {
@@ -149,7 +154,123 @@ internal static class PlayerCareerTests
         }
         finally
         {
+            (GlobalValues.StartGameDate, player.CareerEarnings) = (start, earnings);
             (kept.First, kept.Years) = (oldFirst, oldYears);
+            GamePages.Open("home");
+        }
+    }
+
+    private static IEnumerable<Wait> PrizeShares()
+    {
+        var player = GlobalValues.DataTeam.GetMainSquadPlayers().Snapshot().First();
+        var year = Seasons.ThisYear - 1;
+        var oldTeam = DataTeams.ERSTable().Snapshot().First(team => team.Id != player.TeamId).Id;
+        var parts = new[] { player.Id, "substitute", "third", "fourth", "fifth", "sixth" };
+        var past = new DateTime(year, 12, 31);
+        var today = new DateTime(GlobalValues.CurrentDate.Ticks);
+        var start = GlobalValues.StartGameDate;
+        var kept = SeasonArchive.Now;
+        var (oldFirst, oldYears) = (kept.First, kept.Years);
+        var tournaments = new List<DataTournament>();
+        // Roundtripping an old sidecar supplies no prize summary. Keep its other data exactly as it was.
+        var legacy = System.Text.Json.JsonSerializer.Deserialize<SeasonArchive.Year>(
+            """{"Teams":["old team"],"Players":{"old player":"40,1000,900,600,100,80000,700,100,90,120,5,1200,20,300||0"},"Points":{"old team":"100"},"People":["old player"],"LineUps":{"old team":"0"},"Fourths":[]}""",
+            new System.Text.Json.JsonSerializerOptions { IncludeFields = true })!;
+        var (players, teams, points, lineUps, people, fourths) = (legacy.Players, legacy.Teams, legacy.Points, legacy.LineUps, legacy.People, legacy.Fourths);
+        try
+        {
+            GlobalValues.StartGameDate = new(new DateTime(year, 1, 1).Ticks);
+            kept.First = year;
+            kept.Years = new() { [year] = legacy };
+            var forfeit = Add(past, 251, TournamentState.Finished);
+            // A paid team that forfeited every match: records, but no maps. The totals below stay complete.
+            forfeit.FinalList.Add(new TournamentFinalData { TeamId = "forfeit team", Place = 8, Money = 100 });
+            forfeit.PlayersStats["forfeited"] = new TournamentStats { TeamId = "forfeit team", Stats = new GameStats() };
+            Add(past, 0, TournamentState.Finished, teamId: player.TeamId);
+            var pending = Add(past, 253, TournamentState.InProgress);
+            Add(today, 52, TournamentState.Finished);
+            Seasons.Forget();
+
+            var reading = Seasons.PrizeMoneyOf(player.Id);
+            Check(reading.IsReading && reading.Total == null && reading.Years[year] == null, "the old cache gave an apparently complete total");
+            Same(10.4m, reading.Years[year + 1], "the current year's exact share");
+            yield return Wait.Until(() => !Seasons.PrizeMoneyOf(player.Id).IsReading, "the previous year's prize summary", 20f);
+            foreach (var id in parts)
+                Same(50.2m, Seasons.PrizeMoneyOf(id).Years[year], $"the share for {id}");
+            Same(0m, Seasons.PrizeMoneyOf("sat out").Total, "a player with a record but no maps");
+            Same(0m, Seasons.PrizeMoneyOf("different team").Total, "a player whose recorded team did not receive the prize");
+            Same(60.6m, Seasons.PrizeMoneyOf(player.Id).Total, "the sum using the team the player left");
+            Same(1, players.Count, "the cached player data");
+            Check(ReferenceEquals(legacy, kept.Years[year]) &&
+                (legacy.Players, legacy.Teams, legacy.Points, legacy.LineUps, legacy.People, legacy.Fourths) == (players, teams, points, lineUps, people, fourths),
+                "enriching the old cache replaced existing data");
+
+            var warm = legacy.Prizes;
+            yield return Wait.Pause(0.25f);
+            Check(warm != null && ReferenceEquals(warm, legacy.Prizes), "a warm prize summary was rebuilt");
+            pending.State = TournamentState.Finished;
+            GameEvents.HasFinished(pending);
+            yield return Wait.Until(() => Seasons.PrizeMoneyOf(player.Id).Total == 111.2m, "the prize for the late finish", 20f);
+            Same(100.8m, Seasons.PrizeMoneyOf(player.Id).Years[year], "the late finish belongs to its end year");
+
+            var missing = Add(today, 100, TournamentState.Finished);
+            missing.FinalList.Clear();
+            GameEvents.HasFinished(missing);
+            yield return Wait.Until(() => Seasons.PrizeMoneyOf(player.Id).Total == null, "the incomplete total", 5f);
+            Check(!Seasons.PrizeMoneyOf(player.Id).IsReading, "missing source records look like pending reads");
+        }
+        finally
+        {
+            foreach (var tournament in tournaments) DataTournaments.Remove(tournament.Id);
+            GlobalValues.StartGameDate = start;
+            (kept.First, kept.Years) = (oldFirst, oldYears);
+            Seasons.Forget();
+        }
+
+        DataTournament Add(DateTime end, int prize, TournamentState state, string? teamId = null)
+        {
+            var team = teamId ?? oldTeam;
+            var tournament = new DataTournament
+            {
+                Id = $"quality-prizes-{Guid.NewGuid():N}", Name = "Prize share test",
+                DateEnd = new(end.Ticks), State = state, PrizeFund = prize, Tier = TournamentType.T2,
+            };
+            tournament.FinalList ??= new();
+            tournament.FinalList.Add(new TournamentFinalData { TeamId = team, Place = 7, Money = prize });
+            var map = new MapOverviewStats(MapType.Dust);
+            map.OverallStats.IncrementStat(ResultType.Win, 1);
+            var stats = new GameStats();
+            stats._mapStatistics[MapType.Dust] = map;
+            foreach (var id in parts) tournament.PlayersStats[id] = new TournamentStats { TeamId = team, Stats = stats };
+            tournament.PlayersStats["sat out"] = new TournamentStats { TeamId = team, Stats = new GameStats() };
+            tournament.PlayersStats["different team"] = new TournamentStats { TeamId = "another team", Stats = stats };
+            DataTournaments.Add(tournament);
+            tournaments.Add(tournament);
+            return tournament;
+        }
+    }
+
+    private static IEnumerable<Wait> StartingPrize()
+    {
+        var player = DataPlayers.List.Cast<Il2CppSystem.Collections.Generic.List<DataPlayer>>().Snapshot()
+            .First(p => !p.Retired && Seasons.Of(p.Id, Seasons.ThisYear) == null);
+        var earnings = player.CareerEarnings;
+        try
+        {
+            player.CareerEarnings = 1234567;
+            foreach (var wait in OpenCareer(player, "Years")) yield return wait;
+            var before = $"Before {GlobalValues.StartGameDate.Year}";
+            Check(Texts(Page).Contains("Prize money"), "the prize money heading is missing");
+            Same("$1,234,567", Rows().Single(r => r[0] == before)[^1], "the database figure for a player with no maps");
+            Same("$1,234,567", Rows().Single(r => r[0] == "Total")[^1], "the total before any maps");
+            Check(Texts(Page).Any(t => t.Contains($"{before} is the earnings figure")), "the explanation of the database figure is missing");
+            player.CareerEarnings = 0;
+            foreach (var wait in Pick("Years")) yield return wait;
+            Check(!Texts(Page).Any(t => t.Contains(before)), "the database row or note stayed with a zero starting figure");
+        }
+        finally
+        {
+            player.CareerEarnings = earnings;
             GamePages.Open("home");
         }
     }

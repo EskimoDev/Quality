@@ -264,7 +264,7 @@ internal static class ShopCart
 
     internal static void Fill(ShopWindow_v2 page)
     {
-        if (GlobalValues.IsTutorial || !page.gameObject.activeInHierarchy) return;
+        if (GlobalValues.IsTutorial || Shop.IsOff || !page.gameObject.activeInHierarchy) return;
         var plan = Plan();
         if (plan.Upgrades.Count == 0) return;
         Tidy();

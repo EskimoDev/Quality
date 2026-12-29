@@ -43,6 +43,9 @@ internal static class PersonTests
     internal static void Enable()
     {
         PlusAnswer.Yes();
+        Set(Mod, "PersonPairs", false); // Two of the test club can be a starting pair, with a row and bids of their own. BondTests switches it on.
+        Set(Mod, "PersonAcademyChances", false); // A letter of its own would hold up the others for a week. AcademyChanceTests switches it on.
+        Set(Mod, "PersonRivals", false); // The same, and two who lose together could become rivals. RivalTests switches it on.
         Set(Mod, "QualityPlus", true);
         Set(Mod, "QPPersonality", true);
     }
@@ -199,7 +202,7 @@ internal static class PersonTests
         var switches = page.Rows.OfType<ToggleRow>().ToArray();
         var who = page.Rows.OfType<ChoiceRow>().Single(r => r.Label == "Who has one");
         var broken = page.Rows.OfType<ChoiceRow>().Single(r => r.Label == "After a broken agreement");
-        Check(switches.Select(s => s.Get()).SequenceEqual(new[] { false, true, true }) && who.Get() == 0 && broken.Get() == 0, "wrong defaults");
+        Check(switches.Select(s => s.Get()).SequenceEqual(new[] { false, true, true, true, true, true }) && who.Get() == 0 && broken.Get() == 0, "wrong defaults");
         switches[0].Set(true);
         ModesTests.Click("Close"); // The Cancel button.
         SaveNow();
@@ -213,12 +216,15 @@ internal static class PersonTests
         who.Set(0);
         switches[1].Set(false);
         switches[2].Set(false);
+        switches[3].Set(false);
+        switches[4].Set(false);
+        switches[5].Set(false);
         broken.Set(2);
         ModesTests.Click("Reset");
         Check(Answer(id, aim) != 0, "Reset switched off without asking");
         ModesTests.Click("Switch off");
         Same(0, Answer(id, aim), "Reset left characters on");
-        Check(switches[1].Get() && switches[2].Get() && broken.Get() == 0, "Reset missed an option");
+        Check(switches.Skip(1).All(s => s.Get()) && broken.Get() == 0, "Reset missed an option");
         ModMenu.Close();
         yield break;
     }
@@ -231,22 +237,28 @@ internal static class PersonTests
         try
         {
             foreach (var wait in Open(own)) yield return wait;
-            Check(Count("In this career") == 0, "characters visible by default");
+            Check(Count("Open Personality") == 0, "characters visible by default");
+            DataStandings.Ledger.Matches.Clear(); // A friend from the career's own results would add a row.
             Enable();
-            yield return Wait.Until(() => Count("not known yet") == 4, "four unknown terms", 5f);
-            Same(1, Count("In this career"), "headings");
+            yield return Wait.Until(() => Count("Type not known yet") == 1, "the unknown type", 5f);
+            Same(1, Count("Open Personality"), "boxes");
+            Same(0, Count(": not known yet"), "the box lists contract terms");
             Check(GamePartsTests.IsSeen(Window()._attributes.Cast<AttributeOverview>()._diagramController), "the game's history was hidden");
             foreach (var wait in Press("Hide")) yield return wait;
             yield return Wait.Until(() => Count("Hidden") == 1, "hidden entry", 5f);
-            Check(Count("not known yet") == 0 && Count("Set to neutral") == 0 && !GamePages.IsCovered(), "Hide left terms or asked a question");
+            Check(Count("not known yet") == 0 && Count("Set to neutral") == 0 && !GamePages.IsCovered(), "Hide left the type or asked a question");
             foreach (var wait in Press("Show")) yield return wait;
-            yield return Wait.Until(() => Count("not known yet") == 4, "Show", 5f);
+            yield return Wait.Until(() => Count("Type not known yet") == 1, "Show", 5f);
+            Same(0, Count("Set to neutral"), "the link of a cheat that is off");
+            Set(Mod, "Cheats:Enabled", true);
+            Set(Mod, "SetNeutral", true);
+            yield return Wait.Until(() => Count("Set to neutral") == 1, "the link of the cheat", 5f);
             foreach (var wait in Press("Set to neutral")) yield return wait;
             yield return Wait.Until(() => question.gameObject.activeInHierarchy, "the game's question", 5f);
             Check(question._title.text.Contains(own.Nick), "the question names the wrong player");
             question.Close();
             yield return Wait.Pause(.3f);
-            Same(4, Count("not known yet"), "Cancel changed the page");
+            Same(1, Count("Type not known yet"), "Cancel changed the page");
             foreach (var wait in Press("Set to neutral")) yield return wait;
             yield return Wait.Pause(.3f);
             GameParts.Refresh(); // A background read can redraw the panel behind the question.
@@ -258,25 +270,24 @@ internal static class PersonTests
             Check(!Window()._attributes.gameObject.activeInHierarchy, "Attributes still visible on Contract");
             Attributes();
             yield return Wait.Pause(.5f);
-            Same(1, Count("In this career"), "headings after reopening the tab");
+            Same(1, Count("Open Personality"), "boxes after reopening the tab");
             foreach (var wait in Press("Undo neutral")) yield return wait;
-            yield return Wait.Until(() => Count("not known yet") == 4, "ordinary rows after undo", 5f);
+            yield return Wait.Until(() => Count("Type not known yet") == 1, "ordinary rows after undo", 5f);
             foreach (var wait in Press("Hide")) yield return wait;
             yield return Wait.Until(() => Count("Hidden") == 1, "Hide again", 5f);
 
             Ask(Store, "Learn", other.Id, Trait("Roots"));
-            foreach (var wait in Open(other)) yield return wait;
-            Same(1, Count("In this career"), "headings for another club's player");
-            Same(1, Count("Known since"), "known contract length");
-            Same(3, Count("not known yet"), "looking taught the manager something");
+            foreach (var wait in PersonWordsTests.Page(other)) yield return wait;
+            Same(1, Tab("Known since"), "known contract length");
+            Same(3, Tab(": not known yet"), "looking taught the manager something");
             Set(Mod, "PersonTexts", false);
-            yield return Wait.Until(() => Count("In this career") == 0, "texts hidden for everyone", 5f);
+            yield return Wait.Until(() => Tab("Contract wishes") == 0, "texts hidden for everyone", 5f);
             Set(Mod, "PersonTexts", true);
-            yield return Wait.Until(() => Count("Known since") == 1, "texts back", 5f);
+            yield return Wait.Until(() => Tab("Known since") == 1, "texts back", 5f);
             foreach (var wait in Open(own)) yield return wait;
             Same(1, Count("Hidden"), "first player's page after coming back");
             Set(Mod, "QPPersonality", false);
-            yield return Wait.Until(() => Count("In this career") == 0, "off on the open tab", 5f);
+            yield return Wait.Until(() => Count("Open Personality") == 0, "off on the open tab", 5f);
             Check(GamePartsTests.IsSeen(Window()._attributes.Cast<AttributeOverview>()._diagramController), "the game's own chart didn't stay");
         }
         finally { if (question != null) question.gameObject.SetActive(false); }
@@ -285,6 +296,7 @@ internal static class PersonTests
         static void Attributes() => Window()._attributesButton.GetComponentInChildren<Button>(true).onClick.Invoke();
         static TMP_Text[] Words() => Window()._attributes.GetComponentsInChildren<TMP_Text>().ToArray();
         static int Count(string text) => Words().Count(w => w.text.Contains(text) && GamePartsTests.IsSeen(w));
+        static int Tab(string text) => PersonWordsTests.Words().Count(w => w.text.Contains(text) && GamePartsTests.IsSeen(w));
         static IEnumerable<Wait> Press(string text)
         {
             // New words can only be clicked once a frame with them has been rendered. Updating the canvas alone isn't enough.

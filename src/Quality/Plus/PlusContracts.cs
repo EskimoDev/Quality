@@ -137,6 +137,10 @@ internal static class PlusContracts
         public List<PaymentPlans.Plan> Plans { get; set; } = new();
         /// <summary>Clubs count payment plans for less until this day, after a payment that was very late.</summary>
         public DateTime? PlanLateUntil { get; set; }
+        /// <summary>For each day on which contracts that end would break the ranking core, the closest warning that went out: 6 or 1 months.</summary>
+        public Dictionary<DateTime, int> CoreWarned { get; set; } = new();
+        /// <summary>Parts of the file that this version doesn't know, as they stand there. They are saved again.</summary>
+        internal Dictionary<string, JsonElement> Other { get; set; } = new();
         /// <summary>The plans of a damaged or newer file as they stand there, or "". They can't be used, but a bid named in them has one. Never saved, as such a file isn't touched.</summary>
         internal string UnreadPlans { get; init; } = "";
     }
@@ -171,6 +175,10 @@ internal static class PlusContracts
                 if (book.Plans.Count > PlanRules.MostPlans || book.Plans.Exists(plan => plan is not { Valid: true })
                     || book.Plans.Select(plan => plan.Offer).Distinct().Count() != book.Plans.Count) throw new JsonException("Incomplete payment plan.");
                 if (book.Format is not (Format or FormatWithoutPlans) || book.Entries.Exists(entry => entry is not { Valid: true }) || book.Offers.Values.Any(terms => terms is not { Valid: true })) throw new JsonException("Incomplete contract entry.");
+                if (root.TryGetProperty("CoreWarned", out var warned)) book.CoreWarned = warned.Deserialize<Dictionary<DateTime, int>>(options) ?? new();
+                foreach (var part in root.EnumerateObject())
+                    if (part.Name is not ("Format" or "Entries" or "Away" or "Uses" or "Cores" or "CoreRefusals" or "Offers" or "Matches" or "CountedTo" or "Plans" or "PlanLateUntil" or "CoreWarned"))
+                        book.Other[part.Name] = part.Value.Clone(); // The document is closed after this.
                 book.Format = Format;
                 return book;
             }
@@ -185,7 +193,7 @@ internal static class PlusContracts
 
         public override void Write(Utf8JsonWriter writer, Book value, JsonSerializerOptions options)
         {
-            // Everything the book holds has to be named here, or it's lost. The last two are left out while empty: the file is then the one Quality 0.20.1 writes.
+            // Everything the book holds has to be named here, or it's lost. The last three are left out while empty: the file is then the one Quality 0.20.1 writes.
             lock (Gate)
             {
                 writer.WriteStartObject();
@@ -200,6 +208,8 @@ internal static class PlusContracts
                 Put("CountedTo", value.CountedTo);
                 if (value.Plans.Count > 0) Put("Plans", value.Plans);
                 if (value.PlanLateUntil is { } until) Put("PlanLateUntil", until);
+                if (value.CoreWarned.Count > 0) Put("CoreWarned", value.CoreWarned);
+                foreach (var (name, content) in value.Other) Put(name, content);
                 writer.WriteEndObject();
             }
 
@@ -404,6 +414,9 @@ internal static class PlusContracts
     /// <summary>What promised places are counted from. Only use these three inside <see cref="Run"/>.</summary>
     internal static List<CountedMatch> Matches => Data.Value.Matches;
     internal static DateTime CountedTo { get => Data.Value.CountedTo; set => Data.Value.CountedTo = value; }
+
+    /// <summary>What the core reminder has sent. Only use it inside <see cref="Run"/>.</summary>
+    internal static Dictionary<DateTime, int> CoreWarned => Data.Value.CoreWarned;
 
     /// <summary>Starts a new count for one person. The matches stay, so that none of them is counted again.</summary>
     internal static void Recount(string person)

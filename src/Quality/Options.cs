@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using BepInEx.Configuration;
 using QualityLib;
@@ -138,10 +139,7 @@ internal sealed class Options
             T("You still need every starter to become active or be replaced. A broken promise hurts morale."), DialogSubject.players_not_active);
         RequestRow(menu, T("Office complaints"), _office, T("Promise an upgrade"), T("Keep the office"),
             T("You still have to equip a higher-level office. Quality checks the cost against the shop budget. A broken promise hurts morale."), DialogSubject.player_complaints_about_office);
-        menu.OnlyIf(T("   Promise only if"), _officeIf, () => _office.Value == RequestChoice.Agree)
-            .Header(T("Training"))
-            // The choice that was here now belongs to each trainer.
-            .Note(() => T($"Training plans: now on the Training page, under Automatic training. {TrainingAuto.Trainers.Count(t => t.On.Value)} of {TrainingAuto.Trainers.Count} trainers on."));
+        menu.OnlyIf(T("   Promise only if"), _officeIf, () => _office.Value == RequestChoice.Agree);
     }
 
     /// <summary>
@@ -200,18 +198,61 @@ internal sealed class Options
 
     internal bool ClaimSponsorGoals => _sponsorGoals.Value == ConfirmChoice.Confirm;
 
-    internal OfferReply Answer(PendingOffer offer) =>
-        _terms.Value == ConfirmChoice.Confirm && offer.Kind == OfferKind.TermsAgreed && !PersonCharacter.Final(offer.Offer.UserId) && !PersonCharacter.Refuses(offer.Offer.UserId) && SkipDeals.CanConfirm(offer)
-            ? OfferReply.Accept : OfferReply.Leave;
-
-    internal ChatReply Answer(ChatQuestion question)
+    /// <summary>One line for each thing that would be answered, but is left to you because a budget can't cover it.</summary>
+    internal IEnumerable<string> LeftForMoney()
     {
+        foreach (var question in Chats.Waiting)
+        {
+            Decide(question, out var shortOf);
+            if (shortOf is not { } budget) continue;
+            var (name, account) = (PersonName(question.Author), Money.NameOf(budget));
+            yield return question.Subject switch
+            {
+                DialogSubject.business_class_tickets => T($"Business-class flights left to you: not enough in {account}"),
+                DialogSubject.five_star_hotel => T($"Five-star hotels left to you: not enough in {account}"),
+                DialogSubject.wage_demand => T($"Pay raise for {name} left to you: not enough in {account}"),
+                DialogSubject.player_complaints_about_office => T($"Office upgrade left to you: not enough in {account}"),
+                _ => T($"{name}'s renewal left to you: not enough in {account}"),
+            };
+        }
+        foreach (var email in DataEmails.Emails.Snapshot())
+        {
+            if (email is not { IsActive: true, Content: not null }) continue;
+            Decide(email, out var shortOf);
+            if (shortOf is { } budget) yield return T($"Legal fine left to you: not enough in {Money.NameOf(budget)}");
+        }
+        foreach (var offer in Offers.Pending)
+        {
+            Decide(offer, out var shortOf);
+            if (shortOf is { } budget) yield return T($"{PersonName(offer.Person)}'s contract left to you: not enough in {Money.NameOf(budget)}");
+        }
+    }
+
+    private static string PersonName(DataUser? person) => person == null ? "" : LinkFormatter.DisplayName(person) is { Length: > 0 } name ? name : person.Nick ?? "";
+
+    internal OfferReply Answer(PendingOffer offer) => Decide(offer, out _);
+
+    /// <param name="shortOf">The budget, if money is the one thing that stops the answer.</param>
+    private OfferReply Decide(PendingOffer offer, out BudgetType? shortOf)
+    {
+        shortOf = null;
+        return _terms.Value == ConfirmChoice.Confirm && offer.Kind == OfferKind.TermsAgreed && !PersonCharacter.Final(offer.Offer.UserId) && !PersonCharacter.Refuses(offer.Offer.UserId) && SkipDeals.CanConfirm(offer, out shortOf)
+            ? OfferReply.Accept : OfferReply.Leave;
+    }
+
+    internal ChatReply Answer(ChatQuestion question) => Decide(question, out _);
+
+    private ChatReply Decide(ChatQuestion question, out BudgetType? shortOf)
+    {
+        shortOf = null;
         switch (question.Subject)
         {
             case DialogSubject.contract_renewal:
             case DialogSubject.contract_renewal_newcomer:
                 if (_renewals.Value != RequestChoice.Agree) return Reply(_renewals);
-                return SkipDeals.AffordableRenewal(question.Author) is int wage && _renewalsIf.Holds(wage) ? ChatReply.Yes : ChatReply.Leave;
+                if (SkipDeals.RenewalWage(question.Author, out var noWage) is not int wage || !_renewalsIf.Holds(wage)) return ChatReply.Leave;
+                shortOf = noWage;
+                return noWage == null ? ChatReply.Yes : ChatReply.Leave;
             case DialogSubject.psychological_help:
                 return _psychology.Value == RequestChoice.Agree
                     && (DataPlayers.Get(question.About)?.TeamId != GlobalValues.TeamId || DataStaffs.GetMyStaffByRole(StaffRole.Psychologist, true) == null)
@@ -223,7 +264,9 @@ internal sealed class Options
                 return Reply(_inactive);
             case DialogSubject.player_complaints_about_office:
                 if (_office.Value != RequestChoice.Agree) return Reply(_office);
-                return SkipDeals.AffordableOfficeUpgrade() is int cost && _officeIf.Holds(cost) ? ChatReply.Yes : ChatReply.Leave;
+                if (SkipDeals.OfficeUpgradeCost(out var noShop) is not int cost || !_officeIf.Holds(cost)) return ChatReply.Leave;
+                shortOf = noShop;
+                return noShop == null ? ChatReply.Yes : ChatReply.Leave;
             case DialogSubject.transfer_request_bad_streak:
             case DialogSubject.transfer_request_prestige_decline:
             case DialogSubject.transfer_request_morale_collapse:
@@ -253,12 +296,15 @@ internal sealed class Options
             case DialogSubject.wage_demand:
                 if (_raises.Value == OfferChoice.AskMe || question.Author?.TryCast<DataPlayer>() is not { } player) return ChatReply.Leave;
                 if (_raises.Value == OfferChoice.Decline) return ChatReply.No;
-                return SkipDeals.AffordableRaise(player, question.About) is int amount
-                    ? Reply(Limited(_raises, _raisesIf, _raisesElse, amount)) : ChatReply.Leave;
+                if (SkipDeals.RaiseAmount(player, question.About, out var noRaise) is not int amount) return ChatReply.Leave;
+                var raise = Limited(_raises, _raisesIf, _raisesElse, amount);
+                if (noRaise == null) return Reply(raise);
+                if (raise == OfferChoice.Accept) shortOf = noRaise;
+                return ChatReply.Leave;
             case DialogSubject.business_class_tickets:
-                return IfAffordable(Limited(_flights, _flightsIf, _flightsElse, question), FinanceType.TICKETS, FinancesEventEngine.Instance._businessTicketsPrice);
+                return IfAffordable(Limited(_flights, _flightsIf, _flightsElse, question), FinanceType.TICKETS, FinancesEventEngine.Instance._businessTicketsPrice, out shortOf);
             case DialogSubject.five_star_hotel:
-                return IfAffordable(Limited(_hotels, _hotelsIf, _hotelsElse, question), FinanceType.HOTEL, FinancesEventEngine.Instance._fiveHotelPrice);
+                return IfAffordable(Limited(_hotels, _hotelsIf, _hotelsElse, question), FinanceType.HOTEL, FinancesEventEngine.Instance._fiveHotelPrice, out shortOf);
             case DialogSubject.training_stopped_due_to_event:
             case DialogSubject.photoshoot:
             case DialogSubject.charity_stream:
@@ -284,17 +330,21 @@ internal sealed class Options
         }
     }
 
-    internal EmailReply Answer(DataEmail email)
+    internal EmailReply Answer(DataEmail email) => Decide(email, out _);
+
+    private EmailReply Decide(DataEmail email, out BudgetType? shortOf)
     {
+        shortOf = null;
         var lawsuit = email.Content.TryCast<LawsuitEmailContent>();
         if (lawsuit != null)
-            return (_legal.Value == LegalChoice.PayFine ? _fineIf.Decide(lawsuit.LawsuitData, LegalChoice.PayFine, _fineElse.Value == LegalChoice.GoToCourt ? LegalChoice.GoToCourt : LegalChoice.AskMe, LegalChoice.AskMe) : _legal.Value) switch
-            {
-                // The game's two buttons: confirm goes to court, the other settles for half the claim.
-                LegalChoice.GoToCourt => EmailReply.Confirm,
-                LegalChoice.PayFine when Money.CanAfford(FinanceType.LAWSUIT, lawsuit.LawsuitData.FineAmount / 2) => EmailReply.Cancel,
-                _ => EmailReply.Leave,
-            };
+        {
+            var choice = _legal.Value == LegalChoice.PayFine ? _fineIf.Decide(lawsuit.LawsuitData, LegalChoice.PayFine, _fineElse.Value == LegalChoice.GoToCourt ? LegalChoice.GoToCourt : LegalChoice.AskMe, LegalChoice.AskMe) : _legal.Value;
+            // The game's two buttons: confirm goes to court, the other settles for half the claim.
+            if (choice == LegalChoice.GoToCourt) return EmailReply.Confirm;
+            if (choice != LegalChoice.PayFine) return EmailReply.Leave;
+            shortOf = SkipDeals.Lacking(FinanceType.LAWSUIT, lawsuit.LawsuitData.FineAmount / 2);
+            return shortOf == null ? EmailReply.Cancel : EmailReply.Leave;
+        }
 
         // Monthly media revenue, sponsor income and sponsor contract news. These have only a Confirm button.
         var isNotice = email.Content.TryCast<BudgetTypeContent>() != null
@@ -325,9 +375,10 @@ internal sealed class Options
     };
 
     /// <summary>Never pushes a budget below zero; the player gets the normal prompt instead.</summary>
-    private static ChatReply IfAffordable(OfferChoice option, FinanceType cost, int price)
+    private static ChatReply IfAffordable(OfferChoice option, FinanceType cost, int price, out BudgetType? shortOf)
     {
         var reply = Reply(option);
-        return reply == ChatReply.Yes && !Money.CanAfford(cost, price) ? ChatReply.Leave : reply;
+        shortOf = reply == ChatReply.Yes ? SkipDeals.Lacking(cost, price) : null;
+        return shortOf == null ? reply : ChatReply.Leave;
     }
 }

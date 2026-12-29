@@ -16,14 +16,18 @@ internal sealed class MatchReport
     private sealed record Report(DateTime From, DateTime To, TeamForm Ours, TeamForm Theirs, List<DataMatch> Meetings, WinChance? Chance);
 
     private readonly ConfigEntry<bool> _button, _byItself, _chance;
+    private static ConfigEntry<bool>? _shownButton;
+
+    /// <summary>Whether the window before a match gets the Report button.</summary>
+    internal static bool ButtonShown => _shownButton?.Value == true;
     private string? _opened;
 
     internal MatchReport(ConfigFile file)
     {
-        _button = file.Bind("Ratings", "MatchReport", false, "Adds a button to the window before a match that opens a report on both teams.");
+        _shownButton = _button = file.Bind("Ratings", "MatchReport", false, "Adds a button to the window before a match that opens a report on both teams.");
         _byItself = file.Bind("Ratings", "OpenMatchReport", false, "Opens the report by itself, once for each match. Needs MatchReport.");
         _chance = file.Bind("Ratings", "WhyThisWinChance", false, "Shows in the report what raises or lowers the game's win chance. Needs MatchReport.");
-        MatchPanels.Add(Plugin.Id, () => _button.Value, AddButton, 1);
+        MatchPanels.Add(Plugin.Id, () => _button.Value && !CupLive.IsPreview, AddButton, 1);
         GameEvents.CareerOpened += () => _opened = null;
         WinRecord.Start();
     }
@@ -39,7 +43,8 @@ internal sealed class MatchReport
     {
         void Open() => Show(Make(match));
         panel.Button(T("Report"), Open);
-        if (!_byItself.Value || ModMenu.IsOpen || _opened == match.Id) return;
+        // Not over the odds, when the panels are drawn again for them.
+        if (!_byItself.Value || ModMenu.IsOpen || MatchPanels.ShowsOdds || _opened == match.Id) return;
         Open();
         _opened = match.Id;
     }

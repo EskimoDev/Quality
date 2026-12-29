@@ -69,6 +69,12 @@ internal static class MessageTests
             Check(_seen.Count > 2, $"only {_seen.Count} days passed, so this proves nothing");
             Same(string.Join(" | ", _seen.Select(_ => "Stays")), string.Join(" | ", _seen), "the messages at the end of each day");
             Same($"Stays, Day {_seen.Count}", Texts(), "the messages after the skip");
+            // Nothing of this test stays on screen for the next one.
+            for (var i = 0; i < 5 && Messages.Count > 0; i++)
+            {
+                Overlay.Root.Find("Message").GetComponent<UnityEngine.UI.Button>().onClick.Invoke();
+                yield return Wait.Pause(0.2f);
+            }
         }
         finally { _seen = null; }
     }

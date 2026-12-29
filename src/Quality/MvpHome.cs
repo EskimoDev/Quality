@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using QualityLib;
 using TMPro;
 using UnityEngine;
@@ -24,9 +25,13 @@ internal static class MvpHome
         Tier1 = new("mvp-home-tier1.jpg", Hex(0xffa200), 100f, 240f, 13f, 224f, 299f, 56f, 164f, 35f, 36f, 160f),
         Tier2 = new("mvp-home-tier2.jpg", Hex(0xa3a3a3), 84f, 270f, 19f, 172f, 328f, 0f, 202f, 32f, 32f, 150f);
 
-    private static (string Of, PlayerStats Stats)? _read;
+    private static readonly Dictionary<string, PlayerStats> Read = new();
 
-    internal static void Register() => HomePanels.DrawFinal(final => LookOf(final)?.High ?? Plain, Draw);
+    internal static void Register()
+    {
+        HomePanels.DrawFinal(final => LookOf(final)?.High ?? Plain, Draw);
+        GameEvents.CareerOpened += Read.Clear;
+    }
 
     /// <summary>Null for one line of text, as lower tiers have no pictures. The smallest panel only has room for the height of tier 2.</summary>
     private static Look? LookOf(HomeFinal final)
@@ -35,14 +40,12 @@ internal static class MvpHome
         return look == null || final.Size != HomeSize.Small ? look : Tier2 with { Light = look.Light, Tag = look.Tag, Cup = Mathf.Min(look.Cup, 44f) };
     }
 
-    /// <summary>The player's total in the tournament. Home is drawn often, so it is only read for a new final.</summary>
+    /// <summary>The player's total in the tournament. Home is drawn often, so it is only read once for each final.</summary>
     private static PlayerStats StatsOf(HomeFinal final)
     {
         var of = $"{final.Match.Id} {final.Player.Id}";
-        if (_read is { } read && read.Of == of) return read.Stats;
-        var stats = final.Tournament.PlayersStats is { } players && players.TryGetValue(final.Player.Id, out var part) && part?.Stats is { } total ? PlayerStats.Of(total, final.Player.Id) : default;
-        _read = (of, stats);
-        return stats;
+        if (Read.TryGetValue(of, out var read)) return read;
+        return Read[of] = final.Tournament.PlayersStats is { } players && players.TryGetValue(final.Player.Id, out var part) && part?.Stats is { } total ? PlayerStats.Of(total, final.Player.Id) : default;
     }
 
     private static void Draw(RectTransform box, HomeFinal final)

@@ -225,7 +225,11 @@ internal sealed class Home
 
     private static void DrawEvents(Panel panel, HomeSize? size)
     {
-        var next = NotStarted().Where(t => t.Own || Seasons.IsBig(t.Event)).OrderBy(t => t.Start).Take(size == null ? NextEvents : MostRows).ToList();
+        var next = NotStarted().Where(t => t.Own || Seasons.IsBig(t.Event))
+            .Select(t => (Logo: string.IsNullOrEmpty(t.Event.LogoKey) ? "" : Cell.TournamentLogo(t.Event.LogoKey), t.Event.Name, t.Start, t.Own, Open: (Action)(() => GamePages.OpenTournament(t.Event))))
+            .Concat(CupLists.Between(Today.Date, Today.Date.AddDays(120)).Where(e => e.First >= Today.Date && !e.IsOver(Today.Date))
+                .Select(e => (Logo: (Cell)"", e.Name, Start: e.First, Own: e.Cup is { Coach.Length: > 0 }, Open: (Action)e.Open)))
+            .OrderBy(t => t.Start).Take(size == null ? NextEvents : MostRows).ToList();
         if (next.Count == 0)
         {
             panel.Note(T("No big tournament is scheduled for the rest of the year."));
@@ -233,12 +237,8 @@ internal sealed class Home
         }
         panel.ScrollingTable(Room(size), new Column[] { new("", 44f), new(""), new(Title(size, T("Starts")), 80f), new("", 90f, Right: true) }, next.Count, (rows, at) =>
         {
-            var (tournament, start, own) = next[at];
-            rows.Row(new Cell[]
-            {
-                string.IsNullOrEmpty(tournament.LogoKey) ? "" : Cell.TournamentLogo(tournament.LogoKey), tournament.Name, new(T($"{start:d MMM}"), Tone.Soft),
-                ComingUp.DaysLeft((start - Today.Date).Days),
-            }, own, () => GamePages.OpenTournament(tournament));
+            var (logo, name, start, own, open) = next[at];
+            rows.Row(new Cell[] { logo, name, new(T($"{start:d MMM}"), Tone.Soft), ComingUp.DaysLeft((start - Today.Date).Days) }, own, open);
         });
     }
 

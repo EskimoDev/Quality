@@ -23,7 +23,14 @@ Arrange your own Home page, see who the best players are, check one before you s
 [size=4][b]Quality Plus: change how a career plays[/b][/size]
 Quality Plus is an optional second mod inside Quality. [b]All of it is off at the start.[/b] Without it, Quality stays the light mod it was, and careers don't change. Open [b]Settings[/b], [b]Quality[/b], then [b]Quality Plus[/b]. It has a main switch, and each part has its own. Each career then asks you once whether to use it, so trying it in one career doesn't change the others. [b]In this career[/b] in its settings changes the answer. Use a career you don't mind experimenting with, or make a backup first.
 
-[b]QP Contracts[/b]: contract talks with a player open on their own page, with the player, your offer, what it changes and what the player thinks of it. Each of these has its own switch:
+[b]New in 0.25.0: the World Cup.[/b] National teams play every two years in early January, first in 2028. In December a federation can offer you a country to coach beside your club job. The [b]Nations Masters[/b] is a smaller championship for eight countries every year, in late November or early December. Open [b]QP World Cup[/b] under Quality Plus and turn on [b]Counter-Strike World Cup[/b] before 2 January. The Nations Masters has its own switch there.
+[list]
+[*]On your national match days [b]Continue[/b] says [b]Play match[/b]. Watch and coach the match live, or calculate the result. How well your country plays each map comes from the training at its players' clubs.
+[*]A skip stops on those days, unless you turn on [b]Skips don't stop for my national matches[/b]. It doesn't stop for the job offer, so look in Mail.
+[*]The page [b]International[/b], below Tournaments, has your next match and squad, the events, the country ranking and past World Cup winners. Home and Tournaments show the events too.
+[/list]
+
+[b]QP Contracts[/b]: contract talks with a player open on their own page, with the player, your offer, what it changes and what the player thinks of it. Your agreed terms also show on the player's [b]Contract[/b] tab. Each of these has its own switch:
 [list]
 [*][b]Signing bonus[/b] and [b]title bonus[/b] can lower the wage a player asks for. Both come from your operating budget. A title bonus is only paid if the team wins.
 [*][b]Release clauses[/b]: a club that pays an active clause goes straight to the player, without talking to their club. That works against you too, and you can try to keep the player with a new offer.
@@ -41,6 +48,8 @@ The page [b]Agreed terms[/b] shows what you promised, your payment plans and the
 [center][img]https://raw.githubusercontent.com/EskimoDev/Quality/main/docs/assets/plus-core.png[/img][/center]
 
 [b]QP Personality[/b]: each player gets a character of their own for this career, and you find it out step by step. It is made up for the game and says nothing about the real person. A player writes to you when something you promised doesn't happen, and you can settle it. A new letter with a question shows with the player's picture left of the date, and skips stop until you answer or an offer is under way. [b]Not now[/b] is an answer too.
+
+Your psychologist describes your players, and each has a [b]Personality[/b] tab. Players can become friends and best friends, or rivals and nemeses, which changes what they ask for and can cost morale. An academy player can ask for a chance when one of your five is struggling.
 
 Changing the IGL now costs morale once the day is over. Before the change you can talk to both players, agree on a date and change then, and nobody loses morale. Breaking that agreement costs more, and at the start the player you broke your word to may never sign with you again. Some only cover as IGL for 90 days, and the question shows the five's rating now and with the new IGL. Some players from 29 can lead the academy team or make room for a young player.
 
@@ -90,7 +99,7 @@ The number beside Mail counts the emails that wait for an answer, and [b]Badge c
 [size=4][b]A transfer offer on one page[/b][/size]
 A bid for your player, a club's price for your bid and a new offer from a player's Transfer tab open on a page of their own. It shows the player, the talks so far and your answer, with the market value and your scout's estimate beside the sum. On the right is what changes in your budget, wages, squad and next tournament, with the deal and without it.
 
-[b]Send[/b] and [b]Decline[/b] are the game's own. To accept a bid, press Send with the fee unchanged. The email with an offer has a short summary. Staff, free agents and offers from a right-click or a chat keep the game's window. To get it back everywhere, turn off [b]Offers on their own page[/b] on the [b]Contracts[/b] page of Quality's options.
+[b]Send[/b] and [b]Decline[/b] are the game's own. To accept a bid, press Send with the fee unchanged. The email with an offer has a short summary. Contract talks with a player open on a page too, also without Quality Plus. Staff and transfer offers from a right-click or a chat keep the game's window. To get it back everywhere, turn off [b]Offers on their own page[/b] on the [b]Contracts[/b] page of Quality's options. QP Contracts keeps its page.
 
 [center][img]https://raw.githubusercontent.com/EskimoDev/Quality/main/docs/assets/transfer-offer.png[/img][/center]
 
@@ -145,6 +154,9 @@ In a long career, 28 days took 38 seconds instead of 61, with the default settin
 
 [size=4][b]Smaller things[/b][/size]
 [list]
+[*][b]Head to head[/b] in the window before a match: your record against the line-up you are about to face.
+[*]A player's [b]Career[/b] page shows their prize money.
+[*][b]Turn off the shop[/b], on the Shop page of Quality's options, for a career without gear and basecamps. It is off at the start.
 [*]The window before a match shows what a win or a loss does to your ranking. Turn on [b]Report before a match[/b] on the Ratings page of Quality's options to see which team is better on each map.
 [*]Ratings closer to HLTV's: 1.00 is average, and deaths count.
 [*]An email when a staff contract is about to end.
@@ -206,7 +218,14 @@ EM26 ModKit by ItsNeverFall loads this mod. Both build on BepInEx, Il2CppInterop
 [size=4][b]Quality Plus: другой ход карьеры[/b][/size]
 Quality Plus: второй, необязательный мод внутри Quality. [b]Сначала всё в нём выключено.[/b] Без него Quality остаётся таким же лёгким модом, и карьера не меняется. Откройте [b]«Настройки»[/b], [b]Quality[/b], затем [b]Quality Plus[/b]. Там есть общий переключатель и отдельный для каждой части. После этого каждая карьера один раз спрашивает, использовать ли его, поэтому проба в одной карьере не меняет остальные. Ответ меняется в настройках параметром [b]«В этой карьере»[/b]. Берите карьеру, с которой не жалко экспериментировать, или сначала сделайте копию.
 
-[b]QP Контракты[/b]: переговоры о контракте с игроком открываются на отдельной странице: игрок, ваше предложение, что оно изменит и что об этом думает игрок. Каждая из этих частей включается отдельно:
+[b]Новое в 0.25.0: Кубок мира.[/b] Сборные играют раз в два года в начале января, первый раз в 2028-м. В декабре федерация может предложить вам тренировать страну вместе с клубом. [b]Мастерс наций[/b]: турнир поменьше для восьми стран, каждый год в конце ноября или в начале декабря. Откройте в Quality Plus страницу [b]«QP Кубок мира»[/b] и включите [b]«Кубок мира по Counter-Strike»[/b] до 2 января. У Мастерса наций там свой переключатель.
+[list]
+[*]В дни матчей сборной кнопка [b]«Продолжить»[/b] превращается в кнопку матча. Можно смотреть и вести игру или рассчитать результат. Сила сборной на каждой карте зависит от тренировок в клубах её игроков.
+[*]Пропуск дней останавливается в эти дни, если не включить [b]«Пропуск не останавливается на матчах моей сборной»[/b]. Из-за предложения о работе он не останавливается, так что загляните в почту.
+[*]На странице [b]«Международная арена»[/b] под «Турнирами» есть ближайший матч и состав, турниры, рейтинг стран и прошлые чемпионы мира. Турниры видны и на Главной, и в «Турнирах».
+[/list]
+
+[b]QP Контракты[/b]: переговоры о контракте с игроком открываются на отдельной странице: игрок, ваше предложение, что оно изменит и что об этом думает игрок. То, о чём вы договорились, видно и на вкладке [b]«Контракт»[/b] игрока. Каждая из этих частей включается отдельно:
 [list]
 [*][b]Бонус за подпись[/b] и [b]бонус за титул[/b] могут снизить зарплату, которую просит игрок. Оба платятся из операционного бюджета. Бонус за титул платится только после победы.
 [*][b]Отступные[/b]: клуб, который платит действующие отступные, идёт сразу к игроку, без переговоров с его клубом. Это работает и против вас, а удержать игрока можно новым предложением.
@@ -224,6 +243,8 @@ Quality Plus: второй, необязательный мод внутри Qua
 [center][img]https://raw.githubusercontent.com/EskimoDev/Quality/main/docs/assets/plus-core.png[/img][/center]
 
 [b]QP Характеры[/b]: у каждого игрока в этой карьере свой характер, и узнаёте вы его постепенно. Он выдуман для игры и ничего не говорит о настоящем человеке. Если обещанное не выполняется, игрок напишет, и это можно уладить. Новое письмо с вопросом видно по фото игрока слева от даты, а пропуск дней останавливается, пока вы не ответите или не сделаете предложение. [b]«Не сейчас»[/b] тоже считается ответом.
+
+Психолог описывает ваших игроков, и у каждого есть вкладка [b]«Характер»[/b]. Игроки могут стать друзьями и лучшими друзьями или соперниками и заклятыми врагами: это меняет их запросы и может стоить морали. Игрок академии может попросить шанс, когда кто-то из вашей пятёрки играет слабо.
 
 Смена капитана (IGL) теперь стоит морали, когда день закончится. До смены можно поговорить с обоими игроками, договориться о дате и сменить капитана тогда: мораль никто не потеряет. Нарушить договорённость обойдётся дороже, и сначала настроено так, что обманутый игрок может больше никогда не подписать с вами контракт. Некоторые согласны только подменять капитана 90 дней, а в вопросе виден рейтинг пятёрки сейчас и с новым капитаном. Некоторые игроки от 29 лет могут возглавить академию или уступить место молодому.
 
@@ -260,7 +281,7 @@ Quality Plus: второй, необязательный мод внутри Qua
 [size=4][b]Трансферное предложение на одной странице[/b][/size]
 Предложение за вашего игрока, цена клуба в ответ на ваше предложение и новое предложение с вкладки «Трансфер» открываются на отдельной странице. Там игрок, ход переговоров и ваш ответ, а рядом с суммой рыночная цена и оценка скаута. Справа видно, что изменится в бюджете, зарплатах, составе и ближайшем турнире со сделкой и без неё.
 
-[b]«Отправить»[/b] и [b]«Отклонить»[/b] работают как кнопки самой игры. Чтобы принять предложение за игрока, нажмите «Отправить», не меняя стоимость. В письме с предложением есть краткая сводка. Для персонала, свободных агентов, а также из меню правой кнопки и из чата открывается окно игры. Чтобы вернуть его везде, выключите в настройках Quality, на странице [b]«Контракты»[/b], параметр [b]«Предложения на отдельной странице»[/b].
+[b]«Отправить»[/b] и [b]«Отклонить»[/b] работают как кнопки самой игры. Чтобы принять предложение за игрока, нажмите «Отправить», не меняя стоимость. В письме с предложением есть краткая сводка. Переговоры о контракте с игроком тоже открываются на странице, и без Quality Plus. Для персонала, а также из меню правой кнопки и из чата открывается окно игры. Чтобы вернуть его везде, выключите в настройках Quality, на странице [b]«Контракты»[/b], параметр [b]«Предложения на отдельной странице»[/b].
 
 [center][img]https://raw.githubusercontent.com/EskimoDev/Quality/main/docs/assets/transfer-offer.png[/img][/center]
 
@@ -300,6 +321,9 @@ Quality Plus: второй, необязательный мод внутри Qua
 
 [size=4][b]Что ещё есть[/b][/size]
 [list]
+[*][b]Личные встречи[/b] в окне перед матчем: ваш счёт против нынешней пятёрки соперника.
+[*]На странице [b]«Карьера»[/b] игрока видны его призовые.
+[*][b]«Выключить магазин»[/b] на странице «Магазин» в настройках Quality: карьера без снаряжения и баз. Сначала выключено.
 [*]Окно перед матчем показывает, как победа или поражение изменит ваше место и очки. Включите [b]«Отчёт перед матчем»[/b] в настройках Quality, на странице «Рейтинги», и узнаете, кто сильнее на каждой карте.
 [*]Рейтинг ближе к HLTV: 1.00 означает средний уровень, и смерти учитываются.
 [*]Письмо, когда у сотрудника скоро закончится контракт.

@@ -43,7 +43,7 @@ internal sealed partial class ContractPage
     {
         var months = MonthsOf(form);
         if (PlusCharacter.Price(_player, Now(form), months) is not { } quote) return;
-        var (ask, terms, basis, _, _) = quote;
+        var (ask, terms, basis, _, _, bond) = quote;
         var y = top;
         var left = PlusNumbers.MostLess;
         void Show(string name, string value) => Fact(into, name, value, Pad, ref y, SideRoom);
@@ -73,9 +73,15 @@ internal sealed partial class ContractPage
             return;
         }
 
-        Show(T("The full wage"), T($"${basis:N0} a month"));
+        var close = bond == 0d ? null : PersonCharacter.BondRow(_player);
+        // Nothing says that somebody hidden counts, so the sum is in the full wage.
+        var full = close == null ? (int)Math.Round(basis * (1d + bond)) : basis;
+        if (close == null) left -= Math.Max(0d, -bond);
+        Show(T("The full wage"), T($"${full:N0} a month"));
         if (ask.Roots != 0)
             Change(LengthOf(ask), -quote.Length);
+        if (close != null) Change(close, -bond);
+        if (PersonCharacter.WontJoin(_player) && PersonCharacter.BondRow(_player) is { } nemesis) Show(nemesis, T("Says no, whatever the wage"));
         if (HasPlace(form))
         {
             var promise = terms.Promise;

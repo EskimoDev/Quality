@@ -42,6 +42,7 @@ internal static class LettersTests
     private static IEnumerable<Wait> Prepared(Func<IEnumerable<Wait>> run)
     {
         Set(Mod, "NewMailPage", true);
+        Set(Mod, "OfferPage", false); // A letter's "New contract" opens the game's window.
         Set(Mod, "BadgeCounts", MailBadge.ToAnswer);
         PersonTests.Enable();
         PlusPlaceTests.Days(3); // Leave any matches from the saved day behind.

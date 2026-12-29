@@ -44,6 +44,9 @@ internal sealed class DealPage
         }
     }
 
+    /// <summary>"Offers on their own page". The contract page goes by it too while QP Contracts is off.</summary>
+    internal static ConfigEntry<bool> Switch { get; private set; } = null!;
+
     private readonly ConfigEntry<bool> _on;
     private readonly ModPage _page;
     private Deal? _deal;
@@ -58,7 +61,7 @@ internal sealed class DealPage
 
     internal DealPage(ConfigFile file)
     {
-        _on = file.Bind("Contracts", "OfferPage", true, "Opens transfer offers on a page of their own instead of in the game's window.");
+        Switch = _on = file.Bind("Contracts", "OfferPage", true, "Opens transfer offers, and contract offers to players, on a page of their own instead of in the game's window. With QP Contracts on, contract offers always do.");
         _page = ModPages.Add(Plugin.Id, "offer", TitleOf, Draw);
         (_page.Canvas, _page.Work) = (new Vector2(1617f, 980f), Follow);
         OfferPages.Use(_page, () => _on.Value);
@@ -68,7 +71,8 @@ internal sealed class DealPage
     }
 
     internal void AddRow() => ModMenu.Page(Plugin.Id, "Quality").SubPage(T("Contracts"))
-        .Toggle(T("Offers on their own page"), _on, T("Transfer emails and the button on a player's page open a page with the player, the talks and what the deal changes. The email compares the sum with the market value. Turn it off to get the game's own window and email back."));
+        .Toggle(T("Offers on their own page"), _on, T("Transfer emails and the button on a player's page open a page with the player, the talks and what the deal changes. The email compares the sum with the market value. Turn it off to get the game's own window and email back.")
+            + " " + T("Contract offers to players open on a page too. With QP Contracts on they always do."));
 
     private static string TitleOf(ModPage page) => page.Player is not { } player ? T("Transfer offer")
         : DataTeam.IsOwnedByUser(player.TeamId ?? "") ? T($"Transfer offer for {player.Nick}") : T($"Your offer for {player.Nick}");

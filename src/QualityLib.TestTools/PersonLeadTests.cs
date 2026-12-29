@@ -45,6 +45,7 @@ internal static class PersonLeadTests
 
         static IEnumerable<Wait> Run(Func<IEnumerable<Wait>> run)
         {
+            Set(Mod, "OfferPage", false); // These look at the game's contract window.
             foreach (var wait in Fresh(null)) yield return wait;
             foreach (var wait in LoanContractDateTests.WithCleanCareer(run)) yield return wait;
         }

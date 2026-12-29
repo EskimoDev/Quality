@@ -42,7 +42,8 @@ internal sealed class PlayerCareer
     {
         if (page.Player is not { } player) { panel.Note(T("Open this page from a player's own page.")); return; }
         var honours = Honours.Of(player.Id);
-        panel.Profile(Cell.Player(player.Id), $"{player.Name} {player.Surname}".Trim(), Facts(player));
+        var prizes = Seasons.PrizeMoneyOf(player.Id);
+        panel.Profile(Cell.Player(player.Id), $"{player.Name} {player.Surname}".Trim(), 5, Facts(player, prizes));
         if (honours.Count == 0) panel.Note(T("No accolades yet."));
         else panel.Trophies(honours.GroupBy(h => h.Kind).Select(Trophy).ToList(), _ => { _part = Accolades; page.Refresh(); });
         panel.Space().Tabs(Parts, _part, part => { _part = part; page.Refresh(); });
@@ -51,26 +52,33 @@ internal sealed class PlayerCareer
         {
             case 0: DrawRating(panel, player); break;
             case 1: _inDepth.Draw(page, panel, player); break;
-            case 2: DrawYears(panel, player, honours); break;
+            case 2: DrawYears(panel, player, honours, prizes); break;
             case 3: DrawMatches(page, panel, player); break;
             default: DrawAccolades(panel, honours, T("Nothing won yet. This page lists places in the yearly top 20, MVP awards, Majors, tier 1 and tier 2 wins, and second places in tier 2.")); break;
         }
     }
 
-    private static (string, Cell)[] Facts(DataPlayer player)
+    private static (string, Cell)[] Facts(DataPlayer player, PlayerPrizeMoney prizes)
     {
         var team = string.IsNullOrEmpty(player.TeamId) ? null : DataTeams.Get(player.TeamId);
         var facts = new List<(string, Cell)>
         {
             (T("Team"), player.Retired ? T("Retired") : team != null ? Cell.Team(team.Id) with { Text = team.Name } : T("Free agent")),
+            (T("Country"), string.IsNullOrEmpty(player.Country) ? new("-", Tone.Soft) : Cell.Flag(player.Country) with { Text = Translations.Country(player.Country) }),
             (T("Age"), $"{player.Age}"),
+            (T("Role"), RoleOf(player) is { Length: > 0 } role ? role : new Cell("-", Tone.Soft)),
+            (T("Prize money"), PrizeTotal(player, prizes)),
         };
-        if (!string.IsNullOrEmpty(player.Country)) facts.Insert(1, (T("Country"), Cell.Flag(player.Country) with { Text = Translations.Country(player.Country) }));
-        if (RoleOf(player) is { Length: > 0 } role) facts.Add((T("Role"), role));
         if (MarketValue.OnPlayerPages && MarketValue.TextOf(player) is { Length: > 0 } value) facts.Add((T("Market value"), value));
         if (PlusClauses.Price(player) is { } clause) facts.Add((T("Release clause"), Deal.Money(clause)));
         return facts.ToArray();
     }
+
+    internal static string PrizeTotal(DataPlayer player, PlayerPrizeMoney prizes) => prizes.Total is { } total
+        ? PrizeAmount(player.CareerEarnings + total)
+        : prizes.IsReading ? T("still reading") : T("Incomplete");
+
+    private static string PrizeAmount(decimal amount) => Deal.Money((long)Math.Round(amount));
 
     internal static string RoleOf(DataPlayer player) =>
         player.MainRole == PlayerMainRole.None ? "" : T(EnumExtensions.ToDisplay(player.MainRole)) + (player.IsIGL ? T(", in-game leader") : "");
@@ -126,33 +134,47 @@ internal sealed class PlayerCareer
         StatBar? Compare(string label, Func<PlayerStats, double?> number, Func<double, string> write, bool lowIsBest = false) => averages.Bar(own, label, number, write, lowIsBest);
     }
 
-    private static void DrawYears(Panel panel, DataPlayer player, IReadOnlyList<Honour> honours)
+    private static void DrawYears(Panel panel, DataPlayer player, IReadOnlyList<Honour> honours, PlayerPrizeMoney prizes)
     {
         var seasons = Seasons.Of(player.Id).Where(s => s.All.Rounds > 0).ToList();
-        if (Seasons.IsReading) panel.Note(T("Still reading past years, the newest first. The table gets longer each time another year is ready."));
-        if (seasons.Count == 0) { panel.Note(T("No tournament maps yet.")); return; }
+        var before = player.CareerEarnings > 0;
+        if (Seasons.IsReading || prizes.IsReading) panel.Note(T("Still reading past years, the newest first. The table gets longer each time another year is ready."));
+        var byYear = seasons.ToDictionary(s => s.Year);
+        var years = byYear.Keys.Union(prizes.Years.Where(p => p.Value > 0).Select(p => p.Key)).OrderByDescending(year => year).ToList();
+        if (years.Count == 0) panel.Note(T("No tournament maps yet."));
+        if (years.Count == 0 && !before) return;
 
         if (seasons.Count > 1)
             panel.Graph(Enumerable.Reverse(seasons).Select(s => new GraphPoint($"{s.Year}", s.All.Rating) { Tip = T($"{s.Year}\n{s.All.Rating:0.00} in {s.All.Maps} maps") }).ToList(),
                 v => T($"{v:0.00}"), height: 160f);
 
-        panel.Table(new(T("Year"), 80f), new(T("Teams")), new(T("Maps"), 80f, Right: true), new(T("K/D"), 80f, Right: true), new(T("ADR"), 80f, Right: true), new(T("KAST"), 80f, Right: true),
-            new(T("Rating"), 90f, Right: true), new(T("Big events"), 110f, Right: true), new(T("Top 20"), 90f, Right: true));
-        foreach (var season in seasons)
+        var first = GlobalValues.StartGameDate.Year;
+        panel.Table(new(T("Year"), 136f) { FitText = true }, new(T("Teams")), new(T("Maps"), 80f, Right: true), new(T("K/D"), 80f, Right: true), new(T("ADR"), 80f, Right: true), new(T("KAST"), 80f, Right: true),
+            new(T("Rating"), 90f, Right: true), new(T("Big events"), 110f, Right: true), new(T("Top 20"), 90f, Right: true), new(T("Prize money"), 156f, Right: true) { FitText = true });
+        foreach (var year in years)
         {
-            var top = honours.FirstOrDefault(h => h.Kind == HonourKind.Top20 && h.Year == season.Year);
-            Line($"{season.Year}", string.Join(", ", season.Teams.Select(id => DataTeams.Get(id)?.Name).Where(name => !string.IsNullOrEmpty(name))), season.All, season.Big,
-                top == null ? new Cell("-", Tone.Soft) : $"#{top.Place}");
+            var money = prizes.Years.GetValueOrDefault(year) is { } amount ? new Cell(PrizeAmount(amount)) : new Cell("-", Tone.Soft);
+            if (!byYear.TryGetValue(year, out var season)) { Line($"{year}", "", default, default, "", money); continue; }
+            var top = honours.FirstOrDefault(h => h.Kind == HonourKind.Top20 && h.Year == year);
+            Line($"{year}", string.Join(", ", season.Teams.Select(id => DataTeams.Get(id)?.Name).Where(name => !string.IsNullOrEmpty(name))), season.All, season.Big,
+                top == null ? new Cell("-", Tone.Soft) : $"#{top.Place}", money);
         }
-        if (seasons.Count > 1) Line(T("Total"), "", Sum(s => s.All), Sum(s => s.Big), "");
-        panel.Note(T("Big events are tier 1 tournaments and Majors, with the rating in those only. Qualifiers and scrims are left out everywhere."));
+        if (before) Line(T($"Before {first}"), "", default, default, "", PrizeAmount(player.CareerEarnings));
+        Line(T("Total"), "", Sum(s => s.All), Sum(s => s.Big), "", PrizeTotal(player, prizes));
+        var notes = T("Big events are tier 1 tournaments and Majors, with the rating in those only. Qualifiers and scrims are left out everywhere.") +
+            "\n" + T("Prize money is one fifth of the team prize for each finished tournament in which the player played a main-event map.");
+        if (before) notes += "\n" + T($"Before {first} is the earnings figure from the game's own player database.");
+        panel.Note(notes);
 
         PlayerStats Sum(Func<PlayerSeason, PlayerStats> part) => seasons.Aggregate(default(PlayerStats), (sum, s) => sum + part(s));
 
-        void Line(string year, string teams, PlayerStats all, PlayerStats big, Cell top) => panel.Row(new Cell[]
+        void Line(string year, string teams, PlayerStats all, PlayerStats big, Cell top, Cell money) => panel.Row(all.Rounds == 0 ? new Cell[]
+        {
+            year, "", "", "", "", "", "", "", "", money,
+        } : new Cell[]
         {
             year, new(teams, Tone.Soft), $"{all.Maps}", T($"{(double)all.Kills / Math.Max(1, all.Deaths):0.00}"), T($"{all.DamagePerRound:0}"), T($"{all.Kast:P0}"),
-            Cell.Rating(all.Rating), big.Maps == 0 ? new("-", Tone.Soft) : Cell.Rating(big.Rating), top,
+            Cell.Rating(all.Rating), big.Maps == 0 ? new("-", Tone.Soft) : Cell.Rating(big.Rating), top, money,
         });
     }
 

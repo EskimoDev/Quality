@@ -27,11 +27,23 @@ internal static partial class PersonCharacter
             CountWins(sections.Change);
             if (sections.Change != null) sections.Change.CheckingSave = false;
             KeepWishes(sections.Break);
+            // Reserve the week before ordinary notices. Announce sends the mail last.
+            if (!Cheats.Loyal && (LettersDue(JustSettled(sections.Change)).Any() || BreaksDue(sections).Any()
+                || ReminderDue(sections) != null)) Asked(club);
         });
+        WithPart(book, RequestName, SettleTold);
+        WithPart(book, RivalName, SettleDemanded);
         if (rest != null) rest();
         else if (late) SettleIgl(club);
         if (due) WithSections(book, sections => Settled(sections.Talk, club));
+        SettlePart(book, RequestName, SettleRequests);
+        SettlePart(book, DuoName, SettleDuos);
+        // A switch that was never on leaves nothing in the file.
+        if (RivalsActive || book.Sections?.Rivals is { Day: > 0 }) SettlePart(book, RivalName, SettleRivals);
+        if (PersonSettings.Academy.Value || book.Sections?.Academy is { Day: > 0 }) SettlePart(book, AcademyName, SettleAcademy);
+        SettlePart(book, MoveName, SettleMoves);
         WithSections(book, Announce);
+        CountWords(book);
     }
 
     /// <summary>Whose role it is: the settled IGL, or the one you took out of the five while the game's choice covers.</summary>
@@ -213,8 +225,11 @@ internal static partial class PersonCharacter
         if (how == How.Broken && IsHeld(voice, cover)) AddBreak(breaks, deal!, day, lasting: voice > 0);
         if (how == How.Agreed)
         {
-            change.Fee = deal!.Fee;
+            (change.Fee, change.Asked) = (deal!.Fee, deal.Asked);
             if (change.Fee > 0) change.Booked = BookFee(old, change.Fee, change.Id);
+            // Free on request, but the IGL didn't choose it.
+            if (deal.Asked != "" && IsHeld(deal.OldVoice, deal.Covered) && IsOwn(old))
+                Lose(changes, change, new() { Id = old, Part = Part.Old, Voice = deal.OldVoice, Steps = OneStep, Way = Way.Wins });
         }
         else
         {
@@ -241,6 +256,17 @@ internal static partial class PersonCharacter
         changes.List.RemoveAll(c => extra-- > 0 && Today - 1 > c.Until && !c.Losses.Exists(l => l.HeldUntil >= Today));
     }
 
+    // The game uses both reasons too. A pending save has no Swap yet, so keep the counts with the section.
+    private static Dictionary<string, int> FallsToday()
+    {
+        var falls = new Dictionary<string, int>();
+        var reasons = new[] { MentalChangeReason.PromiseFailed, MentalChangeReason.LockerRoomToxicity };
+        foreach (var player in GlobalValues.DataTeam.GetAllPlayers().Snapshot())
+            foreach (var reason in reasons)
+                if (StepsToday(player, reason, rising: false) is > 0 and var count) falls[$"{reason}-{player.Id}"] = count;
+        return falls;
+    }
+
     private static void Lose(ChangeSection changes, Swap change, Loss loss)
     {
         var player = DataPlayers.Get(loss.Id);
@@ -248,7 +274,8 @@ internal static partial class PersonCharacter
         loss.Tried = Math.Clamp(loss.Before - MoraleFloor, 0, loss.Steps);
         change.Losses.Add(loss);
         var reason = change.How == How.Broken ? MentalChangeReason.PromiseFailed : MentalChangeReason.LockerRoomToxicity;
-        if (changes.CheckingSave && loss.Steps > 0 && StepsToday(player, reason, rising: false) > 0)
+        if (changes.CheckingSave && loss.Steps > 0
+            && StepsToday(player, reason, rising: false) > ((changes.FallsDay == Today ? changes.Falls : null)?.GetValueOrDefault($"{reason}-{loss.Id}") ?? 0))
         {
             if (!changes.Warned) Plugin.Logger.LogWarning("The game already records a fall in morale for a pending IGL change. Matching losses are left alone.");
             changes.Warned = true;
@@ -256,6 +283,9 @@ internal static partial class PersonCharacter
         }
         if (loss.Tried == 0) return;
         player.ApplyMentalShift(-loss.Tried, reason);
+        // Our own fall must not hide a second one for the same player, while the day is still pending.
+        if (changes.CheckingSave) (changes.Falls ??= new())[$"{reason}-{loss.Id}"] = StepsToday(player, reason, rising: false);
+        if (changes.CheckingSave) changes.FallsDay = Today;
         loss.After = Mood(player);
         Hold(change, loss);
     }
@@ -263,7 +293,7 @@ internal static partial class PersonCharacter
     private static void Lapse(ChangeSection changes, Accord deal, int day)
     {
         if (!IsOwn(deal.Old) || !IsOwn(deal.New)) return;
-        var change = new Swap { Id = $"{day}-{deal.Old}-{deal.New}-lapsed", Day = day, Old = deal.Old, New = deal.New, How = How.Lapsed, Covered = deal.Covered, Until = day + 1 + ReturnDays };
+        var change = new Swap { Id = $"{day}-{deal.Old}-{deal.New}-lapsed", Day = day, Old = deal.Old, New = deal.New, How = How.Lapsed, Covered = deal.Covered, Asked = deal.Asked, Until = day + 1 + ReturnDays };
         if (!Note(changes, change)) return;
         if (deal.NewVoice >= 0) Lose(changes, change, new() { Id = deal.New, Part = Part.New, Voice = deal.NewVoice, Steps = OneStep, Way = Way.Wins });
         change.Done = true;
@@ -353,7 +383,8 @@ internal static partial class PersonCharacter
     // For the windows
 
     /// <param name="Covered">The IGL only covers, or did when it was agreed.</param>
-    internal sealed record IglTerms(DataPlayer Old, DataPlayer New, int OldVoice, int NewVoice, DateTime From, DateTime Until, int Fee, bool Covered);
+    /// <param name="Asked">The team asked for it after bad results.</param>
+    internal sealed record IglTerms(DataPlayer Old, DataPlayer New, int OldVoice, int NewVoice, DateTime From, DateTime Until, int Fee, bool Covered, bool Asked);
     /// <param name="Known">Whether what they lose is certain. Otherwise the window may only name the most they could lose.</param>
     internal sealed record IglCost(DataPlayer Player, Part Part, int Voice, int Steps, bool Known);
 
@@ -407,21 +438,32 @@ internal static partial class PersonCharacter
         }
     }
 
+    /// <summary>Everybody the IGL could agree on now. It teaches nobody's Voice.</summary>
+    internal static List<DataPlayer> IglChoices()
+    {
+        lock (Gate)
+            return Current?.Sections is { } sections ? GlobalValues.DataTeam.GetMainSquadPlayers().Snapshot().Where(p => NewDeal(sections, p) != null).ToList() : new();
+    }
+
     private static IglTerms TermsOf(Accord deal) =>
-        new(DataPlayers.Get(deal.Old), DataPlayers.Get(deal.New), deal.OldVoice, deal.NewVoice, Date(deal.From), Date(deal.Until), deal.Fee, deal.Covered);
+        new(DataPlayers.Get(deal.Old), DataPlayers.Get(deal.New), deal.OldVoice, deal.NewVoice, Date(deal.From), Date(deal.Until), deal.Fee, deal.Covered, deal.Asked != "");
 
     private static Accord? NewDeal(Sections sections, DataPlayer next)
     {
         if (Cheats.Loyal || sections is not { Talk: { } talk, Change: not null }) return null;
         var (old, cover) = Holder(talk);
         if (old == next.Id || !Own(next) || !Starts(next) || Cover(next).Again != null || DataPlayers.Get(old) is not { } before || !Own(before)
-            || Refuses(old) || Refuses(next.Id)) return null;
+            || Refuses(old) || Refuses(next.Id) || AskPart(DuoName, () => DuoBusy(old) || DuoBusy(next.Id))) return null;
         // Somebody else has led today already. That is settled in the evening and can't be agreed on any more.
         if (talk.Benched == "" && Igl(GlobalValues.DataTeam)?.Id != old || LedByOthers(StartedOn(sections, Today), old).Any()) return null;
         var voice = Voice(before);
-        var wait = !IsHeld(voice, cover) ? NextDay : voice > 0 ? LongNotice : ShortNotice;
+        var asked = RequestAbout(old);
+        // Agreed with the same one after that request already: those days stand, or it could be put off for ever, for free.
+        if (asked != "" && LiveDeal(talk) is { } live && live.New == next.Id && live.Asked == asked) return live;
+        var wait = !IsHeld(voice, cover) ? NextDay : voice > 0 && asked == "" ? LongNotice : ShortNotice;
         return new()
         {
+            Asked = asked,
             Id = $"{Today}-{old}-{next.Id}", Old = old, New = next.Id, OldVoice = voice, NewVoice = Voice(next), Covered = cover, Made = Today,
             From = Today + wait, Until = Today + wait + DealDays, Fee = wait == LongNotice ? before.Salary : 0
         };
@@ -432,7 +474,7 @@ internal static partial class PersonCharacter
         + string.Join(" ", question.Costs.Select(c => $"{c.Player.Id} {c.Part} {c.Voice} {c.Steps} {c.Known}"));
 
     private static string Said(IglTerms? terms) => terms == null ? ""
-        : $"{terms.Old.Id} {terms.New.Id} {terms.OldVoice} {terms.NewVoice} {terms.From.Ticks} {terms.Until.Ticks} {terms.Fee} {terms.Covered}";
+        : $"{terms.Old.Id} {terms.New.Id} {terms.OldVoice} {terms.NewVoice} {terms.From.Ticks} {terms.Until.Ticks} {terms.Fee} {terms.Covered} {terms.Asked}";
 
     /// <summary>One agreement at a time. The one before ends, and whoever was named there minds this evening.</summary>
     /// <param name="shown">What the talk said. With other terms by now nothing is agreed.</param>
@@ -443,9 +485,14 @@ internal static partial class PersonCharacter
         {
             if (shown == null || NewDeal(sections, next) is not { } deal || Said(TermsOf(deal)) != Said(shown)) return;
             var talk = sections.Talk!;
-            if (talk.Agreement is { } before && before.New != deal.New) talk.Dropped.Add(before);
+            if (talk.Agreement is { } before && before.New != deal.New)
+            {
+                before.Asked = ""; // The request goes on with the new agreement.
+                talk.Dropped.Add(before);
+            }
             talk.Dropped.RemoveAll(d => d.New == deal.New);
             talk.Agreement = deal;
+            if (deal.Asked != "") HandOver(deal.Asked);
             done = true;
         });
         return done;
@@ -458,10 +505,11 @@ internal static partial class PersonCharacter
     }
 
     private static List<Swap> JustSettled(ChangeSection? changes) =>
-        (changes?.List ?? new()).Where(c => c.Done && c.Day == Today - 1 && c.Losses.Count > 0).ToList();
+        (changes?.List ?? new()).Where(c => c.Done && c.Day == Today - 1 && (c.Losses.Count > 0 || SpeakerOf(c) != null)).ToList();
 
     private static IglNews NewsOf(Swap change) => new(change.Id, change.How, change.Old, change.New, change.Covered, change.AgreedFrom > 0 ? Date(change.AgreedFrom) : null,
-        change.Losses.Where(l => DataPlayers.Get(l.Id) != null).Select(l => new IglRow(DataPlayers.Get(l.Id), l.Part, l.Voice, l.Steps, l.Tried, l.Lost)).ToList());
+        change.Losses.Where(l => DataPlayers.Get(l.Id) != null).Select(l => new IglRow(DataPlayers.Get(l.Id), l.Part, l.Voice, l.Steps, l.Tried, l.Lost))
+            .Concat(SpeakerOf(change) is { } speaker ? new[] { new IglRow(speaker, Part.Watcher, 0, 0, 0, 0) } : Array.Empty<IglRow>()).ToList());
 
     /// <summary>The answer to the letter of the one who lost the role. With the role back the steps come back in the evening, if they still have it.</summary>
     internal static bool AnswerIgl(string id, bool pay)

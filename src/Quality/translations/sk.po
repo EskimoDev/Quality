@@ -47,7 +47,7 @@ msgid "Damage per round"
 msgstr "Poškodenie za kolo"
 
 #. Column title, at most 8 letters
-#: Averages.cs MvpCard.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs
+#: Averages.cs CupMatch.cs MvpCard.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs
 msgid "KAST"
 msgstr "KAST"
 
@@ -192,7 +192,9 @@ msgid "Last day: {0}"
 msgstr "Posledný deň: {0}"
 
 #. {0} = first
-#: CareerCard.cs
+#. {0} = Date(friend.Since)
+#. {0} = Date(f.Since)
+#: CareerCard.cs PersonBonds.cs PersonRivals.cs
 msgid "Since {0}"
 msgstr "Od {0}"
 
@@ -246,8 +248,10 @@ msgstr[2] "{0} hosťov."
 
 #. {0} = text, {1} = lent
 #. {0} = string.Join(", ", facts.SkipLast(1)), {1} = facts[^1]
+#. {0} = string.Join(", ", nicks.Take(nicks.Count - 1)), {1} = nicks[^1]
+#. {0} = DataPlayers.Get(n.A)?.Nick, {1} = DataPlayers.Get(n.B)?.Nick
 #. {0} = string.Join(", ", names.Take(names.Count - 1)), {1} = names[^1]
-#: CareerCard.cs CareerEmails.cs TrainingPage.cs
+#: CareerCard.cs CareerEmails.cs CoreReminder.cs PersonBonds.cs TrainingPage.cs
 msgid "{0} and {1}"
 msgstr "{0} a {1}"
 
@@ -303,7 +307,7 @@ msgstr "do {0}"
 msgid "from {0}"
 msgstr "od {0}"
 
-#: CareerCard.cs ContractPage.cs PlayerCareer.cs StatisticsPage.cs
+#: CareerCard.cs ContractPage.cs CupPage.cs PersonTab.cs PlayerCareer.cs StatisticsPage.cs
 msgid "Free agent"
 msgstr "Voľný hráč"
 
@@ -323,7 +327,7 @@ msgstr "Ocenenia MVP"
 #. Column title, at most 6 letters
 #. Heading
 #. Column title, at most 8 letters
-#: CareerCard.cs HallOfFame.cs Home.cs MatchReport.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs TournamentEndCard.cs TrainingOverview.cs TrainingPage.cs TrainingPlayers.cs
+#: CareerCard.cs CupMatch.cs HallOfFame.cs HeadToHead.cs Home.cs MatchReport.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs TournamentEndCard.cs TrainingOverview.cs TrainingPage.cs TrainingPlayers.cs
 msgid "Maps"
 msgstr "Mapy"
 
@@ -345,11 +349,12 @@ msgstr[2] "{1}: {0} sezón"
 #. {0} = squad + players.Count - quote.Released.Count, {1} = AiMarketRules.MaxFullSquadSize
 #. {0} = starters, {1} = PlusNumbers.MostStarters
 #. {0} = starters + players.Count, {1} = PlusNumbers.MostStarters
+#. {0} = mine.Count(h => h.Met), {1} = mine.Count
 #. {0} = m.Value.Won, {1} = m.Value.Played
 #. {0} = (double)part.Won / part.Played, {1} = part.Played
 #. {0} = _open + 1, {1} = pages
 #. {0} = plan.Count, {1} = Training.PlanSize
-#: AgreedPage.cs CareerCard.cs CorePage.cs DealSides.cs Home.cs MatchReport.cs StatisticsPage.cs TacticResults.cs TrainingPlayers.cs
+#: AgreedPage.cs CareerCard.cs CorePage.cs CupRanking.cs DealSides.cs Home.cs MatchReport.cs PersonTab.cs StatisticsPage.cs TacticResults.cs TrainingPlayers.cs
 msgid "{0} of {1}"
 msgstr "{0} z {1}"
 
@@ -530,6 +535,36 @@ msgstr "V kariére pokračuje v oblasti hernej analýzy."
 msgid "Cheats"
 msgstr "Cheaty"
 
+#: Cheats.cs
+msgid "Choose a country for the World Cup in December or on 1 January, or for the Nations Masters from 1 November until its squads lock."
+msgstr "Vyber krajinu na Svetový pohár v decembri alebo 1. januára, alebo na Národný Masters od 1. novembra až do uzamknutia súpisiek."
+
+#: Cheats.cs
+msgid "Choose a country in December or on 1 January with the World Cup on."
+msgstr "Vyber krajinu v decembri alebo 1. januára pri zapnutom Svetovom pohári."
+
+#. Title of a window
+#: Cheats.cs
+msgid "Choose a country for the Nations Masters"
+msgstr "Vybrať krajinu na Národný Masters"
+
+#. Title of a window
+#. Button, at most 28 letters
+#: Cheats.cs
+msgid "Choose a country"
+msgstr "Vybrať krajinu"
+
+#. Button, at most 28 letters
+#: Cheats.cs NewsCard.cs TeamPage.cs TrainingMaps.cs TrainingPage.cs
+msgid "Coach"
+msgstr "Tréner"
+
+#. {0} = CupPage.NameOf(team.Country)
+#. {0} = NameOf(cup.Coach)
+#: Cheats.cs CupMatchDay.cs CupOverview.cs
+msgid "You coach {0}"
+msgstr "Trénuješ: {0}"
+
 #. Explanation under an option
 #. Explanation
 #: Cheats.cs Modes.cs
@@ -576,6 +611,16 @@ msgstr "Funguje pri preskočených aj sledovaných zápasoch."
 #: Cheats.cs
 msgid "Academy matches"
 msgstr "Zápasy akadémie"
+
+#. Option in the menu
+#: Cheats.cs CupHome.cs CupPage.cs CupRanking.cs
+msgid "World Cup"
+msgstr "Svetový pohár"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Choose from the provisional field before the squads lock. The Nations Masters counts too."
+msgstr "Vyberaj z predbežného poľa účastníkov, kým sa súpisky neuzamknú. To isté platí aj pre Národný Masters."
 
 #. Heading
 #: Cheats.cs
@@ -717,6 +762,36 @@ msgstr "Lojálni hráči"
 msgid "Nobody asks to leave, for more playing time or for a higher wage."
 msgstr "Nikto nežiada o odchod, viac herného času ani vyšší plat."
 
+#. Option in the menu
+#: Cheats.cs
+msgid "Choose partners"
+msgstr "Vybrať partnerov"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Name, change or remove a player's partner on their page. Needs QP Personality."
+msgstr "Na stránke hráča urči, zmeň alebo odober partnera. Vyžaduje QP Osobnosť."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Choose rivals"
+msgstr "Vybrať rivalov"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Name or remove a rival on a player's page. Needs Rivalries."
+msgstr "Na stránke hráča urči alebo odober rivala. Vyžaduje Rivalstvá."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Set players to neutral"
+msgstr "Nastaviť hráčov na neutrál"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Adds Set to neutral to the player page. The ordinary rules then apply to that player. Needs QP Personality."
+msgstr "Na stránku hráča pridá tlačidlo Nastaviť na neutrál. Potom pre daného hráča platia bežné pravidlá. Vyžaduje QP Osobnosť."
+
 #. Heading
 #: Cheats.cs
 msgid "Longer skips"
@@ -851,7 +926,7 @@ msgstr "Hlavný tím"
 
 #. Choice in the options menu, at most 28 letters
 #. Button, at most 28 letters
-#: AgreedPage.cs Cheats.cs ContractPage.cs ContractWindow.cs DealPage.cs DealSides.cs PlusPlaces.cs Tournaments.cs TrainingPlayers.cs
+#: AgreedPage.cs Cheats.cs ContractPage.cs ContractWindow.cs DealPage.cs DealSides.cs PersonMail.cs PlusPlaces.cs Tournaments.cs TrainingPlayers.cs
 msgid "Academy"
 msgstr "Akadémia"
 
@@ -1123,8 +1198,8 @@ msgstr "Turnaje"
 
 #. Explanation under an option
 #: ComingUp.cs
-msgid "Only those your main team or academy is in."
-msgstr "Len tie, na ktorých je tvoj hlavný tím alebo akadémia."
+msgid "Those your main team or academy is in, and the World Cup and Nations Masters if you play them."
+msgstr "Tie, na ktorých je tvoj hlavný tím alebo akadémia, a Svetový pohár a Národný Masters, ak ich hráš."
 
 #. Option in the menu
 #: ComingUp.cs
@@ -1210,6 +1285,10 @@ msgstr "začiatok"
 #: ComingUp.cs
 msgid "starts for the academy"
 msgstr "začiatok pre akadémiu"
+
+#: ComingUp.cs CupLists.cs
+msgid "On now"
+msgstr "Prebieha"
 
 #: ComingUp.cs
 msgid "their club"
@@ -1324,7 +1403,7 @@ msgid "Group"
 msgstr "Skupina"
 
 #. Column title, at most 16 letters
-#: ContractWindow.cs PlayerCareer.cs StatisticsPage.cs
+#: ContractWindow.cs CupSquadTab.cs PlayerCareer.cs StatisticsPage.cs
 msgid "Role"
 msgstr "Rola"
 
@@ -1409,7 +1488,7 @@ msgid "Back"
 msgstr "Späť"
 
 #. Heading
-#: ContractWindow.cs
+#: ContractWindow.cs CupSquadTab.cs
 msgid "Left out"
 msgstr "Vynechané"
 
@@ -1511,6 +1590,11 @@ msgstr "Ponuky na vlastnej stránke"
 msgid "Transfer emails and the button on a player's page open a page with the player, the talks and what the deal changes. The email compares the sum with the market value. Turn it off to get the game's own window and email back."
 msgstr "Emaily o prestupoch a tlačidlo na stránke hráča otvoria stránku s hráčom, rokovaniami a tým, čo obchod zmení. Email porovná sumu s trhovou hodnotou. Po vypnutí sa vráti okno a email z hry."
 
+#. Explanation under an option
+#: DealPage.cs
+msgid "Contract offers to players open on a page too. With QP Contracts on they always do."
+msgstr "Ponuky zmlúv hráčom sa otvárajú aj na vlastnej stránke. Ak sú QP Zmluvy zapnuté, vždy."
+
 #: DealPage.cs
 msgid "Transfer offer"
 msgstr "Prestupová ponuka"
@@ -1580,7 +1664,8 @@ msgstr "Odoslať"
 msgid "Decline: 4 weeks to fix it"
 msgstr "Odmietnuť: 4 týždne na nápravu"
 
-#: ContractPage.cs DealPage.cs Options.cs
+#. Button, at most 28 letters
+#: ContractPage.cs CupMatchDay.cs DealPage.cs Options.cs
 msgid "Decline"
 msgstr "Odmietnuť"
 
@@ -1748,7 +1833,7 @@ msgid "${0} below your last offer."
 msgstr "${0} pod poslednou ponukou."
 
 #. Column title, at most 16 letters
-#: AgreedPage.cs ContractPage.cs CorePage.cs DealSides.cs
+#: AgreedPage.cs ContractPage.cs CorePage.cs CupSquadTab.cs DealSides.cs
 msgid "Club"
 msgstr "Klub"
 
@@ -1781,7 +1866,7 @@ msgstr "Plat"
 #. {0} = rival.Wage
 #. {0} = stay
 #. {0} = lead
-#. {0} = basis
+#. {0} = full
 #. {0} = asked
 #: ContractPage.cs DealSides.cs PersonTalks.cs
 msgid "${0} a month"
@@ -1805,13 +1890,20 @@ msgstr "Kariéra"
 msgid "Career earnings"
 msgstr "Výhry za kariéru"
 
-#: DealSides.cs
+#: DealSides.cs PlayerCareer.cs
 msgid "still reading"
 msgstr "načítava sa"
 
 #: DealSides.cs
 msgid "No maps yet"
 msgstr "Žiadne mapy"
+
+#. {0} = facts.ErsAfter
+#. {0} = seller.ERS
+#. {0} = team.ERS
+#: CorePage.cs DealSides.cs
+msgid "{0} points"
+msgstr "{0} b."
 
 #. {0} = nick
 #: DealSides.cs
@@ -1940,6 +2032,26 @@ msgstr "Koniec rokovaní"
 msgid "this offer is closed"
 msgstr "táto ponuka je uzavretá"
 
+#. Heading
+#. Column title
+#: CorePage.cs DealSides.cs International.cs Plugin.cs TeamPage.cs
+msgid "World ranking"
+msgstr "Svetový rebríček"
+
+#. {0} = PlaceText(facts.PlaceAfter), {1} = facts.ErsAfter
+#. {0} = place, {1} = ers
+#: DealSides.cs
+msgid "{0}, {1} points"
+msgstr "{0}, {1} b."
+
+#: DealSides.cs
+msgid "your core breaks"
+msgstr "jadro sa rozpadne"
+
+#: AgreedPage.cs DealSides.cs ErsHistory.cs
+msgid "no change"
+msgstr "bez zmeny"
+
 #. {0} = Deal.Money(part)
 #: DealSides.cs
 msgid "after {0} now"
@@ -2026,7 +2138,7 @@ msgid "Player"
 msgstr "Hráč"
 
 #. Column title, at most 5 letters
-#: DealSides.cs PlayerCareer.cs StatisticsPage.cs
+#: CupSquadTab.cs DealSides.cs PlayerCareer.cs StatisticsPage.cs
 msgid "Age"
 msgstr "Vek"
 
@@ -2040,12 +2152,6 @@ msgstr "Hodn. {0}"
 #: DealSides.cs TrainingPage.cs TrainingPlayers.cs
 msgid "Value"
 msgstr "Hodnota"
-
-#. Heading
-#. Column title
-#: CorePage.cs DealSides.cs Plugin.cs TeamPage.cs
-msgid "World ranking"
-msgstr "Svetový rebríček"
 
 #. {0} = place, {1} = before
 #: DealSides.cs
@@ -2099,7 +2205,7 @@ msgid "{0}: ERS history"
 msgstr "{0}: história ERS"
 
 #. Name of a page in the menu, at most 22 letters
-#: ErsHistory.cs HallOfFame.cs MatchReport.cs PlayerCareer.cs PlayerStatisticsTab.cs Plugin.cs StatisticsPage.cs TacticResults.cs TeamPage.cs
+#: ErsHistory.cs HallOfFame.cs HeadToHead.cs MatchReport.cs PlayerCareer.cs PlayerStatisticsTab.cs Plugin.cs StatisticsPage.cs TacticResults.cs TeamPage.cs
 msgid "Ratings"
 msgstr "Hodnotenia"
 
@@ -2204,10 +2310,6 @@ msgstr "o {0} vyššie"
 #: ErsHistory.cs
 msgid "down {0}"
 msgstr "o {0} nižšie"
-
-#: ErsHistory.cs
-msgid "no change"
-msgstr "bez zmeny"
 
 #. Name of a page in the menu, at most 22 letters
 #: Faster.cs
@@ -2429,7 +2531,7 @@ msgstr "rating"
 
 #. Choice in the options menu, at most 28 letters
 #. Column title, at most 10 letters
-#: HallOfFame.cs Home.cs Plugin.cs
+#: CupRanking.cs CupRoad.cs HallOfFame.cs Home.cs International.cs Plugin.cs
 msgid "Points"
 msgstr "Body"
 
@@ -2448,7 +2550,7 @@ msgstr "Najlepšie miesto v ročnom Top 20"
 #. Column title, at most 8 letters
 #. Column title, at most 10 letters
 #. Below a number, keep it short
-#: CorePage.cs HallOfFame.cs Home.cs LoanWatch.cs MatchReport.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
+#: CorePage.cs CupMatch.cs HallOfFame.cs Home.cs LoanWatch.cs MatchReport.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
 msgid "Rating"
 msgstr "Hodnotenie"
 
@@ -2529,7 +2631,7 @@ msgstr "Výsledky roka {0}"
 msgid "Tournament"
 msgstr "Turnaj"
 
-#. Column title, at most 8 letters
+#. Column title, at most 15 letters
 #. Column title, at most 10 letters
 #: HallPlayer.cs PlayerCareer.cs PlayerStatisticsTab.cs
 msgid "Year"
@@ -2577,6 +2679,74 @@ msgstr "Žiadne údaje za tento rok."
 #: HallPlayer.cs TopPlayerCards.cs
 msgid "{0} average"
 msgstr "Priemer {0}"
+
+#. Option in the menu
+#: HeadToHead.cs
+msgid "Head to head before a match"
+msgstr "Vzájomné zápasy pred zápasom"
+
+#. Explanation under an option
+#: HeadToHead.cs
+msgid "Shows your record against the other team's line-up in the window before a match, and lists your meetings with them first in the side panels."
+msgstr "V okne pred zápasom ukáže tvoju bilanciu proti zostave súpera a v bočných paneloch dá tvoje stretnutia s nimi ako prvé."
+
+#. {0} = last.Score, {1} = last.RivalScore
+#: HeadToHead.cs
+msgid "Last {0} : {1}"
+msgstr "Minule {0} : {1}"
+
+#: HeadToHead.cs
+msgid "First meeting"
+msgstr "Prvé stretnutie"
+
+#. Column title
+#. {0} = year
+#: HeadToHead.cs
+msgid "Head to head · {0}"
+msgstr "Vzájomné zápasy · {0}"
+
+#. Column title
+#: HeadToHead.cs
+msgid "Head to head"
+msgstr "Vzájomné zápasy"
+
+#: HeadToHead.cs
+msgid "First meeting with this line-up"
+msgstr "Prvé stretnutie s touto zostavou"
+
+#: HeadToHead.cs
+msgid "No meetings yet this year"
+msgstr "Tento rok zatiaľ bez stretnutí"
+
+#. {0} = last.Date
+#: HeadToHead.cs
+msgid "Last meeting, {0}"
+msgstr "Naposledy: {0}"
+
+#. Column title, at most 10 letters
+#. Column title, at most 11 letters
+#. Column title, at most 8 letters
+#. Column title, at most 25 letters
+#: HeadToHead.cs PlayerInDepth.cs StatisticsPage.cs TacticResults.cs WinRecord.cs
+msgid "Won"
+msgstr "Výhry"
+
+#. Column title, at most 10 letters
+#: HeadToHead.cs
+msgid "Lost"
+msgstr "Prehry"
+
+#: HeadToHead.cs
+msgid "Series"
+msgstr "Séria"
+
+#: HeadToHead.cs
+msgid "Against this line-up"
+msgstr "Proti tejto zostave"
+
+#: HeadToHead.cs
+msgid "Other matches"
+msgstr "Ostatné zápasy"
 
 #: Home.cs
 msgid "Stage 3"
@@ -2811,7 +2981,7 @@ msgstr[2] "titulov"
 #. Column title, at most 7 letters
 #. Below a number, keep it short
 #. Column title, at most 8 letters
-#: Home.cs MvpCard.cs PlayerCareer.cs PlayerStatisticsTab.cs StatisticsPage.cs
+#: CupMatch.cs Home.cs MvpCard.cs PlayerCareer.cs PlayerStatisticsTab.cs StatisticsPage.cs
 msgid "ADR"
 msgstr "ADR"
 
@@ -3420,7 +3590,7 @@ msgid "In use"
 msgstr "Aktívny"
 
 #. Button, at most 28 letters
-#: Modes.cs PlanDeals.cs
+#: Modes.cs PersonDuoWindow.cs PlanDeals.cs
 msgid "Choose"
 msgstr "Vybrať"
 
@@ -3502,9 +3672,8 @@ msgstr[0] "Zmení sa 1 možnosť. Všetko ostatné zostáva, ako je, aj zvolené
 msgstr[1] "Zmenia sa {0} možnosti. Všetko ostatné zostáva, ako je, aj zvolené klávesy a tvoje rozloženie stránky Domov."
 msgstr[2] "Zmení sa {0} možností. Všetko ostatné zostáva, ako je, aj zvolené klávesy a tvoje rozloženie stránky Domov."
 
-#. Heading
 #. Name of a page in the menu, at most 22 letters
-#: Modes.cs Options.cs TrainingPage.cs
+#: Modes.cs TrainingPage.cs
 msgid "Training"
 msgstr "Tréning"
 
@@ -3525,7 +3694,7 @@ msgstr "Môžeš to vrátiť na stránke Režimy."
 msgid "Apply"
 msgstr "Použiť"
 
-#: AgreedPage.cs IglWindow.cs Modes.cs PersonMail.cs PlusLoans.cs PlusPlaces.cs QualityPlus.cs
+#: AgreedPage.cs IglWindow.cs Modes.cs PersonDuoWindow.cs PersonMail.cs PersonRelease.cs PlusLoans.cs PlusPlaces.cs QualityPlus.cs
 msgid "Cancel"
 msgstr "Zrušiť"
 
@@ -3972,7 +4141,7 @@ msgstr[2] "Zobraziť {0} odpovedí"
 msgid "Time at {0}"
 msgstr "Pôsobenie: {0}"
 
-#: CorePage.cs NewsCard.cs TrainingPlayers.cs
+#: CorePage.cs International.cs NewsCard.cs TrainingPlayers.cs
 msgid "Today"
 msgstr "Dnes"
 
@@ -4041,10 +4210,6 @@ msgstr "Získané ocenenia MVP od príchodu"
 #: NewsCard.cs
 msgid "New"
 msgstr "Nový"
-
-#: NewsCard.cs TeamPage.cs TrainingMaps.cs TrainingPage.cs
-msgid "Coach"
-msgstr "Tréner"
 
 #: NewsCard.cs Roster.cs
 msgid "On the bench"
@@ -4442,7 +4607,7 @@ msgstr "{0} bez: {1}"
 msgid "{0} after the move"
 msgstr "{0} po prestupe"
 
-#: IglWindow.cs NewsTexts.cs ScoutWishes.cs TrainingPage.cs
+#: IglWindow.cs NewsTexts.cs PersonDuoWindow.cs ScoutWishes.cs TrainingPage.cs
 msgid "AWPer"
 msgstr "AWPer"
 
@@ -4454,11 +4619,11 @@ msgstr "Support"
 msgid "Lurker"
 msgstr "Lurker"
 
-#: IglWindow.cs NewsTexts.cs ScoutWishes.cs TrainingPage.cs
+#: IglWindow.cs NewsTexts.cs PersonDuoWindow.cs ScoutWishes.cs TrainingPage.cs
 msgid "Rifler"
 msgstr "Rifler"
 
-#: IglWindow.cs NewsTexts.cs TrainingPage.cs
+#: CupMatchDay.cs CupSquadTab.cs IglWindow.cs NewsTexts.cs PersonDuoWindow.cs TrainingPage.cs
 msgid "IGL"
 msgstr "IGL"
 
@@ -4478,7 +4643,7 @@ msgstr "ten lurker"
 msgid "the rifler"
 msgstr "ten rifler"
 
-#: NewsTexts.cs
+#: NewsTexts.cs PersonDuoMail.cs
 msgid "the player"
 msgstr "ten hráč"
 
@@ -4561,7 +4726,8 @@ msgstr "Cena vylepšenia kancelárie"
 msgid "The fine"
 msgstr "Pokuta"
 
-#: Options.cs
+#. Button, at most 28 letters
+#: CupMatchDay.cs Options.cs
 msgid "Accept"
 msgstr "Prijať"
 
@@ -4886,14 +5052,44 @@ msgstr "Ponechať kanceláriu"
 msgid "You still have to equip a higher-level office. Quality checks the cost against the shop budget. A broken promise hurts morale."
 msgstr "Stále musíš zariadiť kanceláriu vyššej úrovne. Quality porovná cenu s rozpočtom na obchod. Nesplnený sľub zhorší morálku."
 
-#. {0} = TrainingAuto.Trainers.Count(t => t.On.Value), {1} = TrainingAuto.Trainers.Count
-#: Options.cs
-msgid "Training plans: now on the Training page, under Automatic training. {0} of {1} trainers on."
-msgstr "Tréningové plány: teraz na stránke „Tréning“, v časti „Automatický tréning“. Zapnutí tréneri: {0} z {1}."
-
 #: Options.cs
 msgid "Defer the decision"
 msgstr "Odložiť rozhodnutie"
+
+#. {0} = account
+#: Options.cs
+msgid "Business-class flights left to you: not enough in {0}"
+msgstr "Letenky business triedy ostali na tebe: nie je dosť peňazí ({0})"
+
+#. {0} = account
+#: Options.cs
+msgid "Five-star hotels left to you: not enough in {0}"
+msgstr "Päťhviezdičkové hotely ostali na tebe: nie je dosť peňazí ({0})"
+
+#. {0} = name, {1} = account
+#: Options.cs
+msgid "Pay raise for {0} left to you: not enough in {1}"
+msgstr "Zvýšenie platu pre {0} ostalo na tebe: nie je dosť peňazí ({1})"
+
+#. {0} = account
+#: Options.cs
+msgid "Office upgrade left to you: not enough in {0}"
+msgstr "Vylepšenie kancelárie ostalo na tebe: nie je dosť peňazí ({0})"
+
+#. {0} = name, {1} = account
+#: Options.cs
+msgid "{0}'s renewal left to you: not enough in {1}"
+msgstr "Predĺženie zmluvy pre {0} ostalo na tebe: nie je dosť peňazí ({1})"
+
+#. {0} = Money.NameOf(budget)
+#: Options.cs
+msgid "Legal fine left to you: not enough in {0}"
+msgstr "Právna pokuta ostala na tebe: nie je dosť peňazí ({0})"
+
+#. {0} = PersonName(offer.Person), {1} = Money.NameOf(budget)
+#: Options.cs
+msgid "{0}'s contract left to you: not enough in {1}"
+msgstr "Zmluva pre {0} ostala na tebe: nie je dosť peňazí ({1})"
 
 #. Name of a page in the menu, at most 22 letters
 #: PageKeys.cs
@@ -4975,14 +5171,23 @@ msgstr "Zatiaľ žiadna výhra. Táto stránka uvádza umiestnenia v top 20 roka
 msgid "Retired"
 msgstr "Na dôchodku"
 
-#: PlayerCareer.cs TeamPage.cs
+#: CupRanking.cs International.cs PlayerCareer.cs TeamPage.cs
 msgid "Country"
 msgstr "Krajina"
 
+#. Column title, at most 17 letters
+#: PlayerCareer.cs
+msgid "Prize money"
+msgstr "Finančná odmena"
+
 #. Column title
-#: AgreedPage.cs ContractPage.cs PersonJoin.cs PersonPage.cs PersonTalks.cs PlayerCareer.cs PlusBids.cs
+#: AgreedPage.cs ContractPage.cs ContractTerms.cs PersonJoin.cs PersonPage.cs PersonTalks.cs PlayerCareer.cs PlusBids.cs
 msgid "Release clause"
 msgstr "Výstupná klauzula"
+
+#: PlayerCareer.cs
+msgid "Incomplete"
+msgstr "Neúplné"
 
 #: PlayerCareer.cs
 msgid ", in-game leader"
@@ -5078,14 +5283,27 @@ msgstr "Tímy"
 msgid "Big events"
 msgstr "Top turnaje"
 
+#. {0} = first
+#: PlayerCareer.cs
+msgid "Before {0}"
+msgstr "Pred {0}"
+
 #: PlanDeals.cs PlayerCareer.cs
 msgid "Total"
 msgstr "Spolu"
 
-#. Explanation
 #: PlayerCareer.cs
 msgid "Big events are tier 1 tournaments and Majors, with the rating in those only. Qualifiers and scrims are left out everywhere."
 msgstr "„Top turnaje“ sú turnaje Tier 1 a Majory, s hodnotením len z nich. Kvalifikácie a scrimy sú všade vynechané."
+
+#: PlayerCareer.cs
+msgid "Prize money is one fifth of the team prize for each finished tournament in which the player played a main-event map."
+msgstr "Finančná odmena je jedna pätina tímovej výhry za každý dokončený turnaj, v ktorom má hráč mapu hlavnej fázy."
+
+#. {0} = first
+#: PlayerCareer.cs
+msgid "Before {0} is the earnings figure from the game's own player database."
+msgstr "Za obdobie pred {0} platí suma výhier z databázy hráčov samotnej hry."
 
 #. {0} = LastMatches.Most, {1} = player.Nick
 #: PlayerCareer.cs
@@ -5189,13 +5407,6 @@ msgstr "Značka na každej čiare je priemer. Konce sú najnižšia a najvyšši
 #: PlayerInDepth.cs
 msgid "Few rounds"
 msgstr "Málo kôl"
-
-#. Column title, at most 11 letters
-#. Column title, at most 8 letters
-#. Column title, at most 25 letters
-#: PlayerInDepth.cs StatisticsPage.cs TacticResults.cs WinRecord.cs
-msgid "Won"
-msgstr "Výhry"
 
 #. Column title, at most 11 letters
 #. Column title, at most 10 letters
@@ -5349,7 +5560,7 @@ msgid "Look"
 msgstr "Vzhľad"
 
 #. Option in the menu
-#: Plugin.cs
+#: CupMatchDay.cs Plugin.cs
 msgid "Style"
 msgstr "Štýl"
 
@@ -5398,7 +5609,7 @@ msgid "If you lose"
 msgstr "Ak prehráš"
 
 #. Title of a window
-#: AgreedPage.cs PersonMail.cs PersonSettlement.cs
+#: AgreedPage.cs ContractTerms.cs PersonMail.cs PersonSettlement.cs
 msgid "Agreed terms"
 msgstr "Dohody"
 
@@ -5429,7 +5640,7 @@ msgstr "Iný klub"
 msgid "Loan bid"
 msgstr "Ponuka host."
 
-#: AgreedPage.cs PersonIglMail.cs
+#: AgreedPage.cs PersonBench.cs PersonIglMail.cs
 msgid "Open email"
 msgstr "Otvoriť email"
 
@@ -5442,7 +5653,8 @@ msgstr[1] "Do splnenia sľubu chýbajú <b>{0} mapy</b>."
 msgstr[2] "Do splnenia sľubu chýba <b>{0} máp</b>."
 
 #. {0} = Day(end)
-#: AgreedPage.cs
+#. {0} = end
+#: AgreedPage.cs PersonTab.cs
 msgid "Warned about the <b>promised place</b>. Decision on {0}."
 msgstr "Varovanie pre <b>sľúbené miesto</b>. Rozhodnutie: {0}."
 
@@ -5501,7 +5713,7 @@ msgstr "Nikto v tvojom klube nemá dodatočné podmienky. Môžeš ich dohodnú�
 msgid "Needs attention"
 msgstr "Vyžaduje pozornosť"
 
-#: AgreedPage.cs CorePage.cs
+#: AgreedPage.cs CorePage.cs CupPage.cs
 msgid "Squad"
 msgstr "Súpiska"
 
@@ -5554,7 +5766,7 @@ msgstr "Vypnuté a pozastavené: {0}"
 
 #. Column title
 #. Title of a window
-#: AgreedPage.cs ContractPage.cs CorePage.cs PersonTalks.cs PlusPlaces.cs
+#: AgreedPage.cs ContractPage.cs ContractTerms.cs CorePage.cs PersonTalks.cs PlusPlaces.cs
 msgid "Promised place"
 msgstr "Sľúbené miesto"
 
@@ -5573,13 +5785,13 @@ msgstr "{0}, na hosťovaní"
 msgid "{0}, academy"
 msgstr "{0}, akadémia"
 
-#: AgreedPage.cs
+#: AgreedPage.cs ContractTerms.cs
 msgid "resting"
 msgstr "pozastavené"
 
 #. {0} = maps.Played, {1} = maps.Of
 #. {0} = m.Played, {1} = m.Maps
-#: AgreedPage.cs PersonMail.cs
+#: AgreedPage.cs ContractTerms.cs PersonMail.cs PlusPlaces.cs
 msgid "{0} of {1} maps"
 msgstr "Mapy: {0} z {1}"
 
@@ -5592,7 +5804,7 @@ msgstr "hodnota {0}"
 msgid "Former player"
 msgstr "Bývalý hráč"
 
-#: AgreedPage.cs
+#: AgreedPage.cs ContractTerms.cs
 msgid "Former club"
 msgstr "Bývalý klub"
 
@@ -5601,7 +5813,8 @@ msgid "Due now"
 msgstr "Splatné teraz"
 
 #. {0} = Deal.Money(monthly)
-#: AgreedPage.cs
+#. {0} = Deal.Money(plan.Monthly)
+#: AgreedPage.cs ContractTerms.cs
 msgid "{0} a month"
 msgstr "{0} mesačne"
 
@@ -5611,7 +5824,7 @@ msgid "Each month"
 msgstr "Každý mesiac"
 
 #. Column title, at most 16 letters
-#: AgreedPage.cs
+#: AgreedPage.cs ContractTerms.cs
 msgid "Still owed"
 msgstr "Treba splatiť"
 
@@ -5652,7 +5865,7 @@ msgid "Available"
 msgstr "K dispozícii"
 
 #. Title of a window
-#: AgreedPage.cs
+#: AgreedPage.cs ContractTerms.cs
 msgid "Payment plan"
 msgstr "Splátkový plán"
 
@@ -5701,7 +5914,7 @@ msgid "Contract"
 msgstr "Zmluva"
 
 #. Title of a window
-#: AgreedPage.cs ContractPage.cs PlusLoans.cs
+#: AgreedPage.cs ContractPage.cs ContractTerms.cs PlusLoans.cs
 msgid "Option to buy"
 msgstr "Opcia na kúpu"
 
@@ -5719,17 +5932,25 @@ msgstr "Nová zmluva"
 msgid "Wage a month"
 msgstr "Plat za mesiac"
 
-#: AgreedPage.cs
+#: AgreedPage.cs ContractTerms.cs
 msgid "Signing bonus, paid"
 msgstr "Bonus za podpis, vyplatený"
 
-#: AgreedPage.cs PlusTerms.cs
+#: AgreedPage.cs ContractTerms.cs PlusTerms.cs
 msgid "Signing bonus"
 msgstr "Bonus za podpis"
 
-#: AgreedPage.cs PlusTerms.cs
+#: AgreedPage.cs ContractTerms.cs PlusTerms.cs
 msgid "Title bonus, tier 1 win"
 msgstr "Bonus za titul tier 1"
+
+#: AgreedPage.cs ContractTerms.cs
+msgid "Came in a core from"
+msgstr "V kúpenom jadre z"
+
+#: AgreedPage.cs ContractTerms.cs
+msgid "Can't be sold until"
+msgstr "Nedá sa predať do"
 
 #: AgreedPage.cs
 msgid "Switched off"
@@ -5740,6 +5961,10 @@ msgid "Decision"
 msgstr "Rozhodnutie"
 
 #: AgreedPage.cs
+msgid "World ranking if they go"
+msgstr "Svetový rebríček, ak odídu"
+
+#: AgreedPage.cs ContractTerms.cs
 msgid "Usable from"
 msgstr "Použiteľná od"
 
@@ -5751,7 +5976,7 @@ msgstr "Použiteľná už od"
 msgid "Maps since the warning"
 msgstr "Mapy od varovania"
 
-#: AgreedPage.cs
+#: AgreedPage.cs ContractTerms.cs
 msgid "Maps, last 8 weeks"
 msgstr "Mapy, posledných 8 týždňov"
 
@@ -5845,8 +6070,9 @@ msgid "Length in months"
 msgstr "Dĺžka v mesiacoch"
 
 #. {0} = form.MinMonths, {1} = form.MaxMonths
+#. {0} = now.First, {1} = now.Last
 #. {0} = Amount(before), {1} = Amount(after)
-#: ContractPage.cs Summary.cs
+#: ContractPage.cs CupRanking.cs Summary.cs
 msgid "{0} to {1}"
 msgstr "od {0} do {1}"
 
@@ -5855,7 +6081,7 @@ msgstr "od {0} do {1}"
 msgid "Terms"
 msgstr "Podmienky"
 
-#: ContractPage.cs CorePage.cs PlusLoans.cs
+#: ContractPage.cs CorePage.cs PersonDuoMail.cs PlusLoans.cs
 msgid "No"
 msgstr "Nie"
 
@@ -5937,6 +6163,10 @@ msgstr "Prestupový rozpočet nestačí na poplatok za hosťovanie a ${0} za opc
 #: ContractPage.cs
 msgid "With this contract"
 msgstr "S touto zmluvou"
+
+#: ContractPage.cs CorePage.cs
+msgid "Payment plans a month"
+msgstr "Splátkové plány za mesiac"
 
 #. {0} = months
 #: ContractPage.cs
@@ -6036,6 +6266,39 @@ msgstr "„Viem, že o svoje miesto budem musieť zabojovať.“"
 #: ContractPage.cs
 msgid "\"An academy is fine for me.\""
 msgstr "„Akadémia mi vyhovuje.“"
+
+#: ContractTerms.cs
+msgid "Terms rest during the loan"
+msgstr "Podmienky na hosť. pozastavené"
+
+#: ContractTerms.cs
+msgid "No extra terms"
+msgstr "Bez ďalších podm."
+
+#: ContractTerms.cs
+msgid "Add them in a new contract offer"
+msgstr "Pridaj ich do novej ponuky zmluvy"
+
+#. Button, at most 28 letters
+#: ContractTerms.cs
+msgid "All terms"
+msgstr "Všetky podmienky"
+
+#: ContractTerms.cs
+msgid "Decision on"
+msgstr "Rozhodnutie dňa"
+
+#: ContractTerms.cs
+msgid "Clause met, decide by"
+msgstr "Splnená kl., rozhodni do"
+
+#: ContractTerms.cs
+msgid "Late payment"
+msgstr "Oneskorená platba"
+
+#: ContractTerms.cs
+msgid "Core payment plan"
+msgstr "Splátkový plán jadra"
 
 #: CoreBuyouts.cs
 msgid "Buying a core"
@@ -6326,12 +6589,6 @@ msgstr "Po obchode"
 msgid "about #{0}, {1} points"
 msgstr "asi #{0}, {1} b."
 
-#. {0} = seller.ERS
-#. {0} = team.ERS
-#: CorePage.cs
-msgid "{0} points"
-msgstr "{0} b."
-
 #. {0} = DataTeam.MinERS
 #: CorePage.cs
 msgid "about {0} points"
@@ -6371,10 +6628,6 @@ msgid "With them"
 msgstr "S nimi"
 
 #: CorePage.cs
-msgid "Payment plans a month"
-msgstr "Splátkové plány za mesiac"
-
-#: CorePage.cs
 msgid "Promised starts"
 msgstr "Sľúbené miesta v päťke"
 
@@ -6403,11 +6656,49 @@ msgstr[0] "a ešte {0} sponzor"
 msgstr[1] "a ešte {0} sponzori"
 msgstr[2] "a ešte {0} sponzorov"
 
-#. {0} = next.Nick
-#. {0} = player.Nick
-#: IglWindow.cs PersonRoles.cs
-msgid "Make {0} IGL?"
-msgstr "Nový IGL: {0}?"
+#: CoreReminder.cs
+msgid "Core reminder"
+msgstr "Pripomienka jadra"
+
+#: CoreReminder.cs
+msgid "An email before contracts that end would leave fewer than three of your ranking core."
+msgstr "E-mail pred koncom zmlúv, ktoré by v tvojom jadre rebríčka nechali menej ako troch."
+
+#. {0} = names, {1} = day, {2} = before
+#: CoreReminder.cs
+msgid "{0} is out of contract by {1}. Without them fewer than three of the five who earned our points are left, and we would lose our place at {2}."
+msgstr "{0} je k {1} bez zmluvy. Bez tohto hráča ostanú z pätice, ktorá nám získala body, menej ako traja, a prišli by sme o miesto {2}."
+
+#. {0} = names, {1} = day, {2} = before
+#: CoreReminder.cs
+msgid "{0} are out of contract by {1}. Without them fewer than three of the five who earned our points are left, and we would lose our place at {2}."
+msgstr "{0} sú k {1} bez zmluvy. Bez nich ostanú z pätice, ktorá nám získala body, menej ako traja, a prišli by sme o miesto {2}."
+
+#. {0} = names, {1} = day, {2} = after, {3} = before
+#: CoreReminder.cs
+msgid "{0} is out of contract by {1}. Without them fewer than three of the five who earned our points are left: about {2} instead of {3}."
+msgstr "{0} je k {1} bez zmluvy. Bez tohto hráča ostanú z pätice, ktorá nám získala body, menej ako traja: približne {2} namiesto {3}."
+
+#. {0} = names, {1} = day, {2} = after, {3} = before
+#: CoreReminder.cs
+msgid "{0} are out of contract by {1}. Without them fewer than three of the five who earned our points are left: about {2} instead of {3}."
+msgstr "{0} sú k {1} bez zmluvy. Bez nich ostanú z pätice, ktorá nám získala body, menej ako traja: približne {2} namiesto {3}."
+
+#. Email
+#: CoreReminder.cs
+msgid "Our ranking core is at risk"
+msgstr "Naše jadro rebríčka je v ohrození"
+
+#. Button, at most 28 letters
+#: CoreReminder.cs
+msgid "NEW CONTRACT"
+msgstr "NOVÁ ZMLUVA"
+
+#. Explanation under an option
+#. {0} = player.Nick, {1} = end
+#: CoreReminder.cs
+msgid "{0}, ends {1}"
+msgstr "{0}, končí {1}"
 
 #: IglWindow.cs
 msgid "Speak to them first"
@@ -6422,14 +6713,29 @@ msgid "Break the agreement"
 msgstr "Porušiť dohodu"
 
 #. {0} = next.Nick
+#. {0} = player.Nick
+#: IglWindow.cs PersonRoles.cs
+msgid "Make {0} IGL?"
+msgstr "Nový IGL: {0}?"
+
+#. {0} = next.Nick
 #: IglWindow.cs
 msgid "{0} gets the role back. Nobody loses morale."
 msgstr "{0} dostáva rolu späť. Nikto nestráca morálku."
 
-#. {0} = deal!.Old.Nick
+#. {0} = deal.Old.Nick
 #: IglWindow.cs
 msgid "Agreed with {0}. Nobody loses morale."
 msgstr "Dohoda uzavretá: {0}. Nikto nestráca morálku."
+
+#. {0} = deal.Old.Nick, {1} = deal.Old.Nick
+#: IglWindow.cs
+msgid "Agreed with {0}, as the team asked for it. {1} goes down one step."
+msgstr "Dohodnuté s {0}, tím o to žiadal. {1} klesá o stupeň."
+
+#: IglWindow.cs
+msgid "The team asked for it."
+msgstr "Tím o to žiadal."
 
 #. {0} = deal.Fee
 #: IglWindow.cs
@@ -6437,7 +6743,8 @@ msgid "${0} is paid when the day ends."
 msgstr "${0} sa vyplatí na konci dňa."
 
 #. {0} = deal.Fee
-#: IglWindow.cs
+#. {0} = wage
+#: IglWindow.cs PersonDuoMail.cs
 msgid "You need ${0}."
 msgstr "Potrebuješ ${0}."
 
@@ -6469,7 +6776,8 @@ msgid "{0}: up to two steps."
 msgstr "{0}: najviac o dva stupne nadol."
 
 #. {0} = name
-#: IglWindow.cs
+#. {0} = igl
+#: IglWindow.cs PersonRequestMail.cs
 msgid "{0} doesn't mind."
 msgstr "{0} nemá nič proti."
 
@@ -6549,6 +6857,10 @@ msgid "That's fine. From tomorrow."
 msgstr "To je v poriadku. Od zajtra."
 
 #: IglWindow.cs
+msgid "I'd like to keep the role. But the team asked, so give me a week."
+msgstr "Chcem si rolu nechať. No tím žiadal, tak mi daj týždeň."
+
+#: IglWindow.cs
 msgid "I'd like to keep the role. If it changes, then in two weeks and for one month's wage."
 msgstr "Rolu si chcem nechať. Ak sa to má zmeniť, tak o dva týždne a za môj jeden mesačný plat."
 
@@ -6565,6 +6877,10 @@ msgstr "Podmienky: od {0}, ${1}."
 #: IglWindow.cs
 msgid "Terms: from {0}."
 msgstr "Podmienky: od {0}."
+
+#: IglWindow.cs
+msgid "Who takes over"
+msgstr "Kto preberá"
 
 #. Option in the menu
 #: IglWindow.cs Welcome.cs
@@ -6603,8 +6919,16 @@ msgid "The IGL change: who minded"
 msgstr "Zmena IGL: komu to vadilo"
 
 #: IglWindow.cs
+msgid "A notice follows"
+msgstr "Nasleduje výpoveď"
+
+#: IglWindow.cs
 msgid "Close"
 msgstr "Zavrieť"
+
+#: IglWindow.cs
+msgid "Asked for it, and it didn't happen."
+msgstr "Tím o to žiadal, no nestalo sa to."
 
 #: IglWindow.cs
 msgid "Was told they would lead."
@@ -6790,6 +7114,287 @@ msgstr "Splátka z predaja: {0}"
 msgid "You paid {0} for {1}. Your payment plan is over."
 msgstr "Tvoja platba: {0} ({1}). Tvoj splátkový plán sa skončil."
 
+#: PersonAcademy.cs
+msgid "There is no room in the first team."
+msgstr "V hlavnom tíme nie je miesto."
+
+#: PersonAcademy.cs
+msgid "A LAN event is holding up the move."
+msgstr "LAN podujatie zdržiava presun."
+
+#. {0} = Nick(row.Writer)
+#: PersonAcademyMail.cs
+msgid "{0}: can I have a chance?"
+msgstr "{0}: môžem dostať šancu?"
+
+#. {0} = until
+#: PersonAcademyMail.cs
+msgid "Academy decision by {0}"
+msgstr "Rozhodnutie akadémie do {0}"
+
+#. Explanation
+#: PersonAcademyMail.cs PersonDuoMail.cs PersonIglMail.cs PersonMail.cs PersonRequestMail.cs PersonRivalMail.cs
+msgid "There is nothing left to answer here."
+msgstr "Tu už nie je na čo odpovedať."
+
+#. {0} = until
+#. Explanation
+#: PersonAcademyMail.cs PersonRivalMail.cs
+msgid "Please answer by {0}."
+msgstr "Odpovedz do {0}."
+
+#. {0} = until
+#: PersonAcademyMail.cs
+msgid "Answer by {0} after the break."
+msgstr "Odpovedz do {0} po prestávke."
+
+#. Explanation
+#. {0} = Nick(row.Target), {1} = row.Rating / 100d
+#: PersonAcademyMail.cs
+msgid "I've watched the last ten series. {0} has been rated last in the five, at {1}."
+msgstr "Pozrel som si posledných desať sérií. {0} má v päťke najnižšie hodnotenie: {1}."
+
+#. Explanation
+#: PersonAcademyMail.cs
+msgid "I play the same role and I think I'm ready. Can I have a chance?"
+msgstr "Hrám rovnakú rolu a podľa mňa už na to mám. Môžem dostať šancu?"
+
+#: PersonAcademyMail.cs
+msgid "A trial"
+msgstr "Skúška"
+
+#. {0} = TrialStarts, {1} = TrialSeries
+#: PersonAcademyMail.cs
+msgid "I start {0} of the next {1} series. If that promise is broken, I may give notice."
+msgstr "Nastúpim v {0} z ďalších {1} sérií. Ak sa sľub poruší, môžem dať výpoveď."
+
+#: PersonAcademyMail.cs
+msgid "Later"
+msgstr "Neskôr"
+
+#. {0} = StartDays / Week
+#: PersonAcademyMail.cs
+msgid "One start within {0} weeks. I may lose a step of morale until then, and give notice without it."
+msgstr "Jeden nástup do {0} týždňov. Dovtedy môžem stratiť stupeň morálky a bez toho nástupu dať výpoveď."
+
+#: PersonAcademyMail.cs
+msgid "Not yet"
+msgstr "Ešte nie"
+
+#: PersonAcademyMail.cs
+msgid "I may lose a step of morale. You promise nothing."
+msgstr "Môžem stratiť stupeň morálky. Nesľubuješ nič."
+
+#. Explanation
+#. {0} = row.Count
+#: PersonAcademyMail.cs
+msgid "Quality rating over {0} starts. Pick the team yourself on Squad."
+msgstr "Hodnotenie Quality, počet nástupov: {0}. Zostavu si vyber sám v Súpiske."
+
+#. Explanation
+#: PersonAcademyMail.cs PersonRivalMail.cs
+msgid "The question is closed."
+msgstr "Otázka je uzavretá."
+
+#. Explanation
+#: PersonAcademyMail.cs PersonRivalMail.cs
+msgid "A notice is due."
+msgstr "Je čas na výpoveď."
+
+#: PersonAcademyMail.cs
+msgid "The player got a chance in the first team."
+msgstr "Hráč dostal šancu v hlavnom tíme."
+
+#: PersonAcademyMail.cs
+msgid "The promise was kept."
+msgstr "Sľub bol dodržaný."
+
+#: PersonAcademyMail.cs
+msgid "No start was promised."
+msgstr "Nástup nebol sľúbený."
+
+#: PersonAcademyMail.cs
+msgid "The promise ended without a penalty."
+msgstr "Sľub sa skončil bez postihu."
+
+#. {0} = Date(row.NoticeDay)
+#. Explanation
+#: PersonAcademyMail.cs PersonRivalMail.cs
+msgid "Notice given on {0}."
+msgstr "Výpoveď daná {0}."
+
+#: PersonAcademyMail.cs
+msgid "The time to give notice has passed."
+msgstr "Čas na výpoveď už uplynul."
+
+#: PersonAcademyMail.cs
+msgid "One step of morale came back."
+msgstr "Stupeň morálky sa vrátil."
+
+#. {0} = due
+#: PersonAcademyMail.cs
+msgid "One start by {0}"
+msgstr "Jeden nástup do {0}"
+
+#. {0} = row.Starts, {1} = TrialStarts, {2} = TrialSeries - row.Series.Count
+#: PersonAcademyMail.cs
+msgid "{0} of {1} starts, {2} series left"
+msgstr "{0} z {1} nástupov, zostáva sérií: {2}"
+
+#. {0} = due
+#: PersonAcademyMail.cs
+msgid "Trial starts required by {0}"
+msgstr "Nástupy na skúšku treba do {0}"
+
+#. {0} = Date(row.From)
+#: PersonAcademyMail.cs
+msgid "Starts count from {0}."
+msgstr "Nástupy sa rátajú od {0}."
+
+#: PersonAcademyMail.cs
+msgid "A promised trial"
+msgstr "Sľúbená skúška"
+
+#. {0} = TrialStarts, {1} = TrialSeries
+#: PersonAcademyMail.cs
+msgid "I didn't get {0} starts in the first {1} series."
+msgstr "Nedostalo sa mi {0} nástupov v prvých {1} sériách."
+
+#: PersonAcademyMail.cs
+msgid "A promised start"
+msgstr "Sľúbený nástup"
+
+#. {0} = Date(row.Due)
+#: PersonAcademyMail.cs
+msgid "I didn't start by {0}."
+msgstr "Do {0} som nenastúpil."
+
+#: PersonAcademyMail.cs
+msgid "A chance in the first team"
+msgstr "Šanca v hlavnom tíme"
+
+#. {0} = Date(row.Until)
+#: PersonAcademyMail.cs
+msgid "Answer by {0}"
+msgstr "Odpovedz do {0}"
+
+#: PersonBench.cs PersonIglMail.cs PlusLoans.cs PlusPlaces.cs StopSkip.cs
+msgid "Skip stopped"
+msgstr "Preskakovanie zastavené"
+
+#. {0} = Nick(news[0].Id)
+#. {0} = bench
+#: PersonBench.cs Roster.cs
+msgid "On the bench: {0}"
+msgstr "Na lavičke: {0}"
+
+#: PersonBench.cs
+msgid "News about the bench"
+msgstr "Správy o lavičke"
+
+#: PersonBench.cs PersonRivalMail.cs
+msgid "There is news about the first team."
+msgstr "Sú správy o hlavnom tíme."
+
+#. Explanation
+#. {0} = nick, {1} = Date(row.From)
+#: PersonBench.cs
+msgid "{0} has been on the bench since {1}."
+msgstr "{0} je na lavičke od {1}."
+
+#. Explanation
+#. {0} = Date(row.Cost > 0 ? row.Cost : row.Due), {1} = BenchNames(row)
+#: PersonBench.cs
+msgid "Still there on {0}, these friends can lose one step of morale: {1}."
+msgstr "Ak bude na lavičke ešte aj {0}, títo priatelia môžu stratiť stupeň morálky: {1}."
+
+#. Explanation
+#. {0} = nick
+#: PersonBench.cs
+msgid "The step comes back if {0} starts again within four weeks of that."
+msgstr "Stupeň sa vráti, ak {0} nastúpi znova do štyroch týždňov od toho."
+
+#. {0} = mate.Nick
+#: PersonBonds.cs
+msgid "Best friend here: {0}"
+msgstr "Najlepší priateľ tu: {0}"
+
+#. {0} = mate.Nick
+#: PersonBonds.cs
+msgid "Friend here: {0}"
+msgstr "Priateľ tu: {0}"
+
+#. {0} = mate.Nick
+#: PersonBonds.cs
+msgid "Rival here: {0}"
+msgstr "Rival tu: {0}"
+
+#. {0} = mate.Nick
+#: PersonBonds.cs
+msgid "Nemesis here: {0}"
+msgstr "Nemesis tu: {0}"
+
+#: PersonBonds.cs
+msgid "In the same team"
+msgstr "V tom istom tíme"
+
+#. {0} = Date(bond[BondApart])
+#: PersonBonds.cs
+msgid "Apart since {0}"
+msgstr "Nie spolu od {0}"
+
+#: PersonBonds.cs
+msgid "Publicly known duo"
+msgstr "Verejne známa dvojica"
+
+#: PersonBonds.cs
+msgid "Comes with Quality"
+msgstr "Súčasť Quality"
+
+#: PersonBonds.cs PersonRivals.cs
+msgid "Chosen by you"
+msgstr "Zvolené tebou"
+
+#. {0} = series
+#: PersonBonds.cs
+msgid "{0} series together"
+msgstr "Spoločné série: {0}"
+
+#. {0} = series, {1} = titles
+#: PersonBonds.cs
+msgid "{0} series and 1 title together"
+msgid_plural "{0} series and {1} titles together"
+msgstr[0] "Spolu série: {0}, {1} titul"
+msgstr[1] "Spolu série: {0}, {1} tituly"
+msgstr[2] "Spolu série: {0}, {1} titulov"
+
+#. {0} = made
+#: PersonBonds.cs
+msgid "New friends: {0}."
+msgstr "Noví priatelia: {0}."
+
+#. {0} = best
+#: PersonBonds.cs
+msgid "New best friends: {0}."
+msgstr "Noví najl. priatelia: {0}."
+
+#. {0} = lost
+#: PersonBonds.cs
+msgid "Lost touch: {0}."
+msgstr "Bez kontaktu: {0}."
+
+#: PersonBonds.cs
+msgid "A neutral player has no partner."
+msgstr "Neutrálny hráč nemá partnera."
+
+#: PersonBonds.cs PersonRivals.cs
+msgid "Nobody in this team is free."
+msgstr "V tomto tíme nikto nie je voľný."
+
+#: PersonBonds.cs
+msgid "A deal or letter about one of them is open."
+msgstr "Je otvorená dohoda alebo list o jednom z nich."
+
 #. {0} = GlobalValues.DataTeam.Name
 #: PersonBreak.cs PersonMail.cs
 msgid "No new contract at {0}"
@@ -6822,16 +7427,392 @@ msgstr "Dohodnuté: sľub zrušený, zaplatené ${0}."
 msgid "Agreed: a new contract."
 msgstr "Dohodnuté: nová zmluva."
 
+#. Email
+#. {0} = player.Nick
+#: PersonDates.cs
+msgid "{0}: back in the main team"
+msgstr "{0}: späť v hlavnom tíme"
+
+#. Email
+#. {0} = PlusNumbers.RotationMaps
+#: PersonDates.cs
+msgid "You called me up. From today the agreement is a place in the rotation, {0}% of the maps."
+msgstr "Dostal som od teba pozvánku do hlavného tímu. Od dnes je dohoda miesto v rotácii, {0} % máp."
+
+#. {0} = Nick(row.Stays), {1} = Nick(row.Left)
+#: PersonDuoMail.cs
+msgid "{0}: I'd like to follow {1}"
+msgstr "{0}: chcem ísť za {1}"
+
+#. {0} = Date(until)
+#: PersonDuoMail.cs
+msgid "A player wants to follow a friend: answer by {0}"
+msgstr "Hráč chce ísť za priateľom: odpovedz do {0}."
+
+#. {0} = Date(row.Until)
+#. {0} = until
+#. {0} = Date(m.Until)
+#. {0} = day
+#: PersonDuoMail.cs PersonIglMail.cs PersonMail.cs PersonRequestMail.cs
+msgid "There is something to settle by {0}."
+msgstr "Do {0} treba niečo vyriešiť."
+
+#. {0} = ClubName(row.Club), {1} = Nick(row.Stays)
+#. Explanation
+#. {0} = ClubName(row.Club), {1} = player.Nick
+#: PersonDuoMail.cs
+msgid "{0} may now buy {1}"
+msgstr "{0}: už môže kúpiť {1}"
+
+#: PersonDuoMail.cs
+msgid "The 26 weeks for a player are over"
+msgstr "26 týždňov pre hráča uplynulo."
+
+#: PersonDuoMail.cs
+msgid "There is news about your answer."
+msgstr "Sú správy o tvojej odpovedi."
+
+#: PersonDuoMail.cs
+msgid "A player follows a friend"
+msgstr "Hráč ide za priateľom"
+
+#: PersonDuoMail.cs
+msgid "A player stays"
+msgstr "Hráč zostáva"
+
+#. {0} = Nick(row.Stays), {1} = Nick(row.Left)
+#. Explanation
+#. {0} = player.Nick, {1} = DataPlayers.Get(row.Left).Nick
+#: PersonDuoMail.cs
+msgid "{0} follows {1}"
+msgstr "{0} ide za {1}"
+
+#. {0} = Nick(row.Stays)
+#. Explanation
+#. {0} = player.Nick
+#. Button, at most 28 letters
+#. {0} = mate.Nick
+#: PersonDuoMail.cs PersonMail.cs
+msgid "{0} stays"
+msgstr "{0} zostáva"
+
+#. {0} = Nick(row.Friend), {1} = Nick(row.Mine)
+#: PersonDuoMail.cs
+msgid "{0}: I'd like to join {1}"
+msgstr "{0}: chcem prísť k {1}"
+
+#. {0} = Date(row.Until)
+#: PersonDuoMail.cs
+msgid "A player would like to join a friend: until {0}"
+msgstr "Hráč chce prísť k priateľovi: do {0}."
+
+#. Explanation
+#. {0} = ClubName(row.Club), {1} = Date(row.Until), {2} = row.Price
+#: PersonDuoMail.cs
+msgid "The 26 weeks are over. {0} has until {1}, for ${2}."
+msgstr "26 týždňov uplynulo. {0} má čas do {1}, za ${2}."
+
+#. Explanation
+#. {0} = DataPlayers.Get(row.Left).Nick, {1} = club
+#: PersonDuoMail.cs
+msgid "I'd like to follow {0} to {1}."
+msgstr "Chcem ísť za {0} do klubu {1}."
+
+#. Explanation
+#. {0} = player.Nick, {1} = DataPlayers.Get(row.Left).Nick, {2} = club
+#: PersonDuoMail.cs
+msgid "{0}: I'd like to follow {1} to {2}."
+msgstr "{0}: chcem ísť za {1} do klubu {2}."
+
+#. Explanation
+#. {0} = Date(row.Until)
+#: PersonDuoMail.cs
+msgid "Answer by {0}. No answer counts as no."
+msgstr "Odpovedz do {0}. Bez odpovede je to nie."
+
+#: PersonDuoMail.cs PersonRivalMail.cs
+msgid "The player"
+msgstr "Hráč"
+
+#: PersonDuoMail.cs
+msgid "Let the clubs talk"
+msgstr "Nechaj kluby rokovať"
+
+#. {0} = club, {1} = price, {2} = Date(Today + SearchDays)
+#: PersonDuoMail.cs
+msgid "Only {0} may buy, for ${1}, until {2}. If they agree, the move is settled at once."
+msgstr "Kúpiť môže iba {0}, za ${1}, do {2}. Ak súhlasia, prestup je hneď hotový."
+
+#: PersonDuoMail.cs
+msgid "Ask for time"
+msgstr "Požiadať o čas"
+
+#. {0} = wage, {1} = who, {2} = Date(Today + AgreementDays), {3} = club
+#: PersonDuoMail.cs
+msgid "${0} now. {1} stays until {2}, then {3} may buy at that day's price."
+msgstr "${0} hneď. {1} zostáva do {2}, potom {3} môže kúpiť za cenu toho dňa."
+
+#. {0} = who
+#: PersonDuoMail.cs
+msgid "{0} won't like it."
+msgstr "{0}: nepoteší to."
+
+#: PersonDuoMail.cs
+msgid "A notice follows, with four weeks to settle it."
+msgstr "Nasleduje výpoveď a na urovnanie sú štyri týždne."
+
+#: PersonDuoMail.cs
+msgid "Nothing more follows."
+msgstr "Nič ďalšie nenasleduje."
+
+#. {0} = who
+#: PersonDuoMail.cs
+msgid "Down one more step. {0} stays."
+msgstr "Ešte o stupeň dole. {0} zostáva."
+
+#. {0} = club, {1} = whom, {2} = row.Price
+#: PersonDuoMail.cs
+msgid "{0} bought {1} for ${2}."
+msgstr "{0}: kúpa {1} za ${2}."
+
+#: PersonDuoMail.cs
+msgid "They play together again."
+msgstr "Znova hrajú spolu."
+
+#. {0} = club, {1} = Date(row.Until)
+#: PersonDuoMail.cs
+msgid "{0} has until {1}. You'll hear how it went."
+msgstr "{0} má čas do {1}. Dozvieš sa, ako to dopadlo."
+
+#. {0} = who, {1} = Date(row.Until)
+#: PersonDuoMail.cs
+msgid "Agreed. {0} stays until {1}."
+msgstr "Dohodnuté. {0} zostáva do {1}."
+
+#: PersonDuoMail.cs
+msgid "You said no."
+msgstr "Odpoveď: nie."
+
+#. Explanation
+#: PersonDuoMail.cs PersonIglMail.cs PersonMail.cs
+msgid "The deadline has passed."
+msgstr "Termín uplynul."
+
+#. {0} = row.Price
+#: PersonDuoMail.cs
+msgid "They can't pay ${0}."
+msgstr "Nemôžu zaplatiť ${0}."
+
+#: PersonDuoMail.cs
+msgid "Their squad is full."
+msgstr "Ich súpiska je plná."
+
+#. {0} = whom
+#: PersonDuoMail.cs
+msgid "They have no place for {0}'s role."
+msgstr "Nemajú miesto pre rolu: {0}."
+
+#: PersonDuoMail.cs
+msgid "It would leave you with fewer than five players."
+msgstr "Zostalo by ti menej ako päť hráčov."
+
+#. {0} = who
+#: PersonDuoMail.cs
+msgid "{0} isn't the level they look for."
+msgstr "{0} nemá úroveň, ktorú hľadajú."
+
+#: PersonDuoMail.cs
+msgid "The deal fell through."
+msgstr "Dohoda nevyšla."
+
+#. {0} = (shown ? DataPlayers.Get(row.Left).Nick : T("The other player")), {1} = club
+#: PersonDuoMail.cs
+msgid "{0} has left {1}."
+msgstr "{0} opúšťa {1}."
+
+#: PersonDuoMail.cs PersonRivalMail.cs
+msgid "The other player"
+msgstr "Druhý hráč"
+
+#: PersonDuoMail.cs
+msgid "They can't deal right now."
+msgstr "Teraz nemôžu uzavrieť dohodu."
+
+#. {0} = club
+#: PersonDuoMail.cs
+msgid "{0} didn't buy."
+msgstr "{0}: bez kúpy."
+
+#: PersonDuoMail.cs PersonIglMail.cs
+msgid "One step of morale comes back."
+msgstr "Vracia sa jeden stupeň morálky."
+
+#. Explanation
+#. {0} = player.Nick, {1} = DataPlayers.Get(row.Mine).Nick, {2} = GlobalValues.DataTeam.Name, {3} = ClubName(PlusContracts.ClubOf(player.TeamId))
+#: PersonDuoMail.cs
+msgid "{0}: I'd like to join {1} at {2}. {3} still wants its price."
+msgstr "{0}: chcem prísť k {1} do klubu {2}. {3} stále chce svoju cenu."
+
+#. {0} = (shown ? player.Nick : T("the player"))
+#: PersonDuoMail.cs
+msgid "Show {0}"
+msgstr "Zobraziť: {0}"
+
+#. {0} = Date(row.Until)
+#: PersonDuoMail.cs
+msgid "Easier to convince until {0}. The price stays the same."
+msgstr "Do {0} je ľahšie presvedčiť. Cena zostáva rovnaká."
+
+#: PersonDuoWindow.cs
+msgid "They are best friends from today."
+msgstr "Od dnes sú najlepší priatelia."
+
+#. {0} = player.Nick, {1} = before.Nick
+#: PersonDuoWindow.cs
+msgid "{0} and {1} are no longer friends."
+msgstr "{0} a {1} už nie sú priatelia."
+
+#. {0} = player.Nick
+#: PersonDuoWindow.cs
+msgid "Name a partner for {0}"
+msgstr "Urči partnera pre: {0}"
+
+#. {0} = player.Nick
+#: PersonDuoWindow.cs
+msgid "Change the partner of {0}"
+msgstr "Zmeň partnera: {0}"
+
+#. {0} = player.Nick
+#: PersonDuoWindow.cs
+msgid "Name a rival for {0}"
+msgstr "Urči rivala pre: {0}"
+
+#: PersonDuoWindow.cs
+msgid "They are rivals from today. It can cool off like any other rivalry."
+msgstr "Od dnes sú rivali. Môže to vychladnúť ako každé iné rivalstvo."
+
+#. {0} = mate.Taken
+#: PersonDuoWindow.cs
+msgid "Has a partner: {0}"
+msgstr "Má partnera: {0}"
+
+#. {0} = mate.Series
+#: PersonDuoWindow.cs
+msgid "1 series together"
+msgid_plural "{0} series together"
+msgstr[0] "{0} séria spolu"
+msgstr[1] "{0} série spolu"
+msgstr[2] "{0} sérií spolu"
+
+#. {0} = friend.Nick, {1} = player.Nick
+#: PersonDuoWindow.cs
+msgid "Remove {0} as the partner of {1}?"
+msgstr "Odstrániť {0} ako partnera: {1}?"
+
+#. {0} = friend.Nick, {1} = player.Nick
+#: PersonDuoWindow.cs
+msgid "Remove {0} as a friend of {1}?"
+msgstr "Odstrániť {0} ako priateľa: {1}?"
+
+#: PersonDuoWindow.cs
+msgid "They are no longer friends, and won't become friends again by themselves."
+msgstr "Už nie sú priatelia a sami od seba sa nimi znova nestanú."
+
+#. {0} = rival.Nick, {1} = player.Nick
+#: PersonDuoWindow.cs
+msgid "Remove {0} as a rival of {1}?"
+msgstr "Odstrániť {0} ako rivala: {1}?"
+
+#: PersonDuoWindow.cs
+msgid "They won't become rivals again by themselves."
+msgstr "Sami od seba sa znova nestanú rivalmi."
+
+#. {0} = player.Nick, {1} = rival.Nick
+#: PersonDuoWindow.cs
+msgid "Talk to {0} and {1}?"
+msgstr "Hovoriť s {0} a {1}?"
+
+#. {0} = player.Nick
+#: PersonDuos.cs
+msgid "More time agreed with {0}"
+msgstr "Dohodnutý čas navyše: {0}"
+
+#. {0} = DataPlayers.Get(row.Stays).Nick, {1} = DataPlayers.Get(row.Left).Nick
+#: PersonDuos.cs
+msgid "You said no to {0} following {1}."
+msgstr "Tvoje odmietnutie: {0} nejde za {1}."
+
+#. {0} = names
+#: PersonDuos.cs
+msgid "Friends who stay: {0}. Each can lose one step of morale."
+msgstr "Priatelia, čo zostávajú: {0}. Každý môže stratiť stupeň morálky."
+
+#. {0} = friend.Nick, {1} = player.Nick
+#: PersonDuos.cs
+msgid "{0} stays without {1}: down one step."
+msgstr "{0} zostáva bez {1}: o stupeň nižšie."
+
+#. {0} = friend.Nick, {1} = player.Nick
+#: PersonDuos.cs
+msgid "{0} stays without {1}: down one step, and will want to follow."
+msgstr "{0} zostáva bez {1}: o stupeň nižšie a bude chcieť odísť tiež."
+
+#. {0} = friend.Nick, {1} = player.Nick
+#: PersonDuos.cs
+msgid "{0} stays without {1}: down one step, and stays for the starting place."
+msgstr "{0} zostáva bez {1}: o stupeň nižšie a zostane kvôli miestu v päťke."
+
+#. {0} = friend.Nick, {1} = player.Nick
+#: PersonDuos.cs
+msgid "{0} stays without {1}: down one step, and may want to follow."
+msgstr "{0} zostáva bez {1}: o stupeň nižšie a môže chcieť odísť tiež."
+
+#. {0} = friend.Nick
+#: PersonDuos.cs
+msgid "Comes alone, and would like {0} to follow."
+msgstr "Prichádza sám a chce, aby {0} prišiel za ním."
+
+#. {0} = friend.Nick
+#: PersonDuos.cs
+msgid "Friends with {0}. Comes alone."
+msgstr "Priatelí sa s {0}. Prichádza sám."
+
+#. {0} = mate.Nick, {1} = BestLess
+#: PersonDuos.cs
+msgid "Best friend of {0}: asks {1} less."
+msgstr "Najl. priateľ: {0}. Žiada o {1} menej."
+
+#. {0} = mate.Nick, {1} = FriendLess
+#: PersonDuos.cs
+msgid "Friend of {0}: asks {1} less."
+msgstr "Priateľ: {0}. Žiada o {1} menej."
+
+#. {0} = mate.Nick
+#: PersonDuos.cs
+msgid "Rival of {0}. Defeats together cost morale."
+msgstr "Rival: {0}. Spoločné prehry stoja morálku."
+
+#. {0} = mate.Nick, {1} = RivalMore
+#: PersonDuos.cs
+msgid "Rival of {0}: asks {1} more, and defeats together cost morale."
+msgstr "Rival: {0}. Žiada o {1} viac a spoločné prehry stoja morálku."
+
+#. {0} = mate.Nick
+#: PersonDuos.cs
+msgid "Nemesis of {0}. Defeats together cost morale."
+msgstr "Nemesis: {0}. Spoločné prehry stoja morálku."
+
+#. {0} = mate.Nick, {1} = mate.Nick
+#: PersonDuos.cs
+msgid "Nemesis of {0}: won't sign while {1} is with you."
+msgstr "Nemesis: {0}. Zmluvu nepodpíše, kým je {1} u teba."
+
 #. {0} = DataPlayers.Get(id)?.Nick
 #. {0} = p.Nick
 #. {0} = player.Nick
 #: PersonIgl.cs PersonSettlement.cs PlusPlaces.cs
 msgid "Promised place settled with {0}"
 msgstr "Vyrovnanie za sľúbené miesto: {0}"
-
-#: PersonIglMail.cs PlusLoans.cs PlusPlaces.cs StopSkip.cs
-msgid "Skip stopped"
-msgstr "Preskakovanie zastavené"
 
 #. {0} = old.Nick
 #: PersonIglMail.cs
@@ -6859,12 +7840,6 @@ msgstr "{0}: vyriešme to do {1}"
 msgid "IGL change: settle by {0}"
 msgstr "Zmena IGL: vyrieš to do {0}"
 
-#. {0} = until
-#. {0} = Date(m.Until)
-#: PersonIglMail.cs PersonMail.cs
-msgid "There is something to settle by {0}."
-msgstr "Do {0} treba niečo vyriešiť."
-
 #. {0} = player.Nick
 #: PersonIglMail.cs
 msgid "{0}: we had an agreement"
@@ -6873,11 +7848,6 @@ msgstr "{0}: mali sme dohodu"
 #: PersonIglMail.cs
 msgid "This is about the change of IGL."
 msgstr "Ide o zmenu IGL."
-
-#. Explanation
-#: PersonIglMail.cs PersonMail.cs
-msgid "There is nothing left to answer here."
-msgstr "Tu už nie je na čo odpovedať."
 
 #. Explanation
 #. {0} = until
@@ -6898,11 +7868,6 @@ msgstr "Dohodnuté: zaplatené ${0}."
 #: PersonIglMail.cs PersonSettlement.cs
 msgid "Agreed: {0} is IGL again."
 msgstr "Dohodnuté: {0} je znova IGL."
-
-#. Explanation
-#: PersonIglMail.cs PersonMail.cs
-msgid "The deadline has passed."
-msgstr "Termín uplynul."
 
 #. Button, at most 28 letters
 #: PersonIglMail.cs PersonMail.cs Welcome.cs
@@ -6936,10 +7901,6 @@ msgstr "Rola späť"
 msgid "I'm IGL again from today."
 msgstr "Od dnes mám znova rolu IGL."
 
-#: PersonIglMail.cs
-msgid "One step of morale comes back."
-msgstr "Vracia sa jeden stupeň morálky."
-
 #. {0} = string.Join(", ", names)
 #: PersonIglMail.cs
 msgid "One step comes back for: {0}."
@@ -6972,7 +7933,7 @@ msgid "Agreed: a price of ${0} until {1}."
 msgstr "Dohodnuté: cena ${0} do {1}."
 
 #. Button, at most 28 letters
-#: PersonIglMail.cs PersonMail.cs PersonPage.cs
+#: PersonIglMail.cs PersonMail.cs PersonTab.cs
 msgid "Agree a price"
 msgstr "Dohodnúť cenu"
 
@@ -6982,7 +7943,8 @@ msgid "The first bid of ${0} or more is accepted, for {1} weeks."
 msgstr "Prvá ponuka od ${0} vyššie bude prijatá, platí to {1} týž."
 
 #. {0} = end
-#: PersonIglMail.cs
+#. {0} = Date(refusal.End)
+#: PersonIglMail.cs PersonRequestMail.cs
 msgid "Won't sign with you until {0}."
 msgstr "Do {0} s tebou nepodpíše."
 
@@ -7015,7 +7977,7 @@ msgstr "{0} v základe"
 msgid "A promised starting place"
 msgstr "Sľúbené miesto v základe"
 
-#: PersonJoin.cs PersonTalks.cs
+#: PersonJoin.cs PersonTalks.cs PersonWindow.cs
 msgid "The full wage"
 msgstr "Plný plat"
 
@@ -7309,9 +8271,19 @@ msgid "{0}% of the maps by {1}."
 msgstr "{0} % máp do {1}."
 
 #. {0} = PlusNumbers.StarterMaps
+#. {0} = PlusNumbers.RotationMaps
 #: PersonMail.cs
 msgid "{0}% of the maps. Nothing to pay."
 msgstr "{0}% máp. Nič sa neplatí."
+
+#: PersonMail.cs
+msgid "Agreed: a move to the academy."
+msgstr "Dohodnuté: presun do akadémie."
+
+#. {0} = Date(m.Until), {1} = p.Nick
+#: PersonMail.cs
+msgid "Agreed: the academy. Called up before {0}, {1} gets the rotation."
+msgstr "Dohodnuté: akadémia. Pri návrate do hlavného tímu pred {0} dostane {1} rotáciu."
 
 #. {0} = DataPlayers.Get(m.Mate)?.Nick, {1} = Date(m.Until)
 #: PersonMail.cs
@@ -7424,12 +8396,6 @@ msgstr "Budeš v základnej päťke"
 msgid "Keep a team-mate"
 msgstr "Ponechať niekoho z tímu"
 
-#. Button, at most 28 letters
-#. {0} = mate.Nick
-#: PersonMail.cs
-msgid "{0} stays"
-msgstr "{0} zostáva"
-
 #. Explanation under an option
 #: PersonMail.cs
 msgid "No team-mate is available."
@@ -7440,6 +8406,25 @@ msgstr "Nie je z koho v tíme vybrať."
 #: PersonMail.cs
 msgid "Not sold until {0}."
 msgstr "Bez predaja do {0}."
+
+#. {0} = wage, {1} = PlusNumbers.RotationMaps
+#. Explanation under an option
+#: PersonMail.cs
+msgid "${0} now. Then {1}% of the maps."
+msgstr "Teraz ${0}. Potom {1}% máp."
+
+#: PersonMail.cs
+msgid "Move to the academy"
+msgstr "Presunúť do akadémie"
+
+#: PersonMail.cs
+msgid "Moves today, same wage."
+msgstr "Presun dnes, rovnaký plat."
+
+#. {0} = PlusNumbers.CountedDays / Week, {1} = PlusNumbers.RotationMaps
+#: PersonMail.cs
+msgid "Moves today, same wage. Called up within {0} weeks: {1}% of the maps."
+msgstr "Presun dnes, rovnaký plat. Pri návrate do hlavného tímu do {0} týždňov: {1} % máp."
 
 #. Button, at most 28 letters
 #: PersonMail.cs
@@ -7473,54 +8458,87 @@ msgstr "Pozri si ostatné možnosti."
 msgid "${0}. The first bid at that price for {1} by {2} is accepted."
 msgstr "${0}. Prvá ponuka za túto cenu predložená do {2} bude prijatá. Týka sa: {1}."
 
-#. Explanation under an option
-#. {0} = wage, {1} = PlusNumbers.RotationMaps
-#: PersonMail.cs
-msgid "${0} now. Then {1}% of the maps."
-msgstr "Teraz ${0}. Potom {1}% máp."
+#: PersonMoves.cs
+msgid "Two titles in 12 months"
+msgstr "Dva tituly za 12 mesiacov"
 
-#. Option in the menu
-#: PersonPage.cs QualityPlus.cs
-msgid "In this career"
-msgstr "V tejto kariére"
+#. {0} = mate.Nick, {1} = since
+#: PersonMoves.cs
+msgid "{0} has the highest rating in the five since {1}"
+msgstr "{0} má najvyššie hodnotenie v päťke od {1}."
+
+#. {0} = player.Nick, {1} = what
+#: PersonMoves.cs
+msgid "{0} may be about to change: {1}."
+msgstr "{0} sa možno čoskoro zmení: {1}."
+
+#: PersonPage.cs PersonTab.cs
+msgid "Personality"
+msgstr "Osobnosť"
 
 #: PersonPage.cs
-msgid "Show"
-msgstr "Zobraziť"
+msgid "Open Personality"
+msgstr "Otvoriť Osobnosť"
 
-#: PersonPage.cs
+#: PersonPage.cs PersonTab.cs
+msgid "Remove"
+msgstr "Odstrániť"
+
+#: PersonPage.cs PersonTab.cs TrainingPlayers.cs
+msgid "Change"
+msgstr "Zmena"
+
+#: PersonPage.cs PersonTab.cs
 msgid "Hidden"
 msgstr "Skryté"
 
-#: PersonPage.cs
-msgid "Undo neutral"
-msgstr "Zrušiť neutrálnu povahu"
-
-#: PersonPage.cs
-msgid "Set to neutral"
-msgstr "Nastaviť neutrálnu povahu"
-
-#. {0} = player.Nick
-#: PersonPage.cs
-msgid "Set {0} to neutral?"
-msgstr "Nastaviť neutrálnu povahu: {0}?"
-
-#: PersonPage.cs
+#: PersonPage.cs PersonTab.cs
 msgid "From now on the ordinary rules apply to every new question."
 msgstr "Odteraz platia pre každú novú vec bežné pravidlá."
 
-#. {0} = date
 #: PersonPage.cs
-msgid "The answer of {0} stays until this matter is closed."
-msgstr "Odpoveď zo dňa {0} platí, kým sa táto záležitosť neuzavrie."
+msgid "Type"
+msgstr "Typ"
+
+#: PersonPage.cs PersonTab.cs PersonWords.cs
+msgid "may have changed"
+msgstr "mohol sa zmeniť"
+
+#: PersonPage.cs PersonTab.cs
+msgid "Type not known yet"
+msgstr "Typ zatiaľ neznámy"
 
 #: PersonPage.cs
-msgid "Hide"
-msgstr "Skryť"
+msgid "Friends"
+msgstr "Priatelia"
+
+#: PersonPage.cs PersonTab.cs
+msgid "Best friend"
+msgstr "Najlepší priateľ"
+
+#. {0} = name, {1} = more
+#: PersonPage.cs
+msgid "{0} and 1 more friend"
+msgid_plural "{0} and {1} more friends"
+msgstr[0] "{0} + {1} priateľ"
+msgstr[1] "{0} + {1} priatelia"
+msgstr[2] "{0} + {1} priateľov"
 
 #: PersonPage.cs
-msgid "All entries"
-msgstr "Všetky záznamy"
+msgid "Rivals"
+msgstr "Rivali"
+
+#: PersonPage.cs PersonTab.cs
+msgid "Nemesis"
+msgstr "Nemesis"
+
+#. {0} = name, {1} = more
+#: PersonPage.cs
+msgid "{0} and 1 more rival"
+msgid_plural "{0} and {1} more rivals"
+msgstr[0] "{0} + {1} rival"
+msgstr[1] "{0} + {1} rivali"
+msgstr[2] "{0} + {1} rivalov"
 
 #: PersonPage.cs
 msgid "Terms: not known yet"
@@ -7582,6 +8600,497 @@ msgstr "Roly: bežné pravidlá"
 #: PersonPage.cs
 msgid "Known since {0}"
 msgstr "Známe od {0}"
+
+#: PersonRelease.cs
+msgid "Not during a match."
+msgstr "Nie počas zápasu."
+
+#: PersonRelease.cs
+msgid "A deal for this player is open."
+msgstr "O tomto hráčovi je otvorená dohoda."
+
+#: PersonRelease.cs PersonSettlement.cs PlusPlaces.cs
+msgid "The operating budget can't pay this."
+msgstr "Prevádzkový rozpočet na to nestačí."
+
+#. {0} = player.Nick, {1} = Date(RefusalEnd(Today))
+#: PersonRelease.cs
+msgid "{0} leaves today and can't sign with you until {1}."
+msgstr "{0} dnes odchádza a do {1} s tebou nemôže podpísať zmluvu."
+
+#. {0} = player.Nick
+#: PersonRelease.cs
+msgid "{0} may retire."
+msgstr "{0}: dôchodok?"
+
+#. {0} = player.Nick, {1} = half
+#: PersonRelease.cs
+msgid "Release {0} for ${1}?"
+msgstr "Prepustiť {0} za ${1}?"
+
+#: PersonRelease.cs
+msgid "Release"
+msgstr "Prepustiť"
+
+#. {0} = speaker.Nick
+#: PersonRequestMail.cs
+msgid "{0}: we have to talk about results"
+msgstr "{0}: musíme si pohovoriť o výsledkoch"
+
+#. {0} = day
+#: PersonRequestMail.cs
+msgid "Results: answer by {0}"
+msgstr "Výsledky: odpovedz do {0}"
+
+#: PersonRequestMail.cs
+msgid "Results: answer before the next series"
+msgstr "Výsledky: odpovedz pred ďalšou sériou"
+
+#: PersonRequestMail.cs
+msgid "There is something to settle before your next series."
+msgstr "Treba niečo vyriešiť pred ďalšou sériou."
+
+#: PersonRequestMail.cs
+msgid "Results: settled"
+msgstr "Výsledky: vyriešené"
+
+#. {0} = igl.Nick
+#: PersonRequestMail.cs
+msgid "{0}: thanks for backing us"
+msgstr "{0}: vďaka, že stojíš za nami"
+
+#. {0} = igl.Nick
+#: PersonRequestMail.cs
+msgid "{0}: thanks for backing me"
+msgstr "{0}: vďaka, že stojíš za mnou"
+
+#. Email
+#. {0} = plea.Wins, {1} = plea.Played
+#: PersonRequestMail.cs
+msgid "{0} wins from {1} series. That settles it."
+msgstr "Výhry: {0} z {1} sérií. Tým je to vyriešené."
+
+#. {0} = player.Nick
+#: PersonRequestMail.cs
+msgid "{0}: I'd like to go early"
+msgstr "{0}: chcem odísť skôr"
+
+#. {0} = until
+#: PersonRequestMail.cs
+msgid "Contract: answer by {0}"
+msgstr "Zmluva: odpovedz do {0}"
+
+#. Explanation
+#. {0} = NameOf(won.Speaker)
+#: PersonRequestMail.cs
+msgid "{0} gets one step of morale back."
+msgstr "{0} získa späť jeden stupeň morálky."
+
+#: PersonRequestMail.cs
+msgid "I'd like to lead the team."
+msgstr "Chcem viesť tím."
+
+#: PersonRequestMail.cs
+msgid "I think we need somebody new in the five."
+msgstr "Myslím, že v päťke treba niekoho nového."
+
+#. {0} = NameOf(plea.Igl)
+#: PersonRequestMail.cs
+msgid "I think I should be IGL instead of {0}."
+msgstr "Myslím, že IGL by som mal byť ja namiesto: {0}."
+
+#. {0} = NameOf(plea.Next), {1} = NameOf(plea.Igl)
+#: PersonRequestMail.cs
+msgid "I think {0} should be IGL instead of {1}."
+msgstr "Myslím, že IGL by mal byť {0} namiesto: {1}."
+
+#. Explanation
+#. {0} = plea.Count - plea.Won, {1} = plea.Count, {2} = plea.Expected, {3} = plea.Won
+#: PersonRequestMail.cs
+msgid "We lost {0} of our last {1}. The odds said about {2} wins, and we have {3}."
+msgstr "Prehrali sme {0} z posledných {1}. Šance dávali asi toľko výhier: {2}. Máme {3}."
+
+#. Explanation
+#: PersonRequestMail.cs
+msgid "This is about the results."
+msgstr "Ide o výsledky."
+
+#: PersonRequestMail.cs
+msgid "A new starter"
+msgstr "Nový v základe"
+
+#. {0} = RegularStarts, {1} = KeptSeries, {2} = RegularStarts, {3} = StarterSeries
+#: PersonRequestMail.cs
+msgid "Somebody who started fewer than {0} of the last {1} series starts {2} of the next {3}. You choose who makes room."
+msgstr "Niekto s menej ako {0} nástupmi z posledných {1} sérií nastúpi v {2} z ďalších {3} sérií. Ty vyberieš, kto uvoľní miesto."
+
+#. {0} = igl
+#: PersonRequestMail.cs
+msgid "{0} goes down one step on the day of the change."
+msgstr "{0} v deň zmeny klesne o jeden stupeň."
+
+#: PersonRequestMail.cs
+msgid "Speak to the IGL"
+msgstr "Porozprávaj sa s IGL"
+
+#: PersonRequestMail.cs
+msgid "No wage to pay, a week at most."
+msgstr "Nič na vyplatenie, najviac týždeň."
+
+#: PersonRequestMail.cs
+msgid "Back the five"
+msgstr "Podpor päťku"
+
+#. {0} = igl
+#: PersonRequestMail.cs
+msgid "Back {0}"
+msgstr "Podpor {0}"
+
+#: PersonRequestMail.cs
+msgid "Back the IGL"
+msgstr "Podpor IGL"
+
+#. {0} = plea.Target, {1} = NameOf(plea.Speaker)
+#: PersonRequestMail.cs
+msgid "Win {0} of the next five series. {1} goes down one step until then."
+msgstr "Vyhrať {0} z ďalších piatich sérií. {1} má dovtedy o jeden stupeň menej."
+
+#. {0} = plea.Target
+#: PersonRequestMail.cs
+msgid "Win {0} of the next five series."
+msgstr "Vyhrať {0} z ďalších piatich sérií."
+
+#. Explanation
+#. {0} = day
+#: PersonRequestMail.cs
+msgid "Your next series starts on {0}."
+msgstr "Tvoja ďalšia séria začína {0}."
+
+#. Explanation
+#: PersonRequestMail.cs
+msgid "Without an answer by then, you back the five."
+msgstr "Bez odpovede dovtedy podporíš päťku."
+
+#. Explanation
+#. {0} = igl
+#: PersonRequestMail.cs
+msgid "Without an answer by then, you back {0}."
+msgstr "Bez odpovede dovtedy podporíš: {0}."
+
+#. Explanation
+#: PersonRequestMail.cs
+msgid "Without an answer by then, you back the IGL."
+msgstr "Bez odpovede dovtedy podporíš IGL."
+
+#. Explanation
+#: PersonRequestMail.cs
+msgid "Without an answer before your next series, you back the five."
+msgstr "Bez odpovede pred ďalšou sériou podporíš päťku."
+
+#. Explanation
+#. {0} = igl
+#: PersonRequestMail.cs
+msgid "Without an answer before your next series, you back {0}."
+msgstr "Bez odpovede pred ďalšou sériou podporíš: {0}."
+
+#. Explanation
+#: PersonRequestMail.cs
+msgid "Without an answer before your next series, you back the IGL."
+msgstr "Bez odpovede pred ďalšou sériou podporíš IGL."
+
+#. {0} = plea.Wins, {1} = plea.Target, {2} = left
+#: PersonRequestMail.cs
+msgid "You backed the five: {0} of {1} wins, {2} series left."
+msgstr "Podpora päťky: {0} z {1} výhier, zostáva sérií: {2}."
+
+#. {0} = igl, {1} = plea.Wins, {2} = plea.Target, {3} = left
+#: PersonRequestMail.cs
+msgid "You backed {0}: {1} of {2} wins, {3} series left."
+msgstr "Podpora pre {0}: {1} z {2} výhier, zostáva sérií: {3}."
+
+#. {0} = plea.Wins, {1} = plea.Target, {2} = left
+#: PersonRequestMail.cs
+msgid "You backed the IGL: {0} of {1} wins, {2} series left."
+msgstr "Podpora IGL: {0} z {1} výhier, zostáva sérií: {2}."
+
+#. {0} = NewStarts(plea), {1} = RegularStarts, {2} = StarterSeries - plea.Series.Count
+#: PersonRequestMail.cs
+msgid "{0} of {1} starts, {2} series left."
+msgstr "{0} z {1} nástupov, zostáva sérií: {2}."
+
+#. {0} = igl, {1} = Date(deal.From)
+#: PersonRequestMail.cs
+msgid "Agreed with {0} for {1}."
+msgstr "Dohodnuté s {0} na {1}."
+
+#. {0} = Date(deal.From)
+#: PersonRequestMail.cs
+msgid "Agreed for {0}."
+msgstr "Dohodnuté na {0}."
+
+#: PersonRequestMail.cs
+msgid "The change of IGL we agreed on didn't happen."
+msgstr "Dohodnutá zmena IGL sa nestala."
+
+#. {0} = RegularStarts, {1} = StarterSeries
+#: PersonRequestMail.cs
+msgid "Nobody new started {0} of the {1} series."
+msgstr "Nikto nový nenastúpil v {0} z {1} sérií."
+
+#. {0} = plea.Wins, {1} = plea.Played
+#: PersonRequestMail.cs
+msgid "You backed the five, and we won {0} of {1}."
+msgstr "S tvojou podporou päťky sme vyhrali {0} z {1}."
+
+#. {0} = NameOf(plea.Igl), {1} = plea.Wins, {2} = plea.Played
+#: PersonRequestMail.cs
+msgid "You backed {0}, and we won {1} of {2}."
+msgstr "S tvojou podporou pre {0} sme vyhrali {1} z {2}."
+
+#. {0} = plea.Wins, {1} = plea.Played
+#: PersonRequestMail.cs
+msgid "You backed the IGL, and we won {0} of {1}."
+msgstr "S tvojou podporou IGL sme vyhrali {0} z {1}."
+
+#. Explanation
+#. {0} = ends
+#: PersonRequestMail.cs
+msgid "My contract ends on {0}, and the results haven't turned. I'd like to go now."
+msgstr "Moja zmluva končí {0} a výsledky sa nezlepšili. Chcem odísť teraz."
+
+#. Explanation
+#: PersonRequestMail.cs
+msgid "This is about the contract."
+msgstr "Ide o zmluvu."
+
+#. Explanation
+#. {0} = player.Nick, {1} = Date(exit.Left), {2} = exit.Sum
+#: PersonRequestMail.cs
+msgid "{0} left on {1} for ${2}."
+msgstr "{0}: odchod {1} za ${2}."
+
+#. Explanation
+#: PersonRequestMail.cs
+msgid "The contract stands."
+msgstr "Zmluva zostáva."
+
+#. {0} = player.Nick
+#: PersonRequestMail.cs
+msgid "Release {0}"
+msgstr "Prepustiť {0}"
+
+#. {0} = price, {1} = full, {2} = player.Nick, {3} = Date(RefusalEnd(Today))
+#: PersonRequestMail.cs
+msgid "${0} instead of ${1}. You can't sign {2} again until {3}."
+msgstr "${0} namiesto ${1}. {2} do {3} znova nepodpíšeš."
+
+#. {0} = full
+#: PersonRequestMail.cs
+msgid "${0}. The game's own release window opens."
+msgstr "${0}. Otvára sa okno prepustenia v hre."
+
+#: PersonRequestMail.cs
+msgid "The contract stands"
+msgstr "Zmluva zostáva"
+
+#. {0} = player.Nick, {1} = ends
+#: PersonRequestMail.cs
+msgid "{0} stays until {1} and goes down one step."
+msgstr "{0} zostáva do {1} a klesne o jeden stupeň."
+
+#. Explanation
+#. {0} = until
+#: PersonRequestMail.cs
+msgid "Answer by {0}. No answer: the contract stands."
+msgstr "Odpovedz do {0}. Bez odpovede zmluva zostáva."
+
+#. {0} = RegularStarts
+#: PersonRequestMail.cs
+msgid "Also settled by a new starter with {0} starts."
+msgstr "Vyrieši to aj nový hráč v základe s {0} nástupmi."
+
+#: PersonRequestMail.cs
+msgid "Also settled by another IGL for good."
+msgstr "Vyrieši to aj iný IGL natrvalo."
+
+#: PersonRequestMail.cs
+msgid "Asked to lead"
+msgstr "Chce viesť tím"
+
+#: PersonRequestMail.cs
+msgid "Asked for another IGL"
+msgstr "Žiada iného IGL"
+
+#: PersonRequestMail.cs
+msgid "Asked for a new starter"
+msgstr "Žiada nového v základe"
+
+#. {0} = Date(refusal.Day)
+#: PersonRequestMail.cs
+msgid "Released early on {0}."
+msgstr "Predčasný odchod: {0}."
+
+#: PersonRequests.cs
+msgid "Settled by a new starter."
+msgstr "Vyriešené: nový v základe."
+
+#: PersonRequests.cs
+msgid "Settled by another IGL."
+msgstr "Vyriešené iným IGL."
+
+#. {0} = Nick(one), {1} = Nick(other)
+#: PersonRivalMail.cs
+msgid "{0} and {1} are nemeses"
+msgstr "{0} a {1} sú nemesis"
+
+#. {0} = Nick(one), {1} = Nick(other)
+#: PersonRivalMail.cs
+msgid "{0} and {1} are rivals"
+msgstr "{0} a {1} sú rivali"
+
+#: PersonRivalMail.cs
+msgid "First team update"
+msgstr "Novinka hlavného tímu"
+
+#. Explanation
+#. {0} = Nick(one), {1} = Nick(other)
+#: PersonRivalMail.cs
+msgid "{0} and {1} are no longer rivals."
+msgstr "{0} a {1} už nie sú rivali."
+
+#. Explanation
+#. {0} = WaitOf(level) / Week
+#: PersonRivalMail.cs
+msgid "Each defeat with both in the five can cost both one step of morale, at most once in {0} weeks."
+msgstr "Každá prehra s oboma v päťke ich môže stáť jeden stupeň morálky, najviac raz za {0} týž."
+
+#. Explanation
+#: PersonRivalMail.cs
+msgid "The next contract of each costs more while the other is with you."
+msgstr "Ďalšia zmluva každého stojí viac, kým je u teba aj ten druhý."
+
+#. Explanation
+#. {0} = Date(talk)
+#. {0} = Date(row.Talked)
+#: PersonRivalMail.cs
+msgid "You talked to both on {0}."
+msgstr "Rozhovor s oboma: {0}."
+
+#: PersonRivalMail.cs PersonTab.cs
+msgid "Talk to both"
+msgstr "Pohovoriť s oboma"
+
+#. {0} = Nick(row.Writer), {1} = Nick(row.Target)
+#: PersonRivalMail.cs
+msgid "{0}: it's {1} or me"
+msgstr "{0}: {1} alebo ja"
+
+#. {0} = until
+#: PersonRivalMail.cs
+msgid "First team: a decision by {0}"
+msgstr "Hlavný tím: rozhodnutie do {0}"
+
+#: PersonRivalMail.cs
+msgid "Settled: they are no longer nemeses."
+msgstr "Vyriešené: už nie sú nemesis."
+
+#: PersonRivalMail.cs
+msgid "Settled: the other player has left."
+msgstr "Vyriešené: druhý hráč už nie je v klube."
+
+#. {0} = Nick(row.Target), {1} = Nick(row.Target)
+#: PersonRivalMail.cs
+msgid "I can't play with {0} any more. We lose, we blame each other, and it isn't getting better. It's {1} or me."
+msgstr "S {0} už nemôžem hrať. Keď prehráme, viníme sa navzájom a nezlepšuje sa to. Buď {1}, alebo ja."
+
+#. {0} = Nick(row.Writer), {1} = Nick(row.Target), {2} = Nick(row.Writer)
+#: PersonRivalMail.cs
+msgid "{0} and {1} are nemeses. {2} asks you to settle it, or to let one of the two go."
+msgstr "{0} a {1} sú nemesis. {2} ťa žiada to vyriešiť, alebo jedného z nich prepustiť."
+
+#: PersonRivalMail.cs
+msgid "Review release"
+msgstr "Pozri prepustenie"
+
+#. {0} = (shown ? target.Nick : T("The other player")), {1} = price
+#: PersonRivalMail.cs
+msgid "{0} would leave for ${1}, the full price. Nothing happens until you confirm."
+msgstr "{0} odíde za plnú cenu ${1}. Kým nepotvrdíš, nestane sa nič."
+
+#: PersonRivalMail.cs
+msgid "Both stay"
+msgstr "Obaja zostanú"
+
+#: PersonRivalMail.cs
+msgid "Then I'd like to leave. You get four weeks to settle it. No answer means the same."
+msgstr "Potom chcem odísť. Na vyriešenie máš štyri týždne. Bez odpovede platí to isté."
+
+#. {0} = (shown ? Nick(row.Writer) : T("The player"))
+#: PersonRivalMail.cs
+msgid "{0} gives notice, with four weeks to settle it. No answer means the same."
+msgstr "{0} podáva výpoveď. Na vyriešenie sú štyri týždne. Bez odpovede platí to isté."
+
+#. {0} = Nick(row.Writer), {1} = Nick(row.Target)
+#: PersonRivalMail.cs
+msgid "{0} and {1} are nemeses, and both stayed."
+msgstr "{0} a {1} sú nemesis a obaja zostali."
+
+#: PersonRivalMail.cs
+msgid "Also settled once one of them has left, or they are no longer nemeses."
+msgstr "Vyrieši sa to aj odchodom jedného z nich, alebo keď už nie sú nemesis."
+
+#: PersonRivals.cs
+msgid "They become rivals again. Each can lose one step of morale."
+msgstr "Znova sa stanú rivalmi. Každý môže stratiť jeden stupeň morálky."
+
+#: PersonRivals.cs
+msgid "It ends the rivalry. Each can lose one step of morale."
+msgstr "Rivalstvo končí. Každý môže stratiť jeden stupeň morálky."
+
+#. {0} = Date(talk).AddMonths(Year)
+#: PersonRivals.cs
+msgid "Next talk from {0}."
+msgstr "Ďalší rozhovor od {0}."
+
+#: PersonRivals.cs
+msgid "After a run of defeats"
+msgstr "Po sérii prehier"
+
+#: PersonRivals.cs
+msgid "Competing for one place"
+msgstr "Boj o jedno miesto"
+
+#: PersonRivals.cs
+msgid "After a change of IGL"
+msgstr "Po zmene IGL"
+
+#. {0} = lost, {1} = mate
+#: PersonRivals.cs
+msgid "Lost a final to {0}"
+msgid_plural "Lost the last {0} finals to {1}"
+msgstr[0] "Prehraté finále s {1}"
+msgstr[1] "{0} prehraté finále s {1}"
+msgstr[2] "{0} prehratých finále s {1}"
+
+#. {0} = lost, {1} = mate
+#: PersonRivals.cs
+msgid "Won a final against {0}"
+msgid_plural "Won the last {0} finals against {1}"
+msgstr[0] "Vyhraté finále proti {1}"
+msgstr[1] "{0} vyhraté finále proti {1}"
+msgstr[2] "{0} vyhratých finále proti {1}"
+
+#: PersonRivals.cs
+msgid "Getting worse"
+msgstr "Zhoršuje sa"
+
+#: PersonRivals.cs
+msgid "Cooling off"
+msgstr "Ochladzuje sa"
+
+#: PersonRivals.cs
+msgid "Steady"
+msgstr "Stabilné"
 
 #: PersonRolePage.cs
 msgid "Roles"
@@ -7646,7 +9155,7 @@ msgstr "{0}: z {1} na {2}"
 msgid "Not in this career."
 msgstr "Nie v tejto kariére."
 
-#: PersonRoles.cs
+#: PersonRoles.cs PersonSettlement.cs
 msgid "There is no academy team."
 msgstr "Tím akadémie neexistuje."
 
@@ -7659,7 +9168,7 @@ msgstr "Túto rolu má {0}."
 msgid "The agreed terms come first."
 msgstr "Najprv dohodnuté podmienky."
 
-#: PersonRoles.cs
+#: PersonRoles.cs PersonSettlement.cs
 msgid "Not during a loan."
 msgstr "Nie počas hosťovania."
 
@@ -7667,7 +9176,7 @@ msgstr "Nie počas hosťovania."
 msgid "Only after 30 days on the bench or with 6 months left."
 msgstr "Až po 30 dňoch na lavičke alebo keď do konca zmluvy zostáva najviac 6 mesiacov."
 
-#: PersonRoles.cs
+#: PersonRoles.cs PersonSettlement.cs
 msgid "The academy team is full."
 msgstr "Tím akadémie je plný."
 
@@ -7855,6 +9364,36 @@ msgstr "Ako dlho s tebou odmieta podpísať niekto, komu záleží na tíme, ke�
 msgid "Show texts about players"
 msgstr "Zobrazovať texty o hráčoch"
 
+#. Option in the menu
+#: PersonSettings.cs
+msgid "Starting pairs"
+msgstr "Začiatočné dvojice"
+
+#. Explanation under an option
+#: PersonSettings.cs
+msgid "Three publicly known duos are best friends from the start."
+msgstr "Tri verejne známe dvojice sú od začiatku najlepší priatelia."
+
+#. Option in the menu
+#: PersonSettings.cs
+msgid "Academy chances"
+msgstr "Šance akadémie"
+
+#. Explanation under an option
+#: PersonSettings.cs
+msgid "An academy player can ask for a start after a poor run in the first team."
+msgstr "Hráč akadémie môže po zlom období hlavného tímu žiadať o štart."
+
+#. Option in the menu
+#: PersonSettings.cs
+msgid "Rivalries"
+msgstr "Rivalstvá"
+
+#. Explanation under an option
+#: PersonSettings.cs
+msgid "Players can become rivals after defeats, over one place or in big finals."
+msgstr "Hráči sa môžu stať rivalmi po prehrách, pri boji o jedno miesto alebo vo veľkých finále."
+
 #: PersonSettings.cs
 msgid "QP Personality keeps the same characters in this career. Players can ask for different terms."
 msgstr "QP Osobnosť zachová v tejto kariére rovnaké povahy. Hráči môžu žiadať rôzne podmienky."
@@ -7866,6 +9405,40 @@ msgstr "QP Osobnosť sa pozastaví. Povahy a to, čo vieš o hráčoch, zostanú
 #: PersonSettlement.cs
 msgid "Agreed: a loan as a starter."
 msgstr "Dohodnuté: hosťovanie v základnej päťke."
+
+#. {0} = p.Nick
+#: PersonSettlement.cs
+msgid "{0} won't agree to this."
+msgstr "{0} s tým nebude súhlasiť."
+
+#. {0} = p.Nick
+#: PersonSettlement.cs
+msgid "{0} wants a starting place."
+msgstr "{0} chce miesto v päťke."
+
+#. {0} = p.Nick
+#: PersonSettlement.cs
+msgid "{0} is one of your five best."
+msgstr "{0} je v tvojej top 5."
+
+#. {0} = p.Age, {1} = p.Nick
+#: PersonSettlement.cs
+msgid "At {0}, {1} won't go to the academy."
+msgstr "V {0} rokoch do akadémie nepôjde: {1}."
+
+#. {0} = p.Nick
+#: PersonSettlement.cs
+msgid "{0} is on holiday or at an event."
+msgstr "{0} je na dovolenke alebo na akcii."
+
+#: PersonSettlement.cs
+msgid "Not during a LAN event."
+msgstr "Nie počas LAN akcie."
+
+#. {0} = p.Nick
+#: PersonSettlement.cs
+msgid "{0} is the IGL."
+msgstr "{0} je IGL."
 
 #: PersonSettlement.cs
 msgid "Agreed: rotation."
@@ -7884,6 +9457,151 @@ msgstr "Dohodnuté: miesto v základnej päťke."
 #: PersonSettlement.cs
 msgid "You promised {0} that {1} stays until {2}."
 msgstr "Tvoj sľub pre: {0} – {1} zostáva do {2}."
+
+#. {0} = offer.User.Nick
+#: PersonSettlement.cs
+msgid "Sell {0}?"
+msgstr "Predať: {0}?"
+
+#: PersonSteps.cs
+msgid "Something to settle"
+msgstr "Treba niečo vyriešiť"
+
+#. {0} = player.Nick
+#: PersonTab.cs
+msgid "{0} · Personality"
+msgstr "{0} · Osobnosť"
+
+#: PersonTab.cs
+msgid "Show"
+msgstr "Zobraziť"
+
+#: PersonTab.cs
+msgid "Undo neutral"
+msgstr "Zrušiť neutrálnu povahu"
+
+#: PersonTab.cs
+msgid "Set to neutral"
+msgstr "Nastaviť neutrálnu povahu"
+
+#. {0} = player.Nick
+#: PersonTab.cs
+msgid "Set {0} to neutral?"
+msgstr "Nastaviť neutrálnu povahu: {0}?"
+
+#. {0} = date
+#: PersonTab.cs
+msgid "The answer of {0} stays until this matter is closed."
+msgstr "Odpoveď zo dňa {0} platí, kým sa táto záležitosť neuzavrie."
+
+#: PersonTab.cs
+msgid "Hide"
+msgstr "Skryť"
+
+#: PersonTab.cs
+msgid "Name a partner"
+msgstr "Určiť partnera"
+
+#: PersonTab.cs
+msgid "Name a rival"
+msgstr "Určiť rivala"
+
+#: PersonTab.cs
+msgid "Friend"
+msgstr "Priateľ"
+
+#: PersonTab.cs
+msgid "Rival"
+msgstr "Rival"
+
+#. Explanation
+#: PersonTab.cs
+msgid "No findings yet."
+msgstr "Zatiaľ žiadne zistenia."
+
+#. Column title
+#: PersonTab.cs
+msgid "History"
+msgstr "História"
+
+#: PersonTab.cs
+msgid "The psychologist reports on the squad and academy."
+msgstr "Psychológ podáva správy o súpiske a akadémii."
+
+#: PersonTab.cs
+msgid "At the club"
+msgstr "V klube"
+
+#: PersonTab.cs
+msgid "Friends and rivals"
+msgstr "Priatelia a rivali"
+
+#: PersonTab.cs
+msgid "Promise in Talk"
+msgstr "Sľub v rozhovore"
+
+#. {0} = LoanWatch.DateOf(promise.FinishDate)
+#: PersonTab.cs
+msgid "By {0}"
+msgstr "Do {0}"
+
+#: PersonTab.cs
+msgid "Nothing open."
+msgstr "Nič otvorené."
+
+#. Column title
+#: PersonTab.cs
+msgid "Requests and promises"
+msgstr "Žiadosti a sľuby"
+
+#. Column title
+#: PersonTab.cs
+msgid "Contract wishes"
+msgstr "Zmluvné priania"
+
+#. {0} = day
+#: PersonTab.cs
+msgid "Morale rose after a win on {0}."
+msgstr "Morálka stúpla po výhre dňa {0}."
+
+#. {0} = day
+#: PersonTab.cs
+msgid "Morale fell after a loss on {0}."
+msgstr "Morálka klesla po prehre dňa {0}."
+
+#. {0} = day
+#: PersonTab.cs
+msgid "Morale rose on {0}."
+msgstr "Morálka stúpla dňa {0}."
+
+#. {0} = day
+#: PersonTab.cs
+msgid "Morale fell on {0}."
+msgstr "Morálka klesla dňa {0}."
+
+#: PersonTab.cs
+msgid "No transfer request."
+msgstr "Žiadna žiadosť o prestup."
+
+#. {0} = until
+#: PersonTab.cs
+msgid "Wants a transfer after a run of defeats. Until {0}."
+msgstr "Chce prestup po sérii prehier. Do {0}."
+
+#. {0} = until
+#: PersonTab.cs
+msgid "Wants a transfer after a drop in prestige. Until {0}."
+msgstr "Chce prestup po poklese prestíže. Do {0}."
+
+#. {0} = until
+#: PersonTab.cs
+msgid "Wants a transfer after a collapse of morale. Until {0}."
+msgstr "Chce prestup po zrútení morálky. Do {0}."
+
+#. {0} = until
+#: PersonTab.cs
+msgid "Wants a transfer. Until {0}."
+msgstr "Chce prestup. Do {0}."
 
 #. {0} = share
 #: PersonTalks.cs
@@ -7924,6 +9642,88 @@ msgstr "{0}  +{1}  ${2} mesačne"
 #: PersonWindow.cs
 msgid "{0}  ${1} a month"
 msgstr "{0}  ${1} mesačne"
+
+#: PersonWords.cs
+msgid "Player preferences"
+msgstr "Preferencie hráča"
+
+#. Email
+#: PersonWords.cs
+msgid "The latest findings are on the players' Attributes pages."
+msgstr "Najnovšie zistenia sú na stránkach atribútov hráčov."
+
+#: PersonWords.cs
+msgid "Builder"
+msgstr "Staviteľ"
+
+#: PersonWords.cs
+msgid "Competitor"
+msgstr "Súťaživec"
+
+#: PersonWords.cs
+msgid "Planner"
+msgstr "Plánovač"
+
+#: PersonWords.cs
+msgid "Explorer"
+msgstr "Objaviteľ"
+
+#: PersonWords.cs
+msgid "Guide"
+msgstr "Sprievodca"
+
+#: PersonWords.cs
+msgid "Specialist"
+msgstr "Špecialista"
+
+#: PersonWords.cs
+msgid "No strong preference found"
+msgstr "Nenašla sa silná preferencia."
+
+#. {0} = f.By, {1} = Date(f.Day)
+#: PersonWords.cs
+msgid "{0}, as of {1}"
+msgstr "{0}, ku dňu {1}"
+
+#: PersonWords.cs
+msgid "Asks who else plays, and for a release clause."
+msgstr "Pýta sa, kto ešte hrá, a chce výstupnú klauzulu."
+
+#: PersonWords.cs
+msgid "Wants the starting place in writing."
+msgstr "Chce miesto v päťke písomne."
+
+#: PersonWords.cs
+msgid "Prefers 24 months or more."
+msgstr "Radšej 24 mesiacov a viac."
+
+#: PersonWords.cs
+msgid "Prefers 18 months or less."
+msgstr "Radšej 18 mesiacov a menej."
+
+#: PersonWords.cs
+msgid "Takes on roles for others: IGL, academy."
+msgstr "Preberá roly za iných: IGL, akadémia."
+
+#: PersonWords.cs
+msgid "Keeps to their own role. Leads for 90 days at most."
+msgstr "Drží sa svojej roly. Vedie najviac 90 dní."
+
+#: PersonWords.cs
+msgid "The ordinary rules apply."
+msgstr "Platia bežné pravidlá."
+
+#. Explanation
+#. {0} = SecondLevel
+#: PersonWords.cs
+msgid "A second word needs a psychologist of level {0}."
+msgstr "Na druhé slovo treba psychológa úrovne {0}."
+
+#. Explanation
+#. {0} = Date(Today + WordDays - DaysPerLevel * level)
+#: PersonWords.cs
+msgid "A second word takes until around {0}."
+msgstr "Druhé slovo trvá asi do {0}."
 
 #: PlanBids.cs
 msgid "Payment plans"
@@ -8052,6 +9852,11 @@ msgstr "Hodnota pre nich"
 #: PlanDeals.cs
 msgid "That is at least the {0} they want in cash."
 msgstr "To je aspoň toľko, koľko chcú v hotovosti: {0}."
+
+#. {0} = Deal.Money(month), {1} = Deal.Money(most)
+#: PlanDeals.cs
+msgid "All plans a month with this one: {0}. You can pay at most {1}."
+msgstr "Všetky plány na mesiac aj s týmto: {0}. Môžeš zaplatiť najviac {1}."
 
 #: PlanDeals.cs
 msgid "Cash"
@@ -8439,6 +10244,15 @@ msgid "No promise"
 msgstr "Bez sľubu"
 
 #: PlusPlaces.cs
+msgid "no maps yet"
+msgstr "zatiaľ bez máp"
+
+#. {0} = maps.Played, {1} = maps.Of, {2} = missing
+#: PlusPlaces.cs
+msgid "{0} of {1}, {2} short"
+msgstr "{0} z {1}, chýba {2}"
+
+#: PlusPlaces.cs
 msgid "a place in the starting five"
 msgstr "miesto v základnej päťke"
 
@@ -8536,10 +10350,6 @@ msgstr "Platíš ${0} z prevádzkového rozpočtu. Dá sa to raz za zmluvu."
 msgid "That is one month's wage, or what the lower place would have cost for the months left if that is more."
 msgstr "Je to jeden mesačný plat alebo, ak je to viac, suma, ktorú by nižšie miesto stálo za zostávajúce mesiace."
 
-#: PlusPlaces.cs
-msgid "The operating budget can't pay this."
-msgstr "Prevádzkový rozpočet na to nestačí."
-
 #: PlusStars.cs
 msgid "Stars choose their club"
 msgstr "Hviezdy si vyberajú klub"
@@ -8607,6 +10417,11 @@ msgstr "Quality Plus"
 msgid "Settings"
 msgstr "Nastavenia"
 
+#. Option in the menu
+#: QualityPlus.cs
+msgid "In this career"
+msgstr "V tejto kariére"
+
 #. Explanation
 #: QualityPlus.cs
 msgid "Quality Plus changes how a career plays. Choose the parts you want on their own pages."
@@ -8636,6 +10451,40 @@ msgstr "Kto k tebe príde"
 #: QualityPlus.cs
 msgid "A part you switch off rests, and the game's contracts and wages go on. Bonuses already offered or agreed are still paid, and agreed options to buy go on."
 msgstr "Vypnutá časť je pozastavená a zmluvy a platy z hry fungujú ďalej. Už ponúknuté alebo dohodnuté bonusy sa stále vyplácajú a dohodnuté opcie na kúpu platia ďalej."
+
+#. Name of a page in the menu, at most 22 letters
+#: QualityPlus.cs
+msgid "QP World Cup"
+msgstr "QP Svetový pohár"
+
+#: CupPage.cs QualityPlus.cs
+msgid "Counter-Strike World Cup"
+msgstr "Svetový pohár Counter-Strike"
+
+#. Explanation
+#: QualityPlus.cs
+msgid "National teams play every other January. Your club keeps its players."
+msgstr "Národné tímy hrajú každý druhý január. Tvoj klub si necháva hráčov."
+
+#. Option in the menu
+#: CupHome.cs CupPage.cs QualityPlus.cs
+msgid "Nations Masters"
+msgstr "Národný Masters"
+
+#. Explanation under an option
+#: QualityPlus.cs
+msgid "Every year, the eight best countries of the ranking play three days in late November or early December. Needs the World Cup on."
+msgstr "Každý rok hrá osem najlepších krajín rebríčka tri dni koncom novembra alebo začiatkom decembra. Svetový pohár musí byť zapnutý."
+
+#. Option in the menu
+#: QualityPlus.cs
+msgid "Skips don't stop for my national matches"
+msgstr "Preskakovanie sa nezastaví pri zápasoch mojej reprezentácie"
+
+#. Explanation under an option
+#: QualityPlus.cs
+msgid "Only about skipping days. With this on, a skip goes past your national team's match days and calculates those matches with your game plan. Continue always stops for them. Counts for the World Cup and the Nations Masters."
+msgstr "Len o preskakovaní dní. Keď je toto zapnuté, preskakovanie ide aj cez dni zápasov tvojej reprezentácie a tie zápasy vypočíta podľa tvojho herného plánu. „Pokračovať“ sa pri nich vždy zastaví. Platí pre Svetový pohár aj Národný Masters."
 
 #: QualityPlus.cs
 msgid "Quality Plus is off until you restart the game, because of an error. Changes to extra terms since your last save are lost."
@@ -8718,6 +10567,21 @@ msgstr "Odo dneška môžu mať nové zmluvy dodatočné podmienky. Zmluvy, ktor
 msgid "Choose the terms you want to offer on the page QP Contracts."
 msgstr "Podmienky, ktoré chceš ponúkať, si vyber na stránke QP Zmluvy."
 
+#. Explanation
+#: QualityPlus.cs
+msgid "The World Cup runs every other January. Your club keeps its players."
+msgstr "Svetový pohár prebieha každý druhý január. Tvoj klub si necháva hráčov."
+
+#. Explanation
+#: QualityPlus.cs
+msgid "The World Cup will rest in this career."
+msgstr "Svetový pohár bude mať v tejto kariére pauzu."
+
+#. Explanation
+#: QualityPlus.cs
+msgid "This year's Nations Masters will rest. If it is still off when the squads lock or after the last day, it is cancelled. A national job and results are lost then."
+msgstr "Tohtoročný Národný Masters bude mať pauzu. Ak je stále vypnutý pri uzamknutí súpisiek alebo po poslednom dni, ruší sa. Funkcia trénera reprezentácie a výsledky sa vtedy stratia."
+
 #. Button, at most 28 letters
 #: QualityPlus.cs
 msgid "Switch on"
@@ -8727,6 +10591,1036 @@ msgstr "Zapnúť"
 #: QualityPlus.cs
 msgid "Switch off"
 msgstr "Vypnúť"
+
+#. {0} = cup.Last
+#: CupDuty.cs
+msgid "Nations Masters until {0}"
+msgstr "Národný Masters do {0}"
+
+#: CupDuty.cs
+msgid "On national duty until 8 January"
+msgstr "V reprezentácii do 8. januára"
+
+#. {0} = (one.First - today).Days
+#: CupLists.cs
+msgid "Starts in 1 day"
+msgid_plural "Starts in {0} days"
+msgstr[0] "Začína sa o {0} deň"
+msgstr[1] "Začína sa o {0} dni"
+msgstr[2] "Začína sa o {0} dní"
+
+#: CupLive.cs
+msgid "The career or World Cup could not be saved. Check the save folder and try again."
+msgstr "Nepodarilo sa uložiť kariéru ani Svetový pohár. Skontroluj priečinok s uloženiami a skús to znova."
+
+#: CupLive.cs
+msgid "The match can't start now. You can still calculate the result."
+msgstr "Zápas teraz nemôže začať. Výsledok stále môžeš vypočítať."
+
+#: CupLive.cs
+msgid "The match has no result. You can play it again or calculate the result."
+msgstr "Zápas nemá výsledok. Môžeš ho odohrať znova alebo výsledok vypočítať."
+
+#: CupLive.cs
+msgid "Saving is blocked because World Cup match data remains. Retry cleanup or restore a career backup from before the match."
+msgstr "Ukladanie je blokované, lebo ostali dáta zápasu Svetového pohára. Zopakuj čistenie alebo obnov zálohu kariéry spred zápasu."
+
+#: CupLive.cs
+msgid "Retry"
+msgstr "Zopakovať"
+
+#. Button, at most 28 letters
+#: CupMail.cs International.cs
+msgid "International"
+msgstr "Medzinárodná scéna"
+
+#: CupMail.cs
+msgid "Reach the semi-finals"
+msgstr "Postúpiť do semifinále"
+
+#: CupMail.cs
+msgid "Reach the quarter-finals"
+msgstr "Postúpiť do štvrťfinále"
+
+#: CupMail.cs
+msgid "Win a map"
+msgstr "Vyhrať mapu"
+
+#: CupMail.cs
+msgid "Win a group match"
+msgstr "Vyhrať zápas skupiny"
+
+#. {0} = name, {1} = cup.First, {2} = cup.Last
+#: CupMail.cs
+msgid "Will you coach {0} at the Nations Masters from {1} to {2}?"
+msgstr "Budeš trénovať na Národnom Masters od {1} do {2}? Krajina: {0}."
+
+#. {0} = name, {1} = cup.Year
+#: CupMail.cs
+msgid "Will you coach {0} at the World Cup from 2 to 8 January {1}?"
+msgstr "Budeš trénovať na Svetovom pohári od 2. do 8. januára {1}? Krajina: {0}."
+
+#. {0} = cup.Lock
+#: CupMail.cs
+msgid "You keep your club job. There is no pay. Please reply before {0}."
+msgstr "Prácu v klube si necháš. Plat nedostaneš. Odpovedz, prosím, do {0}."
+
+#: CupMail.cs
+msgid "You keep your club job. There is no pay. Please reply before 2 January."
+msgstr "Prácu v klube si necháš. Plat nedostaneš. Odpovedz, prosím, do 2. januára."
+
+#. {0} = name, {1} = cup.Year
+#: CupMail.cs
+msgid "{0} won the {1} Nations Masters."
+msgstr "{0} berie Národný Masters {1}."
+
+#. {0} = name, {1} = cup.Year
+#: CupMail.cs
+msgid "{0} won the {1} World Cup."
+msgstr "{0} berie Svetový pohár {1}."
+
+#. {0} = cup.Year
+#: CupMail.cs
+msgid "{0} Nations Masters cancelled"
+msgstr "Národný Masters {0} zrušený"
+
+#. {0} = cup.Year
+#: CupMail.cs
+msgid "{0} World Cup cancelled"
+msgstr "Svetový pohár {0} zrušený"
+
+#. {0} = cup.DateOf(day)
+#: CupMail.cs
+msgid "Nations Masters, {0}"
+msgstr "Národný Masters, {0}"
+
+#. {0} = cup.DateOf(day)
+#: CupMail.cs
+msgid "World Cup, {0}"
+msgstr "Svetový pohár, {0}"
+
+#. {0} = names
+#: CupMail.cs
+msgid "Today's Nations Masters winners were {0}."
+msgstr "Dnešní víťazi Národného Masters boli: {0}."
+
+#. {0} = names
+#: CupMail.cs
+msgid "Today's World Cup winners were {0}."
+msgstr "Dnešní víťazi Svetového pohára boli: {0}."
+
+#: CupMail.cs
+msgid "The squads are locked."
+msgstr "Súpisky sú uzamknuté."
+
+#: CupMail.cs CupOverview.cs
+msgid "Day off"
+msgstr "Voľný deň"
+
+#. {0} = name
+#: CupMail.cs
+msgid "Nations Masters offer from {0}"
+msgstr "{0}: ponuka na Národný Masters"
+
+#. {0} = name
+#: CupMail.cs
+msgid "World Cup offer from {0}"
+msgstr "{0}: ponuka na Svetový pohár"
+
+#. {0} = Goal(cup.Goal)
+#. {0} = CupMail.Goal(cup.Goal)
+#: CupMail.cs CupMatchDay.cs International.cs
+msgid "Target: {0}."
+msgstr "Cieľ: {0}."
+
+#. {0} = string.Join(", ", team.Five.Select(p => NickOf(p.Id)))
+#: CupMail.cs
+msgid "Provisional five: {0}."
+msgstr "Predbežná päťka: {0}."
+
+#. {0} = name
+#: CupMail.cs International.cs
+msgid "{0} Esports Federation"
+msgstr "{0}: esportová federácia"
+
+#: CupMail.cs CupTournaments.cs International.cs
+msgid "National teams"
+msgstr "Národné tímy"
+
+#. {0} = NameOf(final.One), {1} = CupOverview.ScoreOf(final), {2} = NameOf(final.Two)
+#: CupMail.cs
+msgid "Final: {0} {1} {2}."
+msgstr "Finále: {0} {1} {2}."
+
+#. {0} = NickOf(cup.Mvp)
+#. {0} = NickOf(map.Mvp)
+#: CupMail.cs CupMatch.cs CupOverview.cs CupRanking.cs
+msgid "MVP: {0}"
+msgstr "MVP: {0}"
+
+#. {0} = NameOf(g.One.Country), {1} = NameOf(g.Two.Country)
+#: CupMail.cs
+msgid "{0} v {1}"
+msgstr "{0}–{1}"
+
+#. {0} = string.Join(", ", pairs)
+#: CupMail.cs
+msgid "Tomorrow's quarter-finals: {0}."
+msgstr "Zajtrajšie štvrťfinále: {0}."
+
+#. {0} = lost
+#: CupMail.cs
+msgid "Out: {0}."
+msgstr "Vypadli: {0}."
+
+#. {0} = NickOf(best.Id), {1} = NameOf(best.Country), {2} = best.Rating
+#: CupMail.cs
+msgid "Star: {0} ({1}), rating {2}."
+msgstr "Hviezda: {0} ({1}), hodn. {2}."
+
+#. {0} = NickOf(p.Id), {1} = p.Kills, {2} = p.Deaths, {3} = p.Rating
+#: CupMail.cs
+msgid "{0} {1}/{2}, rating {3}"
+msgstr "{0} {1}/{2}, hodn. {3}"
+
+#. {0} = string.Join(" · ", ours)
+#: CupMail.cs
+msgid "Your club: {0}."
+msgstr "Tvoj klub: {0}."
+
+#. {0} = friends
+#. {0} = string.Join(", ", friends)
+#: CupMail.cs WorldCup.cs
+msgid "Playing together helped {0}."
+msgstr "Spoločná hra pomohla: {0}."
+
+#. {0} = CupPage.NameOf(match.Loser)
+#: CupMatch.cs
+msgid "{0} left the match and lost the whole series with a technical loss."
+msgstr "{0}: odchod zo zápasu a technická prehra celej série."
+
+#: CupMatch.cs
+msgid "No map was played. A country that can't field five players loses, and if neither can, the higher seed goes through."
+msgstr "Nehrala sa žiadna mapa. Krajina, ktorá nevie postaviť päť hráčov, prehráva. Ak to nevie ani jedna, postupuje vyššie nasadená."
+
+#: CupMatch.cs
+msgid "These figures are for the whole Nations Masters. Those of single maps are only kept until it is over."
+msgstr "Tieto čísla sú za celý Národný Masters. Čísla z jednotlivých máp ostanú len do jeho konca."
+
+#: CupMatch.cs
+msgid "These figures are for the whole World Cup. Those of single maps are only kept until it is over."
+msgstr "Tieto čísla sú za celý Svetový pohár. Čísla z jednotlivých máp ostanú len do jeho konca."
+
+#: CupMatch.cs TacticResults.cs
+msgid "All maps"
+msgstr "Všetky mapy"
+
+#: CupMatch.cs
+msgid "K–D"
+msgstr "K–D"
+
+#: CupMatch.cs
+msgid "Assists"
+msgstr "Asistencie"
+
+#: CupMatchDay.cs CupPopup.cs
+msgid "One map"
+msgstr "Jedna mapa"
+
+#: CupMatchDay.cs CupPopup.cs
+msgid "Best of three"
+msgstr "Na dve víťazné"
+
+#: CupMatchDay.cs International.cs
+msgid "Offer declined."
+msgstr "Ponuka odmietnutá."
+
+#. Button, at most 28 letters
+#: CupMatchDay.cs CupPopup.cs
+msgid "Watch and coach"
+msgstr "Sledovať a trénovať"
+
+#. Button, at most 28 letters
+#: CupMatchDay.cs CupPopup.cs
+msgid "Calculate the result"
+msgstr "Vypočítať výsledok"
+
+#: CupMatchDay.cs International.cs
+msgid "You have no national match coming up."
+msgstr "Nemáš pred sebou žiadny reprezentačný zápas."
+
+#. {0} = NameOf(cup.Coach), {1} = cup.Lock
+#: CupMatchDay.cs
+msgid "You coach {0}. The squads lock on {1}."
+msgstr "Trénuješ: {0}. Súpisky sa uzamknú {1}."
+
+#: CupMatchDay.cs
+msgid "Your Nations Masters is over."
+msgstr "Tvoj Národný Masters skončil."
+
+#. {0} = NameOf(cup.Coach)
+#: CupMatchDay.cs
+msgid "You coach {0}. The draw is on 2 January."
+msgstr "Trénuješ: {0}. Žreb je 2. januára."
+
+#: CupMatchDay.cs
+msgid "Your World Cup is over."
+msgstr "Tvoj Svetový pohár skončil."
+
+#: CupMatchDay.cs CupPage.cs CupPopup.cs International.cs WorldCup.cs
+msgid "Match day"
+msgstr "Deň zápasu"
+
+#: CupMatchDay.cs
+msgid "Map training at squad lock"
+msgstr "Tréning máp: uzávierka súpisiek"
+
+#: CupMatchDay.cs
+msgid "National team game plan"
+msgstr "Herný plán reprezentácie"
+
+#: CupMatchDay.cs
+msgid "Your club's tactics stay as they are."
+msgstr "Taktika tvojho klubu ostáva rovnaká."
+
+#: CupMatchDay.cs ScoutWishes.cs
+msgid "In-game leader"
+msgstr "IGL"
+
+#: CupMatchDay.cs
+msgid "Automatic"
+msgstr "Automaticky"
+
+#: CupMatchDay.cs
+msgid "Map bans"
+msgstr "Zákazy máp"
+
+#: CupMatchDay.cs
+msgid "Map picks"
+msgstr "Výbery máp"
+
+#: CupMatchDay.cs
+msgid "Balanced"
+msgstr "Vyvážený"
+
+#: CupMatchDay.cs
+msgid "Cautious"
+msgstr "Opatrný"
+
+#: CupMatchDay.cs
+msgid "Aggressive"
+msgstr "Agresívny"
+
+#: CupMatchDay.cs
+msgid "Watch one match. The others are calculated when it ends."
+msgstr "Sleduješ jeden zápas. Ostatné sa vypočítajú, keď skončí."
+
+#. Button, at most 28 letters
+#: CupMatchDay.cs
+msgid "Watch"
+msgstr "Sledovať"
+
+#. Button, at most 28 letters
+#: CupMatchDay.cs
+msgid "Calculate all results"
+msgstr "Vypočítať všetky výsledky"
+
+#. {0} = year
+#: CupOverview.cs
+msgid "2–8 January {0}     /     Every two years     /     No prize money"
+msgstr "2.–8. januára {0}     /     Každé dva roky     /     Bez finančnej odmeny"
+
+#. {0} = cup.First, {1} = cup.Last
+#: CupOverview.cs
+msgid "{0} to {1}     /     Every year     /     No prize money"
+msgstr "{0} až {1}     /     Každý rok     /     Bez finančnej odmeny"
+
+#. {0} = year
+#: CupOverview.cs
+msgid "Late November or early December {0}     /     Every year     /     No prize money"
+msgstr "Koniec novembra alebo začiatok decembra {0}     /     Každý rok     /     Bez finančnej odmeny"
+
+#. {0} = cup.Year
+#: CupOverview.cs
+msgid "The {0} Nations Masters is cancelled. Fewer than eight countries could field five players."
+msgstr "Národný Masters {0} je zrušený. Menej ako osem krajín dokázalo postaviť päť hráčov."
+
+#. {0} = cup.Year
+#: CupOverview.cs
+msgid "There was no {0} Nations Masters, because the club tournaments left no three free days in late November or early December."
+msgstr "Národný Masters {0} sa nekonal, pretože klubové turnaje nenechali tri voľné dni koncom novembra alebo začiatkom decembra."
+
+#. {0} = cup.Year
+#: CupOverview.cs
+msgid "There was no {0} Nations Masters, because the club tournaments had no dates yet."
+msgstr "Národný Masters {0} sa nekonal, pretože klubové turnaje ešte nemali termíny."
+
+#. {0} = cup.Year
+#: CupOverview.cs
+msgid "There was no {0} Nations Masters. It was off when the squads locked, or it couldn't be finished."
+msgstr "Národný Masters {0} sa nekonal. Pri uzamknutí súpisiek bol vypnutý, alebo sa nedal dokončiť."
+
+#. {0} = cup.Year
+#: CupOverview.cs
+msgid "The {0} World Cup is cancelled. Fewer than 16 countries could field five players."
+msgstr "Svetový pohár {0} je zrušený. Menej ako 16 krajín dokázalo postaviť päť hráčov."
+
+#. {0} = cup.Year
+#: CupOverview.cs
+msgid "There was no {0} World Cup, because a club tournament needed the same days."
+msgstr "Svetový pohár {0} sa nekonal, pretože klubový turnaj potreboval tie isté dni."
+
+#. {0} = cup.Year
+#: CupOverview.cs
+msgid "There was no {0} World Cup, because the club tournaments had no dates yet."
+msgstr "Svetový pohár {0} sa nekonal, pretože klubové turnaje ešte nemali termíny."
+
+#. {0} = cup.Year
+#: CupOverview.cs
+msgid "There was no {0} World Cup. It was off on 2 January, or it couldn't be finished."
+msgstr "Svetový pohár {0} sa nekonal. 2. januára bol vypnutý, alebo sa nedal dokončiť."
+
+#: CupOverview.cs
+msgid "In the Nations Masters as of today"
+msgstr "Na Národnom Masters k dnešku"
+
+#: CupOverview.cs
+msgid "In the World Cup as of today"
+msgstr "Na Svetovom pohári k dnešku"
+
+#: CupOverview.cs CupRanking.cs CupSquadTab.cs International.cs
+msgid "No country can field five players."
+msgstr "Žiadna krajina nepostaví päť hráčov."
+
+#. {0} = teams.Count
+#: CupOverview.cs
+msgid "Only {0} countries can field five players now. The Nations Masters needs eight."
+msgstr "Krajín, ktoré vedia postaviť päť hráčov, je len {0}. Národný Masters potrebuje osem."
+
+#: CupOverview.cs
+msgid "Transfers, ratings and injuries can still change this. The squads lock the day before the first match."
+msgstr "Prestupy, hodnotenia a zranenia to ešte môžu zmeniť. Súpisky sa uzamknú deň pred prvým zápasom."
+
+#. {0} = teams.Count
+#: CupOverview.cs
+msgid "Only {0} countries can field five players now. The World Cup needs 16."
+msgstr "Krajín, ktoré vedia postaviť päť hráčov, je len {0}. Svetový pohár potrebuje 16."
+
+#: CupOverview.cs
+msgid "Transfers, ratings and injuries can still change this. The squads lock on 2 January."
+msgstr "Prestupy, hodnotenia a zranenia to ešte môžu zmeniť. Súpisky sa uzamknú 2. januára."
+
+#: CupOverview.cs
+msgid "What happens when"
+msgstr "Čo sa kedy deje"
+
+#: CupOverview.cs
+msgid "1 November"
+msgstr "1. novembra"
+
+#: CupOverview.cs
+msgid "The dates are set and job offers go out"
+msgstr "Určia sa termíny a rozošlú sa ponuky trénerom."
+
+#: CupOverview.cs
+msgid "Day before"
+msgstr "Deň predtým"
+
+#: CupOverview.cs
+msgid "Squads lock"
+msgstr "Súpisky zamknuté"
+
+#: CupOverview.cs
+msgid "First day"
+msgstr "Prvý deň"
+
+#: CupOverview.cs
+msgid "Quarter-finals, best of three"
+msgstr "Štvrťfinále, na dve víťazné"
+
+#: CupOverview.cs
+msgid "Second day"
+msgstr "Druhý deň"
+
+#: CupOverview.cs
+msgid "Semi-finals, best of three"
+msgstr "Semifinále, na dve víťazné"
+
+#: CupOverview.cs
+msgid "Third day"
+msgstr "Tretí deň"
+
+#: CupOverview.cs
+msgid "Final, best of three"
+msgstr "Finále, na dve víťazné"
+
+#: CupOverview.cs
+msgid "Squads lock and the groups are drawn"
+msgstr "Súpisky sa uzamknú a skupiny sa vyžrebujú."
+
+#: CupOverview.cs
+msgid "2–4 January"
+msgstr "2.–4. januára"
+
+#: CupOverview.cs
+msgid "Group stage, one map a match"
+msgstr "Fáza skupín, jedna mapa na zápas"
+
+#: CupOverview.cs
+msgid "Knockout stage"
+msgstr "Vyraďovacia fáza"
+
+#. {0} = GroupName(p.Item1)
+#: CupOverview.cs
+msgid "1st in {0}"
+msgstr "1. – {0}"
+
+#. {0} = GroupName(p.Item2)
+#: CupOverview.cs
+msgid "2nd in {0}"
+msgstr "2. – {0}"
+
+#: CupOverview.cs
+msgid "Quarter-final winner"
+msgstr "Víťaz štvrťfinále"
+
+#: CupOverview.cs
+msgid "Semi-final winner"
+msgstr "Víťaz semifinále"
+
+#. {0} = letter
+#: CupOverview.cs
+msgid "Group {0}"
+msgstr "Skupina {0}"
+
+#: CupOverview.cs
+msgid "Quarter-final"
+msgstr "Štvrťfinále"
+
+#: CupOverview.cs
+msgid "Semi-final"
+msgstr "Semifinále"
+
+#: CupOverview.cs CupTournaments.cs
+msgid "Final"
+msgstr "Finále"
+
+#: CupOverview.cs
+msgid "W"
+msgstr "V"
+
+#: CupOverview.cs
+msgid "L"
+msgstr "P"
+
+#. {0} = date, {1} = NameOf(one.Country), {2} = NameOf(two.Country)
+#: CupOverview.cs
+msgid "{0}: {1} against {2}. Click for the figures."
+msgstr "{0}: {1} proti {2}. Klikni pre čísla."
+
+#. {0} = date, {1} = NameOf(one.Country), {2} = NameOf(two.Country)
+#: CupOverview.cs
+msgid "{0}: {1} against {2}"
+msgstr "{0}: {1} proti {2}"
+
+#: CupOverview.cs
+msgid "No match"
+msgstr "Žiadny zápas"
+
+#: CupOverview.cs CupRanking.cs
+msgid "Quarter-finals"
+msgstr "Štvrťfinále"
+
+#: CupOverview.cs CupRanking.cs
+msgid "Semi-finals"
+msgstr "Semifinále"
+
+#: CupOverview.cs
+msgid "Through"
+msgstr "Postup"
+
+#: CupOverview.cs
+msgid "Nations Masters champions"
+msgstr "Majstri Národného Masters"
+
+#: CupOverview.cs
+msgid "World champions"
+msgstr "Majstri sveta"
+
+#. Explanation
+#: CupPage.cs International.cs
+msgid "There is no World Cup in this career now. You can switch it on in the settings of Quality Plus."
+msgstr "V tejto kariére teraz nie je Svetový pohár. Môžeš ho zapnúť v nastaveniach Quality Plus."
+
+#: CupPage.cs StatisticsPage.cs TeamPage.cs TrainingPage.cs
+msgid "Overview"
+msgstr "Prehľad"
+
+#: CupPage.cs CupRoad.cs
+msgid "Road to the Cup"
+msgstr "Cesta na pohár"
+
+#: CupPage.cs
+msgid "Ranking and history"
+msgstr "Rebríček a história"
+
+#: CupPage.cs
+msgid "Unknown player"
+msgstr "Neznámy hráč"
+
+#. {0} = NameOf(cup.Coach)
+#: CupPopup.cs
+msgid "{0} plays in the Nations Masters today."
+msgstr "{0} dnes hrá na Národnom Masters."
+
+#. {0} = NameOf(cup.Coach)
+#: CupPopup.cs
+msgid "{0} plays in the World Cup today."
+msgstr "{0} dnes hrá na Svetovom pohári."
+
+#: CupPopup.cs
+msgid "No earlier matches at this event."
+msgstr "Žiadne skoršie zápasy tohto turnaja."
+
+#: CupRanking.cs
+msgid "International ranking"
+msgstr "Medzinárodný rebríček"
+
+#: CupRanking.cs International.cs
+msgid "As of today"
+msgstr "K dnešku"
+
+#. {0} = next.Year
+#: CupRanking.cs
+msgid "Before the {0} Nations Masters"
+msgstr "Pred Národným Masters {0}"
+
+#. {0} = next.Year
+#: CupRanking.cs
+msgid "Before the {0} World Cup"
+msgstr "Pred Svetovým pohárom {0}"
+
+#: CupRanking.cs
+msgid "Past winners"
+msgstr "Minulí víťazi"
+
+#: CupRanking.cs
+msgid "Your record as national manager"
+msgstr "Tvoja bilancia trénera reprezentácie"
+
+#: CupRanking.cs International.cs
+msgid "Pos."
+msgstr "Por."
+
+#: CupRanking.cs International.cs
+msgid "Last World Cup"
+msgstr "Posl. Svetový pohár"
+
+#: CupRanking.cs
+msgid "Last Masters"
+msgstr "Posledný Masters"
+
+#: CupRanking.cs
+msgid "Winners"
+msgstr "Víťazi"
+
+#: CupRanking.cs
+msgid "Runners-up"
+msgstr "Vicemajstri"
+
+#: CupRanking.cs
+msgid "Group stage"
+msgstr "Fáza skupín"
+
+#: CupRanking.cs
+msgid "Nothing has been played yet."
+msgstr "Zatiaľ sa nič nehralo."
+
+#: CupRanking.cs International.cs
+msgid "There hasn't been a World Cup yet."
+msgstr "Svetový pohár zatiaľ nebol."
+
+#: CupRanking.cs
+msgid "Masters"
+msgstr "Masters"
+
+#: CupRanking.cs
+msgid "Not played"
+msgstr "Nehrané"
+
+#. {0} = NickOf(cup.Mvp), {1} = figures.Rating
+#: CupRanking.cs
+msgid "MVP: {0}, rating {1}"
+msgstr "MVP: {0}, hodn. {1}"
+
+#. {0} = NameOfPlace(Reached(best, best.Coach)), {1} = NameOf(best.Coach), {2} = best.Year
+#: CupRanking.cs
+msgid "{0}, {1}, Masters {2}"
+msgstr "{0}, {1}, Masters {2}"
+
+#: CupRanking.cs
+msgid "World Cups / Masters coached"
+msgstr "Tréner: Sv. poháre / Masters"
+
+#: CupRanking.cs
+msgid "World Cups coached"
+msgstr "Tréner: Svetové poháre"
+
+#: CupRanking.cs International.cs
+msgid "Best result"
+msgstr "Top výsledok"
+
+#: CupRanking.cs
+msgid "Matches won and lost"
+msgstr "Vyhrané a prehrané zápasy"
+
+#: CupRanking.cs
+msgid "Targets met"
+msgstr "Splnené ciele"
+
+#: CupRanking.cs
+msgid "You coach now"
+msgstr "Teraz trénuješ"
+
+#: CupRanking.cs CupRoad.cs
+msgid "No country"
+msgstr "Žiadna krajina"
+
+#: CupRanking.cs
+msgid "Next World Cup"
+msgstr "Ďalší Svetový pohár"
+
+#. {0} = YearOf(CupEvent.WorldCup)
+#: CupRanking.cs
+msgid "2–8 January {0}"
+msgstr "2.–8. januára {0}"
+
+#: CupRanking.cs
+msgid "Next Nations Masters"
+msgstr "Ďalší Národný Masters"
+
+#. {0} = YearOf(CupEvent.Masters)
+#: CupRanking.cs
+msgid "End of {0}"
+msgstr "Koniec {0}"
+
+#: CupRoad.cs
+msgid "Road to the Masters"
+msgstr "Cesta na Národný Masters"
+
+#: CupRoad.cs
+msgid "The squads are locked. Countries outside the Masters are as of today."
+msgstr "Súpisky sú uzamknuté. Krajiny mimo Národného Masters sú k dnešku."
+
+#: CupRoad.cs
+msgid "The squads are locked. Countries outside the Cup are as of today."
+msgstr "Súpisky sú uzamknuté. Krajiny mimo Svetového pohára sú k dnešku."
+
+#: CupRoad.cs
+msgid "As of today. The dates are set on 1 November."
+msgstr "K dnešku. Termíny sa určia 1. novembra."
+
+#. {0} = on
+#: CupRoad.cs
+msgid "As of today. The squads lock on {0}."
+msgstr "K dnešku. Súpisky sa uzamknú {0}."
+
+#: CupRoad.cs
+msgid "The best eight of the ranking that can field five get in. Results count in full for two years and fade over the next four. If points are equal, the stronger five is ahead."
+msgstr "Kvalifikuje sa osem najlepších krajín rebríčka, ktoré vedia postaviť päť hráčov. Výsledky sa dva roky počítajú naplno a ďalšie štyri roky postupne slabnú. Ak sú body rovnaké, vpredu je silnejšia päťka."
+
+#: CupRoad.cs
+msgid "The eight strongest fives get in, because no country has ranking points yet."
+msgstr "Kvalifikuje sa osem najsilnejších pätíc, lebo zatiaľ žiadna krajina nemá body do rebríčka."
+
+#: CupRoad.cs
+msgid "The 16 strongest fives get in, and ranking points decide the seeds. Results count in full for two years and fade over the next four. If points are equal, the stronger five is ahead."
+msgstr "Kvalifikuje sa 16 najsilnejších pätíc a nasadenie určia body do rebríčka. Výsledky sa dva roky počítajú naplno a ďalšie štyri roky postupne slabnú. Ak sú body rovnaké, vpredu je silnejšia päťka."
+
+#: CupRoad.cs
+msgid "The 16 strongest fives get in. No country has ranking points yet, so their strength also decides the seeds."
+msgstr "Kvalifikuje sa 16 najsilnejších pätíc. Žiadna krajina zatiaľ nemá body do rebríčka, takže o nasadení rozhodne aj ich sila."
+
+#: CupRoad.cs
+msgid "Seed"
+msgstr "Nasadenie"
+
+#: CupRoad.cs
+msgid "Can field five"
+msgstr "Postaví päť"
+
+#: CupRoad.cs
+msgid "Five together"
+msgstr "Päť spolu"
+
+#: CupRoad.cs
+msgid "Not among the best eight"
+msgstr "Nie v najlepšej osmičke"
+
+#: CupRoad.cs
+msgid "Not among the 16 strongest"
+msgstr "Nie medzi 16 najsilnejšími"
+
+#: CupRoad.cs
+msgid "One player short"
+msgstr "Chýba jeden hráč"
+
+#: CupRoad.cs
+msgid "Two or more short"
+msgstr "Chýbajú dvaja a viac"
+
+#: CupRoad.cs
+msgid "Too many from one club"
+msgstr "Priveľa z jedného klubu"
+
+#. {0} = can, {1} = away
+#: CupRoad.cs
+msgid "{0} can play, 1 is injured or ill"
+msgid_plural "{0} can play, {1} are injured or ill"
+msgstr[0] "Môže hrať: {0}, zranení/chorí: {1}"
+msgstr[1] "Môže hrať: {0}, zranení/chorí: {1}"
+msgstr[2] "Môže hrať: {0}, zranení/chorí: {1}"
+
+#. {0} = can
+#: CupRoad.cs
+msgid "1 can play"
+msgid_plural "{0} can play"
+msgstr[0] "{0} môže hrať"
+msgstr[1] "{0} môžu hrať"
+msgstr[2] "{0} môže hrať"
+
+#: CupSquadTab.cs
+msgid "Nations Masters squad"
+msgstr "Súpiska na Národný Masters"
+
+#: CupSquadTab.cs
+msgid "World Cup squad"
+msgstr "Súpiska: Svet. pohár"
+
+#. {0} = year
+#: CupSquadTab.cs
+msgid "Locked for the {0} Nations Masters     /     Up to three players per club"
+msgstr "Uzamknuté na Národný Masters {0}     /     Najviac traja hráči z jedného klubu"
+
+#. {0} = year
+#: CupSquadTab.cs
+msgid "Locked for the {0} World Cup     /     Up to three players per club"
+msgstr "Uzamknuté na Svetový pohár {0}     /     Najviac traja hráči z jedného klubu"
+
+#: CupSquadTab.cs
+msgid "As of today     /     Up to three players per club"
+msgstr "K dnešku     /     Najviac traja hráči z jedného klubu"
+
+#. {0} = RankedOn(ev)
+#: CupSquadTab.cs
+msgid "Provisional until {0}     /     Up to three players per club"
+msgstr "Predbežné do {0}     /     Najviac traja hráči z jedného klubu"
+
+#: CupSquadTab.cs
+msgid "Ability"
+msgstr "Schopnosť"
+
+#. {0} = NameOf(team.Country)
+#: CupSquadTab.cs
+msgid "{0} can't field five players now."
+msgstr "{0}: teraz nepostaví päť hráčov."
+
+#: CupSquadTab.cs
+msgid "Rivals won't share a team. Choose who stays, or the stronger five plays."
+msgstr "Rivali nebudú v jednom tíme. Vyber, kto zostane, inak hrá silnejšia päťka."
+
+#: CupSquadTab.cs
+msgid "Friends play better together. Rivals won't share a team."
+msgstr "Priatelia hrajú spolu lepšie. Rivali nebudú v jednom tíme."
+
+#: CupSquadTab.cs
+msgid "No other players available."
+msgstr "Nie sú ďalší dostupní hráči."
+
+#. Button, at most 28 letters
+#: CupSquadTab.cs
+msgid "Swap"
+msgstr "Vymeniť"
+
+#. {0} = NickOf(player.Id), {1} = NickOf(player.Rival)
+#: CupSquadTab.cs
+msgid "{0} plays, and {1} stays out"
+msgstr "{0} hrá, {1} nenastúpi"
+
+#: CupSquadTab.cs
+msgid "Would be the fourth from one club"
+msgstr "Štvrtý hráč z jedného klubu"
+
+#. {0} = NickOf(player.Rival)
+#: CupSquadTab.cs
+msgid "Won't play with {0}"
+msgstr "Nebude hrať s {0}"
+
+#: CupSquadTab.cs
+msgid "Injured or ill"
+msgstr "Zranenie/choroba"
+
+#: CupSquadTab.cs
+msgid "Doesn't want to play this time"
+msgstr "Tentoraz nechce hrať"
+
+#: CupSquadTab.cs
+msgid "There aren't five who can play together"
+msgstr "Nie je päť hráčov, ktorí môžu hrať spolu."
+
+#. {0} = NickOf(keep)
+#: CupSquadTab.cs
+msgid "Out because you chose {0}"
+msgstr "Mimo pre tvoju voľbu: {0}"
+
+#: CupSquadTab.cs
+msgid "Rated the same as the last of the five"
+msgstr "Rovnaké hodnotenie ako posledný z päťky."
+
+#: CupSquadTab.cs
+msgid "Rated the same, but two friends go first"
+msgstr "Rovnaké hodnotenie, ale prednosť majú dvaja priatelia."
+
+#: CupSquadTab.cs
+msgid "Rated lower"
+msgstr "Nižšie hodn."
+
+#: CupSquadTab.cs
+msgid "This can't be changed any more."
+msgstr "Už sa to nedá zmeniť."
+
+#: CupTournaments.cs
+msgid "Nov/Dec"
+msgstr "nov./dec."
+
+#: CupTournaments.cs
+msgid "Start"
+msgstr "Začiatok"
+
+#: International.cs
+msgid "Next match"
+msgstr "Ďalší zápas"
+
+#: International.cs
+msgid "vs"
+msgstr "vs"
+
+#. {0} = place
+#: International.cs
+msgid "World ranking {0}"
+msgstr "Svetový rebríček {0}"
+
+#: International.cs
+msgid "Your squad"
+msgstr "Tvoja súpiska"
+
+#: International.cs
+msgid "Open squad"
+msgstr "Otvoriť súpisku"
+
+#: International.cs
+msgid "National event"
+msgstr "Národné podujatie"
+
+#: International.cs
+msgid "Next national event"
+msgstr "Ďalšie národné podujatie"
+
+#: International.cs
+msgid "The dates are set on 1 November."
+msgstr "Termíny sa určia 1. novembra."
+
+#: International.cs
+msgid "Who takes part"
+msgstr "Kto sa zúčastní"
+
+#: International.cs
+msgid "8 countries, by world ranking"
+msgstr "8 krajín, podľa svetového rebríčka"
+
+#: International.cs
+msgid "The 16 strongest fives"
+msgstr "16 najsilnejších pätiek"
+
+#: International.cs
+msgid "You coach no country"
+msgstr "Netrénuješ žiadnu krajinu"
+
+#: International.cs
+msgid "Offers arrive by mail before an event"
+msgstr "Ponuky prídu emailom pred podujatím"
+
+#: International.cs
+msgid "Federations can invite you in November for the Nations Masters and in December before a World Cup. You keep your club job."
+msgstr "Federácie ťa môžu pozvať v novembri na Národný Masters a v decembri pred Svetovým pohárom. Prácu v klube si ponecháš."
+
+#: International.cs
+msgid "A federation can invite you in December before a World Cup. You keep your club job."
+msgstr "Federácia ťa môže pozvať v decembri pred Svetovým pohárom. Prácu v klube si ponecháš."
+
+#: International.cs
+msgid "National events"
+msgstr "Národné podujatia"
+
+#: International.cs
+msgid "Finished"
+msgstr "Ukončené"
+
+#: International.cs
+msgid "Running"
+msgstr "Prebiehajúce"
+
+#: International.cs
+msgid "Upcoming"
+msgstr "Nasledujúce"
+
+#. {0} = one.Year
+#: International.cs
+msgid "Nov/Dec {0}"
+msgstr "nov/dec {0}"
+
+#: International.cs
+msgid "8 countries   /   Every year"
+msgstr "8 krajín   /   Každý rok"
+
+#: International.cs
+msgid "16 countries   /   Every two years"
+msgstr "16 krajín   /   Každé dva roky"
+
+#. Button, at most 28 letters
+#: International.cs
+msgid "Details"
+msgstr "Podrobnosti"
+
+#: International.cs
+msgid "Open full ranking"
+msgstr "Otvoriť celý rebríček"
+
+#: International.cs
+msgid "Past World Cup winners"
+msgstr "Minulí víťazi Svet. pohára"
+
+#: WorldCup.cs
+msgid "World Cup results are missing from this save. The Cup is paused. Restore a career backup with matching results and mail."
+msgstr "V tomto uložení chýbajú výsledky Svetového pohára. Pohár je pozastavený. Obnov zálohu kariéry so zhodnými výsledkami a poštou."
+
+#: WorldCup.cs
+msgid "The match could not be played. Try again."
+msgstr "Zápas sa nepodarilo odohrať. Skús to znova."
+
+#: WorldCup.cs
+msgid "Something went wrong with today's national match. Press Continue again to go on without it, or restore a backup."
+msgstr "S dnešným zápasom reprezentácie sa niečo pokazilo. Stlač znova „Pokračovať“, ak chceš ísť ďalej bez neho, alebo obnov zálohu."
+
+#. {0} = cup.Year, {1} = CupBook.Following(cup.Event, Today)
+#: WorldCup.cs
+msgid "The {0} Nations Masters will not go ahead. The next one is in {1}."
+msgstr "Národný Masters {0} sa neuskutoční. Ďalší je v {1}."
+
+#. {0} = cup.Year, {1} = CupBook.Next(Today)
+#: WorldCup.cs
+msgid "The {0} World Cup will not go ahead. The next one is in {1}."
+msgstr "Svetový pohár {0} sa neuskutoční. Ďalší je v {1}."
 
 #: PreMatchCard.cs
 msgid "Not scouted"
@@ -8747,6 +11641,14 @@ msgid_plural "{0} more maps are not scouted"
 msgstr[0] "Ďalšia {0} mapa bez prieskumu"
 msgstr[1] "Ďalšie {0} mapy bez prieskumu"
 msgstr[2] "Ďalších {0} máp bez prieskumu"
+
+#: Roster.cs
+msgid "In the first team"
+msgstr "V hlavnom tíme"
+
+#: Roster.cs
+msgid "In the academy"
+msgstr "V akadémii"
 
 #. Explanation
 #: Roster.cs
@@ -8788,6 +11690,12 @@ msgstr "Zobraziť všetkých {0}"
 msgid "A bar that fades out has a start or end that isn't known or was before the career, and a paler bar comes from the monthly line-ups, so it is only right to the month."
 msgstr "Pruh, ktorý sa stráca, má začiatok alebo koniec, ktorý nie je známy alebo bol pred kariérou. Bledší pruh pochádza z mesačných zostáv, takže je presný len na mesiac."
 
+#. Explanation
+#. {0} = since
+#: Roster.cs
+msgid "The game doesn't note moves between a team and its academy. Quality notes them from {0} on."
+msgstr "Hra nezaznamenáva presuny medzi tímom a jeho akadémiou. Quality ich zaznamenáva od {0} ďalej."
+
 #: Roster.cs
 msgid "From:"
 msgstr "Od:"
@@ -8820,15 +11728,26 @@ msgstr "aspoň {0}"
 msgid "In the five: {0}"
 msgstr "V základnej päťke: {0}"
 
-#. {0} = bench
-#: Roster.cs
-msgid "On the bench: {0}"
-msgstr "Na lavičke: {0}"
-
 #. {0} = unknown
 #: Roster.cs
 msgid "Not known: {0}"
 msgstr "Neznáme: {0}"
+
+#: Roster.cs
+msgid "Came from the first team"
+msgstr "Presun z hlavného tímu"
+
+#: Roster.cs
+msgid "Came from the academy"
+msgstr "Presun z akadémie"
+
+#: Roster.cs
+msgid "Moved to the first team"
+msgstr "Presun do hlavného tímu"
+
+#: Roster.cs
+msgid "Moved to the academy"
+msgstr "Presun do akadémie"
 
 #. {0} = club
 #: Roster.cs
@@ -8957,10 +11876,6 @@ msgid "Middle East and North Africa (MENA)"
 msgstr "Blízky východ a severná Afrika (MENA)"
 
 #: ScoutWishes.cs
-msgid "In-game leader"
-msgstr "IGL"
-
-#: ScoutWishes.cs
 msgid "Sniper"
 msgstr "Sniper"
 
@@ -9008,6 +11923,16 @@ msgstr "Roly. Stačí jedna z nich. Ak chceš všetky roly, nechaj všetky vypnu
 #: ShopShortcuts.cs
 msgid "Shop"
 msgstr "Obchod"
+
+#. Option in the menu
+#: ShopShortcuts.cs
+msgid "Turn off the shop"
+msgstr "Vypnúť obchod"
+
+#. Explanation under an option
+#: ShopShortcuts.cs
+msgid "Nothing to buy and no requests for gear or a better office. Your gear adds nothing while this is on, but you keep all of it."
+msgstr "Nie je čo kúpiť a nie sú žiadosti o vybavenie ani o lepšiu kanceláriu. Kým je toto zapnuté, tvoje vybavenie nič nepridáva, ale celé si ponecháš."
 
 #. Option in the menu
 #: ShopShortcuts.cs
@@ -9089,10 +12014,6 @@ msgstr "Online"
 #: StatFilters.cs
 msgid "Automatic ({0})"
 msgstr "Automaticky ({0})"
-
-#: StatisticsPage.cs TeamPage.cs TrainingPage.cs
-msgid "Overview"
-msgstr "Prehľad"
 
 #. Button, at most 28 letters
 #: StatisticsPage.cs
@@ -9584,10 +12505,6 @@ msgstr "Stránka pod časťou „Stratégie“, ktorá ukazuje, ako často jedno
 #: TacticResults.cs
 msgid "Still counting rounds."
 msgstr "Kolá sa ešte počítajú."
-
-#: TacticResults.cs
-msgid "All maps"
-msgstr "Všetky mapy"
 
 #. Explanation
 #: TacticResults.cs
@@ -11115,10 +14032,6 @@ msgstr "Zručnosť"
 #: TrainingPlayers.cs
 msgid "Then"
 msgstr "Vtedy"
-
-#: TrainingPlayers.cs
-msgid "Change"
-msgstr "Zmena"
 
 #. Title of a window
 #: Welcome.cs

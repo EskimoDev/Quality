@@ -47,7 +47,7 @@ msgid "Damage per round"
 msgstr "Шкода за раунд"
 
 #. Column title, at most 8 letters
-#: Averages.cs MvpCard.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs
+#: Averages.cs CupMatch.cs MvpCard.cs PlayerCareer.cs PlayerStatisticsTab.cs StatFilters.cs StatisticsPage.cs
 msgid "KAST"
 msgstr "KAST"
 
@@ -192,7 +192,9 @@ msgid "Last day: {0}"
 msgstr "Ост. день: {0}"
 
 #. {0} = first
-#: CareerCard.cs
+#. {0} = Date(friend.Since)
+#. {0} = Date(f.Since)
+#: CareerCard.cs PersonBonds.cs PersonRivals.cs
 msgid "Since {0}"
 msgstr "З {0} року"
 
@@ -246,8 +248,10 @@ msgstr[2] "{0} оренд"
 
 #. {0} = text, {1} = lent
 #. {0} = string.Join(", ", facts.SkipLast(1)), {1} = facts[^1]
+#. {0} = string.Join(", ", nicks.Take(nicks.Count - 1)), {1} = nicks[^1]
+#. {0} = DataPlayers.Get(n.A)?.Nick, {1} = DataPlayers.Get(n.B)?.Nick
 #. {0} = string.Join(", ", names.Take(names.Count - 1)), {1} = names[^1]
-#: CareerCard.cs CareerEmails.cs TrainingPage.cs
+#: CareerCard.cs CareerEmails.cs CoreReminder.cs PersonBonds.cs TrainingPage.cs
 msgid "{0} and {1}"
 msgstr "{0} і {1}"
 
@@ -303,7 +307,7 @@ msgstr "до {0}"
 msgid "from {0}"
 msgstr "з {0}"
 
-#: CareerCard.cs ContractPage.cs PlayerCareer.cs StatisticsPage.cs
+#: CareerCard.cs ContractPage.cs CupPage.cs PersonTab.cs PlayerCareer.cs StatisticsPage.cs
 msgid "Free agent"
 msgstr "Вільний агент"
 
@@ -323,7 +327,7 @@ msgstr "Нагороди MVP"
 #. Column title, at most 6 letters
 #. Heading
 #. Column title, at most 8 letters
-#: CareerCard.cs HallOfFame.cs Home.cs MatchReport.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs TournamentEndCard.cs TrainingOverview.cs TrainingPage.cs TrainingPlayers.cs
+#: CareerCard.cs CupMatch.cs HallOfFame.cs HeadToHead.cs Home.cs MatchReport.cs MvpCard.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs TournamentEndCard.cs TrainingOverview.cs TrainingPage.cs TrainingPlayers.cs
 msgid "Maps"
 msgstr "Карти"
 
@@ -345,11 +349,12 @@ msgstr[2] "{0} сезонів за {1}"
 #. {0} = squad + players.Count - quote.Released.Count, {1} = AiMarketRules.MaxFullSquadSize
 #. {0} = starters, {1} = PlusNumbers.MostStarters
 #. {0} = starters + players.Count, {1} = PlusNumbers.MostStarters
+#. {0} = mine.Count(h => h.Met), {1} = mine.Count
 #. {0} = m.Value.Won, {1} = m.Value.Played
 #. {0} = (double)part.Won / part.Played, {1} = part.Played
 #. {0} = _open + 1, {1} = pages
 #. {0} = plan.Count, {1} = Training.PlanSize
-#: AgreedPage.cs CareerCard.cs CorePage.cs DealSides.cs Home.cs MatchReport.cs StatisticsPage.cs TacticResults.cs TrainingPlayers.cs
+#: AgreedPage.cs CareerCard.cs CorePage.cs CupRanking.cs DealSides.cs Home.cs MatchReport.cs PersonTab.cs StatisticsPage.cs TacticResults.cs TrainingPlayers.cs
 msgid "{0} of {1}"
 msgstr "{0} з {1}"
 
@@ -530,6 +535,36 @@ msgstr "Далі працюватиме аналітиком."
 msgid "Cheats"
 msgstr "Чити"
 
+#: Cheats.cs
+msgid "Choose a country for the World Cup in December or on 1 January, or for the Nations Masters from 1 November until its squads lock."
+msgstr "Оберіть країну для Кубка світу в грудні або 1 січня, або для Майстрів націй з 1 листопада до закриття складів."
+
+#: Cheats.cs
+msgid "Choose a country in December or on 1 January with the World Cup on."
+msgstr "Оберіть країну в грудні або 1 січня, коли Кубок світу увімкнено."
+
+#. Title of a window
+#: Cheats.cs
+msgid "Choose a country for the Nations Masters"
+msgstr "Обрати країну для Майстрів націй"
+
+#. Title of a window
+#. Button, at most 28 letters
+#: Cheats.cs
+msgid "Choose a country"
+msgstr "Обрати країну"
+
+#. Button, at most 28 letters
+#: Cheats.cs NewsCard.cs TeamPage.cs TrainingMaps.cs TrainingPage.cs
+msgid "Coach"
+msgstr "Тренер"
+
+#. {0} = CupPage.NameOf(team.Country)
+#. {0} = NameOf(cup.Coach)
+#: Cheats.cs CupMatchDay.cs CupOverview.cs
+msgid "You coach {0}"
+msgstr "Тренуєте: {0}"
+
 #. Explanation under an option
 #. Explanation
 #: Cheats.cs Modes.cs
@@ -576,6 +611,16 @@ msgstr "Діє для пропущених і переглянутих матч�
 #: Cheats.cs
 msgid "Academy matches"
 msgstr "Матчі академії"
+
+#. Option in the menu
+#: Cheats.cs CupHome.cs CupPage.cs CupRanking.cs
+msgid "World Cup"
+msgstr "Кубок світу"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Choose from the provisional field before the squads lock. The Nations Masters counts too."
+msgstr "Обирайте з попереднього списку до закриття складів. Майстри націй теж враховуються."
 
 #. Heading
 #: Cheats.cs
@@ -717,6 +762,36 @@ msgstr "Лояльні гравці"
 msgid "Nobody asks to leave, for more playing time or for a higher wage."
 msgstr "Ніхто не проситься піти, не вимагає більше ігрового часу чи вищої зарплати."
 
+#. Option in the menu
+#: Cheats.cs
+msgid "Choose partners"
+msgstr "Обрати напарників"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Name, change or remove a player's partner on their page. Needs QP Personality."
+msgstr "Вкажіть, змініть або приберіть напарника на сторінці гравця. Потрібно: QP Personality."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Choose rivals"
+msgstr "Обрати суперників"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Name or remove a rival on a player's page. Needs Rivalries."
+msgstr "Вкажіть або приберіть суперника на сторінці гравця. Потрібно: Rivalries."
+
+#. Option in the menu
+#: Cheats.cs
+msgid "Set players to neutral"
+msgstr "Зробити гравців нейтральними"
+
+#. Explanation under an option
+#: Cheats.cs
+msgid "Adds Set to neutral to the player page. The ordinary rules then apply to that player. Needs QP Personality."
+msgstr "Додає «Зробити нейтральним» на сторінку гравця. Далі для цього гравця діють звичайні правила. Потрібно: QP Personality."
+
 #. Heading
 #: Cheats.cs
 msgid "Longer skips"
@@ -851,7 +926,7 @@ msgstr "Основа"
 
 #. Choice in the options menu, at most 28 letters
 #. Button, at most 28 letters
-#: AgreedPage.cs Cheats.cs ContractPage.cs ContractWindow.cs DealPage.cs DealSides.cs PlusPlaces.cs Tournaments.cs TrainingPlayers.cs
+#: AgreedPage.cs Cheats.cs ContractPage.cs ContractWindow.cs DealPage.cs DealSides.cs PersonMail.cs PlusPlaces.cs Tournaments.cs TrainingPlayers.cs
 msgid "Academy"
 msgstr "Академія"
 
@@ -1123,8 +1198,8 @@ msgstr "Турніри"
 
 #. Explanation under an option
 #: ComingUp.cs
-msgid "Only those your main team or academy is in."
-msgstr "Лише ті, де грає ваш основний склад або академія."
+msgid "Those your main team or academy is in, and the World Cup and Nations Masters if you play them."
+msgstr "Ті, де грає ваш основний склад або академія, а також Кубок світу й Майстри націй, якщо ви в них граєте."
 
 #. Option in the menu
 #: ComingUp.cs
@@ -1210,6 +1285,10 @@ msgstr "починається"
 #: ComingUp.cs
 msgid "starts for the academy"
 msgstr "починається для академії"
+
+#: ComingUp.cs CupLists.cs
+msgid "On now"
+msgstr "Триває зараз"
 
 #: ComingUp.cs
 msgid "their club"
@@ -1324,7 +1403,7 @@ msgid "Group"
 msgstr "Група"
 
 #. Column title, at most 16 letters
-#: ContractWindow.cs PlayerCareer.cs StatisticsPage.cs
+#: ContractWindow.cs CupSquadTab.cs PlayerCareer.cs StatisticsPage.cs
 msgid "Role"
 msgstr "Роль"
 
@@ -1409,7 +1488,7 @@ msgid "Back"
 msgstr "Назад"
 
 #. Heading
-#: ContractWindow.cs
+#: ContractWindow.cs CupSquadTab.cs
 msgid "Left out"
 msgstr "Не враховано"
 
@@ -1511,6 +1590,11 @@ msgstr "Пропозиції на окремій сторінці"
 msgid "Transfer emails and the button on a player's page open a page with the player, the talks and what the deal changes. The email compares the sum with the market value. Turn it off to get the game's own window and email back."
 msgstr "Листи про трансфери та кнопка на сторінці гравця відкривають сторінку з гравцем, переговорами й тим, що змінює угода. Лист порівнює суму з ринковою ціною. Вимкніть, щоб повернути вікно та лист самої гри."
 
+#. Explanation under an option
+#: DealPage.cs
+msgid "Contract offers to players open on a page too. With QP Contracts on they always do."
+msgstr "Пропозиції контрактів гравцям теж відкриваються на окремій сторінці. Якщо QP Контракти ввімкнено, так є завжди."
+
 #: DealPage.cs
 msgid "Transfer offer"
 msgstr "Трансферна пропозиція"
@@ -1580,7 +1664,8 @@ msgstr "Надіслати"
 msgid "Decline: 4 weeks to fix it"
 msgstr "Відхилити: 4 тижні на рішення"
 
-#: ContractPage.cs DealPage.cs Options.cs
+#. Button, at most 28 letters
+#: ContractPage.cs CupMatchDay.cs DealPage.cs Options.cs
 msgid "Decline"
 msgstr "Відхилити"
 
@@ -1748,7 +1833,7 @@ msgid "${0} below your last offer."
 msgstr "−${0} до останньої пропозиції"
 
 #. Column title, at most 16 letters
-#: AgreedPage.cs ContractPage.cs CorePage.cs DealSides.cs
+#: AgreedPage.cs ContractPage.cs CorePage.cs CupSquadTab.cs DealSides.cs
 msgid "Club"
 msgstr "Клуб"
 
@@ -1781,7 +1866,7 @@ msgstr "Зарплата"
 #. {0} = rival.Wage
 #. {0} = stay
 #. {0} = lead
-#. {0} = basis
+#. {0} = full
 #. {0} = asked
 #: ContractPage.cs DealSides.cs PersonTalks.cs
 msgid "${0} a month"
@@ -1805,13 +1890,20 @@ msgstr "Кар'єра"
 msgid "Career earnings"
 msgstr "Призові за кар'єру"
 
-#: DealSides.cs
+#: DealSides.cs PlayerCareer.cs
 msgid "still reading"
 msgstr "ще зчитується"
 
 #: DealSides.cs
 msgid "No maps yet"
 msgstr "Немає карт"
+
+#. {0} = facts.ErsAfter
+#. {0} = seller.ERS
+#. {0} = team.ERS
+#: CorePage.cs DealSides.cs
+msgid "{0} points"
+msgstr "Очки: {0}"
 
 #. {0} = nick
 #: DealSides.cs
@@ -1940,6 +2032,26 @@ msgstr "Кінець переговорів"
 msgid "this offer is closed"
 msgstr "цю пропозицію закрито"
 
+#. Heading
+#. Column title
+#: CorePage.cs DealSides.cs International.cs Plugin.cs TeamPage.cs
+msgid "World ranking"
+msgstr "Світовий рейтинг"
+
+#. {0} = PlaceText(facts.PlaceAfter), {1} = facts.ErsAfter
+#. {0} = place, {1} = ers
+#: DealSides.cs
+msgid "{0}, {1} points"
+msgstr "{0}, очки: {1}"
+
+#: DealSides.cs
+msgid "your core breaks"
+msgstr "кістяк розпадається"
+
+#: AgreedPage.cs DealSides.cs ErsHistory.cs
+msgid "no change"
+msgstr "без змін"
+
 #. {0} = Deal.Money(part)
 #: DealSides.cs
 msgid "after {0} now"
@@ -2026,7 +2138,7 @@ msgid "Player"
 msgstr "Гравець"
 
 #. Column title, at most 5 letters
-#: DealSides.cs PlayerCareer.cs StatisticsPage.cs
+#: CupSquadTab.cs DealSides.cs PlayerCareer.cs StatisticsPage.cs
 msgid "Age"
 msgstr "Вік"
 
@@ -2040,12 +2152,6 @@ msgstr "Рейтинг {0}"
 #: DealSides.cs TrainingPage.cs TrainingPlayers.cs
 msgid "Value"
 msgstr "Знач."
-
-#. Heading
-#. Column title
-#: CorePage.cs DealSides.cs Plugin.cs TeamPage.cs
-msgid "World ranking"
-msgstr "Світовий рейтинг"
 
 #. {0} = place, {1} = before
 #: DealSides.cs
@@ -2099,7 +2205,7 @@ msgid "{0}: ERS history"
 msgstr "{0}: історія ERS"
 
 #. Name of a page in the menu, at most 22 letters
-#: ErsHistory.cs HallOfFame.cs MatchReport.cs PlayerCareer.cs PlayerStatisticsTab.cs Plugin.cs StatisticsPage.cs TacticResults.cs TeamPage.cs
+#: ErsHistory.cs HallOfFame.cs HeadToHead.cs MatchReport.cs PlayerCareer.cs PlayerStatisticsTab.cs Plugin.cs StatisticsPage.cs TacticResults.cs TeamPage.cs
 msgid "Ratings"
 msgstr "Рейтинги"
 
@@ -2204,10 +2310,6 @@ msgstr "вище на {0}"
 #: ErsHistory.cs
 msgid "down {0}"
 msgstr "нижче на {0}"
-
-#: ErsHistory.cs
-msgid "no change"
-msgstr "без змін"
 
 #. Name of a page in the menu, at most 22 letters
 #: Faster.cs
@@ -2429,7 +2531,7 @@ msgstr "рейтинг"
 
 #. Choice in the options menu, at most 28 letters
 #. Column title, at most 10 letters
-#: HallOfFame.cs Home.cs Plugin.cs
+#: CupRanking.cs CupRoad.cs HallOfFame.cs Home.cs International.cs Plugin.cs
 msgid "Points"
 msgstr "Очки"
 
@@ -2448,7 +2550,7 @@ msgstr "Найкраще місце в топ-20 року"
 #. Column title, at most 8 letters
 #. Column title, at most 10 letters
 #. Below a number, keep it short
-#: CorePage.cs HallOfFame.cs Home.cs LoanWatch.cs MatchReport.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
+#: CorePage.cs CupMatch.cs HallOfFame.cs Home.cs LoanWatch.cs MatchReport.cs MvpHome.cs PlayerCareer.cs PlayerInDepth.cs PlayerStatisticsTab.cs StatisticsPage.cs
 msgid "Rating"
 msgstr "Рейтинг"
 
@@ -2529,7 +2631,7 @@ msgstr "Результати за {0}"
 msgid "Tournament"
 msgstr "Турнір"
 
-#. Column title, at most 8 letters
+#. Column title, at most 15 letters
 #. Column title, at most 10 letters
 #: HallPlayer.cs PlayerCareer.cs PlayerStatisticsTab.cs
 msgid "Year"
@@ -2577,6 +2679,74 @@ msgstr "За цей рік даних немає."
 #: HallPlayer.cs TopPlayerCards.cs
 msgid "{0} average"
 msgstr "Середнє за {0}"
+
+#. Option in the menu
+#: HeadToHead.cs
+msgid "Head to head before a match"
+msgstr "Особисті зустрічі перед матчем"
+
+#. Explanation under an option
+#: HeadToHead.cs
+msgid "Shows your record against the other team's line-up in the window before a match, and lists your meetings with them first in the side panels."
+msgstr "У вікні перед матчем показує ваші результати проти складу суперника, а в бічних панелях спершу ставить зустрічі з ними."
+
+#. {0} = last.Score, {1} = last.RivalScore
+#: HeadToHead.cs
+msgid "Last {0} : {1}"
+msgstr "Ост. {0} : {1}"
+
+#: HeadToHead.cs
+msgid "First meeting"
+msgstr "Перша зустріч"
+
+#. Column title
+#. {0} = year
+#: HeadToHead.cs
+msgid "Head to head · {0}"
+msgstr "Особисті зустрічі · {0}"
+
+#. Column title
+#: HeadToHead.cs
+msgid "Head to head"
+msgstr "Особисті зустрічі"
+
+#: HeadToHead.cs
+msgid "First meeting with this line-up"
+msgstr "Перша зустріч із цим складом"
+
+#: HeadToHead.cs
+msgid "No meetings yet this year"
+msgstr "Цього року зустрічей ще немає"
+
+#. {0} = last.Date
+#: HeadToHead.cs
+msgid "Last meeting, {0}"
+msgstr "Востаннє: {0}"
+
+#. Column title, at most 10 letters
+#. Column title, at most 11 letters
+#. Column title, at most 8 letters
+#. Column title, at most 25 letters
+#: HeadToHead.cs PlayerInDepth.cs StatisticsPage.cs TacticResults.cs WinRecord.cs
+msgid "Won"
+msgstr "Виграно"
+
+#. Column title, at most 10 letters
+#: HeadToHead.cs
+msgid "Lost"
+msgstr "Поразки"
+
+#: HeadToHead.cs
+msgid "Series"
+msgstr "Серія"
+
+#: HeadToHead.cs
+msgid "Against this line-up"
+msgstr "Проти цього складу"
+
+#: HeadToHead.cs
+msgid "Other matches"
+msgstr "Інші матчі"
 
 #: Home.cs
 msgid "Stage 3"
@@ -2811,7 +2981,7 @@ msgstr[2] "титулів"
 #. Column title, at most 7 letters
 #. Below a number, keep it short
 #. Column title, at most 8 letters
-#: Home.cs MvpCard.cs PlayerCareer.cs PlayerStatisticsTab.cs StatisticsPage.cs
+#: CupMatch.cs Home.cs MvpCard.cs PlayerCareer.cs PlayerStatisticsTab.cs StatisticsPage.cs
 msgid "ADR"
 msgstr "ADR"
 
@@ -3420,7 +3590,7 @@ msgid "In use"
 msgstr "Активний"
 
 #. Button, at most 28 letters
-#: Modes.cs PlanDeals.cs
+#: Modes.cs PersonDuoWindow.cs PlanDeals.cs
 msgid "Choose"
 msgstr "Вибрати"
 
@@ -3502,9 +3672,8 @@ msgstr[0] "Зміниться {0} опція. Усе інше залишитьс
 msgstr[1] "Зміняться {0} опції. Усе інше залишиться як є, зокрема вибрані вами клавіші та макет Головної."
 msgstr[2] "Зміниться {0} опцій. Усе інше залишиться як є, зокрема вибрані вами клавіші та макет Головної."
 
-#. Heading
 #. Name of a page in the menu, at most 22 letters
-#: Modes.cs Options.cs TrainingPage.cs
+#: Modes.cs TrainingPage.cs
 msgid "Training"
 msgstr "Тренування"
 
@@ -3525,7 +3694,7 @@ msgstr "Це можна скасувати на сторінці «Режими�
 msgid "Apply"
 msgstr "Задіяти"
 
-#: AgreedPage.cs IglWindow.cs Modes.cs PersonMail.cs PlusLoans.cs PlusPlaces.cs QualityPlus.cs
+#: AgreedPage.cs IglWindow.cs Modes.cs PersonDuoWindow.cs PersonMail.cs PersonRelease.cs PlusLoans.cs PlusPlaces.cs QualityPlus.cs
 msgid "Cancel"
 msgstr "Скасувати"
 
@@ -3972,7 +4141,7 @@ msgstr[2] "Читати {0} відповідей"
 msgid "Time at {0}"
 msgstr "У клубі {0}"
 
-#: CorePage.cs NewsCard.cs TrainingPlayers.cs
+#: CorePage.cs International.cs NewsCard.cs TrainingPlayers.cs
 msgid "Today"
 msgstr "Сьогодні"
 
@@ -4041,10 +4210,6 @@ msgstr "Нагороди MVP після приходу"
 #: NewsCard.cs
 msgid "New"
 msgstr "Новачок"
-
-#: NewsCard.cs TeamPage.cs TrainingMaps.cs TrainingPage.cs
-msgid "Coach"
-msgstr "Тренер"
 
 #: NewsCard.cs Roster.cs
 msgid "On the bench"
@@ -4442,7 +4607,7 @@ msgstr "{0} без гравця {1}"
 msgid "{0} after the move"
 msgstr "{0} після переходу"
 
-#: IglWindow.cs NewsTexts.cs ScoutWishes.cs TrainingPage.cs
+#: IglWindow.cs NewsTexts.cs PersonDuoWindow.cs ScoutWishes.cs TrainingPage.cs
 msgid "AWPer"
 msgstr "AWPer"
 
@@ -4454,11 +4619,11 @@ msgstr "Support"
 msgid "Lurker"
 msgstr "Lurker"
 
-#: IglWindow.cs NewsTexts.cs ScoutWishes.cs TrainingPage.cs
+#: IglWindow.cs NewsTexts.cs PersonDuoWindow.cs ScoutWishes.cs TrainingPage.cs
 msgid "Rifler"
 msgstr "Rifler"
 
-#: IglWindow.cs NewsTexts.cs TrainingPage.cs
+#: CupMatchDay.cs CupSquadTab.cs IglWindow.cs NewsTexts.cs PersonDuoWindow.cs TrainingPage.cs
 msgid "IGL"
 msgstr "IGL"
 
@@ -4478,7 +4643,7 @@ msgstr "люркера"
 msgid "the rifler"
 msgstr "рифлера"
 
-#: NewsTexts.cs
+#: NewsTexts.cs PersonDuoMail.cs
 msgid "the player"
 msgstr "гравця"
 
@@ -4561,7 +4726,8 @@ msgstr "Вартість покращення офісу"
 msgid "The fine"
 msgstr "Штраф"
 
-#: Options.cs
+#. Button, at most 28 letters
+#: CupMatchDay.cs Options.cs
 msgid "Accept"
 msgstr "Прийняти"
 
@@ -4886,14 +5052,44 @@ msgstr "Залишити офіс"
 msgid "You still have to equip a higher-level office. Quality checks the cost against the shop budget. A broken promise hurts morale."
 msgstr "Вам усе одно треба встановити офіс вищого рівня. Quality звіряє вартість із бюджетом магазину. Порушена обіцянка шкодить моралі."
 
-#. {0} = TrainingAuto.Trainers.Count(t => t.On.Value), {1} = TrainingAuto.Trainers.Count
-#: Options.cs
-msgid "Training plans: now on the Training page, under Automatic training. {0} of {1} trainers on."
-msgstr "Плани тренувань: тепер на сторінці «Тренування», у розділі «Автоматичне тренування». Увімкнено тренерів: {0} з {1}."
-
 #: Options.cs
 msgid "Defer the decision"
 msgstr "Відкласти рішення"
+
+#. {0} = account
+#: Options.cs
+msgid "Business-class flights left to you: not enough in {0}"
+msgstr "Перельоти бізнес-класом лишилися вам. Не вистачає: {0}"
+
+#. {0} = account
+#: Options.cs
+msgid "Five-star hotels left to you: not enough in {0}"
+msgstr "П'ятизіркові готелі лишилися вам. Не вистачає: {0}"
+
+#. {0} = name, {1} = account
+#: Options.cs
+msgid "Pay raise for {0} left to you: not enough in {1}"
+msgstr "{0}: підвищення зарплати лишилося вам. Не вистачає: {1}"
+
+#. {0} = account
+#: Options.cs
+msgid "Office upgrade left to you: not enough in {0}"
+msgstr "Покращення офісу лишилося вам. Не вистачає: {0}"
+
+#. {0} = name, {1} = account
+#: Options.cs
+msgid "{0}'s renewal left to you: not enough in {1}"
+msgstr "{0}: продовження контракту лишилося вам. Не вистачає: {1}"
+
+#. {0} = Money.NameOf(budget)
+#: Options.cs
+msgid "Legal fine left to you: not enough in {0}"
+msgstr "Юридичний штраф лишився вам. Не вистачає: {0}"
+
+#. {0} = PersonName(offer.Person), {1} = Money.NameOf(budget)
+#: Options.cs
+msgid "{0}'s contract left to you: not enough in {1}"
+msgstr "{0}: контракт лишився вам. Не вистачає: {1}"
 
 #. Name of a page in the menu, at most 22 letters
 #: PageKeys.cs
@@ -4975,14 +5171,23 @@ msgstr "Ще нічого не виграно. На цій сторінці по
 msgid "Retired"
 msgstr "Завершив кар'єру"
 
-#: PlayerCareer.cs TeamPage.cs
+#: CupRanking.cs International.cs PlayerCareer.cs TeamPage.cs
 msgid "Country"
 msgstr "Країна"
 
+#. Column title, at most 17 letters
+#: PlayerCareer.cs
+msgid "Prize money"
+msgstr "Призові"
+
 #. Column title
-#: AgreedPage.cs ContractPage.cs PersonJoin.cs PersonPage.cs PersonTalks.cs PlayerCareer.cs PlusBids.cs
+#: AgreedPage.cs ContractPage.cs ContractTerms.cs PersonJoin.cs PersonPage.cs PersonTalks.cs PlayerCareer.cs PlusBids.cs
 msgid "Release clause"
 msgstr "Відступні"
+
+#: PlayerCareer.cs
+msgid "Incomplete"
+msgstr "Неповні"
 
 #: PlayerCareer.cs
 msgid ", in-game leader"
@@ -5078,14 +5283,27 @@ msgstr "Команди"
 msgid "Big events"
 msgstr "Вел. турніри"
 
+#. {0} = first
+#: PlayerCareer.cs
+msgid "Before {0}"
+msgstr "До {0}"
+
 #: PlanDeals.cs PlayerCareer.cs
 msgid "Total"
 msgstr "Усього"
 
-#. Explanation
 #: PlayerCareer.cs
 msgid "Big events are tier 1 tournaments and Majors, with the rating in those only. Qualifiers and scrims are left out everywhere."
 msgstr "«Вел. турніри» — це турніри тіру 1 і мейджори, рейтинг указано лише за них. Кваліфікації та скрими ніде не враховано."
+
+#: PlayerCareer.cs
+msgid "Prize money is one fifth of the team prize for each finished tournament in which the player played a main-event map."
+msgstr "Призові — це п'ята частина призу команди за кожен завершений турнір, у якому зіграно карту основної стадії."
+
+#. {0} = first
+#: PlayerCareer.cs
+msgid "Before {0} is the earnings figure from the game's own player database."
+msgstr "«До {0}» — це сума призових із власної бази гравців гри."
 
 #. {0} = LastMatches.Most, {1} = player.Nick
 #: PlayerCareer.cs
@@ -5189,13 +5407,6 @@ msgstr "Позначка на кожній лінії — середнє. Кра
 #: PlayerInDepth.cs
 msgid "Few rounds"
 msgstr "Мало раундів"
-
-#. Column title, at most 11 letters
-#. Column title, at most 8 letters
-#. Column title, at most 25 letters
-#: PlayerInDepth.cs StatisticsPage.cs TacticResults.cs WinRecord.cs
-msgid "Won"
-msgstr "Виграно"
 
 #. Column title, at most 11 letters
 #. Column title, at most 10 letters
@@ -5349,7 +5560,7 @@ msgid "Look"
 msgstr "Вигляд"
 
 #. Option in the menu
-#: Plugin.cs
+#: CupMatchDay.cs Plugin.cs
 msgid "Style"
 msgstr "Стиль"
 
@@ -5398,7 +5609,7 @@ msgid "If you lose"
 msgstr "Якщо програєте"
 
 #. Title of a window
-#: AgreedPage.cs PersonMail.cs PersonSettlement.cs
+#: AgreedPage.cs ContractTerms.cs PersonMail.cs PersonSettlement.cs
 msgid "Agreed terms"
 msgstr "Домовлено"
 
@@ -5429,7 +5640,7 @@ msgstr "Інший клуб"
 msgid "Loan bid"
 msgstr "Заявка: оренда"
 
-#: AgreedPage.cs PersonIglMail.cs
+#: AgreedPage.cs PersonBench.cs PersonIglMail.cs
 msgid "Open email"
 msgstr "Відкрити лист"
 
@@ -5442,7 +5653,8 @@ msgstr[1] "До обіцянки бракує <b>{0} карт</b>."
 msgstr[2] "До обіцянки бракує <b>{0} карт</b>."
 
 #. {0} = Day(end)
-#: AgreedPage.cs
+#. {0} = end
+#: AgreedPage.cs PersonTab.cs
 msgid "Warned about the <b>promised place</b>. Decision on {0}."
 msgstr "Попередження: <b>обіцяне місце</b>. Рішення: {0}."
 
@@ -5501,7 +5713,7 @@ msgstr "Ніхто у вашому клубі не має особливих у�
 msgid "Needs attention"
 msgstr "Потребують уваги"
 
-#: AgreedPage.cs CorePage.cs
+#: AgreedPage.cs CorePage.cs CupPage.cs
 msgid "Squad"
 msgstr "Склад"
 
@@ -5554,7 +5766,7 @@ msgstr "Вимкнено й на паузі: {0}"
 
 #. Column title
 #. Title of a window
-#: AgreedPage.cs ContractPage.cs CorePage.cs PersonTalks.cs PlusPlaces.cs
+#: AgreedPage.cs ContractPage.cs ContractTerms.cs CorePage.cs PersonTalks.cs PlusPlaces.cs
 msgid "Promised place"
 msgstr "Обіцяне місце"
 
@@ -5573,13 +5785,13 @@ msgstr "{0}, в оренді"
 msgid "{0}, academy"
 msgstr "{0}, академія"
 
-#: AgreedPage.cs
+#: AgreedPage.cs ContractTerms.cs
 msgid "resting"
 msgstr "на паузі"
 
 #. {0} = maps.Played, {1} = maps.Of
 #. {0} = m.Played, {1} = m.Maps
-#: AgreedPage.cs PersonMail.cs
+#: AgreedPage.cs ContractTerms.cs PersonMail.cs PlusPlaces.cs
 msgid "{0} of {1} maps"
 msgstr "Карти: {0} з {1}"
 
@@ -5592,7 +5804,7 @@ msgstr "вартість {0}"
 msgid "Former player"
 msgstr "Колишній гравець"
 
-#: AgreedPage.cs
+#: AgreedPage.cs ContractTerms.cs
 msgid "Former club"
 msgstr "Колишній клуб"
 
@@ -5601,7 +5813,8 @@ msgid "Due now"
 msgstr "До сплати зараз"
 
 #. {0} = Deal.Money(monthly)
-#: AgreedPage.cs
+#. {0} = Deal.Money(plan.Monthly)
+#: AgreedPage.cs ContractTerms.cs
 msgid "{0} a month"
 msgstr "{0} на місяць"
 
@@ -5611,7 +5824,7 @@ msgid "Each month"
 msgstr "Щомісяця"
 
 #. Column title, at most 16 letters
-#: AgreedPage.cs
+#: AgreedPage.cs ContractTerms.cs
 msgid "Still owed"
 msgstr "Залишок боргу"
 
@@ -5652,7 +5865,7 @@ msgid "Available"
 msgstr "Доступно"
 
 #. Title of a window
-#: AgreedPage.cs
+#: AgreedPage.cs ContractTerms.cs
 msgid "Payment plan"
 msgstr "Розстрочка"
 
@@ -5701,7 +5914,7 @@ msgid "Contract"
 msgstr "Контракт"
 
 #. Title of a window
-#: AgreedPage.cs ContractPage.cs PlusLoans.cs
+#: AgreedPage.cs ContractPage.cs ContractTerms.cs PlusLoans.cs
 msgid "Option to buy"
 msgstr "Опція викупу"
 
@@ -5719,17 +5932,25 @@ msgstr "Новий контракт"
 msgid "Wage a month"
 msgstr "Зарплата на місяць"
 
-#: AgreedPage.cs
+#: AgreedPage.cs ContractTerms.cs
 msgid "Signing bonus, paid"
 msgstr "Бонус за підпис, виплачено"
 
-#: AgreedPage.cs PlusTerms.cs
+#: AgreedPage.cs ContractTerms.cs PlusTerms.cs
 msgid "Signing bonus"
 msgstr "Бонус за підпис"
 
-#: AgreedPage.cs PlusTerms.cs
+#: AgreedPage.cs ContractTerms.cs PlusTerms.cs
 msgid "Title bonus, tier 1 win"
 msgstr "Бонус за титул, тір 1"
+
+#: AgreedPage.cs ContractTerms.cs
+msgid "Came in a core from"
+msgstr "Куплено в кістяку з"
+
+#: AgreedPage.cs ContractTerms.cs
+msgid "Can't be sold until"
+msgstr "Не можна продати до"
 
 #: AgreedPage.cs
 msgid "Switched off"
@@ -5740,6 +5961,10 @@ msgid "Decision"
 msgstr "Рішення"
 
 #: AgreedPage.cs
+msgid "World ranking if they go"
+msgstr "Світовий рейтинг, якщо підуть"
+
+#: AgreedPage.cs ContractTerms.cs
 msgid "Usable from"
 msgstr "Запрацюють із"
 
@@ -5751,7 +5976,7 @@ msgstr "Діють із"
 msgid "Maps since the warning"
 msgstr "Карти після попередження"
 
-#: AgreedPage.cs
+#: AgreedPage.cs ContractTerms.cs
 msgid "Maps, last 8 weeks"
 msgstr "Карти за 8 тижнів"
 
@@ -5845,8 +6070,9 @@ msgid "Length in months"
 msgstr "Тривалість у місяцях"
 
 #. {0} = form.MinMonths, {1} = form.MaxMonths
+#. {0} = now.First, {1} = now.Last
 #. {0} = Amount(before), {1} = Amount(after)
-#: ContractPage.cs Summary.cs
+#: ContractPage.cs CupRanking.cs Summary.cs
 msgid "{0} to {1}"
 msgstr "від {0} до {1}"
 
@@ -5855,7 +6081,7 @@ msgstr "від {0} до {1}"
 msgid "Terms"
 msgstr "Умови"
 
-#: ContractPage.cs CorePage.cs PlusLoans.cs
+#: ContractPage.cs CorePage.cs PersonDuoMail.cs PlusLoans.cs
 msgid "No"
 msgstr "Ні"
 
@@ -5937,6 +6163,10 @@ msgstr "Трансферний бюджет не потягне плату за 
 #: ContractPage.cs
 msgid "With this contract"
 msgstr "З цим контрактом"
+
+#: ContractPage.cs CorePage.cs
+msgid "Payment plans a month"
+msgstr "Платежі розстрочок на місяць"
 
 #. {0} = months
 #: ContractPage.cs
@@ -6036,6 +6266,39 @@ msgstr "«Я розумію, що своє місце доведеться за�
 #: ContractPage.cs
 msgid "\"An academy is fine for me.\""
 msgstr "«Академія мене влаштовує»."
+
+#: ContractTerms.cs
+msgid "Terms rest during the loan"
+msgstr "Умови на паузі в оренді"
+
+#: ContractTerms.cs
+msgid "No extra terms"
+msgstr "Без додаткових умов"
+
+#: ContractTerms.cs
+msgid "Add them in a new contract offer"
+msgstr "Додати їх у нову пропозицію контракту"
+
+#. Button, at most 28 letters
+#: ContractTerms.cs
+msgid "All terms"
+msgstr "Усі умови"
+
+#: ContractTerms.cs
+msgid "Decision on"
+msgstr "Рішення:"
+
+#: ContractTerms.cs
+msgid "Clause met, decide by"
+msgstr "Виконано, вирішіть до"
+
+#: ContractTerms.cs
+msgid "Late payment"
+msgstr "Пізня виплата"
+
+#: ContractTerms.cs
+msgid "Core payment plan"
+msgstr "План виплат за кістяк"
 
 #: CoreBuyouts.cs
 msgid "Buying a core"
@@ -6326,12 +6589,6 @@ msgstr "Після угоди"
 msgid "about #{0}, {1} points"
 msgstr "близько #{0}, очки: {1}"
 
-#. {0} = seller.ERS
-#. {0} = team.ERS
-#: CorePage.cs
-msgid "{0} points"
-msgstr "Очки: {0}"
-
 #. {0} = DataTeam.MinERS
 #: CorePage.cs
 msgid "about {0} points"
@@ -6371,10 +6628,6 @@ msgid "With them"
 msgstr "З ними"
 
 #: CorePage.cs
-msgid "Payment plans a month"
-msgstr "Платежі розстрочок на місяць"
-
-#: CorePage.cs
 msgid "Promised starts"
 msgstr "Обіцяні місця в п'ятірці"
 
@@ -6403,11 +6656,49 @@ msgstr[0] "і ще {0} спонсор"
 msgstr[1] "і ще {0} спонсори"
 msgstr[2] "і ще {0} спонсорів"
 
-#. {0} = next.Nick
-#. {0} = player.Nick
-#: IglWindow.cs PersonRoles.cs
-msgid "Make {0} IGL?"
-msgstr "Призначити капітаном: {0}?"
+#: CoreReminder.cs
+msgid "Core reminder"
+msgstr "Нагад. про кістяк"
+
+#: CoreReminder.cs
+msgid "An email before contracts that end would leave fewer than three of your ranking core."
+msgstr "Лист наперед, якщо контракти, що спливають, залишать менше ніж троє із кістяка рейтингу."
+
+#. {0} = names, {1} = day, {2} = before
+#: CoreReminder.cs
+msgid "{0} is out of contract by {1}. Without them fewer than three of the five who earned our points are left, and we would lose our place at {2}."
+msgstr "{0}: контракт закінчується до {1}. Без цього гравця з п'ятірки, яка заробила наші очки, лишиться менше ніж троє, і ми втратимо місце {2}."
+
+#. {0} = names, {1} = day, {2} = before
+#: CoreReminder.cs
+msgid "{0} are out of contract by {1}. Without them fewer than three of the five who earned our points are left, and we would lose our place at {2}."
+msgstr "{0}: контракти закінчуються до {1}. Без них із п'ятірки, яка заробила наші очки, лишиться менше ніж троє, і ми втратимо місце {2}."
+
+#. {0} = names, {1} = day, {2} = after, {3} = before
+#: CoreReminder.cs
+msgid "{0} is out of contract by {1}. Without them fewer than three of the five who earned our points are left: about {2} instead of {3}."
+msgstr "{0}: контракт закінчується до {1}. Без цього гравця з п'ятірки, яка заробила наші очки, лишиться менше ніж троє: близько {2} замість {3}."
+
+#. {0} = names, {1} = day, {2} = after, {3} = before
+#: CoreReminder.cs
+msgid "{0} are out of contract by {1}. Without them fewer than three of the five who earned our points are left: about {2} instead of {3}."
+msgstr "{0}: контракти закінчуються до {1}. Без них із п'ятірки, яка заробила наші очки, лишиться менше ніж троє: близько {2} замість {3}."
+
+#. Email
+#: CoreReminder.cs
+msgid "Our ranking core is at risk"
+msgstr "Наш кістяк рейтингу під загрозою"
+
+#. Button, at most 28 letters
+#: CoreReminder.cs
+msgid "NEW CONTRACT"
+msgstr "Новий контракт"
+
+#. Explanation under an option
+#. {0} = player.Nick, {1} = end
+#: CoreReminder.cs
+msgid "{0}, ends {1}"
+msgstr "{0}, закінчується {1}"
 
 #: IglWindow.cs
 msgid "Speak to them first"
@@ -6422,14 +6713,29 @@ msgid "Break the agreement"
 msgstr "Порушити домовленість"
 
 #. {0} = next.Nick
+#. {0} = player.Nick
+#: IglWindow.cs PersonRoles.cs
+msgid "Make {0} IGL?"
+msgstr "Призначити капітаном: {0}?"
+
+#. {0} = next.Nick
 #: IglWindow.cs
 msgid "{0} gets the role back. Nobody loses morale."
 msgstr "{0} отримує роль назад. Мораль ні в кого не падає."
 
-#. {0} = deal!.Old.Nick
+#. {0} = deal.Old.Nick
 #: IglWindow.cs
 msgid "Agreed with {0}. Nobody loses morale."
 msgstr "Домовленість є: {0}. Мораль ні в кого не падає."
+
+#. {0} = deal.Old.Nick, {1} = deal.Old.Nick
+#: IglWindow.cs
+msgid "Agreed with {0}, as the team asked for it. {1} goes down one step."
+msgstr "Узгоджено з {0}, як просила команда. {1} опускається на один крок."
+
+#: IglWindow.cs
+msgid "The team asked for it."
+msgstr "Команда цього просила."
 
 #. {0} = deal.Fee
 #: IglWindow.cs
@@ -6437,7 +6743,8 @@ msgid "${0} is paid when the day ends."
 msgstr "${0} виплачується наприкінці дня."
 
 #. {0} = deal.Fee
-#: IglWindow.cs
+#. {0} = wage
+#: IglWindow.cs PersonDuoMail.cs
 msgid "You need ${0}."
 msgstr "Вам потрібно ${0}."
 
@@ -6469,7 +6776,8 @@ msgid "{0}: up to two steps."
 msgstr "{0}: до двох сходинок."
 
 #. {0} = name
-#: IglWindow.cs
+#. {0} = igl
+#: IglWindow.cs PersonRequestMail.cs
 msgid "{0} doesn't mind."
 msgstr "{0} не проти."
 
@@ -6549,6 +6857,10 @@ msgid "That's fine. From tomorrow."
 msgstr "Мене влаштовує. Із завтрашнього дня."
 
 #: IglWindow.cs
+msgid "I'd like to keep the role. But the team asked, so give me a week."
+msgstr "Хочу зберегти роль. Але команда просила, тож дайте мені тиждень."
+
+#: IglWindow.cs
 msgid "I'd like to keep the role. If it changes, then in two weeks and for one month's wage."
 msgstr "Хочу залишити роль за собою. Якщо міняти, то через два тижні й за мою місячну зарплату."
 
@@ -6565,6 +6877,10 @@ msgstr "Умови: з {0}, ${1}."
 #: IglWindow.cs
 msgid "Terms: from {0}."
 msgstr "Умови: з {0}."
+
+#: IglWindow.cs
+msgid "Who takes over"
+msgstr "Хто перейме роль"
 
 #. Option in the menu
 #: IglWindow.cs Welcome.cs
@@ -6603,8 +6919,16 @@ msgid "The IGL change: who minded"
 msgstr "Зміна IGL: хто був проти"
 
 #: IglWindow.cs
+msgid "A notice follows"
+msgstr "Буде заява на вихід"
+
+#: IglWindow.cs
 msgid "Close"
 msgstr "Закрити"
+
+#: IglWindow.cs
+msgid "Asked for it, and it didn't happen."
+msgstr "Команда просила, але цього не сталося."
 
 #: IglWindow.cs
 msgid "Was told they would lead."
@@ -6790,6 +7114,287 @@ msgstr "Платіж із грошей від продажу: {0}"
 msgid "You paid {0} for {1}. Your payment plan is over."
 msgstr "Ви сплатили {0} ({1}). Вашу розстрочку закрито."
 
+#: PersonAcademy.cs
+msgid "There is no room in the first team."
+msgstr "В основному складі немає місця."
+
+#: PersonAcademy.cs
+msgid "A LAN event is holding up the move."
+msgstr "Подія LAN затримує перехід."
+
+#. {0} = Nick(row.Writer)
+#: PersonAcademyMail.cs
+msgid "{0}: can I have a chance?"
+msgstr "{0}: дасте мені шанс?"
+
+#. {0} = until
+#: PersonAcademyMail.cs
+msgid "Academy decision by {0}"
+msgstr "Рішення академії до {0}"
+
+#. Explanation
+#: PersonAcademyMail.cs PersonDuoMail.cs PersonIglMail.cs PersonMail.cs PersonRequestMail.cs PersonRivalMail.cs
+msgid "There is nothing left to answer here."
+msgstr "Тут більше нема на що відповідати."
+
+#. {0} = until
+#. Explanation
+#: PersonAcademyMail.cs PersonRivalMail.cs
+msgid "Please answer by {0}."
+msgstr "Прошу відповісти до {0}."
+
+#. {0} = until
+#: PersonAcademyMail.cs
+msgid "Answer by {0} after the break."
+msgstr "Відповідь до {0} після перерви."
+
+#. Explanation
+#. {0} = Nick(row.Target), {1} = row.Rating / 100d
+#: PersonAcademyMail.cs
+msgid "I've watched the last ten series. {0} has been rated last in the five, at {1}."
+msgstr "Останні десять серій у мене перед очима: {0} має найнижчий рейтинг у п'ятірці — {1}."
+
+#. Explanation
+#: PersonAcademyMail.cs
+msgid "I play the same role and I think I'm ready. Can I have a chance?"
+msgstr "Граю на тій самій ролі й, здається, вже готовий. Дасте мені шанс?"
+
+#: PersonAcademyMail.cs
+msgid "A trial"
+msgstr "Випробування"
+
+#. {0} = TrialStarts, {1} = TrialSeries
+#: PersonAcademyMail.cs
+msgid "I start {0} of the next {1} series. If that promise is broken, I may give notice."
+msgstr "Я в старті в {0} з наступних {1} серій. Якщо обіцянку зірвуть, можу подати заяву на вихід."
+
+#: PersonAcademyMail.cs
+msgid "Later"
+msgstr "Пізніше"
+
+#. {0} = StartDays / Week
+#: PersonAcademyMail.cs
+msgid "One start within {0} weeks. I may lose a step of morale until then, and give notice without it."
+msgstr "Один старт за {0} тиж. Доти можу втратити крок моралі, а якщо старту не буде, подам заяву на вихід."
+
+#: PersonAcademyMail.cs
+msgid "Not yet"
+msgstr "Ще ні"
+
+#: PersonAcademyMail.cs
+msgid "I may lose a step of morale. You promise nothing."
+msgstr "Можу втратити крок моралі. Ви нічого не обіцяєте."
+
+#. Explanation
+#. {0} = row.Count
+#: PersonAcademyMail.cs
+msgid "Quality rating over {0} starts. Pick the team yourself on Squad."
+msgstr "Рейтинг Quality, стартів: {0}. Оберіть склад самі на сторінці «Склад»."
+
+#. Explanation
+#: PersonAcademyMail.cs PersonRivalMail.cs
+msgid "The question is closed."
+msgstr "Питання закрито."
+
+#. Explanation
+#: PersonAcademyMail.cs PersonRivalMail.cs
+msgid "A notice is due."
+msgstr "Час подати заяву на вихід."
+
+#: PersonAcademyMail.cs
+msgid "The player got a chance in the first team."
+msgstr "Гравець отримав шанс в основному складі."
+
+#: PersonAcademyMail.cs
+msgid "The promise was kept."
+msgstr "Обіцянку виконано."
+
+#: PersonAcademyMail.cs
+msgid "No start was promised."
+msgstr "Старту не обіцяно."
+
+#: PersonAcademyMail.cs
+msgid "The promise ended without a penalty."
+msgstr "Обіцянка скінчилася без покарання."
+
+#. {0} = Date(row.NoticeDay)
+#. Explanation
+#: PersonAcademyMail.cs PersonRivalMail.cs
+msgid "Notice given on {0}."
+msgstr "Заяву подано {0}."
+
+#: PersonAcademyMail.cs
+msgid "The time to give notice has passed."
+msgstr "Час подати заяву на вихід минув."
+
+#: PersonAcademyMail.cs
+msgid "One step of morale came back."
+msgstr "Один крок моралі повернувся."
+
+#. {0} = due
+#: PersonAcademyMail.cs
+msgid "One start by {0}"
+msgstr "Один старт до {0}"
+
+#. {0} = row.Starts, {1} = TrialStarts, {2} = TrialSeries - row.Series.Count
+#: PersonAcademyMail.cs
+msgid "{0} of {1} starts, {2} series left"
+msgstr "{0} з {1} стартів, ще серій: {2}"
+
+#. {0} = due
+#: PersonAcademyMail.cs
+msgid "Trial starts required by {0}"
+msgstr "Випробування: старти до {0}"
+
+#. {0} = Date(row.From)
+#: PersonAcademyMail.cs
+msgid "Starts count from {0}."
+msgstr "Старти рахуються з {0}."
+
+#: PersonAcademyMail.cs
+msgid "A promised trial"
+msgstr "Обіцяне випробування"
+
+#. {0} = TrialStarts, {1} = TrialSeries
+#: PersonAcademyMail.cs
+msgid "I didn't get {0} starts in the first {1} series."
+msgstr "Потрібних стартів ({0}) у перших {1} серіях я не отримав."
+
+#: PersonAcademyMail.cs
+msgid "A promised start"
+msgstr "Обіцяний старт"
+
+#. {0} = Date(row.Due)
+#: PersonAcademyMail.cs
+msgid "I didn't start by {0}."
+msgstr "Старту до {0} не було."
+
+#: PersonAcademyMail.cs
+msgid "A chance in the first team"
+msgstr "Шанс в основному складі"
+
+#. {0} = Date(row.Until)
+#: PersonAcademyMail.cs
+msgid "Answer by {0}"
+msgstr "Відповідь до {0}"
+
+#: PersonBench.cs PersonIglMail.cs PlusLoans.cs PlusPlaces.cs StopSkip.cs
+msgid "Skip stopped"
+msgstr "Пропуск зупинено"
+
+#. {0} = Nick(news[0].Id)
+#. {0} = bench
+#: PersonBench.cs Roster.cs
+msgid "On the bench: {0}"
+msgstr "На лаві запасних: {0}"
+
+#: PersonBench.cs
+msgid "News about the bench"
+msgstr "Новини про запасних"
+
+#: PersonBench.cs PersonRivalMail.cs
+msgid "There is news about the first team."
+msgstr "Є новини про основний склад."
+
+#. Explanation
+#. {0} = nick, {1} = Date(row.From)
+#: PersonBench.cs
+msgid "{0} has been on the bench since {1}."
+msgstr "{0} на лаві запасних із {1}."
+
+#. Explanation
+#. {0} = Date(row.Cost > 0 ? row.Cost : row.Due), {1} = BenchNames(row)
+#: PersonBench.cs
+msgid "Still there on {0}, these friends can lose one step of morale: {1}."
+msgstr "Якщо {0} гравець усе ще буде на лаві, ці друзі можуть втратити крок моралі: {1}."
+
+#. Explanation
+#. {0} = nick
+#: PersonBench.cs
+msgid "The step comes back if {0} starts again within four weeks of that."
+msgstr "Крок моралі повернеться, якщо {0} знову стартує протягом чотирьох тижнів після цього."
+
+#. {0} = mate.Nick
+#: PersonBonds.cs
+msgid "Best friend here: {0}"
+msgstr "Тут найкращий друг: {0}"
+
+#. {0} = mate.Nick
+#: PersonBonds.cs
+msgid "Friend here: {0}"
+msgstr "Друг тут: {0}"
+
+#. {0} = mate.Nick
+#: PersonBonds.cs
+msgid "Rival here: {0}"
+msgstr "Суперник тут: {0}"
+
+#. {0} = mate.Nick
+#: PersonBonds.cs
+msgid "Nemesis here: {0}"
+msgstr "Немезида тут: {0}"
+
+#: PersonBonds.cs
+msgid "In the same team"
+msgstr "В одній команді"
+
+#. {0} = Date(bond[BondApart])
+#: PersonBonds.cs
+msgid "Apart since {0}"
+msgstr "Окремо з {0}"
+
+#: PersonBonds.cs
+msgid "Publicly known duo"
+msgstr "Відоме дуо"
+
+#: PersonBonds.cs
+msgid "Comes with Quality"
+msgstr "Задано в Quality"
+
+#: PersonBonds.cs PersonRivals.cs
+msgid "Chosen by you"
+msgstr "Ви обрали"
+
+#. {0} = series
+#: PersonBonds.cs
+msgid "{0} series together"
+msgstr "Серій разом: {0}"
+
+#. {0} = series, {1} = titles
+#: PersonBonds.cs
+msgid "{0} series and 1 title together"
+msgid_plural "{0} series and {1} titles together"
+msgstr[0] "Серій разом: {0}, а ще {1} титул"
+msgstr[1] "Серій разом: {0}, а ще {1} титули"
+msgstr[2] "Серій разом: {0}, а ще {1} титулів"
+
+#. {0} = made
+#: PersonBonds.cs
+msgid "New friends: {0}."
+msgstr "Нові друзі: {0}."
+
+#. {0} = best
+#: PersonBonds.cs
+msgid "New best friends: {0}."
+msgstr "Нові найкращі друзі: {0}."
+
+#. {0} = lost
+#: PersonBonds.cs
+msgid "Lost touch: {0}."
+msgstr "Віддалилися: {0}."
+
+#: PersonBonds.cs
+msgid "A neutral player has no partner."
+msgstr "Нейтральний гравець не має напарника."
+
+#: PersonBonds.cs PersonRivals.cs
+msgid "Nobody in this team is free."
+msgstr "У цій команді вільних немає."
+
+#: PersonBonds.cs
+msgid "A deal or letter about one of them is open."
+msgstr "Уже відкрито угоду або лист про когось із них."
+
 #. {0} = GlobalValues.DataTeam.Name
 #: PersonBreak.cs PersonMail.cs
 msgid "No new contract at {0}"
@@ -6822,16 +7427,392 @@ msgstr "Узгоджено: обіцянку знято, виплачено ${0}
 msgid "Agreed: a new contract."
 msgstr "Узгоджено: новий контракт."
 
+#. Email
+#. {0} = player.Nick
+#: PersonDates.cs
+msgid "{0}: back in the main team"
+msgstr "{0}: знову в основі"
+
+#. Email
+#. {0} = PlusNumbers.RotationMaps
+#: PersonDates.cs
+msgid "You called me up. From today the agreement is a place in the rotation, {0}% of the maps."
+msgstr "Ви викликали мене в основу. Відсьогодні домовленість — місце в ротації, {0}% карт."
+
+#. {0} = Nick(row.Stays), {1} = Nick(row.Left)
+#: PersonDuoMail.cs
+msgid "{0}: I'd like to follow {1}"
+msgstr "{0}: хочу піти за {1}"
+
+#. {0} = Date(until)
+#: PersonDuoMail.cs
+msgid "A player wants to follow a friend: answer by {0}"
+msgstr "Гравець хоче піти за другом: відповідь до {0}"
+
+#. {0} = Date(row.Until)
+#. {0} = until
+#. {0} = Date(m.Until)
+#. {0} = day
+#: PersonDuoMail.cs PersonIglMail.cs PersonMail.cs PersonRequestMail.cs
+msgid "There is something to settle by {0}."
+msgstr "Треба дещо залагодити до {0}."
+
+#. {0} = ClubName(row.Club), {1} = Nick(row.Stays)
+#. Explanation
+#. {0} = ClubName(row.Club), {1} = player.Nick
+#: PersonDuoMail.cs
+msgid "{0} may now buy {1}"
+msgstr "{0} може купити {1}"
+
+#: PersonDuoMail.cs
+msgid "The 26 weeks for a player are over"
+msgstr "26 тижнів для гравця минули"
+
+#: PersonDuoMail.cs
+msgid "There is news about your answer."
+msgstr "Є новини про вашу відповідь."
+
+#: PersonDuoMail.cs
+msgid "A player follows a friend"
+msgstr "Гравець іде за другом"
+
+#: PersonDuoMail.cs
+msgid "A player stays"
+msgstr "Гравець лишається"
+
+#. {0} = Nick(row.Stays), {1} = Nick(row.Left)
+#. Explanation
+#. {0} = player.Nick, {1} = DataPlayers.Get(row.Left).Nick
+#: PersonDuoMail.cs
+msgid "{0} follows {1}"
+msgstr "{0} іде за {1}"
+
+#. {0} = Nick(row.Stays)
+#. Explanation
+#. {0} = player.Nick
+#. Button, at most 28 letters
+#. {0} = mate.Nick
+#: PersonDuoMail.cs PersonMail.cs
+msgid "{0} stays"
+msgstr "{0} залишається"
+
+#. {0} = Nick(row.Friend), {1} = Nick(row.Mine)
+#: PersonDuoMail.cs
+msgid "{0}: I'd like to join {1}"
+msgstr "{0}: хочу в команду до {1}"
+
+#. {0} = Date(row.Until)
+#: PersonDuoMail.cs
+msgid "A player would like to join a friend: until {0}"
+msgstr "Гравець хоче приєднатися до друга: до {0}"
+
+#. Explanation
+#. {0} = ClubName(row.Club), {1} = Date(row.Until), {2} = row.Price
+#: PersonDuoMail.cs
+msgid "The 26 weeks are over. {0} has until {1}, for ${2}."
+msgstr "26 тижнів минули. {0} має час до {1}, за ${2}."
+
+#. Explanation
+#. {0} = DataPlayers.Get(row.Left).Nick, {1} = club
+#: PersonDuoMail.cs
+msgid "I'd like to follow {0} to {1}."
+msgstr "Хочу піти за {0} до {1}."
+
+#. Explanation
+#. {0} = player.Nick, {1} = DataPlayers.Get(row.Left).Nick, {2} = club
+#: PersonDuoMail.cs
+msgid "{0}: I'd like to follow {1} to {2}."
+msgstr "{0}: хочу піти за {1} до {2}."
+
+#. Explanation
+#. {0} = Date(row.Until)
+#: PersonDuoMail.cs
+msgid "Answer by {0}. No answer counts as no."
+msgstr "Відповідь до {0}. Без відповіді — це ні."
+
+#: PersonDuoMail.cs PersonRivalMail.cs
+msgid "The player"
+msgstr "Гравець"
+
+#: PersonDuoMail.cs
+msgid "Let the clubs talk"
+msgstr "Нехай клуби говорять"
+
+#. {0} = club, {1} = price, {2} = Date(Today + SearchDays)
+#: PersonDuoMail.cs
+msgid "Only {0} may buy, for ${1}, until {2}. If they agree, the move is settled at once."
+msgstr "Лише {0} може купити за ${1} до {2}. Якщо погодяться, перехід одразу вирішено."
+
+#: PersonDuoMail.cs
+msgid "Ask for time"
+msgstr "Попросити час"
+
+#. {0} = wage, {1} = who, {2} = Date(Today + AgreementDays), {3} = club
+#: PersonDuoMail.cs
+msgid "${0} now. {1} stays until {2}, then {3} may buy at that day's price."
+msgstr "${0} зараз. {1} лишається до {2}, далі {3} може купити за ціну того дня."
+
+#. {0} = who
+#: PersonDuoMail.cs
+msgid "{0} won't like it."
+msgstr "{0} буде проти."
+
+#: PersonDuoMail.cs
+msgid "A notice follows, with four weeks to settle it."
+msgstr "Буде заява на вихід: чотири тижні, щоб усе владнати."
+
+#: PersonDuoMail.cs
+msgid "Nothing more follows."
+msgstr "Далі нічого не буде."
+
+#. {0} = who
+#: PersonDuoMail.cs
+msgid "Down one more step. {0} stays."
+msgstr "Ще крок униз. {0} лишається."
+
+#. {0} = club, {1} = whom, {2} = row.Price
+#: PersonDuoMail.cs
+msgid "{0} bought {1} for ${2}."
+msgstr "{0}: куплено {1} за ${2}."
+
+#: PersonDuoMail.cs
+msgid "They play together again."
+msgstr "Вони знову грають разом."
+
+#. {0} = club, {1} = Date(row.Until)
+#: PersonDuoMail.cs
+msgid "{0} has until {1}. You'll hear how it went."
+msgstr "{0} має час до {1}. Ви дізнаєтесь, чим закінчилося."
+
+#. {0} = who, {1} = Date(row.Until)
+#: PersonDuoMail.cs
+msgid "Agreed. {0} stays until {1}."
+msgstr "Узгоджено: {0} у клубі до {1}."
+
+#: PersonDuoMail.cs
+msgid "You said no."
+msgstr "Ви сказали ні."
+
+#. Explanation
+#: PersonDuoMail.cs PersonIglMail.cs PersonMail.cs
+msgid "The deadline has passed."
+msgstr "Термін минув."
+
+#. {0} = row.Price
+#: PersonDuoMail.cs
+msgid "They can't pay ${0}."
+msgstr "Їм не по кишені ${0}."
+
+#: PersonDuoMail.cs
+msgid "Their squad is full."
+msgstr "Їхній склад повний."
+
+#. {0} = whom
+#: PersonDuoMail.cs
+msgid "They have no place for {0}'s role."
+msgstr "У них немає місця на роль {0}."
+
+#: PersonDuoMail.cs
+msgid "It would leave you with fewer than five players."
+msgstr "У вас залишиться менше ніж п'ять гравців."
+
+#. {0} = who
+#: PersonDuoMail.cs
+msgid "{0} isn't the level they look for."
+msgstr "{0}: не той рівень для них."
+
+#: PersonDuoMail.cs
+msgid "The deal fell through."
+msgstr "Угода зірвалася."
+
+#. {0} = (shown ? DataPlayers.Get(row.Left).Nick : T("The other player")), {1} = club
+#: PersonDuoMail.cs
+msgid "{0} has left {1}."
+msgstr "{0} уже не в {1}."
+
+#: PersonDuoMail.cs PersonRivalMail.cs
+msgid "The other player"
+msgstr "Інший гравець"
+
+#: PersonDuoMail.cs
+msgid "They can't deal right now."
+msgstr "Зараз угода з ними неможлива."
+
+#. {0} = club
+#: PersonDuoMail.cs
+msgid "{0} didn't buy."
+msgstr "{0} не купує."
+
+#: PersonDuoMail.cs PersonIglMail.cs
+msgid "One step of morale comes back."
+msgstr "Повертається одна сходинка моралі."
+
+#. Explanation
+#. {0} = player.Nick, {1} = DataPlayers.Get(row.Mine).Nick, {2} = GlobalValues.DataTeam.Name, {3} = ClubName(PlusContracts.ClubOf(player.TeamId))
+#: PersonDuoMail.cs
+msgid "{0}: I'd like to join {1} at {2}. {3} still wants its price."
+msgstr "{0}: хочу грати з {1} у {2}. {3} досі хоче свою ціну."
+
+#. {0} = (shown ? player.Nick : T("the player"))
+#: PersonDuoMail.cs
+msgid "Show {0}"
+msgstr "Показати {0}"
+
+#. {0} = Date(row.Until)
+#: PersonDuoMail.cs
+msgid "Easier to convince until {0}. The price stays the same."
+msgstr "До {0} переконати легше. Ціна лишається та сама."
+
+#: PersonDuoWindow.cs
+msgid "They are best friends from today."
+msgstr "Відсьогодні вони найкращі друзі."
+
+#. {0} = player.Nick, {1} = before.Nick
+#: PersonDuoWindow.cs
+msgid "{0} and {1} are no longer friends."
+msgstr "{0} і {1} більше не друзі."
+
+#. {0} = player.Nick
+#: PersonDuoWindow.cs
+msgid "Name a partner for {0}"
+msgstr "Назвіть напарника: {0}"
+
+#. {0} = player.Nick
+#: PersonDuoWindow.cs
+msgid "Change the partner of {0}"
+msgstr "Змініть напарника: {0}"
+
+#. {0} = player.Nick
+#: PersonDuoWindow.cs
+msgid "Name a rival for {0}"
+msgstr "Назвіть суперника: {0}"
+
+#: PersonDuoWindow.cs
+msgid "They are rivals from today. It can cool off like any other rivalry."
+msgstr "Відсьогодні вони суперники. Це може охолонути, як будь-яке інше суперництво."
+
+#. {0} = mate.Taken
+#: PersonDuoWindow.cs
+msgid "Has a partner: {0}"
+msgstr "Має напарника: {0}"
+
+#. {0} = mate.Series
+#: PersonDuoWindow.cs
+msgid "1 series together"
+msgid_plural "{0} series together"
+msgstr[0] "{0} серія разом"
+msgstr[1] "{0} серії разом"
+msgstr[2] "{0} серій разом"
+
+#. {0} = friend.Nick, {1} = player.Nick
+#: PersonDuoWindow.cs
+msgid "Remove {0} as the partner of {1}?"
+msgstr "Прибрати {0} як напарника {1}?"
+
+#. {0} = friend.Nick, {1} = player.Nick
+#: PersonDuoWindow.cs
+msgid "Remove {0} as a friend of {1}?"
+msgstr "Прибрати {0} з друзів {1}?"
+
+#: PersonDuoWindow.cs
+msgid "They are no longer friends, and won't become friends again by themselves."
+msgstr "Вони більше не друзі й самі знову не подружаться."
+
+#. {0} = rival.Nick, {1} = player.Nick
+#: PersonDuoWindow.cs
+msgid "Remove {0} as a rival of {1}?"
+msgstr "Прибрати {0} як суперника {1}?"
+
+#: PersonDuoWindow.cs
+msgid "They won't become rivals again by themselves."
+msgstr "Вони самі знову суперниками не стануть."
+
+#. {0} = player.Nick, {1} = rival.Nick
+#: PersonDuoWindow.cs
+msgid "Talk to {0} and {1}?"
+msgstr "Поговорити з {0} і {1}?"
+
+#. {0} = player.Nick
+#: PersonDuos.cs
+msgid "More time agreed with {0}"
+msgstr "Більше часу узгоджено: {0}"
+
+#. {0} = DataPlayers.Get(row.Stays).Nick, {1} = DataPlayers.Get(row.Left).Nick
+#: PersonDuos.cs
+msgid "You said no to {0} following {1}."
+msgstr "Ви сказали ні: {0} не йде за {1}."
+
+#. {0} = names
+#: PersonDuos.cs
+msgid "Friends who stay: {0}. Each can lose one step of morale."
+msgstr "Друзі, що лишаються: {0}. Кожен може втратити один крок моралі."
+
+#. {0} = friend.Nick, {1} = player.Nick
+#: PersonDuos.cs
+msgid "{0} stays without {1}: down one step."
+msgstr "{0} лишається без {1}: крок униз."
+
+#. {0} = friend.Nick, {1} = player.Nick
+#: PersonDuos.cs
+msgid "{0} stays without {1}: down one step, and will want to follow."
+msgstr "{0} лишається без {1}: крок униз і захоче піти слідом."
+
+#. {0} = friend.Nick, {1} = player.Nick
+#: PersonDuos.cs
+msgid "{0} stays without {1}: down one step, and stays for the starting place."
+msgstr "{0} лишається без {1}: крок униз і лишається заради місця стартера."
+
+#. {0} = friend.Nick, {1} = player.Nick
+#: PersonDuos.cs
+msgid "{0} stays without {1}: down one step, and may want to follow."
+msgstr "{0} лишається без {1}: крок униз і може захотіти піти слідом."
+
+#. {0} = friend.Nick
+#: PersonDuos.cs
+msgid "Comes alone, and would like {0} to follow."
+msgstr "Приходить без напарника й хоче, щоб {0} пішов слідом."
+
+#. {0} = friend.Nick
+#: PersonDuos.cs
+msgid "Friends with {0}. Comes alone."
+msgstr "Дружить із {0}. Прийде сам."
+
+#. {0} = mate.Nick, {1} = BestLess
+#: PersonDuos.cs
+msgid "Best friend of {0}: asks {1} less."
+msgstr "Найкр. друг {0}: просить на {1} менше."
+
+#. {0} = mate.Nick, {1} = FriendLess
+#: PersonDuos.cs
+msgid "Friend of {0}: asks {1} less."
+msgstr "Друг {0}: просить на {1} менше."
+
+#. {0} = mate.Nick
+#: PersonDuos.cs
+msgid "Rival of {0}. Defeats together cost morale."
+msgstr "Суперник: {0}. Спільні поразки коштують моралі."
+
+#. {0} = mate.Nick, {1} = RivalMore
+#: PersonDuos.cs
+msgid "Rival of {0}: asks {1} more, and defeats together cost morale."
+msgstr "Суперник: {0}. Просить на {1} більше, спільні поразки коштують моралі."
+
+#. {0} = mate.Nick
+#: PersonDuos.cs
+msgid "Nemesis of {0}. Defeats together cost morale."
+msgstr "Немезида: {0}. Спільні поразки коштують моралі."
+
+#. {0} = mate.Nick, {1} = mate.Nick
+#: PersonDuos.cs
+msgid "Nemesis of {0}: won't sign while {1} is with you."
+msgstr "Немезида: {0}. Не підпише контракт, поки {1} у вас."
+
 #. {0} = DataPlayers.Get(id)?.Nick
 #. {0} = p.Nick
 #. {0} = player.Nick
 #: PersonIgl.cs PersonSettlement.cs PlusPlaces.cs
 msgid "Promised place settled with {0}"
 msgstr "Обіцяне місце залагоджено: {0}"
-
-#: PersonIglMail.cs PlusLoans.cs PlusPlaces.cs StopSkip.cs
-msgid "Skip stopped"
-msgstr "Пропуск зупинено"
 
 #. {0} = old.Nick
 #: PersonIglMail.cs
@@ -6859,12 +7840,6 @@ msgstr "{0}: залагодьмо це до {1}"
 msgid "IGL change: settle by {0}"
 msgstr "Зміна IGL: владнати до {0}"
 
-#. {0} = until
-#. {0} = Date(m.Until)
-#: PersonIglMail.cs PersonMail.cs
-msgid "There is something to settle by {0}."
-msgstr "Треба дещо залагодити до {0}."
-
 #. {0} = player.Nick
 #: PersonIglMail.cs
 msgid "{0}: we had an agreement"
@@ -6873,11 +7848,6 @@ msgstr "{0}: у нас була домовленість"
 #: PersonIglMail.cs
 msgid "This is about the change of IGL."
 msgstr "Це щодо зміни IGL."
-
-#. Explanation
-#: PersonIglMail.cs PersonMail.cs
-msgid "There is nothing left to answer here."
-msgstr "Тут більше нема на що відповідати."
 
 #. Explanation
 #. {0} = until
@@ -6898,11 +7868,6 @@ msgstr "Узгоджено: виплачено ${0}."
 #: PersonIglMail.cs PersonSettlement.cs
 msgid "Agreed: {0} is IGL again."
 msgstr "Узгоджено: {0} знову IGL."
-
-#. Explanation
-#: PersonIglMail.cs PersonMail.cs
-msgid "The deadline has passed."
-msgstr "Термін минув."
 
 #. Button, at most 28 letters
 #: PersonIglMail.cs PersonMail.cs Welcome.cs
@@ -6936,10 +7901,6 @@ msgstr "Повернути роль"
 msgid "I'm IGL again from today."
 msgstr "Від сьогодні я знову IGL."
 
-#: PersonIglMail.cs
-msgid "One step of morale comes back."
-msgstr "Повертається одна сходинка моралі."
-
 #. {0} = string.Join(", ", names)
 #: PersonIglMail.cs
 msgid "One step comes back for: {0}."
@@ -6972,7 +7933,7 @@ msgid "Agreed: a price of ${0} until {1}."
 msgstr "Узгоджено: ціна ${0} до {1}."
 
 #. Button, at most 28 letters
-#: PersonIglMail.cs PersonMail.cs PersonPage.cs
+#: PersonIglMail.cs PersonMail.cs PersonTab.cs
 msgid "Agree a price"
 msgstr "Домовитися про ціну"
 
@@ -6982,7 +7943,8 @@ msgid "The first bid of ${0} or more is accepted, for {1} weeks."
 msgstr "Перша пропозиція від ${0} і вище буде прийнята. Строк у тижнях: {1}."
 
 #. {0} = end
-#: PersonIglMail.cs
+#. {0} = Date(refusal.End)
+#: PersonIglMail.cs PersonRequestMail.cs
 msgid "Won't sign with you until {0}."
 msgstr "Не підпише з вами контракт до {0}."
 
@@ -7015,7 +7977,7 @@ msgstr "{0} як стартер"
 msgid "A promised starting place"
 msgstr "Обіцяне місце в п'ятірці"
 
-#: PersonJoin.cs PersonTalks.cs
+#: PersonJoin.cs PersonTalks.cs PersonWindow.cs
 msgid "The full wage"
 msgstr "Повна зарплата"
 
@@ -7309,9 +8271,19 @@ msgid "{0}% of the maps by {1}."
 msgstr "{0}% карт до {1}."
 
 #. {0} = PlusNumbers.StarterMaps
+#. {0} = PlusNumbers.RotationMaps
 #: PersonMail.cs
 msgid "{0}% of the maps. Nothing to pay."
 msgstr "{0}% карт. Нічого платити не треба."
+
+#: PersonMail.cs
+msgid "Agreed: a move to the academy."
+msgstr "Узгоджено: перехід до академії."
+
+#. {0} = Date(m.Until), {1} = p.Nick
+#: PersonMail.cs
+msgid "Agreed: the academy. Called up before {0}, {1} gets the rotation."
+msgstr "Узгоджено: академія. У разі виклику до {0} {1} отримає місце в ротації."
 
 #. {0} = DataPlayers.Get(m.Mate)?.Nick, {1} = Date(m.Until)
 #: PersonMail.cs
@@ -7424,12 +8396,6 @@ msgstr "Будете в стартовій п'ятірці"
 msgid "Keep a team-mate"
 msgstr "Залишити тімейта"
 
-#. Button, at most 28 letters
-#. {0} = mate.Nick
-#: PersonMail.cs
-msgid "{0} stays"
-msgstr "{0} залишається"
-
 #. Explanation under an option
 #: PersonMail.cs
 msgid "No team-mate is available."
@@ -7440,6 +8406,25 @@ msgstr "Відповідних тімейтів немає."
 #: PersonMail.cs
 msgid "Not sold until {0}."
 msgstr "Не продається до {0}."
+
+#. {0} = wage, {1} = PlusNumbers.RotationMaps
+#. Explanation under an option
+#: PersonMail.cs
+msgid "${0} now. Then {1}% of the maps."
+msgstr "${0} зараз. Далі {1}% карт."
+
+#: PersonMail.cs
+msgid "Move to the academy"
+msgstr "Перевести до академії"
+
+#: PersonMail.cs
+msgid "Moves today, same wage."
+msgstr "Іде сьогодні, зарплата та ж."
+
+#. {0} = PlusNumbers.CountedDays / Week, {1} = PlusNumbers.RotationMaps
+#: PersonMail.cs
+msgid "Moves today, same wage. Called up within {0} weeks: {1}% of the maps."
+msgstr "Іде сьогодні, зарплата та ж. Виклик протягом {0} тиж.: {1}% карт."
 
 #. Button, at most 28 letters
 #: PersonMail.cs
@@ -7473,54 +8458,87 @@ msgstr "Переглянути інші варіанти."
 msgid "${0}. The first bid at that price for {1} by {2} is accepted."
 msgstr "${0}. Першу пропозицію з такою ціною за гравця {1} до {2} буде прийнято."
 
-#. Explanation under an option
-#. {0} = wage, {1} = PlusNumbers.RotationMaps
-#: PersonMail.cs
-msgid "${0} now. Then {1}% of the maps."
-msgstr "${0} зараз. Далі {1}% карт."
+#: PersonMoves.cs
+msgid "Two titles in 12 months"
+msgstr "Два титули за 12 місяців"
 
-#. Option in the menu
-#: PersonPage.cs QualityPlus.cs
-msgid "In this career"
-msgstr "У цій кар'єрі"
+#. {0} = mate.Nick, {1} = since
+#: PersonMoves.cs
+msgid "{0} has the highest rating in the five since {1}"
+msgstr "{0} має найвищий рейтинг у п'ятірці з {1}"
+
+#. {0} = player.Nick, {1} = what
+#: PersonMoves.cs
+msgid "{0} may be about to change: {1}."
+msgstr "{0}, можливо, зміниться: {1}."
+
+#: PersonPage.cs PersonTab.cs
+msgid "Personality"
+msgstr "Особистість"
 
 #: PersonPage.cs
-msgid "Show"
-msgstr "Показати"
+msgid "Open Personality"
+msgstr "Відкрити особистість"
 
-#: PersonPage.cs
+#: PersonPage.cs PersonTab.cs
+msgid "Remove"
+msgstr "Прибрати"
+
+#: PersonPage.cs PersonTab.cs TrainingPlayers.cs
+msgid "Change"
+msgstr "Зміна"
+
+#: PersonPage.cs PersonTab.cs
 msgid "Hidden"
 msgstr "Приховано"
 
-#: PersonPage.cs
-msgid "Undo neutral"
-msgstr "Скасувати нейтральний характер"
-
-#: PersonPage.cs
-msgid "Set to neutral"
-msgstr "Зробити характер нейтральним"
-
-#. {0} = player.Nick
-#: PersonPage.cs
-msgid "Set {0} to neutral?"
-msgstr "Зробити характер нейтральним: {0}?"
-
-#: PersonPage.cs
+#: PersonPage.cs PersonTab.cs
 msgid "From now on the ordinary rules apply to every new question."
 msgstr "Відтепер до кожного нового питання застосовуються звичайні правила."
 
-#. {0} = date
 #: PersonPage.cs
-msgid "The answer of {0} stays until this matter is closed."
-msgstr "Відповідь від {0} діє, доки це питання не закрито."
+msgid "Type"
+msgstr "Тип"
+
+#: PersonPage.cs PersonTab.cs PersonWords.cs
+msgid "may have changed"
+msgstr "могло змінитися"
+
+#: PersonPage.cs PersonTab.cs
+msgid "Type not known yet"
+msgstr "Тип ще невідомий"
 
 #: PersonPage.cs
-msgid "Hide"
-msgstr "Приховати"
+msgid "Friends"
+msgstr "Друзі"
+
+#: PersonPage.cs PersonTab.cs
+msgid "Best friend"
+msgstr "Найкращий друг"
+
+#. {0} = name, {1} = more
+#: PersonPage.cs
+msgid "{0} and 1 more friend"
+msgid_plural "{0} and {1} more friends"
+msgstr[0] "{0} і ще {1} друг"
+msgstr[1] "{0} і ще {1} друзі"
+msgstr[2] "{0} і ще {1} друзів"
 
 #: PersonPage.cs
-msgid "All entries"
-msgstr "Усі записи"
+msgid "Rivals"
+msgstr "Суперники"
+
+#: PersonPage.cs PersonTab.cs
+msgid "Nemesis"
+msgstr "Немезида"
+
+#. {0} = name, {1} = more
+#: PersonPage.cs
+msgid "{0} and 1 more rival"
+msgid_plural "{0} and {1} more rivals"
+msgstr[0] "{0} і ще {1} суперник"
+msgstr[1] "{0} і ще {1} суперники"
+msgstr[2] "{0} і ще {1} суперників"
 
 #: PersonPage.cs
 msgid "Terms: not known yet"
@@ -7582,6 +8600,497 @@ msgstr "Ролі: звичайні правила"
 #: PersonPage.cs
 msgid "Known since {0}"
 msgstr "Відомо з {0}"
+
+#: PersonRelease.cs
+msgid "Not during a match."
+msgstr "Не під час матчу."
+
+#: PersonRelease.cs
+msgid "A deal for this player is open."
+msgstr "Угода щодо цього гравця відкрита."
+
+#: PersonRelease.cs PersonSettlement.cs PlusPlaces.cs
+msgid "The operating budget can't pay this."
+msgstr "Операційний бюджет цього не потягне."
+
+#. {0} = player.Nick, {1} = Date(RefusalEnd(Today))
+#: PersonRelease.cs
+msgid "{0} leaves today and can't sign with you until {1}."
+msgstr "{0} іде сьогодні й до {1} не зможе підписати з вами."
+
+#. {0} = player.Nick
+#: PersonRelease.cs
+msgid "{0} may retire."
+msgstr "{0}: кінець кар'єри?"
+
+#. {0} = player.Nick, {1} = half
+#: PersonRelease.cs
+msgid "Release {0} for ${1}?"
+msgstr "Розірвати з {0} за ${1}?"
+
+#: PersonRelease.cs
+msgid "Release"
+msgstr "Розірвати"
+
+#. {0} = speaker.Nick
+#: PersonRequestMail.cs
+msgid "{0}: we have to talk about results"
+msgstr "{0}: треба поговорити про результати"
+
+#. {0} = day
+#: PersonRequestMail.cs
+msgid "Results: answer by {0}"
+msgstr "Результат: відповідь до {0}"
+
+#: PersonRequestMail.cs
+msgid "Results: answer before the next series"
+msgstr "Результати: відповідь до наступної серії"
+
+#: PersonRequestMail.cs
+msgid "There is something to settle before your next series."
+msgstr "Перед наступною серією є що вирішити."
+
+#: PersonRequestMail.cs
+msgid "Results: settled"
+msgstr "Результати: вирішено"
+
+#. {0} = igl.Nick
+#: PersonRequestMail.cs
+msgid "{0}: thanks for backing us"
+msgstr "{0}: дякуємо за підтримку"
+
+#. {0} = igl.Nick
+#: PersonRequestMail.cs
+msgid "{0}: thanks for backing me"
+msgstr "{0}: дякую за підтримку"
+
+#. Email
+#. {0} = plea.Wins, {1} = plea.Played
+#: PersonRequestMail.cs
+msgid "{0} wins from {1} series. That settles it."
+msgstr "Перемоги: {0} із {1} серій. Цього досить."
+
+#. {0} = player.Nick
+#: PersonRequestMail.cs
+msgid "{0}: I'd like to go early"
+msgstr "{0}: хочу піти раніше"
+
+#. {0} = until
+#: PersonRequestMail.cs
+msgid "Contract: answer by {0}"
+msgstr "Контракт: відповідь до {0}"
+
+#. Explanation
+#. {0} = NameOf(won.Speaker)
+#: PersonRequestMail.cs
+msgid "{0} gets one step of morale back."
+msgstr "{0} повертає один крок моралі."
+
+#: PersonRequestMail.cs
+msgid "I'd like to lead the team."
+msgstr "Хочу очолити команду."
+
+#: PersonRequestMail.cs
+msgid "I think we need somebody new in the five."
+msgstr "Гадаю, у п'ятірці потрібен хтось новий."
+
+#. {0} = NameOf(plea.Igl)
+#: PersonRequestMail.cs
+msgid "I think I should be IGL instead of {0}."
+msgstr "Гадаю, я маю бути IGL замість {0}."
+
+#. {0} = NameOf(plea.Next), {1} = NameOf(plea.Igl)
+#: PersonRequestMail.cs
+msgid "I think {0} should be IGL instead of {1}."
+msgstr "Гадаю, {0} має бути IGL замість {1}."
+
+#. Explanation
+#. {0} = plea.Count - plea.Won, {1} = plea.Count, {2} = plea.Expected, {3} = plea.Won
+#: PersonRequestMail.cs
+msgid "We lost {0} of our last {1}. The odds said about {2} wins, and we have {3}."
+msgstr "Ми програли {0} з останніх {1}. Очікувалося перемог близько {2}, а маємо {3}."
+
+#. Explanation
+#: PersonRequestMail.cs
+msgid "This is about the results."
+msgstr "Ідеться про результати."
+
+#: PersonRequestMail.cs
+msgid "A new starter"
+msgstr "Новий стартер"
+
+#. {0} = RegularStarts, {1} = KeptSeries, {2} = RegularStarts, {3} = StarterSeries
+#: PersonRequestMail.cs
+msgid "Somebody who started fewer than {0} of the last {1} series starts {2} of the next {3}. You choose who makes room."
+msgstr "Той, хто стартував менш ніж у {0} з останніх {1} серій, стартує в {2} з наступних {3}. Ви обираєте, хто звільнить місце."
+
+#. {0} = igl
+#: PersonRequestMail.cs
+msgid "{0} goes down one step on the day of the change."
+msgstr "{0} втратить крок моралі в день зміни."
+
+#: PersonRequestMail.cs
+msgid "Speak to the IGL"
+msgstr "Говорити з IGL"
+
+#: PersonRequestMail.cs
+msgid "No wage to pay, a week at most."
+msgstr "Без зарплати, максимум тиждень."
+
+#: PersonRequestMail.cs
+msgid "Back the five"
+msgstr "За п'ятірку"
+
+#. {0} = igl
+#: PersonRequestMail.cs
+msgid "Back {0}"
+msgstr "За {0}"
+
+#: PersonRequestMail.cs
+msgid "Back the IGL"
+msgstr "За IGL"
+
+#. {0} = plea.Target, {1} = NameOf(plea.Speaker)
+#: PersonRequestMail.cs
+msgid "Win {0} of the next five series. {1} goes down one step until then."
+msgstr "Виграйте {0} з 5 наступних серій. До того часу {1} на крок нижче."
+
+#. {0} = plea.Target
+#: PersonRequestMail.cs
+msgid "Win {0} of the next five series."
+msgstr "Виграйте {0} з 5 наступних серій."
+
+#. Explanation
+#. {0} = day
+#: PersonRequestMail.cs
+msgid "Your next series starts on {0}."
+msgstr "Наступна серія починається {0}."
+
+#. Explanation
+#: PersonRequestMail.cs
+msgid "Without an answer by then, you back the five."
+msgstr "Без відповіді до того часу ви підтримуєте п'ятірку."
+
+#. Explanation
+#. {0} = igl
+#: PersonRequestMail.cs
+msgid "Without an answer by then, you back {0}."
+msgstr "Без відповіді до того часу ви підтримуєте {0}."
+
+#. Explanation
+#: PersonRequestMail.cs
+msgid "Without an answer by then, you back the IGL."
+msgstr "Без відповіді до того часу ви підтримуєте IGL."
+
+#. Explanation
+#: PersonRequestMail.cs
+msgid "Without an answer before your next series, you back the five."
+msgstr "Без відповіді до наступної серії ви підтримуєте п'ятірку."
+
+#. Explanation
+#. {0} = igl
+#: PersonRequestMail.cs
+msgid "Without an answer before your next series, you back {0}."
+msgstr "Без відповіді до наступної серії ви підтримуєте {0}."
+
+#. Explanation
+#: PersonRequestMail.cs
+msgid "Without an answer before your next series, you back the IGL."
+msgstr "Без відповіді до наступної серії ви підтримуєте IGL."
+
+#. {0} = plea.Wins, {1} = plea.Target, {2} = left
+#: PersonRequestMail.cs
+msgid "You backed the five: {0} of {1} wins, {2} series left."
+msgstr "Ви підтримали п'ятірку: перемоги {0} з {1}, серій лишилося: {2}."
+
+#. {0} = igl, {1} = plea.Wins, {2} = plea.Target, {3} = left
+#: PersonRequestMail.cs
+msgid "You backed {0}: {1} of {2} wins, {3} series left."
+msgstr "Ви підтримали {0}: перемоги {1} з {2}, серій лишилося: {3}."
+
+#. {0} = plea.Wins, {1} = plea.Target, {2} = left
+#: PersonRequestMail.cs
+msgid "You backed the IGL: {0} of {1} wins, {2} series left."
+msgstr "Ви підтримали IGL: перемоги {0} з {1}, серій лишилося: {2}."
+
+#. {0} = NewStarts(plea), {1} = RegularStarts, {2} = StarterSeries - plea.Series.Count
+#: PersonRequestMail.cs
+msgid "{0} of {1} starts, {2} series left."
+msgstr "Старти: {0} з {1}, серій лишилося: {2}."
+
+#. {0} = igl, {1} = Date(deal.From)
+#: PersonRequestMail.cs
+msgid "Agreed with {0} for {1}."
+msgstr "Домовлено з {0} на {1}."
+
+#. {0} = Date(deal.From)
+#: PersonRequestMail.cs
+msgid "Agreed for {0}."
+msgstr "Домовлено на {0}."
+
+#: PersonRequestMail.cs
+msgid "The change of IGL we agreed on didn't happen."
+msgstr "Узгоджена зміна IGL не відбулася."
+
+#. {0} = RegularStarts, {1} = StarterSeries
+#: PersonRequestMail.cs
+msgid "Nobody new started {0} of the {1} series."
+msgstr "Ніхто з нових не набрав потрібних стартів ({0} із {1} серій)."
+
+#. {0} = plea.Wins, {1} = plea.Played
+#: PersonRequestMail.cs
+msgid "You backed the five, and we won {0} of {1}."
+msgstr "Ви підтримали п'ятірку, і ми виграли {0} з {1}."
+
+#. {0} = NameOf(plea.Igl), {1} = plea.Wins, {2} = plea.Played
+#: PersonRequestMail.cs
+msgid "You backed {0}, and we won {1} of {2}."
+msgstr "Ви підтримали {0}, і ми виграли {1} з {2}."
+
+#. {0} = plea.Wins, {1} = plea.Played
+#: PersonRequestMail.cs
+msgid "You backed the IGL, and we won {0} of {1}."
+msgstr "Ви підтримали IGL, і ми виграли {0} з {1}."
+
+#. Explanation
+#. {0} = ends
+#: PersonRequestMail.cs
+msgid "My contract ends on {0}, and the results haven't turned. I'd like to go now."
+msgstr "Мій контракт закінчується {0}, а результати не покращилися. Хочу піти зараз."
+
+#. Explanation
+#: PersonRequestMail.cs
+msgid "This is about the contract."
+msgstr "Ідеться про контракт."
+
+#. Explanation
+#. {0} = player.Nick, {1} = Date(exit.Left), {2} = exit.Sum
+#: PersonRequestMail.cs
+msgid "{0} left on {1} for ${2}."
+msgstr "{0}: вихід {1} за ${2}."
+
+#. Explanation
+#: PersonRequestMail.cs
+msgid "The contract stands."
+msgstr "Контракт лишається."
+
+#. {0} = player.Nick
+#: PersonRequestMail.cs
+msgid "Release {0}"
+msgstr "Розірвати {0}"
+
+#. {0} = price, {1} = full, {2} = player.Nick, {3} = Date(RefusalEnd(Today))
+#: PersonRequestMail.cs
+msgid "${0} instead of ${1}. You can't sign {2} again until {3}."
+msgstr "${0} замість ${1}. Знову підписати {2} не можна до {3}."
+
+#. {0} = full
+#: PersonRequestMail.cs
+msgid "${0}. The game's own release window opens."
+msgstr "${0}. Відкриється стандартне вікно гри для розірвання контракту."
+
+#: PersonRequestMail.cs
+msgid "The contract stands"
+msgstr "Контракт лишається"
+
+#. {0} = player.Nick, {1} = ends
+#: PersonRequestMail.cs
+msgid "{0} stays until {1} and goes down one step."
+msgstr "{0} лишається до {1} і втрачає крок моралі."
+
+#. Explanation
+#. {0} = until
+#: PersonRequestMail.cs
+msgid "Answer by {0}. No answer: the contract stands."
+msgstr "Відповідь до {0}. Без відповіді контракт лишається."
+
+#. {0} = RegularStarts
+#: PersonRequestMail.cs
+msgid "Also settled by a new starter with {0} starts."
+msgstr "Також вирішується новим стартером із {0} стартами."
+
+#: PersonRequestMail.cs
+msgid "Also settled by another IGL for good."
+msgstr "Також вирішується, якщо назавжди стане інший IGL."
+
+#: PersonRequestMail.cs
+msgid "Asked to lead"
+msgstr "Просить очолити"
+
+#: PersonRequestMail.cs
+msgid "Asked for another IGL"
+msgstr "Просить іншого IGL"
+
+#: PersonRequestMail.cs
+msgid "Asked for a new starter"
+msgstr "Просить нового стартера"
+
+#. {0} = Date(refusal.Day)
+#: PersonRequestMail.cs
+msgid "Released early on {0}."
+msgstr "Вихід раніше: {0}."
+
+#: PersonRequests.cs
+msgid "Settled by a new starter."
+msgstr "Вирішено новим стартером."
+
+#: PersonRequests.cs
+msgid "Settled by another IGL."
+msgstr "Вирішено іншим IGL."
+
+#. {0} = Nick(one), {1} = Nick(other)
+#: PersonRivalMail.cs
+msgid "{0} and {1} are nemeses"
+msgstr "{0} і {1} — немезиди"
+
+#. {0} = Nick(one), {1} = Nick(other)
+#: PersonRivalMail.cs
+msgid "{0} and {1} are rivals"
+msgstr "{0} і {1} — суперники"
+
+#: PersonRivalMail.cs
+msgid "First team update"
+msgstr "Оновлення основи"
+
+#. Explanation
+#. {0} = Nick(one), {1} = Nick(other)
+#: PersonRivalMail.cs
+msgid "{0} and {1} are no longer rivals."
+msgstr "{0} і {1} більше не суперники."
+
+#. Explanation
+#. {0} = WaitOf(level) / Week
+#: PersonRivalMail.cs
+msgid "Each defeat with both in the five can cost both one step of morale, at most once in {0} weeks."
+msgstr "Кожна поразка, коли обоє в п'ятірці, може коштувати обом один крок моралі, не частіше ніж раз на {0} тиж."
+
+#. Explanation
+#: PersonRivalMail.cs
+msgid "The next contract of each costs more while the other is with you."
+msgstr "Наступний контракт кожного дорожчий, доки інший із вами."
+
+#. Explanation
+#. {0} = Date(talk)
+#. {0} = Date(row.Talked)
+#: PersonRivalMail.cs
+msgid "You talked to both on {0}."
+msgstr "Ви говорили з обома {0}."
+
+#: PersonRivalMail.cs PersonTab.cs
+msgid "Talk to both"
+msgstr "Говорити з обома"
+
+#. {0} = Nick(row.Writer), {1} = Nick(row.Target)
+#: PersonRivalMail.cs
+msgid "{0}: it's {1} or me"
+msgstr "{0}: або {1}, або я"
+
+#. {0} = until
+#: PersonRivalMail.cs
+msgid "First team: a decision by {0}"
+msgstr "Основа: рішення до {0}"
+
+#: PersonRivalMail.cs
+msgid "Settled: they are no longer nemeses."
+msgstr "Вирішено: вони більше не немезиди."
+
+#: PersonRivalMail.cs
+msgid "Settled: the other player has left."
+msgstr "Вирішено: інший гравець уже не в клубі."
+
+#. {0} = Nick(row.Target), {1} = Nick(row.Target)
+#: PersonRivalMail.cs
+msgid "I can't play with {0} any more. We lose, we blame each other, and it isn't getting better. It's {1} or me."
+msgstr "Я більше не можу грати з {0}. Ми програємо, звинувачуємо одне одного, і краще не стає. Або {1}, або я."
+
+#. {0} = Nick(row.Writer), {1} = Nick(row.Target), {2} = Nick(row.Writer)
+#: PersonRivalMail.cs
+msgid "{0} and {1} are nemeses. {2} asks you to settle it, or to let one of the two go."
+msgstr "{0} і {1} — немезиди. {2} просить вас вирішити це або відпустити одного з двох."
+
+#: PersonRivalMail.cs
+msgid "Review release"
+msgstr "Переглянути розрив"
+
+#. {0} = (shown ? target.Nick : T("The other player")), {1} = price
+#: PersonRivalMail.cs
+msgid "{0} would leave for ${1}, the full price. Nothing happens until you confirm."
+msgstr "{0} піде за ${1}, повну ціну. Нічого не зміниться, доки ви не підтвердите."
+
+#: PersonRivalMail.cs
+msgid "Both stay"
+msgstr "Лишити обох"
+
+#: PersonRivalMail.cs
+msgid "Then I'd like to leave. You get four weeks to settle it. No answer means the same."
+msgstr "Тоді я хочу піти. У вас є чотири тижні, щоб вирішити. Без відповіді — те саме."
+
+#. {0} = (shown ? Nick(row.Writer) : T("The player"))
+#: PersonRivalMail.cs
+msgid "{0} gives notice, with four weeks to settle it. No answer means the same."
+msgstr "{0} подає заяву на вихід: чотири тижні на рішення. Без відповіді — те саме."
+
+#. {0} = Nick(row.Writer), {1} = Nick(row.Target)
+#: PersonRivalMail.cs
+msgid "{0} and {1} are nemeses, and both stayed."
+msgstr "{0} і {1} — немезиди, і обоє лишилися."
+
+#: PersonRivalMail.cs
+msgid "Also settled once one of them has left, or they are no longer nemeses."
+msgstr "Також вирішується, коли хтось один піде або вони більше не немезиди."
+
+#: PersonRivals.cs
+msgid "They become rivals again. Each can lose one step of morale."
+msgstr "Вони знову стають суперниками. Кожен може втратити крок моралі."
+
+#: PersonRivals.cs
+msgid "It ends the rivalry. Each can lose one step of morale."
+msgstr "Це завершує суперництво. Кожен може втратити крок моралі."
+
+#. {0} = Date(talk).AddMonths(Year)
+#: PersonRivals.cs
+msgid "Next talk from {0}."
+msgstr "Нова розмова з {0}."
+
+#: PersonRivals.cs
+msgid "After a run of defeats"
+msgstr "Після серії поразок"
+
+#: PersonRivals.cs
+msgid "Competing for one place"
+msgstr "Боротьба за одне місце"
+
+#: PersonRivals.cs
+msgid "After a change of IGL"
+msgstr "Після зміни IGL"
+
+#. {0} = lost, {1} = mate
+#: PersonRivals.cs
+msgid "Lost a final to {0}"
+msgid_plural "Lost the last {0} finals to {1}"
+msgstr[0] "{0} фінал: переміг {1}"
+msgstr[1] "{0} фінали: переміг {1}"
+msgstr[2] "{0} фіналів: переміг {1}"
+
+#. {0} = lost, {1} = mate
+#: PersonRivals.cs
+msgid "Won a final against {0}"
+msgid_plural "Won the last {0} finals against {1}"
+msgstr[0] "Виграно {0} фінал у {1}"
+msgstr[1] "Виграно {0} фінали у {1}"
+msgstr[2] "Виграно {0} фіналів у {1}"
+
+#: PersonRivals.cs
+msgid "Getting worse"
+msgstr "Погіршується"
+
+#: PersonRivals.cs
+msgid "Cooling off"
+msgstr "Охолоджується"
+
+#: PersonRivals.cs
+msgid "Steady"
+msgstr "Стабільно"
 
 #: PersonRolePage.cs
 msgid "Roles"
@@ -7646,7 +9155,7 @@ msgstr "{0}: було {1}, буде {2}"
 msgid "Not in this career."
 msgstr "Не в цій кар'єрі."
 
-#: PersonRoles.cs
+#: PersonRoles.cs PersonSettlement.cs
 msgid "There is no academy team."
 msgstr "Академії немає."
 
@@ -7659,7 +9168,7 @@ msgstr "Цю роль уже має: {0}."
 msgid "The agreed terms come first."
 msgstr "Спершу узгоджені умови."
 
-#: PersonRoles.cs
+#: PersonRoles.cs PersonSettlement.cs
 msgid "Not during a loan."
 msgstr "Не під час оренди."
 
@@ -7667,7 +9176,7 @@ msgstr "Не під час оренди."
 msgid "Only after 30 days on the bench or with 6 months left."
 msgstr "Лише після 30 днів на лаві запасних або коли до кінця контракту не більше 6 міс."
 
-#: PersonRoles.cs
+#: PersonRoles.cs PersonSettlement.cs
 msgid "The academy team is full."
 msgstr "В академії немає вільних місць."
 
@@ -7855,6 +9364,36 @@ msgstr "Як довго гравець, який дбає про команду,
 msgid "Show texts about players"
 msgstr "Показувати тексти про гравців"
 
+#. Option in the menu
+#: PersonSettings.cs
+msgid "Starting pairs"
+msgstr "Початкові дуо"
+
+#. Explanation under an option
+#: PersonSettings.cs
+msgid "Three publicly known duos are best friends from the start."
+msgstr "Три публічно відомі дуо — найкращі друзі від початку."
+
+#. Option in the menu
+#: PersonSettings.cs
+msgid "Academy chances"
+msgstr "Шанси академії"
+
+#. Explanation under an option
+#: PersonSettings.cs
+msgid "An academy player can ask for a start after a poor run in the first team."
+msgstr "Гравець академії може просити старт після слабкої серії в основі."
+
+#. Option in the menu
+#: PersonSettings.cs
+msgid "Rivalries"
+msgstr "Суперництво"
+
+#. Explanation under an option
+#: PersonSettings.cs
+msgid "Players can become rivals after defeats, over one place or in big finals."
+msgstr "Гравці можуть стати суперниками після поразок, у боротьбі за одне місце чи у великих фіналах."
+
 #: PersonSettings.cs
 msgid "QP Personality keeps the same characters in this career. Players can ask for different terms."
 msgstr "QP Характери зберігають ті самі характери в цій кар'єрі. Гравці можуть просити різні умови."
@@ -7866,6 +9405,40 @@ msgstr "QP Характери стануть на паузу. Характери
 #: PersonSettlement.cs
 msgid "Agreed: a loan as a starter."
 msgstr "Узгоджено: оренда в стартову п'ятірку."
+
+#. {0} = p.Nick
+#: PersonSettlement.cs
+msgid "{0} won't agree to this."
+msgstr "{0} на це не погодиться."
+
+#. {0} = p.Nick
+#: PersonSettlement.cs
+msgid "{0} wants a starting place."
+msgstr "{0} хоче місце в п'ятірці."
+
+#. {0} = p.Nick
+#: PersonSettlement.cs
+msgid "{0} is one of your five best."
+msgstr "{0} серед ваших 5 найкращих."
+
+#. {0} = p.Age, {1} = p.Nick
+#: PersonSettlement.cs
+msgid "At {0}, {1} won't go to the academy."
+msgstr "У віці {0}: {1} не піде в академію."
+
+#. {0} = p.Nick
+#: PersonSettlement.cs
+msgid "{0} is on holiday or at an event."
+msgstr "{0} у відпустці або на події."
+
+#: PersonSettlement.cs
+msgid "Not during a LAN event."
+msgstr "Не під час LAN-події."
+
+#. {0} = p.Nick
+#: PersonSettlement.cs
+msgid "{0} is the IGL."
+msgstr "{0} — IGL."
 
 #: PersonSettlement.cs
 msgid "Agreed: rotation."
@@ -7884,6 +9457,151 @@ msgstr "Узгоджено: місце в стартовій п'ятірці."
 #: PersonSettlement.cs
 msgid "You promised {0} that {1} stays until {2}."
 msgstr "Ви обіцяли гравцеві {0}, що {1} залишиться до {2}."
+
+#. {0} = offer.User.Nick
+#: PersonSettlement.cs
+msgid "Sell {0}?"
+msgstr "Продати {0}?"
+
+#: PersonSteps.cs
+msgid "Something to settle"
+msgstr "Є що вирішити"
+
+#. {0} = player.Nick
+#: PersonTab.cs
+msgid "{0} · Personality"
+msgstr "{0} · Особистість"
+
+#: PersonTab.cs
+msgid "Show"
+msgstr "Показати"
+
+#: PersonTab.cs
+msgid "Undo neutral"
+msgstr "Скасувати нейтральний характер"
+
+#: PersonTab.cs
+msgid "Set to neutral"
+msgstr "Зробити характер нейтральним"
+
+#. {0} = player.Nick
+#: PersonTab.cs
+msgid "Set {0} to neutral?"
+msgstr "Зробити характер нейтральним: {0}?"
+
+#. {0} = date
+#: PersonTab.cs
+msgid "The answer of {0} stays until this matter is closed."
+msgstr "Відповідь від {0} діє, доки це питання не закрито."
+
+#: PersonTab.cs
+msgid "Hide"
+msgstr "Приховати"
+
+#: PersonTab.cs
+msgid "Name a partner"
+msgstr "Назвати напарника"
+
+#: PersonTab.cs
+msgid "Name a rival"
+msgstr "Назвати суперника"
+
+#: PersonTab.cs
+msgid "Friend"
+msgstr "Друг"
+
+#: PersonTab.cs
+msgid "Rival"
+msgstr "Суперник"
+
+#. Explanation
+#: PersonTab.cs
+msgid "No findings yet."
+msgstr "Висновків ще немає."
+
+#. Column title
+#: PersonTab.cs
+msgid "History"
+msgstr "Історія"
+
+#: PersonTab.cs
+msgid "The psychologist reports on the squad and academy."
+msgstr "Психолог звітує про склад і академію."
+
+#: PersonTab.cs
+msgid "At the club"
+msgstr "У клубі"
+
+#: PersonTab.cs
+msgid "Friends and rivals"
+msgstr "Друзі й суперники"
+
+#: PersonTab.cs
+msgid "Promise in Talk"
+msgstr "Обіцянка в розмові"
+
+#. {0} = LoanWatch.DateOf(promise.FinishDate)
+#: PersonTab.cs
+msgid "By {0}"
+msgstr "До {0}"
+
+#: PersonTab.cs
+msgid "Nothing open."
+msgstr "Нічого відкритого."
+
+#. Column title
+#: PersonTab.cs
+msgid "Requests and promises"
+msgstr "Запити й обіцянки"
+
+#. Column title
+#: PersonTab.cs
+msgid "Contract wishes"
+msgstr "Побажання: контракт"
+
+#. {0} = day
+#: PersonTab.cs
+msgid "Morale rose after a win on {0}."
+msgstr "Мораль зросла після перемоги {0}."
+
+#. {0} = day
+#: PersonTab.cs
+msgid "Morale fell after a loss on {0}."
+msgstr "Мораль впала після поразки {0}."
+
+#. {0} = day
+#: PersonTab.cs
+msgid "Morale rose on {0}."
+msgstr "Мораль зросла {0}."
+
+#. {0} = day
+#: PersonTab.cs
+msgid "Morale fell on {0}."
+msgstr "Мораль впала {0}."
+
+#: PersonTab.cs
+msgid "No transfer request."
+msgstr "Немає запиту на трансфер."
+
+#. {0} = until
+#: PersonTab.cs
+msgid "Wants a transfer after a run of defeats. Until {0}."
+msgstr "Хоче трансфер після серії поразок. До {0}."
+
+#. {0} = until
+#: PersonTab.cs
+msgid "Wants a transfer after a drop in prestige. Until {0}."
+msgstr "Хоче трансфер після падіння престижу. До {0}."
+
+#. {0} = until
+#: PersonTab.cs
+msgid "Wants a transfer after a collapse of morale. Until {0}."
+msgstr "Хоче трансфер після обвалу моралі. До {0}."
+
+#. {0} = until
+#: PersonTab.cs
+msgid "Wants a transfer. Until {0}."
+msgstr "Хоче трансфер. До {0}."
 
 #. {0} = share
 #: PersonTalks.cs
@@ -7924,6 +9642,88 @@ msgstr "{0}  +{1}  ${2} на місяць"
 #: PersonWindow.cs
 msgid "{0}  ${1} a month"
 msgstr "{0}  ${1} на місяць"
+
+#: PersonWords.cs
+msgid "Player preferences"
+msgstr "Уподобання гравця"
+
+#. Email
+#: PersonWords.cs
+msgid "The latest findings are on the players' Attributes pages."
+msgstr "Найновіші висновки — на сторінках атрибутів гравців."
+
+#: PersonWords.cs
+msgid "Builder"
+msgstr "Будівельник"
+
+#: PersonWords.cs
+msgid "Competitor"
+msgstr "Змагальник"
+
+#: PersonWords.cs
+msgid "Planner"
+msgstr "Планувальник"
+
+#: PersonWords.cs
+msgid "Explorer"
+msgstr "Дослідник"
+
+#: PersonWords.cs
+msgid "Guide"
+msgstr "Провідник"
+
+#: PersonWords.cs
+msgid "Specialist"
+msgstr "Спеціаліст"
+
+#: PersonWords.cs
+msgid "No strong preference found"
+msgstr "Сильного уподобання немає"
+
+#. {0} = f.By, {1} = Date(f.Day)
+#: PersonWords.cs
+msgid "{0}, as of {1}"
+msgstr "{0}, на {1}"
+
+#: PersonWords.cs
+msgid "Asks who else plays, and for a release clause."
+msgstr "Питає, хто ще грає, і про відступні."
+
+#: PersonWords.cs
+msgid "Wants the starting place in writing."
+msgstr "Хоче місце в п'ятірці письмово."
+
+#: PersonWords.cs
+msgid "Prefers 24 months or more."
+msgstr "Воліє 24 місяці або більше."
+
+#: PersonWords.cs
+msgid "Prefers 18 months or less."
+msgstr "Воліє 18 місяців або менше."
+
+#: PersonWords.cs
+msgid "Takes on roles for others: IGL, academy."
+msgstr "Бере ролі заради інших: IGL, академія."
+
+#: PersonWords.cs
+msgid "Keeps to their own role. Leads for 90 days at most."
+msgstr "Капітаном буде щонайбільше 90 днів."
+
+#: PersonWords.cs
+msgid "The ordinary rules apply."
+msgstr "Діють звичайні правила."
+
+#. Explanation
+#. {0} = SecondLevel
+#: PersonWords.cs
+msgid "A second word needs a psychologist of level {0}."
+msgstr "Друге слово потребує психолога рівня {0}."
+
+#. Explanation
+#. {0} = Date(Today + WordDays - DaysPerLevel * level)
+#: PersonWords.cs
+msgid "A second word takes until around {0}."
+msgstr "Друге слово з'явиться близько {0}."
 
 #: PlanBids.cs
 msgid "Payment plans"
@@ -8052,6 +9852,11 @@ msgstr "Цінність для них"
 #: PlanDeals.cs
 msgid "That is at least the {0} they want in cash."
 msgstr "Це не менше за ті {0}, які вони хочуть грошима одразу."
+
+#. {0} = Deal.Money(month), {1} = Deal.Money(most)
+#: PlanDeals.cs
+msgid "All plans a month with this one: {0}. You can pay at most {1}."
+msgstr "Усі плани на місяць із цим: {0}. Сплатити можна щонайбільше {1}."
 
 #: PlanDeals.cs
 msgid "Cash"
@@ -8439,6 +10244,15 @@ msgid "No promise"
 msgstr "Без обіцянок"
 
 #: PlusPlaces.cs
+msgid "no maps yet"
+msgstr "карт ще немає"
+
+#. {0} = maps.Played, {1} = maps.Of, {2} = missing
+#: PlusPlaces.cs
+msgid "{0} of {1}, {2} short"
+msgstr "{0} з {1}, бракує {2}"
+
+#: PlusPlaces.cs
 msgid "a place in the starting five"
 msgstr "місце в стартовій п'ятірці"
 
@@ -8536,10 +10350,6 @@ msgstr "Ви платите ${0} з операційного бюджету. Ц�
 msgid "That is one month's wage, or what the lower place would have cost for the months left if that is more."
 msgstr "Це зарплата за місяць або, якщо більше, те, у що обійшлося б нижче місце за місяці, що лишилися."
 
-#: PlusPlaces.cs
-msgid "The operating budget can't pay this."
-msgstr "Операційний бюджет цього не потягне."
-
 #: PlusStars.cs
 msgid "Stars choose their club"
 msgstr "Зірки вибирають клуб"
@@ -8607,6 +10417,11 @@ msgstr "Quality Plus"
 msgid "Settings"
 msgstr "Налаштування"
 
+#. Option in the menu
+#: QualityPlus.cs
+msgid "In this career"
+msgstr "У цій кар'єрі"
+
 #. Explanation
 #: QualityPlus.cs
 msgid "Quality Plus changes how a career plays. Choose the parts you want on their own pages."
@@ -8636,6 +10451,40 @@ msgstr "Хто до вас прийде"
 #: QualityPlus.cs
 msgid "A part you switch off rests, and the game's contracts and wages go on. Bonuses already offered or agreed are still paid, and agreed options to buy go on."
 msgstr "Вимкнена частина стає на паузу, а контракти й зарплати самої гри діють далі. Уже запропоновані чи погоджені бонуси однаково виплачуються, а погоджені опції викупу діють далі."
+
+#. Name of a page in the menu, at most 22 letters
+#: QualityPlus.cs
+msgid "QP World Cup"
+msgstr "QP Кубок світу"
+
+#: CupPage.cs QualityPlus.cs
+msgid "Counter-Strike World Cup"
+msgstr "Кубок світу з Counter-Strike"
+
+#. Explanation
+#: QualityPlus.cs
+msgid "National teams play every other January. Your club keeps its players."
+msgstr "Збірні грають раз на два роки в січні. Ваш клуб лишає своїх гравців."
+
+#. Option in the menu
+#: CupHome.cs CupPage.cs QualityPlus.cs
+msgid "Nations Masters"
+msgstr "Майстри націй"
+
+#. Explanation under an option
+#: QualityPlus.cs
+msgid "Every year, the eight best countries of the ranking play three days in late November or early December. Needs the World Cup on."
+msgstr "Щороку вісім найкращих країн рейтингу грають три дні наприкінці листопада або на початку грудня. Кубок світу має бути ввімкнений."
+
+#. Option in the menu
+#: QualityPlus.cs
+msgid "Skips don't stop for my national matches"
+msgstr "Пропуски не зупиняються на матчах моєї збірної"
+
+#. Explanation under an option
+#: QualityPlus.cs
+msgid "Only about skipping days. With this on, a skip goes past your national team's match days and calculates those matches with your game plan. Continue always stops for them. Counts for the World Cup and the Nations Masters."
+msgstr "Лише про пропуск днів. Якщо ввімкнено, пропуск іде повз дні матчів вашої збірної й прораховує ті матчі за вашим планом гри. «Продовжити» завжди на них зупиняється. Діє для Кубка світу й Майстрів націй."
 
 #: QualityPlus.cs
 msgid "Quality Plus is off until you restart the game, because of an error. Changes to extra terms since your last save are lost."
@@ -8718,6 +10567,21 @@ msgstr "Від сьогодні нові контракти можуть мат�
 msgid "Choose the terms you want to offer on the page QP Contracts."
 msgstr "Виберіть умови, які хочете пропонувати, на сторінці «QP Контракти»."
 
+#. Explanation
+#: QualityPlus.cs
+msgid "The World Cup runs every other January. Your club keeps its players."
+msgstr "Кубок світу проходить раз на два роки в січні. Ваш клуб лишає своїх гравців."
+
+#. Explanation
+#: QualityPlus.cs
+msgid "The World Cup will rest in this career."
+msgstr "У цій кар'єрі Кубок світу буде на паузі."
+
+#. Explanation
+#: QualityPlus.cs
+msgid "This year's Nations Masters will rest. If it is still off when the squads lock or after the last day, it is cancelled. A national job and results are lost then."
+msgstr "Цьогорічні Майстри націй будуть на паузі. Якщо під час закриття складів або після останнього дня вони ще вимкнені, турнір скасують. Тоді зникнуть посада в збірній і результати."
+
 #. Button, at most 28 letters
 #: QualityPlus.cs
 msgid "Switch on"
@@ -8727,6 +10591,1036 @@ msgstr "Увімкнути"
 #: QualityPlus.cs
 msgid "Switch off"
 msgstr "Вимкнути"
+
+#. {0} = cup.Last
+#: CupDuty.cs
+msgid "Nations Masters until {0}"
+msgstr "Майстри націй до {0}"
+
+#: CupDuty.cs
+msgid "On national duty until 8 January"
+msgstr "Виступ за збірну до 8 січня"
+
+#. {0} = (one.First - today).Days
+#: CupLists.cs
+msgid "Starts in 1 day"
+msgid_plural "Starts in {0} days"
+msgstr[0] "Старт через {0} день"
+msgstr[1] "Старт через {0} дні"
+msgstr[2] "Старт через {0} днів"
+
+#: CupLive.cs
+msgid "The career or World Cup could not be saved. Check the save folder and try again."
+msgstr "Не вдалося зберегти кар'єру або Кубок світу. Перевірте папку збережень і спробуйте ще раз."
+
+#: CupLive.cs
+msgid "The match can't start now. You can still calculate the result."
+msgstr "Матч зараз не може початися. Результат усе ще можна розрахувати."
+
+#: CupLive.cs
+msgid "The match has no result. You can play it again or calculate the result."
+msgstr "У матчу немає результату. Можна зіграти його ще раз або розрахувати результат."
+
+#: CupLive.cs
+msgid "Saving is blocked because World Cup match data remains. Retry cleanup or restore a career backup from before the match."
+msgstr "Збереження заблоковано, бо лишилися дані матчу Кубка світу. Повторіть очищення або відновіть резервну копію кар'єри, зроблену до матчу."
+
+#: CupLive.cs
+msgid "Retry"
+msgstr "Повторити"
+
+#. Button, at most 28 letters
+#: CupMail.cs International.cs
+msgid "International"
+msgstr "Міжнародна арена"
+
+#: CupMail.cs
+msgid "Reach the semi-finals"
+msgstr "Вийти в півфінал"
+
+#: CupMail.cs
+msgid "Reach the quarter-finals"
+msgstr "Вийти в чвертьфінал"
+
+#: CupMail.cs
+msgid "Win a map"
+msgstr "Виграти карту"
+
+#: CupMail.cs
+msgid "Win a group match"
+msgstr "Виграти матч групи"
+
+#. {0} = name, {1} = cup.First, {2} = cup.Last
+#: CupMail.cs
+msgid "Will you coach {0} at the Nations Masters from {1} to {2}?"
+msgstr "{0}: чи будете тренувати збірну на Майстрах націй з {1} до {2}?"
+
+#. {0} = name, {1} = cup.Year
+#: CupMail.cs
+msgid "Will you coach {0} at the World Cup from 2 to 8 January {1}?"
+msgstr "{0}: чи будете тренувати збірну на Кубку світу з 2 до 8 січня {1}?"
+
+#. {0} = cup.Lock
+#: CupMail.cs
+msgid "You keep your club job. There is no pay. Please reply before {0}."
+msgstr "Посаду в клубі ви зберігаєте. Оплати немає. Відповідайте до {0}."
+
+#: CupMail.cs
+msgid "You keep your club job. There is no pay. Please reply before 2 January."
+msgstr "Посаду в клубі ви зберігаєте. Оплати немає. Відповідайте до 2 січня."
+
+#. {0} = name, {1} = cup.Year
+#: CupMail.cs
+msgid "{0} won the {1} Nations Masters."
+msgstr "{0}: виграно Майстри націй {1}."
+
+#. {0} = name, {1} = cup.Year
+#: CupMail.cs
+msgid "{0} won the {1} World Cup."
+msgstr "{0}: виграно Кубок світу {1}."
+
+#. {0} = cup.Year
+#: CupMail.cs
+msgid "{0} Nations Masters cancelled"
+msgstr "{0}: Майстри націй скасовано"
+
+#. {0} = cup.Year
+#: CupMail.cs
+msgid "{0} World Cup cancelled"
+msgstr "{0}: Кубок світу скасовано"
+
+#. {0} = cup.DateOf(day)
+#: CupMail.cs
+msgid "Nations Masters, {0}"
+msgstr "Майстри націй, {0}"
+
+#. {0} = cup.DateOf(day)
+#: CupMail.cs
+msgid "World Cup, {0}"
+msgstr "Кубок світу, {0}"
+
+#. {0} = names
+#: CupMail.cs
+msgid "Today's Nations Masters winners were {0}."
+msgstr "Сьогодні на Майстрах націй перемогли: {0}."
+
+#. {0} = names
+#: CupMail.cs
+msgid "Today's World Cup winners were {0}."
+msgstr "Сьогодні на Кубку світу перемогли: {0}."
+
+#: CupMail.cs
+msgid "The squads are locked."
+msgstr "Склади закрито."
+
+#: CupMail.cs CupOverview.cs
+msgid "Day off"
+msgstr "Вихідний"
+
+#. {0} = name
+#: CupMail.cs
+msgid "Nations Masters offer from {0}"
+msgstr "Майстри націй: пропозиція від {0}"
+
+#. {0} = name
+#: CupMail.cs
+msgid "World Cup offer from {0}"
+msgstr "Кубок світу: пропозиція від {0}"
+
+#. {0} = Goal(cup.Goal)
+#. {0} = CupMail.Goal(cup.Goal)
+#: CupMail.cs CupMatchDay.cs International.cs
+msgid "Target: {0}."
+msgstr "Ціль: {0}."
+
+#. {0} = string.Join(", ", team.Five.Select(p => NickOf(p.Id)))
+#: CupMail.cs
+msgid "Provisional five: {0}."
+msgstr "Попередня п'ятірка: {0}."
+
+#. {0} = name
+#: CupMail.cs International.cs
+msgid "{0} Esports Federation"
+msgstr "{0}: федерація кіберспорту"
+
+#: CupMail.cs CupTournaments.cs International.cs
+msgid "National teams"
+msgstr "Національні збірні"
+
+#. {0} = NameOf(final.One), {1} = CupOverview.ScoreOf(final), {2} = NameOf(final.Two)
+#: CupMail.cs
+msgid "Final: {0} {1} {2}."
+msgstr "Фінал: {0} {1} {2}."
+
+#. {0} = NickOf(cup.Mvp)
+#. {0} = NickOf(map.Mvp)
+#: CupMail.cs CupMatch.cs CupOverview.cs CupRanking.cs
+msgid "MVP: {0}"
+msgstr "MVP: {0}"
+
+#. {0} = NameOf(g.One.Country), {1} = NameOf(g.Two.Country)
+#: CupMail.cs
+msgid "{0} v {1}"
+msgstr "{0} — {1}"
+
+#. {0} = string.Join(", ", pairs)
+#: CupMail.cs
+msgid "Tomorrow's quarter-finals: {0}."
+msgstr "Чвертьфінали завтра: {0}."
+
+#. {0} = lost
+#: CupMail.cs
+msgid "Out: {0}."
+msgstr "Виліт: {0}."
+
+#. {0} = NickOf(best.Id), {1} = NameOf(best.Country), {2} = best.Rating
+#: CupMail.cs
+msgid "Star: {0} ({1}), rating {2}."
+msgstr "Зірка: {0} ({1}), рейтинг {2}."
+
+#. {0} = NickOf(p.Id), {1} = p.Kills, {2} = p.Deaths, {3} = p.Rating
+#: CupMail.cs
+msgid "{0} {1}/{2}, rating {3}"
+msgstr "{0} {1}/{2}, рейтинг {3}"
+
+#. {0} = string.Join(" · ", ours)
+#: CupMail.cs
+msgid "Your club: {0}."
+msgstr "Ваш клуб: {0}."
+
+#. {0} = friends
+#. {0} = string.Join(", ", friends)
+#: CupMail.cs WorldCup.cs
+msgid "Playing together helped {0}."
+msgstr "Спільна гра допомогла: {0}."
+
+#. {0} = CupPage.NameOf(match.Loser)
+#: CupMatch.cs
+msgid "{0} left the match and lost the whole series with a technical loss."
+msgstr "{0}: вихід із матчу й технічна поразка в усій серії."
+
+#: CupMatch.cs
+msgid "No map was played. A country that can't field five players loses, and if neither can, the higher seed goes through."
+msgstr "Карту не зіграно. Країна, яка не може виставити п'ятьох, програє, а якщо не можуть обидві, проходить та, що має кращий посів."
+
+#: CupMatch.cs
+msgid "These figures are for the whole Nations Masters. Those of single maps are only kept until it is over."
+msgstr "Ці показники — за всі Майстри націй. Показники окремих карт зберігаються лише до завершення."
+
+#: CupMatch.cs
+msgid "These figures are for the whole World Cup. Those of single maps are only kept until it is over."
+msgstr "Ці показники — за весь Кубок світу. Показники окремих карт зберігаються лише до завершення."
+
+#: CupMatch.cs TacticResults.cs
+msgid "All maps"
+msgstr "Усі карти"
+
+#: CupMatch.cs
+msgid "K–D"
+msgstr "K–D"
+
+#: CupMatch.cs
+msgid "Assists"
+msgstr "Асисти"
+
+#: CupMatchDay.cs CupPopup.cs
+msgid "One map"
+msgstr "Одна карта"
+
+#: CupMatchDay.cs CupPopup.cs
+msgid "Best of three"
+msgstr "До двох перемог"
+
+#: CupMatchDay.cs International.cs
+msgid "Offer declined."
+msgstr "Ви відмовилися."
+
+#. Button, at most 28 letters
+#: CupMatchDay.cs CupPopup.cs
+msgid "Watch and coach"
+msgstr "Дивитися і тренувати"
+
+#. Button, at most 28 letters
+#: CupMatchDay.cs CupPopup.cs
+msgid "Calculate the result"
+msgstr "Розрахувати результат"
+
+#: CupMatchDay.cs International.cs
+msgid "You have no national match coming up."
+msgstr "У вас немає найближчого матчу збірної."
+
+#. {0} = NameOf(cup.Coach), {1} = cup.Lock
+#: CupMatchDay.cs
+msgid "You coach {0}. The squads lock on {1}."
+msgstr "Ваша збірна: {0}. Склади закриваються {1}."
+
+#: CupMatchDay.cs
+msgid "Your Nations Masters is over."
+msgstr "Ваші Майстри націй завершено."
+
+#. {0} = NameOf(cup.Coach)
+#: CupMatchDay.cs
+msgid "You coach {0}. The draw is on 2 January."
+msgstr "Ваша збірна: {0}. Жеребкування — 2 січня."
+
+#: CupMatchDay.cs
+msgid "Your World Cup is over."
+msgstr "Ваш Кубок світу завершено."
+
+#: CupMatchDay.cs CupPage.cs CupPopup.cs International.cs WorldCup.cs
+msgid "Match day"
+msgstr "День матчу"
+
+#: CupMatchDay.cs
+msgid "Map training at squad lock"
+msgstr "Трен. карти: закриття складів"
+
+#: CupMatchDay.cs
+msgid "National team game plan"
+msgstr "План гри збірної"
+
+#: CupMatchDay.cs
+msgid "Your club's tactics stay as they are."
+msgstr "Тактика вашого клубу лишається незмінною."
+
+#: CupMatchDay.cs ScoutWishes.cs
+msgid "In-game leader"
+msgstr "Капітан (IGL)"
+
+#: CupMatchDay.cs
+msgid "Automatic"
+msgstr "Автоматично"
+
+#: CupMatchDay.cs
+msgid "Map bans"
+msgstr "Бани карт"
+
+#: CupMatchDay.cs
+msgid "Map picks"
+msgstr "Піки карт"
+
+#: CupMatchDay.cs
+msgid "Balanced"
+msgstr "Збалансований"
+
+#: CupMatchDay.cs
+msgid "Cautious"
+msgstr "Обережний"
+
+#: CupMatchDay.cs
+msgid "Aggressive"
+msgstr "Агресивний"
+
+#: CupMatchDay.cs
+msgid "Watch one match. The others are calculated when it ends."
+msgstr "Подивіться один матч. Інші буде розраховано, коли він закінчиться."
+
+#. Button, at most 28 letters
+#: CupMatchDay.cs
+msgid "Watch"
+msgstr "Дивитися"
+
+#. Button, at most 28 letters
+#: CupMatchDay.cs
+msgid "Calculate all results"
+msgstr "Розрахувати усі результати"
+
+#. {0} = year
+#: CupOverview.cs
+msgid "2–8 January {0}     /     Every two years     /     No prize money"
+msgstr "2–8 січня {0}     /     Кожні два роки     /     Без призових"
+
+#. {0} = cup.First, {1} = cup.Last
+#: CupOverview.cs
+msgid "{0} to {1}     /     Every year     /     No prize money"
+msgstr "{0} до {1}     /     Щороку     /     Без призових"
+
+#. {0} = year
+#: CupOverview.cs
+msgid "Late November or early December {0}     /     Every year     /     No prize money"
+msgstr "Кінець листопада або початок грудня {0}     /     Щороку     /     Без призових"
+
+#. {0} = cup.Year
+#: CupOverview.cs
+msgid "The {0} Nations Masters is cancelled. Fewer than eight countries could field five players."
+msgstr "Майстри націй {0} скасовано. Менше ніж вісім країн могли виставити п'ятьох гравців."
+
+#. {0} = cup.Year
+#: CupOverview.cs
+msgid "There was no {0} Nations Masters, because the club tournaments left no three free days in late November or early December."
+msgstr "Майстрів націй {0} не було, бо клубні турніри не залишили трьох вільних днів наприкінці листопада чи на початку грудня."
+
+#. {0} = cup.Year
+#: CupOverview.cs
+msgid "There was no {0} Nations Masters, because the club tournaments had no dates yet."
+msgstr "Майстрів націй {0} не було, бо у клубних турнірів ще не було дат."
+
+#. {0} = cup.Year
+#: CupOverview.cs
+msgid "There was no {0} Nations Masters. It was off when the squads locked, or it couldn't be finished."
+msgstr "Майстрів націй {0} не було. На момент закриття складів їх було вимкнено, або їх не вдалося завершити."
+
+#. {0} = cup.Year
+#: CupOverview.cs
+msgid "The {0} World Cup is cancelled. Fewer than 16 countries could field five players."
+msgstr "Кубок світу {0} скасовано. Менше ніж 16 країн могли виставити п'ятьох гравців."
+
+#. {0} = cup.Year
+#: CupOverview.cs
+msgid "There was no {0} World Cup, because a club tournament needed the same days."
+msgstr "Кубка світу {0} не було, бо клубному турніру були потрібні ті самі дні."
+
+#. {0} = cup.Year
+#: CupOverview.cs
+msgid "There was no {0} World Cup, because the club tournaments had no dates yet."
+msgstr "Кубка світу {0} не було, бо у клубних турнірів ще не було дат."
+
+#. {0} = cup.Year
+#: CupOverview.cs
+msgid "There was no {0} World Cup. It was off on 2 January, or it couldn't be finished."
+msgstr "Кубка світу {0} не було. 2 січня його було вимкнено, або його не вдалося завершити."
+
+#: CupOverview.cs
+msgid "In the Nations Masters as of today"
+msgstr "У Майстрах націй станом на сьогодні"
+
+#: CupOverview.cs
+msgid "In the World Cup as of today"
+msgstr "У Кубку світу станом на сьогодні"
+
+#: CupOverview.cs CupRanking.cs CupSquadTab.cs International.cs
+msgid "No country can field five players."
+msgstr "Жодна країна не може виставити п'ятьох."
+
+#. {0} = teams.Count
+#: CupOverview.cs
+msgid "Only {0} countries can field five players now. The Nations Masters needs eight."
+msgstr "Країн, які можуть виставити п'ятьох гравців, зараз {0}. Для Майстрів націй потрібно вісім."
+
+#: CupOverview.cs
+msgid "Transfers, ratings and injuries can still change this. The squads lock the day before the first match."
+msgstr "Трансфери, рейтинги і травми ще можуть це змінити. Склади закриваються за день до першого матчу."
+
+#. {0} = teams.Count
+#: CupOverview.cs
+msgid "Only {0} countries can field five players now. The World Cup needs 16."
+msgstr "Країн, які можуть виставити п'ятьох гравців, зараз {0}. Для Кубка світу потрібно 16."
+
+#: CupOverview.cs
+msgid "Transfers, ratings and injuries can still change this. The squads lock on 2 January."
+msgstr "Трансфери, рейтинги і травми ще можуть це змінити. Склади закриваються 2 січня."
+
+#: CupOverview.cs
+msgid "What happens when"
+msgstr "Що і коли"
+
+#: CupOverview.cs
+msgid "1 November"
+msgstr "1 листопада"
+
+#: CupOverview.cs
+msgid "The dates are set and job offers go out"
+msgstr "Визначають дати і розсилають пропозиції роботи"
+
+#: CupOverview.cs
+msgid "Day before"
+msgstr "Напередодні"
+
+#: CupOverview.cs
+msgid "Squads lock"
+msgstr "Закриття складів"
+
+#: CupOverview.cs
+msgid "First day"
+msgstr "Перший день"
+
+#: CupOverview.cs
+msgid "Quarter-finals, best of three"
+msgstr "Чвертьфінали, до двох перемог"
+
+#: CupOverview.cs
+msgid "Second day"
+msgstr "Другий день"
+
+#: CupOverview.cs
+msgid "Semi-finals, best of three"
+msgstr "Півфінали, до двох перемог"
+
+#: CupOverview.cs
+msgid "Third day"
+msgstr "Третій день"
+
+#: CupOverview.cs
+msgid "Final, best of three"
+msgstr "Фінал, до двох перемог"
+
+#: CupOverview.cs
+msgid "Squads lock and the groups are drawn"
+msgstr "Закривають склади і жеребкують групи"
+
+#: CupOverview.cs
+msgid "2–4 January"
+msgstr "2–4 січня"
+
+#: CupOverview.cs
+msgid "Group stage, one map a match"
+msgstr "Груповий етап, одна карта на матч"
+
+#: CupOverview.cs
+msgid "Knockout stage"
+msgstr "Плей-оф"
+
+#. {0} = GroupName(p.Item1)
+#: CupOverview.cs
+msgid "1st in {0}"
+msgstr "{0}, 1-ше"
+
+#. {0} = GroupName(p.Item2)
+#: CupOverview.cs
+msgid "2nd in {0}"
+msgstr "{0}, 2-ге"
+
+#: CupOverview.cs
+msgid "Quarter-final winner"
+msgstr "Переможець чвертьфіналу"
+
+#: CupOverview.cs
+msgid "Semi-final winner"
+msgstr "Переможець півфіналу"
+
+#. {0} = letter
+#: CupOverview.cs
+msgid "Group {0}"
+msgstr "Група {0}"
+
+#: CupOverview.cs
+msgid "Quarter-final"
+msgstr "Чвертьфінал"
+
+#: CupOverview.cs
+msgid "Semi-final"
+msgstr "Півфінал"
+
+#: CupOverview.cs CupTournaments.cs
+msgid "Final"
+msgstr "Фінал"
+
+#: CupOverview.cs
+msgid "W"
+msgstr "Виграші"
+
+#: CupOverview.cs
+msgid "L"
+msgstr "Поразки"
+
+#. {0} = date, {1} = NameOf(one.Country), {2} = NameOf(two.Country)
+#: CupOverview.cs
+msgid "{0}: {1} against {2}. Click for the figures."
+msgstr "{0}: {1} — {2}. Натисніть, щоб побачити показники."
+
+#. {0} = date, {1} = NameOf(one.Country), {2} = NameOf(two.Country)
+#: CupOverview.cs
+msgid "{0}: {1} against {2}"
+msgstr "{0}: {1} — {2}"
+
+#: CupOverview.cs
+msgid "No match"
+msgstr "Немає матчу"
+
+#: CupOverview.cs CupRanking.cs
+msgid "Quarter-finals"
+msgstr "Чвертьфінали"
+
+#: CupOverview.cs CupRanking.cs
+msgid "Semi-finals"
+msgstr "Півфінали"
+
+#: CupOverview.cs
+msgid "Through"
+msgstr "Пройшли"
+
+#: CupOverview.cs
+msgid "Nations Masters champions"
+msgstr "Чемпіони Майстрів націй"
+
+#: CupOverview.cs
+msgid "World champions"
+msgstr "Чемпіони світу"
+
+#. Explanation
+#: CupPage.cs International.cs
+msgid "There is no World Cup in this career now. You can switch it on in the settings of Quality Plus."
+msgstr "У цій кар'єрі зараз немає Кубка світу. Його можна увімкнути в налаштуваннях Quality Plus."
+
+#: CupPage.cs StatisticsPage.cs TeamPage.cs TrainingPage.cs
+msgid "Overview"
+msgstr "Огляд"
+
+#: CupPage.cs CupRoad.cs
+msgid "Road to the Cup"
+msgstr "Шлях до Кубка"
+
+#: CupPage.cs
+msgid "Ranking and history"
+msgstr "Рейтинг і історія"
+
+#: CupPage.cs
+msgid "Unknown player"
+msgstr "Невідомий гравець"
+
+#. {0} = NameOf(cup.Coach)
+#: CupPopup.cs
+msgid "{0} plays in the Nations Masters today."
+msgstr "{0}: сьогодні матч на Майстрах націй."
+
+#. {0} = NameOf(cup.Coach)
+#: CupPopup.cs
+msgid "{0} plays in the World Cup today."
+msgstr "{0}: сьогодні матч на Кубку світу."
+
+#: CupPopup.cs
+msgid "No earlier matches at this event."
+msgstr "На цьому турнірі ще не було матчів."
+
+#: CupRanking.cs
+msgid "International ranking"
+msgstr "Міжнародний рейтинг"
+
+#: CupRanking.cs International.cs
+msgid "As of today"
+msgstr "На сьогодні"
+
+#. {0} = next.Year
+#: CupRanking.cs
+msgid "Before the {0} Nations Masters"
+msgstr "Перед Майстрами націй {0}"
+
+#. {0} = next.Year
+#: CupRanking.cs
+msgid "Before the {0} World Cup"
+msgstr "Перед Кубком світу {0}"
+
+#: CupRanking.cs
+msgid "Past winners"
+msgstr "Минулі переможці"
+
+#: CupRanking.cs
+msgid "Your record as national manager"
+msgstr "Ваші результати як тренера збірної"
+
+#: CupRanking.cs International.cs
+msgid "Pos."
+msgstr "Місце"
+
+#: CupRanking.cs International.cs
+msgid "Last World Cup"
+msgstr "Минулий Кубок світу"
+
+#: CupRanking.cs
+msgid "Last Masters"
+msgstr "Минулі Майстри"
+
+#: CupRanking.cs
+msgid "Winners"
+msgstr "Переможці"
+
+#: CupRanking.cs
+msgid "Runners-up"
+msgstr "Віце-чемпіони"
+
+#: CupRanking.cs
+msgid "Group stage"
+msgstr "Груповий етап"
+
+#: CupRanking.cs
+msgid "Nothing has been played yet."
+msgstr "Ще нічого не зіграно."
+
+#: CupRanking.cs International.cs
+msgid "There hasn't been a World Cup yet."
+msgstr "Кубка світу ще не було."
+
+#: CupRanking.cs
+msgid "Masters"
+msgstr "Майстри"
+
+#: CupRanking.cs
+msgid "Not played"
+msgstr "Не зіграно"
+
+#. {0} = NickOf(cup.Mvp), {1} = figures.Rating
+#: CupRanking.cs
+msgid "MVP: {0}, rating {1}"
+msgstr "MVP: {0}, рейтинг {1}"
+
+#. {0} = NameOfPlace(Reached(best, best.Coach)), {1} = NameOf(best.Coach), {2} = best.Year
+#: CupRanking.cs
+msgid "{0}, {1}, Masters {2}"
+msgstr "{0}, {1}, Майстри {2}"
+
+#: CupRanking.cs
+msgid "World Cups / Masters coached"
+msgstr "Як тренер: Кубки світу / Майстри"
+
+#: CupRanking.cs
+msgid "World Cups coached"
+msgstr "Кубки світу як тренер"
+
+#: CupRanking.cs International.cs
+msgid "Best result"
+msgstr "Кращий результат"
+
+#: CupRanking.cs
+msgid "Matches won and lost"
+msgstr "Виграні і програні матчі"
+
+#: CupRanking.cs
+msgid "Targets met"
+msgstr "Цілей досягнуто"
+
+#: CupRanking.cs
+msgid "You coach now"
+msgstr "Зараз тренуєте"
+
+#: CupRanking.cs CupRoad.cs
+msgid "No country"
+msgstr "Немає країни"
+
+#: CupRanking.cs
+msgid "Next World Cup"
+msgstr "Далі: Кубок світу"
+
+#. {0} = YearOf(CupEvent.WorldCup)
+#: CupRanking.cs
+msgid "2–8 January {0}"
+msgstr "2–8 січня {0}"
+
+#: CupRanking.cs
+msgid "Next Nations Masters"
+msgstr "Наступні Майстри націй"
+
+#. {0} = YearOf(CupEvent.Masters)
+#: CupRanking.cs
+msgid "End of {0}"
+msgstr "Кінець {0}"
+
+#: CupRoad.cs
+msgid "Road to the Masters"
+msgstr "Шлях до Майстрів"
+
+#: CupRoad.cs
+msgid "The squads are locked. Countries outside the Masters are as of today."
+msgstr "Склади закрито. Країни поза Майстрами показано станом на сьогодні."
+
+#: CupRoad.cs
+msgid "The squads are locked. Countries outside the Cup are as of today."
+msgstr "Склади закрито. Країни поза Кубком показано станом на сьогодні."
+
+#: CupRoad.cs
+msgid "As of today. The dates are set on 1 November."
+msgstr "Станом на сьогодні. Призначення дат — 1 листопада."
+
+#. {0} = on
+#: CupRoad.cs
+msgid "As of today. The squads lock on {0}."
+msgstr "Станом на сьогодні. Склади закриваються {0}."
+
+#: CupRoad.cs
+msgid "The best eight of the ranking that can field five get in. Results count in full for two years and fade over the next four. If points are equal, the stronger five is ahead."
+msgstr "Проходять вісім найкращих у рейтингу, які можуть виставити п'ятьох. Результати два роки враховуються повністю, а наступні чотири поступово згасають. За рівних очок попереду сильніша п'ятірка."
+
+#: CupRoad.cs
+msgid "The eight strongest fives get in, because no country has ranking points yet."
+msgstr "Проходять вісім найсильніших п'ятірок, бо очок рейтингу ще немає в жодної країни."
+
+#: CupRoad.cs
+msgid "The 16 strongest fives get in, and ranking points decide the seeds. Results count in full for two years and fade over the next four. If points are equal, the stronger five is ahead."
+msgstr "Проходять 16 найсильніших п'ятірок, а посів визначають очки рейтингу. Результати два роки враховуються повністю, а наступні чотири поступово згасають. За рівних очок попереду сильніша п'ятірка."
+
+#: CupRoad.cs
+msgid "The 16 strongest fives get in. No country has ranking points yet, so their strength also decides the seeds."
+msgstr "Проходять 16 найсильніших п'ятірок. Очок рейтингу ще немає в жодної країни, тож їхня сила визначає і посів."
+
+#: CupRoad.cs
+msgid "Seed"
+msgstr "Посів"
+
+#: CupRoad.cs
+msgid "Can field five"
+msgstr "Може виставити 5"
+
+#: CupRoad.cs
+msgid "Five together"
+msgstr "П'ятеро разом"
+
+#: CupRoad.cs
+msgid "Not among the best eight"
+msgstr "Не в найкращій вісімці"
+
+#: CupRoad.cs
+msgid "Not among the 16 strongest"
+msgstr "Не серед 16 найсильніших"
+
+#: CupRoad.cs
+msgid "One player short"
+msgstr "Бракує одного гравця"
+
+#: CupRoad.cs
+msgid "Two or more short"
+msgstr "Бракує двох і більше"
+
+#: CupRoad.cs
+msgid "Too many from one club"
+msgstr "Забагато з одного клубу"
+
+#. {0} = can, {1} = away
+#: CupRoad.cs
+msgid "{0} can play, 1 is injured or ill"
+msgid_plural "{0} can play, {1} are injured or ill"
+msgstr[0] "{0} у грі, {1} — травма чи хвороба"
+msgstr[1] "{0} у грі, {1} — травми чи хвороби"
+msgstr[2] "{0} у грі, {1} — травм чи хвороб"
+
+#. {0} = can
+#: CupRoad.cs
+msgid "1 can play"
+msgid_plural "{0} can play"
+msgstr[0] "{0} може грати"
+msgstr[1] "{0} можуть грати"
+msgstr[2] "{0} можуть грати"
+
+#: CupSquadTab.cs
+msgid "Nations Masters squad"
+msgstr "Склад Майстрів націй"
+
+#: CupSquadTab.cs
+msgid "World Cup squad"
+msgstr "Склад Кубка світу"
+
+#. {0} = year
+#: CupSquadTab.cs
+msgid "Locked for the {0} Nations Masters     /     Up to three players per club"
+msgstr "Склад на Майстри націй {0} закрито     /     До трьох гравців на клуб"
+
+#. {0} = year
+#: CupSquadTab.cs
+msgid "Locked for the {0} World Cup     /     Up to three players per club"
+msgstr "Склад на Кубок світу {0} закрито     /     До трьох гравців на клуб"
+
+#: CupSquadTab.cs
+msgid "As of today     /     Up to three players per club"
+msgstr "Станом на сьогодні     /     До трьох гравців на клуб"
+
+#. {0} = RankedOn(ev)
+#: CupSquadTab.cs
+msgid "Provisional until {0}     /     Up to three players per club"
+msgstr "Попередній склад до {0}     /     До трьох гравців на клуб"
+
+#: CupSquadTab.cs
+msgid "Ability"
+msgstr "Майстерність"
+
+#. {0} = NameOf(team.Country)
+#: CupSquadTab.cs
+msgid "{0} can't field five players now."
+msgstr "{0} зараз не може виставити п'ятьох."
+
+#: CupSquadTab.cs
+msgid "Rivals won't share a team. Choose who stays, or the stronger five plays."
+msgstr "Суперники не гратимуть в одній команді. Оберіть, хто лишається, або зіграє сильніша п'ятірка."
+
+#: CupSquadTab.cs
+msgid "Friends play better together. Rivals won't share a team."
+msgstr "Друзі грають краще разом. Суперники не гратимуть в одній команді."
+
+#: CupSquadTab.cs
+msgid "No other players available."
+msgstr "Інших доступних гравців немає."
+
+#. Button, at most 28 letters
+#: CupSquadTab.cs
+msgid "Swap"
+msgstr "Поміняти"
+
+#. {0} = NickOf(player.Id), {1} = NickOf(player.Rival)
+#: CupSquadTab.cs
+msgid "{0} plays, and {1} stays out"
+msgstr "{0} грає, {1} не грає"
+
+#: CupSquadTab.cs
+msgid "Would be the fourth from one club"
+msgstr "Стане четверо з одного клубу"
+
+#. {0} = NickOf(player.Rival)
+#: CupSquadTab.cs
+msgid "Won't play with {0}"
+msgstr "Не гратиме з {0}"
+
+#: CupSquadTab.cs
+msgid "Injured or ill"
+msgstr "Травма чи хвороба"
+
+#: CupSquadTab.cs
+msgid "Doesn't want to play this time"
+msgstr "Цього разу не хоче грати"
+
+#: CupSquadTab.cs
+msgid "There aren't five who can play together"
+msgstr "Немає п'ятьох, які можуть грати разом"
+
+#. {0} = NickOf(keep)
+#: CupSquadTab.cs
+msgid "Out because you chose {0}"
+msgstr "Не грає: ви обрали {0}"
+
+#: CupSquadTab.cs
+msgid "Rated the same as the last of the five"
+msgstr "Рейтинг такий самий, як на останньому місці в п'ятірці"
+
+#: CupSquadTab.cs
+msgid "Rated the same, but two friends go first"
+msgstr "Рейтинг той самий, але першими йдуть двоє друзів"
+
+#: CupSquadTab.cs
+msgid "Rated lower"
+msgstr "Нижчий рейтинг"
+
+#: CupSquadTab.cs
+msgid "This can't be changed any more."
+msgstr "Це вже не змінити."
+
+#: CupTournaments.cs
+msgid "Nov/Dec"
+msgstr "лист/груд"
+
+#: CupTournaments.cs
+msgid "Start"
+msgstr "Старт"
+
+#: International.cs
+msgid "Next match"
+msgstr "Наступний матч"
+
+#: International.cs
+msgid "vs"
+msgstr "проти"
+
+#. {0} = place
+#: International.cs
+msgid "World ranking {0}"
+msgstr "Світовий рейтинг {0}"
+
+#: International.cs
+msgid "Your squad"
+msgstr "Ваш склад"
+
+#: International.cs
+msgid "Open squad"
+msgstr "Відкрити склад"
+
+#: International.cs
+msgid "National event"
+msgstr "Турнір збірних"
+
+#: International.cs
+msgid "Next national event"
+msgstr "Наступний турнір збірних"
+
+#: International.cs
+msgid "The dates are set on 1 November."
+msgstr "Дати визначають 1 листопада."
+
+#: International.cs
+msgid "Who takes part"
+msgstr "Хто бере участь"
+
+#: International.cs
+msgid "8 countries, by world ranking"
+msgstr "8 країн, за світовим рейтингом"
+
+#: International.cs
+msgid "The 16 strongest fives"
+msgstr "16 найсильніших п'ятірок"
+
+#: International.cs
+msgid "You coach no country"
+msgstr "Не тренуєте жодну збірну"
+
+#: International.cs
+msgid "Offers arrive by mail before an event"
+msgstr "Пропозиції надходять поштою перед турніром"
+
+#: International.cs
+msgid "Federations can invite you in November for the Nations Masters and in December before a World Cup. You keep your club job."
+msgstr "Федерації можуть запросити вас у листопаді на Майстри націй і в грудні перед Кубком світу. Ваша робота в клубі лишається."
+
+#: International.cs
+msgid "A federation can invite you in December before a World Cup. You keep your club job."
+msgstr "Федерація може запросити вас у грудні перед Кубком світу. Ваша робота в клубі лишається."
+
+#: International.cs
+msgid "National events"
+msgstr "Турніри збірних"
+
+#: International.cs
+msgid "Finished"
+msgstr "Завершені"
+
+#: International.cs
+msgid "Running"
+msgstr "Тривають"
+
+#: International.cs
+msgid "Upcoming"
+msgstr "Майбутні"
+
+#. {0} = one.Year
+#: International.cs
+msgid "Nov/Dec {0}"
+msgstr "лис./груд. {0}"
+
+#: International.cs
+msgid "8 countries   /   Every year"
+msgstr "8 країн   /   Щороку"
+
+#: International.cs
+msgid "16 countries   /   Every two years"
+msgstr "16 країн   /   Кожні два роки"
+
+#. Button, at most 28 letters
+#: International.cs
+msgid "Details"
+msgstr "Подробиці"
+
+#: International.cs
+msgid "Open full ranking"
+msgstr "Відкрити весь рейтинг"
+
+#: International.cs
+msgid "Past World Cup winners"
+msgstr "Переможці Кубків світу"
+
+#: WorldCup.cs
+msgid "World Cup results are missing from this save. The Cup is paused. Restore a career backup with matching results and mail."
+msgstr "У цьому збереженні немає результатів Кубка світу. Кубок на паузі. Відновіть резервну копію кар'єри з відповідними результатами й листами."
+
+#: WorldCup.cs
+msgid "The match could not be played. Try again."
+msgstr "Матч не зіграно. Спробуйте ще раз."
+
+#: WorldCup.cs
+msgid "Something went wrong with today's national match. Press Continue again to go on without it, or restore a backup."
+msgstr "Щось пішло не так із сьогоднішнім матчем збірної. Натисніть «Продовжити» ще раз, щоб іти далі без цього матчу, або відновіть резервну копію."
+
+#. {0} = cup.Year, {1} = CupBook.Following(cup.Event, Today)
+#: WorldCup.cs
+msgid "The {0} Nations Masters will not go ahead. The next one is in {1}."
+msgstr "Майстри націй {0} не відбудуться. Наступні — {1}."
+
+#. {0} = cup.Year, {1} = CupBook.Next(Today)
+#: WorldCup.cs
+msgid "The {0} World Cup will not go ahead. The next one is in {1}."
+msgstr "Кубок світу {0} не відбудеться. Наступний — {1}."
 
 #: PreMatchCard.cs
 msgid "Not scouted"
@@ -8747,6 +11641,14 @@ msgid_plural "{0} more maps are not scouted"
 msgstr[0] "Ще {0} карта не вивчена"
 msgstr[1] "Ще {0} карти не вивчені"
 msgstr[2] "Ще {0} карт не вивчено"
+
+#: Roster.cs
+msgid "In the first team"
+msgstr "В основі"
+
+#: Roster.cs
+msgid "In the academy"
+msgstr "В академії"
 
 #. Explanation
 #: Roster.cs
@@ -8788,6 +11690,12 @@ msgstr "Показати всіх ({0})"
 msgid "A bar that fades out has a start or end that isn't known or was before the career, and a paler bar comes from the monthly line-ups, so it is only right to the month."
 msgstr "Якщо смуга згасає, її початок або кінець невідомий чи був до початку кар'єри. Блідіша смуга походить зі щомісячних складів, тому точна лише до місяця."
 
+#. Explanation
+#. {0} = since
+#: Roster.cs
+msgid "The game doesn't note moves between a team and its academy. Quality notes them from {0} on."
+msgstr "Гра не записує переходи між командою та її академією. Quality записує їх з {0}."
+
 #: Roster.cs
 msgid "From:"
 msgstr "Початок:"
@@ -8820,15 +11728,26 @@ msgstr "щонайменше {0}"
 msgid "In the five: {0}"
 msgstr "У п'ятірці: {0}"
 
-#. {0} = bench
-#: Roster.cs
-msgid "On the bench: {0}"
-msgstr "На лаві запасних: {0}"
-
 #. {0} = unknown
 #: Roster.cs
 msgid "Not known: {0}"
 msgstr "Невідомо: {0}"
+
+#: Roster.cs
+msgid "Came from the first team"
+msgstr "Перехід з основи"
+
+#: Roster.cs
+msgid "Came from the academy"
+msgstr "Перехід з академії"
+
+#: Roster.cs
+msgid "Moved to the first team"
+msgstr "Перехід в основу"
+
+#: Roster.cs
+msgid "Moved to the academy"
+msgstr "Перехід в академію"
 
 #. {0} = club
 #: Roster.cs
@@ -8957,10 +11876,6 @@ msgid "Middle East and North Africa (MENA)"
 msgstr "Близький Схід і Північна Африка (MENA)"
 
 #: ScoutWishes.cs
-msgid "In-game leader"
-msgstr "Капітан (IGL)"
-
-#: ScoutWishes.cs
 msgid "Sniper"
 msgstr "Sniper"
 
@@ -9008,6 +11923,16 @@ msgstr "Ролі. Достатньо однієї з них. Щоб підход
 #: ShopShortcuts.cs
 msgid "Shop"
 msgstr "Магазин"
+
+#. Option in the menu
+#: ShopShortcuts.cs
+msgid "Turn off the shop"
+msgstr "Вимкнути магазин"
+
+#. Explanation under an option
+#: ShopShortcuts.cs
+msgid "Nothing to buy and no requests for gear or a better office. Your gear adds nothing while this is on, but you keep all of it."
+msgstr "Купувати нічого, і ніхто не просить спорядження чи кращий офіс. Поки це ввімкнено, ваше спорядження нічого не додає, але все у вас лишається."
 
 #. Option in the menu
 #: ShopShortcuts.cs
@@ -9089,10 +12014,6 @@ msgstr "Онлайн"
 #: StatFilters.cs
 msgid "Automatic ({0})"
 msgstr "Автоматично ({0})"
-
-#: StatisticsPage.cs TeamPage.cs TrainingPage.cs
-msgid "Overview"
-msgstr "Огляд"
 
 #. Button, at most 28 letters
 #: StatisticsPage.cs
@@ -9584,10 +12505,6 @@ msgstr "Сторінка під «Стратегіями», яка показу�
 #: TacticResults.cs
 msgid "Still counting rounds."
 msgstr "Раунди ще рахуються."
-
-#: TacticResults.cs
-msgid "All maps"
-msgstr "Усі карти"
 
 #. Explanation
 #: TacticResults.cs
@@ -11115,10 +14032,6 @@ msgstr "Навичка"
 #: TrainingPlayers.cs
 msgid "Then"
 msgstr "Тоді"
-
-#: TrainingPlayers.cs
-msgid "Change"
-msgstr "Зміна"
 
 #. Title of a window
 #: Welcome.cs

@@ -246,7 +246,8 @@ internal static partial class PersonCharacter
     private static int MonthsLeft(DataPlayer p) => Math.Max(0, ContractHelper.GetContractMonthsRemaining(p));
 
     /// <summary>Whether the open contract window is an offer to lead the academy team, and the wage for that.</summary>
-    internal static bool IsLeading(string id) => _leading == id && Active && PopupCreator.Instance?._popupContractOffer is { } window && window != null
+    internal static bool IsLeading(string id) => _leading == id && Active && IsWindowOpenFor(id);
+    private static bool IsWindowOpenFor(string id) => PopupCreator.Instance?._popupContractOffer is { } window && window != null
         && window.gameObject.activeInHierarchy && window._user?.Id == id;
     internal static int? LeadWageFor(DataPlayer player) => IsLeading(player.Id) ? LeadWageOf(player) : null;
 
@@ -261,7 +262,8 @@ internal static partial class PersonCharacter
         return HasSeat(academy) ? null : T("The academy team is full.");
     }
 
-    private static bool HasSeat(DataTeam academy) => academy.FullSquad.Count + AiMarketRules.CountPendingIncomingTransfers(academy) < AcademySeats;
+    // The game has the same limit for both of your teams.
+    private static bool HasSeat(DataTeam team) => team.FullSquad.Count + AiMarketRules.CountPendingIncomingTransfers(team) < AcademySeats;
 
     private static bool CanLead(DataPlayer player, out string? talent)
     {
@@ -297,11 +299,20 @@ internal static partial class PersonCharacter
         Messages.Show(text, 20f);
     }
 
-    // The contract page opens the window again after a visit elsewhere. Any other way in is an ordinary offer. First, as that page opens in a hook too.
+    // The contract page opens the window again after a visit elsewhere, when the old one is closed. Any other way in is an ordinary offer.
+    // First, as that page opens in a hook too.
     [HarmonyPriority(Priority.First)]
     private static void OtherOffer(DataUser player)
     {
-        if (!_opening && (_leading != player?.Id || GamePages.Current != Plugin.Id + ".contract")) _leading = null;
+        try
+        {
+            if (!_opening && _leading is { } id && (id != player?.Id || GamePages.Current != Plugin.Id + ".contract" || IsWindowOpenFor(id))) _leading = null;
+        }
+        catch (Exception e)
+        {
+            _leading = null;
+            Plugin.Logger.LogError($"Could not check the academy leader's contract window. {e}");
+        }
     }
 
     private static void FillLead(DataUser user, ref int wage, ref int duration, bool isEmail, bool isAfterTransfer)
@@ -345,6 +356,14 @@ internal static partial class PersonCharacter
 
     // It has an out parameter that the interop may write as ref.
     private static readonly MethodInfo LanHolds = AccessTools.Method(typeof(PlayerSquadCard), nameof(PlayerSquadCard.LanHoldingTheMove));
+    private static bool IsLanHolding(DataTeam team, DataTeam academy) => LanHolds.Invoke(null, new object?[] { team, academy, null }) != null;
+
+    private static void SendDown(DataPlayer player, DataTeam team, DataTeam academy)
+    {
+        team.RemoveUser(player);
+        academy.AddUser(player);
+        DataOffers.MoveSellerSide(player.Id, team.Id, academy.Id);
+    }
 
     /// <summary>
     /// The game drops a contract that would move someone from the main team to the academy, so this one is an ordinary renewal, and here the
@@ -357,10 +376,8 @@ internal static partial class PersonCharacter
         if (player.TeamId == team.Id)
         {
             if (player.PhysicalStatus is { CurrentStatus: PhysicalStatusType.Vacation or PhysicalStatusType.OnEvent } || !HasSeat(academy)
-                || LanHolds.Invoke(null, new object?[] { team, academy, null }) != null) return; // Tried again each day.
-            team.RemoveUser(player);
-            academy.AddUser(player);
-            DataOffers.MoveSellerSide(player.Id, team.Id, academy.Id);
+                || IsLanHolding(team, academy)) return; // Tried again each day.
+            SendDown(player, team, academy);
         }
         if (player.TeamId != academy.Id) return;
         lead.Moved = true;
@@ -477,7 +494,7 @@ internal static partial class PersonCharacter
         && PlusContracts.ClubOf(player.TeamId) == GlobalValues.TeamId && !Hidden(player.Id);
 
     /// <summary>Nothing can be learned about someone neutral, so there the ordinary answers show at once.</summary>
-    private static bool IsAsked(DataPlayer player) => Neutral(player.Id) || Known(player.Id, PersonTrait.Voice) != null;
+    private static bool IsAsked(DataPlayer player) => Neutral(player.Id) || TraitShown(player.Id, PersonTrait.Voice);
 
     private static Role ToAsk(DataPlayer player, string text) => new(text, ButtonColor.Grey, T("Ask"), () => Learn(player.Id, PersonTrait.Voice));
 

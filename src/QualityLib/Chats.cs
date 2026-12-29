@@ -46,6 +46,19 @@ public static class Chats
 
     private static (ChatReply Reply, string Mod) Ask(ChatQuestion question) => Registered.First(rule => rule(question), ChatReply.Leave);
 
+    /// <summary>The question of every open chat that can be answered, as your rule gets it.</summary>
+    public static IEnumerable<ChatQuestion> Waiting => DataTalks.Talks.Snapshot()
+        .Where(talk => talk is { IsEnd: false } && DataTalks.CanBeAnswered(talk))
+        .Select(talk => QuestionIn(talk, out _)).OfType<ChatQuestion>();
+
+    private static ChatQuestion? QuestionIn(DataTalk talk, out TalkMessage last)
+    {
+        last = null!;
+        if (talk.Messages is not { Count: > 0 } messages) return null;
+        last = messages[messages.Count - 1];
+        return last?.Message == null ? null : new ChatQuestion(last.Message.Subject, talk.User, last.DynamicValue);
+    }
+
     /// <summary>Answers every chat that has a rule. Returns true if an answer opened an offer the player has to fill in.</summary>
     internal static bool Settle()
     {
@@ -99,12 +112,10 @@ public static class Chats
     // Look through the follow-ups first. Never agree to something we can't finish, such as a vacation.
     private static (List<ChatMessage> Steps, ChatReply Reply, string Mod)? Plan(DataTalk talk)
     {
-        if (talk.Messages is not { Count: > 0 } messages) return null;
-        var last = messages[messages.Count - 1];
-        if (last.Message == null) return null;
-        var subject = last.Message.Subject;
-        var (reply, mod) = Ask(new(subject, talk.User, last.DynamicValue));
+        if (QuestionIn(talk, out var last) is not { } asked) return null;
+        var (reply, mod) = Ask(asked);
         if (reply == ChatReply.Leave) return null;
+        var subject = asked.Subject;
 
         var type = reply switch
         {
@@ -153,8 +164,9 @@ public static class Chats
             if (messages.Count != count + 1 || messages[count].Message.Id != step.Id) return false;
         }
 
+        var page = ContractForm.Current;
         talk.IsEnd = true; // Applies the outcome, including morale, bookings and changes to contracts.
-        openedOffer = OfferIsOpen();
+        openedOffer = OfferIsOpen(page);
         var subject = plan.Steps[0].Subject;
         var name = Skips.NameOf(talk.User);
         var note = subject switch
@@ -190,12 +202,14 @@ public static class Chats
         Mark("purchasing new peripherals"), Mark("bench sitting"), Mark("fire sale news"), Mark("form surge interest"), Mark("contract expiry interest"),
     };
 
-    private static bool OfferIsOpen()
+    /// <param name="page">The contract form that was behind a page before the answer.</param>
+    private static bool OfferIsOpen(ContractForm? page)
     {
         var popups = PopupCreator.Instance;
         if (popups == null) return false;
         // The form behind a mod's page is switched on too, but no chat opened it.
-        return OfferWindow.Current == null && IsShowing(popups._popupTransferOffer) || IsShowing(popups._popupContractOffer);
+        return OfferWindow.Current == null && IsShowing(popups._popupTransferOffer)
+            || (page == null || ContractForm.Current != page) && IsShowing(popups._popupContractOffer);
 
         static bool IsShowing(UnityEngine.Component popup) => popup != null && popup.gameObject.activeInHierarchy;
     }

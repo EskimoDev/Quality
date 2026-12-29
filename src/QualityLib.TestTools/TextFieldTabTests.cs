@@ -23,6 +23,7 @@ internal static class TextFieldTabTests
     {
         var player = GlobalValues.DataTeam.GetAllPlayers().Snapshot().First(p =>
             p.Contract is { IsContract: true } && !ContractEngine.IsContractOfferBlocked(p));
+        Set(Mod, "OfferPage", false); // The game's own window.
         var creator = PopupCreator.Instance;
         creator.ShowOffer(player);
         var popup = creator._popupContractOffer;

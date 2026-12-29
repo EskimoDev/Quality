@@ -169,7 +169,7 @@ foreach (var player in found)
 
 - The first column starts 10 from the left.
 - A click on a button or tick box in the row doesn't count as a click on the row.
-- `Face` enlarges the photo, because most show people down to the waist. Use `Portrait` where photos of only a head are likely, such as for staff. It shows the whole photo.
+- `Face` enlarges the photo of a player or coach, because it shows them down to the waist. Other staff often only show the head, so their whole photo is shown. `Portrait` shows the whole photo of anyone.
 - The last number of `Face` is how far to the right the right-click works, here also over the name. A left click still goes to the row.
 - An empty `Tick` has a thin edge. With `framed: true` it keeps the edge while it is ticked, for a box that stands alone.
 - `SkillMark` belongs behind the words, so add it first.

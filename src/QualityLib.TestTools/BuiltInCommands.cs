@@ -360,7 +360,7 @@ internal static class BuiltInCommands
             && (next == null || (button != null && CanClick(button))), fallback);
     }
 
-    private static bool CanClick(Button button)
+    internal static bool CanClick(Button button)
     {
         if (!button.gameObject.activeInHierarchy || !button.IsInteractable() || EventSystem.current == null) return false;
         var rect = button.GetComponent<RectTransform>();

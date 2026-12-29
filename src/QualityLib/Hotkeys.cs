@@ -132,6 +132,7 @@ internal static class FramePatch
         Ui.Safely("the skip report", Skips.Tick);
         Ui.Safely("messages", Messages.Tick);
         Ui.Safely("keys", Hotkeys.Tick);
+        Ui.Safely("the shop being off", ShopOff.Tick);
         Ui.Safely("shop locks", ShopLockPatch.Refresh);
         Ui.Safely("shop shortcuts", ShopCart.Tick);
         Ui.Safely("the last matches", RecentMatches.Tick);

@@ -87,6 +87,7 @@ foreach (var season in Seasons.Of(player.Id)) // Newest first
 - Past years are read from disk one at a time, a little in every frame, after something first asks for them. Until `Seasons.AllRead` is true, `Seasons.Years` and the lists can be missing some, so ask again later. The summaries are kept with the career, so this happens once.
 - `Seasons.KnownTournamentName(tournamentId, teamId)` gives the name of an old tournament without opening its year. It is empty if the name isn't known.
 - `Seasons.IsReading` is true while something you asked for is still on its way. Check it after getting your numbers and say so on your page. A [page of your own](#a-page-of-your-own) is drawn again each time another year is there.
+- `Seasons.PrizeMoneyOf(player.Id)` gives a player's prize shares since the career began. `Years` gives exact dollar amounts by tournament end year, and `Total` adds them up. A null amount means coverage is missing or incomplete. `IsReading` says whether more prize data is on its way. Add `DataPlayer.CareerEarnings` to a complete total if you want to include the game's starting figure.
 
 ## Maps, sides and clutches
 
@@ -157,6 +158,7 @@ HomePanels.Add(Id, "Free agents", HomeColumn.Middle, () => enabled.Value, panel 
 - Panels are drawn for each new day, match and signing. Call `HomePanels.Refresh()` when something else changes yours, such as an option.
 - If a panel can change without you noticing, such as after an answer in Talk, pass a function after `draw` that returns a number for what it shows. It is asked each time Home opens. While Home stays open, it is also asked at the end of each day and after a change of a budget or your squads. Another number draws the panels again.
 - `MatchPanels.Add` puts a panel between the two logos in the window before a match. There is room for about five rows. For more, add a `Button` that opens a [window](menu#a-window-of-your-own).
+- While the window shows the odds there is less room, and `MatchPanels.ShowsOdds` is true. The panels are drawn again each time the odds are shown or hidden, so `isShown` and `draw` can run more than once for a window.
 - Panels with a lower `order` come first.
 - If a panel throws, the error is logged and the others are still drawn.
 
@@ -185,6 +187,7 @@ HomePanels.Add(Id, "agents", "Free agents", HomeColumn.Middle, new[] { HomeSize.
 - On an arranged Home the layout says which panels are there, and `isShown` isn't asked. Draw a note if there is nothing to show.
 - A panel added without sizes can be Medium or Large, and scrolls if it is higher.
 - `HomePanels.Arrange` turns the whole thing on, and `HomePanels.Edit` opens the edit mode. Quality calls both, and only one mod can arrange Home. They [may still change](stable#only-there-for-quality).
+- `HomePanels.AddResults(Id, () => results)` puts matches the game doesn't know, each a `HomeResult`, among its recent results. It is asked whenever Home opens, so keep the list ready and only give the last days.
 - In the edit mode a panel that isn't on Home is a small picture, drawn in its smallest size. So `draw` can run for a panel the player doesn't have on Home. It must not change anything.
 
 ```csharp
@@ -302,12 +305,13 @@ GameParts.Fill(Id, GamePart.PlayerStatistics, () => enabled.Value, (part, panel)
 - `GamePart.Training` is the whole Training page, 1617 by 980 from the top left corner, without a margin. It doesn't scroll, and gets smaller if the window has less room. `part.AskedFor` is set while it is drawn if the game has asked for another tab of its page since the last time, the trainer's job or `StaffRole.Analyst` for the maps.
 - `GamePart.PlayerAttributes` fills the empty space below History & Comparison. You have 913 by 233. The game's charts stay on screen. Use `part.Player` for the player on the page. QP Personality can take this space even when it has nothing to show for that player.
 - `GamePart.PlayerContract` fills the empty space below Wage history on the Contract tab, 913 by 233. It works like `PlayerAttributes`.
-- Quality uses the first three from the start. QP Personality can use the last two. If several mods fill the same part, the first one that wants to be shown is, in the order they called `Fill`. Say beside your option which other option may have to be turned off.
+- `GamePart.PlayerContractBeside` fills the empty space right of the Contract box on the same tab. It is 440 wide, from the top of the box's heading to the bottom of the box, and gets smaller if the window has less room. The game's tab stays visible. It is drawn every time the tab opens. `NativeUi.ContractBox` makes a box like the game's Contract box for it, with up to five rows.
+- Quality uses the first three from the start. QP Personality uses `PlayerAttributes` and `PlayerContract`. QP Contracts uses `PlayerContractBeside`, which can show alongside `PlayerContract`. If several mods fill the same part, the first one that wants to be shown is, in the order they called `Fill`.
 - Leave the game's Training page alone during the tutorial, which points at things on it: `() => enabled.Value && !GlobalValues.IsTutorial`.
 - The page keeps its button on the left, its title and the back button. The game's own comes back if `isShown` says false or your code throws.
 - `part.Height` is how high your panel can be. On Statistics that is what fits without scrolling.
 - The game's round dial stays in the top left corner of the player's tab, 456 by 282. Leave that corner empty. `ShowOverview` shows your numbers in it: kills, deaths, damage, KAST and the rating. Call it each time you draw, or the game's own numbers come back. On Statistics it does nothing.
-- It is drawn when the page or tab opens for the first time, for another player, and whenever a [page of your own](#a-page-of-your-own) would be drawn again. If none of that happened, what you drew is still there when the player comes back, and your code doesn't run. Only `GamePart.Training` is drawn each time it opens, because roles, picks and bans change on other pages. So call `part.Refresh()` when something else changes it. That draws only this part again. Call `GameParts.Refresh()` after an option behind `isShown` changes.
+- It is drawn when the page or tab opens for the first time, for another player, and whenever a [page of your own](#a-page-of-your-own) would be drawn again. `Training` and `PlayerContractBeside` are drawn on every opening because their content can change on other pages. The other parts keep what was drawn until something changes. Call `part.Refresh()` to redraw just that part, and `GameParts.Refresh()` after an option behind `isShown` changes.
 - `GamePages.OpenPlayerStatistics(player)` opens a player's page on that tab.
 - In the System style your panel is drawn plain, like everywhere. The dial stays the game's own.
 

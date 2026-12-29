@@ -40,6 +40,7 @@ internal static class PlusRuleTests
     /// <summary>Opens the reply in the game's own window and sends this wage.</summary>
     private static IEnumerable<Wait> ReplyInGamesWindow(PendingOffer reply, int wage)
     {
+        Set(Mod, "OfferPage", false);
         reply.Email.Content.Actions.Confirm();
         yield return Wait.Until(() => Popup.gameObject.activeInHierarchy, "the game's window", 5f);
         Check(GamePages.Current != PageName, "the page opened with QP Contracts off");

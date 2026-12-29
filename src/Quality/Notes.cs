@@ -50,6 +50,9 @@ internal sealed class Notes
     public string ShownMatch { get; set; } = "";
     public double ShownChance { get; set; }
 
+    /// <summary>Who was in which academy or club at the last look, and the moves between the two.</summary>
+    public SquadNotes Squads { get; set; } = new();
+
     /// <summary>Locks, goals, maps and the weekly record of the Training page.</summary>
     public TrainingNotes Training { get; set; } = new();
 }

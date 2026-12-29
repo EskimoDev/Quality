@@ -411,7 +411,9 @@ internal static class MvpEmailTests
     private static IEnumerable<Wait> InPlace(DataMatch final)
     {
         var list = Page.recentMatchesList;
-        var expected = Enumerable.Range(0, Math.Min(20, list.Count)).Select(i => Teams(list[list.Count - 1 - i])).ToList();
+        var listed = Enumerable.Range(0, Math.Min(20, list.Count)).Select(i => list[list.Count - 1 - i]).ToList();
+        var expected = listed.Select(Teams).ToList();
+        var finals = listed.Count(m => m.Type is TypeMatch.FINAL or TypeMatch.UB_GRAND_FINAL && HomeMvp.ResolveBannerMvpId(m) is { Length: > 0 });
         Same(Teams(final), expected[0], "the first result");
         foreach (var size in new[] { HomeSize.Small, HomeSize.Medium, HomeSize.Large })
             Results(size, (box, height) =>
@@ -419,16 +421,17 @@ internal static class MvpEmailTests
                 HomeListTests.ToEnd(box);
                 var (rows, places) = (Parts(box, "Row"), Parts(box, "TallRow"));
                 Same(string.Join("\n", expected), string.Join("\n", rows.Select(Teams)), $"results at {size}");
-                Same(1, places.Length, $"places with an MVP at {size}");
+                Same(finals, places.Length, $"places with an MVP at {size}");
                 Check(rows[0].parent.name == "TallRow", $"the MVP isn't with the final at {size}");
-                Same(1, Texts(box).Count(t => t.StartsWith("MVP")), $"times the MVP is shown at {size}");
-                if (rows.Length > 1) Check(-rows[1].anchoredPosition.y >= places[0].sizeDelta.y - 0.1f, $"the second result covers the MVP at {size}");
+                var lines = rows.Select(r => r.parent.name == "TallRow" ? r.parent.GetComponent<RectTransform>() : r).ToArray();
+                for (var i = 1; i < lines.Length; i++)
+                    Check(-lines[i].anchoredPosition.y >= -lines[i - 1].anchoredPosition.y + lines[i - 1].sizeDelta.y - 0.1f, $"result {i + 1} covers the one above it at {size}");
                 Check(height <= HomePanels.Room(size) + 0.01f, $"the results are {height} high at {size}");
                 return true;
             });
 
         Page.newsMvp.gameObject.SetActive(false); // As on a day without a final.
-        Same(0, Results(HomeSize.Medium, (box, _) => Parts(box, "TallRow").Length), "MVPs without news about a final");
+        Check(Results(HomeSize.Medium, (box, _) => Parts(box, "Row")[0].parent.name == "TallRow"), "the MVP is gone without news about a final");
         yield break;
     }
 
@@ -446,7 +449,7 @@ internal static class MvpEmailTests
                     (player.Nick, tournament.Tier) = (name, tier);
                     looks.Add(Results(size, (box, _) =>
                     {
-                        var place = Parts(box, "TallRow").Single();
+                        var place = Parts(box, "TallRow")[0]; // Other finals of the last days are further down.
                         var (row, words) = (Parts(place, "Row").Single(), string.Join(" | ", Texts(place)));
                         foreach (var text in new[] { player.Nick, $"{total.Rating:0.00}", $"{(double)total.Kills / Math.Max(1, total.Deaths):0.00} K/D", $"{total.Maps} Maps" })
                             Check(words.Contains(text), $"{tier} at {size} has no \"{text}\": {words}");
@@ -485,7 +488,7 @@ internal static class MvpEmailTests
 
         static void Click(string half) => Results(HomeSize.Medium, (box, _) =>
         {
-            Parts(Parts(box, "TallRow").Single(), half).Single().GetComponent<Button>().onClick.Invoke();
+            Parts(Parts(box, "TallRow")[0], half).Single().GetComponent<Button>().onClick.Invoke();
             return true;
         });
     }
@@ -503,7 +506,7 @@ internal static class MvpEmailTests
         finally { stats.Kills = kills; }
         yield break;
 
-        static string Words() => Results(HomeSize.Medium, (box, _) => string.Join(" | ", Texts(Parts(box, "TallRow").Single())));
+        static string Words() => Results(HomeSize.Medium, (box, _) => string.Join(" | ", Texts(Parts(box, "TallRow")[0])));
     }
 
     private static void Letter(string text) =>

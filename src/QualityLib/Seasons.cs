@@ -11,16 +11,21 @@ namespace QualityLib;
 /// <summary>What a player did in one year, in every tournament and in the big ones only, and the teams they played for.</summary>
 public sealed record PlayerSeason(int Year, PlayerStats All, PlayerStats Big, IReadOnlyList<string> Teams);
 
+/// <summary>A player's in-career prize shares by tournament end year, in dollars. Null means that coverage is missing or incomplete.</summary>
+public sealed record PlayerPrizeMoney(IReadOnlyDictionary<int, decimal?> Years, decimal? Total, bool IsReading);
+
 /// <summary>
 /// Every year of a career. The game keeps old tournaments on disk and takes about half a second to open a year, so a summary of each finished
 /// year is made once, a little in every frame, and kept next to the save.
 /// </summary>
 public static class Seasons
 {
+    static Seasons() => GameEvents.TournamentFinished += Finished;
+
     /// <summary>Whether a tournament counts as a big one: tier 1 and Majors.</summary>
     public static bool IsBig(DataTournament tournament) => tournament.Tier is TournamentType.Major or TournamentType.T1;
 
-    /// <summary>Raised when another past year has been read, after someone asked for it.</summary>
+    /// <summary>Raised when another past year has been read or a tournament finishes.</summary>
     internal static event Action? Read;
 
     /// <summary>The years that have been read, newest first. Years still missing are read one at a time, a little in every frame.</summary>
@@ -68,6 +73,27 @@ public static class Seasons
     /// <summary>Every season of a player that has been read, newest first.</summary>
     public static IReadOnlyList<PlayerSeason> Of(string playerId) => Years.Select(y => Of(playerId, y)).Where(s => s != null).ToList()!;
 
+    /// <summary>
+    /// This player's prize shares since the career began. Asks the season reader for missing years. A mod page is drawn again when they arrive.
+    /// </summary>
+    public static PlayerPrizeMoney PrizeMoneyOf(string playerId)
+    {
+        var first = GlobalValues.StartGameDate.Year;
+        var last = ThisYear;
+        Want(from: first, prizes: true);
+        var kept = SeasonArchive.Now;
+        var years = new Dictionary<int, decimal?>();
+        var reading = false;
+        Current();
+        for (var year = first; year <= last; year++)
+        {
+            var prizes = year == last ? _currentPrizes : kept.Years.GetValueOrDefault(year)?.Prizes;
+            years[year] = prizes?.Of(playerId);
+            reading |= prizes == null && year < last && !_failed;
+        }
+        return new(years, years.Values.All(amount => amount.HasValue) ? years.Values.Sum() : null, reading);
+    }
+
     private static (SeasonArchive.Year? Kept, Dictionary<string, PlayerSeason> Players) _past = (null, new());
 
     /// <summary>Identifies a finished year's totals for caching. Null while reading or for the changing current year.</summary>
@@ -85,15 +111,16 @@ public static class Seasons
     private static (long Day, int Career, int Changes, int Watched) _currentFor;
     private static Dictionary<string, PlayerSeason> _current = new();
     private static List<SeasonArchive.Fourth> _currentFourths = new();
+    private static SeasonArchive.Prizes _currentPrizes = new();
 
-    internal static void Forget() => (_past, _currentFor, _current, _currentFourths) = ((null, new()), default, new(), new());
+    internal static void Forget() => (_past, _currentFor, _current, _currentFourths, _currentPrizes) = ((null, new()), default, new(), new(), new());
 
     internal static IEnumerable<DataTournament> CurrentTournaments()
     {
         var today = GlobalValues.CurrentDate;
         var first = new DateTime(today.Year, 1, 1);
         return DataTournaments.GetByDateRange(new(first.Ticks), new(first.AddYears(1).AddTicks(-1).Ticks), null).Snapshot()
-            .Where(t => t.DateEnd.Year == today.Year && t.DateQualification.Ticks <= today.Ticks);
+            .Where(t => t.DateEnd.Year == today.Year && (t.State == TournamentState.Finished || t.DateQualification.Ticks <= today.Ticks));
     }
 
     private static Dictionary<string, PlayerSeason> Current()
@@ -101,13 +128,21 @@ public static class Seasons
         var now = ModPages.Now;
         if (now != _currentFor)
         {
-            var (players, fourths) = (new Sums(), new List<SeasonArchive.Fourth>());
-            foreach (var tournament in CurrentTournaments().OrderBy(t => t.DateEnd.Ticks))
+            try
             {
-                players.Add(tournament);
-                if (SeasonArchive.Fourth.Of(tournament) is { } fourth) fourths.Add(fourth);
+                var (players, fourths) = (new Sums(), new List<SeasonArchive.Fourth>());
+                foreach (var tournament in CurrentTournaments().OrderBy(t => t.DateEnd.Ticks))
+                {
+                    players.Add(tournament);
+                    if (tournament.PlayersStats is { Count: > 0 } && SeasonArchive.Fourth.Of(tournament) is { } fourth) fourths.Add(fourth);
+                }
+                (_currentFor, _current, _currentFourths, _currentPrizes) = (now, players.Of(ThisYear), fourths, players.Prizes);
             }
-            (_currentFor, _current, _currentFourths) = (now, players.Of(ThisYear), fourths);
+            catch (Exception e)
+            {
+                (_currentFor, _current, _currentFourths, _currentPrizes) = (now, new(), new(), new() { Missing = true });
+                Plugin.Logger.LogError($"The current season could not be read: {e}");
+            }
         }
         return _current;
     }
@@ -126,32 +161,49 @@ public static class Seasons
     private sealed class Sums
     {
         private readonly Dictionary<string, (PlayerStats All, PlayerStats Big, List<string> Teams)> _players = new();
+        internal readonly SeasonArchive.Prizes Prizes = new();
 
-        internal void Add(DataTournament tournament)
+        internal void Add(DataTournament tournament, bool keepStats = true)
         {
+            var prizes = Prizes.For(tournament);
+            if (!keepStats && prizes.Count == 0) return;
             var big = IsBig(tournament);
-            foreach (var player in tournament.PlayersStats)
+            if (tournament.PlayersStats is not { } parts)
             {
+                Prizes.Missing |= prizes.Count > 0;
+                return;
+            }
+            foreach (var player in parts)
+            {
+                // A team that forfeited everything has records without maps: its prize is nobody's share, not missing data.
+                if (player.Value?.TeamId is { } entered && prizes.TryGetValue(entered, out var paid)) prizes[entered] = (paid.Money, true);
                 if (player.Value?.Stats is not { MapPlayed: > 0 } total) continue;
+                var teamId = player.Value.TeamId;
+                if (string.IsNullOrEmpty(teamId)) Prizes.Missing |= prizes.Count > 0;
+                else if (prizes.TryGetValue(teamId, out var prize)) Prizes.Fifths[player.Key] = Prizes.Fifths.GetValueOrDefault(player.Key) + prize.Money;
+
+                if (!keepStats) continue;
                 var stats = PlayerStats.Of(total, player.Key);
                 var sum = _players.GetValueOrDefault(player.Key);
                 var teams = sum.Teams ?? new();
-                if (!string.IsNullOrEmpty(player.Value.TeamId))
+                if (!string.IsNullOrEmpty(teamId))
                 {
-                    teams.Remove(player.Value.TeamId);
-                    teams.Add(player.Value.TeamId);
+                    teams.Remove(teamId);
+                    teams.Add(teamId);
                 }
                 _players[player.Key] = (sum.All + stats, big ? sum.Big + stats : sum.Big, teams);
             }
+            Prizes.Missing |= prizes.Values.Any(prize => !prize.HasPlayers);
         }
 
         internal Dictionary<string, PlayerSeason> Of(int year) => _players.ToDictionary(p => p.Key, p => new PlayerSeason(year, p.Value.All, p.Value.Big, p.Value.Teams));
     }
 
-    private static bool _wanted, _lineUpsWanted, _fourthsWanted, _failed;
+    private static bool _wanted, _lineUpsWanted, _fourthsWanted, _prizesWanted, _failed;
     private static int _wantedIn = -1;
     private static int _from = int.MaxValue; // The oldest year anyone has asked for.
     private static IEnumerator<bool>? _reading;
+    private static int _readingYear;
     private static int _rest;
 
     // Tournaments that had begun in this year and ended early in the next. They are found while that one is open.
@@ -161,7 +213,8 @@ public static class Seasons
     /// <param name="lineUps">Also for the line-ups in years that were read before those were kept.</param>
     /// <param name="fourths">The same for fourth places.</param>
     /// <param name="from">The oldest year that is needed. Opening a year holds up the game for a moment, so don't ask for all of them without a page that says so.</param>
-    internal static void Want(bool lineUps = false, bool fourths = false, int from = 0)
+    /// <param name="prizes">The same for prize shares.</param>
+    internal static void Want(bool lineUps = false, bool fourths = false, int from = 0, bool prizes = false)
     {
         ForgetOtherCareer();
         if (_failed) return;
@@ -169,12 +222,31 @@ public static class Seasons
         _from = Math.Min(_from, from);
         _lineUpsWanted |= lineUps;
         _fourthsWanted |= fourths;
+        _prizesWanted |= prizes;
     }
 
     private static void ForgetOtherCareer()
     {
         if (_wantedIn == GameEvents.Career) return;
-        (_wantedIn, _wanted, _from, _lineUpsWanted, _fourthsWanted, _failed, _reading, _late) = (GameEvents.Career, false, int.MaxValue, false, false, false, null, default);
+        (_wantedIn, _wanted, _from, _lineUpsWanted, _fourthsWanted, _prizesWanted, _failed, _reading, _late) =
+            (GameEvents.Career, false, int.MaxValue, false, false, false, false, null, default);
+    }
+
+    private static void Finished(DataTournament tournament)
+    {
+        var year = tournament.DateEnd.Year;
+        if (year == ThisYear) _currentFor = default;
+        else
+        {
+            // A past year's end date can pass before the game finishes the event.
+            if (_readingYear == year) _reading = null;
+            if (SeasonArchive.Now.Years.GetValueOrDefault(year) is { Prizes: { } } kept)
+            {
+                kept.Prizes = null;
+                SeasonArchive.Changed();
+            }
+        }
+        Read?.Invoke();
     }
 
     /// <summary>Watched maps were found that change ratings since this year, so those years are read again when a page asks for them.</summary>
@@ -189,8 +261,10 @@ public static class Seasons
     private static int? Next()
     {
         var kept = SeasonArchive.Now;
-        for (var year = ThisYear - 1; year >= _from && (kept.First == 0 || year >= kept.First); year--)
-            if (!kept.Years.TryGetValue(year, out var known) || _lineUpsWanted && known.LineUps == null || _fourthsWanted && known.Fourths == null) return year;
+        var first = _prizesWanted ? Math.Min(kept.First, GlobalValues.StartGameDate.Year) : kept.First;
+        for (var year = ThisYear - 1; year >= _from && year >= first; year--)
+            if (!kept.Years.TryGetValue(year, out var known) || _lineUpsWanted && known.LineUps == null || _fourthsWanted && known.Fourths == null
+                || _prizesWanted && year >= GlobalValues.StartGameDate.Year && known.Prizes == null) return year;
         return null;
     }
 
@@ -202,9 +276,9 @@ public static class Seasons
         if (!GameEvents.IsCareerOpen || !_wanted || CalendarController.Instance is not { IsDayInProgress: false }) return;
         if (_reading == null)
         {
-            if (Next() is not { } year) { (_wanted, _from, _lineUpsWanted, _fourthsWanted, _late) = (false, int.MaxValue, false, false, default); return; }
+            if (Next() is not { } year) { (_wanted, _from, _lineUpsWanted, _fourthsWanted, _prizesWanted, _late) = (false, int.MaxValue, false, false, false, default); return; }
             if (++_rest < rest) return; // Opening the next year holds up a frame, so the game gets a few to itself first.
-            (_rest, _reading) = (0, ReadYear(year));
+            (_rest, _reading, _readingYear) = (0, ReadYear(year), year);
         }
         try
         {
@@ -230,29 +304,40 @@ public static class Seasons
     {
         var kept = SeasonArchive.Now;
         DateTime first = new(year, 1, 1), last = new(year, 12, 31);
-        var late = _late.Year == year ? _late.Tournaments : Ratings.Tournaments(last.AddDays(1), last).ToList();
-        yield return true;
+        var known = kept.Years.GetValueOrDefault(year);
+        var late = new List<DataTournament>();
+        if (known == null)
+        {
+            late = _late.Year == year ? _late.Tournaments : Ratings.Tournaments(last.AddDays(1), last).ToList();
+            yield return true;
+        }
         var ended = DataTournaments.GetByDateRange(new(first.Ticks), new(last.AddDays(1).AddTicks(-1).Ticks), null).Snapshot();
         _late = (year - 1, ended.Where(t => Ratings.HadBegun(t, first.AddDays(-1))).ToList());
         yield return true;
 
-        var known = kept.Years.GetValueOrDefault(year);
-        var tournaments = ended.Concat(late).Where(t => t.PlayersStats.Count > 0).OrderBy(t => t.DateEnd.Ticks).ToList();
-        if (tournaments.Count == 0 && known == null && year < GlobalValues.StartGameDate.Year)
+        var tournaments = ended.Concat(late).OrderBy(t => t.DateEnd.Ticks).ToList();
+        if (known == null && year < GlobalValues.StartGameDate.Year && !tournaments.Any(t => t.PlayersStats is { Count: > 0 }))
         {
             // Careers have no tournaments from before their first year.
             kept.First = year + 1;
             yield break;
         }
 
-        var (players, lineUps, fourths) = (new Sums(), new LineUpArchive(), new List<SeasonArchive.Fourth>());
+        var players = known?.Prizes == null ? new Sums() : null;
+        if (players != null && ended.Count == 0 && (known?.Players.Count > 0 || kept.Finishes.Values.Any(f => f.End.Year == year)))
+            players.Prizes.Missing = true;
+        var lineUps = known?.LineUps == null ? new LineUpArchive() : null;
+        var fourths = known?.Fourths == null ? new List<SeasonArchive.Fourth>() : null;
         foreach (var tournament in tournaments)
         {
             if (tournament.DateEnd.Year == year)
             {
-                if (known == null) players.Add(tournament);
-                lineUps.Add(tournament);
-                if (SeasonArchive.Fourth.Of(tournament) is { } fourth) fourths.Add(fourth);
+                players?.Add(tournament, keepStats: known == null);
+                if (tournament.PlayersStats is { Count: > 0 })
+                {
+                    lineUps?.Add(tournament);
+                    if (fourths != null && SeasonArchive.Fourth.Of(tournament) is { } fourth) fourths.Add(fourth);
+                }
             }
             yield return true;
         }
@@ -261,13 +346,14 @@ public static class Seasons
             var points = new RankingArchive(year);
             foreach (var tournament in tournaments.OrderBy(t => t.DateStart.Ticks))
             {
-                points.Add(tournament);
+                if (tournament.PlayersStats is { Count: > 0 }) points.Add(tournament);
                 yield return true;
             }
-            known = kept.Add(year, players.Of(year), points.Pack());
+            known = kept.Add(year, players!.Of(year), points.Pack());
         }
-        lineUps.Pack(known);
-        known.Fourths = fourths;
+        lineUps?.Pack(known);
+        known.Fourths ??= fourths;
+        known.Prizes ??= players?.Prizes;
     }
 }
 
@@ -289,11 +375,45 @@ internal sealed class SeasonArchive : CareerFile
         public Dictionary<string, string>? LineUps;
         /// <summary>Null for a year that was read before these were kept.</summary>
         public List<Fourth>? Fourths;
+        /// <summary>Null for a year that was read before prize shares were kept.</summary>
+        public Prizes? Prizes;
 
         internal PlayerSeason Unpack(int year, string line)
         {
             var parts = line.Split('|');
             return new(year, PlayerStats.Unpack(parts[0]), PlayerStats.Unpack(parts[1]), parts[2] == "" ? Array.Empty<string>() : parts[2].Split(',').Select(i => Teams[int.Parse(i, CultureInfo.InvariantCulture)]).ToList());
+        }
+    }
+
+    public sealed class Prizes
+    {
+        // Five times the dollar amount, so all fifths survive until the UI formats a total.
+        public Dictionary<string, long> Fifths = new();
+        public bool Missing;
+        public bool Unsettled;
+
+        internal decimal? Of(string playerId) => Missing ? null : Fifths.GetValueOrDefault(playerId) / 5m;
+
+        internal Dictionary<string, (long Money, bool HasPlayers)> For(DataTournament tournament)
+        {
+            var prizes = new Dictionary<string, (long Money, bool HasPlayers)>();
+            if (tournament.State != TournamentState.Finished)
+            {
+                Unsettled = true;
+                return prizes;
+            }
+            if (tournament.FinalList is not { Count: > 0 } finals)
+            {
+                Missing |= tournament.PrizeFund > 0;
+                return prizes;
+            }
+            foreach (var row in finals)
+            {
+                if (row is not { Money: > 0 }) continue;
+                if (string.IsNullOrEmpty(row.TeamId)) Missing = true;
+                else prizes[row.TeamId] = (prizes.GetValueOrDefault(row.TeamId).Money + row.Money, false);
+            }
+            return prizes;
         }
     }
 
@@ -385,6 +505,9 @@ internal sealed class SeasonArchive : CareerFile
                     Career._changed = true;
                 }
                 Career._value.Forget(Seasons.ThisYear);
+                // An event that was still running could have finished with Quality disabled, and a gap may have been temporary.
+                foreach (var year in Career._value.Years.Values)
+                    if (year.Prizes is { Unsettled: true } or { Missing: true }) year.Prizes = null;
             }
             return Career._value!;
         }

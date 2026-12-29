@@ -124,6 +124,7 @@ internal static class PersonOfferTests
         var id = player.Id;
         DataSavedUsers.Toggle(player);
         PlusPlaceTests.Days(30);
+        DataStandings.Ledger.Matches.Clear(); // A friend from the career's own results would take one of the four rows.
         Enable();
         PlusPlaceTests.Days(2);
         DataSavedUsers.Toggle(player);
@@ -133,16 +134,12 @@ internal static class PersonOfferTests
         SaveNow();
         foreach (var wait in Load(SlotController.CurrentSlot)) yield return wait;
         PlusPlaceTests.Days(14);
-        GamePages.OpenPlayer(DataPlayers.Get(id));
-        yield return Wait.Until(() => PlayerStatisticsTabTests.Window?._player?.Id == id, "watched player", 10f);
-        var view = PlayerStatisticsTabTests.Window;
-        view._attributesButton.GetComponentInChildren<UnityEngine.UI.Button>(true).onClick.Invoke();
-        int Count(string text) => view._attributes.GetComponentsInChildren<TMPro.TMP_Text>()
-            .Count(t => t.text.Contains(text) && GamePartsTests.IsSeen(t));
-        yield return Wait.Until(() => Count("not known yet") == 4, "too early on day 29", 5f);
+        foreach (var wait in PersonWordsTests.Page(DataPlayers.Get(id))) yield return wait;
+        int Count(string text) => PersonWordsTests.Words().Count(t => t.text.Contains(text) && GamePartsTests.IsSeen(t));
+        yield return Wait.Until(() => Count(": not known yet") == 4, "too early on day 29", 5f);
         PlusPlaceTests.Days(1);
         yield return Wait.Until(() => Count("Known since") == 2, "length and terms on day 30", 5f);
-        Same(2, Count("not known yet"), "other traits");
+        Same(2, Count(": not known yet"), "other traits");
     }
 
     private static IEnumerable<Wait> Switches()
@@ -170,6 +167,7 @@ internal static class PersonOfferTests
 
     private static IEnumerable<Wait> Window(bool hide)
     {
+        Set(Mod, "OfferPage", false); // The game's own window.
         Enable();
         var player = PlusOfferTests.Renewing();
         Character(player, 0, 1);
@@ -181,9 +179,15 @@ internal static class PersonOfferTests
         popup._durationTxt.text = "12";
         yield return Wait.Pause(.3f);
         var line = popup.GetComponentsInChildren<TMPro.TMP_Text>().FirstOrDefault(t => t.text.Contains("24 months or more"));
+        var shown = line?.text;
         if (line != null && hide) line.text = ""; // As when the game's advice replaces it before Send.
         if (!hide && line != null) Check(line.text.Contains("+") && !line.isTextOverflowing, "extra isn't visible");
         popup.CreateOffer();
+        if (line != null && hide) // The line may be in the title, which the game doesn't fill again.
+        {
+            line.text = shown;
+            Ask("PersonCharacter", "ClearTalk");
+        }
         var sent = DataOffers.ContractOffers.Snapshot().Single(o => o.UserId == player.Id && o._isActiveNegolations);
         if (line == null || hide) PlusOfferTests.Near(1, PlusOfferTests.Share(sent), "silent change");
         else Same((int)Math.Round(basis * 1.1 / 100) * 100,

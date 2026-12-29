@@ -119,6 +119,8 @@ internal static class DayCheckPatch
 
         Skips.AboutToAnswer();
         var openedOffer = false;
+        // Before anything answers: the shop can have been turned off in this same frame.
+        Run("the shop being off", ShopOff.Drop);
         Run("chats", () => openedOffer = Chats.Settle());
         Run("invitations", Invitations.Settle);
         Run("offers", Offers.Settle);

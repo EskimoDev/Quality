@@ -314,6 +314,7 @@ internal static class PlusOfferTests
 
     private static IEnumerable<Wait> GamesWindow()
     {
+        Set(Mod, "OfferPage", false); // With it on, ContractPageTests has the page.
         PopupCreator.Instance.ShowOffer(Renewing());
         yield return Wait.Pause(0.5f);
         IsGames("with Quality Plus off");

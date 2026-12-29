@@ -19,9 +19,13 @@ internal sealed class Cheats
 
     private static readonly int[] Amounts = { 100_000, 1_000_000, 10_000_000, 100_000_000 };
 
-    private static ConfigEntry<bool> _on = null!, _offers = null!, _loyal = null!;
+    private static ConfigEntry<bool> _on = null!, _offers = null!, _loyal = null!, _partners = null!, _rivals = null!, _neutral = null!;
+    internal static bool Enabled => _on.Value;
     internal static bool AreOffersAccepted => _on.Value && _offers.Value;
     internal static bool Loyal => _on.Value && _loyal.Value;
+    internal static bool Partners => _on.Value && _partners.Value;
+    internal static bool Rivals => _on.Value && _rivals.Value;
+    internal static bool SetsNeutral => _on.Value && _neutral.Value;
 
     private readonly ConfigEntry<bool> _mode, _inviteMain, _inviteAcademy, _together, _anyAge, _sponsors, _injuries, _morale, _scouted, _free, _unlocked, _form, _fit, _cohesion;
     private readonly ConfigEntry<int> _pointsMain, _pointsAcademy, _skipDays;
@@ -57,6 +61,9 @@ internal sealed class Cheats
         _fit = file.Bind(s, "FitnessHeld", false, "Keeps everyone at your club fit and available.");
         _cohesion = file.Bind(s, "FullCohesion", false, "Your players understand each other perfectly.");
         _loyal = file.Bind(s, "LoyalPlayers", false, "Your players never ask to leave, for more playing time or for a higher wage.");
+        _partners = file.Bind(s, "ChoosePartners", false, "Name, change or remove a player's partner on their page. Needs QP Personality.");
+        _rivals = file.Bind(s, "ChooseRivals", false, "Name or remove a rival on a player's page. Needs Rivalries.");
+        _neutral = file.Bind(s, "SetNeutral", false, "Adds Set to neutral to the player page. Needs QP Personality.");
         _scouted = file.Bind(s, "FullyScouted", false, "Shows every skill of every player.");
         _free = file.Bind(s, "FreeShop", false, "Basecamps and everything else in the shop are free.");
         _unlocked = file.Bind(s, "ShopUnlocked", false, "Every item in the shop can be bought.");
@@ -93,6 +100,7 @@ internal sealed class Cheats
         file.SettingChanged += (_, _) => StartWanted();
         StartWanted();
         foreach (var held in new[] { _on, _morale, _form, _fit }) held.SettingChanged += (_, _) => KeepCondition();
+        foreach (var link in new[] { _on, _partners, _rivals, _neutral }) link.SettingChanged += (_, _) => PersonTab.Redraw(); // The links on the player page.
         DayAdvance.KeepSkipping += KeepSkipping;
     }
 
@@ -151,6 +159,25 @@ internal sealed class Cheats
         Hotkeys.Register(Plugin.Id, _key, () => { if (ModMenu.IsOpen) ModMenu.Close(); else ModMenu.Open(page); }, () => InCheatMode);
     }
 
+    private static void ChooseCountry()
+    {
+        if (!Enabled || WorldCup.Current is not { Open: true, Provisional.Count: > 0 } cup || WorldCup.Today >= cup.Lock)
+        {
+            Messages.Show(WorldCup.Masters.Value ? T("Choose a country for the World Cup in December or on 1 January, or for the Nations Masters from 1 November until its squads lock.")
+                : T("Choose a country in December or on 1 January with the World Cup on."));
+            return;
+        }
+        var window = ModMenu.Window(Plugin.Id, cup.IsMasters ? T("Choose a country for the Nations Masters") : T("Choose a country"));
+        foreach (var team in cup.Provisional)
+            window.Button(CupPage.NameOf(team.Country), T("Coach"), () =>
+            {
+                if (WorldCup.Book?.Current != cup || !WorldCup.Choose(team.Country)) return;
+                ModMenu.Close();
+                Messages.Show(T($"You coach {CupPage.NameOf(team.Country)}"));
+            });
+        ModMenu.Open(window);
+    }
+
     private void AddRows(MenuPage cheats) => cheats
         .Toggle(T("Cheats"), _on, T("Money, skill, morale and fitness changes are saved in your career and can't be undone."))
         .Group(() => _on.Value, page => page
@@ -161,6 +188,7 @@ internal sealed class Cheats
             .Header(T("Matches"))
             .EnumChoice(T("Main team matches"), _matchesMain, Outcome, T("Works for skipped and watched matches."))
             .EnumChoice(T("Academy matches"), _matchesAcademy, Outcome, T("Works for skipped and watched matches."))
+            .Button(T("World Cup"), T("Choose a country"), ChooseCountry, T("Choose from the provisional field before the squads lock. The Nations Masters counts too."))
             .Header(T("Deals"))
             .Toggle(T("Academy at any age"), _anyAge, T("Move or sign older players for your academy. You still need room and a deal they accept."))
             .Toggle(T("Offers always accepted"), _offers, T("Transfers, loans, contracts and the price you ask when selling. Players who have just moved or agreed to join someone else still refuse."))
@@ -176,6 +204,9 @@ internal sealed class Cheats
             .Toggle(T("Full fitness"), _fit, T("Everyone is fit every day. Anyone injured, on holiday or at an event comes straight back."))
             .Toggle(T("Full language cohesion"), _cohesion, T("Players understand each other perfectly, wherever they are from."))
             .Toggle(T("Loyal players"), _loyal, T("Nobody asks to leave, for more playing time or for a higher wage."))
+            .Toggle(T("Choose partners"), _partners, T("Name, change or remove a player's partner on their page. Needs QP Personality."))
+            .Toggle(T("Choose rivals"), _rivals, T("Name or remove a rival on a player's page. Needs Rivalries."))
+            .Toggle(T("Set players to neutral"), _neutral, T("Adds Set to neutral to the player page. The ordinary rules then apply to that player. Needs QP Personality."))
             .Header(T("Longer skips"))
             .Slider(T("Longest skip"), _skipDays, 7, 365, days => days == 7 ? T("7 days (normal)") : T(days, "1 day", $"{days} days"), T("Skips still stop for anything you have to answer."))
             .Text(T("Skip to date"), _skipTo, T("Year-month-day, such as 2026-08-31. Leave empty to turn off."))

@@ -50,11 +50,11 @@ A mode sets many options at once. You see every change in a list first, and noth
 
 ## Quality Plus
 
-Quality Plus has its own entry on the left. Turn it on under **Settings**, then choose **QP Contracts**, **QP Personality** or both. All three start off. A part works while its own switch and **Quality Plus** are both on. In a career, a switch asks first if it starts or stops a part, so you are warned once, whichever you switch first. The mode **Off** asks the same way. Other modes leave it alone. Share codes leave it out.
+Quality Plus has its own entry on the left. Turn it on under **Settings**, then choose any of **QP Contracts**, **QP Personality** and the **Counter-Strike World Cup** with its yearly **Nations Masters**. All start off. See [World Cup and Nations Masters](#world-cup-and-nations-masters) for those two. A part works while its own switch and **Quality Plus** are both on. In a career, a switch asks first if it starts or stops a part, so you are warned once, whichever you switch first. The mode **Off** asks the same way. Other modes leave it alone. Share codes leave it out.
 
 Your settings count for every career, but each career asks you once whether to use Quality Plus there. Nothing of it acts before you press **Use it here**.
 
-- The question comes on Home when you open the career, while Quality Plus and at least one of its two parts are on. No day passes while it is open. If you close it without an answer, everything rests, and it comes back the next time you open the career.
+- The question comes on Home when you open the career, while Quality Plus and at least one of its parts are on. No day passes while it is open. If you close it without an answer, everything rests, and it comes back the next time you open the career.
 - If you switch Quality Plus or a part on in the settings while a career is open, and confirm it, that is the yes for this career. A mode or **Undo** never answers for you.
 - **In this career**, under **Settings**, shows your answer and changes it. **Reset page** leaves it alone.
 - A copy of a save in another slot asks again, and the original keeps its answer. So does a career that the cloud puts in another slot. If a copy takes the place of the original in the same slot, for example on another computer, the game can't tell them apart, and the answer comes along.
@@ -62,7 +62,7 @@ Your settings count for every career, but each career asks you once whether to u
 - A career with terms or characters from an older version asks too. They rest until you say yes. An open release clause bid waits for your answer too. With **QP Contracts** on, **Not here** returns the bid or your own offer to ordinary talks.
 - If the career has running payment plans, the question says what you still owe. Without a yes nothing is paid, and the days a payment is late stand still. After a yes, even years later, the plan goes on with the next 25th. Late payments are tried again from the next day. You can't confirm a bid for a core with a plan until you say yes.
 
-With **QP Contracts** on, contract talks with a player open on a full page instead of in the game's small window: after a club agrees to your bid, for a free agent, for a renewal, and for your reply to a counter-offer. Staff keep the game's window. The page shows the player, your offer, what it changes and what the player thinks of it.
+With **QP Contracts** on, contract talks with a player open on a full page instead of in the game's small window: after a club agrees to your bid, for a free agent, for a renewal, and for your reply to a counter-offer. Staff keep the game's window. The page shows the player, your offer, what it changes and what the player thinks of it. [Offers on their own page](#offers-on-their-own-page) also opens the page with QP Contracts off. QP Personality can still show what a player says about the length and wage.
 
 Two bonuses can lower the wage a player asks for. Each has a switch on the same page, and both start off. That switch only decides whether new offers can have the bonus. What is already offered or agreed stays, and is paid.
 
@@ -128,25 +128,160 @@ Three more switches on that page give players a will of their own. All start off
 
 **Agreed terms** is a page with everything you agreed on with your players, those at the academy and those you borrowed. Open it with the button on Squad, with a right-click on a player who has terms, or from the message after a skip stops for one of them.
 
+The Contract tab of a player's page shows your player's most pressing terms in a box right of the game's Contract box, and **All terms** opens this page for them. For another club's player it shows the release clause, if they have one.
+
 - **Needs attention** shows up to three players. Late payments, warnings about a promised place and bids that met a release clause come first, in red. Then come options to buy whose letter is there and clubs that ask for an option, by date, and last a clause below market value that rivals can use now.
 - **Coming up** lists the next dates, including the next payment, the title bonuses for the next tournament of yours that pays any, and the operating budget. **Squad** has everyone else with terms.
 - Click a player to see their terms on the right. A red notice tells you if a payment is late. The button by the player lets you settle a promise, open an email, decide on a loan or offer a new contract.
 - Terms of a part you switched off rest. The page says which ones.
 
+While **QP Contracts** is on, a few more things are shown:
+
+- **World ranking:** the page for a sale or a loan of your player ends **What changes** with your place and points if they go or stay, the same numbers as in the game's warning about your ranking core. **Agreed terms** adds **World ranking if they go** while a club has a bid that met their release clause.
+- **Payment plans a month:** with a plan running or coming with the offer, the page for a contract offer shows what all plans take a month, now and with this contract. The page of a bid with a plan says what that would be and the most you can pay.
+- **Promised places on Squad:** with **Promised places** on, each card of a player with a promise says how many of the maps they played, or how many they are short.
+- **Core reminder** is a switch of its own and starts off. Your scout writes when contracts that end within 6 months would leave fewer than three of your ranking core, and again 1 month before. A player with an agreed new contract doesn't count. It stops no skip.
+
 If you switch off **QP Contracts** or **Quality Plus**, all terms rest. Titles won meanwhile are never paid, but a signing bonus you still owe is paid once both are on again. An option to buy can end meanwhile, see above. In open talks, the wage a player named goes back to the one without terms.
 
 The terms are kept in a separate file. You can keep playing and saving with Quality Plus off or Quality removed. When you switch it back on, it checks which contracts still match. Late deals and moves to or from your academy keep their terms. A message tells you when terms end for a reason that wasn't yours. A newer file waits for a newer Quality, and a damaged one is left alone. While the career has a payment plan, also on a bid that is still out, a Quality older than 0.21.0 can't read the file, so the contract terms rest there until you are back on 0.21.0 or newer.
+
+### World Cup and Nations Masters
+
+Your club plays all year. These two championships are for **national teams**: five players from one country. You can coach a country while you keep your club job. There is no pay and no prize money, and players stay at their clubs.
+
+| | World Cup | Nations Masters |
+|---|---|---|
+| How often | Every two years, first in 2028 | Every year |
+| When | 2 to 8 January | Three days in late November or early December |
+| Countries | The 16 with the strongest fives | The best eight of the national ranking |
+| Format | Four groups, then quarter-finals to final | Quarter-finals to final |
+
+**To switch them on,** open **Settings**, **Quality**, **Quality Plus** and turn on **Quality Plus** under its **Settings**. Then, on the page **QP World Cup**, turn on **Counter-Strike World Cup**. **Nations Masters** is a second switch on that page and needs the first. All are off at the start. For a World Cup, switch it on before 2 January of its year.
+
+#### A career with a national job
+
+1. **The offer.** A federation writes to you, in December before a World Cup or from 1 November for a Nations Masters. It is often your club's country. The letter shows the likely five and your target.
+2. **Your answer.** Press **Accept** or **Decline** in the letter, on **International** or on **Match day**. Declining costs nothing. The offer ends when the squads are chosen. **A skip doesn't stop for the offer.**
+3. **The squad.** The game picks it, not you: the country's strongest five.
+4. **Match days.** **Continue** says **Play match**. Watch and coach the match, or calculate the result.
+5. **The end.** Meet your target and the country can ask you back for the next event.
+
+The target goes by your country's seed. The four best seeds have to reach the semi-finals. At the World Cup, seeds 5 to 8 have to reach the quarter-finals and the others have to win a group match. At the Nations Masters, the others have to win a map.
+
+With **Cheats** on, **World Cup** on the Cheats page lets you choose a country from the provisional field instead.
+
+#### Squads
+
+Each country takes its strongest five by the game's ratings. At most three can come from one club, counting its academy with it. Free agents can play. Retired, injured and ill players stay out. After the squads are chosen, nothing changes them until the event is over, not even a transfer or an injury. If fewer than 16 countries can field five, the World Cup is cancelled. The Nations Masters needs eight.
+
+With **QP Personality** and **Rivalries** on, squads keep rivals apart and favour a best-friend pair when two fives are equally strong. Best friends in a five also help each other in calculated matches. With QP Personality on, a few players decline the Nations Masters. Their answer stays the same for that edition, and the squad page only says they don't want to play this time. Every fit player is willing to play in the World Cup.
+
+#### World Cup
+
+The squads are chosen at the start of 2 January and the groups are drawn. On 2, 3 and 4 January, each country plays the other three of its group, on one map each. The top two go through. Ties go by wins against the others tied, then round difference, rounds won and seed. After a day off on the 5th, the quarter-finals, semi-finals and final are best of three on 6, 7 and 8 January.
+
+The first Cup is in 2028, then every two years. If it was off on 2 January, you get the next one. If any club tournament in the game, yours or not, needs one of the days from 2 to 8 January, even for registration or qualifying, that year's Cup is cancelled.
+
+#### Nations Masters
+
+- The dates are set on 1 November: the first three days without a club tournament, starting from 21 November to 8 December. If there are none, one news item says so and the next one is a year later. If you switch it on after its squads have locked, it also starts a year later.
+- The best eight countries of the ranking that can field five get in. Before any country has points, the strongest eight do. The squads lock the day before the first match.
+- Quarter-finals, semi-finals and final are best of three, one round a day.
+- If you switch it off while one is on or being prepared, a question warns you first. Then it rests. Switch it on again before its last day is over, or it is cancelled without a letter. If it is off on the day the squads lock, it is cancelled too.
+
+#### The national ranking
+
+Results earn a country points, and those decide the seeds of the next draw. It is separate from the ranking of the clubs. A result counts in full for two years, then less each day until it is gone four years after that. A Nations Masters result counts half as much.
+
+#### International
+
+With national events on in this career, open **International** just below **Tournaments** under **Competition**. The event links on **Home**, **Details** on **Tournaments** and the button in each federation email take you there too.
+
+- Without a coaching job, you can see the next event and who would qualify today. When an offer arrives, you can **Accept** or **Decline** here, even if you deleted the email.
+- With a job, **Open squad** shows your five and the other candidates. After the draw you can see your next opponent. Open **Match day** to set your plan. On the day itself you can **Watch and coach** or **Calculate the result** right here.
+- The short world ranking includes your country even if it falls outside the top seven. Click the latest World Cup winner to see that Cup, or **Open full ranking** for all past winners and your record.
+- Under **National events**, choose **Details** for the event's tabs. The back arrow returns to International.
+
+Both events are in the list on **Tournaments**, with their dates and whether they are finished, on or still to come. The calendar beside the list marks their days. The list follows the year shown on the calendar. In December the list also shows the next World Cup once preparations begin. The calendar stops at December of the current career year, so you can turn to the next January once the new year begins. From 1 November the Nations Masters has its dates. Until then the row says **Nov/Dec**.
+
+**Home** has them too:
+
+- From two weeks before an event until its last day, there is a button with its name at the top.
+- The event is beside the game's tournaments at the top from 60 days before it starts, and says when it starts or that it is on. If a Major is shown there, the event is smaller and below the Major's name. On days without club matches it is also under **Upcoming Tourneys**.
+- **Recent Results** has your country's matches and the final for a week. Click one to see its maps.
+- **Coming up** and **Next events** list the next one.
+
+With the Nations Masters on, the list at the top right switches **Overview**, **Road to the Cup**, **Squad** and **Match day** between the two events. When the next event begins, the page turns to it by itself. **Ranking and history** shows both.
+
+- **Overview** has the dates, groups, bracket and champions. Before the draw, it shows who would be in as of today and what happens when. Click a match to see its maps and the figures of both teams. Once a Cup is over, those figures are for the whole Cup and not for single maps. With more than one Cup, you can pick the year at the top.
+- **Road to the Cup** shows which countries can field five, their seeds, and which ones are one or more players short.
+- **Squad** has a country's five with club, age and ability, and why the next best are left out. It is provisional until the squads lock. If two rivals in the country you coach won't play together, **Swap** changes who stays. If you don't choose, the stronger five plays.
+- **Match day** shows your next match, both fives and their training on each map. Your plan starts with your two strongest maps as picks and your two weakest as bans. Choosing a map already in the plan swaps the two. You can also choose an in-game leader and a style. The plan lasts for this event and leaves your club's tactics alone. While you have no match to coach, the tab lists today's matches and you can watch one of them.
+- **Ranking and history** has the country ranking, past winners with their MVP, cancellations and your record as national manager.
+
+#### Match days and skips
+
+On your national match days the **Continue** button says **Play match**, as for a club match. It always stops and opens the game's window before a match, with the two countries. Play the match, take the quick result, or close the window. The day then waits, and **Continue** asks again. In that window the logos and names of the event and the countries lead to the event's page, and the history has the country's results at this event. If a game update breaks that window, one of Quality's own asks the same. You can also play or calculate the match on **Match day**.
+
+A skip stops there too, and a message says why. To skip past these days, turn on **Skips don't stop for my national matches** on the page **QP World Cup**. The game calculates each match with your saved plan once the skip moves past its date. If the skip ends on match day, you can still coach. The setting is off at first, counts for both events, and **Continue** still stops.
+
+In both events, each map's training is the average of the five starters' club levels on that map. Two players from one club count twice. A free agent counts as 50. The levels stay fixed from squad lock to the end of the event, even after a reload. If an older save has locked squads without levels, Quality works them all out when it first opens the event.
+
+**Calculate the result** uses your plan. Other countries favour their strongest maps and ban their weakest. A one-map match has bans only. In a best of three each side gets one pick, and a ban can rule out your first choice. As in club matches, a map above your own pool average helps your chances, and one below it hurts. The same goes for your opponent. A strong leader helps a little. Cautious play favours the stronger side and aggressive play brings the odds closer together.
+
+**Watch and coach** opens the game's own live match. Both countries bring their map training and veto preferences. As in a club match, the odds of each map count your own training there, but go by picks and bans for the opponent. You control the live veto, pick a strategy for each half, and choose buys and tactics as with your club. Your country starts with copies of your club's strategies and tactics, and nothing you change there goes back to the club. The leader and style on **Match day** only count for calculated results. Without a match to coach, press **Watch** next to any of today's matches. If a game update breaks something this needs, the buttons are missing and you can still calculate.
+
+The game saves before kickoff. If the save fails, check the save folder and try again. If you leave a match you coach with the game's **Exit with technical loss**, your country loses the whole series 0–1, as in a club match. Maps played to the end keep their figures, but a map you won doesn't count for your target. If you close the game during a match, or leave one you only watch, it has no result, and you can play or calculate it. After a completed match, Quality calculates the day's other results and asks the game to save when you return to your career. Your score opens on Home.
+
+Quality keeps a second copy of the World Cup in the career's **Mods** folder. If results in Mail are missing from both copies, the Cup pauses. Restore a career backup that includes the matching Cup files. If saving is blocked because a national team or match remains in the career, press **Retry**. If the warning returns, restore a backup from before kickoff.
+
+**Mail** has a daily report, even when you skip, and one news item for the champions or a cancellation. A button in each of these letters, and in the offer, opens the event's page. The club's **Squad** page marks players on national duty while an event runs. Players stay at their clubs. Neither event pays money, and both leave club results, form and rankings alone. Their results go in a separate file beside the save. You can carry on without Quality. National rivalries aren't available yet.
 
 ### QP Personality
 
 #### In short
 
 - **What a character is:** four things about a player that Quality makes up for this career. Which terms they ask for, how long a contract they like, what follows a missed date, and which roles they take. About four in ten follow the ordinary rules in each. It says nothing about the real person.
-- **How you learn it:** by asking. Open contract talks, promise a place, ask about a role, or star someone in Scouting for 30 days with a scout. Until then the page says **not known yet**. A question changes nothing, and the answer stays the same until something in the career changes.
-- **Where you see it:** **In this career** on Attributes, and **Roles** on Contract for your own players from 29.
+- **How you learn it:** by asking. Open contract talks, promise a place, ask about a role, or star someone in Scouting for 30 days with a scout. Until then the page says **not known yet**. A question changes nothing, and the answer stays the same until something in the career changes. Your psychologist can also describe a player in [one or two words](#the-psychologist).
+- **Where you see it:** the [Personality tab](#the-personality-tab) on a player's page, a small **Personality** box on Attributes, and **Roles** on Contract for your own players from 29.
 - **Hide** takes the texts about one player away. They still act the same.
-- **Set to neutral** makes one player follow the ordinary rules. You can undo it.
+- **Friends:** players who win a lot together can become [friends and best friends](#duos).
+- **Rivals:** players who lose a lot together, want the same place or meet in big finals can become [rivals and nemeses](#rivals).
+- **Set to neutral** makes one player follow the ordinary rules. The link needs the cheat **Set players to neutral**. You can always undo it.
 - **Show texts about players** hides the texts for everybody, and **Players have a character** switches all of it off.
+
+#### The Personality tab
+
+**Personality**, after **Career** on a player's page, shows what you know about them. Opening it changes nothing and teaches nothing.
+
+- **Personality:** the psychologist's words, what they mean, and who found them when.
+- **At the club:** the club, and for your own players their morale, its last change and a transfer request.
+- **Friends and rivals:** who, why, since when and how it is going, see [Friends and rivals](#duos).
+- **Requests and promises:** open letters, requests, promises made in Talk and the promised place with its maps.
+- **Contract wishes:** what you have learned, or how to learn it.
+- **History:** dated findings, broken agreements and what changed.
+
+The **Personality** box on **Attributes**, below **History & Comparison**, has the type, the best friend or the friends, and the most urgent open item. **Open Personality** goes to the tab. **Hide**, **Show**, **Agree a price** and the cheat links are in both places.
+
+#### The psychologist
+
+Your psychologist writes about your squad and academy. One email lists all the findings of the day. It needs no answer. The words, who found them and when are on the player's **Personality** tab.
+
+| Word | What the player prefers |
+|---|---|
+| Builder | A release clause and familiar team-mates |
+| Competitor | A promised starting place when they expect to start |
+| Planner | A contract of at least 24 months |
+| Explorer | A contract of at most 18 months |
+| Guide | Taking on a role for the team, such as leading the academy |
+| Specialist | Their own role, with at most 90 days as IGL |
+
+The strongest preference comes first. Some players have just one, or **No strong preference found**. Each word takes 120 days less 4 per level. At level 12 that is 72 days. The second needs level 10 or higher.
+
+Each day counts at the level of the psychologist at work that day. Work pauses without one and while Personality is off. In a running career it starts with the update. When a player leaves, the dated findings stay. On return the work left for the next word takes half as long.
+
+**Hide** hides the words even in old mail. A neutral player gets no words. Neither setting erases a finding.
 
 #### Settings and terms
 
@@ -155,6 +290,9 @@ Switch on **Players have a character**. Each player gets four scores the first d
 - **Who has one** starts at **Everybody**. The other choice includes only players first seen after the day you switched this part on in this career.
 - **Some can't be won back** starts on. Switch it off and nobody rules out a new contract. After a missed deadline there are eight weeks to settle, then the wish to leave stands and you have 18 more.
 - **After a broken agreement** starts at **Never signs again**. It is about an IGL you gave your word to, see [Roles](#roles). With **12 months** they refuse for that long and don't ask to leave. With **Off** it only costs morale. A change also counts for agreements broken before.
+- **Starting pairs** starts on. Three publicly known duos are best friends from the start, see [Friends and rivals](#duos).
+- **Academy chances** starts on. An academy player can ask for a start after a poor run in the first team, see [Academy chances](#academy-chances).
+- **Rivalries** starts on. Players can become rivals after defeats, over one place or in big finals, see [Rivals and nemeses](#rivals).
 - **Show texts about players** starts on. Switch it off to hide the texts for everybody.
 
 The scores are based on Loyalty, Stress Resistance, Conflict and Leader, with a separate draw for each. They belong to this career. Quality keeps them in their own file beside the save. A damaged file or one from a newer version rests unchanged. QP Contracts can stay off. With **Stars choose their club**, a low release clause and a familiar starter can help a player join. They must have played ten official maps together. Others need a promised start at full wage. A wage alone won't do.
@@ -165,30 +303,36 @@ The contract page shows each change per month and the total for the whole contra
 
 The wage starts with what the game asks when talks open, without the bench cut. Savings add up to at most 20%. Extras go on top. The result rounds to $100. A short contract means up to 18 months or the game's minimum if longer. A long one means at least 24. Going against a player's choice costs 10% more.
 
-With **QP Contracts** off, the game's own window can show the length and wage. If there isn't room for the line, the game keeps its own wage. Release bids need **QP Contracts**.
+With **QP Contracts** off, the game's own window can show the length and wage, beside its title if there is no room further down. If there isn't room for the line, the game keeps its own wage. Release bids need **QP Contracts**.
 
 After a clause bid, a player who wants a long contract stays for 90% of the other wage over 24 months or more. Someone who wants a short one asks for 110% beyond 18 months. The place must be at least as good.
 
 With **Buying a core**, someone who likes long contracts says no after 24 months at their club if more than 6 months are left. Otherwise they come, and get a contract of 24 months at the same wage if less is left. In a new career these months count from its first day.
 
-Open **Attributes** on a player's page, at your club or another. **In this career** sits below **History & Comparison**. Each row says when you can learn the terms, or when you learned them. Looking changes nothing. Opening contract talks reveals the terms and preferred length. Choosing a promised place reveals what follows a missed date. For someone elsewhere, 30 days in a row starred in Scouting with a scout reveal the terms and length too. Counting starts on the first day Quality sees the star.
+Open **Personality** on a player's page, at your club or another. Under **Contract wishes**, each row says when you can learn the terms, or when you learned them. Looking changes nothing. Opening contract talks reveals the terms and preferred length. Choosing a promised place reveals what follows a missed date. For someone elsewhere, 30 days in a row starred in Scouting with a scout reveal the terms and length too. Counting starts on the first day Quality sees the star.
 
 #### Notices
 
-An open matter comes first under **In this career**. Click it to open the email. **All entries** shows the other terms too. Look under **Coming up** with **Promises** on to find the letter again.
+An open matter is in the **Personality** box on Attributes and under **Requests and promises** on the tab. Click it to open the email. Look under **Coming up** with **Promises** on to find the letter again.
 
 A new letter shows as a bubble with the player's picture, left of the date. Click it to open the letter. Until you answer, the letter is under **To answer** on the Mail page, and every skip stops. The second time, or if you have read it already, the letter opens by itself. **Continue** still works. A new contract you offer, or a loan you choose in the letter, counts as your answer while it runs. If that is refused or ends without a deal, the letter waits for an answer again until its date.
 
 The subject gives the deadline. The player explains what happened and what it will cost to wait. Choose an answer below the letter. **Not now** is an answer too: the letter shows it and skips go on. The date stays as it is, and until then you can still choose something else. Your rules for chats leave the letter alone. After you agree, the card shows the terms. If you miss the date, the letter says so, and the next one says what you can still do.
 
-The Monday warning counts as notice. Other notices come at most once a week.
+Notices come at most once a week. A Monday warning or an IGL letter can come sooner and starts the week again.
 
 - With no promised place, playing under 20% of at least ten available maps in eight weeks can bring a notice. Qualifiers count. Training and walkovers without maps don't. This replaces the game's bench complaints for your team.
 - A fall in rank counts after three monthly checks against a year earlier. The place number must at least double and rise by 15 or more.
-- **Decline** warns you about a bid at market value or more from a higher club or a top ten club. A new contract can settle this or a request to leave. A losing streak can end in time on its own.
+- **Decline** warns you about a bid at market value or more from a higher club or a top ten club. A new contract can settle this or a request to leave. A player whose [best friend](#duos) is with you too brings no such notice, unless one of the two is on loan. A losing streak can end in time on its own. With ten series on record a [request](#requests-and-release) takes its place.
 - A change of IGL starts no notice any more, but costs morale once the day is over. See [Roles](#roles). For a notice that is still open from 0.20, giving the role back or paying one month's wage settles it. Giving it back leaves an earlier match that day to count as usual. Leaving the notice unanswered costs at most one morale step.
 
 You have four weeks. A missed date can cost morale and cut a release clause by a quarter. Settle in time and the clause goes back. An existing bid keeps its price. Only a request started here can be cleared here. If you agree to keep a team-mate, selling, loaning out or releasing them breaks that on the day they go. A release clause, retirement or a contract that runs out doesn't. Bids for them are always left to you.
+
+The letter about too little playing time has two answers of its own. A player who won't take one shows it greyed, with the reason. Neither is there once the player has ruled out a new contract.
+
+- **Rotation** needs **Promised places**. It promises 20% of the maps instead of a starter's 60%, and a broken promise counts as usual: a warning first. A Competitor turns it down. A Builder accepts if they are 21 or younger, or not among your five best. Everybody else accepts. After a missed date everybody does, for one month's wage.
+- **Move to the academy** is there for players up to 23, or any age with the cheat, if you have an academy team. The player moves at once, with the same wage and contract. A Competitor and your five best turn it down. A Builder accepts up to 23, others up to 21. It also waits for a full academy team, a holiday or event, a LAN tournament, a loan and the IGL role. After a missed date it costs one month's wage too. Anything you promised in Talk is named before the move cancels it.
+- **Calling them up** to the main team within 8 weeks promises them the rotation from that day, and an email says so. After 8 weeks nothing is owed, and neither with **Promised places** off. Calling up and sending down on the same day counts for nothing.
 
 The player can ask for a month's wage with new terms, give eight more weeks or rule out renewal. Keep a promised place for 26 weeks without a warning and the player gains one step of morale. The next broken promise gets one easier answer. Only one counts at a time.
 
@@ -210,9 +354,129 @@ Open **Contract** on the page of one of your players from 29. **Roles** sits bel
 
 Switched off, the tick works as in the game and nothing changes back by itself. The days of a cover wait. If the leader's new contract starts while it is off, they stay in the main team. A leader already at the academy stays there until the contract ends, also with Quality removed. The game never sends them away because of their age, but it won't renew them there without Quality.
 
+<a id="duos"></a>
+
+#### Friends and rivals
+
+Players can become friends and best friends, at any club. Each has at most one best friend and three other friends. **Friends and rivals** on the Personality tab says who they are and why, such as how many series and titles they have together.
+
+| What you do | Friend | Best friend | Rival | Nemesis |
+|---|---|---|---|---|
+| Sign a player while the other is with you | Asks 5% less | Asks 10% less | Asks 15% more | Says no |
+| Renew while both are with you | Changes nothing | Asks 5% less | Asks 10% more | Asks 25% more |
+| Sell or release one | The other can lose one step of morale for two weeks | The other can lose one step for four weeks. After a sale they may ask to follow | Nothing is lost | Nothing is lost |
+| Bench one for two weeks | The other can lose one step for two weeks | The other can lose one step for four weeks | Changes nothing | Changes nothing |
+| Lose an official series with both in the five | Changes nothing | Changes nothing | Both can lose one step, at most every four weeks | Both can lose one step, at most every two weeks |
+
+Friends first, then [rivals and nemeses](#rivals).
+
+- **How it starts:** once a week Quality counts the official series two players played in the same line-up. A series is worth 1 point, a win 1 more and a title 10 more. At 80 points there is a chance of 1 in 4 that they become friends. If it fails, each new title together is another chance. Somebody with three friends has no room, and the chance waits. Loading again changes nothing.
+- **Best friends:** two who have been friends for 12 months, play in the same team, have 240 points and have no best friend yet.
+- **How it ends:** while they are at different clubs the tab says since when. After 12 months apart, best friends become friends, and friends lose touch. A level also has to be 12 months old before it goes, so best friends stay at least 24 months apart before they lose touch. Then their points start again from 0. An open wish to follow or join delays this until it ends. Your main team and academy count as one club. A player on loan is at the other club. A friendship also ends when one of them retires.
+- **Contracts:** all savings on a wage together stay within 20%. Only one player at your club counts: a nemesis, then a rival, the best friend and a friend. The contract page names them, and the line before a bid says what they change. It counts on the day of the answer. A friend or best friend in your team also makes a player more willing to say yes. With **Stars choose their club**, a friend lets a star accept a slightly weaker club, a best friend a little weaker still.
+- **Your psychologist** names new friends, new best friends and lost friends of your club in the next email about your players.
+- **Starting pairs:** NiKo and m0NESY, donk and magixx, and ZywOo and apEX are best friends from the start and don't drift apart. If one of the two isn't in your career, there is no pair. Switch the setting off and they are ordinary players. A pair that became friends through their results stays.
+- **Choose partners** is a cheat. It adds **Name a partner** to the player page, and **Change** and **Remove** beside the best friend. Every friend has **Remove**. You choose from the same team. A pair you choose are best friends, don't drift apart, and stay when you turn the cheat off. A pair you remove doesn't come back by itself. While a deal for one of them is open, nothing can be changed.
+
+If one of the two is hidden, neither page shows the row. If one is neutral, the friendship rests until you undo that. The partner picker leaves both players out while either is hidden or neutral.
+
+- **One leaves:** sell or release a player, and each friend who stays loses one step of morale the next morning. Nobody loses two steps on one day. It costs nothing when the player moved through a release clause, at the end of the contract, on loan or into retirement. The same goes for players the game releases to make room for your roster buyout, or when you sell five or more to one club on one day. A release you make yourself after a failed clause bid or on buyout day still counts. If you had agreed to keep that player, only the broken agreement counts. The question before the sale and the window before a release name the friends who stay.
+- **One is benched:** a player of your main team who has sat on the bench for a week, with a friend in the main team, brings a letter from the board. It stops a skip once. If the player is still there after two weeks, each friend it names can lose one step of morale. Start the player again within four weeks of that and the step comes back. The same player costs this at most once in 90 days.
+- **Wanting to follow:** after a move to another club, the best friend writes. Someone who expects to start and does so at your club stays. You have four weeks, and no answer counts as no. One follow question can arrive in a morning, and a question about the IGL comes first. A follow question can also hold up a new IGL agreement involving that player. The letter waits for an answer like those under [Notices](#notices).
+  - **Let the clubs talk:** only that club may buy, at today's market value, for four weeks. It decides at once and then every Monday. If it agrees, the sale is settled, and no other club can bid. The fee arrives when the player moves. If it doesn't buy, a letter says why, the player stays and the step of morale comes back. It can't buy someone who came with a core in the last 180 days. The button is grey while another offer runs or while you have agreed to keep this player.
+  - **Ask for time:** one month's wage now, and the step comes back. After 26 weeks the club gets its four weeks, at that day's price.
+  - **No:** depending on the player, a notice follows, one more step of morale is lost, or nothing happens. A Builder in the academy can get the notice too.
+- **What ends it:** a new contract for the one who stays, or a move to another club. If the friend has left that club, a letter says so and the step comes back.
+- **Wanting to join:** when the best friend of one of your players is at another club, that friend can write after 90 days, some after 14. If they were apart already when this part began, it is always 90. The player has to be eligible to move. For 56 days they are easier to convince with **Stars choose their club**, even if you switch **Starting pairs** off in the meantime. The letter doesn't change price or wage. The 12 months between letters count from when one friend last wrote about the other, whichever one it was.
+- **Bids:** a bid for one of two best friends at the same club says that they come alone.
+
+The player sends the friendship letters. If either friend is hidden when the letter goes out, it comes from the board and leaves out both names. Hide also takes the names off the card of older letters. The sender and subject already saved in the inbox stay as sent.
+
+Switched off, all dates wait. A sale that is already booked still goes through, including with **Loyal players** on. The cheat suppresses its outcome letter. If the deal falls through, any owed morale step comes back once the cheat is off.
+
+<a id="rivals"></a>
+
+#### Rivals and nemeses
+
+A player has at most two rivals and one nemesis, at any club. Only one pair in eight can become rivals at all, and friends never do. The row on the Personality tab says why, since when, and whether it is getting worse, steady or cooling off.
+
+- **How it starts:** once a week Quality looks at the official results since the last look. Two players become rivals at 12 points. Nothing from before the switch went on counts.
+
+  | What happened | Points |
+  |---|---|
+  | A defeat together | 1, at most 3 a week |
+  | A win together | 2 less |
+  | A title together | 6 less |
+  | Both started for their team with the same role, but never together | 2 a week |
+  | One takes the IGL role from the other at your club, without a cover or an agreement | 6 |
+  | One beats the other in the final of a Major or a tier 1 tournament | 6, or 12 if the same one lost their last final too |
+
+- **Nemeses** have been rivals for half a year and have 24 points or more.
+- **How it cools:** after half a year without a new reason, a point goes each week. Below 12 points nemeses are rivals again, and below 6 it is over. A move to another club changes nothing. It also ends when one of them retires.
+- **The letter:** the board writes once when two players at your club become rivals, and again when they become nemeses. It stops a skip once.
+- **Talk to both** is in that letter and on the tab. Nemeses become rivals again, and for rivals it is over. Each can lose one step of morale. It works once a year for the same two.
+- **It's them or me:** a week after the letter about two nemeses, the better one of them asks you to decide. This comes at most once in six months, and you have two weeks.
+  - **Talk to both** settles it.
+  - **Review release** opens the game's own window for the other player, at the full price. Nothing happens until you confirm there.
+  - **Both stay:** the player who wrote gives notice, with four weeks to settle it. No answer means the same. It is settled without a cost once one of the two has left or they are no longer nemeses. Notices come at most once a week, so it can take a few days.
+- **Contracts:** a nemesis says no to a full contract with you, whatever the wage, until the other one has left. Loans, options to buy and buying a core aren't refused. With **QP Contracts** off, the game's window doesn't say why.
+- **Choose rivals** is a cheat. It adds **Name a rival** to the player page and **Remove** beside each rival. You choose from the same team. A pair you remove doesn't come back by itself. While a letter or notice about the two is open, they can't be removed.
+
+If one of the two is hidden, the pages and letters don't name them. If one is neutral, the rivalry rests, but an open letter or notice keeps its date. With **Loyal players** on, no defeat costs morale and no letter comes. Switch **Rivalries** off and all of it rests: open questions end without a cost, and nothing cools off.
+
+#### Requests and release
+
+After a bad run one of your five can write about the results. It takes ten official series with at least six lost, and two wins fewer than the odds said. The letter comes at most once in six months. It asks for another IGL, or for a new starter if the IGL has led fewer than ten series, only covers or nobody else would do it. Someone who likes to lead asks for the role themselves.
+
+- **Speak to the IGL** opens the usual talk. You can pick somebody other than the player suggested. The change costs no wage and waits a week at most. The old IGL loses one step of morale on the day of the change if they would have kept the role or had no wish either way. Two won series bring it back. If you agree and never make the change, a notice follows.
+- **A new starter:** somebody who started fewer than five of those ten series has to start five of the next ten. You choose who makes room. Otherwise a notice follows.
+- **Back** the IGL or the five: win one to four of the next five series. The letter names the number. The player who wrote loses one step of morale until then. If you win enough, it comes back and the IGL thanks you. If not, a notice follows. Another IGL for good, or the new starter, also settles that notice.
+
+Your next series counts as backing them if you haven't answered by then. A series on the day of the letter doesn't. The request ends without cost if the player who wrote leaves, is lent out or is ill for more than four weeks, or after 26 weeks. One about the IGL also ends when the IGL leaves or changes in another way. If you play without Quality or in an older version for a while, it ends too, and a lost step of morale comes back if you are still at the same club. The same goes for a step lost over a friendship.
+
+While Quality has ten series on record, these letters replace the game's own requests to leave over a losing run.
+
+A week after the notice, a player who likes short contracts can ask to go early. Their contract has six months or less left. You have 28 days to answer, and this comes at most once in 12 months.
+
+- **Release** costs half the game's price. Quality asks first, then the game warns you if the team would lose ranking points. The player leaves at once and won't sign with you for 12 months, also at your next club. You can't do it during a match, with a deal open or without the money.
+- **The contract stands** costs one step of morale. So does no answer.
+
+A release on the squad page costs the full price as usual, also while the letter is open. If another mod changes the price of a release, the letter opens the game's own window at the full price. Then the 12 months don't apply.
+
+#### Academy chances
+
+When one of your five is clearly the weakest for a while, an academy player with the same role can write and ask for a chance.
+
+- **When:** over your last ten official series, that starter has the lowest average Quality rating, below 0.95 and at least 0.05 behind the next one. At least six of the ten series were below 0.95, the latest one too. Each of the five needs a rating from at least eight of them. All ten lie within twelve weeks. An IGL is never meant.
+- **Who:** the best academy player with exactly the same role, on a full contract, fit and with nothing else open. If that one wrote in the last 12 months, nobody writes. A club gets one such letter in six months at most, and it keeps to the week between letters like the [notices](#notices).
+
+You have 14 days to answer. The letter waits like those under [Notices](#notices).
+
+- **A trial:** the player starts three of the next five official series, within 26 weeks. If that can't be reached any more, a notice follows.
+- **Later:** one start within twelve weeks. The player can lose one step of morale until then. The start brings it back. Without one, a notice follows.
+- **Not yet:** the player can lose one step of morale, and you promise nothing. No answer counts the same.
+
+Quality never moves or picks anybody. Bring the player up and choose the five on Squad. Only real starts count, from the day after your answer. A series the player couldn't play in, because of an injury or a LAN tournament that blocks the move, doesn't count against you. **A trial** and **Later** are grey while the first team is full or a LAN tournament holds up the move.
+
+A start before you answer closes the question, and so does a change that makes it pointless, such as the other player leaving. A promise ends without cost if the academy player leaves, is lent out or is ill for more than four weeks. The same goes if you play too few series to judge it.
+
+If you hide one of the two before the letter goes out, it comes from the board and names nobody. Switched off, or with the cheat for loyal players, all dates wait. The ten series then start again from 0.
+
+#### Change over time
+
+Once a month, Quality compares the ratings of your starting five without the IGL role. A preference can change by one step in 12 months. The change follows the player to other clubs.
+
+- **Winning young.** At 23 or younger, the highest rating in the five and two titles in 12 months make a starting place matter more. If the player already wants one in writing, they lean towards shorter contracts instead. Any tournament counts for the five who started on the final day. A title counts only once.
+- **Overtaken.** From 28, a player who led the five for six months running in the last two years can become more willing to lead. The same team-mate must now lead by at least 0.5 over that player at four monthly checks in a row. A missing month breaks the run.
+- **A year later**, if someone is still at least 0.5 ahead at each of the last four checks, the player can stop asking for a starting place. A player already keen to lead can take this step straight away.
+
+A notice, a dated promise or agreement, cover as IGL or an open deal puts the decision off until the next check. Signed terms stay as they are. New answers apply from the next day.
+
+**History** on the Personality tab shows what happened and when. An older answer or finding stays on the page with **may have changed**. Ask again or scout the player to learn the new terms. From level 15 your psychologist can mention a possible change in the next report, one title or one monthly check ahead.
+
 #### Hide and neutral
 
-**Hide** leaves just **Hidden** and **Show** under the heading. **Set to neutral** asks first. Ordinary rules then apply to new questions about this player. **Undo neutral** brings the same character back.
+**Hide** leaves just **Hidden** and **Show** under the heading. **Set to neutral** is only there with the cheat **Set players to neutral**, and asks first. Ordinary rules then apply to new questions about this player. **Undo neutral** brings the same character back, also with cheats off.
 
 ## Skip day
 
@@ -243,7 +507,7 @@ Switched off, the tick works as in the game and nothing changes back by itself. 
 
 - Declining a scout or travel offer has the game's usual morale effect. Declined travel is still booked at the standard price.
 - **Training plans** moved to the [Training page](#training). What you chose here before was taken over for your coach, psychologist and physiotherapist. The Skip day page only says how many of them are on.
-- If a budget can't cover a fine or upgrade, you get the normal prompt.
+- If a budget can't cover a fine, travel offer, raise, upgrade or contract, you get the normal prompt. While Continue and skip are greyed out, their tooltip says what was left to you for that reason and which budget is short.
 - If a budget reaches $2,147,483,647, the rest stays unallocated.
 - Players who are told to be patient too often ask to leave.
 - **Let them recover** starts physiotherapy. Acknowledging the injury itself just answers the message.
@@ -298,7 +562,7 @@ The totals show what you pay now and what you'd pay if every selected offer went
 
 With **Offers on their own page** on, a transfer offer opens on a full page instead of in the game's small window. It is on from the start. The green button of a transfer email opens it, both for a bid for your player and for a club's price for your bid. So does the button on the Transfer tab of another club's player.
 
-- **On the left** is the player: contract, ratings, titles and career earnings. Another club's wage is there if your scout can judge the player, as on the game's Contract tab. Otherwise the page says it isn't known to you.
+- **On the left** are the player's contract, ratings, titles and career earnings. Career earnings use the same prize money total as Career, including the game's starting figure. The earnings fact says when past years are still being read. Another club's wage is there if your scout can judge the player, as on the game's Contract tab. Otherwise the page says it isn't known to you.
 - **In the middle** are the sum, the market value, your scout's estimate, what you paid, the offers so far, and what your scout and CFO say. Below that you answer.
 - **On the right** is what changes: your transfer budget, wages, squad and next tournament with the deal and without it. Deals you have already agreed count on both sides, and the page says so: their fees, wages and players. The fee of an agreed sale isn't counted, because the sale can still fall through. Your CFO's card stays the game's own and leaves agreed deals out. For an academy player, or if you choose Academy under **Joins**, it shows the academy's budget, wages and players. The next tournament is the next one your team has entered. One it may still enter isn't shown. Then come your other players in the same role, and the other club with its last deals. That list leaves out players with an agreed deal away, and agreed signings aren't in it yet.
 
@@ -306,7 +570,9 @@ To accept a bid, press **Send** with the fee unchanged. Change the fee to make a
 
 The email has a short version: the sum, the difference to the market value, and bars that compare it with your scout's estimate and what you paid. For a loan, the fee isn't compared with the market value.
 
-Staff, free agents, contract talks, and offers from the right-click menu or a chat keep the game's windows. If one of them opens while you are on the page, the page closes and its offer stays as it was. Turn the option off to get the game's window and email back everywhere.
+Contract talks with a player open on a page too, also without Quality Plus: after a club agrees to your bid, for a free agent, for a renewal, and for your reply to a counter-offer. It shows the player, their answer, your wage and length, your scout and lawyer, and what the offer does to your wages and transfer budget. **Send** and **Decline** are the game's own. With **QP Contracts** on, the page has its terms too, and opens even with this option off. Without it, the tutorial keeps the game's window, and switching the option off leaves a page that is already open.
+
+Staff and offers from the right-click menu or a chat for a transfer keep the game's windows. If one of them opens while you are on the page, the page closes and its offer stays as it was. Turn the option off to get the game's window and email back everywhere, except for the contract talks of QP Contracts.
 
 ## Faults of the game that are fixed
 
@@ -336,6 +602,8 @@ The main team and the academy each have Ask me, Decline or Accept for Majors and
 - If you decline every invitation, keep an eye on the board's warning. After 365 days without a competitive match for the main team, the game can end your career. Scrims and academy matches don't count.
 
 ## Shop
+
+**Turn off the shop** leaves the shop out of your career, and is off until you switch it on. Nothing can be bought, sold or installed, and the Shop and Basecamp pages only say that the shop is off. Your gear and basecamp add nothing, like at computer clubs, and nobody asks for new peripherals or a better office. Chats and promises about those two that are still open are dropped without a penalty. You keep everything you own and your money. Contracts you agreed on while the gear counted stay as they are. Switch it off to get the shop back. The new-career tutorial always has the shop.
 
 **Best unlocked** fills the cart and opens it. Only **Purchase** buys anything. The button is beside Cart, or by the page numbers if the words need more room. During the tutorial the shortcuts stay off.
 
@@ -377,6 +645,9 @@ Off until you turn them on. Each one works only while cheats are on, and turning
 | Full fitness | Brings back anyone injured, ill, on holiday or at an event, every day |
 | Full language cohesion | Players understand each other perfectly |
 | Loyal players | Nobody asks to leave, for more playing time or for a higher wage |
+| Choose partners | Name, change or remove a player's partner on their page. Needs QP Personality, see [Friends and rivals](#duos) |
+| Choose rivals | Name or remove a player's rival on their page. Needs QP Personality and Rivalries, see [Rivals and nemeses](#rivals) |
+| Set players to neutral | Adds **Set to neutral** to the player page. Needs QP Personality |
 | Longest skip, skip to date | Skips past the 7-day limit, up to a year or to a date you choose |
 | Set off an event | Sends a legal case, media revenue, scout report, scout tip or tournament invitation now |
 | Add money | Adds $100K to $100M to a budget you pick |
@@ -469,7 +740,7 @@ If you update from an older version, the panels you had on that aren't in the ne
 | Organization, with the key events | M |
 | Featured match | S |
 | Today's matches, below any invitations to a practice match. On a day without matches, the invitations or the next tournaments | S, M, L |
-| Recent results. After a final, the MVP of the tournament is right below it, with their EMTV rating, K/D and maps there. Click the final to open the match, or the MVP to open the player. A Major, tier 1 and tier 2 each have a look of their own, which is lower at S. Lower tiers have one line of text | S, M |
+| Recent results. Below each final in the list is the MVP of its tournament, with their EMTV rating, K/D and maps there. Click the final to open the match, or the MVP to open the player. A Major, tier 1 and tier 2 each have a look of their own, which is lower at S. Lower tiers have one line of text | S, M |
 | ERS Global Ranking. S has only your own place, and the others have a second tab with a graph | S, M, L |
 | Squad ratings, with the numbers of Season below | M |
 | Season | S |
@@ -547,14 +818,14 @@ The ranking graph there has no lines about the stages of a Major, the teams just
 
 ## Ratings
 
-**Rating closer to HLTV's**, **Player career**, **Hall of fame**, **New Statistics page**, **New Statistics tab**, **Points before a match**, **ERS history** and **Team overview** are on from the start. With **Rating closer to HLTV's** on, Squad shows each player's rating this year in place of KDA. A dash means they have no maps yet. Click the figure to see the other numbers. Turn the option off and reopen Squad to see the game's usual choice.
+**Rating closer to HLTV's**, **Player career**, **Hall of fame**, **New Statistics page**, **New Statistics tab**, **Points before a match**, **Head to head before a match**, **ERS history** and **Team overview** are on from the start. With **Rating closer to HLTV's** on, Squad shows each player's rating this year in place of KDA. A dash means they have no maps yet. Click the figure to see the other numbers. Turn the option off and reopen Squad to see the game's usual choice.
 
 - **Rating closer to HLTV's:** the game's own rating hardly counts deaths. This one weighs kills, deaths, damage, KAST, multi-kills, opening kills and clutches much like HLTV does, and 1.00 is average. It shows on the player, match, tournament and statistics pages, and picks MVPs and the yearly top 20. Morale and prices keep using the game's own rating, so turning this off leaves no trace in your career, apart from prizes already given.
 - **Market value on player pages:** the price from the game's Transfer tab, also on the Attributes tab, beside Potential, and at the top of Career. It is a question mark if your scout can't judge the player, as on the Transfer tab. A release clause has its own heading on the Attributes tab, below the market value and beside Reputation. On from the start.
-- **Player career:** a page with everything a player has done. Click **Career** beside Statistics on any player's page, or right-click a player and choose **Career**. At the top are their photo, team, country, age and role, and what they won. Below that are five tabs:
+- **Player career:** a page with everything a player has done. Click **Career** beside Statistics on any player's page, or right-click a player and choose **Career**. At the top are their photo, team, country, age, role, prize money and accolades. Below that are five tabs:
   - **Rating:** their EMTV rating, where 1.00 is average, and a box each for kills, deaths, damage, KAST, multi-kills, opening duels, clutches and AWP kills. It uses the last year they played in. The mark on each line is the average of everyone with at least ten maps that year. Green is clearly better than that, and red is worse. There is nothing about trading and utility, because the game doesn't record them for skipped matches.
   - **In depth:** their EMTV rating on each map, and rounds won on attack and defence, in pistol rounds and in clutches. It also shows how often they had the first kill or first death of a round, and how often it was the kill. Pick this year or the whole career. Everything is compared with the average of everyone with at least ten maps. Numbers from fewer than five maps or 20 rounds are grey, because they don't mean much yet. Rounds won are the team's, with the player in it. There is no rating for one side, pistol rounds or clutches, because the game keeps kills and damage for a whole map only. Qualifiers and scrims are left out, and a map counts on the day it was played. The first time, the page reads old maps month by month and says so. It only reads while this tab is open, and starts again after you load the career.
-  - **Years:** a graph and a table with every year. All maps from a tournament count in the year it ends. In a long career the table fills in year by year the first time, and says so while it is still reading.
+  - **Years** has a graph and a table with every year. All maps and prize shares from a tournament count in the year it ends. A player earns a displayed share of one fifth of the team's prize if they played at least one main-event map for that team. The **Before** row shows a positive starting figure from the game's own player database. It counts towards the total. In a long career the table fills in year by year the first time and shows the earnings total once all years are ready.
   - **Matches:** the last ten, with the score and their rating. Qualifiers and scrims are left out. A match from a past year has no tournament name, because looking that up takes too long.
   - **Accolades:** places in the yearly top 20, then MVP awards, Majors, tier 1 wins, tier 2 wins and second places in tier 2. The best top 20 place comes first, and everything else goes by year with the newest first. A click on the trophies at the top of the page opens it too. A top 20 place shows once its email is there.
 - **Hall of fame:** a page below Tournaments with the 30 best players of your career. The first three have a card, and the others are in a table below. Click a player to see them on the right: how often they won what, their places in the yearly top 20, every title and MVP award, and their best season compared with that year's average. **More info** opens their page, and a click on the trophies opens their accolades. The years at the top switch to the top 20 of that year. More than five years are in a list behind them.
@@ -582,11 +853,12 @@ The ranking graph there has no lines about the stages of a Major, the teams just
   ![The new Statistics tab on a player's page](assets/player-statistics.png)
 
 - **Points before a match:** the window before a match shows what a win or a loss would do to your points and place. It is the same estimate the game shows afterwards.
+- **Head to head before a match:** the window before a match shows your record against the other team's line-up: series and maps won and lost this year. A meeting is a match in which at least three of the five players they have now played against your club, also for another team. Scrims, qualifiers and walkovers are left out. Without a meeting this year you see the last one, or that it is the first. While the odds are shown, only the series are left, or nothing if **Report before a match** is on. Both side panels list up to three of the latest meetings first. In the other team's panel the game marks matches against you in that team's colour, not in green or red.
 - **ERS history:** a page with any team's world ranking over your whole career, where the game's own graph stops after a year. Click **Whole career** by the ERS graph on Organization or the game's own Statistics page. With **Arrange Home yourself** off, it is also on the Graph tab of the ranking on Home. At the top are the rank and points now, the best rank and the months spent there. Once there is more to show, tabs above the graph switch between the last 1, 2, 3 or 5 years and the whole career. Point at the graph for a card with the date, the rank and points with how much they changed, and photos of the line-up. The game notes the ranking once a month. The last point shows today's rank and line-up if the team is ranked. The paler part of the line is less exact, because the game forgets points after about a year and older ones come from tournament entries. Past line-ups are the five who played most in the last tournament the team had finished. In a long career the page fills in year by year the first time, and says so while it is still reading.
 - **Team overview:** a page about any team. Click **Overview** on the **Details** row on Squad or beside the ERS graph on Organization and the game's own Statistics page, or **Team page** on the new one. **Team Squad** on either Quality team page opens that team's Squad. At the top of the overview are the country, rank, months in the top 30, average age of the line-up and coach, then what the team has won, and the line-up with photos. Click a photo to open that player. The game only notes the ranking once a month, so there are no weeks. Below that are four tabs:
   - **World ranking:** the same graph as in ERS history. Both pages show a short message until there are two months to draw.
   - **Matches:** coming matches, and the last ten with the score. Click one to open the other team. An opponent appears once the bracket reaches that round and the pairing is settled. A tournament that hasn't started shows the day it starts. Past results show tournament names already in the archive or trophy records. Qualifiers and scrims are left out of the results.
-  - **Roster:** who played for the team and when, with a bar for each stay, so someone who came back has two. Current players come first, then the others by how long ago they left. Point at a bar for the dates, how long it was and, where the seasons say so, the maps in tournaments. Click a player to open their page. Pick the last 1, 2, 3 or 5 years or the whole career, as in ERS history. The page starts with 20 players, and **Show all** adds the rest. A bar that fades out has a start or end that isn't known or was before your career. A paler bar comes from the monthly line-ups, so it is only right to the month. That mostly happens at clubs with an academy, because the game doesn't note when someone moves between the two. A thin line is time on the bench: months in which the player wasn't one of the five who played most in the last tournament the team finished. Today's line-up decides for the current month. Months without a finished tournament keep the full bar, unless they are one or two between months on the bench. For someone who was benched, pointing at the bar also shows the time in the five, on the bench and not known. The line below the bars says what each look means. In a long career the page fills in year by year the first time, and says so while it is still reading.
+  - **Roster:** who played for the team and when, with a bar for each stay, so someone who came back has two. Current players come first, then the others by how long ago they left. Point at a bar for the dates, how long it was and, where the seasons say so, the maps in tournaments. Click a player to open their page. Pick the last 1, 2, 3 or 5 years or the whole career, as in ERS history. The page starts with 20 players, and **Show all** adds the rest. A bar that fades out has a start or end that isn't known or was before your career. A paler bar comes from the monthly line-ups, so it is only right to the month. That mostly happens at clubs with an academy, because the game doesn't note when someone moves between the two. Quality notes these moves itself from the day you first play with this version, and the page says since when. A move it saw has its day. An earlier one can't be recovered, and nor can one made while Quality wasn't running. For the players on the list, a blue-violet bar shows their time in the academy, or on an academy's page in the first team. Pointing at a stay says whether they came from there or moved there. A thin line is time on the bench: months in which the player wasn't one of the five who played most in the last tournament the team finished. Today's line-up decides for the current month. Months without a finished tournament keep the full bar, unless they are one or two between months on the bench. For someone who was benched, pointing at the bar also shows the time in the five, on the bench and not known. The line below the bars says what each look means. In a long career the page fills in year by year the first time, and says so while it is still reading.
   - **Trophies:** Majors, tier 1 wins, tier 2 wins and second places in tier 2. In a career begun on an old version of the game, older wins can be missing, and the page says how many.
 - **Report before a match:** adds a Report button to the window before a match. The game opens that window for the main team only, and plays academy matches by itself. The report compares both teams: how often they win on each map and who is better on it, the line-ups with player ratings, the last five results and up to three earlier meetings. Maps and ratings count whole tournaments that ended in the last six months or are still under way. A player's rating follows them even if they changed clubs. Qualifiers and scrims are left out. Numbers from fewer than five maps are grey, because they don't mean much yet. Off until you turn it on. **Open it by itself** then shows it once for each match in the open career.
 - **Why this win chance:** starts that report with the points behind the game's percentage, the biggest difference first: team power, home advantage, form, language cohesion, recent results and prestige. Below that is what map training and favourite maps add on each map of the pool. The numbers come from the game itself. The report doesn't say which maps will be played or who will win. If a cheat or another mod changes the match, it says so and shows no numbers. Off until you turn it on, and it needs **Report before a match**.
@@ -699,4 +971,4 @@ Open **QualityLib** near the bottom of the list on the left and click **Show** b
 
 ## What still stops a skip
 
-Anything left on "Ask me" or that a budget can't cover, transfer bids and counteroffers, players who suggest a transfer themselves, match days, the game's own 7-day limit, and any reason you turned on under **Stop the skip when...**. Some of these can be turned off under Cheats.
+Anything left on "Ask me" or that a budget can't cover, transfer bids and counteroffers, players who suggest a transfer themselves, match days, the game's own 7-day limit, and any reason you turned on under **Stop the skip when...**. Some of these can be turned off under Cheats. With Quality Plus, a skip also stops for some letters about your terms or from a player, and on your [national match days](#world-cup-and-nations-masters).

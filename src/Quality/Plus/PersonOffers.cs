@@ -57,11 +57,13 @@ internal static partial class PlusCharacter
         var low = terms != null && PlusClauses.Has(terms) && terms.Clause.Amount <= player.TransferCost * PlusNumbers.LowValue;
         var aim = AimOf(player);
         return Needed(normal, aim, low, starts && (aim == 0 || !HasReduction(terms!)),
-            aim < 0 && PlusPlaces.IsOn && Mate(player, promisedOnly: true) != null);
+            aim < 0 && PlusPlaces.IsOn && Mate(player, promisedOnly: true) != null, PersonCharacter.JoinCut(player));
     }
 
-    private static double Needed(double normal, int aim, bool low, bool start, bool mate)
+    /// <param name="friend">What a friend at your club takes off. It isn't added to the terms: the lower bar of the two counts.</param>
+    private static double Needed(double normal, int aim, bool low, bool start, bool mate, double friend = 0d)
     {
+        if (friend > 0d) return Math.Min(Needed(normal, aim, low, start, mate), Math.Max(normal * PlusNumbers.UnhappyFactor, Math.Round(normal - friend, 12)));
         if (aim == 0) return start && low ? normal - PlusNumbers.StarterCut : normal;
         var cut = aim > 0 ? start ? PlaceCut : 0d : (low ? TeamCut : 0d) + (mate ? TeamCut : 0d);
         return Math.Max(normal * PlusNumbers.UnhappyFactor, Math.Round(normal - cut, 12));

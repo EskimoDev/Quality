@@ -29,6 +29,7 @@ public sealed class Plugin : BasePlugin
         NativeCommands.Register();
         CheatCommands.Register();
         ShopTests.Register();
+        ShopOffTests.Register();
         StatsCommands.Register();
         TrainingFacts.Register();
         if (Config.Bind("Test tools", "ShowDemoPage", true, "Adds a page with one of every menu control. Turn it off for pictures of the menu.").Value) DemoPage.Add(Config);
@@ -36,6 +37,7 @@ public sealed class Plugin : BasePlugin
         QualityTests.Register();
         SkipPromptTests.Register();
         SkipRequestTests.Register();
+        ContinueTooltipTests.Register();
         TrainingRoleTests.Register();
         TrainingPageTests.Register();
         TrainingTabsTests.Register();
@@ -50,6 +52,7 @@ public sealed class Plugin : BasePlugin
         ContractRenewalTests.Register();
         ContractWindowTests.Register();
         OfferWindowTests.Register();
+        ContractPageTests.Register();
         DealPageTests.Register();
         MarketValueTests.Register();
         TextFieldTabTests.Register();
@@ -88,6 +91,7 @@ public sealed class Plugin : BasePlugin
         TeamPageTests.Register();
         RosterTests.Register();
         RosterBenchTests.Register();
+        RosterMoveTests.Register();
         TeamNavigationTests.Register();
         PageLayoutTests.Register();
         PageRegressionTests.Register();
@@ -127,6 +131,7 @@ public sealed class Plugin : BasePlugin
         PersonOfferTests.Register();
         PersonMatterTests.Register();
         PersonMailTests.Register();
+        PlaytimeTests.Register();
         LettersTests.Register();
         PersonRepairTests.Register();
         PersonRoleTests.Register();
@@ -134,6 +139,19 @@ public sealed class Plugin : BasePlugin
         PersonLeadTests.Register();
         PersonTalkTests.Register();
         PersonTalkWindowTests.Register();
+        PersonWordsTests.Register();
+        MoveTests.Register();
+        PersonStepsTests.Register();
+        BondTests.Register();
+        RelationTests.Register();
+        RivalTests.Register();
+        PartnerCheatTests.Register();
+        RequestTests.Register();
+        ReleaseTests.Register();
+        DuoTests.Register();
+        DuoSaleTests.Register();
+        DuoRepairTests.Register();
+        AcademyChanceTests.Register();
         NewYearFacts.Register();
         PlusRepairTests.Register();
         PlusOfferTests.Register();
@@ -144,6 +162,7 @@ public sealed class Plugin : BasePlugin
         PlanDealTests.Register();
         Tests.BuiltIn("plus: payment plans, day 60 on the core page", PlusTests.Mod, () => LoanContractDateTests.WithCleanCareer(CorePageTests.CashStop), fresh: true);
         PlusPlaceTests.Register();
+        PlusAddsTests.Register();
         PlusFairnessTests.Register();
         PlusClauseTests.Register();
         PlusClauseTests.RegisterRepairs();
@@ -151,6 +170,7 @@ public sealed class Plugin : BasePlugin
         PlusLoanTests.RegisterRepairs();
         PlusAgreedTests.Register();
         PlusAgreedTests.RegisterPlans();
+        TermsBoxTests.Register();
         CoreTests.Register();
         CorePageTests.Register();
         CorePageTests.RegisterRepairs();
@@ -159,6 +179,14 @@ public sealed class Plugin : BasePlugin
         CorePageTests.RegisterPlans();
         PlusFeedbackTests.Register();
         PlusCareerTests.Register();
+        WorldCupTests.Register();
+        CupPageTests.Register();
+        CupScreens.Register();
+        CupActionTests.Register();
+        CupLiveTests.Register();
+        NationsMastersTests.Register();
+        NationalMatchDayTests.Register();
+        CupRun.Register();
         PlusLogoTests.Register();
         SharedFunctionTests.Register();
         RareBugTests.Register();
@@ -176,6 +204,7 @@ public sealed class Plugin : BasePlugin
         YearAwardTests.Register();
         MemoryTests.Register();
         FeedbackTests.Register();
+        HeadToHeadTests.Register();
         Bench.Register(new Harmony(Id + ".bench"));
         new Harmony(Id).CreateClassProcessor(typeof(Runner)).Patch();
         Logger.LogInfo("Ready.");

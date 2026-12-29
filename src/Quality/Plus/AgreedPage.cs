@@ -47,9 +47,12 @@ internal static class AgreedPage
         file.SettingChanged += (_, changed) => { if (changed.ChangedSetting.Definition.Section == "Quality Plus") _page.Refresh(); };
         GameEvents.CareerOpened += () => (_chosen, _scrolled) = (null, 0f);
         PageButtons.Add(Plugin.Id, "squad", T("Agreed terms"), () => Show(null), () => PlusContracts.IsActive && ContractWindow.IsOwnTeam());
-        PersonMenu.Add(Plugin.Id, T("Agreed terms"), person => Show(person), person => GamePages.IsOpen && DataTeam.IsOwnedByUser(person.TeamId)
-            && (PlusContracts.For(person) is { } terms && HasAny(terms) || Running().Exists(plan => ForPlayer(plan, person.Id))));
+        PersonMenu.Add(Plugin.Id, T("Agreed terms"), person => Show(person), person => GamePages.IsOpen && HasSomething(person));
     }
+
+    /// <summary>Whether the page has something about this person.</summary>
+    internal static bool HasSomething(DataUser person) => DataTeam.IsOwnedByUser(person.TeamId)
+        && (PlusContracts.For(person) is { } terms && HasAny(terms) || Running().Exists(plan => ForPlayer(plan, person.Id)) || CoreOf(person.Id) != null);
 
     /// <summary>Opens the page, with this player on the right. Back leads to where the player was.</summary>
     internal static void Show(DataUser? person)
@@ -65,14 +68,22 @@ internal static class AgreedPage
 
     // What there is
 
-    private static List<Plan> Running()
+    internal static List<Plan> Running()
     {
         var plans = new List<Plan>();
         PlusContracts.Run(() => plans.AddRange(PlusContracts.Plans.Where(p => p.State == PaymentPlans.PlanState.Running && !PlanRules.IsOver(p))));
         return plans;
     }
 
-    private static bool ForPlayer(Plan plan, string id) => plan.Players.Exists(p => p.Id == id && !p.Settled);
+    internal static bool ForPlayer(Plan plan, string id) => plan.Players.Exists(p => p.Id == id && !p.Settled);
+
+    /// <summary>The bought core this player came in, while they can't be sold, or null.</summary>
+    internal static CoreBuyouts.Core? CoreOf(string id)
+    {
+        CoreBuyouts.Core? core = null;
+        PlusContracts.Run(() => core = PlusContracts.Cores.Find(c => c.IsWithin(CoreNumbers.KeptDays) && c.Players.ContainsKey(id)));
+        return core;
+    }
 
     private static List<Member> Members(List<Plan> plans)
     {
@@ -85,6 +96,11 @@ internal static class AgreedPage
             if (found.All(m => m.Player.Id != player.Id)) found.Add(new(player, new(), option, new()));
         foreach (var part in plans.SelectMany(plan => plan.Players))
             if (!part.Settled && found.All(m => m.Player.Id != part.Id) && DataPlayers.Get(part.Id) is { Retired: false, Contract: { IsContract: true } } player
+                && DataTeam.IsOwnedByUser(player.TeamId)) found.Add(new(player, new(), null, new()));
+        var cored = new List<string>();
+        PlusContracts.Run(() => cored.AddRange(PlusContracts.Cores.Where(c => c.IsWithin(CoreNumbers.KeptDays)).SelectMany(c => c.Players.Keys)));
+        foreach (var id in cored)
+            if (found.All(m => m.Player.Id != id) && DataPlayers.Get(id) is { Retired: false, Contract: { IsContract: true } } player
                 && DataTeam.IsOwnedByUser(player.TeamId)) found.Add(new(player, new(), null, new()));
         foreach (var member in found)
         {
@@ -388,7 +404,7 @@ internal static class AgreedPage
 
         var sections = new List<(string Title, List<(string, string)> Rows)>
         {
-            (T("Contract"), ContractRows(player, terms)), (T("Release clause"), ClauseRows(player, terms)), (T("Promised place"), PlaceRows(player, terms)), (T("Option to buy"), OptionRows(member)),
+            (T("Contract"), ContractRows(player, terms, plans)), (T("Release clause"), ClauseRows(player, terms)), (T("Promised place"), PlaceRows(player, terms)), (T("Option to buy"), OptionRows(member)),
         };
         sections.InsertRange(1, plans.Select(plan => (T("Payment plan"), PlanRows(plan))));
         sections.RemoveAll(s => s.Rows.Count == 0);
@@ -445,11 +461,18 @@ internal static class AgreedPage
         }
     }
 
-    private static List<(string, string)> ContractRows(DataPlayer player, PlusContracts.Terms terms)
+    /// <param name="plans">The running payment plans for this player.</param>
+    private static List<(string, string)> ContractRows(DataPlayer player, PlusContracts.Terms terms, List<Plan> plans)
     {
         var rows = new List<(string, string)> { (T("Contract until"), Day(LoanWatch.DateOf(player.Contract.EndDate))), (T("Wage a month"), Deal.Money(player.Contract.Salary)) };
         if (terms.Signing.Amount > 0) rows.Add((PlusTerms.IsSigningPaid(terms) ? T("Signing bonus, paid") : T("Signing bonus"), Deal.Money(terms.Signing.Amount)));
         if (terms.Title.Amount > 0) rows.Add((T("Title bonus, tier 1 win"), Deal.Money(terms.Title.Amount)));
+        if (CoreOf(player.Id) is { Bought: { } bought } core)
+        {
+            // A core's plan names the club itself, under "Bought from".
+            if (!plans.Exists(plan => plan.IsCore)) rows.Add((T("Came in a core from"), DataTeams.Get(core.Seller)?.Name ?? T("Former club")));
+            rows.Add((T("Can't be sold until"), Day(bought.AddDays(CoreNumbers.KeptDays))));
+        }
         return rows;
     }
 
@@ -468,6 +491,8 @@ internal static class AgreedPage
         {
             rows.Add((T("Bid"), Deal.Money(bid.Fee)));
             rows.Add((T("Decision"), Day(bid.Until)));
+            var (breaks, ranking) = DealSides.Ranking(player);
+            rows.Add((T("World ranking if they go"), breaks ? DealSides.PlaceAfter(ranking) : T("no change")));
         }
         else if (terms.UsableFrom is { } from) rows.Add((from > Today ? T("Usable from") : T("Usable since"), Day(from)));
         return rows;
@@ -523,7 +548,8 @@ internal static class AgreedPage
         Panel.DrawIn(Fill(frame.Rect, Color.clear, Pad, Pad, width - 2f * Pad, rows.Count * Row).Rect, panel =>
         {
             panel.Table(new Column("") { FitText = true }, new Column("", value, Right: true) { FitText = true });
-            foreach (var (label, words) in rows) panel.Row(new Cell[] { new(label, Tone.Soft), words });
+            // A worse world ranking is in red.
+            foreach (var (label, words) in rows) panel.Row(new Cell[] { new(label, Tone.Soft), label == T("World ranking if they go") && words != T("no change") ? new Cell(words, Tone.Bad) : words });
         });
         return y + HeightOf(rows.Count);
     }

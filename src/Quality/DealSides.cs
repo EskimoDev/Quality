@@ -54,7 +54,7 @@ internal static class DealSides
         var honours = Honours.Of(player.Id);
         foreach (var kind in new[] { HonourKind.Major, HonourKind.Tier1, HonourKind.Tier2, HonourKind.Mvp }.Where(k => honours.Any(h => h.Kind == k)).Take(3))
             Fact(PlayerCareer.NameOf(kind), $"{honours.Count(h => h.Kind == kind)}");
-        Fact(T("Career earnings"), Deal.Money(player.CareerEarnings));
+        Fact(T("Career earnings"), PlayerCareer.PrizeTotal(player, Seasons.PrizeMoneyOf(player.Id)));
 
         NativeText Fact(string label, string value)
         {
@@ -116,17 +116,38 @@ internal static class DealSides
     private const float Head = 32f, Row = 46f, First = 178f;
 
     /// <summary>One future in a row: what it comes to, and soft words below. The letters always have the same size, and what is too long is in the tooltip.</summary>
-    private static void DrawFuture(Transform into, string main, string below, float x, float y, float width)
+    private static NativeText DrawFuture(Transform into, string main, string below, float x, float y, float width)
     {
-        Line(main, 16f, White, below == "" ? y : y + 4f, below == "" ? Row : 20f, true);
+        var first = Line(main, 16f, White, below == "" ? y : y + 4f, below == "" ? Row : 20f, true);
         if (below != "") Line(below, 14f, Muted, y + 23f, 19f, false);
+        return first;
 
-        void Line(string text, float size, Color color, float top, float height, bool bold)
+        NativeText Line(string text, float size, Color color, float top, float height, bool bold)
         {
             var part = OneLine(into, text, size, color, x, top, width, height, bold: bold, least: size);
             if (WidthOf(part) > width) part.Tooltip(text);
+            return part;
         }
     }
+
+    // World ranking before a player goes
+
+    /// <summary>
+    /// Whether your core breaks when this player goes, with your points and place before and after. All from the game's own warning, so that the numbers
+    /// are the same as there. Reading them changes nothing.
+    /// </summary>
+    internal static (bool Breaks, CoreBreakWarning.Facts Facts) Ranking(DataPlayer player)
+    {
+        var club = GlobalValues.DataTeam;
+        var breaks = player.TeamId == club.Id && StandingsCore.SingleDealBreaksCore(club, player.Id);
+        return (breaks, CoreBreakWarning.Collect(player, club));
+    }
+
+    internal static string PlaceText(int place) => place is > 0 and < int.MaxValue ? T($"#{place}") : "-";
+
+    /// <summary>The place after a player has gone, or the points if there is no place to name.</summary>
+    internal static string PlaceAfter(CoreBreakWarning.Facts facts) =>
+        facts.PlaceAfter is > 0 and < int.MaxValue ? PlaceText(facts.PlaceAfter) : T($"{facts.ErsAfter:N0} points");
 
     /// <summary>The table with both futures beside each other. The first row of the first future depends on the fee, see <see cref="DrawBudget"/>.</summary>
     /// <returns>How high it is.</returns>
@@ -166,7 +187,21 @@ internal static class DealSides
         if (deal.IsSelling) Add(T("What comes next"), T("Contract talks"), T($"from {deal.Date:d MMMM}"), T("Talks stopped"), T("with this club, for a while"));
         else if (deal.Offer == null) Add(T("What comes next"), T("Their answer"), T("by email, in the next days"), T("Nothing changes"), "");
         else Add(T("What comes next"), T("Contract talks"), T("once the club agrees"), T("Talks end"), T("this offer is closed"));
+        if (deal.IsSelling && PlusContracts.IsActive) AddRanking();
         return table.Height;
+
+        void AddRanking()
+        {
+            var (breaks, facts) = Ranking(deal.Player);
+            var (place, ers) = (PlaceText(facts.PlaceBefore), facts.ErsBefore);
+            var row = table.EmptyRow();
+            row.name = "World ranking";
+            Lines(row, T("World ranking"), 15f, Ink, 10f, 0f, First - 14f, Row);
+            var goes = DrawFuture(row, breaks ? facts.PlaceAfter is > 0 and < int.MaxValue ? T($"{PlaceText(facts.PlaceAfter)}, {facts.ErsAfter:N0} points") : PlaceAfter(facts) : place,
+                breaks ? T("your core breaks") : T("no change"), 10f + First, 0f, half - 8f);
+            if (breaks) NativeUi.Arrow(row, false, Tone.Bad).Place(10f + First + Mathf.Min(WidthOf(goes), half - 22f) + 4f, 10f);
+            DrawFuture(row, T($"{place}, {ers:N0} points"), T("as today"), 10f + First + half, 0f, half - 8f);
+        }
 
         void Add(string label, string first, string below, string second, string below2)
         {
@@ -259,6 +294,13 @@ internal static class DealSides
         var (place, before, mine) = (TeamPage.PlaceOf(club), club.PrevRank, GlobalValues.DataTeam);
         Fact(T("World ranking"), place == 0 ? "-" : before > 0 && before != place ? T($"#{place}, was #{before}") : $"#{place}");
         Fact(T("Ranking points"), T($"{club.ERS:N0}, {mine.Name} {mine.ERS:N0}"));
+        if (!deal.IsSelling)
+            foreach (var line in PersonCharacter.DuoBid(deal.Player, deal.IsLoan))
+            {
+                OneLine(into, line, 15f, White, 0f, y, width, row, least: Least);
+                Fill(into, Line, 0f, y + row - 1f, width, 1f);
+                y += row;
+            }
         if (!deal.IsSelling && !deal.IsLoan && PersonJoin.Draw(into, deal.Player, y, width, deal.Mine?.IsAcademy == true)) return;
         var players = club.GetMainSquadPlayers().Snapshot().Where(p => p != null && p.MainRole == deal.Player.MainRole).ToList();
         Fact(deal.Player.MainRole == PlayerMainRole.AWPer ? T("AWPers in their main team") : T("Riflers in their main team"), players.Count == 0 ? "-" : Names(players));

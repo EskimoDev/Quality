@@ -63,7 +63,7 @@ internal static partial class PlusClauses
             || u.Player == player.Id && u.Day.AddMonths(PlusNumbers.RetryMonths) > Today));
     }
 
-    private static bool Available(DataPlayer player) => !player.WillRetire && !player.Retired && !DataOffers.ReturnIsUserInTransfers(player)
+    internal static bool Available(DataPlayer player) => !player.WillRetire && !player.Retired && !DataOffers.ReturnIsUserInTransfers(player)
         && player.PhysicalStatus is not { CurrentStatus: not (PhysicalStatusType.Active or PhysicalStatusType.OnEvent or PhysicalStatusType.Vacation) };
 
     private static PlusContracts.Terms? Ready(DataPlayer player, string buyer) =>

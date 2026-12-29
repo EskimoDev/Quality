@@ -81,7 +81,9 @@ internal static class PageLayoutTests
         Set(Mod, "HallOfFame", true);
         yield return Wait.Pause(0f);
         var hall = buttons.First(b => b != null && b.name == Hall && b.gameObject.activeInHierarchy);
-        Same(tournaments.GetSiblingIndex() + 1, hall.transform.GetSiblingIndex(), "Hall of fame's place in the layout");
+        // A hidden International button can be between these two siblings.
+        Check(!buttons.Any(b => b != null && b.name == NationalMatchDayTests.InternationalPage && b.gameObject.activeInHierarchy),
+            "International is visible with national events off");
         var ordered = buttons.Where(b => b != null && b.gameObject.activeInHierarchy)
             .Select(b => b.GetComponent<RectTransform>()).OrderByDescending(r => Edge(r, r.rect.yMax)).ToArray();
         var at = System.Array.IndexOf(ordered.Select(r => r.name).ToArray(), Hall);

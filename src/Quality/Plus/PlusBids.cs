@@ -13,7 +13,8 @@ internal static partial class PlusClauses
 
     internal static void Attach()
     {
-        Offers.ClosedToBids += player => !_restoring && Current(player)?.Bid != null;
+        // The weekly search for a buyer below bids the same way, so it stays out too.
+        Offers.ClosedToBids += player => !_restoring && (Current(player)?.Bid != null || PersonCharacter.IsPromisedElsewhere(player.Id));
         Offers.BidReceived += TheirBid;
         Negotiations.MeetsPrice += MeetsPrice;
         Negotiations.PriceAgreed += offer => PlusContracts.Run(() =>
@@ -60,7 +61,7 @@ internal static partial class PlusClauses
             // In a reply TransferPrice is what we asked for.
             var price = offer.CounterOffer > 0 ? offer.CounterOffer : pending.Price;
             if (pending.To is not { } buyer || pending.Person.TryCast<DataPlayer>() is not { } player || player.TeamId != offer.TeamOutput
-                || Ready(player, buyer.Id) is not { } terms || price < terms.Clause.Amount || !CanBuy(buyer, player, price)) return;
+                || Ready(player, buyer.Id) is not { } terms || price < terms.Clause.Amount || WhyNotBuy(buyer, player, price) != null) return;
             var place = PlusCharacter.PlaceAt(player, buyer);
             var wage = Math.Max(offer.Salary, player.ComputeWage(buyer.Id, false));
             var bid = new Bid(offer.Id, buyer.Id, price, wage, offer.DurationMonth, place, Today.AddDays(PlusNumbers.AnswerDays));
@@ -126,17 +127,20 @@ internal static partial class PlusClauses
         }
     }
 
-    private static bool CanBuy(DataTeam buyer, DataPlayer player, int fee)
+    /// <summary>The first thing that keeps this club from buying, or null.</summary>
+    internal static NoSale? WhyNotBuy(DataTeam buyer, DataPlayer player, int fee)
     {
-        if (DataTeam.IsOwnedByUser(buyer) || buyer.IsAcademy || fee > buyer.TransferBudget * PlusNumbers.BudgetShare
-            || AiMarketRules.CommittedSquadSize(buyer, 1) > AiMarketRules.MaxFullSquadSize) return false;
+        if (DataTeam.IsOwnedByUser(buyer) || buyer.IsAcademy) return NoSale.Now;
+        if (fee > buyer.TransferBudget * PlusNumbers.BudgetShare) return NoSale.Money;
+        if (AiMarketRules.CommittedSquadSize(buyer, 1) > AiMarketRules.MaxFullSquadSize) return NoSale.Squad;
         var seller = DataTeams.Get(player.TeamId);
-        return seller != null && MarketBook.MayAiMarketTouch(buyer) == MarketVerdict.Allowed
+        var may = seller != null && MarketBook.MayAiMarketTouch(buyer) == MarketVerdict.Allowed
             && MarketBook.MayAcquire(player) == MarketVerdict.Allowed && MarketBook.MayBuyBack(buyer, player) == MarketVerdict.Allowed
             && MarketBook.MayJoinAcademy(player, buyer) == MarketVerdict.Allowed && MarketBook.MayJoinByGender(player, buyer) == MarketVerdict.Allowed
             && MarketBook.MayAddAfterTitle(buyer) == MarketVerdict.Allowed && MarketBook.MayLoseAfterTitle(seller) == MarketVerdict.Allowed
             && MarketBook.MayLeaveBeforeMajor(seller, null) == MarketVerdict.Allowed && MarketBook.MayTakeCoreManBeforeBigEvent(seller, player) == MarketVerdict.Allowed
             && MarketBook.MayLoseRiflerCover(seller, player) == MarketVerdict.Allowed;
+        return may ? null : NoSale.Now;
     }
 
     private static void LookForBuyer(DataPlayer player, int price)
@@ -148,7 +152,7 @@ internal static partial class PlusClauses
         foreach (var buyer in DataTeams.List.Cast<Il2CppSystem.Collections.Generic.List<DataTeam>>().Snapshot()
             .Where(t => t.TransferBudget * PlusNumbers.BudgetShare >= price).OrderByDescending(t => t.ERS))
         {
-            if (!CanUse(buyer.Id, player) || !CanBuy(buyer, player, price) || DataOffers.IsTeamInAISigningCooldown(buyer.Id)
+            if (!CanUse(buyer.Id, player) || WhyNotBuy(buyer, player, price) != null || DataOffers.IsTeamInAISigningCooldown(buyer.Id)
                 || MarketBook.MayDealWhilePlaying(buyer.Id) != MarketVerdict.Allowed || !AiMarketTiers.IsSameRoleUpgrade(buyer, player)
                 || MarketBook.MayApproachAfterMove(player, buyer) != MarketVerdict.Allowed
                 || !CaliberGate.BuyerMeetsPlayerCaliber(buyer, player) || buyer.ERS < PlayerPersonalWillingnessCalculator.GetStepDownErsFloor(player, PlusNumbers.BuyerShare)
@@ -170,23 +174,24 @@ internal static partial class PlusClauses
         if (!PlusContracts.Once(terms, "decision-" + bid.Id)) return;
         var buyer = DataTeams.Get(bid.Buyer);
         var answer = bid.Answer;
-        if (Today > bid.Until || buyer == null || !Available(player) || !CanBuy(buyer, player, bid.Fee) || DataOffers.HasActiveNegotiations(player))
+        if (Today > bid.Until || buyer == null || !Available(player) || WhyNotBuy(buyer, player, bid.Fee) != null || DataOffers.HasActiveNegotiations(player))
         {
             Cancelled();
             return;
         }
-        // Keep the game's destination and date when the old offer is still in its history.
         var stays = answer != null && PlusCharacter.Stays(player, answer, bid);
-        var offer = stays
-            ? Original(player, answer!) ?? new ContractOffer(GlobalValues.CurrentDate, answer!.Months, player, player.TeamId, answer.Wage, 0, TypeContract.FULLTIME, 0)
-            : new ContractOffer(GlobalValues.CurrentDate, bid.Months, player, buyer.Id, bid.Wage, bid.Fee, TypeContract.FULLTIME, 0);
-        if (MarketBook.MayBook(offer) != MarketVerdict.Allowed) { Cancelled(); return; }
-        var engine = ContractEngine.Instance;
-        if (stays) PlusContracts.Offered(offer, answer!.Terms, null);
-        engine.AddToTransfer(offer);
-        if (!DataOffers.ContractTransfers.Contains(offer)) { Cancelled(); return; }
-        if (stays) PlusContracts.Once(terms, "kept-" + offer.Id);
-        else engine.CommitSellerSideAgreement(offer); // The player has already decided. The day engine still checks the move and books both sides.
+        if (stays)
+        {
+            // Keep the game's destination and date when the old offer is still in its history.
+            var offer = Original(player, answer!) ?? new ContractOffer(GlobalValues.CurrentDate, answer!.Months, player, player.TeamId, answer.Wage, 0, TypeContract.FULLTIME, 0);
+            if (MarketBook.MayBook(offer) != MarketVerdict.Allowed) { Cancelled(); return; }
+            PlusContracts.Offered(offer, answer!.Terms, null);
+            ContractEngine.Instance.AddToTransfer(offer);
+            if (!DataOffers.ContractTransfers.Contains(offer)) { Cancelled(); return; }
+            PlusContracts.Once(terms, "kept-" + offer.Id);
+        }
+        else if (PlusSale.Book(player, buyer, bid.Fee, bid.Wage, bid.Months) is { } sale) PersonCharacter.SoldByClause(player.Id, sale);
+        else { Cancelled(); return; }
         Emails.Send(stays ? T($"{player.Nick} is staying") : T($"{player.Nick} is leaving"),
             stays ? T($"{Emails.Link(player)} chose your new contract.") : T($"{Emails.Link(player)} chose {Emails.Link(buyer)}. You get ${bid.Fee:N0} when they move."));
 

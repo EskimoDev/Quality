@@ -41,7 +41,7 @@ internal static partial class PersonCharacter
 
     internal static bool Refuses(string id)
     {
-        lock (Gate) return !Cheats.AreOffersAccepted && !Cheats.Loyal && Has(id) && BreakWith(id) != null;
+        lock (Gate) return !Cheats.AreOffersAccepted && !Cheats.Loyal && Has(id) && (BreakWith(id) != null || ReleaseWith(id) != null);
     }
 
     /// <summary>For the player's page: the day the agreement was broken, and the last day of the refusal, or null for a lasting one.</summary>
@@ -85,11 +85,11 @@ internal static partial class PersonCharacter
 
     // A move while this part rested can have brought them back to the same club.
     private static bool SameSpell(Broke broke, DataPlayer player) =>
-        broke.PriceClub == GlobalValues.TeamId && Own(player) && broke.Joined == player.JoinDate.Ticks;
+        broke.PriceClub == GlobalValues.TeamId && !player.Retired && player.TeamId == GlobalValues.TeamId && broke.Joined == player.JoinDate.Ticks;
 
     /// <summary>Whether a bid at the agreed price sells them. The letter shows the price for just as long.</summary>
     private static bool IsPriced(Broke broke) =>
-        broke.Price > 0 && Today <= broke.PriceUntil && DataPlayers.Get(broke.Person) is { } player && SameSpell(broke, player) && Permanent(broke);
+        broke.Price > 0 && Today <= broke.PriceUntil && DataPlayers.Get(broke.Person) is { } player && SameSpell(broke, player) && Has(player.Id) && Permanent(broke);
 
     private static void EndPrice(Broke? broke)
     {

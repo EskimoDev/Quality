@@ -33,6 +33,7 @@ internal static partial class PersonCharacter
                     Free = sections.Talk is not { } talk || !IsSwitch(talk, leader, Here(book)), Deal = sections.Talk is { } now ? LiveDeal(now)?.Id ?? "" : ""
                 });
             }));
+            Change(book => WithPart(book, AcademyName, sections => NoteStart(sections.Academy!, match)));
         }
         catch (Exception e) { Plugin.Logger.LogError($"Could not write down the start of a series. {e}"); }
     }
@@ -74,6 +75,8 @@ internal static partial class PersonCharacter
             facts.Led = facts.LedBy == series.Leader ? facts.Led + 1 : 1;
             facts.LedBy = series.Leader;
             foreach (var id in series.Five) facts.Starts.TryAdd(id, series.Day);
+            // It has an error of its own and doesn't need the odds.
+            if (Current is { } book) WithPart(book, AcademyName, all => CountTryout(all.Academy!, series, match));
             if (series.Chance < 0) continue;
             series.Won = match.WinnerId == GlobalValues.TeamId;
             facts.Series.Add(series);
@@ -82,7 +85,6 @@ internal static partial class PersonCharacter
         var now = Igl(GlobalValues.DataTeam)?.Id ?? "";
         if (now != facts.LedBy) (facts.LedBy, facts.Led) = (now, 0);
         CountMonth(facts);
-        if (facts.PairsTo == 0 || Today - facts.PairsTo >= Week) CountPairs(facts);
         return started;
     }
 
@@ -97,38 +99,12 @@ internal static partial class PersonCharacter
         foreach (var old in facts.Monthly.Keys.Where(m => m <= month - KeptMonths).ToList()) facts.Monthly.Remove(old);
     }
 
-    // The game keeps line-ups for 180 days. Only the days since the last time are read, and no match is opened.
-    private static void CountPairs(FactSection facts)
-    {
-        if (DataStandings.Ledger?.Matches is not { } matches) return;
-        var seen = new HashSet<string>();
-        foreach (var row in matches.Snapshot())
-        {
-            var day = (int)(row.Date.Ticks / TimeSpan.TicksPerDay);
-            if (day < facts.PairsTo || day >= Today || string.IsNullOrEmpty(row.TournamentId) || string.IsNullOrEmpty(row.MatchId) || !seen.Add(row.MatchId)) continue;
-            foreach (var side in new[] { row.WinnerLineup, row.LoserLineup })
-            {
-                var five = side.Snapshot().Where(id => !string.IsNullOrEmpty(id)).Distinct().OrderBy(id => id, StringComparer.Ordinal).ToList();
-                for (var i = 0; i < five.Count; i++)
-                    for (var j = i + 1; j < five.Count; j++)
-                    {
-                        var pair = $"{five[i]}|{five[j]}";
-                        facts.Pairs[pair] = facts.Pairs.GetValueOrDefault(pair) + 1;
-                    }
-            }
-        }
-        facts.PairsTo = Today;
-        foreach (var pair in facts.Pairs.Where(p => p.Value < FewestTogether).Select(p => p.Key).ToList())
-        {
-            var ids = pair.Split('|');
-            if (ids.Length != 2 || DataPlayers.Get(ids[0]) is not { } one || DataPlayers.Get(ids[1]) is not { } other || string.IsNullOrEmpty(one.TeamId) || one.TeamId != other.TeamId)
-                facts.Pairs.Remove(pair);
-        }
-    }
-
     private static void AddTitles(Sections sections, DataTournament tournament)
     {
-        if (sections.Facts is not { } facts || !tournament.FinalList.Snapshot().Any(f => f.Place == 1 && f.TeamId == GlobalValues.TeamId)) return;
+        if (sections.Facts is not { } facts) return;
+        var oldest = Date(Today).AddMonths(-KeptMonths).Ticks / TimeSpan.TicksPerDay;
+        facts.Titles.RemoveAll(t => t.Day < oldest);
+        if (!tournament.FinalList.Snapshot().Any(f => f.Place == 1 && f.TeamId == GlobalValues.TeamId)) return;
         foreach (var id in Starters())
             if (!facts.Titles.Exists(t => t.Player == id && t.Event == tournament.Id)) facts.Titles.Add(new() { Player = id, Event = tournament.Id, Day = Today });
     }

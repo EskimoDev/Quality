@@ -36,6 +36,37 @@ internal static partial class PersonCharacter
         return Comparing(player.Id) ? null : PlusCharacter.LengthPrice(player, basis, offer.DurationMonth);
     }
 
+    /// <summary>
+    /// The wage that what a player says about the contract length, or about a friend or rival here, goes from, with QP Contracts off. Null if they say
+    /// nothing and the game's own wage counts.
+    /// </summary>
+    /// <param name="last">The offer this replies to, or null.</param>
+    internal static int? LengthBasis(DataPlayer player, ContractOffer? last)
+    {
+        if (PlusContracts.IsActive || IsLeading(player.Id) || !Negotiations.CanWatchWindow || !Negotiations.CanAddTerms) return null;
+        var basis = Basis(last);
+        if (basis <= 0) basis = player.ComputeWage(GlobalValues.TeamId, true);
+        return PlusCharacter.LengthPrice(player, basis, PersonNumbers.Long) == null ? null : basis;
+    }
+
+    /// <summary>The length they want and its wage, for an offer of this many months. Null if there is nothing to say.</summary>
+    /// <returns>Close is the friend or rival who counts, if the line itself is about the length. It is worth showing above it.</returns>
+    internal static (string? Close, string Line)? LengthLine(DataPlayer player, int basis, int months)
+    {
+        if (Comparing(player.Id) || PlusCharacter.LengthPrice(player, basis, months) is not { } price) return null;
+        var close = price.Bond == 0d ? null : BondRow(player);
+        // Nothing says that somebody hidden counts.
+        var length = price.Request.Roots != 0 ? ContractPage.LengthOf(price.Request) : close ?? T("The full wage");
+        var line = price.Extra ? T($"{length}  +{PersonNumbers.LengthMore:P0}  ${price.Wage:N0} a month") : T($"{length}  ${price.Wage:N0} a month");
+        return (price.Request.Roots != 0 ? close : null, line);
+    }
+
+    /// <summary>An offer went out with that line on screen for this many months, so its wage counts.</summary>
+    internal static void SentWithLength(ContractOffer offer, int months, int basis)
+    {
+        if (offer.DurationMonth == months && offer.TypeContract == TypeContract.FULLTIME) Remember(offer, basis);
+    }
+
     private static NativeTalk? _talk;
 
     private static void AttachTalks()
@@ -45,9 +76,8 @@ internal static partial class PersonCharacter
             ClearTalk();
             if (popup._typeContract != TypeContract.FULLTIME || popup._user?.TryCast<DataPlayer>() is not { } player || !Has(player.Id)) return;
             LearnTerms(player.Id);
-            if (PlusContracts.IsActive || !Negotiations.CanWatchWindow || !Negotiations.CanAddTerms || PlusCharacter.Asks(player) is not { Roots: not 0 }) return;
-            var basis = popup._isAfterTransfer ? 0 : Basis(popup._offer);
-            _talk = new(popup, player, basis > 0 ? basis : player.ComputeWage(GlobalValues.TeamId, true));
+            if (LengthBasis(player, popup._isAfterTransfer ? null : popup._offer) is not { } basis) return;
+            _talk = new(popup, player, basis);
             _talk.Show();
         };
         Negotiations.Sending += popup => _talk?.Sending(popup);
@@ -93,30 +123,38 @@ internal static partial class PersonCharacter
             try
             {
                 Restore();
-                if (_window._user?.Id != _player.Id || Comparing(_player.Id) || !int.TryParse(_window._durationTxt.text, out _months)
-                    || PlusCharacter.LengthPrice(_player, _basis, _months) is not { } price) return;
-                var length = ContractPage.LengthOf(price.Request);
-                var line = price.Extra ? T($"{length}  +{PersonNumbers.LengthMore:P0}  ${price.Wage:N0} a month") : T($"{length}  ${price.Wage:N0} a month");
-                foreach (var label in new[] { _window._typeContractTxt, _window._startDateTxt,
-                    _window._lawyer?._recomendationText, _window._scout?._recomendationText,
-                    _window._lawyer?._noStaffText, _window._scout?._noStaffText })
-                {
-                    if (label == null || !label.isActiveAndEnabled) continue;
-                    var rect = label.rectTransform.rect;
-                    var words = label.text + "\n" + line;
-                    var needs = label.GetPreferredValues(words, rect.width, 0f);
-                    if (needs.x > rect.width || needs.y > rect.height) continue;
-                    (_label, _original, _shown) = (label, label.text, words);
-                    label.text = words;
-                    label.ForceMeshUpdate();
-                    if (!label.isTextOverflowing) return;
-                    Restore();
-                }
+                if (_window._user?.Id != _player.Id || !int.TryParse(_window._durationTxt.text, out _months)
+                    || LengthLine(_player, _basis, _months) is not var (close, line)) return;
+                // The reason goes above it where both fit. The wage has to be seen in any case.
+                if (close != null && Fits(close + "\n" + line)) return;
+                Fits(line);
             }
             catch (Exception e)
             {
                 Plugin.Logger.LogError($"Could not show contract length: {e}");
                 ClearTalk();
+            }
+
+            bool Fits(string line)
+            {
+                // With scout and lawyer hired no text has room below it. The title has room beside it.
+                var title = _window.GetComponentsInChildren<TMP_Text>().FirstOrDefault(t => t.name == "titleTxt");
+                foreach (var label in new[] { _window._typeContractTxt, _window._startDateTxt,
+                    _window._lawyer?._recomendationText, _window._scout?._recomendationText,
+                    _window._lawyer?._noStaffText, _window._scout?._noStaffText, title })
+                {
+                    if (label == null || !label.isActiveAndEnabled) continue;
+                    var rect = label.rectTransform.rect;
+                    var words = label.text + (label.name == "titleTxt" ? "  ·  " : "\n") + line;
+                    var needs = label.GetPreferredValues(words, rect.width, 0f);
+                    if (needs.x > rect.width || needs.y > rect.height) continue;
+                    (_label, _original, _shown) = (label, label.text, words);
+                    label.text = words;
+                    label.ForceMeshUpdate();
+                    if (!label.isTextOverflowing) return true;
+                    Restore();
+                }
+                return false;
             }
         }
 
@@ -127,7 +165,7 @@ internal static partial class PersonCharacter
                 || !int.TryParse(popup._durationTxt.text, out var months) || months != _months) return null;
             return offer =>
             {
-                if (offer.DurationMonth == months && offer.TypeContract == TypeContract.FULLTIME) Remember(offer, _basis);
+                SentWithLength(offer, months, _basis);
                 ClearTalk();
             };
         }

@@ -60,6 +60,7 @@ public static class Look
     internal static Color Own { get; set; } = C(0xC9A21A, 0.6f);
     internal static Sprite? OwnShape { get; set; }
     internal static Color Bar => Pick(C(0x0E9A9A, 0.85f), C(0x2E9E5B, 0.55f));
+    internal static Color OtherBar => Pick(C(0x6F6BD8, 0.9f), C(0x7C78E6, 0.6f)); // Blue-violet, apart from Bar in both styles.
     internal static Color Graph => Pick(C(0xE21BE6), C(0x4FD18B));
 
     // Draw each shape the first time it is needed.

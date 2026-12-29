@@ -88,6 +88,17 @@ internal static partial class PersonCharacter
                 }
                 continue;
             }
+            if (m.State == Stage.Academy)
+            {
+                var up = player.TeamId == GlobalValues.TeamId;
+                if (Today > m.Until || up)
+                {
+                    if (Today <= m.Until) CalledUp(player);
+                    member.Open = null;
+                    Uncount(club, id); // Maps played without them while they were away count against nobody.
+                }
+                continue;
+            }
             if (m is { Row: 3, State: not Stage.Start }) continue;
             var terms = PlusContracts.For(player);
             if (m.Renewal != "" && DataOffers.ContractTransfers.Snapshot().Any(o =>
@@ -183,6 +194,18 @@ internal static partial class PersonCharacter
             Letter(player, m, m.Until);
             GameParts.Refresh();
         }
+    }
+
+    /// <summary>Back from the academy in time, so the rotation is promised from today. PlusPlaces judges it like any other promise.</summary>
+    private static void CalledUp(DataPlayer player)
+    {
+        // A contract signed since then can promise as much already. That one stays.
+        if (PlacesRest || PlusContracts.Start(player) is not { } terms || terms.Promise.Place >= PlusPlace.Rotation) return;
+        (terms.Promise, terms.Warned) = (new(PlusPlace.Rotation, PlusCharacter.Expects(player)), null);
+        PlusContracts.Run(() => PlusContracts.Recount(player.Id));
+        Emails.Send(T($"{player.Nick}: back in the main team"),
+            T($"You called me up. From today the agreement is a place in the rotation, {PlusNumbers.RotationMaps}% of the maps.") + "\n\n" + Emails.Link(player),
+            EmailAuthorFactory.Create(player));
     }
 
     // A clause, retirement and a contract that ran out break no word. A sale, a loan and a release do.

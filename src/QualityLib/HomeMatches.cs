@@ -29,6 +29,16 @@ internal static class HomeMatches
             hash.Add(match.IsMatchOver);
             hash.Add(match.Team1Score);
             hash.Add(match.Team2Score);
+            hash.Add(MvpIdOf(match)); // A tournament can end after its final is listed.
+        }
+        foreach (var more in HomePanels.ReadResults())
+        {
+            hash.Add(more.Date);
+            hash.Add(more.Name);
+            hash.Add(more.Stage);
+            hash.Add(more.One);
+            hash.Add(more.Score);
+            hash.Add(more.Two);
         }
         hash.Add(News()?.titleTxt.text);
         if (Featured() == null && Next() is { } next)
@@ -180,36 +190,62 @@ internal static class HomeMatches
     internal static void DrawResults(Panel panel, HomeSize size)
     {
         var results = Results().ToList();
-        if (results.Count == 0)
+        var more = HomePanels.ReadResults();
+        if (results.Count + more.Count == 0)
         {
             panel.Note(T("No results in the last days."));
             return;
         }
         var room = HomePanels.Room(size);
-        var (final, below) = ((HomeFinal?)null, 0f);
-        if (News() is { } news)
+        var (finals, below) = (new HomeFinal?[results.Count], new float[results.Count]);
+        if (HomePanels.FinalDrawing is { } drawing)
         {
-            if (HomePanels.FinalDrawing is { } drawing)
-            {
-                final = Final(results[0], size);
-                if (final != null) Ui.Safely("the MVP on Home", () => below = drawing.Height(final));
-            }
-            else if (size != HomeSize.Small)
-            {
-                panel.Box(MvpHeight, box => Mvp(box, news, results[0]));
-                room -= MvpHeight + MvpGap;
-            }
+            for (var i = 0; i < results.Count; i++)
+                Ui.Safely("the MVP on Home", () =>
+                {
+                    if (Final(results[i], size) is { } final) (finals[i], below[i]) = (final, Math.Max(0f, drawing.Height(final)));
+                });
         }
-        panel.ScrollingTable(room, new Column[] { new("", 44f), new(""), new("", 44f), new("", 54f), new("", 44f) }, results.Count, (rows, at) =>
+        else if (size != HomeSize.Small && results.Count > 0 && News() is { } news)
         {
+            panel.Box(MvpHeight, box => Mvp(box, news, results[0]));
+            room -= MvpHeight + MvpGap;
+        }
+        // Each row is one of the game's or of a mod's. The game's keep their order.
+        var lines = Merged(results, more);
+        var tops = new float[lines.Count + 1];
+        for (var i = 0; i < lines.Count; i++) tops[i + 1] = tops[i] + Panel.RowHeight + (lines[i].Mod == null ? below[lines[i].Game] : 0f);
+        panel.ScrollingTable(room, new Column[] { new("", 44f), new(""), new("", 44f), new("", 54f), new("", 44f) }, lines.Count, (rows, line) =>
+        {
+            if (lines[line].Mod is { } mod)
+            {
+                rows.Row(new[] { "", $"<b>{mod.Name}</b>  {Stage(mod.Stage, mod.Own)}", mod.One, mod.Score, mod.Two }, mod.Own, () => Ui.Safely("a result on Home", mod.OnClick));
+                return;
+            }
+            var at = lines[line].Game;
             var match = results[at];
             var own = IsClubs(match);
             var (logo, name, stage) = About(match);
-            var soft = own ? stage : $"<color=#{ColorUtility.ToHtmlStringRGBA(Look.Soft)}>{stage}</color>";
-            var cells = new[] { logo, $"<b>{name}</b>  {soft}", TeamCell(match.Team1Id), Score(match), TeamCell(match.Team2Id) };
-            if (at == 0 && below > 0f) rows.TallRow(cells, own, () => ShowDetails(match), Panel.RowHeight + below, (box, row) => DrawFinal(box, row, final!, below));
+            var cells = new[] { logo, $"<b>{name}</b>  {Stage(stage, own)}", TeamCell(match.Team1Id), Score(match), TeamCell(match.Team2Id) };
+            if (below[at] > 0f) rows.TallRow(cells, own, () => ShowDetails(match), Panel.RowHeight + below[at], (box, row) => DrawFinal(box, row, finals[at]!, below[at]));
             else rows.Row(cells, own, () => ShowDetails(match));
-        }, "", at => at * Panel.RowHeight + (at > 0 ? below : 0f));
+        }, "", at => tops[at]);
+
+        static string Stage(string stage, bool own) => own ? stage : $"<color=#{ColorUtility.ToHtmlStringRGBA(Look.Soft)}>{stage}</color>";
+    }
+
+    /// <summary>The results of mods between the game's by date, on the same day above them. Each has the place in the game's list, or a mod's result.</summary>
+    private static List<(int Game, HomeResult? Mod)> Merged(List<DataMatch> results, List<HomeResult> more)
+    {
+        var (lines, next) = (new List<(int, HomeResult?)>(), 0);
+        for (var i = 0; i < results.Count; i++)
+        {
+            var date = new DateTime(results[i].Date.Ticks).Date;
+            while (next < more.Count && more[next].Date.Date >= date) lines.Add((-1, more[next++]));
+            lines.Add((i, null));
+        }
+        while (next < more.Count) lines.Add((-1, more[next++]));
+        return lines;
     }
 
     /// <summary>The mod's drawing, and the two halves to click in front of it.</summary>
@@ -227,7 +263,10 @@ internal static class HomeMatches
     /// <summary>The game's news about the MVP of a final in the last days, or null if it has none. The game moves that final to the top of the results.</summary>
     private static HomeMvp? News() => Page?.newsMvp is { } news && news != null && news.gameObject.activeSelf ? news : null;
 
-    private static DataPlayer? MvpOf(DataMatch final) => HomeMvp.ResolveBannerMvpId(final) is { Length: > 0 } id ? DataPlayers.Get(id) : null;
+    /// <summary>The MVP of the tournament this match was the final of, once it is over. The game's own check answers for every match of it.</summary>
+    private static string? MvpIdOf(DataMatch match) => match.Type is TypeMatch.FINAL or TypeMatch.UB_GRAND_FINAL ? HomeMvp.ResolveBannerMvpId(match) : null;
+
+    private static DataPlayer? MvpOf(DataMatch final) => MvpIdOf(final) is { Length: > 0 } id ? DataPlayers.Get(id) : null;
 
     private static HomeFinal? Final(DataMatch match, HomeSize size) => MvpOf(match) is { } player ? new(match, DataTournaments.Get(match.TournamentId), player, size) : null;
 

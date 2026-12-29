@@ -8,18 +8,27 @@ namespace Quality;
 /// <summary>Checks what the club can afford before a chat makes a commitment or an email books a deal.</summary>
 internal static class SkipDeals
 {
-    internal static int? AffordableRenewal(DataUser? person)
+    /// <summary>The budget that is too small for a cost, or null if it has enough.</summary>
+    internal static BudgetType? Lacking(FinanceType cost, int amount) =>
+        Money.CanAfford(cost, amount) ? null : FinancesEventEngine.Instance.GetBudgetTypeByFinance(cost);
+
+    /// <summary>The wage a renewal is checked against. Null if it can't be promised for another reason than money.</summary>
+    /// <param name="shortOf">The budget that can't cover it, or null.</param>
+    internal static int? RenewalWage(DataUser? person, out BudgetType? shortOf)
     {
+        shortOf = null;
         if (person?.Contract is not { IsContract: true } contract || ContractEngine.IsOnLoan(person)) return null;
         var team = DataTeams.Get(person.TeamId);
         if (team == null || !DataTeam.IsOwnedByUser(team.Id)) return null;
         var wage = Math.Max(contract.Salary, person.ComputeWage(team.Id, true));
-        return Fits(team, person, wage) ? wage : null;
+        return Fits(team, person, wage, out shortOf) || shortOf != null ? wage : null;
     }
 
-    internal static int? AffordableOfficeUpgrade()
+    /// <summary>What the cheapest office upgrade costs, 0 if you own one. Null if there is none.</summary>
+    internal static int? OfficeUpgradeCost(out BudgetType? shortOf)
     {
-        if (BasecampEngine.Instance == null) return null;
+        shortOf = null;
+        if (Shop.IsOff || BasecampEngine.Instance == null) return null;
         var level = BasecampEngine.Instance.ReturnLevelBasecampItem(TypeShopItem.BOOTCAMP);
         var current = DataShopItems.Equipped.Snapshot().FirstOrDefault(item => item.Type == TypeShopItem.BOOTCAMP);
         // Require a whole higher level. A slight increase in the shop's fractional rating can leave the same office level.
@@ -33,11 +42,14 @@ internal static class SkipDeals
         // GetTradeInCredit only applies after an office is added to the cart. Read the same credit without changing the cart.
         var tradeIn = DataShopItems.GetInstalledSellableBootcamp();
         var cost = Math.Max(0, amount - (int)(tradeIn?.BookValue ?? 0f));
-        return Money.CanAfford(FinanceType.SHOP, cost) ? cost : null;
+        shortOf = Lacking(FinanceType.SHOP, cost);
+        return cost;
     }
 
-    internal static int? AffordableRaise(DataPlayer player, string quote)
+    /// <summary>How much more a raise costs each month. Null if it can't be given for another reason than money.</summary>
+    internal static int? RaiseAmount(DataPlayer player, string quote, out BudgetType? shortOf)
     {
+        shortOf = null;
         if (player.Contract is not { IsContract: true } || player.TeamId != GlobalValues.TeamId) return null;
 
         // CheckDialogResult takes the new monthly salary from the chat, even if market wages have changed.
@@ -45,11 +57,12 @@ internal static class SkipDeals
         if (!int.TryParse(quote, out var salary) || salary <= 0)
             salary = TransferTriggerEngine.GetWageDemandTarget(current, player.ComputeWage());
         if (current < 0 || salary <= current) return null;
-        return Fits(GlobalValues.DataTeam, player, salary) ? salary - current : null;
+        return Fits(GlobalValues.DataTeam, player, salary, out shortOf) || shortOf != null ? salary - current : null;
     }
 
-    internal static bool CanConfirm(PendingOffer terms)
+    internal static bool CanConfirm(PendingOffer terms, out BudgetType? shortOf)
     {
+        shortOf = null;
         var offer = terms.Offer;
         if (terms.Email.Content.Actions?.GetConfirmState() is not { Visible: true, Interactable: true }
             || terms.Person == null || !DataTeam.IsOwnedByUser(offer.TeamInput) || MarketBook.IsInsideManagersProperty(offer)) return false;
@@ -63,7 +76,7 @@ internal static class SkipDeals
 
         // TickDueTransfers skips the arrival checks for renewals, even in a full squad.
         if (!MemberContract.StaysWhereHeIs(offer, terms.Person) && ContractEngine.Instance.CheckFullSquad(offer)) return false;
-        return Fits(team, terms.Person, terms.Wage, terms.Price);
+        return Fits(team, terms.Person, terms.Wage, out shortOf, terms.Price);
     }
 
     /// <summary>The academy has a purse of its own. What that can't pay, the game takes from the club's wage budget each month.</summary>
@@ -113,8 +126,10 @@ internal static class SkipDeals
             booked.Select(b => b.User).Where(u => u != null).ToList(), going.Select(m => m.Id).ToHashSet());
     }
 
-    private static bool Fits(DataTeam team, DataUser person, int salary, int? fee = null)
+    /// <param name="shortOf">Set only if money is all that is in the way.</param>
+    private static bool Fits(DataTeam team, DataUser person, int salary, out BudgetType? shortOf, int? fee = null)
     {
+        shortOf = null;
         var budget = DataFinances.LedgerOfUserSquad(team);
         if (budget == null || salary <= 0 || fee < 0) return false;
         var members = Members(team);
@@ -136,6 +151,8 @@ internal static class SkipDeals
                 && (staff.Role & other.Role) != 0) return false;
         }
         if (!staying && person.TryCast<DataPlayer>() != null && players >= 10) return false;
-        return WagesFit(team, wages, budget.WageBudget) && (fee == null || fees == 0 || fees <= budget.TransferBudget);
+        shortOf = !WagesFit(team, wages, budget.WageBudget) ? BudgetType.WAGE
+            : fee != null && fees != 0 && fees > budget.TransferBudget ? BudgetType.TRANSFER : null;
+        return shortOf == null;
     }
 }

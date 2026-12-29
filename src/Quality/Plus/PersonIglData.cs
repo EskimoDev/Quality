@@ -63,12 +63,14 @@ internal static partial class PersonCharacter
         public int From { get; set; }
         public int Until { get; set; }
         public int Fee { get; set; }
+        /// <summary>The request after bad results that made it free, or empty.</summary>
+        public string Asked { get; set; } = "";
         /// <summary>The reminder on the first day, once it is sent, and whether a skip still has to stop for it.</summary>
         public string Subject { get; set; } = "";
         public long SentTicks { get; set; }
         public bool Stop { get; set; }
 
-        internal bool Valid(int today) => !string.IsNullOrWhiteSpace(Id) && !string.IsNullOrWhiteSpace(Old) && !string.IsNullOrWhiteSpace(New) && Old != New && Subject != null
+        internal bool Valid(int today) => !string.IsNullOrWhiteSpace(Id) && !string.IsNullOrWhiteSpace(Old) && !string.IsNullOrWhiteSpace(New) && Old != New && Subject != null && Asked != null
             && IsVoice(OldVoice) && IsVoice(NewVoice) && Made > 0 && Made <= today && From > Made && Until >= From && Until <= LastDay && Fee >= 0;
     }
 
@@ -140,7 +142,7 @@ internal static partial class PersonCharacter
         protected override bool Fits(int today) => List != null && List.All(b => b?.Valid(Day) == true) && UniqueIds(List.Select(b => b.Person));
     }
 
-    private sealed class Loss : Unread
+    private class Loss : Unread
     {
         public string Id { get; set; } = "";
         public Part Part { get; set; }
@@ -172,6 +174,8 @@ internal static partial class PersonCharacter
         public string New { get; set; } = "";
         public How How { get; set; }
         public bool Covered { get; set; }
+        /// <summary>As in the agreement.</summary>
+        public string Asked { get; set; } = "";
         public int Fee { get; set; }
         public bool Booked { get; set; }
         /// <summary>The last day for the way back.</summary>
@@ -191,7 +195,7 @@ internal static partial class PersonCharacter
         public List<Loss> Losses { get; set; } = new();
 
         internal bool Valid(int today) => Day > 0 && Day <= today && !string.IsNullOrWhiteSpace(Old) && !string.IsNullOrWhiteSpace(New) && Old != New && Enum.IsDefined(How)
-            && Enum.IsDefined(Letter) && Subject != null && Answer != null && AgreedFrom >= 0 && AgreedFrom <= LastDay && Fee >= 0 && Until >= Day && Until <= today + 1 + ReturnDays && Wins >= 0 && Losses != null
+            && Enum.IsDefined(Letter) && Subject != null && Answer != null && Asked != null && AgreedFrom >= 0 && AgreedFrom <= LastDay && Fee >= 0 && Until >= Day && Until <= today + 1 + ReturnDays && Wins >= 0 && Losses != null
             && Losses.All(l => l?.Valid(today) == true && l.HeldUntil <= Until - ReturnDays + HeldFor(l)) && UniqueIds(Losses.Select(l => l.Id));
 
         /// <summary>Days of the hold, counted like the way back.</summary>
@@ -201,8 +205,13 @@ internal static partial class PersonCharacter
     private sealed class ChangeSection : Section
     {
         internal bool CheckingSave, Warned;
+        /// <summary>Falls already in the game when it saved the new day before we settled yesterday.</summary>
+        public Dictionary<string, int>? Falls { get; set; }
+        /// <summary>The day they were counted. An older Quality keeps them unchanged, so another day's count says nothing.</summary>
+        public int FallsDay { get; set; }
         public List<Swap> List { get; set; } = new();
-        protected override bool Fits(int today) => List != null && List.All(c => c?.Valid(today) == true) && UniqueIds(List.Select(c => c.Id));
+        protected override bool Fits(int today) => Falls?.Values.All(n => n >= 0) != false
+            && List != null && List.All(c => c?.Valid(today) == true) && UniqueIds(List.Select(c => c.Id));
     }
 
     /// <summary>An official series of the main team. It is written down as it starts, and counts once it has a result.</summary>
@@ -248,7 +257,7 @@ internal static partial class PersonCharacter
         public int Led { get; set; }
         /// <summary>The day of each player's first series as a starter.</summary>
         public Dictionary<string, int> Starts { get; set; } = new();
-        /// <summary>Series together at all clubs, by both ids, and the first day that isn't counted yet.</summary>
+        /// <summary>Series together at all clubs, by both ids, and the first day that isn't counted yet. Only 0.21 counted here. PersonBonds starts from it once.</summary>
         public Dictionary<string, int> Pairs { get; set; } = new();
         public int PairsTo { get; set; }
         /// <summary>By year times 12 plus month.</summary>
@@ -268,6 +277,17 @@ internal static partial class PersonCharacter
         internal BreakSection? Break;
         internal ChangeSection? Change;
         internal FactSection? Facts;
+        internal WordSection? Words;
+        internal DuoSection? Duos;
+        internal RequestSection? Requests;
+        internal MoveSection? Moves;
+        internal AcademySection? Academy;
+        internal RivalSection? Rivals;
+        internal PartSection? Running;
+        internal int CheckedDay;
+        internal readonly HashSet<string> Shifted = new();
+        /// <summary>Whose fall of today the game had already saved when the career was opened, until a part takes it for its own.</summary>
+        internal readonly HashSet<string> Fell = new();
     }
 
     private static readonly int LastDay = (int)(DateTime.MaxValue.Ticks / TimeSpan.TicksPerDay);
@@ -284,10 +304,18 @@ internal static partial class PersonCharacter
         var sections = new Sections
         {
             Talk = ReadSection<TalkSection>(book, TalkName), Break = ReadSection<BreakSection>(book, BreakName),
-            Change = ReadSection<ChangeSection>(book, ChangeName), Facts = ReadSection<FactSection>(book, FactName)
+            Change = ReadSection<ChangeSection>(book, ChangeName), Facts = ReadSection<FactSection>(book, FactName),
+            Words = ReadSection<WordSection>(book, WordName),
+            Duos = ReadSection<DuoSection>(book, DuoName),
+            Requests = ReadSection<RequestSection>(book, RequestName),
+            Moves = ReadSection<MoveSection>(book, MoveName),
+            Academy = ReadSection<AcademySection>(book, AcademyName),
+            Rivals = ReadSection<RivalSection>(book, RivalName)
         };
         foreach (var change in sections.Change?.List.Where(c => !c.Done) ?? Array.Empty<Swap>())
             Plugin.Logger.LogWarning($"An IGL change on {Date(change.Day):yyyy-MM-dd} was only half settled when the game stopped. It is left as it is.");
+        CheckSteps(book, sections);
+        CheckReleases(sections);
         return sections;
     }
 
@@ -296,7 +324,8 @@ internal static partial class PersonCharacter
         if (!book.Other.TryGetValue(name, out var json)) return new();
         try
         {
-            if (json.Deserialize<T>() is { Version: SectionVersion } section && section.Valid(Today)) return section;
+            if (json.Deserialize<T>() is { Version: SectionVersion } section && section.Valid(Today)
+                && (section is not PartSection || json.TryGetProperty(nameof(Section.Version), out _))) return section;
             Plugin.Logger.LogWarning($"{name} in the characters' file is damaged or newer. That part rests, and the file keeps it.");
         }
         catch (Exception e) { Plugin.Logger.LogWarning($"{name} in the characters' file can't be read. That part rests, and the file keeps it. {e.Message}"); }
@@ -307,10 +336,27 @@ internal static partial class PersonCharacter
     private static void KeepSections(Book book)
     {
         if (book.Sections is not { } sections) return;
+        if (sections.Change is { } changes)
+        {
+            changes.Falls = null;
+            if (!book.Paused && sections.Talk?.Day == Today - 1)
+            {
+                try { (changes.Falls, changes.FallsDay) = (FallsToday(), Today); }
+                catch (Exception e) { Plugin.Logger.LogWarning($"Could not count falls before an IGL change. {e}"); }
+            }
+        }
         Keep(TalkName, sections.Talk);
         Keep(BreakName, sections.Break);
         Keep(ChangeName, sections.Change);
         Keep(FactName, sections.Facts);
+        // Switching on during a day can leave a new section waiting for its first Resume.
+        if (sections.Words is { Day: > 0 } words) Keep(WordName, words);
+        KeepStepHistory(book, sections);
+        if (sections.Duos is { } duos) KeepPart(book, DuoName, duos);
+        if (sections.Requests is { } requests) KeepPart(book, RequestName, requests);
+        if (sections.Moves is { } moves) KeepPart(book, MoveName, moves);
+        if (sections.Academy is { } academy) KeepPart(book, AcademyName, academy);
+        if (sections.Rivals is { } rivals) KeepPart(book, RivalName, rivals);
 
         void Keep<T>(string name, T? section) where T : Section
         {
@@ -327,7 +373,7 @@ internal static partial class PersonCharacter
         {
             Plugin.Logger.LogError($"The rules for IGL changes rest until the career is opened again. {e}");
             try { KeepSections(book); }
-            finally { book.Sections = new(); }
+            finally { (sections.Talk, sections.Break, sections.Change, sections.Facts) = (null, null, null, null); }
         }
     }
 
@@ -348,9 +394,21 @@ internal static partial class PersonCharacter
     /// Before the pause is over for the rest of the file. After a pause agreements, letters and breaks go on with the days they had left. After a
     /// gap agreements and letters end without cost. Either way the IGL of today is the settled one.
     /// </summary>
-    private static void Resume(Book book) => WithSections(book, sections =>
+    private static void Resume(Book book)
+    {
+        ResumePart(book, DuoName);
+        ResumePart(book, RequestName);
+        ResumePart(book, MoveName);
+        ResumePart(book, AcademyName);
+        ResumePart(book, RivalName);
+        WithSections(book, sections => ResumeIgl(book, sections));
+    }
+
+    private static void ResumeIgl(Book book, Sections sections)
     {
         var here = GlobalValues.TeamId;
+        if (sections.Words is { } words && (words.Club != here || Since(book, words) is Passed.Pause or Passed.Gap))
+            (words.Club, words.Day) = (here, Today);
         if (sections.Break is { } broken)
         {
             if (Since(book, broken) == Passed.Pause)
@@ -383,5 +441,5 @@ internal static partial class PersonCharacter
             if (Since(book, facts) is not (Passed.Pause or Passed.Gap)) return;
             (facts.Started, facts.Series, facts.LedBy, facts.Led, facts.Day) = (new(), new(), "", 0, Today);
         }
-    });
+    }
 }
