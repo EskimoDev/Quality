@@ -23,12 +23,27 @@ Arrange your own Home page, see who the best players are, check one before you s
 [size=4][b]Quality Plus: change how a career plays[/b][/size]
 Quality Plus is an optional second mod inside Quality. [b]All of it is off at the start.[/b] Without it, Quality stays the light mod it was, and careers don't change. Open [b]Settings[/b], [b]Quality[/b], then [b]Quality Plus[/b]. It has a main switch, and each part has its own. Each career then asks you once whether to use it, so trying it in one career doesn't change the others. [b]In this career[/b] in its settings changes the answer. Use a career you don't mind experimenting with, or make a backup first.
 
-[b]New in 0.25.0: the World Cup.[/b] National teams play every two years in early January, first in 2028. In December a federation can offer you a country to coach beside your club job. The [b]Nations Masters[/b] is a smaller championship for eight countries every year, in late November or early December. Open [b]QP World Cup[/b] under Quality Plus and turn on [b]Counter-Strike World Cup[/b] before 2 January. The Nations Masters has its own switch there.
+[size=4][b]New in 0.25.0: the Counter-Strike World Cup[/b][/size]
+In Counter-Strike you normally play with your club. The World Cup is for [b]national teams[/b]: each country fields its five strongest players, and you can coach one of them while you keep your club job. It is played every two years from 2 to 8 January, first in 2028, with 16 countries. The [b]Nations Masters[/b] is a smaller championship for eight countries every year, in late November or early December. Both are part of Quality Plus and off until you switch them on.
+
+[center][img]https://raw.githubusercontent.com/EskimoDev/Quality/main/docs/assets/world-cup-match-day.png[/img][/center]
+
+[b]The job offer:[/b] you don't apply. A country's federation writes to you, in December for the World Cup and from 1 November for the Nations Masters. It is often your club's own country. The letter shows the likely five and your target. There is no pay, and declining costs nothing.
+
+[center][img]https://raw.githubusercontent.com/EskimoDev/Quality/main/docs/assets/world-cup-offer.png[/img][/center]
 [list]
 [*]On your national match days [b]Continue[/b] says [b]Play match[/b]. Watch and coach the match live, or calculate the result. How well your country plays each map comes from the training at its players' clubs.
 [*]A skip stops on those days, unless you turn on [b]Skips don't stop for my national matches[/b]. It doesn't stop for the job offer, so look in Mail.
 [*]The page [b]International[/b], below Tournaments, has your next match and squad, the events, the country ranking and past World Cup winners. Home and Tournaments show the events too.
 [/list]
+
+[center][img]https://raw.githubusercontent.com/EskimoDev/Quality/main/docs/assets/world-cup-international.png[/img][/center]
+[center][img]https://raw.githubusercontent.com/EskimoDev/Quality/main/docs/assets/nations-masters.png[/img][/center]
+
+[b]To switch it on:[/b] open [b]Settings[/b], [b]Quality[/b], [b]Quality Plus[/b] and turn on [b]Quality Plus[/b] under its [b]Settings[/b]. Then turn on [b]Counter-Strike World Cup[/b] on the page [b]QP World Cup[/b], before 2 January of a World Cup year. [b]Nations Masters[/b] is a second switch on that page. If your career asks whether to use Quality Plus, press [b]Use it here[/b].
+[url=https://eskimodev.github.io/Quality/how-the-world-cup-works]How the World Cup works, the full guide[/url]
+
+[size=4][b]Contracts, cores and characters[/b][/size]
 
 [b]QP Contracts[/b]: contract talks with a player open on their own page, with the player, your offer, what it changes and what the player thinks of it. Your agreed terms also show on the player's [b]Contract[/b] tab. Each of these has its own switch:
 [list]
@@ -50,6 +65,8 @@ The page [b]Agreed terms[/b] shows what you promised, your payment plans and the
 [b]QP Personality[/b]: each player gets a character of their own for this career, and you find it out step by step. It is made up for the game and says nothing about the real person. A player writes to you when something you promised doesn't happen, and you can settle it. A new letter with a question shows with the player's picture left of the date, and skips stop until you answer or an offer is under way. [b]Not now[/b] is an answer too.
 
 Your psychologist describes your players, and each has a [b]Personality[/b] tab. Players can become friends and best friends, or rivals and nemeses, which changes what they ask for and can cost morale. An academy player can ask for a chance when one of your five is struggling.
+
+[center][img]https://raw.githubusercontent.com/EskimoDev/Quality/main/docs/assets/friends-rivals.png[/img][/center]
 
 Changing the IGL now costs morale once the day is over. Before the change you can talk to both players, agree on a date and change then, and nobody loses morale. Breaking that agreement costs more, and at the start the player you broke your word to may never sign with you again. Some only cover as IGL for 90 days, and the question shows the five's rating now and with the new IGL. Some players from 29 can lead the academy team or make room for a young player.
 
@@ -156,6 +173,11 @@ In a long career, 28 days took 38 seconds instead of 61, with the default settin
 [list]
 [*][b]Head to head[/b] in the window before a match: your record against the line-up you are about to face.
 [*]A player's [b]Career[/b] page shows their prize money.
+[/list]
+
+[center][img]https://raw.githubusercontent.com/EskimoDev/Quality/main/docs/assets/head-to-head.png[/img][/center]
+[center][img]https://raw.githubusercontent.com/EskimoDev/Quality/main/docs/assets/prize-money.png[/img][/center]
+[list]
 [*][b]Turn off the shop[/b], on the Shop page of Quality's options, for a career without gear and basecamps. It is off at the start.
 [*]The window before a match shows what a win or a loss does to your ranking. Turn on [b]Report before a match[/b] on the Ratings page of Quality's options to see which team is better on each map.
 [*]Ratings closer to HLTV's: 1.00 is average, and deaths count.
@@ -218,12 +240,27 @@ EM26 ModKit by ItsNeverFall loads this mod. Both build on BepInEx, Il2CppInterop
 [size=4][b]Quality Plus: другой ход карьеры[/b][/size]
 Quality Plus: второй, необязательный мод внутри Quality. [b]Сначала всё в нём выключено.[/b] Без него Quality остаётся таким же лёгким модом, и карьера не меняется. Откройте [b]«Настройки»[/b], [b]Quality[/b], затем [b]Quality Plus[/b]. Там есть общий переключатель и отдельный для каждой части. После этого каждая карьера один раз спрашивает, использовать ли его, поэтому проба в одной карьере не меняет остальные. Ответ меняется в настройках параметром [b]«В этой карьере»[/b]. Берите карьеру, с которой не жалко экспериментировать, или сначала сделайте копию.
 
-[b]Новое в 0.25.0: Кубок мира.[/b] Сборные играют раз в два года в начале января, первый раз в 2028-м. В декабре федерация может предложить вам тренировать страну вместе с клубом. [b]Мастерс наций[/b]: турнир поменьше для восьми стран, каждый год в конце ноября или в начале декабря. Откройте в Quality Plus страницу [b]«QP Кубок мира»[/b] и включите [b]«Кубок мира по Counter-Strike»[/b] до 2 января. У Мастерса наций там свой переключатель.
+[size=4][b]Новое в 0.25.0: Кубок мира по Counter-Strike[/b][/size]
+В Counter-Strike вы обычно играете клубом. Кубок мира: турнир [b]сборных[/b]. Каждая страна выставляет пятерых сильнейших игроков, и вы можете тренировать одну из сборных, не оставляя клуб. Он проходит раз в два года со 2 по 8 января, первый раз в 2028-м, в нём 16 стран. [b]Мастерс наций[/b]: турнир поменьше для восьми стран, каждый год в конце ноября или в начале декабря. Оба входят в Quality Plus и выключены, пока вы их не включите.
+
+[center][img]https://raw.githubusercontent.com/EskimoDev/Quality/main/docs/assets/world-cup-match-day.png[/img][/center]
+
+[b]Предложение о работе:[/b] подавать заявку не нужно. Федерация страны пишет вам сама: в декабре перед Кубком мира и с 1 ноября перед Мастерсом наций. Часто это страна вашего клуба. В письме названы вероятная пятёрка и ваша цель. Эта работа не оплачивается, а отказ ничего не стоит.
+
+[center][img]https://raw.githubusercontent.com/EskimoDev/Quality/main/docs/assets/world-cup-offer.png[/img][/center]
 [list]
 [*]В дни матчей сборной кнопка [b]«Продолжить»[/b] превращается в кнопку матча. Можно смотреть и вести игру или рассчитать результат. Сила сборной на каждой карте зависит от тренировок в клубах её игроков.
 [*]Пропуск дней останавливается в эти дни, если не включить [b]«Пропуск не останавливается на матчах моей сборной»[/b]. Из-за предложения о работе он не останавливается, так что загляните в почту.
 [*]На странице [b]«Международная арена»[/b] под «Турнирами» есть ближайший матч и состав, турниры, рейтинг стран и прошлые чемпионы мира. Турниры видны и на Главной, и в «Турнирах».
 [/list]
+
+[center][img]https://raw.githubusercontent.com/EskimoDev/Quality/main/docs/assets/world-cup-international.png[/img][/center]
+[center][img]https://raw.githubusercontent.com/EskimoDev/Quality/main/docs/assets/nations-masters.png[/img][/center]
+
+[b]Как включить:[/b] откройте [b]«Настройки»[/b], [b]Quality[/b], [b]Quality Plus[/b] и включите [b]Quality Plus[/b] в его настройках. Затем на странице [b]«QP Кубок мира»[/b] включите [b]«Кубок мира по Counter-Strike»[/b] до 2 января того года, когда проходит Кубок. У [b]Мастерса наций[/b] на этой странице свой переключатель. Если карьера спросит, использовать ли Quality Plus, нажмите [b]«Использовать здесь»[/b].
+[url=https://eskimodev.github.io/Quality/how-the-world-cup-works]Как устроен Кубок мира: полное руководство на английском[/url]
+
+[size=4][b]Контракты, костяки и характеры[/b][/size]
 
 [b]QP Контракты[/b]: переговоры о контракте с игроком открываются на отдельной странице: игрок, ваше предложение, что оно изменит и что об этом думает игрок. То, о чём вы договорились, видно и на вкладке [b]«Контракт»[/b] игрока. Каждая из этих частей включается отдельно:
 [list]
@@ -245,6 +282,8 @@ Quality Plus: второй, необязательный мод внутри Qua
 [b]QP Характеры[/b]: у каждого игрока в этой карьере свой характер, и узнаёте вы его постепенно. Он выдуман для игры и ничего не говорит о настоящем человеке. Если обещанное не выполняется, игрок напишет, и это можно уладить. Новое письмо с вопросом видно по фото игрока слева от даты, а пропуск дней останавливается, пока вы не ответите или не сделаете предложение. [b]«Не сейчас»[/b] тоже считается ответом.
 
 Психолог описывает ваших игроков, и у каждого есть вкладка [b]«Характер»[/b]. Игроки могут стать друзьями и лучшими друзьями или соперниками и заклятыми врагами: это меняет их запросы и может стоить морали. Игрок академии может попросить шанс, когда кто-то из вашей пятёрки играет слабо.
+
+[center][img]https://raw.githubusercontent.com/EskimoDev/Quality/main/docs/assets/friends-rivals.png[/img][/center]
 
 Смена капитана (IGL) теперь стоит морали, когда день закончится. До смены можно поговорить с обоими игроками, договориться о дате и сменить капитана тогда: мораль никто не потеряет. Нарушить договорённость обойдётся дороже, и сначала настроено так, что обманутый игрок может больше никогда не подписать с вами контракт. Некоторые согласны только подменять капитана 90 дней, а в вопросе виден рейтинг пятёрки сейчас и с новым капитаном. Некоторые игроки от 29 лет могут возглавить академию или уступить место молодому.
 
@@ -323,6 +362,11 @@ Quality Plus: второй, необязательный мод внутри Qua
 [list]
 [*][b]Личные встречи[/b] в окне перед матчем: ваш счёт против нынешней пятёрки соперника.
 [*]На странице [b]«Карьера»[/b] игрока видны его призовые.
+[/list]
+
+[center][img]https://raw.githubusercontent.com/EskimoDev/Quality/main/docs/assets/head-to-head.png[/img][/center]
+[center][img]https://raw.githubusercontent.com/EskimoDev/Quality/main/docs/assets/prize-money.png[/img][/center]
+[list]
 [*][b]«Выключить магазин»[/b] на странице «Магазин» в настройках Quality: карьера без снаряжения и баз. Сначала выключено.
 [*]Окно перед матчем показывает, как победа или поражение изменит ваше место и очки. Включите [b]«Отчёт перед матчем»[/b] в настройках Quality, на странице «Рейтинги», и узнаете, кто сильнее на каждой карте.
 [*]Рейтинг ближе к HLTV: 1.00 означает средний уровень, и смерти учитываются.

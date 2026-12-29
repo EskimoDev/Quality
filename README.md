@@ -21,6 +21,27 @@ Better stats, fewer chores and faster pages, all in the game's own look.
 
 </div>
 
+## The Counter-Strike World Cup
+
+In Counter-Strike you normally play with your club. The World Cup is for **national teams**: each country fields its five strongest players, and you can coach one of them while you keep your club job. It is played every two years from 2 to 8 January, first in 2028, with 16 countries. The **Nations Masters** is a smaller championship for eight countries every year, in late November or early December.
+
+<img src="docs/assets/world-cup-match-day.png" alt="Match day: France and Poland, their map training and your game plan" width="100%">
+
+- **The job offer:** you don't apply. A country's federation writes to you, in December for the World Cup and from 1 November for the Nations Masters. It is often your club's own country. There is no pay, and declining costs nothing. A skip does not stop for the offer, so check your mail.
+- **Play match:** on your national match days **Continue** says **Play match**. Coach the game's live match, or take the quick result. A skip stops on those days, unless you turn that off.
+- **International:** a page below **Tournaments** with your next match and squad, the events, the country ranking and past World Cup winners.
+
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/assets/world-cup-offer.png" alt="A federation's email with the offer to coach France" width="100%"></td>
+<td width="50%" valign="top"><img src="docs/assets/world-cup-international.png" alt="The International page with the next match, your squad and the country ranking" width="100%"></td>
+</tr>
+</table>
+
+**To switch it on,** open **Settings → Quality → Quality Plus** and turn on **Quality Plus** under its **Settings**. Then turn on **Counter-Strike World Cup** on the page **QP World Cup**, before 2 January of a World Cup year. **Nations Masters** is a second switch on that page. If your career asks whether to use Quality Plus, press **Use it here**. All of it is off at the start.
+
+[Read the full guide →](https://eskimodev.github.io/Quality/how-the-world-cup-works)
+
 ## What you get
 
 <table>

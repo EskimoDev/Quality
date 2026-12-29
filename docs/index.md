@@ -19,6 +19,12 @@ An all-in-one quality-of-life mod for Esports Manager 2026, in the game's own lo
 
 ![What is known about a player's character](assets/plus-character.png)
 
+## World Cup
+
+National teams play every two years in early January, first in 2028, and a federation can offer you a country to coach beside your club job. It is part of Quality Plus and off at the start. [How the World Cup and Nations Masters work](how-the-world-cup-works)
+
+![Match day: France and Poland, their map training and your game plan](assets/world-cup-match-day.png)
+
 ## You play with it
 
 **Use Quality or the [iamgri mod](https://www.nexusmods.com/esportsmanager2026/mods/86), not both.** They do many of the same things, and using them together isn't supported.
@@ -28,6 +34,7 @@ An all-in-one quality-of-life mod for Esports Manager 2026, in the game's own lo
 3. Read what you want to know more about:
 
 - [Options for players](players): every option, page and cheat, and [how to report a problem](players#reporting-a-problem).
+- [World Cup and Nations Masters](how-the-world-cup-works): coach a national team.
 - [Correct a translation](correct-a-translation): fix a word in your language.
 
 ## You make a mod

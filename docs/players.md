@@ -148,7 +148,7 @@ The terms are kept in a separate file. You can keep playing and saving with Qual
 
 ### World Cup and Nations Masters
 
-Your club plays all year. These two championships are for **national teams**: five players from one country. You can coach a country while you keep your club job. There is no pay and no prize money, and players stay at their clubs.
+Your club plays all year. These two championships are for **national teams**: five players from one country. You can coach a country while you keep your club job. There is no pay and no prize money, and players stay at their clubs. For a shorter read with pictures, see [how the World Cup and Nations Masters work](how-the-world-cup-works).
 
 | | World Cup | Nations Masters |
 |---|---|---|
