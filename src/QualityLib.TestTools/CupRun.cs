@@ -8,7 +8,7 @@ using static QualityLib.TestTools.WorldCupTests;
 
 namespace QualityLib.TestTools;
 
-/// <summary>The World Cup and the Nations Masters over real days of a test career, with its own club calendar. The other tests use a made-up clock.</summary>
+/// <summary>The national events over real days of a test career, with its own club calendar. The other tests use a made-up clock.</summary>
 internal static class CupRun
 {
     private static readonly List<string> Found = new(); // The errors of the last run.
@@ -17,7 +17,7 @@ internal static class CupRun
 
     internal static void Register()
     {
-        TestCommands.Register("cswcrun", "cswcrun <days>: switches the World Cup and the Nations Masters on, takes the job offers, skips that many days and lists every edition and error. Changes the open test career.", Run);
+        TestCommands.Register("cswcrun", "cswcrun <days>: switches the CSWC, the Nations Masters and the January and May cups on, takes the job offers, skips that many days and lists every edition and error. Changes the open test career.", Run);
         DayAdvance.After(Plugin.Id, () => { if (_running) Collect(); });
         Tests.BuiltIn("nations masters: cswcrun passes just the days asked for", PlusTests.Mod, () => LoanContractDateTests.WithCleanCareer(Short), fresh: true);
     }
@@ -38,6 +38,7 @@ internal static class CupRun
 
         // The Masters first. From 1 December on, the World Cup would otherwise take its place at once.
         Set(PlusTests.Mod, "QPMasters", true);
+        Set(PlusTests.Mod, "QPCups", true);
         CupPageTests.SwitchOn();
         using var settings = new Tests.Settings(); // Puts back what is set from here on.
         Set(PlusTests.Mod, "SkipWorldCup", true); // Otherwise the skip stops on each of our match days.
@@ -71,7 +72,7 @@ internal static class CupRun
 
     private static void Accept()
     {
-        if (Ask("WorldCup", "get_Current") is { } cup && Field(cup, "Job").ToString() == "Offered" && Ask("WorldCup", "Answer", true) is true)
+        if (Ask("WorldCup", "get_Coming") is { } cup && Field(cup, "Job").ToString() == "Offered" && Ask("WorldCup", "Answer", true) is true)
             TestCommands.Print($"{Today:d MMM yyyy}: took the job with {Field(cup, "Coach")}, {Field(cup, "Event")} {Field(cup, "Year")}");
     }
 
@@ -80,11 +81,12 @@ internal static class CupRun
 
     private static void Show()
     {
-        if (Ask("WorldCup", "get_Book") is not { } book) TestCommands.Print("The World Cup is off or paused, so there are no editions to list.");
+        if (Ask("WorldCup", "get_Book") is not { } book) TestCommands.Print("The CSWC is off or paused, so there are no editions to list.");
         else
         {
             var cups = Rows(book, "History").Cast<object>().ToList();
             if (Field(book, "Current") is { } current) cups.Add(current);
+            if (Field(book, "Ahead") is { } ahead) cups.Add(ahead);
             if (cups.Count == 0) TestCommands.Print("no editions");
             foreach (var cup in cups) Show(cup);
         }
@@ -94,11 +96,11 @@ internal static class CupRun
 
     private static void Show(object cup)
     {
-        var (masters, coach, champion) = (Read<bool>(cup, "IsMasters"), (string)Field(cup, "Coach"), (string)Field(cup, "Champion"));
+        var (moves, coach, champion) = (Field(cup, "Event").ToString() != "WorldCup", (string)Field(cup, "Coach"), (string)Field(cup, "Champion"));
         DateTime DateOf(int day) => (DateTime)Call(cup, "DateOf", day)!;
-        // A Masters that found no free days only has a date to file it under.
-        var dates = masters && Rows(cup, "Field").Count == 0 && Field(cup, "End").ToString() != "Playing" ? "not held"
-            : $"{DateOf(masters ? 6 : 2):d MMM yyyy} to {DateOf(8):d MMM yyyy}";
+        // One that found no free days only has a date to file it under.
+        var dates = moves && Rows(cup, "Field").Count == 0 && Field(cup, "End").ToString() != "Playing" ? "not held"
+            : $"{Read<DateTime>(cup, "FirstMatch"):d MMM yyyy} to {DateOf(8):d MMM yyyy}";
         TestCommands.Print($"{Field(cup, "Event")} {Field(cup, "Year")}: {dates}, {Field(cup, "End")}, champions {(champion == "" ? "none" : champion)}, "
             + (coach == "" ? $"no national job ({Field(cup, "Job")})" : $"you coach {coach}, target {Field(cup, "Goal")} {(champion == "" ? "open" : Field(cup, "Met") is true ? "met" : "missed")}"));
         if (coach == "") return;
@@ -116,6 +118,6 @@ internal static class CupRun
         foreach (var wait in TestCommands.Run("cswcrun 9")) yield return wait; // More than one skip, and the second one is short.
         Same(from.AddDays(9), Today, "the date after nine days");
         Same("", string.Join(" | ", Found), "errors in nine days");
-        Check(Ask("WorldCup", "get_Book") != null && ConfigOf(PlusTests.Mod).Single(s => s.Key.Key == "QPMasters").Value.BoxedValue is true, "the two events aren't on");
+        Check(Ask("WorldCup", "get_Book") != null && new[] { "QPMasters", "QPCups" }.All(key => ConfigOf(PlusTests.Mod).Single(s => s.Key.Key == key).Value.BoxedValue is true), "the events aren't on");
     }
 }

@@ -37,8 +37,7 @@ internal static class CupRows
         return cup?.Results.Find(m => m.Day == day && m.One == parts[3]) is { } match ? (cup, match) : null;
     }
 
-    internal static CupEdition? EditionOf(CupEvent ev, int year) => WorldCup.Book is not { } book ? null
-        : book.Current is { } now && now.Event == ev && now.Year == year ? now : book.History.Find(h => h.Event == ev && h.Year == year);
+    internal static CupEdition? EditionOf(CupEvent ev, int year) => WorldCup.Book?.Find(ev, year);
 
     private static bool Clicked(HomeMatchObj __instance)
     {

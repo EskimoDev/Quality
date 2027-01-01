@@ -323,6 +323,19 @@ msgstr "Tvoja ponudba je zaprta: {0}"
 msgid "The contract of {0} ended before the club answered your offer. The offer is closed, and the player is a free agent now."
 msgstr "{0}: pogodba se je iztekla, preden je klub odgovoril na tvojo ponudbo. Ponudba je zaprta, igralec pa je zdaj prost."
 
+#: ClubMove.cs
+msgid "Switch clubs"
+msgstr "Menjava kluba"
+
+#: ClubMove.cs
+msgid "Change of club interrupted"
+msgstr "Menjava kluba prekinjena"
+
+#. {0} = recovery
+#: ClubMove.cs
+msgid "Saving is off until you reload. Restore the last manual backup for {0}."
+msgstr "Shranjevanje je izklopljeno, dokler ne naložiš znova. Obnovi zadnjo ročno varnostno kopijo: {0}."
+
 #: ContinueTooltip.cs
 msgid "the tooltip on Continue"
 msgstr "namig pri gumbu »Nadaljuj«"
@@ -368,7 +381,7 @@ msgstr "Napaka igre pri pošiljanju"
 msgid "Outside your club"
 msgstr "Zunaj tvojega kluba"
 
-#: ContractRenewals.cs
+#: ContractRenewals.cs ScoutingPeople.cs
 msgid "On loan"
 msgstr "Na posoji"
 
@@ -376,7 +389,7 @@ msgstr "Na posoji"
 msgid "Retiring"
 msgstr "Končuje kariero"
 
-#: ContractRenewals.cs
+#: ContractRenewals.cs ScoutingPeople.cs
 msgid "Already signed"
 msgstr "Že podpisano"
 
@@ -384,7 +397,7 @@ msgstr "Že podpisano"
 msgid "Already in talks"
 msgstr "Pogajanja že potekajo"
 
-#: ContractRenewals.cs
+#: ContractRenewals.cs ScoutingPeople.cs
 msgid "Refusal cooldown"
 msgstr "Premor po zavrnitvi"
 
@@ -401,6 +414,10 @@ msgid "Can't be emailed"
 msgstr "E-pošta ni mogoča"
 
 #: ContractRenewals.cs
+msgid "Game blocks offers"
+msgstr "Igra blokira ponudbe"
+
+#: ContractRenewals.cs ScoutingPeople.cs
 msgid "Just signed"
 msgstr "Pravkar podpisano"
 
@@ -411,10 +428,6 @@ msgstr "Samo rojaki"
 #: ContractRenewals.cs
 msgid "Recently released"
 msgstr "Nedavno odpuščeno"
-
-#: ContractRenewals.cs
-msgid "Game blocks offers"
-msgstr "Igra blokira ponudbe"
 
 #: DayAdvance.cs
 msgid "the end of a day"
@@ -1377,6 +1390,14 @@ msgid "answers to your bids"
 msgstr "odgovori na tvoje ponudbe"
 
 #: Offers.cs
+msgid "answers to the price you ask"
+msgstr "odgovori na ceno, ki jo zahtevaš"
+
+#: Offers.cs
+msgid "clubs that can't buy"
+msgstr "klubi brez dovolj denarja"
+
+#: Offers.cs
 msgid "incoming transfer bids"
 msgstr "prejete ponudbe za prestop"
 
@@ -1626,6 +1647,11 @@ msgstr "odkupi postave"
 msgid "The payment could not be checked. Nobody has moved."
 msgstr "Obroka ni bilo mogoče preveriti. Nihče ni prestopil."
 
+#. {0} = academy
+#: RosterSales.cs
+msgid "{0} roster"
+msgstr "Postava: {0}"
+
 #: ScoutReports.cs
 msgid "what the scout reports on"
 msgstr "vsebina skavtskih poročil"
@@ -1633,6 +1659,22 @@ msgstr "vsebina skavtskih poročil"
 #: ScoutReports.cs
 msgid "Nobody I can recommend fits what you asked for, so this is my usual list."
 msgstr "Nihče, ki bi ga lahko priporočil, ne ustreza tvojim željam, zato je tukaj moj običajni seznam."
+
+#: ScoutingPeople.cs
+msgid "Has no team."
+msgstr "Brez ekipe."
+
+#: ScoutingPeople.cs SquadActions.cs
+msgid "The game doesn't allow this now."
+msgstr "Igra tega zdaj ne dovoli."
+
+#: ScoutingPeople.cs
+msgid "There are talks with them already."
+msgstr "Pogajanja z osebo že tečejo."
+
+#: ScoutingPeople.cs
+msgid "Someone at your club already has this job."
+msgstr "Ta služba je v tvojem klubu že zasedena."
 
 #: ScoutingPrices.cs ScoutingRows.cs
 msgid "faster Scouting"
@@ -1788,6 +1830,44 @@ msgstr "hitrejši portreti in logotipi"
 #: Speed.cs
 msgid "faster trophy boards"
 msgstr "hitrejše table s trofejami"
+
+#: SquadActions.cs
+msgid "The main team has no free place."
+msgstr "Prva ekipa nima prostega mesta."
+
+#: SquadActions.cs
+msgid "The team already has five starters. Bench someone first."
+msgstr "Ekipa ima že pet starterjev. Najprej daj enega na klop."
+
+#: SquadActions.cs
+msgid "Already the in-game leader."
+msgstr "Že je in-game leader."
+
+#: SquadActions.cs
+msgid "Only a starter can be the in-game leader."
+msgstr "In-game leader je lahko samo starter."
+
+#: SquadActions.cs
+msgid "Only a starter and someone on the bench of the same team can change places."
+msgstr "Zamenjata se lahko samo starter in nekdo na klopi iste ekipe."
+
+#. {0} = pair.Leaves.Nick
+#: SquadActions.cs
+msgid "{0} is on vacation. Bench them on their own."
+msgstr "{0} je na dopustu. Daj na klop posebej."
+
+#. {0} = pair.Enters.Nick
+#: SquadActions.cs
+msgid "{0} is on vacation. To call them back, bench a starter first and then make them a starter."
+msgstr "{0} je na dopustu. Za vrnitev najprej daj starterja na klop, nato naredi za starterja."
+
+#: SquadActions.cs
+msgid "The academy has no free place."
+msgstr "Akademija nima prostega mesta."
+
+#: SquadActions.cs
+msgid "Too old for the academy."
+msgstr "Starost ne ustreza akademiji."
 
 #: TeamButtons.cs
 msgid "buttons beside the ERS graph"

@@ -18,7 +18,8 @@ namespace Quality;
 internal static class CupPopup
 {
     private static readonly Harmony Hooks = new(QualityPlus.Id + ".popup"), Clock = new(QualityPlus.Id + ".popup-clock");
-    private static (CupEdition Cup, DateTime Date)? _asked, _shown, _told;
+    private static (CupEdition Cup, DateTime Date)? _asked, _shown;
+    private static (CupEdition Cup, DateTime Date, int Round)? _told;
     private static long _toldUntil;
     private static NativeWindow? _own;
     private static bool _ready, _ticks, _filled;
@@ -102,29 +103,32 @@ internal static class CupPopup
     {
         _asked = (cup, date);
         if (!_ticks) Remind(cup, date);
-        else if (Skips.IsSkipping && _told != (cup, date)) Say(cup, date, 20f); // Why the skip stopped. The window comes each time.
+        else if (Skips.IsSkipping && _told != (cup, date, cup.DayOf(date))) Say(cup, date, 20f); // Why the skip stopped. The window comes each time.
     }
 
     /// <summary>A message that leads to the match, for when no window can open by itself. It is then the only way there, so it comes again once it has gone.</summary>
     private static void Remind(CupEdition cup, DateTime date)
     {
-        if (_told != (cup, date) || Environment.TickCount64 >= _toldUntil) Say(cup, date, 30f);
+        if (_told != (cup, date, cup.DayOf(date)) || Environment.TickCount64 >= _toldUntil) Say(cup, date, 30f);
     }
 
     private static void Say(CupEdition cup, DateTime date, float seconds)
     {
-        (_told, _toldUntil) = ((cup, date), Environment.TickCount64 + (long)(seconds * 1000f));
+        var round = cup.DayOf(date);
+        (_told, _toldUntil) = ((cup, date, round), Environment.TickCount64 + (long)(seconds * 1000f));
         Messages.Show(Today(cup), seconds, T("Match day"), () =>
         {
             _toldUntil = 0;
             if (Waits()) OpenMatchDay(cup);
         }, Waits);
 
-        bool Waits() => GameEvents.IsCareerOpen && WorldCup.Current == cup && WorldCup.Today == date && WorldCup.ShouldAsk(cup, date)
+        bool Waits() => GameEvents.IsCareerOpen && WorldCup.Current == cup && WorldCup.Today == date && cup.DayOf(date) == round && WorldCup.ShouldAsk(cup, date)
             && SceneController.Instance?.CurrentState == GameState.Managing;
     }
 
-    internal static string Today(CupEdition cup) => cup.IsMasters ? T($"{NameOf(cup.Coach)} plays in the Nations Masters today.") : T($"{NameOf(cup.Coach)} plays in the World Cup today.");
+    internal static string Today(CupEdition cup) => cup.IsSmall
+        ? T($"{NameOf(cup.Coach)} plays in the {EventName(cup.Event)} today.")
+        : cup.IsMasters ? T($"{NameOf(cup.Coach)} plays in the Nations Masters today.") : T($"{NameOf(cup.Coach)} plays in the CSWC today.");
 
     internal static void OpenMatchDay(CupEdition cup)
     {
@@ -188,12 +192,16 @@ internal static class CupPopup
     {
         _own?.Close();
         const float wide = 680f;
-        var window = _own = NativeUi.Window(EventName(cup.Event), wide + 60f, 300f);
+        var window = _own = NativeUi.Window(EventName(cup.Event), wide + 60f, 350f);
         var into = window.Content;
         window.Content.name = "Cup choice";
         OneLine(into, StageLine(cup, date, us), 20f, Soft, 0f, 0f, wide, 40f, TextAlignmentOptions.Midline);
         CountryAt(into, us, 0f, 56f, 310f, 60f, true, 26f);
         CountryAt(into, them, 370f, 56f, 310f, 60f, false, 26f);
+        foreach (var (team, at) in new[] { (us, 0f), (them, 370f) })
+            if (CupMatchDay.WhoPlays(cup, team) is { Length: > 0 } note) TrainingPage.Lines(into, note, 16f, TrainingPage.Orange, at, 112f, 310f, 44f).Rect.name = "Cup who plays";
+        OneLine(into, T("Open squad"), 18f, LinkBlue, 0f, 218f, wide, 36f, TextAlignmentOptions.Midline, least: Least)
+            .Clickable(() => { window.Close(); OpenCup(cup, CupTab.Squad, us.Country); }).Rect.name = "Cup choice squad";
         var x = 0f;
         if (CupLive.Ready) Add(T("Watch and coach"), ButtonColor.Green, "Cup choice watch", () => CupLive.Watch(cup, date, cup.Coach));
         Add(T("Calculate the result"), ButtonColor.Blue, "Cup choice calculate", () => WorldCup.Calculate(cup, date));
@@ -201,7 +209,7 @@ internal static class CupPopup
 
         void Add(string caption, ButtonColor color, string name, Action run)
         {
-            NativeUi.Button(into, caption, () => { window.Close(); run(); }, color).Place(x, 150f, 216f).Rect.name = name;
+            NativeUi.Button(into, caption, () => { window.Close(); run(); }, color).Place(x, 164f, 216f).Rect.name = name;
             x += 232f;
         }
     }
@@ -209,7 +217,7 @@ internal static class CupPopup
     private static string StageLine(CupEdition cup, DateTime date, CupTeam us)
     {
         var day = cup.DayOf(date);
-        var length = day <= 4 ? T("One map") : T("Best of three");
+        var length = cup.OneMap(day) ? T("One map") : T("Best of three");
         return $"{CupOverview.StageOf(cup, new CupSeries { Day = day, One = us.Country })}     /     {length}";
     }
 
@@ -225,7 +233,11 @@ internal static class CupPopup
     private static Exception? Closed(PopupStartDebugMatch __instance, Exception? __exception)
     {
         if (!IsOurs(__instance)) return __exception;
-        try { CupLive.EndPreview(); }
+        try
+        {
+            CupLive.EndPreview();
+            Unlink();
+        }
         catch (Exception e) { Plugin.Logger.LogError($"Could not take the national teams back. {e}"); }
         if (__exception != null) Plugin.Logger.LogError($"The window before a national match closed with an error. {__exception}");
         return null;
@@ -246,12 +258,43 @@ internal static class CupPopup
             if (_shown is not { } shown || CupMatchDay.Next(shown.Cup) is not { } game) return null;
             __instance._title.text = EventName(shown.Cup.Event);
             __instance._title2.text = StageLine(shown.Cup, shown.Date, game.Us);
-            // The world ranking has only clubs.
-            __instance._t1ErsRank.text = __instance._t2ErsRank.text = "";
+            // The world ranking has only clubs. Its place says who plays for an injured starter, and ours leads to the squad.
+            var ours = PlaysFor(shown.Cup, game.Us);
+            __instance._t1ErsRank.text = ours == "" ? T("Open squad") : ours;
+            __instance._t2ErsRank.text = PlaysFor(shown.Cup, game.Them);
+            Link(__instance);
             _filled = true;
         }
         catch (Exception e) { Plugin.Logger.LogError($"Could not name the national match. {e}"); }
         return null;
+    }
+
+    private static string PlaysFor(CupEdition cup, CupTeam team) =>
+        string.Join(", ", CupSquads.Replaced(cup, team).Select(p => T($"{NickOf(p.In.Id)} plays for {NickOf(p.Out.Id)}")));
+
+    private static (TMP_Text Words, Button Button, bool Caught)? _link;
+
+    /// <summary>Makes the words below our country lead to its squad. The game uses the same window for the club, so <see cref="Unlink"/> takes it back.</summary>
+    private static void Link(PopupStartDebugMatch window)
+    {
+        Unlink();
+        var words = window._t1ErsRank;
+        if (words.GetComponent<Selectable>() != null) return;
+        var button = words.gameObject.AddComponent<Button>();
+        button.transition = Selectable.Transition.None;
+        button.onClick.AddListener((UnityEngine.Events.UnityAction)(() => ShowTeam(window, 1)));
+        _link = (words, button, words.raycastTarget);
+        words.raycastTarget = true;
+    }
+
+    private static void Unlink()
+    {
+        if (_link is not { } link) return;
+        _link = null;
+        if (link.Words != null) link.Words.raycastTarget = link.Caught;
+        if (link.Button == null) return;
+        link.Button.enabled = false;
+        UnityEngine.Object.Destroy(link.Button); // Not at once, because its own click can lead here.
     }
 
     /// <summary>Leaves the window for something else. Nothing happens if it is about a day that has passed.</summary>

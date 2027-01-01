@@ -13,31 +13,33 @@ namespace Quality;
 /// <summary>One World Cup: its groups, bracket and champions, or what is coming before the draw. A click on a match opens it.</summary>
 internal static class CupOverview
 {
-    /// <param name="chosen">The year the player picked, or null for the latest one.</param>
-    internal static void Draw(Transform into, CupBook book, CupEvent ev, int? chosen)
+    internal static void Draw(Transform into, CupBook book, CupEvent ev, int year, CupEdition? cup, List<int> years)
     {
-        var now = Now(ev);
-        var next = YearOf(ev);
-        var past = book.History.Where(h => h.Event == ev).ToList();
-        var years = past.Select(h => h.Year).Append(next).Distinct().OrderByDescending(y => y).ToList();
-        var year = chosen is { } picked && years.Contains(picked) ? picked : now?.Year ?? (past.Count > 0 ? past[^1].Year : next);
-        var cup = now?.Year == year ? now : past.Find(h => h.Year == year);
-
         Head(into, EventName(ev), Dates(ev, year, cup), years.Count > 1 ? PageWide - 150f : PageWide);
-        if (years.Count > 1)
-            SmallList(into, years.Select(y => $"{y}").ToList(), years.IndexOf(year), at => ShowYear(ev, years[at]), PageWide - 130f, 14f, 130f, 36f).Rect.name = "Cup year";
+        YearList(into, ev, year, years);
         if (cup is { Field.Count: > 0 }) DrawCup(into, cup);
         else DrawComing(into, book, ev, cup == null ? null : ReasonOf(cup));
     }
 
     // One that found no free days has no dates either.
     internal static string Dates(CupEvent ev, int year, CupEdition? cup) =>
-        ev == CupEvent.WorldCup ? T($"2–8 January {year}     /     Every two years     /     No prize money")
+        ev is CupEvent.JanuaryCup or CupEvent.MayCup
+            ? cup != null && (cup.Field.Count > 0 || cup.Open)
+                ? T($"{DatesOf(cup)}     /     Four countries     /     {(cup.OneDay ? T("One map, then a final of three") : T("Best of three"))}")
+                : T($"{DatesOf(CupBook.SmallFirst(ev, year))}     /     Four countries     /     Best of three")
+        : ev == CupEvent.WorldCup ? T($"{DatesOf(WorldDays(year, cup))}     /     Every two years     /     No prize money")
         : cup != null && (cup.Field.Count > 0 || cup.Open) ? T($"{cup.First:d MMMM} to {cup.Last:d MMMM yyyy}     /     Every year     /     No prize money")
         : T($"Late November or early December {year}     /     Every year     /     No prize money");
 
-    /// <summary>Why a World Cup didn't take place.</summary>
-    internal static string? ReasonOf(CupEdition cup) => cup.IsMasters ? cup.End switch
+    /// <summary>Why an event didn't take place.</summary>
+    internal static string? ReasonOf(CupEdition cup) => cup.IsSmall ? cup.End switch
+    {
+        CupEnd.TooFew => T($"The {cup.Year} {EventName(cup.Event)} is cancelled. Fewer than four countries could field five players."),
+        CupEnd.Clash => T($"There was no {cup.Year} {EventName(cup.Event)}, because the club tournaments needed both of its days."),
+        CupEnd.NoSchedule => T($"There was no {cup.Year} {EventName(cup.Event)}, because the club tournaments had no dates yet."),
+        CupEnd.Lapsed => T($"There was no {cup.Year} {EventName(cup.Event)}. It was off when the squads locked, or it couldn't be finished."),
+        _ => null
+    } : cup.IsMasters ? cup.End switch
     {
         CupEnd.TooFew => T($"The {cup.Year} Nations Masters is cancelled. Fewer than eight countries could field five players."),
         CupEnd.Clash => T($"There was no {cup.Year} Nations Masters, because the club tournaments left no three free days in late November or early December."),
@@ -46,10 +48,10 @@ internal static class CupOverview
         _ => null
     } : cup.End switch
     {
-        CupEnd.TooFew => T($"The {cup.Year} World Cup is cancelled. Fewer than 16 countries could field five players."),
-        CupEnd.Clash => T($"There was no {cup.Year} World Cup, because a club tournament needed the same days."),
-        CupEnd.NoSchedule => T($"There was no {cup.Year} World Cup, because the club tournaments had no dates yet."),
-        CupEnd.Lapsed => T($"There was no {cup.Year} World Cup. It was off on 2 January, or it couldn't be finished."),
+        CupEnd.TooFew => T($"The {cup.Year} CSWC is cancelled. Fewer than 16 countries could field five players."),
+        CupEnd.Clash => T($"There was no {cup.Year} CSWC, because a club tournament needed the same days."),
+        CupEnd.NoSchedule => T($"There was no {cup.Year} CSWC, because the club tournaments had no dates yet."),
+        CupEnd.Lapsed => T($"There was no {cup.Year} CSWC. It was off on 2 January, or it couldn't be finished."),
         _ => null
     };
 
@@ -57,7 +59,7 @@ internal static class CupOverview
 
     private static void DrawComing(Transform into, CupBook book, CupEvent ev, string? reason)
     {
-        var (cup, year, masters) = (Now(ev), YearOf(ev), ev == CupEvent.Masters);
+        var (cup, year, masters, small) = (Now(ev), YearOf(ev), ev == CupEvent.Masters, ev is CupEvent.JanuaryCup or CupEvent.MayCup);
         const float row = 78f, half = 500f;
         var top = 76f;
         if (reason != null)
@@ -66,7 +68,7 @@ internal static class CupOverview
             top += 48f;
         }
         var teams = book.Seeds(Countries(cup?.Keep ?? "", ev), ev, RankedOn(ev));
-        var field = PanelAt(into, 0f, top, 1000f, 48f + 8f * row, masters ? T("In the Nations Masters as of today") : T("In the World Cup as of today"));
+        var field = PanelAt(into, 0f, top, 1000f, 48f + 8f * row, small ? T($"In the {EventName(ev)} as of today") : masters ? T("In the Nations Masters as of today") : T("In the CSWC as of today"));
         for (var i = 0; i < teams.Count; i++)
         {
             var team = teams[i];
@@ -76,15 +78,29 @@ internal static class CupOverview
             CountryAt(line, team, 56f, 0f, half - 76f, row, team.Country == cup?.Coach, 21f);
         }
         if (teams.Count == 0) Lines(field, T("No country can field five players."), 19f, Soft, 24f, 50f, 900f, 50f);
-        var note = masters ? teams.Count < 8 ? T($"Only {teams.Count} countries can field five players now. The Nations Masters needs eight.")
+        var world = CupBook.IsWorldCupYear(year);
+        var barred = !small ? "" : ev == CupEvent.MayCup ? world ? T("The first 16 of the ranking and countries in this year's CSWC or January Cup can't enter.")
+                : T("The first 16 of the ranking and countries in this year's January Cup can't enter.")
+            : world ? T("The first 16 of the ranking and countries in this year's CSWC can't enter.") : T("The first 16 of the ranking can't enter.");
+        var note = small ? (teams.Count < 4 ? T($"Only {teams.Count} countries can enter now. The {EventName(ev)} needs four.")
+                : T("Transfers, ratings and injuries can still change this. The squads lock on the first match day.")) + (barred == "" ? "" : " " + barred)
+            : masters ? teams.Count < 8 ? T($"Only {teams.Count} countries can field five players now. The Nations Masters needs eight.")
                 : T("Transfers, ratings and injuries can still change this. The squads lock the day before the first match.")
-            : teams.Count < 16 ? T($"Only {teams.Count} countries can field five players now. The World Cup needs 16.")
+            : teams.Count < 16 ? T($"Only {teams.Count} countries can field five players now. The CSWC needs 16.")
             : T("Transfers, ratings and injuries can still change this. The squads lock on 2 January.");
         Lines(into, note, 18f, Soft, 0f, top + 56f + 8f * row, 1000f, 44f);
 
         var dates = PanelAt(into, 1024f, top, 516f, 48f + 8f * row, T("What happens when"));
         string When(int day, string unknown) => cup == null ? unknown : T($"{cup.DateOf(day):d MMMM}");
-        var steps = masters ? new List<(string When, string What)>
+        var (semis, final) = (cup?.DateOf(7) ?? RankedOn(ev), cup?.DateOf(8) ?? RankedOn(ev).AddDays(1));
+        var steps = small ? new List<(string When, string What)>
+        {
+            (ev == CupEvent.MayCup ? T("1 May") : world ? T("In January") : T("2 January"), ev == CupEvent.JanuaryCup && world ? T("Job offers go out after the CSWC qualifier") : T("Job offers go out")),
+            (T($"{semis:d MMMM}"), T("Squads lock")),
+            (T($"{semis:d MMMM}"), cup is { OneDay: true } ? T("Semi-finals, one map a match") : T("Semi-finals, best of three")),
+            (T($"{final:d MMMM}"), T("Final, best of three")),
+            (T($"{final.AddDays(1):d MMMM}"), T("Players are back at their clubs")),
+        } : masters ? new List<(string When, string What)>
         {
             (T("1 November"), T("The dates are set and job offers go out")),
             (When(5, T("Day before")), T("Squads lock")),
@@ -113,13 +129,67 @@ internal static class CupOverview
     private const float Groups = 72f, Below = 342f, TieHigh = 88f;
 
     // Without groups the bracket has the whole page.
-    private static float Knockout(CupEdition cup) => cup.IsMasters ? Groups : Groups + Below;
-    private static float Ties(CupEdition cup) => Knockout(cup) + 76f;
-    private static float BracketHigh(CupEdition cup) => cup.IsMasters ? 416f + Below : 416f;
+    private static float Knockout(CupEdition cup) => cup.HasGroups ? Groups + Below : Groups;
+    // A small bracket has no heading, only the names of its two rounds.
+    private static float Ties(CupEdition cup) => cup.IsSmall ? 120f : Knockout(cup) + 76f;
+    private static float BracketHigh(CupEdition cup) => cup.IsSmall ? 240f : cup.IsMasters ? 416f + Below : 416f;
+    /// <summary>Where a round is, in columns. The semi-finals are the first round of a small cup.</summary>
+    private static int ColumnOf(CupEdition cup, int day) => day - (cup.IsSmall ? 7 : 6);
+
+    private static void DrawSmall(Transform into, CupEdition cup)
+    {
+        if (ReasonOf(cup) is { } reason) OneLine(into, reason, 19f, Mid, 0f, 52f, PageWide, 34f, least: Least);
+        else if (cup.Coach != "") OneLine(into, T($"You coach {NameOf(cup.Coach)}"), 19f, Good, 1080f, 84f, 460f, 34f, TextAlignmentOptions.MidlineRight, least: Least);
+        DrawRound(into, cup, 7, null);
+        DrawRound(into, cup, 8, cup.Results.Exists(m => m.Day == 7) ? null : new[] { (T("Semi-final winner"), T("Semi-final winner")) });
+        if (cup.End == CupEnd.Finished) DrawChampions(into, cup);
+        DrawBack(into, cup);
+    }
+
+    /// <summary>The players of the club who are at a small cup, and when they are back. Of a past one, those who were at the club then.</summary>
+    private static void DrawBack(Transform into, CupEdition cup)
+    {
+        const float row = 68f, top = 454f;
+        var (today, back) = (WorldCup.Today, cup.Last.AddDays(1));
+        var active = cup.IsAway(today);
+        var mine = cup.Field.SelectMany(t => t.Squad.Select(p => (Player: p, Team: t)))
+            .Where(p => active ? DataPlayers.Get(p.Player.Id) is { } player && DataTeam.IsOwnedByUser(player.TeamId) && CupLeave.IsAway(player, today)
+                : p.Player.Club == GlobalValues.TeamId).OrderByDescending(p => p.Player.Rating).ToList();
+        if (mine.Count == 0) return;
+        NativeUi.Heading(into, !active ? T("Your players at this cup") : today == cup.Last ? T("Back at your club tomorrow") : T("Away from your club")).Place(0f, 405f);
+        // Of a past one only the dates are known, and one that was cancelled ended the leave early.
+        if (active || cup.End == CupEnd.Finished)
+            OneLine(into, active ? T($"They train and practise with you again from {back:d MMMM}.") : T($"They were due back at their clubs on {back:d MMMM}."),
+                18f, Soft, 500f, 400f, PageWide - 500f, 48f, TextAlignmentOptions.MidlineRight, least: Least).Rect.name = "Cup due back";
+        var panel = PanelAt(into, 0f, top, PageWide, PageHigh - top);
+        ColumnAt(panel, T("Player"), 18f, 300f, 48f);
+        ColumnAt(panel, T("Country"), 380f, 300f, 48f);
+        ColumnAt(panel, T("Result"), 784f, 200f, 48f);
+        ColumnAt(panel, T("National duty"), 1050f, 270f, 48f);
+        var list = CupRoad.ListIn(panel, PageWide, 50f, PageHigh - top - 56f, mine.Count * row);
+        for (var i = 0; i < mine.Count; i++)
+        {
+            var (player, team) = mine[i];
+            var line = RowAt(list, i, i * row, PageWide - 20f, row, () => ShowSquad(team.Country));
+            line.name = "Cup back";
+            if (DataPlayers.Get(player.Id) is { } known) NativeUi.Face(line, known, row - 8f).Place(16f, 4f);
+            OneLine(line, NickOf(player.Id), 20f, White, 22f + row, 0f, 280f, row, bold: true, least: Least);
+            CountryAt(line, team, 380f, 0f, 380f, row, team.Country == cup.Coach);
+            var lost = cup.Results.Find(m => m.Has(team.Country) && m.Winner != team.Country);
+            OneLine(line, cup.Champion == team.Country ? T("Winners") : lost == null ? cup.End == CupEnd.Playing ? T("Still in") : "-" : lost.Day == 8 ? T("Runners-up") : T("Semi-finals"), 19f, White, 784f, 0f, 240f, row, least: Least);
+            OneLine(line, DatesOf(cup), 19f, Soft, 1050f, 0f, 270f, row, least: Least);
+            if (active) NativeUi.Badge(line, T($"Back {back:d MMMM}"), ButtonColor.Green).Place(1340f, 20f, 160f);
+        }
+    }
 
     private static void DrawCup(Transform into, CupEdition cup)
     {
-        for (var group = 0; group < 4 && !cup.IsMasters; group++) DrawGroup(PanelAt(into, 390f * group, Groups, 370f, 336f, GroupName(group)), cup, group);
+        if (cup.IsSmall)
+        {
+            DrawSmall(into, cup);
+            return;
+        }
+        for (var group = 0; group < 4 && cup.HasGroups; group++) DrawGroup(PanelAt(into, 390f * group, Groups, 370f, 336f, GroupName(group)), cup, group);
 
         var knockout = Knockout(cup);
         NativeUi.Heading(into, T("Knockout stage")).Place(0f, knockout);
@@ -127,27 +197,28 @@ internal static class CupOverview
         if (reason != null || cup.Coach != "") OneLine(into, reason ?? T($"You coach {NameOf(cup.Coach)}"), 19f, reason != null ? Mid : Good, 830f, knockout - 2f, 710f, 42f, TextAlignmentOptions.MidlineRight, least: Least);
 
         var groupsOver = cup.IsMasters || cup.Results.Count(m => m.Day <= 4) == 24;
-        DrawRound(into, cup, 6, 0, groupsOver ? null : new[] { (0, 3), (2, 1), (1, 2), (3, 0) }
+        DrawRound(into, cup, 6, groupsOver ? null : new[] { (0, 3), (2, 1), (1, 2), (3, 0) }
             .Select(p => (T($"1st in {GroupName(p.Item1)}"), T($"2nd in {GroupName(p.Item2)}"))).ToArray());
-        foreach (var (day, column) in new[] { (7, 1), (8, 2) })
+        foreach (var day in new[] { 7, 8 })
         {
             var known = cup.Results.Exists(m => m.Day == day - 1);
             var open = day == 7 ? T("Quarter-final winner") : T("Semi-final winner");
-            DrawRound(into, cup, day, column, known ? null : Enumerable.Repeat((open, open), day == 7 ? 2 : 1).ToArray());
+            DrawRound(into, cup, day, known ? null : Enumerable.Repeat((open, open), day == 7 ? 2 : 1).ToArray());
         }
         if (cup.End == CupEnd.Finished) DrawChampions(into, cup);
     }
 
     internal static string GroupName(int group)
     {
-        var letter = "ABCD".Substring(group, 1);
+        var letter = "ABCDEFGH".Substring(group, 1);
         return T($"Group {letter}");
     }
 
     internal static string StageOf(CupEdition cup, CupSeries match) => match.Day switch
     {
-        6 => T("Quarter-final"), 7 => T("Semi-final"), 8 => T("Final"),
-        _ => GroupName(cup.Field.Find(t => t.Country == match.One)?.Group ?? 0)
+        -2 => T("Qualifier, first round"), -1 => T("Qualifier, second round"),
+        5 => T("Round of 16"), 6 => T("Quarter-final"), 7 => T("Semi-final"), 8 => T("Final"),
+        _ => GroupName(Math.Max(0, cup.Field.Find(t => t.Country == match.One)?.Group ?? 0))
     };
 
     private static void DrawGroup(RectTransform panel, CupEdition cup, int group)
@@ -202,10 +273,13 @@ internal static class CupOverview
         : (match.Maps.Count(m => m.A > m.B), match.Maps.Count(m => m.B > m.A));
 
     internal static string ScoreOf(CupSeries match) => match.IsWalkover ? T("No match") : $"{Score(match).One} – {Score(match).Two}";
+    /// <param name="first">The country whose score comes first.</param>
+    internal static string ScoreOf(CupSeries match, string first) => match.IsWalkover || match.One == first ? ScoreOf(match) : $"{Score(match).Two} – {Score(match).One}";
 
     /// <param name="open">What is known of each match while its teams aren't.</param>
-    private static void DrawRound(Transform into, CupEdition cup, int day, int column, (string One, string Two)[]? open)
+    private static void DrawRound(Transform into, CupEdition cup, int day, (string One, string Two)[]? open)
     {
+        var column = ColumnOf(cup, day);
         var x = column * 540f;
         var name = day switch { 6 => T("Quarter-finals"), 7 => T("Semi-finals"), _ => T("Final") };
         OneLine(into, T($"{name}     /     {cup.DateOf(day):d MMMM}"), 18f, Soft, x, Ties(cup) - 36f, 460f, 34f, least: Least);
@@ -257,7 +331,9 @@ internal static class CupOverview
     private static void DrawChampions(Transform into, CupEdition cup)
     {
         if (cup.Field.Find(t => t.Country == cup.Champion) is not { } team) return;
-        var panel = PanelAt(into, 1080f, Ties(cup) + (BracketHigh(cup) + TieHigh) / 2f + 16f, 460f, 146f, cup.IsMasters ? T("Nations Masters champions") : T("World champions"));
+        // Beside the final of a small cup, which leaves that column empty.
+        var y = Ties(cup) + (cup.IsSmall ? (BracketHigh(cup) - 146f) / 2f : (BracketHigh(cup) + TieHigh) / 2f + 16f);
+        var panel = PanelAt(into, 1080f, y, 460f, 146f, cup.IsSmall ? T("Winners") : cup.IsMasters ? T("Nations Masters champions") : T("World champions"));
         panel.name = "Cup champions";
         CountryAt(panel, team, 18f, 42f, 424f, 60f, team.Country == cup.Coach, 27f);
         if (cup.Mvp != "") OneLine(panel, T($"MVP: {NickOf(cup.Mvp)}"), 18f, Soft, 18f, 102f, 424f, 34f, least: Least);

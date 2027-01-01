@@ -122,10 +122,11 @@ internal static class PlusLoans
             || pending.Person.TryCast<DataPlayer>() is not { } player || pending.From is not { } owner) return;
         var option = PlusContracts.OpenTerms(offer)?.Option ?? new();
         var isAsked = option.Price > 0;
-        if (IsBest(player) || player.WillRetire)
+        var sold = RosterSale.NotBackBy(player, Today) == null ? null : RosterSale.NotBackBy(player, LoanWatch.DateOf(offer.GetLoanEndDate()));
+        if (IsBest(player) || player.WillRetire || sold != null)
         {
             PlusContracts.Offered(offer, new(), offer.Id);
-            if (isAsked) Add(pending, T($"{Emails.Link(owner)} won't give an option to buy {Emails.Link(player)}."));
+            if (isAsked) Add(pending, T($"{Emails.Link(owner)} won't give an option to buy {Emails.Link(player)}.") + (sold == null ? "" : " " + sold));
             return;
         }
         if (!isAsked && !ByChance) return;
@@ -339,6 +340,11 @@ internal static class PlusLoans
             Messages.Show(PersonCharacter.WontSign(player));
             return;
         }
+        if (RosterSale.NotBackBy(player, end) is { } sold)
+        {
+            Messages.Show(sold);
+            return;
+        }
         var price = terms.Option.Price;
         ModMenu.Open(ModMenu.Window(Plugin.Id, T("Option to buy")).Choices(380f)
             .Note(T($"You pay ${price:N0} for {player.Nick} on the last day of the loan, {end:d MMMM yyyy}."))
@@ -381,6 +387,7 @@ internal static class PlusLoans
         var why = ClubsOf(player) is not var (borrower, owner) ? T("One of the two clubs no longer exists.")
             : player.WillRetire || player.Retired ? T("The player is retiring.")
             : isOurs && PersonCharacter.Refuses(player.Id) ? PersonCharacter.WontSign(player)
+            : isOurs && RosterSale.NotBackBy(player, Today) is { } sold ? sold
             : AiMarketRules.CommittedSquadSize(borrower, 0) > AiMarketRules.MaxFullSquadSize ? T("The squad has no room.")
             : (isOurs ? DataFinances.LedgerOfUserSquad(borrower)?.TransferBudget ?? 0 : borrower.TransferBudget) < option.Price ? T("The transfer budget is too small.")
             : isOurs || Wants(borrower, player, option.Price) ? Buy(player, terms, borrower, owner, isOurs) : T("They decided against it.");

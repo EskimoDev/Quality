@@ -323,6 +323,19 @@ msgstr "Votre offre pour {0} est clôturée"
 msgid "The contract of {0} ended before the club answered your offer. The offer is closed, and the player is a free agent now."
 msgstr "Le contrat du joueur {0} a pris fin avant que le club ne réponde à votre offre. L'offre est clôturée, et le joueur est maintenant agent libre."
 
+#: ClubMove.cs
+msgid "Switch clubs"
+msgstr "Changer de club"
+
+#: ClubMove.cs
+msgid "Change of club interrupted"
+msgstr "Changement de club interrompu"
+
+#. {0} = recovery
+#: ClubMove.cs
+msgid "Saving is off until you reload. Restore the last manual backup for {0}."
+msgstr "L'enregistrement est désactivé jusqu'à ce que vous rechargiez. Restaurez la dernière sauvegarde manuelle : {0}."
+
 #: ContinueTooltip.cs
 msgid "the tooltip on Continue"
 msgstr "Infobulle de Continuer"
@@ -368,7 +381,7 @@ msgstr "Erreur du jeu pendant l'envoi"
 msgid "Outside your club"
 msgstr "Hors de votre club"
 
-#: ContractRenewals.cs
+#: ContractRenewals.cs ScoutingPeople.cs
 msgid "On loan"
 msgstr "En prêt"
 
@@ -376,7 +389,7 @@ msgstr "En prêt"
 msgid "Retiring"
 msgstr "Prend sa retraite"
 
-#: ContractRenewals.cs
+#: ContractRenewals.cs ScoutingPeople.cs
 msgid "Already signed"
 msgstr "Déjà signé"
 
@@ -384,7 +397,7 @@ msgstr "Déjà signé"
 msgid "Already in talks"
 msgstr "Déjà en négociation"
 
-#: ContractRenewals.cs
+#: ContractRenewals.cs ScoutingPeople.cs
 msgid "Refusal cooldown"
 msgstr "Délai après un refus"
 
@@ -401,6 +414,10 @@ msgid "Can't be emailed"
 msgstr "Impossible à contacter par e-mail"
 
 #: ContractRenewals.cs
+msgid "Game blocks offers"
+msgstr "Offres bloquées par le jeu"
+
+#: ContractRenewals.cs ScoutingPeople.cs
 msgid "Just signed"
 msgstr "Vient de signer"
 
@@ -411,10 +428,6 @@ msgstr "Compatriotes uniquement"
 #: ContractRenewals.cs
 msgid "Recently released"
 msgstr "Libéré récemment"
-
-#: ContractRenewals.cs
-msgid "Game blocks offers"
-msgstr "Offres bloquées par le jeu"
 
 #: DayAdvance.cs
 msgid "the end of a day"
@@ -1365,6 +1378,14 @@ msgid "answers to your bids"
 msgstr "réponses à vos offres"
 
 #: Offers.cs
+msgid "answers to the price you ask"
+msgstr "réponses au prix demandé"
+
+#: Offers.cs
+msgid "clubs that can't buy"
+msgstr "clubs sans les moyens"
+
+#: Offers.cs
 msgid "incoming transfer bids"
 msgstr "offres de transfert reçues"
 
@@ -1614,6 +1635,11 @@ msgstr "rachats d'effectif"
 msgid "The payment could not be checked. Nobody has moved."
 msgstr "Le paiement n'a pas pu être vérifié. Personne n'a changé de club."
 
+#. {0} = academy
+#: RosterSales.cs
+msgid "{0} roster"
+msgstr "Effectif {0}"
+
 #: ScoutReports.cs
 msgid "what the scout reports on"
 msgstr "contenu des rapports du recruteur"
@@ -1621,6 +1647,22 @@ msgstr "contenu des rapports du recruteur"
 #: ScoutReports.cs
 msgid "Nobody I can recommend fits what you asked for, so this is my usual list."
 msgstr "Parmi les joueurs que je peux recommander, aucun ne correspond à votre demande. Voici donc ma liste habituelle."
+
+#: ScoutingPeople.cs
+msgid "Has no team."
+msgstr "N'a pas d'équipe."
+
+#: ScoutingPeople.cs SquadActions.cs
+msgid "The game doesn't allow this now."
+msgstr "Le jeu ne l'autorise pas maintenant."
+
+#: ScoutingPeople.cs
+msgid "There are talks with them already."
+msgstr "Déjà en discussion avec cette personne."
+
+#: ScoutingPeople.cs
+msgid "Someone at your club already has this job."
+msgstr "Quelqu'un de votre club a déjà ce poste."
 
 #: ScoutingPrices.cs ScoutingRows.cs
 msgid "faster Scouting"
@@ -1770,6 +1812,44 @@ msgstr "portraits et logos plus rapides"
 #: Speed.cs
 msgid "faster trophy boards"
 msgstr "tableaux de trophées plus rapides"
+
+#: SquadActions.cs
+msgid "The main team has no free place."
+msgstr "Équipe principale : plus de place."
+
+#: SquadActions.cs
+msgid "The team already has five starters. Bench someone first."
+msgstr "L'équipe a déjà cinq titulaires. Mettez d'abord quelqu'un sur le banc."
+
+#: SquadActions.cs
+msgid "Already the in-game leader."
+msgstr "C'est déjà l'IGL."
+
+#: SquadActions.cs
+msgid "Only a starter can be the in-game leader."
+msgstr "Il faut être titulaire pour être l'IGL."
+
+#: SquadActions.cs
+msgid "Only a starter and someone on the bench of the same team can change places."
+msgstr "L'échange n'est possible qu'entre un titulaire et quelqu'un sur le banc de la même équipe."
+
+#. {0} = pair.Leaves.Nick
+#: SquadActions.cs
+msgid "{0} is on vacation. Bench them on their own."
+msgstr "{0} est en vacances. Mettez sur le banc individuellement."
+
+#. {0} = pair.Enters.Nick
+#: SquadActions.cs
+msgid "{0} is on vacation. To call them back, bench a starter first and then make them a starter."
+msgstr "{0} est en vacances. Pour un retour, mettez d'abord un titulaire sur le banc, puis rendez {0} titulaire."
+
+#: SquadActions.cs
+msgid "The academy has no free place."
+msgstr "Académie : plus de place."
+
+#: SquadActions.cs
+msgid "Too old for the academy."
+msgstr "Pas l'âge pour l'académie."
 
 #: TeamButtons.cs
 msgid "buttons beside the ERS graph"

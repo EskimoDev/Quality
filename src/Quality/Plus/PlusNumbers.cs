@@ -27,6 +27,12 @@ internal static class PlusNumbers
     internal const double MondayLimit = 1.5; // Times today's market value.
     internal const int OneIn = 4, ClauseAge = 25, BelowPlace = 20; // Signings, years, world ranking.
     internal const double AiMinValue = 1.5, AiMaxValue = 2.5;
+    // With "Clubs use each other's clauses" on, these count for new signings instead, at any age.
+    internal const int MarketOneIn = 3, TopOneIn = 10; // Signings, of clubs below that ranking place and of the others.
+    internal const double TopMinValue = 3, TopMaxValue = 4;
+    internal const int MovesAWeek = 2; // Moves by a clause between other clubs, in the whole world.
+    internal const int ClubsAsked = 12; // Clubs with enough money and points that look at one clause on a Monday. Keeps the check short.
+    internal const float WillingToMove = .25f; // The game's own bar for a player's wish to join, in deals between other clubs.
     internal const double StayWage = 1; // Times the rival wage.
     internal const float BuyerShare = .85f; // Share of the seller's ranking points for the game's step down check.
     internal const double LowValue = 1.5, StarterCut = .10; // Times value, points share taken off the star's bar.
@@ -66,4 +72,9 @@ internal static class PlusNumbers
     internal const double UnhappyFactor = 0.5; // Times that share, for someone who would like to get away.
     internal const int BenchedDays = 30, LastMonths = 6; // Days on the bench, or months left, that make it so. With fewer days a player still expects to start.
     internal const double ScoutUnsure = 0.05; // Share of those points on both sides of the bar where the scout isn't sure.
+
+    // Rival bids. Advantages expressed as shares of the higher monthly pay.
+    internal const int RivalOneIn = 4, RivalDays = 4, RivalMin = 95, RivalMax = 115, RivalBonusMonths = 2;
+    internal const double RivalStart = .10, RivalRank = .08, RivalAmbition = .08, RivalFriend = .06, RivalLength = .05;
+    internal const int RivalRankGap = 30, RivalMonthGap = 24; // Gaps giving the full advantage.
 }

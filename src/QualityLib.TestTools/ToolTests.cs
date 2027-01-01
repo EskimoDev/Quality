@@ -12,6 +12,25 @@ internal static class ToolTests
         Tests.Register("test tools: shared names", QualityLib.Plugin.Id, SharedNames);
         Tests.Register("test tools: another mod's settings", QualityLib.Plugin.Id, OtherSettings);
         Tests.Register("test tools: bench and matches", QualityLib.Plugin.Id, Commands);
+        Tests.Register("test tools: a training request names a player", PlusTests.Mod, TrainingRequests);
+    }
+
+    /// <summary>A promise about training that names nobody makes the game's check of all promises fail, every day.</summary>
+    private static IEnumerable<Wait> TrainingRequests()
+    {
+        foreach (var subject in new[] { DialogSubject.technical_training_of_the_team, DialogSubject.psychology_training_of_the_team, DialogSubject.physio_training_of_the_team })
+        {
+            Situation.Clear();
+            Set(PlusTests.Mod, "StaffRequests", "Accept");
+            BuiltInCommands.Chat(subject, StaffRole.CEO);
+            Situation.DayIsHeld();
+            var promise = DataTalks.Promises.Snapshot().FirstOrDefault(p => p.Subject == subject) ?? throw new TestFailed($"no promise about {subject} to test with");
+            Check(promise.DataForCheck[0]?.ToString() is { Length: > 0 } id && DataPlayers.Get(id) != null, $"the promise about {subject} names no player");
+            TalkEventEngine.Instance.CheckPromises(); // Throws if it can't check them.
+            Check(DataTalks.Promises.Snapshot().Any(p => p.Subject == subject), $"the promise about {subject} is gone before its time");
+        }
+        Situation.Clear();
+        yield break;
     }
 
     private static IEnumerable<Wait> SharedNames()

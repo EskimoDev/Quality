@@ -70,7 +70,7 @@ public sealed record PlayerQuestion
     internal bool FitsTheMoney(FoundPlayer player) =>
         IsIn(player.Wage, WageFrom, WageTo) && ((PriceFrom ?? PriceTo) == null || IsIn(player.Price, PriceFrom, PriceTo));
 
-    private static bool IsIn(int? value, int? from, int? to) => !(value < from) && !(value > to);
+    internal static bool IsIn(int? value, int? from, int? to) => !(value < from) && !(value > to);
 
     private static int Bit(Region region) => 1 << (int)region;
 }
@@ -160,8 +160,8 @@ public static class PlayerSearch
     {
         if (!GameEvents.IsCareerOpen) throw new InvalidOperationException("No career is open. Wait for GameEvents.CareerOpened.");
         var club = GlobalValues.DataTeam;
-        var scout = ScoutingRow.GetScoutAbilityLevel();
-        var now = (GlobalValues.CurrentDate.Date.Ticks, GameEvents.Career, GameEvents.Changes, club.Pointer, scout, People.IsFullyScouted);
+        var now = Now();
+        var scout = now.Scout;
         lock (Kept)
         {
             if (now != _keptFor || Kept.Count >= MostKept && !Kept.ContainsKey(question)) Kept.Clear();
@@ -171,9 +171,14 @@ public static class PlayerSearch
         }
     }
 
+    /// <summary>What an answer depends on. It holds as long as this stays the same.</summary>
+    internal static (long Day, int Career, int Changes, IntPtr Club, int Scout, bool SeesAll) Now() =>
+        (GlobalValues.CurrentDate.Date.Ticks, GameEvents.Career, GameEvents.Changes, GlobalValues.DataTeam.Pointer, ScoutingRow.GetScoutAbilityLevel(), People.IsFullyScouted);
+
     internal static void Forget()
     {
         lock (Kept) Kept.Clear();
+        ScoutingPeople.Renew();
     }
 
     private static PlayersFound Search(PlayerQuestion question, DataTeam club, int scout)
@@ -204,8 +209,13 @@ public static class PlayerSearch
             PlayerOrder.MonthsLeft => p => p.MonthsLeft,
             _ => null,
         };
-        if (by == null) return players;
-        var knownFirst = players.OrderBy(p => by(p) == null);
-        return (question.Descending ? knownFirst.ThenByDescending(by) : knownFirst.ThenBy(by)).ToList();
+        return by == null ? players : Sorted(players, by, question.Descending);
+    }
+
+    /// <summary>Whoever has no value, or a hidden one, comes last in both directions.</summary>
+    internal static List<T> Sorted<T>(List<T> people, Func<T, IComparable?> by, bool descending)
+    {
+        var knownFirst = people.OrderBy(p => by(p) == null);
+        return (descending ? knownFirst.ThenByDescending(by) : knownFirst.ThenBy(by)).ToList();
     }
 }

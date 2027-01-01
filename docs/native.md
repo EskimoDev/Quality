@@ -261,6 +261,21 @@ NativeUi.PlayerCard(box, player, left: ($"Age {player.Age}", ButtonColor.Cyan)).
 - A copied card has no buttons to change the squad.
 - Cards take a moment to make. For a whole line-up, `Photos` of a [panel](menu#parts-for-a-page) is quicker.
 
+`FlagCloth` is the flag of a country as dark cloth with folds, 350 by 290, to put behind a person:
+
+```csharp
+FlagCloth.Get(player.Country, cloth =>
+{
+    if (image != null) image.sprite = cloth.Sprite;
+});
+```
+
+- The first time it comes some frames later, and after that at once. What you wanted to put it on can be gone by then, so check that first.
+- It never comes if the game has no flag for the country.
+- With a third argument, a function that says whether you still want it, no work is done for a page that is closed.
+- `Average(x, y, width, height)` is the average colour of a part of it, to choose a colour for words on top.
+- Each one is made once and kept until the game closes. Don't change or destroy the `Sprite`.
+
 ## Windows
 
 ```csharp
@@ -293,7 +308,7 @@ PageButtons.Add(Id, "finances", "Forecast", ShowForecast, () => enabled.Value, B
 - Call it once, in `Load`. The button comes and goes with its page, and windows cover it like the rest of the page.
 - Without a place it goes in the bar at the top. Give it one to put it on the page itself.
 - Page names are in `GamePages.Names`. A wrong name throws at once.
-- `squad` is also the page of other teams. Your action isn't told which team is open. Use [`TeamButtons`](stats#world-ranking) if you need that.
+- `squad` is also the page of other teams. Your action isn't told which team is open. Use [`TeamButtons`](stats#world-ranking) if you need that. Quality's new Squad page covers the game's, but your button stays in front of it. Look at the place you gave it with that option on and off.
 - [Which button?](elements#which-button) lists the other places for a button.
 
 ## When a part can't be copied

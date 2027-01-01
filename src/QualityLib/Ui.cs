@@ -231,7 +231,7 @@ internal static class Ui
     }
 
     /// <summary>A vertical scroll area. Add children to the returned content, then set its height with SetHeight.</summary>
-    internal static RectTransform Scroll(Transform parent, float x, float y, float width, float height)
+    internal static RectTransform Scroll(Transform parent, float x, float y, float width, float height, bool overRows = false)
     {
         var barWidth = Look.IsGame ? 10f : 6f;
         var view = Box(parent, "Scroll", Color.clear); // Clear but still catches the wheel and drags.
@@ -241,7 +241,7 @@ internal static class Ui
         var content = Empty(view, "Content");
         Place(content, 0f, 0f, width - barWidth - 8f, height);
 
-        var track = Box(parent, "Scrollbar", Look.IsGame ? Look.Input : Color.clear);
+        var track = Box(parent, "Scrollbar", Look.IsGame && !overRows ? Look.Input : Color.clear);
         Place(track, x + width - barWidth, y, barWidth, height);
         var handle = Empty(track, "Handle");
         Shape(handle, Look.Box(3), Look.IsGame ? Color.white with { a = 0.5f } : Look.Soft with { a = 0.55f });
@@ -340,16 +340,20 @@ internal static class Ui
         frame.anchoredPosition = fits ? below + new Vector2(0f, -4f) : above + new Vector2(0f, 4f);
         frame.sizeDelta = new Vector2(width, height);
 
-        var content = Scroll(frame, 2f, 2f, width - 4f, height - 4f);
-        var full = choices.Count <= most ? width - 4f : content.sizeDelta.x;
-        content.sizeDelta = new Vector2(full, choices.Count * item);
+        var viewWidth = width - 4f;
+        var overRows = Look.IsGame && choices.Count > most;
+        var content = Scroll(frame, 2f, 2f, viewWidth, height - 4f, overRows);
+        var room = choices.Count <= most ? viewWidth : content.sizeDelta.x;
+        var rowWidth = overRows ? viewWidth : room;
+        content.sizeDelta = new Vector2(room, choices.Count * item);
         for (var i = 0; i < choices.Count; i++)
         {
             var index = i;
             var (rect, name) = Button(content, choices[i], choices[i], Kind.Plain, () => { close(); pick(index); }, TextAlignmentOptions.MidlineLeft);
             if (i == selected) name.color = Look.Accent;
             Hover(rect);
-            Place(rect, 0f, i * item, full, item);
+            Place(rect, 0f, i * item, rowWidth, item);
+            name.rectTransform.offsetMax -= new Vector2(rowWidth - room, 0f);
         }
         catcher.gameObject.SetActive(true);
         return catcher;

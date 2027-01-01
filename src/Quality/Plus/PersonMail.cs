@@ -429,7 +429,7 @@ internal static partial class PersonCharacter
     }
 
     /// <summary>An answer on a letter's card: the button, and beside it what it leads to.</summary>
-    private static void AnswerRow(Panel panel, string label, string detail, ButtonColor color, bool enabled, Action click) => panel.Box(58f, box =>
+    internal static void AnswerRow(Panel panel, string label, string detail, ButtonColor color, bool enabled, Action click) => panel.Box(58f, box =>
     {
         var button = NativeUi.Button(box, label, click, color).Place(4f, 5f, 260f, 44f);
         button.Enabled = enabled;

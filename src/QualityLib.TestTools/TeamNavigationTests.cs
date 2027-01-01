@@ -40,7 +40,7 @@ internal static class TeamNavigationTests
     {
         GamePages.OpenTeam(team);
         yield return Wait.Until(() => Details(Squad(team)) is { } button && button.gameObject.activeInHierarchy
-            && button.IsInteractable(), "Details on the selected team's Squad", 10f);
+            && button.interactable, "Details on the selected team's Squad", 10f);
     }
 
     internal static IEnumerable<Wait> FollowSquadLink(string page, DataTeam team)
@@ -54,6 +54,7 @@ internal static class TeamNavigationTests
 
     private static IEnumerable<Wait> SquadOverview()
     {
+        Set(Mod, "SquadPage", false); // This is about the buttons on the game's own page.
         GamePages.Open("home");
         yield return PageReady("home", 0.5f);
         var team = DataTeams.ERSTable().Snapshot().First(t => t.Id != GlobalValues.TeamId);

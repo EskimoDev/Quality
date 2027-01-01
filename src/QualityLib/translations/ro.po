@@ -323,6 +323,19 @@ msgstr "Oferta ta pentru {0} s-a închis"
 msgid "The contract of {0} ended before the club answered your offer. The offer is closed, and the player is a free agent now."
 msgstr "{0}: contractul s-a încheiat înainte ca clubul să răspundă la oferta ta. Oferta s-a închis, iar jucătorul a devenit jucător liber."
 
+#: ClubMove.cs
+msgid "Switch clubs"
+msgstr "Schimbă clubul"
+
+#: ClubMove.cs
+msgid "Change of club interrupted"
+msgstr "Schimbarea de club întreruptă"
+
+#. {0} = recovery
+#: ClubMove.cs
+msgid "Saving is off until you reload. Restore the last manual backup for {0}."
+msgstr "Salvarea e oprită până reîncarci. Restaurează ultima copie de rezervă manuală pentru {0}."
+
 #: ContinueTooltip.cs
 msgid "the tooltip on Continue"
 msgstr "indicația de la Continuă"
@@ -368,7 +381,7 @@ msgstr "Eroare a jocului la trimitere"
 msgid "Outside your club"
 msgstr "Din afara clubului tău"
 
-#: ContractRenewals.cs
+#: ContractRenewals.cs ScoutingPeople.cs
 msgid "On loan"
 msgstr "Împrumutat"
 
@@ -376,7 +389,7 @@ msgstr "Împrumutat"
 msgid "Retiring"
 msgstr "Se retrage"
 
-#: ContractRenewals.cs
+#: ContractRenewals.cs ScoutingPeople.cs
 msgid "Already signed"
 msgstr "A semnat deja"
 
@@ -384,7 +397,7 @@ msgstr "A semnat deja"
 msgid "Already in talks"
 msgstr "Deja în negocieri"
 
-#: ContractRenewals.cs
+#: ContractRenewals.cs ScoutingPeople.cs
 msgid "Refusal cooldown"
 msgstr "Pauză după refuz"
 
@@ -401,6 +414,10 @@ msgid "Can't be emailed"
 msgstr "Nu poate primi email-uri"
 
 #: ContractRenewals.cs
+msgid "Game blocks offers"
+msgstr "Jocul blochează ofertele"
+
+#: ContractRenewals.cs ScoutingPeople.cs
 msgid "Just signed"
 msgstr "Tocmai a semnat"
 
@@ -411,10 +428,6 @@ msgstr "Doar compatrioți"
 #: ContractRenewals.cs
 msgid "Recently released"
 msgstr "Contract reziliat recent"
-
-#: ContractRenewals.cs
-msgid "Game blocks offers"
-msgstr "Jocul blochează ofertele"
 
 #: DayAdvance.cs
 msgid "the end of a day"
@@ -1371,6 +1384,14 @@ msgid "answers to your bids"
 msgstr "răspunsurile la ofertele tale"
 
 #: Offers.cs
+msgid "answers to the price you ask"
+msgstr "răspunsurile la prețul tău"
+
+#: Offers.cs
+msgid "clubs that can't buy"
+msgstr "cluburi ce nu pot cumpăra"
+
+#: Offers.cs
 msgid "incoming transfer bids"
 msgstr "ofertele de transfer primite"
 
@@ -1620,6 +1641,11 @@ msgstr "cumpărările de lot"
 msgid "The payment could not be checked. Nobody has moved."
 msgstr "Plata nu a putut fi verificată. Nimeni nu s-a mutat."
 
+#. {0} = academy
+#: RosterSales.cs
+msgid "{0} roster"
+msgstr "Lotul {0}"
+
 #: ScoutReports.cs
 msgid "what the scout reports on"
 msgstr "conținutul rapoartelor scouterului"
@@ -1627,6 +1653,22 @@ msgstr "conținutul rapoartelor scouterului"
 #: ScoutReports.cs
 msgid "Nobody I can recommend fits what you asked for, so this is my usual list."
 msgstr "Nimeni dintre cei pe care îi pot recomanda nu corespunde cerințelor tale, așa că aceasta este lista mea obișnuită."
+
+#: ScoutingPeople.cs
+msgid "Has no team."
+msgstr "Fără echipă."
+
+#: ScoutingPeople.cs SquadActions.cs
+msgid "The game doesn't allow this now."
+msgstr "Jocul nu permite asta acum."
+
+#: ScoutingPeople.cs
+msgid "There are talks with them already."
+msgstr "Deja sunt negocieri cu această persoană."
+
+#: ScoutingPeople.cs
+msgid "Someone at your club already has this job."
+msgstr "Cineva de la clubul tău are deja acest post."
 
 #: ScoutingPrices.cs ScoutingRows.cs
 msgid "faster Scouting"
@@ -1779,6 +1821,44 @@ msgstr "portrete și logouri mai rapide"
 #: Speed.cs
 msgid "faster trophy boards"
 msgstr "panouri cu trofee mai rapide"
+
+#: SquadActions.cs
+msgid "The main team has no free place."
+msgstr "Echipa principală nu are loc liber."
+
+#: SquadActions.cs
+msgid "The team already has five starters. Bench someone first."
+msgstr "Echipa are deja cinci titulari. Pune întâi pe cineva pe bancă."
+
+#: SquadActions.cs
+msgid "Already the in-game leader."
+msgstr "Este deja IGL."
+
+#: SquadActions.cs
+msgid "Only a starter can be the in-game leader."
+msgstr "Doar un titular poate fi IGL."
+
+#: SquadActions.cs
+msgid "Only a starter and someone on the bench of the same team can change places."
+msgstr "Pot schimba locurile doar un titular și cineva de pe bancă din aceeași echipă."
+
+#. {0} = pair.Leaves.Nick
+#: SquadActions.cs
+msgid "{0} is on vacation. Bench them on their own."
+msgstr "{0} e în vacanță. Pune pe bancă pe cont propriu."
+
+#. {0} = pair.Enters.Nick
+#: SquadActions.cs
+msgid "{0} is on vacation. To call them back, bench a starter first and then make them a starter."
+msgstr "{0} e în vacanță. Ca să revină, pune întâi un titular pe bancă, apoi fă titular."
+
+#: SquadActions.cs
+msgid "The academy has no free place."
+msgstr "Academia nu are loc liber."
+
+#: SquadActions.cs
+msgid "Too old for the academy."
+msgstr "Academie: prea în vârstă."
 
 #: TeamButtons.cs
 msgid "buttons beside the ERS graph"

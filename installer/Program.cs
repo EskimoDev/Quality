@@ -10,22 +10,25 @@ internal static class Program
     private const string Help = @"Quality-Installer.exe                 opens the window
   --game <folder>                     the game folder, if it isn't the one Steam uses
   --status                            says what is installed
-  --install [--replace-loader] [--beside-iamgri]
-                                      installs or updates Quality, and EM26 ModKit if it's missing
-  --uninstall [--delete-options] [--remove-modkit]";
+  --install [--loader modkit|bepinex] [--replace-loader] [--beside-iamgri]
+                                      installs or updates Quality, and a mod loader if there is none
+                                      without --loader it keeps the one that is there, or installs EM26 ModKit
+                                      --replace-loader allows it to switch from another one
+  --uninstall [--delete-options] [--remove-loader]";
 
     [STAThread]
     private static int Main(string[] arguments)
     {
         bool Has(string name) => arguments.Contains(name, StringComparer.OrdinalIgnoreCase);
-        var at = Array.FindIndex(arguments, argument => argument.Equals("--game", StringComparison.OrdinalIgnoreCase));
-        var folder = at >= 0 && at + 1 < arguments.Length ? arguments[at + 1] : Steam.FindGame();
+        string? After(string name) => arguments.SkipWhile(argument => !argument.Equals(name, StringComparison.OrdinalIgnoreCase)).Skip(1).FirstOrDefault();
+        var folder = After("--game") ?? Steam.FindGame();
+        Loader? loader = After("--loader")?.ToLowerInvariant() switch { "modkit" => Loader.ModKit, "bepinex" => Loader.BepInEx, _ => null };
 
         if (!new[] { "--status", "--install", "--uninstall", "--help" }.Any(Has))
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new Window(folder));
+            Application.Run(new Window(folder, loader));
             return 0;
         }
 
@@ -39,13 +42,14 @@ internal static class Program
                 Console.WriteLine($"Game: {(Game.IsGame(folder) ? "found" : "not in this folder")}{(game.IsRunning ? ", open" : "")}");
                 Console.WriteLine($"Quality: {game.Quality ?? "none"}");
                 Console.WriteLine($"QualityLib: {game.Library ?? "none"}");
-                Console.WriteLine($"Loader: {game.Loader} {game.ModKitVersion}".TrimEnd());
+                Console.WriteLine($"Loader: {game.Loader} {game.LoaderVersion}".TrimEnd() + (game.IsMixed ? ", mixed with another BepInEx" : "") + (game.IsDamaged ? ", files missing" : ""));
                 if (game.HasIamgri) Console.WriteLine("iamgri mod: found, not supported together with Quality");
                 return 0;
             }
+            if (Has("--loader") && loader == null) throw new Problem("After --loader comes modkit or bepinex.");
             var setup = new Setup(game, _ => { });
-            if (Has("--install")) setup.Install(Has("--replace-loader"), Has("--beside-iamgri"));
-            else setup.Uninstall(Has("--delete-options"), Has("--remove-modkit"));
+            if (Has("--install")) setup.Install(loader, Has("--replace-loader"), Has("--beside-iamgri"));
+            else setup.Uninstall(Has("--delete-options"), Has("--remove-loader") || Has("--remove-modkit")); // The second is its name from before there were two loaders.
             foreach (var line in setup.Done) Console.WriteLine(line);
             return 0;
         }

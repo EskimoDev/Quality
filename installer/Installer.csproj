@@ -27,6 +27,7 @@
     <Reference Include="System.IO.Compression" />
     <EmbeddedResource Include="$(Package)" LogicalName="Quality.zip" Condition="'$(Package)'!=''" />
     <EmbeddedResource Include="../docs/assets/wordmark-white.png" LogicalName="wordmark.png" />
+    <EmbeddedResource Include="bepinex-files.txt" LogicalName="bepinex-files.txt" />
   </ItemGroup>
   <Target Name="NeedsPackage" BeforeTargets="BeforeBuild" Condition="'$(Package)'=='' Or !Exists('$(Package)')">
     <Error Text="Pass the zip with Quality in it: -p:Package=&lt;Quality-x.y.z.zip&gt;. tools/package.ps1 does this for you." />

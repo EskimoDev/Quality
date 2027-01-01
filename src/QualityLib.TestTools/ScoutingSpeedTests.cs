@@ -74,6 +74,7 @@ internal static class ScoutingSpeedTests
 
     private static IEnumerable<Wait> Open(bool on)
     {
+        Set(Mod, "ScoutingPage", false); // The rows are read from the game's own page.
         Set(Mod, Option, on);
         GamePages.Open("home");
         yield return PageReady("home", 0.5f);

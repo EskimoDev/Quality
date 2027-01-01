@@ -74,13 +74,26 @@ internal static class ScoutingPrices
         catch (Exception e) { Plugin.Logger.LogError($"Could not prepare the prices in Scouting: {e}"); }
     }
 
-    private static int GetPrice(IntPtr page, IntPtr player, IntPtr method)
+    /// <summary>Works out the prices of all these players in one go, for a page of a mod. Each keeps its own.</summary>
+    internal static void Prepare(IEnumerable<FoundPlayer> players)
     {
-        if (!_remember) return _price(page, player, method);
+        Begin();
+        try
+        {
+            foreach (var player in players) _ = _remember ? Remembering(() => player.Price ?? 0) : player.Price;
+        }
+        finally { _remember = false; }
+    }
+
+    private static int GetPrice(IntPtr page, IntPtr player, IntPtr method) =>
+        _remember ? Remembering(() => _price(page, player, method)) : _price(page, player, method);
+
+    private static int Remembering(Func<int> price)
+    {
         var before = PlayerPower.Use(Ratings);
         _last = default;
         _pricing = true;
-        try { return _price(page, player, method); }
+        try { return price(); }
         finally
         {
             _pricing = false;

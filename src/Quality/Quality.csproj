@@ -1,10 +1,14 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup><ProjectReference Include="../QualityLib/QualityLib.csproj" Private="false" /></ItemGroup>
+  <ItemGroup><Compile Include="../QualityLib/PageSize.cs" Link="PageSize.cs" /></ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="quality-plus.png" LogicalName="quality-plus.png" />
     <EmbeddedResource Include="world-cup.png" LogicalName="world-cup.png" />
     <EmbeddedResource Include="nations-masters.png" LogicalName="nations-masters.png" />
+    <EmbeddedResource Include="january-cup.png" LogicalName="january-cup.png" />
+    <EmbeddedResource Include="may-cup.png" LogicalName="may-cup.png" />
     <EmbeddedResource Include="international.png" LogicalName="international.png" />
+    <EmbeddedResource Include="jobs.png" LogicalName="jobs.png" />
     <EmbeddedResource Include="hall-of-fame.png" LogicalName="hall-of-fame.png" />
     <EmbeddedResource Include="top20-gold.jpg" LogicalName="top20-gold.jpg" />
     <EmbeddedResource Include="top20-silver.jpg" LogicalName="top20-silver.jpg" />
@@ -53,6 +57,9 @@
     <EmbeddedResource Include="news-icon-heart.png" LogicalName="news-icon-heart.png" />
     <EmbeddedResource Include="news-icon-reply.png" LogicalName="news-icon-reply.png" />
     <EmbeddedResource Include="news-icon-link.png" LogicalName="news-icon-link.png" />
+    <EmbeddedResource Include="major-arena.jpg" LogicalName="major-arena.jpg" />
+    <EmbeddedResource Include="major-stage.jpg" LogicalName="major-stage.jpg" />
+    <EmbeddedResource Include="major-crystal.jpg" LogicalName="major-crystal.jpg" />
     <EmbeddedResource Include="trophy-major.png" LogicalName="trophy-major.png" />
     <EmbeddedResource Include="trophy-tier1.png" LogicalName="trophy-tier1.png" />
     <EmbeddedResource Include="trophy-tier2.png" LogicalName="trophy-tier2.png" />

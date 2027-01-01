@@ -24,6 +24,7 @@ internal static class LibraryTests
         Tests.Register("hotkeys: first page wins", Quality, SharedKey);
         Tests.Register("rules: adding a rule during a check", Quality, AddedRule);
         Tests.Register("library: mods that need a newer one", Quality, Outdated);
+        Tests.Register("library: first matching page on each lookup", Quality, PageLookup);
         Tests.Register("library: the game knows the version of the files", Quality, SameVersion);
         Tests.Register("library: broken ranking and invitation rules", Quality, BrokenRules);
         Tests.Register("events: an event inside a handler", Quality, NextFrame);
@@ -335,6 +336,22 @@ internal static class LibraryTests
             var file = System.Diagnostics.FileVersionInfo.GetVersionInfo(plugin.Location).ProductVersion!.Split('+')[0];
             Same($"{plugin.Metadata.Name} {file}", $"{plugin}", "the name and version the loader shows");
         }
+        yield break;
+    }
+
+    private static IEnumerable<Wait> PageLookup()
+    {
+        Check(ModPages.All.Count > 1, "need several registered pages");
+        foreach (var page in ModPages.All)
+            Same(ModPages.All.Find(p => p.Name == page.Name), ModPages.FindPage(page.Name), "selected page");
+        Check(ModPages.FindPage("home") == null, "Home was taken for a mod page");
+        // Two with one name. No frame passes in between, so the game never sees them.
+        var (one, two) = (new ModPage { Name = "test.same" }, new ModPage { Name = "test.same" });
+        ModPages.All.Add(one);
+        ModPages.All.Add(two);
+        try { Check(ReferenceEquals(one, ModPages.FindPage("test.same")), "the second of two pages with one name was selected"); }
+        finally { ModPages.All.Remove(one); ModPages.All.Remove(two); }
+        Check(ModPages.FindPage(null) == null, "a page was selected without a window");
         yield break;
     }
 

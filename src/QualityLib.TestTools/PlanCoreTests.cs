@@ -52,6 +52,7 @@ internal static partial class CorePageTests
         CoreTests.Test("payment plan, the page says why not", PlanReasons);
         CoreTests.Test("payment plan, switched off while the bid is out", PlanSwitchedOff);
         CoreTests.Test("payment plan, a career that answers no", PlanOffHere);
+        CoreTests.Test("payment plan, the question about a career names the bid", PlanAsked);
         CoreTests.Test("payment plan, a bid after loading", PlanLoaded);
         CoreTests.Test("payment plan, the bid ends when Quality Plus stops", PlanStopped);
         CoreTests.Test("payment plan, a cash bid is as before", PlanCash);
@@ -717,6 +718,49 @@ internal static partial class CorePageTests
         Same((before.Item1 - first, before.Item2 + first), (DataFinances.TransferBudget, seller.TransferBudget), "both transfer budgets after the yes");
         Same("Running", StateOf(ThePlan()), "the plan after the yes");
         yield break;
+    }
+
+    private static IEnumerable<Wait> PlanAsked()
+    {
+        const string line = "You can't confirm your bid with a payment plan for ";
+        string? AtRisk() => (string?)Ask("PaymentPlans", "CoreAtRisk");
+        var (seller, three) = ReadyForPlan();
+        Check(AtRisk() == null, "a bid is named before there is one");
+        var id = SendPlan(seller, three).Id;
+        var names = AtRisk();
+        Check(names != null && three.All(p => names.Contains(p.Nick)), $"the bid is for {string.Join(", ", three.Select(p => p.Nick))}, and the question names {names}");
+        foreach (var part in new[] { PlanSwitch, CoreTests.Core })
+        {
+            Set(Mod, part, false);
+            Check(AtRisk() == null, $"a bid is named that can't be confirmed with {part} off anyway");
+            Set(Mod, part, true);
+        }
+        SaveNow();
+
+        var (slot, answer) = (SlotController.CurrentSlot, PlusCareerTests.AnswerFile);
+        PlusAnswer.IsLeftToTest = true;
+        try
+        {
+            Set(Mod, "QPWorldCup", true); // It still asks with QP Contracts off.
+            foreach (var contracts in new[] { false, true })
+            {
+                Set(Mod, "QPContracts", contracts);
+                foreach (var wait in Load(slot, () => System.IO.File.Delete(answer))) yield return wait;
+                yield return PlusCareerTests.Question();
+                Same(contracts ? 1 : 0, Visible(line + names), $"lines about the bid with QP Contracts {(contracts ? "on" : "off")}");
+                Same(contracts ? 1 : 0, Visible("If you choose \"Not here\":"), "the line above it");
+                Same(0, Visible("You lose your job as coach"), "lines about a national job");
+                if (!contracts) ModMenu.Close();
+            }
+            ModesTests.Click("Close"); // Not here.
+            var offer = DataOffers.GetRosterBuyout(id) ?? throw new TestFailed("the game lost the bid");
+            var why = (string?)Ask("PaymentPlans", "Objection", offer);
+            Check(why?.Contains("Quality Plus is off in this career") == true, $"the reason after Not here is: {why}");
+            Check(RosterBuyout.Withdraw(offer), "the bid can't be withdrawn");
+            Same(1, Plans().Count, "plans in the file once the bid has ended");
+            Check(AtRisk() == null, "a bid is named that the game has ended");
+        }
+        finally { PlusAnswer.IsLeftToTest = false; }
     }
 
     private static IEnumerable<Wait> PlanLoaded()

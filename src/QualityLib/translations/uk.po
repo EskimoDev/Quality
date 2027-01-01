@@ -323,6 +323,19 @@ msgstr "Вашу пропозицію закрито: {0}"
 msgid "The contract of {0} ended before the club answered your offer. The offer is closed, and the player is a free agent now."
 msgstr "Контракт гравця ({0}) закінчився, перш ніж клуб відповів на вашу пропозицію. Пропозицію закрито, і тепер гравець — вільний агент."
 
+#: ClubMove.cs
+msgid "Switch clubs"
+msgstr "Зміна клубу"
+
+#: ClubMove.cs
+msgid "Change of club interrupted"
+msgstr "Зміну клубу перервано"
+
+#. {0} = recovery
+#: ClubMove.cs
+msgid "Saving is off until you reload. Restore the last manual backup for {0}."
+msgstr "Збереження вимкнено, доки ви не перезавантажите. Відновіть останню ручну резервну копію: {0}."
+
 #: ContinueTooltip.cs
 msgid "the tooltip on Continue"
 msgstr "підказка «Продовжити»"
@@ -368,7 +381,7 @@ msgstr "Помилка гри під час надсилання"
 msgid "Outside your club"
 msgstr "Не у вашому клубі"
 
-#: ContractRenewals.cs
+#: ContractRenewals.cs ScoutingPeople.cs
 msgid "On loan"
 msgstr "В оренді"
 
@@ -376,7 +389,7 @@ msgstr "В оренді"
 msgid "Retiring"
 msgstr "Завершує кар'єру"
 
-#: ContractRenewals.cs
+#: ContractRenewals.cs ScoutingPeople.cs
 msgid "Already signed"
 msgstr "Уже підписано"
 
@@ -384,7 +397,7 @@ msgstr "Уже підписано"
 msgid "Already in talks"
 msgstr "Переговори вже тривають"
 
-#: ContractRenewals.cs
+#: ContractRenewals.cs ScoutingPeople.cs
 msgid "Refusal cooldown"
 msgstr "Пауза після відмови"
 
@@ -401,6 +414,10 @@ msgid "Can't be emailed"
 msgstr "Не можна надіслати лист"
 
 #: ContractRenewals.cs
+msgid "Game blocks offers"
+msgstr "Гра блокує пропозиції"
+
+#: ContractRenewals.cs ScoutingPeople.cs
 msgid "Just signed"
 msgstr "Щойно підписано"
 
@@ -411,10 +428,6 @@ msgstr "Лише співвітчизники"
 #: ContractRenewals.cs
 msgid "Recently released"
 msgstr "Нещодавно розірвано контракт"
-
-#: ContractRenewals.cs
-msgid "Game blocks offers"
-msgstr "Гра блокує пропозиції"
 
 #: DayAdvance.cs
 msgid "the end of a day"
@@ -1371,6 +1384,14 @@ msgid "answers to your bids"
 msgstr "відповіді на ваші заявки"
 
 #: Offers.cs
+msgid "answers to the price you ask"
+msgstr "відповіді на вашу ціну"
+
+#: Offers.cs
+msgid "clubs that can't buy"
+msgstr "клуби без змоги купити"
+
+#: Offers.cs
 msgid "incoming transfer bids"
 msgstr "вхідні трансферні заявки"
 
@@ -1620,6 +1641,11 @@ msgstr "викуп складу"
 msgid "The payment could not be checked. Nobody has moved."
 msgstr "Не вдалося перевірити платіж. Жодних переходів не відбулося."
 
+#. {0} = academy
+#: RosterSales.cs
+msgid "{0} roster"
+msgstr "Склад: {0}"
+
 #: ScoutReports.cs
 msgid "what the scout reports on"
 msgstr "про кого звітує скаут"
@@ -1627,6 +1653,22 @@ msgstr "про кого звітує скаут"
 #: ScoutReports.cs
 msgid "Nobody I can recommend fits what you asked for, so this is my usual list."
 msgstr "Ніхто з тих, кого я можу порекомендувати, не відповідає вашому запиту, тож ось мій звичайний список."
+
+#: ScoutingPeople.cs
+msgid "Has no team."
+msgstr "Немає команди."
+
+#: ScoutingPeople.cs SquadActions.cs
+msgid "The game doesn't allow this now."
+msgstr "Гра зараз цього не дозволяє."
+
+#: ScoutingPeople.cs
+msgid "There are talks with them already."
+msgstr "З ними вже є переговори."
+
+#: ScoutingPeople.cs
+msgid "Someone at your club already has this job."
+msgstr "Хтось у вашому клубі вже має цю посаду."
 
 #: ScoutingPrices.cs ScoutingRows.cs
 msgid "faster Scouting"
@@ -1779,6 +1821,44 @@ msgstr "швидші портрети й логотипи"
 #: Speed.cs
 msgid "faster trophy boards"
 msgstr "швидші дошки трофеїв"
+
+#: SquadActions.cs
+msgid "The main team has no free place."
+msgstr "В основі немає вільного місця."
+
+#: SquadActions.cs
+msgid "The team already has five starters. Bench someone first."
+msgstr "У команди вже п'ять стартерів. Спершу переведіть когось на лаву."
+
+#: SquadActions.cs
+msgid "Already the in-game leader."
+msgstr "Уже капітан (IGL)."
+
+#: SquadActions.cs
+msgid "Only a starter can be the in-game leader."
+msgstr "Капітаном (IGL) може бути лише стартер."
+
+#: SquadActions.cs
+msgid "Only a starter and someone on the bench of the same team can change places."
+msgstr "Помінятися місцями можуть лише стартер і хтось із лави тієї самої команди."
+
+#. {0} = pair.Leaves.Nick
+#: SquadActions.cs
+msgid "{0} is on vacation. Bench them on their own."
+msgstr "{0} у відпустці. Переведіть на лаву окремо."
+
+#. {0} = pair.Enters.Nick
+#: SquadActions.cs
+msgid "{0} is on vacation. To call them back, bench a starter first and then make them a starter."
+msgstr "{0} у відпустці. Щоб повернути, спершу переведіть стартера на лаву, а потім зробіть {0} стартером."
+
+#: SquadActions.cs
+msgid "The academy has no free place."
+msgstr "В академії немає вільного місця."
+
+#: SquadActions.cs
+msgid "Too old for the academy."
+msgstr "Завеликий вік для академії."
 
 #: TeamButtons.cs
 msgid "buttons beside the ERS graph"

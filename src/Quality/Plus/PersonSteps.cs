@@ -248,6 +248,8 @@ internal static partial class PersonCharacter
             (later.Before, later.After) = (later.Before + OneStep, later.After + OneStep);
     }
 
+    internal static bool BusyWithPlayer(string id) { lock (Gate) return Current != null && Busy(id); }
+
     private static bool Busy(string id)
     {
         var sections = Current?.Sections;

@@ -92,7 +92,7 @@ internal static class ContractPageTests
     }
 
     /// <summary>A club has agreed to your bid.</summary>
-    private static PendingOffer AgreedBid()
+    internal static PendingOffer AgreedBid()
     {
         DataFinances.TransferBudget = 5_000_000;
         Func<ContractOffer, bool> yes = _ => true;

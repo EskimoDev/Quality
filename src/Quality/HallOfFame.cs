@@ -280,7 +280,7 @@ internal sealed class HallOfFame
             {
                 Place(e), Cell.Player(e.Id), Who(e), T($"{e.Points:0}"), e.Season is { } best ? Small(Averages.Two(best.All.Rating), best.Year) : Dash,
                 e.Honours.Where(h => h.Kind == HonourKind.Top20).Select(h => h.Place).DefaultIfEmpty().Min() is > 0 and var top ? $"#{top}" : Dash,
-                Count(e.Count(HonourKind.Mvp)), Count(e.Count(HonourKind.Major)), Count(e.Count(HonourKind.Tier1)),
+                Count(e.MvpAwards), Count(e.Count(HonourKind.Major)), Count(e.Count(HonourKind.Tier1)),
             };
             _table.Title(3)!.Tooltip(AboutPoints);
             _table.Title(5)!.Tooltip(T("Best place in a yearly Top 20"));

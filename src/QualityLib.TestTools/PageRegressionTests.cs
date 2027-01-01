@@ -82,6 +82,7 @@ internal static class PageRegressionTests
     private static IEnumerable<Wait> TopButtons()
     {
         static bool Shown() => Active<Button>().Any(b => b.name == "Contracts");
+        Set(Mod, "SquadPage", false); // Quality's page has a button of its own instead.
         for (var time = 0; time < 3; time++)
         {
             GamePages.Open("squad");
@@ -162,6 +163,7 @@ internal static class PageRegressionTests
             ScreenButtons.Refresh();
             return Active<Button>().Any(b => b.name == "Contracts");
         }
+        Set(Mod, "SquadPage", false); // Quality's page has a button of its own instead.
         foreach (var (team, own) in new[] { (GlobalValues.DataTeam, true), (DataTeams.ERSTable().Snapshot().First(t => t.Id != GlobalValues.TeamId), false) })
         {
             GamePages.Open("home");

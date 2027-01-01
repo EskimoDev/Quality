@@ -82,11 +82,13 @@ internal static class CupTournaments
     {
         Clear();
         var events = CupLists.Of(page._selectedYear);
-        // In December the next World Cup is a matter of days, but the game's list ends with the year.
-        if (WorldCup.Current is { } next && next.Year == page._selectedYear + 1 && next.Year == WorldCup.Today.Year + 1)
-            events.AddRange(CupLists.Of(next.Year).Where(e => e.Cup == next));
+        // January's events can already be close while the list still ends in December.
+        var date = WorldCup.Today;
+        if (date.Month == 12 && page._selectedYear == date.Year)
+            events.AddRange(CupLists.Of(date.Year + 1).Where(e => e.First.Month == 1));
         if (events.Count == 0) return;
         var pool = page._rows.Where(r => r != null).ToList();
+        if (pool.Count == 0) return;
         var rows = pool.Where(r => r.gameObject.activeSelf && r._tournament != null).ToList();
         var model = rows.FirstOrDefault() ?? pool[0];
         var parent = model.transform.parent;
@@ -117,7 +119,13 @@ internal static class CupTournaments
         }
     }
 
-    private static Color ColorOf(CupEvent ev) => ev == CupEvent.Masters ? Hex(0x7fd6e8) : Hex(0xf2b84b);
+    private static Color ColorOf(CupEvent ev) => ev switch
+    {
+        CupEvent.Masters => Hex(0x7fd6e8),
+        CupEvent.JanuaryCup => Hex(0xac94f5),
+        CupEvent.MayCup => Hex(0x75d992),
+        _ => Hex(0xf2b84b)
+    };
 
     private static Row Copy(TournamentsRow model, Transform parent, CupListed one)
     {
@@ -130,7 +138,9 @@ internal static class CupTournaments
             var (whole, mark) = (row._cg, row._calendarColorCg);
             var logo = row._logo._logo != null ? row._logo._logo.transform : row._logo.transform;
             row._name.text = one.Name;
-            row._dates.text = one.HasDates ? $"{Day(one.First)} - {Day(one.Last)}" : T("Nov/Dec");
+            row._dates.text = !one.HasDates ? T("Nov/Dec") : one.First == one.Last ? Day(one.First)
+                : one.Year > today.Year && today.Month == 12 ? T($"{Day(one.First)} - {Day(one.Last)} {one.Year}")
+                : $"{Day(one.First)} - {Day(one.Last)}";
             row._country.text = T("National teams");
             row._city.text = "";
             row._prizeFund.text = row._lan.text = "-";
@@ -226,7 +236,7 @@ internal static class CupTournaments
                 line.cupGo.SetActive(isLast);
                 line.eventTxtLoader.gameObject.SetActive(false);
                 line.eventTxtLg.childAlignment = isFirst ? TextAnchor.MiddleCenter : TextAnchor.MiddleRight;
-                line.eventTxt.text = isFirst ? T("Start") : T("Final");
+                line.eventTxt.text = isFirst && isLast ? CupPage.ShortName(one.Event) : isFirst ? T("Start") : T("Final");
                 var tall = dates.Where(d => d != null).SelectMany(d => d.tourneyLines).FirstOrDefault(l => l != null && l.gameObject.activeSelf && l.eventTxtGo.activeSelf);
                 line.rt.sizeDelta = new Vector2(line.rt.sizeDelta.x, tall != null ? tall.rt.sizeDelta.y : Mathf.Max(line.rt.sizeDelta.y, line.eventTxt.fontSize * 1.35f));
             }

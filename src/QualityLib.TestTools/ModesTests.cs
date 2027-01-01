@@ -19,13 +19,17 @@ internal static class ModesTests
     private const string Damaged = "This code is damaged", Newer = "This code needs a newer Quality";
 
     /// <summary>The columns of the table in Quality.OptionTable, and how many options each mode changes for a new player.</summary>
-    private static readonly (string Name, int? Column, int Changes)[] Modes = { ("Off", 0, 38), ("Minimal", 1, 19), ("Skip-day", 2, 24), ("Recommended", null, 0), ("Max", 3, 27) };
+    private static readonly (string Name, int? Column, int Changes)[] Modes = { ("Off", 0, 42), ("Minimal", 1, 23), ("Skip-day", 2, 28), ("Recommended", null, 0), ("Max", 3, 27) };
 
     // Never changed by a mode and never an option in a code. A new option belongs here or in Quality.OptionTable. The Home layout has a part of its own in a code.
     private static readonly string[] LeftAlone = new[]
     {
         "Skip day: ScoutAgeFrom", "Skip day: ScoutAgeTo", "Skip day: TrainingPlans", "Cheats: CheatModeKey", "Cheats: SkipToDate",
-        "Home: Arranged", "Home: Layout", "Home: RankingGraphOpen", "Training: PlansCarriedOver", "Look: Style", "Start: WelcomeAnswered", "Start: QualityPlusSeen", $"Start: {UndoKey}",
+        "Home: Arranged", "Home: Layout", "Home: RankingGraphOpen", "Training: PlansCarriedOver", "Squad: SquadWholeClub", "Squad: SquadColumnsOverview", "Squad: SquadColumnsForm", "Squad: SquadColumnsContracts", "Look: Style", "Start: WelcomeAnswered", "Start: QualityPlusSeen", $"Start: {UndoKey}",
+        "Transfers: TransfersColumns", "Transfers: WorldOverviewColumns", "Transfers: WorldFormColumns", "Transfers: WorldContractsColumns",
+        "Transfers: ListOverviewColumns", "Transfers: ListFormColumns", "Transfers: ListContractsColumns",
+        "Scouting: ScoutingColumnsOverview", "Scouting: ScoutingColumnsForm", "Scouting: ScoutingColumnsContracts",
+        "Scouting: ScoutingStaffColumnsOverview", "Scouting: ScoutingStaffColumnsContracts",
     }
         .Concat(new[] { "EU", "CIS", "UA", "NA", "BR", "SA", "CN", "ASIA", "OCE", "MENA", "Other" }.Select(r => $"Skip day: ScoutRegion{r}"))
         .Concat(new[] { "AWPer", "Rifler", "Leader", "Support", "Lurker", "Sniper" }.Select(r => $"Skip day: ScoutRole{r}"))
@@ -405,7 +409,7 @@ internal static class ModesTests
 
     private static void KeptAnswers()
     {
-        foreach (var (name, changes) in new[] { ("Skip-day", 20), ("Max", 23) }) // Four fewer than without answers of one's own.
+        foreach (var (name, changes) in new[] { ("Skip-day", 24), ("Max", 23) }) // Four fewer than without answers of one's own.
         {
             var chosen = ChooseAnswers().ToDictionary(o => o, o => o.Now);
             ModMenu.Open(Page);
@@ -548,7 +552,7 @@ internal static class ModesTests
 
     private static void NewerList()
     {
-        Paste(Code("SB1ZY7ZZ12", list: 5));
+        Paste(Code("SB1ZY7ZZ12", list: 7));
         Check(Shown().Contains("2 options are newer than your Quality"), "the window doesn't say that two options were left out");
         Click("Apply");
         Same("Confirm", ValueOf("IncomeEmails"), "the option that is known");
@@ -559,18 +563,30 @@ internal static class ModesTests
     {
         var added = new[] { "OfferPage", "MarketValue", "NewMailPage", "GroupTabs", "GoodToKnow" };
         var newest = new[] { "ReportCards", "BestUnlocked", "BestShopPage", "AutoInstall", "AskAfterBasecamp" };
-        foreach (var (list, value, badge) in new[] { (1, "false", "AllUnread"), (2, "true", "ToAnswer"), (3, "true", "ToAnswer"), (4, "true", "ToAnswer") })
+        foreach (var (list, value, badge) in new[] { (1, "false", "AllUnread"), (2, "true", "ToAnswer"), (3, "true", "ToAnswer"), (4, "true", "ToAnswer"), (5, "true", "ToAnswer"), (6, "true", "ToAnswer") })
         {
             foreach (var key in added.Concat(newest)) Set(Mod, key, false);
             Set(Mod, "TurnOff", true);
             Set(Mod, "BadgeCounts", "AllUnread");
             Set(Mod, "IncomeEmails", "AskMe");
             Set(Mod, "HeadToHead", false);
+            Set(Mod, "SquadPage", false);
+            Set(Mod, "TransfersPage", false);
+            Set(Mod, "ScoutingPage", false);
+            Set(Mod, "TournamentsPage", false);
+            Set(Mod, "SwitchClubs", true);
+            Set(Mod, "SackForResults", true);
             Set(Mod, "ChooseRivals", true);
             Paste(Code("SB1", list: list));
             Same(0, Overlay.Root.GetComponentsInChildren<Toggle>().Length, $"rows to tick for a cheat that came with list 4, after a code with list {list}");
             Click("Apply");
             Same(list < 4 ? "false" : "true", ValueOf("HeadToHead"), $"HeadToHead, which came with list 4, after a code with list {list}");
+            Same(list < 5 ? "false" : "true", ValueOf("SquadPage"), $"SquadPage, which came with list 5, after a code with list {list}");
+            Same(list < 5 ? "false" : "true", ValueOf("TransfersPage"), $"TransfersPage, which came with list 5, after a code with list {list}");
+            Same(list < 5 ? "false" : "true", ValueOf("ScoutingPage"), $"ScoutingPage, which came with list 5, after a code with list {list}");
+            Same(list < 5 ? "false" : "true", ValueOf("TournamentsPage"), $"TournamentsPage, which came with list 5, after a code with list {list}");
+            foreach (var key in new[] { "SwitchClubs", "SackForResults" })
+                Same(list < 6 ? "true" : "false", ValueOf(key), $"{key} after a code with list {list}");
             Same("Confirm", ValueOf("IncomeEmails"), $"the option in the code with list {list}");
             foreach (var key in added) Same(value, ValueOf(key), $"{key} after a code with list {list}");
             foreach (var key in newest) Same(list < 3 ? "false" : "true", ValueOf(key), $"{key} after a code with list {list}");
@@ -593,7 +609,7 @@ internal static class ModesTests
             ("too long", Code(string.Concat(Enumerable.Repeat("SB1", 400))), Damaged), ("too long, with spaces", good + new string(' ', 1000), Damaged),
             ("wrong checksum", good[..^1] + (good[^1] == '0' ? '1' : '0'), Damaged), ("no checksum", good[..^9], Damaged), ("one part more", good + "-1", Damaged),
             ("newer format", Code("SB1", format: 2), Newer), ("format 0", Code("SB1", format: 0), Damaged), ("list 0", Code("SB1", list: 0), Damaged),
-            ("unknown letters", Code("ZZ1"), Damaged), ("unknown letters twice", Code("ZZ1ZZ1", list: 5), Damaged), ("an option twice", Code("SB1SB1"), Damaged),
+            ("unknown letters", Code("ZZ1"), Damaged), ("unknown letters twice", Code("ZZ1ZZ1", list: 7), Damaged), ("an option twice", Code("SB1SB1"), Damaged),
             ("a good option first", Code("SB1PA1001"), Damaged), ("out of range", Code("SB2"), Damaged), ("a choice this option doesn't have", Code("SO1"), Damaged),
             ("days that aren't in the list", Code("MI8"), Damaged), ("a world rank that isn't in the list", Code("MK11"), Damaged), ("a distance that isn't in the list", Code("ML1"), Damaged), ("too much money", Code("SN2000000001"), Damaged), ("negative", Code("PA-1"), Damaged),
             ("overflow", Code("PA4294967296"), Damaged), ("more digits than any number", Code("PA99999999999999999999"), Damaged), ("a zero in front", Code("SB01"), Damaged),
@@ -608,8 +624,8 @@ internal static class ModesTests
             ("place 0", "PQO110M", 1), ("a panel below the end of the page", "PQO114M", 1), ("a place far down", "SQO1201M", 1), ("a zero in front", "SQO101M", 1),
             ("a huge place", "SQO199999999999M", 1), ("a size this panel doesn't have", "PQO111S", 1), ("an unknown size", "PQO111X", 1), ("no size", "PQO111", 1), ("no place", "PQO11M", 1),
             ("a panel twice", "PQO111MQO121M", 1), ("panels over each other", "PQO111MOB112S", 1), ("panels over each other in a column", "SQO11MOB12S", 1),
-            ("an unknown panel", "PZZ111S", 1), ("an unknown panel twice", "PZZ111SZZ121S", 5), ("an unknown panel over another", "PQO111MZZ112S", 5),
-            ("too many panels", "S" + string.Concat(Enumerable.Range(0, 25).Select(i => $"Z{(char)('A' + i)}1{i + 1}S")), 5), ("a part after it", "PQO111M-1", 1),
+            ("an unknown panel", "PZZ111S", 1), ("an unknown panel twice", "PZZ111SZZ121S", 6), ("an unknown panel over another", "PQO111MZZ112S", 6),
+            ("too many panels", "S" + string.Concat(Enumerable.Range(0, 25).Select(i => $"Z{(char)('A' + i)}1{i + 1}S")), 6), ("a part after it", "PQO111M-1", 1),
         })
             bad.Add(($"a Home layout with {what}", Code($"SB1-{home}", list: list), Damaged));
         foreach (var (what, code, title) in bad)
@@ -734,7 +750,7 @@ internal static class ModesTests
         Click("Copy");
         Same(4, GUIUtility.systemCopyBuffer.Split('-').Length, "parts of a code without Home");
 
-        Paste(Code("-PZZ111SQO121M", list: 5));
+        Paste(Code("-PZZ111SQO121M", list: 7));
         Check(Shown().Contains("1 panel is newer than your Quality"), "the window doesn't say that a panel was left out");
         OnlyBox().isOn = true;
         Click("Apply");

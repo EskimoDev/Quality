@@ -247,6 +247,11 @@ internal static class Roster
         return parts;
     }
 
+    /// <summary>Every contract and noted move up to a day, the newest first. On one day a noted move is the last, and leaving a club the first.</summary>
+    internal static IEnumerable<(DateTime Day, string From, string To)> Steps(DataPlayer player, DateTime today, IEnumerable<SquadMove> noted) =>
+        Moves(player).Concat(noted.Where(m => m.Player == player.Id).Select(m => new Move(m.Day, m.From, m.To, false, null, 0, true)))
+            .Where(m => m.Day <= today).Reverse().OrderByDescending(m => m.Day).ThenBy(m => m.Noted ? 0 : m.To == "" ? 2 : 1).Select(m => (m.Day, m.From, m.To));
+
     private static IEnumerable<Move> Moves(DataPlayer player)
     {
         if (player.Contract is not { } contract) yield break;

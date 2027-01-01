@@ -95,6 +95,16 @@ internal static partial class PaymentPlans
             return GameEvents.IsCareerOpen ? PlusContracts.Plans.Where(plan => plan.State == PlanState.Running).Sum(plan => PlanRules.Owed(plan)) : 0L;
     }
 
+    /// <summary>The players of a bid for a core that is out with a plan and could be confirmed if Quality Plus were used here, or null. It changes nothing.</summary>
+    internal static string? CoreAtRisk()
+    {
+        // With one of these off, the bid can't be confirmed either way.
+        if (!GameEvents.IsCareerOpen || !Switch.Value || !CoreBuyouts.Switch.Value) return null;
+        lock (PlusContracts.Gate)
+            // The file can still have the plan of a bid the game has ended.
+            return PlusContracts.Plans.Find(plan => IsBid(plan) && DataOffers.GetRosterBuyout(plan.Offer) != null) is { } bid ? NamesOf(bid, player => player.Nick) : null;
+    }
+
     /// <summary>Also when another switch has already paused the plans. Reading them mustn't start or settle any deal.</summary>
     /// <param name="setting">The switch that goes off, or null for a no in the open career.</param>
     internal static string? SwitchOff(ConfigEntry<bool>? setting)
@@ -117,6 +127,7 @@ internal static partial class PaymentPlans
                 });
                 core |= IsBid(plan);
             }
+            if (!onlyNew && ClubPlans.SwitchOff() is { } theirs) lines.Add(theirs);
             if (lines.Count == 0) return null;
             lines.Add(onlyNew && PlusContracts.IsActive
                 ? T("Running plans and bids for one player continue. You can't make new plans.")
@@ -453,7 +464,8 @@ internal static partial class PaymentPlans
     {
         var bookings = DataFinances.Club.Transactions.Snapshot();
         if (bookings.Count == 0) return null;
-        var regular = bookings.Where(booking => booking.TypeTransaction is FinanceType.SPONSOR or FinanceType.YEAR_ORGANIZATION_BONUS or FinanceType.STICKERS);
+        var regular = bookings.Where(booking => booking.TypeTransaction is FinanceType.SPONSOR or FinanceType.YEAR_ORGANIZATION_BONUS or FinanceType.STICKERS
+            && !Finances.IsAdvance(booking) && !Finances.IsAudience(booking)); // Neither comes every month.
         return PlanRules.Income(regular.Select(booking => (LoanWatch.DateOf(booking.Date), booking.Amount)), bookings.Min(booking => LoanWatch.DateOf(booking.Date)), Today);
     }
 

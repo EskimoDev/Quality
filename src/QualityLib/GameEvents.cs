@@ -137,6 +137,15 @@ public static class GameEvents
     /// <summary>Goes up with every finished match and signing.</summary>
     internal static int Changes { get; private set; }
 
+    // The same career and mod files, with another team. Invalidate same-day squad and match lookups.
+    internal static void ChangedClub(DataTeam club)
+    {
+        _open.Club = club.Pointer;
+        Changes++;
+        RecentMatches.Forget();
+        Skips.Forget();
+    }
+
     internal static void Tick()
     {
         var state = SceneController.Instance?.CurrentState;
@@ -263,7 +272,7 @@ public static class GameEvents
         if (IsCareerOpen) Waiting.Enqueue(() => Ui.Safely(what, run));
     }
 
-    private static void Raise<T>(T? handlers, Action<T> call) where T : Delegate
+    internal static void Raise<T>(T? handlers, Action<T> call) where T : Delegate
     {
         if (handlers == null) return;
         foreach (var handler in handlers.GetInvocationList().Cast<T>())

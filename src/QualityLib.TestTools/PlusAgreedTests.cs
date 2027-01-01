@@ -370,6 +370,7 @@ internal static class PlusAgreedTests
     private static IEnumerable<Wait> Empty()
     {
         Enable();
+        Set(Mod, "SquadPage", false); // Quality's page has a button of its own instead.
         foreach (var wait in AcademyPromiseTests.OpenSquad()) yield return wait;
         yield return Wait.Until(() => SquadButton() != null, "the button on Squad", 5f);
         NativeTests.Press(SquadButton()!.GetComponent<RectTransform>());

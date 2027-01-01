@@ -142,6 +142,7 @@ internal static class FramePatch
         Ui.Safely("the numbers on medals", Honours.DrawNumbers); // After what draws pictures.
         Ui.Safely("pages", ModPages.Tick);
         Ui.Safely("parts of the game's pages", GameParts.Tick);
+        Ui.Safely("the cloth of a flag", FlagCloth.Tick);
         MailWindow.Tick();
         Ui.Safely("the card of a graph", GraphCard.Tick);
         Ui.Safely("a tooltip", Tooltips.Tick);

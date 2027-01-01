@@ -90,6 +90,9 @@ public static class ScreenButtons
         _bar.sizeDelta = new Vector2(x - Gap, Height);
     }
 
+    /// <summary>Whether this is a button that a mod has put on a page.</summary>
+    internal static bool IsOnPage(Transform part) => Entries.Exists(e => e.OnPage is { Exists: true } button && button.Rect == part);
+
     // These are part of their page, so they leave with it by themselves.
     private static void ShowOnPages(List<Entry> here)
     {

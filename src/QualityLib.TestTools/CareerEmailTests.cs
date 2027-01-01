@@ -35,7 +35,7 @@ internal static class CareerEmailTests
     private static DateTime Today => new DateTime(GlobalValues.CurrentDate.Ticks).Date;
 
     /// <summary>The emails with a card about this player, and what the card was given.</summary>
-    private static List<(DataEmail Email, JsonElement Career)> About(DataPlayer player) => DataEmails.Emails.Snapshot()
+    internal static List<(DataEmail Email, JsonElement Career)> About(DataPlayer player) => DataEmails.Emails.Snapshot()
         .Select(e => (Email: e, Card: LibraryData.Now.EmailCards.GetValueOrDefault($"{e.Date.Ticks} {e.Subject}")))
         .Where(e => e.Card is { ModId: Mod, Name: "career" }).Select(e => (e.Email, Career: JsonDocument.Parse(e.Card!.Data).RootElement))
         .Where(e => e.Career.GetProperty("Player").GetString() == player.Id).ToList();
@@ -45,7 +45,7 @@ internal static class CareerEmailTests
     private static bool IsFree(DataPlayer player) => string.IsNullOrEmpty(player.TeamId);
 
     /// <summary>In the way the game does it: when the contract ends, or at once without one.</summary>
-    private static void Retire(DataPlayer player)
+    internal static void Retire(DataPlayer player)
     {
         player.WillRetire = true;
         if (IsFree(player)) RetirementRoll.ForceRetire(player);
@@ -54,7 +54,7 @@ internal static class CareerEmailTests
     }
 
     /// <summary>Lets the events arrive and past years be read, and then tells the mods that the day is over.</summary>
-    private static IEnumerable<Wait> EndDay()
+    internal static IEnumerable<Wait> EndDay()
     {
         yield return Wait.Pause(0.2f);
         yield return Read();
@@ -68,7 +68,7 @@ internal static class CareerEmailTests
         return Seasons.AllRead && !Statistics.IsReading;
     }, "past years to be read", 60f);
 
-    private static List<DataPlayer> Mine()
+    internal static List<DataPlayer> Mine()
     {
         var five = GlobalValues.DataTeam.GetMainSquadPlayers().Snapshot().Select(p => p.Id).ToHashSet();
         return GlobalValues.DataTeam.GetAllPlayers().Snapshot().Where(p => !p.Retired && p.Contract is { IsContract: true } && !ContractEngine.IsOnLoan(p)).OrderBy(p => five.Contains(p.Id)).ToList();

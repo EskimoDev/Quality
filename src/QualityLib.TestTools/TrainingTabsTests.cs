@@ -103,7 +103,7 @@ internal static class TrainingTabsTests
         if (tab == "players") foreach (var wait in Press(Part($"Squad {player.Id}"))) yield return wait;
     }
 
-    private static IEnumerable<DataPlayer> FreeAgents() => DataPlayers.List.Cast<Il2CppSystem.Collections.Generic.List<DataPlayer>>().Snapshot().Where(p => string.IsNullOrEmpty(p.TeamId) && !p.Retired && p.Attributes != null);
+    internal static IEnumerable<DataPlayer> FreeAgents() => DataPlayers.List.Cast<Il2CppSystem.Collections.Generic.List<DataPlayer>>().Snapshot().Where(p => string.IsNullOrEmpty(p.TeamId) && !p.Retired && p.Attributes != null);
 
     /// <summary>
     /// A bench of two, an academy, skills from 8 to 18, ordinary plans, an empty slot, a skill at 20, a player without a plan, one who is injured,

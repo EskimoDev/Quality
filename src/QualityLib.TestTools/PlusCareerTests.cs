@@ -19,7 +19,7 @@ internal static class PlusCareerTests
     private const float Longer = 1.6f; // Than the question ever takes on a free page.
 
     private static string Mods => Path.Combine(BackupStorage.GetSlotPath(SlotController.CurrentSlot), "Mods");
-    private static string AnswerFile => Path.Combine(Mods, Plus + ".career.json");
+    internal static string AnswerFile => Path.Combine(Mods, Plus + ".career.json");
     private static bool IsAsked => MenuWindow.Current?.Page is { IsWindow: true, Title: "Quality Plus" } && Visible("Use Quality Plus in this career?") == 1;
     private static MenuPage Settings => ModMenu.Pages.Single(p => p.ModId == Plus).SubPages[0];
 
@@ -27,6 +27,7 @@ internal static class PlusCareerTests
     {
         TestCommands.Register("careerask", "careerask new|copy: show the Quality Plus question for a picture without changing the career.", Command);
         Test("pictures leave the answer alone", Pictures);
+        Test("every line fits in the window", Fits);
         Test("without the Personality hooks", WithoutHooks);
         Test("no answer, nothing acts", NoAnswer);
         Test("yes, and it is saved", Yes);
@@ -65,7 +66,10 @@ internal static class PlusCareerTests
         Check(words.Length == 1 && words[0] is "new" or "copy", "use careerask new or careerask copy");
         ModMenu.Close();
         var copy = words[0] == "copy";
-        Ask("QualityPlus", "ShowQuestion", true, true, copy, copy ? 3 : 0, 0, copy ? 900_000L : 0L, copy, (Action<bool>)(_ => { }));
+        // A made-up job and bid, so that the copy has every line the question can have.
+        var job = copy ? WorldCupTests.Make("CupEdition", WorldCupTests.Saved(new { Event = 1, Year = 2027, First = WorldCupTests.MastersFirst, Coach = "United Arab Emirates", Job = 2 })) : null;
+        var core = copy ? string.Join(", ", GlobalValues.DataTeam.GetMainSquadPlayers().Snapshot().Select(p => p.Nick)) : null;
+        Ask("QualityPlus", "ShowQuestion", true, true, copy, copy ? 3 : 0, copy ? 1 : 0, copy ? 900_000L : 0L, copy, job, core, (Action<bool>)(_ => { }));
     }
 
     // Steps
@@ -77,7 +81,7 @@ internal static class PlusCareerTests
         if (person) Set(Mod, "QPPersonality", true);
     }
 
-    private static Wait Question() => Wait.Until(() => IsAsked, "the question about this career", 10f);
+    internal static Wait Question() => Wait.Until(() => IsAsked, "the question about this career", 10f);
 
     private static IEnumerable<Wait> NotAsked(string when)
     {
@@ -134,9 +138,41 @@ internal static class PlusCareerTests
             Same(copy ? 1 : 0, Visible("3 contracts with terms will rest"), "the contracts");
             Same(copy ? 1 : 0, Visible("$900,000 is still owed for payment plans"), "what is owed");
             Same(copy ? 1 : 0, Visible("QP Personality will rest"), "the characters");
+            Same(copy ? 1 : 0, Visible("If you choose \"Not here\":"), "the line above what a no does");
+            Same(copy ? 1 : 0, Visible("1 loan has an option to buy"), "the option to buy");
+            Same(copy ? 1 : 0, Visible("at the Nations Masters if Quality Plus is still off here when the squads are chosen on 29 November 2027."), "the national job");
+            Same(copy ? 1 : 0, Visible("You can't confirm your bid with a payment plan for "), "the bid for a core");
             ModesTests.Click(copy ? Not : Use);
             SaveNow();
             Same("", string.Join(", ", PlusFiles()), "files after closing the picture");
+        }
+    }
+
+    /// <summary>All lines at once, with all five parts named. The made-up language makes every text a third longer.</summary>
+    private static IEnumerable<Wait> Fits()
+    {
+        foreach (var wait in Fresh(null)) yield return wait;
+        foreach (var part in new[] { "QPWorldCup", "QPMasters", "QPCups" }) Set(Mod, part, true);
+        var (language, style) = (Translations.Language, Look.Style);
+        try
+        {
+            foreach (var look in new[] { MenuStyle.EM26, MenuStyle.System })
+                foreach (var words in new[] { "en", Translations.Pretend })
+                {
+                    (Look.Style, Translations.Language) = (look, words);
+                    foreach (var wait in TestCommands.Run("careerask copy")) yield return wait;
+                    yield return Wait.Pause(0f);
+                    var line = Overlay.Root.GetComponentsInChildren<TMPro.TMP_Text>().First(t => t.text.Contains("Your answer counts only for this career"));
+                    var list = line.GetComponentInParent<UnityEngine.UI.ScrollRect>();
+                    var (needs, has) = (list.content.rect.height, list.viewport.rect.height);
+                    Check(needs <= has + 1f, $"the question needs {needs:0} and has {has:0}, {look}, {words}");
+                    ModMenu.Close();
+                }
+        }
+        finally
+        {
+            ModMenu.Close();
+            (Look.Style, Translations.Language) = (style, language);
         }
     }
 
@@ -216,6 +252,27 @@ internal static class PlusCareerTests
     {
         foreach (var wait in OpenAndSay(Use)) yield return wait;
         AddBonus();
+        foreach (var wait in InCopy(OpenCopy)) yield return wait;
+        foreach (var wait in NotAsked("in the original after the copy")) yield return wait;
+        Pays(Bonus, "back in the original");
+
+        IEnumerable<Wait> OpenCopy()
+        {
+            yield return Question();
+            Same(1, Visible("This save is a copy of a career that uses Quality Plus."), "the line about a copy");
+            Pays(0, "in a copy without an answer");
+            ModesTests.Click(useCopy ? Use : Not);
+            Pays(useCopy ? Bonus : 0, "after answering in the copy");
+            SaveNow();
+            if (useCopy) yield break;
+            foreach (var wait in Load(SlotController.CurrentSlot)) yield return wait;
+            foreach (var wait in NotAsked("again in the second career")) yield return wait;
+            Pays(0, "with a saved no in the second career");
+        }
+    }
+
+    internal static IEnumerable<Wait> InCopy(Func<IEnumerable<Wait>> run)
+    {
         SaveNow();
         var original = SlotController.CurrentSlot;
         var world = GlobalValues.WorldSeed;
@@ -240,8 +297,6 @@ internal static class PlusCareerTests
             foreach (var wait in Load(original)) yield return wait;
             if (test.Failure is { } failure) throw new TestFailed(failure);
             Same(original, SlotController.CurrentSlot, "the original slot");
-            foreach (var wait in NotAsked("in the original after the copy")) yield return wait;
-            Pays(Bonus, "back in the original");
         }
         finally
         {
@@ -267,16 +322,7 @@ internal static class PlusCareerTests
             foreach (var wait in Load(other)) yield return wait;
             Same(other, SlotController.CurrentSlot, "the copied slot");
             Same(world, GlobalValues.WorldSeed, "the copied world");
-            yield return Question();
-            Same(1, Visible("This save is a copy of a career that uses Quality Plus."), "the line about a copy");
-            Pays(0, "in a copy without an answer");
-            ModesTests.Click(useCopy ? Use : Not);
-            Pays(useCopy ? Bonus : 0, "after answering in the copy");
-            SaveNow();
-            if (useCopy) yield break;
-            foreach (var wait in Load(other)) yield return wait;
-            foreach (var wait in NotAsked("again in the second career")) yield return wait;
-            Pays(0, "with a saved no in the second career");
+            foreach (var wait in run()) yield return wait;
         }
     }
 

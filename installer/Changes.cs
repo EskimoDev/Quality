@@ -11,7 +11,9 @@ internal sealed class Changes : IDisposable
     private readonly List<(string File, string? Saved)> _files = new();
     private readonly List<string> _folders = new();
 
-    /// <summary>A folder for downloads and for the old files. Gone when the installer is done.</summary>
+    private bool _keep;
+
+    /// <summary>A folder for downloads and for the old files. Gone when the installer is done, unless something couldn't be put back.</summary>
     public string Temporary { get; } = Directory.CreateDirectory(Path.Combine(Path.GetTempPath(), "Quality-installer-" + Guid.NewGuid().ToString("N"))).FullName;
 
     public void Write(string file, byte[] content)
@@ -31,13 +33,15 @@ internal sealed class Changes : IDisposable
     public void Remove(string file)
     {
         string? saved = null;
-        if (File.Exists(file)) File.Copy(file, saved = Path.Combine(Temporary, "old" + _files.Count));
-        if (saved != null)
-        {
-            File.SetAttributes(file, FileAttributes.Normal);
-            File.Delete(file);
-        }
+        if (File.Exists(file)) File.Copy(file, saved = Path.Combine(Temporary, $"{_files.Count} {Path.GetFileName(file)}")); // With its name, in case the player has to put it back.
+        if (saved != null) Delete(file);
         _files.Add((file, saved));
+    }
+
+    private static void Delete(string file)
+    {
+        File.SetAttributes(file, FileAttributes.Normal); // Windows doesn't delete a read-only file.
+        File.Delete(file);
     }
 
     private void MakeFolder(string folder)
@@ -48,22 +52,25 @@ internal sealed class Changes : IDisposable
         _folders.Add(folder);
     }
 
-    /// <summary>Puts every file back. Returns the ones that couldn't be.</summary>
+    /// <summary>Puts every file back. Returns the ones that couldn't be, and then keeps the temporary folder with the old ones.</summary>
     public List<string> Undo()
     {
         var failed = new List<string>();
         foreach (var (file, saved) in Enumerable.Reverse(_files))
         {
+            failed.Remove(file); // A file can be in the list twice, and only the last step counts.
             try
             {
-                if (saved == null) { if (File.Exists(file)) File.Delete(file); continue; }
+                if (File.Exists(file)) Delete(file);
+                if (saved == null) continue;
                 Directory.CreateDirectory(Path.GetDirectoryName(file)!);
-                File.Copy(saved, file, true);
+                File.Move(saved, file); // Not a copy: the drive may be full. If this fails, the saved file is still there.
             }
             catch (Exception e) when (e is IOException or UnauthorizedAccessException) { failed.Add(file); }
         }
         foreach (var folder in Enumerable.Reverse(_folders)) RemoveIfEmpty(folder);
         _files.Clear();
+        _keep = failed.Count > 0;
         return failed;
     }
 
@@ -75,6 +82,7 @@ internal sealed class Changes : IDisposable
 
     public void Dispose()
     {
+        if (_keep) return;
         try { Directory.Delete(Temporary, true); }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { } // Windows clears its temporary folder itself.
     }

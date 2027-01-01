@@ -24,7 +24,7 @@ internal static class CupLiveTests
 
     internal static void Register()
     {
-        TestCommands.Register("cswclive", "cswclive own|watch|knockout|masters: plays a World Cup match live by itself. Use a test career, which starts over afterwards.",
+        TestCommands.Register("cswclive", "cswclive own|watch|knockout|masters: plays a CSWC match live by itself. Use a test career, which starts over afterwards.",
             words => LoanContractDateTests.WithCleanCareer(() => Staged(() => Command(words.FirstOrDefault() ?? ""))));
         Add("a whole match, coached", () => Whole(true));
         Add("left with the technical loss, with saves asked for", () => Interrupted(true));
@@ -33,6 +33,7 @@ internal static class CupLiveTests
         Add("a watched result counts once", Once);
         Add("no watching without its hooks", Unhooked);
         Add("failed handover", FailedScene);
+        Add("an injury during the match", HurtInMatch);
         Add("failed kickoff save", FailedSave);
         Add("leftovers in a save", Leftovers);
 
@@ -69,9 +70,9 @@ internal static class CupLiveTests
         if (what == "watch") AccessTools.Field(Of("CupEdition"), "Coach").SetValue(Cup, "");
         if (what == "knockout")
         {
-            foreach (var day in new[] { 2, 3, 4, 6 })
+            foreach (var day in WideDays.Where(d => d <= 6))
             {
-                Date = new DateTime(2028, 1, day);
+                Date = OnDay(day);
                 if (day < 6) PlayDay();
             }
             Ask("CupPage", "Refresh");
@@ -147,17 +148,17 @@ internal static class CupLiveTests
         Same(club, GlobalValues.TeamId, "the club during the match");
         Check(sim.strategyManager.Pointer != manager.Pointer, "the match uses the club's own strategies");
         Check(MatchStatsRecorder._instance == null, "the match is recorded for the career");
-        Same(Read<bool>(Cup, "IsMasters") ? "Nations Masters" : "Counter-Strike World Cup", sim.ui.tourneyNameTxt.text, "the name of the match");
+        Same(Read<bool>(Cup, "IsMasters") ? "Nations Masters" : "CSWC", sim.ui.tourneyNameTxt.text, "the name of the match");
 
         foreach (var wait in Play(sim)) yield return wait;
         CheckGivenBack(manager, facts);
-        yield return Wait.Until(() => InCareer && Played > 0, "the result in the World Cup", 65f);
+        yield return Wait.Until(() => InCareer && Played > 0, "the result in the CSWC", 65f);
         yield return Wait.Until(() => AccessTools.Field(Of("CupLive"), "_completed").GetValue(null) == null, "the result save", 10f);
         var saved = Make("CupBook", File.ReadAllText(CupPath));
         Same(Saved(Rows(Cup, "Results")), Saved(Rows(Field(saved, "Current"), "Results")), "result on disk before another save");
         Same(facts, Facts(manager), "club tactics after the result save");
 
-        var games = Day switch { <= 4 => 8, 6 => 4, 7 => 2, _ => 1 };
+        var games = Read<bool>(Cup, "IsMasters") ? 4 : Day switch { -2 => FirstRound(Cup), -1 => SecondRound(Cup), <= 4 => 16, 5 => 8, 6 => 4, 7 => 2, _ => 1 };
         Same(games, Played, "matches of the day");
         var maps = Rows(Cup, "Results").Cast<object>().Select(m => Rows(m, "Maps")).Where(m => m.Count > 0).ToList();
         var ours = maps.Where(m => (int)Field(m[m.Count - 1]!, "A") == _score[0] && (int)Field(m[m.Count - 1]!, "B") == _score[1]).ToList();
@@ -228,14 +229,14 @@ internal static class CupLiveTests
         Ask("WorldCup", "Calculate", Cup, Date);
         Ask("WorldCup", "Calculate", Cup, Date);
         Pass(new DayAdvancing());
-        Same(8, Played, "matches after calculating it");
+        Same(FirstRound(Cup), Played, "matches after calculating it");
         (AccessTools.Field(Of("CupMatch"), "_open").GetValue(null) as NativeWindow)?.Close();
     }
 
     /// <summary>Back in the career after a technical loss in the first round.</summary>
     private static IEnumerable<Wait> Lost(Dictionary<string, string> before)
     {
-        yield return Wait.Until(() => Played > 0, "the loss in the World Cup", 20f);
+        yield return Wait.Until(() => Played > 0, "the loss in the CSWC", 20f);
         yield return Wait.Until(() => AccessTools.Field(Of("CupLive"), "_completed").GetValue(null) == null, "the result save", 10f);
         yield return Wait.Until(() => Named("Cup score").Length == 1, "the window of the match", 20f);
         var coach = (string)Field(Cup, "Coach");
@@ -253,7 +254,7 @@ internal static class CupLiveTests
         var leaving = new DayAdvancing();
         Pass(leaving);
         Check(!leaving.Stopped, "Continue still stops after the loss");
-        Same(8, Played, "matches of the day");
+        Same(FirstRound(Cup), Played, "matches of the day");
         Same(lost, Saved(Ours()), "our match after Continue");
         Same(1, Letters.Count(e => e.Author.AuthorId.EndsWith("." + Day)), "daily reports");
         Check(Field(Cup, "Live") == null, "the loss waits to be counted again");
@@ -302,21 +303,22 @@ internal static class CupLiveTests
         var closed = Make("CupBook", Saved(Book));
         AccessTools.Field(Of("CupBook"), "Hold").SetValue(closed, true);
         WorldCupTests.Advance(closed, Date);
-        Same(8, Rows(Field(closed, "Current"), "Results").Count, "results before Continue on reopening");
+        var games = FirstRound(Cup);
+        Same(games, Rows(Field(closed, "Current"), "Results").Count, "results before Continue on reopening");
         WorldCupTests.Advance(closed, Date, true);
         CupActionTests.Skipping(() =>
         {
             var day = new DayAdvancing();
             Pass(day);
-            Check(!day.Stopped && Played == 8, "a finished fixture stopped skip");
+            Check(!day.Stopped && Played == games,"a finished fixture stopped skip");
         });
         Ask("CupLive", "Tell", Cup, Date, live);
         yield return Wait.Until(() => Named("Cup score").Length == 1, "the result after skip beat Home", 5f);
         foreach (var cup in new[] { Cup, Field(closed, "Current") })
         {
             var results = Rows(cup, "Results").Cast<object>().ToList();
-            Same(8, results.Count, "matches of the day");
-            for (var i = 0; i < 8; i++) Same(Saved(i == ours ? live : calculated[i]), Saved(results[i]), $"match {i + 1}");
+            Same(games, results.Count, "matches of the day");
+            for (var i = 0; i < games; i++) Same(Saved(i == ours ? live : calculated[i]), Saved(results[i]), $"match {i + 1}");
             Check(Field(cup, "Live") == null, "the result is still waiting");
         }
         (AccessTools.Field(Of("CupMatch"), "_open").GetValue(null) as NativeWindow)?.Close();
@@ -390,7 +392,36 @@ internal static class CupLiveTests
         }
     }
 
-    /// <summary>What the game's odds of a map take from the training, outside the functions in which the country stands in for the club.</summary>
+    /// <summary>The result names the five who went into the match, also when a substitute would play by now. Without a scene there are no maps to read.</summary>
+    private static IEnumerable<Wait> HurtInMatch()
+    {
+        var block = new Harmony(Plugin.Id + ".blockcup");
+        List<string> Playing(object team) => ((System.Collections.IEnumerable)Ask("CupSquads", "Playing", Cup, team)!).Cast<object>().Select(p => (string)Field(p, "Id")).ToList();
+        try
+        {
+            block.Patch(AccessTools.Method(typeof(SceneController), nameof(SceneController.LoadScene)),
+                prefix: new HarmonyMethod(typeof(CupLiveTests), nameof(NoScene)));
+            Ask("CupLive", "Watch", Cup, Date, Field(Cup, "Coach"));
+            Check(Loan != null, "didn't reach the scene request");
+            var teams = new[] { Field(Loan!, "First"), Field(Loan!, "Second") };
+            var lent = teams.Select(Playing).ToArray();
+            foreach (var id in lent.SelectMany(five => five)) DataPlayers.Get(id).PhysicalStatus.CurrentStatus = PhysicalStatusType.Injured;
+            SkipIf(teams.Select(Playing).Zip(lent).All(p => p.First.SequenceEqual(p.Second)), "neither side has a fit substitute");
+            var left = Ask("CupSeries", "Abandoned", null, Cup, Day, teams[0], teams[1], One, Field(Cup, "Coach"), Field(Loan!, "Sides"))!;
+            var errors = Errors.Take(); // There is no live match to read the maps from.
+            Check(errors.Count == 1 && errors[0].Contains("a national match that was left"), $"other errors: {string.Join(", ", errors)}");
+            Same(string.Join(",", lent[0]), string.Join(",", (List<string>)Field(left, "OnePlayed")), "the first five");
+            Same(string.Join(",", lent[1]), string.Join(",", (List<string>)Field(left, "TwoPlayed")), "the second five");
+            yield return Wait.Until(() => Loan == null, "recovery after the scene never started", 5f);
+        }
+        finally
+        {
+            block.UnpatchSelf();
+            if (Loan != null) Ask("CupLive", "End");
+        }
+    }
+
+    /// <summary>What the game's odds of a map take from the training,outside the functions in which the country stands in for the club.</summary>
     private static void CheckOdds(string club)
     {
         var ours = (DataTeam)Field(Loan!, "Ours");

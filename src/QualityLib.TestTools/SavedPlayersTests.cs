@@ -8,7 +8,8 @@ namespace QualityLib.TestTools;
 /// <summary>The email about players starred in Scouting. Each test looks at what is in the inbox.</summary>
 internal static class SavedPlayersTests
 {
-    private const string Mod = "eskimodev.quality", Option = "WatchSavedPlayers";
+    private const string Mod = "eskimodev.quality";
+    internal const string Option = "WatchSavedPlayers";
 
     internal static void Register()
     {
@@ -20,7 +21,7 @@ internal static class SavedPlayersTests
         static void Now(string name, Action run) => Tests.BuiltIn(name, Mod, () => { run(); return Enumerable.Empty<Wait>(); }, fresh: true);
     }
 
-    private static List<DataEmail> News() => DataEmails.Emails.Snapshot().Where(e => e.Subject?.StartsWith("News about ") == true).ToList();
+    internal static List<DataEmail> News() => DataEmails.Emails.Snapshot().Where(e => e.Subject?.StartsWith("News about ") == true).ToList();
 
     private static void SeeEveryone(bool on)
     {
@@ -32,7 +33,7 @@ internal static class SavedPlayersTests
         ScoutingVisibility.IsHiddenFromScout(player, GlobalValues.TeamId, ScoutingRow.GetScoutAbilityLevel(), GlobalValues.DataTeam.GetAcademyTeam()?.Id);
 
     /// <summary>Players at other clubs with nothing to tell about them yet.</summary>
-    private static List<DataPlayer> Quiet(int count, Func<DataPlayer, bool>? which = null)
+    internal static List<DataPlayer> Quiet(int count, Func<DataPlayer, bool>? which = null)
     {
         var players = Experiments.Players().Where(p => p.Contract is { IsContract: true, TypeContract: TypeContract.FULLTIME } contract
             && contract.EndDate.Ticks > GlobalValues.CurrentDate.AddMonths(9).Ticks && !p.WantsTransfer && !DataSavedUsers.IsSaved(p)
@@ -45,7 +46,7 @@ internal static class SavedPlayersTests
 
     private static void AsksToLeave(DataPlayer player) => (player.WantsTransfer, player.WantsTransferExpiry) = (true, GlobalValues.CurrentDate.AddDays(90));
 
-    private static bool Names(DataEmail email, DataPlayer player) => email.Body.Contains(LinkFormatter.GetLinkId(player));
+    internal static bool Names(DataEmail email, DataPlayer player) => email.Body.Contains(LinkFormatter.GetLinkId(player));
 
     private static IEnumerable<Wait> NextDay()
     {
@@ -108,6 +109,8 @@ internal static class SavedPlayersTests
     private static void Hidden()
     {
         Set(Mod, Option, true);
+        // A top club's scout can already see every player the game lets us list.
+        DataStaffs.GetMyStaffByRole(StaffRole.Scout)?.Attributes.SetValue(AttributeType.Playerability, 0, false, false);
         var player = Quiet(1, IsHidden)[0];
         DataSavedUsers.Toggle(player);
         DayAdvance.HasBegun();

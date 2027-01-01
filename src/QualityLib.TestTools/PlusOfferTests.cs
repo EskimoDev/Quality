@@ -78,7 +78,7 @@ internal static class PlusOfferTests
     /// <summary>Terms as the page makes them.</summary>
     internal static object NewTerms(int signing, int title, double less = 0d, bool academy = false)
     {
-        var type = HarmonyLib.AccessTools.TypeByName("Quality.PlusContracts+Terms") ?? throw new TestFailed("Quality has no terms");
+        var type = TrainingPageTests.QualityType("PlusContracts+Terms") ?? throw new TestFailed("Quality has no terms");
         var terms = Activator.CreateInstance(type)!;
         Fill("Signing", signing);
         Fill("Title", title);
@@ -100,9 +100,10 @@ internal static class PlusOfferTests
     }
 
     /// <summary>Has the game make an offer to one of your players.</summary>
-    internal static ContractOffer? Offer(DataPlayer player, int wage)
+    internal static ContractOffer? Offer(DataPlayer player, int wage, bool academy = false)
     {
-        ContractEngine.Instance.CreateContractOffer(player, TypeContract.FULLTIME, 24, 0, wage, GlobalValues.CurrentDate.AddDays(1), 0, 0, 0, 0, false);
+        var months = academy ? Math.Max(24, NegotiationEngine.GetMinAcceptableContractMonths(player)) : 24;
+        ContractEngine.Instance.CreateContractOffer(player, TypeContract.FULLTIME, months, 0, wage, GlobalValues.CurrentDate.AddDays(1), 0, 0, 0, 0, academy);
         return Experiments.Newest(DataOffers.ContractOffers) is { } offer && offer.UserId == player.Id ? offer : null;
     }
 

@@ -19,18 +19,29 @@ internal static class CupRoad
     {
         var cup = Now(ev);
         var masters = ev == CupEvent.Masters;
+        var small = ev is CupEvent.JanuaryCup or CupEvent.MayCup;
         var locked = cup is { Open: false };
         var on = RankedOn(ev);
         var all = Countries(cup?.Keep ?? "", ev);
         var field = locked ? cup!.Field.OrderBy(t => t.Seed).ToList() : book.Seeds(all, ev, on);
         var inside = field.Select(t => t.Country).ToHashSet();
-        var outside = all.Where(t => HasFive(t) && !inside.Contains(t.Country)).OrderByDescending(t => masters ? book.Points(t.Country, on) : 0).ThenByDescending(t => t.Strength).ToList();
+        var barred = book.Barred(all, ev, on);
+        var wide = IsWide(ev, cup);
+        var old = cup is { Open: false, Format: CupFormat.First }; // Locked by an older version, which took the strongest fives.
+        var outside = all.Where(t => HasFive(t) && !inside.Contains(t.Country)).OrderBy(t => barred.Contains(t.Country))
+            .ThenByDescending(t => book.Points(t.Country, on)).ThenByDescending(t => t.Strength).ToList();
 
-        Head(into, masters ? T("Road to the Masters") : T("Road to the Cup"), locked ? masters ? T("The squads are locked. Countries outside the Masters are as of today.") : T("The squads are locked. Countries outside the Cup are as of today.")
+        if (small) Head(into, T($"Road to the {EventName(ev)}"), locked ? T("The squads are locked. Countries outside the cup are as of today.")
+            : T($"As of today. The squads lock on {on:d MMMM yyyy}."));
+        else Head(into, masters ? T("Road to the Masters") : T("Road to the Cup"), locked ? masters ? T("The squads are locked. Countries outside the Masters are as of today.") : T("The squads are locked. Countries outside the Cup are as of today.")
             : masters && cup == null ? T("As of today. The dates are set on 1 November.") : T($"As of today. The squads lock on {on:d MMMM yyyy}."));
         var points = field.Exists(t => book.Points(t.Country, on) > 0);
-        Lines(into, masters ? points ? T("The best eight of the ranking that can field five get in. Results count in full for two years and fade over the next four. If points are equal, the stronger five is ahead.")
+        Lines(into, ev == CupEvent.JanuaryCup ? T("The best four outside the first 16 of the ranking that can field five get in, but none that is in this year's CSWC. Results here count a quarter of those at a CSWC. If points are equal, the stronger five is ahead.")
+            : small ? T("The best four outside the first 16 of the ranking that can field five get in, but none that was in this year's CSWC or January Cup. Results here count a quarter of those at a CSWC. If points are equal, the stronger five is ahead.")
+            : masters ? points ? T("The winners of this year's January and May Cups have a place, and the best of the ranking get the others. Results count in full for two years and fade over the next four. If points are equal, the stronger five is ahead.")
                 : T("The eight strongest fives get in, because no country has ranking points yet.")
+            : wide ? T("The first 16 of the ranking have a place, and the next 32 play a qualifier for 16 more. Results count in full for two years and fade over the next four. If points are equal, the stronger five is ahead.")
+            : !old ? T("The best 16 of the ranking that can field five get in. Results count in full for two years and fade over the next four. If points are equal, the stronger five is ahead.")
             : points ? T("The 16 strongest fives get in, and ranking points decide the seeds. Results count in full for two years and fade over the next four. If points are equal, the stronger five is ahead.")
                 : T("The 16 strongest fives get in. No country has ranking points yet, so their strength also decides the seeds."), 18f, Soft, 0f, 66f, PageWide, 52f).Rect.name = "Cup seeding";
 
@@ -39,10 +50,15 @@ internal static class CupRoad
         ColumnAt(five, T("Can field five"), 104f, 440f, 44f);
         ColumnAt(five, T("Points"), 560f, 110f, 44f, true);
         ColumnAt(five, T("Five together"), 720f, 180f, 44f, true);
-        var list = ListIn(five, 960f, 48f, High - 56f, (field.Count + outside.Count + (outside.Count > 0 ? 1 : 0)) * Row);
+        var list = ListIn(five, 960f, 48f, High - 56f, (field.Count + outside.Count + (outside.Count > 0 ? 1 : 0) + (wide ? 1 : 0)) * Row);
         var at = 0;
-        foreach (var team in field) Country(team, $"{team.Seed}", "Cup in");
-        if (outside.Count > 0) OneLine(list, masters ? T("Not among the best eight") : T("Not among the 16 strongest"), 17f, Soft, 18f, at++ * Row, 700f, Row, least: Least);
+        foreach (var team in field)
+        {
+            if (wide && team.Seed == CupEdition.Invitees + 1) OneLine(list, T("In the qualifier"), 17f, Soft, 18f, at++ * Row, 700f, Row, least: Least);
+            Country(team, $"{team.Seed}", "Cup in");
+        }
+        if (outside.Count > 0) OneLine(list, small ? T("Not among the best four, or can't enter") : masters ? T("Not among the best eight")
+                : wide ? T("Not in the qualifier") : old ? T("Not among the 16 strongest") : T("Not among the best 16"), 17f, Soft, 18f, at++ * Row, 700f, Row, least: Least);
         foreach (var team in outside) Country(team, "-", "Cup out");
 
         var missing = all.Where(t => !HasFive(t) && !inside.Contains(t.Country)).Select(t => (Team: t, Can: Playable(t))).Where(t => t.Can > 0)

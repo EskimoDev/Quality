@@ -39,7 +39,10 @@ internal static class QualityPlus
         PlusClauses.Load(file);
         PlusLoans.Load(file);
         CoreBuyouts.Load(file);
+        RosterSale.Load(file);
         PaymentPlans.Load(file);
+        ClubPlans.Load(file);
+        RivalBids.Load(file);
         CoreReminder.Load(file);
         WorldCup.Load(file);
 
@@ -55,25 +58,34 @@ internal static class QualityPlus
             .Header(T("Terms"));
         foreach (var term in PlusTerms.All) contracts.Toggle(term.Name, term.Switch, term.Help);
         contracts.Toggle(PlusClauses.Name, PlusClauses.Switch, PlusClauses.Help)
+            .Group(() => PlusClauses.Switch.Value, page => page.Toggle(PlusClauses.MarketName, PlusClauses.Market, PlusClauses.MarketHelp))
             .Toggle(PlusLoans.Name, PlusLoans.Switch, PlusLoans.Help)
             .Toggle(PlusPlaces.Name, PlusPlaces.Switch, PlusPlaces.Help)
             .Toggle(CoreReminder.Name, CoreReminder.Switch, CoreReminder.Help)
             .Header(T("Who joins you"))
             .Toggle(PlusStars.Name, PlusStars.Switch, PlusStars.Help)
+            .Toggle(RivalBids.Name, RivalBids.Switch, RivalBids.Help)
             .Toggle(CoreBuyouts.Name, CoreBuyouts.Switch, CoreBuyouts.Help)
+            .Toggle(RosterSale.Name, RosterSale.Switch, RosterSale.Help)
             .Toggle(PaymentPlans.Name, () => PaymentPlans.Switch.Value,
                 on => Confirm(on, T(PaymentPlans.Name), () => PaymentPlans.Switch.Value = on, () => ModMenu.Open(contracts), PaymentPlans.Switch, answers: false), PaymentPlans.Help)
             .Resets(PaymentPlans.Switch)
+            .Group(() => PaymentPlans.Switch.Value, page => page.Toggle(ClubPlans.Name, ClubPlans.Switch, ClubPlans.Help))
             .Note(T("A part you switch off rests, and the game's contracts and wages go on. Bonuses already offered or agreed are still paid, and agreed options to buy go on."));
 
         PersonSettings.Load(file, menu, _enabled);
-        var worldCup = Switch(menu.SubPage(T("QP World Cup")), T("Counter-Strike World Cup"), WorldCup.Enabled)
-            .Note(T("National teams play every other January. Your club keeps its players."));
+        var worldCup = Switch(menu.SubPage(T("QP CSWC")), T("CSWC"), WorldCup.Enabled)
+            .Note(T("National teams play every other January: a qualifier, then 32 countries from 2 to 10 January. Players on national duty miss training and practice matches until the day after the final."));
         worldCup.Toggle(T("Nations Masters"), () => WorldCup.Masters.Value,
                 on => Confirm(on, T("Nations Masters"), () => WorldCup.Masters.Value = on, () => ModMenu.Open(worldCup), WorldCup.Masters, answers: false),
-                T("Every year, the eight best countries of the ranking play three days in late November or early December. Needs the World Cup on."))
+                T("Every year, eight countries play three days in late November or early December: the winners of the January and May Cups, if those are on, and the best of the ranking. Needs the CSWC on."))
             .Resets(WorldCup.Masters)
-            .Toggle(T("Skips don't stop for my national matches"), WorldCup.Skip, T("Only about skipping days. With this on, a skip goes past your national team's match days and calculates those matches with your game plan. Continue always stops for them. Counts for the World Cup and the Nations Masters."));
+            .Toggle(T("January and May cups"), () => WorldCup.Cups.Value,
+                on => Confirm(on, T("January and May cups"), () => WorldCup.Cups.Value = on, () => ModMenu.Open(worldCup), WorldCup.Cups, answers: false),
+                T("Every year, four countries outside the first 16 of the ranking play on 9 and 10 January, or 11 and 12 January after a CSWC, and four on 30 and 31 May. A cup is shorter or skipped if club tournaments need the days. Needs the CSWC on."))
+            .Resets(WorldCup.Cups)
+            .Toggle(T("Skips don't stop for my national matches"), WorldCup.Skip, T("Only about skipping days. With this on, a skip goes past your national team's match days and calculates those matches with your game plan. Continue always stops for them. Counts for every national event."));
+        Finances.Load(file, menu);
         PlusContracts.Attach();
         PlusTerms.Attach();
         PlusPlaces.Attach();
@@ -83,6 +95,8 @@ internal static class QualityPlus
         PlusLoans.Attach();
         CoreBuyouts.Attach();
         PaymentPlans.Attach();
+        ClubPlans.Attach();
+        RivalBids.Attach();
         CoreReminder.Attach();
         _ = new ContractPage();
         AgreedPage.Attach(file);
@@ -100,6 +114,7 @@ internal static class QualityPlus
             Refresh();
             PartsChanged();
         };
+        RosterSale.Switch.SettingChanged += (_, _) => Ask();
         GameEvents.CareerOpened += () =>
         {
             if (_asking) ModMenu.Close();
@@ -127,7 +142,7 @@ internal static class QualityPlus
                     Confirm(false, T(PaymentPlans.Name), reset, () => ModMenu.Open(page), PaymentPlans.Switch);
                 else Change(false, reset);
             })
-            .Status(() => _unavailable ? Unavailable : setting == PersonCharacter.Enabled ? PersonCharacter.Status : PlusContracts.Status);
+            .Status(() => _unavailable ? Unavailable : setting == PersonCharacter.Enabled ? PersonCharacter.Status : setting == Finances.Enabled ? Finances.Status : PlusContracts.Status);
     }
 
     private static string Unavailable => _failed
@@ -142,6 +157,7 @@ internal static class QualityPlus
         (_unavailable, _failed) = (true, error != null);
         PersonCharacter.Unavailable();
         WorldCup.Refresh();
+        Finances.Refresh();
         if (_failed) PaymentPlans.EndBid(); // Its plan may not be in the file, and then nothing would know of it after a restart.
         GameParts.Refresh();
         Messages.Show(Unavailable, 15f, null, null, true);
@@ -149,8 +165,14 @@ internal static class QualityPlus
 
     private static void Refresh()
     {
+        RosterSale.Sync();
         WorldCup.Refresh();
-        if (!IsOnHere || !_contracts.Value) PlusContracts.RestBids();
+        Finances.Refresh();
+        if (!IsOnHere || !_contracts.Value)
+        {
+            PlusContracts.Run(RivalBids.Rest);
+            PlusContracts.RestBids();
+        }
         PlusContracts.Rest();
         if (!_enabled.Value || _unavailable) return;
         if (!GameEvents.CanTrackContracts) { Stop(); return; }
@@ -165,9 +187,17 @@ internal static class QualityPlus
 
     // The question for each career
 
-    private static bool Personality => PersonCharacter.HooksAttached && PersonCharacter.Enabled.Value;
+    internal static bool MainOn
+    {
+        get => _enabled.Value;
+        set => _enabled.Value = value;
+    }
 
-    private static bool NeedsAnswer => _enabled.Value && (_contracts.Value || Personality || WorldCup.Enabled.Value) && !_unavailable
+    internal static bool Personality => PersonCharacter.HooksAttached && PersonCharacter.Enabled.Value;
+
+    private static bool Money => Finances.HooksAttached && Finances.Enabled.Value;
+
+    private static bool NeedsAnswer => _enabled.Value && (_contracts.Value || Personality || WorldCup.Enabled.Value || Money || RosterSale.Chosen) && !_unavailable
         && GameEvents.IsCareerOpen && PlusCareer.Answer == null;
 
     private static void Ask()
@@ -180,19 +210,26 @@ internal static class QualityPlus
             if (GlobalValues.IsTutorial) Ask(); // Looks again until it is over.
             else if (NeedsAnswer) ShowQuestion(_contracts.Value, Personality, PlusCareer.IsCopy,
                 _contracts.Value ? PlusContracts.Count : 0, _contracts.Value ? PlusContracts.Options : 0, _contracts.Value ? PaymentPlans.OwedNow() : 0L,
-                Personality && PersonCharacter.IsKept, Answer);
+                Personality && PersonCharacter.IsKept, WorldCup.JobAtRisk, _contracts.Value ? PaymentPlans.CoreAtRisk() : null, Answer);
         });
     }
 
     /// <summary>Closed without one of its buttons, it is no answer. It comes back the next time the career is opened.</summary>
     /// <param name="owed">What is still owed on payment plans that run.</param>
-    private static void ShowQuestion(bool contracts, bool personality, bool copy, int count, int options, long owed, bool characters, Action<bool> answer)
+    /// <param name="job">The event of a national job that a no can cost, or null.</param>
+    /// <param name="core">The players of a bid with a payment plan that waits after a no, or null.</param>
+    private static void ShowQuestion(bool contracts, bool personality, bool copy, int count, int options, long owed, bool characters, CupEdition? job, string? core, Action<bool> answer)
     {
         var parts = string.Join(", ", new[] { (On: contracts, Name: T("QP Contracts")), (On: personality, Name: T("QP Personality")),
-            (On: WorldCup.Enabled.Value, Name: T("Counter-Strike World Cup")), (On: WorldCup.Enabled.Value && WorldCup.Masters.Value, Name: T("Nations Masters")) }
+            (On: WorldCup.Enabled.Value, Name: T("CSWC")), (On: WorldCup.Enabled.Value && WorldCup.Masters.Value, Name: T("Nations Masters")),
+            (On: WorldCup.Enabled.Value && WorldCup.Cups.Value, Name: T("January and May cups")), (On: Money, Name: T("QP Finances")),
+            (On: RosterSale.Chosen, Name: T(RosterSale.Name)) }
             .Where(p => p.On).Select(p => p.Name));
-        var resting = count > 0 || owed > 0 || characters;
-        var window = ModMenu.Window(Plugin.Id, T("Quality Plus")).Choices(!resting ? 330f : owed > 0 ? 580f : 540f)
+        var resting = count > 0 || owed > 0 || characters || job != null || core != null;
+        // Room for each line that is there, with a second row for the longer ones. All of them together stay below the 820 a window can have.
+        var tall = 330f + (resting ? 62f : 0f) + (count > 0 ? 88f : 0f) + (count > 0 && options > 0 ? 72f : 0f) + (owed > 0 ? 44f : 0f) + (characters ? 66f : 0f)
+            + (job != null ? 72f : 0f) + (core != null ? 72f : 0f);
+        var window = ModMenu.Window(Plugin.Id, T("Quality Plus")).Choices(tall)
             .Picture(typeof(Plugin).Assembly, Logo, resting ? 48f : 30f)
             .Header(T("Use Quality Plus in this career?"))
             .Note(T($"It changes how a career plays. On in your settings: {parts}"));
@@ -200,7 +237,9 @@ internal static class QualityPlus
         if (resting) window.Note(T("This career already has something from Quality Plus. If you choose \"Not here\":"));
         if (count > 0) AddResting(window, count, options);
         if (owed > 0) window.Note(T($"{Deal.Money(owed)} is still owed for payment plans. Payments wait."));
+        if (core != null) window.Note(T($"You can't confirm your bid with a payment plan for {core} until you use Quality Plus in this career again."));
         if (characters) window.Note(PersonSettings.Notice(false));
+        if (job != null) window.Note(T($"You lose your job as coach of {CupPage.NameOf(job.Coach)} at the {CupPage.EventName(job.Event)} if Quality Plus is still off here when the squads are chosen on {job.Lock:d MMMM yyyy}."));
         ModMenu.Open(window.Note(T("Your answer counts only for this career. You can change it in the settings under Quality Plus."))
             .OnClosed(() => _asking = false)
             .WindowAction(T("Use it here"), () => Choose(true), () => true).LastButton(T("Not here"), () => Choose(false)));
@@ -262,16 +301,21 @@ internal static class QualityPlus
         // What is owed on payment plans, if this click stops the payments. Payment plans itself says it too: no new ones, and a bid for a core is stuck.
         var plans = GameEvents.IsCareerOpen && !on && (contracts || setting == PaymentPlans.Switch && setting.Value) ? PaymentPlans.SwitchOff(setting) : null;
         var cup = Changes(WorldCup.Enabled);
+        var money = Finances.HooksAttached && Changes(Finances.Enabled);
         var masters = !on && setting == WorldCup.Masters && WorldCup.Current is { IsMasters: true };
-        if (!GameEvents.IsCareerOpen || !contracts && !person && !cup && !masters && plans == null) { apply(); return; }
+        var small = !on && setting == WorldCup.Cups ? new[] { WorldCup.Current, WorldCup.Coming }.FirstOrDefault(c => c is { IsSmall: true }) : null;
+        if (!GameEvents.IsCareerOpen || !contracts && !person && !cup && !money && !masters && small == null && plans == null) { apply(); return; }
         var window = ModMenu.Window(Plugin.Id, name).Choices(plans == null ? 380f : 600f);
         if (contracts && on) window.Note(T("From today, new contracts can have extra terms. Contracts you already have stay as they are."))
             .Note(T("Choose the terms you want to offer on the page QP Contracts."));
         else if (contracts) AddResting(window, PlusContracts.Count, PlusContracts.Options);
         if (plans != null) window.Note(plans);
         if (person) window.Note(PersonSettings.Notice(on));
-        if (cup) window.Note(on ? T("The World Cup runs every other January. Your club keeps its players.") : T("The World Cup will rest in this career."));
+        if (cup) window.Note(on ? T("The CSWC runs every other January. Players on national duty miss training and practice matches until the day after the final.") : T("The CSWC will rest in this career."));
+        if (money) window.Note(on ? T("From today, sponsors pay every month by their deal, and the club gets half of the monthly bonus. Your sponsors stay for 12 months on a Safe deal.") + (Finances.TakesShare ? " " + T("The players get a part of your prize money.") : "")
+            : T("The game's rules for sponsors and the monthly bonus count again at once. Its sponsor goals that you reached meanwhile are completed, and you can claim their rewards. The sponsor deals stay in this career and wait."));
         if (masters) window.Note(T("This year's Nations Masters will rest. If it is still off when the squads lock or after the last day, it is cancelled. A national job and results are lost then."));
+        if (small != null) window.Note(T($"This year's {CupPage.EventName(small.Event)} will rest, and its players are back at once. If it is still off when the squads lock or after the last day, it is cancelled. A national job and results are lost then."));
         var closed = false;
         ModMenu.Open(window.OnClosed(() => closed = true).WindowAction(on ? T("Switch on") : T("Switch off"), () =>
         {

@@ -228,7 +228,7 @@ internal sealed class Home
         var next = NotStarted().Where(t => t.Own || Seasons.IsBig(t.Event))
             .Select(t => (Logo: string.IsNullOrEmpty(t.Event.LogoKey) ? "" : Cell.TournamentLogo(t.Event.LogoKey), t.Event.Name, t.Start, t.Own, Open: (Action)(() => GamePages.OpenTournament(t.Event))))
             .Concat(CupLists.Between(Today.Date, Today.Date.AddDays(120)).Where(e => e.First >= Today.Date && !e.IsOver(Today.Date))
-                .Select(e => (Logo: (Cell)"", e.Name, Start: e.First, Own: e.Cup is { Coach.Length: > 0 }, Open: (Action)e.Open)))
+                .Select(e => (Logo: CupLists.LogoOf(e.Event), e.Name, Start: e.First, Own: e.Cup is { Coach.Length: > 0 }, Open: (Action)e.Open)))
             .OrderBy(t => t.Start).Take(size == null ? NextEvents : MostRows).ToList();
         if (next.Count == 0)
         {

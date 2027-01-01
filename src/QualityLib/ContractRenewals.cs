@@ -219,17 +219,24 @@ public sealed class ContractRenewals
         if (person.TryCast<DataPlayer>() is { } player && (player.WillRetire || player.Retired)) return T("Retiring");
         if (DataOffers.ReturnIsUserInTransfers(person)) return T("Already signed");
         if (DataOffers.HasActiveNegotiations(person)) return T("Already in talks");
-        if (IsBanned(DataOffers.BanTeams, teamId) || IsBanned(DataOffers.BanPlayers, person.Id)) return T("Refusal cooldown");
+        if (IsInCooldown(person)) return T("Refusal cooldown");
         if (person.Contract is not { IsContract: true }) return T("No current contract");
         if (!alone && DataTalks.GetAllPromisesFromUser(person.Id).Snapshot().Any(p => p.FinishDate.Ticks >= Today.Ticks
             && p.Subject is DialogSubject.wage_demand or DialogSubject.contract_renewal or DialogSubject.contract_renewal_newcomer)) return T("Contract promise");
 
         if (!ContractEngine.IsContractOfferBlocked(person)) return CanBeEmailed(person) ? null : T("Can't be emailed");
-        if (MarketBook.MayApproachAfterMove(person, GlobalValues.DataTeam) != MarketVerdict.Allowed) return T("Just signed");
-        if (MarketBook.MayManagerSignForeigner(person) != MarketVerdict.Allowed) return T("Compatriots only");
-        if (MarketBook.MayManagerReSign(person) != MarketVerdict.Allowed) return T("Recently released");
-        return T("Game blocks offers");
+        return WhyMarketRefuses(person) ?? T("Game blocks offers");
     }
+
+    /// <summary>Why the market lets nobody at your club deal with this person, or null.</summary>
+    internal static string? WhyMarketRefuses(DataUser person) =>
+        MarketBook.MayApproachAfterMove(person, GlobalValues.DataTeam) != MarketVerdict.Allowed ? T("Just signed")
+        : MarketBook.MayManagerSignForeigner(person) != MarketVerdict.Allowed ? T("Compatriots only")
+        : MarketBook.MayManagerReSign(person) != MarketVerdict.Allowed ? T("Recently released") : null;
+
+    /// <summary>Whether this person or their club has broken off talks with you, and won't start new ones yet.</summary>
+    internal static bool IsInCooldown(DataUser person) =>
+        (!string.IsNullOrEmpty(person.TeamId) && IsBanned(DataOffers.BanTeams, person.TeamId)) || IsBanned(DataOffers.BanPlayers, person.Id);
 
     // EmailAuthorFactory.Create makes an email address out of these, and throws without them.
     private static bool CanBeEmailed(DataUser person) =>

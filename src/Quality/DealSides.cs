@@ -52,8 +52,10 @@ internal static class DealSides
         Title(into, T("Career"), Pad, y += 8f, room);
         y += 40f;
         var honours = Honours.Of(player.Id);
-        foreach (var kind in new[] { HonourKind.Major, HonourKind.Tier1, HonourKind.Tier2, HonourKind.Mvp }.Where(k => honours.Any(h => h.Kind == k)).Take(3))
-            Fact(PlayerCareer.NameOf(kind), $"{honours.Count(h => h.Kind == kind)}");
+        var cupMvps = CupTitles.Of(player.Id).Count(c => c.Mvp);
+        int CountOf(HonourKind kind) => honours.Count(h => h.Kind == kind) + (kind == HonourKind.Mvp ? cupMvps : 0);
+        foreach (var kind in new[] { HonourKind.Major, HonourKind.Tier1, HonourKind.Tier2, HonourKind.Mvp }.Where(k => CountOf(k) > 0).Take(3))
+            Fact(PlayerCareer.NameOf(kind), $"{CountOf(kind)}");
         Fact(T("Career earnings"), PlayerCareer.PrizeTotal(player, Seasons.PrizeMoneyOf(player.Id)));
 
         NativeText Fact(string label, string value)

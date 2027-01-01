@@ -323,6 +323,19 @@ msgstr "Lezárult az ajánlatod: {0}"
 msgid "The contract of {0} ended before the club answered your offer. The offer is closed, and the player is a free agent now."
 msgstr "{0} szerződése lejárt, mielőtt a klub válaszolt volna az ajánlatodra. Az ajánlat lezárult, és a játékos most már szabadügynök."
 
+#: ClubMove.cs
+msgid "Switch clubs"
+msgstr "Klubváltás"
+
+#: ClubMove.cs
+msgid "Change of club interrupted"
+msgstr "A klubváltás megszakadt"
+
+#. {0} = recovery
+#: ClubMove.cs
+msgid "Saving is off until you reload. Restore the last manual backup for {0}."
+msgstr "A mentés ki van kapcsolva, amíg újra be nem töltöd. Állítsd vissza az utolsó kézi biztonsági mentést: {0}."
+
 #: ContinueTooltip.cs
 msgid "the tooltip on Continue"
 msgstr "A Folytatás súgója"
@@ -368,7 +381,7 @@ msgstr "Játékhiba küldés közben"
 msgid "Outside your club"
 msgstr "Nem a klubod tagja"
 
-#: ContractRenewals.cs
+#: ContractRenewals.cs ScoutingPeople.cs
 msgid "On loan"
 msgstr "Kölcsönben"
 
@@ -376,7 +389,7 @@ msgstr "Kölcsönben"
 msgid "Retiring"
 msgstr "Visszavonul"
 
-#: ContractRenewals.cs
+#: ContractRenewals.cs ScoutingPeople.cs
 msgid "Already signed"
 msgstr "Már aláírt"
 
@@ -384,7 +397,7 @@ msgstr "Már aláírt"
 msgid "Already in talks"
 msgstr "Már tárgyal"
 
-#: ContractRenewals.cs
+#: ContractRenewals.cs ScoutingPeople.cs
 msgid "Refusal cooldown"
 msgstr "Várakozás elutasítás után"
 
@@ -401,6 +414,10 @@ msgid "Can't be emailed"
 msgstr "Nem küldhető neki levél"
 
 #: ContractRenewals.cs
+msgid "Game blocks offers"
+msgstr "A játék tiltja az ajánlatot"
+
+#: ContractRenewals.cs ScoutingPeople.cs
 msgid "Just signed"
 msgstr "Most írt alá"
 
@@ -411,10 +428,6 @@ msgstr "Csak honfitársak"
 #: ContractRenewals.cs
 msgid "Recently released"
 msgstr "Nemrég elbocsátva"
-
-#: ContractRenewals.cs
-msgid "Game blocks offers"
-msgstr "A játék tiltja az ajánlatot"
 
 #: DayAdvance.cs
 msgid "the end of a day"
@@ -1365,6 +1378,14 @@ msgid "answers to your bids"
 msgstr "válaszok az ajánlataidra"
 
 #: Offers.cs
+msgid "answers to the price you ask"
+msgstr "válaszok a kért áradra"
+
+#: Offers.cs
+msgid "clubs that can't buy"
+msgstr "vásárolni nem tudó klubok"
+
+#: Offers.cs
 msgid "incoming transfer bids"
 msgstr "beérkező átigazolási ajánlatok"
 
@@ -1614,6 +1635,11 @@ msgstr "keretkivásárlás"
 msgid "The payment could not be checked. Nobody has moved."
 msgstr "A részletet nem sikerült ellenőrizni. Senki sem váltott klubot."
 
+#. {0} = academy
+#: RosterSales.cs
+msgid "{0} roster"
+msgstr "{0} kerete"
+
 #: ScoutReports.cs
 msgid "what the scout reports on"
 msgstr "miről szóljon a felderítő jelentése"
@@ -1621,6 +1647,22 @@ msgstr "miről szóljon a felderítő jelentése"
 #: ScoutReports.cs
 msgid "Nobody I can recommend fits what you asked for, so this is my usual list."
 msgstr "Akit ajánlani tudnék, azok közül senki sem felel meg a kérésének, ezért a szokásos listámat küldöm."
+
+#: ScoutingPeople.cs
+msgid "Has no team."
+msgstr "Nincs csapata."
+
+#: ScoutingPeople.cs SquadActions.cs
+msgid "The game doesn't allow this now."
+msgstr "A játék ezt most nem engedi."
+
+#: ScoutingPeople.cs
+msgid "There are talks with them already."
+msgstr "Már tárgyalásban vagyunk vele."
+
+#: ScoutingPeople.cs
+msgid "Someone at your club already has this job."
+msgstr "A klubodban valakinek már ez a munkaköre."
 
 #: ScoutingPrices.cs ScoutingRows.cs
 msgid "faster Scouting"
@@ -1770,6 +1812,44 @@ msgstr "gyorsabb portrék és logók"
 #: Speed.cs
 msgid "faster trophy boards"
 msgstr "gyorsabb trófeafalak"
+
+#: SquadActions.cs
+msgid "The main team has no free place."
+msgstr "Az alapkeretben nincs szabad hely."
+
+#: SquadActions.cs
+msgid "The team already has five starters. Bench someone first."
+msgstr "A csapatban már öt kezdő van. Előbb tegyél valakit a kispadra."
+
+#: SquadActions.cs
+msgid "Already the in-game leader."
+msgstr "Már ő az IGL."
+
+#: SquadActions.cs
+msgid "Only a starter can be the in-game leader."
+msgstr "Csak kezdő lehet az IGL."
+
+#: SquadActions.cs
+msgid "Only a starter and someone on the bench of the same team can change places."
+msgstr "Csak ugyanannak a csapatnak egy kezdője és egy kispadon ülő játékosa cserélhet helyet."
+
+#. {0} = pair.Leaves.Nick
+#: SquadActions.cs
+msgid "{0} is on vacation. Bench them on their own."
+msgstr "{0} szabadságon van. Őt külön tedd a kispadra."
+
+#. {0} = pair.Enters.Nick
+#: SquadActions.cs
+msgid "{0} is on vacation. To call them back, bench a starter first and then make them a starter."
+msgstr "{0} szabadságon van. Ahhoz, hogy visszahozd, előbb tegyél egy kezdőt a kispadra, aztán tedd őt kezdővé."
+
+#: SquadActions.cs
+msgid "The academy has no free place."
+msgstr "Az akadémián nincs szabad hely."
+
+#: SquadActions.cs
+msgid "Too old for the academy."
+msgstr "Túl idős az akadémiára."
 
 #: TeamButtons.cs
 msgid "buttons beside the ERS graph"

@@ -13,7 +13,7 @@ internal sealed class TeamPage
     private static string[] Parts => new[] { T("World ranking"), T("Matches"), T("Roster"), T("Trophies") };
 
     /// <summary>A match still to be played, or a tournament that hasn't started. Then there is no opponent or format yet.</summary>
-    private sealed record Coming(DateTime Date, string? RivalId, string Tournament, SeriesType? Series);
+    internal sealed record Coming(DateTime Date, string? RivalId, string Tournament, SeriesType? Series, string TournamentId);
 
     private readonly ConfigEntry<bool> _on;
     private readonly ModPage _page;
@@ -97,6 +97,7 @@ internal sealed class TeamPage
             (T("Coach"), coach == null ? new Cell(T("None"), Tone.Soft) : string.IsNullOrEmpty(coach.Nick) ? $"{coach.Name} {coach.Surname}".Trim() : coach.Nick),
         };
         if (!string.IsNullOrEmpty(team.Country)) facts.Insert(0, (T("Country"), Cell.Flag(team.Country) with { Text = Translations.Country(team.Country) }));
+        if (Finances.FansOf(team) is var (fans, loyal)) facts.Add((T("Fans"), T($"{fans:N0} ({100 * loyal / fans:0}% loyal)")));
         return facts.ToArray();
     }
 
@@ -113,7 +114,7 @@ internal sealed class TeamPage
         else
         {
             panel.Table(new(T("Date"), 130f), new("", 44f), new(T("Coming match")), new(T("Tournament")), new(T("Format"), 110f, Right: true));
-            foreach (var (date, rival, tournament, series) in coming)
+            foreach (var (date, rival, tournament, series, _) in coming)
                 panel.Row(new Cell[]
                 {
                     new(T($"{date:d MMM yyyy}"), Tone.Soft), rival == null ? "" : Cell.Team(rival), rival == null ? new Cell(T("Not drawn yet"), Tone.Soft) : DataTeams.Get(rival)?.Name ?? "",
@@ -135,7 +136,7 @@ internal sealed class TeamPage
         ? () => { if (DataTeams.Get(id) is { } rival) _page.Open(rival); } : null;
 
     /// <summary>The game makes a match on the day itself, so later ones come from the brackets of the tournaments the team is in.</summary>
-    private static List<Coming> ComingFor(DataTeam team)
+    internal static List<Coming> ComingFor(DataTeam team)
     {
         var found = new List<Coming>();
         foreach (var tournament in Invitations.Scheduled)
@@ -143,7 +144,7 @@ internal sealed class TeamPage
             if (tournament.State == TournamentState.Finished || !tournament.Participants.TryGetValue(team.Id, out var entry)) continue;
             if (tournament.State != TournamentState.InProgress)
             {
-                found.Add(new(new(tournament.DateStart.Ticks), null, entry.EntryState == TournamentEntryState.InQualifier ? T($"{tournament.Name}, if they qualify") : tournament.Name, null));
+                found.Add(new(new(tournament.DateStart.Ticks), null, entry.EntryState == TournamentEntryState.InQualifier ? T($"{tournament.Name}, if they qualify") : tournament.Name, null, tournament.Id));
                 continue;
             }
             if (tournament.CurrentStage is not { Rounds: { } rounds } stage) continue;
@@ -162,11 +163,11 @@ internal sealed class TeamPage
                         if (pair.HasMatch)
                         {
                             if (MatchStorage.Get(pair.MatchId) is not { IsMatchOver: false } match) continue;
-                            if (match.Team1Id == team.Id) found.Add(new(new(match.Date.Ticks), match.Team2Id, tournament.Name, match.SeriesType));
-                            else if (match.Team2Id == team.Id) found.Add(new(new(match.Date.Ticks), match.Team1Id, tournament.Name, match.SeriesType));
+                            if (match.Team1Id == team.Id) found.Add(new(new(match.Date.Ticks), match.Team2Id, tournament.Name, match.SeriesType, tournament.Id));
+                            else if (match.Team2Id == team.Id) found.Add(new(new(match.Date.Ticks), match.Team1Id, tournament.Name, match.SeriesType, tournament.Id));
                         }
                         else if (round.Key >= stage.Round)
-                            found.Add(new(new(bucket.DateTime.Ticks), drawn && round.Key == stage.Round ? rival : null, tournament.Name, bucket.SeriesType));
+                            found.Add(new(new(bucket.DateTime.Ticks), drawn && round.Key == stage.Round ? rival : null, tournament.Name, bucket.SeriesType, tournament.Id));
                     }
             }
         }

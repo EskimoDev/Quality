@@ -89,6 +89,8 @@ If you rename or remove a property later, old careers still load. Missing values
 
 Check `GameEvents.IsCareerOpen` before reading `Saved.Value` from a menu. Set `Saved.SaveChanges = false` to leave the file alone even after reading it. This choice lasts until you change it again. The value in memory lasts until the career closes.
 
+If your file has a version, use `Saved.ReadIf(json => json.GetProperty("Format").GetInt32() == 1)` before touching `Value`. It checks the file before reading your fields. A missing file gives you a new value. A rejected or unreadable file gives you `null`. In that case leave `Value` alone. Once loaded, the value in memory is returned without another check.
+
 ## Do something on a later day
 
 ```csharp

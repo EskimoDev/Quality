@@ -71,9 +71,12 @@ internal static class TrainingPageTests
 
     private const BindingFlags Any = BindingFlags.Static | BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
 
+    internal static Type? QualityType(string name) =>
+        ((BasePlugin)IL2CPPChainloader.Instance.Plugins[Mod].Instance).GetType().Assembly.GetType($"Quality.{name}");
+
     internal static object? Ask(string type, string method, params object?[] values)
     {
-        var found = ((BasePlugin)IL2CPPChainloader.Instance.Plugins[Mod].Instance).GetType().Assembly.GetType($"Quality.{type}")?.GetMethods(Any)
+        var found = QualityType(type)?.GetMethods(Any)
             .Where(m => m.Name == method && m.GetParameters() is var wanted && wanted.Length == values.Length && wanted.Zip(values).All(p => p.Second == null || p.First.ParameterType.IsInstanceOfType(p.Second))).ToList();
         if (found is not { Count: 1 }) throw new TestFailed($"Quality.{type}.{method} is gone, or there are several");
         try { return found[0].Invoke(null, values); }

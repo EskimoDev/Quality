@@ -42,10 +42,14 @@ internal sealed class PlayerCareer
     {
         if (page.Player is not { } player) { panel.Note(T("Open this page from a player's own page.")); return; }
         var honours = Honours.Of(player.Id);
+        var cups = CupTitles.Of(player.Id);
+        var groups = Groups(honours, cups);
         var prizes = Seasons.PrizeMoneyOf(player.Id);
         panel.Profile(Cell.Player(player.Id), $"{player.Name} {player.Surname}".Trim(), 5, Facts(player, prizes));
-        if (honours.Count == 0) panel.Note(T("No accolades yet."));
-        else panel.Trophies(honours.GroupBy(h => h.Kind).Select(Trophy).ToList(), _ => { _part = Accolades; page.Refresh(); });
+        if (groups.Count == 0) panel.Note(T("No accolades yet."));
+        else
+            foreach (var row in groups.Chunk(8))
+                panel.Trophies(row.Select(g => g.Tile).ToList(), _ => { _part = Accolades; page.Refresh(); });
         panel.Space().Tabs(Parts, _part, part => { _part = part; page.Refresh(); });
 
         switch (_part)
@@ -54,7 +58,7 @@ internal sealed class PlayerCareer
             case 1: _inDepth.Draw(page, panel, player); break;
             case 2: DrawYears(panel, player, honours, prizes); break;
             case 3: DrawMatches(page, panel, player); break;
-            default: DrawAccolades(panel, honours, T("Nothing won yet. This page lists places in the yearly top 20, MVP awards, Majors, tier 1 and tier 2 wins, and second places in tier 2.")); break;
+            default: DrawAccolades(panel, honours, T("Nothing won yet. This page lists places in the yearly top 20, MVP awards, Majors, tier 1 and tier 2 wins, and second places in tier 2."), cups); break;
         }
     }
 
@@ -163,6 +167,7 @@ internal sealed class PlayerCareer
         Line(T("Total"), "", Sum(s => s.All), Sum(s => s.Big), "", PrizeTotal(player, prizes));
         var notes = T("Big events are tier 1 tournaments and Majors, with the rating in those only. Qualifiers and scrims are left out everywhere.") +
             "\n" + T("Prize money is one fifth of the team prize for each finished tournament in which the player played a main-event map.");
+        if (Finances.SharesPrizes) notes += "\n" + T("The part your club keeps for itself isn't taken off here.");
         if (before) notes += "\n" + T($"Before {first} is the earnings figure from the game's own player database.");
         panel.Note(notes);
 
@@ -200,15 +205,42 @@ internal sealed class PlayerCareer
         return LastMatches.Seen(match, first) with { Rating = stats.Rating, Stats = numbers ? stats : null };
     }
 
-    internal static void DrawAccolades(Panel panel, IReadOnlyList<Honour> honours, string none)
+    internal static void DrawAccolades(Panel panel, IReadOnlyList<Honour> honours, string none, IReadOnlyList<CupWin>? cups = null)
     {
-        if (honours.Count == 0) panel.Note(none);
-        foreach (var group in honours.GroupBy(h => h.Kind))
+        var groups = Groups(honours, cups ?? Array.Empty<CupWin>());
+        if (groups.Count == 0) panel.Note(none);
+        foreach (var group in groups)
         {
-            panel.Table(new("", 50f), new($"{NameOf(group.Key)} ({group.Count()})"), new(T("Year"), 90f, Right: true));
-            foreach (var honour in InOrder(group))
-                panel.Row(new Cell[] { Cell.Honour(honour), honour.Kind == HonourKind.Top20 ? T($"#{honour.Place} in the world") : honour.Tournament, $"{honour.Year}" });
+            panel.Table(new("", group.Tile.Picture.Text == "" ? 50f : 150f), new($"{group.Title} ({group.Tile.Count})"), new(T("Year"), 90f, Right: true));
+            foreach (var (picture, what, year) in group.Rows)
+                panel.Row(new Cell[] { picture, what, $"{year}" });
             panel.Space();
         }
+    }
+
+    /// <summary>One table on Accolades and its box at the top.</summary>
+    private sealed record Group((Cell Picture, int Count, string Label) Tile, string Title, List<(Cell Picture, string What, int Year)> Rows);
+
+    /// <summary>The international titles come after the MVP awards, which also count those of international events.</summary>
+    private static List<Group> Groups(IReadOnlyList<Honour> honours, IReadOnlyList<CupWin> cups)
+    {
+        var all = cups.Where(c => c.Mvp).OrderByDescending(c => c.Year).Select(c => new Honour(HonourKind.Mvp, c.Year, 1, c.WithCountry, ""))
+            .Concat(honours).OrderBy(h => h.Kind).ThenByDescending(h => h.Year).ToList();
+        var groups = all.GroupBy(h => h.Kind).Select(g => new Group(Trophy(g), NameOf(g.Key), InOrder(g)
+            .Select(h => (Cell.Honour(h), h.Kind == HonourKind.Top20 ? T($"#{h.Place} in the world") : h.Tournament, h.Year)).ToList())).ToList();
+        var at = all.Where(h => h.Kind <= HonourKind.Mvp).Select(h => h.Kind).Distinct().Count();
+        foreach (var won in cups.GroupBy(c => c.Event))
+        {
+            var name = won.Key switch
+            {
+                CupEvent.Masters => T("Nations Masters wins"),
+                CupEvent.JanuaryCup => T("January Cup wins"),
+                CupEvent.MayCup => T("May Cup wins"),
+                _ => T("CSWC wins")
+            };
+            var rows = won.Select(c => (c.Logo, c.WithCountry, c.Year)).ToList();
+            groups.Insert(at++, new Group((rows[0].Logo, rows.Count, name), name, rows));
+        }
+        return groups;
     }
 }

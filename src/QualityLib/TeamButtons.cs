@@ -40,7 +40,14 @@ public static class TeamButtons
         foreach (var (parent, title, team) in Places.Values)
             if (parent != null) Ui.Safely("the buttons beside the ERS graph", () => Draw(parent, title, team));
         if (_squad != null) Show(_squad);
+        GameParts.Refresh(GamePart.Squad);
     }
+
+    /// <summary>
+    /// The buttons that mods have put on Squad, for a page of your own in its place: what each says, and what a click on it does for this team.
+    /// </summary>
+    public static IReadOnlyList<(string Caption, Action OnClick)> OnSquad(DataTeam team) => All.Where(e => e.OnSquad && IsShown(e))
+        .Select(e => (Translations.Of(e.ModId).Text(e.Caption), (Action)(() => e.OnClick(team)))).ToList();
 
     internal static void Clear()
     {
@@ -194,7 +201,11 @@ public static class TeamButtons
 [HarmonyPatch(typeof(SquadWindow), nameof(SquadWindow.Renew))]
 internal static class SquadButtonsPatch
 {
-    private static void Postfix(SquadWindow __instance) => TeamButtons.Show(__instance);
+    private static void Postfix(SquadWindow __instance)
+    {
+        TeamButtons.Show(__instance);
+        GameParts.Refresh(GamePart.Squad);
+    }
 }
 
 // Renew calls this after filling the graph, including when Init opens the page for another team.

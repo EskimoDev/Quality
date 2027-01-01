@@ -67,15 +67,25 @@ internal static class Autosaves
     // A save already on the writer can cover an omitted save, but cannot cover a later omission.
     internal static void Written(Deferred deferred) => Interlocked.CompareExchange(ref _deferred, null, deferred);
 
+    // A day still owed a save belongs to this career even after the club changes.
+    internal static void MovingTo(DataTeam club)
+    {
+        if (ForSave() is { } pending)
+            Interlocked.CompareExchange(ref _deferred, pending with { Club = club.Pointer }, pending);
+    }
+
     private static bool IsCurrent(Deferred deferred) => GameEvents.IsCareerOpen && deferred.Career == GameEvents.Career &&
         deferred.Slot == SlotController.CurrentSlot && deferred.Club == GlobalValues.DataTeam?.Pointer;
+
+    // MovingTo needs IsCurrent even while a successful move briefly blocks saving.
+    internal static bool CanSaveOnQuit(Deferred deferred) => !ClubMove.SavingBlocked && IsCurrent(deferred);
 
     internal static bool BeforeQuit()
     {
         try
         {
             if (MatchSaves.QuittingDuringMatch()) return true;
-            if (Pending is not { } deferred || ReferenceEquals(deferred, _releasedQuit) || !IsCurrent(deferred)) return true;
+            if (Pending is not { } deferred || ReferenceEquals(deferred, _releasedQuit) || !CanSaveOnQuit(deferred)) return true;
             if (IsAsking)
             {
                 // Closing the game again is an answer too, so nobody is stuck if the window can't be used. A second click can still be from before it.
@@ -98,7 +108,7 @@ internal static class Autosaves
         var failed = false;
         try
         {
-            if (deferred != null && IsCurrent(deferred) && !MatchSaves.QuittingDuringMatch())
+            if (deferred != null && CanSaveOnQuit(deferred) && !MatchSaves.QuittingDuringMatch())
             {
                 if (Time.realtimeSinceStartup >= deadline)
                 {

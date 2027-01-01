@@ -28,7 +28,10 @@ internal static class CupMail
         MailPage.RegisterCard(Plugin.Id, Report, day => day == "0" ? MailGroup.AwardsAndRankings : MailGroup.Matches);
     }
 
-    private static string Prefix(CupEvent ev) => QualityPlus.Id + (ev == CupEvent.Masters ? ".masters." : ".cup.");
+    private static string Prefix(CupEvent ev) => QualityPlus.Id + ev switch
+    {
+        CupEvent.Masters => ".masters.", CupEvent.JanuaryCup => ".january.", CupEvent.MayCup => ".may.", _ => ".cup."
+    };
     private static string Key(CupEvent ev, int year, int day) => $"{Prefix(ev)}{year}.{day}";
     private static DataEmail? Find(string key, string? country = null) => DataEmails.Emails.Snapshot()
         .FirstOrDefault(e => e != null && e.Author.AuthorId == key && (country == null || e.Author.Country == country));
@@ -36,8 +39,8 @@ internal static class CupMail
     /// <summary>Which event and day a letter is about. 1 is the offer and 0 the end of the event. Null for every other email.</summary>
     private static (CupEvent Event, int Year, int Day)? About(DataEmail? mail)
     {
-        if (mail?.Author.AuthorId is not { } key) return null;
-        foreach (var ev in new[] { CupEvent.WorldCup, CupEvent.Masters })
+        if (mail?.Author.AuthorId is not { } key || !key.StartsWith(QualityPlus.Id, StringComparison.Ordinal)) return null;
+        foreach (var ev in Enum.GetValues<CupEvent>())
         {
             if (!key.StartsWith(Prefix(ev), StringComparison.Ordinal)) continue;
             var parts = key.Substring(Prefix(ev).Length).Split('.');
@@ -58,7 +61,7 @@ internal static class CupMail
             .Place(10f, y, Mathf.Min(260f, box.rect.width - 20f)).Rect.name = "Cup open";
 
     private static CupEdition? Offered(DataEmail mail) =>
-        WorldCup.Current is { Open: true, Job: CupJob.Offered } cup && WorldCup.Today < cup.Lock
+        WorldCup.Coming is { Job: CupJob.Offered } cup && WorldCup.Today < cup.Lock
         && mail.Author.AuthorId == Key(cup.Event, cup.Year, 1) && mail.Author.Country == cup.Offer ? cup : null;
 
     // Mail alone cannot reconstruct a played score. Check before the draw, catch-up or an offer to replay.
@@ -66,17 +69,13 @@ internal static class CupMail
     {
         foreach (var mail in DataEmails.Emails.Snapshot())
         {
-            if (mail?.Author.AuthorId is not { } key) continue;
-            var ev = key.StartsWith(Prefix(CupEvent.Masters), StringComparison.Ordinal) ? CupEvent.Masters : CupEvent.WorldCup;
-            if (!key.StartsWith(Prefix(ev), StringComparison.Ordinal)) continue;
-            var parts = key.Substring(Prefix(ev).Length).Split('.');
-            if (parts.Length != 2 || !int.TryParse(parts[0], out var year) || !int.TryParse(parts[1], out var day) || day == 1) continue;
-            var cup = book.Current is { } now && now.Event == ev && now.Year == year ? now : book.History.Find(h => h.Event == ev && h.Year == year);
-            if (cup == null) return true;
+            if (About(mail) is not { } about || about.Day == 1) continue;
+            var (ev, year, day) = about;
+            if (book.Find(ev, year) is not { } cup) return true;
             var recorded = day switch
             {
                 0 => cup.End != CupEnd.Playing || cup.PlayedLive(8),
-                5 => cup.RestReported,
+                5 when cup.IsRest(5) => cup.RestReported,
                 _ => cup.Results.Exists(m => m.Day == day) || cup.PlayedLive(day)
             };
             if (!recorded) return true;
@@ -89,33 +88,64 @@ internal static class CupMail
         CupGoal.SemiFinal => T("Reach the semi-finals"),
         CupGoal.QuarterFinal => T("Reach the quarter-finals"),
         CupGoal.MapWin => T("Win a map"),
+        CupGoal.Final => T("Reach the final"),
+        CupGoal.Groups => T("Get through the qualifier"),
+        CupGoal.LastSixteen => T("Reach the round of 16"),
         _ => T("Win a group match")
     };
 
-    // Also what Match day asks.
-    internal static string Question(CupEdition cup, string name) => cup.IsMasters
-        ? T($"Will you coach {name} at the Nations Masters from {cup.First:d MMMM} to {cup.Last:d MMMM yyyy}?")
-        : T($"Will you coach {name} at the World Cup from 2 to 8 January {cup.Year}?");
+    // Also what Match day asks. The January Cup and the May Cup share their texts, with the name of the event in them.
+    internal static string Question(CupEdition cup, string name) => cup.IsSmall
+        ? T($"Will you coach {name} at the {EventName(cup.Event)} on {DatesOf(cup)}?")
+        : cup.IsMasters ? T($"Will you coach {name} at the Nations Masters from {cup.First:d MMMM} to {cup.Last:d MMMM yyyy}?")
+        : T($"Will you coach {name} at the CSWC from {cup.FirstMatch.Day} to {cup.Last:d MMMM yyyy}?");
 
-    internal static string Terms(CupEdition cup) => cup.IsMasters
-        ? T($"You keep your club job. There is no pay. Please reply before {cup.Lock:d MMMM}.")
-        : T("You keep your club job. There is no pay. Please reply before 2 January.");
+    internal static string Terms(CupEdition cup) => cup.Event == CupEvent.WorldCup
+        ? T("You keep your club job. There is no pay. Please reply before 2 January.")
+        : T($"You keep your club job. There is no pay. Please reply before {cup.Lock:d MMMM}.");
 
-    internal static string Won(CupEdition cup, string name) => cup.IsMasters ? T($"{name} won the {cup.Year} Nations Masters.") : T($"{name} won the {cup.Year} World Cup.");
+    internal static string Won(CupEdition cup, string name) => cup.IsSmall ? T($"{name} won the {cup.Year} {EventName(cup.Event)}.")
+        : cup.IsMasters ? T($"{name} won the {cup.Year} Nations Masters.") : T($"{name} won the {cup.Year} CSWC.");
 
-    private static string Cancelled(CupEdition cup) => cup.IsMasters ? T($"{cup.Year} Nations Masters cancelled") : T($"{cup.Year} World Cup cancelled");
+    private static string Cancelled(CupEdition cup) => cup.IsSmall ? T($"{cup.Year} {EventName(cup.Event)} cancelled")
+        : cup.IsMasters ? T($"{cup.Year} Nations Masters cancelled") : T($"{cup.Year} CSWC cancelled");
 
-    private static string Dated(CupEdition cup, int day) => cup.IsMasters
-        ? T($"Nations Masters, {cup.DateOf(day):d MMMM yyyy}") : T($"World Cup, {cup.DateOf(day):d MMMM yyyy}");
+    // With both rounds on one day there are two reports of the same date, so they name the round.
+    private static string Dated(CupEdition cup, int day) => CupEdition.IsQualifier(day) ? T($"CSWC qualifier, {(day == -2 ? T("First round") : T("Second round"))}, {cup.DateOf(day):d MMMM yyyy}")
+        : cup.OneDay && cup.IsSmall ? T($"{EventName(cup.Event)}, {(day == 7 ? T("Semi-finals") : T("Final"))}, {cup.DateOf(day):d MMMM yyyy}")
+        : cup.IsSmall ? T($"{EventName(cup.Event)}, {cup.DateOf(day):d MMMM yyyy}")
+        : cup.IsMasters ? T($"Nations Masters, {cup.DateOf(day):d MMMM yyyy}") : T($"CSWC, {cup.DateOf(day):d MMMM yyyy}");
 
-    private static string Winners(CupEdition cup, string names) => cup.IsMasters
-        ? T($"Today's Nations Masters winners were {names}.") : T($"Today's World Cup winners were {names}.");
+    private static string Winners(CupEdition cup, int day, string names) => cup.OneDay && cup.IsSmall && day == 7 ? T($"Today's {EventName(cup.Event)} semi-final winners were {names}.")
+        : cup.OneDay && cup.IsSmall ? T($"{names} won today's {EventName(cup.Event)} final.")
+        : cup.IsSmall ? T($"Today's {EventName(cup.Event)} winners were {names}.")
+        : cup.IsMasters ? T($"Today's Nations Masters winners were {names}.") : T($"Today's CSWC winners were {names}.");
 
     /// <summary>What the day before the quarter-finals is: free, or the one on which the squads of a Masters lock.</summary>
     private static string DayBefore(CupEdition cup) => cup.IsMasters ? T("The squads are locked.") : T("Day off");
 
     internal static string Subject(CupEdition cup, string name) =>
-        cup.IsMasters ? T($"Nations Masters offer from {name}") : T($"World Cup offer from {name}");
+        cup.IsSmall ? T($"{EventName(cup.Event)} offer from {name}") : cup.IsMasters ? T($"Nations Masters offer from {name}") : T($"CSWC offer from {name}");
+
+    /// <summary>Who runs a country's team: always the same made-up name. Real bodies are nearly all a federation or an association, so none is called that.</summary>
+    internal static string Federation(string country)
+    {
+        var name = NameOf(country);
+        var seed = 2166136261u;
+        foreach (var letter in country) seed = unchecked((seed ^ letter) * 16777619u);
+        return ((seed >> 8) % 6) switch
+        {
+            0 => T($"{name} Esports Union"),
+            1 => T($"{name} Esports Council"),
+            2 => T($"{name} National Esports Board"),
+            3 => T($"{name} Esports Committee"),
+            4 => T($"{name} National Team Office"),
+            _ => T($"Esports House {name}")
+        };
+    }
+
+    /// <summary>The name on the letter of an offer. One from an older version keeps the name it came with.</summary>
+    internal static string Sender(CupEdition cup) => Find(Key(cup.Event, cup.Year, 1), cup.Offer)?.Author?.Name is { Length: > 0 } name ? name : Federation(cup.Offer);
 
     internal static string Invitation(CupEdition cup, CupTeam team, string name) =>
         Question(cup, name) + "\n" + Terms(cup) + "\n"
@@ -138,11 +168,11 @@ internal static class CupMail
         }
         else
         {
-            var team = cup.Provisional.Single(t => t.Country == cup.Offer);
+            if (cup.Provisional.Find(t => t.Country == cup.Offer) is not { } team) return; // It fell out of the field, so there is nothing to coach.
             var name = NameOf(cup.Offer);
             var from = new EmailAuthor
             {
-                Type = EmailAuthorType.Tournament, Name = T($"{name} Esports Federation"), Role = T("National teams"),
+                Type = EmailAuthorType.Tournament, Name = Federation(cup.Offer), Role = T("National teams"),
                 Address = "cswc@federation.example", AuthorId = key, Country = cup.Offer,
                 ImageType = ImageLoaderType.FLAG, ImageId = DataPlayers.Get(team.Five.First().Id)?.Country ?? cup.Offer
             };
@@ -154,12 +184,12 @@ internal static class CupMail
 
     private static void Draw(Panel panel, EmailCard card)
     {
-        if (Offered(card.Email) is not { } cup)
+        if (Offered(card.Email) is not { } cup || cup.Provisional.Find(t => t.Country == cup.Offer) is not { } team)
         {
             DrawPageButton(panel, card);
             return;
         }
-        var five = cup.Provisional.Single(t => t.Country == cup.Offer).Five.ToList();
+        var five = team.Five.ToList();
         card.Frame = Color.clear;
         panel.Box(364f, box =>
         {
@@ -204,24 +234,33 @@ internal static class CupMail
         {
             Plugin.Logger.LogWarning($"Using a short World Cup report. {e}");
             letter.Subject = day != 0 ? Dated(cup, day) : cup.End == CupEnd.Finished ? Won(cup, cup.Champion) : Cancelled(cup);
-            letter.Body = day == 5 ? DayBefore(cup) : day == 0 ? letter.Subject
-                : Winners(cup, string.Join(", ", cup.Results.Where(m => m.Day == day).Select(m => m.Winner)));
+            letter.Body = cup.IsRest(day) ? DayBefore(cup) : day == 0 ? letter.Subject
+                : Winners(cup, day, string.Join(", ", cup.Results.Where(m => m.Day == day).Select(m => m.Winner)));
         }
         book.Pending.Add(letter);
     }
 
     private static string Summary(CupEdition cup, int day)
     {
-        if (day == 5)
+        if (cup.IsRest(day))
         {
             var pairs = cup.Games(6).Select(g => T($"{NameOf(g.One.Country)} v {NameOf(g.Two.Country)}"));
             return DayBefore(cup) + "\n" + T($"Tomorrow's quarter-finals: {string.Join(", ", pairs)}.");
         }
         var games = cup.Results.Where(m => m.Day == day).ToList();
         var winners = string.Join(", ", games.Select(m => NameOf(m.Winner)));
-        var lines = new List<string> { Winners(cup, winners) };
-        var outNow = day == 4 ? Enumerable.Range(0, 4).SelectMany(i => cup.Table(i).Skip(2)).Select(t => t.Country)
-            : games.Where(m => day >= 6).Select(m => m.Loser);
+        var lines = new List<string>();
+        if (day == -2)
+        {
+            // Also those who had no opponent.
+            Now(T("In the CSWC"), CupEdition.CupStatus.In);
+            Now(T("Second chance"), CupEdition.CupStatus.SecondChance);
+            Now(T("Plays again"), CupEdition.CupStatus.PlaysAgain);
+        }
+        else if (day == -1) lines.Add(T($"{T("In the CSWC")}: {winners}."));
+        else lines.Add(Winners(cup, day, winners));
+        var outNow = day == 4 ? Enumerable.Range(0, cup.IsWide ? 8 : 4).SelectMany(i => cup.Table(i).Skip(2)).Select(t => t.Country)
+            : games.Where(m => day == -1 || day >= 5 || day == -2 && cup.Field.Find(t => t.Country == m.Loser)?.Seed > CupEdition.Places).Select(m => m.Loser);
         var lost = string.Join(", ", outNow.Select(NameOf));
         if (lost != "") lines.Add(T($"Out: {lost}."));
         var players = games.SelectMany(m => m.Maps).SelectMany(m => m.Players).GroupBy(p => p.Id)
@@ -233,14 +272,19 @@ internal static class CupMail
         var friends = string.Join(", ", games.SelectMany(m => m.Friends).Distinct().Select(NickOf));
         if (friends != "") lines.Add(T($"Playing together helped {friends}."));
         return string.Join("\n", lines);
+
+        void Now(string label, CupEdition.CupStatus status)
+        {
+            var names = string.Join(", ", cup.Field.Where(t => t.Seed > CupEdition.Invitees && cup.Status(t) == status).OrderBy(t => t.Seed).Select(t => NameOf(t.Country)));
+            if (names != "") lines.Add(T($"{label}: {names}."));
+        }
     }
 
     internal static void Deliver(CupBook book)
     {
         try
         {
-            if (book.Current is { Open: true, Job: CupJob.Offered, Invited: false } cup && WorldCup.Today < cup.Lock
-                && (!cup.IsMasters || WorldCup.Masters.Value)) Invite(book, cup);
+            if (WorldCup.Coming is { Job: CupJob.Offered, Invited: false } cup && WorldCup.Today < cup.Lock) Invite(book, cup);
             while (book.Pending.Count > 0)
             {
                 var letter = book.Pending[0];

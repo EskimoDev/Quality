@@ -16,7 +16,9 @@ internal static class OfferCard
     {
         EmailCards.RegisterFor(Plugin.Id, "offer", email => Find(email) != null, (panel, card) =>
         {
-            if (!on.Value || Find(card.Email) is not { } offer) return;
+            if (Find(card.Email) is not { } offer) return;
+            ClubPlans.RestoreCashBid(card.Email);
+            if (ClubPlans.DrawLetter(panel, card, offer, on.Value) || !on.Value) return;
             card.Frame = Color.clear; // The game's own boxes have no line around them.
             panel.Box(box => Draw(box, offer, offer.Person.Cast<DataPlayer>()));
         });

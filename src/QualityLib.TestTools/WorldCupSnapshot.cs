@@ -54,6 +54,6 @@ internal static class WorldCupSnapshot
 
     internal static void CheckAgainst(Dictionary<string, string> before)
     {
-        foreach (var (key, value) in Take()) Check(before[key] == value, $"The World Cup changed {key}.");
+        foreach (var (key, value) in Take()) Check(before[key] == value, $"The CSWC changed {key}.");
     }
 }

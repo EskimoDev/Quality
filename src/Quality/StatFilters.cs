@@ -15,18 +15,20 @@ internal sealed class StatFilters
     private static readonly int WholeCareer = Months.Length;
 
     private readonly EventTiers _start;
+    private readonly int _startTime;
     private int _kind, _place, _least;
     private int _time; // A place in Months, WholeCareer or a past year. Not the place in the list, as that gets another year at New Year.
 
     /// <param name="start">The kind of tournaments it starts with.</param>
-    internal StatFilters(EventTiers start)
+    /// <param name="months">How many months back it starts with: 3, 6 or 12.</param>
+    internal StatFilters(EventTiers start, int months = 12)
     {
-        _start = start;
+        (_start, _startTime) = (start, Array.IndexOf(Months, months));
         Reset();
         GameEvents.CareerOpened += Reset;
     }
 
-    private void Reset() => (_kind, _time, _place, _least) = (Array.IndexOf(Kinds, _start), 0, 0, 0);
+    private void Reset() => (_kind, _time, _place, _least) = (Array.IndexOf(Kinds, _start), _startTime, 0, 0);
 
     /// <summary>What <see cref="_time"/> can be, in the order of the list. The past years of this career come newest first.</summary>
     private static List<int> Times => Enumerable.Range(0, Months.Length)

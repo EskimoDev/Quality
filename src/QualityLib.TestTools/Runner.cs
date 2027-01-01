@@ -42,6 +42,7 @@ internal static class Runner
     private static void Postfix()
     {
         Bench.Frame();
+        GuideCommands.Frame();
         if (!_busy)
         {
             if (++_frame % 10 != 0 || !File.Exists(Input)) return;

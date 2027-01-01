@@ -71,7 +71,7 @@ internal sealed record NewsTexts(string Kind, string Headline, string? Lead, Lis
                     Goodbye(news, news.IsLoan ? T($"You are going on loan to {to}.") : T($"You are moving to {to}.")));
 
             default: // A signing, from the game's list of deals or by the user.
-                var fee = news.IsLoan ? null : news.Fee is { } price ? T($"The fee is ${price:N0}.") : other == null ? T($"{nick} arrives on a free transfer.") : null;
+                var fee = news.IsLoan ? null : news.Fee is { } price ? news.IsClause ? T($"{club} paid the release clause of ${price:N0}.") : T($"The fee is ${price:N0}.") : other == null ? T($"{nick} arrives on a free transfer.") : null;
                 return new(news.IsLoan ? T("On loan") : T("Signed"),
                     news.IsLoan ? other == null ? T($"{club} take {nick} on loan") : T($"{club} take {nick} on loan from {other}") : other == null ? T($"{club} sign {nick}") : T($"{club} sign {nick} from {other}"), Join(fee, ends),
                     Paragraphs(Join(news.IsLoan ? rival == null ? T($"{who} is on loan at {team}.") : T($"{who} is on loan at {team} from {rival}.") : rival == null ? T($"{team} have signed {who}.") : T($"{team} have signed {who} from {rival}."), fee),

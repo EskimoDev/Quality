@@ -45,11 +45,13 @@ internal sealed class LoanWatch
     {
         On = file.Bind(section, "LoanWatch", false, "How your players on loan at other clubs are doing, and the ones you have on loan.");
         // Home can be drawn just before the career's own data is ready.
-        GameEvents.CareerOpened += () =>
+        GameEvents.CareerOpened += Open;
+        ClubMove.After += (_, _) => Open();
+        void Open()
         {
             (_career, _readFor) = (GlobalValues.DataTeam.Pointer, default);
             if (isWatching()) HomePanels.Refresh();
-        };
+        }
     }
 
     internal bool HasLoans => Read().Count > 0;

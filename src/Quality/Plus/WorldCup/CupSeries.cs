@@ -37,6 +37,8 @@ internal sealed class CupSeries
     public string One = "", Two = "", Winner = "";
     public List<CupMap> Maps = new();
     public List<string> Friends = new();
+    /// <summary>The five of each side who played, by player id. Empty in a finished event if they were simply the country's five, and in an older file.</summary>
+    public List<string> OnePlayed = new(), TwoPlayed = new();
     public float Chance;
     /// <summary>The player left the live match. The series counts as 0-1, whatever the maps played before that say.</summary>
     public bool TechnicalLoss;
@@ -44,6 +46,20 @@ internal sealed class CupSeries
     internal bool IsWalkover => Maps.Count == 0 && !TechnicalLoss;
     internal bool Has(string country) => One == country || Two == country;
     internal string Loser => Winner == One ? Two : One;
+    internal List<string> PlayedFor(string country) => country == One ? OnePlayed : TwoPlayed;
+
+    private static CupSeries Between(CupEdition cup, int day, CupTeam one, CupTeam two, List<List<string>> sides)
+    {
+        var result = new CupSeries { Day = day, One = one.Country, Two = two.Country };
+        if (!cup.HasSubstitutes) return result;
+        result.OnePlayed.AddRange(sides[0]);
+        result.TwoPlayed.AddRange(sides[1]);
+        return result;
+    }
+
+    /// <summary>Who leads the coach's side: the one they chose if that one plays, or else the best leader of the five.</summary>
+    private static DataPlayer? Captain(CupEdition cup, List<DataPlayer> five) => five.Find(p => p.Id == cup.Leader)
+        ?? (cup.HasSubstitutes ? five.OrderByDescending(p => p.Attributes?.GetValue(AttributeType.Leader) ?? 0f).FirstOrDefault() : null);
 
     // Leadership is worth up to one percentage point. Taking risks narrows a gap, caution favours the stronger side.
     internal static float PlannedChance(float chance, float skill, bool firstSide, CupStyle style)
@@ -53,19 +69,26 @@ internal sealed class CupSeries
         return Math.Clamp(chance + change + risk * Math.Clamp((chance - .5f) / 10f, -.015f, .015f), .01f, .99f);
     }
 
+    internal static string LeaderOf(CupEdition cup, CupTeam team) => Captain(cup, CupSquads.PlayersOf(cup, team))?.Id ?? "";
+
     internal static CupSeries Play(CupEdition cup, int day, CupTeam one, CupTeam two, int seed)
     {
         var result = new CupSeries { Day = day, One = one.Country, Two = two.Country };
-        var a = CupSquads.Lineup(one);
-        var b = CupSquads.Lineup(two);
+        var a = CupSquads.MatchLineup(cup, one);
+        var b = CupSquads.MatchLineup(cup, two);
         if (a.Count != 5 || b.Count != 5)
         {
             // A walkover. If neither can field five, the higher seed advances.
-            result.Winner = a.Count > b.Count || a.Count == b.Count && one.Seed < two.Seed ? one.Country : two.Country;
+            result.Winner = a.Count == 5 || b.Count != 5 && one.Seed < two.Seed ? one.Country : two.Country;
             return result;
         }
 
-        var type = day <= 4 ? SeriesType.Bo1 : SeriesType.Bo3;
+        if (cup.HasSubstitutes)
+        {
+            result.OnePlayed.AddRange(a.Select(p => p.Id));
+            result.TwoPlayed.AddRange(b.Select(p => p.Id));
+        }
+        var type = cup.OneMap(day) ? SeriesType.Bo1 : SeriesType.Bo3;
         var firstTeam = one.MatchTeam(cup, a, one.Country);
         var secondTeam = two.MatchTeam(cup, b, two.Country);
         var maps = MatchOddsCalculator.SelectMaps(firstTeam, secondTeam, (int)type, new(seed ^ 0x435550)).ToArray();
@@ -73,7 +96,7 @@ internal sealed class CupSeries
         var powerB = Power(b);
         var firstSide = cup.Coach == one.Country;
         var ours = result.Has(cup.Coach);
-        var captain = ours ? (firstSide ? a : b).Find(p => p.Id == cup.Leader) : null;
+        var captain = ours ? Captain(cup, firstSide ? a : b) : null;
         var skill = captain?.Attributes?.GetValue(AttributeType.Leader) ?? 10f;
         var chances = maps.Select(map =>
         {
@@ -132,16 +155,17 @@ internal sealed class CupSeries
 
     /// <summary>A series that was just played in the live match. Fails if it isn't complete.</summary>
     /// <param name="first">The id of the first country's team in the live match.</param>
-    internal static CupSeries Watched(SimulationMod sim, int day, CupTeam one, CupTeam two, string first)
+    /// <param name="sides">The five of each side as they went into the match, by player id. Someone's fitness can have changed since.</param>
+    internal static CupSeries Watched(SimulationMod sim, CupEdition cup, int day, CupTeam one, CupTeam two, string first, List<List<string>> sides)
     {
-        var result = new CupSeries { Day = day, One = one.Country, Two = two.Country };
+        var result = Between(cup, day, one, two, sides);
         var figures = FiguresIn(sim);
         var played = sim.maps.Where(m => m != null && m.playedRounds.Count > 0).ToList();
         if (figures.Count != played.Count) throw new InvalidOperationException($"{played.Count} maps were played, but {figures.Count} have figures.");
-        for (var i = 0; i < played.Count; i++) result.Maps.Add(MapOf(played[i], figures[i], i, one, two, first));
+        for (var i = 0; i < played.Count; i++) result.Maps.Add(MapOf(played[i], figures[i], i, one, two, first, sides));
         var won = result.Maps.Count(m => m.A > m.B);
         var lost = result.Maps.Count - won;
-        if (Math.Max(won, lost) != (day <= 4 ? 1 : 2) || won == lost) throw new InvalidOperationException($"The series isn't over at {won}-{lost}.");
+        if (Math.Max(won, lost) != (cup.OneMap(day) ? 1 : 2) || won == lost) throw new InvalidOperationException($"The series isn't over at {won}-{lost}.");
         result.Winner = won > lost ? one.Country : two.Country;
         return result;
     }
@@ -150,9 +174,11 @@ internal sealed class CupSeries
     /// loss stands without them too.</summary>
     /// <param name="first">The id of the first country's team in the live match.</param>
     /// <param name="loser">The player's country.</param>
-    internal static CupSeries Abandoned(SimulationMod sim, int day, CupTeam one, CupTeam two, string first, string loser)
+    /// <param name="sides">As for <see cref="Watched"/>.</param>
+    internal static CupSeries Abandoned(SimulationMod sim, CupEdition cup, int day, CupTeam one, CupTeam two, string first, string loser, List<List<string>> sides)
     {
-        var result = new CupSeries { Day = day, One = one.Country, Two = two.Country, Winner = loser == one.Country ? two.Country : one.Country, TechnicalLoss = true };
+        var result = Between(cup, day, one, two, sides);
+        (result.Winner, result.TechnicalLoss) = (loser == one.Country ? two.Country : one.Country, true);
         try
         {
             if (sim.maps is not { } maps) return result; // Still at the veto.
@@ -162,7 +188,7 @@ internal sealed class CupSeries
             if (over == 0) return result;
             var figures = FiguresIn(sim);
             if (figures.Count < over) throw new InvalidOperationException($"{over} maps were finished, but {figures.Count} have figures.");
-            result.Maps = Enumerable.Range(0, over).Select(i => MapOf(maps[i], figures[i], i, one, two, first)).ToList();
+            result.Maps = Enumerable.Range(0, over).Select(i => MapOf(maps[i], figures[i], i, one, two, first, sides)).ToList();
         }
         catch (Exception e) { Plugin.Logger.LogError($"Could not read the maps of a national match that was left. {e}"); }
         return result;
@@ -178,15 +204,15 @@ internal sealed class CupSeries
         return figures;
     }
 
-    private static CupMap MapOf(MapData played, SimLiveStats.MapStats figures, int number, CupTeam one, CupTeam two, string first)
+    private static CupMap MapOf(MapData played, SimLiveStats.MapStats figures, int number, CupTeam one, CupTeam two, string first, List<List<string>> sides)
     {
         var score = played.CalculateScore(first);
         var map = new CupMap { Map = (int)figures.map, A = score[0], B = score[1] };
         if (map.A == map.B || map.A + map.B != played.playedRounds.Count) throw new InvalidOperationException($"Map {number + 1} ended {map.A}-{map.B} after {played.playedRounds.Count} rounds.");
-        foreach (var team in new[] { one, two })
-            foreach (var player in team.Five)
-                if (figures.records.ContainsKey(player.Id) && PlayerStats.Of(figures.records[player.Id]) is { Rounds: > 0 } stats)
-                    map.Players.Add(FiguresOf(player.Id, team.Country, stats));
+        foreach (var (team, five) in new[] { (one, sides[0]), (two, sides[1]) })
+            foreach (var id in five)
+                if (figures.records.ContainsKey(id) && PlayerStats.Of(figures.records[id]) is { Rounds: > 0 } stats)
+                    map.Players.Add(FiguresOf(id, team.Country, stats));
         map.Mvp = SimulationMod.EndOfMapMvp(null, figures.records.Cast<Il2CppSystem.Collections.Generic.IReadOnlyDictionary<string, MapRecord>>()) ?? "";
         if (!map.Players.Exists(p => p.Id == map.Mvp)) map.Mvp = map.Players.OrderByDescending(p => p.Rating).FirstOrDefault()?.Id ?? "";
         return map;

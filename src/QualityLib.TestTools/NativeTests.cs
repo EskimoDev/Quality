@@ -271,6 +271,7 @@ internal static class NativeTests
     private static IEnumerable<Wait> Buttons()
     {
         ShowButtons = true;
+        Set(Mod, "SquadPage", false); // The places of the buttons are for the game's own page.
         try
         {
             foreach (var style in new[] { MenuStyle.EM26, MenuStyle.System })

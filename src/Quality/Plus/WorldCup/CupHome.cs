@@ -38,8 +38,8 @@ internal static class CupHome
             Hooks.UnpatchSelf();
             Plugin.Logger.LogError($"National events aren't among the game's parts of Home. {e}");
         }
-        PageButtons.Add(Plugin.Id, "home", T("World Cup"), () => Near(CupEvent.WorldCup)?.Open(), () => Near(CupEvent.WorldCup) != null);
-        PageButtons.Add(Plugin.Id, "home", T("Nations Masters"), () => Near(CupEvent.Masters)?.Open(), () => Near(CupEvent.Masters) != null);
+        foreach (var ev in Enum.GetValues<CupEvent>())
+            PageButtons.Add(Plugin.Id, "home", ShortName(ev), () => Near(ev)?.Open(), () => Near(ev) != null);
         HomePanels.AddResults(Plugin.Id, () => CupLists.LatestResults().Select(Result).ToList());
 
         static void Hook(string name, string? before, string after) =>

@@ -110,6 +110,7 @@ internal static class ScoutingOnceTests
     private static IEnumerable<Wait> Open(bool on)
     {
         SkipIf(GameCheck.PartsOff.Contains("faster Scouting"), "another mod changes the same thing");
+        Set(Mod, "ScoutingPage", false); // This is about the game's own page.
         Set(Mod, Option, on);
         GamePages.Open("home");
         yield return PageReady("home", 0.5f);

@@ -228,7 +228,7 @@ internal static class AutosaveTests
 
     private static IEnumerable<Wait> MatchResult()
     {
-        // Not every clean career has a match soon, so one can be kept for this test with "baseline <slot> match".
+        // Prefer a real fixture from the match baseline or the clean career.
         var career = Directory.Exists(Path.Combine(SeparateSaves.Folder, "Baseline-match")) ? "match" : null;
         foreach (var fewer in new[] { false, true })
         {
@@ -236,7 +236,15 @@ internal static class AutosaveTests
             Set(Mod, Setting, fewer);
             for (var days = 0; days < 14 && !GlobalValues.TryGetTodayMatch(out _); days++)
                 foreach (var wait in Continue()) yield return wait;
-            SkipIf(!GlobalValues.TryGetTodayMatch(out _), "keep a career within two weeks of a match with: baseline <slot> match");
+            if (!GlobalValues.TryGetTodayMatch(out _))
+            {
+                // CheckForEvents plays the match without a preview unless the club has entered.
+                var fixture = MatchSaveTests.ScheduledMatch();
+                var cup = DataTournaments.Get(fixture.TournamentId);
+                foreach (var team in new[] { fixture.Team1Id, fixture.Team2Id })
+                    cup.Participants[team] = new TeamTournamentState { TeamId = team, IsActive = true };
+                Check(GlobalValues.TryGetTodayMatch(out var today) && today.Id == fixture.Id, "the test match isn't on today's calendar");
+            }
             yield return WriterIdle();
             var before = Writes();
             Situation.Clear();

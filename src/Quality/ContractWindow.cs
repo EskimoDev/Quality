@@ -20,10 +20,16 @@ internal sealed class ContractWindow
 
     private ContractWindow(ContractRenewals renewals) => _renewals = renewals;
 
+    private static ConfigEntry<bool> _button = null!;
+
+    /// <summary>Whether the player wants the button and it would do something now.</summary>
+    internal static bool HasButton => _button.Value && Available;
+
     internal static void Add(ConfigFile file)
     {
-        var button = file.Bind("Contracts", "ContractsButton", true, "Shows the Contracts button on Squad and Staff, and Contracts in the menu on a right-click.");
-        foreach (var page in new[] { "squad", "staffsquad" }) PageButtons.Add(Plugin.Id, page, T("Contracts"), Open, () => button.Value && Available && IsOwnTeam());
+        var button = _button = file.Bind("Contracts", "ContractsButton", true, "Shows the Contracts button on Squad and Staff, and Contracts in the menu on a right-click.");
+        PageButtons.Add(Plugin.Id, "squad", T("Contracts"), Open, () => HasButton && !SquadPage.IsShown && IsOwnTeam()); // The new Squad page has it on its Contracts tab.
+        PageButtons.Add(Plugin.Id, "staffsquad", T("Contracts"), Open, () => HasButton && IsOwnTeam());
         ModMenu.Page(Plugin.Id, "Quality").SubPage(T("Contracts"))
             .Button(T("Offer renewals to players and staff"), T("Open Contracts"), Open)
             .Toggle(T("Contracts button"), button, T("On Squad and Staff, and in the menu on a right-click on your own people. The window also opens from here."));
@@ -51,7 +57,7 @@ internal sealed class ContractWindow
         return team == null || team.Id == GlobalValues.TeamId || team.Id == GlobalValues.DataTeam?.GetAcademyTeam()?.Id;
     }
 
-    private static void Open() => Open(null);
+    internal static void Open() => Open(null);
 
     /// <param name="ticked">Id of the person to start with, or null for nobody.</param>
     private static void Open(string? ticked)

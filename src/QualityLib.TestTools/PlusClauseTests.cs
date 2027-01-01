@@ -84,13 +84,14 @@ internal static partial class PlusClauseTests
     }
 
     // Not a team of the other gender, or one that had someone of yours a short while ago. The game keeps those from buying.
-    internal static DataTeam Buyer(string except = "")
+    internal static DataTeam Buyer(string except = "", Func<DataTeam, bool>? suitable = null)
     {
         var squad = Players(20);
         var buyer = Experiments.Rivals().First(t => !t.IsAcademy && !t.IsDisbanded && t.Id != except
             && squad.All(p => MarketBook.MayJoinByGender(p, t) == MarketVerdict.Allowed && MarketBook.MayBuyBack(t, p) == MarketVerdict.Allowed)
             && MarketBook.MayAddAfterTitle(t) == MarketVerdict.Allowed && MarketBook.MayDealWhilePlaying(t.Id) == MarketVerdict.Allowed
-            && AiMarketRules.CommittedSquadSize(t, 1) <= AiMarketRules.MaxFullSquadSize);
+            && AiMarketRules.CommittedSquadSize(t, 1) <= AiMarketRules.MaxFullSquadSize
+            && (suitable == null || suitable(t)));
         buyer.TransferBudget = 100_000;
         return buyer;
     }

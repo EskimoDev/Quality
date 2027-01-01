@@ -1,8 +1,11 @@
 using System.IO;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using BepInEx;
 using BepInEx.Unity.IL2CPP;
 using QualityLib;
+
+[assembly: InternalsVisibleTo("QualityLib.TestTools")]
 
 namespace Quality;
 
@@ -39,6 +42,8 @@ public sealed class Plugin : BasePlugin
         DayAdvance.After(Id, cheats.KeepCondition);
         new PageKeys(Config).AddPage();
         new Faster(Config).AddPage();
+        StagedStickers.Attach();
+        StagedTrophies.Attach();
 
         var history = new ErsHistory(Config);
         var team = new TeamPage(Config); // After the history, so that its button comes second.
@@ -67,6 +72,10 @@ public sealed class Plugin : BasePlugin
         new StatisticsPage(Config, team).AddRow();
         new PlayerStatisticsTab(Config).AddRow();
         new TrainingPage(Config).AddRow();
+        new SquadPage(Config).AddRow();
+        new TransfersPage(Config).AddRow();
+        new ScoutingPage(Config).AddRow();
+        new TournamentsPage(Config).AddRow();
         ModMenu.Page(Id, "Quality").SubPage(T("Ratings"))
             .Header(T("World ranking"))
             .Toggle(T("Points before a match"), preview, T("Shows what a win or a loss would do to your points and place, in the window before a match."));
@@ -99,6 +108,8 @@ public sealed class Plugin : BasePlugin
         FixChoices();
         Config.ConfigReloaded += (_, _) => FixChoices();
         QualityPlus.Load(Config);
+        ClubMoveNotes.Attach();
+        Jobs.Attach(Config);
         SquadMoves.Watch(); // After everything that can move a player at the start or end of a day.
         OptionTable.Build(Config);
     }

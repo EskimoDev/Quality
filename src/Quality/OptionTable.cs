@@ -234,6 +234,15 @@ internal static class OptionTable
         Add("GI", "Maps", ordinary, Switch("MapsAuto"), Set(0, 0, 0, 1), "Automatic training");
         Add("GJ", Mark("Rule"), ordinary, Pick("MapsRule", "Selected maps", "For my picks", "Lowest maps"), Leave(), "Maps");
 
+        page = section = "Squad";
+        Add("YA", "New Squad page", ordinary, Switch("SquadPage"), Set(0, 0, 0, 1));
+        section = "Transfers";
+        Add("YB", "New Transfers page", ordinary, Switch("TransfersPage"), Set(0, 0, 0, 1));
+        section = "Scouting";
+        Add("YS", "New Scouting page", ordinary, Switch("ScoutingPage"), Set(0, 0, 0, 1));
+        (page, section) = ("Tournaments", "Tournaments page");
+        Add("YT", "New Tournaments page", ordinary, Switch("TournamentsPage"), Set(0, 0, 0, 1));
+
         page = section = "Look";
         Add("LA", "Names in the left menu", ordinary, Switch("MenuSections"), Set(0, 1, 1, 1));
 
@@ -243,12 +252,16 @@ internal static class OptionTable
         Add("QC", "Signing bonus", leftOut, Switch("SigningBonus"), Leave());
         Add("QD", "Title bonus, tier 1 win", leftOut, Switch("TitleBonus"), Leave());
         Add("QH", PlusClauses.Name, leftOut, Switch("ReleaseClauses"), Set(0, null, null, null));
+        Add("KK", PlusClauses.MarketName, leftOut, Switch("ClubsUseClauses"), Leave());
         Add("QI", PlusLoans.Name, leftOut, Switch("LoanOptions"), Set(0, null, null, null));
         Add("QE", PlusPlaces.Name, leftOut, Switch("PromisedPlaces"), Leave());
         Add("VB", CoreReminder.Name, leftOut, Switch("CoreReminder"), Leave());
         Add("QG", PlusStars.Name, leftOut, Switch("StarsChoose"), Leave());
         Add("QN", CoreBuyouts.Name, leftOut, Switch("BuyingACore"), Leave());
+        Add("VF", RosterSale.Name, leftOut, Switch("SellingTheAcademy"), Leave());
         Add("QV", PaymentPlans.Name, leftOut, Switch("PaymentPlans"), Leave());
+        Add("KP", ClubPlans.Name, leftOut, Switch("ClubPaymentPlans"), Leave());
+        Add("KX", RivalBids.Name, leftOut, Switch("RivalBids"), Leave());
         Add("QJ", "Players have a character", leftOut, Switch("QPPersonality"), Leave());
         Add("QX", "Who has one", leftOut, Switch("PersonNewOnly", "Everybody", "Only players the game creates after you switch this on"), Leave());
         Add("QL", "Some can't be won back", leftOut, Switch("PersonFirm"), Leave());
@@ -257,9 +270,18 @@ internal static class OptionTable
         Add("QP", "Starting pairs", leftOut, Switch("PersonPairs"), Leave());
         Add("QY", "Academy chances", leftOut, Switch("PersonAcademyChances"), Leave());
         Add("QS", "Rivalries", leftOut, Switch("PersonRivals"), Leave());
-        Add("QW", "Counter-Strike World Cup", leftOut, Switch("QPWorldCup"), Leave());
+        Add("QW", "CSWC", leftOut, Switch("QPWorldCup"), Leave());
         Add("QZ", "Nations Masters", leftOut, Switch("QPMasters"), Leave());
+        Add("VC", "January and May cups", leftOut, Switch("QPCups"), Leave());
         Add("VA", "Skips don't stop for my national matches", leftOut, Switch("SkipWorldCup"), Leave());
+        Add("VD", "QP Finances", leftOut, Switch("QPFinances"), Leave());
+        Add("VE", "Prize money the club keeps", leftOut, Pick("PrizeKept", "All", "Half", "A fifth"), Leave());
+
+        page = "Switch clubs";
+        section = "Jobs";
+        Add("JC", "Switch clubs", ordinary, Switch("SwitchClubs"), Leave());
+        Add("JD", "Can be sacked for bad results", ordinary, Switch("SackForResults"), Leave());
+
         All = all;
 
         void Add(string id, string name, OptionGroup group, Kind kind, long?[] sets, string prefix = "", (string, long)? under = null, bool keeps = false) =>

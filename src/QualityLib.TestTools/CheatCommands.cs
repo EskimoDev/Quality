@@ -10,6 +10,19 @@ namespace QualityLib.TestTools;
 /// <summary>Puts the game in each situation the library can override, and counts what happens. Run them with a rule on and off to compare.</summary>
 internal static class CheatCommands
 {
+    private static string Noted(DataTalkPromise promise)
+    {
+        if (promise.DataForCheck is not { } noted) return "nothing";
+        var words = new List<string>();
+        for (var i = 0; i < noted.Count; i++)
+        {
+            var word = noted[i]?.ToString();
+            var person = string.IsNullOrEmpty(word) ? null : DataPlayers.Get(word)?.Nick ?? DataStaffs.Get(word)?.Name;
+            words.Add(word == null ? "null" : $"\"{word}\"{(person == null ? "" : $" ({person})")}");
+        }
+        return string.Join(", ", words);
+    }
+
     internal static void Register()
     {
         TestCommands.Register("matches", "matches main|academy <count>: plays that many best-of-threes against random teams and counts wins. Nothing is saved.", a =>
@@ -81,11 +94,12 @@ internal static class CheatCommands
             foreach (var id in shared.MatchIdList)
                 if (MatchStorage.Get(id) is { } m && (m.Team1Id == main || m.Team2Id == main || m.Team1Id == academy || m.Team2Id == academy)) Print($"  {m.Type}: {Score(m)}{((m.Team1Id == main || m.Team2Id == main) && (m.Team1Id == academy || m.Team2Id == academy) ? " <- each other" : "")}");
         });
-        TestCommands.Register("promises", "promises [clear]: lists the promises you have made to staff and players, or forgets them.", a =>
+        TestCommands.Register("promises", "promises [clear] [text]: lists the promises you have made to staff and players and what the game noted for each, or forgets them. With text, only those about it.", a =>
         {
             foreach (var p in DataTalks.Promises.Snapshot())
             {
-                Print($"{p.Subject} to {p.Author?.Name ?? $"nobody ({p.AuthorId})"}, due {p.FinishDate.ToString("dd MMM")}, details {p.DataForCheck?.Count ?? -1}");
+                if (a.LastOrDefault() is { } text && text != "clear" && !p.Subject.ToString().Contains(text)) continue;
+                Print($"{p.Subject} to {p.Author?.Name ?? $"nobody ({p.AuthorId})"}, due {p.FinishDate.ToString("dd MMM")}, noted {Noted(p)}");
                 if (a.FirstOrDefault() == "clear") DataTalks.RemovePromise(p);
             }
         });

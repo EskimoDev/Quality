@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using HarmonyLib;
 using QualityLib;
 using TMPro;
 using UnityEngine;
@@ -16,6 +17,7 @@ namespace Quality;
 internal static class PreMatchCard
 {
     private static readonly Color Defence = Hex(0x7db4f0), Attack = Hex(0xe6b35c);
+    private const int MostNoted = 500; // The game keeps no more emails than this.
 
     /// <param name="Opponent">Null once the game has forgotten the club.</param>
     /// <param name="Maps">Those the analyst knows, best first, and then the rest of the pool.</param>
@@ -36,7 +38,7 @@ internal static class PreMatchCard
             if (entry.Value != null) stats[entry.Key] = entry.Value;
         if (stats.Count == 0) return;
         (email.Frame, email.IsBelowLetter) = (Neutral.Edge, true); // "Below is their win rate".
-        var report = Read(data, texts, stats);
+        var report = Read(email.Email, data, texts, stats);
         DrawCard(panel, (root, _) =>
         {
             DrawTop(root, report);
@@ -46,7 +48,51 @@ internal static class PreMatchCard
         });
     }
 
-    private static Report Read(MapStatsReportData data, EmailsDatabase texts, Dictionary<MapType, MapOverviewStats> stats)
+    /// <summary>
+    /// Notes the map pool of each scouting report as it is sent. The report only counts the maps the analyst doesn't know, and the game keeps no
+    /// pool or date with it that would tell later which they were.
+    /// </summary>
+    internal static void Watch()
+    {
+        try { new Harmony(Plugin.Id + ".scouting-pool").Patch(AccessTools.Method(typeof(DataEmails), nameof(DataEmails.Add)), postfix: new HarmonyMethod(typeof(PreMatchCard), nameof(Sent))); }
+        catch (Exception e) { Plugin.Logger.LogError($"The map pool of scouting reports can't be noted, probably after a game update: {e}"); }
+    }
+
+    private static void Sent(DataEmail email)
+    {
+        try
+        {
+            if (!GameEvents.IsCareerOpen || email?.Content?.TryCast<MapStatsReportContent>()?.Data is not { StatsByMap: { } byMap } data || data.HiddenMaps <= 0) return;
+            var known = new List<MapType>();
+            foreach (var entry in byMap)
+                if (entry.Value != null) known.Add(entry.Key);
+            var (key, pool, noted) = (Key(email, data, known), MapPractice.Pool.Select(m => $"{m}").ToList(), Notes.Kept.Value.ScoutedPools);
+            if (noted.Find(n => n.Email == key) is { } same)
+            {
+                // Two reports that look alike, from two pools: neither can be told apart, so neither gets names.
+                if (!same.Pool.SequenceEqual(pool)) same.Pool = new();
+                return;
+            }
+            noted.Add(new() { Email = key, Pool = pool });
+            if (noted.Count > MostNoted) noted.RemoveRange(0, noted.Count - MostNoted);
+        }
+        catch (Exception e) { Plugin.Logger.LogError($"Could not note the map pool of a scouting report: {e}"); }
+    }
+
+    /// <summary>An email has no id, so this is what stays the same about it.</summary>
+    private static string Key(DataEmail email, MapStatsReportData data, IEnumerable<MapType> known) =>
+        $"{email.Date.Ticks} {data.OpponentTeamId} {data.HiddenMaps} {string.Join(",", known.OrderBy(m => m))}";
+
+    /// <summary>The pool when the report was sent. Empty if it wasn't noted, as with older emails.</summary>
+    private static List<MapType> PoolOf(string key)
+    {
+        var pool = new List<MapType>();
+        foreach (var name in Notes.Kept.Value.ScoutedPools.Find(n => n.Email == key)?.Pool ?? new())
+            if (Enum.TryParse<MapType>(name, out var map)) pool.Add(map);
+        return pool;
+    }
+
+    private static Report Read(DataEmail email, MapStatsReportData data, EmailsDatabase texts, Dictionary<MapType, MapOverviewStats> stats)
     {
         var (pick, ban) = (ReportEmails.FirstPick(data), ReportEmails.FirstBan(data));
         var known = stats.Select(s => Step(s.Key, s.Value)).OrderByDescending(m => m.Played > 0).ThenByDescending(m => m.Rate).ThenByDescending(m => m.Played).ThenBy(m => m.Map).ToList();
@@ -60,9 +106,10 @@ internal static class PreMatchCard
             if (best == worst) (best, worst) = (null, null);
         }
         var maps = known.Select(m => m with { Marks = MarksOf(m.Map) }).ToList();
-        // The report only counts the maps the analyst doesn't know. Which they are is certain only while the pool is still the same.
-        var rest = MapPractice.Pool.Where(m => !stats.ContainsKey(m)).ToList();
-        if (rest.Count == data.HiddenMaps && stats.Keys.All(MapPractice.IsInPool))
+        // The report only counts the maps the analyst doesn't know. Which they are is certain only with the pool it was made from.
+        var pool = PoolOf(Key(email, data, stats.Keys));
+        var rest = pool.Where(m => !stats.ContainsKey(m)).ToList();
+        if (rest.Count == data.HiddenMaps && stats.Keys.All(pool.Contains))
             maps.AddRange(rest.Select(m => new MapStep(m, false, 0, 0, 0, Steel, MarksOf(m), T("Not scouted"))));
         var opponent = data.KnowsOpponent && !string.IsNullOrEmpty(data.OpponentTeamId) ? DataTeams.Get(data.OpponentTeamId) : null;
         return new(data, texts, opponent, maps, stats, pick, ban, best, worst);

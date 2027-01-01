@@ -26,7 +26,9 @@ internal sealed record CareerRecord(string Player, string Nick, string Name, int
 {
     internal IEnumerable<CareerWin> Titles => Wins.Where(w => w.IsTitle);
     internal int Majors => Titles.Count(w => w.Tier == TournamentType.Major);
-    internal int MvpAwards => Wins.Count(w => w.Mvp);
+    /// <summary>International titles up to the last day. They are looked up each time, so an older email has them too.</summary>
+    internal IReadOnlyList<CupWin> Cups { get; init; } = Array.Empty<CupWin>();
+    internal int MvpAwards => Wins.Count(w => w.Mvp) + Cups.Count(c => c.Mvp);
     internal IEnumerable<CareerWin> WonIn(int year) => Wins.Where(w => w.Year == year);
 
     /// <summary>The move with the highest fee, or null if none is known. Loans don't count.</summary>

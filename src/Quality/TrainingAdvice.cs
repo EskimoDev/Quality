@@ -83,7 +83,7 @@ internal static class TrainingAdvice
         if (GlobalValues.DataTeam == null) return found;
         var words = TrainingAuto.Forecast.Value == ForecastStyle.Words;
         var players = Players.ToList();
-        var away = players.Select(p => (Player: p, Absence: Training.AbsenceOf(p))).Where(p => p.Absence != null).ToList();
+        var away = players.Select(p => (Player: p, Absence: CupLeave.AbsenceOf(p))).Where(p => p.Absence != null).ToList();
         var gone = away.Select(p => p.Player.Id).ToHashSet();
         var information = away.Select(p => new Advice(AdviceKind.PlayerAway, p.Player, null, None, None, None, 0, 0, p.Absence)).ToList();
         foreach (var auto in TrainingAuto.Trainers)
@@ -107,7 +107,7 @@ internal static class TrainingAdvice
     }
 
     /// <summary>What there is to recommend for one player now, at most one for each trainer. Empty while the player is away.</summary>
-    internal static List<Advice> Of(DataPlayer player) => Training.AbsenceOf(player) != null ? new() : Of(player, Working().ToList());
+    internal static List<Advice> Of(DataPlayer player) => CupLeave.AbsenceOf(player) != null ? new() : Of(player, Working().ToList());
 
     private static List<Advice> Of(DataPlayer player, IReadOnlyList<(DataStaff Staff, StaffRole Role)> trainers)
     {
@@ -210,7 +210,7 @@ internal static class TrainingAdvice
     /// <summary>Whether there would be a recommendation if the player hadn't waved it away.</summary>
     internal static bool IsWaved(DataPlayer player, DataStaff trainer, StaffRole role)
     {
-        if (!Kept.Waved.TryGetValue(KeyOf(player, role), out var situation) || Training.AbsenceOf(player) != null) return false;
+        if (!Kept.Waved.TryGetValue(KeyOf(player, role), out var situation) || CupLeave.AbsenceOf(player) != null) return false;
         var now = Training.PlanFor(player, trainer);
         var plan = BestPlan(player, role, now);
         return plan.Except(now).Any() && situation == Situation(player, now, plan);
@@ -254,7 +254,7 @@ internal static class TrainingAdvice
         foreach (var player in Players)
         {
             ours.Add(player.Id);
-            if (Training.AbsenceOf(player) == null) Kept.Waved.Remove($"{player.Id} away");
+            if (CupLeave.AbsenceOf(player) == null) Kept.Waved.Remove($"{player.Id} away");
             var role = $"{RatingEngine.ResolveRole(player)}";
             if (!Kept.Roles.TryGetValue(player.Id, out var note)) Kept.Roles[player.Id] = new() { Role = role };
             else if (note.Role != role) (note.Role, note.Since) = (role, today);

@@ -46,6 +46,8 @@ internal sealed partial class ContractPage
     private readonly ModPage _page;
     private readonly List<Redrawn> _redrawn = new();
     private ContractForm? _form;
+    private RivalBids.Contest? _improving;
+    private bool _fill;
     private DataPlayer _player = null!;
     private PlusContracts.Terms _terms = new();
     private (OfferWindow.Card Scout, OfferWindow.Card Lawyer) _seen;
@@ -78,9 +80,12 @@ internal sealed partial class ContractPage
         if (_form != form || _isPlus != PlusContracts.IsActive)
         {
             (_form, _player, _isPlus) = (form, player, PlusContracts.IsActive);
+            _improving = RivalBids.Editing(player);
+            _fill = _improving != null;
             OpenTalks(form);
+            if (_improving?.Answer.Terms.Reference is > 0 and var first) _reference = first;
             // An answer keeps the terms of the last offer, and a renewal starts with those in use.
-            _terms = ((form.Offer != null ? PlusContracts.OpenTerms(form.Offer.Offer) : IsMine ? PlusContracts.For(player) : null)?.Copy()) ?? new();
+            _terms = (_improving?.Answer.Terms ?? (form.Offer != null ? PlusContracts.OpenTerms(form.Offer.Offer) : IsMine ? PlusContracts.For(player) : null))?.Copy() ?? new();
             // Without a promise from before, the page starts with the place they expect.
             if (_terms.Promise.Place is not (PlusPlace.Starter or PlusPlace.Rotation))
                 _terms.Promise = new(PlusCharacter.Expects(player) == PlusPlace.Starter ? PlusPlace.Starter : PlusPlace.Rotation);
@@ -107,6 +112,15 @@ internal sealed partial class ContractPage
         if (_form is not { IsOpen: true } form || _isPlus != PlusContracts.IsActive)
         {
             if (_form != null || ContractPages.For(_page) != null) _page.Refresh();
+            return true;
+        }
+        if (_fill && _improving is { } bid && form.Ready)
+        {
+            _fill = false;
+            form.Academy = false;
+            form.Wage = bid.Us.Wage.ToString();
+            form.Months = bid.Us.Months.ToString();
+            _page.Refresh();
             return true;
         }
         if (Time.frameCount % 5 != 0 || !form.Ready || Input.GetMouseButton(0) || Input.GetMouseButtonUp(0)) return true; // A button that is drawn again while it is pressed loses the click.
@@ -186,7 +200,7 @@ internal sealed partial class ContractPage
             }
             else Fact(into, T("Your last offer"), T($"${offer.Wage:N0} a month"), Pad, ref y, Room);
         }
-        if (PlusClauses.Decision(_player) is { } decision) Fact(into, T("Decision"), T($"{decision:d MMMM yyyy}"), Pad, ref y, Room);
+        if ((_improving?.Until ?? PlusClauses.Decision(_player)) is { } decision) Fact(into, T("Decision"), T($"{decision:d MMMM yyyy}"), Pad, ref y, Room);
         else Fact(into, T("Starts"), T($"{form.StartDate:d MMMM yyyy}"), Pad, ref y, Room);
         y += 8f;
 
@@ -197,7 +211,7 @@ internal sealed partial class ContractPage
             OneLine(into, T($"{form.MinMonths} to {form.MaxMonths}"), 14f, Muted, Pad + Names + FieldWide + 30f, y - Step, Room - Names - FieldWide - 30f, Field, least: Least);
         }
         else Fact(into, T("Loan"), T($"{form.Months} months"), Pad, ref y, Room);
-        if (form.CanChooseDestination)
+        if (form.CanChooseDestination && _improving == null)
         {
             OneLine(into, T("Joins"), 15f, Muted, Pad, y, Names, Field, least: Least);
             SmallList(into, new[] { T("Main team"), T("Academy") }, form.Academy ? 1 : 0, i => { form.Academy = i == 1; Redraw(); }, Pad + Names, y, FieldWide + 14f, Field).Rect.name = "Contract destination";
@@ -269,7 +283,7 @@ internal sealed partial class ContractPage
                 OneLine(area, term.About(term.In(_terms).Amount), 14f, Muted, Pad + Names, at + Field, Room - Names, 20f, least: Least);
             }
             DrawCard(area, StaffRole.Scout, form.Scout, cards);
-            if (form.Lawyer is var lawyer && (lawyer.Summary + lawyer.Advice + lawyer.NoStaff).Length > 0) DrawCard(area, StaffRole.Lawyer, lawyer, cards + Card + 8f);
+            if (_improving == null && form.Lawyer is var lawyer && (lawyer.Summary + lawyer.Advice + lawyer.NoStaff).Length > 0) DrawCard(area, StaffRole.Lawyer, lawyer, cards + Card + 8f);
             if (Problem(form) is { Length: > 0 } problem) Lines(area, problem, 15f, Mid, Pad, 868f, Room, 42f);
         }));
 
@@ -448,6 +462,15 @@ internal sealed partial class ContractPage
             return;
         }
         var (terms, before, last) = (Now(form, sending: true), LessBefore(form), form.IsAfterTransfer && !form.IsLoan ? null : form.Offer?.Offer.Id);
+        if (_improving is { } bid)
+        {
+            if (!_fill && RivalBids.Improve(bid, _player, Deal.ReadSum(form.Wage) ?? 0, MonthsOf(form), terms))
+            {
+                form.Dispose();
+                MainWindows._instance.GoBack();
+            }
+            return;
+        }
         if (form.Send(Share(terms, MonthsOf(form)), before) is { } sent)
         {
             if (terms.Reference > 0 && PlusPlaces.ShareOf(terms.Promise.Place) > 0) PersonCharacter.Learn(_player.Id, PersonTrait.Word);
@@ -541,7 +564,7 @@ internal sealed partial class ContractPage
             Lines(into, T($"The signing bonus stays with {_player.Nick}, even if you sell."), 15f, Ink, Pad, y, SideRoom, 28f);
             y += 28f;
         }
-        Lines(into, PlusClauses.Advice(_player) ?? T("The answer comes by email, in the next days."), 15f, Muted, Pad, y, SideRoom, 48f);
+        if (_improving == null) Lines(into, PlusClauses.Advice(_player) ?? T("The answer comes by email, in the next days."), 15f, Muted, Pad, y, SideRoom, 48f);
 
         // What the player thinks of the place, and what the promise means.
         static void DrawPlace(RectTransform into, PlusContracts.Terms terms, int wage, int months, ref float y)

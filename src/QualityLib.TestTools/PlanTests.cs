@@ -790,13 +790,15 @@ internal static partial class PlanTests
             Book(month.AddMonths(-back), FinanceType.TRANSFER, 5_000_000);
         }
         Book(month, FinanceType.SPONSOR, 9_000_000); // This month isn't over.
+        Book(month.AddMonths(-1), FinanceType.SPONSOR, 3_000_000, "Test [QP:advance:1]"); // Neither of these comes every month.
+        Book(month.AddMonths(-1), FinanceType.SPONSOR, 3_000_000, "Test [QP:audience:2026]");
         Same<object?>(900_000, Ask("PaymentPlans", "Income"), "the regular income");
 
         var wages = UserEventEngine.GetFirstTeamPayroll(GlobalValues.DataTeam).Snapshot().Sum(p => (long)(p.Contract?.Salary ?? 0));
         Same<object?>(wages, Ask("PaymentPlans", "Wages"), "the monthly wages");
         yield break;
 
-        void Book(DateTime day, FinanceType type, int sum) =>
-            books.Add(new DataTransaction { Date = new(day.Ticks), TypeTransaction = type, Amount = sum, Description = "Test" });
+        void Book(DateTime day, FinanceType type, int sum, string text = "Test") =>
+            books.Add(new DataTransaction { Date = new(day.Ticks), TypeTransaction = type, Amount = sum, Description = text });
     }
 }

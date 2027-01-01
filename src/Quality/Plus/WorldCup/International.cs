@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using QualityLib;
 using TMPro;
@@ -10,113 +9,175 @@ using static Quality.TrainingPage;
 
 namespace Quality;
 
-/// <summary>The start page for national events. The event tabs have their own entry in the game's page history.</summary>
+/// <summary>The start page for national events, with everything that is about more than one of them. Each event has its own page, see <see cref="CupPage"/>.</summary>
 internal static class International
 {
-    private const float Left = 38f, Right = 818f, Width = 760f;
+    internal enum IntlTab { Overview, Events, Ranking, History }
+
+    private const float Right = 780f, Width = 760f, Panels = 106f, High = 402f;
     private const string Name = "international";
     private static ModPage _page = null!;
+    private static IntlTab _tab; // It stays when the player comes back with the arrows.
+
+    /// <summary>The page itself, for the event pages to keep its button on the left lit.</summary>
+    internal static ModPage Page => _page;
 
     internal static void Attach()
     {
         _page = ModPages.Add(Plugin.Id, Name, _ => T("International"), Draw,
             button: T("International"), icon: MenuIcon(), after: "tournaments", isShown: () => WorldCup.Book != null);
         _page.Canvas = new Vector2(1617f, 980f);
+        GameEvents.CareerOpened += () => _tab = IntlTab.Overview;
     }
 
     private static string? MenuIcon() => "international.png";
 
     internal static void Refresh() => _page.Refresh();
 
-    internal static void Open()
+    /// <summary>Where the links on Home, on Tournaments and in the letters lead.</summary>
+    internal static void Open() => Open(IntlTab.Overview);
+
+    internal static void Open(IntlTab tab)
     {
-        if (GamePages.Current != $"{Plugin.Id}.{Name}" && CalendarController.Instance is not { IsDayInProgress: true }) _page.Open();
+        if (CalendarController.Instance is { IsDayInProgress: true }) return;
+        _tab = tab;
+        if (GamePages.Current == $"{Plugin.Id}.{Name}") Refresh();
+        else _page.Open();
     }
 
     private static void Draw(ModPage page, Panel panel)
     {
         if (WorldCup.Book is not { } book)
         {
-            panel.Note(T("There is no World Cup in this career now. You can switch it on in the settings of Quality Plus."));
+            panel.Note(T("There is no CSWC in this career now. You can switch it on in the settings of Quality Plus."));
             return;
         }
-
         panel.Box(980f, box =>
         {
-            var cup = WorldCup.Current;
-            var events = new List<CupListed> { EventOf(CupEvent.WorldCup) };
-            if (WorldCup.Masters.Value) events.Add(EventOf(CupEvent.Masters));
-            var next = events.OrderBy(e => e.First).First();
-            var ranked = CupRanking.Ranked(book, cup?.Lock ?? WorldCup.Today);
-            if (cup is { Coach.Length: > 0 })
+            var names = new[] { T("Overview"), T("Events"), T("Ranking"), T("History") }; // As in IntlTab.
+            NativeUi.Tabs(box, names, (int)_tab, at =>
             {
-                Match(box, cup, country => ranked.FindIndex(r => r.Team.Country == country) + 1);
-                Squad(box, cup);
-            }
-            else
+                _tab = (IntlTab)at;
+                Refresh();
+            }).Place(38f, 8f);
+            var into = Fill(box, Color.clear, 38f, 60f, PageWide, PageHigh).Rect;
+            into.name = $"International {_tab}";
+            var coach = WorldCup.Coach == "" ? T("You coach no country") : $"{Tag(Good)}{T($"You coach {NameOf(WorldCup.Coach)}")}</color>";
+            switch (_tab)
             {
-                Field(box, book, next);
-                Job(box, cup, next);
+                case IntlTab.Events:
+                    Head(into, T("National events"), coach);
+                    CupPanels.Draw(into, book);
+                    break;
+                case IntlTab.Ranking:
+                    Head(into, T("International ranking"), $"{T("Invitations as the ranking stands today")}     /     {coach}");
+                    CupRanking.DrawTable(PanelAt(into, 0f, 76f, PageWide, 832f), book);
+                    break;
+                case IntlTab.History:
+                    Head(into, T("International history"), coach);
+                    CupRanking.DrawHistory(into, book);
+                    break;
+                default:
+                    Head(into, WorldCup.Coach == "" ? T("National teams") : T("Your national team"), coach);
+                    Overview(into, book);
+                    break;
             }
-            // Keep the most recent champions in view while the other event is being prepared.
-            var last = book.History.FindLast(h => h.End == CupEnd.Finished);
-            if (last != null && last.Event != next.Event && events.Count == 2)
-                events[events.FindIndex(e => e.Event == last.Event)] = CupLists.Listed(last);
-            Events(box, events);
-            Ranking(box, book, ranked, cup?.Event ?? CupEvent.WorldCup);
-
-            CupListed EventOf(CupEvent ev) => Now(ev) is { } current ? CupLists.Listed(current) : CupLists.Coming(ev);
         });
     }
 
-    private static void Heading(Transform box, float x, float y, string title, string detail = "", Action? open = null)
+    private static void Overview(Transform into, CupBook book)
     {
-        var start = TrainingPage.Title(box, title, x, y, Width) + 16f;
+        var cup = WorldCup.Current is { Coach.Length: > 0 } now ? now : WorldCup.Coming is { Coach.Length: > 0 } coming ? coming : null;
+        var offer = WorldCup.Coming is { Job: CupJob.Offered } open && WorldCup.Today < open.Lock ? open : null;
+        var asked = offer?.Provisional.Find(t => t.Country == offer.Offer);
+        if (cup != null)
+        {
+            Match(into, cup);
+            // A country can ask for the January Cup while the player coaches at the CSWC before it.
+            if (offer != null && asked != null) Job(into, offer, asked, Right);
+            else Squad(into, cup, cup.Coach);
+        }
+        else if (offer != null && asked != null)
+        {
+            Job(into, offer, asked, 0f);
+            Squad(into, offer, offer.Offer);
+        }
+        else NextEvent(into, book);
+        Coming(into, book);
+    }
+
+    private static void Heading(Transform into, float x, float y, string title, string detail = "", Action? open = null)
+    {
+        var start = TrainingPage.Title(into, title, x, y, Width) + 16f;
         if (detail == "") return;
-        var link = OneLine(box, detail, 17f, Soft, start, y, x + Width - start, 38f, TextAlignmentOptions.MidlineRight, least: Least);
+        var link = OneLine(into, detail, 17f, Soft, start, y, x + Width - start, 38f, TextAlignmentOptions.MidlineRight, least: Least);
         if (open != null) link.Clickable(open);
     }
 
-    private static void Title(Transform panel, string name, string detail)
-    {
-        OneLine(panel, name, 34f, White, 20f, 6f, 720f, 58f, bold: true);
-        OneLine(panel, detail, 18f, Soft, 20f, 60f, 720f, 40f, least: Least);
-    }
+    // The player's next match
 
-    private static void Match(Transform box, CupEdition cup, Func<string, int> rank)
+    private static void Match(Transform into, CupEdition cup)
     {
-        var panel = PanelAt(box, Left, 46f, Width, 402f);
+        Heading(into, 0f, 68f, T("Next match"));
+        var panel = PanelAt(into, 0f, Panels, Width, High);
+        CupLists.Logo(Fill(panel, Color.clear, 22f, 18f, 130f, 100f).Rect, cup.Event);
         var game = CupMatchDay.Next(cup);
         var date = game == null ? cup.Lock : cup.DateOf(game.Value.Day);
-        Heading(box, Left, 6f, T("Next match"), game == null ? "" : date == WorldCup.Today ? T("Today") : T($"{date:d MMMM}"));
-        Title(panel, EventName(cup.Event), game is { } g ? CupMatchDay.Fixture(cup, g.Day, g.Us) : CupMatchDay.Waiting(cup));
-        OneLine(panel, T($"Target: {CupMail.Goal(cup.Goal)}."), 18f, Soft, 22f, 258f, 520f, 44f, least: Least);
-        OneLine(panel, T("Match day"), 17f, LinkBlue, 550f, 258f, 186f, 44f, TextAlignmentOptions.MidlineRight)
+        var isToday = game != null && date == WorldCup.Today;
+        // On the day itself its buttons are at the bottom.
+        var low = isToday ? 270f : 338f;
+        OneLine(panel, T($"Target: {CupMail.Goal(cup.Goal)}."), 18f, Soft, 22f, low, 520f, 44f, least: Least);
+        OneLine(panel, T("Match day"), 18f, LinkBlue, 550f, low, 186f, 44f, TextAlignmentOptions.MidlineRight, least: Least)
             .Clickable(() => OpenCup(cup, CupTab.MatchDay)).Rect.name = "International plan";
-        if (game is not { } match) return;
-        Side(match.Us, 44f, true);
-        OneLine(panel, T("vs"), 21f, Soft, 350f, 128f, 60f, 80f, TextAlignmentOptions.Midline);
-        Side(match.Them, 470f, false);
-        CupMatchDay.MatchButtons(panel, cup, date, 68f, 328f, 24f);
+        if (game is not { } match)
+        {
+            OneLine(panel, EventName(cup.Event), 28f, White, 174f, 28f, 566f, 48f, bold: true, least: Least);
+            OneLine(panel, CupNext.Days(cup.Event, cup.Year, cup), 18f, Soft, 174f, 72f, 566f, 36f, least: Least);
+            Lines(panel, CupMatchDay.Waiting(cup), 20f, White, 22f, 150f, 716f, 90f);
+            return;
+        }
+        OneLine(panel, CupOverview.StageOf(cup, new CupSeries { Day = match.Day, One = match.Us.Country }), 28f, White, 174f, 28f, 566f, 48f, bold: true, least: Least);
+        var length = cup.OneMap(match.Day) ? T("One map") : T("Best of three");
+        OneLine(panel, T($"{date:d MMMM yyyy}     /     {length}"), 18f, Soft, 174f, 72f, 566f, 36f, least: Least);
+        Side(match.Us, 60f, true);
+        OneLine(panel, T("vs"), 20f, Soft, 352f, 150f, 56f, 64f, TextAlignmentOptions.Midline);
+        Side(match.Them, 440f, false);
+        if (isToday) CupMatchDay.MatchButtons(panel, cup, date, 68f, 328f, 24f);
 
         void Side(CupTeam team, float x, bool ours)
         {
-            CountryAt(panel, team, x, 128f, 274f, 80f, ours, 36f);
-            var place = rank(team.Country);
-            if (place > 0) OneLine(panel, T($"World ranking {place}"), 17f, Soft, x, 206f, 274f, 32f);
+            CountryAt(panel, team, x, 150f, 290f, 64f, ours, 28f);
+            OneLine(panel, Before(cup, team), 18f, Soft, x, 212f, 290f, 36f, least: Least);
         }
     }
 
-    private static void Squad(Transform box, CupEdition cup)
+    /// <summary>How a country's last match at the event ended. Before its first one, its seed.</summary>
+    private static string Before(CupEdition cup, CupTeam team)
     {
-        Heading(box, Right, 6f, T("Your squad"), T("Open squad"), () => OpenCup(cup, CupTab.Squad, cup.Coach));
-        var panel = PanelAt(box, Right, 46f, Width, 402f);
-        var team = (cup.Open ? Countries(cup.Keep, cup.Event) : cup.Field).Find(t => t.Country == cup.Coach)
-            ?? cup.Provisional.Find(t => t.Country == cup.Coach);
+        if (cup.Results.LastOrDefault(m => m.Has(team.Country)) is not { } last) return T($"Seed {team.Seed}");
+        var other = NameOf(last.One == team.Country ? last.Two : last.One);
+        if (last.IsWalkover) return last.Winner == team.Country ? T($"No match against {other}, went through") : T($"No match against {other}");
+        var score = CupOverview.ScoreOf(last, team.Country);
+        return last.Winner == team.Country ? T($"Beat {other} {score}") : T($"Lost to {other} {score}");
+    }
+
+    /// <param name="country">The one the player coaches, or that asks them to.</param>
+    private static void Squad(Transform into, CupEdition cup, string country)
+    {
+        var ours = cup.Coach == country;
+        Heading(into, Right, 68f, ours ? T("Your squad") : T("Provisional squad"), T("Open squad"), () => OpenCup(cup, CupTab.Squad, country));
+        var panel = PanelAt(into, Right, Panels, Width, High);
+        var team = (cup.Open ? Countries(cup.Keep, cup.Event) : cup.Field).Find(t => t.Country == country)
+            ?? cup.Provisional.Find(t => t.Country == country);
         if (team == null) return;
-        CountryAt(panel, team, 20f, 0f, 720f, 64f, true, 26f);
+        var plays = cup.Open ? team.Five.ToList() : CupSquads.Playing(cup, team);
+        var bench = string.Join(", ", team.Substitutes.Where(p => !plays.Contains(p)).Select(p => NickOf(p.Id)));
+        var note = CupMatchDay.WhoPlays(cup, team);
+        CountryAt(panel, team, 20f, 0f, bench + note == "" ? 720f : 340f, 64f, ours, 26f);
+        if (bench != "") OneLine(panel, T($"Substitutes: {bench}"), 17f, Soft, 370f, note == "" ? 0f : 2f, 370f, note == "" ? 64f : 28f, TextAlignmentOptions.MidlineRight, least: Least).Rect.name = "International substitutes";
+        if (note != "") OneLine(panel, note, 16f, Orange, 370f, bench == "" ? 0f : 32f, 370f, bench == "" ? 64f : 28f, TextAlignmentOptions.MidlineRight, least: Least).Rect.name = "Cup who plays";
         var i = 0;
-        foreach (var player in team.Five)
+        foreach (var player in plays)
         {
             var line = RowAt(panel, i, 66f + i * 65f, Width, 65f);
             line.name = "International starter";
@@ -125,115 +186,55 @@ internal static class International
         }
     }
 
-    private static void Field(Transform box, CupBook book, CupListed next)
+    // Without a country
+
+    private static void Job(Transform into, CupEdition cup, CupTeam team, float x)
     {
-        var (ev, cup) = (next.Event, next.Cup);
-        var masters = ev == CupEvent.Masters;
-        Heading(box, Left, 6f, next.IsOn(WorldCup.Today) ? T("National event") : T("Next national event"),
-            next.HasDates ? CupLists.When(next, WorldCup.Today) : T("The dates are set on 1 November."));
-        var panel = PanelAt(box, Left, 46f, Width, 402f);
-        Title(panel, next.Name, CupOverview.Dates(ev, next.Year, cup));
-        OneLine(panel, T("Who takes part"), 19f, White, 20f, 116f, 260f, 44f, bold: true)
-            .Clickable(() => CupPage.Open(ev, next.Year, CupTab.Road, null));
-        OneLine(panel, masters ? T("8 countries, by world ranking") : T("The 16 strongest fives"), 17f, Soft, 286f, 116f, 454f, 44f, TextAlignmentOptions.MidlineRight);
-        var field = cup is { Open: false } ? cup.Field.OrderBy(t => t.Seed).ToList()
-            : book.Seeds(Countries("", ev), ev, RankedOn(ev));
-        var width = masters ? 374f : 187f;
-        for (var i = 0; i < field.Count; i++)
-        {
-            var team = field[i];
-            var cell = Fill(panel, Color.clear, 6f + i / 4 * width, 178f + i % 4 * 43f, width, 43f);
-            var line = RowAt(cell.Rect, i % 4, 0f, width, 43f, () => CupPage.Open(ev, next.Year, CupTab.Squad, team.Country));
-            line.name = "International entrant";
-            CountryAt(line, team, 10f, 0f, width - 16f, 43f, size: 18f);
-        }
-        if (field.Count == 0) OneLine(panel, T("No country can field five players."), 19f, Soft, 20f, 178f, 720f, 43f);
-        if (cup is not { Open: false }) OneLine(panel, T("As of today"), 16f, Soft, 20f, 352f, 720f, 36f, TextAlignmentOptions.MidlineRight);
+        Heading(into, x, 68f, T("Job offer"));
+        var panel = PanelAt(into, x, Panels, Width, High);
+        var name = NameOf(cup.Offer);
+        NativeUi.Flag(panel, FlagOf(team)).Place(22f, 14f, 120f, 120f);
+        OneLine(panel, CupMail.Sender(cup), 28f, White, 166f, 18f, 574f, 58f, bold: true, least: Least);
+        OneLine(panel, CupMail.Subject(cup, name), 17f, LinkBlue, 166f, 74f, 574f, 38f, bold: true, least: Least);
+        Lines(panel, CupMail.Invitation(cup, team, name), 17f, White, 22f, 144f, 716f, 162f);
+        CupMatchDay.ReplyButtons(panel, cup, 24f, 328f, 190f, 26f);
     }
 
-    private static void Job(Transform box, CupEdition? cup, CupListed next)
+    /// <summary>The event that is on or comes next, and its countries.</summary>
+    private static void NextEvent(Transform into, CupBook book)
     {
-        Heading(box, Right, 6f, T("You coach no country"), T("Offers arrive by mail before an event"));
-        var panel = PanelAt(box, Right, 46f, Width, 402f);
-        if (cup is { Open: true, Job: CupJob.Offered } && WorldCup.Today < cup.Lock
-            && cup.Provisional.Find(t => t.Country == cup.Offer) is { } team)
-        {
-            var name = NameOf(cup.Offer);
-            NativeUi.Flag(panel, FlagOf(team)).Place(22f, 14f, 120f, 120f);
-            OneLine(panel, T($"{name} Esports Federation"), 29f, White, 166f, 18f, 574f, 58f, bold: true, least: Least);
-            OneLine(panel, CupMail.Subject(cup, name), 17f, LinkBlue, 166f, 74f, 574f, 38f, bold: true, least: Least);
-            Lines(panel, CupMail.Invitation(cup, team, name), 17f, White, 22f, 144f, 716f, 162f);
-            CupMatchDay.ReplyButtons(panel, cup, 24f, 328f, 190f, 26f);
-            return;
-        }
-        Title(panel, T("National teams"), cup?.Job == CupJob.Declined ? T("Offer declined.") : T("You have no national match coming up."));
-        Lines(panel, WorldCup.Masters.Value
-            ? T("Federations can invite you in November for the Nations Masters and in December before a World Cup. You keep your club job.")
-            : T("A federation can invite you in December before a World Cup. You keep your club job."), 20f, White, 22f, 110f, 716f, 140f);
-        NativeUi.Button(panel, next.Name, () => CupPage.Open(next.Event, next.Year, CupTab.Overview, null), ButtonColor.Cyan).Place(22f, 328f, 360f);
+        var next = CupPanels.Next(book);
+        Heading(into, 0f, 68f, next.IsOn(WorldCup.Today) ? T("National event") : T("Next national event"),
+            WorldCup.Coming is { Job: CupJob.Declined } ? T("Offer declined.") : T("Offers arrive by mail before an event"));
+        CupPanels.Panel(into, book, next, 0f, Panels, Width, 398f);
+        var isLocked = next.Cup is { Open: false };
+        Heading(into, Right, 68f, T("Who takes part"), isLocked ? "" : T("As of today"));
+        var panel = PanelAt(into, Right, Panels, Width, High);
+        var coming = isLocked ? null : CupNext.Of(book, next.Event);
+        CupPanels.Names(panel, coming?.Placed ?? next.Cup!.Entrants().OrderBy(t => t.Seed).ToList(), coming?.Free ?? 0, 8f, Width, High - 18f,
+            team => CupPage.Open(next.Event, next.Year, CupTab.Squad, team.Country));
     }
 
-    private static void Events(Transform box, List<CupListed> events)
+    private static void Coming(Transform into, CupBook book)
     {
-        Heading(box, Left, 456f, T("National events"));
-        var panel = PanelAt(box, Left, 498f, Width, 466f);
-        var y = 0f;
-        foreach (var one in events)
+        const float row = 50f;
+        Heading(into, 0f, 530f, T("What comes next"));
+        var panel = PanelAt(into, 0f, 568f, PageWide, 318f);
+        ColumnAt(panel, T("Date"), 18f, 300f, 48f);
+        ColumnAt(panel, T("Event"), 332f, 250f, 48f);
+        ColumnAt(panel, T("Stage"), 592f, 250f, 48f);
+        ColumnAt(panel, WorldCup.Coach == "" ? T("Who gets in") : T("For you"), 852f, 640f, 48f);
+        var steps = CupStep.All(book);
+        var list = CupRoad.ListIn(panel, PageWide, 52f, 5f * row + 4f, steps.Count * row);
+        for (var i = 0; i < steps.Count; i++)
         {
-            var masters = one.Event == CupEvent.Masters;
-            var over = one.IsOver(WorldCup.Today);
-            var on = one.IsOn(WorldCup.Today);
-            var status = over ? T("Finished") : on ? T("Running") : T("Upcoming");
-            var dates = one.HasDates ? T($"{one.First:dd.MM.yyyy} - {one.Last:dd.MM.yyyy}") : T($"Nov/Dec {one.Year}");
-            CupLists.Logo(Fill(panel, Color.clear, 20f, y + 24f, 130f, 100f).Rect, one.Event);
-            OneLine(panel, dates, 16f, Soft, 174f, y + 20f, 408f, 34f);
-            OneLine(panel, one.Name, 26f, White, 174f, y + 46f, 408f, 48f, bold: true, least: Least);
-            OneLine(panel, masters ? T("8 countries   /   Every year") : T("16 countries   /   Every two years"),
-                16f, Soft, 174f, y + 92f, 408f, 34f);
-            Fill(panel, Line, 592f, y + 22f, 152f, 2f);
-            Tmp(OneLine(panel, status, 17f, over ? Orange : on ? Good : Soft, 592f, y + 24f, 152f, 38f, TextAlignmentOptions.Midline)).fontStyle |= FontStyles.UpperCase;
-            Fill(panel, Line, 592f, y + 62f, 152f, 2f);
-            NativeUi.Button(panel, T("Details"), () => CupPage.Open(one.Event, one.Year, CupTab.Overview, null), ButtonColor.Cyan)
-                .Place(596f, y + 80f, 144f).Rect.name = $"International {one.Event}";
-            y += 144f;
+            var step = steps[i];
+            var line = RowAt(list, i, i * row, PageWide - 20f, row, () => CupPage.Open(step.Event, step.Year, CupTab.Overview, null));
+            line.name = "International next";
+            OneLine(line, step.Date, 18f, Soft, 18f, 0f, 304f, row, least: Least);
+            OneLine(line, EventName(step.Event), 18f, White, 332f, 0f, 250f, row, bold: true, least: Least);
+            OneLine(line, step.Stage, 18f, White, 592f, 0f, 250f, row, least: Least);
+            OneLine(line, step.Words, 18f, step.Faded ? Soft : White, 852f, 0f, 650f, row, least: Least);
         }
-    }
-
-    private static void Ranking(Transform box, CupBook book, List<(CupTeam Team, int Points)> ranked, CupEvent ev)
-    {
-        Heading(box, Right, 456f, T("World ranking"), T("Open full ranking"), () => CupPage.Open(ev, null, CupTab.Ranking, null));
-        var panel = PanelAt(box, Right, 498f, Width, 340f);
-        ColumnAt(panel, T("Pos."), 18f, 64f, 32f);
-        ColumnAt(panel, T("Country"), 104f, 286f, 32f);
-        ColumnAt(panel, T("Points"), 390f, 104f, 32f, true);
-        ColumnAt(panel, T("Last World Cup"), 500f, 240f, 32f);
-        var past = book.History.Where(h => !h.IsMasters && h.End == CupEnd.Finished).ToList();
-        var last = past.LastOrDefault();
-        var ours = ranked.FindIndex(r => r.Team.Country == WorldCup.Current?.Coach);
-        for (var i = 0; i < Math.Min(7, ranked.Count); i++)
-        {
-            var index = i == 6 && ours > i ? ours : i;
-            var (team, points) = ranked[index];
-            var line = RowAt(panel, i, 35f + i * 43f, Width, 43f, () => CupPage.Open(ev, null, CupTab.Squad, team.Country));
-            line.name = "International rank";
-            OneLine(line, $"{index + 1}", 19f, Soft, 18f, 0f, 64f, 43f);
-            CountryAt(line, team, 104f, 0f, 280f, 43f, index == ours);
-            OneLine(line, $"{points}", 19f, White, 390f, 0f, 104f, 43f, TextAlignmentOptions.Midline);
-            CupRanking.PlaceAt(line, last, team.Country, 500f, 240f);
-        }
-
-        Heading(box, Right, 838f, T("Past World Cup winners"));
-        if (last == null)
-        {
-            OneLine(box, T("There hasn't been a World Cup yet."), 18f, Soft, Right + 18f, 876f, 720f, 82f);
-            return;
-        }
-        var winners = Fill(box, Color.clear, Right, 874f, Width, 90f).Rect;
-        var result = RowAt(winners, 0, 0f, Width, 90f, () => OpenCup(last));
-        result.name = "International winner";
-        OneLine(result, $"{last.Year}", 21f, Soft, 20f, 0f, 84f, 90f);
-        CupRanking.Winner(result, last);
-        OneLine(result, T("Best result"), 16f, Soft, 490f, 8f, 250f, 30f, TextAlignmentOptions.MidlineRight);
-        OneLine(result, CupRanking.Best(past.Where(h => h.Coach != "")), 18f, White, 490f, 40f, 250f, 34f, TextAlignmentOptions.MidlineRight, least: Least);
     }
 }

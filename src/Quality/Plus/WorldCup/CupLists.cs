@@ -37,7 +37,11 @@ internal static class CupLists
             if (Skips.IsSkipping || WorldHandover.InProgress || CupLive.IsPreview || CalendarController.Instance is { IsDayInProgress: true }) return;
             _refresh = false;
             if (GamePages.Current == "home") GamePages.Refresh();
-            else if (GamePages.Current == "tournaments") MainWindows._instance._currentWindow?.TryCast<global::Tournaments>()?.StartApplyYearFilter();
+            else if (GamePages.Current == "tournaments")
+            {
+                MainWindows._instance._currentWindow?.TryCast<global::Tournaments>()?.StartApplyYearFilter();
+                TournamentsPage.Renew(); // Quality's own page in front of it.
+            }
         }
         catch (Exception e) { Plugin.Logger.LogError($"Could not refresh the national events on the open page. {e}"); }
     }
@@ -47,32 +51,46 @@ internal static class CupLists
     {
         var list = new List<CupListed>();
         if (WorldCup.Book is not { } book) return list;
-        foreach (var ev in new[] { CupEvent.WorldCup, CupEvent.Masters })
+        foreach (var ev in EventsOf(book))
         {
             if (CupRows.EditionOf(ev, year) is { } cup)
             {
-                if (cup == book.Current && cup != WorldCup.Current) continue; // The Masters is switched off.
+                if (cup.End == CupEnd.Playing && !WorldCup.IsOn(ev)) continue;
                 if (cup.End is CupEnd.Playing or CupEnd.Finished || cup.Field.Count > 0) list.Add(Listed(cup));
             }
-            else if (year == CupBook.Following(ev, WorldCup.Today) && (ev == CupEvent.WorldCup || WorldCup.Masters.Value))
+            else if (year == CupBook.Following(ev, WorldCup.Today) && WorldCup.IsOn(ev))
                 list.Add(Coming(ev));
         }
-        return list;
+        return list.OrderBy(e => e.First).ToList();
     }
 
     internal static CupListed Listed(CupEdition cup) =>
-        new(cup.Event, cup.Year, cup.DateOf(cup.IsMasters ? 6 : 2), cup.Last, true, cup);
+        new(cup.Event, cup.Year, cup.FirstMatch, cup.Last, true, cup);
 
     internal static CupListed Coming(CupEvent ev)
     {
         var year = CupBook.Following(ev, WorldCup.Today);
-        return ev == CupEvent.WorldCup ? new(ev, year, new(year, 1, 2), new(year, 1, 8), true, null)
+        if (ev is CupEvent.JanuaryCup or CupEvent.MayCup)
+        {
+            // The advertised window until the club calendar fixes the actual match days.
+            var first = CupBook.SmallFirst(ev, year);
+            return new(ev, year, first, first.AddDays(1), true, null);
+        }
+        var world = WorldDays(year, null);
+        return ev == CupEvent.WorldCup ? new(ev, year, world.First, world.Last, true, null)
             : new(ev, year, new(year, 11, 21), new(year, 12, 10), false, null); // Dates set on 1 November.
     }
 
     /// <summary>The events with a day in this time.</summary>
     internal static List<CupListed> Between(DateTime from, DateTime to) =>
         Enumerable.Range(from.Year, to.Year - from.Year + 1).SelectMany(Of).Where(e => e.HasDates && e.First <= to && e.Last >= from).ToList();
+
+    /// <summary>This year's events, and next January's in December or once they start within so many days.</summary>
+    internal static List<CupListed> Season(int days)
+    {
+        var today = WorldCup.Today;
+        return Of(today.Year).Concat(Of(today.Year + 1).Where(e => e.First.Month == 1 && (today.Month == 12 || e.First <= today.AddDays(days)))).ToList();
+    }
 
     /// <summary>The event that is on, or else the next one if it starts soon.</summary>
     internal static CupListed? Near(int days)
@@ -92,7 +110,7 @@ internal static class CupLists
         if (WorldCup.Book is not { } book) return new();
         return book.History.Append<CupEdition?>(WorldCup.Current).OfType<CupEdition>().Distinct().Where(c => c.Last >= today.AddDays(-days))
             .SelectMany(c => c.Results.Where(m => m.Day == 8 || c.Coach != "" && m.Has(c.Coach)).Select(m => (Cup: c, Match: m, Date: c.DateOf(m.Day))))
-            .Where(r => r.Date <= today && r.Date >= today.AddDays(-days)).OrderByDescending(r => r.Date).ToList();
+            .Where(r => r.Date <= today && r.Date >= today.AddDays(-days)).OrderByDescending(r => r.Date).ThenByDescending(r => r.Match.Day).ToList();
     }
 
     // Copies of the game's parts
@@ -157,14 +175,19 @@ internal static class CupLists
         OnClick(cover.gameObject.AddComponent<Button>(), run);
     }
 
-    /// <summary>
-    /// The logo of an event, one picture each, the same in every language like those of the clubs' tournaments.
-    /// </summary>
-    /// <param name="place">Where the game has a logo. The picture there is switched off.</param>
+    internal static Cell LogoOf(CupEvent ev) => ev switch
+    {
+        CupEvent.WorldCup => Cell.Embedded(typeof(CupLists).Assembly, "world-cup.png"),
+        CupEvent.Masters => Cell.Embedded(typeof(CupLists).Assembly, "nations-masters.png"),
+        CupEvent.JanuaryCup => Cell.Embedded(typeof(CupLists).Assembly, "january-cup.png"),
+        _ => Cell.Embedded(typeof(CupLists).Assembly, "may-cup.png")
+    };
+
+    /// <summary>Replace the game's logo with the event's.</summary>
     internal static void Logo(Transform place, CupEvent ev)
     {
         if (place.GetComponent<Image>() is { } picture && picture != null) picture.enabled = false;
-        var logo = NativeUi.Picture(place, typeof(CupLists).Assembly, ev == CupEvent.Masters ? "nations-masters.png" : "world-cup.png");
+        var logo = NativeUi.Picture(place, LogoOf(ev));
         logo.Rect.name = "Cup logo";
         Stretch(logo.Rect);
         if (logo.Rect.GetComponent<Image>() is { } shown && shown != null) (shown.preserveAspect, shown.raycastTarget) = (true, false);

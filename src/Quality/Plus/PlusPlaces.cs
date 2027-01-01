@@ -95,8 +95,7 @@ internal static class PlusPlaces
         {
             var content = __instance._content.transform;
             if (content.Find(CardMark) is { } old && old != null) UnityEngine.Object.DestroyImmediate(old.gameObject);
-            if (player == null || !IsOn || !PlusContracts.IsActive || !DataTeam.IsOwnedByUser(player.TeamId ?? "")
-                || PlusContracts.For(player) is not { } terms || ShareOf(terms.Promise.Place) == 0) return;
+            if (player == null || MarkOf(player) is not { } promised) return;
 
             // The first line stands level with the role words, inside the card's frame. The maps come below the role words, beside the flag.
             const float width = 130f, line = 17f, right = 20f, top = 32f;
@@ -106,15 +105,35 @@ internal static class PlusPlaces
             (mark.anchorMin, mark.anchorMax, mark.pivot) = (Vector2.one, Vector2.one, Vector2.one);
             mark.anchoredPosition = new Vector2(-right, -top);
 
-            var maps = MapsOf(player);
-            var missing = MapsFor(terms.Promise.Place, maps.Of) - maps.Played;
-            var (words, color) = maps.Of == 0 ? (T("no maps yet"), Muted)
-                : missing > 0 ? (T($"{maps.Played} of {maps.Of}, {missing} short"), Mid)
-                : (T($"{maps.Played} of {maps.Of} maps"), Good);
-            OneLine(mark, NameOf(terms.Promise.Place).ToUpper(), 13f, White, 0f, 0f, width, line, TextAlignmentOptions.MidlineRight, bold: true);
-            OneLine(mark, words, 13f, color, 0f, line, width, line, TextAlignmentOptions.MidlineRight);
+            OneLine(mark, promised.Place.ToUpper(), 13f, White, 0f, 0f, width, line, TextAlignmentOptions.MidlineRight, bold: true);
+            OneLine(mark, promised.Maps, 13f, promised.Ink, 0f, line, width, line, TextAlignmentOptions.MidlineRight);
         }
         catch (Exception e) { Plugin.Logger.LogError($"Could not mark a promised place: {e}"); }
+    }
+
+    /// <summary>What a card on Squad says about the place this player of the club was promised, or null without one.</summary>
+    internal static (string Place, string Maps, string Brief, Color Ink)? MarkOf(DataPlayer player)
+    {
+        if (PromisedTo(player) is not { } place) return null;
+        var maps = MapsOf(player);
+        var missing = MapsFor(place, maps.Of) - maps.Played;
+        var (words, color) = maps.Of == 0 ? (T("no maps yet"), Muted)
+            : missing > 0 ? (T($"{maps.Played} of {maps.Of}, {missing} short"), Mid)
+            : (T($"{maps.Played} of {maps.Of} maps"), Good);
+        return (NameOf(place), words, maps.Of == 0 ? words : T($"{maps.Played} of {maps.Of}"), color);
+    }
+
+    /// <summary>The place a player of the club was promised maps with, or null without one.</summary>
+    private static PlusPlace? PromisedTo(DataPlayer player) =>
+        IsOn && PlusContracts.IsActive && DataTeam.IsOwnedByUser(player.TeamId ?? "") && PlusContracts.For(player) is { } terms && ShareOf(terms.Promise.Place) > 0 ? terms.Promise.Place : null;
+
+    /// <summary>The maps of a promise that isn't kept as things stand, or null. With too few maps nothing is judged.</summary>
+    internal static (int Played, int Needed, int Of)? ShortOf(DataPlayer player)
+    {
+        if (PromisedTo(player) is not { } place) return null;
+        var maps = MapsOf(player);
+        var needed = MapsFor(place, maps.Of);
+        return maps.Of >= PlusNumbers.FewestMaps && maps.Played < needed ? (maps.Played, needed, maps.Of) : null;
     }
 
     // Counting

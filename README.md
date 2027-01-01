@@ -1,9 +1,6 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/wordmark-white.png">
-  <img src="docs/assets/wordmark-dark.png" alt="Quality" width="300">
-</picture>
+<img src="docs/assets/readme/hero.jpg" alt="Quality. Native, but better." width="100%">
 
 ### An all-in-one quality-of-life mod for Esports Manager 2026
 
@@ -17,137 +14,110 @@ Better stats, fewer chores and faster pages, all in the game's own look.
 ![Made for game version 1.1.4.8](https://img.shields.io/badge/game-1.1.4.8-2aa7b8)
 [![MIT licence](https://img.shields.io/badge/licence-MIT-2aa7b8)](LICENSE)
 
-<img src="docs/assets/readme/hero.png" alt="A player's page with Quality: EMTV rating, how each number compares with the average, and their tournaments" width="100%">
-
 </div>
-
-## The Counter-Strike World Cup
-
-In Counter-Strike you normally play with your club. The World Cup is for **national teams**: each country fields its five strongest players, and you can coach one of them while you keep your club job. It is played every two years from 2 to 8 January, first in 2028, with 16 countries. The **Nations Masters** is a smaller championship for eight countries every year, in late November or early December.
-
-<img src="docs/assets/world-cup-match-day.png" alt="Match day: France and Poland, their map training and your game plan" width="100%">
-
-- **The job offer:** you don't apply. A country's federation writes to you, in December for the World Cup and from 1 November for the Nations Masters. It is often your club's own country. There is no pay, and declining costs nothing. A skip does not stop for the offer, so check your mail.
-- **Play match:** on your national match days **Continue** says **Play match**. Coach the game's live match, or take the quick result. A skip stops on those days, unless you turn that off.
-- **International:** a page below **Tournaments** with your next match and squad, the events, the country ranking and past World Cup winners.
-
-<table>
-<tr>
-<td width="50%" valign="top"><img src="docs/assets/world-cup-offer.png" alt="A federation's email with the offer to coach France" width="100%"></td>
-<td width="50%" valign="top"><img src="docs/assets/world-cup-international.png" alt="The International page with the next match, your squad and the country ranking" width="100%"></td>
-</tr>
-</table>
-
-**To switch it on,** open **Settings → Quality → Quality Plus** and turn on **Quality Plus** under its **Settings**. Then turn on **Counter-Strike World Cup** on the page **QP World Cup**, before 2 January of a World Cup year. **Nations Masters** is a second switch on that page. If your career asks whether to use Quality Plus, press **Use it here**. All of it is off at the start.
-
-[Read the full guide →](https://eskimodev.github.io/Quality/how-the-world-cup-works)
 
 ## What you get
 
-<table>
-<tr>
-<td colspan="2" valign="top">
-<img src="docs/assets/readme/card-home.png" alt="Editing Home: Top Players is dragged to a new place, and more panels wait in the bar at the top" width="100%">
+Almost every part has its own option under **Settings → Quality**. Nothing is answered for you until you say so.
+
+### Squad, Transfers, Scouting and Tournaments
+
+New in 0.26.0: four pages of the game are rebuilt. Squad shows your five on large cards, with what needs your attention beside them. Transfers starts with the offers that wait for your answer. On Scouting you say whom you look for in a sentence, and Tournaments shows your season on posters. Each new page has a switch that brings the game's own back. [More about Squad](https://eskimodev.github.io/Quality/players#squad) and [Tournaments](https://eskimodev.github.io/Quality/players#the-tournaments-page)
+
+<img src="docs/assets/readme/pages.jpg" alt="The rebuilt Squad, Transfers, Scouting and Tournaments pages" width="100%">
 
 ### A Home you arrange yourself
 
-Drag the panels where you want them and pick their size. Add your loans, contracts that run out or how long your money lasts. You can go back to the game's own Home at any time.
+Drag the panels where you want them and pick their size. Add your loans, contracts that run out or how long your money lasts. You can go back to the game's own Home at any time. [More about Home](https://eskimodev.github.io/Quality/players#home)
 
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<img src="docs/assets/readme/card-statistics.png" alt="A player's rating and numbers, each with a mark for the average" width="100%">
+<img src="docs/assets/readme/home.jpg" alt="A Home page with panels arranged by the player" width="100%">
 
 ### Stats you can use
 
-Filter players and teams by tournament, time and LAN. A mark on every bar shows the average, so you can see who is really good.
+Filter players and teams by tournament, time and LAN or online. A player's **Statistics** tab compares their numbers with the average. **Compare** puts two players side by side. [More about stats](https://eskimodev.github.io/Quality/players#ratings)
 
-</td>
-<td width="50%" valign="top">
-<img src="docs/assets/readme/card-teams.png" alt="A team's world ranking over the years, with its line-up in June 2028" width="100%">
+<img src="docs/assets/readme/statistics.jpg" alt="A player's statistics compared with the average, and two players side by side" width="100%">
 
-### The story of every team
+### Mail, reports and news
 
-Line-ups and world ranking over your whole career, the latest results, and the trophies. Point at a month to see who played then.
+The new Mail page puts emails that wait for an answer first. Reports show as cards and the game's news as articles. You get emails about tournament MVPs, the top 20 of the year and the careers of players who retire. At the start, news about other clubs only covers the top 10 and clubs ranked near yours. [More about Mail](https://eskimodev.github.io/Quality/players#mail)
 
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<img src="docs/assets/readme/card-match.png" alt="The window before a match, with the ranking points for a win and for a loss" width="100%">
+<img src="docs/assets/readme/mail.jpg" alt="Emails waiting for an answer, a news article and the Player of the Year email" width="100%">
 
-### Know what a match is worth
+### Hall of fame and the story of every team
 
-See what a win or a loss does to your ranking before you play, and how you did against the other team's line-up. An optional report compares both teams.
+The Hall of fame shows the 30 best players of your career and each year's top 20. A team's page has its line-up, latest results and trophies. You can also follow who played there and how its world ranking changed over your whole career. [More about these pages](https://eskimodev.github.io/Quality/players#ratings)
 
-</td>
-<td width="50%" valign="top">
-<img src="docs/assets/readme/card-contracts.png" alt="The Contracts window, with players and staff ticked and the wages before and after" width="100%">
+<img src="docs/assets/readme/history.jpg" alt="The first three of the Hall of fame, a team's ranking over the whole career and its trophies" width="100%">
 
-### All contracts in one window
+### Contracts and offers
 
-Offer renewals to players and staff together, and see the new wage bill before you send anything.
+Offer renewals to players and staff together from one window. You see the new wage bill before you send anything. Transfer offers open on their own page, with the talks so far and what the deal changes. [More about contracts](https://eskimodev.github.io/Quality/players#contracts)
 
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<img src="docs/assets/readme/card-skip.png" alt="The list of what Quality handled during a skip" width="100%">
+<img src="docs/assets/readme/contracts.jpg" alt="A transfer offer on its own page and the window for all contracts" width="100%">
 
-### Fewer chores
+### Training and gear
 
-Choose once how to answer sponsor emails, fines, raises, invitations and more. After a skip, one click shows everything that was handled.
+The Training page says what to change in a player's plan and why. Automatic training is there if you turn it on. In the shop, **Best unlocked** fills the cart with the best gear your basecamp allows, and nothing is bought until you press **Purchase**. [More about training](https://eskimodev.github.io/Quality/players#training) and [the shop](https://eskimodev.github.io/Quality/players#shop)
 
-</td>
-<td width="50%" valign="top">
-<img src="docs/assets/readme/card-options.png" alt="Quality's options in the game, with a choice for each prompt" width="100%">
+<img src="docs/assets/readme/training.jpg" alt="The Training page with the level of each map and automatic training" width="100%">
 
-### Your choice, part by part
+### Fewer chores and less waiting
 
-Almost every part has its own option under **Settings → Quality**. Nothing is answered for you until you say so.
+Choose once how to answer sponsor emails, fines, raises, invitations and more. After a skip, one click shows what was handled. The game also waits a second after every day, and Quality makes that 0.2 seconds. [More about skipping](https://eskimodev.github.io/Quality/players#skip-day) and [speed](https://eskimodev.github.io/Quality/players#speed)
 
-</td>
-</tr>
-</table>
+<img src="docs/assets/readme/skip.jpg" alt="The list of what was handled during a skip" width="100%">
+
+### Switch clubs
+
+Get job offers, apply for open jobs on the **Jobs** page and keep your career going at another club. It is **off at the start**. Turn on **Switch clubs** under **Settings → Quality**. [More about switching clubs](https://eskimodev.github.io/Quality/players#switch-clubs)
+
+<img src="docs/assets/readme/jobs.jpg" alt="A job offer from a club and the Jobs page with more open jobs" width="100%">
 
 ## Quality Plus
 
-An optional second mod inside Quality that changes how a career plays. **All of it is off at the start.** Without it, Quality stays the light mod it was, and careers don't change. Turn it on under **Settings → Quality → Quality Plus**, with a main switch and one for each part. Each career then asks you once whether to use it. Use a career you don't mind experimenting with, or make a backup first.
+An optional part of Quality that changes how a career plays. **All of it is off at the start**, and without it careers don't change. Turn it on under **Settings → Quality → Quality Plus**, with a main switch and one for each part. Each career then asks you once whether to use it. Make a backup before you say yes. [More about Quality Plus](https://eskimodev.github.io/Quality/players#quality-plus)
 
-- **QP Contracts:** signing and title bonuses, release clauses, options to buy, promised places, buying a core and payment plans. See agreed terms on the player's Contract tab and get an optional reminder when expiring contracts put your ranking core at risk.
-- **QP Personality:** discover each player's character on their Personality tab. Friendships and rivalries affect offers, players can ask for time in the team, and an academy player can ask for a chance after a poor run in the first team.
-- **Counter-Strike World Cup:** coach a national team every other January and, with Nations Masters enabled, in a shorter annual tournament.
+### CSWC, the championship for national teams
 
-You can keep playing and saving with it off, or with Quality removed. [What it does, and what happens when you switch it off](https://eskimodev.github.io/Quality/players#quality-plus)
+Coach a national team while you keep your club job. The CSWC is played every two years from 2 to 10 January, first in 2028, with a qualifier and then 32 countries. With their own switches, the **Nations Masters** brings eight countries together every year, and the **January Cup** and **May Cup** are two small yearly cups. The **International** pages show your squad, the events, the country ranking and past winners.
 
-<img src="docs/assets/plus-contract.png" alt="A contract offer on its own page in QP Contracts" width="100%">
-<img src="docs/assets/plus-core.png" alt="The page for buying the core of another club" width="100%">
-<img src="docs/assets/plus-character.png" alt="What is known about a player's character" width="100%">
+To play, turn on **CSWC** on the page **QP CSWC** before 2 January of a CSWC year. A country's federation then writes to you with the job. [Read the full guide](https://eskimodev.github.io/Quality/how-the-cswc-works)
 
-**There's more:**
+<img src="docs/assets/readme/cswc.jpg" alt="A national team's five, the logos of the four national events and the CSWC groups" width="100%">
 
-- **A new Mail page:** emails that wait for an answer first, then your emails by day, with tabs for matches, your team, transfer news and more. The game's own page is one option away.
-- **Reports as cards:** tournament ends, the analyst's, monthly and finance reports, transfer news and more, each as one card with pictures.
-- **Better gear in the shop:** one button fills the cart with the best your basecamp allows and shows what it replaces. Nothing is bought until you press Purchase.
-- **Offers on their own page:** transfer offers with the talks so far, the market value, your scout's estimate and what the deal changes, and contract talks with a player.
-- **Market value on player pages:** also on the Attributes tab, beside Potential, and at the top of Career.
-- **Send feedback:** a button in Quality's options that opens Discord or Nexus Mods in your browser. The game sends nothing.
-- **A new Training page:** what to change in a player's plan and why, all 19 skills of a player at once, and what practice does to each map. Each trainer and the maps can also be automatic. Quality changes no plan by itself until you turn that on.
-- **Player pages and a Hall of fame:** their seasons, awards and biggest titles, the best players of your career and every year's top 20.
-- **Larger emails about the yearly top 20:** each player's whole season, with trophies, results and rankings.
-- **An email when a player retires:** a look back at their seasons, clubs, trophies and awards. It comes for anyone who ever played for your club, players you starred in Scouting and a few big names.
-- **News as articles:** transfers, benchings, rumours, retirements and more, with a headline and the facts. Farewell articles for players who leave are off until you turn them on.
-- **Less news from far away:** at the start, other clubs only make the news if they are in the top 10 or within 10 ranks of yours. The Mail page of Quality's options changes that.
-- **Modes and a code to share:** set many options at once, see every change first and undo it. Or give a friend your options as a short code.
-- **Warnings in time:** a player who comes back from loan to a full squad, a staff contract that ends, or a retirement announced before you sign someone.
+### QP Contracts
+
+Add signing and title bonuses, release clauses, options to buy, promised places, payment plans and more, each with its own switch. A club that pays your player's clause goes straight to the player. More switches let other clubs use each other's clauses, offer to pay for your player in parts, or bid against you for someone you want to sign. You can buy the core of another club. **Selling the academy roster** has its switch on the same page and also works with QP Contracts off. [More about the terms](https://eskimodev.github.io/Quality/players#quality-plus)
+
+<img src="docs/assets/readme/plus-contracts.jpg" alt="A bid paid over a year, a rival's offer, an offer for the academy roster and contract terms" width="100%">
+
+### QP Personality
+
+Each player gets a character made up for your career, and you find it out step by step. It says nothing about the real person. Players can become friends or rivals, ask for time in the team and more. [More about QP Personality](https://eskimodev.github.io/Quality/players#qp-personality)
+
+<img src="docs/assets/readme/plus-personality.jpg" alt="A player's friends and rivals and what is known about them" width="100%">
+
+### QP Finances
+
+Realistic finances with their own switch, **off at the start**. Sponsors pay every month by a deal you choose on the **Sponsors** page. Your club has fans who buy merchandise, with a page called **Fans**. The players get a part of the prize money, and when money runs short, you can be offered a rescue plan. [More about QP Finances](https://eskimodev.github.io/Quality/players#qp-finances)
+
+<img src="docs/assets/readme/plus-finances.jpg" alt="Sponsors with their deals, the shirt and the club's fans" width="100%">
+
+## Smaller things
+
+- **Before a match:** ranking points for a win or a loss, your record against their line-up and an optional report on both teams.
 - **Ratings closer to HLTV's:** 1.00 is average, and deaths count.
-- **Your ranking as a graph:** the last year on Home, next to the ten teams around you.
-- **Less waiting:** 28 days took 38 seconds instead of 61 in a long career. [More about speed](https://eskimodev.github.io/Quality/players#speed)
-- **Your language:** all 21 languages of the game.
-- **Cheats, if you want them:** money, match results, deals and more. All are off until you turn them on.
+- **Player pages:** market value on more tabs, and a Career page with prize money.
+- **Ranking graph on Home:** the last year, next to the teams around you.
+- **Warnings:** a loan coming back to a full squad, a staff contract ending or an announced retirement.
+- **Modes and share codes:** set many options at once, or give them to a friend.
+- **No shop:** an option for a career without gear and basecamps.
+- **Cheats:** money, match results, deals and more, all off at the start.
+- **21 languages:** every language of the game. Translations are made by a machine.
+- **Send feedback:** opens Discord or Nexus Mods in your browser. The game sends nothing.
 
-[See every option →](https://eskimodev.github.io/Quality/players)
+[See every option](https://eskimodev.github.io/Quality/players)
 
 ## Install
 
@@ -158,16 +128,16 @@ You can keep playing and saving with it off, or with Quality removed. [What it d
 
 1. Close the game.
 2. Download **Quality-Installer** from the [newest release](https://github.com/EskimoDev/Quality/releases) and open it.
-3. Click **Install**, then start the game through Steam. The first start can take a minute or more.
+3. Click **Install**, then start the game through Steam. The first start takes about a minute or more, and the game shows nothing meanwhile. Let it finish.
 
 The first time you open a career, a short message offers a quick setup. If you had Quality before Quality Plus, a message tells you about it once. To update, download the newest installer and open it. It can also remove Quality.
 
-The installer finds the game, and downloads the mod loader [EM26 ModKit](https://www.nexusmods.com/esportsmanager2026/mods/66) from its author if you don't have it. If the iamgri mod is in the game folder, it warns you before it changes anything. Windows may warn you about an unknown publisher, because the installer isn't signed. [Its source is here](installer).
+The installer finds the game, and downloads the mod loader [EM26 ModKit](https://www.nexusmods.com/esportsmanager2026/mods/66) from its author if you don't have one. You can choose plain [BepInEx](https://builds.bepinex.dev/projects/bepinex_be) instead, which needs the internet on its first start. If the iamgri mod is in the game folder, it warns you before it changes anything. Windows may warn you about an unknown publisher, because the installer isn't signed. [Its source is here](installer).
 
 <details>
 <summary><b>Install by hand</b></summary>
 
-1. Close the game and install [EM26 ModKit](https://www.nexusmods.com/esportsmanager2026/mods/66) 2.3.0 as its page says.
+1. Close the game and install [EM26 ModKit](https://www.nexusmods.com/esportsmanager2026/mods/66) 2.3.0 as its page says. Plain [BepInEx](https://builds.bepinex.dev/projects/bepinex_be) works too: extract `BepInEx-Unity.IL2CPP-win-x64` of build 794 or newer into the game folder. Never put one over the other.
 2. Download the zip from the [newest release](https://github.com/EskimoDev/Quality/releases).
 3. Extract it into the game folder, the one with `EsportsManager.exe`.
 
@@ -189,7 +159,7 @@ Automatic answers do what the game's own buttons do. Your options are kept outsi
 <details>
 <summary><b>Why does a skip still stop sometimes?</b></summary>
 
-Match days, transfer bids, counteroffers and players who suggest a transfer still need you. So does anything you left on **Ask me**, or that a budget can't cover. A skip also stops for any reason you turned on under **Stop the skip when...**. With Quality Plus on, it can stop for a letter about your terms or from a player. The game also stops every skip after 7 days, unless you change that under Cheats.
+Match days, transfer bids, counteroffers and players who suggest a transfer still need you. So does anything you left on **Ask me**, or that a budget can't cover. A skip also stops for any reason you turned on under **Stop the skip when...**. With Quality Plus on, it can stop for a letter about your terms or from a player, and on your national match days. The game also stops every skip after 7 days, unless you change that under Cheats.
 
 </details>
 

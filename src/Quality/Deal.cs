@@ -130,7 +130,7 @@ internal sealed class Deal
         return steps;
     }
 
-    private const int DaysAPriceStands = 14;
+    internal const int DaysAPriceStands = 14;
 
     private static (string Team, long Day, List<Move> Moves)? _moves;
 

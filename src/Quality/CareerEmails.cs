@@ -122,10 +122,23 @@ internal sealed class CareerEmails
         if (titles > 0) facts.Add(career.Majors == titles ? T(titles, "1 Major title", $"{titles} Major titles") : T(titles, "1 trophy", $"{titles} trophies"));
         if (career.Majors > 0 && career.Majors < titles) facts.Add(T(career.Majors, "1 Major", $"{career.Majors} Majors"));
         if (awards > 0) facts.Add(T(awards, "1 MVP award", $"{awards} MVP awards"));
-        if (facts.Count > 0)
+        if (facts.Count > 0 && career.Since != null)
         {
             var list = facts.Count == 1 ? facts[0] : T($"{string.Join(", ", facts.SkipLast(1))} and {facts[^1]}");
             sentences.Add(career.IsWhole || seasons > 2 ? T($"Since {career.Since}: {list}.") : T($"On record since {career.Since}: {list}."));
+        }
+        foreach (var won in career.Cups.GroupBy(c => c.Country))
+        {
+            var (country, world, masters) = (Translations.Country(won.Key), Years(won, CupEvent.WorldCup), Years(won, CupEvent.Masters));
+            foreach (var ev in new[] { CupEvent.JanuaryCup, CupEvent.MayCup })
+            {
+                var years = Years(won, ev);
+                if (years != "") sentences.Add(T($"For {country} they won the {CupPage.ShortName(ev)} in {years}."));
+            }
+            if (world == "" && masters == "") continue;
+            sentences.Add(world == "" ? T($"For {country} they won the Nations Masters in {masters}.")
+                : masters == "" ? T($"For {country} they won the CSWC in {world}.")
+                : T($"For {country} they won the CSWC in {world} and the Nations Masters in {masters}."));
         }
         if (career.Home?.Maps is { } own && maps > 0)
         {
@@ -135,5 +148,12 @@ internal sealed class CareerEmails
         if (career.Unread.Count > 0) sentences.Add(T("Some years of this career could not be read, so they are missing here."));
         if (career.Next != null) sentences.Add(career.Next == StaffRole.Coach ? T("They carry on as a coach.") : T("They carry on as an analyst."));
         return T("Dear Manager,") + "\n" + string.Join(" ", sentences);
+    }
+
+    /// <summary>Such as "2026 and 2028", or nothing.</summary>
+    private static string Years(IEnumerable<CupWin> won, CupEvent ev)
+    {
+        var years = won.Where(c => c.Event == ev).Select(c => c.Year).OrderBy(y => y).Select(y => $"{y}").ToList();
+        return years.Count < 2 ? string.Join("", years) : T($"{string.Join(", ", years.SkipLast(1))} and {years[^1]}");
     }
 }

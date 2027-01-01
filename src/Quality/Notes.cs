@@ -53,6 +53,19 @@ internal sealed class Notes
     /// <summary>Who was in which academy or club at the last look, and the moves between the two.</summary>
     public SquadNotes Squads { get; set; } = new();
 
+    /// <summary>The saved searches of the Scouting page.</summary>
+    public List<SavedSearch> Searches { get; set; } = new();
+
     /// <summary>Locks, goals, maps and the weekly record of the Training page.</summary>
     public TrainingNotes Training { get; set; } = new();
+
+    /// <summary>The map pool each scouting report was made from, the oldest first.</summary>
+    public List<ScoutedPool> ScoutedPools { get; set; } = new();
+}
+
+/// <summary>Which email, and the names of the maps. No maps if it can't be told.</summary>
+internal sealed class ScoutedPool
+{
+    public string Email { get; set; } = "";
+    public List<string> Pool { get; set; } = new();
 }

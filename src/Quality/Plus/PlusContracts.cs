@@ -12,6 +12,7 @@ internal static class PlusContracts
 {
     private const int Format = 2; // In memory always this one.
     private const int FormatWithoutPlans = 1; // What the file says while there are no payment plans, so that Quality 0.20 can still read it.
+    private const int FormatWithClubPlans = 3; // What it says while another club has a plan with you. Older versions then leave the file alone.
     private static CareerData<Book> Data { get; } = new(QualityPlus.Id) { SaveChanges = false };
     internal static readonly object Gate = new(); // Contracts also start on the game's day thread.
     private static bool _active;
@@ -137,6 +138,10 @@ internal static class PlusContracts
         public List<PaymentPlans.Plan> Plans { get; set; } = new();
         /// <summary>Clubs count payment plans for less until this day, after a payment that was very late.</summary>
         public DateTime? PlanLateUntil { get; set; }
+        /// <summary>The plans other clubs have offered you or pay to you.</summary>
+        public List<ClubPlans.Plan> ClubPlans { get; set; } = new();
+        /// <summary>By club, whether all its payments to you were on time. Older versions keep it.</summary>
+        public Dictionary<string, bool> ClubsPaid { get; set; } = new();
         /// <summary>For each day on which contracts that end would break the ranking core, the closest warning that went out: 6 or 1 months.</summary>
         public Dictionary<DateTime, int> CoreWarned { get; set; } = new();
         /// <summary>Parts of the file that this version doesn't know, as they stand there. They are saved again.</summary>
@@ -157,7 +162,7 @@ internal static class PlusContracts
             {
                 var root = json.RootElement;
                 var book = new Book { Format = root.GetProperty("Format").GetInt32() };
-                if (book.Format > Format) return new Book { Format = book.Format, UnreadPlans = PlansIn(root) };
+                if (book.Format > FormatWithClubPlans) return new Book { Format = book.Format, UnreadPlans = PlansIn(root) };
                 book.Entries = root.GetProperty("Entries").Deserialize<List<Entry>>(options) ?? throw new JsonException("No entries.");
                 if (root.TryGetProperty("Uses", out var uses)) book.Uses = uses.Deserialize<List<PlusClauses.Use>>(options) ?? new();
                 if (book.Uses.Exists(use => use is not { Buyer: not null, Seller: not null, Player: not null })) throw new JsonException("Incomplete bid.");
@@ -174,10 +179,13 @@ internal static class PlusContracts
                 if (root.TryGetProperty("PlanLateUntil", out var until)) book.PlanLateUntil = until.Deserialize<DateTime?>(options);
                 if (book.Plans.Count > PlanRules.MostPlans || book.Plans.Exists(plan => plan is not { Valid: true })
                     || book.Plans.Select(plan => plan.Offer).Distinct().Count() != book.Plans.Count) throw new JsonException("Incomplete payment plan.");
-                if (book.Format is not (Format or FormatWithoutPlans) || book.Entries.Exists(entry => entry is not { Valid: true }) || book.Offers.Values.Any(terms => terms is not { Valid: true })) throw new JsonException("Incomplete contract entry.");
+                if (root.TryGetProperty("ClubPlans", out var theirs)) book.ClubPlans = theirs.Deserialize<List<ClubPlans.Plan>>(options) ?? new();
+                if (root.TryGetProperty("ClubsPaid", out var paid)) book.ClubsPaid = paid.Deserialize<Dictionary<string, bool>>(options) ?? new();
+                CheckClubPlans(book.ClubPlans);
+                if (book.Format is not (Format or FormatWithoutPlans or FormatWithClubPlans) || book.Entries.Exists(entry => entry is not { Valid: true }) || book.Offers.Values.Any(terms => terms is not { Valid: true })) throw new JsonException("Incomplete contract entry.");
                 if (root.TryGetProperty("CoreWarned", out var warned)) book.CoreWarned = warned.Deserialize<Dictionary<DateTime, int>>(options) ?? new();
                 foreach (var part in root.EnumerateObject())
-                    if (part.Name is not ("Format" or "Entries" or "Away" or "Uses" or "Cores" or "CoreRefusals" or "Offers" or "Matches" or "CountedTo" or "Plans" or "PlanLateUntil" or "CoreWarned"))
+                    if (part.Name is not ("Format" or "Entries" or "Away" or "Uses" or "Cores" or "CoreRefusals" or "Offers" or "Matches" or "CountedTo" or "Plans" or "PlanLateUntil" or "ClubPlans" or "ClubsPaid" or "CoreWarned"))
                         book.Other[part.Name] = part.Value.Clone(); // The document is closed after this.
                 book.Format = Format;
                 return book;
@@ -193,11 +201,11 @@ internal static class PlusContracts
 
         public override void Write(Utf8JsonWriter writer, Book value, JsonSerializerOptions options)
         {
-            // Everything the book holds has to be named here, or it's lost. The last three are left out while empty: the file is then the one Quality 0.20.1 writes.
+            // Everything the book holds has to be named here, or it's lost. The last five are left out while empty: the file is then the one Quality 0.20.1 writes.
             lock (Gate)
             {
                 writer.WriteStartObject();
-                Put("Format", value.Plans.Count > 0 ? Format : FormatWithoutPlans);
+                Put("Format", value.ClubPlans.Count > 0 ? FormatWithClubPlans : value.Plans.Count > 0 ? Format : FormatWithoutPlans);
                 Put("Entries", value.Entries);
                 Put("Away", value.Away);
                 Put("Uses", value.Uses);
@@ -208,6 +216,8 @@ internal static class PlusContracts
                 Put("CountedTo", value.CountedTo);
                 if (value.Plans.Count > 0) Put("Plans", value.Plans);
                 if (value.PlanLateUntil is { } until) Put("PlanLateUntil", until);
+                if (value.ClubPlans.Count > 0) Put("ClubPlans", value.ClubPlans);
+                if (value.ClubsPaid.Count > 0) Put("ClubsPaid", value.ClubsPaid);
                 if (value.CoreWarned.Count > 0) Put("CoreWarned", value.CoreWarned);
                 foreach (var (name, content) in value.Other) Put(name, content);
                 writer.WriteEndObject();
@@ -218,6 +228,34 @@ internal static class PlusContracts
                 writer.WritePropertyName(name);
                 JsonSerializer.Serialize(writer, content, options);
             }
+        }
+    }
+
+    internal static void ChangeClub()
+    {
+        lock (Gate)
+        {
+            // Plans must also end when the switch is off, or turning it back on charges the new club.
+            var book = Data.Value;
+            if (book.Format != Format || _format != Format) return;
+            if (!Data.SaveChanges && book.Entries.Count == 0 && book.Away.Count == 0 && book.Uses.Count == 0
+                && book.Cores.Count == 0 && book.CoreRefusals.Count == 0 && book.Offers.Count == 0
+                && book.Matches.Count == 0 && book.Plans.Count == 0 && book.PlanLateUntil == null && book.CoreWarned.Count == 0
+                && book.ClubPlans.Count == 0 && book.ClubsPaid.Count == 0 && !book.Other.ContainsKey(RivalBids.Key)) return;
+            book.Entries.Clear();
+            book.Away.Clear();
+            book.Uses.Clear();
+            book.Cores.Clear();
+            book.CoreRefusals.Clear();
+            book.Offers.Clear();
+            book.Matches.Clear();
+            book.CountedTo = Day(GlobalValues.CurrentDate);
+            book.Plans.Clear();
+            book.PlanLateUntil = null;
+            book.CoreWarned.Clear();
+            ClubPlans.ChangeClub();
+            RivalBids.ChangeClub();
+            Data.SaveChanges = true;
         }
     }
 
@@ -278,6 +316,8 @@ internal static class PlusContracts
                 _active = Data.SaveChanges = true;
                 PaymentPlans.Repair();
                 PaymentPlans.Recover();
+                ClubPlans.Open();
+                RivalBids.Open();
                 if (ended > 0) Messages.Show(T(ended, "Terms of 1 player ended while Quality was off.", $"Terms of {ended} players ended while Quality was off."), 12f);
             }
         }
@@ -385,6 +425,10 @@ internal static class PlusContracts
         entries.Where(e => before is { } day ? e.WasInUse(day) : e.State == State.Running && Running(DataUsers.Get(e.Key.Person)) == e)
             .Select(e => (Person: DataUsers.Get(e.Key.Person), e.Terms)).Where(e => e.Person != null).ToList();
 
+    /// <summary>The terms stored for players at other clubs, in random order. They can be out of date, so compare with <see cref="For"/>. Only use it inside <see cref="Run"/>.</summary>
+    internal static IEnumerable<(DataPlayer Player, Terms Terms)> AtOthers() => Data.Value.Away.Values.Where(e => e.State == State.Running)
+        .OrderBy(_ => System.Random.Shared.Next()).Select(e => (Player: DataPlayers.Get(e.Key.Person), e.Terms)).Where(e => e.Player != null);
+
     internal static List<PlusClauses.Use> Uses => Data.Value.Uses;
     internal static bool AnyUse(Func<PlusClauses.Use, bool> test) { lock (Gate) return Active && Uses.Any(test); }
     internal static List<CoreBuyouts.Core> Cores => Data.Value.Cores;
@@ -395,6 +439,16 @@ internal static class PlusContracts
     /// <summary>The payment plans, and the day until which clubs count them for less. Only use these two inside <see cref="Run"/>.</summary>
     internal static List<PaymentPlans.Plan> Plans => Data.Value.Plans;
     internal static DateTime? PlanLateUntil { get => Data.Value.PlanLateUntil; set => Data.Value.PlanLateUntil = value; }
+
+    /// <summary>The plans of other clubs, and which of them have paid on time. Only use these two inside <see cref="Run"/>.</summary>
+    internal static List<ClubPlans.Plan> TheirPlans => Data.Value.ClubPlans;
+    internal static void CheckClubPlans(List<ClubPlans.Plan> plans)
+    {
+        if (plans.Exists(plan => plan is not { Valid: true }) || plans.Select(plan => plan.Offer).Distinct().Count() != plans.Count)
+            throw new JsonException("Incomplete payment plan of a club.");
+    }
+    internal static Dictionary<string, bool> ClubsPaid => Data.Value.ClubsPaid;
+    internal static Dictionary<string, JsonElement> Extras => Data.Value.Other;
 
     /// <summary>
     /// The payment plan of a bid that is out, or null for a cash bid. Also while Quality Plus is off or has stopped, as the game would then take the
@@ -635,6 +689,7 @@ internal static class PlusContracts
 
     private static string Tag(Entry entry, string id) => $"[QP:{id}:{entry.Key.Person}:{entry.Key.Start.Ticks / TimeSpan.TicksPerDay}]";
 
+    /// <summary>Whether a booking with this tag at its end is in the game's books of your club or academy.</summary>
     internal static bool IsBooked(string tag) => new[] { DataFinances.Club, DataFinances.Academy }.Any(ledger =>
         ledger?.Transactions.Snapshot().Any(t => t.Description?.EndsWith(tag, StringComparison.Ordinal) == true) == true);
 

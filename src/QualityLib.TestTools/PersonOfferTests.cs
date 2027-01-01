@@ -89,22 +89,36 @@ internal static class PersonOfferTests
     {
         Enable();
         PlusOfferTests.On(PlusPlaceTests.Stars, PlusPlaceTests.Places);
-        var academy = GlobalValues.DataTeam.GetAcademyTeam();
-        var player = academy?.GetAllPlayers().Snapshot().FirstOrDefault(p => !p.Retired && !DataOffers.HasActiveNegotiations(p));
-        SkipIf(player == null, "needs an academy player");
-        Character(player!, 1, 1);
-        var offer = PlusOfferTests.Offer(player!, 30000)!;
+        var academy = Experiments.Academy();
+        var player = academy.GetAllPlayers().Snapshot().First(p => !p.Retired && !p.WillRetire
+            && !ContractEngine.IsOnLoan(p) && !DataOffers.HasActiveNegotiations(p));
+        player.BirthDate = GlobalValues.CurrentDate.AddYears(-20); // At 24 the game refuses the academy outright.
+        if (player.Contract is not { IsContract: true }) ComingUpTests.Hire(player);
+        Same(academy.Id, player.TeamId, "team before renewal");
+        Character(player, 1, 1);
+        var wage = Math.Max(30000, 3 * player.ComputeWage(GlobalValues.TeamId, false));
+        var offer = PlusOfferTests.Offer(player, wage, academy: true) ?? throw new TestFailed("no academy renewal");
+        Same(academy.Id, MemberContract.ResolveDestinationTeamId(offer), "team on the renewal");
         Sent(offer, PlusPlaceTests.Promised("Academy", "Academy", 0d));
         Check(!Negotiations.IsRefused(offer), "required a main-team place at the academy");
         ContractEngine.Instance.CreateSigningContractEmail(offer);
+        Check(PlusPlaceTests.IsAgreed(offer), "the academy player didn't agree to renew");
+        foreach (var wait in BenchWage()) yield return wait;
+    }
+
+    internal static IEnumerable<Wait> BenchWage()
+    {
         var bench = PlusOfferTests.Renewing();
+        DataFinances.WageBudget = 10_000_000;
         GlobalValues.DataTeam.MainSquad.Remove(bench.Id);
         bench.JoinDate = GlobalValues.CurrentDate.AddDays(-90);
         bench.BenchedSinceDate = GlobalValues.CurrentDate.AddDays(-40);
+        // Keep the cap on raises from giving both offers the same wage.
+        bench.Contract.Salary = Math.Max(10000, bench.ComputeWage(GlobalValues.TeamId, true));
         Character(bench, 0, 0);
         var basis = bench.ComputeWage(GlobalValues.TeamId, true);
         var ordinary = bench.ComputeWage(GlobalValues.TeamId, false);
-        SkipIf(basis == ordinary, "game gave no bench cut");
+        Check(ordinary < basis, $"game gave no bench cut: {ordinary} against {basis}");
         PopupCreator.Instance.ShowOffer(bench);
         yield return PlusOfferTests.Opened();
         yield return Wait.Pause(.5f); // A new button can only be clicked once it has been rendered.
@@ -115,6 +129,8 @@ internal static class PersonOfferTests
         yield return PlusOfferTests.Left();
         var sent = DataOffers.ContractOffers.Snapshot().Last(o => o.UserId == bench.Id);
         Same((int)Math.Round(basis / 100d) * 100, (int)Math.Round(ordinary * NegotiationEngine.GetDurationWageMult(sent)), "bench cut");
+        Set(Mod, "QPPersonality", false);
+        PlusOfferTests.Near(1, PlusOfferTests.Share(sent), "ordinary bench wage with Personality off");
     }
 
     private static IEnumerable<Wait> Watch()
@@ -259,6 +275,7 @@ internal static class PersonOfferTests
 
     private static void Sent(ContractOffer offer, object terms)
     {
+        terms.GetType().GetProperty("Academy")!.SetValue(terms, offer.ToAcademy);
         terms.GetType().GetProperty("Reference")!.SetValue(terms, 10_000);
         Ask("PlusContracts", "Offered", offer, terms, null);
     }

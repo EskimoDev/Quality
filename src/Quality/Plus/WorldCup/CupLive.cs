@@ -24,6 +24,8 @@ internal static class CupLive
         internal DateTime Date;
         internal CupTeam First = null!, Second = null!;
         internal readonly List<DataTeam> Teams = new();
+        /// <summary>The five of each side by player id, as they were lent. An injury during the match doesn't change who plays it.</summary>
+        internal readonly List<List<string>> Sides = new();
         /// <summary>The team of the country the player coaches. Null if they only watch.</summary>
         internal DataTeam? Ours;
         internal string ClubId = "";
@@ -45,6 +47,8 @@ internal static class CupLive
     /// <summary>The id of the match both for the window before it and for the match itself.</summary>
     internal const string MatchId = Match;
     internal static bool IsPreview => _loan is { Preview: true };
+    /// <summary>A match is on, or its result hasn't reached the event yet.</summary>
+    internal static bool IsPlaying => _loan is { Preview: false } || _completed != null;
     internal static bool IsFirst(string? teamId) => teamId == One;
 
     private static Loan? _loan, _completed;
@@ -151,13 +155,13 @@ internal static class CupLive
     /// <param name="country">One of the two sides.</param>
     internal static void Watch(CupEdition cup, DateTime date, string country)
     {
-        if (_loan != null || _completed != null || WorldCup.Book?.Current != cup || WorldCup.Today != date || cup.Live != null || !WorldCup.Unplayed(cup, date)) return;
+        if (_loan != null || _completed != null || WorldCup.Current != cup || WorldCup.Today != date || cup.Live != null || !WorldCup.Unplayed(cup, date)) return;
         try
         {
             GiveBack();
             if (_dirty) return;
             var (first, second) = cup.Games(cup.DayOf(date)).FirstOrDefault(g => g.One.Country == country || g.Two.Country == country);
-            if (first == null || second == null || !IsIdle() || CupSquads.Lineup(first).Count != 5 || CupSquads.Lineup(second).Count != 5)
+            if (first == null || second == null || !IsIdle() || CupSquads.PlayersOf(cup, first).Count != 5 || CupSquads.PlayersOf(cup, second).Count != 5)
             {
                 CantStart();
                 return;
@@ -165,7 +169,7 @@ internal static class CupLive
             // Whatever happens in the match, this is what a restart comes back to. It also writes the club's own tactics.
             if (!SaveCareer())
             {
-                Messages.Show(T("The career or World Cup could not be saved. Check the save folder and try again."), 15f);
+                Messages.Show(T("The career or CSWC could not be saved. Check the save folder and try again."), 15f);
                 return;
             }
             Lend(cup, date, first, second);
@@ -186,11 +190,11 @@ internal static class CupLive
     /// <returns>False if the career isn't ready for it. Then nothing is lent.</returns>
     internal static bool Preview(CupEdition cup, DateTime date, CupTeam us, CupTeam them)
     {
-        if (_loan != null || _completed != null || WorldCup.Book?.Current != cup || WorldCup.Today != date || !WorldCup.Waiting(cup, date)) return false;
+        if (_loan != null || _completed != null || WorldCup.Current != cup || WorldCup.Today != date || !WorldCup.Waiting(cup, date)) return false;
         try
         {
             GiveBack();
-            if (_dirty || !IsIdle() || CupSquads.Lineup(us).Count != 5 || CupSquads.Lineup(them).Count != 5) return false;
+            if (_dirty || !IsIdle() || CupSquads.PlayersOf(cup, us).Count != 5 || CupSquads.PlayersOf(cup, them).Count != 5) return false;
             // The window takes the first team as the player's own when neither is the club.
             Lend(cup, date, us, them, preview: true);
             return true;
@@ -262,6 +266,7 @@ internal static class CupLive
         };
         loan.Teams.Add(TeamOf(cup, One, first, "#176AB2"));
         loan.Teams.Add(TeamOf(cup, Two, second, "#C04432"));
+        loan.Sides.AddRange(loan.Teams.Select(t => t.MainSquad.Snapshot()));
         loan.Ours = cup.Coach == "" ? null : cup.Coach == first.Country ? loan.Teams[0] : cup.Coach == second.Country ? loan.Teams[1] : null;
 
         _loan = loan; // Blocks saving from here on.
@@ -270,7 +275,7 @@ internal static class CupLive
         var match = new DataMatch
         {
             Id = Match, Team1Id = One, Team2Id = Two, TournamentId = "", Type = TypeMatch.None, Date = GlobalValues.CurrentDate,
-            SeriesType = cup.DayOf(date) <= 4 ? SeriesType.Bo1 : SeriesType.Bo3
+            SeriesType = cup.OneMap(cup.DayOf(date)) ? SeriesType.Bo1 : SeriesType.Bo3
         };
         if (match.Team1?.Pointer != loan.Teams[0].Pointer || match.Team2?.Pointer != loan.Teams[1].Pointer)
             throw new InvalidOperationException("The game doesn't find the national teams.");
@@ -281,7 +286,7 @@ internal static class CupLive
 
     private static DataTeam TeamOf(CupEdition cup, string id, CupTeam country, string colour)
     {
-        var five = CupSquads.Lineup(country);
+        var five = CupSquads.MatchLineup(cup, country);
         var team = country.MatchTeam(cup, five, id);
         team.Name = team.Nick = CupPage.NameOf(country.Country);
         team.Country = five[0].Country;
@@ -327,7 +332,7 @@ internal static class CupLive
         if (notify)
         {
             loan.Over = true;
-            if (loan.Left is { } sim) loan.Result ??= CupSeries.Abandoned(sim, loan.Cup.DayOf(loan.Date), loan.First, loan.Second, One, loan.Cup.Coach);
+            if (loan.Left is { } sim) loan.Result ??= CupSeries.Abandoned(sim, loan.Cup, loan.Cup.DayOf(loan.Date), loan.First, loan.Second, One, loan.Cup.Coach, loan.Sides);
             if (loan.Result is { } result && !loan.Cup.Results.Exists(m => m.Day == result.Day))
             {
                 loan.Cup.Live = result;
@@ -340,7 +345,7 @@ internal static class CupLive
 
     private static void Tell(CupEdition cup, DateTime date, CupSeries? result)
     {
-        if (!IsNormal() || WorldCup.Today != date || WorldCup.Book is not { } book || book.Current != cup && !book.History.Contains(cup)) return;
+        if (!IsNormal() || WorldCup.Today != date || WorldCup.Book is not { } book || WorldCup.Current != cup && !book.History.Contains(cup)) return;
         if (result != null)
         {
             if (cup.Results.Contains(result)) CupMatch.Open(cup, result);
@@ -395,7 +400,7 @@ internal static class CupLive
                 || Skips.IsSkipping || GlobalValues.CurrentMatch != null || GlobalValues.SuspendedUserMatch != null) return;
             _completed = null;
             if (done.Cup.Live == done.Result) WorldCup.PostLive();
-            if (!SaveCareer()) Messages.Show(T("The career or World Cup could not be saved. Check the save folder and try again."), 20f, null, null, true);
+            if (!SaveCareer()) Messages.Show(T("The career or CSWC could not be saved. Check the save folder and try again."), 20f, null, null, true);
         }
         catch (Exception e)
         {
@@ -477,7 +482,7 @@ internal static class CupLive
         if (Environment.TickCount64 < _warnAgain) return;
         _warnAgain = Environment.TickCount64 + 20000;
         var worldAtWarning = _cleanupWorld;
-        Messages.Show(T("Saving is blocked because World Cup match data remains. Retry cleanup or restore a career backup from before the match."),
+        Messages.Show(T("Saving is blocked because CSWC match data remains. Retry cleanup or restore a career backup from before the match."),
             20f, T("Retry"), () => { if (_dirty && _cleanupWorld == worldAtWarning) GiveBack(); }, () => _dirty && _cleanupWorld == worldAtWarning);
 
         static void Step(Action run)
@@ -582,8 +587,7 @@ internal static class CupLive
         if (sim.teams is not { Length: 2 } sides) return "There aren't two teams.";
         for (var i = 0; i < 2; i++)
         {
-            var five = CupSquads.Lineup(i == 0 ? loan.First : loan.Second).Select(p => p.Id).ToHashSet();
-            if (sides[i].id != loan.Teams[i].Id || sides[i].players.Length != 5 || !five.SetEquals(sides[i].players.Select(p => p.id))) return $"Team {i + 1} has the wrong players.";
+            if (sides[i].id != loan.Teams[i].Id || sides[i].players.Length != 5 || !loan.Sides[i].ToHashSet().SetEquals(sides[i].players.Select(p => p.id))) return $"Team {i + 1} has the wrong players.";
         }
         if (loan.Ours == null ? !sim.isWatching : sim.isWatching || sim.playerTeamId != loan.Ours.Id) return "The player is on the wrong side.";
         if (sim.strategyManager?.Pointer != loan.Copy.Pointer) return "It uses the club's strategies.";
@@ -593,7 +597,7 @@ internal static class CupLive
     private static void Finished(SimulationMod __instance)
     {
         if (_loan is not { Over: false, Result: null } loan) return;
-        try { loan.Result = CupSeries.Watched(__instance, loan.Cup.DayOf(loan.Date), loan.First, loan.Second, One); }
+        try { loan.Result = CupSeries.Watched(__instance, loan.Cup, loan.Cup.DayOf(loan.Date), loan.First, loan.Second, One, loan.Sides); }
         catch (Exception e) { Plugin.Logger.LogError($"Could not read the result of the World Cup match. {e}"); }
     }
 

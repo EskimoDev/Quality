@@ -323,6 +323,19 @@ msgstr "Je bod op {0} is vervallen"
 msgid "The contract of {0} ended before the club answered your offer. The offer is closed, and the player is a free agent now."
 msgstr "Het contract van {0} liep af voordat de club op je bod antwoordde. Het bod is vervallen en de speler is nu clubloos."
 
+#: ClubMove.cs
+msgid "Switch clubs"
+msgstr "Club wisselen"
+
+#: ClubMove.cs
+msgid "Change of club interrupted"
+msgstr "Clubwissel onderbroken"
+
+#. {0} = recovery
+#: ClubMove.cs
+msgid "Saving is off until you reload. Restore the last manual backup for {0}."
+msgstr "Bewaren staat uit tot je opnieuw laadt. Herstel de laatste handmatige back-up voor {0}."
+
 #: ContinueTooltip.cs
 msgid "the tooltip on Continue"
 msgstr "de tooltip bij Doorgaan"
@@ -368,7 +381,7 @@ msgstr "Spelfout bij het versturen"
 msgid "Outside your club"
 msgstr "Niet bij jouw club"
 
-#: ContractRenewals.cs
+#: ContractRenewals.cs ScoutingPeople.cs
 msgid "On loan"
 msgstr "Op huurbasis"
 
@@ -376,7 +389,7 @@ msgstr "Op huurbasis"
 msgid "Retiring"
 msgstr "Stopt binnenkort"
 
-#: ContractRenewals.cs
+#: ContractRenewals.cs ScoutingPeople.cs
 msgid "Already signed"
 msgstr "Al getekend"
 
@@ -384,7 +397,7 @@ msgstr "Al getekend"
 msgid "Already in talks"
 msgstr "Al in onderhandeling"
 
-#: ContractRenewals.cs
+#: ContractRenewals.cs ScoutingPeople.cs
 msgid "Refusal cooldown"
 msgstr "Wachttijd na weigering"
 
@@ -401,6 +414,10 @@ msgid "Can't be emailed"
 msgstr "Kan geen e-mail krijgen"
 
 #: ContractRenewals.cs
+msgid "Game blocks offers"
+msgstr "Spel blokkeert aanbiedingen"
+
+#: ContractRenewals.cs ScoutingPeople.cs
 msgid "Just signed"
 msgstr "Net getekend"
 
@@ -411,10 +428,6 @@ msgstr "Alleen landgenoten"
 #: ContractRenewals.cs
 msgid "Recently released"
 msgstr "Onlangs vertrokken"
-
-#: ContractRenewals.cs
-msgid "Game blocks offers"
-msgstr "Spel blokkeert aanbiedingen"
 
 #: DayAdvance.cs
 msgid "the end of a day"
@@ -1365,6 +1378,14 @@ msgid "answers to your bids"
 msgstr "antwoorden op je biedingen"
 
 #: Offers.cs
+msgid "answers to the price you ask"
+msgstr "antwoorden op jouw vraagprijs"
+
+#: Offers.cs
+msgid "clubs that can't buy"
+msgstr "clubs zonder koopkracht"
+
+#: Offers.cs
 msgid "incoming transfer bids"
 msgstr "inkomende transferbiedingen"
 
@@ -1614,6 +1635,11 @@ msgstr "selectie-buyouts"
 msgid "The payment could not be checked. Nobody has moved."
 msgstr "De betaling kon niet worden gecontroleerd. Niemand is van club veranderd."
 
+#. {0} = academy
+#: RosterSales.cs
+msgid "{0} roster"
+msgstr "Selectie {0}"
+
 #: ScoutReports.cs
 msgid "what the scout reports on"
 msgstr "wat de scout rapporteert"
@@ -1621,6 +1647,22 @@ msgstr "wat de scout rapporteert"
 #: ScoutReports.cs
 msgid "Nobody I can recommend fits what you asked for, so this is my usual list."
 msgstr "Ik kan niemand aanbevelen die aan je wensen voldoet, dus dit is mijn gebruikelijke lijst."
+
+#: ScoutingPeople.cs
+msgid "Has no team."
+msgstr "Heeft geen team."
+
+#: ScoutingPeople.cs SquadActions.cs
+msgid "The game doesn't allow this now."
+msgstr "Het spel laat dit nu niet toe."
+
+#: ScoutingPeople.cs
+msgid "There are talks with them already."
+msgstr "Er lopen al gesprekken mee."
+
+#: ScoutingPeople.cs
+msgid "Someone at your club already has this job."
+msgstr "Iemand bij jouw club heeft deze baan al."
 
 #: ScoutingPrices.cs ScoutingRows.cs
 msgid "faster Scouting"
@@ -1770,6 +1812,44 @@ msgstr "snellere portretten en logo's"
 #: Speed.cs
 msgid "faster trophy boards"
 msgstr "snellere prijzenborden"
+
+#: SquadActions.cs
+msgid "The main team has no free place."
+msgstr "Het hoofdteam heeft geen vrije plek."
+
+#: SquadActions.cs
+msgid "The team already has five starters. Bench someone first."
+msgstr "Het team heeft al vijf basisspelers. Zet eerst iemand op de bank."
+
+#: SquadActions.cs
+msgid "Already the in-game leader."
+msgstr "Is al IGL."
+
+#: SquadActions.cs
+msgid "Only a starter can be the in-game leader."
+msgstr "Alleen een basisspeler kan IGL zijn."
+
+#: SquadActions.cs
+msgid "Only a starter and someone on the bench of the same team can change places."
+msgstr "Alleen een basisspeler en iemand op de bank van hetzelfde team kunnen van plek wisselen."
+
+#. {0} = pair.Leaves.Nick
+#: SquadActions.cs
+msgid "{0} is on vacation. Bench them on their own."
+msgstr "{0} is op vakantie. Zet diegene apart op de bank."
+
+#. {0} = pair.Enters.Nick
+#: SquadActions.cs
+msgid "{0} is on vacation. To call them back, bench a starter first and then make them a starter."
+msgstr "{0} is op vakantie. Om diegene terug te halen, zet je eerst een basisspeler op de bank en maak je {0} daarna basisspeler."
+
+#: SquadActions.cs
+msgid "The academy has no free place."
+msgstr "De academie heeft geen vrije plek."
+
+#: SquadActions.cs
+msgid "Too old for the academy."
+msgstr "Te oud voor de academie."
 
 #: TeamButtons.cs
 msgid "buttons beside the ERS graph"

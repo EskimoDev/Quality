@@ -165,7 +165,7 @@ internal sealed class DealPage
         Title(into, T("Offers so far"), Pad, 280f, Room);
         if (steps.Count == 0) Lines(into, T("None yet. This is the first one."), 15f, Muted, Pad, 318f, Room, 28f);
         var y = 318f;
-        _isTight = PaymentPlans.IsShown(deal);
+        _isTight = PaymentPlans.IsShown(deal) || ClubPlans.OpenFor(deal) != null;
         foreach (var step in steps.TakeLast(_isTight ? 2 : 3)) // Your last bid and their answer. The plan needs the room below.
         {
             const float date = 104f, name = 190f, until = 130f, row = 28f;
@@ -476,6 +476,7 @@ internal sealed class DealPage
             PaymentPlans.DrawHint(into, deal, Room, deal.Form.Warning);
             return;
         }
+        if (ClubPlans.OpenFor(deal) is { } plan) into = Fill(into, Color.clear, 0f, ClubPlans.DrawOnPage(into, plan, Room), Room, 1f).Rect;
         var hint = Hint(deal);
         var canFill = !deal.IsSelling && deal.Price is > 0 && deal.Fee != deal.Price;
         var y = Needed(into, hint, 15f, false, Room, 42f);

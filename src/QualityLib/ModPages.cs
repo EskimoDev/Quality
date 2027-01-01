@@ -44,6 +44,12 @@ public sealed class ModPage
     /// </summary>
     public Func<bool>? Work { get; set; }
 
+    /// <summary>
+    /// For a page without a button of its own: the page it belongs to. That one's button on the left stays lit while this page is open, and still
+    /// opens its own page.
+    /// </summary>
+    public ModPage? Under { get; set; }
+
     internal bool IsWorking;
 
     /// <summary>Opens the page, as a click on the left would.</summary>
@@ -178,6 +184,12 @@ public static class ModPages
         var side = UnityEngine.Object.Instantiate(button.gameObject, menu);
         side.SetActive(false);
         side.name = page.Name;
+        // The red mark of the button it was copied from would show here too.
+        foreach (var indicator in side.GetComponentsInChildren<Indicator>(true))
+        {
+            if (indicator._container is { } mark && mark != null && mark.transform.IsChildOf(side.transform)) mark.SetActive(false);
+            UnityEngine.Object.DestroyImmediate(indicator);
+        }
         var after = All.LastOrDefault(p => p.After == page.After && p.Side != null && p.Side.transform.parent == menu)?.Side?.transform ?? button.transform;
         side.transform.SetSiblingIndex(after.GetSiblingIndex() + 1);
         if (side.GetComponent<LayoutElement>() is { } element) element.ignoreLayout = false;
@@ -274,7 +286,22 @@ public static class ModPages
     {
         var bar = menu._bgForBtns;
         _highlighted = null;
-        if (bar == null || !bar.gameObject.activeSelf) return;
+        if (bar == null) return;
+        if (All.Find(p => p.Name == name) is { Side: null, Under.Side: { } above } && above != null && above.activeSelf)
+        {
+            // The game hides the bar for a page without a button. Its own selected button has no picture of its own behind the bar either.
+            if (above.GetComponent<Button>().targetGraphic is { } back && back != null)
+            {
+                var color = back.color;
+                color.a = 0f;
+                back.color = color; // The game sets it back when another page opens.
+            }
+            bar.gameObject.SetActive(true);
+            _highlighted = above.GetComponent<RectTransform>();
+            FollowHighlight(menu);
+            return;
+        }
+        if (!bar.gameObject.activeSelf) return;
         var selected = menu._allLeftButtons.FirstOrDefault(b => b != null && b.name == name && !b.interactable)
             ?? menu._allLeftButtons.FirstOrDefault(b => b != null && !b.interactable && (b.transform.position - bar.transform.position).sqrMagnitude < 0.01f);
         if (selected != null) _highlighted = selected.GetComponent<RectTransform>();
@@ -326,6 +353,14 @@ public static class ModPages
         if (_shown?.Window == page.gameObject) _shown = null;
     }
 
+    // Read the game's window name once per tick, even on native pages where every comparison misses.
+    internal static ModPage? FindPage(string? name)
+    {
+        foreach (var page in All)
+            if (page.Name == name) return page;
+        return null;
+    }
+
     internal static void Tick()
     {
         OfferWindow.Tick();
@@ -336,7 +371,7 @@ public static class ModPages
         if (All.Count == 0 || !GamePages.IsOpen || GlobalValues.DataTeam == null) return; // No club while a career is closing, and the day changes then.
         var windows = MainWindows._instance;
         FollowHighlight(windows._topLogo);
-        var page = All.Find(p => p.Name == windows._currentWindowName);
+        var page = FindPage(windows._currentWindowName);
         if (page == null) { _shown = null; return; }
 
         var parameters = windows._currentWindowParams;
@@ -416,8 +451,7 @@ public static class ModPages
         Clear(window);
         var content = Ui.Empty(window, "Content");
         Ui.Place(content, 0f, 0f, size.x, size.y);
-        var scale = Mathf.Min(1f, window.rect.width / size.x, window.rect.height / size.y);
-        content.localScale = new Vector3(scale, scale, 1f);
+        content.localScale = PageSize.Scale(window.rect.size, size);
         draw(new Panel(content, size.x));
         return content;
     }

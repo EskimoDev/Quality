@@ -748,6 +748,9 @@ public static partial class NativeUi
     /// <param name="country">As in <c>player.Country</c>.</param>
     public static NativePart Flag(Transform into, string country) => Picture(into, ImageLoaderType.FLAG, country, null);
 
+    /// <summary>A sponsor's logo.</summary>
+    public static NativePart SponsorLogo(Transform into, DataSponsor sponsor) => Picture(into, ImageLoaderType.SPONSOR, sponsor.Id, null);
+
     /// <summary>The picture of whoever sent an email, such as a news site's logo.</summary>
     public static NativePart Sender(Transform into, DataEmail email) => Picture(into, email.Author.ImageType, email.Author.ImageId, null);
 
@@ -765,10 +768,12 @@ public static partial class NativeUi
     /// <summary>A picture from inside your mod's DLL. It is loaded once, when it is first needed. Without it, nothing is shown.</summary>
     /// <param name="from">Your mod, as in <c>typeof(Plugin).Assembly</c>.</param>
     /// <param name="name">Its <c>LogicalName</c> in your project file.</param>
-    public static NativePart Picture(Transform into, Assembly from, string name)
+    public static NativePart Picture(Transform into, Assembly from, string name) => Picture(into, new Cell("") { Sprite = Load(from, name) });
+
+    internal static Sprite? Load(Assembly from, string name)
     {
         if (!Embedded.TryGetValue((from, name), out var sprite)) Embedded[(from, name)] = sprite = Pictures.Load(from, name);
-        return Picture(into, new Cell("") { Sprite = sprite });
+        return sprite;
     }
 
     private static NativePart Picture(Transform into, ImageLoaderType kind, string id, Action? onClick)

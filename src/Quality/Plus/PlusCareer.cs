@@ -31,6 +31,16 @@ internal static class PlusCareer
         Data.SaveChanges = !record.IsNewer; // The answer then counts until the career closes.
     }
 
+    internal static void Restore(bool? answer)
+    {
+        if (!GameEvents.IsCareerOpen) return;
+        if (answer is bool yes) { Give(yes); return; }
+        var record = Data.Value;
+        record.Answer = null;
+        record.IsCopy = false;
+        Data.SaveChanges = false;
+    }
+
     [JsonConverter(typeof(RecordConverter))]
     private sealed class Record
     {

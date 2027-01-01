@@ -35,7 +35,7 @@ Find what you want to do, then follow the link to an example you can copy.
 | An entry in the right-click menu on a person | `PersonMenu.Add` | [The menu on a player or staff member](menu#the-menu-on-a-player-or-staff-member) |
 | A page of my own | `ModPages.Add` | [A page of your own](stats#a-page-of-your-own) |
 | My own part on Home or before a match | `HomePanels`, `MatchPanels` | [Panels on Home and before a match](stats#panels-on-home-and-before-a-match) |
-| My own part in place of the game's statistics | `GameParts.Fill` | [In place of a part of the game's pages](stats#in-place-of-a-part-of-the-games-pages) |
+| My own part in place of the game's statistics, Training or Squad | `GameParts.Fill` | [In place of a part of the game's pages](stats#in-place-of-a-part-of-the-games-pages) |
 | Names above the buttons on the left | `MenuSections.Name` | [Names in the menu on the left](stats#names-in-the-menu-on-the-left) |
 | A key that does something | `Hotkeys.Register` | [Hotkeys and screen buttons](menu#hotkeys-and-screen-buttons) |
 

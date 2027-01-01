@@ -53,6 +53,7 @@ internal sealed class Mail
         _reports = file.Bind(s, "ReportCards", true, "Shows the game's report emails as cards: the end of a tournament, the report before a match, the monthly report, the finance report, the transfer news, the reputation changes, the sticker money and the new club ratings.");
         _reports.SettingChanged += (_, _) => ShowReports();
         ShowReports();
+        PreMatchCard.Watch(); // Also with the cards off, as they can be turned on for an email that is already there.
         _careers = new(file, s);
         _articles = new(file, s);
         DayAdvance.After(Plugin.Id, NewDay);

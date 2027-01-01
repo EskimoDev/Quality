@@ -18,7 +18,10 @@ internal static class Contracts
         internal string Role => InAcademy ? T($"{Job} in the academy") : Job;
 
         // In the middle of a sentence.
-        private string Job => Person.TryCast<DataStaff>()?.Role switch
+        private string Job => JobName(Person.TryCast<DataStaff>()?.Role);
+
+        /// <param name="job">Null for a player.</param>
+        internal static string JobName(StaffRole? job) => job switch
         {
             null => T("player"),
             StaffRole.Coach => T("coach"), StaffRole.Physiotherapist => T("physiotherapist"), StaffRole.Scout => T("scout"),
@@ -47,12 +50,23 @@ internal static class Contracts
     /// <summary>Everyone in the main team and the academy on this kind of contract, with the day it ends, unless what comes next is already agreed.</summary>
     internal static IEnumerable<(DataUser Person, bool InAcademy, DateTime End)> Running(TypeContract type)
     {
+        // Finished deals stay in the list. Read it once for both squads, only if someone qualifies.
+        HashSet<string>? signed = null;
         foreach (var team in new[] { GlobalValues.DataTeam, GlobalValues.DataTeam?.GetAcademyTeam() })
         {
             if (team == null) continue;
             foreach (var person in team.GetAllMembers().Snapshot())
-                if (person.Contract is { IsContract: true } contract && contract.TypeContract == type && !HasSigned(person))
+            {
+                if (person.Contract is not { IsContract: true } contract || contract.TypeContract != type) continue;
+                if (signed == null)
+                {
+                    signed = new(StringComparer.Ordinal);
+                    foreach (var offer in DataOffers.ContractTransfers)
+                        if (offer._isActiveNegolations) signed.Add(offer.UserId);
+                }
+                if (!signed.Contains(person.Id))
                     yield return (person, team.Id != GlobalValues.TeamId, new DateTime(contract.EndDate.Ticks).Date);
+            }
         }
     }
 

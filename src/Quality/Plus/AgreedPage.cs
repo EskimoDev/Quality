@@ -40,13 +40,16 @@ internal static class AgreedPage
     private static DateTime Today => LoanWatch.DateOf(GlobalValues.CurrentDate);
     private static string Day(DateTime day) => T($"{day:d MMM yyyy}");
 
+    /// <summary>Whether Squad offers this page.</summary>
+    internal static bool HasButton => PlusContracts.IsActive;
+
     internal static void Attach(ConfigFile file)
     {
         _page = ModPages.Add(Plugin.Id, "agreed", _ => T("Agreed terms"), Draw);
         _page.Canvas = new Vector2(Right + RightWide, High);
         file.SettingChanged += (_, changed) => { if (changed.ChangedSetting.Definition.Section == "Quality Plus") _page.Refresh(); };
         GameEvents.CareerOpened += () => (_chosen, _scrolled) = (null, 0f);
-        PageButtons.Add(Plugin.Id, "squad", T("Agreed terms"), () => Show(null), () => PlusContracts.IsActive && ContractWindow.IsOwnTeam());
+        PageButtons.Add(Plugin.Id, "squad", T("Agreed terms"), () => Show(null), () => HasButton && !SquadPage.IsShown && ContractWindow.IsOwnTeam());
         PersonMenu.Add(Plugin.Id, T("Agreed terms"), person => Show(person), person => GamePages.IsOpen && HasSomething(person));
     }
 
@@ -215,7 +218,51 @@ internal static class AgreedPage
         if (plans.Count > 0) DrawPlans(box, plans, members, chosen, Math.Min(y, bottom) + Gap);
     }
 
-    private static List<(string Label, string Value)> ComingRows(List<Member> members, List<Plan> plans)
+    // For Squad
+
+    /// <summary>What is agreed at the club in short: the dates first, the nearest on top, and then what stands for each player.</summary>
+    internal static List<(string Label, string Value)> InShort()
+    {
+        if (!PlusContracts.IsActive) return new();
+        var plans = Running();
+        var members = Members(plans);
+        var dates = Dates(members, plans);
+        if (NextPayment(plans) is { } payment) dates.Add(payment);
+        var rows = dates.OrderBy(d => d.Day).Select(d => (d.Label, Day(d.Day))).ToList();
+        foreach (var member in members)
+        {
+            var (player, terms) = (member.Player, member.Terms);
+            // The first row of each part says what was agreed.
+            var standing = BonusRows(player, terms, plans.Where(p => ForPlayer(p, player.Id)).ToList())
+                .Concat(PlusClauses.IsOn ? ClauseRows(player, terms).Take(1) : NoRows).Concat(PlusPlaces.IsOn ? PlaceRows(player, terms).Take(1) : NoRows).Concat(OptionRows(member).Take(1));
+            rows.AddRange(standing.Select(row => (T($"{player.Nick}: {row.Item1}"), row.Item2)));
+        }
+        return rows;
+    }
+
+    /// <summary>What is agreed with one player, without the contract itself.</summary>
+    internal static List<(string Label, string Value)> TermsOf(DataPlayer player)
+    {
+        if (!PlusContracts.IsActive) return new();
+        var plans = Running();
+        if (Members(plans).Find(m => m.Player.Id == player.Id) is not { } member) return new();
+        plans = plans.Where(p => ForPlayer(p, player.Id)).ToList();
+        return BonusRows(player, member.Terms, plans)
+            .Concat(PlusClauses.IsOn ? ClauseRows(player, member.Terms) : NoRows).Concat(PlusPlaces.IsOn ? PlaceRows(player, member.Terms) : NoRows)
+            .Concat(OptionRows(member)).Concat(plans.SelectMany(plan => PlanRows(plan))).ToList();
+    }
+
+    private static List<(string, string)> NoRows => new();
+
+    private static (DateTime Day, string Label)? NextPayment(List<Plan> plans)
+    {
+        if (plans.Count == 0 || plans.Min(plan => plan.Next) is not { } next) return null;
+        var sum = plans.Where(p => p.Next == next).Sum(p => (long)PlanRules.Due(p.Left, p.Monthly, p.Months));
+        return (next, T($"Payments, {Deal.Money(sum)}"));
+    }
+
+    /// <summary>The days on which something is decided or gets more expensive, in no order.</summary>
+    private static List<(DateTime Day, string Label)> Dates(List<Member> members, List<Plan> plans)
     {
         var dates = new List<(DateTime Day, string Label)>();
         foreach (var (player, terms, _, _) in members)
@@ -227,12 +274,14 @@ internal static class AgreedPage
         foreach (var plan in plans)
             if (plan.Late.Find(part => part.Days < PlanRules.FeeDays) is { } late)
                 dates.Add((FeeDay(late), T($"Late fee for {Who(plan)}")));
+        return dates;
+    }
+
+    private static List<(string Label, string Value)> ComingRows(List<Member> members, List<Plan> plans)
+    {
+        var dates = Dates(members, plans);
         var coming = dates.OrderBy(d => d.Day).Take(MostDates).ToList();
-        if (plans.Count > 0 && plans.Min(plan => plan.Next) is { } next)
-        {
-            var sum = plans.Where(p => p.Next == next).Sum(p => (long)PlanRules.Due(p.Left, p.Monthly, p.Months));
-            coming.Add((next, T($"Payments, {Deal.Money(sum)}")));
-        }
+        if (NextPayment(plans) is { } payment) coming.Add(payment);
         var rows = coming.OrderBy(d => d.Day).Select(d => (d.Label, Value: Day(d.Day))).ToList();
         if (dates.Count > MostDates) rows.Add((T(dates.Count - MostDates, "and 1 more date", $"and {dates.Count - MostDates} more dates"), ""));
         // The next tournament that pays anyone a bonus.
@@ -465,6 +514,14 @@ internal static class AgreedPage
     private static List<(string, string)> ContractRows(DataPlayer player, PlusContracts.Terms terms, List<Plan> plans)
     {
         var rows = new List<(string, string)> { (T("Contract until"), Day(LoanWatch.DateOf(player.Contract.EndDate))), (T("Wage a month"), Deal.Money(player.Contract.Salary)) };
+        rows.AddRange(BonusRows(player, terms, plans));
+        return rows;
+    }
+
+    /// <summary>What was agreed with the contract besides the wage.</summary>
+    private static List<(string, string)> BonusRows(DataPlayer player, PlusContracts.Terms terms, List<Plan> plans)
+    {
+        var rows = new List<(string, string)>();
         if (terms.Signing.Amount > 0) rows.Add((PlusTerms.IsSigningPaid(terms) ? T("Signing bonus, paid") : T("Signing bonus"), Deal.Money(terms.Signing.Amount)));
         if (terms.Title.Amount > 0) rows.Add((T("Title bonus, tier 1 win"), Deal.Money(terms.Title.Amount)));
         if (CoreOf(player.Id) is { Bought: { } bought } core)

@@ -128,6 +128,30 @@ public static class Offers
         if (_answered != null && Pending.FirstOrDefault(o => o.Kind is OfferKind.BidAgreed or OfferKind.Haggling && o.Offer.Id == offer.Id) is { } answer) _answered(answer);
     }
 
+    /// <summary>
+    /// A club is about to answer the price you asked for one of your people. Return true if you have answered in its place, and the game then does nothing
+    /// with the offer. The first true counts. May run on the game's day thread. <c>Negotiations.AlwaysAccepted</c> wins.
+    /// </summary>
+    public static event Func<ContractOffer, bool>? AnsweringPrice
+    {
+        add { Plugin.Need(Mark("answers to the price you ask"), typeof(PriceAnswerPatch)); _answersPrice += value; }
+        remove => _answersPrice -= value;
+    }
+    private static Func<ContractOffer, bool>? _answersPrice;
+
+    /// <summary>True if the game could be changed for <see cref="AnsweringPrice"/>. Check after subscribing.</summary>
+    public static bool CanAnswerPrice => Plugin.IsAttached(typeof(PriceAnswerPatch));
+    internal static bool AnswersPrice(ContractOffer offer) => Ask.Any(_answersPrice, offer);
+
+    /// <summary>Return true to keep a computer club from buying with a fee, from you or from another club. Only decide: it is asked often, also on the game's day thread.</summary>
+    public static event Func<DataTeam, bool>? MayNotBuy
+    {
+        add { Plugin.Need(Mark("clubs that can't buy"), typeof(StoppedBuyerPatch), typeof(IncomingBidPatch)); _mayNotBuy += value; }
+        remove => _mayNotBuy -= value;
+    }
+    private static Func<DataTeam, bool>? _mayNotBuy;
+    internal static bool IsStopped(DataTeam buyer) => Ask.Any(_mayNotBuy, buyer);
+
     /// <summary>True while rules answer the inbox, so nothing that is sent now comes from the player.</summary>
     internal static bool IsSettling { get; private set; }
 
@@ -226,13 +250,13 @@ internal static class FeeReasonPatch
 [HarmonyPatch(typeof(ContractEngine), nameof(ContractEngine.CreateAIOfferToUserPlayer))]
 internal static class IncomingBidPatch
 {
-    private static bool Prefix(DataPlayer player, TypeContract type, out int __state)
+    private static bool Prefix(DataTeam buyerTeam, DataPlayer player, int fee, TypeContract type, out int __state)
     {
         __state = -1;
         try
         {
             if (!GameEvents.IsCareerOpen) return true;
-            if (Offers.Closed(player)) return false;
+            if (Offers.Closed(player) || fee > 0 && Offers.IsStopped(buyerTeam)) return false;
             if (type is TypeContract.FULLTIME or TypeContract.LOAN) __state = DataOffers.TransferOffers.Count;
         }
         catch (Exception e) { Plugin.Logger.LogError($"Could not check competing bids: {e}"); }
@@ -249,6 +273,28 @@ internal static class IncomingBidPatch
                 Offers.Received(bid);
         }
         catch (Exception e) { Plugin.Logger.LogError($"Could not read an incoming bid: {e}"); }
+    }
+}
+
+/// <summary>Every pass in which a computer club buys asks this before any money moves.</summary>
+[HarmonyPatch(typeof(AiMarketRules), nameof(AiMarketRules.SilentAINegotiation))]
+internal static class StoppedBuyerPatch
+{
+    private static void Postfix(DataTeam buyingTeam, DataTeam? sellingTeam, int offerFee, ref bool __result)
+    {
+        try { if (__result && offerFee > 0 && sellingTeam != null && buyingTeam != null && GameEvents.IsCareerOpen && Offers.IsStopped(buyingTeam)) __result = false; }
+        catch (Exception e) { Plugin.Logger.LogError($"Could not check whether a club may buy: {e}"); }
+    }
+}
+
+/// <summary>After OfferReplyPatch, which knows whether the offer is accepted anyway. The game goes through its offers by number, so a new one may join them here.</summary>
+[HarmonyPatch(typeof(OfferResponseEngine), nameof(OfferResponseEngine.CreateAIResponseToUserCounterEmail))]
+internal static class PriceAnswerPatch
+{
+    private static bool Prefix(ContractOffer contractOffer)
+    {
+        try { return !GameEvents.IsCareerOpen || contractOffer == null || Negotiations.IsAccepting || !Offers.AnswersPrice(contractOffer); }
+        catch (Exception e) { Plugin.Logger.LogError($"Could not answer the price you asked: {e}"); return true; }
     }
 }
 

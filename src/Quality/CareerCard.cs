@@ -60,7 +60,7 @@ internal static class CareerCard
             }
             if (career.Home is { } home && DataTeams.Get(home.Team) is { } team) y += DrawHome(root, career, home, team, theme, y);
 
-            var (honours, totals) = (career.Wins.Count > 0 || career.Podiums.Count > 0 || Top20(career).Any(), !isShort && career.Numbers != null);
+            var (honours, totals) = (career.Wins.Count > 0 || career.Cups.Count > 0 || career.Podiums.Count > 0 || Top20(career).Any(), !isShort && career.Numbers != null);
             if (honours || totals)
             {
                 const float right = 392f, whole = Wide - 2f * Side;
@@ -78,7 +78,15 @@ internal static class CareerCard
     private static IEnumerable<CareerSeason> Top20(CareerRecord career) => career.Seasons.Where(s => s.Top20 != null).OrderBy(s => s.Top20);
     private static int Played(CareerRecord career) => career.Seasons.Count(s => s.Maps != null);
     private static int FirstYear(CareerRecord career) => career.Seasons.Count > 0 ? career.Seasons[0].Year : career.LastDay.Year;
-    private static List<string> Awards(CareerRecord career) => career.Wins.Where(w => w.Mvp).Select(NameOf).ToList();
+    private static List<string> Awards(CareerRecord career) =>
+        career.Cups.Where(c => c.Mvp).OrderByDescending(c => c.Year).Select(c => c.Name).Concat(career.Wins.Where(w => w.Mvp).Select(NameOf)).ToList();
+
+    /// <summary>The names of one event's titles. The country is said once if it is always the same.</summary>
+    private static List<string> Names(IReadOnlyList<CupWin> won)
+    {
+        var once = won.All(c => c.Country == won[0].Country);
+        return won.Select((c, i) => once && i < won.Count - 1 ? c.Name : T($"{c.Name}, with {Translations.Country(c.Country)}")).ToList();
+    }
 
     // Texts
 
@@ -328,7 +336,7 @@ internal static class CareerCard
         var missing = career.Unread.Count > 0 ? T("Some years are missing.") : null;
         var kept = missing == null ? 0f : Measure(root, missing, size) + 18f; // It matters more than the rest.
         var keys = new List<(float Width, string Text, Action<float> Draw)>();
-        if (career.MvpAwards > 0) keys.Add((20f, T("MVP award"), x => DrawBadge(root, x, y + 2f, 20f)));
+        if (career.Wins.Any(w => w.Mvp)) keys.Add((20f, T("MVP award"), x => DrawBadge(root, x, y + 2f, 20f))); // Only those stand on the steps.
         if (Top20(career).Any()) keys.Add((26f, T("Top 20 place"), x => DrawPlace(root, null, x, y + 2f, 26f, 20f)));
         foreach (var (width, words, draw) in keys)
         {
@@ -523,10 +531,15 @@ internal static class CareerCard
     {
         const float head = 36f, picture = 32f, gap = 7f, least = 40f;
         var titles = career.Titles.ToList();
-        Write(root, titles.Count == 1 ? T("Title") : T("Honours"), 20f, White, x, y, width, 26f, bold: true);
-        if (titles.Count == 1) return head + DrawTitle(root, career, titles[0], x, y + head, width);
+        var isOne = titles.Count == 1 && career.Cups.Count == 0;
+        Write(root, isOne ? T("Title") : T("Honours"), 20f, White, x, y, width, 26f, bold: true);
+        if (isOne) return head + DrawTitle(root, career, titles[0], x, y + head, width);
 
         var rows = new List<(Action<float> Draw, string Count, Color Ink, List<string> Names, int Lines)>();
+        foreach (var won in career.Cups.GroupBy(c => c.Event))
+        {
+            rows.Add((top => CupLists.Logo(NativeUi.Box(root, Color.clear).Place(x, top + 4f, picture, picture).Rect, won.Key), CupTitles.CountOf(won.Key, won.Count()), White, Names(won.ToList()), 0));
+        }
         foreach (var tier in titles.GroupBy(t => t.Tier))
         {
             var (kind, count) = (HallPlayer.KindOf(tier.Key), tier.Count());
@@ -537,7 +550,7 @@ internal static class CareerCard
         var awards = Awards(career);
         if (awards.Count > 0) rows.Add((top => DrawBadge(root, x, top + 4f, picture), T(awards.Count, "1 MVP award", $"{awards.Count} MVP awards"), White, awards, 3));
         var top20 = Top20(career).ToList();
-        if (titles.Count == 0 && top20.Count > 0)
+        if (titles.Count < 2 && top20.Count > 0)
             rows.Add((top => DrawPlace(root, top20[0].Top20, x, top + 6f, picture, 28f), T(top20.Count, "1 top 20 place", $"{top20.Count} top 20 places"), White, top20.Select(PlaceOf).ToList(), 3));
 
         var at = y + head;

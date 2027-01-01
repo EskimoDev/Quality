@@ -25,8 +25,11 @@ internal static partial class PlusClauses
             && Enum.IsDefined(Place) && Until != default && (Answer == null || Answer is { Wage: > 0, Months: > 0, Terms: { Valid: true, Bid: null } });
     }
 
-    internal static void Load(ConfigFile file) =>
+    internal static void Load(ConfigFile file)
+    {
         Switch = file.Bind("Quality Plus", "ReleaseClauses", false, "Allow release clauses in player contracts at your club and others.");
+        Market = file.Bind("Quality Plus", "ClubsUseClauses", false, "Other clubs use each other's release clauses, and more of their new signings get one. Needs ReleaseClauses.");
+    }
 
     internal static int Most(int value) => (int)Math.Min(int.MaxValue, (long)value * PlusNumbers.MostValue);
 
@@ -40,11 +43,14 @@ internal static partial class PlusClauses
     internal static PlusContracts.Terms? NewSigning(Signing signing)
     {
         if (!IsOn || signing.IsLoan || signing.IsLoanReturn || signing.IsRenewal || signing.To is not { } team
-            || DataTeam.IsOwnedByUser(team) || signing.Person.TryCast<DataPlayer>() is not { Age: <= PlusNumbers.ClauseAge } player
-            || TeamPage.PlaceOf(DataTeam.ResolveOwningClub(team) ?? team) <= PlusNumbers.BelowPlace
-            || System.Random.Shared.Next(PlusNumbers.OneIn) != 0 || player.TransferCost <= 0) return null;
+            || DataTeam.IsOwnedByUser(team) || signing.Person.TryCast<DataPlayer>() is not { TransferCost: > 0 } player) return null;
+        var place = TeamPage.PlaceOf(DataTeam.ResolveOwningClub(team) ?? team); // 0 for a club that isn't ranked.
+        var isTop = MarketIsOn && place is > 0 and <= PlusNumbers.BelowPlace;
+        if (!MarketIsOn && (place <= PlusNumbers.BelowPlace || player.Age > PlusNumbers.ClauseAge)) return null;
+        if (System.Random.Shared.Next(isTop ? PlusNumbers.TopOneIn : MarketIsOn ? PlusNumbers.MarketOneIn : PlusNumbers.OneIn) != 0) return null;
 
-        var multiple = PlusNumbers.AiMinValue + System.Random.Shared.NextDouble() * (PlusNumbers.AiMaxValue - PlusNumbers.AiMinValue);
+        var (least, most) = isTop ? (PlusNumbers.TopMinValue, PlusNumbers.TopMaxValue) : (PlusNumbers.AiMinValue, PlusNumbers.AiMaxValue);
+        var multiple = least + System.Random.Shared.NextDouble() * (most - least);
         var terms = new PlusContracts.Terms { Clause = new((int)Math.Min(int.MaxValue, Math.Round(player.TransferCost * multiple))) };
         Sign(terms, player, LoanWatch.DateOf(player.Contract.StartDate));
         return terms;

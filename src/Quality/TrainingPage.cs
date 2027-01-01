@@ -486,7 +486,7 @@ internal sealed class TrainingPage
         words.fontSize = size;
         words.enableAutoSizing = false;
         var needed = Mathf.Ceil(words.GetPreferredValues(caption.ToUpperInvariant(), 1000f, 0f).x) + 28f;
-        if (width is { } most && needed > most) words.fontSize = Mathf.Max(Least, Mathf.Floor(size * (most - 14f) / (needed - 28f)));
+        if (width is { } most && needed > most) words.fontSize = Mathf.Clamp(Mathf.Floor(size * (most - 14f) / (needed - 28f)), Mathf.Min(Least, size), size); // The margins shrink before the letters.
         return button.Place(x, y, width ?? needed, height);
     }
 

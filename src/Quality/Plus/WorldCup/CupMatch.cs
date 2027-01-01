@@ -47,20 +47,25 @@ internal static class CupMatch
         var figures = new ContractPage.Redrawn(into, area =>
         {
             var from = !hasMaps ? cup.Players : (chosen == 0 ? match.Maps : new List<CupMap> { match.Maps[chosen - 1] }).SelectMany(m => m.Players);
+            // Over a whole event a country can have used its substitutes, so only those who played this match are listed.
+            if (!hasMaps) from = from.Where(p => HasPlayed(p.Country == one.Country ? one : two, p.Id));
             var all = from.GroupBy(p => (p.Id, p.Country)).Select(g => CupFigures.Total(g.ToList())).ToList();
             var maps = hasMaps ? chosen == 0 ? match.Maps.Count : 1 : 0;
             DrawFigures(area, one, all, 168f, maps);
             DrawFigures(area, two, all, 440f, maps);
         });
         if (!hasMaps)
-            Lines(into, cup.IsMasters ? T("These figures are for the whole Nations Masters. Those of single maps are only kept until it is over.")
-                : T("These figures are for the whole World Cup. Those of single maps are only kept until it is over."), 17f, Soft, 0f, 120f, Inside, 40f).Rect.name = "Cup whole";
+            Lines(into, cup.IsSmall ? T($"These figures are for the whole {EventName(cup.Event)}. Those of single maps are only kept until it is over.")
+                : cup.IsMasters ? T("These figures are for the whole Nations Masters. Those of single maps are only kept until it is over.")
+                : T("These figures are for the whole CSWC. Those of single maps are only kept until it is over."), 17f, Soft, 0f, 120f, Inside, 40f).Rect.name = "Cup whole";
         else if (match.Maps.Count > 1)
             NativeUi.Tabs(into, match.Maps.Select(NameOf).Prepend(T("All maps")).ToList(), 0, at =>
             {
                 chosen = at;
                 figures.Draw();
             }).Place(0f, 120f);
+
+        bool HasPlayed(CupTeam team, string id) => match.PlayedFor(team.Country) is { Count: > 0 } played ? played.Contains(id) : team.Five.Any(p => p.Id == id);
 
         void Side(CupTeam team, float x) => CountryAt(into, team, x, 0f, 420f, 56f, team.Country == cup.Coach, 26f);
     }

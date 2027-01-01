@@ -50,7 +50,7 @@ A mode sets many options at once. You see every change in a list first, and noth
 
 ## Quality Plus
 
-Quality Plus has its own entry on the left. Turn it on under **Settings**, then choose any of **QP Contracts**, **QP Personality** and the **Counter-Strike World Cup** with its yearly **Nations Masters**. All start off. See [World Cup and Nations Masters](#world-cup-and-nations-masters) for those two. A part works while its own switch and **Quality Plus** are both on. In a career, a switch asks first if it starts or stops a part, so you are warned once, whichever you switch first. The mode **Off** asks the same way. Other modes leave it alone. Share codes leave it out.
+Quality Plus has its own entry on the left. Turn it on under **Settings**, then choose any of **QP Contracts**, **QP Personality**, **QP Finances** and the **CSWC** with its yearly **Nations Masters**, **January Cup** and **May Cup**. All start off. See [CSWC and Nations Masters](#cswc-and-nations-masters) for all four. A part works while its own switch and **Quality Plus** are both on. In a career, a switch asks first if it starts or stops a part, so you are warned once, whichever you switch first. The mode **Off** asks the same way. Other modes leave it alone. Share codes leave it out.
 
 Your settings count for every career, but each career asks you once whether to use Quality Plus there. Nothing of it acts before you press **Use it here**.
 
@@ -60,7 +60,8 @@ Your settings count for every career, but each career asks you once whether to u
 - A copy of a save in another slot asks again, and the original keeps its answer. So does a career that the cloud puts in another slot. If a copy takes the place of the original in the same slot, for example on another computer, the game can't tell them apart, and the answer comes along.
 - The answer is kept with the career when the game saves. If you go back to a backup from before your answer, it asks again.
 - A career with terms or characters from an older version asks too. They rest until you say yes. An open release clause bid waits for your answer too. With **QP Contracts** on, **Not here** returns the bid or your own offer to ordinary talks.
-- If the career has running payment plans, the question says what you still owe. Without a yes nothing is paid, and the days a payment is late stand still. After a yes, even years later, the plan goes on with the next 25th. Late payments are tried again from the next day. You can't confirm a bid for a core with a plan until you say yes.
+- If the career has running payment plans, the question says what you still owe. Without a yes nothing is paid, and the days a payment is late stand still. After a yes, even years later, the plan goes on with the next 25th. Late payments are tried again from the next day. You can't confirm a bid for a core with a plan until you say yes. With **QP Contracts**, **Buying a core** and **Payment plans** on, the question names the players of such a bid.
+- If you have accepted a national job and the squads aren't chosen yet, the question names the country, the event and the date. If Quality Plus is still off here when the squads are chosen, you lose the job.
 
 With **QP Contracts** on, contract talks with a player open on a full page instead of in the game's small window: after a club agrees to your bid, for a free agent, for a renewal, and for your reply to a counter-offer. Staff keep the game's window. The page shows the player, your offer, what it changes and what the player thinks of it. [Offers on their own page](#offers-on-their-own-page) also opens the page with QP Contracts off. QP Personality can still show what a player says about the length and wage.
 
@@ -79,7 +80,16 @@ All terms together lower the wage by up to 20%. Both bonuses come from the opera
 - The player decides on the seventh day, even on holiday. Other bids, including loans, wait until then. If the buyer drops out, your offer goes back to ordinary talks where possible. The letter tells you what happened. A bid past its date when you switch back on can't sell the player.
 - You can do the same. Look under the market value on the player's page or under **No talks with their club** on the deal page. The player can still refuse. A smaller bid goes through the usual talks. The game's freezes still apply. You pay on the move and no ranking points change hands.
 - At clubs below #20, one in four new signings aged 25 or less gets a clause at 1.5 to 2.5 times value. A buyer can use one clause per club in 30 days and try the same player again after 6 months. Other clubs can spend up to 60% of their transfer budget on one clause.
+- **Clubs use each other's clauses** is a switch of its own below it and starts off. Each Monday another club can pay the clause of a player at a third club, at most twice a week in the whole world and up to 1.5 times today's value. The game's own rules for deals between clubs still count, and a player in talks with you is left alone. With **News as articles** on, the article says that the club paid the clause.
+- With that switch on, one in three new signings at clubs below #20 gets a clause at 1.5 to 2.5 times value, and one in ten at clubs in the top 20 at 3 to 4 times, at any age. Contracts that already run get none, so it takes a while to fill up. Switch it off and moves that are already agreed still go ahead.
 - Switch clauses off and a pending bid or renewal goes back to ordinary talks. Confirmed moves stand.
+
+**Rivals bid against you** starts off. When you offer a main team contract to a player in the world's top 250 or aged 21 or under, another club can come in. Free agents count too.
+
+- About one first offer in four gets a rival if a suitable club can pay. It happens at most once in 30 days and once per player in six months.
+- A letter stops the skip next morning. Green shows the better offer on each line. Choose **Improve offer** to change yours once. Nothing in it may get worse for the player. **Leave it** or no answer keeps your first offer.
+- Four days later the player compares monthly pay including the signing bonus, their place and the clubs' rankings. With QP Personality on, ambition, a longer contract and friends can count too.
+- If they choose you, ordinary talks go on. Wait for their answer. If they choose the other club, your deal ends and you pay nothing. If that club pulls out or you switch this off, your offer goes back to ordinary talks. With the cheat **Offers always accepted** no rival comes in.
 
 **Loan options** start off. A loan can then come with a fixed price to buy the player at the end. It needs **Offers on their own page**, under Contracts. The switch only decides whether new loans can have an option. What is agreed goes on, is paid and can be used by both clubs.
 
@@ -114,6 +124,18 @@ Three more switches on that page give players a will of their own. All start off
   - The players are asked again each day and when you confirm. If someone changes their mind, the bid ends with an email, and nobody moves. If only your budget, a free start or the 12 months are missing, the letter stays open.
   - You can't sell or loan out these players to other clubs for 180 days. The starters left behind can lose morale. For 60 days half of the usual ranking points is enough for them.
   - Switch it off and a bid is the game's own again, also one you sent before. It keeps its price and its chance. What follows a finished buyout goes on.
+- **Selling the academy roster:** another club can buy your academy's players together, for its main team or for its own academy. It works with **QP Contracts** and **QP Personality** on or off.
+  - An offer comes by email, at most one in four months. A buyer for its main team is #60 or lower. A buyer for its academy ranks above you or in the top 100. Their five are always clearly weaker than your academy's. You have 14 days to answer.
+  - At least three players have to go. Each must have been at your club for 180 days, main team time included, and not be on loan or in a deal. An academy only takes players up to 23.
+  - Each player decides. For a main team they say yes, unless you promised them a start or they are good enough for your own five. For an academy they only say yes if that club ranks at least 30 places above yours.
+  - The offer is 85% to 115% of the players' market value, and never more than the buyer's transfer budget. **Negotiate** opens a page where you can keep players and ask for up to 130%. You can ask once. The buyer agrees, meets you halfway or walks away. Keeping your captain or your best player lowers the chance.
+  - The players leave the day after your yes, or once neither team is in a tournament. A tournament begins with its qualifier. Your academy is then taken out of tournaments that haven't begun. The money goes to the academy's transfer budget, and the academy's ranking points go to the buyer. If something no longer fits on that day, nobody moves and an email says why.
+  - You can also offer the roster yourself, with **Offer roster** at the top of your academy's page and its Squad page. Within 14 days a club makes an offer, or an email says that nobody was interested. You can do this again after 60 days.
+  - Afterwards an email says who went where and for how much. Your academy needs five players to play. You can sell one roster in 12 months, and you can't buy those players back for 12 months.
+  - Once you say yes, no other club can bid for the players who go, not even with a release clause. If a club met a clause before that, the player goes there and the sale ends. A club that is 60 days late with a payment to you can't buy the roster.
+  - Leave the club before the players have moved and the sale ends, also one you already accepted. They stay, nothing is paid, and an email says so.
+  - With **QP Finances** on, the price stays whole and goes to the academy as always. It is no income for the limit on bonuses, the rescue plan or payment plans.
+  - Switch it off and an open offer rests, also one you already accepted.
 - **Payment plans:** pay 20% to 80% of the price of a player or a core now and the rest in 12, 24 or 36 monthly payments. For a core this needs **Buying a core**. Choose it beside **Pay** on the page of the bid.
   - For one player it needs **Offers on their own page** and a price of $250,000 or more. The fee you type is then the whole price. A box shows what you pay now and each month, the total, and what the plan is worth to the club. If the club wants more, cards below it show what would do: **Cash**, **More now**, **Shorter** or **Higher total**. **Choose** fills in the fields, and the card stays marked until you change a field yourself. Loans, players for the academy and release clauses can't be paid this way. What you pay now is taken when the player arrives, without another check of the budget, as the game does for every transfer.
   - Later money counts less for the club: 90% of it over 12 months, 80% over 24 and 70% over 36. It is 5 points less while you aren't in the top 100, and 20 less for 12 months after a payment that was 14 days late. The chance is the one for a cash price of that worth, and the plan has to be worth at least the players' market value.
@@ -125,8 +147,17 @@ Three more switches on that page give players a will of their own. All start off
   - A payment that is 14 days late costs 5% more, once, and you can't agree new plans until it is paid. From 60 days you can't send a bid with a fee, for a player or a core, or a loan with an option to buy. You also can't confirm a bid for a core that is already out, and its letter stays open. Free loans without an option, sales and players you have already agreed on go on. Pay what is late and you can bid again at once.
   - Before you switch off **Payment plans**, **QP Contracts**, **Quality Plus** or **In this career**, also with **Reset page** or the mode Off, a question shows what you still owe and which bids have a plan. With only **Payment plans** off, running plans and bids for one player go on. With one of the others off, payments wait until all of them are on again, and nothing stops your bids meanwhile.
   - If you switch this off while a bid for a core with a plan is out, you can't confirm it until you switch it on again. Withdraw such a bid before you remove Quality or go back to an older version: the game alone would take the whole price.
+- **Clubs offer payment plans:** a club that can't pay for your player at once can offer 30% to 50% when they move and the rest over 12 or 24 months. It is off at the start and needs **Payment plans**.
+  - It can come with a new bid that is over half of the club's transfer budget, in half of the cases. It can also be the answer if you ask for more than the club can pay at once, but not more than it would give if it had the money. The plan has to be worth $250,000 or more. Loans, release clauses, options to buy and cores never come with one.
+  - The letter shows the whole price, both parts and the bid in cash. If the price doesn't divide evenly, the last payment includes the extra dollars and is shown separately. **Accept** takes the plan, **Decline** ends the bid, and **Ask for cash** brings back the buttons for the lower cash bid. The page for the offer has the same choice. Automatic answers only see the bid in cash.
+  - Later money counts less for you too, as in your own plans, and the plan is always worth more than the cash. A club has one plan at a time, and at most three clubs offer you one or owe you money.
+  - Each payment goes to your transfer budget on the 25th. What a club still owes you counts nowhere as money you have. **Clubs owe you** on the Finances page shows the next payment and what is left, with late ones in red.
+  - A club without the money pays late. That includes any part it can no longer pay when the player moves, which the first letter names. After 14 days it owes 5% more for that payment. After 60 days it can't buy anyone with a fee until it has paid. If it sells the player, what it owes comes out of that fee first. If the club closes, the plan ends with a letter.
+  - One entry for $0 under **Payment plans** keeps the plans with the game if the two files get out of step. It changes no budget.
+  - If you switch this off, open offers become bids in cash and agreed plans go on. With **QP Contracts** or **Quality Plus** off, payments wait. An older Quality leaves the extra terms of a career alone while a club has a plan with you.
+  - With **QP Finances** on, each payment stays whole. It is no income for the limit on bonuses, the rescue plan or your own payment plans.
 
-**Agreed terms** is a page with everything you agreed on with your players, those at the academy and those you borrowed. Open it with the button on Squad, with a right-click on a player who has terms, or from the message after a skip stops for one of them.
+**Agreed terms** is a page with everything you agreed on with your players, those at the academy and those you borrowed. Open it with the button on Squad (on the tab Contracts of the [new Squad page](#squad)), with a right-click on a player who has terms, or from the message after a skip stops for one of them.
 
 The Contract tab of a player's page shows your player's most pressing terms in a box right of the game's Contract box, and **All terms** opens this page for them. For another club's player it shows the release clause, if they have one.
 
@@ -146,64 +177,116 @@ If you switch off **QP Contracts** or **Quality Plus**, all terms rest. Titles w
 
 The terms are kept in a separate file. You can keep playing and saving with Quality Plus off or Quality removed. When you switch it back on, it checks which contracts still match. Late deals and moves to or from your academy keep their terms. A message tells you when terms end for a reason that wasn't yours. A newer file waits for a newer Quality, and a damaged one is left alone. While the career has a payment plan, also on a bid that is still out, a Quality older than 0.21.0 can't read the file, so the contract terms rest there until you are back on 0.21.0 or newer.
 
-### World Cup and Nations Masters
+### CSWC and Nations Masters
 
-Your club plays all year. These two championships are for **national teams**: five players from one country. You can coach a country while you keep your club job. There is no pay and no prize money, and players stay at their clubs. For a shorter read with pictures, see [how the World Cup and Nations Masters work](how-the-world-cup-works).
+Your club plays all year. At each of the four national events, five players and up to two substitutes represent their country. You can coach a country while you keep your club job. There is no pay and no prize money, and players stay at their clubs. For a shorter read with pictures, see [how the CSWC and Nations Masters work](how-the-cswc-works).
 
-| | World Cup | Nations Masters |
+| | CSWC | Nations Masters |
 |---|---|---|
 | How often | Every two years, first in 2028 | Every year |
-| When | 2 to 8 January | Three days in late November or early December |
-| Countries | The 16 with the strongest fives | The best eight of the national ranking |
-| Format | Four groups, then quarter-finals to final | Quarter-finals to final |
+| When | 2 to 10 January | Three days in late November or early December |
+| Countries | The first 16 of the national ranking, and 16 of the next 32 through a qualifier | The year's January and May Cup winners and the best of the national ranking, eight in all |
+| Format | Qualifier, eight groups, then round of 16 to final | Quarter-finals to final |
 
-**To switch them on,** open **Settings**, **Quality**, **Quality Plus** and turn on **Quality Plus** under its **Settings**. Then, on the page **QP World Cup**, turn on **Counter-Strike World Cup**. **Nations Masters** is a second switch on that page and needs the first. All are off at the start. For a World Cup, switch it on before 2 January of its year.
+**To switch them on,** open **Settings**, **Quality**, **Quality Plus** and turn on **Quality Plus** under its **Settings**. Then, on the page **QP CSWC**, turn on **CSWC**. The **Nations Masters** and **January and May cups** switches both need the CSWC on. All are off at the start. For a CSWC, switch it on before 2 January of its year. For every event, the day before its squads lock is the last day to switch it on. You still get an offer then, and can answer it that day.
 
 #### A career with a national job
 
-1. **The offer.** A federation writes to you, in December before a World Cup or from 1 November for a Nations Masters. It is often your club's country. The letter shows the likely five and your target.
+1. **The offer.** A federation writes to you, in December before a CSWC or from 1 November for a Nations Masters. It is often your club's country. The letter shows the likely five and your target.
 2. **Your answer.** Press **Accept** or **Decline** in the letter, on **International** or on **Match day**. Declining costs nothing. The offer ends when the squads are chosen. **A skip doesn't stop for the offer.**
-3. **The squad.** The game picks it, not you: the country's strongest five.
+3. **The squad.** The country's strongest five and up to two substitutes are picked for you. You can change them on **Squad** until the squads lock.
 4. **Match days.** **Continue** says **Play match**. Watch and coach the match, or calculate the result.
 5. **The end.** Meet your target and the country can ask you back for the next event.
 
-The target goes by your country's seed. The four best seeds have to reach the semi-finals. At the World Cup, seeds 5 to 8 have to reach the quarter-finals and the others have to win a group match. At the Nations Masters, the others have to win a map.
+The target goes by your country's seed. At the CSWC and Nations Masters, the four best seeds have to reach the semi-finals. At the CSWC, seeds 5 to 8 have to reach the quarter-finals, seeds 9 to 16 the round of 16, and the others have to get through the qualifier. At the Nations Masters, the others have to win a map.
 
-With **Cheats** on, **World Cup** on the Cheats page lets you choose a country from the provisional field instead.
+With **Cheats** on, **CSWC** on the Cheats page lets you choose a country from the provisional field instead.
 
 #### Squads
 
-Each country takes its strongest five by the game's ratings. At most three can come from one club, counting its academy with it. Free agents can play. Retired, injured and ill players stay out. After the squads are chosen, nothing changes them until the event is over, not even a transfer or an injury. If fewer than 16 countries can field five, the World Cup is cancelled. The Nations Masters needs eight.
+Each country takes its strongest five by the game's ratings, and then the strongest two who still fit as substitutes. At most three of the seven can come from one club, counting its academy with it. Free agents can play. Retired, injured and ill players stay out. A country with fewer than two substitutes can still enter. Only the five count for its strength and seed.
 
-With **QP Personality** and **Rivalries** on, squads keep rivals apart and favour a best-friend pair when two fives are equally strong. Best friends in a five also help each other in calculated matches. With QP Personality on, a few players decline the Nations Masters. Their answer stays the same for that edition, and the squad page only says they don't want to play this time. Every fit player is willing to play in the World Cup.
+For the country you coach, **Change** opens one of the seven places and **Choose** puts a candidate in it. The club limit and rivalries count for your choices too, and the page says why someone can't be chosen. Your changes don't count for the seed. If someone you chose can't play any more, only their place is filled again and a message says so.
 
-#### World Cup
+After the squads lock, the seven stay the same until the event is over, whatever happens to the players. You can still swap your starters and substitutes until the match of the day starts. If a starter is injured or ill on a match day, the best fit substitute plays, and the next best leader leads if the in-game leader is out. Without a fit substitute, the starter plays. A title goes to all seven of the winners, and the MVP is always someone who played. Events whose squads an older Quality locked have no substitutes.
 
-The squads are chosen at the start of 2 January and the groups are drawn. On 2, 3 and 4 January, each country plays the other three of its group, on one map each. The top two go through. Ties go by wins against the others tied, then round difference, rounds won and seed. After a day off on the 5th, the quarter-finals, semi-finals and final are best of three on 6, 7 and 8 January.
+If fewer than 16 countries can field five, the CSWC is cancelled. The Nations Masters needs eight and each small cup needs four.
 
-The first Cup is in 2028, then every two years. If it was off on 2 January, you get the next one. If any club tournament in the game, yours or not, needs one of the days from 2 to 8 January, even for registration or qualifying, that year's Cup is cancelled.
+With **QP Personality** and **Rivalries** on, squads keep rivals apart and favour a best-friend pair when two fives are equally strong. Best friends in a five also help each other in calculated matches. With QP Personality on, a few players decline the Nations Masters and May Cup. Their answer stays the same for the year. Every fit player is willing to play in the CSWC and January Cup.
+
+#### CSWC
+
+The squads lock at the start of 2 January, and the national ranking of that day decides the seeds. If points are equal, the stronger five is ahead. Seeds 1 to 16 have a place. Seeds 17 to 48 play the qualifier, on one map each:
+
+- **2 January:** 17 plays 32, 18 plays 31 and so on, and the winners are in. 33 plays 48, 34 plays 47 and so on, and the losers are out.
+- **3 January:** the eight losers of places 17 to 32 play the eight winners of places 33 to 48, the best against the lowest. The winners are in, and the eight groups of four are drawn.
+
+On 4, 5 and 6 January, each country plays the other three of its group, on one map each. The top two go through. Ties go by wins against the others tied, then round difference, rounds won and seed. The round of 16, quarter-finals, semi-finals and final are best of three on 7, 8, 9 and 10 January. A country that doesn't get through the qualifier is out, and its players come back with the others after the final.
+
+If fewer than 48 countries can field five, the lowest places stay empty, and whoever would meet one goes through without a match. With fewer than 32, the CSWC has 16 countries and no qualifier: the best 16 of the ranking play groups from 2 to 4 January and the knockout from 6 to 8 January.
+
+The first Cup is in 2028, then every two years. If it was off on 2 January, you get the next one. Club tournaments go first, yours or not, also with their registration and qualifying. If they leave only 2 to 9 January free, both rounds of the qualifier are on 2 January and the rest is a day earlier. With less than that, that year's Cup is cancelled.
+
+**In a career from an older Quality:** a CSWC of 16 countries that is over stays as it was. One with its squads already locked ends in its old format. One that is still being prepared changes to 32 countries, and your job, offer and plan stay. Once the new version has saved the career, an older Quality leaves the CSWC file alone and shows no events.
 
 #### Nations Masters
 
 - The dates are set on 1 November: the first three days without a club tournament, starting from 21 November to 8 December. If there are none, one news item says so and the next one is a year later. If you switch it on after its squads have locked, it also starts a year later.
-- The best eight countries of the ranking that can field five get in. Before any country has points, the strongest eight do. The squads lock the day before the first match.
+- The winners of that year's January and May Cups have a place if they can field five. The best of the ranking get the others, eight in all. The squads lock the day before the first match.
 - Quarter-finals, semi-finals and final are best of three, one round a day.
 - If you switch it off while one is on or being prepared, a question warns you first. Then it rests. Switch it on again before its last day is over, or it is cancelled without a letter. If it is off on the day the squads lock, it is cancelled too.
 
+#### January and May Cups
+
+The **January Cup** and the **May Cup** are two small cups every year, on 9 and 10 January and on 30 and 31 May. In a CSWC year the January Cup is on 11 and 12 January. **January and May cups** under **QP CSWC** switches both on. It is off at first and needs the CSWC switched on.
+
+- Four countries play. The semi-finals are on the first day and the final is on the second, all best of three. If a club tournament needs one of the days, everything is on the other one, with semi-finals of one map and a report for each round. If both are needed, the cup is skipped and one news item says so.
+- Both take the best four of the ranking that can field five, but none of its first 16. In a CSWC year, the 32 countries that got into the CSWC can't enter either. The May Cup also leaves out the four of that year's January Cup. Results count a quarter of the ranking points of a CSWC, and both winners have a place in that year's Nations Masters.
+- Job offers go out on 2 January and 1 May, and the squads lock on the first match day. In a CSWC year, the January offer comes after the qualifier, and you can answer it while the CSWC is still on. The two best seeds have to reach the final, and the other two have to win a map.
+- If a player of another country declines the May Cup, **Squad** shows who took their place.
+- If you switch them off while one is on or being prepared, a question warns you first, as for the Nations Masters.
+
+#### National duty
+
+National duty counts for all four events and every club, also if you don't coach a country. Selected players are away from the first match day until the morning after the final, even if their country is out. They miss individual training and practice matches. If one of your starters is away, open **National duty** on **Squad**. Choose a stand-in from your bench or academy, or skip practice. Until then, **Home** doesn't start a practice match. It also waits for a starter who is injured or ill, even with a stand-in for national duty. If an opponent can't field five players, choose another one. Form and map figures go to the players who play. If a game update breaks stand-ins, practice waits until your starters are back. The game's training reminders leave out players who are away. Your starting five, tournament entries and wages stay the same. The leave ends at once if the event is cancelled or switched off, or if you remove Quality. Training that was missed stays missed.
+
 #### The national ranking
 
-Results earn a country points, and those decide the seeds of the next draw. It is separate from the ranking of the clubs. A result counts in full for two years, then less each day until it is gone four years after that. A Nations Masters result counts half as much.
+Results earn a country points, and those decide who gets in and with which seed. It is separate from the ranking of the clubs. At a CSWC each win is worth 10 points, also in the qualifier. On top come 20 for reaching the round of 16, 40 for the quarter-finals, 80 for the semi-finals, 120 for the final and 200 for winning it. Only the best of these counts. A Nations Masters result counts half as much and a small cup result a quarter.
+
+So that the first ranking isn't empty, every country that can field five gets starting points once in a career: 60 for the strongest, falling to 1 for the 48th and all after it. A career from an older Quality gets them the first time it opens with the CSWC on.
+
+A result counts in full for two years, then less each day until it is gone four years after that. Starting points fade the same way from the day they were given.
 
 #### International
 
-With national events on in this career, open **International** just below **Tournaments** under **Competition**. The event links on **Home**, **Details** on **Tournaments** and the button in each federation email take you there too.
+With national events on in this career, open **International** just below **Tournaments** under **Competition**. The event links on **Home**, a national event on **Tournaments** and the button in each federation email take you there too.
 
-- Without a coaching job, you can see the next event and who would qualify today. When an offer arrives, you can **Accept** or **Decline** here, even if you deleted the email.
-- With a job, **Open squad** shows your five and the other candidates. After the draw you can see your next opponent. Open **Match day** to set your plan. On the day itself you can **Watch and coach** or **Calculate the result** right here.
-- The short world ranking includes your country even if it falls outside the top seven. Click the latest World Cup winner to see that Cup, or **Open full ranking** for all past winners and your record.
-- Under **National events**, choose **Details** for the event's tabs. The back arrow returns to International.
+**Overview**
 
-Both events are in the list on **Tournaments**, with their dates and whether they are finished, on or still to come. The calendar beside the list marks their days. The list follows the year shown on the calendar. In December the list also shows the next World Cup once preparations begin. The calendar stops at December of the current career year, so you can turn to the next January once the new year begins. From 1 November the Nations Masters has its dates. Until then the row says **Nov/Dec**.
+- Without a coaching job, you see the next event and who would be in today. When an offer arrives, you can **Accept** or **Decline** here, even if you deleted the email.
+- With a job, you see who plays, also for an injured starter. **Open squad** leads to the page where you change your squad. After the draw you can see your next opponent. Open **Match day** to set your plan. On the day itself you can **Watch and coach** or **Calculate the result** right here.
+- **What comes next** lists the rounds still to come and the next events. The last column says what each means for your country, such as who you could meet. Without a country, it says who gets in. Click a line to open that event.
+
+**Events**
+
+- One panel for each event that is on or was played: whether it is running, its dates, when the squads lock, the format, who gets in, who is in and the last winner. Point at a flag for the country's name.
+- **Details** opens the event's page. The back arrow returns to International.
+
+**Ranking**
+
+- The first 48 countries with their points, and a column for the next edition of each event that is on. **Invited** means the country would be in as of today. While an event is being played, its column is already about the next one.
+- For a CSWC, places 17 to 48 say **Qualifier**. In the Nations Masters, places are kept free for the winners of the January and May Cups until those are played.
+- Older results count for less by the day an event's squads lock. So a country can be in from a slightly lower place than you'd expect from today's points.
+
+**History**
+
+- Every past event with its winner, runner-up, MVP and rating. Click one to open it. An event that was cancelled says **Not played**.
+- On the right are your record as national manager and the events you coached.
+
+All enabled events are on **Tournaments** too. The [new page](#the-tournaments-page) has a poster for each and their days in its calendar. The rest of this paragraph is about the game's own page.
+
+They are in its list with their dates and whether they are finished, on or still to come. The calendar beside the list marks their days. The list follows the year shown on the calendar. In December the list also shows the events of the coming January. The calendar stops at December of the current career year, so you can turn to the next January once the new year begins. From 1 November the Nations Masters has its dates. Until then the row says **Nov/Dec**.
 
 **Home** has them too:
 
@@ -212,21 +295,23 @@ Both events are in the list on **Tournaments**, with their dates and whether the
 - **Recent Results** has your country's matches and the final for a week. Click one to see its maps.
 - **Coming up** and **Next events** list the next one.
 
-With the Nations Masters on, the list at the top right switches **Overview**, **Road to the Cup**, **Squad** and **Match day** between the two events. When the next event begins, the page turns to it by itself. **Ranking and history** shows both.
+**An event's page** has these tabs. With more than one event on, the list at the top right switches the page between them. When the next event begins, the page turns to it by itself. **Calendar** shows all of them.
 
-- **Overview** has the dates, groups, bracket and champions. Before the draw, it shows who would be in as of today and what happens when. Click a match to see its maps and the figures of both teams. Once a Cup is over, those figures are for the whole Cup and not for single maps. With more than one Cup, you can pick the year at the top.
+- **Calendar** has the year's national events and the last days to sign your club up for tournaments. It lists tournaments you are in or could be invited to, and the Majors.
+
+- **Qualifier**, **Groups** and **Knockout** are the stages of a CSWC of 32 countries, in place of **Overview**. The page opens on the stage it is at. Before the squads lock, **Qualifier** shows who would meet whom as of today. After the second group day, a country says **Through** or **Out** if its number of wins already settles it. For such a CSWC, **Road to the Cup** and **Calendar** are links to the right of the tabs.
+- **Overview** is for the other events and for CSWCs of 16 countries. It has the dates, groups, bracket and champions. Before the draw, it shows who would be in as of today and what happens when. Click a match to see its maps and the figures of both teams. Once a Cup is over, those figures are for the whole Cup and not for single maps. With more than one Cup, you can pick the year at the top.
 - **Road to the Cup** shows which countries can field five, their seeds, and which ones are one or more players short.
-- **Squad** has a country's five with club, age and ability, and why the next best are left out. It is provisional until the squads lock. If two rivals in the country you coach won't play together, **Swap** changes who stays. If you don't choose, the stronger five plays.
-- **Match day** shows your next match, both fives and their training on each map. Your plan starts with your two strongest maps as picks and your two weakest as bans. Choosing a map already in the plan swaps the two. You can also choose an in-game leader and a style. The plan lasts for this event and leaves your club's tactics alone. While you have no match to coach, the tab lists today's matches and you can watch one of them.
-- **Ranking and history** has the country ranking, past winners with their MVP, cancellations and your record as national manager.
+- **Squad** has a country's five with club, age and ability. Below are its substitutes, and why the next best are left out. It is provisional until the squads lock. The country you coach has buttons to change its squad, its in-game leader and, once matches are played, each player's rating per match. The total is the average of those matches. After picking a past year on the event's first tab, you see the squads of that year. For the January Cup and the May Cup, the other countries' squads also show who accepted, who declined and who replaced them. In your own, whoever declined is among the candidates with that reason until the squads lock.
+- **Match day** shows your next match, both fives, who plays for an injured starter and both countries' training on each map. **Open squad** leads to your squad. Your plan starts with your two strongest maps as picks and your two weakest as bans. Choosing a map already in the plan swaps the two. You can also choose an in-game leader and a style. The plan lasts for this event and leaves your club's tactics alone. While you have no match to coach, the tab lists today's matches and you can watch one of them.
 
 #### Match days and skips
 
-On your national match days the **Continue** button says **Play match**, as for a club match. It always stops and opens the game's window before a match, with the two countries. Play the match, take the quick result, or close the window. The day then waits, and **Continue** asks again. In that window the logos and names of the event and the countries lead to the event's page, and the history has the country's results at this event. If a game update breaks that window, one of Quality's own asks the same. You can also play or calculate the match on **Match day**.
+On your national match days the **Continue** button says **Play match**, as for a club match. It always stops and opens the game's window before a match, with the two countries. Play the match, take the quick result, or close the window. The day then waits, and **Continue** asks again. In that window the logos and names of the event and the countries lead to the event's page, and the history has the country's results at this event. The words below your country open your squad and name whoever plays for an injured starter. If a game update breaks that window, one of Quality's own asks the same. You can also play or calculate the match on **Match day**.
 
-A skip stops there too, and a message says why. To skip past these days, turn on **Skips don't stop for my national matches** on the page **QP World Cup**. The game calculates each match with your saved plan once the skip moves past its date. If the skip ends on match day, you can still coach. The setting is off at first, counts for both events, and **Continue** still stops.
+A skip stops there too, and a message says why. To skip past these days, turn on **Skips don't stop for my national matches** on the page **QP CSWC**. The game calculates each match with your saved plan once the skip moves past its date. If the skip ends on match day, you can still coach. The setting is off at first, counts for all four events, and **Continue** still stops.
 
-In both events, each map's training is the average of the five starters' club levels on that map. Two players from one club count twice. A free agent counts as 50. The levels stay fixed from squad lock to the end of the event, even after a reload. If an older save has locked squads without levels, Quality works them all out when it first opens the event.
+In every event, each map's training is the average of the club levels of the five who play. Two players from one club count twice. A free agent counts as 50. The clubs' levels stay fixed from squad lock to the end of the event, even after a reload. If an older save has locked squads without levels, Quality works them all out when it first opens the event.
 
 **Calculate the result** uses your plan. Other countries favour their strongest maps and ban their weakest. A one-map match has bans only. In a best of three each side gets one pick, and a ban can rule out your first choice. As in club matches, a map above your own pool average helps your chances, and one below it hurts. The same goes for your opponent. A strong leader helps a little. Cautious play favours the stronger side and aggressive play brings the odds closer together.
 
@@ -234,9 +319,74 @@ In both events, each map's training is the average of the five starters' club le
 
 The game saves before kickoff. If the save fails, check the save folder and try again. If you leave a match you coach with the game's **Exit with technical loss**, your country loses the whole series 0–1, as in a club match. Maps played to the end keep their figures, but a map you won doesn't count for your target. If you close the game during a match, or leave one you only watch, it has no result, and you can play or calculate it. After a completed match, Quality calculates the day's other results and asks the game to save when you return to your career. Your score opens on Home.
 
-Quality keeps a second copy of the World Cup in the career's **Mods** folder. If results in Mail are missing from both copies, the Cup pauses. Restore a career backup that includes the matching Cup files. If saving is blocked because a national team or match remains in the career, press **Retry**. If the warning returns, restore a backup from before kickoff.
+Quality keeps a second copy of the CSWC in the career's **Mods** folder. If results in Mail are missing from both copies, the Cup pauses. Restore a career backup that includes the matching Cup files. If saving is blocked because a national team or match remains in the career, press **Retry**. If the warning returns, restore a backup from before kickoff.
 
-**Mail** has a daily report, even when you skip, and one news item for the champions or a cancellation. A button in each of these letters, and in the offer, opens the event's page. The club's **Squad** page marks players on national duty while an event runs. Players stay at their clubs. Neither event pays money, and both leave club results, form and rankings alone. Their results go in a separate file beside the save. You can carry on without Quality. National rivalries aren't available yet.
+**Mail** has a daily report, even when you skip, and one news item for the champions or a cancellation. A button in each of these letters, and in the offer, opens **International**. The club's **Squad** page marks players on national duty while an event runs. Players stay at their clubs. National events pay no money and leave club results, form and rankings alone. Their results go in a separate file beside the save. You can carry on without Quality. National rivalries aren't available yet.
+
+### QP Finances
+
+Sponsors become a regular income. With **QP Finances** on, every sponsor pays on the 20th of each month, from the first month, whatever goals are open. The club gets half of the monthly bonus on the 15th. The other half comes back through your best four sponsors. How much a sponsor pays depends on its tier and your fans.
+
+After a sponsor says yes, it sends an email with three deals, each for 6 or 12 months:
+
+| Deal | Each month | On top |
+|---|---|---|
+| Safe | 100% | Nothing |
+| Audience | 75% | Up to 50% by the viewers of your matches in the last six months, compared with when you signed. As many as then make it 100% |
+| Results | 60% | Up to 80% for your best place since the last payment: all of it for a title, less for a lost final, a semifinal or a quarterfinal |
+
+The **Sponsors** page then has three tabs:
+
+- **Overview** keeps the game's list and filters. Pick a sponsor to see what it would pay today and the goals for a 12-month Safe deal. If you fall short, you can see where the points come from. Even with enough points, a sponsor can have a bad day.
+- **Ask sponsor** opens the game's question. The sponsor decides when it answers, usually a few days later. You can ask even if it would say no today. After a refusal you have to wait a year. You can have six sponsors, one of each kind, and five requests waiting for answers.
+- **My sponsors** has a card for each sponsor: what it pays, its goals, the time left, and whether it is happy. That only depends on your viewers compared with when you signed. A sponsor without a deal shows what each of the three would pay. Click a card and **View contract** for the details.
+- **Offers** shows each new sponsor's deals when its email arrives. Pick a deal and a length, then **Sign**. **Not now** leaves the offer open. You can answer here or in the email, and one answer counts for both. "You would probably get" expects as many viewers and the same places as in the last year, and leaves out the shared limit below.
+
+The rules behind it:
+
+- You have 14 days to choose. Until then, and without an answer, it is a Safe deal for 12 months.
+- Each contract has up to three goals: play a number of events, keep your best-known player, have someone from the sponsor's country in the main squad, or finish in the top four. The last one is only in Results deals, where it takes the place of the third goal if there are three. A missed goal costs only its bonus.
+- Goal bonuses and everything a deal pays above 100% share a limit of 4% of your income in 12 months. If a goal pays nothing because of it, the email says so.
+- A month before the end you get an email with the same deals and **Let it end**. Without an answer the sponsor stays on a Safe deal for 12 months. If fewer than half as many people watched as when you signed, the sponsor leaves at the end.
+- Whether a sponsor says yes depends on your fans (30%), the viewers of six months (30%), your three best-known players (25%) and your rating (15%). A good event manager still helps.
+- Sponsors you had before stay for 12 months on a Safe deal. Pick one on **Overview** to claim a reward you earned before. The reward filter still finds those sponsors. **Fire** asks for confirmation.
+- **View contract** on Overview or My sponsors shows the last payment, the time left, progress on each goal, viewers now and at signing, and how much of the shared limit is left. If you fire a sponsor and sign it again later, its old payments no longer count on the page.
+- Switched off, the game's rules count at once, and its goals go on. A goal whose target you reached meanwhile is then completed, and you can claim its reward. The deals wait in their own file beside the save, and their dates move by the days it was off.
+- Before you remove Quality, switch QP Finances off and save. Otherwise a goal you reached meanwhile stays open until its count changes again, and the game doesn't pay that sponsor until then.
+- A damaged file or one from a newer version rests unchanged, and the game's rules count. Computer clubs keep their money as it is.
+
+Every club also has fans. A club's **Overview** says how many, and how many of them are loyal. Your own have a page: **Fans**, under Business on the left.
+
+- The curve shows the last twelve months, with up to four marks for what moved your fans most: a title, a star who signed or left, or fewer viewers. It begins with the first count, and says since when until it has a whole year.
+- **Who brings them** shows your starters in order of fame, with the most famous in the wide banner. The number is how many fans would leave with that player. Click a banner to open the player.
+- **They pay** is what your fans spend in a whole month.
+
+How fans come and go:
+
+- Casual fans come and go with viewers, titles and players above a popularity of 80 who join or leave. Loyal fans grow slowly and rarely leave. The more fans a club has, the slower it grows. All of this is counted on the 1st of each month.
+- Your fans buy merchandise on the 1st, for the days of the month that QP Finances was on. It is in the monthly finance report under sponsors.
+- A player's popularity follows viewers, matches as MVP and places, up to the game's own ceiling for that career. What some gain, others lose. The greatest careers fade more slowly.
+- Sticker money for a Major is 12 cents for each viewer of your average match and 2 cents for each fan. A title makes that 1.5 times as much as an exit in the first stage. In the game it is 3.5 times. Payouts that have started go on as they were.
+
+The club keeps a part of its prize money, for the main team and the academy. **Prize money the club keeps** can be **All**, **Half** or **A fifth**, and starts on **Half**. The players get the rest.
+
+- The booking says how much the players got. Emails, tournament pages, **Prize money this year** on Squad and a player's career earnings show the whole prize, before the club's part.
+- After a place in the top four with prize money, everyone who played a map there gains one step of morale, about as much as for a win. With **All** nobody does.
+- On 2 January the club gets a payment for the viewers of last year's matches: $50 times the square root of their number. Four times as many viewers bring twice the money. Only the days of that year that QP Finances was on count.
+
+If the money of all budgets covers less than two months of wages and the club lost money in the last 90 days, you get an email with a **rescue plan**. Transfers, loans and the shop don't count as a loss. It can't come in the first 60 days of a career, and comes at most once in 24 months, whatever you answer.
+
+- **Take the advance:** your sponsors pay three months now. It goes back in 12 equal parts, on the 20th of each month.
+- **Lower the wages:** a fifth of the wages comes back on each of the next three paydays. Players and staff of the main team can lose a step of morale each time.
+- **No plan**, or no answer in 14 days, changes nothing.
+
+If you [move to another club](#switch-clubs), also after you resign or are sacked:
+
+- Your old club keeps its sponsors. Their deals, goals, offers and emails end for you, and sponsors you had asked for the old club don't answer any more.
+- The sponsors of your new club are on a Safe deal for 12 months, and pay from the next 20th. Its half of the monthly bonus comes on the next 15th.
+- Merchandise, the payment for viewers and the shared limit count from the day of the move, for the new club only. The payment for viewers takes the new club's matches of the whole year, but only the part of the year you were there.
+- The new club brings its own fans. **Fans** shows its last twelve months as far as they were counted, without marks for the time before you came.
+- A rescue plan ends. The old club gives back the rest of its advance at once, as far as its money goes, and lower wages don't follow you. The next plan can still come only 24 months after the last one, and not in your first 60 days at a club.
 
 ### QP Personality
 
@@ -478,6 +628,28 @@ A notice, a dated promise or agreement, cover as IGL or an open deal puts the de
 
 **Hide** leaves just **Hidden** and **Show** under the heading. **Set to neutral** is only there with the cheat **Set players to neutral**, and asks first. Ordinary rules then apply to new questions about this player. **Undo neutral** brings the same character back, also with cheats off.
 
+## Switch clubs
+
+Turn on **Switch clubs** in Quality to get **Jobs** below **Finances**. Both switches start off. If you turn it off before saving, the next save still keeps your record, reputation, applications and replies.
+
+If the jobs file is damaged or needs a newer Quality, **Jobs** stays hidden. You can keep playing and saving. Quality leaves the file alone.
+
+**Open jobs** starts with a club that wants you. Pick another poster to see its goal, transfer budget and your chances. Clubs look for managers on 12 January and 8 July. Most openings are near your reputation. When possible, you see the three best clubs where you have a very good chance. With [QP Finances](#qp-finances) on, the large poster also says how many fans the club has.
+
+Apply to up to three at once. Replies come by mail in three to seven days. **Open the offer** takes you to the letter. You have six days to answer.
+
+Accept and you start on the first quiet day at least a week later. You can't make transfers while you wait or bid for your old club's players for 180 days after the move. Quality backs up your last save before the move.
+
+If the backup fails, check that you can save and press **Continue** to try again. If the move breaks after it starts, saving stops. Closing the game won't save any missed days. Restore the manual backup shown in the message.
+
+An accepted job stands even if your old club goes bankrupt or goes a year without a match. Open legal claims and court cases end when you leave.
+
+Payment plans stay behind too, both yours and those of clubs that owe your old club. They end for you: you pay nothing more, get nothing more and hear nothing more about them. A rival bid that is still open when you leave ends without a letter, and so does your offer.
+
+**Your record** shows your time at each club, places gained or lost, titles, goals and why you left. **Resign** asks first. If you resign or lose your job, choose a club on **Jobs** before you continue. You can start as soon as both clubs and their academies are between events.
+
+Your first season counts only if you started before 1 July. With **Can be sacked for bad results** on, falling far behind the goal can bring a warning in July and cost you your job in January. The game's protection against dismissal still applies.
+
 ## Skip day
 
 ![The Skip day page](assets/menu-skip-day.png)
@@ -548,7 +720,7 @@ A notice, a dated promise or agreement, cover as IGL or an open deal puts the de
 
 ![The Contracts window](assets/contracts.png)
 
-Open **Contracts** at the top of Squad or Staff, or from Quality's menu. The window lists your players and staff in order of when their contracts end. Tick people individually or use one of the shortcuts. Grey rows give the reason someone is unavailable. The CEO isn't in the list, because the game renews that contract itself. You can also right-click one of your own people and choose **Contracts**, which opens the window with that person ticked.
+Open **Contracts** at the top of Staff, with **Renew contracts** on the tab Contracts of the [new Squad page](#squad), or from Quality's menu. With the new page off, the button is at the top of Squad too. The window lists your players and staff in order of when their contracts end. Tick people individually or use one of the shortcuts. Grey rows give the reason someone is unavailable. The CEO isn't in the list, because the game renews that contract itself. You can also right-click one of your own people and choose **Contracts**, which opens the window with that person ticked.
 
 Choose one term from 3 to 60 months. Keep current wages, use market wages, or add a percentage to market wages. Market wages use the game's base estimate for your club. The scout's advice in the game can vary with the term and the scout. The game takes at most twice your wage budget for one offer. An offer above that is shown in red and left out, and never lowered to fit.
 
@@ -560,7 +732,7 @@ The totals show what you pay now and what you'd pay if every selected offer went
 
 ### Offers on their own page
 
-With **Offers on their own page** on, a transfer offer opens on a full page instead of in the game's small window. It is on from the start. The green button of a transfer email opens it, both for a bid for your player and for a club's price for your bid. So does the button on the Transfer tab of another club's player.
+With **Offers on their own page** on, a transfer offer opens on a full page instead of in the game's small window. It is on from the start. The green button of a transfer email opens it, both for a bid for your player and for a club's price for your bid. So do the button on the Transfer tab of another club's player and **Make an offer** on the [new Transfers page](#transfers).
 
 - **On the left** are the player's contract, ratings, titles and career earnings. Career earnings use the same prize money total as Career, including the game's starting figure. The earnings fact says when past years are still being read. Another club's wage is there if your scout can judge the player, as on the game's Contract tab. Otherwise the page says it isn't known to you.
 - **In the middle** are the sum, the market value, your scout's estimate, what you paid, the offers so far, and what your scout and CFO say. Below that you answer.
@@ -600,6 +772,20 @@ The main team and the academy each have Ask me, Decline or Accept for Majors and
 - If both teams are invited to the same tournament, the main team gets it. A cheat lets both in.
 - An invitation to an accepted tier is declined if the team is already playing or something better is taken.
 - If you decline every invitation, keep an eye on the board's warning. After 365 days without a competitive match for the main team, the game can end your career. Scrims and academy matches don't count.
+
+### The Tournaments page
+
+**New Tournaments page** takes the place of the game's calendar page. It is on from the start. Turn it off to get the game's page back. You always get the game's own in the tutorial.
+
+**Season** has one Major or tier 1 tournament at the top: the one you play in, else one that waits for you, else the next one. It shows your next match or what there is to do, and the last champion with the MVP. Below it are posters of what comes next. Click a Major or tier 1 poster to put it at the top. A smaller one unfolds instead, and its poster comes first while you play in it. **Back to today** undoes your moves, and so does the next day. Tournaments that neither of your teams can enter are in a list behind **not open to us**.
+
+The buttons at the bottom belong to the unfolded poster, or else to the tournament at the top. You can register, withdraw and answer an invitation there. A grey button says why under the mouse.
+
+**Winners** has a trophy for each Major and tier 1 tournament of this year, or for tier 2 if you choose it. Yours are lit. Click one to see its champions by year. The game only knows them since your career began.
+
+**Calendar** shows this year by month, with your tournaments and match days in yellow. A day has room for two tournaments. **+1** opens the list of the day. Click a tournament to see it in Season. **Earlier years** shows the game's own page, which can go back further, until you open another page.
+
+With **QP CSWC** on, this year's national events have posters among the others while the list says **All tournaments**, and their days are in **Calendar**. From six weeks before it starts, the next one is always among the first posters. In December those of the coming January are there too. The Nations Masters says **Nov/Dec** until its dates are set on 1 November, and is in Calendar from then on. Click an event to open **International**.
 
 ## Shop
 
@@ -696,7 +882,7 @@ These make the game itself faster.
 | One save per match | Off from the start. Keeps the result save when the game saves twice for a match. Closing the game during a watched match takes you back to before it started. The days before the match are kept, also with **Fewer autosaves** on |
 | Faster Mail and Talk | Opening a message draws only what changed, not the whole list again. On from the start |
 | Faster portraits and logos | Remembers where there is no custom picture for a person, club or tournament. On from the start |
-| Faster trophy boards | A club's details open quickly in a long career. The first time still takes a few seconds. On from the start |
+| Faster trophy boards | A club's details open quickly in a long career. The first time still takes a few seconds. Stickers and the trophy room open at once and fill up over the next moments, the newest first. On from the start |
 | Faster Scouting | Opening or filtering Scouting ranks each team once, not again for each of its players. After a search, filter or sort, the rows are drawn once and not twice. Prices stay the same. On from the start |
 | Skip the intro | Goes straight to the main menu when the game starts. Off from the start |
 | Fixes for the game | Puts right some [faults of the game](#faults-of-the-game-that-are-fixed). On from the start |
@@ -818,7 +1004,7 @@ The ranking graph there has no lines about the stages of a Major, the teams just
 
 ## Ratings
 
-**Rating closer to HLTV's**, **Player career**, **Hall of fame**, **New Statistics page**, **New Statistics tab**, **Points before a match**, **Head to head before a match**, **ERS history** and **Team overview** are on from the start. With **Rating closer to HLTV's** on, Squad shows each player's rating this year in place of KDA. A dash means they have no maps yet. Click the figure to see the other numbers. Turn the option off and reopen Squad to see the game's usual choice.
+**Rating closer to HLTV's**, **Player career**, **Hall of fame**, **New Statistics page**, **New Statistics tab**, **Points before a match**, **Head to head before a match**, **ERS history** and **Team overview** are on from the start. With **Rating closer to HLTV's** on, the game's own Squad page shows each player's rating this year in place of KDA. A dash means they have no maps yet. Click the figure to see the other numbers. Turn the option off and reopen Squad to see the game's usual choice.
 
 - **Rating closer to HLTV's:** the game's own rating hardly counts deaths. This one weighs kills, deaths, damage, KAST, multi-kills, opening kills and clutches much like HLTV does, and 1.00 is average. It shows on the player, match, tournament and statistics pages, and picks MVPs and the yearly top 20. Morale and prices keep using the game's own rating, so turning this off leaves no trace in your career, apart from prizes already given.
 - **Market value on player pages:** the price from the game's Transfer tab, also on the Attributes tab, beside Potential, and at the top of Career. It is a question mark if your scout can't judge the player, as on the Transfer tab. A release clause has its own heading on the Attributes tab, below the market value and beside Reputation. On from the start.
@@ -827,7 +1013,7 @@ The ranking graph there has no lines about the stages of a Major, the teams just
   - **In depth:** their EMTV rating on each map, and rounds won on attack and defence, in pistol rounds and in clutches. It also shows how often they had the first kill or first death of a round, and how often it was the kill. Pick this year or the whole career. Everything is compared with the average of everyone with at least ten maps. Numbers from fewer than five maps or 20 rounds are grey, because they don't mean much yet. Rounds won are the team's, with the player in it. There is no rating for one side, pistol rounds or clutches, because the game keeps kills and damage for a whole map only. Qualifiers and scrims are left out, and a map counts on the day it was played. The first time, the page reads old maps month by month and says so. It only reads while this tab is open, and starts again after you load the career.
   - **Years** has a graph and a table with every year. All maps and prize shares from a tournament count in the year it ends. A player earns a displayed share of one fifth of the team's prize if they played at least one main-event map for that team. The **Before** row shows a positive starting figure from the game's own player database. It counts towards the total. In a long career the table fills in year by year the first time and shows the earnings total once all years are ready.
   - **Matches:** the last ten, with the score and their rating. Qualifiers and scrims are left out. A match from a past year has no tournament name, because looking that up takes too long.
-  - **Accolades:** places in the yearly top 20, then MVP awards, Majors, tier 1 wins, tier 2 wins and second places in tier 2. The best top 20 place comes first, and everything else goes by year with the newest first. A click on the trophies at the top of the page opens it too. A top 20 place shows once its email is there.
+  - **Accolades:** places in the yearly top 20, then MVP awards, Majors, tier 1 wins, tier 2 wins and second places in tier 2. The best top 20 place comes first, and everything else goes by year with the newest first. A click on the trophies at the top of the page opens it too. A top 20 place shows once its email is there. CSWC, Nations Masters, January Cup and May Cup wins have their own lists after the MVP awards, which count the MVP of those events too. The Hall of fame shows them for each of its best players, and the card and letter about a finished career have them as well. They give no Hall of fame points, and they stay visible after you switch these events or Quality Plus off.
 - **Hall of fame:** a page below Tournaments with the 30 best players of your career. The first three have a card, and the others are in a table below. Click a player to see them on the right: how often they won what, their places in the yearly top 20, every title and MVP award, and their best season compared with that year's average. **More info** opens their page, and a click on the trophies opens their accolades. The years at the top switch to the top 20 of that year. More than five years are in a list behind them.
   - **Best players:** the order comes from points of Quality's own, as the game has no such list. A yearly top 20 gives 100 points for first place down to 20 for places 11 to 20. An MVP award gives 40 in a Major, 25 in tier 1 and 8 in tier 2. A title gives 30, 12 and 3. A season with at least 40 maps adds 2 points for every 0.01 its EMTV rating is above 1.00. Point at **Points** or at the line below the table to read this in the game.
   - **Top 20 of a year:** the EMTV rating, K/D, maps, MVP awards and titles of all twenty that year. Titles are Majors, tier 1 and tier 2 together, and a small red trophy means that a Major is among them. The second column compares with the year before: up or down, **new** for someone who was never in a top 20, and **back** for someone who was, but not last year. On the right are the age and team that year, and where the team finished first to fourth in Majors, tier 1 and tier 2. The lines show the EMTV rating, kills per round, survived rounds, damage per round, KAST and K/D, with a mark at the average of that year. A place shows once its email is there.
@@ -929,6 +1115,72 @@ Nothing trains automatically until you tick it. If you turn the new page off, wh
 - A banned map isn't practised unless there is nothing else. You can have three picks and three bans, and one more takes the place of the oldest. Your 1st pick is only shown here, not changed.
 - You need five players in the main team to change anything about the maps, as in the game.
 
+## Squad
+
+| Option | What it does |
+|---|---|
+| New Squad page | Takes the place of the game's Squad page, for your team and every other club. On from the start. In the tutorial you always get the game's own |
+| New Transfers page | Puts offers, deals and budgets together on [Transfers](#transfers). On from the start. Turn it off to get the game's page back. You always get the game's own in the tutorial |
+| New Scouting page | Finds players and staff with a sentence on [Scouting](#scouting). On from the start. Turn it off to get the game's page back. You always get the game's own in the tutorial |
+
+The five starters are large cards, and the bench and the academy are in a table below. Three tabs choose what the cards and the table show:
+
+- **Overview:** rating, time in the team and trophies.
+- **Form:** rating, K/D and maps.
+- **Contracts:** the end of the contract and the wage. In your own team, the buttons for renewals and for all agreed terms are here too, and no longer in the bar at the top. Each needs its own option on.
+
+The lists on the right choose the period, from one month to twelve, and whether the table also has the starters. **Choose columns** sets up to four columns for each tab. Click the title of a column to sort. Qualifiers and scrims are left out, and three dots mean that the numbers are still being read.
+
+**Click a player** to see facts on the right and what you can do with them below the table: put on the bench, make a starter, call up, send to academy, make IGL, contract talks, transfer list and release. A grey button says why under the mouse. The game still asks its own questions and can still refuse, for example during a LAN tournament.
+
+**Click a second player** to compare the two. If one starts and the other is on the bench, **Swap the two** lets them change places after a question. If the game refuses the second half of a swap, the first player gets their place back. It doesn't work while one of them is on vacation. **Full comparison** opens the game's own window, unless your scout can't judge both, because it shows wages and potential. A third player takes the place of the second, and another click on someone lets them go.
+
+**Needs attention** is on the right of Overview and Form while nobody is picked. It has up to four players of your main team and academy. Each is there once, for the first of these reasons:
+
+1. They are injured or sick.
+2. Their contract or loan ends in less than 90 days. The first to end is at the top.
+3. Their mood is worse than Nervous, or they got fewer maps than you promised with **Promised places**. A promise only counts once the team has played 10 maps in the last 8 weeks.
+4. Their rating of the last three months is at least 0.15 below the one of the last twelve. That takes 10 maps in the three months and 20 in the twelve. The period you choose changes nothing here.
+
+**Other clubs** have the same page without moves, agreed terms and Needs attention. What your scout can't judge is a question mark, and stays last when you sort.
+
+### Transfers
+
+**My transfers** puts the offers you need to answer under **Your turn**. Click one to open the offer or its email. Answer these before the next day. Under **Their turn** you're waiting for someone else. The date is when the game checks for a reply, which can come later. For a club's counteroffer it is when the price runs out, 14 days after the club named it.
+
+Below the offers are the last five finished deals. **Finished deals** opens the full list, including agreed moves still to come. **Who comes and goes** also shows contracts and loans that end. Hold the mouse over **Locked** to see what holds up a move.
+
+The budgets at the top count the main team and academy together. **Already promised** counts fees for agreed signings. **Spent in 12 months** and **Earned in 12 months** count the transfer and loan payments still in the books. **Wages a month** is what you pay now.
+
+**World transfers** starts with the last 30 days and agreed moves still to come. **Top 50 clubs** means either club is in the top 50 of today's ERS ranking. Choose **Any time**, **All clubs** and **All kinds** for the full list. Click a deal for the details and a second to compare them. You can save a player or make an offer if the game allows it.
+
+**Transfer list** shows your listings, contracts that end this calendar year and players out on loan. Choose **Staff** to see staff. Pick a listing to **Change price** in the game's window or **Remove** it after a question. **Last asked** tells you when a club last asked, without naming the club.
+
+**What past deals became** shows up to six buys and three sales for a fee. **Rating since** counts matches from the day of the move. **All past deals** takes you to **Finished deals**.
+
+Use **Search** and **Choose columns** on all three tabs. World transfers and Transfer list have separate columns for **Overview**, **Form** and **Contracts**. Click a title to sort within each group and again to reverse the order. Newest dates, largest sums and names starting with A come first. Unknowns stay last both ways.
+
+**Vs value** compares the fee with today's market value. While the title is grey, Quality is still reading values. You can sort by it once they're ready. A question mark means your scout can't judge the value or the other club's wage.
+
+### Scouting
+
+Say whom you look for in the sentence at the top. Click one of its bold words to choose the role, age, place, price, wage or situation. **More conditions** has ranges of your own, gender, skill, potential, single skills, and rating and maps in the chosen period. For a single skill, type 12 for at least 12, 8-14 for a range or -10 for at most 10. **Clear all** starts again. The sentence stays until you close the career.
+
+**Saved searches** keeps up to eight searches with the career, for players and staff together. **Watchlist only** shows the people with a star.
+
+The table has three tabs, **Overview**, **Form** and **Contracts**. The lists above it choose the matches that count. **Choose columns** sets up to six columns for each tab. Click a title to sort, and again to reverse the order. A right-click on a row opens the game's own menu.
+
+A question mark means your scout can't judge the price and the wage. These players stay last when you sort by price or wage, and a limit on either leaves them out. Hold the mouse over the number found to see how many. The situations wants to leave, can be loaned and within our budget leave them out, too.
+
+**Click a player** for facts on the right and moves below the table: make an offer, compare, star and profile. Once a club has accepted your bid, **Contract talks** takes the place of the offer. A grey button says why under the mouse. **Our scout** says whether the player would join you, and guesses the wage. **Compare** sets the player beside one of yours in the same role. Or click a second player. The panel then has their numbers, and what the change would cost if one of them is yours.
+
+While nobody is picked, the right side shows two lists:
+
+- **What the squad needs** has up to three rows: a starter's contract that ends in less than 90 days, a role nobody has in the five, and a starter whose rating has fallen as in Needs attention on [Squad](#squad). Someone you agreed with for that role takes the first two away. Click a row to search for it.
+- **New on the watchlist** has up to six players with a star who move, want to leave, are on the transfer list, can be loaned, have a contract that ends within 6 months, or play clearly better or worse than over the year.
+
+**Staff** works the same way, without matches and comparison. **Our staff** on the right starts with the jobs nobody has, then has your people, the weakest first. Click one to search for that job.
+
 ## Look
 
 **Names in the left menu** puts a name above each group of buttons on the left, such as Team and Market. It is on from the start.
@@ -957,7 +1209,10 @@ The [readme](https://github.com/EskimoDev/Quality#install) has the steps. This i
 - The installer finds the game through Steam. If it can't, click **Change** and choose `EsportsManager.exe` in the game folder.
 - It never touches your careers, other mods or their settings. If there is a different or older mod loader, it asks before it replaces it. If the iamgri mod is in the game folder, it warns you before it changes anything.
 - Each installer has one version of Quality in it. To update, download the newest installer. Your options are kept.
-- ModKit opens a console window next to the game. That's normal.
+- Quality needs a mod loader: EM26 ModKit, which you get if you don't choose, or plain BepInEx build 794 or newer. The installer keeps the one you have. Some mods ask for ModKit by name, and those may not work on plain BepInEx.
+- To switch, choose the other loader in the installer and click the blue button below it. Your mods and their settings stay. The old loader and its settings are copied to a folder in the game folder whose name starts with `Quality-loader-backup`.
+- The first start with a new loader takes about a minute or more, and the game shows nothing meanwhile. Let it finish. Plain BepInEx needs the internet this once.
+- Both loaders open a console window next to the game. That's normal.
 - If you remove Quality, anything cheats changed stays in your career.
 
 ## Reporting a problem
@@ -971,4 +1226,4 @@ Open **QualityLib** near the bottom of the list on the left and click **Show** b
 
 ## What still stops a skip
 
-Anything left on "Ask me" or that a budget can't cover, transfer bids and counteroffers, players who suggest a transfer themselves, match days, the game's own 7-day limit, and any reason you turned on under **Stop the skip when...**. Some of these can be turned off under Cheats. With Quality Plus, a skip also stops for some letters about your terms or from a player, and on your [national match days](#world-cup-and-nations-masters).
+Anything left on "Ask me" or that a budget can't cover, transfer bids and counteroffers, players who suggest a transfer themselves, match days, the game's own 7-day limit, and any reason you turned on under **Stop the skip when...**. Some of these can be turned off under Cheats. With Quality Plus, a skip also stops for some letters about your terms or from a player, and on your [national match days](#cswc-and-nations-masters).

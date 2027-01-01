@@ -25,6 +25,34 @@ public sealed class CareerData<T> : CareerFile where T : class, new()
     /// <summary>Set to false to leave the file untouched, even after reading it. Keeps the value in memory until the career closes.</summary>
     public bool SaveChanges { get; set; } = true;
 
+    /// <summary>Like Value, but check an existing file before its first read. Return null and leave it alone if rejected or unreadable.</summary>
+    public T? ReadIf(Func<JsonElement, bool> accept)
+    {
+        if (!GameEvents.IsCareerOpen) throw new InvalidOperationException("No career is open. Wait for GameEvents.CareerOpened.");
+        if (_career == GameEvents.Career) return _value;
+        byte[]? bytes = null;
+        try
+        {
+            bytes = File.ReadAllBytes(FilePath);
+            using var json = JsonDocument.Parse(bytes);
+            if (!accept(json.RootElement)) return null;
+            var value = json.RootElement.Deserialize<T>(Format);
+            if (value == null) return null;
+            (_value, _career) = (value, GameEvents.Career);
+            return value;
+        }
+        catch (Exception e) when (bytes == null && e is FileNotFoundException or DirectoryNotFoundException)
+        {
+            (_value, _career) = (new T(), GameEvents.Career);
+            return _value;
+        }
+        catch (Exception e)
+        {
+            Plugin.Logger.LogWarning($"Could not read {typeof(T).Name}. Its file is unchanged. {e}");
+            return null;
+        }
+    }
+
     /// <summary>This career's data, or a new <typeparamref name="T"/> if it has none yet. Throws if no career is open.</summary>
     public T Value
     {

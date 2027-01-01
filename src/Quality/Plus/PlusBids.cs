@@ -93,13 +93,22 @@ internal static partial class PlusClauses
         if (IsOn && sent.TypeContract == TypeContract.FULLTIME && DataPlayers.Get(sent.UserId) is { } player && DataTeam.IsOwnedByUser(player.TeamId)
             && Current(player)?.Bid is { } bid && Today < bid.Until)
         {
-            ContractEngine.Instance.DeactivatedOffer(sent);
-            if (sent._isActiveNegolations) { PlusContracts.Offered(sent, terms, last); return; }
-            bid.Answer = new(sent.Id, sent.Salary, sent.DurationMonth, terms.Copy());
+            if (Hold(sent, terms.Copy()) is not { } answer) { PlusContracts.Offered(sent, terms, last); return; }
+            bid.Answer = answer;
             Messages.Show(T($"{player.Nick} will compare the two offers on {bid.Until:d MMMM yyyy}."));
         }
-        else PlusContracts.Offered(sent, terms, last);
+        else
+        {
+            PlusContracts.Offered(sent, terms, last);
+            if (last == null) RivalBids.Sent(sent, terms);
+        }
     });
+
+    internal static Renewal? Hold(ContractOffer sent, PlusContracts.Terms terms)
+    {
+        ContractEngine.Instance.DeactivatedOffer(sent);
+        return sent._isActiveNegolations ? null : new(sent.Id, sent.Salary, sent.DurationMonth, terms);
+    }
 
     private static void HoldRenewals()
     {
@@ -125,14 +134,16 @@ internal static partial class PlusClauses
             }
             else if (Today.DayOfWeek == DayOfWeek.Monday && terms.UsableFrom <= Today) LookForBuyer(player, terms.Clause.Amount);
         }
+        if (Today.DayOfWeek == DayOfWeek.Monday) UseEachOthers();
     }
 
     /// <summary>The first thing that keeps this club from buying, or null.</summary>
     internal static NoSale? WhyNotBuy(DataTeam buyer, DataPlayer player, int fee)
     {
         if (DataTeam.IsOwnedByUser(buyer) || buyer.IsAcademy) return NoSale.Now;
-        if (fee > buyer.TransferBudget * PlusNumbers.BudgetShare) return NoSale.Money;
+        if (fee > buyer.TransferBudget * PlusNumbers.BudgetShare || ClubPlans.IsStopped(buyer)) return NoSale.Money;
         if (AiMarketRules.CommittedSquadSize(buyer, 1) > AiMarketRules.MaxFullSquadSize) return NoSale.Squad;
+        if (string.IsNullOrEmpty(player.TeamId)) return AiMarketRules.MayAiSignFreeAgent(player, buyer) ? null : NoSale.Now;
         var seller = DataTeams.Get(player.TeamId);
         var may = seller != null && MarketBook.MayAiMarketTouch(buyer) == MarketVerdict.Allowed
             && MarketBook.MayAcquire(player) == MarketVerdict.Allowed && MarketBook.MayBuyBack(buyer, player) == MarketVerdict.Allowed
@@ -143,20 +154,30 @@ internal static partial class PlusClauses
         return may ? null : NoSale.Now;
     }
 
+    internal static bool ClubsTrade => !ContractEngine.AITransfersDisabled && MarketBook.MayAiClubsTrade() == MarketVerdict.Allowed;
+
+    internal static List<DataTeam> Clubs() => DataTeams.List.Cast<Il2CppSystem.Collections.Generic.List<DataTeam>>().Snapshot();
+
+    /// <summary>Whether any club may come for this player today, at a price that isn't foolish.</summary>
+    internal static bool MayGo(DataPlayer player, int price) =>
+        price <= player.TransferCost * PlusNumbers.MondayLimit && Available(player) && !DataOffers.HasActiveNegotiations(player)
+        && MarketBook.MayDealWhilePlaying(player.TeamId) == MarketVerdict.Allowed && MarketBook.MayAiBidThisMonth(player) == MarketVerdict.Allowed
+        && MarketBook.MayAiApproachManagersManYet(player) == MarketVerdict.Allowed && MarketBook.MayAiMarketTouch(DataTeams.Get(player.TeamId)) == MarketVerdict.Allowed;
+
+    /// <summary>Whether this club can and wants to pay the price on a Monday, and is good enough for the player.</summary>
+    internal static bool Wants(DataTeam buyer, DataPlayer player, int price) =>
+        CanUse(buyer.Id, player) && WhyNotBuy(buyer, player, price) == null && !DataOffers.IsTeamInAISigningCooldown(buyer.Id)
+        && MarketBook.MayDealWhilePlaying(buyer.Id) == MarketVerdict.Allowed && AiMarketTiers.IsSameRoleUpgrade(buyer, player)
+        && MarketBook.MayApproachAfterMove(player, buyer) == MarketVerdict.Allowed
+        && CaliberGate.BuyerMeetsPlayerCaliber(buyer, player) && buyer.ERS >= PlayerPersonalWillingnessCalculator.GetStepDownErsFloor(player, PlusNumbers.BuyerShare)
+        && !DataOffers.BanTeams.Snapshot().Any(b => b.EntityId == buyer.Id && LoanWatch.DateOf(b.DateEnd) > Today);
+
     private static void LookForBuyer(DataPlayer player, int price)
     {
-        if (ContractEngine.AITransfersDisabled || price > player.TransferCost * PlusNumbers.MondayLimit || !Available(player) || DataOffers.HasActiveNegotiations(player)
-            || MarketBook.MayDealWhilePlaying(player.TeamId) != MarketVerdict.Allowed
-            || MarketBook.MayAiClubsTrade() != MarketVerdict.Allowed || MarketBook.MayAiBidThisMonth(player) != MarketVerdict.Allowed
-            || MarketBook.MayAiApproachManagersManYet(player) != MarketVerdict.Allowed || MarketBook.MayAiMarketTouch(DataTeams.Get(player.TeamId)) != MarketVerdict.Allowed) return;
-        foreach (var buyer in DataTeams.List.Cast<Il2CppSystem.Collections.Generic.List<DataTeam>>().Snapshot()
-            .Where(t => t.TransferBudget * PlusNumbers.BudgetShare >= price).OrderByDescending(t => t.ERS))
+        if (!ClubsTrade || !MayGo(player, price)) return;
+        foreach (var buyer in Clubs().Where(t => t.TransferBudget * PlusNumbers.BudgetShare >= price).OrderByDescending(t => t.ERS))
         {
-            if (!CanUse(buyer.Id, player) || WhyNotBuy(buyer, player, price) != null || DataOffers.IsTeamInAISigningCooldown(buyer.Id)
-                || MarketBook.MayDealWhilePlaying(buyer.Id) != MarketVerdict.Allowed || !AiMarketTiers.IsSameRoleUpgrade(buyer, player)
-                || MarketBook.MayApproachAfterMove(player, buyer) != MarketVerdict.Allowed
-                || !CaliberGate.BuyerMeetsPlayerCaliber(buyer, player) || buyer.ERS < PlayerPersonalWillingnessCalculator.GetStepDownErsFloor(player, PlusNumbers.BuyerShare)
-                || DataOffers.BanTeams.Snapshot().Any(b => b.EntityId == buyer.Id && LoanWatch.DateOf(b.DateEnd) > Today)) continue;
+            if (!Wants(buyer, player, price)) continue;
             ContractEngine.Instance.CreateAIOfferToUserPlayer(buyer, player, price, TransferMarketMath.GetAIContractDuration(player),
                 TypeContract.FULLTIME, 0, default, BuyerUrgency.Medium, player.ComputeWage(buyer.Id, false));
             if (Current(player)?.Bid != null)
@@ -211,16 +232,21 @@ internal static partial class PlusClauses
     {
         if (DataOffers.HasActiveNegotiations(player) || DataOffers.ReturnIsUserInTransfers(player)) return false;
         var sent = Original(player, answer);
-        if (sent != null) sent.IsActiveNegolations = true; // The setter also invalidates the game's list of busy players.
-        else
+        if (sent == null)
         {
             ContractEngine.Instance.CreateContractOffer(player, TypeContract.FULLTIME, answer.Months, 0, answer.Wage, GlobalValues.CurrentDate.AddDays(1),
                 0, 0, 0, 0, answer.Terms.Academy);
             sent = DataOffers.ContractOffers.Snapshot().LastOrDefault(o => o.UserId == player.Id && o._isActiveNegolations);
         }
         if (sent == null) return false;
-        PlusContracts.KeepOffer(sent, answer.Terms, null);
+        ReturnOffer(sent, answer);
         return true;
+    }
+
+    internal static void ReturnOffer(ContractOffer sent, Renewal answer)
+    {
+        sent.IsActiveNegolations = true; // The setter also invalidates the game's list of busy players.
+        PlusContracts.KeepOffer(sent, answer.Terms, null);
     }
 
     // With the switch off, put the unanswered business back in the game's hands. A confirmed move stays in the game.

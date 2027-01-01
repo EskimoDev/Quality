@@ -271,6 +271,7 @@ Board.Open(team);    // For one team, which is then page.Team
 - It is drawn when it opens, and again after each day, match and signing, and when another past year has been read. Call `Board.Refresh()` when something else changes it.
 - Call `ModPages.Refresh()` after an option behind `isShown` changes, so the button comes or goes.
 - For a page laid out like the game's own, set `Board.Canvas = new Vector2(1617, 980)`. It then starts in the top left corner without a margin and doesn't scroll. In a smaller window everything gets smaller.
+- A page without a button leaves nothing lit on the left. If it belongs to a page of yours that has one, set `Details.Under = Board`. The button of `Board` then stays lit, and a click on it still opens `Board`.
 - For something that takes long, such as counting a thousand players, set `Board.Work`. It runs once a frame while the page is open. Stop after a few milliseconds, and return `true` if there is more. Call `Board.Refresh()` when the result is there.
 - [`Profile`, `Trophies`, `Tabs`, `Results`, `Dropdown` and `Card`](menu#parts-for-a-page) are made for pages like this.
 
@@ -284,7 +285,7 @@ Call `PlayerTabs.Refresh()` after an option behind it changes.
 
 ## In place of a part of the game's pages
 
-`GameParts.Fill` puts your panel on the game's Statistics or Training page, or on a player's Statistics, Attributes or Contract tab. Other places for a panel include the following.
+`GameParts.Fill` puts your panel on the game's Statistics, Training, Squad, Transfers, Scouting, Tournaments or Sponsors page, or on a player's Statistics, Attributes or Contract tab. Other places for a panel include the following.
 
 - For something new, make a [page of your own](#a-page-of-your-own).
 - For one more tab on a player's page, use `PlayerTabs.Add`.
@@ -303,17 +304,42 @@ GameParts.Fill(Id, GamePart.PlayerStatistics, () => enabled.Value, (part, panel)
 
 - `GamePart.Statistics` is the whole Statistics page, and scrolls like a page of your own. `GamePart.PlayerStatistics` is the Statistics tab of a player's page. It is 913 by 945 and doesn't scroll, so use [`Scroll`](menu#parts-beside-each-other) for a long list. The player is `part.Player`.
 - `GamePart.Training` is the whole Training page, 1617 by 980 from the top left corner, without a margin. It doesn't scroll, and gets smaller if the window has less room. `part.AskedFor` is set while it is drawn if the game has asked for another tab of its page since the last time, the trainer's job or `StaffRole.Analyst` for the maps.
+- `GamePart.Squad` is the whole Squad page, of the same size as Training. The team is `part.Team`, which can be an academy or another club. See [In place of the Squad page](#in-place-of-the-squad-page).
+- `GamePart.Transfers` is the whole Transfers page, the same size as Training. The game's window stays open behind yours. To start a bid, first check that the game's right-click menu allows it. Then call `OfferPages.Open(player)` with a `DataPlayer`. It opens the offer page if one is on, otherwise the game's window.
+- `GamePart.Scouting` is the whole Scouting page, the same size as Training, for players and staff. `part.Visit` is set while it is drawn if another page has sent the player there for a role. `ScoutingPeople.Find` filters and sorts everyone without giving away what the scout can't see, and `ScoutingActions.For` has the moves of the game's page. Call `ScoutingPeople.Renew` when your page opens.
+- `GamePart.Tournaments` is the whole Tournaments page, the same size as Training and drawn on every opening. The page of one tournament isn't part of it.
+- `GamePart.Sponsors` is the whole Sponsors page with both of its tabs, the same size as Training and drawn on every opening. The game's shirt isn't part of the interface, so it stays on screen behind your page.
 - `GamePart.PlayerAttributes` fills the empty space below History & Comparison. You have 913 by 233. The game's charts stay on screen. Use `part.Player` for the player on the page. QP Personality can take this space even when it has nothing to show for that player.
 - `GamePart.PlayerContract` fills the empty space below Wage history on the Contract tab, 913 by 233. It works like `PlayerAttributes`.
 - `GamePart.PlayerContractBeside` fills the empty space right of the Contract box on the same tab. It is 440 wide, from the top of the box's heading to the bottom of the box, and gets smaller if the window has less room. The game's tab stays visible. It is drawn every time the tab opens. `NativeUi.ContractBox` makes a box like the game's Contract box for it, with up to five rows.
-- Quality uses the first three from the start. QP Personality uses `PlayerAttributes` and `PlayerContract`. QP Contracts uses `PlayerContractBeside`, which can show alongside `PlayerContract`. If several mods fill the same part, the first one that wants to be shown is, in the order they called `Fill`.
-- Leave the game's Training page alone during the tutorial, which points at things on it: `() => enabled.Value && !GlobalValues.IsTutorial`.
+- `GamePart.Finances` is a strip at the bottom of the Finances page, 1617 by 132. The game's page stays visible above it and gets a little smaller to make room, only while your part is shown. Call `GameParts.Refresh()` when that changes.
+- Quality uses `Statistics`, `PlayerStatistics`, `Training`, `Squad`, `Transfers`, `Scouting` and `Tournaments` from the start. QP Contracts uses `Finances` while clubs owe you money. QP Personality uses `PlayerAttributes` and `PlayerContract`. QP Contracts uses `PlayerContractBeside`, which can show alongside `PlayerContract`. If several mods fill the same part, the first one that wants to be shown is, in the order they called `Fill`.
+- Leave the game's Training, Squad, Transfers, Scouting and Tournaments pages alone during the tutorial with `() => enabled.Value && !GlobalValues.IsTutorial`.
 - The page keeps its button on the left, its title and the back button. The game's own comes back if `isShown` says false or your code throws.
 - `part.Height` is how high your panel can be. On Statistics that is what fits without scrolling.
 - The game's round dial stays in the top left corner of the player's tab, 456 by 282. Leave that corner empty. `ShowOverview` shows your numbers in it: kills, deaths, damage, KAST and the rating. Call it each time you draw, or the game's own numbers come back. On Statistics it does nothing.
-- It is drawn when the page or tab opens for the first time, for another player, and whenever a [page of your own](#a-page-of-your-own) would be drawn again. `Training` and `PlayerContractBeside` are drawn on every opening because their content can change on other pages. The other parts keep what was drawn until something changes. Call `part.Refresh()` to redraw just that part, and `GameParts.Refresh()` after an option behind `isShown` changes.
+- It is drawn when the page or tab opens for the first time, for another player, and whenever a [page of your own](#a-page-of-your-own) would be drawn again. `Training`, `Squad`, `Transfers`, `Scouting`, `Tournaments`, `Sponsors` and `PlayerContractBeside` are drawn on every opening because their content can change on other pages. The other parts keep what was drawn until something changes. Call `part.Refresh()` to redraw just that part, and `GameParts.Refresh()` after an option behind `isShown` changes.
+- For a long list, set `part.Work` while drawing. It runs once a frame while the part is on screen and days aren't being skipped. Do a little and return `true` for another turn or `false` to stop. Each redraw clears `Work` before calling your drawing code. If the work throws, the game's page comes back.
 - `GamePages.OpenPlayerStatistics(player)` opens a player's page on that tab.
 - In the System style your panel is drawn plain, like everywhere. The dial stays the game's own.
+
+### In place of the Squad page
+
+`SquadActions` does what the buttons on the game's Squad page do. The game's page is still there behind yours, and everything goes through it. So the player gets the game's questions and refusals, and other mods notice the move.
+
+```csharp
+foreach (var action in SquadActions.For(player))
+{
+    var button = NativeUi.Button(box, $"{action.Move}", action.Run);
+    button.Enabled = action.WhyNot == null;
+}
+```
+
+- `For` lists what can be done with a player from where they are now. It is empty for another club, and while Squad isn't open.
+- `WhyNot` is the reason why something can't be done now, in the player's language, or `null`. The game has a few more reasons and tells the player those itself after `Run`. So `Run` can end with nothing done.
+- `Swap(one, other)` lets a starter and someone on the bench change places. It doesn't ask, so ask the player first. It returns whether they did, and `WhyNoSwap` says beforehand why they can't.
+- `TeamButtons.OnSquad(team)` has the buttons that mods put beside Details. Yours covers them, so show them on your page.
+- Buttons from `PageButtons` with a place on `squad` stay in front of your page.
 
 ## Names in the menu on the left
 

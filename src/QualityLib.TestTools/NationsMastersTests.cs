@@ -24,8 +24,8 @@ internal static class NationsMastersTests
         Tests.BuiltIn("nations masters: free days, late, off and backup", PlusTests.Mod, Calendar, fresh: true);
         Tests.BuiltIn("nations masters: the field by ranking", PlusTests.Mod, Entry);
         Tests.BuiltIn("nations masters: all seven matches, reload and unchanged game", PlusTests.Mod, Whole, fresh: true);
-        Tests.BuiltIn("nations masters: the World Cup follows and the job is remembered", PlusTests.Mod, Follows, fresh: true);
-        Tests.BuiltIn("nations masters: a World Cup saved before it existed", PlusTests.Mod, Older, fresh: true);
+        Tests.BuiltIn("nations masters: the CSWC follows and the job is remembered", PlusTests.Mod, Follows, fresh: true);
+        Tests.BuiltIn("nations masters: a CSWC saved before it existed", PlusTests.Mod, Older, fresh: true);
         Tests.BuiltIn("nations masters: a player who doesn't want to", PlusTests.Mod, Unwilling, fresh: true);
         Add("offer letter", false, Offer);
         Add("cheats, targets and the switch", false, Pick);
@@ -117,7 +117,7 @@ internal static class NationsMastersTests
         var book = Make("CupBook", Saved(new { History = new[] { new { Year = 2028, End = 1, Field = new[] { new { Country = "R", Points = 60 } } } } }));
         string Seeds(string ev) => string.Concat(((IList)Call(book, "Seeds", pool, Choice("CupEvent", ev), new DateTime(2029, 11, 29))!).Cast<object>().Select(t => Field(t, "Country")));
         Same("RABCDEFG", Seeds("Masters"), "the best eight of the ranking");
-        Same("ABCDEFGHIJKLMNOP", Seeds("WorldCup"), "the 16 strongest");
+        Same("RABCDEFGHIJKLMNO", Seeds("WorldCup"), "the best 16 of the ranking, with fewer than 32 countries");
         Rows(book, "History").Clear();
         Same("ABCDEFGH", Seeds("Masters"), "by strength before there are points");
         yield break;
@@ -153,7 +153,7 @@ internal static class NationsMastersTests
         Same("1-8 4-5 2-7 3-6", string.Join(" ", matches.Take(4).Select(m => $"{SeedOf(Field(m, "One"))}-{SeedOf(Field(m, "Two"))}")), "quarter-finals by seed");
 
         // Half of 10 a win, and of 200, 120, 80 and 40 for the round.
-        Same("115 70 45 45 20 20 20 20", string.Join(" ", Rows(cup, "Field").Cast<object>().Select(t => (int)Field(t, "Points")).OrderByDescending(p => p)), "half the points of a World Cup");
+        Same("115 70 45 45 20 20 20 20", string.Join(" ", Rows(cup, "Field").Cast<object>().Select(t => (int)Field(t, "Points")).OrderByDescending(p => p)), "half the points of a CSWC");
         var coach = Field(cup, "Coach");
         var ours = matches.Where(m => Call(m, "Has", coach) is true).ToList();
         var met = Text(cup, "Goal") == "SemiFinal" ? ours.Count > 1
@@ -172,7 +172,7 @@ internal static class NationsMastersTests
             var coach = Text(cup, "Coach");
             Advance(book, LockDay.AddDays(-1));
             for (var day = -1; day < 3; day++) Advance(book, MastersFirst.AddDays(day), true);
-            Check(Field(book, "Current") == null, "the World Cup began on the day of the final");
+            Check(Field(book, "Current") == null, "the CSWC began on the day of the final");
             AccessTools.Field(cup.GetType(), "Met").SetValue(cup, met);
             Advance(book, Last.AddDays(1));
             var next = Field(book, "Current");
@@ -185,26 +185,24 @@ internal static class NationsMastersTests
 
     private static IEnumerable<Wait> Older()
     {
-        var book = Start();
-        Call(Field(book, "Current"), "Answer", true, December);
-        Advance(book, January);
+        var book = OldBook();
         Advance(book, January.AddDays(1), true);
         var file = JsonNode.Parse(Saved(book))!;
         Strip(file);
-        Check(!file.ToJsonString().Contains("\"First\"") && !file.ToJsonString().Contains("\"Event\""), "this isn't an older file");
+        Check(new[] { "First", "Event", "Format", "Started" }.All(name => !file.ToJsonString().Contains($"\"{name}\"")), "this isn't an older file");
         var opened = Make("CupBook", file.ToJsonString());
         SetMasters(opened, true);
-        Same(Saved(book), Saved(opened), "the World Cup after opening");
+        Same(Saved(Field(book, "Current")), Saved(Field(opened, "Current")), "the CSWC after opening");
         foreach (var one in new[] { book, opened }) Advance(one, January.AddDays(7), true);
-        Same(Saved(book), Saved(opened), "the World Cup played to its end");
+        Same(Saved(Rows(book, "History")), Saved(Rows(opened, "History")), "the CSWC played to its end");
+        Same("Finished", Text(Rows(opened, "History").Cast<object>().Single(), "End"), "its end");
         yield break;
 
         static void Strip(JsonNode? node)
         {
             if (node is JsonArray list) foreach (var item in list) Strip(item);
             if (node is not JsonObject row) return;
-            row.Remove("Event");
-            row.Remove("First");
+            foreach (var name in new[] { "Event", "First", "Format", "Squad", "Clubs", "OnePlayed", "TwoPlayed", "Automatic", "StartingPoints", "Started" }) row.Remove(name);
             foreach (var (_, value) in row) Strip(value);
         }
     }
@@ -227,7 +225,7 @@ internal static class NationsMastersTests
         {
             harmony.Patch(AccessTools.Method(Of("CupRelationships"), "WantsToPlay"), prefix: new HarmonyMethod(typeof(NationsMastersTests), nameof(Wants)));
             Same("Declined", Text(Player("Masters"), "Cut"), "a player who doesn't want to play");
-            Same("Selected", Text(Player("WorldCup"), "Cut"), "the same player in the World Cup");
+            Same("Selected", Text(Player("WorldCup"), "Cut"), "the same player in the CSWC");
         }
         finally { harmony.UnpatchSelf(); }
         yield break;
@@ -312,15 +310,16 @@ internal static class NationsMastersTests
 
     private static IEnumerable<Wait> Pages()
     {
-        foreach (var (at, entrants) in new[] { (1, 8), (0, 16), (1, 8) })
+        var world = Entered();
+        SkipIf(world < 32, "fewer than 32 countries can field five in this career");
+        foreach (var (at, entrants) in new[] { (1, 8), (0, world), (1, 8) })
         {
-            foreach (var wait in CupPageTests.Open("Overview")) yield return wait;
-            if (Switcher.value != at)
-            {
-                Switcher.value = at;
-                foreach (var wait in CupPageTests.Open("Overview")) yield return wait;
-            }
-            Same(entrants, Named("Cup entrant").Length, "countries that would be in");
+            foreach (var wait in CupPageTests.Open("Squad")) yield return wait; // Both events have this tab.
+            if (Switcher.value != at) Switcher.value = at;
+            foreach (var wait in CupPageTests.Open("Squad")) yield return wait;
+            foreach (var wait in CupPageTests.Open(at == 1 ? "Overview" : "Qualifier")) yield return wait;
+            if (at == 1) Same(entrants, Named("Cup entrant").Length, "countries that would be in");
+            else Same(FirstPairs(world), Named("Cup fixture").Length, "pairs of the qualifier as of today");
             foreach (var wait in CupPageTests.Open("Road to the Cup")) yield return wait;
             Same(entrants, Named("Cup in").Length, "countries on the road");
             foreach (var wait in CupPageTests.Open("Squad")) yield return wait;
@@ -353,13 +352,17 @@ internal static class NationsMastersTests
         foreach (var wait in CupPageTests.Open("Overview")) yield return wait;
         Same(7, Named("Cup tie").Length, "matches in the bracket");
         Same(1, Named("Cup champions").Length, "champions");
-        foreach (var wait in CupPageTests.Open("Ranking and history")) yield return wait;
+        foreach (var wait in CupPageTests.OpenInternational("History")) yield return wait;
         var past = Named("Cup past").Single().GetComponentsInChildren<TMP_Text>().Select(t => t.text).ToList();
-        Check(past.Contains("2027") && past.Contains("Masters"), $"the past winner is wrong: {string.Join(" | ", past)}");
-        Same(7, Named("Cup record").Length, "lines of the record");
-        Same(0, Named("Cup event").Length, "a switch on the page that shows both");
-        var first = Named("Cup rank").OrderByDescending(r => r.transform.position.y).First().GetComponentsInChildren<TMP_Text>().Select(t => t.text).ToList(); // The top row, whatever order they are found in.
-        Check(first.Contains("115") && first.Contains("Winners"), $"the champions don't lead the ranking: {string.Join(" | ", first)}");
+        Check(past.Contains("2027") && past.Contains("Nations Masters"), $"the past winner is wrong: {string.Join(" | ", past)}");
+        Same(5, Named("Cup record").Length, "lines of the record");
+        Same(1, Named("Cup coached").Length, "events you coached");
+        foreach (var wait in CupPageTests.PressTab("Ranking")) yield return wait;
+        // The starting points can put the runners-up ahead.
+        var name = Translations.Country(Text(cup, "Champion"));
+        var points = 115 + StartingPoints(Book, Field(cup, "Champion"));
+        var line = Named("Cup rank").Select(r => r.GetComponentsInChildren<TMP_Text>().Select(t => t.text).ToList()).Single(t => t.Contains(name));
+        Check(line.Contains($"{points}"), $"the champions should have {points} points: {string.Join(" | ", line)}");
     }
 
     private static IEnumerable<Wait> Duty()
@@ -383,9 +386,10 @@ internal static class NationsMastersTests
         // The player looks at an old World Cup before the Masters is there.
         var (cup, current) = (Cup, AccessTools.Field(Of("CupBook"), "Current"));
         current.SetValue(Book, null);
-        foreach (var wait in CupPageTests.Open("Overview")) yield return wait;
+        SkipIf(Entered() < 32, "fewer than 32 countries can field five in this career");
+        foreach (var wait in CupPageTests.Open("Qualifier")) yield return wait;
         Ask("CupPage", "ShowYear", Choice("CupEvent", "WorldCup"), 2028);
-        foreach (var wait in CupPageTests.Open("Overview")) yield return wait;
+        foreach (var wait in CupPageTests.Open("Qualifier")) yield return wait;
         current.SetValue(Book, cup);
         Date = MastersFirst;
         foreach (var wait in CupPageTests.Open("Match day")) yield return wait;
@@ -396,7 +400,7 @@ internal static class NationsMastersTests
         Switcher.value = 0;
         foreach (var wait in CupPageTests.Open("Match day")) yield return wait;
         Same(0, Switcher.value, "the event the player chose");
-        Same(0, Named("Cup starter").Length, "fives for the World Cup");
+        Same(0, Named("Cup starter").Length, "fives for the CSWC");
     }
 
     private static IEnumerable<Wait> Quiet()

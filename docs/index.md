@@ -5,13 +5,13 @@ nav_order: 1
 
 # Quality
 
-An all-in-one quality-of-life mod for Esports Manager 2026, in the game's own look. It adds ratings, statistics and new pages, among them a Mail overview and a page for transfer offers, shows the game's news as articles and its reports as cards, helps you pick better gear in the shop, answers routine prompts if you want it to, and makes the game faster. Ready-made [modes](players#modes) set many options at once, and a code shares them with a friend. It comes with **QualityLib**, a library other mods can use for an options menu, pages, tables, automatic answers and more.
+An all-in-one quality-of-life mod for Esports Manager 2026, in the game's own look. It adds ratings and statistics, rebuilds the Squad, Transfers, Scouting and Tournaments pages, adds a Mail overview and a page for transfer offers, shows the game's news as articles and its reports as cards, helps you pick better gear in the shop, answers routine prompts if you want it to, and makes the game faster. Ready-made [modes](players#modes) set many options at once, and a code shares them with a friend. It comes with **QualityLib**, a library other mods can use for an options menu, pages, tables, automatic answers and more.
 
 ![Quality's options](assets/menu-skip-day.png)
 
 ## Quality Plus
 
-[Quality Plus](players#quality-plus) is an optional second mod inside Quality that changes how a career plays: contract talks with new terms, buying a club's core, payment plans, and players with a character of their own. **All of it is off at the start.** Without it, Quality stays the light mod it was, and careers don't change. Each career asks you once whether to use it. Use a career you don't mind experimenting with, or make a backup first.
+[Quality Plus](players#quality-plus) is an optional second mod inside Quality that changes how a career plays: contract talks with new terms, buying a club's core, selling your academy roster, payment plans, players with a character of their own, and sponsors and fans. **All of it is off at the start.** Without it, Quality stays the light mod it was, and careers don't change. Each career asks you once whether to use it. Use a career you don't mind experimenting with, or make a backup first.
 
 ![A contract offer on its own page](assets/plus-contract.png)
 
@@ -19,11 +19,17 @@ An all-in-one quality-of-life mod for Esports Manager 2026, in the game's own lo
 
 ![What is known about a player's character](assets/plus-character.png)
 
-## World Cup
+## CSWC
 
-National teams play every two years in early January, first in 2028, and a federation can offer you a country to coach beside your club job. It is part of Quality Plus and off at the start. [How the World Cup and Nations Masters work](how-the-world-cup-works)
+National teams play every two years from 2 to 10 January, first in 2028, with a qualifier and then 32 countries. A federation can offer you a country to coach beside your club job. The yearly Nations Masters, January Cup and May Cup have their own switches. It is all part of Quality Plus and off at the start. [How the CSWC and Nations Masters work](how-the-cswc-works)
 
-![Match day: France and Poland, their map training and your game plan](assets/world-cup-match-day.png)
+<!-- picture: Match day, with both countries, their map training and your game plan -->
+
+## Switch clubs
+
+Turn on **Switch clubs** in Quality to get job offers in January and July. You have six days to answer. Accept and you start on the first quiet day at least a week later. You cannot make transfers while you wait or bid for your old club's players for 180 days after you move.
+
+If you resign or lose your job, choose your next club on the **Jobs** page. **Can be sacked for bad results** also lets the board dismiss you in January. The game's protection against dismissal still applies. Both switches start off. [How a move works](how-it-works#changing-clubs)
 
 ## You play with it
 
@@ -34,7 +40,7 @@ National teams play every two years in early January, first in 2028, and a feder
 3. Read what you want to know more about:
 
 - [Options for players](players): every option, page and cheat, and [how to report a problem](players#reporting-a-problem).
-- [World Cup and Nations Masters](how-the-world-cup-works): coach a national team.
+- [CSWC and Nations Masters](how-the-cswc-works): coach a national team.
 - [Correct a translation](correct-a-translation): fix a word in your language.
 
 ## You make a mod

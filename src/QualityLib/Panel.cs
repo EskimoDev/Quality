@@ -53,6 +53,11 @@ public readonly record struct Cell(string Text, Tone Tone = Tone.Normal)
         : honour.LogoKey != "" ? TournamentLogo(honour.LogoKey)
         : new(honour.Kind == HonourKind.Top20 ? $"#{honour.Place}" : "");
 
+    /// <summary>A picture from inside your mod's DLL, as for <see cref="NativeUi.Picture(Transform, System.Reflection.Assembly, string)"/>.</summary>
+    /// <param name="from">Your mod, as in <c>typeof(Plugin).Assembly</c>.</param>
+    /// <param name="name">Its <c>LogicalName</c> in your project file.</param>
+    public static Cell Embedded(System.Reflection.Assembly from, string name) => new("") { Sprite = NativeUi.Load(from, name) };
+
     /// <summary>A rating with two decimals, green from 1.05 and red below 0.95.</summary>
     public static Cell Rating(double rating) => new(rating.ToString("0.00", Translations.Culture), RatingTone(rating)) { Number = rating };
 
@@ -614,6 +619,7 @@ public sealed partial class Panel
         if (trophies.Count == 0) return this;
         const float height = 66f, side = 46f;
         var width = Math.Min(260f, (_width - Gap * (trophies.Count - 1)) / trophies.Count);
+        var narrow = trophies.Count > 6; // A label then has two lines, so that none is cut off.
         for (var i = 0; i < trophies.Count; i++)
         {
             var (picture, count, label) = trophies[i];
@@ -630,12 +636,13 @@ public sealed partial class Panel
             var left = side + Gap * 2f;
             var number = Ui.Text(box, $"{count}", 24f, Look.Text);
             number.fontStyle = FontStyles.Bold;
-            Ui.Place(number.rectTransform, left, 6f, width - left, 30f);
+            Ui.Place(number.rectTransform, left, narrow ? 1f : 6f, width - left, narrow ? 28f : 30f);
             var text = Ui.Text(box, label, 14f, Look.Soft);
             text.overflowMode = TextOverflowModes.Ellipsis;
-            text.textWrappingMode = TextWrappingModes.NoWrap;
-            Ui.Shrink(text);
-            Ui.Place(text.rectTransform, left, 36f, width - left - 6f, 20f);
+            text.textWrappingMode = narrow ? TextWrappingModes.Normal : TextWrappingModes.NoWrap;
+            if (narrow) FitText(text, 14f);
+            else Ui.Shrink(text);
+            Ui.Place(text.rectTransform, left, narrow ? 29f : 36f, width - left - 6f, narrow ? 36f : 20f);
         }
         Advance(height, Gap);
         return this;

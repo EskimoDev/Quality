@@ -17,6 +17,12 @@ internal static class BuiltInCommands
     private static bool _hold;
     private static int _academyPoints, _daysFinished;
 
+    internal static int AcademyPoints
+    {
+        get => _academyPoints;
+        set => _academyPoints = value;
+    }
+
     internal static void Register()
     {
         Career.MinimumRankingPoints += team => team.Id == GlobalValues.DataTeam?.GetAcademyTeam()?.Id ? _academyPoints : 0;
@@ -258,7 +264,11 @@ internal static class BuiltInCommands
         }
     }
 
-    internal static IEnumerable<Wait> Until(DateTime date)
+    /// <summary>One day and no more. A skip can pass several. The clock moves by minutes and each day starts at eight, so only the date counts.</summary>
+    internal static IEnumerable<Wait> OneDay() => Until(new DateTime(GlobalValues.CurrentDate.Ticks).Date.AddDays(1), skip: false);
+
+    /// <param name="before">Runs before each press, while everything that waits for an answer is still there.</param>
+    internal static IEnumerable<Wait> Until(DateTime date, Action? before = null, bool skip = true)
     {
         var day = DayAdvance.Today;
         var since = Time.realtimeSinceStartup;
@@ -290,11 +300,13 @@ internal static class BuiltInCommands
             }
             foreach (var member in GlobalValues.DataTeam.GetAllMembers().Snapshot().Concat(GlobalValues.DataTeam.GetAcademyTeam()?.GetAllMembers().Snapshot() ?? new()))
                 if (member.Contract is { } contract) contract.EndDate = GlobalValues.CurrentDate.AddYears(2);
+            before?.Invoke();
             Situation.Clear();
             LettersTests.AnswerAll(); // An open letter stops every skip.
-            Press("LoopContinue"); // On a match day this only opens the match.
+            Press(skip ? "LoopContinue" : "ContinueBtn"); // On a match day this only opens the match.
             yield return Wait.Pause(0.3f);
             yield return Wait.Until(Finished, "the day to finish", 600f);
+            if (!skip) yield return Ready(() => Situation.ContinueIsUsable, 2f);
             if (GlobalValues.CurrentDate.Day == 1) Print(GlobalValues.CurrentDate.ToString("dd MMM yyyy"));
         }
     }
@@ -477,6 +489,8 @@ internal static class BuiltInCommands
         {
             DialogSubject.business_class_tickets or DialogSubject.five_star_hotel => GlobalValues.TeamId,
             DialogSubject.form_surge_interest => DataPlayers.List.Cast<Il2CppSystem.Collections.Generic.List<DataPlayer>>().Snapshot().First(p => !string.IsNullOrEmpty(p.TeamId) && p.TeamId != GlobalValues.TeamId).Id,
+            // As the game does. A promise that names nobody makes its check of all promises fail, every day.
+            DialogSubject.technical_training_of_the_team or DialogSubject.psychology_training_of_the_team or DialogSubject.physio_training_of_the_team => GlobalValues.DataTeam.MainSquad[0],
             _ => "",
         };
         TalkEventEngine.Instance.CreateDialogBySubject(subject, DataStaffs.GetMyStaffByRole(role), about);

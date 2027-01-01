@@ -17,7 +17,7 @@ namespace QualityLib.TestTools;
 internal static partial class PlusLoanTests
 {
     private const string Options = "LoanOptions", NotBought = "was not bought", PlusTitle = "New: Quality Plus";
-    private const int Price = 40_000, Fee = 4_000, Wage = 5_000; // The wage is what ComingUpTests.Lend gives too.
+    internal const int Price = 40_000, Fee = 4_000, Wage = 5_000; // The wage is what ComingUpTests.Lend gives too.
 
     internal static void Register()
     {
@@ -47,7 +47,7 @@ internal static partial class PlusLoanTests
     }
 
     /// <summary>A loan that starts today, after both clubs and the player agreed.</summary>
-    private static void Lend(DataPlayer player, DataTeam from, DataTeam to, int price, bool agreed = true)
+    internal static void Lend(DataPlayer player, DataTeam from, DataTeam to, int price, bool agreed = true)
     {
         var offer = new ContractOffer(GlobalValues.CurrentDate, 6, player, to.Id, Wage, 0, TypeContract.LOAN, 6) { TeamOutput = from.Id };
         DataOffers.ContractTransfers.Add(offer);
@@ -82,7 +82,7 @@ internal static partial class PlusLoanTests
     }
 
     private static int Letters(DataPlayer player) => Mails($"Do you want to buy {player.Nick}?");
-    private static void Buy(DataPlayer player) => Ask("PlusLoans", "Choose", player, true);
+    internal static void Buy(DataPlayer player) => Ask("PlusLoans", "Choose", player, true);
 
     /// <summary>What the game does with a loan that has run out.</summary>
     internal static void LastDay(DataPlayer player)
@@ -211,7 +211,7 @@ internal static partial class PlusLoanTests
     }
 
     /// <summary>Players a club would lend, who aren't among its two best.</summary>
-    private static IEnumerable<DataPlayer> Targets() => OfferWindowTests.Targets().Where(p => !p.WillRetire && p.Contract.EndDate.Ticks > GlobalValues.CurrentDate.AddYears(1).Ticks
+    internal static IEnumerable<DataPlayer> Targets() => OfferWindowTests.Targets().Where(p => !p.WillRetire && p.Contract.EndDate.Ticks > GlobalValues.CurrentDate.AddYears(1).Ticks
         && DataTeams.Get(p.TeamId) is { IsAcademy: false } team && team.GetAllPlayers().Snapshot().Count(o => o.Rating > p.Rating) >= 2);
 
     /// <summary>The club agrees to this bid, or null if the game still says no.</summary>
@@ -225,7 +225,7 @@ internal static partial class PlusLoanTests
     }
 
     /// <summary>A loan bid of yours that the club agrees to.</summary>
-    private static PendingOffer AgreedLoan(int price)
+    internal static PendingOffer AgreedLoan(int price)
     {
         foreach (var player in Targets().Take(20))
         {

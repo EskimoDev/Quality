@@ -28,6 +28,24 @@ internal static class CardParts
     /// <summary>The smallest letters on a card.</summary>
     internal const float Least = 13f;
 
+    // The game's inbox shows about 670 units at this width. Keep the answers above the fold.
+    internal const float OfferWidth = 1094f, OfferBanner = 312f, OfferButtons = 568f;
+
+    internal static void OfferLetter(Panel panel, EmailCard card, Action<RectTransform, float> draw)
+    {
+        card.HidesLetter = true;
+        panel.Box(box =>
+        {
+            const float height = 654f;
+            var scale = box.sizeDelta.x / OfferWidth;
+            var root = Fill(box, Hex(0x141821), 0f, 0f, OfferWidth, height).Rect;
+            root.localScale = new Vector3(scale, scale, 1f);
+            Write(root, T($"{new DateTime(card.Email.Date.Ticks):dddd, d MMMM yyyy}"), 15f, Soft, 642f, 614f, 428f, 24f, TextAlignmentOptions.MidlineRight);
+            draw(root, scale);
+            return height * scale;
+        });
+    }
+
     internal static readonly Color White = Hex(0xfafbfd), Soft = Hex(0xb6c1d1), LinkBlue = Hex(0x51c4ff), Dark = Hex(0x141b25), Line = new(1f, 1f, 1f, 0.15f);
 
     // Pictures
@@ -55,11 +73,12 @@ internal static class CardParts
     /// <param name="scale">How much the whole card is scaled.</param>
     /// <param name="open">Opens the person's page on a click.</param>
     /// <param name="nobody">The colour of the silhouette for a player without a photo. The game's own if you leave it out.</param>
-    internal static void DrawPhoto(Transform stage, DataUser person, float centre, float bottom, float height, float scale, bool open = true, Color? nobody = null)
+    /// <returns>The photo, or null if there is no picture at all.</returns>
+    internal static NativePart? DrawPhoto(Transform stage, DataUser person, float centre, float bottom, float height, float scale, bool open = true, Color? nobody = null)
     {
         var photo = PhotoOf(stage, person, open);
         var sprite = photo.Rect.GetComponent<Image>().sprite;
-        if (sprite == null) { photo.Remove(); return; }
+        if (sprite == null) { photo.Remove(); return null; }
         var size = sprite.rect.size;
         if (!_photoLogged) Plugin.Logger.LogDebug($"A player's photo is {size.x:0} x {size.y:0}, the card has room for {height * scale:0}.");
         _photoLogged = true;
@@ -67,9 +86,10 @@ internal static class CardParts
         var width = height * size.x / size.y;
         photo.Place(centre - width / 2f, bottom - height, width, height);
         // The game's silhouette for a player without a photo is see-through. Over itself a few times it is solid.
-        if (!photo.Rect.GetComponent<ImageLoader>().loadedDefault) return;
+        if (!photo.Rect.GetComponent<ImageLoader>().loadedDefault) return photo;
         if (nobody is { } color) photo.Rect.GetComponent<Image>().color = color;
         for (var i = 0; i < 3; i++) Icon(photo.Rect, sprite, 0f, 0f, width, height).color = nobody ?? Color.white;
+        return photo;
     }
 
     /// <summary>The photo of a player or a member of staff, to place yourself.</summary>
@@ -316,6 +336,23 @@ internal static class CardParts
 
     internal static NativePart Fill(Transform into, Color color, float x, float y, float width, float height) => NativeUi.Box(into, color).Place(x, y, width, height);
 
+    /// <summary>Scrolls full-width rows with the handle over their right edge.</summary>
+    internal static NativeScroll ScrollWithHandle(Transform into, float width, float height, float contentHeight)
+    {
+        var scroll = NativeUi.Scroll(into, width, height, contentHeight);
+        var bar = scroll.Rect.GetComponentInChildren<ScrollRect>(true).verticalScrollbar;
+        // The viewport clips the rows. The bar belongs above that viewport.
+        bar.transform.SetParent(scroll.Rect, false);
+        bar.transform.SetAsLastSibling();
+        // The clear track still catches clicks to page up or down.
+        if (bar.GetComponent<Graphic>() is { } track)
+        {
+            track.color = Color.clear;
+            track.raycastTarget = true;
+        }
+        return scroll;
+    }
+
     internal static TMP_Text Tmp(NativeText part) => part.Rect.GetComponent<TMP_Text>();
     internal static float WidthOf(NativeText part) => Mathf.Ceil(Tmp(part).GetPreferredValues(part.Text, 10000f, 0f).x) + 1f;
     internal static float HeightOf(NativeText part, float width) => Mathf.Ceil(Tmp(part).GetPreferredValues(part.Text, width, 0f).y);
@@ -351,9 +388,11 @@ internal static class CardParts
         var part = Label(into, text, size, color, bold, spacing);
         var words = Tmp(part);
         words.alignment = align;
-        if (WidthOf(part) is var wide && wide > width) words.fontSize = Mathf.Max(least ?? size * 0.8f, Mathf.Floor(size * width / wide));
+        // Measured only once, as that is what takes longest in a table. Smaller letters are never higher.
+        var needed = words.GetPreferredValues(part.Text, 10000f, 0f);
+        if (Mathf.Ceil(needed.x) + 1f is var wide && wide > width) words.fontSize = Mathf.Max(least ?? size * 0.8f, Mathf.Floor(size * width / wide));
         // With an ellipsis, a line that is higher than its box isn't drawn at all. The middle stays where it is.
-        var tall = Mathf.Max(height, HeightOf(part, 10000f) + 1f);
+        var tall = Mathf.Max(height, Mathf.Ceil(needed.y) + 1f);
         (words.textWrappingMode, words.overflowMode) = (TextWrappingModes.NoWrap, TextOverflowModes.Ellipsis);
         return part.Place(x, y - (tall - height) / 2f, width, tall);
     }

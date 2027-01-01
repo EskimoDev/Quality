@@ -106,7 +106,7 @@ internal static class PlusTests
     {
         var player = Players(1).Single();
         var menu = ModMenu.Pages.Single(p => p.ModId == Plus);
-        Same("Settings,QP Contracts,QP Personality,QP World Cup", string.Join(",", menu.SubPages.Select(p => p.Title)), "the Plus pages");
+        Same("Settings,QP Contracts,QP Personality,QP CSWC,QP Finances", string.Join(",", menu.SubPages.Select(p => p.Title)), "the Plus pages");
         foreach (var page in menu.SubPages.Take(2))
         {
             ModMenu.Open(page);

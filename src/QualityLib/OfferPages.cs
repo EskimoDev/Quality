@@ -65,6 +65,15 @@ public static class OfferPages
         return form;
     }
 
+    /// <summary>
+    /// Starts a new offer for a player from a page of your own: on the page for offers if there is one and it is on, otherwise in the game's
+    /// window. Check first whether the game allows an offer, for example in its menu on a right-click.
+    /// </summary>
+    public static void Open(DataPlayer player)
+    {
+        if (!TakeOver(player, null, creator => creator.ShowTransferOffer(player, null))) PopupCreator.Instance.ShowTransferOffer(player, null);
+    }
+
     /// <summary>Whether the page has taken over from the game's window that is about to open.</summary>
     internal static bool TakeOver(DataUser? person, DataEmail? email, Action<PopupCreator> gameWindow)
     {

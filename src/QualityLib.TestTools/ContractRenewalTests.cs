@@ -194,6 +194,7 @@ internal static class ContractRenewalTests
 
         var offerCount = DataOffers.ContractOffers.Count;
         var mailCount = DataEmails.Emails.Count;
+        Set(Mod, "SquadPage", false); // Quality's page has a button of its own instead.
         try
         {
             Check(GamePages.Open("squad"), "could not open Squad");

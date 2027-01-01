@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using System.Threading.Tasks;
 using HarmonyLib;
 using static QualityLib.TestTools.BuiltInCommands;
@@ -32,7 +33,7 @@ internal static class WorldCupTests
         Tests.BuiltIn("world cup: tied group, pots and quarter-finals", PlusTests.Mod, Draw);
         Tests.BuiltIn("world cup: map training, reload and two-sided veto", PlusTests.Mod, TrainingLevels, fresh: true);
         Tests.BuiltIn("world cup: dates, job, cancellation and backup", PlusTests.Mod, Calendar, fresh: true);
-        Tests.BuiltIn("world cup: all 31 matches, reload and unchanged game", PlusTests.Mod, Whole, fresh: true);
+        Tests.BuiltIn("world cup: a whole one with its qualifier, reload and unchanged game", PlusTests.Mod, Whole, fresh: true);
         Tests.BuiltIn("world cup: nothing changes a locked squad", PlusTests.Mod, () => LoanContractDateTests.WithCleanCareer(Locked), fresh: true);
         Tests.BuiltIn("world cup: an error that stays ends the Cup", PlusTests.Mod, Stuck, fresh: true);
         Tests.BuiltIn("world cup: the end is still told after a skip", PlusTests.Mod, Told, fresh: true);
@@ -54,10 +55,16 @@ internal static class WorldCupTests
                 var taken = Ask("CupBook", "Taken", today.Year);
                 TestCommands.Print($"Next {Ask("CupBook", "Next", today)}, club tournaments in {today.Year}: {(taken as ICollection)?.Count ?? 0}, first day of the Nations Masters: " +
                     (taken == null ? "no schedule" : Ask("CupBook", "FreeDays", today.Year, taken) is DateTime day ? $"{day:d MMMM}" : "no free days"));
+                foreach (var ev in new[] { "JanuaryCup", "MayCup" })
+                {
+                    var first = (DateTime)Ask("CupBook", "SmallFirst", Choice("CupEvent", ev), today.Year)!;
+                    var days = taken == null ? null : Ask("CupBook", "SmallDays", first, taken, new DateTime(today.Year, 1, 1)) as (DateTime First, bool OneDay)?;
+                    TestCommands.Print($"{ev} {today.Year}: " + (taken == null ? "no schedule" : days is { } free ? $"from {free.First:d MMMM}, {(free.OneDay ? "one day" : "two days")}" : "no free day"));
+                }
                 break;
             case "cup":
                 foreach (var _ in Whole()) { }
-                TestCommands.Print("31 series, replay matched and game checks passed.");
+                TestCommands.Print("A whole CSWC was played, replay matched and game checks passed.");
                 break;
             case "state":
                 var book = Ask("WorldCup", "get_Book");
@@ -173,6 +180,51 @@ internal static class WorldCupTests
         var book = Make("CupBook");
         Call(book, "Open", GlobalValues.WorldSeed, December);
         Advance(book, December);
+        SkipIf(!Read<bool>(Field(book, "Current"), "IsWide"), "fewer than 32 countries can field five in this career, so there is no CSWC with a qualifier");
+        return book;
+    }
+
+    /// <summary>The match days of a World Cup with a qualifier, as the results count them.</summary>
+    internal static readonly int[] WideDays = { -2, -1, 2, 3, 4, 5, 6, 7, 8 };
+
+    /// <summary>The date of a match day in 2028: 2 and 3 January for the qualifier, then 4 to 10 January.</summary>
+    internal static DateTime OnDay(int day) => January.AddDays(day < 0 ? day + 3 : day + 1);
+
+    internal static List<object> AllCountries() => ((IList)Ask("CupSquads", "Countries", "", Choice("CupEvent", "WorldCup"), January.Year)!).Cast<object>().ToList();
+
+    /// <summary>How many countries are in the World Cup and its qualifier.</summary>
+    internal static int Entered() => Math.Min(48, AllCountries().Count(t => Rows(t, "Players").Cast<object>().Count(p => Field(p, "Cut").ToString() == "Selected") == 5));
+
+    /// <summary>The matches of 2 January. Below 48 countries, those who would meet a missing one have none.</summary>
+    internal static int FirstRound(object cup) => 8 + Math.Max(0, Rows(cup, "Field").Count - 40);
+    internal static int SecondRound(object cup) => Math.Min(8, Rows(cup, "Field").Count - 32);
+
+    /// <summary>The rows of the first round of the qualifier, with those who have no opponent.</summary>
+    internal static int FirstPairs(int countries) => 8 + Math.Min(8, countries - 32);
+
+    internal static int StartingPoints(object book, object country) => ((Dictionary<string, int>)Field(book, "StartingPoints")).GetValueOrDefault((string)country);
+
+    /// <summary>Gives the job offer to a seed. From 17 on, the country has a match on 2 January.</summary>
+    internal static void OfferTo(object cup, int seed)
+    {
+        var team = Rows(cup, "Provisional").Cast<object>().Single(t => (int)Field(t, "Seed") == seed);
+        AccessTools.Field(cup.GetType(), "Offer").SetValue(cup, Field(team, "Country"));
+        AccessTools.Field(cup.GetType(), "Goal").SetValue(cup, Call(cup, "Target", seed));
+        AccessTools.Field(cup.GetType(), "Job").SetValue(cup, Choice("CupJob", "Offered"));
+    }
+
+    /// <summary>A book as an older version of Quality left it on 2 January 2028: 16 countries, squads of five that are locked, and the first seed coached.</summary>
+    internal static object OldBook()
+    {
+        var file = JsonNode.Parse(Saved(Field(Start(), "Current")))!;
+        var teams = file["Provisional"]!.AsArray().OrderBy(t => (int)t!["Seed"]!).Take(16).Select(t => JsonNode.Parse(t!.ToJsonString())!).ToArray();
+        foreach (var player in teams.SelectMany(t => t["Players"]!.AsArray()))
+            if ((int)player!["Cut"]! == 11) player["Cut"] = 1; // Substitutes didn't exist.
+        var list = Field(Make("CupEdition", new JsonObject { ["Field"] = new JsonArray(teams) }.ToJsonString()), "Field");
+        var cup = Make("CupEdition", Saved(new { Year = 2028, Coach = (string)teams[0]["Country"]!, Job = 2, Goal = 2 }));
+        Call(cup, "Draw", list, GlobalValues.WorldSeed);
+        var book = Make("CupBook", Saved(new { World = GlobalValues.WorldSeed, AsOf = January.AddDays(1) }));
+        AccessTools.Field(book.GetType(), "Current").SetValue(book, cup);
         return book;
     }
 
@@ -190,13 +242,35 @@ internal static class WorldCupTests
 
     internal static void SetMasters(object book, bool on) => AccessTools.Field(book.GetType(), "Masters").SetValue(book, on);
 
-    /// <param name="schedule">Playing: the club calendar of a usual year, free from 30 November to 3 December. Clash: never free. NoSchedule: no dates.</param>
+    /// <summary>A book on the day a January Cup or a May Cup of 2027 is made. There is no World Cup in that year.</summary>
+    internal static object StartSmall(string ev, string schedule = "Cups", DateTime? from = null)
+    {
+        var day = from ?? SmallOpens(ev);
+        var book = Make("CupBook");
+        SetCups(book, true);
+        Call(book, "Open", GlobalValues.WorldSeed, day);
+        Advance(book, day, schedule: schedule);
+        return book;
+    }
+
+    internal static DateTime SmallOpens(string ev) => ev == "JanuaryCup" ? new(2027, 1, 2) : new(2027, 5, 1);
+    internal static DateTime SmallFirst(string ev) => ev == "JanuaryCup" ? new(2027, 1, 9) : new(2027, 5, 30);
+    internal static void SetCups(object book, bool on) => AccessTools.Field(book.GetType(), "Cups").SetValue(book, on);
+
+    /// <param name="schedule">Playing: the club calendar of a usual year, free from 30 November to 3 December. Cups: the same, but also free from 28 May to 2 June.
+    /// FirstOnly and SecondOnly: just one day of each small cup is free. Short: free from 2 to 9 January. Shorter: only to 8 January. Clash: never free.
+    /// NoSchedule: no dates.</param>
     internal static void Advance(object book, DateTime date, bool leave = false, string schedule = "Playing")
     {
         Func<int, List<(DateTime, DateTime)>?> taken = year => schedule switch
         {
             "Clash" => new() { (new(year, 1, 1), new(year, 12, 31)) },
-            "Playing" => new() { (new(year, 1, 11), new(year, 11, 29)), (new(year, 12, 4), new(year, 12, 26)) },
+            "Short" => new() { (new(year, 1, 10), new(year, 11, 29)) },
+            "Shorter" => new() { (new(year, 1, 9), new(year, 11, 29)) },
+            "Playing" => new() { (new(year, 1, 13), new(year, 11, 29)), (new(year, 12, 4), new(year, 12, 26)) },
+            "Cups" => new() { (new(year, 1, 13), new(year, 5, 27)), (new(year, 6, 3), new(year, 11, 29)), (new(year, 12, 4), new(year, 12, 26)) },
+            "FirstOnly" => new() { (new(year, 1, 10), new(year, 5, 27)), (new(year, 5, 31), new(year, 11, 29)) },
+            "SecondOnly" => new() { (new(year, 1, 9), new(year, 1, 9)), (new(year, 1, 11), new(year, 5, 30)), (new(year, 6, 3), new(year, 11, 29)) },
             _ => null
         };
         Call(book, "Advance", date, leave, taken, null);
@@ -350,6 +424,17 @@ internal static class WorldCupTests
         Same("Lapsed", Field(Rows(book, "History")[0]!, "End").ToString(), "the Cup that can't be finished");
         Advance(book, new DateTime(2029, 12, 1));
         Same(2030, (int)Field(Field(book, "Current"), "Year"), "the next Cup");
+
+        // The same from the file, as a career opens it.
+        book = Make("CupBook", Saved(new
+        {
+            World = GlobalValues.WorldSeed, AsOf = January.AddDays(6),
+            Current = new { Year = 2028, Field = new[] { new { Country = "A", Seed = 1 } } }
+        }));
+        Call(book, "Open", GlobalValues.WorldSeed, January.AddDays(8));
+        Advance(book, January.AddDays(8));
+        Same(1, Errors.Take().Count, "errors logged after opening");
+        Check(Field(book, "Current") == null, "a squad without players still blocks the next Cup");
         yield break;
     }
 
@@ -370,7 +455,7 @@ internal static class WorldCupTests
         }
         finally { skipping.SetValue(null, false); }
         Same(before + 2, notes.Count, "lines for the report of the skip");
-        Check(notes[before].Text.Contains("won the 2028 World Cup"), $"the winner isn't in the report: {notes[before].Text}");
+        Check(notes[before].Text.Contains("won the 2028 CSWC"), $"the winner isn't in the report: {notes[before].Text}");
         Check(notes[before + 1].Text.Contains($"The next one is in {next}."), $"the wrong next Cup: {notes[before + 1].Text}");
 
         yield return Wait.Pause(1f);
@@ -391,7 +476,7 @@ internal static class WorldCupTests
         var slot = SlotController.CurrentSlot;
         Rows(Ask("WorldCup", "get_Book")!, "History").Add(Make("CupEdition", Saved(new { Year = 2024, End = 1, Champion = "Sweden" })));
         BuiltInCommands.SaveNow();
-        Same(1, JsonDocument.Parse(System.IO.File.ReadAllText(file)).RootElement.GetProperty("Format").GetInt32(), "the format in the file");
+        Same(2, JsonDocument.Parse(System.IO.File.ReadAllText(file)).RootElement.GetProperty("Format").GetInt32(), "the format in the file, with starting points");
         foreach (var wait in BuiltInCommands.Load(slot)) yield return wait;
         Same("Sweden", Field(Rows(Ask("WorldCup", "get_Book")!, "History")[0]!, "Champion").ToString(), "the champion after loading");
 
@@ -400,7 +485,7 @@ internal static class WorldCupTests
         foreach (var wait in BuiltInCommands.Load(slot, () => System.IO.File.WriteAllText(file, stale))) yield return wait;
         Same("Sweden", Field(Rows(Ask("WorldCup", "get_Book")!, "History")[0]!, "Champion").ToString(), "the champion from the recovery copy");
 
-        const string newer = "{ \"World\": \"unknown shape\", \"History\": 5, \"Format\": 2 }";
+        const string newer = "{ \"World\": \"unknown shape\", \"History\": 5, \"Format\": 3 }";
         foreach (var wait in BuiltInCommands.Load(slot, () => System.IO.File.WriteAllText(file, newer))) yield return wait;
         Check(Ask("WorldCup", "get_Book") == null, "a newer file is in use");
         BuiltInCommands.SaveNow();
@@ -430,31 +515,39 @@ internal static class WorldCupTests
     {
         var book = Start();
         var cup = Field(book, "Current");
+        OfferTo(cup, 17);
         Check((bool)Call(cup, "Answer", true, December)!, "accept");
         Advance(book, January);
-        Advance(book, January.AddDays(1));
-        Check((bool)Call(cup, "OurDay", 2)!, "our first match");
+        Advance(book, OnDay(-2));
+        Check((bool)Call(cup, "OurDay", -2)!, "our first match");
         Same(0, Rows(cup, "Results").Count, "waiting for Continue");
-        Advance(book, January.AddDays(1), true);
-        Same(8, Rows(cup, "Results").Count, "opening day");
-        Advance(book, January.AddDays(4));
-        Same(24, Rows(cup, "Results").Count, "rest day");
+        Advance(book, OnDay(-2), true);
+        var (first, second) = (FirstRound(cup), SecondRound(cup));
+        Same(first, Rows(cup, "Results").Count, "first day of the qualifier");
+        Advance(book, OnDay(-1), true);
+        Same(first + second, Rows(cup, "Results").Count, "both days of the qualifier");
+        Advance(book, OnDay(4), true);
+        Same(first + second + 48, Rows(cup, "Results").Count, "after the groups");
         foreach (var map in Rows(cup, "Results").Cast<object>().SelectMany(m => Rows(m, "Maps").Cast<object>()))
             Same(10, Rows(map, "Players").Count, "figures for both fives");
         var restored = Make("CupBook", Saved(book));
-        for (var day = 6; day <= 8; day++) Advance(book, January.AddDays(day - 1), true);
-        Advance(restored, January.AddDays(7), true);
-        Advance(restored, January.AddDays(7), true);
+        for (var day = 5; day <= 8; day++) Advance(book, OnDay(day), true);
+        Advance(restored, OnDay(8), true);
+        Advance(restored, OnDay(8), true);
         Same(Saved(book), Saved(restored), "catch-up from a saved draw, including all figures");
         Same(1, Rows(book, "History").Count, "one history entry");
         Same("Finished", Field(cup, "End").ToString(), "played to the end");
         var teams = Rows(cup, "Field").Cast<object>().ToList();
-        Same(16, teams.Count, "field");
-        foreach (var group in teams.GroupBy(t => Field(t, "Group")))
-            Same("0123", string.Concat(group.Select(t => ((int)Field(t, "Seed") - 1) / 4)), "one of each pot");
+        Same(Entered(), teams.Count, "field");
+        var entrants = teams.Where(t => (int)Field(t, "Group") >= 0).OrderBy(t => (int)Field(t, "Seed")).ToList();
+        Same(32, entrants.Count, "countries in the groups");
+        Same(16, entrants.Count(t => (int)Field(t, "Seed") <= 16), "countries without a qualifier");
+        Same(8, entrants.GroupBy(t => Field(t, "Group")).Count(), "groups");
+        foreach (var group in entrants.GroupBy(t => Field(t, "Group")))
+            Same("0123", string.Concat(group.Select(t => entrants.IndexOf(t) / 8)), "one of each pot");
         var matches = Rows(cup, "Results").Cast<object>().ToList();
-        Same(31, matches.Count, "series");
-        Same(24, matches.Take(24).Select(m => string.Join("/", new[] { Field(m, "One"), Field(m, "Two") }.OrderBy(x => x))).Distinct().Count(), "different group games");
+        Same(first + second + 63, matches.Count, "series");
+        Same(48, matches.Where(m => (int)Field(m, "Day") is >= 2 and <= 4).Select(m => string.Join("/", new[] { Field(m, "One"), Field(m, "Two") }.OrderBy(x => x))).Distinct().Count(), "different group games");
         foreach (var match in matches)
         {
             var maps = Rows(match, "Maps");
@@ -464,7 +557,13 @@ internal static class WorldCupTests
 
         // What stays in the file for good. The figures of each player have to add up to all the maps.
         Same(0, Rows(cup, "Provisional").Count, "provisional squads kept");
-        foreach (var team in teams) Same(5, Rows(team, "Players").Count, $"players kept for {Field(team, "Country")}");
+        foreach (var team in teams)
+        {
+            Check(Rows(team, "Players").Count is >= 5 and <= 7, $"{Rows(team, "Players").Count} players kept for {Field(team, "Country")}");
+            var ours = matches.Where(m => Call(m, "Has", Field(team, "Country")) is true).ToList();
+            var bonus = ours.Count == 0 ? 0 : ours.Max(m => (int)Field(m, "Day")) switch { 5 => 20, 6 => 40, 7 => 80, 8 => Field(team, "Country").Equals(champion) ? 200 : 120, _ => 0 };
+            Same(ours.Count(m => Field(m, "Winner").Equals(Field(team, "Country"))) * 10 + bonus, (int)Field(team, "Points"), $"points of {Field(team, "Country")}");
+        }
         Check(teams.All(t => Field(t, "Training") == null), "map levels kept");
         var played = matches.SelectMany(m => Rows(m, "Maps").Cast<object>()).ToList();
         Same(0, played.Sum(m => Rows(m, "Players").Count), "figures kept for single maps");
@@ -473,7 +572,15 @@ internal static class WorldCupTests
         Same(played.Sum(m => (int)Field(m, "A") + (int)Field(m, "B")) * 10, figures.Sum(p => (int)Field(p, "Rounds")), "rounds of all players");
         Same(Field(cup, "Mvp"), figures.Where(p => Field(p, "Country").Equals(champion)).OrderByDescending(p => (double)Field(p, "Rating"))
             .ThenBy(p => (string)Field(p, "Id"), StringComparer.Ordinal).Select(p => Field(p, "Id")).First(), "the MVP by the figures kept");
-        Check(Saved(cup).Length < 100_000, $"a finished Cup takes {Saved(cup).Length} characters in the file");
+        Check(Saved(cup).Length < 220_000, $"a finished Cup takes {Saved(cup).Length} characters in the file");
+        var file = Saved(Make("CupFile", Saved(book)));
+        foreach (var name in new[] { "OpeningKills", "OpeningDeaths", "MultiKills", "Clutches", "SniperKills", "Chance", "Automatic", "Rival", "Training", "Clubs", "Provisional" })
+            Check(!file.Contains($"\"{name}\""), $"{name} of a finished Cup is still in the file");
+        Same(Saved(Rows(book, "History")), Saved(Rows(Field(Make("CupFile", file), "Book"), "History")), "the finished Cup after saving and loading");
+        var older = JsonNode.Parse(Saved(book))!;
+        older["History"]![0]!["Results"]![0]!["Chance"] = .4;
+        older["History"]![0]!["Players"]![0]!["Clutches"] = 3;
+        Same(file, Saved(Make("CupFile", older.ToJsonString())), "a file that still has all of it, after another save");
         Same(champion, Field(matches.Last(), "Winner"), "champion");
         Check((int)Call(book, "Points", champion, new DateTime(2030, 1, 2))! >= 200, "points for next draw");
         var next = Make("CupEdition", Saved(new { Provisional = teams }));

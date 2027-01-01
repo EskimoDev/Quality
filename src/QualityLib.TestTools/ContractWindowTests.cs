@@ -26,6 +26,7 @@ internal static class ContractWindowTests
         Check(wages > 1 && wages <= int.MaxValue, "expected a positive first-team payroll");
         var offers = DataOffers.ContractOffers.Count;
         var emails = DataEmails.Emails.Count;
+        Set(Mod, "SquadPage", false); // Quality's page has a button of its own instead.
         try
         {
             physio.Nick = "";

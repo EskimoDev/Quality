@@ -52,11 +52,15 @@ internal static class CupActionTests
         Same(1, Letters.Length, "letters");
         var letter = Letter(1);
         Same(MailGroup.ToAnswer, MailPage.GroupOf(letter), "Mail group");
-        Check(letter.Author.Name.Contains("Federation") && letter.BodyBeforeContent.Contains("Target:"), "sender or target missing");
+        Check(letter.Author.Name == (string)Ask("CupMail", "Federation", Field(Cup, "Offer"))! && letter.BodyBeforeContent.Contains("Target:"), "sender or target missing");
         foreach (var wait in OpenLetter(1)) yield return wait;
         Same(5, Named("Cup candidate").Length, "provisional players");
         var before = WorldCupSnapshot.Take();
+        var stale = Make("CupBook", Saved(Book));
         Named(yes ? "Cup accept" : "Cup decline").Single().GetComponent<Button>().onClick.Invoke();
+        var updated = Make("CupBook", Saved(Book));
+        Check(Ask("WorldCup", "Newer", stale, updated, GlobalValues.WorldSeed, Date) == updated
+            && Ask("WorldCup", "Newer", updated, stale, GlobalValues.WorldSeed, Date) == updated, "lost the answer when only one copy was written");
         Same(yes ? "Accepted" : "Declined", Field(Cup, "Job").ToString(), "the answer");
         Same(yes ? Field(Cup, "Offer") : "", Field(Cup, "Coach"), "national job");
         Check(Ask("WorldCup", "Answer", !yes) is false && !MailPage.NeedsAnswer(letter), "the letter still asks");
@@ -145,9 +149,11 @@ internal static class CupActionTests
         Same(ranked[^1], levels[(int)Field(cup, "Ban")], "weakest map first");
         Same(ranked[^2], levels[(int)Field(cup, "Ban2")], "second weakest map");
         var leader = Field(cup, "Leader");
+        var revision = (long)Field(Book, "Revision");
         var control = Named("Cup leader").Single().GetComponent<TMP_Dropdown>();
         control.value = (control.value + 1) % 5;
         Check(!leader.Equals(Field(cup, "Leader")), "the IGL didn't change");
+        Check((long)Field(Book, "Revision") > revision, "the saved plan still ties with the old one");
         yield return Wait.Pause(.3f);
         var pick = Field(cup, "Ban");
         Named("Cup map 2").Single().GetComponent<TMP_Dropdown>().value = pool.IndexOf((MapType)(int)pick) + 1;
@@ -161,9 +167,9 @@ internal static class CupActionTests
         yield return Wait.Pause(.3f);
         var before = WorldCupSnapshot.Take();
         NativeTests.Press(Named("Cup calculate").Single());
-        Same(8, Rows(cup, "Results").Count, "button calculated the day");
+        Same(FirstRound(cup), Rows(cup, "Results").Count, "button calculated the day");
         Ask("WorldCup", "Calculate", cup, Date);
-        Same(8, Rows(cup, "Results").Count, "only one match day");
+        Same(FirstRound(cup), Rows(cup, "Results").Count, "only one match day");
         var game = Rows(cup, "Results").Cast<object>().Single(m => Call(m, "Has", Field(cup, "Coach")) is true);
         var played = Field(Rows(game, "Maps")[0]!, "Map");
         Check(!played.Equals(Field(cup, "Ban")) && !played.Equals(Field(cup, "Ban2")), "a banned map in the best of one");
@@ -210,7 +216,10 @@ internal static class CupActionTests
             Date = Date.AddDays(1);
             Pass();
             Pass(new DayAdvancing());
-            Check(Rows(Cup, "Results").Count == 8 && Letters.Length == 1 && Letter(2).Subject.Length > 0, "expected only yesterday's results and report");
+            // The second round only waits if our country is in it.
+            var waits = Call(Cup, "OurDay", -1) is true;
+            Same(FirstRound(Cup) + (waits ? 0 : SecondRound(Cup)), Rows(Cup, "Results").Count, "results on the day after");
+            Check(Letters.Length == (waits ? 1 : 2) && Letter(-2).Subject.Contains("qualifier"), "expected only the reports of what was played");
             row.Set(false);
         });
         yield break;
@@ -222,14 +231,14 @@ internal static class CupActionTests
         Set(PlusTests.Mod, "SkipWorldCup", true);
         Skipping(() =>
         {
-            for (var day = 2; day <= 8; day++)
+            foreach (var day in WideDays)
             {
-                Date = January.AddDays(day - 1);
+                Date = OnDay(day);
                 if (day == 8)
                 {
                     BuiltInCommands.SaveNow(); // The last good book has both semi-finals.
                     var pair = ((System.Collections.IEnumerable)Call(Cup, "Games", 8)!).Cast<object>().Single();
-                    var seed = unchecked((GlobalValues.WorldSeed * 397 ^ 2028) * 101 + 80);
+                    var seed = unchecked((GlobalValues.WorldSeed * 397 ^ 2028) * 101 + 800);
                     var final = Ask("CupSeries", "Play", Cup, 8, Field(pair, "Item1"), Field(pair, "Item2"), seed)!;
                     AccessTools.Field(Of("CupSeries"), "Winner").SetValue(final, Read<string>(final, "Loser"));
                     foreach (var map in Rows(final, "Maps").Cast<object>())
@@ -247,10 +256,10 @@ internal static class CupActionTests
                 if (day == 7) PlayDay(); // Settle both semi-finals before staging the live final above.
             }
         });
-        Same(8, Letters.Length, "seven days and one news item");
-        Check(Letter(2).BodyBeforeContent.Contains(starter.Nick) && Letter(4).BodyBeforeContent.Contains("Out:"), "club or elimination missing");
-        Check(Letter(5).BodyBeforeContent.Contains("quarter-finals") && Letter(8).BodyBeforeContent.Contains("Star:"), "preview or final figures missing");
-        Check(Letter(0).Subject.Contains("won the 2028 World Cup") && Letter(0).BodyBeforeContent.Contains("MVP:"), "no champion or MVP");
+        Same(WideDays.Length + 1, Letters.Length, "nine days and one news item");
+        Check(Letters.Any(l => l.BodyBeforeContent.Contains(starter.Nick)) && Letter(4).BodyBeforeContent.Contains("Out:"), "club or elimination missing");
+        Check(Letter(-2).BodyBeforeContent.Contains("Second chance:") && Letter(-1).BodyBeforeContent.Contains("In the CSWC:") && Letter(8).BodyBeforeContent.Contains("Star:"), "qualifier or final figures missing");
+        Check(Letter(0).Subject.Contains("won the 2028 CSWC") && Letter(0).BodyBeforeContent.Contains("MVP:"), "no champion or MVP");
         var before = Saved(Rows(Book, "History"));
         var stale = Make("CupBook", File.ReadAllText(CupPath));
         Check(Ask("WorldCup", "Recover", stale, Make("CupBook"), GlobalValues.WorldSeed, Date) == null,
@@ -309,10 +318,13 @@ internal static class CupActionTests
         {
             var id = mark.parent.GetComponent<PlayerSquadCard>()._player.Id;
             Check(Rows(Cup, "Field").Cast<object>().SelectMany(t => Rows(t, "Players").Cast<object>())
-                .Any(p => Field(p, "Id").Equals(id) && Field(p, "Cut").ToString() == "Selected"), "a player outside the Cup has a badge");
+                .Any(p => Field(p, "Id").Equals(id) && Field(p, "Cut").ToString() is "Selected" or "Substitute"), "a player outside the Cup has a badge");
         }
-        Date = January.AddDays(7);
+        Date = OnDay(8);
         PlayDay();
-        Same(0, Named("Cup duty").Length, "badges after the final");
+        Check(Named("Cup duty").Length > 0, "no badge on the evening of the final");
+        Date = OnDay(8).AddDays(1);
+        Ask("CupDuty", "Refresh");
+        Same(0, Named("Cup duty").Length, "badges on the morning after the final");
     }
 }

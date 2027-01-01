@@ -65,6 +65,8 @@ internal static partial class PaymentPlans
     /// </summary>
     private static bool IsTalk(Plan plan, ContractOffer offer) => IsTransfer(plan, offer, plan.First);
 
+    internal static Plan? InTalks(ContractOffer offer) => PlusContracts.Plans.Find(plan => IsTalk(plan, offer));
+
     private static bool IsTransfer(Plan plan, ContractOffer offer, int price) => IsOpenFor(plan, offer.UserId) && offer.TypeContract == TypeContract.FULLTIME
         && offer.TransferPrice == price && DataTeam.IsOwnedByUser(offer.TeamInput) && PlusContracts.ClubOf(offer.TeamOutput) == plan.Seller;
 

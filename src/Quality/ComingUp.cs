@@ -37,7 +37,7 @@ internal sealed class ComingUp
         .Slider(T("   Days ahead for contracts"), _contractDays, 7, 365, v => T(v, "1 day", $"{v} days"))
         .Toggle(T("   Loans"), _loans, T("Players and staff you have on loan, and yours at other clubs."))
         .Toggle(T("   Promises"), _promises)
-        .Toggle(T("   Tournaments"), _tournaments, T("Those your main team or academy is in, and the World Cup and Nations Masters if you play them."))
+        .Toggle(T("   Tournaments"), _tournaments, T("Those your main team or academy is in, and national events you have switched on."))
         .Slider(T("   Days ahead for the rest"), _days, 7, 365, v => T(v, "1 day", $"{v} days"));
 
     internal static string DaysLeft(int days) => days < 0 ? T("overdue") : days == 0 ? T("today") : T(days, "1 day", $"{days} days");

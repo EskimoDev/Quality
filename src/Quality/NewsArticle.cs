@@ -75,6 +75,9 @@ internal sealed record NewsArticle
     public bool WasReleased { get; init; }
     public bool WantsToLeave { get; init; }
     public int? Fee { get; init; }
+
+    /// <summary>Whether the fee was the player's release clause. Only for a move between two other clubs.</summary>
+    public bool IsClause { get; init; }
     public int? Value { get; init; }
     public DateTime? Joined { get; init; }
     public DateTime? ContractEnd { get; init; }
@@ -154,7 +157,7 @@ internal sealed record NewsArticle
                 Club = NewsClub.Of(club), IsLoan = DataOffers.IsPricelistLoanListing(player.Id), WantsToLeave = player.WantsTransfer,
                 Value = TransferMarketMath.EffectiveTransferCost(player) is > 0 and var value ? value : null,
             },
-            _ => article with { Club = NewsClub.Of(club), Other = NewsClub.NameOf(other), IsLoan = story.IsLoan, Fee = story.Fee > 0 ? story.Fee : null, Joined = null },
+            _ => article with { Club = NewsClub.Of(club), Other = NewsClub.NameOf(other), IsLoan = story.IsLoan, Fee = story.Fee > 0 ? story.Fee : null, IsClause = !story.IsLoan && PlusClauses.PaidFor(player.Id, club.Id), Joined = null },
         };
     }
 
@@ -170,7 +173,8 @@ internal sealed record NewsArticle
         var seller = string.IsNullOrEmpty(offer.TeamOutput) ? null : NewsClub.NameOf(DataTeams.Get(offer.TeamOutput));
         article = article.About(player) with
         {
-            Club = NewsClub.Of(team), Other = seller, IsLoan = offer.TypeContract == TypeContract.LOAN, Fee = offer.TransferPrice > 0 ? offer.TransferPrice : null, Joined = null,
+            Club = NewsClub.Of(team), Other = seller, IsLoan = offer.TypeContract == TypeContract.LOAN, Fee = offer.TransferPrice > 0 ? offer.TransferPrice : null,
+            IsClause = offer.TypeContract == TypeContract.FULLTIME && PlusClauses.PaidFor(player.Id, buyer.Id), Joined = null,
         };
         return article.HasJoined ? article : article with { ContractEnd = null }; // Still the old club's.
     }

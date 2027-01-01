@@ -323,6 +323,19 @@ msgstr "你对 {0} 的报价已关闭"
 msgid "The contract of {0} ended before the club answered your offer. The offer is closed, and the player is a free agent now."
 msgstr "{0} 的合同在俱乐部答复你的报价之前已到期。报价已关闭，该选手现在是自由球员。"
 
+#: ClubMove.cs
+msgid "Switch clubs"
+msgstr "更换俱乐部"
+
+#: ClubMove.cs
+msgid "Change of club interrupted"
+msgstr "更换俱乐部已中断"
+
+#. {0} = recovery
+#: ClubMove.cs
+msgid "Saving is off until you reload. Restore the last manual backup for {0}."
+msgstr "重新加载前无法存档。请恢复{0}的最近一次手动备份。"
+
 #: ContinueTooltip.cs
 msgid "the tooltip on Continue"
 msgstr "“继续”的提示"
@@ -368,7 +381,7 @@ msgstr "发送时游戏出错"
 msgid "Outside your club"
 msgstr "不属于你的俱乐部"
 
-#: ContractRenewals.cs
+#: ContractRenewals.cs ScoutingPeople.cs
 msgid "On loan"
 msgstr "租借中"
 
@@ -376,7 +389,7 @@ msgstr "租借中"
 msgid "Retiring"
 msgstr "即将退役"
 
-#: ContractRenewals.cs
+#: ContractRenewals.cs ScoutingPeople.cs
 msgid "Already signed"
 msgstr "已签约"
 
@@ -384,7 +397,7 @@ msgstr "已签约"
 msgid "Already in talks"
 msgstr "已在谈判"
 
-#: ContractRenewals.cs
+#: ContractRenewals.cs ScoutingPeople.cs
 msgid "Refusal cooldown"
 msgstr "被拒后需等待"
 
@@ -401,6 +414,10 @@ msgid "Can't be emailed"
 msgstr "无法发送邮件"
 
 #: ContractRenewals.cs
+msgid "Game blocks offers"
+msgstr "游戏禁止报价"
+
+#: ContractRenewals.cs ScoutingPeople.cs
 msgid "Just signed"
 msgstr "刚签约"
 
@@ -411,10 +428,6 @@ msgstr "仅限同胞"
 #: ContractRenewals.cs
 msgid "Recently released"
 msgstr "近期解约"
-
-#: ContractRenewals.cs
-msgid "Game blocks offers"
-msgstr "游戏禁止报价"
 
 #: DayAdvance.cs
 msgid "the end of a day"
@@ -1359,6 +1372,14 @@ msgid "answers to your bids"
 msgstr "对你报价的回复"
 
 #: Offers.cs
+msgid "answers to the price you ask"
+msgstr "对你要价的回复"
+
+#: Offers.cs
+msgid "clubs that can't buy"
+msgstr "买不起的俱乐部"
+
+#: Offers.cs
 msgid "incoming transfer bids"
 msgstr "收到的转会报价"
 
@@ -1608,6 +1629,11 @@ msgstr "阵容收购"
 msgid "The payment could not be checked. Nobody has moved."
 msgstr "无法核实这笔款项。无人转会。"
 
+#. {0} = academy
+#: RosterSales.cs
+msgid "{0} roster"
+msgstr "{0}阵容"
+
 #: ScoutReports.cs
 msgid "what the scout reports on"
 msgstr "球探报告内容"
@@ -1615,6 +1641,22 @@ msgstr "球探报告内容"
 #: ScoutReports.cs
 msgid "Nobody I can recommend fits what you asked for, so this is my usual list."
 msgstr "符合你要求的人里没有我能推荐的，所以这次还是按惯例列了份名单。"
+
+#: ScoutingPeople.cs
+msgid "Has no team."
+msgstr "没有战队。"
+
+#: ScoutingPeople.cs SquadActions.cs
+msgid "The game doesn't allow this now."
+msgstr "游戏目前不允许这样做。"
+
+#: ScoutingPeople.cs
+msgid "There are talks with them already."
+msgstr "与对方已在谈判。"
+
+#: ScoutingPeople.cs
+msgid "Someone at your club already has this job."
+msgstr "你的俱乐部已有人担任此职位。"
 
 #: ScoutingPrices.cs ScoutingRows.cs
 msgid "faster Scouting"
@@ -1761,6 +1803,44 @@ msgstr "加快头像和标志加载"
 #: Speed.cs
 msgid "faster trophy boards"
 msgstr "加快奖杯墙加载"
+
+#: SquadActions.cs
+msgid "The main team has no free place."
+msgstr "主力队没有空位。"
+
+#: SquadActions.cs
+msgid "The team already has five starters. Bench someone first."
+msgstr "战队已有五名首发。请先把一名首发移至替补。"
+
+#: SquadActions.cs
+msgid "Already the in-game leader."
+msgstr "已经是指挥。"
+
+#: SquadActions.cs
+msgid "Only a starter can be the in-game leader."
+msgstr "只有首发才能担任指挥。"
+
+#: SquadActions.cs
+msgid "Only a starter and someone on the bench of the same team can change places."
+msgstr "只有同队的首发和替补才能互换位置。"
+
+#. {0} = pair.Leaves.Nick
+#: SquadActions.cs
+msgid "{0} is on vacation. Bench them on their own."
+msgstr "{0}正在休假。请单独将其移至替补。"
+
+#. {0} = pair.Enters.Nick
+#: SquadActions.cs
+msgid "{0} is on vacation. To call them back, bench a starter first and then make them a starter."
+msgstr "{0}正在休假。若要召回，请先把一名首发移至替补，再将其设为首发。"
+
+#: SquadActions.cs
+msgid "The academy has no free place."
+msgstr "青训营没有空位。"
+
+#: SquadActions.cs
+msgid "Too old for the academy."
+msgstr "年龄超过青训营限制。"
 
 #: TeamButtons.cs
 msgid "buttons beside the ERS graph"

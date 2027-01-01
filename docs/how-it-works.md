@@ -33,7 +33,15 @@ Every match that isn't watched to the end passes through `MatchesEngine.Generate
 
 The window before a match, `PopupStartDebugMatch`, shows `GlobalValues.CurrentMatch`. The day check opens it for the main team only (`GlobalValues.TryGetTodayMatch`). Like that window, the match report takes a team's results from the game's own list, `TeamStatsDatabase.Get(id).OverAll._matchHistory`, with the oldest first and without scrims. Two teams have met in the matches that are in both lists. `MatchStorage` keeps only a few months in memory, so older matches are read from disk.
 
-The window's `ClickQuickMatch` shows and hides the odds and moves the VS up, so `MatchPanels` draws its panels again after it. `FillHistoryColumn` fills a side panel's list, only the first time the panel is opened after `Init`. It removes the old rows with `Destroy`, which waits for the end of the frame. A row asks for the logo of the tournament id it is given, and finding a tournament of a past year opens that whole year. The head to head puts its meetings into the same list and gives rows of past years no id.
+Head to head takes a copy of the other team's five player ids and our club's list of match ids when `Init` starts. The points forecast, win record and Report button work straight away. The button follows the table, so the waiting line leaves room for the second row as well. When the numbers arrive, only the inside of that box changes. Even a first meeting, which takes just one row, leaves the button in place.
+
+After a frame with the window visible, `HeadToHead.Tick` runs the search a little at a time in `LateUpdate`, on the game's main thread. It builds a set of match ids from each of those players' histories and goes backwards through the club's list. For each match it stops checking the sets as soon as three players qualify or too few remain. It checks the maps to see which side they actually played on. `MatchStorage.Get` and `DataMatch.MapStats` can both open a whole month from disk. Each frame gets at most one of these reads and about two milliseconds for the other steps. A single read can take longer. While `SaveWriter` is still writing a save, a read would wait for all of it, so the search pauses until then.
+
+The search and its answer belong to one opening. Closing or hiding the window, replacing the match, changing day or career, or switching the option off drops them. Switching it on takes effect at the next opening. Another `Init` starts afresh, even for the same match. An error ends that opening's search and removes the waiting line.
+
+The window's `ClickQuickMatch` shows and hides the odds and moves the VS up, so `MatchPanels` draws its panels again after it. Head to head keeps the same search or result and remembers the new box. With the odds up there is room for one line, or none if Report needs the room.
+
+`Init` clears both side panels. Each wing calls `FillHistoryColumn` the first time it opens. The game's own matches appear straight away. Since `Destroy` leaves the old rows there until the end of the frame, Quality remembers the actual rows added by that call. As soon as both the list and the meetings are ready, it puts the meetings first and hides their duplicates in the original list. It keeps the top at the top or tries to keep the first remaining visible match in place. A row asks for the logo of the tournament id it is given, and finding a tournament of a past year opens that whole year. Head to head gives rows of past years no tournament id.
 
 `Init` of that window keeps the chance it shows in `_team1SeriesChance`, seen from the first team. **How often you really win** notes it there and counts the match when `RecordMatchResults` has run. `EndMatch` saves the career before mods hear of the result, so the noted chance is kept with the career too, and a match that was over but not counted yet is counted when the career opens. `ByTechicalIssue` marks a walkover. The game also sets it while a match is being watched.
 
@@ -102,6 +110,8 @@ The game accepts an offer that meets the wage named last time, and marks down on
 
 For a bid of yours, `Negotiations.MeetsPrice` lends `CreateSigningTransferEmail` the bid as today's quote. The core roll is inlined but still calls `StandingsCore.SaleChance`. Only that roll always wins. The game can still refuse earlier, including before an event. The quote is restored after the answer. The contract talks still run.
 
+Between two other clubs, `PlusClauses.UseEachOthers` reads only `Away` on Mondays, in random order, and stops after 0.8 seconds, as the game can take 15 ms to work out one value. It asks the same as for your players, plus the player's wish to move, the region draw and the seller's squad. It leaves out the seller's own wish to sell, as a clause can't be refused. `AiDealSettlement.SettleAiSigning` then takes the fee from the buyer, pays the seller, books the deal and sets the cooldowns. It is the function for the game's own deals between clubs, and the fee moves on that day, not on the move. The deal also goes into `_dailyTransferNewsBuffer`. The game writes and clears that list during a day and keeps it in the save, so the deal is in the next day's news. `Uses` limits the moves to two a week and tells the article that the fee was a clause.
+
 On Mondays a club that would improve at the player's role can bid through `CreateAIOfferToUserPlayer`, up to 1.5 times today's `TransferCost`. The game's own bids pass there too, without that limit. A reply to your price goes through `CreateAIResponseToUserCounterEmail`. The club's new bid is in `CounterOffer`, while `TransferPrice` is what you asked for. Both paths raise `Offers.BidReceived` before automatic replies.
 
 Quality closes the club talks in the original email. The game fills a missing wage with the player's present pay, so the rival offers at least `ComputeWage` at that club. Where no place was promised, the five best ratings decide the likely place. The bid and your latest renewal wait on the contract. `ClosedToBids` keeps other bids and loans out.
@@ -111,6 +121,14 @@ Only on day seven can Quality book a deal through `AddToTransfer`. An overdue bi
 `SyncBenchedDates` sets a date even for people who arrived on the bench. Only a date after `JoinDate` counts as recently losing a starting place. A renewal leaves that date of arrival alone.
 
 The signing bonus is paid in the frame after the contract starts. If it began while QP Contracts was off, it is paid after the first day with it on. Title bonuses follow `GameEvents.TournamentFinished`, also during a skip. They go by the terms in use on the tournament's `DateStart`, so an ended entry keeps the day it ended. Terms note whether they were offered for the main team or the academy, and only that team's titles count. A title won while QP Contracts is off isn't paid later. Both come from the club's operating budget as `FinanceType.CONTRACT`.
+
+### Rival bids
+
+`ContractOfferPopup.CreateOffer` closes the agreed bid and sends a contract with its price. `CreateContractOffer` removes earlier offers for that player. Quality takes the offer out of talks for the market checks, then keeps the same game offer active with `CheckDate` one day past the decision. This reserves the player and lets the game answer even without Quality. `TickDueContractOfferReplies` calls `IsOfferDue` before it asks the player.
+
+`RivalBids.Compare` takes the difference in monthly pay, including the bonus spread over the term, as a share of the higher pay. A start counts for 10%. A lead of 30 ranking places counts for 8%, twice that for an ambitious player. A friend counts for 6%. For a player who wants a long contract, 24 more months count for 5%. Smaller gaps count in proportion. The first offer wins a tie.
+
+On decision day Quality checks the two clubs again. The game gets the same offer back for the next day's reply, or `SettleAiSigning` books the rival's move and pays the fee. It accepts a missing seller for a free agent. Quality deducts the bonus separately. A zero entry in the books keeps the contest with the game's offer and budgets, as for club plans. With the cheat **Offers always accepted** no contest starts, and an open one ends after the next day. A contest that ends before its letter ends without a word.
 
 ### Promised places and stars
 
@@ -133,6 +151,16 @@ After the day, `Look` settles sales before monthly payments. `SoldShare` limits 
 `PlanRules.IsStopped` is true from 60 days late, and `PaymentPlans.FeeStop` has the words. It asks while QP Contracts is active, also with **Payment plans** off, as running plans go on then. The offer page asks at Send, with `PlusLoans.WantsOption` for a free loan whose option costs a fee. `RosterBuyouts.WhyNot` asks for a new core, and `PaymentPlans.Objection` at Confirm for one that is out. In the game's own window `Offers.WhyNoFee` patches `TransferOfferPopup.ResolveSendBlock`. It returns the game's block for a budget that is too small, and `DescribeSendBlock` then gives our reason, so a real budget refusal keeps the game's words. Arrivals aren't asked, as those deals are agreed.
 
 `QualityPlus.Confirm` asks before a switch goes off, and gets the lines about plans from `PaymentPlans.SwitchOff`. The switches, **In this career**, **Reset page** and the mode Off all go through it, each with one question. It names what is owed only if the click stops the payments, or if it switches off **Payment plans** itself. Switching **Payment plans** on is never a yes for the career. Share codes leave these switches out.
+
+`ClubPlans` is the other direction: a club owes you. `ClubPlanRules` finds the terms with the arithmetic of `PlanRules`. `Offers.BidReceived` adds a plan to a large bid. `Offers.AnsweringPrice` comes before the game answers your price, and there the bid is made again in cash with a plan beside it. The highest price is the one `CreateAIResponseToUserCounterEmail` would agree to, without the budget. After **Accept** the game's deal holds the part up front, so the game books that itself, and the whole price goes into the history when the player moves.
+
+`OfferLifecycle.CompleteAiBuyerSellerSideTransfer` takes the first part when the player moves. It doesn't check the budget again. `BeforeMove` limits the price to what the club still has and your budget can hold. The rest is late from that day. `Offers.MayNotBuy` stops a club that is 60 days late, in the game's own deals and in those of release clauses. `RosterSale.Frozen` asks the same for the academy sale.
+
+When you change clubs, `PlusContracts.ChangeClub` ends the plans of both directions and an open rival bid before the books are replaced, also with QP Contracts off. The zero entries stay in the old books. The computer clubs don't go on paying each other. `ClubMove` takes your open offer back.
+
+The game's save holds both budgets. From the first bid with a plan, one entry for zero in the club's books also holds the plans and which clubs paid on time. `Recover` takes these from the game even if Quality's file is newer. It checks the deals and the player's history for moves and sales while Quality was off. The file has format 3 while a club has a plan. Older versions then leave it alone. If the entry is damaged, a message says so, and only these plans rest until the career is opened again. The entry and the plans in the file stay as they are.
+
+Each payment first leaves the buyer's transfer budget. `FinanceOperation` credits yours and adds the receipt `[QP:owed:<deal>:<number>:<left>:<sum>]`. Without that receipt both budgets go back. Even during the booking the entry for zero says which payment to look for and whether it came from a sale. With the receipt, `Recover` takes it off the debt once. A sale comes before the payment of the 25th.
 
 For contract terms the page asks `PlusContracts`, `PlusPlaces`, `PlusClauses`, `PlusLoans` and `PlusTerms`. It is drawn when it opens, after a day or a signing, and when a setting of Quality Plus or the chosen player changes. A new contract goes through `PopupCreator.ShowOffer`, as from the player's page. `ContractRenewals.WhyNotAlone` says when that isn't possible. A promise from Talk only keeps someone out of the bulk window, as the game itself never asks for it before an offer. `InboxWindow` ignores what it is opened with, so for an email the page opens the inbox and then calls `ShowWithoutTurning`. A bid's email is found by the id of its `ContractOffer`.
 
@@ -158,7 +186,9 @@ The game forgets a bid once the club has said no, so you could bid again at once
 
 If asking a player fails while the page is drawn, it discards all the answers and blocks Send. Changing a tick asks everyone again.
 
-While a career closes, `GlobalValues.Reset` clears your club and the day before the pages are gone. A page drawn then fails, and so does `OrganizationWindow.Renew` after `GoBack`, so `ModPages` draws nothing without a club.
+To find the open page, `ModPages.Tick` reads the window's name once and takes the first registered page with that name. While a career closes, `GlobalValues.Reset` clears your club and the day before the pages are gone. A page drawn then fails, and so does `OrganizationWindow.Renew` after `GoBack`, so `ModPages` draws nothing without a club.
+
+A page's button on the left is a copy of the game's button above it. The copy loses its `Indicator`, or it would show the red mark of the other page.
 
 `CoreBuyouts` keeps a record for each bid sent with the switch on, under the id of the game's offer. A bid without one is the game's alone. `PlusCharacter.JoinsCore` holds each player's answer. After each day, a no ends the bid through `RosterBuyout.Withdraw`, which also closes the letter. The contract lengths are kept with the bid, so they stay as shown. An error while the players are asked, at Send or at Confirm, counts as a no, and so does a bid that is now for other players.
 
@@ -171,6 +201,26 @@ With a payment plan the game's offer holds the whole price all the time, and `Wi
 For one player it is the other way round: the game's bid holds only the part up front, so the game itself checks and books just that. While the club answers, `Negotiations.CountsAs` puts the plan's worth into `TransferPrice`, and that of the bid before into `PrevTransferPrice`. `CountedBidPatch` is the outermost patch of `CreateSigningTransferEmail`, and its finalizer puts both numbers back, also after an error. Each offer in the contract talks has a new id, so `PaymentPlans` finds them by player, club and part up front until `ContractAgreed` gives the id of the deal. In `ContractStarted` the part up front is paid. Then the whole price goes into the same offer for the history, and the plan starts. If Quality Plus was off on that day, `FollowDeals` finds the deal in the player's history later. For an open bid it stops at the player's last move to the seller, as you may have bought them from that club before. On the page the cards are worked out from the plan you made yourself, which is kept while one of them is picked. Without Quality the player simply comes for the part up front.
 
 `NewContract` sets `TransferLockUntil` to 180 days, but the game ignores that lock with 6 months or less on the contract. `Offers.ClosedToBids` covers those. A sale to a friend's club is no bid, so `PlusSale` asks `CoreBuyouts.IsKept` itself.
+
+### Selling the academy roster
+
+`RosterSales.Sell` in the library moves the players in one day. It checks everything first, and with `Moved` false nobody has left your academy. The money is booked once, from the buyer's `_transferBudget` to the ledger of your academy, and without it nobody moves or is released. Then each player signs with `CreateNewContractPlayer`. Before each of them the buyer's weakest player is released if `AiMarketRules.CommittedSquadSize` would go over ten, so there is also room for those who come back from a loan or have agreed to join. Those contracts carry a part of the price for the records. If the game doesn't let someone sign, they stay, their part is paid back and an error is logged. Nothing else is put right: if a budget or a squad doesn't fit, it logs an error.
+
+While `RosterSales.Playing` finds a tournament for your academy or the buying team, the sale waits and looks again each morning. A tournament counts from its qualifier, because its field is final then, until the team is out. The game's `TryGetTeamActiveTournament` isn't enough: it gives only the first tournament a team is entered for, also one that hasn't begun. Your academy leaves the tournaments it is only entered for once the players have moved, so it keeps them if the sale falls through.
+
+The contracts stay in the players' history, and `RosterSales.IsSale` knows them by their id. If the career was saved after a sale and Quality's file wasn't, the day, the buyer and the price come from there. A sale is also written to the file if the option is switched off before the next save.
+
+For three players or more, `DataStandings.MoveResults` gives the academy's results to the buyer and retires the buyer's own, as in the game's buyout. So a buyer can also fall in the ranking.
+
+`RosterSale` looks after the day has passed. An open letter comes first, then your own offer, then the weekly chance of a letter. Every check runs again on the day of the move. While one of the two teams plays a tournament, the move waits for the next day.
+
+`RosterSaleOffer` has the button. It isn't a `PageButtons` button, because the club's own page has no name there, so it looks at the team of the open window. An offer notes its day in `Again` and draws the first day for an answer, 2 to 7 days later, in `ReplyFrom`. From then on it looks for a club each morning, as buyers can be in a tournament. After 14 days it gives up. `RepliedOn` is the day of the letter or of the no. The four months between letters don't hold up your own offer, but its letter counts for them.
+
+After your yes `Offers.ClosedToBids` keeps other clubs from bidding for those who go, with release clauses too. A clause that was met before is held outside the game's talks, so `Eligible` asks `PlusClauses.BidFor`, and the sale ends.
+
+The file notes the club of the last letter or offer. If you have another club, `LeaveClub` ends both, right after the move or once the option is on again. The 12 months without buying back end for players who are at your new club, because they would refuse a new contract there. The fee is a `TRANSFER` in the academy's books. QP Finances doesn't count those as income, nor `ACADEMY_TRANSFER`, which moves money between the club and its academy.
+
+All of it is in a file of its own beside the career's other Quality files. On loading, everything dated after the career's day is dropped, because it hasn't happened there: a letter, a sale, a wait or an answer. An offer whose answer is dropped is open again. If the players of an accepted letter are already at the buyer, the sale is only written down. A damaged or newer file is left alone, and nothing happens then.
 
 ### Which contract a set of terms belongs to
 
@@ -190,9 +240,13 @@ Switching off during a career freezes the entries, and saves keep writing them a
 
 ### Whether a career uses Quality Plus
 
-`QualityPlus.IsOnHere` requires the main switch and a yes for the open career. QP Contracts, QP Personality and the World Cup each also check their own switch. The Nations Masters requires the World Cup. `IsOnlyOffHere` is only for texts that say why something rests. `PaymentPlans.OwedNow` has the sum for the question and reads the plans without starting them.
+`QualityPlus.IsOnHere` requires the main switch and a yes for the open career. QP Contracts, QP Personality, QP Finances and the CSWC each also check their own switch. The Nations Masters requires the CSWC. `IsOnlyOffHere` is only for texts that say why something rests. `PaymentPlans.OwedNow` has the sum for the question and reads the plans without starting them. So does `PaymentPlans.CoreAtRisk`, for a bid for a core that is still out. `JobAtRisk` reads the saved cup file without opening it and finds a national job whose squads can still be chosen.
 
-Cup squad selection reads the current relationships under Personality's lock. For the Nations Masters, the player ID and edition year give a repeatable draw. About one in ten players with a self-leaning Word trait declines, and the squad page gives the same short reason for all of them.
+Cup squad selection reads the current relationships under Personality's lock. For the Nations Masters and May Cup, the player ID and edition year give a repeatable draw. About one in ten players with a self-leaning Word trait declines. The CSWC and January Cup skip this check.
+
+The January and May Cups share an optional switch and require the CSWC. `CupBook.Ahead` holds the January Cup offer while the CSWC is still running. Both small cups use rounds 7 and 8. If both rounds fall on the same day, calculating a semi-final leaves a coach's final waiting for a separate choice. National duty uses the locked squad through the final day, including a final already in the archive.
+
+Each cup edition in the file has its own `CupFormat`. Without that word it is an older one: squads of five, and 16 countries at a CSWC. A CSWC of 32 counts its qualifier rounds as days -2 and -1, so the day numbers of older editions keep their meaning. The file's `Format` is 2 once it holds anything an older Quality can't read, which then leaves the file alone. `CupSquads.Playing` decides who plays a match, for live and calculated ones alike. Starting points are given once in a career, by the strength of each country's five, and `CupBook` adds them wherever ranking points are read.
 
 `PlusCareer` keeps the answer in `Mods/eskimodev.quality.plus.career.json`, with the slot and the `WorldSeed` it was given for. It only counts if both match the open career, and a seed of 0 never does. The file is written once there is an answer. A newer one is never written over, so an answer given over it only counts until the career closes.
 
@@ -230,6 +284,63 @@ Wages are the only cost the game books every month. On the 1st, `UserEventEngine
 Quality's Home panels with a state, such as this one, are checked again on the frame after a budget or squad change while Home is open.
 
 They are also checked at the end of each day, after the `DayAdvance.After` handlers. `MainWindows.NextDayEvent` fills an open Home while the day is still being worked out, which is before **Loan watch** looks at the day's matches.
+
+## Sponsors with QP Finances
+
+The game pays sponsors in `SponsorsEventEngine.SendPassiveIncome`, which `NextDay` calls on the 20th, and only those for which `HasAllCompletedQuests` is true. While `Finances.IsActive`, a hook skips that function and `Finances.Settle` pays after the day instead, with one `FinanceOperation` of type `SPONSOR` for each sponsor.
+
+- **Once a month:** each booking ends with a tag that has the sponsor and the month. The deal notes the month too, but the game's books are asked first, because the game writes its file before ours. If the game paid that day itself, because Quality was missing, its booking has the text `SponsorshipRevenue`, and sponsors with all goals completed aren't paid again.
+- **An open last day:** the game saves before the `DayAdvance.After` handlers run. If such a save is opened with the option off, `Refresh` settles that day first, because the game's own payment was skipped.
+- **The bonus:** `SendMonthlyBonus` has its sum worked out inline, so a hook on `ComputeMonthlyBonus` would never fire. The hook halves `_monthlyBonusRange` before the call and puts it back after it. The letter and the booking then agree.
+- **Yes or no:** `ReturnAnswerSponsor` returns a pair, which can't be hooked safely. A no arrives in `UnavailableSponsor`, where `Negotiations.SponsorAlwaysSigns` can turn it round. A yes arrives in `ContractSponsor`, where a hook sends it to `UnavailableSponsor`. The draw comes from the career, the day and the sponsor, so both give the same answer. If another mod turns that no round, the sponsor arrives in `ContractSponsor` a second time and signs.
+- **The game's goals:** `SponsorQuest.OnQuestCompleted` is skipped once `Quest.Current` has reached the target. Switched off, `GoalsBack` calls it for each of those. The cheat calls it before the target is reached, so it still works.
+- **The file:** `Mods/eskimodev.quality.finances.json`, with a format number, the `WorldSeed` and the last day that was settled. `Rests` says that it was off since. The dates then move, and nothing is paid for that time. `DaysOn` counts the days of each month it was on, for merchandise and the audience payment. Off and on again on the same day changes nothing. A file that is damaged, newer or from a later day is never written over.
+
+### The Sponsors page
+
+`SponsorsPage` fills `GamePart.Sponsors` for My sponsors and Offers while `Finances.IsActive` outside the tutorial. Both use `Finances.Sights` and the same `Finances.Choose` as the email.
+
+- **Overview** leaves the list to the game. All three tabs use `PageSize` for their position and scale. After `ChooseOfSponsors.ChooseSponor`, `RenewStatus`, `Init` or settlement, the card is drawn again, even if it has to wait for a match to end. The card catches clicks within its edges. The game's tabs, details, Offer and Fire are hidden only after drawing succeeds. Ask, Fire and Claim call `ClickOffer`, `ClickFireSponsor` and `SponsorQuestView.Claim`.
+- **Preview** adds the candidate to the list for `Bases` and uses `GoalsFor`, `Fit` and `BonusOf` for 12 months on Safe. While you search, it keeps the year's event count and the players it looks through for the country goal. It checks the squad and sponsors again each time. A signing always reads everything afresh. `Wants` gives today's answer. The answer day has its own draw.
+- **View contract** and My sponsors read the last payment from the tagged bookings only once the deal has paid. A renewal keeps that payment. The window asks `Room` for what can still be paid. Only dark club logos get a light background. The dates under the line are measured in the game's font so they can sit under their marks without touching.
+- **The shirt** is a 3D model behind the interface, so hiding the game's page doesn't hide it. `SponsorShirt` moves it with the game's `ShirtController.UpdatePosition` and `SetViewScale`. The game skips a shirt that is already on screen unless it is told to turn it to the front. The game also places it a moment after the page opens, so ours follows for a second and a half. After that the game turns it by itself, 30 degrees a second, so half of the sponsors are on the side you don't see. On return to Overview, even after switching finances off, the shirt comes back only if no sponsor is selected.
+- **The colours** of a card come from the logo: the strongest hue in a copy of 24 by 24 pixels, darkened until white words can be read on it. Logos without a colour get slate.
+- **The arena** behind an offer is `major-arena.jpg`, which Quality already has for its cards about a Major.
+
+### Fans, popularity and stickers
+
+Fans don't exist in the game. `FanBase.cs` keeps them for every club with a team, in the same file. Their first number comes from place and popularity, 40% of them loyal. On the 1st, `CountMonth` reads the matches of the month that ended and moves them once:
+
+- **Stars:** the club of everyone with a popularity of 70 or more is noted. If one above 80 is somewhere else a month later, up to 5% of the casual fans leave the old club and as large a part joins the new one.
+- **Titles:** 5% more casual fans for a Major, 2% for tier 1 and 1% for the others.
+- **Viewers:** the last six months are compared with the six before, for at most 8% up or down. Early in a career both halves are shorter, and nothing happens before there are three months in each. The month a career starts in is left out.
+- **The brake:** new fans are multiplied by 1 - fans / 15 million.
+- **Merchandise:** $0.02 for each loyal fan and $0.004 for each casual one, booked as `SPONSOR` with a tag for the month. The finance report of the 1st is written before that, so it shows up in the next one.
+
+The page Fans is a `ModPage` below Finances. It reads everything through `Finances.FansNow`, which changes nothing. `CountMonth` notes your club's fans and what moved them in `History` in the same file, for the count and the twelve months before it. A file without it starts with the next count. `Past` has the same numbers for every club, without what moved them, and becomes the curve after a move. Only the largest change of a month gets a mark, and a slump of several months gets one. The curve is one picture, made again only after a count. The starter banners reuse Squad's flags, portraits and name colours. The red light of the stage takes the colour of the club's logo.
+
+The game only moves a player's popularity in `UserEventEngine.ApplyMonthlyPrPass`: a point down each month above `GetPrFloorByRating`, and a gain each quarter in computer clubs. That stays. `MoveFame` runs after it. It ranks the players by their club's viewers, matches as MVP and places, and moves everyone up to three points towards the popularity of that rank, never above `GetPrCeilingByCareer`. Every point somebody gains is one that somebody else loses, so the average of the world is what the game made it. Players at 80 or more with a ceiling of at least 95 don't fall there, and can get back a point every second month.
+
+`StickerMoney.Build` makes a payout once for each club and Major. Its sums are inline, so a hook on `AmountFor` or `MatchesWorth` would do nothing. The hook runs after `Build`, only for your club, and replaces every copy of the sum: `Amount`, `Remaining`, the amount of each match and the stickers. The payments, revivals and the last sale are the game's own. A payout that exists isn't built again, so it ends by the old sum.
+
+### Prizes, the audience payment and the rescue plan
+
+`TournamentEngine.CreatePrizeFundFinalList` calls `PayUserTournamentPrize` for the player's main team and academy, once for each tournament. That books the `Money` of the `TournamentFinalData` row. A hook puts the club's part there before the call, adds the players' part to the text, and puts the whole prize back after it. Everything else that reads the row, such as emails and career earnings, sees the whole prize. Computer clubs are paid elsewhere in that function and keep theirs.
+
+- **Morale:** `CountEvents` sees each finished tournament once. Those with a map there get one step with `FinancialBonus`. `ApplyMatchMoodShifts` gives one step for a win, and up to two more against a better team.
+- **The audience payment:** booked on 2 January as `SPONSOR`, with a tag for the year.
+- **The rescue plan:** `CheckRescue` runs after the sponsors have paid. The advance and its parts are `SPONSOR` bookings, because `CREDIT` belongs to the operating budget, which can't pay wages. For lower wages the game pays as always, and a fifth of what it booked that day comes back as `WAGE`. Every booking has the day of the email and its number in its tag. An answer also looks for the tag of the advance, so an older file can't bring a second one. None of this counts as income for the shared limit. For payment plans, neither the advance nor the audience payment is regular income.
+- **Morale at lower wages:** one step with `PromiseFailed` through `ApplyMentalShift`, where the game lets some characters shrug it off.
+
+### Another club
+
+`Finances.ChangeClub` listens to `ClubMove.After`. The day was settled for the old club by then, so it only changes what the file says, and the next day is an ordinary one. That way a payday right after a move isn't missed, and none comes twice.
+
+- **Ends:** the deals, `Extras` for the shared limit and `DaysOn`. The books of the new club begin empty, so the limit starts with its regular income. A sponsor that both clubs share gets a new deal too.
+- **Sponsors that were asked:** `AwaitingResponse` goes back to `Available`, because `ContractSponsor` signs for the club you have on that day. With the option off this stays as the game has it.
+- **The rescue plan:** the answer becomes `Ended`, and its day stays for the 24 months. `TakeBack` takes the rest of an advance from the four sums the computer runs the old club with. `Since` is the day of the move, for the first 60 days.
+- **Moved while it was off,** or with a file older than the save: `Settle` finds another club in the file and starts anew without a payment for that day. The old club then gives nothing back.
+- **The starting budget** is still `ClubBudget.For` alone. It counts on no bonus and no sponsor. Six months of wages are above the two months where a rescue plan is offered.
 
 ## Organization on Home
 
@@ -410,6 +521,55 @@ The sources are fields where possible, such as `SettingsWindow._musicSlider`, `S
 
 The game's question and message windows are used directly, through `PopupCreator.ShowConfirmation` and `ShowInfoPopup`. A tooltip of ours is kept in a `StatusTooltip` on the part. Its `OnPointerEnter` and `OnPointerExit` are patched for our parts only, to show the text in a bubble and not in the game's `TooltipController`.
 
+## The new Squad page
+
+`GameParts` puts the page into the game's `SquadWindow` and makes the game's own parts invisible with a `CanvasGroup`. They stay switched on, and the game goes on filling its cards. Buttons that mods put on the page stay in front. The page is drawn when it opens, and again on the next frame after the game has filled its own page, for example after a move. Nothing of it is drawn while another page is open.
+
+- **Moves:** `SquadActions` finds the player's `PlayerSquadCard` and calls what its buttons call: `ClickAdd`, `ClickRemove`, `ClickAddToAcademy` and `SetIGL`. So the game's questions and refusals come up, and hooks of other mods run. Contract talks, the transfer list and a release come from `UserContextMenuBuilder.BuildItems`, the menu on a right-click, which also knows why one of them is grey. The card is looked up again at the click, since the game can have given it to somebody else by then.
+- **Swap:** the starter goes to the bench first, because the game takes no sixth starter. If the other one then doesn't start, the first is put back, and is made the IGL again if they were. Someone on vacation can't be swapped in: the game asks about that, and the first player would sit on the bench until the answer.
+- **Another club:** the game's cards say whether a team is yours, and without that there are no moves. `ScoutingVisibility.IsHiddenFromScout` decides what is a question mark, as on Scouting.
+- **Numbers** come from `Statistics.In`. While it still reads, the page shows three dots and is drawn again afterwards.
+- **The flag behind a player** is a `FlagCloth`. The graphics card makes a small copy of the game's flag, since its colours can't be read directly. Another thread lays it in folds, one country at a time, and the picture is kept until the game closes. Until it is ready, the card has a dark background.
+- **The large name** has the first colour of the club that can be told from the flag on both sides of the player: the club's first, its second, the first a little lighter, or white.
+
+## The new Transfers page
+
+`GameParts` hides the game's `TransfersWindow` as it does Squad. The window stays alive. Quality leaves it alone in the tutorial and gives it back if drawing or `FilledPart.Work` fails.
+
+**My transfers** matches open offers with active mail. `CalendarController.CheckForEvents` calls `DataEmails.GetActive()` before the next day. Only offers with active mail get **Your turn**. In both transfer and contract talks, `OfferLifecycle.IsOfferDue` uses `CheckDate` to decide when to check for a reply. A club's price has its own date, 14 days after `CounterOfferDate`.
+
+Clicking a bid calls `ShowOfferForEditTransfer`, an accepted bid calls `ShowOfferAfterTransfer` and a reply about a contract calls `EditContractOffer`, just as in the mail. Agreed terms open the email. For a new bid, `OfferPages.Open` lets the offer page take it before falling back to the game's window.
+
+**World transfers** and **Transfer list** share one reading of `DataOffers.ContractTransfers` per career day. Like `TransfersWindow.BuildWorldTransferRows`, World leaves out `MemberContract.DealMovesNobody` and keeps the first move for each person and destination. The list takes signed contracts and deals for a fee before that last step. The top 50 come from today's `DataTeams.ERSTable()`.
+
+`FilledPart.Work` reads up to 32 offers or filters up to 256 rows at a time. Market values come three at a time and **Rating since** takes one player at a time. The work stops when the page closes.
+
+**Change price** calls `PopupCreator.ShowSellListing` for the existing listing. **Remove** gives a `TransferListMemberRow` the person and calls its `RemoveUserFromTransferList`. The game asks the question and clears the listing and its terms if the player agrees.
+
+## The new Scouting page
+
+`GameParts` hides the game's `ScoutingWindow` as it does Squad. The window stays alive and still goes through everyone when it opens, because other parts and other mods hook `MemberScouting.Renew`.
+
+- **People:** `ScoutingPeople` makes one light record for each person when the page opens, and filters and sorts those. Prices are only worked out for everyone when a search needs them. Roles, ages and wages come from `PlayerSearch`, which keeps its answer for the day, until a match, a signing or a change of the scout's level. The page also reads everyone again after `GameEvents.Left`, `GameEvents.Listed` and the closing of a window of the game.
+- **What is hidden** is decided by `ScoutingVisibility.IsHiddenFromScout`. The record of a hidden person has no price and no wage, so no search or order can give them away.
+- **Another page asks for a role:** every way into Scouting ends in `ScoutingWindow.ShowScoutingWindow`. Its second value is the role in a box, or null. `FilledPart.Visit` has it for the next drawing.
+- **Moves** come from `UserContextMenuBuilder.BuildItems`, like those of the Squad page. An accepted bid has no entry there, so the button presses the one in its email. For anyone else at another club, an enabled Contract entry goes before the bid. Each row has the game's `ScoutingRow` with its `_user`, so a right-click finds the person.
+- **The sentence** is one text for each line, with a letter that no language uses in place of each word. The page puts the words where the translation has these letters.
+- **Our scout** asks `ScoutAdvisor.QuoteContractWage` and `TryGetWillingnessText`, as the card in the game's offer windows does, for a contract of 12 months.
+- **A grey offer button** is the menu's own refusal. The menu only gives a reason for foreigners, so `ScoutingActions` looks at the same things to name it: a loan, a deal or talks, `BanTeams` and `BanPlayers` after a refusal, a taken staff job, and `MarketBook` for recent moves and releases.
+
+## The new Tournaments page
+
+`GameParts` hides the game's `Tournaments` window as it does Squad. The window stays alive and goes on filling its list and calendar behind ours. The page of one tournament stays the game's.
+
+- **This year:** `DataTournaments.GetByDateRange`. `TournamentEngine.CanParticipateInTournament` only looks at the tier and the place in the ranking, so it is asked once for each tier and team.
+- **Champions and MVPs** come from `_careerHonours`, which the game keeps in memory for every team and player, by the name of the tournament and the year. No old year is read from disk. The MVPs are looked through over several frames. Tier 3 and 4 have no honours, or only some, so their posters may not say who holds them.
+- **Buttons:** Register and Accept call `PopupCreator.RegisterForTournament`, as the game's own buttons do. It asks, refuses or signs the team up. Withdraw calls `RemoveParticipant`, after a question that the game doesn't ask. Decline closes the email.
+- **The picture behind a Major** is worked out from `GlobalValues.WorldSeed` and all Majors of the career up to that one. Each moves on by one or two of the three pictures, so none comes twice in a row, and nothing is saved.
+- **The calendar** asks the game's own `Tournaments.FilterForCalendar`, and adds what is open to your teams.
+- **National events** come from `CupLists`, as on the game's page behind it, where `CupTournaments` still adds its copied rows. When an event changes while the page is open, both are drawn again.
+- **Dark layers:** the game mixes colours in linear light, where a see-through black does much less than in a drawing program. `TournamentStage.Shade` makes up for that.
+
 ## The menu on a person
 
 `UserContextMenuInput` finds the person under a right-click and calls `UserContextMenuBuilder.ShowFor`. `BuildItems` makes the list, `ShowFor` looks up every label and hint in the game's translations, and `UserContextMenu.Show` draws it. A mod's caption isn't in those tables, so QualityLib remembers the list after `BuildItems` and adds to it just before `Show`. The quick filter in Scouting uses `Show` too, with a list of its own, which is left alone.
@@ -535,6 +695,13 @@ Changes on disk, a change to the Workshop folders, a database import or opening 
 
 The game keeps old tournaments on disk and takes about half a second to open a year. `Seasons` therefore reads each finished year once and keeps a summary in `Mods/eskimodev.qualitylib.seasons.json`. The game also forgets a team's ranking points after a year, so older ones come from what each tournament noted when the team entered. Trophy boards open every past year in full as well, for names, places and logos. With `Speed.FasterTrophies` those are kept in the same file and put in `DataTournaments._pastHistoryRows`.
 
+The same option fills **Stickers** on a club's page and the trophy room over several frames, as both look up tournaments of every past year. Nothing is kept between visits.
+
+- `OrganizationStickersSection.Build` makes the sums at once. Quality holds back its calls of `Card` and makes them afterwards, in the same order. A frame starts no new card after 2 milliseconds. Until the last one is there, `_builtGeneration` has a number the game never uses, so a section left halfway is made again.
+- `TrophyRoomWindow.Init` opens the room empty, with a waiting line. Quality then does what `TrophyRoomData.Collect` does, with the game's own functions for place, money and opponent, one year file per frame. It starts with the newest and goes back until there is a trophy, and then reads the others from the oldest on, because the game keeps only the last old year it opened and looks the shown trophy up again at the end. The room is filled twice: with the newest year that has a trophy, and with everything at the end. Filling it builds the whole 3D room again, so it isn't done for each year. The filter, the search, the chosen trophy and the camera stay as they are. `Renew` reads everything again in the same way, and fills the room only if the number of trophies has changed.
+
+Opening a year is a single call and still holds up its frame. Both stop when the page closes, and wait during a save or while a day passes. If something fails, the game's own function gets one try at all of it, and the page is made again the next time it opens if that fails too.
+
 Asking for history during the first season still leaves that season to be read after New Year.
 The game keeps only one past year open at a time (`GetMaxColdChunks`), so a question that crosses New Year opens two and closes them again. `Seasons` takes everything from a year in one go, then works through its tournaments for at most 4 milliseconds a frame. Opening a year is a single call and still holds up one frame. The game keeps no old line-ups. They come from `PlayersStats` of each tournament, which has every player's team and maps.
 
@@ -576,7 +743,7 @@ One `EmailView` shows every email, and `Init` runs for each, also with null when
 
 The email about the end of a tournament has a `TournamentFinalContent`, which the game shows as `EmailTournamentResultsView` inside `_contentBlock`. `ReportEmails` draws above the letter after `EmailView.Init` and turns that block off. The letter ends with a heading for the game's tables, so that line is left out on the screen, but not in the email. Without a card, or if drawing fails, both are put back. `TournamentFinalRecord.Ers` is a `Nullable`, so it is only read through the game's `ErsMoveOf`. A short email has no scroll bar and gives its room to the content. `EmailCardHost` leaves that room free, so a card has the same width in every email.
 
-The report before a match (`MapStatsReportContent`) and the monthly report (`MonthlyReportContent`) get their cards the same way: `ReportEmails.Draw` takes one drawing for each class of content. Their letters lead to the report ("Here is our summary:"), so these two cards set `ReportEmail.IsBelowLetter` and are below it. The first pick and ban are empty `Nullable`s if the analyst isn't good enough, and reading one of those throws. `ReportEmails.FirstPick` and `FirstBan` read the game's memory instead: a byte that says whether there is a value, and the value 4 bytes later. All win rates in the report before a match are the opponent's. It only counts the maps the analyst doesn't know, so the card names them only while the map pool is still the same.
+The report before a match (`MapStatsReportContent`) and the monthly report (`MonthlyReportContent`) get their cards the same way: `ReportEmails.Draw` takes one drawing for each class of content. Their letters lead to the report ("Here is our summary:"), so these two cards set `ReportEmail.IsBelowLetter` and are below it. The first pick and ban are empty `Nullable`s if the analyst isn't good enough, and reading one of those throws. `ReportEmails.FirstPick` and `FirstBan` read the game's memory instead: a byte that says whether there is a value, and the value 4 bytes later. All win rates in the report before a match are the opponent's. It only counts the maps the analyst doesn't know, and neither the email nor the career keeps when the pool changed. So Quality notes the pool in the career as each report is sent, and the card names them from that. A report without it, such as an older one, only says how many there are.
 
 The transfer news (`TransferNewsContent`) only saves the ids of its deals and looks them up when it loads, so an old one can be empty. Then the game's own view stays. `TransferNewsDigest.Build` sorts the deals and adds them up, for the game's view and for the card. Whether a player can't move yet comes back in a `Nullable`, so the card has an empty `EmailTransferNewsView` of its own: its `LockBadge` writes the text into a part that is removed again, and its `LoadCasterAndShow` loads the caster's picture and lets go of it when the card goes. This email can also have an article from `EmailCards` in place of its letter. The report's card is then directly below that (`ReportEmail.IsBelowCard`), and is drawn again each time the article is. The reputation changes (`ReputationChangesContent`) hold everything the card shows, apart from the badges, which come from `EmailReputationChangesView.BadgeSprite`.
 
@@ -610,7 +777,9 @@ The game mixes see-through colours in linear light, so a little white over a dar
 
 `CalendarController` waits one second after each day (`WaitForSeconds(1)` in `NextDay` and `NextDayLoop`), whatever happened. `Speed.PauseBetweenDays` shortens that. Quality sets this and the other `Speed` switches from its own page, so another mod should leave them alone.
 
-Nearly all the other time is `ContractEngine.NextDay`, the other clubs' transfers. It asks for `DataPlayer.CalculatePower` and `RatingEngine.ComputeRating` millions of times for the same players. While that step runs, on its thread only, the answers are kept. They are forgotten when anyone's club, contract or skills change, and when the step ends. Both functions are hooked natively, because Harmony creates an object for every call.
+Contract reminders, skip summaries, stop checks, loan seats and Coming up use `Contracts.Running`. Finished deals stay in `ContractTransfers`. Each pass of `Contracts.Running` reads the active agreements once for both squads and forgets them at the end. People lent out are still checked one by one with `HasSigned`. Even two lists on the same day can see different deals.
+
+`ContractEngine.NextDay` handles the other clubs' transfers. It asks for `DataPlayer.CalculatePower` and `RatingEngine.ComputeRating` millions of times for the same players. While that step runs, on its thread only, the answers are kept. They are forgotten when anyone's club, contract or skills change, and when the step ends. Both functions are hooked natively, because Harmony creates an object for every call.
 
 On 1 January `PlayerOfYearEngine.FreezeTop` makes the yearly top 20 in one call. `DefaultYearData` asks `MapRecord.GetImpactRating` once for each player on each map of the year, and `ComputeScores` turns the average into -30 to 80 points. So our rating of every map counts there, and none can be left out. `PlayerStats.RatingOf` only looks up what the rating needs. It avoids going through the game's dictionaries, which makes several objects for each entry: it asks for the usual numbers of kills, and lets `GameStats.GetSuccessfulClutches` add up the clutches.
 
@@ -633,6 +802,40 @@ Changes that only cheats or the `Injured` and `TournamentFinished` events need a
 `SlotController.AutoSave` builds a list of files and `SaveWriter` writes them on a thread of its own. If one file fails, the whole save fails, so QualityLib never adds to that list. It copies each mod's data in `SaveWriter.Enqueue` and writes it at the end of `SaveWriter.Run`, if the game's own files were written. Never patch `SaveWriter.Write`: the loader swallows an error in a patched function, and the game needs that error to tell the player and to save the same matches again next time.
 
 `BackupStorage` copies every file in the career's folder and puts them all back, so files next to the save are included. It stops at the first file it can't replace, with the career half restored. So before `SlotController.Restore` begins, QualityLib checks whether another program holds a mod's file. If so, nothing is restored and a message says which file it is. `SlotController.GetCurrentSlotPath` is a storage key, not a folder. Use `BackupStorage.GetSlotPath`.
+
+## Changing clubs
+
+With **Switch clubs** on, Quality keeps your jobs in the career's Mods folder. Your reputation starts at your club's standing. First place is worth 100 and 200th place is worth zero. Each month you move a twelfth of the way towards your current club's standing plus up to ten places gained and the titles you won in the last two years. A Major adds six, tier 1 four, tier 2 three, tier 3 two and tier 4 one.
+
+The top eight aim for the Major play-offs. Other clubs aim for the next multiple of five in the world ranking. In January you gain three points for reaching the goal or lose three for missing it. The first year counts only if you started before 1 July. Turn the switch back on in another year and you get a fresh goal. Leaving within a year costs five and dismissal costs ten. With dismissal for results on, missing the goal by more than half its places brings a warning in July and can cost you the job in January.
+
+On 12 January and 8 July, up to seven clubs open jobs. The first three are the best clubs at least five points below your reputation, if there are three. The rest usually range from ten points above you to 25 below. Within each range, clubs that fell furthest in six months come first. Only managers with ten points or less see openings below 200th place. Up to two clubs write to you.
+
+At five points above the club you have a very good chance, down to three below a good chance, and down to ten below a small chance. Clubs out of reach stay out of the list. The round, replies and deadlines stay with the save.
+
+The offer takes its colour from the crest. It shows the club's short name behind the players and its full name beside its world ranking. In a short mail window the date moves beside the buttons so you can answer without scrolling. You can still accept on the date in the letter, six days after it came. The next day only the letter remains.
+
+**Jobs** follows Finances. Offers come first, then openings in order of chance. You can have three applications out. The club and date decide the delay of three to seven days and the answer. The three chances give 90%, 65% and 25%. Both poster sizes deepen the club colour and fade to a dark shade behind the text. Grey crests get a slate background.
+
+Both dismissal engines call `EndCareer` before setting their ended flag. Quality leaves the last warning in force so the game can still dismiss you if you turn the switch off. An accepted job stands. Otherwise Quality records the dismissal and offers three clubs on the main thread. You keep any offers you already had. Resigning gives the same choice without the ten-point penalty. The letter links to Jobs. `DayAdvance.Before` explains the wait and opens Jobs until you choose.
+
+`ClubMove.After` closes the old entry in **Your record**. Each stay keeps its dates, first and last places, titles, last goal, annual goals reached and reason for leaving. The title count stays when older titles stop counting for reputation.
+
+Accepting an offer stops new deals in the transfer and contract windows, in the replies and for whole squads. The first quiet day from a week later stops a skip. After dismissal you can start at once if the day is quiet. Once the calendar is idle the move can go ahead. The old club and its academy are off limits for bids for 180 days.
+
+`ClubMove.TryMove` runs on the main thread between days. Both clubs and both academies must be clear of matches today and out of qualification and play. A registration for later is fine. An open match stops the move.
+
+QualityLib waits for the save writer. If it can't open `SlotData.mpack` for reading, it stops before starting the backup. It makes and checks a manual backup of the last save before calling `ClubMove.Before`. The two CEOs leave, `GlobalValues.SetTeam` changes the club, and each CEO joins the other club. `ClubMove.After` runs once the money, warnings, training and talks are in order. The next save keeps the move.
+
+After a failed backup, Continue stops the day and asks the next idle frame to try again. A permanent refusal cancels the job. From `Before` through `After`, QualityLib blocks `SlotController.AutoSave`. If a step or listener throws, saving stays off until reload and a window names the manual backup.
+
+An omitted save follows the manager to the new club. If saving is still blocked when you quit, **Fewer autosaves** lets the game close without trying to save or offering a retry.
+
+Sponsors stay with their clubs. `DataSponsor.Dispose` stops tracking goals for sponsors left behind. A sponsor shared by both clubs keeps tracking the same goals. Once the new budgets are in place, `DataTeam.InitSponsors` starts the new club's goals as on loading. On the 20th the game pays once for all sponsors whose goals are complete or claimed. With QP Finances on, [its own rules](#another-club) count instead.
+
+The computer keeps four sums on each team. The player uses `DataFinances.Club` and `Academy`. Each outgoing team covers debts from its other budgets and keeps at least zero. `ClubBudget.For` limits transfer money to between a quarter and all of the yearly grant. Wages cover six months. Operations get two fifths of the transfer money and marketing gets one fifth.
+
+Finished deals stay in `DataOffers.ContractTransfers`. Only the active ones involving these teams end. Computer clubs already paid on agreement, so the seller returns the recorded fee, including for a loan. The new budget takes this into account. Open lawsuit letters close and pending verdicts end. Shop items, saved players and the national job follow the manager. Terms and payments end. Squad and training notes start again.
 
 ## Where events come from
 

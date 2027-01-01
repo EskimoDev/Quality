@@ -19,15 +19,16 @@ internal sealed class Cheats
 
     private static readonly int[] Amounts = { 100_000, 1_000_000, 10_000_000, 100_000_000 };
 
-    private static ConfigEntry<bool> _on = null!, _offers = null!, _loyal = null!, _partners = null!, _rivals = null!, _neutral = null!;
+    private static ConfigEntry<bool> _on = null!, _offers = null!, _loyal = null!, _partners = null!, _rivals = null!, _neutral = null!, _sponsors = null!;
     internal static bool Enabled => _on.Value;
+    internal static bool SponsorsSign => _on.Value && _sponsors.Value;
     internal static bool AreOffersAccepted => _on.Value && _offers.Value;
     internal static bool Loyal => _on.Value && _loyal.Value;
     internal static bool Partners => _on.Value && _partners.Value;
     internal static bool Rivals => _on.Value && _rivals.Value;
     internal static bool SetsNeutral => _on.Value && _neutral.Value;
 
-    private readonly ConfigEntry<bool> _mode, _inviteMain, _inviteAcademy, _together, _anyAge, _sponsors, _injuries, _morale, _scouted, _free, _unlocked, _form, _fit, _cohesion;
+    private readonly ConfigEntry<bool> _mode, _inviteMain, _inviteAcademy, _together, _anyAge, _injuries, _morale, _scouted, _free, _unlocked, _form, _fit, _cohesion;
     private readonly ConfigEntry<int> _pointsMain, _pointsAcademy, _skipDays;
     private readonly ConfigEntry<MatchOutcome> _matchesMain, _matchesAcademy;
     private readonly ConfigEntry<string> _skipTo;
@@ -81,7 +82,7 @@ internal sealed class Cheats
             () => Matches.Outcome += team => !_on.Value ? MatchOutcome.Normal : (IsMain(team) ? _matchesMain : IsAcademy(team) ? _matchesAcademy : null)?.Value ?? MatchOutcome.Normal);
         WhenOn(() => _offers.Value, () => Negotiations.AlwaysAccepted += _ => AreOffersAccepted);
         WhenOn(() => _anyAge.Value, () => AcademyRules.AnyAge += () => _on.Value && _anyAge.Value);
-        WhenOn(() => _sponsors.Value, () => Negotiations.SponsorAlwaysSigns += _ => _on.Value && _sponsors.Value);
+        WhenOn(() => _sponsors.Value, () => Negotiations.SponsorAlwaysSigns += _ => SponsorsSign);
         WhenOn(() => _injuries.Value, () => People.NeverInjured += _ => _on.Value && _injuries.Value);
         WhenOn(() => _morale.Value, () =>
         {
@@ -98,6 +99,7 @@ internal sealed class Cheats
         WhenOn(() => _free.Value, () => Shop.Free += () => _on.Value && _free.Value);
         WhenOn(() => _unlocked.Value, () => Shop.Unlocked += () => _on.Value && _unlocked.Value);
         file.SettingChanged += (_, _) => StartWanted();
+        foreach (var known in new[] { _on, _scouted }) known.SettingChanged += (_, _) => GameParts.Refresh(); // A page may only go on showing what the scout knows.
         StartWanted();
         foreach (var held in new[] { _on, _morale, _form, _fit }) held.SettingChanged += (_, _) => KeepCondition();
         foreach (var link in new[] { _on, _partners, _rivals, _neutral }) link.SettingChanged += (_, _) => PersonTab.Redraw(); // The links on the player page.
@@ -161,17 +163,18 @@ internal sealed class Cheats
 
     private static void ChooseCountry()
     {
-        if (!Enabled || WorldCup.Current is not { Open: true, Provisional.Count: > 0 } cup || WorldCup.Today >= cup.Lock)
+        if (!Enabled || WorldCup.Coming is not { Provisional.Count: > 0 } cup || WorldCup.Today >= cup.Lock)
         {
-            Messages.Show(WorldCup.Masters.Value ? T("Choose a country for the World Cup in December or on 1 January, or for the Nations Masters from 1 November until its squads lock.")
-                : T("Choose a country in December or on 1 January with the World Cup on."));
+            Messages.Show(WorldCup.Cups.Value ? T("No country can be chosen now. The CSWC opens on 1 December, the Nations Masters on 1 November, the January Cup on 2 January, or after the qualifier in a CSWC year, and the May Cup on 1 May, each until its squads lock.")
+                : WorldCup.Masters.Value ? T("Choose a country for the CSWC in December or on 1 January, or for the Nations Masters from 1 November until its squads lock.")
+                : T("Choose a country in December or on 1 January with the CSWC on."));
             return;
         }
-        var window = ModMenu.Window(Plugin.Id, cup.IsMasters ? T("Choose a country for the Nations Masters") : T("Choose a country"));
+        var window = ModMenu.Window(Plugin.Id, cup.IsSmall ? T($"Choose a country for the {CupPage.EventName(cup.Event)}") : cup.IsMasters ? T("Choose a country for the Nations Masters") : T("Choose a country"));
         foreach (var team in cup.Provisional)
             window.Button(CupPage.NameOf(team.Country), T("Coach"), () =>
             {
-                if (WorldCup.Book?.Current != cup || !WorldCup.Choose(team.Country)) return;
+                if (WorldCup.Coming != cup || !WorldCup.Choose(team.Country)) return;
                 ModMenu.Close();
                 Messages.Show(T($"You coach {CupPage.NameOf(team.Country)}"));
             });
@@ -188,7 +191,7 @@ internal sealed class Cheats
             .Header(T("Matches"))
             .EnumChoice(T("Main team matches"), _matchesMain, Outcome, T("Works for skipped and watched matches."))
             .EnumChoice(T("Academy matches"), _matchesAcademy, Outcome, T("Works for skipped and watched matches."))
-            .Button(T("World Cup"), T("Choose a country"), ChooseCountry, T("Choose from the provisional field before the squads lock. The Nations Masters counts too."))
+            .Button(T("CSWC"), T("Choose a country"), ChooseCountry, T("Choose from the provisional field before the squads lock. This works for every national event."))
             .Header(T("Deals"))
             .Toggle(T("Academy at any age"), _anyAge, T("Move or sign older players for your academy. You still need room and a deal they accept."))
             .Toggle(T("Offers always accepted"), _offers, T("Transfers, loans, contracts and the price you ask when selling. Players who have just moved or agreed to join someone else still refuse."))

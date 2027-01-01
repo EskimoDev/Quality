@@ -30,6 +30,10 @@ internal sealed record HallEntry(int Place, string Id, DataPlayer? Player, IRead
     internal string TeamName => Team?.Name ?? (Player == null || Year != null ? "" : Player.Retired ? T("retired") : T("free agent"));
     internal IEnumerable<Honour> Won => Honours.Where(h => Year == null || h.Year == Year);
     internal int Count(HonourKind kind) => Won.Count(h => h.Kind == kind);
+    /// <summary>International titles, only in the list of the whole career.</summary>
+    internal IReadOnlyList<CupWin> Cups => Year == null ? CupTitles.Of(Id) : Array.Empty<CupWin>();
+    /// <summary>Those of international events too. They give no points.</summary>
+    internal int MvpAwards => Count(HonourKind.Mvp) + Cups.Count(c => c.Mvp);
 }
 
 /// <summary>The right part of the Hall of fame: everything about the player who is chosen. All sizes are for a part 540 wide.</summary>
@@ -120,10 +124,14 @@ internal static class HallPlayer
         OneLine(into, T($"#{old} in {entry.Year - 1}"), 15f, Words, x, y, width, height);
     }
 
+    private static int CupRows(IReadOnlyList<CupWin> cups) => (cups.Select(c => c.Event).Distinct().Count() + 1) / 2;
+
     /// <summary>How often they won what, and every place in a top 20. A click opens the accolades.</summary>
     private static void DrawTrophies(Transform into, HallEntry entry, PlayerCareer career)
     {
-        const float height = 140f, line = 101f;
+        const float usual = 140f, line = 101f, more = 36f;
+        var cups = entry.Cups;
+        var height = usual + more * CupRows(cups);
         var panel = NativeUi.Panel(into).Place(0f, 230f, Wide, height);
         panel.Rect.name = "HallTrophies";
         if (entry.Player is { } player)
@@ -141,7 +149,7 @@ internal static class HallPlayer
         for (var i = 0; i < kinds.Count; i++)
         {
             var (kind, name, color) = kinds[i];
-            var (count, centre) = (entry.Count(kind), 5f + (i + 0.5f) * each);
+            var (count, centre) = (kind == HonourKind.Mvp ? entry.MvpAwards : entry.Count(kind), 5f + (i + 0.5f) * each);
             NativePart picture;
             if (kind is HonourKind.Top20 or HonourKind.Mvp)
             {
@@ -157,16 +165,40 @@ internal static class HallPlayer
 
         const int most = 4;
         Fill(panel.Rect, Line, Pad, line, Wide - 2f * Pad, 1f);
-        OneLine(panel.Rect, T("Top 20 places"), 16f, Words, Pad, line, 150f, height - line);
+        OneLine(panel.Rect, T("Top 20 places"), 16f, Words, Pad, line, 150f, usual - line);
         var places = entry.Honours.Where(h => h.Kind == HonourKind.Top20).OrderByDescending(h => h.Year).ToList();
         var texts = places.Take(most).Reverse().Select(h => $"<b><color=#fafbfd>#{h.Place}</color></b> {h.Year}");
         if (places.Count > most) texts = texts.Append(T($"and {places.Count - most} more"));
-        OneLine(panel.Rect, places.Count == 0 ? "-" : string.Join("   ", texts), 15f, Muted, 170f, line, Wide - Pad - 170f, height - line, TextAlignmentOptions.MidlineRight);
+        OneLine(panel.Rect, places.Count == 0 ? "-" : string.Join("   ", texts), 15f, Muted, 170f, line, Wide - Pad - 170f, usual - line, TextAlignmentOptions.MidlineRight);
+        if (cups.Count == 0) return;
+
+        OneLine(panel.Rect, T("International"), 16f, Words, Pad, usual, 130f, more);
+        // From the right, with each logo before its words.
+        var right = Wide - Pad;
+        var y = usual;
+        var index = 0;
+        foreach (var won in cups.GroupBy(c => c.Event).Reverse())
+        {
+            if (index++ == 2) (right, y) = (Wide - Pad, usual + more);
+            var text = CupTitles.CountOf(won.Key, won.Count()).Replace($"{won.Count()}", $"<b><color=#fafbfd>{won.Count()}</color></b>");
+            var words = OneLine(panel.Rect, text, 15f, Muted, 0f, y, 125f, more);
+            var wide = Mathf.Min(WidthOf(words), 125f);
+            right -= wide;
+            words.Place(right, y, wide, more);
+            var size = won.Key == CupEvent.Masters ? 24f : 42f;
+            right -= size + 7f;
+            CupLists.Logo(Fill(panel.Rect, Color.clear, right, y + (more - 24f) / 2f, size, 24f).Rect, won.Key);
+            right -= 20f;
+        }
     }
 
     /// <param name="Place">0 for an award in a tournament where the place isn't known.</param>
     /// <param name="OnlyMvp">An award in a tournament that has no row of its own.</param>
-    internal sealed record Result(string Tournament, string Logo, TournamentType Tier, int Place, HonourKind? Trophy, bool Mvp, string Last, int Year, bool OnlyMvp = false);
+    internal sealed record Result(string Tournament, string Logo, TournamentType Tier, int Place, HonourKind? Trophy, bool Mvp, string Last, int Year, bool OnlyMvp = false)
+    {
+        /// <summary>Set for an international title, which has the event's logo in place of a trophy.</summary>
+        internal CupWin? Cup { get; init; }
+    }
 
     /// <summary>In a career every title and MVP award, and in a year where the team finished.</summary>
     internal static List<Result> ResultsOf(HallEntry entry)
@@ -195,24 +227,30 @@ internal static class HallPlayer
 
     private static void DrawResults(Transform into, HallEntry entry)
     {
-        const float height = 234f, head = 34f, row = 40f, medal = 408f, last = 491f;
-        NativeUi.Heading(into, entry.Year is { } year ? T($"Results in {year}") : T("Honours")).Place(0f, 370f);
-        var panel = NativeUi.Panel(into).Place(0f, 408f, Wide, height);
+        const float head = 34f, row = 40f, medal = 408f, last = 491f;
+        var cups = entry.Cups;
+        var down = CupRows(cups) * 36f; // The trophies above are that much higher.
+        var height = 234f - down;
+        NativeUi.Heading(into, entry.Year is { } year ? T($"Results in {year}") : T("Honours")).Place(0f, 370f + down);
+        var panel = NativeUi.Panel(into).Place(0f, 408f + down, Wide, height);
         panel.Rect.name = "HallResults";
         Fill(panel.Rect, Hex(0x2b2e36), 0f, 0f, Wide, head);
         OneLine(panel.Rect, T("Tournament").ToUpperInvariant(), 14f, Words, Pad, 0f, 320f, head);
         OneLine(panel.Rect, T("MVP").ToUpperInvariant(), 14f, Words, medal - 40f, 0f, 80f, head, TextAlignmentOptions.Midline);
         OneLine(panel.Rect, (entry.Year == null ? T("Year") : T("Place")).ToUpperInvariant(), 14f, Words, last - 42f, 0f, 84f, head, TextAlignmentOptions.Midline);
 
-        var results = ResultsOf(entry);
+        var results = cups.Select(c => new Result(c.WithCountry, "", TournamentType.Major, 1, null, c.Mvp, $"{c.Year}", c.Year) { Cup = c })
+            .Concat(ResultsOf(entry)).ToList();
         if (results.Count == 0)
         {
             Write(panel.Rect, entry.Year == null ? T("No titles yet.") : Seasons.IsReading ? T("Still reading this year.") : T("No place in the first four."), 15f, Muted, Pad, head + 8f, Wide - 2f * Pad, 24f);
             return;
         }
 
-        const float room = height - head;
-        var scroll = NativeUi.Scroll(panel.Rect, Wide - 3f, room, results.Count * row).Place(0f, head);
+        var room = height - head;
+        const float width = Wide - 3f;
+        var scroll = ScrollWithHandle(panel.Rect, width, room, results.Count * row).Place(0f, head);
+        var rowWidth = results.Count * row > room ? width : scroll.Content.sizeDelta.x;
         var badge = Cell.Honour(new Honour(HonourKind.Mvp, 0, 1, "", ""));
         var drawn = 0;
         // A long career has dozens, and a player should be there at once.
@@ -225,9 +263,10 @@ internal static class HallPlayer
             for (; drawn < results.Count && drawn * row < bottom + row; drawn++)
             {
                 var (result, top) = (results[drawn], drawn * row);
-                var line = Fill(scroll.Content, drawn % 2 == 0 ? Color.clear : Hex(0x0c0f16, 0.19f), 0f, top, scroll.Content.sizeDelta.x, row);
+                var line = Fill(scroll.Content, drawn % 2 == 0 ? Color.clear : Hex(0x0c0f16, 0.19f), 0f, top, rowWidth, row);
                 line.Rect.name = "HallResult";
-                if (result.Trophy is { } trophy) DrawTrophy(line.Rect, new Honour(trophy, 0, 1, "", ""), Pad, 9f, 18f, 22f);
+                if (result.Cup is { } cup) CupLists.Logo(Fill(line.Rect, Color.clear, 7f, 7f, 30f, 26f).Rect, cup.Event);
+                else if (result.Trophy is { } trophy) DrawTrophy(line.Rect, new Honour(trophy, 0, 1, "", ""), Pad, 9f, 18f, 22f);
                 else if (result.OnlyMvp) Badge(line.Rect, Pad - 2f, 22f);
                 OneLine(line.Rect, result.Tournament, 16f, White, 43f, 0f, medal - 20f - 43f, row, bold: true);
                 if (result.Mvp && !result.OnlyMvp) Badge(line.Rect, medal - 13f, 26f);

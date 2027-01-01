@@ -20,24 +20,30 @@ internal static class CupPageTests
 {
     private const string PageName = "eskimodev.quality.world-cup";
     private static readonly (string Caption, string Part)[] Tabs =
-        { ("Overview", "Cup Overview"), ("Road to the Cup", "Cup Road"), ("Squad", "Cup Squad"), ("Match day", "Cup MatchDay"), ("Ranking and history", "Cup Ranking") };
+        { ("Calendar", "Cup Calendar"), ("Overview", "Cup Overview"), ("Road to the Cup", "Cup Road"), ("Squad", "Cup Squad"), ("Match day", "Cup MatchDay"),
+            ("Qualifier", "Cup Qualifier"), ("Groups", "Cup Groups"), ("Knockout", "Cup Knockout") };
     private static Action? _undo; // Of the command.
 
     internal static void Register()
     {
-        TestCommands.Register("cswcstage", "cswcstage december|quarters|finished|later|real: fills the World Cup page with a Cup played for pictures. Don't save.", StageCommand);
-        TestCommands.Register("cswcpage", "cswcpage overview|road|squad [country]|ranking|match: opens a tab of the World Cup page, or its latest match.", PageCommand);
+        TestCommands.Register("cswcstage", "cswcstage december|qualifier|groups|quarters|finished|later|oldquarters|old|real: fills the CSWC page with a Cup played for pictures. The old ones have 16 countries. Don't save.", StageCommand);
+        TestCommands.Register("cswcpage", "cswcpage calendar|overview|qualifier|groups|knockout|road|squad [country]|matchday|match: opens a tab of the CSWC page, or its latest match. intl|events|ranking|history: opens a tab of International.", PageCommand);
         Add("the way in and before the draw", WayIn);
         Add("International menu, arrows and past winners", InternationalMenu);
         Add("International is in the menu after the tutorial", AfterTutorial);
         Add("International reads the players once for each event", ReadOnce);
-        Add("overview of a finished Cup", () => Staged("finished", Finished));
-        Add("overview while it is on", () => Staged("quarters", Playing));
+        Add("what comes next and the events on International", WhatComesNext);
+        Add("overview of a finished Cup of 16 countries", () => Staged("old", Finished));
+        Add("overview while one of 16 countries is on", () => Staged("oldquarters", Playing));
+        Add("qualifier after its first day", () => Staged("qualifier", Qualifier));
+        Add("groups after two days", () => Staged("groups", Groups));
+        Add("knockout while it is on", () => Staged("quarters", Knockout));
+        Add("knockout of a finished Cup", () => Staged("finished", Champions));
         Add("road to the Cup", () => Staged("december", Road));
         Add("squad and why others are out", () => Staged("december", Squad));
         Add("locked squad", () => Staged("quarters", LockedSquad));
         Add("choosing between rivals", Standoff);
-        Add("ranking and history", () => Staged("later", Ranking));
+        Add("ranking and history on International", () => Staged("later", Ranking));
 
         static void Add(string name, Func<IEnumerable<Wait>> run) =>
             Tests.BuiltIn("world cup page: " + name, PlusTests.Mod, () => LoanContractDateTests.WithCleanCareer(run), fresh: true);
@@ -53,14 +59,14 @@ internal static class CupPageTests
     private static string Nick(object id) => DataPlayers.Get((string)id)?.Nick ?? throw new TestFailed($"there is no player {id}");
     private static List<object> List(object of, string field) => Rows(of, field).Cast<object>().ToList();
     private static bool Is(object player, params string[] cuts) => cuts.Contains(Field(player, "Cut").ToString());
-    private static Button? WayInButton => Active<Button>().FirstOrDefault(b => Caption(b).Equals("World Cup", StringComparison.OrdinalIgnoreCase));
+    private static Button? WayInButton => Active<Button>().FirstOrDefault(b => Caption(b).Equals("CSWC", StringComparison.OrdinalIgnoreCase));
 
-    private static IEnumerable<Wait> Drawn()
+    internal static IEnumerable<Wait> Drawn()
     {
         var page = ModPages.All.Single(p => p.Name == PageName);
         page.Refresh();
         yield return Wait.Pause(0f);
-        yield return Wait.Until(() => ModPages.IsShown && GamePages.Current == PageName && !page.Stale && On("Tabs").Length == 1, "the World Cup page", 20f);
+        yield return Wait.Until(() => ModPages.IsShown && GamePages.Current == PageName && !page.Stale && On("Tabs").Length == 1, "the CSWC page", 20f);
         yield return Wait.Pause(0.6f); // A page that has just opened takes no clicks while it fades in.
     }
 
@@ -74,6 +80,38 @@ internal static class CupPageTests
         Same(1, On(Tabs.Single(t => t.Caption == caption).Part).Length, $"the tab {caption} on screen");
     }
 
+    /// <summary>Opens International as the links elsewhere do, and then one of its tabs with a click.</summary>
+    internal static IEnumerable<Wait> OpenInternational(string tab)
+    {
+        ModMenu.Close();
+        Ask("International", "Open");
+        yield return NationalMatchDayTests.InternationalReady("Overview");
+        yield return Wait.Pause(0.6f);
+        if (tab == "Overview") yield break;
+        foreach (var wait in PressTab(tab)) yield return wait;
+    }
+
+    /// <summary>Clicks a tab of International, which is open.</summary>
+    internal static IEnumerable<Wait> PressTab(string tab)
+    {
+        NativeTests.Press(OnInternational($"Tab {tab}").SingleOrDefault() ?? throw new TestFailed($"International has no tab {tab}"));
+        yield return NationalMatchDayTests.InternationalReady(tab);
+        yield return Wait.Pause(0.3f);
+    }
+
+    internal static RectTransform[] OnInternational(string part) =>
+        Active<RectTransform>().FirstOrDefault(r => r.name == NationalMatchDayTests.InternationalPage && r.GetComponent<Button>() == null) is { } page ? Parts(part, page) : Array.Empty<RectTransform>();
+
+    /// <summary>A World Cup from its first tab on, as a link elsewhere opens it: at the stage it has reached.</summary>
+    private static IEnumerable<Wait> OpenYear(int year)
+    {
+        ModMenu.Close();
+        if (GamePages.Current != PageName) ModPages.All.Single(p => p.Name == PageName).Open();
+        foreach (var wait in Drawn()) yield return wait;
+        Ask("CupPage", "ShowYear", Choice("CupEvent", "WorldCup"), year);
+        foreach (var wait in Drawn()) yield return wait;
+    }
+
     // The made-up clock
 
     internal static void SwitchOn()
@@ -81,17 +119,24 @@ internal static class CupPageTests
         PlusAnswer.Yes();
         Set(PlusTests.Mod, "QualityPlus", true);
         Set(PlusTests.Mod, "QPWorldCup", true);
-        Check(Ask("WorldCup", "get_Book") != null, "the World Cup is still off");
+        Check(Ask("WorldCup", "get_Book") != null, "the CSWC is still off");
     }
 
     /// <summary>A Cup as far as a date, with the offered job taken.</summary>
     private static object Played(string stage)
     {
+        if (stage is "old" or "oldquarters")
+        {
+            var old = OldBook();
+            for (var day = 2; day <= (stage == "old" ? 8 : 6); day++) Advance(old, January.AddDays(day - 1), true);
+            return old;
+        }
         var book = Start();
         Check((bool)Call(Field(book, "Current"), "Answer", true, December)!, "there was no job offer to accept");
         if (stage == "december") return book;
         Advance(book, January);
-        for (var day = 2; day <= (stage == "quarters" ? 6 : 8); day++) Advance(book, January.AddDays(day - 1), true);
+        var last = stage switch { "qualifier" => -2, "groups" => 3, "quarters" => 6, _ => 8 };
+        foreach (var day in WideDays.Where(d => d <= last)) Advance(book, OnDay(day), true);
         if (stage == "later") Advance(book, new DateTime(2029, 12, 1));
         return book;
     }
@@ -136,7 +181,8 @@ internal static class CupPageTests
     {
         Check(InCareer, "open a test career first");
         var stage = words.FirstOrDefault() ?? "";
-        Check(stage is "december" or "quarters" or "finished" or "later" or "real", "use december, quarters, finished, later or real");
+        Check(stage is "december" or "qualifier" or "groups" or "quarters" or "finished" or "later" or "oldquarters" or "old" or "real",
+            "use december, qualifier, groups, quarters, finished, later, oldquarters, old or real");
         _undo?.Invoke();
         _undo = null;
         if (stage == "real") return;
@@ -150,10 +196,20 @@ internal static class CupPageTests
         if (Ask("WorldCup", "get_Book") == null) SwitchOn();
         CloseMatch();
         var name = words.FirstOrDefault() ?? "";
+        if (name is "intl" or "events" or "ranking" or "history")
+        {
+            foreach (var wait in OpenInternational(name switch { "events" => "Events", "ranking" => "Ranking", "history" => "History", _ => "Overview" })) yield return wait;
+            yield return Wait.Pause(1f);
+            yield break;
+        }
+        // A World Cup with a qualifier has a tab for each stage in place of the overview.
+        foreach (var wait in Open("Squad")) yield return wait;
+        var stages = On("Tab Overview").Length == 0;
         var tab = name switch
         {
-            "overview" or "match" => "Overview", "road" => "Road to the Cup", "squad" => "Squad", "ranking" => "Ranking and history",
-            _ => throw new TestFailed("use overview, road, squad, ranking or match")
+            "calendar" => "Calendar", "match" when stages => "Knockout", "overview" when stages => "Qualifier", "overview" or "match" => "Overview", "road" => "Road to the Cup",
+            "qualifier" => "Qualifier", "groups" => "Groups", "knockout" => "Knockout", "squad" => "Squad", "matchday" => "Match day",
+            _ => throw new TestFailed("use calendar, overview, qualifier, groups, knockout, road, squad, matchday, match, intl, events, ranking or history")
         };
         foreach (var wait in Open(tab)) yield return wait;
         if (name == "squad" && words.Length > 1)
@@ -199,7 +255,7 @@ internal static class CupPageTests
         var menu = windows._topLogo;
         Button Entry(string id) => menu._allLeftButtons.Single(b => b != null && b.name == id);
         var entry = Entry(name);
-        Check(!entry.gameObject.activeSelf, "International shown with the World Cup off");
+        Check(!entry.gameObject.activeSelf, "International shown with the CSWC off");
         try
         {
             CupScreens.International("intl-job");
@@ -210,17 +266,22 @@ internal static class CupPageTests
             yield return NationalMatchDayTests.InternationalReady();
             yield return Wait.Pause(0.6f);
             Highlight();
-            var winner = CupScreens.Named("International winner").Single();
+            foreach (var wait in PressTab("Events")) yield return wait;
+            Same(1, OnInternational("International Masters").Length, "Masters among the events");
+            foreach (var wait in PressTab("History")) yield return wait;
+            var winner = OnInternational("Cup past").Single(r => Says(r, "2028"));
             var old = Rows(CupScreens.Book, "History")[0]!;
-            Check(Says(winner, "2028") && Says(winner, Name(Field(old, "Champion"))), "wrong winner");
-            Same(1, CupScreens.Named("International Masters").Length, "Masters on the page");
+            Check(Says(winner, Name(Field(old, "Champion"))) && Says(winner, "CSWC"), "wrong winner");
             NativeTests.Press(winner);
-            yield return Wait.Until(() => GamePages.Current == PageName && Says(Page, "2–8 January 2028"), "the previous World Cup", 10f);
+            yield return Wait.Until(() => GamePages.Current == PageName && Says(Page, "7 to 10 January 2028"), "the previous CSWC", 10f);
             yield return Wait.Pause(0.6f);
+            Lit("on an event's page");
+            Check(entry.interactable, "International can't be clicked on an event's page");
             windows.GoBack();
-            yield return NationalMatchDayTests.InternationalReady();
+            yield return NationalMatchDayTests.InternationalReady("History");
             yield return Wait.Pause(0.6f);
             Highlight();
+            foreach (var wait in PressTab("Overview")) yield return wait;
             windows.GoBack();
             yield return PageReady("home", 0.6f);
             Same("home", GamePages.Current, "Back from International");
@@ -228,7 +289,7 @@ internal static class CupPageTests
             yield return NationalMatchDayTests.InternationalReady();
             yield return Wait.Pause(0.6f);
             Highlight();
-            foreach (var (caption, part) in new[] { ("Open squad", "Cup Squad"), ("Open full ranking", "Cup Ranking"), ("Match day", "Cup MatchDay") })
+            foreach (var (caption, part) in new[] { ("Open squad", "Cup Squad"), ("Match day", "Cup MatchDay") })
             {
                 var link = windows._currentWindow.GetComponentsInChildren<Button>().Single(b => Caption(b) == caption);
                 NativeTests.Press(link.GetComponent<RectTransform>());
@@ -247,9 +308,15 @@ internal static class CupPageTests
 
         void Highlight()
         {
+            Check(!entry.interactable, "International is not selected");
+            Lit("on International");
+        }
+
+        void Lit(string where)
+        {
             var bar = menu._bgForBtns.rectTransform;
-            Check(entry.gameObject.activeInHierarchy && !entry.interactable && bar.gameObject.activeInHierarchy &&
-                (bar.position - entry.transform.position).sqrMagnitude < 0.01f, "International is not selected");
+            Check(entry.gameObject.activeInHierarchy && bar.gameObject.activeInHierarchy && (bar.position - entry.transform.position).sqrMagnitude < 0.01f,
+                $"International isn't lit on the left {where}");
         }
     }
 
@@ -276,7 +343,7 @@ internal static class CupPageTests
         }
         finally { GlobalValues.IsTutorial = false; }
         CupScreens.Pass();
-        Check(Ask("WorldCup", "get_Book") != null, "the World Cup didn't start after the tutorial");
+        Check(Ask("WorldCup", "get_Book") != null, "the CSWC didn't start after the tutorial");
         Check(entry.gameObject.activeSelf, "International is missing after the tutorial");
     }
 
@@ -306,6 +373,10 @@ internal static class CupPageTests
                 yield return Wait.Until(() => !page.Stale, "International to be drawn again", 5f);
             }
             Same(2, _reads, "readings after two more drawings");
+            yield return Wait.Pause(0.6f); // A page that has just opened takes no clicks while it fades in.
+            foreach (var tab in new[] { "Events", "Ranking", "History", "Overview" })
+                foreach (var wait in PressTab(tab)) yield return wait;
+            Same(2, _reads, "readings after every tab");
         }
         finally
         {
@@ -314,17 +385,49 @@ internal static class CupPageTests
         }
     }
 
+    /// <summary>On the first day of a CSWC with a job, and then without one before a Masters.</summary>
+    private static IEnumerable<Wait> WhatComesNext()
+    {
+        try
+        {
+            foreach (var (day, year) in new[] { (new DateTime(2030, 1, 3), 2030), (new DateTime(2030, 1, 4), 2031), (new DateTime(2031, 1, 1), 2031), (new DateTime(2031, 1, 2), 2032) })
+                Same(year, (int)Ask("CupBook", "Following", Choice("CupEvent", "JanuaryCup"), day)!, $"the next January Cup on {day:d MMM yyyy}");
+            CupScreens.International("intl-job");
+            foreach (var wait in OpenInternational("Overview")) yield return wait;
+            var steps = OnInternational("International next").Select(r => Texts(r).Where(t => t != "").ToArray()).ToList();
+            // Column by column: date, event, stage, and what it means.
+            Check(steps.Exists(s => s[1] == "CSWC" && s[2] == "Final" && s[3] is "If you win the semi-final" or "You are out"), $"the final is missing: {Lines(steps)}");
+            Check(steps.Exists(s => s[0] == "End of 2030" && s[1] == "Nations Masters" && (s[3].Contains("as of today"))), $"the next Masters is missing: {Lines(steps)}");
+            foreach (var wait in PressTab("Events")) yield return wait;
+            Same(2, OnInternational("International event").Length, "panels with two events on");
+            foreach (var past in List(CupScreens.Book, "History"))
+                Check(OnInternational("International last winner").Any(r => Says(r, Name(Field(past, "Champion"))) && Says(r, $"{Field(past, "Year")}")), $"the winner of {Field(past, "Year")} is missing");
+            CupScreens.Restore();
+
+            CupScreens.International("intl-none");
+            foreach (var wait in OpenInternational("Overview")) yield return wait;
+            steps = OnInternational("International next").Select(r => Texts(r).Where(t => t != "").ToArray()).ToList();
+            Same("Nations Masters: The best eight of the ranking", $"{steps[0][1]}: {steps[0][3]}", "who gets into a Masters without the small cups");
+            NativeTests.Press(OnInternational("International next")[0]);
+            yield return Wait.Until(() => GamePages.Current == PageName && On("Cup Overview").Length == 1, "the Masters after a click on its line", 10f);
+        }
+        finally { CupScreens.Restore(); }
+
+        static string Lines(IEnumerable<string[]> steps) => string.Join(" / ", steps.Select(s => string.Join(" | ", s)));
+    }
+
     private static IEnumerable<Wait> WayIn()
     {
         Set(PlusTests.Mod, "QPWorldCup", false);
+        Set(PlusTests.Mod, "TournamentsPage", false); // This is about the rows on the game's own page.
         GamePages.Open("tournaments");
         yield return PageReady("tournaments", 0.5f);
         yield return Wait.Pause(1f);
         var next = (int)Ask("CupBook", "Next", new DateTime(GlobalValues.CurrentDate.Ticks).Date)!;
         foreach (var wait in NationalMatchDayTests.TurnTo(new DateTime(next, 1, 1))) yield return wait;
-        Same(0, CupScreens.Named("Cup tournament").Length, "rows while the World Cup is off");
+        Same(0, CupScreens.Named("Cup tournament").Length, "rows while the CSWC is off");
         SwitchOn();
-        yield return Wait.Until(() => CupScreens.Named("Cup tournament").Length == 1, "the World Cup among the tournaments", 10f);
+        yield return Wait.Until(() => CupScreens.Named("Cup tournament").Length == 1, "the CSWC among the tournaments", 10f);
         Check(WayInButton == null, "the old button is still at the top of Tournaments");
         CupScreens.Named("Cup tournament").Single().GetComponentsInChildren<Button>().First().onClick.Invoke();
         yield return NationalMatchDayTests.InternationalReady();
@@ -332,17 +435,22 @@ internal static class CupPageTests
         Same(0, CupScreens.Named("International Masters").Length, "Masters while switched off");
         Same(0, CupScreens.Named("Cup accept").Length, "a job before offers arrive");
         NativeTests.Press(CupScreens.Named("International WorldCup").Single());
-        yield return Wait.Until(() => GamePages.Current == PageName, "the World Cup page to open", 5f);
-        foreach (var wait in Open("Overview")) yield return wait;
+        yield return Wait.Until(() => GamePages.Current == PageName, "the CSWC page to open", 5f);
+        SkipIf(Entered() < 32, "fewer than 32 countries can field five in this career");
+        foreach (var wait in Open("Qualifier")) yield return wait;
 
-        Check(Says(Page, $"2–8 January {next}"), "the dates of the next World Cup are missing");
-        Check(Says(Page, "Squads lock and the groups are drawn"), "what is coming is missing");
-        Same(16, On("Cup entrant").Length, "countries that would be in");
-        Same(0, On("Cup game").Length + On("Cup tie").Length, "matches before the draw");
+        Check(Says(Page, $"2 and 3 January {next}") && Says(Page, "As of today"), "the dates of the next qualifier are missing");
+        Same(FirstPairs(Entered()), On("Cup fixture").Length, "pairs there would be");
+        Same(0, On("Cup qualifier").Length, "matches before the squads lock");
+        foreach (var wait in Open("Groups")) yield return wait;
+        Same(1, On("Cup no groups").Length, "a word about the draw");
+        Same(0, On("Cup place").Length, "groups before the draw");
+        foreach (var wait in Open("Knockout")) yield return wait;
+        Same(15, On("Cup open tie").Length, "open places in the bracket");
 
         Set(PlusTests.Mod, "QPWorldCup", false);
         foreach (var _ in Enumerable.Range(0, 3)) yield return Wait.Pause(0f);
-        yield return Wait.Until(() => Says(Page, "There is no World Cup in this career now"), "the note on the page", 5f);
+        yield return Wait.Until(() => Says(Page, "There is no CSWC in this career now"), "the note on the page", 5f);
         Same(0, On("Tabs").Length, "tabs while it is off");
     }
 
@@ -362,8 +470,8 @@ internal static class CupPageTests
         var final = List(cup, "Results").Last();
         NativeTests.Press(On("Cup tie").OrderByDescending(t => t.position.x).First());
         yield return Wait.Until(() => Figures().Length == 10, "the figures of the final", 5f);
-        Check(Active<RectTransform>().Any(r => r.name == "Cup whole"), "it doesn't say that the figures are for the whole World Cup");
-        CheckFigures(List(cup, "Players").Where(p => Field(p, "Country").Equals(Field(final, "One")) || Field(p, "Country").Equals(Field(final, "Two"))), "figures over the whole World Cup");
+        Check(Active<RectTransform>().Any(r => r.name == "Cup whole"), "it doesn't say that the figures are for the whole CSWC");
+        CheckFigures(List(cup, "Players").Where(p => Field(p, "Country").Equals(Field(final, "One")) || Field(p, "Country").Equals(Field(final, "Two"))), "figures over the whole CSWC");
         CloseMatch();
     }
 
@@ -398,6 +506,87 @@ internal static class CupPageTests
         CloseMatch();
     }
 
+    private static IEnumerable<Wait> Qualifier(object book)
+    {
+        var cup = Field(book, "Current");
+        foreach (var wait in OpenYear(2028)) yield return wait;
+        Same(1, On("Cup Qualifier").Length, "the stage it is at");
+        var rows = On("Cup qualifier");
+        Same(FirstRound(cup), rows.Length, "matches that were played");
+        Same(FirstPairs(List(cup, "Field").Count) - rows.Length + 8, On("Cup fixture").Length, "countries without an opponent, and the second round");
+        string Of(int seed) => Name(Field(List(cup, "Field").Single(t => (int)Field(t, "Seed") == seed), "Country"));
+        Check(Says(rows[0], Of(17)) && Says(rows[0], Of(32)), $"the first match isn't 17 against 32: {string.Join(" | ", Texts(rows[0]))}");
+        var winner = Field(List(cup, "Results")[0], "Winner");
+        Check(Says(rows[0], "In the CSWC") && Says(rows[0], "Second chance") && Says(rows[0], Name(winner)), "what the first match means is missing");
+        Same(8, rows.Count(r => Says(r, "Second chance")), "countries with a second chance");
+        NativeTests.Press(rows[0]);
+        yield return Wait.Until(() => Figures().Length == 10, "the figures of a qualifier", 5f);
+        CheckFigures(List(List(cup, "Results")[0], "Maps").SelectMany(m => List(m, "Players")), "figures of the first match");
+        CloseMatch();
+        yield return Wait.Pause(0.2f);
+        foreach (var tab in new[] { "Road to the Cup", "Calendar" }) // Links beside the tabs.
+            foreach (var wait in Open(tab)) yield return wait;
+    }
+
+    private static IEnumerable<Wait> Groups(object book)
+    {
+        var cup = Field(book, "Current");
+        foreach (var wait in OpenYear(2028)) yield return wait;
+        Same(1, On("Cup Groups").Length, "the stage it is at");
+        Same(32, On("Cup place").Length, "countries in the groups");
+        Same(32, On("Cup game").Length, "matches of two days");
+        Same(16, On("Cup fixture").Length, "matches of the last day");
+        foreach (var match in List(cup, "Results").Where(m => (int)Field(m, "Day") == 3 && !(bool)Call(m, "get_IsWalkover")!))
+        {
+            var (one, two) = ((string)Field(match, "One"), (string)Field(match, "Two"));
+            Same($"{Ask("CupOverview", "ScoreOf", match, one)}", string.Join(" – ", $"{Ask("CupOverview", "ScoreOf", match, two)}".Split(" – ").Reverse()), "a score from the other side");
+        }
+        // Two wins can be caught by one country at most, unless three are level, which the table decides.
+        var words = On("Cup place").Select(r => (Row: r, In: Says(r, "Through"), Out: Says(r, "Out"))).ToList();
+        Check(words.All(w => !(w.In && w.Out)) && words.Count(w => w.In) <= 16 && words.Count(w => w.Out) <= 16, "too many countries are decided");
+        var results = List(cup, "Results").Where(m => (int)Field(m, "Day") >= 2).ToList();
+        foreach (var (row, isIn, isOut) in words)
+        {
+            var team = List(cup, "Field").Single(t => Texts(row).Contains(Name(Field(t, "Country"))));
+            var won = results.Count(m => Field(m, "Winner").Equals(Field(team, "Country")));
+            Check(!isIn || won == 2, "a country is through without two wins after two days");
+            Check(!isOut || won == 0, "a country is out with a win after two days");
+        }
+        Click(On("Cup game")[0]);
+        yield return Wait.Until(() => Figures().Length == 10, "the figures of a group match", 5f);
+        CloseMatch();
+    }
+
+    private static IEnumerable<Wait> Knockout(object book)
+    {
+        foreach (var wait in OpenYear(2028)) yield return wait;
+        Same(1, On("Cup Knockout").Length, "the stage it is at");
+        Same(12, On("Cup tie").Length, "round of 16 and quarter-finals");
+        Same(2, On("Cup fixture").Length, "semi-finals to come");
+        Same(1, On("Cup open tie").Length, "a final without teams");
+        Same(0, On("Cup champions").Length, "champions before the final");
+        var match = List(Field(book, "Current"), "Results").First(m => (int)Field(m, "Day") == 5);
+        Check(Says(On("Cup tie")[0], Name(Field(match, "One"))) && Says(On("Cup tie")[0], Name(Field(match, "Two"))), "the bracket isn't in order");
+        NativeTests.Press(On("Cup tie")[0]);
+        yield return Wait.Until(() => Figures().Length == 10, "the figures of the round of 16", 5f);
+        CheckFigures(List(match, "Maps").SelectMany(m => List(m, "Players")), "figures of all maps");
+        CloseMatch();
+    }
+
+    private static IEnumerable<Wait> Champions(object book)
+    {
+        var cup = List(book, "History").Single();
+        foreach (var wait in OpenYear(2028)) yield return wait;
+        Same(15, On("Cup tie").Length, "knockout matches");
+        var champions = On("Cup champions").Single();
+        Check(Says(champions, Name(Field(cup, "Champion"))) && Says(champions, Nick(Field(cup, "Mvp"))), $"champions or MVP missing: {string.Join(" | ", Texts(champions))}");
+        foreach (var wait in Open("Groups")) yield return wait;
+        Same(48, On("Cup game").Length, "group matches");
+        Same(16, On("Cup place").Count(r => Says(r, "Through")), "countries that went through");
+        foreach (var wait in Open("Qualifier")) yield return wait;
+        Same(FirstRound(cup) + SecondRound(cup), On("Cup qualifier").Length, "matches of the qualifier");
+    }
+
     /// <summary>How many of a country could play together, counted here and not by the page.</summary>
     private static int Playable(object team)
     {
@@ -417,13 +606,14 @@ internal static class CupPageTests
         var all = ((System.Collections.IList)Ask("CupSquads", "Countries", "", Choice("CupEvent", "WorldCup"), January.Year)!).Cast<object>().ToList();
         var entrants = List(Field(book, "Current"), "Provisional").OrderBy(t => (int)Field(t, "Seed")).ToList();
         var rows = On("Cup in");
-        Same(16, rows.Length, "countries that get in");
-        for (var i = 0; i < 16; i++)
+        var entered = Entered();
+        Same(entered, rows.Length, "countries in the CSWC or its qualifier");
+        for (var i = 0; i < entered; i++)
             Check(Texts(rows[i]).Contains($"{i + 1}") && Says(rows[i], Name(Field(entrants[i], "Country"))), $"seed {i + 1} is wrong: {string.Join(" | ", Texts(rows[i]))}");
-        Same(all.Count(t => Playable(t) >= 5) - 16, On("Cup out").Length, "countries that can field five but aren't among the 16");
+        Same(all.Count(t => Playable(t) >= 5) - entered, On("Cup out").Length, "countries that can field five but aren't in the qualifier");
         Listed("Cup one short", 4, 4);
         Listed("Cup short", 1, 3);
-        Check(Says(On("Cup seeding").Single(), "strength also decides the seeds"), "how the first seeds are earned is missing");
+        Check(Says(On("Cup seeding").Single(), "the next 32 play a qualifier"), "how countries get in is missing");
 
         void Listed(string part, int from, int to)
         {
@@ -441,8 +631,7 @@ internal static class CupPageTests
         Ask("CupPage", "ShowSquad", country);
         foreach (var wait in Open("Squad")) yield return wait;
         CheckFive(team);
-        Check(Says(Page, "Provisional until 2 January 2028"), "it doesn't say that the squad can change");
-        Same(On("Cup miss").Length, On("Cup why").Length, "reasons for those left out");
+        Check(Says(Page, "Squads lock on 2 January 2028"), "it doesn't say that the squad can change");
 
         // The best one gets injured, so somebody else takes the place.
         var best = List(team, "Players").First(p => Is(p, "Selected"));
@@ -451,8 +640,14 @@ internal static class CupPageTests
         foreach (var wait in Drawn()) yield return wait;
         Same(5, On("Cup player").Length, "players after the injury");
         Check(!On("Cup player").Any(r => Says(r, Nick(Field(best, "Id")))), "the injured player is still in the five");
-        var miss = On("Cup miss").FirstOrDefault(r => Texts(r).Contains(Nick(Field(best, "Id")))) ?? throw new TestFailed("the injured player isn't among those left out");
-        Check(Says(miss, "Injured or ill"), $"the wrong reason: {string.Join(" | ", Texts(miss))}");
+        var miss = On("Cup candidate").FirstOrDefault(r => Texts(r).Contains(Nick(Field(best, "Id")))) ?? throw new TestFailed("the injured player isn't among the candidates");
+        Check(Says(miss, "Injured") && Says(miss, "Can't be chosen"), $"the wrong reason: {string.Join(" | ", Texts(miss))}");
+
+        // A country that the player doesn't coach.
+        Ask("CupPage", "ShowSquad", (string)Field(List(cup, "Provisional").First(t => !Field(t, "Country").Equals(country)), "Country"));
+        foreach (var wait in Drawn()) yield return wait;
+        Check(Says(Page, "Provisional until 2 January 2028"), "it doesn't say that the squad of another country can change");
+        Same(On("Cup miss").Length, On("Cup why").Length, "reasons for those left out");
     }
 
     private static void CheckFive(object team)
@@ -465,14 +660,15 @@ internal static class CupPageTests
 
     private static IEnumerable<Wait> LockedSquad(object book)
     {
-        var team = List(Field(book, "Current"), "Field")[0];
+        var cup = Field(book, "Current");
+        var team = List(cup, "Field").First(t => !Field(t, "Country").Equals(Field(cup, "Coach"))); // Ours has a page of its own.
         // Nothing that happens now changes it.
         DataPlayers.Get((string)Field(List(team, "Players").First(p => Is(p, "Selected")), "Id")).PhysicalStatus.CurrentStatus = PhysicalStatusType.Injured;
         CountAgain();
         Ask("CupPage", "ShowSquad", (string)Field(team, "Country"));
         foreach (var wait in Open("Squad")) yield return wait;
         CheckFive(team);
-        Check(Says(Page, "Locked for the 2028 World Cup"), "it doesn't say that the squad is locked");
+        Check(Says(Page, "Locked for the 2028 CSWC"), "it doesn't say that the squad is locked");
     }
 
     // Two players who are rivals only in this test. The game has none before QP Personality tells of them.
@@ -502,16 +698,18 @@ internal static class CupPageTests
             undo = Put(book);
             Ask("CupPage", "ShowSquad", country);
             foreach (var wait in Open("Squad")) yield return wait;
-            // With both in reach, one is in and the other says why not. Each click turns it round.
+            // With both in reach, one is in and the other says why not. In place of the first, the other can be chosen, and the same the other way round.
             var isIn = On("Cup player").Any(r => Texts(r).Contains(Nick(two[0]))) ? 0 : 1;
+            Check(Says(Candidate(two[1 - isIn]), $"Rival of {Nick(two[isIn])}"), $"the wrong reason: {string.Join(" | ", Texts(Candidate(two[1 - isIn])))}");
+            NativeTests.Press(Parts("Cup change", Starter(two[isIn])).Single());
             for (var i = 0; i < 2; i++, isIn = 1 - isIn)
             {
-                OneOfThem(two[isIn], two[1 - isIn]);
-                NativeTests.Press(On("Cup swap").Single());
-                Same(two[1 - isIn], (string)Field(cup, "Keep"), "who stays");
                 foreach (var wait in Drawn()) yield return wait;
+                Starter(two[isIn]);
+                NativeTests.Press(Parts("Cup choose", Candidate(two[1 - isIn])).Single());
+                var squad = (List<string>)Field(cup, "Squad");
+                Check(squad.Contains(two[1 - isIn]) && !squad.Contains(two[isIn]), "the wrong rival is in the squad");
             }
-            OneOfThem(two[isIn], two[1 - isIn]);
         }
         finally
         {
@@ -519,38 +717,43 @@ internal static class CupPageTests
             undo?.Invoke();
         }
 
-        void OneOfThem(string plays, string waits)
-        {
-            Check(On("Cup player").Any(r => Texts(r).Contains(Nick(plays))), $"{Nick(plays)} isn't in the five");
-            var row = On("Cup miss").FirstOrDefault(r => Texts(r).Contains(Nick(waits))) ?? throw new TestFailed($"{Nick(waits)} isn't among those left out");
-            Check(Says(row, $"Won't play with {Nick(plays)}"), $"the wrong reason: {string.Join(" | ", Texts(row))}");
-        }
+        static RectTransform Starter(string id) => On("Cup player").FirstOrDefault(r => Texts(r).Contains(Nick(id))) ?? throw new TestFailed($"{Nick(id)} isn't in the five");
+        static RectTransform Candidate(string id) => On("Cup candidate").FirstOrDefault(r => Texts(r).Contains(Nick(id))) ?? throw new TestFailed($"{Nick(id)} isn't among the candidates");
     }
 
     private static IEnumerable<Wait> Ranking(object book)
     {
         var cup = List(book, "History").Single();
         var (champion, coach) = (Name(Field(cup, "Champion")), (string)Field(cup, "Coach"));
-        foreach (var wait in Open("Ranking and history")) yield return wait;
-        var first = On("Cup rank")[0];
-        var points = Field(List(cup, "Field").Single(t => Field(t, "Country").Equals(Field(cup, "Champion"))), "Points");
-        Check(Says(first, champion) && Texts(first).Contains($"{points}") && Says(first, "Winners"), $"the champions aren't first with {points} points: {string.Join(" | ", Texts(first))}");
-        var past = On("Cup past").Single();
-        Check(Says(past, "2028") && Says(past, champion) && Says(past, Nick(Field(cup, "Mvp"))), $"the past World Cup is wrong: {string.Join(" | ", Texts(past))}");
+        foreach (var wait in Open("Squad")) yield return wait;
+        Same(0, On("Tab Ranking and history").Length, "the old tab");
+        foreach (var wait in OpenInternational("Ranking")) yield return wait;
+        var first = OnInternational("Cup rank").Single(r => Texts(r).Contains(champion));
+        var points = (int)Field(List(cup, "Field").Single(t => Field(t, "Country").Equals(Field(cup, "Champion"))), "Points");
+        // The points they started with come on top, at most 60.
+        Check(Texts(first).Any(t => int.TryParse(t, out var shown) && shown >= points && shown <= points + 60) && Says(first, "Invited"), $"the champions should be invited with {points} to {points + 60} points: {string.Join(" | ", Texts(first))}");
+        Same(2, OnInternational("Cup band").Length, "lines between the places of the next CSWC");
+        foreach (var wait in PressTab("History")) yield return wait;
+        var past = OnInternational("Cup past").Single();
+        var final = List(cup, "Results").Last();
+        var second = Name(Field(final, Field(final, "One").Equals(Field(final, "Winner")) ? "Two" : "One"));
+        Check(Says(past, "2028") && Says(past, champion) && Says(past, second) && Says(past, Nick(Field(cup, "Mvp"))), $"the past CSWC is wrong: {string.Join(" | ", Texts(past))}");
+        Same(coach != "" ? 1 : 0, OnInternational("Cup coached").Length, "events you coached");
 
-        var record = On("Cup record").Select(r => string.Join(" ", Texts(r))).ToList();
+        var record = OnInternational("Cup record").Select(r => string.Join(" ", Texts(r))).ToList();
         if (coach != "")
         {
             var mine = List(cup, "Results").Where(m => Field(m, "One").Equals(coach) || Field(m, "Two").Equals(coach)).ToList();
             var won = mine.Count(m => Field(m, "Winner").Equals(coach));
-            Check(record.Contains("World Cups coached 1"), $"the World Cup coached isn't counted: {string.Join(" | ", record)}");
+            Check(record.Contains("CSWCs coached 1"), $"the CSWC coached isn't counted: {string.Join(" | ", record)}");
             Check(record.Contains($"Matches won and lost {won} – {mine.Count - won}"), $"the matches are wrong: {string.Join(" | ", record)}");
             Check(record.Contains($"Targets met {((bool)Field(cup, "Met") ? 1 : 0)} of 1"), $"the target is wrong: {string.Join(" | ", record)}");
         }
 
-        Click(past);
+        NativeTests.Press(past);
+        yield return Wait.Until(() => GamePages.Current == PageName, "the past CSWC", 10f);
         foreach (var wait in Drawn()) yield return wait;
-        Same(7, On("Cup tie").Length, "knockout matches of the past World Cup");
-        Check(Says(Page, "2–8 January 2028"), "another World Cup opened");
+        Same(15, On("Cup tie").Length, "knockout matches of the past CSWC");
+        Check(Says(Page, "7 to 10 January 2028"), "another CSWC opened");
     }
 }

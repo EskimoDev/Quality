@@ -154,7 +154,7 @@ internal sealed class TrainingPlayers : ITrainingTab
         if (count > 0) Write(part.Rect, $"{count}", 16f, Hex(0xbf942c), tips, 0f, 44f, RowHeight, TextAlignmentOptions.Midline);
     }
 
-    private static (string Text, Color Ink) StateOf(DataPlayer player) => Training.AbsenceOf(player) is { } absence
+    private static (string Text, Color Ink) StateOf(DataPlayer player) => CupLeave.AbsenceOf(player) is { } absence
         ? (absence.Reason switch { AbsenceReason.Injured => T("injured"), AbsenceReason.Sick => T("ill"), AbsenceReason.Morale => T("low morale"), _ => T("away") }, Bad)
         : TrainingAdvice.TrendOf(player) switch { Trend.Growing => (T("growing"), Good), Trend.Falling => (T("declining"), Bad), _ => (T("holding"), Ink) };
 
@@ -299,7 +299,7 @@ internal sealed class TrainingPlayers : ITrainingTab
     {
         var into = Fresh(ref _who, "TrainingWho");
         var player = _player!;
-        var state = Training.AbsenceOf(player) is { Reason: not AbsenceReason.Morale } absence ? $"{About(absence)}, {MoodOf(player)}" : T($"Active, {MoodOf(player)}");
+        var state = CupLeave.AbsenceOf(player) is { Reason: not AbsenceReason.Morale } absence ? $"{About(absence)}, {MoodOf(player)}" : T($"Active, {MoodOf(player)}");
         TrainingPage.DrawWho(into, player, RoleOf(player), state, InWords ? PlaceOf(player) : RoomOf(player), T("More info"), () => GamePages.OpenPlayer(player));
     }
 
@@ -387,7 +387,7 @@ internal sealed class TrainingPlayers : ITrainingTab
         if (all.Count == 0)
         {
             var away = _page.Recommended.Find(a => a.Absence != null && a.Player?.Id == player.Id);
-            var words = away != null ? Sentence(away) : Training.AbsenceOf(player) is { } absence ? T($"{About(absence)}: every plan rests.") : TrainingAdvice.WhyNothing(player);
+            var words = away != null ? Sentence(away) : CupLeave.AbsenceOf(player) is { } absence ? T($"{About(absence)}: every plan rests.") : TrainingAdvice.WhyNothing(player);
             OnlyRow(box, words);
             return;
         }

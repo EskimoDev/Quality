@@ -179,7 +179,7 @@ internal static partial class PersonCharacter
     }
 
     // Stable across restarts, including the first day before Quality has saved anything.
-    private static int Seed(int start, string id)
+    internal static int Seed(int start, string id)
     {
         foreach (var c in id) start = unchecked((start ^ c) * 16777619);
         return start;

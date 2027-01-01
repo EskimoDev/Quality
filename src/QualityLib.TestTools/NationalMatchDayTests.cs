@@ -31,11 +31,13 @@ internal static class NationalMatchDayTests
         {
             Add("Continue opens the game's window, and leaving it keeps the day", masters, true, Continues);
             Add("the Continue button says so before it is pressed", masters, true, Captions);
+            Add("the window says who plays and leads to the squad", masters, true, ToSquad);
             Add("the quick result counts only for the event", masters, true, Quick);
             Add("Play match starts the national match", masters, true, Plays);
             Add("Quality's own window when the game's can't be used", masters, true, OwnWindow);
             Add("a skip stops and says why", masters, true, SkipStops);
             Add("an error doesn't pass the match", masters, true, Fails);
+            Add("a failed calculation doesn't trap Continue", masters, true, CalculateFails);
             Add("a skip must pass the date to play our final", masters, true, SkippedFinal);
             Add("a row and days on Tournaments", masters, true, () => Listed(masters));
             Add("Home", masters, true, () => OnHome(masters));
@@ -73,7 +75,7 @@ internal static class NationalMatchDayTests
     private static PopupStartDebugMatch Window => PopupCreator.Instance._debugMatch;
     private static bool IsOpen => Ask("CupPopup", "get_IsOpen") is true;
     private static int Played => Rows(Cup, "Results").Count;
-    private static string Event(bool masters) => masters ? "Nations Masters" : "Counter-Strike World Cup";
+    private static string Event(bool masters) => masters ? "Nations Masters" : "CSWC";
     private static string Title => MainWindows._instance._nameWindow.text;
     private static void CloseScore() => (AccessTools.Field(Of("CupMatch"), "_open").GetValue(null) as NativeWindow)?.Close();
 
@@ -148,13 +150,37 @@ internal static class NationalMatchDayTests
         Same(usual, Text(), "the caption after the match");
     }
 
+    private static IEnumerable<Wait> ToSquad()
+    {
+        var us = Rows(Cup, "Field").Cast<object>().Single(t => Field(t, "Country").Equals(Field(Cup, "Coach")));
+        List<string> Ids(string cut) => Rows(us, "Players").Cast<object>().Where(p => Field(p, "Cut").ToString() == cut).Select(p => (string)Field(p, "Id")).ToList();
+        SkipIf(Ids("Substitute").Count == 0, "our country has no substitute");
+        var (starter, substitute) = (DataPlayers.Get(Ids("Selected")[0]), DataPlayers.Get(Ids("Substitute")[0]));
+        substitute.PhysicalStatus.CurrentStatus = PhysicalStatusType.Active;
+        foreach (var wait in OpenWindow()) yield return wait;
+        Same("Open squad", Window._t1ErsRank.text, "the words below our country while all are fit");
+        Window.Close();
+        yield return Wait.Pause(0.5f);
+        Check(Window._t1ErsRank.GetComponent<Button>() == null, "the game's window keeps our link after it was closed");
+
+        starter.PhysicalStatus.CurrentStatus = PhysicalStatusType.Injured;
+        foreach (var wait in OpenWindow()) yield return wait;
+        Same($"{substitute.Nick} plays for {starter.Nick}", Window._t1ErsRank.text, "the words below our country");
+        var five = Window._currentMatch.Team1.MainSquad;
+        Check(five.Contains(substitute.Id) && !five.Contains(starter.Id), "the window shows the wrong five");
+        NativeTests.Press(Window._t1ErsRank.rectTransform);
+        yield return Wait.Until(() => GamePages.Current == PageName && Named("Cup player").Length == 5, "the squad from the window", 10f);
+        Check(!IsOpen, "the window is still open");
+        CheckClean("after the way to the squad");
+    }
+
     private static IEnumerable<Wait> Quick()
     {
         var before = WorldCupSnapshot.Take();
         foreach (var wait in OpenWindow()) yield return wait;
         Window.FastResult();
         yield return Wait.Until(() => Named("Cup score").Length == 1, "the result", 10f);
-        var games = Read<bool>(Cup, "IsMasters") ? 4 : 8;
+        var games = Read<bool>(Cup, "IsMasters") ? 4 : FirstRound(Cup);
         Same(games, Played, "matches of the day");
         Check(!IsOpen, "the window is still open");
         CheckClean("after the quick result");
@@ -216,7 +242,7 @@ internal static class NationalMatchDayTests
     {
         foreach (var wait in Continue(skip: true)) yield return wait;
         Same(0, Played, "results after the skip stopped");
-        var words = Read<bool>(Cup, "IsMasters") ? "plays in the Nations Masters today." : "plays in the World Cup today.";
+        var words = Read<bool>(Cup, "IsMasters") ? "plays in the Nations Masters today." : "plays in the CSWC today.";
         yield return Wait.Until(() => PlusTests.Visible(words) == 1, "the message why the skip stopped", 5f);
         Check(PlusTests.Visible("Match day") == 1, "the message has no button to the match");
         yield return Wait.Until(() => IsOpen, "the window for the match after the skip", 10f);
@@ -272,6 +298,25 @@ internal static class NationalMatchDayTests
         yield return Wait.Until(() => PlusTests.Visible("Something went wrong with today's national match.") == 1, "the message about the error", 5f);
     }
 
+    /// <summary>A match that can't be calculated is told once, and the next Continue goes on without it instead of asking again.</summary>
+    private static IEnumerable<Wait> CalculateFails()
+    {
+        var harmony = new Harmony(Plugin.Id + ".failcalculate");
+        try
+        {
+            harmony.Patch(AccessTools.Method(Of("CupSeries"), "Play"), prefix: new HarmonyMethod(typeof(NationalMatchDayTests), nameof(Throw)));
+            Ask("WorldCup", "Calculate", Cup, Date);
+            Same(0, Played, "results of a round that failed");
+            var day = new DayAdvancing();
+            Pass(day);
+            Check(!day.Stopped && Played == 0, "Continue asks about the same match again");
+        }
+        finally { harmony.UnpatchSelf(); }
+        var errors = Errors.Take();
+        Check(errors.Count > 0 && errors.All(e => e.Contains("national match day test")), $"other errors: {string.Join(" | ", errors)}");
+        yield return Wait.Until(() => PlusTests.Visible("Something went wrong with today's national match.") == 1, "the message about the error", 5f);
+    }
+
     // The staged dates have no corresponding club schedule in a new career.
     private static bool FreeCalendar(ref List<(DateTime, DateTime)> __result)
     {
@@ -288,6 +333,7 @@ internal static class NationalMatchDayTests
 
     private static IEnumerable<Wait> RetryDraw(bool persistent)
     {
+        OfferTo(Cup, 17); // It has a match on 2 January.
         Check(Ask("WorldCup", "Answer", true) is true, "no job to accept");
         Date = January;
         Pass();
@@ -357,6 +403,8 @@ internal static class NationalMatchDayTests
     private static IEnumerable<Wait> PlayerLink()
     {
         PlayDay();
+        // The loser of the first match, 17 against 32, plays again the next day.
+        AccessTools.Field(Of("CupEdition"), "Coach").SetValue(Cup, Read<string>(Rows(Cup, "Results")[0]!, "Loser"));
         Date = Date.AddDays(1);
         Pass();
         foreach (var wait in OpenWindow()) yield return wait;
@@ -389,6 +437,7 @@ internal static class NationalMatchDayTests
     private static IEnumerable<Wait> OpenList(DateTime month)
     {
         ModMenu.Close();
+        Set(PlusTests.Mod, "TournamentsPage", false); // This is about the rows on the game's own page.
         GamePages.Open("tournaments");
         yield return PageReady("tournaments", 1f);
         foreach (var wait in TurnTo(month)) yield return wait;
@@ -430,11 +479,11 @@ internal static class NationalMatchDayTests
         foreach (var wait in OpenList(month)) yield return wait;
         var row = RowOf(Event(masters));
         var texts = row.GetComponentsInChildren<TMP_Text>().Select(t => t.text).ToList();
-        Check(texts.Contains(masters ? "30.11 - 02.12" : "02.01 - 08.01"), $"the dates are wrong: {string.Join(" | ", texts)}");
+        Check(texts.Contains(masters ? "30.11 - 02.12" : "02.01 - 10.01"), $"the dates are wrong: {string.Join(" | ", texts)}");
         Same(1, row.GetComponentsInChildren<RectTransform>().Count(r => r.name == "Cup logo"), "logos in the row");
         Same(0, row.GetComponentsInChildren<TournamentsRow>(true).Length, "rows the game could take for its own");
         var days = Named("Cup day").Length;
-        Check(days >= (masters ? 1 : 7), $"only {days} days are marked");
+        Check(days >= (masters ? 1 : 9), $"only {days} days are marked");
 
         // Another month and back makes the same marks again, and not twice.
         foreach (var wait in TurnTo(month.AddMonths(masters ? -3 : 3))) yield return wait;
@@ -448,6 +497,7 @@ internal static class NationalMatchDayTests
         yield return InternationalReady();
         yield return Wait.Pause(0.5f);
         Same("International", Title, "the title after Details");
+        foreach (var wait in CupPageTests.PressTab("Events")) yield return wait;
         NativeTests.Press(Named(masters ? "International Masters" : "International WorldCup").Single());
         yield return Wait.Until(() => GamePages.Current == PageName && Title == Event(masters), "the event from International", 10f);
         Same(Event(masters), Title, "the title of the page");
@@ -566,7 +616,7 @@ internal static class NationalMatchDayTests
         Check(strip.GetComponentsInChildren<TMP_Text>().Any(t => t.text == "On now"), "the event at the top doesn't say that it is on");
         var logo = strip.GetComponentsInChildren<RectTransform>().SingleOrDefault(r => r.name == "Cup logo"); // Only finds what is switched on.
         Check(logo != null && logo.GetComponentsInParent<CanvasGroup>().All(g => !g.transform.IsChildOf(strip) || g.alpha > 0f), "the logo of the event at the top can't be seen");
-        var caption = masters ? "Nations Masters" : "World Cup";
+        var caption = masters ? "Nations Masters" : "CSWC";
         Check(Active<Button>().Any(b => Caption(b).Equals(caption, StringComparison.OrdinalIgnoreCase)), "there is no button to the event on Home");
         var holder = HomeMatchesTests.Page.upcomingTourneysHolder;
         Same(holder.gameObject.activeInHierarchy ? 1 : 0, Named("Cup upcoming").Length, "the event under the upcoming tournaments, where the game shows them");
@@ -636,13 +686,13 @@ internal static class NationalMatchDayTests
 
         Date = masters ? MastersFirst.AddDays(-2) : January;
         Pass();
-        var days = masters ? new[] { 5, 6, 7, 8 } : new[] { 2, 3, 4, 5, 6, 7, 8 };
+        var days = masters ? new[] { 5, 6, 7, 8 } : WideDays;
         var calendar = StagedCalendar();
         try
         {
             foreach (var day in days)
             {
-                Date = masters ? MastersFirst.AddDays(day - 6) : January.AddDays(day - 1);
+                Date = masters ? MastersFirst.AddDays(day - 6) : OnDay(day);
                 Pass();
                 PlayDay();
             }
@@ -662,8 +712,11 @@ internal static class NationalMatchDayTests
         }
     }
 
-    internal static Wait InternationalReady() => Wait.Until(() => GamePages.Current == InternationalPage &&
-        Title == "International" && Named("International rank").Length == 7, "International and the country ranking", 15f);
+    /// <param name="tab">Null for whichever is open.</param>
+    internal static Wait InternationalReady(string? tab = null) => Wait.Until(() => GamePages.Current == InternationalPage && ModPages.IsShown
+        && !ModPages.All.Single(p => p.Name == InternationalPage).Stale && Title == "International"
+        && (tab == null ? new[] { "Overview", "Events", "Ranking", "History" } : new[] { tab }).Any(t => CupPageTests.OnInternational($"International {t}").Length == 1),
+        $"International{(tab == null ? "" : $" with the tab {tab}")}", 15f);
 
     private static IEnumerable<Wait> OfferOnPage(bool masters)
     {
@@ -673,13 +726,15 @@ internal static class NationalMatchDayTests
         Check(GamePages.Open(InternationalPage), "International is missing");
         yield return InternationalReady();
         yield return Wait.Pause(0.6f);
-        Same(masters ? 8 : 16, Named("International entrant").Length, "the countries in the preview");
+        Same(5, Named("International starter").Length, "the five of the country that asks");
         Same(0, Named("Cup calculate").Length, "a match before the draw");
         NativeTests.Press(Named(masters ? "Cup decline" : "Cup accept").Single());
         yield return Wait.Until(() => Named("Cup accept").Length == 0, "the offer to close", 5f);
         Same(masters ? "Declined" : "Accepted", Field(Cup, "Job").ToString(), "the answer on International");
         Check(!MailPage.NeedsAnswer(Letter(1)), "Mail still asks after a reply on International");
+        yield return InternationalReady("Overview");
         Same(masters ? 0 : 5, Named("International starter").Length, "the provisional squad");
+        Same(masters ? 8 : 0, Named("International entrant").Length, "the countries of the next event after a no");
         Same(0, Named("Cup watch").Length, "a watch button before the draw");
         CupLiveTests.CheckCareer(before);
     }
@@ -693,12 +748,12 @@ internal static class NationalMatchDayTests
         yield return Wait.Pause(0.6f);
         Same(5, Named("International starter").Length, "the locked five");
         var country = Translations.Country((string)Field(Cup, "Coach"));
-        Check(Named("International rank").Any(r => HallOfFameTests.Texts(r).Contains(country)), "our country is missing from the short ranking");
+        Check(HallOfFameTests.Texts(Named("International Overview").Single()).Any(t => t.Contains($"You coach {country}")), "our country isn't named at the top");
         Check(Named("Cup watch").Single().GetComponent<Button>().interactable, "watching today is disabled");
         NativeTests.Press(Named("Cup calculate").Single());
         yield return Wait.Until(() => Named("Cup score").Length == 1, "the calculated match from International", 5f);
         CloseScore();
-        Same(masters ? 4 : 8, Played, "one round calculated");
+        Same(masters ? 4 : FirstRound(Cup), Played, "one round calculated");
         yield return Wait.Pause(0.5f);
         Check(!Named("Cup calculate").Any(r => r.GetComponent<Button>().interactable), "a second match can be calculated today");
         CupLiveTests.CheckCareer(before);

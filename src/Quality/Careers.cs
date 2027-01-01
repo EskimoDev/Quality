@@ -40,7 +40,11 @@ internal static class Careers
     internal static CareerRecord WithTop20(CareerRecord career)
     {
         var places = Top20Of(Honours.Of(career.Player));
-        return career with { Seasons = career.Seasons.Select(s => s.Top20 == null && places.TryGetValue(s.Year, out var place) ? s with { Top20 = place } : s).ToList() };
+        return career with
+        {
+            Seasons = career.Seasons.Select(s => s.Top20 == null && places.TryGetValue(s.Year, out var place) ? s with { Top20 = place } : s).ToList(),
+            Cups = CupTitles.Of(career.Player, career.LastDay),
+        };
     }
 
     private static Dictionary<int, int> Top20Of(IEnumerable<Honour> honours) => honours.Where(h => h.Kind == HonourKind.Top20).ToDictionary(h => h.Year, h => h.Place);
@@ -76,8 +80,9 @@ internal static class Careers
         int? since = rows.Count == 0 ? null : !isWhole && stays.Count > 0 && stays[0].From == null ? Start.Year : rows[0].Year;
         var left = player.Contract?.Departures.Snapshot().LastOrDefault(d => !string.IsNullOrEmpty(d.TeamOutput))?.TeamOutput ?? stays.LastOrDefault(s => s.Team != "")?.Team;
 
-        return new(id, player.Nick, $"{player.Name} {player.Surname}".Trim(), birth.Year > 1 ? AgeOn(lastDay, birth) : null, lastDay,
-            left, stays.Count > 0 && stays[^1].Team == "", NextOf(player), since, isWhole, rows, unread, stays, wins, podiums, NumbersOf(id, seasons, events), HomeOf(stays, wins, events));
+        return new CareerRecord(id, player.Nick, $"{player.Name} {player.Surname}".Trim(), birth.Year > 1 ? AgeOn(lastDay, birth) : null, lastDay,
+            left, stays.Count > 0 && stays[^1].Team == "", NextOf(player), since, isWhole, rows, unread, stays, wins, podiums, NumbersOf(id, seasons, events), HomeOf(stays, wins, events))
+            { Cups = CupTitles.Of(id, lastDay) };
 
         // The game's honours don't say for whom. Without the tournament itself, a season with only one team does.
         string? TeamAt(int year, TournamentType tier, string tournament)

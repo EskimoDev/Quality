@@ -53,6 +53,9 @@ internal static class ReportEmailTests
             Tests.BuiltIn($"email cards: {report.Title}", Mod, () => EveryKind(report), fresh: true);
             Tests.BuiltIn($"email cards: {report.Title}, the option off", Mod, () => OptionOff(report), fresh: true);
         }
+        Tests.BuiltIn("email cards: unscouted maps, the pool unchanged", Mod, () => Unscouted(old: false, change: false), fresh: true);
+        Tests.BuiltIn("email cards: unscouted maps, after a map pool change", Mod, () => Unscouted(old: false, change: true), fresh: true);
+        Tests.BuiltIn("email cards: unscouted maps, an email without its pool", Mod, () => Unscouted(old: true, change: false), fresh: true);
         TestCommands.Register("cardmail", $"cardmail <email> <kind>: makes this report email about real clubs with made-up results and opens it, so don't save afterwards. {string.Join(", ", Reports.Select(r => $"{r.Name} {string.Join("|", r.Kinds)}"))}. With \"old\" after it, the game's own view shows, and the option stays off.", Show);
     }
 
@@ -169,6 +172,45 @@ internal static class ReportEmailTests
         DataEmails.Delete(sample.Email);
     }
 
+    /// <summary>A report with two known maps. The others are named only if the pool it was made from is known.</summary>
+    /// <param name="old">As an email from before the pool was noted.</param>
+    /// <param name="change">Swaps a map the analyst doesn't know for another and opens the same email again.</param>
+    private static IEnumerable<Wait> Unscouted(bool old, bool change)
+    {
+        const int known = 2;
+        Set(Mod, Option, true);
+        var pool = MapPractice.Pool;
+        var hidden = pool.Count - known;
+        var sample = PreMatch("few", old);
+        foreach (var wait in Open(Reports[0], sample)) yield return wait;
+        var before = TopPlayerEmailTests.Texts(Card());
+        var shown = string.Join(" | ", before);
+        Same(old ? 0 : hidden, before.Count(t => t == "Not scouted"), $"maps named as not scouted: {shown}");
+        Same(old, before.Contains($"{hidden} more maps are not scouted"), $"whether they are only counted: {shown}");
+        if (!change) yield break;
+
+        // The names are on the pictures, so the comparison below would see another map.
+        var swapped = $"{pool[pool.Count - 1]}".ToUpperInvariant();
+        Check(before.Contains(swapped), $"the card doesn't name {swapped}: {shown}");
+        var original = GlobalValues.MapPool;
+        var others = MapPractice.All.Where(m => !pool.Contains(m)).ToList();
+        SkipIf(others.Count == 0, "every map is in the pool");
+        try
+        {
+            // The last one is not among the two the analyst knows.
+            GlobalValues.MapPool = pool.Take(pool.Count - 1).Append(others[0]).ToArray();
+            GamePages.Open("home");
+            yield return Wait.Pause(0.5f);
+            // Without this, the card from before could still be there and pass.
+            Set(Mod, Option, false);
+            yield return Wait.Until(() => Hosts().Length == 0, "the old card to go", 5f);
+            Set(Mod, Option, true);
+            foreach (var wait in Open(Reports[0], sample)) yield return wait;
+            Same(shown, string.Join(" | ", TopPlayerEmailTests.Texts(Card())), "the card after the pool changed");
+        }
+        finally { GlobalValues.MapPool = original; }
+    }
+
     /// <summary>Clicks the first of these words on the card that is a link.</summary>
     private static void Click(params string[] words) => Click(0, words);
 
@@ -201,13 +243,15 @@ internal static class ReportEmailTests
     private static DataStaff Manager() => DataStaffs.GetMyStaffByRole(StaffRole.CEO) ?? Analyst();
 
     /// <param name="from">The analyst if you leave it out.</param>
-    private static DataEmail Send(EmailContent content, string subject, string greeting, string before, string after, EmailAuthor? from = null)
+    /// <param name="unnoticed">Puts it straight into the list, so no mod hears of it, as with an email from before.</param>
+    private static DataEmail Send(EmailContent content, string subject, string greeting, string before, string after, EmailAuthor? from = null, bool unnoticed = false)
     {
         var email = new DataEmail(from ?? EmailAuthorFactory.Create(Analyst()), true, content)
         {
             Subject = subject, Greetings = greeting, BodyBeforeContent = before, BodyAfterContent = after, Closing = "", Date = GlobalValues.CurrentDate, IsRead = false, IsActive = false,
         };
-        DataEmails.Add(email);
+        if (unnoticed) DataEmails.Emails.Add(email);
+        else DataEmails.Add(email);
         return email;
     }
 
@@ -239,7 +283,9 @@ internal static class ReportEmailTests
         new(10, 4, 0.58, 0.53), new(9, 5, 0.55, 0.54), new(7, 5, 0.57, 0.48), new(6, 6, 0.51, 0.49), new(4, 5, 0.46, 0.50), new(3, 6, 0.48, 0.42), new(1, 5, 0.41, 0.39),
     };
 
-    private static Sample PreMatch(string kind)
+    private static Sample PreMatch(string kind) => PreMatch(kind, unnoticed: false);
+
+    private static Sample PreMatch(string kind, bool unnoticed)
     {
         const int roundsOnEachSide = 11;
         var pool = MapPractice.Pool;
@@ -281,7 +327,7 @@ internal static class ReportEmailTests
         var texts = CreatorDataEmails.Emails;
         var letter = AnalystEventEngine.ComposeReportTexts(texts.GreetingTo(Manager()), opponent.Nick, LinkFormatter.Format(opponent, LinkDisplayMode.Nick), LinkFormatter.Format(Manager(), LinkDisplayMode.FullName),
             Analyst().IsMale, kind == "full", texts.greeting_end);
-        var email = Send(new MapStatsReportContent(data), letter.Item1, "", letter.Item2, letter.Item3);
+        var email = Send(new MapStatsReportContent(data), letter.Item1, "", letter.Item2, letter.Item3, unnoticed: unnoticed);
         return new(email, opponent, kind == "full"
             ? new[] { "53%", "on 76 maps", "71%", "10–4", "17%", "1–5", $"7/{pool.Count}", texts.MapStatsReportFirstPickLabel, texts.MapStatsReportFirstBanLabel, texts.ScoutReportStrongest, texts.ScoutReportWeakest, "CT", "58%" }
             : new[] { "55%", "on 20 maps", "70%", "7–3", "40%", "4–6", $"2/{pool.Count}", texts.ScoutReportStrongest, texts.ScoutReportWeakest });

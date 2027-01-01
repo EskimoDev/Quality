@@ -1,5 +1,4 @@
 using System;
-using System.Linq;
 using HarmonyLib;
 using QualityLib;
 using TMPro;
@@ -27,25 +26,32 @@ internal static class CupDuty
     {
         try
         {
+            CupLeave.Refresh();
+            SquadPage.Refresh(); // It has the same words on its cards.
             if (MainWindows._instance?._currentWindow?.TryCast<SquadWindow>() is { } squad) Show(squad);
         }
         catch (Exception e) { Plugin.Logger.LogError($"Could not refresh national duty. {e}"); }
+    }
+
+    /// <summary>What the badge says about a player of the club, or null if they are not away with their country. An injury or illness has to stay in view, so it is null then, too.</summary>
+    internal static string? WordsFor(DataPlayer? player)
+    {
+        // From the first match day to the end of the last one, also once the final is over.
+        if (player == null || CupLeave.On(WorldCup.Today) is not { } cup || !DataTeam.IsOwnedByUser(player.TeamId)
+            || !CupLeave.IsAway(player, WorldCup.Today) || CupLeave.IsUnfit(player)) return null;
+        return cup.IsMasters ? T($"Nations Masters until {cup.Last:d MMMM}") : cup.IsSmall ? T($"{CupPage.EventName(cup.Event)} until {cup.Last:d MMMM}")
+            : T($"On national duty until {cup.Last:d MMMM}");
     }
 
     private static void Show(SquadWindow __instance)
     {
         try
         {
-            var cup = WorldCup.Current;
-            // From the first match day on. The squads of a Masters lock the day before it.
-            var playing = cup is { End: CupEnd.Playing, Field.Count: > 0 } && WorldCup.Today >= cup.DateOf(cup.IsMasters ? 6 : 2) && WorldCup.Today <= cup.Last;
-            var words = cup is { IsMasters: true } ? T($"Nations Masters until {cup.Last:d MMMM}") : T("On national duty until 8 January");
+            CupLeave.Tidy(); // The page is drawn again after every change to the squad.
             foreach (var card in __instance.GetComponentsInChildren<PlayerSquadCard>(true))
             {
                 var old = card.transform.Find(Mark);
-                var away = playing && card._player is { } player && DataTeam.IsOwnedByUser(player.TeamId)
-                    && cup!.Field.Any(t => t.Five.Any(p => p.Id == player.Id));
-                if (!away)
+                if (WordsFor(card._player) is not { } words)
                 {
                     if (old == null || !old.gameObject.activeSelf) continue;
                     old.gameObject.SetActive(false);

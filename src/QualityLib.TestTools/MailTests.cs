@@ -12,11 +12,44 @@ internal static class MailTests
     internal static void Register()
     {
         Tests.BuiltIn("mail: contract reminders", Mod, RemindersCome);
+        Tests.BuiltIn("mail: agreed contracts change between lists", Mod, Agreed, fresh: true);
         Tests.Register("mail: old emails are deleted", Mod, () => { OldOnesGo(); return Enumerable.Empty<Wait>(); });
         Tests.BuiltIn("mail: transfer news once a week", Mod, () => { NewsComesWeekly(); return Enumerable.Empty<Wait>(); });
     }
 
     private static DateTime Today => new DateTime(GlobalValues.CurrentDate.Ticks).Date;
+
+    private static IEnumerable<Wait> Agreed()
+    {
+        var running = (IEnumerable<(DataUser Person, bool Academy, DateTime End)>)
+            TrainingPageTests.Ask("Contracts", "Running", TypeContract.FULLTIME)!;
+        var before = running.Select(x => (x.Person.Id, x.Academy, x.End)).ToList();
+        Check(before.Count >= 2, "need two contracts without an agreed deal");
+        var first = new ContractOffer { Id = Guid.NewGuid().ToString(), UserId = before[0].Id, _isActiveNegolations = true };
+        var last = new ContractOffer { Id = Guid.NewGuid().ToString(), UserId = before[^1].Id, _isActiveNegolations = false };
+        void Compare(string when)
+        {
+            var expected = before.Where(x => !(first._isActiveNegolations && x.Id == first.UserId)
+                && !(last._isActiveNegolations && x.Id == last.UserId));
+            Check(expected.SequenceEqual(running.Select(x => (x.Person.Id, x.Academy, x.End))), when);
+        }
+        try
+        {
+            DataOffers.ContractTransfers.Add(first);
+            DataOffers.ContractTransfers.Add(last);
+            Compare("an inactive offer hid a contract or an agreed one was shown");
+            first._isActiveNegolations = false;
+            last._isActiveNegolations = true;
+            Compare("the next list kept the previous agreements");
+        }
+        finally
+        {
+            DataOffers.ContractTransfers.Remove(first);
+            DataOffers.ContractTransfers.Remove(last);
+        }
+        Check(before.SequenceEqual(running.Select(x => (x.Person.Id, x.Academy, x.End))), "a removed offer still counts");
+        yield break;
+    }
 
     /// <summary>The game writes about players itself, and Quality about staff. Both are in the summary of a skip.</summary>
     private static IEnumerable<Wait> RemindersCome()

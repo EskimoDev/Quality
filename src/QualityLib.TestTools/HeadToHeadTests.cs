@@ -18,6 +18,7 @@ internal static class HeadToHeadTests
 {
     private const string Mod = "eskimodev.quality", Career = "y3";
     private const string Above = "Against this line-up", Below = "Other matches";
+    private const string Waiting = "Head to head; Still reading older matches.";
 
     /// <param name="Meetings">Newest first.</param>
     private sealed record Rival(DataTeam Team, List<DataMatch> Meetings)
@@ -29,7 +30,25 @@ internal static class HeadToHeadTests
     {
         BuiltIn("head to head: the table and the side lists match the whole history", Mod, Counted, opens: true);
         BuiltIn("head to head: a first meeting and one in an earlier year", Mod, FirstAndOld, opens: true);
+        BuiltIn("head to head: any three histories qualify", Mod, Candidates);
+        BuiltIn("head to head: Init returns before the first read", Mod, () => During(Deferred), opens: true);
+        BuiltIn("head to head: closing cancels the search", Mod, () => During(CloseEarly), opens: true);
+        BuiltIn("head to head: another opening replaces the search", Mod, () => During(Replaced), opens: true);
+        BuiltIn("head to head: odds and side lists while reading", Mod, () => During(EarlySides), opens: true);
+        BuiltIn("head to head: switching off while reading", Mod, () => During(SwitchOff), opens: true);
         TestCommands.Register("h2h", "h2h [first|old]: opens the window before a match against the rival with the most meetings, or one never met, or one met in earlier years only, with both side panels open. Don't continue or save afterwards.", Picture);
+    }
+
+    private static IEnumerable<Wait> Candidates()
+    {
+        for (var mask = 0; mask < 32; mask++)
+        {
+            var histories = Enumerable.Range(0, 5).Select(i => new HashSet<string>
+                { (mask & (1 << i)) != 0 ? "match" : "MATCH" }).ToList();
+            var expected = histories.Count(h => h.Contains("match")) >= 3;
+            Same(expected, (bool)TrainingPageTests.Ask("HeadToHead", "Candidate", histories, "match")!, $"line-up mask {mask}");
+        }
+        yield break;
     }
 
     private static DateTime Today => new DateTime(GlobalValues.CurrentDate.Ticks).Date;
@@ -53,7 +72,11 @@ internal static class HeadToHeadTests
         }).Where(r => r.Five >= 5).Select(r => new Rival(r.Team, r.Met)).ToList();
     }
 
-    private static IEnumerable<Wait> Open(string rival, bool first = true)
+    private static bool Pending => (bool)TrainingPageTests.Ask("HeadToHead", "get_Pending")!;
+    private static void Hold(bool hold) => TrainingPageTests.Ask("HeadToHead", "set_HoldForTests", hold);
+    private static Wait Finished() => Wait.Until(() => !Pending, "head to head to finish", 20f);
+
+    private static void Init(string rival, bool first = true)
     {
         var tournament = Ratings.Tournaments(Today.AddMonths(-6), Today).LastOrDefault(t => t.PlayersStats is { Count: > 0 })
             ?? throw new TestFailed("nobody has played in a tournament yet");
@@ -63,8 +86,14 @@ internal static class HeadToHeadTests
             TournamentId = tournament.Id, SeriesType = SeriesType.Bo3, Type = TypeMatch.GROUP, Date = GlobalValues.CurrentDate,
         };
         Window.Init();
-        yield return Wait.Pause(0.5f);
         Check(Window.gameObject.activeInHierarchy, "the window before a match didn't open");
+    }
+
+    private static IEnumerable<Wait> Open(string rival, bool first = true)
+    {
+        Init(rival, first);
+        yield return Finished();
+        yield return Wait.Pause(0.5f); // Let the opening animation finish too.
     }
 
     /// <summary>The lines of the panels between the logos from the head to head on, each with its texts.</summary>
@@ -72,8 +101,11 @@ internal static class HeadToHeadTests
     {
         var box = Window._holderCg.transform.Find("QualityMatchPanel");
         if (box == null) return "";
+        var table = box.Find("QualityHeadToHeadTable");
+        if (table != null && !table.gameObject.activeSelf) return "";
+        if (table != null) box = table;
         var lines = Enumerable.Range(0, box.childCount).Select(i => box.GetChild(i)).Where(c => c.name is "Titles" or "Row")
-            .Select(c => string.Join("|", c.GetComponentsInChildren<TMP_Text>().Select(t => t.text)));
+            .Select(c => string.Join("|", c.GetComponentsInChildren<TMP_Text>(true).Select(t => t.text)));
         return string.Join("; ", lines.SkipWhile(l => !l.StartsWith("Head to head", StringComparison.Ordinal)));
     }
 
@@ -96,7 +128,7 @@ internal static class HeadToHeadTests
     /// <summary>A side panel's list from the top: the ids of its matches, and the words of its headings.</summary>
     private static List<string> Listed(RectTransform holder) =>
         Enumerable.Range(0, holder.childCount).Select(i => holder.GetChild(i)).Where(c => c.gameObject.activeSelf)
-            .Select(c => c.GetComponent<HomeMatchObj>() is { } row ? row.matchId : c.GetComponentInChildren<TMP_Text>().text).ToList();
+            .Select(c => c.GetComponent<HomeMatchObj>() is { } row ? row.matchId : c.GetComponentInChildren<TMP_Text>(true).text).ToList();
 
     private static IEnumerable<Wait> Side(bool left)
     {
@@ -139,6 +171,157 @@ internal static class HeadToHeadTests
         SkipIf(!Directory.Exists(Path.Combine(SeparateSaves.Folder, $"Baseline-{Career}")), $"there is no clean career called {Career}");
         foreach (var wait in Fresh(Career)) yield return wait;
         Situation.Clear();
+    }
+
+    private static IEnumerable<Wait> During(Func<Rival, List<Rival>, IEnumerable<Wait>> run)
+    {
+        foreach (var wait in Load()) yield return wait;
+        var rivals = Rivals().OrderByDescending(r => r.Meetings.Count).ToList();
+        SkipIf(rivals.Count == 0 || rivals[0].Meetings.Count == 0, "our club has met nobody");
+        var current = GlobalValues.CurrentMatch;
+        try
+        {
+            Set(Mod, "PointsPreview", false);
+            Set(Mod, "HeadToHead", true);
+            Set(Mod, "MatchReport", false);
+            Set(Mod, "OpenMatchReport", false);
+            foreach (var wait in run(rivals[0], rivals)) yield return wait;
+        }
+        finally
+        {
+            Hold(false);
+            Window.Close();
+            GlobalValues.CurrentMatch = current;
+        }
+        foreach (var wait in MainMenu()) yield return wait;
+    }
+
+    private static void CheckWaiting()
+    {
+        Same(Waiting, Table(), "the title and quiet line while reading");
+        Check(Pending, "there is no pending search");
+    }
+
+    private static IEnumerable<Wait> Deferred(Rival rival, List<Rival> _)
+    {
+        Set(Mod, "MatchReport", true);
+        Init(rival.Team.Id);
+        CheckWaiting(); // No hold, no yield since Init.
+        Same(0, (int)TrainingPageTests.Ask("HeadToHead", "get_Reads")!, "reads inside Init");
+        var frame = Time.renderedFrameCount;
+        var button = MatchReportTests.ReportButton() ?? throw new TestFailed("the report button was deferred");
+        var position = button.transform.localPosition;
+        yield return Finished();
+        Same(1, (int)TrainingPageTests.Ask("HeadToHead", "get_MostReads")!, "the most reads in one frame");
+        Check(Time.renderedFrameCount - frame >= 1 + Math.Min(3, rival.Meetings.Count), "the map reads did not get separate frames after showing the window");
+        Same(Expected(rival), Table(), "the finished table");
+        Check(button != null && button == MatchReportTests.ReportButton(), "the report button was replaced");
+        Same(position, button!.transform.localPosition, "the position of the report button");
+        Window.Init(); // Even the very same match must get a new search.
+        CheckWaiting();
+        yield return Finished();
+        Same(Expected(rival), Table(), "the table after reopening the same match");
+    }
+
+    private static IEnumerable<Wait> CloseEarly(Rival rival, List<Rival> _)
+    {
+        Init(rival.Team.Id);
+        CheckWaiting();
+        Window.Close();
+        Check(!Pending, "Close left the search running");
+        yield return Wait.Pause(0.5f);
+        Same("", Table(), "the table after closing");
+        Check(!Pending, "the search restarted after closing");
+
+        Hold(true);
+        Init(rival.Team.Id);
+        CheckWaiting();
+        GlobalValues.CurrentMatch = null; // The popup still holds the old match.
+        yield return Wait.Until(() => !Pending, "the search to notice the missing current match", 2f);
+        Same("", Table(), "the table without a current match");
+    }
+
+    private static string ListOf(bool left) => string.Join(", ", Listed(Holder(left)));
+    private static void Odds() => Window._quickMatchWindowCg.transform.root.GetComponentsInChildren<Button>().First(b => b.name == "oddBt").onClick.Invoke();
+
+    private static IEnumerable<Wait> Replaced(Rival rival, List<Rival> rivals)
+    {
+        var previous = rival.Meetings.Select(m => m.Id).ToHashSet();
+        var next = rivals.FirstOrDefault(r => Expected(r) != Expected(rival) && !r.Meetings.Take(3).Any(m => previous.Contains(m.Id)));
+        SkipIf(next == null, "there are no two rivals with different records");
+        Hold(true);
+        Init(rival.Team.Id);
+        foreach (var wait in Side(true)) yield return wait;
+        CheckWaiting();
+        Init(next!.Team.Id);
+        CheckWaiting();
+        foreach (var wait in Side(true)) yield return wait;
+        var games = Listed(Holder(true));
+        Hold(false);
+        yield return Finished();
+        yield return Wait.Pause(0.5f);
+        Same(Expected(next), Table(), "only the second rival's record");
+        CheckList(next, true, true, games);
+    }
+
+    private static IEnumerable<Wait> EarlySides(Rival rival, List<Rival> _)
+    {
+        Set(Mod, "HeadToHead", false);
+        foreach (var wait in Open(rival.Team.Id)) yield return wait;
+        foreach (var wait in Side(true)) yield return wait;
+        foreach (var wait in Side(false)) yield return wait;
+        var (nativeLeft, nativeRight) = (ListOf(true), ListOf(false));
+
+        Set(Mod, "HeadToHead", true);
+        foreach (var wait in Open(rival.Team.Id)) yield return wait;
+        Same(Expected(rival), Table(), "the table when waiting first");
+        foreach (var wait in Side(true)) yield return wait;
+        foreach (var wait in Side(false)) yield return wait;
+        var (left, right) = (ListOf(true), ListOf(false));
+        Check(Listed(Holder(true)).First() == Above && Listed(Holder(false)).First() == Above, "waiting first did not add meetings");
+        Odds();
+        yield return Wait.Pause(1.5f);
+        var brief = Table();
+
+        Hold(true);
+        Init(rival.Team.Id);
+        CheckWaiting();
+        foreach (var wait in Side(true)) yield return wait;
+        foreach (var wait in Side(false)) yield return wait;
+        Same(nativeLeft, ListOf(true), "the game's own left list while reading");
+        Same(nativeRight, ListOf(false), "the game's own right list while reading");
+        foreach (var wait in Side(false)) yield return wait; // Closed when the search ends.
+        Odds();
+        yield return Wait.Pause(1.5f);
+        Same("Head to head|still reading", Table(), "the short waiting line with odds");
+        Check(Pending, "the odds finished or cancelled the search");
+        Hold(false);
+        yield return Finished();
+        Same(brief, Table(), "the same short record after showing odds early");
+        Odds();
+        yield return Wait.Pause(1.5f);
+        foreach (var wait in Side(false)) yield return wait;
+        Same(Expected(rival), Table(), "the full record after hiding odds");
+        Same(left, ListOf(true), "the left list after reading");
+        Same(right, ListOf(false), "the reopened right list after reading");
+    }
+
+    private static IEnumerable<Wait> SwitchOff(Rival rival, List<Rival> _)
+    {
+        Hold(true);
+        Init(rival.Team.Id);
+        foreach (var wait in Side(true)) yield return wait;
+        CheckWaiting();
+        var native = ListOf(true);
+        Set(Mod, "HeadToHead", false);
+        yield return Wait.Until(() => !Pending, "the disabled search to stop even while held", 2f);
+        Hold(false);
+        Same("", Table(), "the waiting line after switching off");
+        Odds();
+        yield return Wait.Pause(1.5f);
+        Same("", Table(), "the table after showing odds with the option off");
+        Same(native, ListOf(true), "the untouched list after switching off");
+        Check(!Pending && !Listed(Holder(true)).Contains(Above), "the search or its rows returned");
     }
 
     private static IEnumerable<Wait> Counted()
